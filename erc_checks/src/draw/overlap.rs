@@ -68,7 +68,7 @@ fn on_sheet_pin(scene: &Scene, w: &Item, sheet: &Item) -> bool {
 /// hand and can be in the way of the part's own wires
 fn tied(scene: &Scene, a: &Item, b: &Item) -> bool {
     let on = |t: &Item, o: &Item| {
-        let symbol_thing = !matches!(o.kind, K::Field | K::Sheet | K::SheetPin);
+        let symbol_thing = !matches!(o.kind, K::Field | K::Sheet | K::SheetPin | K::SheetField);
         symbol_thing
             && t.tie
                 .zip(o.owner)
@@ -88,7 +88,7 @@ fn along(scene: &Scene, w: &Item, label: &Item) -> bool {
 
 /// Two things of one symbol, or of one sheet symbol
 fn own(a: &Item, b: &Item) -> bool {
-    let sheet = |i: &Item| matches!(i.kind, K::Sheet | K::SheetPin);
+    let sheet = |i: &Item| matches!(i.kind, K::Sheet | K::SheetPin | K::SheetField);
     a.owner.is_some() && a.owner == b.owner && sheet(a) == sheet(b)
 }
 

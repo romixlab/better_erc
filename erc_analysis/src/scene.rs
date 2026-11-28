@@ -26,6 +26,8 @@ pub enum ItemKind {
     Sheet,
     /// A sheet pin's name
     SheetPin,
+    /// A shown field of a sheet symbol: its name, its file, a field of its own
+    SheetField,
     Wire,
     Bus,
 }
@@ -43,6 +45,7 @@ impl ItemKind {
                 | ItemKind::TextBox
                 | ItemKind::Table
                 | ItemKind::SheetPin
+                | ItemKind::SheetField
         )
     }
 
@@ -217,6 +220,14 @@ impl<'a> Scene<'a> {
             for p in &s.pins {
                 let name = format!("sheet {} pin {}", s.name, p.name);
                 items.push(sheet_item(ItemKind::SheetPin, name, p.text.bbox));
+            }
+            for f in s
+                .fields
+                .iter()
+                .filter(|f| !f.hidden && !f.text.text.is_empty())
+            {
+                let name = format!("sheet {} {}", s.name, f.name);
+                items.push(sheet_item(ItemKind::SheetField, name, f.text.bbox));
             }
         }
         Scene {

@@ -108,11 +108,14 @@ fn a_wire_on_a_sheets_own_pin_is_not_near_its_box() {
         findings("sheet_pin", &on_pin, Config::default()),
         Vec::<String>::new()
     );
-    // A wire running down 0.5 mm left of the box, tied to nothing of it
+    // A wire running down 0.5 mm left of the box and its file name, tied to nothing of it
     let passing = on_pin + &wire(2, (59.5, 25.0), (59.5, 40.0));
     assert_eq!(
         findings("sheet_pass", &passing, Config::default()),
-        ["DRAW-34:item sheet A|item wire of x 59.5 y 25|sheet /"]
+        [
+            "DRAW-34:item sheet A Sheetfile|item wire of x 59.5 y 25|sheet /",
+            "DRAW-34:item sheet A|item wire of x 59.5 y 25|sheet /",
+        ]
     );
 }
 
