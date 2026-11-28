@@ -31,6 +31,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Drawing checks see a sheet symbol's shown fields (name, file, own fields).
 - DRAW-36: no move through text, symbols or sheets, none off a line already kept; names the side that can move.
 - DRAW-34: no margin between a label and a wire of its own net, or around a text box's border.
+- DRAW-36: parts of different sizes are compared only when wired to each other by a signal.
 - Drawing findings key on item UUIDs, DRAW-36 also on its axis: no shared fingerprints; existing DRAW waivers break.
 - DRAW-36 skips neighbouring rows that lining up would join, other label kinds, and rows across a part's side.
 - DRAW-36 points at a wire's middle, not its end: KiCad marked the wire around the corner.
