@@ -53,22 +53,6 @@ check = "DRAW-32"
 subjects = ["item text box \"Stray remark far from ev...\"", "sheet /"]
 
 [[finding]]
-check = "DRAW-34"
-subjects = ["item text \"$0.19 @25 · $0.12 @1k\"", "item text \"Charge pump\"", "sheet /"]
-
-[[finding]]
-check = "DRAW-34"
-subjects = ["item text \"$0.19 @25 · $0.12 @1k\"", "item text \"Divider\"", "sheet /"]
-
-[[finding]]
-check = "DRAW-34"
-subjects = ["item text \"$0.19 @25 · $0.12 @1k\"", "item text \"Filter\"", "sheet /"]
-
-[[finding]]
-check = "DRAW-34"
-subjects = ["item text \"$0.19 @25 · $0.12 @1k\"", "item text \"Pull-up\"", "sheet /"]
-
-[[finding]]
 check = "DRAW-48"
 subjects = ["item block Charge pump", "sheet /"]
 

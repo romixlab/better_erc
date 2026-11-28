@@ -237,10 +237,13 @@ impl Margins {
         }
     }
 
-    /// The margins of the two items against each other
+    /// The margins of the two items against each other. Two texts share one margin, the larger: labels and pin
+    /// names on neighbouring grid rows are as far apart as text is set.
     fn between(self, a: &Item, b: &Item) -> (i64, i64) {
         if self.spacing == Spacing::Tight && two_parts(a, b) {
             (self.packed, self.packed)
+        } else if a.kind.is_text() && b.kind.is_text() {
+            (self.around(a).max(self.around(b)), 0)
         } else {
             (self.around(a), self.around(b))
         }

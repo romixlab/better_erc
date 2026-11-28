@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- DRAW-34: two texts share one margin, so labels on neighbouring 2.54 mm rows pass.
 - Drawing checks see a sheet symbol's shown fields (name, file, own fields).
 - Drawing findings key on item UUIDs, DRAW-36 also on its axis: no shared fingerprints; existing DRAW waivers break.
 - DRAW-36 skips neighbouring rows that lining up would join, other label kinds, and rows across a part's side.

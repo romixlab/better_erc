@@ -141,6 +141,32 @@ fn a_text_box_border_over_a_wire_is_not_a_finding() {
     );
 }
 
+/// A local label `name` at `x`, `y` on a short wire of its own
+fn label(n: u32, name: &str, at: (f64, f64)) -> String {
+    let (x, y) = at;
+    format!(
+        "(label \"{name}\" (at {x} {y} 0) (effects (font (size 1.27 1.27)) (justify left bottom)) \
+         (uuid \"c6000000-0000-4000-8000-0000000000{n:02}\"))\n"
+    ) + &wire(n + 50, (x, y), (x + 7.62, y))
+}
+
+#[test]
+fn labels_on_neighbouring_rows_share_one_margin() {
+    let rows = label(1, "A", (50.0, 50.0)) + &label(2, "B", (50.0, 52.54));
+    assert_eq!(
+        findings("label_rows", &rows, Config::default()),
+        Vec::<String>::new()
+    );
+    let closer = label(1, "A", (50.0, 50.0)) + &label(2, "B", (50.0, 52.0));
+    assert_eq!(
+        findings("label_closer", &closer, Config::default()),
+        [
+            "DRAW-34:item label A|item label B|sheet /",
+            "DRAW-34:item label B|item wire of A|sheet /",
+        ]
+    );
+}
+
 /// Config in this spacing
 fn spacing(word: &str) -> Config {
     let mut c = Config::default();

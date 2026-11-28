@@ -452,7 +452,8 @@ or more lines of `name: value` or `name = value`, or runs of two or more spaces 
 
 **What it catches.** Two items whose boxes, each grown by its own margin (`drawing.clearance.part`, `.power`,
 `.text`), overlap, when the bare boxes do not (that is `DRAW-9`). With the defaults: two parts less than 2.54 mm
-apart, a field less than 1.905 mm from another part, two labels less than 1.27 mm apart. In tight spacing
+apart, a field less than 1.905 mm from another part, two labels less than 0.635 mm apart: two texts share one
+margin, the larger of theirs, so labels on neighbouring 2.54 mm rows pass. In tight spacing
 (`drawing.clearance.spacing`, the default) two parts' bodies, pins and fields are held only to
 `drawing.clearance.packed` each, so parts packed at grid pitch pass; `sparse` holds them to their own margins. A body is measured by its
 drawn primitives, never closer than the box of the same primitives would be; a text box around an item by its text
