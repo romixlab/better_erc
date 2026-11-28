@@ -57,25 +57,51 @@ pub fn plain(text: &str) -> String {
     out
 }
 
-/// The width of one line with its markup, in the units of `size`
-pub fn line_width(line: &str, size: f64) -> f64 {
-    let mut units = 0.0;
+/// A piece of a line drawn at one size: `_{sub}` and `^{super}` text is a script run, `~{over}` and plain text not
+#[derive(Debug, PartialEq)]
+pub struct Run {
+    pub text: String,
+    pub script: bool,
+}
+
+/// A line split at its markup into what is drawn at each size, the markers left out
+pub fn runs(line: &str) -> Vec<Run> {
+    let mut out: Vec<Run> = Vec::new();
+    let mut push = |c: char, script: bool| match out.last_mut() {
+        Some(r) if r.script == script => r.text.push(c),
+        _ => out.push(Run {
+            text: c.to_string(),
+            script,
+        }),
+    };
     let mut chars = line.chars().peekable();
     while let Some(c) = chars.next() {
         match c {
             '~' | '_' | '^' if chars.peek() == Some(&'{') => {
                 chars.next();
-                let scale = if c == '~' { 1.0 } else { SCRIPT_SCALE };
+                let script = c != '~';
                 for c in chars.by_ref() {
                     if c == '}' {
                         break;
                     }
-                    units += advance(c) as f64 * scale;
+                    push(c, script);
                 }
             }
-            c => units += advance(c) as f64,
+            c => push(c, false),
         }
     }
+    out
+}
+
+/// The width of one line with its markup, in the units of `size`
+pub fn line_width(line: &str, size: f64) -> f64 {
+    let units: f64 = runs(line)
+        .iter()
+        .map(|r| {
+            let scale = if r.script { SCRIPT_SCALE } else { 1.0 };
+            r.text.chars().map(|c| advance(c) as f64).sum::<f64>() * scale
+        })
+        .sum();
     units * size / 21.0
 }
 
@@ -88,6 +114,13 @@ mod tests {
         // textLength of kicad-cli's SVG, less its constant 0.2032 mm
         assert!((line_width("+3V3_TGT", 1.27) - 9.2528).abs() < 1e-3);
         assert!((line_width("connect", 1.27) - 7.4384).abs() < 1e-3);
+    }
+
+    #[test]
+    fn runs_split_at_scripts() {
+        let r = runs("a_{1}~{B}c");
+        let texts: Vec<(&str, bool)> = r.iter().map(|r| (r.text.as_str(), r.script)).collect();
+        assert_eq!(texts, [("a", false), ("1", true), ("Bc", false)]);
     }
 
     #[test]

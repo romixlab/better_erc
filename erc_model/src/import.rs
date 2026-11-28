@@ -106,6 +106,11 @@ pub struct ImportOptions {
     /// Read the design as this KiCad major version would (8, 9, 10): connectivity rules changed between
     /// versions. `None`: the version that wrote the newest file of the project.
     pub kicad_version: Option<u32>,
+    /// The font family KiCad draws a text in that names none: eeschema's `appearance.default_font`. `None` or
+    /// `KiCad Font`: KiCad's stroke font.
+    pub default_font: Option<String>,
+    /// Directories whose font files are looked in before the system's, for a text's face or the default font
+    pub font_dirs: Vec<std::path::PathBuf>,
 }
 
 /// What an import produced

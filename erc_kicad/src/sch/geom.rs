@@ -5,6 +5,7 @@
 use super::SymRes;
 use super::connect::Transform;
 use super::font;
+use super::outline::Fonts;
 use crate::sexpr::{Lines, Sexp};
 use erc_model::geometry::*;
 use erc_model::layout::mm_to_nm;
@@ -70,13 +71,15 @@ struct LibPinDrawing {
     body: u32,
     number: String,
     name: String,
+    /// The name as written, its markup kept, for its extent
+    name_markup: String,
     etype: EcadPinType,
     at: (i64, i64),
     angle: i32,
     length: i64,
     hidden: bool,
-    name_size: (i64, i64),
-    number_size: (i64, i64),
+    name_effects: Effects,
+    number_effects: Effects,
 }
 
 #[derive(Debug)]
@@ -107,12 +110,29 @@ struct RawField {
 #[derive(Debug, Clone)]
 struct Effects {
     size: (i64, i64),
+    /// The font family the text names (`(font (face ...))`); `None`: the default font
+    face: Option<String>,
     bold: bool,
     italic: bool,
     halign: HAlign,
     valign: VAlign,
     colour: Option<Colour>,
     hidden: bool,
+}
+
+impl Default for Effects {
+    fn default() -> Effects {
+        Effects {
+            size: (DEFAULT_TEXT, DEFAULT_TEXT),
+            face: None,
+            bold: false,
+            italic: false,
+            halign: HAlign::Center,
+            valign: VAlign::Center,
+            colour: None,
+            hidden: false,
+        }
+    }
 }
 
 fn point(xy: &Sexp) -> Option<Pt> {
@@ -167,13 +187,8 @@ fn atom(item: &Sexp, word: &str) -> bool {
 
 fn effects(item: &Sexp) -> Effects {
     let mut out = Effects {
-        size: (DEFAULT_TEXT, DEFAULT_TEXT),
-        bold: false,
-        italic: false,
-        halign: HAlign::Center,
-        valign: VAlign::Center,
-        colour: None,
         hidden: atom(item, "hide") || item.flag("hide").unwrap_or(false),
+        ..Effects::default()
     };
     let Some(e) = item.child("effects") else {
         return out;
@@ -186,6 +201,7 @@ fn effects(item: &Sexp) -> Effects {
                 nm(Some(s), 1).unwrap_or(DEFAULT_TEXT),
             );
         }
+        out.face = f.value("face").map(String::from);
         out.bold = atom(f, "bold") || f.flag("bold").unwrap_or(false);
         out.italic = atom(f, "italic") || f.flag("italic").unwrap_or(false);
         out.colour = colour(f.child("color"));
@@ -209,28 +225,30 @@ fn shown(text: &str) -> String {
     font::plain(&super::unescape(text))
 }
 
-/// The box of a text on its anchor, its extent from KiCad's stroke font
+/// The box of a text on its anchor, its extent in the font KiCad draws it in
 fn text_box(
+    fonts: &Fonts,
     text: &str,
     at: Pt,
     vertical: bool,
-    size: (i64, i64),
-    halign: HAlign,
-    valign: VAlign,
+    e: &Effects,
+    align: (HAlign, VAlign),
 ) -> Rect {
+    let size = e.size;
     let lines = text.split('\n').count().max(1) as f64;
     let width = text
         .split('\n')
-        .map(|l| font::line_width(l, size.1 as f64))
+        .map(|l| fonts.line_width(l, size.1 as f64, e.face.as_deref(), (e.bold, e.italic)))
         .fold(0.0, f64::max) as i64;
     let height = (size.0 as f64 * (1.0 + (lines - 1.0) * font::LINE_PITCH)) as i64;
-    text_rect(at, vertical, (width, height), halign, valign)
+    text_rect(at, vertical, (width, height), align.0, align.1)
 }
 
-fn make_text(text: String, at: Pt, vertical: bool, e: &Effects) -> Text {
-    let bbox = text_box(&text, at, vertical, e.size, e.halign, e.valign);
+/// A text as drawn from its unescaped text with markup: its box measured with the markup, its text without
+fn make_text(fonts: &Fonts, markup: String, at: Pt, vertical: bool, e: &Effects) -> Text {
+    let bbox = text_box(fonts, &markup, at, vertical, e, (e.halign, e.valign));
     Text {
-        text,
+        text: font::plain(&markup),
         at,
         vertical,
         size: e.size,
@@ -394,24 +412,20 @@ fn graphic_points<'a>(g: &Sexp<'a>) -> Vec<Sexp<'a>> {
 
 fn lib_pin(p: &Sexp, unit: u32, body: u32) -> LibPinDrawing {
     let at = p.child("at");
-    let size_of = |k: &str| {
-        p.child(k).map_or((DEFAULT_TEXT, DEFAULT_TEXT), |n| {
-            let e = effects(n);
-            e.size
-        })
-    };
+    let effects_of = |k: &str| p.child(k).map_or_else(Effects::default, effects);
     LibPinDrawing {
         unit,
         body,
         number: p.value("number").unwrap_or("").to_string(),
         name: shown(p.value("name").unwrap_or("")),
+        name_markup: super::unescape(p.value("name").unwrap_or("")),
         etype: EcadPinType::from_name(p.arg(0).unwrap_or("")).unwrap_or(EcadPinType::Unspecified),
         at: (nm(at, 0).unwrap_or(0), nm(at, 1).unwrap_or(0)),
         angle: at.and_then(|a| a.num(2)).unwrap_or(0.0).round() as i32,
         length: nm(p.child("length"), 0).unwrap_or(0),
         hidden: atom(p, "hide") || p.flag("hide").unwrap_or(false),
-        name_size: size_of("name"),
-        number_size: size_of("number"),
+        name_effects: effects_of("name"),
+        number_effects: effects_of("number"),
     }
 }
 
@@ -538,7 +552,7 @@ fn label_runs(angle: i32, halign: HAlign) -> Dir {
     }
 }
 
-fn label(item: &Sexp, head: &str, lines: &Lines) -> Option<DrawnLabel> {
+fn label(fonts: &Fonts, item: &Sexp, head: &str, lines: &Lines) -> Option<DrawnLabel> {
     let a = item.child("at")?;
     let at = point(a)?;
     let angle = a.num(2).unwrap_or(0.0).round() as i32;
@@ -582,11 +596,17 @@ fn label(item: &Sexp, head: &str, lines: &Lines) -> Option<DrawnLabel> {
         let shown_fields: Vec<String> = item
             .children("property")
             .filter(|p| !effects(p).hidden)
-            .filter_map(|p| p.arg(1).map(shown))
+            .filter_map(|p| p.arg(1).map(super::unescape))
             .collect();
-        make_text(shown_fields.join(" "), start, vertical, &body)
+        make_text(fonts, shown_fields.join(" "), start, vertical, &body)
     } else {
-        make_text(shown(item.arg(0).unwrap_or("")), start, vertical, &body)
+        make_text(
+            fonts,
+            super::unescape(item.arg(0).unwrap_or("")),
+            start,
+            vertical,
+            &body,
+        )
     };
     let mut bbox = text.bbox.union(Rect::of(at, at));
     if kind == LabelKind::Global {
@@ -609,7 +629,7 @@ fn label(item: &Sexp, head: &str, lines: &Lines) -> Option<DrawnLabel> {
     })
 }
 
-fn free_text(item: &Sexp, lines: &Lines) -> Option<DrawnText> {
+fn free_text(fonts: &Fonts, item: &Sexp, lines: &Lines) -> Option<DrawnText> {
     let a = item.child("at")?;
     let e = effects(item);
     let mut at = point(a)?;
@@ -617,7 +637,13 @@ fn free_text(item: &Sexp, lines: &Lines) -> Option<DrawnText> {
     if e.valign == VAlign::Bottom {
         at.y -= TEXT_LIFT + (e.size.0 as f64 * TEXT_LIFT_RATIO) as i64;
     }
-    let text = make_text(shown(item.arg(0).unwrap_or("")), at, vertical, &e);
+    let text = make_text(
+        fonts,
+        super::unescape(item.arg(0).unwrap_or("")),
+        at,
+        vertical,
+        &e,
+    );
     Some(DrawnText {
         text,
         uuid: item.value("uuid").unwrap_or("").to_string(),
@@ -626,7 +652,7 @@ fn free_text(item: &Sexp, lines: &Lines) -> Option<DrawnText> {
 }
 
 /// The text inside a box: on its margins by the justification
-fn boxed_text(item: &Sexp, rect: Rect) -> Text {
+fn boxed_text(fonts: &Fonts, item: &Sexp, rect: Rect) -> Text {
     let e = effects(item);
     let m = item.child("margins");
     let margin = |n| nm(m, n).unwrap_or(0);
@@ -641,10 +667,16 @@ fn boxed_text(item: &Sexp, rect: Rect) -> Text {
         VAlign::Center => (rect.min.y + rect.max.y) / 2,
         VAlign::Bottom => rect.max.y - bottom,
     };
-    make_text(shown(item.arg(0).unwrap_or("")), Pt::new(x, y), false, &e)
+    make_text(
+        fonts,
+        super::unescape(item.arg(0).unwrap_or("")),
+        Pt::new(x, y),
+        false,
+        &e,
+    )
 }
 
-fn text_box_item(item: &Sexp, lines: &Lines) -> Option<DrawnTextBox> {
+fn text_box_item(fonts: &Fonts, item: &Sexp, lines: &Lines) -> Option<DrawnTextBox> {
     let a = item.child("at")?;
     let at = point(a)?;
     let s = item.child("size")?;
@@ -653,18 +685,18 @@ fn text_box_item(item: &Sexp, lines: &Lines) -> Option<DrawnTextBox> {
         rect,
         stroke: stroke(item),
         fill: fill(item),
-        text: boxed_text(item, rect),
+        text: boxed_text(fonts, item, rect),
         uuid: item.value("uuid").unwrap_or("").to_string(),
         line: lines.line_of(item),
     })
 }
 
-fn table(item: &Sexp, lines: &Lines) -> DrawnTable {
+fn table(fonts: &Fonts, item: &Sexp, lines: &Lines) -> DrawnTable {
     let cells: Vec<DrawnTextBox> = item
         .child("cells")
         .map(|c| {
             c.children("table_cell")
-                .filter_map(|cell| text_box_item(cell, lines))
+                .filter_map(|cell| text_box_item(fonts, cell, lines))
                 .collect()
         })
         .unwrap_or_default();
@@ -701,7 +733,7 @@ fn graphic(item: &Sexp, head: &str, lines: &Lines) -> Option<DrawnGraphic> {
     })
 }
 
-fn sheet_symbol(item: &Sexp) -> Option<DrawnSheet> {
+fn sheet_symbol(fonts: &Fonts, item: &Sexp) -> Option<DrawnSheet> {
     let at = point(item.child("at")?)?;
     let s = item.child("size")?;
     let rect = Rect::of(at, Pt::new(at.x + nm(Some(s), 0)?, at.y + nm(Some(s), 1)?));
@@ -725,7 +757,8 @@ fn sheet_symbol(item: &Sexp) -> Option<DrawnSheet> {
             sheet.fields.push(DrawnField {
                 name: p.arg(0).unwrap_or("").to_string(),
                 text: make_text(
-                    shown(&value),
+                    fonts,
+                    super::unescape(&value),
                     point(a)?,
                     is_vertical(a.num(2).unwrap_or(0.0).round() as i32),
                     &e,
@@ -752,7 +785,8 @@ fn sheet_symbol(item: &Sexp) -> Option<DrawnSheet> {
         let name = p.arg(0).unwrap_or("").to_string();
         sheet.pins.push(DrawnSheetPin {
             text: make_text(
-                shown(&name),
+                fonts,
+                super::unescape(&name),
                 Pt::new(pos.x + dx * offset, pos.y + dy * offset),
                 !side.is_horizontal(),
                 &Effects {
@@ -770,7 +804,7 @@ fn sheet_symbol(item: &Sexp) -> Option<DrawnSheet> {
 }
 
 /// Reads the drawing of one sheet file
-pub(crate) fn read(root: &Sexp, lines: &Lines) -> RawSheet {
+pub(crate) fn read(fonts: &Fonts, root: &Sexp, lines: &Lines) -> RawSheet {
     let mut r = RawSheet::default();
     for item in root.args() {
         let Some(head) = item.head() else { continue };
@@ -789,14 +823,14 @@ pub(crate) fn read(root: &Sexp, lines: &Lines) -> RawSheet {
             "junction" => r.sheet.junctions.extend(item.child("at").and_then(point)),
             "no_connect" => r.sheet.no_connects.extend(item.child("at").and_then(point)),
             "label" | "global_label" | "hierarchical_label" | "directive_label"
-            | "netclass_flag" => r.sheet.labels.extend(label(item, head, lines)),
-            "text" => r.sheet.texts.extend(free_text(item, lines)),
-            "text_box" => r.sheet.text_boxes.extend(text_box_item(item, lines)),
-            "table" => r.sheet.tables.push(table(item, lines)),
+            | "netclass_flag" => r.sheet.labels.extend(label(fonts, item, head, lines)),
+            "text" => r.sheet.texts.extend(free_text(fonts, item, lines)),
+            "text_box" => r.sheet.text_boxes.extend(text_box_item(fonts, item, lines)),
+            "table" => r.sheet.tables.push(table(fonts, item, lines)),
             "polyline" | "rectangle" | "circle" | "arc" | "bezier" => {
                 r.sheet.graphics.extend(graphic(item, head, lines))
             }
-            "sheet" => r.sheet.sheets.extend(sheet_symbol(item)),
+            "sheet" => r.sheet.sheets.extend(sheet_symbol(fonts, item)),
             "group" => r.sheet.groups.push(DrawnGroup {
                 name: item.arg(0).unwrap_or("").to_string(),
                 members: item
@@ -828,7 +862,13 @@ fn dir_of(v: (i64, i64)) -> Dir {
 
 /// The pin as drawn: its text along it by KiCad's rules (name inside the body with an offset, number above the
 /// pin; with offset 0 the name above the pin and the number below it)
-fn place_pin(p: &LibPinDrawing, lib: &LibDrawing, sym: &RawSymbol, t: Transform) -> DrawnPin {
+fn place_pin(
+    fonts: &Fonts,
+    p: &LibPinDrawing,
+    lib: &LibDrawing,
+    sym: &RawSymbol,
+    t: Transform,
+) -> DrawnPin {
     let (dx, dy) = t.apply(p.at);
     let at = Pt::new(sym.at.x + dx, sym.at.y + dy);
     let inward_lib = match p.angle.rem_euclid(360) {
@@ -873,21 +913,21 @@ fn place_pin(p: &LibPinDrawing, lib: &LibDrawing, sym: &RawSymbol, t: Transform)
                 Dir::Right | Dir::Up => HAlign::Right,
             };
             text_box(
-                &p.name,
+                fonts,
+                &p.name_markup,
                 start,
                 vertical,
-                p.name_size,
-                halign,
-                VAlign::Center,
+                &p.name_effects,
+                (halign, VAlign::Center),
             )
         } else {
             text_box(
-                &p.name,
+                fonts,
+                &p.name_markup,
                 shift(middle),
                 vertical,
-                p.name_size,
-                HAlign::Center,
-                above,
+                &p.name_effects,
+                (HAlign::Center, above),
             )
         });
     }
@@ -900,21 +940,21 @@ fn place_pin(p: &LibPinDrawing, lib: &LibDrawing, sym: &RawSymbol, t: Transform)
                 Pt::new(middle.x, middle.y + PIN_TEXT_GAP)
             };
             text_box(
+                fonts,
                 &p.number,
                 pos,
                 vertical,
-                p.number_size,
-                HAlign::Center,
-                VAlign::Top,
+                &p.number_effects,
+                (HAlign::Center, VAlign::Top),
             )
         } else {
             text_box(
+                fonts,
                 &p.number,
                 shift(middle),
                 vertical,
-                p.number_size,
-                HAlign::Center,
-                above,
+                &p.number_effects,
+                (HAlign::Center, above),
             )
         });
     }
@@ -922,7 +962,13 @@ fn place_pin(p: &LibPinDrawing, lib: &LibDrawing, sym: &RawSymbol, t: Transform)
 }
 
 /// The field as drawn: its position is on the sheet, its angle and justification relative to the symbol
-fn place_field(f: &RawField, text: String, sym: &RawSymbol, t: Transform) -> DrawnField {
+fn place_field(
+    fonts: &Fonts,
+    f: &RawField,
+    text: String,
+    sym: &RawSymbol,
+    t: Transform,
+) -> DrawnField {
     let (vertical, halign, valign) =
         drawn_align(f.angle, f.effects.halign, f.effects.valign, sym.rotation, t);
     let e = Effects {
@@ -932,7 +978,7 @@ fn place_field(f: &RawField, text: String, sym: &RawSymbol, t: Transform) -> Dra
     };
     DrawnField {
         name: f.name.clone(),
-        text: make_text(text, f.at, vertical, &e),
+        text: make_text(fonts, text, f.at, vertical, &e),
         hidden: f.hidden,
     }
 }
@@ -986,7 +1032,7 @@ pub(crate) fn upright_field(rotation: i32, mirror: Option<char>, halign: HAlign)
 }
 
 /// Places the symbols of a sheet file by what one instance of the sheet resolved
-pub(crate) fn place(raw: RawSheet, res: &[SymRes], file: &str) -> SheetGeometry {
+pub(crate) fn place(fonts: &Fonts, raw: RawSheet, res: &[SymRes], file: &str) -> SheetGeometry {
     let RawSheet {
         mut sheet,
         libs,
@@ -1020,7 +1066,7 @@ pub(crate) fn place(raw: RawSheet, res: &[SymRes], file: &str) -> SheetGeometry 
             .pins
             .iter()
             .filter(|p| shows(p.unit, p.body))
-            .map(|p| place_pin(p, base, s, t))
+            .map(|p| place_pin(fonts, p, base, s, t))
             .collect();
         let value = s
             .fields
@@ -1035,7 +1081,7 @@ pub(crate) fn place(raw: RawSheet, res: &[SymRes], file: &str) -> SheetGeometry 
                 let mut text = if f.name == "Reference" && !reference.is_empty() {
                     reference.to_string()
                 } else {
-                    shown(&f.value)
+                    super::unescape(&f.value)
                 };
                 if f.name == "Reference" && lib.units.max(base.units) > 1 {
                     text.push_str(&super::connect::unit_letter(unit));
@@ -1043,7 +1089,7 @@ pub(crate) fn place(raw: RawSheet, res: &[SymRes], file: &str) -> SheetGeometry 
                 if f.show_name {
                     text = format!("{}: {text}", f.name);
                 }
-                place_field(f, text, s, t)
+                place_field(fonts, f, text, s, t)
             })
             .collect();
         sheet.symbols.push(DrawnSymbol {

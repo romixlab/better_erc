@@ -15,6 +15,7 @@
 //! - [`pro`]: the project file: net classes, text variables, variants, ERC and DRC settings, bus aliases.
 //! - [`netlist`]: the KiCad netlist (`kicad-cli sch export netlist`), the oracle of the schematic importer.
 //! - [`theme`]: a KiCad colour theme (`colors/*.json`).
+//! - [`settings`]: KiCad's own preferences the checks follow: eeschema's default font.
 //!
 //! Every element a reader does not know becomes an [`erc_model::ImportNote`], never a panic.
 //!
@@ -34,6 +35,7 @@ pub mod pcb;
 pub mod pro;
 pub mod project;
 pub mod sch;
+pub mod settings;
 pub mod sexpr;
 pub mod symlib;
 pub mod theme;

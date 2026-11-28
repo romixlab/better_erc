@@ -10,6 +10,10 @@ include.workspace = true
 
 [dependencies]
 erc_model = { path = "../erc_model" }
+# Finds a font family's file among the system's fonts, as KiCad's fontconfig does (pure Rust: fontconfig's own files are parsed, the C library is not used)
+fontdb = { version = "0.24", default-features = false, features = ["fontconfig", "memmap"] }
+# HarfBuzz's shaping, as KiCad measures outline-font text
+harfrust = { version = "0.12", default-features = false, features = ["std"] }
 regex = "1"
 serde_json = "1"
 

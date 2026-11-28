@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- erc_kicad measures text in its face or `ImportOptions::default_font`, outline fonts as KiCad does (HarfBuzz).
 - `erc_checks::LAYOUT`: the DRAW checks that judge only how the drawing looks; `berc::Violation::layout` tells editors so they can group them apart.
 - `drawing.align.reach`: DRAW-36 compares nothing farther apart than this share of the page's longer side, half by default.
 - Licence: MIT OR Apache-2.0, with LICENSE-MIT and LICENSE-APACHE; every crate inherits it.
@@ -27,6 +28,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- Sub- and superscript text is measured at its smaller size.
 - KiCad's configuration under `$KICAD_CONFIG_HOME` is read from its version directory (`10.0`), as KiCad does.
 - DRAW-34: two texts share one margin, so labels on neighbouring 2.54 mm rows pass.
 - Drawing checks see a sheet symbol's shown fields (name, file, own fields).
