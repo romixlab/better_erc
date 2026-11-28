@@ -309,16 +309,20 @@ pub fn doc_link(id: &str) -> String {
     format!("docs/checks/{category}.md#{}", id.to_lowercase())
 }
 
-/// The checks that judge only how the drawing looks: alignment, spacing, overlaps, wire routing, colours. Editors
-/// show their findings as a group of their own, apart from the findings about the circuit and the notes' words.
-pub const LAYOUT: &[&str] = &[
-    "DRAW-7", "DRAW-9", "DRAW-28", "DRAW-29", "DRAW-30", "DRAW-34", "DRAW-35", "DRAW-36",
-    "DRAW-40", "DRAW-41", "DRAW-42", "DRAW-44", "DRAW-45", "DRAW-46",
+/// The style checks: the DRAW checks that judge only how the drawing looks (orientation, alignment, spacing,
+/// overlaps, wire routing, colours, note form). Editors show their findings as a group of their own, apart from the
+/// findings that can point at a mistake in the circuit or the notes' meaning.
+pub const STYLE: &[&str] = &[
+    "DRAW-1", "DRAW-2", "DRAW-5", "DRAW-7", "DRAW-8", "DRAW-9", "DRAW-10", "DRAW-11", "DRAW-12",
+    "DRAW-13", "DRAW-14", "DRAW-16", "DRAW-17", "DRAW-18", "DRAW-21", "DRAW-24", "DRAW-27",
+    "DRAW-28", "DRAW-29", "DRAW-30", "DRAW-31", "DRAW-32", "DRAW-33", "DRAW-34", "DRAW-35",
+    "DRAW-36", "DRAW-37", "DRAW-38", "DRAW-40", "DRAW-41", "DRAW-42", "DRAW-43", "DRAW-44",
+    "DRAW-45", "DRAW-46", "DRAW-47", "DRAW-48", "DRAW-49",
 ];
 
-/// Whether a check is one of the [`LAYOUT`] checks
-pub fn is_layout(id: &str) -> bool {
-    LAYOUT.contains(&id)
+/// Whether a check is one of the [`STYLE`] checks
+pub fn is_style(id: &str) -> bool {
+    STYLE.contains(&id)
 }
 
 /// A check: a pure function from the context (the design and its analyses) to findings
@@ -341,6 +345,16 @@ mod tests {
         assert_eq!(Need::from_slug("pin-roles"), Some(Need::PinRoles));
         assert_eq!(Need::from_slug("pin roles"), None);
         assert_eq!(Need::from_slug("project:no.such.key"), None);
+    }
+
+    #[test]
+    fn style_leaves_out_checks_that_can_hide_mistakes() {
+        for n in [3, 4, 6, 15, 19, 20, 22, 23, 25, 26, 39, 50, 51] {
+            assert!(!is_style(&format!("DRAW-{n}")), "DRAW-{n}");
+        }
+        assert!(is_style("DRAW-32"), "DRAW-32");
+        assert_eq!(STYLE.len(), 38, "{STYLE:?}");
+        assert!(STYLE.iter().all(|id| id.starts_with("DRAW-")), "{STYLE:?}");
     }
 }
 

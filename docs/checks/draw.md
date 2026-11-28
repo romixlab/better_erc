@@ -33,6 +33,13 @@ match `kicad-cli`'s to 0.001 mm. The box height stays the text size, as for the 
 height at KiCad's scale is within a few percent of it. A family the system does not have is measured in the stroke
 font, and the run's notes say so once. `_{sub}` and `^{super}` text is measured at its smaller size.
 
+**Style checks.** <a id="style-checks"></a> Some checks judge only how the drawing looks: DRAW-1, 2, 5, 7 to 14,
+16 to 18, 21, 24, 27 to 38 and 40 to 49 (`erc_checks::STYLE`). An editor shows their findings as a group of their
+own, so the reader can fix the circuit first and tidy the drawing later; the C++ bridge marks them with
+`Violation::style`. The other DRAW checks stay with the schematic findings, because what they catch can hide a real
+mistake, such as a T without a junction (DRAW-4) or a DNP part the BOM does not
+know about (DRAW-23).
+
 **Drawing settings.** The spacing checks share named settings with defaults, set per project in its better_erc
 project file (`CFG-2`); see [clearance margins](../drawing-guide.md#room-around-everything-clearance-margins):
 

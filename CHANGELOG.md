@@ -15,7 +15,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - erc_kicad measures text in its face or `ImportOptions::default_font`, outline fonts as KiCad does (HarfBuzz).
 - `drawing.font`: the font texts are measured in; unset, KiCad's own default font, live from eeschema through the C++ bridge.
-- `erc_checks::LAYOUT`: the DRAW checks that judge only how the drawing looks; `berc::Violation::layout` tells editors so they can group them apart.
+- `erc_checks::STYLE`: the 38 DRAW checks that judge only how the drawing looks; `berc::Violation::style` lets editors group them apart.
 - `drawing.align.reach`: DRAW-36 compares nothing farther apart than this share of the page's longer side, half by default.
 - Licence: MIT OR Apache-2.0, with LICENSE-MIT and LICENSE-APACHE; every crate inherits it.
 - `Project::open_edited`: a design file opened with some files replaced by an editor's unsaved texts, in one import (TOOL-20).

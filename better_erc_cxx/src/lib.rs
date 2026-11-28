@@ -81,9 +81,9 @@ mod ffi {
         /// A few characters that name it among this run's findings (`k3f`, shown as `#k3f`); `berc check --only
         /// '#k3f'` and `berc waive DESIGN '#k3f'` find it
         short_id: String,
-        /// One of the checks that judge only how the drawing looks (`erc_checks::LAYOUT`): editors group these
+        /// One of the style checks, which judge only how the drawing looks (`erc_checks::STYLE`): editors group these
         /// apart
-        layout: bool,
+        style: bool,
         subjects: Vec<Subject>,
         locations: Vec<Location>,
     }
@@ -205,7 +205,7 @@ fn violation(f: &Finding) -> ffi::Violation {
         explain: f.explain.clone(),
         fingerprint: f.fingerprint.clone(),
         short_id: f.short_id.clone(),
-        layout: erc_checks::is_layout(&f.check),
+        style: erc_checks::is_style(&f.check),
         subjects: f
             .subjects
             .iter()
