@@ -456,8 +456,8 @@ apart, a field less than 1.905 mm from another part, two labels less than 0.635 
 margin, the larger of theirs, so labels on neighbouring 2.54 mm rows pass. In tight spacing
 (`drawing.clearance.spacing`, the default) two parts' bodies, pins and fields are held only to
 `drawing.clearance.packed` each, so parts packed at grid pitch pass; `sparse` holds them to their own margins. A body is measured by its
-drawn primitives, never closer than the box of the same primitives would be; a text box around an item by its text
-(see **Boxes** at the top); two boxes are apart by the larger of the x and y gaps, anything else by the straight
+drawn primitives, never closer than the box of the same primitives would be; a text box against anything but text by its
+text, clipped to the box: its border may run close by, as when it is drawn around the wire it points at; two boxes are apart by the larger of the x and y gaps, anything else by the straight
 distance between the drawn outlines.
 
 **Why it matters.** A sheet where every gap is the minimum reads as one block, and a field close to the next part is
@@ -468,7 +468,7 @@ real-board sheets were too dense at zero, the defaults stay small.
 resistor's body.
 
 **How to check.** The item boxes at the top of this page, grown by their margins; exempt a part's own fields and pin
-names against its own body, a label against its own wire, a heading against its parameter box, a wire against the
+names against its own body, a label against any wire of its own net, a heading against its parameter box, a wire against the
 sheet box whose pin it ends on (coming in from outside). Report per sheet, closest pairs first.
 
 **Fix.** `berc place-fields PROJECT` moves the fields of each symbol in the way into a column beside its body, on

@@ -141,6 +141,33 @@ fn a_text_box_border_over_a_wire_is_not_a_finding() {
     );
 }
 
+#[test]
+fn a_text_box_border_needs_no_room_from_a_part() {
+    // A box drawn around R1's wire, its top 1.19 mm under the pin end; its text far to the left
+    let part = resistor(1, "R1", (60.0, 60.0, 0), None) + &wire(1, (60.0, 65.08), (60.0, 80.0));
+    let around = part + &text_box(1, "N", (50.0, 66.27), (25.0, 10.0));
+    assert_eq!(
+        findings("box_part", &around, Config::default()),
+        Vec::<String>::new()
+    );
+}
+
+#[test]
+fn a_label_needs_no_room_from_its_own_net() {
+    // A wire of the label's own net leaves its start downwards, just under the text
+    let own = label(1, "A", (50.0, 50.0)) + &wire(1, (50.0, 50.0), (50.0, 55.0));
+    assert_eq!(
+        findings("label_own", &own, Config::default()),
+        Vec::<String>::new()
+    );
+    // The same wire on another net
+    let other = label(1, "A", (50.0, 50.0)) + &wire(1, (50.0, 50.3), (50.0, 55.0));
+    assert_eq!(
+        findings("label_other", &other, Config::default()),
+        ["DRAW-34:item label A|item wire of x 50 y 50.3|sheet /"]
+    );
+}
+
 /// A local label `name` at `x`, `y` on a short wire of its own
 fn label(n: u32, name: &str, at: (f64, f64)) -> String {
     let (x, y) = at;

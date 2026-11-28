@@ -277,12 +277,34 @@ pub(super) fn close_with<'s>(scene: &'s Scene, m: Margins) -> Vec<(&'s Item, &'s
 
 /// How far a pair that is not exempt falls short of its margins, when the boxes stay apart bare
 pub(super) fn close_hit(scene: &Scene, m: Margins, a: &Item, b: &Item) -> Option<i64> {
-    if own(a, b) || tied(scene, a, b) || one_unit(a, b) {
+    if own(a, b) || tied(scene, a, b) || one_unit(a, b) || own_net(a, b) {
         return None;
     }
     let (ma, mb) = m.between(a, b);
-    let apart = separation(a, b, ma + mb)?;
+    let (a, b) = (room_of(a, b)?, room_of(b, a)?);
+    let apart = separation(&a, &b, ma + mb)?;
     (apart >= 0).then_some(ma + mb - apart)
+}
+
+/// A label beside a wire of its own net: it names that wire, closeness says nothing wrong
+fn own_net(a: &Item, b: &Item) -> bool {
+    let pair = |l: &Item, w: &Item| l.kind == K::Label && w.kind.is_wire();
+    (pair(a, b) || pair(b, a)) && a.tie.is_some() && a.tie == b.tie
+}
+
+/// What of `a` keeps room from `b`: a text box only its text against what is not text, its border may run close
+/// by, as around a wire it points at; `None` for an empty text box there
+fn room_of<'a>(a: &'a Item, b: &Item) -> Option<Cow<'a, Item>> {
+    if a.kind != K::TextBox || b.kind.is_text() {
+        return Some(Cow::Borrowed(a));
+    }
+    // KiCad wraps a text box's text inside it
+    let text = a.text?.intersection(a.rect)?;
+    Some(Cow::Owned(Item {
+        rect: text,
+        shapes: Vec::new(),
+        ..a.clone()
+    }))
 }
 
 /// A finding on the pair, naming both with their positions

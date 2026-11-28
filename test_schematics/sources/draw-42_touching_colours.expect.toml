@@ -21,18 +21,6 @@ check = "DRAW-28"
 subjects = ["item label INDIGO", "sheet /"]
 
 [[finding]]
-check = "DRAW-34"
-subjects = ["item label BLUE", "item wire of BLUE", "sheet /"]
-
-[[finding]]
-check = "DRAW-34"
-subjects = ["item label CLEAR", "item wire of CLEAR", "sheet /"]
-
-[[finding]]
-check = "DRAW-34"
-subjects = ["item label INDIGO", "item wire of INDIGO", "sheet /"]
-
-[[finding]]
 check = "DRAW-42"
 subjects = ["item Test theme: label rgb(0, 0, 194)", "item Test theme: wire rgb(0, 0, 180)", "sheet /"]
 

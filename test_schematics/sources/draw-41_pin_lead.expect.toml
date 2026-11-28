@@ -13,10 +13,6 @@ check = "DRAW-28"
 subjects = ["item label ACROSS", "sheet /"]
 
 [[finding]]
-check = "DRAW-34"
-subjects = ["item label ACROSS", "item wire of ACROSS", "sheet /"]
-
-[[finding]]
 check = "DRAW-35"
 subjects = ["item R4 body", "sheet /"]
 

@@ -17,10 +17,6 @@ check = "DRAW-28"
 subjects = ["item label ONPIN", "sheet /"]
 
 [[finding]]
-check = "DRAW-34"
-subjects = ["item label ONPIN", "item wire of ONPIN", "sheet /"]
-
-[[finding]]
 check = "DRAW-41"
 subjects = ["item R1.1 pin", "sheet /"]
 
