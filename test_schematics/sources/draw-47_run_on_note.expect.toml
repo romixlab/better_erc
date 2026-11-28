@@ -9,26 +9,6 @@ check = "DBG-4"
 subjects = ["net +5V"]
 
 [[finding]]
-check = "DRAW-32"
-subjects = ["item text box \".param RSRC=1 RLOAD=2 RT...\"", "sheet /"]
-
-[[finding]]
-check = "DRAW-32"
-subjects = ["item text box \"A short lead line.\"", "sheet /"]
-
-[[finding]]
-check = "DRAW-32"
-subjects = ["item text box \"Chained: first (a); then...\"", "sheet /"]
-
-[[finding]]
-check = "DRAW-32"
-subjects = ["item text box \"This box explains the di...\"", "sheet /"]
-
-[[finding]]
-check = "DRAW-32"
-subjects = ["item text box \"This single sentence run...\"", "sheet /"]
-
-[[finding]]
 check = "DRAW-47"
 subjects = ["item text box \"Chained: first (a); then...\"", "sheet /"]
 

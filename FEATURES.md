@@ -595,7 +595,7 @@ The checks run in `erc_checks` ([docs/engine.md](docs/engine.md)), one file per 
   - ✅ `DRAW-29` Pin joined directly to another pin
   - ✅ `DRAW-30` Several power symbols of one rail on one pin group of a part
   - 📋 `DRAW-31` Section without a heading (candidates only)
-  - ✅ `DRAW-32` Free-standing text, or a note box not of the six kinds
+  - ✅ `DRAW-32` Free-standing text, or a note of no kind by box colour or prefix
   - 📋 `DRAW-33` Note laid out as a plain-text table (candidates only)
   - ✅ `DRAW-34` Items closer than their clearance margins (`drawing.clearance.*`; tight or sparse spacing between parts)
   - ✅ `DRAW-35` Two- to four-pin part tied to a rail or ground drawn horizontal

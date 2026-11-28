@@ -61,8 +61,8 @@ project file (`CFG-2`); see [clearance margins](../drawing-guide.md#room-around-
 | `drawing.align.reach` | 0.5 | farthest apart two items may be and still be compared, as a share of the page's longer side (`DRAW-36`) |
 | `drawing.font` | KiCad's default font | font family a text that names none is measured in; `KiCad Font` is the stroke font ([text extents](#text-extents)) |
 | `drawing.label.stub_extra` | 1.27 mm | stub a local label needs beyond its text length (`DRAW-28`) |
-| `drawing.heading_size` | 2.54 mm | text size of a section heading, bold (`DRAW-31`, `DRAW-32`) |
-| `drawing.group_heading_size` | 1.905 mm | text size of a group heading (a table's title, a group of directives), bold (`DRAW-32`) |
+| `drawing.heading_size` | 2.54 mm | text size of a section heading (`DRAW-31`, `DRAW-32`) |
+| `drawing.group_heading_size` | 1.905 mm | text size of a group heading (a table's title, a group of directives); free text this size or larger is a heading (`DRAW-32`) |
 | `drawing.leader.clear` | 0.635 mm | gap from a leader's tip to the part's outline, along the leader's line (`DRAW-46`) |
 | `drawing.leader.aim` | 2.54 mm | how far from the body centre a leader's line may pass (`DRAW-46`) |
 | `drawing.fields.pitch` | 2 mm | baseline-to-baseline distance between the lines of a field column, the same on every part (`berc place-fields`) |
@@ -77,6 +77,7 @@ project file (`CFG-2`); see [clearance margins](../drawing-guide.md#room-around-
 | `drawing.note.item_words` | 15 | most words in a sentence of a note item (`DRAW-47`) |
 | `drawing.note.item_marks` | 3 | most `;`, `:` and `(` in one sentence of a note (`DRAW-47`) |
 | `drawing.note.colour_slack` | 8 | counts per RGB channel a note box colour may be off its kind's colour (`DRAW-32`) |
+| `drawing.note.colour.todo`, `.information`, `.caution`, `.debug`, `.critical`, `.layout`, `.cost` | unset | a note kind's box stroke colour, `rgb(r, g, b)`; unset: a legend box's, else the [drawing guide's](../drawing-guide.md#notes-live-in-boxes-by-kind) (`DRAW-32`) |
 | `drawing.block.reach` | 25.4 mm | how far from a block's nearest part or heading a note may stand and still belong to it (`DRAW-48`) |
 | `drawing.block.tie` | 2.54 mm | blocks this much farther from a note than the nearest one get the note too (`DRAW-48`) |
 | `drawing.notes` | unset | the board's notes files, paths relative to the project directory, separated by commas (`DRAW-50`) |
@@ -433,25 +434,45 @@ a puzzle. House style (Roman, 31 Oct 2026).
 **How to check.** Sections are clusters of symbol and wire boxes joined when closer than the section gap; whether
 the heading names the function is judgement, so better_erc lists sections without any heading.
 
-## `DRAW-32` Free-standing text, or a note box that is not one of the six kinds (TODO, Information, Caution, Debug, Critical, Layout) <a id="draw-32"></a>
+## `DRAW-32` Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout, Cost) by its box colour or its prefix <a id="draw-32"></a>
 
 💡 suggestion · needs: text and text boxes · [catalogue entry](../checks.md#draw-32)
 
 **Impl.** mid · depends on NET-26
 
-**What it catches.** A free text item that is not a section heading (bold, 2.54 mm) or a note box heading (bold,
-grouped with its box), or that starts with `.` but is not a simulator directive; and a text box whose stroke colour
-and heading are not one of the six kinds of the [drawing guide](../drawing-guide.md#notes-live-in-boxes-by-kind)
-or a parameter box.
+**What it catches.** A free text that is no heading, no cost line and has no kind prefix; a free text that starts
+with `.` but is no simulator directive; a text box that is of no note kind; and a text box whose stroke colour names
+one kind while its prefix or heading names another.
 
 **Why it matters.** Loose text has no owner and no weight: a design reason, a forgotten TODO and a layout
-instruction look the same. House style (Roman, 31 Oct 2026).
+instruction look the same. A note's kind tells the reader at a glance what it is and how much it matters. House style
+(Roman, 31 Oct 2026).
 
-**How to check.** Free text: not bold, or bold but neither 2.54 mm nor grouped with a text box. Boxes: the stroke
-colour against the six kinds' colours and the parameter box grey (within a few counts per channel), the heading
-word against the kind's name.
+**How a note gets its kind.** A note has one of seven kinds: TODO, Information, Caution, Debug, Critical, Layout and
+Cost. Its kind comes from either of two marks:
 
-**Scope.** Accepted outside a note box: section headings (`drawing.heading_size`, bold), group headings (`drawing.group_heading_size`, bold), titles (bold above 2.54 mm) and the captions in a sheet box.
+- the stroke colour of its text box, within `drawing.note.colour_slack` counts per channel of the kind's colour;
+- a prefix: the first word of its text, followed by a colon, names the kind (`TODO:`, `Information:` or `Info:`,
+  `Caution:`, `Debug:`, `Critical:`, `Layout:`, `Cost:`), case ignored. For a text box, the first word of a text
+  grouped with the box (its heading, `Caution` or `Caution: back-feed`) counts as well.
+
+A prefix tags a short text without a box, or a box on a sheet that does not use colours. For example, the free text
+`Debug: J3 shorts the boot pin` is a Debug note, and so is a plain black box whose text starts with `debug:`. A cost
+line (`$0.19 @25 · $0.12 @1k`, also after a label such as `Sheet:`) is a Cost note by itself, with no prefix.
+
+**Where the colours come from.** Each kind's colour comes from the first of these that gives one:
+
+1. The setting `drawing.note.colour.<kind>` in the project file, such as
+   `[drawing.note.colour] information = "rgb(72, 72, 72)"`.
+2. A legend: a text box anywhere on the board whose whole text is the kind's name, with or without a colon
+   (`Caution`, `Info:`). Its stroke colour is the kind's colour; the first such box in sheet order counts.
+3. The colours of the [drawing guide](../drawing-guide.md#notes-live-in-boxes-by-kind). Cost has none, so a Cost box
+   needs a setting, a legend or a prefix.
+
+**Scope.** Accepted outside a note box: section and group headings (text at `drawing.group_heading_size` or larger,
+bold or not), a bold or kind-named text grouped with a text box (the box's heading), the captions in a sheet box,
+simulator directives, cost lines and texts with a kind prefix. A parameter box (a solid stroke in the guide's grey
+`rgb(110, 110, 110)`) needs no kind.
 
 ## `DRAW-33` Note laid out as a table in plain text (aligned columns, one `name: value` per line) <a id="draw-33"></a>
 

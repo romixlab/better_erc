@@ -9,10 +9,6 @@ check = "DBG-4"
 subjects = ["net +5V"]
 
 [[finding]]
-check = "DRAW-32"
-subjects = ["item text box \"Each leader points at a ...\"", "sheet /"]
-
-[[finding]]
 check = "DRAW-46"
 subjects = ["item R2 body", "sheet /"]
 

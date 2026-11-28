@@ -3,14 +3,14 @@
 //! data a board has, worked out before a run.
 
 use crate::finding::FindingBuilder;
-use crate::meta::{CheckMeta, Need, PATHS, Severity, TEXT};
+use crate::meta::{COLOUR, CheckMeta, Need, PATHS, Severity, TEXT};
 use crate::project_file::derating::Derating;
 use crate::project_file::nets::{NetFacts, ProjectNets};
 use crate::units::Units;
 use erc_analysis::drawing::Drawing;
 use erc_analysis::scene::Scene;
 use erc_analysis::{Feeds, I2cBuses, PartClasses, Power, PowerOptions, Values};
-use erc_model::geometry::Theme;
+use erc_model::geometry::{Colour, Theme};
 use erc_model::{Board, BoardId, Design, PartId, Provenance, VariantId, View};
 use erc_parts::PartsLock;
 use serde::{Deserialize, Serialize};
@@ -119,6 +119,9 @@ impl Config {
         if p.unit == TEXT {
             return Err(format!("{key} takes a text, not the number {value}"));
         }
+        if p.unit == COLOUR {
+            return Err(format!("{key} takes a colour, rgb(r, g, b), not {value}"));
+        }
         let index = value as usize;
         if !p.choices.is_empty()
             && (value.fract() != 0.0 || value < 0.0 || index >= p.choices.len())
@@ -133,7 +136,7 @@ impl Config {
     }
 
     /// Sets a setting from its text: a number, one of a word setting's words (`drawing.clearance.spacing=sparse`),
-    /// file paths, or a free text (`drawing.font=IBM Plex Sans`)
+    /// file paths, a free text (`drawing.font=IBM Plex Sans`) or a colour (`drawing.note.colour.todo=rgb(0, 131, 143)`)
     pub fn set_text(&mut self, key: &str, value: &str) -> Result<(), String> {
         let p = declared(key)?;
         if p.unit == PATHS {
@@ -153,6 +156,12 @@ impl Config {
             self.texts.insert(key.to_owned(), value.trim().to_owned());
             return Ok(());
         }
+        if p.unit == COLOUR {
+            let colour = Colour::parse(value)
+                .ok_or_else(|| format!("{key} takes a colour, rgb(r, g, b), not {value}"))?;
+            self.texts.insert(key.to_owned(), colour.to_string());
+            return Ok(());
+        }
         if let Some(i) = p.choices.iter().position(|c| *c == value) {
             return self.set(key, i as f64);
         }
@@ -169,6 +178,11 @@ impl Config {
     /// A text setting's text, when it is set
     pub fn text(&self, key: &str) -> Option<&str> {
         self.texts.get(key).map(String::as_str)
+    }
+
+    /// A colour setting's colour, when it is set
+    pub fn colour(&self, key: &str) -> Option<Colour> {
+        self.text(key).and_then(Colour::parse)
     }
 
     /// Reads the files the path settings name, relative to `dir`, into [`Config::files`]
@@ -589,6 +603,19 @@ impl<'a> Ctx<'a> {
             .get(&param_key(meta, name))
             .copied()
             .unwrap_or(default)
+    }
+
+    /// A colour setting: the project's colour, `None` when it is unset
+    ///
+    /// # Panics
+    ///
+    /// When the check declares no colour setting `name`.
+    pub fn colour(&self, meta: &CheckMeta, name: &str) -> Option<Colour> {
+        let p = meta
+            .param(name)
+            .unwrap_or_else(|| panic!("{} declares no param {name}", meta.id));
+        assert!(p.unit == COLOUR, "{} param {name} is no colour", meta.id);
+        self.config.colour(&param_key(meta, name))
     }
 
     /// A word setting: the word it is set to, or its default

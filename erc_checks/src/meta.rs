@@ -259,13 +259,18 @@ pub const PATHS: &str = "paths";
 /// no text
 pub const TEXT: &str = "text";
 
+/// The unit of a setting that takes a colour as KiCad writes it, `rgb(r, g, b)`; `default` is unused and an unset
+/// colour setting has no colour
+pub const COLOUR: &str = "colour";
+
 /// A threshold of a check with its default; the project file will override it per project (CFG-2). A name starting
 /// with `drawing.` is a setting several checks share, overridden under that name alone
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Param {
     pub name: &'static str,
     pub default: f64,
-    /// `ohm`, `V`, `A`, empty for a plain number, [`PATHS`] for a setting that names files, [`TEXT`] for a free text
+    /// `ohm`, `V`, `A`, empty for a plain number, [`PATHS`] for a setting that names files, [`TEXT`] for a free text,
+    /// [`COLOUR`] for a colour
     pub unit: &'static str,
     pub doc: &'static str,
     /// The words a word setting takes, in order; it holds the index of its word, `default` included. Empty for a

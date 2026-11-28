@@ -83,6 +83,22 @@ fn check_settings_and_drawing_settings() {
 }
 
 #[test]
+fn note_colours_are_a_table() {
+    let p = ProjectFile::parse(
+        "berc.toml",
+        "[drawing.note.colour]\ninformation = \"rgb(72, 72, 72)\"\n",
+    )
+    .unwrap();
+    assert_eq!(p.warnings, Vec::<String>::new());
+    let c = p.config.colour("drawing.note.colour.information");
+    assert_eq!(c.map(|c| (c.r, c.g, c.b)), Some((72, 72, 72)));
+    assert_eq!(
+        err("[drawing.note.colour]\ncaution = \"amber\"\n"),
+        "b.berc.toml: drawing.note.colour.caution: drawing.note.colour.caution takes a colour, rgb(r, g, b), not amber"
+    );
+}
+
+#[test]
 fn unknown_keys_warn() {
     let p = ProjectFile::parse(
         "b.berc.toml",

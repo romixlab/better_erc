@@ -77,8 +77,8 @@ good:  Low-pass filter              DC-DC 3V3
 ```
 
 Heading: free text, KiCad default font, **2.54 mm, bold**, theme colour, justified left bottom, 2.54 mm above the
-section's top edge. Sections side by side share their heading row, and sections stacked share their left
-edge (`DRAW-45`); the gap between any two sections is at least `drawing.section_gap` (`DRAW-44`). Parameter box: a KiCad text box, 1.27 mm normal text, stroke 0.1524 mm solid in the note grey
+section's top edge. Bold is the house style, but the checks take any free text at a heading size as a heading.
+Sections side by side share their heading row, and sections stacked share their left edge (`DRAW-45`); the gap between any two sections is at least `drawing.section_gap` (`DRAW-44`). Parameter box: a KiCad text box, 1.27 mm normal text, stroke 0.1524 mm solid in the note grey
 (`rgb(110, 110, 110)`), no fill, right under the heading. Heading and box are a KiCad group, so they move together.
 
 **Source.** house (Roman, 31 Oct 2026; second review: headings in one row, more gap); EMA and Altium for blocks by
@@ -121,9 +121,14 @@ section it is about, or in one column of boxes at the edge of the sheet when it 
 
 ### Notes live in boxes by kind
 
-**Rule.** No free-standing text on a sheet apart from section headings: every note is a KiCad text box of one of six
-kinds, each with its colour, and a bold heading naming the kind. Long notes are split into several boxes, one per
-topic.
+**Rule.** No free-standing text on a sheet apart from section headings: every note has a kind. The usual note is a
+KiCad text box of one of the kinds below, each with its colour, and a bold heading naming the kind. Long notes are
+split into several boxes, one per topic.
+
+A short note can carry its kind in a prefix instead: the first word of its text, followed by a colon, names the kind
+(`TODO:`, `Information:` or `Info:`, `Caution:`, `Debug:`, `Critical:`, `Layout:`, `Cost:`, case ignored). A prefix
+works on a free text without a box, such as `Debug: J3 shorts the boot pin`, and on a box of any colour, for a sheet
+that does not colour its notes. A cost line (`$0.19 @25 · $0.12 @1k`) is a Cost note by itself.
 
 | Kind | Use for | Stroke colour | b125 original | Stroke |
 |---|---|---|---|---|
@@ -133,8 +138,14 @@ topic.
 | Debug | test points, jumpers, bring-up and simulation-only setup | `rgb(232, 113, 10)` orange | `rgb(221, 133, 0)` | 0.1524 mm dash |
 | Critical | a mistake here breaks or damages the board | `rgb(210, 40, 70)` crimson | `rgb(194, 0, 0)` | 0.254 mm dash |
 | Layout | placement and routing instructions for the layout | `rgb(21, 101, 192)` blue | `rgb(0, 0, 194)` | 0.254 mm dash |
+| Cost | the price of a part, a block or a sheet | none: a prefix or a cost line | none | none |
 
-The six kinds and their dashed, unfilled boxes come from the front page of b125 (`vb125_eth_fdcan_pro.kicad_sch`).
+A project with colours of its own sets them in two ways. The setting `drawing.note.colour.<kind>` in the project file
+gives a kind its colour (`[drawing.note.colour] information = "rgb(72, 72, 72)"`). Without the setting, a legend box
+does it: a text box anywhere in the project whose whole text is the kind's name (`Caution` or `Caution:`) lends the
+kind its stroke colour. The setting wins over the legend, and the legend over the colours in the table.
+
+The first six kinds and their dashed, unfilled boxes come from the front page of b125 (`vb125_eth_fdcan_pro.kicad_sch`).
 The colours are moved onto our KiCad theme (`vhrd.json`, `vhrd_dark.json`): TODO is the theme's current-probe teal,
 Information its note grey, Caution its ERC-warning amber, Debug its voltage-probe orange, Critical its ERC-error
 crimson (lightened from `rgb(169, 4, 62)`, which drops to 2.5:1 on the dark theme), Layout its bus blue, so a box
@@ -160,8 +171,8 @@ layout instruction that must not be missed. A box by kind says at a glance what 
 matters, and the layout engineer reads the blue boxes and nothing else. The colour only repeats what the heading
 says, so a black and white print loses nothing ([colour](#colour-adds-never-carries-meaning-alone)).
 
-**Source.** house (Roman, 31 Oct 2026; the b125 front page). Checks: `DRAW-32` (free text, or a box not of the six
-kinds).
+**Source.** house (Roman, 31 Oct 2026; the b125 front page). Checks: `DRAW-32` (free text, or a note of no kind by
+box colour or prefix).
 
 ### Note boxes are lists and tables, not paragraphs
 

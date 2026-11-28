@@ -9,14 +9,6 @@ check = "DBG-4"
 subjects = ["net +5V"]
 
 [[finding]]
-check = "DRAW-32"
-subjects = ["item text box \"A sentence that goes on\"", "sheet /"]
-
-[[finding]]
-check = "DRAW-32"
-subjects = ["item text box \"the first sentence. The ...\"", "sheet /"]
-
-[[finding]]
 check = "DRAW-43"
 subjects = ["item text box \"the first sentence. The ...\"", "sheet /"]
 

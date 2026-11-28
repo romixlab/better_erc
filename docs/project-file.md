@@ -107,6 +107,9 @@ The rating checks read these through `Ctx::derating`, and name the factor and it
   several files are separated by commas.
   `font = "IBM Plex Sans"` is the font a text that names none is measured in (`drawing.font`, see
   [text extents](checks/draw.md#text-extents)).
+  `[drawing.note.colour] information = "rgb(72, 72, 72)"` gives a note kind its box stroke colour for `DRAW-32`;
+  the keys are `todo`, `information`, `caution`, `debug`, `critical`, `layout` and `cost`
+  ([note kinds](checks/draw.md#draw-32)).
 
 A check id the catalogue does not have is a warning; a threshold no check declares is an unknown key. `--set
 NAME=VALUE` on the command line wins over the file.
