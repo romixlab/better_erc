@@ -2,8 +2,4 @@
 
 [[finding]]
 check = "DRAW-36"
-subjects = ["item label STEPA", "item label STEPB", "sheet /"]
-
-[[finding]]
-check = "DRAW-36"
 subjects = ["item wire of STEPA", "item wire of STEPB", "sheet /"]

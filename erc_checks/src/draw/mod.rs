@@ -92,6 +92,14 @@ pub(crate) const ALIGN_SNAP: Param = Param {
     choices: &[],
 };
 
+pub(crate) const ALIGN_REACH: Param = Param {
+    name: "drawing.align.reach",
+    default: 0.5,
+    unit: "",
+    doc: "farthest apart two items may be and still be compared, as a share of the page's longer side",
+    choices: &[],
+};
+
 pub(crate) const PIN_LEAD: Param = Param {
     name: "drawing.pin_lead",
     default: 2.54,

@@ -72,7 +72,8 @@ pub use draw::place;
 pub use engine::{RunError, RunOptions, run, run_imported, run_with};
 pub use finding::{BaselineState, Confidence, Finding, FindingFact, Location, NotRun, SubjectRef};
 pub use meta::{
-    Check, CheckMeta, Need, Param, Registered, Scope, Severity, Tier, check, registered,
+    Check, CheckMeta, LAYOUT, Need, Param, Registered, Scope, Severity, Tier, check, is_layout,
+    registered,
 };
 #[cfg(feature = "import")]
 pub use project::{

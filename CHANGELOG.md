@@ -13,6 +13,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `erc_checks::LAYOUT`: the DRAW checks that judge only how the drawing looks; `berc::Violation::layout` tells editors so they can group them apart.
+- `drawing.align.reach`: DRAW-36 compares nothing farther apart than this share of the page's longer side, half by default.
 - Licence: MIT OR Apache-2.0, with LICENSE-MIT and LICENSE-APACHE; every crate inherits it.
 - `Project::open_edited`: a design file opened with some files replaced by an editor's unsaved texts, in one import (TOOL-20).
 - Crate `better_erc_cxx`: a cxx bridge for C++ hosts, `berc::check` returns the violations of an open schematic (TOOL-20).
@@ -28,6 +30,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Drawing findings key on item UUIDs, DRAW-36 also on its axis: no shared fingerprints; existing DRAW waivers break.
 - DRAW-36 skips neighbouring rows that lining up would join, other label kinds, and rows across a part's side.
 - DRAW-36 points at a wire's middle, not its end: KiCad marked the wire around the corner.
+- DRAW-36 reports a near miss only when one side can be lined up: not when that would cross or touch another net, make a four-way junction, bend a wire at a label or power symbol, run wire over a pin or drag a wire off a part's pin.
+- DRAW-36 gives one finding per item off a line, against all the items on it, not one per pair; it is a suggestion now, not a warning.
 
 ## [0.6.8] - 2026-11-27
 

@@ -41,6 +41,7 @@ project file (`CFG-2`); see [clearance margins](../drawing-guide.md#room-around-
 | `drawing.pin_lead` | 2.54 mm | straight wire at a pin or power symbol before the first bend (`DRAW-41`) |
 | `drawing.align.window` | 20.32 mm | neighbourhood within which items must align exactly (`DRAW-36`) |
 | `drawing.align.snap` | 5.08 mm | offsets below this (and above zero) are near misses (`DRAW-36`) |
+| `drawing.align.reach` | 0.5 | farthest apart two items may be and still be compared, as a share of the page's longer side (`DRAW-36`) |
 | `drawing.label.stub_extra` | 1.27 mm | stub a local label needs beyond its text length (`DRAW-28`) |
 | `drawing.heading_size` | 2.54 mm | text size of a section heading, bold (`DRAW-31`, `DRAW-32`) |
 | `drawing.group_heading_size` | 1.905 mm | text size of a group heading (a table's title, a group of directives), bold (`DRAW-32`) |
@@ -486,7 +487,7 @@ from the direction of its rail or ground pins after the placement transform: poi
 
 ## `DRAW-36` Near-miss alignment <a id="draw-36"></a>
 
-⚠️ warning · needs: the schematic drawing (geometry) · [catalogue entry](../checks.md#draw-36)
+💡 suggestion · needs: the schematic drawing (geometry) · [catalogue entry](../checks.md#draw-36)
 
 **Impl.** mid · depends on NET-26
 
@@ -500,7 +501,24 @@ Wires that end on pins of one symbol are not compared (their pitch is the symbol
 compare centres only (a shared pin line or edge clears them). Labels compare with labels of their own kind only
 (local labels on stubs, ports in port columns). "The same side of a part" counts along that side: a column for its
 left and right sides, a row for its top and bottom; across it the labels sit on the part's pin rows. Two ties whose
-wires overlap on neighbouring lines are not a miss: lining them up would join or cross them.
+wires overlap on neighbouring lines are not a miss: lining them up would join or cross them. Nothing farther apart
+than `drawing.align.reach` (a share of the page's longer side, half by default) is compared.
+
+**Only what can be lined up.** A pair is reported only when one of the two can move onto the other's line and
+leave a drawing that works. A wire takes the wires joined at its ends along, stretched or shortened; a label or a
+power symbol slides along its wire or stretches it. A move fails when it would:
+
+- drag a wire that ends on a part's pin or a sheet pin (lining up means moving the part, and the part pair says so);
+- bend a wire at a label or a power symbol (`DRAW-41`);
+- touch or cross another tie, or run through a part's body;
+- run wire over a pin;
+- bring a fourth wire or pin to one point: a four-way junction.
+
+Part bodies are compared as they are.
+
+**One finding per item off a line.** Misses that share an item are a group. An item off the line most of the group
+is on is one finding against all of them ("B6_D+ at x 231.12, off the column at x 231.14 of A10, A11, A2 and 6
+more: 0.02 mm"); a group with no such line is reported pair by pair.
 
 ## `DRAW-37` Note box that names a part or block and has no leader to it <a id="draw-37"></a>
 

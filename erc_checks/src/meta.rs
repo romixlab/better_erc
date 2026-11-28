@@ -305,6 +305,18 @@ pub fn doc_link(id: &str) -> String {
     format!("docs/checks/{category}.md#{}", id.to_lowercase())
 }
 
+/// The checks that judge only how the drawing looks: alignment, spacing, overlaps, wire routing, colours. Editors
+/// show their findings as a group of their own, apart from the findings about the circuit and the notes' words.
+pub const LAYOUT: &[&str] = &[
+    "DRAW-7", "DRAW-9", "DRAW-28", "DRAW-29", "DRAW-30", "DRAW-34", "DRAW-35", "DRAW-36",
+    "DRAW-40", "DRAW-41", "DRAW-42", "DRAW-44", "DRAW-45", "DRAW-46",
+];
+
+/// Whether a check is one of the [`LAYOUT`] checks
+pub fn is_layout(id: &str) -> bool {
+    LAYOUT.contains(&id)
+}
+
 /// A check: a pure function from the context (the design and its analyses) to findings
 pub trait Check: Sync {
     fn meta(&self) -> &'static CheckMeta;
