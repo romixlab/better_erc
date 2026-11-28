@@ -255,13 +255,17 @@ impl Need {
 /// unused and an unset path setting has no files
 pub const PATHS: &str = "paths";
 
+/// The unit of a setting that takes a free text (a font family); `default` is unused and an unset text setting has
+/// no text
+pub const TEXT: &str = "text";
+
 /// A threshold of a check with its default; the project file will override it per project (CFG-2). A name starting
 /// with `drawing.` is a setting several checks share, overridden under that name alone
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Param {
     pub name: &'static str,
     pub default: f64,
-    /// `ohm`, `V`, `A`, empty for a plain number, or [`PATHS`] for a setting that names files
+    /// `ohm`, `V`, `A`, empty for a plain number, [`PATHS`] for a setting that names files, [`TEXT`] for a free text
     pub unit: &'static str,
     pub doc: &'static str,
     /// The words a word setting takes, in order; it holds the index of its word, `default` included. Empty for a

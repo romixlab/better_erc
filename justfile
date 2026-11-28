@@ -44,17 +44,18 @@ fmt:
 run:
     cargo run --release -p better_erc_app
 
-# The test schematics have findings on purpose: only a finding that is not in the committed baseline fails.
+# The test schematics have findings on purpose: only a finding that is not in the committed baseline fails. They
+# are measured in KiCad's stroke font whatever default font this PC's KiCad has.
 
 # Run berc check on the test schematics, against test_schematics/berc-baseline.json
 check:
-    cargo run -q -p berc -- check test_schematics/sources --baseline test_schematics/berc-baseline.json
+    cargo run -q -p berc -- check test_schematics/sources --set 'drawing.font=KiCad Font' --baseline test_schematics/berc-baseline.json
 
 # The leading `-`: berc exits 1 on the findings it writes into the baseline.
 
 # Write the baseline `just check` compares with, after a change in what the checks find
 check-baseline:
-    -cargo run -q -p berc -- check test_schematics/sources --format json > test_schematics/berc-baseline.json
+    -cargo run -q -p berc -- check test_schematics/sources --set 'drawing.font=KiCad Font' --format json > test_schematics/berc-baseline.json
 
 # Only the changed schematics are exported again; netlists and pictures are cached by content hash. The tests export netlists only.
 

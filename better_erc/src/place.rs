@@ -22,8 +22,10 @@ pub struct PlaceOptions {
     /// Write the moved fields into the files; else only plan them
     pub write: bool,
     /// The settings the margins (`drawing.clearance.*`) and the field style (`drawing.fields.*`) come from, over
-    /// the project file's
+    /// the project file's; its `drawing.font` the font texts are measured in
     pub config: Config,
+    /// KiCad's default font, when no setting names one ([`crate::OpenOptions::kicad_font`])
+    pub kicad_font: Option<String>,
 }
 
 /// The fields placed, and what `DRAW-9` and `DRAW-34` find before and after
@@ -84,7 +86,12 @@ impl std::error::Error for PlaceFieldsError {
 /// Plans the fields of the design at `path` (a directory or a `.kicad_pro`, as [`Project::open`] takes it) and,
 /// with [`PlaceOptions::write`], writes them. Nothing is written when any file fails to edit.
 pub fn place(path: &Path, opts: &PlaceOptions) -> Result<Placed, PlaceFieldsError> {
-    let project = Project::open(path).map_err(PlaceFieldsError::Open)?;
+    let open = crate::OpenOptions {
+        config: opts.config.clone(),
+        kicad_font: opts.kicad_font.clone(),
+        font_dirs: Vec::new(),
+    };
+    let project = Project::open_with(path, &open, &mut |_| {}).map_err(PlaceFieldsError::Open)?;
     let design = &project.imported.design;
     // The project file's drawing settings, the caller's over them
     let config = project.config(&opts.config);

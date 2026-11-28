@@ -34,6 +34,23 @@ pub struct Project {
     pub file: Option<ProjectFile>,
     /// The parts snapshot beside the design (CFG-9), when there is one
     pub parts: Option<Arc<PartsLock>>,
+    /// The font texts that name none were measured in; `None`: KiCad's stroke font
+    pub font: Option<String>,
+    /// What it was opened with, for [`Project::reopen_with`]
+    opened: OpenOptions,
+}
+
+/// What an open needs besides the files: what decides the font texts that name none are measured in. The
+/// project file's `drawing.font` is under the caller's settings and over KiCad's default font.
+#[derive(Clone, Debug, Default)]
+pub struct OpenOptions {
+    /// Settings over the project file's (`--set`, an editor's); of these only `drawing.font` is read at the open
+    pub config: Config,
+    /// KiCad's default font (eeschema's `appearance.default_font`, `erc_kicad::settings::default_font`) when no
+    /// setting names one; `None`: KiCad's stroke font
+    pub kicad_font: Option<String>,
+    /// Directories whose font files are looked in before the system's
+    pub font_dirs: Vec<PathBuf>,
 }
 
 /// Whether an open reads the parts snapshot
@@ -248,22 +265,28 @@ impl From<RunError> for CheckError {
 impl Project {
     /// Opens a design: a file (any file an importer reads), or a directory with one design in it (its
     /// `.kicad_pro` when there is exactly one, else the one file an importer is surest about)
+    /// Texts are measured in the font the project file names, else in KiCad's stroke font.
     pub fn open(path: &Path) -> Result<Project, CheckError> {
-        Project::open_with(path, &mut |_| {})
+        Project::open_with(path, &OpenOptions::default(), &mut |_| {})
     }
 
-    /// [`Project::open`], telling `progress` when the import starts
-    pub fn open_with(path: &Path, progress: &mut dyn FnMut(Stage)) -> Result<Project, CheckError> {
-        Project::open_dir(path, Parts::Read, progress)
+    /// [`Project::open`] with `opts`, telling `progress` when the import starts
+    pub fn open_with(
+        path: &Path,
+        opts: &OpenOptions,
+        progress: &mut dyn FnMut(Stage),
+    ) -> Result<Project, CheckError> {
+        Project::open_dir(path, opts, Parts::Read, progress)
     }
 
     /// [`Project::open`] without reading the parts snapshot, for a refresh that replaces it (CFG-9)
     pub fn open_without_parts(path: &Path) -> Result<Project, CheckError> {
-        Project::open_dir(path, Parts::Skip, &mut |_| {})
+        Project::open_dir(path, &OpenOptions::default(), Parts::Skip, &mut |_| {})
     }
 
     fn open_dir(
         path: &Path,
+        opts: &OpenOptions,
         parts: Parts,
         progress: &mut dyn FnMut(Stage),
     ) -> Result<Project, CheckError> {
@@ -285,7 +308,7 @@ impl Project {
             (dir, name)
         };
         let files = DirFiles(dir.clone());
-        Project::import(&registry, dir, main, &files, parts, progress)
+        Project::import(&registry, dir, main, &files, opts, parts, progress)
     }
 
     /// Opens a design whose files were picked one by one, from anywhere (a GUI's file dialogs): `main` (an Altium
@@ -316,6 +339,7 @@ impl Project {
             dir,
             main_name,
             &files,
+            &OpenOptions::default(),
             Parts::Read,
             &mut |_| {},
         )
@@ -324,7 +348,7 @@ impl Project {
     /// The same design read again with some of its files replaced: `edited` by path relative to [`Project::dir`],
     /// the rest from the directory. What a change to the files would make of the design, before writing it.
     pub fn reopen_with(&self, edited: &BTreeMap<String, Vec<u8>>) -> Result<Project, CheckError> {
-        Project::open_edited(&self.dir.join(&self.main), edited)
+        Project::open_edited(&self.dir.join(&self.main), edited, &self.opened)
     }
 
     /// Opens the design file `main` with some of its directory's files replaced by `edited` (paths relative to
@@ -332,6 +356,7 @@ impl Project {
     pub fn open_edited(
         main: &Path,
         edited: &BTreeMap<String, Vec<u8>>,
+        opts: &OpenOptions,
     ) -> Result<Project, CheckError> {
         let name = main
             .file_name()
@@ -351,6 +376,7 @@ impl Project {
             dir,
             name,
             &files,
+            opts,
             Parts::Read,
             &mut |_| {},
         )
@@ -361,6 +387,7 @@ impl Project {
         dir: PathBuf,
         main: String,
         files: &dyn Files,
+        opts: &OpenOptions,
         parts: Parts,
         progress: &mut dyn FnMut(Stage),
     ) -> Result<Project, CheckError> {
@@ -372,11 +399,7 @@ impl Project {
                 file,
             });
         };
-        progress(Stage::Importing(main.clone()));
-        let imported = importer
-            .import(&src, &ImportOptions::default())
-            .map_err(|error| CheckError::Import { file, error })?;
-        let file =
+        let project_file =
             match project_file::find(&dir, &main) {
                 Some(name) => Some(project_file::load(&dir, &name).map_err(|error| {
                     CheckError::ProjectFile {
@@ -386,6 +409,17 @@ impl Project {
                 })?),
                 None => None,
             };
+        let font = font(opts, project_file.as_ref());
+        progress(Stage::Importing(main.clone()));
+        let import = ImportOptions {
+            default_font: font.clone(),
+            font_dirs: opts.font_dirs.clone(),
+            ..ImportOptions::default()
+        };
+        let imported = importer
+            .import(&src, &import)
+            .map_err(|error| CheckError::Import { file, error })?;
+        let file = project_file;
         let lock_name = file
             .as_ref()
             .map_or(erc_parts::lock::FILE_NAME, |f| f.parts.lock_path());
@@ -405,6 +439,8 @@ impl Project {
             imported,
             file,
             parts,
+            font,
+            opened: opts.clone(),
         })
     }
 
@@ -581,6 +617,19 @@ impl Project {
     }
 }
 
+/// The font texts that name none are measured in: the caller's `drawing.font`, the project file's, KiCad's
+/// default; `None` for KiCad's stroke font
+fn font(opts: &OpenOptions, file: Option<&ProjectFile>) -> Option<String> {
+    let key = crate::draw::FONT.name;
+    let named = opts
+        .config
+        .text(key)
+        .or_else(|| file.and_then(|f| f.config.text(key)))
+        .or(opts.kicad_font.as_deref())?;
+    let stroke = named.is_empty() || named.eq_ignore_ascii_case("KiCad Font");
+    (!stroke).then(|| named.to_owned())
+}
+
 /// The parts snapshot `name` among the design's files, when it is there
 fn read_lock(files: &dyn Files, name: &str) -> Result<Option<PartsLock>, LockError> {
     let Some(bytes) = files.read(name) else {
@@ -660,10 +709,11 @@ pub fn uri_base(dir: &Path) -> String {
 /// Opens `path` and runs the checks on it: [`Project::open_with`] and [`Project::check`] in one
 pub fn check_path(
     path: &Path,
+    open: &OpenOptions,
     opts: &CheckOptions,
     progress: &mut dyn FnMut(Stage),
 ) -> Result<CheckRun, CheckError> {
-    let project = Project::open_with(path, progress)?;
+    let project = Project::open_with(path, open, progress)?;
     progress(Stage::Checking);
     project.check(opts)
 }

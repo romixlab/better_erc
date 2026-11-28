@@ -5,6 +5,8 @@ use std::process::Command;
 fn berc(args: &[&str]) -> std::process::Output {
     Command::new(env!("CARGO_BIN_EXE_berc"))
         .env("BERC_USAGE", "off")
+        // No KiCad configuration of the host: its default font would change what the drawing checks measure
+        .env("KICAD_CONFIG_HOME", "/nonexistent")
         .args(args)
         .env_remove("NO_COLOR")
         .env_remove("COMPLETE")

@@ -22,6 +22,8 @@ fn berc(args: &[&str]) -> Output {
 fn berc_in(dir: &Path, args: &[&str]) -> Output {
     Command::new(env!("CARGO_BIN_EXE_berc"))
         .env("BERC_USAGE", "off")
+        // No KiCad configuration of the host: its default font would change what the drawing checks measure
+        .env("KICAD_CONFIG_HOME", "/nonexistent")
         .current_dir(dir)
         .args(args)
         .env_remove("NO_COLOR")

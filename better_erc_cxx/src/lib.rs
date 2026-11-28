@@ -2,14 +2,16 @@
 //!
 //! [`check`] opens a design file with some of its files replaced by the editor's texts
 //! ([`erc_checks::Project::open_edited`]), runs every registered check with the project's settings and returns
-//! the findings no waiver covers as [`ffi::Violation`]s. An error or a panic reaches C++ as a `rust::Error`.
+//! the findings no waiver covers as [`ffi::Violation`]s. The host's settings ([`ffi::Setting`], `--set` of
+//! `berc check`) go over the project file's: an editor passes its default font as `drawing.font`. An error or a
+//! panic reaches C++ as a `rust::Error`.
 
 use std::collections::BTreeMap;
 use std::fmt;
 use std::panic::{self, AssertUnwindSafe};
 use std::path::Path;
 
-use erc_checks::{CheckError, CheckOptions, Finding, Project, Units};
+use erc_checks::{CheckError, CheckOptions, Config, Finding, OpenOptions, Project, Units};
 
 #[cxx::bridge(namespace = "berc")]
 mod ffi {
@@ -17,6 +19,12 @@ mod ffi {
     struct EditedFile {
         path: String,
         text: String,
+    }
+
+    /// A setting over the project file's, as `berc check --set NAME=VALUE` takes it (`drawing.font`, `IBM Plex Sans`)
+    struct Setting {
+        name: String,
+        value: String,
     }
 
     /// How bad a violation is, as the check catalogue (or the project's override) rates it
@@ -81,9 +89,15 @@ mod ffi {
     }
 
     extern "Rust" {
-        /// Runs every check on the design file `project` with `edited` in place of those files; messages write
-        /// positions and lengths in `units`, over the project file's setting
-        fn check(project: &str, edited: &[EditedFile], units: Units) -> Result<Vec<Violation>>;
+        /// Runs every check on the design file `project` with `edited` in place of those files and `settings`
+        /// over the project file's; messages write positions and lengths in `units`, over the project file's
+        /// setting
+        fn check(
+            project: &str,
+            edited: &[EditedFile],
+            units: Units,
+            settings: &[Setting],
+        ) -> Result<Vec<Violation>>;
 
         /// better_erc's version (`0.6.8`)
         fn version() -> String;
@@ -99,6 +113,8 @@ enum BridgeError {
     Panic(String),
     /// The units value is none of the bridge's
     Units(u8),
+    /// A setting no check has, or a value it does not take
+    Setting(String),
 }
 
 impl fmt::Display for BridgeError {
@@ -107,6 +123,7 @@ impl fmt::Display for BridgeError {
             BridgeError::Check(e) => write!(f, "{e}"),
             BridgeError::Panic(m) => write!(f, "better_erc panicked: {m}"),
             BridgeError::Units(u) => write!(f, "no units {u}: Mm, Mil or Inch"),
+            BridgeError::Setting(m) => write!(f, "{m}"),
         }
     }
 }
@@ -115,7 +132,7 @@ impl std::error::Error for BridgeError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             BridgeError::Check(e) => Some(e),
-            BridgeError::Panic(_) | BridgeError::Units(_) => None,
+            BridgeError::Panic(_) | BridgeError::Units(_) | BridgeError::Setting(_) => None,
         }
     }
 }
@@ -124,15 +141,28 @@ fn check(
     project: &str,
     edited: &[ffi::EditedFile],
     units: ffi::Units,
+    settings: &[ffi::Setting],
 ) -> Result<Vec<ffi::Violation>, BridgeError> {
     let units = units_of(units)?;
+    let mut config = Config::default();
+    for s in settings {
+        config
+            .set_text(&s.name, &s.value)
+            .map_err(BridgeError::Setting)?;
+    }
     let edited: BTreeMap<String, Vec<u8>> = edited
         .iter()
         .map(|f| (f.path.clone(), f.text.clone().into_bytes()))
         .collect();
     let run = panic::catch_unwind(AssertUnwindSafe(|| {
-        let project = Project::open_edited(Path::new(project), &edited)?;
+        let open = OpenOptions {
+            config: config.clone(),
+            kicad_font: None,
+            font_dirs: Vec::new(),
+        };
+        let project = Project::open_edited(Path::new(project), &edited, &open)?;
         let mut opts = CheckOptions::default();
+        opts.run.config = config;
         opts.run.config.units = Some(units);
         project.check(&opts)
     }))
@@ -225,7 +255,7 @@ mod tests {
     #[test]
     fn checks_the_file_on_disk() {
         let main = format!("{SOURCES}/ana-3_shunt_filters.kicad_sch");
-        let found = check(&main, &[], ffi::Units::Mm).unwrap();
+        let found = check(&main, &[], ffi::Units::Mm, &[]).unwrap();
         let ids = ids(&found);
         assert!(ids.contains(&"ANA-3".to_owned()), "{ids:?}");
         let ana3 = found.iter().find(|v| v.check == "ANA-3").unwrap();
@@ -235,7 +265,7 @@ mod tests {
             found.iter().all(|v| v.short_id.len() >= 3),
             "every violation has a short id"
         );
-        let again = check(&main, &[], ffi::Units::Mm).unwrap();
+        let again = check(&main, &[], ffi::Units::Mm, &[]).unwrap();
         let short = |vs: &[ffi::Violation]| -> Vec<String> {
             vs.iter().map(|v| v.short_id.clone()).collect()
         };
@@ -251,7 +281,7 @@ mod tests {
             path: "ana-3_shunt_filters.kicad_sch".to_owned(),
             text: other,
         }];
-        let ids = ids(&check(&main, &edited, ffi::Units::Mm).unwrap());
+        let ids = ids(&check(&main, &edited, ffi::Units::Mm, &[]).unwrap());
         assert!(!ids.contains(&"ANA-3".to_owned()), "{ids:?}");
         assert!(ids.contains(&"ANA-10".to_owned()), "{ids:?}");
     }
@@ -260,7 +290,7 @@ mod tests {
     fn units_reach_the_messages() {
         let main = format!("{SOURCES}/draw-34_too_close.kicad_sch");
         let message = |units| {
-            let found = check(&main, &[], units).unwrap();
+            let found = check(&main, &[], units, &[]).unwrap();
             found
                 .iter()
                 .find(|v| v.check == "DRAW-34")
@@ -273,8 +303,21 @@ mod tests {
     }
 
     #[test]
+    fn settings_reach_the_run() {
+        let main = format!("{SOURCES}/ana-3_shunt_filters.kicad_sch");
+        let set = |name: &str, value: &str| ffi::Setting {
+            name: name.to_owned(),
+            value: value.to_owned(),
+        };
+        let font = [set("drawing.font", "KiCad Font")];
+        assert!(check(&main, &[], ffi::Units::Mm, &font).is_ok());
+        let unknown = check(&main, &[], ffi::Units::Mm, &[set("no.such", "1")]);
+        assert!(matches!(unknown, Err(BridgeError::Setting(_))));
+    }
+
+    #[test]
     fn missing_project_is_an_error() {
-        let result = check("/nonexistent/board.kicad_sch", &[], ffi::Units::Mm);
+        let result = check("/nonexistent/board.kicad_sch", &[], ffi::Units::Mm, &[]);
         assert!(matches!(result, Err(BridgeError::Check(_))));
     }
 }

@@ -3,7 +3,7 @@
 //! data a board has, worked out before a run.
 
 use crate::finding::FindingBuilder;
-use crate::meta::{CheckMeta, Need, PATHS, Severity};
+use crate::meta::{CheckMeta, Need, PATHS, Severity, TEXT};
 use crate::project_file::derating::Derating;
 use crate::project_file::nets::{NetFacts, ProjectNets};
 use crate::units::Units;
@@ -43,6 +43,9 @@ pub struct Config {
     /// The files each path setting names (`drawing.notes`), relative to the project directory, as given
     #[serde(default)]
     pub paths: BTreeMap<String, Vec<String>>,
+    /// The text settings by their key (`drawing.font`)
+    #[serde(default)]
+    pub texts: BTreeMap<String, String>,
     /// The text of each file of [`Config::paths`], by its path as given; [`Config::read_paths`] fills it
     #[serde(default)]
     pub files: BTreeMap<String, String>,
@@ -72,7 +75,11 @@ impl Config {
                     .get(name)
                     .is_some_and(|n| fact.is_none() || n.voltage.is_some())
             }
-            Some(_) => self.params.contains_key(key) || self.paths.contains_key(key),
+            Some(_) => {
+                self.params.contains_key(key)
+                    || self.paths.contains_key(key)
+                    || self.texts.contains_key(key)
+            }
         }
     }
 
@@ -95,6 +102,8 @@ impl Config {
             .extend(other.paths.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.files
             .extend(other.files.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.texts
+            .extend(other.texts.iter().map(|(k, v)| (k.clone(), v.clone())));
         if other.units.is_some() {
             self.units = other.units;
         }
@@ -106,6 +115,9 @@ impl Config {
         let p = declared(key)?;
         if p.unit == PATHS {
             return Err(format!("{key} takes file paths, not {value}"));
+        }
+        if p.unit == TEXT {
+            return Err(format!("{key} takes a text, not the number {value}"));
         }
         let index = value as usize;
         if !p.choices.is_empty()
@@ -120,7 +132,8 @@ impl Config {
         Ok(())
     }
 
-    /// Sets a setting from its text: a number, or one of a word setting's words (`drawing.clearance.spacing=sparse`)
+    /// Sets a setting from its text: a number, one of a word setting's words (`drawing.clearance.spacing=sparse`),
+    /// file paths, or a free text (`drawing.font=IBM Plex Sans`)
     pub fn set_text(&mut self, key: &str, value: &str) -> Result<(), String> {
         let p = declared(key)?;
         if p.unit == PATHS {
@@ -136,6 +149,10 @@ impl Config {
             self.paths.insert(key.to_string(), paths);
             return Ok(());
         }
+        if p.unit == TEXT {
+            self.texts.insert(key.to_owned(), value.trim().to_owned());
+            return Ok(());
+        }
         if let Some(i) = p.choices.iter().position(|c| *c == value) {
             return self.set(key, i as f64);
         }
@@ -147,6 +164,11 @@ impl Config {
             )),
             Err(_) => Err(format!("{key} takes a number, not {value}")),
         }
+    }
+
+    /// A text setting's text, when it is set
+    pub fn text(&self, key: &str) -> Option<&str> {
+        self.texts.get(key).map(String::as_str)
     }
 
     /// Reads the files the path settings name, relative to `dir`, into [`Config::files`]

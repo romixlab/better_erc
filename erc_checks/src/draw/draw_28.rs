@@ -1,6 +1,6 @@
 //! `DRAW-28` Label not lying on its wire: text hanging off the stub's end, or justified against its side
 
-use super::{at, nm, one};
+use super::{FONT, at, nm, one};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::scene::ItemKind as K;
@@ -24,7 +24,7 @@ static META: CheckMeta = CheckMeta {
     scope: Scope::Board,
     needs: &[Need::Geometry],
     overlaps: &[],
-    params: &[STUB_EXTRA],
+    params: &[STUB_EXTRA, FONT],
 };
 
 impl Check for Draw28 {

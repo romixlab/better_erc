@@ -68,6 +68,16 @@ pub(crate) const CLEARANCE_PACKED: Param = Param {
     choices: &[],
 };
 
+/// The font a text that names none is measured in; read when the design is opened, not by a check
+pub(crate) const FONT: Param = Param {
+    name: "drawing.font",
+    default: 0.0,
+    unit: crate::meta::TEXT,
+    doc: "font family a text that names none is measured in, as KiCad draws it (`KiCad Font`: the stroke font); \
+          unset: KiCad's own default font (eeschema `appearance.default_font`)",
+    choices: &[],
+};
+
 pub(crate) const CLEARANCE_TEXT: Param = Param {
     name: "drawing.clearance.text",
     default: 0.635,

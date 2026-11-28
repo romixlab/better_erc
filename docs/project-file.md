@@ -105,6 +105,8 @@ The rating checks read these through `Ctx::derating`, and name the factor and it
   differ from the rating it states ([BOM-12](checks/bom.md#bom-12)).
   `notes = "../doc/notes.md"` names the board's notes file that `DRAW-50` reads, relative to the project directory;
   several files are separated by commas.
+  `font = "IBM Plex Sans"` is the font a text that names none is measured in (`drawing.font`, see
+  [text extents](checks/draw.md#text-extents)).
 
 A check id the catalogue does not have is a warning; a threshold no check declares is an unknown key. `--set
 NAME=VALUE` on the command line wins over the file.

@@ -4,7 +4,7 @@ use super::overlap::{close, finding};
 use super::{
     CLEARANCE_PACKED, CLEARANCE_PART, CLEARANCE_POWER, CLEARANCE_SPACING, CLEARANCE_TEXT,
     FIELDS_BODY_GAP, FIELDS_ENDS_RAISE, FIELDS_GAP_MAX, FIELDS_HIDE_DEFAULTS, FIELDS_PITCH,
-    FIELDS_STEP,
+    FIELDS_STEP, FONT,
 };
 use crate::meta::*;
 use crate::{Ctx, Finding};
@@ -25,6 +25,7 @@ static META: CheckMeta = CheckMeta {
         CLEARANCE_POWER,
         CLEARANCE_TEXT,
         CLEARANCE_SPACING,
+        FONT,
         CLEARANCE_PACKED,
         FIELDS_PITCH,
         FIELDS_BODY_GAP,

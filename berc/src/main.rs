@@ -865,6 +865,15 @@ fn main() -> ExitCode {
     }
 }
 
+/// The open of a design with `config` over its project file and the default font of the user's KiCad
+fn open_options(config: &better_erc::Config) -> better_erc::OpenOptions {
+    better_erc::OpenOptions {
+        config: config.clone(),
+        kicad_font: better_erc::kicad::settings::default_font(),
+        font_dirs: Vec::new(),
+    }
+}
+
 /// The settings of `--set NAME=VALUE` flags over the defaults
 fn settings(sets: &[String]) -> Result<better_erc::Config, String> {
     let mut config = better_erc::Config::default();
@@ -932,6 +941,7 @@ fn place_fields(args: &PlaceFieldsArgs) -> ExitCode {
         sheet: args.sheet.clone(),
         write: args.write,
         config,
+        kicad_font: better_erc::kicad::settings::default_font(),
     };
     let spinner = progress::Delayed::start();
     spinner.set("placing fields".into());
@@ -1020,7 +1030,8 @@ fn waive(args: &WaiveArgs) -> ExitCode {
             return ExitCode::from(CheckError::EXIT_CODE);
         }
     };
-    let project = match better_erc::Project::open(&args.project) {
+    let open = open_options(&better_erc::Config::default());
+    let project = match better_erc::Project::open_with(&args.project, &open, &mut |_| {}) {
         Ok(p) => p,
         Err(e) => return check_error(&e),
     };
@@ -1148,7 +1159,8 @@ fn check(args: CheckArgs) -> ExitCode {
         today: better_erc::checks::project::today(),
     };
     let spinner = progress::Delayed::start();
-    let run = better_erc::check_path(&args.project, &opts, &mut |stage| {
+    let open = open_options(&opts.run.config);
+    let run = better_erc::check_path(&args.project, &open, &opts, &mut |stage| {
         spinner.set(match stage {
             Stage::Importing(file) => format!("reading {file}"),
             Stage::Checking => "running the checks".into(),
@@ -1622,7 +1634,8 @@ fn list(
     let report = match project {
         Some(p) => {
             let spinner = progress::Delayed::start();
-            let run = better_erc::check_path(p, &CheckOptions::default(), &mut |stage| {
+            let open = open_options(&better_erc::Config::default());
+            let run = better_erc::check_path(p, &open, &CheckOptions::default(), &mut |stage| {
                 if let Stage::Importing(file) = stage {
                     spinner.set(format!("reading {file}"));
                 }

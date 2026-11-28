@@ -23,6 +23,16 @@ crosses (partly inside) still overlaps the box. Against a wire a text box always
 may cross or run beside wires, its text may not. A prototype of this measure (Python, run on a real board's sheets) is
 kept with the house-style notes; it is the reference for `NET-26`.
 
+**Text extents.** <a id="text-extents"></a> A text is measured in the font KiCad draws it in: its own face
+(`(font (face "..."))`), else the default font, else KiCad's stroke font. The default font is `drawing.font`, set in
+the project file or with `--set`; unset, it is KiCad's own (`appearance.default_font` in `eeschema.json` of the
+newest KiCad configuration, under `$KICAD_CONFIG_HOME` when that is set). Inside KiCad the schematic editor passes its
+live setting. An outline (TrueType, OpenType) family is found among the system's fonts, in the text's weight and
+slant, and measured as KiCad's outline font does: HarfBuzz's advances with kerning, at 1.4 times the text size; widths
+match `kicad-cli`'s to 0.001 mm. The box height stays the text size, as for the stroke font: an outline font's cap
+height at KiCad's scale is within a few percent of it. A family the system does not have is measured in the stroke
+font, and the run's notes say so once. `_{sub}` and `^{super}` text is measured at its smaller size.
+
 **Drawing settings.** The spacing checks share named settings with defaults, set per project in its better_erc
 project file (`CFG-2`); see [clearance margins](../drawing-guide.md#room-around-everything-clearance-margins):
 
@@ -42,6 +52,7 @@ project file (`CFG-2`); see [clearance margins](../drawing-guide.md#room-around-
 | `drawing.align.window` | 20.32 mm | neighbourhood within which items must align exactly (`DRAW-36`) |
 | `drawing.align.snap` | 5.08 mm | offsets below this (and above zero) are near misses (`DRAW-36`) |
 | `drawing.align.reach` | 0.5 | farthest apart two items may be and still be compared, as a share of the page's longer side (`DRAW-36`) |
+| `drawing.font` | KiCad's default font | font family a text that names none is measured in; `KiCad Font` is the stroke font ([text extents](#text-extents)) |
 | `drawing.label.stub_extra` | 1.27 mm | stub a local label needs beyond its text length (`DRAW-28`) |
 | `drawing.heading_size` | 2.54 mm | text size of a section heading, bold (`DRAW-31`, `DRAW-32`) |
 | `drawing.group_heading_size` | 1.905 mm | text size of a group heading (a table's title, a group of directives), bold (`DRAW-32`) |
@@ -158,8 +169,8 @@ around parts overlaps them only where its text or its border touches them (see *
 messy.
 
 **How to check.** The item boxes described at the top of this page, pairwise; exempt a label against the wire it lies
-on and a part's own pin names against its own body. Text extents from the KiCad stroke font: width about 0.9 × the
-font size per character is close enough for overlap, exact widths come from the font's glyph table.
+on and a part's own pin names against its own body. Text extents in the font KiCad draws the text in (see **Text
+extents** at the top).
 
 **Fix.** `berc place-fields PROJECT` moves the fields of each symbol in the way into a column beside its body, on
 the side where the column hits nothing (see the README, "Placing fields").

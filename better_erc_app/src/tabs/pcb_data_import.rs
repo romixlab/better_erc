@@ -67,7 +67,12 @@ impl Source {
     fn open(&self) -> Option<Result<Project, CheckError>> {
         Some(match self {
             Source::Design { path } | Source::KiCadSchematic { path } => {
-                Project::open(path.as_ref()?)
+                // Texts measured in the font KiCad draws them in
+                let open = better_erc::OpenOptions {
+                    kicad_font: better_erc::kicad::settings::default_font(),
+                    ..better_erc::OpenOptions::default()
+                };
+                Project::open_with(path.as_ref()?, &open, &mut |_| {})
             }
             Source::AltiumNetlist {
                 edif_path,

@@ -153,7 +153,7 @@ No item carries a `face`: everything uses the default font, so one setting chang
 setting is `appearance.default_font` in the user's `eeschema.json` (Preferences > Schematic Editor > Display Options >
 Default font), not a project setting: our PCs set it to IBM Plex Sans, the brand font, and `kicad-cli` reads it too.
 A PC without it plots the stroke font, so boxes are sized for the wider stroke font; the b125 title font (Orbitron)
-stays on the front page logo.
+stays on the front page logo. better_erc measures text in the same default font (`drawing.font`, else KiCad's).
 
 **Why.** Loose text has no owner and no weight: a reviewer cannot tell a design reason from a forgotten TODO or a
 layout instruction that must not be missed. A box by kind says at a glance what the text is and how much it

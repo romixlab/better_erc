@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - erc_kicad measures text in its face or `ImportOptions::default_font`, outline fonts as KiCad does (HarfBuzz).
+- `drawing.font`: the font texts are measured in; unset, KiCad's own default font, live from eeschema through the C++ bridge.
 - `erc_checks::LAYOUT`: the DRAW checks that judge only how the drawing looks; `berc::Violation::layout` tells editors so they can group them apart.
 - `drawing.align.reach`: DRAW-36 compares nothing farther apart than this share of the page's longer side, half by default.
 - Licence: MIT OR Apache-2.0, with LICENSE-MIT and LICENSE-APACHE; every crate inherits it.
@@ -24,6 +25,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- `check_path`, `Project::open_with` and `Project::open_edited` take `OpenOptions`; `berc::check` takes settings (C++ bridge).
 - `just install` installs better_erc and berc through binkeep (`deploy/binkeep.toml`), the launcher entry linked by binkeep: `tpm install` refuses once `binkeep adopt` took the stack.
 
 ### Fixed
