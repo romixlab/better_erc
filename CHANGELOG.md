@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - Drawing findings key on item UUIDs, DRAW-36 also on its axis: no shared fingerprints; existing DRAW waivers break.
 - DRAW-36 skips neighbouring rows that lining up would join, other label kinds, and rows across a part's side.
+- DRAW-36 points at a wire's middle, not its end: KiCad marked the wire around the corner.
 
 ## [0.6.8] - 2026-11-27
 

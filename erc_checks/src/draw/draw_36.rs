@@ -374,7 +374,12 @@ impl Check for Draw36 {
                 }
                 let sheet = sheet_subject(cx, scene);
                 for (a, b, off, va, vb) in found.into_values() {
-                    let (pa, pb) = (a.lines[0].1, b.lines[0].1);
+                    // A wire is pointed at its middle: its ends are corners other wires share
+                    let at = |l: &Liner| match l.class {
+                        Class::Wire => l.item.rect.center(),
+                        _ => l.lines[0].1,
+                    };
+                    let (pa, pb) = (at(a), at(b));
                     let n = axis.name();
                     out.push(
                         cx.finding(&META)
@@ -419,6 +424,20 @@ mod tests {
             crate::testing::fingerprints(&super::Draw36, "draw-36_near_miss"),
             ["DRAW-36:item label AAA|item label BBB|sheet /"]
         );
+    }
+
+    /// A wire's end is a corner other wires share: the finding points at its middle
+    #[test]
+    fn points_at_a_wire_s_middle() {
+        let report = crate::testing::report_with(
+            &super::Draw36,
+            "draw-36_neighbour_rows",
+            &Default::default(),
+        );
+        let locations = report.findings.iter().flat_map(|f| &f.locations);
+        let wires = locations.filter(|l| l.what.starts_with("wire"));
+        let at: Vec<_> = wires.map(|l| l.at).collect();
+        assert_eq!(at, [Some((118.11, 50.8)), Some((140.97, 53.34))]);
     }
 
     #[test]
