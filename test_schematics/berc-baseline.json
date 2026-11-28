@@ -15,8 +15,8 @@
     ],
     "variant": null,
     "errors": 9,
-    "warnings": 56,
-    "suggestions": 166,
+    "warnings": 39,
+    "suggestions": 146,
     "infos": 0,
     "waived": 0,
     "candidates": 0,
@@ -46,7 +46,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 95
+      "micros": 106
     },
     {
       "id": "PIN-4",
@@ -157,7 +157,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 207
+      "micros": 228
     },
     {
       "id": "RAIL-2",
@@ -187,7 +187,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 121
+      "micros": 122
     },
     {
       "id": "RAIL-6",
@@ -280,7 +280,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 2
     },
     {
       "id": "RAIL-19",
@@ -289,7 +289,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 152
+      "micros": 149
     },
     {
       "id": "RAIL-20",
@@ -347,7 +347,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 49
+      "micros": 46
     },
     {
       "id": "DEC-2",
@@ -402,7 +402,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 18
+      "micros": 13
     },
     {
       "id": "DEC-9",
@@ -418,7 +418,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 69
+      "micros": 62
     },
     {
       "id": "DEC-11",
@@ -427,7 +427,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 7
     },
     {
       "id": "DEC-12",
@@ -436,7 +436,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 6
     },
     {
       "id": "DEC-13",
@@ -480,7 +480,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 1
     },
     {
       "id": "SEQ-6",
@@ -531,7 +531,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 2
     },
     {
       "id": "GND-4",
@@ -561,7 +561,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 8
     },
     {
       "id": "DRV-1",
@@ -598,7 +598,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 10
     },
     {
       "id": "DRV-6",
@@ -607,7 +607,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 16
     },
     {
       "id": "DRV-7",
@@ -616,7 +616,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 11
     },
     {
       "id": "DRV-8",
@@ -632,7 +632,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 13
     },
     {
       "id": "DRV-10",
@@ -655,7 +655,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 8
     },
     {
       "id": "DRV-13",
@@ -671,7 +671,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 7
     },
     {
       "id": "DRV-15",
@@ -694,7 +694,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 11
     },
     {
       "id": "DRV-18",
@@ -773,7 +773,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 71
+      "micros": 85
     },
     {
       "id": "SHORT-2",
@@ -782,7 +782,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 211
+      "micros": 209
     },
     {
       "id": "SHORT-3",
@@ -791,7 +791,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 107
+      "micros": 112
     },
     {
       "id": "SHORT-4",
@@ -800,7 +800,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 90
+      "micros": 89
     },
     {
       "id": "SHORT-5",
@@ -809,7 +809,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 449
+      "micros": 499
     },
     {
       "id": "SHORT-6",
@@ -818,7 +818,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 33
     },
     {
       "id": "SHORT-7",
@@ -827,7 +827,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 439
+      "micros": 108
     },
     {
       "id": "SHORT-8",
@@ -857,7 +857,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 45
+      "micros": 55
     },
     {
       "id": "SHORT-12",
@@ -866,7 +866,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1250
+      "micros": 1240
     },
     {
       "id": "WIRE-1",
@@ -884,7 +884,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 92
+      "micros": 106
     },
     {
       "id": "WIRE-3",
@@ -965,7 +965,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 72
+      "micros": 69
     },
     {
       "id": "WIRE-14",
@@ -974,7 +974,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 389
+      "micros": 383
     },
     {
       "id": "WIRE-15",
@@ -1160,7 +1160,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 115
+      "micros": 124
     },
     {
       "id": "LVL-5",
@@ -1183,7 +1183,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 1213
+      "micros": 1221
     },
     {
       "id": "LVL-8",
@@ -1199,7 +1199,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 378
+      "micros": 369
     },
     {
       "id": "LVL-10",
@@ -1250,7 +1250,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 11,
-      "micros": 205
+      "micros": 202
     },
     {
       "id": "IO-2",
@@ -1321,7 +1321,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 160
+      "micros": 158
     },
     {
       "id": "IO-11",
@@ -1360,7 +1360,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 330
+      "micros": 326
     },
     {
       "id": "IO-16",
@@ -1369,7 +1369,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 62
+      "micros": 61
     },
     {
       "id": "IO-17",
@@ -1406,7 +1406,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 390
+      "micros": 398
     },
     {
       "id": "LOGIC-4",
@@ -1436,7 +1436,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 92
+      "micros": 88
     },
     {
       "id": "LOGIC-8",
@@ -1454,7 +1454,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2386
+      "micros": 2518
     },
     {
       "id": "MUX-2",
@@ -1596,7 +1596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 32
     },
     {
       "id": "CLK-4",
@@ -1612,7 +1612,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 320
+      "micros": 1288
     },
     {
       "id": "CLK-6",
@@ -1621,7 +1621,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 288
+      "micros": 286
     },
     {
       "id": "CLK-7",
@@ -1630,7 +1630,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 311
+      "micros": 310
     },
     {
       "id": "CLK-8",
@@ -1690,7 +1690,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 292
+      "micros": 283
     },
     {
       "id": "CLK-16",
@@ -1713,7 +1713,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 298
+      "micros": 296
     },
     {
       "id": "CLK-19",
@@ -1729,7 +1729,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 15
+      "micros": 373
     },
     {
       "id": "I2C-2",
@@ -1738,7 +1738,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 3,
-      "micros": 72
+      "micros": 240
     },
     {
       "id": "I2C-3",
@@ -1747,7 +1747,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 45
+      "micros": 179
     },
     {
       "id": "I2C-4",
@@ -1756,7 +1756,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 46
+      "micros": 173
     },
     {
       "id": "I2C-5",
@@ -1779,7 +1779,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 60
+      "micros": 182
     },
     {
       "id": "I2C-8",
@@ -1795,7 +1795,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 143
+      "micros": 532
     },
     {
       "id": "I2C-10",
@@ -1804,7 +1804,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 132
+      "micros": 510
     },
     {
       "id": "I2C-11",
@@ -1862,7 +1862,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 67
     },
     {
       "id": "I2C-19",
@@ -1990,7 +1990,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 40
     },
     {
       "id": "SER-15",
@@ -2083,7 +2083,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 245
+      "micros": 990
     },
     {
       "id": "ETH-4",
@@ -2185,7 +2185,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 21
     },
     {
       "id": "MEM-4",
@@ -2282,7 +2282,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 149
+      "micros": 153
     },
     {
       "id": "HS-5",
@@ -2305,7 +2305,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 6
     },
     {
       "id": "HS-8",
@@ -2365,7 +2365,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 786
+      "micros": 787
     },
     {
       "id": "HS-16",
@@ -2504,7 +2504,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 27
     },
     {
       "id": "USB-10",
@@ -2513,7 +2513,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 10
     },
     {
       "id": "USB-11",
@@ -2522,7 +2522,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 28
+      "micros": 32
     },
     {
       "id": "USB-12",
@@ -2596,7 +2596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 84
+      "micros": 112
     },
     {
       "id": "CONN-3",
@@ -2612,7 +2612,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 10
     },
     {
       "id": "CONN-5",
@@ -2658,7 +2658,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 16
     },
     {
       "id": "CONN-11",
@@ -2702,7 +2702,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 8
     },
     {
       "id": "CONN-17",
@@ -2711,7 +2711,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 8
     },
     {
       "id": "CONN-18",
@@ -2755,7 +2755,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 9
     },
     {
       "id": "ANA-4",
@@ -2764,7 +2764,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 192
+      "micros": 183
     },
     {
       "id": "ANA-5",
@@ -2826,7 +2826,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 5
     },
     {
       "id": "ANA-13",
@@ -2902,7 +2902,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 56
+      "micros": 57
     },
     {
       "id": "ANA-23",
@@ -3455,7 +3455,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 827
+      "micros": 823
     },
     {
       "id": "DBG-2",
@@ -3464,7 +3464,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 181
+      "micros": 141
     },
     {
       "id": "DBG-3",
@@ -3473,7 +3473,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 27
+      "micros": 29
     },
     {
       "id": "DBG-4",
@@ -3482,7 +3482,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 65
+      "micros": 80
     },
     {
       "id": "DBG-5",
@@ -3505,7 +3505,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 337
+      "micros": 333
     },
     {
       "id": "DBG-8",
@@ -3514,7 +3514,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 335
+      "micros": 332
     },
     {
       "id": "DBG-9",
@@ -3530,7 +3530,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 34
+      "micros": 30
     },
     {
       "id": "DBG-11",
@@ -3539,7 +3539,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 326
+      "micros": 404
     },
     {
       "id": "DBG-12",
@@ -3562,7 +3562,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 150
+      "micros": 192
     },
     {
       "id": "DBG-15",
@@ -3578,7 +3578,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 12
     },
     {
       "id": "DBG-17",
@@ -3587,7 +3587,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 275
+      "micros": 294
     },
     {
       "id": "DBG-18",
@@ -3596,7 +3596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 14,
-      "micros": 496
+      "micros": 556
     },
     {
       "id": "DBG-19",
@@ -3647,7 +3647,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 20,
-      "micros": 489
+      "micros": 522
     },
     {
       "id": "TEST-2",
@@ -3656,7 +3656,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 28
     },
     {
       "id": "TEST-3",
@@ -3672,7 +3672,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 53
+      "micros": 49
     },
     {
       "id": "TEST-5",
@@ -3681,7 +3681,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 28,
-      "micros": 641
+      "micros": 718
     },
     {
       "id": "TEST-6",
@@ -3704,7 +3704,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 280
+      "micros": 276
     },
     {
       "id": "BOM-2",
@@ -3720,7 +3720,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 206
+      "micros": 209
     },
     {
       "id": "BOM-4",
@@ -3729,7 +3729,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 12,
-      "micros": 263
+      "micros": 254
     },
     {
       "id": "BOM-5",
@@ -3738,7 +3738,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 358
+      "micros": 345
     },
     {
       "id": "BOM-6",
@@ -3747,7 +3747,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 334
+      "micros": 332
     },
     {
       "id": "BOM-7",
@@ -3772,7 +3772,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 309
+      "micros": 343
     },
     {
       "id": "BOM-10",
@@ -3781,7 +3781,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 21
+      "micros": 22
     },
     {
       "id": "BOM-11",
@@ -3790,7 +3790,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 77
     },
     {
       "id": "BOM-12",
@@ -3816,7 +3816,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 140
+      "micros": 437
     },
     {
       "id": "BOM-15",
@@ -3839,7 +3839,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 81
+      "micros": 257
     },
     {
       "id": "BOM-18",
@@ -3882,7 +3882,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 150
+      "micros": 504
     },
     {
       "id": "NAME-1",
@@ -3891,7 +3891,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 64
+      "micros": 61
     },
     {
       "id": "NAME-2",
@@ -3900,7 +3900,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 43
+      "micros": 60
     },
     {
       "id": "NAME-3",
@@ -3916,7 +3916,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 62
+      "micros": 65
     },
     {
       "id": "NAME-5",
@@ -3925,7 +3925,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 125
+      "micros": 117
     },
     {
       "id": "NAME-6",
@@ -3934,7 +3934,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 61
+      "micros": 63
     },
     {
       "id": "NAME-7",
@@ -3943,7 +3943,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 1471
+      "micros": 1488
     },
     {
       "id": "NAME-8",
@@ -3959,7 +3959,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 286
+      "micros": 86
     },
     {
       "id": "NAME-10",
@@ -3968,7 +3968,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 221
+      "micros": 79
     },
     {
       "id": "NAME-11",
@@ -3977,7 +3977,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 494
+      "micros": 174
     },
     {
       "id": "NAME-12",
@@ -3986,7 +3986,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 132
+      "micros": 50
     },
     {
       "id": "NAME-13",
@@ -3995,7 +3995,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 47
+      "micros": 13
     },
     {
       "id": "DRAW-1",
@@ -4046,7 +4046,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 10622
+      "micros": 12957
     },
     {
       "id": "DRAW-8",
@@ -4062,7 +4062,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 13127
+      "micros": 13418
     },
     {
       "id": "DRAW-10",
@@ -4197,7 +4197,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 3693
+      "micros": 263
     },
     {
       "id": "DRAW-29",
@@ -4206,7 +4206,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1648
+      "micros": 1586
     },
     {
       "id": "DRAW-30",
@@ -4215,7 +4215,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 264
+      "micros": 283
     },
     {
       "id": "DRAW-31",
@@ -4231,7 +4231,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5157
+      "micros": 1803
     },
     {
       "id": "DRAW-33",
@@ -4246,8 +4246,8 @@
       "severity": "suggestion",
       "tier": "hard",
       "status": "ran",
-      "findings": 60,
-      "micros": 25156
+      "findings": 38,
+      "micros": 30990
     },
     {
       "id": "DRAW-35",
@@ -4256,16 +4256,16 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 138
+      "micros": 134
     },
     {
       "id": "DRAW-36",
       "title": "Near-miss alignment: label anchors, power symbols, tie verticals or part edges on one side of a part or within a window, off a shared column or row by more than zero and less than the snap distance ≈ DRAW-10",
-      "severity": "warning",
+      "severity": "suggestion",
       "tier": "mid",
       "status": "ran",
-      "findings": 17,
-      "micros": 5137
+      "findings": 2,
+      "micros": 6146
     },
     {
       "id": "DRAW-37",
@@ -4295,7 +4295,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 1111
+      "micros": 1240
     },
     {
       "id": "DRAW-41",
@@ -4304,7 +4304,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 2520
+      "micros": 2884
     },
     {
       "id": "DRAW-42",
@@ -4323,7 +4323,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 124
+      "micros": 120
     },
     {
       "id": "DRAW-44",
@@ -4332,7 +4332,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 134
+      "micros": 122
     },
     {
       "id": "DRAW-45",
@@ -4341,7 +4341,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 146
+      "micros": 123
     },
     {
       "id": "DRAW-46",
@@ -4359,7 +4359,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 111
+      "micros": 9
     },
     {
       "id": "DRAW-48",
@@ -4368,7 +4368,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 66
+      "micros": 81
     },
     {
       "id": "DRAW-49",
@@ -4377,7 +4377,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 602
+      "micros": 681
     },
     {
       "id": "DRAW-50",
@@ -4396,7 +4396,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 8
     },
     {
       "id": "LIB-1",
@@ -4419,7 +4419,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 8
     },
     {
       "id": "LIB-4",
@@ -4442,7 +4442,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 233
+      "micros": 255
     },
     {
       "id": "LIB-7",
@@ -4500,7 +4500,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 7
     },
     {
       "id": "LIB-15",
@@ -4509,7 +4509,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 526
+      "micros": 621
     },
     {
       "id": "LIB-16",
@@ -4611,7 +4611,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 10
     },
     {
       "id": "LIB-30",
@@ -4620,7 +4620,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 7
     },
     {
       "id": "LAY-1",
@@ -7755,1230 +7755,6 @@
       "locations": [],
       "also": [],
       "short_id": "6bz"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "power GND"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power GND at y 85.09, power VCC_3V3 at y 86.36: 1.27 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item power GND|item power VCC_3V3|sheet /C107: I2C multiple pull-ups/@d5718f8d",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power GND",
-          "line": 2965,
-          "at": [
-            151.13,
-            85.09
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 3961,
-          "at": [
-            171.45,
-            86.36
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "6fj"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "power GND"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_3V3 at x 212.09, power GND at x 210.82: 1.27 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item power GND|item power VCC_3V3|sheet /C22: I2C Segments/@919b4952",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power GND",
-          "line": 7523,
-          "at": [
-            210.82,
-            222.25
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 4057,
-          "at": [
-            212.09,
-            237.49
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "mvr"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of GND"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of GND at x 210.82, wire of VCC_3V3 at x 212.09: 1.27 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of GND|item wire of VCC_3V3|sheet /C22: I2C Segments/@42d1a700",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of GND",
-          "line": 2118,
-          "at": [
-            210.82,
-            217.17
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of VCC_3V3",
-          "line": 2628,
-          "at": [
-            212.09,
-            237.49
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "e8j"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL1_1V8"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA1_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SCL1_1V8 at y 49.53, wire of SDA1_3V3 at y 46.99: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL1_1V8|item wire of SDA1_3V3|sheet /C107: I2C multiple pull-ups/@0d575e68",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of SCL1_1V8",
-          "line": 1699,
-          "at": [
-            194.31,
-            49.53
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of SDA1_3V3",
-          "line": 1969,
-          "at": [
-            130.81,
-            46.99
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "gtj"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL1_1V8"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA1_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SDA1_3V3 at y 59.69, wire of SCL1_1V8 at y 62.23: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL1_1V8|item wire of SDA1_3V3|sheet /C22: I2C Segments/@2624f2c3",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SCL1_1V8",
-          "line": 2438,
-          "at": [
-            233.68,
-            62.23
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SDA1_3V3",
-          "line": 2408,
-          "at": [
-            170.18,
-            59.69
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "z3k"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL1_3V3_VCC2"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA1_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SCL1_3V3_VCC2 at y 160.02, wire of SDA1_3V3 at y 157.48: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL1_3V3_VCC2|item wire of SDA1_3V3|sheet /C22: I2C Segments/@1c0c32bc",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SCL1_3V3_VCC2",
-          "line": 2808,
-          "at": [
-            222.25,
-            160.02
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SDA1_3V3",
-          "line": 3148,
-          "at": [
-            170.18,
-            157.48
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "aha"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL1_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA1_1V8"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SDA1_1V8 at y 46.99, wire of SCL1_3V3 at y 49.53: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL1_3V3|item wire of SDA1_1V8|sheet /C107: I2C multiple pull-ups/@cbaac58b",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of SCL1_3V3",
-          "line": 1979,
-          "at": [
-            133.35,
-            49.53
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of SDA1_1V8",
-          "line": 1839,
-          "at": [
-            187.96,
-            46.99
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "mbx"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL1_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA1_1V8"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SDA1_1V8 at y 59.69, wire of SCL1_3V3 at y 62.23: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL1_3V3|item wire of SDA1_1V8|sheet /C22: I2C Segments/@cf3ef966",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SCL1_3V3",
-          "line": 2368,
-          "at": [
-            172.72,
-            62.23
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SDA1_1V8",
-          "line": 1998,
-          "at": [
-            227.33,
-            59.69
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "f0h"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL1_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA_U7"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SCL1_3V3 at y 109.22, wire of SDA_U7 at y 106.68: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL1_3V3|item wire of SDA_U7|sheet /C107: I2C multiple pull-ups/@db15972e",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of SCL1_3V3",
-          "line": 1429,
-          "at": [
-            133.35,
-            109.22
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of SDA_U7",
-          "line": 1509,
-          "at": [
-            147.32,
-            106.68
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "2qb"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL1_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA_U7"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SCL1_3V3 at y 121.92, wire of SDA_U7 at y 119.38: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL1_3V3|item wire of SDA_U7|sheet /C22: I2C Segments/@ea89c6fd",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SCL1_3V3",
-          "line": 2588,
-          "at": [
-            172.72,
-            121.92
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SDA_U7",
-          "line": 2668,
-          "at": [
-            186.69,
-            119.38
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "44y"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL1_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of UNM1"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SCL1_3V3 at y 254, wire of UNM1 at y 251.46: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL1_3V3|item wire of UNM1|sheet /C22: I2C Segments/@2acfdcad",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SCL1_3V3",
-          "line": 2108,
-          "at": [
-            172.72,
-            254.0
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of UNM1",
-          "line": 2788,
-          "at": [
-            186.69,
-            251.46
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "jnk"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL1_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of VCC_3V3 at x 171.45, wire of SCL1_3V3 at x 172.72: 1.27 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL1_3V3|item wire of VCC_3V3|sheet /C107: I2C multiple pull-ups/@ef4f70cb",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of SCL1_3V3",
-          "line": 1929,
-          "at": [
-            172.72,
-            49.53
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of VCC_3V3",
-          "line": 1489,
-          "at": [
-            171.45,
-            86.36
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "efz"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL_U7"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA1_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SCL_U7 at y 109.22, wire of SDA1_3V3 at y 106.68: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL_U7|item wire of SDA1_3V3|sheet /C107: I2C multiple pull-ups/@9091925b",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of SCL_U7",
-          "line": 1589,
-          "at": [
-            147.32,
-            109.22
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "wire of SDA1_3V3",
-          "line": 1919,
-          "at": [
-            130.81,
-            106.68
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "hrh"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SCL_U7"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA1_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SDA1_3V3 at y 119.38, wire of SCL_U7 at y 121.92: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SCL_U7|item wire of SDA1_3V3|sheet /C22: I2C Segments/@47219fee",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SCL_U7",
-          "line": 2358,
-          "at": [
-            186.69,
-            121.92
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SDA1_3V3",
-          "line": 1968,
-          "at": [
-            170.18,
-            119.38
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "t5f"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of SDA1_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of UNM2"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of SDA1_3V3 at y 251.46, wire of UNM2 at y 254: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of SDA1_3V3|item wire of UNM2|sheet /C22: I2C Segments/@8ed20ce3",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of SDA1_3V3",
-          "line": 2608,
-          "at": [
-            170.18,
-            251.46
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of UNM2",
-          "line": 2618,
-          "at": [
-            186.69,
-            254.0
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "71m"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of VCC2_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of VCC_1V2"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of VCC2_3V3 at x 210.82, wire of VCC_1V2 at x 213.36: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of VCC2_3V3|item wire of VCC_1V2|sheet /C22: I2C Segments/@bd4ffcda",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of VCC2_3V3",
-          "line": 2248,
-          "at": [
-            210.82,
-            166.37
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of VCC_1V2",
-          "line": 3038,
-          "at": [
-            213.36,
-            189.23
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "twj"
-    },
-    {
-      "check": "DRAW-36",
-      "severity": "warning",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of VCC2_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "wire of VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "wire of VCC2_3V3 at x 210.82, wire of VCC_3V3 at x 208.28: 2.54 mm",
-      "facts": [],
-      "fingerprint": "DRAW-36:item wire of VCC2_3V3|item wire of VCC_3V3|sheet /C22: I2C Segments/@e9f9cb78",
-      "explain": "docs/checks/draw.md#draw-36",
-      "fix": "line them up, or move one clearly away",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of VCC2_3V3",
-          "line": 2248,
-          "at": [
-            210.82,
-            166.37
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "wire of VCC_3V3",
-          "line": 2548,
-          "at": [
-            208.28,
-            189.23
-          ]
-        }
-      ],
-      "also": [],
-      "short_id": "vhj"
     },
     {
       "check": "RAIL-19",
@@ -17866,7 +16642,7 @@
         }
       ],
       "also": [],
-      "short_id": "cc30"
+      "short_id": "cc3"
     },
     {
       "check": "DRAW-34",
@@ -18371,1590 +17147,6 @@
       ],
       "also": [],
       "short_id": "21m"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C20: I2C no pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label I2C2_EN"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label I2C4_EN"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label I2C2_EN at x 71.06 y 84.2 is 0.51 mm short of its margin to label I2C4_EN at x 71.06 y 81.66",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label I2C2_EN|item label I2C4_EN|sheet /C20: I2C no pull-ups/@a1eb9e04",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label I2C2_EN",
-          "line": 1484,
-          "at": [
-            71.059524,
-            84.201
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label I2C4_EN",
-          "line": 1605,
-          "at": [
-            71.059524,
-            81.661
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "sheet /C20: I2C no pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "ge6"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL1_1V2"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1_1V2"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SDA1_1V2 at x 267.52 y 203.58 is 0.51 mm short of its margin to label SCL1_1V2 at x 267.49 y 206.12",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL1_1V2|item label SDA1_1V2|sheet /C22: I2C Segments/@7a11564f",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SCL1_1V2",
-          "line": 3360,
-          "at": [
-            267.48619,
-            206.121
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SDA1_1V2",
-          "line": 3349,
-          "at": [
-            267.516428,
-            203.581
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "rqn"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL1_1V8"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1_1V8"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL1_1V8 at x 46.2 y 189.61 is 0.51 mm short of its margin to label SDA1_1V8 at x 46.17 y 187.07",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL1_1V8|item label SDA1_1V8|sheet /C107: I2C multiple pull-ups/@62bdca00",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "label SCL1_1V8",
-          "line": 2082,
-          "at": [
-            46.20381,
-            189.611
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "label SDA1_1V8",
-          "line": 2115,
-          "at": [
-            46.173571,
-            187.071
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "cc39"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL1_1V8"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1_1V8"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SDA1_1V8 at x 226.88 y 46.1 is 0.51 mm short of its margin to label SCL1_1V8 at x 226.85 y 48.64",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL1_1V8|item label SDA1_1V8|sheet /C107: I2C multiple pull-ups/@89893970",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "label SCL1_1V8",
-          "line": 2137,
-          "at": [
-            226.84619,
-            48.641
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "label SDA1_1V8",
-          "line": 2093,
-          "at": [
-            226.876428,
-            46.101
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "v2p"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL1_1V8"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1_1V8"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL1_1V8 at x 266.22 y 61.34 is 0.51 mm short of its margin to label SDA1_1V8 at x 266.25 y 58.8",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL1_1V8|item label SDA1_1V8|sheet /C22: I2C Segments/@b7250f9a",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SCL1_1V8",
-          "line": 3338,
-          "at": [
-            266.21619,
-            61.341
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SDA1_1V8",
-          "line": 3382,
-          "at": [
-            266.246428,
-            58.801
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "c77"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL1_3V3_VCC2"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1_3V3_VCC2"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL1_3V3_VCC2 at x 252.61 y 159.13 is 0.51 mm short of its margin to label SDA1_3V3_VCC2 at x 252.64 y 156.59",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL1_3V3_VCC2|item label SDA1_3V3_VCC2|sheet /C22: I2C Segments/@18be3b50",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SCL1_3V3_VCC2",
-          "line": 3316,
-          "at": [
-            252.609047,
-            159.131
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SDA1_3V3_VCC2",
-          "line": 3404,
-          "at": [
-            252.639285,
-            156.591
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "1fv"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL1_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SDA1_3V3 at x 75.38 y 67.69 is 0.51 mm short of its margin to label SCL1_3V3 at x 75.41 y 65.15",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL1_3V3|item label SDA1_3V3|sheet /C107: I2C multiple pull-ups/@7d69a595",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "label SCL1_3V3",
-          "line": 2071,
-          "at": [
-            75.41381,
-            65.151
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "label SDA1_3V3",
-          "line": 2060,
-          "at": [
-            75.383571,
-            67.691
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "xpr"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL1_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SDA1_3V3 at x 114.75 y 80.39 is 0.51 mm short of its margin to label SCL1_3V3 at x 114.78 y 77.85",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL1_3V3|item label SDA1_3V3|sheet /C22: I2C Segments/@b9c4921e",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SCL1_3V3",
-          "line": 3327,
-          "at": [
-            114.78381,
-            77.851
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SDA1_3V3",
-          "line": 3239,
-          "at": [
-            114.753571,
-            80.391
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "4c3"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C20: I2C no pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL1"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL1 at x 84.91 y 104.52 is 0.51 mm short of its margin to label SDA1 at x 84.94 y 101.98",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL1|item label SDA1|sheet /C20: I2C no pull-ups/@42082693",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label SCL1",
-          "line": 1517,
-          "at": [
-            84.908571,
-            104.521
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label SDA1",
-          "line": 1550,
-          "at": [
-            84.938809,
-            101.981
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "sheet /C20: I2C no pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "wdn"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C20: I2C no pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL1"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SDA1 at x 72.54 y 104.52 is 0.51 mm short of its margin to label SCL1 at x 72.57 y 101.98",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL1|item label SDA1|sheet /C20: I2C no pull-ups/@8f68364f",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label SCL1",
-          "line": 1616,
-          "at": [
-            72.571429,
-            101.981
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label SDA1",
-          "line": 1561,
-          "at": [
-            72.54119,
-            104.521
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "sheet /C20: I2C no pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "vtm"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL2_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA1_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SDA1_3V3 at x 114.75 y 80.39 is 0.51 mm short of its margin to label SCL2_3V3 at x 114.78 y 82.93",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL2_3V3|item label SDA1_3V3|sheet /C22: I2C Segments/@cad75d71",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SCL2_3V3",
-          "line": 3250,
-          "at": [
-            114.78381,
-            82.931
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SDA1_3V3",
-          "line": 3239,
-          "at": [
-            114.753571,
-            80.391
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "c34"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL2_3V3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA2_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL2_3V3 at x 114.78 y 82.93 is 0.51 mm short of its margin to label SDA2_3V3 at x 114.75 y 85.47",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL2_3V3|item label SDA2_3V3|sheet /C22: I2C Segments/@3d927cb8",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SCL2_3V3",
-          "line": 3250,
-          "at": [
-            114.78381,
-            82.931
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SDA2_3V3",
-          "line": 3272,
-          "at": [
-            114.753571,
-            85.471
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "0at"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C20: I2C no pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL2"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA2"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SDA2 at x 131.93 y 101.98 is 0.51 mm short of its margin to label SCL2 at x 131.9 y 104.52",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL2|item label SDA2|sheet /C20: I2C no pull-ups/@1e9dab1f",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label SCL2",
-          "line": 1539,
-          "at": [
-            131.898571,
-            104.521
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label SDA2",
-          "line": 1495,
-          "at": [
-            131.928809,
-            101.981
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "sheet /C20: I2C no pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "a9a"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C20: I2C no pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL3"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              1
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL3 at x 203.02 y 104.52 is 0.51 mm short of its margin to label SDA3 at x 203.05 y 101.98",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL3|item label SDA3|sheet /C20: I2C no pull-ups/@766b0712",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label SCL3",
-          "line": 1583,
-          "at": [
-            203.018571,
-            104.521
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "label SDA3",
-          "line": 1594,
-          "at": [
-            203.048809,
-            101.981
-          ]
-        },
-        {
-          "file": "i2c-1_no_pull_ups.kicad_sch",
-          "what": "sheet /C20: I2C no pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "9nv"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL_NOT_I2C"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SDATA_SMTH_ELSE"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL_NOT_I2C at x 113.3 y 57.53 is 0.51 mm short of its margin to label SDATA_SMTH_ELSE at x 110.85 y 60.07",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL_NOT_I2C|item label SDATA_SMTH_ELSE|sheet /C22: I2C Segments/@95dc872c",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SCL_NOT_I2C",
-          "line": 3283,
-          "at": [
-            113.302143,
-            57.531
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SDATA_SMTH_ELSE",
-          "line": 3305,
-          "at": [
-            110.852857,
-            60.071
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "qzw"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL_U7"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA_U7"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL_U7 at x 153.37 y 108.33 is 0.51 mm short of its margin to label SDA_U7 at x 153.4 y 105.79",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL_U7|item label SDA_U7|sheet /C107: I2C multiple pull-ups/@90fb4064",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "label SCL_U7",
-          "line": 2049,
-          "at": [
-            153.367619,
-            108.331
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "label SDA_U7",
-          "line": 2104,
-          "at": [
-            153.397857,
-            105.791
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "9cz"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL_U7"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA_U7"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SDA_U7 at x 192.77 y 118.49 is 0.51 mm short of its margin to label SCL_U7 at x 192.74 y 121.03",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL_U7|item label SDA_U7|sheet /C22: I2C Segments/@1395bb59",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SCL_U7",
-          "line": 3393,
-          "at": [
-            192.737619,
-            121.031
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label SDA_U7",
-          "line": 3294,
-          "at": [
-            192.767857,
-            118.491
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "djm"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              2
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C20: I2C non equal pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              2
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              2
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SDA at x 123.7 y 67.69 is 0.51 mm short of its margin to label SCL at x 123.67 y 70.23",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL|item label SDA|sheet /C20: I2C non equal pull-ups/@4c1b13ea",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
-          "what": "label SCL",
-          "line": 1278,
-          "at": [
-            123.673809,
-            70.231
-          ]
-        },
-        {
-          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
-          "what": "label SDA",
-          "line": 1267,
-          "at": [
-            123.704047,
-            67.691
-          ]
-        },
-        {
-          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
-          "what": "sheet /C20: I2C non equal pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "8a3"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              2
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C20: I2C non equal pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              2
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              2
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL at x 107.47 y 67.69 is 0.51 mm short of its margin to label SDA at x 107.44 y 70.23",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL|item label SDA|sheet /C20: I2C non equal pull-ups/@901bbc78",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
-          "what": "label SCL",
-          "line": 1256,
-          "at": [
-            107.46619,
-            67.691
-          ]
-        },
-        {
-          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
-          "what": "label SDA",
-          "line": 1289,
-          "at": [
-            107.435952,
-            70.231
-          ]
-        },
-        {
-          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
-          "what": "sheet /C20: I2C non equal pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "jsp"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              3
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C20: I2C non standard pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              3
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              3
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL at x 128.75 y 75.31 is 0.51 mm short of its margin to label SDA at x 128.78 y 72.77",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL|item label SDA|sheet /C20: I2C non standard pull-ups/@2d622121",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
-          "what": "label SCL",
-          "line": 1267,
-          "at": [
-            128.753809,
-            75.311
-          ]
-        },
-        {
-          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
-          "what": "label SDA",
-          "line": 1278,
-          "at": [
-            128.784047,
-            72.771
-          ]
-        },
-        {
-          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
-          "what": "sheet /C20: I2C non standard pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "8me"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              3
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C20: I2C non standard pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              3
-            ]
-          },
-          "kind": "item",
-          "name": "label SCL"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              3
-            ]
-          },
-          "kind": "item",
-          "name": "label SDA"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label SCL at x 112.55 y 72.77 is 0.51 mm short of its margin to label SDA at x 112.52 y 75.31",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label SCL|item label SDA|sheet /C20: I2C non standard pull-ups/@f127f89b",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
-          "what": "label SCL",
-          "line": 1256,
-          "at": [
-            112.54619,
-            72.771
-          ]
-        },
-        {
-          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
-          "what": "label SDA",
-          "line": 1289,
-          "at": [
-            112.515952,
-            75.311
-          ]
-        },
-        {
-          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
-          "what": "sheet /C20: I2C non standard pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "6a2"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label UNM1"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "label UNM2"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "label UNM2 at x 191.89 y 253.11 is 0.51 mm short of its margin to label UNM1 at x 191.89 y 250.57",
-      "facts": [],
-      "fingerprint": "DRAW-34:item label UNM1|item label UNM2|sheet /C22: I2C Segments/@bcdf7a10",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label UNM1",
-          "line": 3371,
-          "at": [
-            191.890952,
-            250.571
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "label UNM2",
-          "line": 3261,
-          "at": [
-            191.890952,
-            253.111
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "cv1"
     },
     {
       "check": "DRAW-34",
@@ -20587,6 +17779,150 @@
       "short_id": "agb"
     },
     {
+      "check": "DRAW-36",
+      "severity": "suggestion",
+      "confidence": "certain",
+      "board": "test_schematics",
+      "subjects": [
+        {
+          "subject": {
+            "Sheet": [
+              0,
+              5
+            ]
+          },
+          "kind": "sheet",
+          "name": "/C107: I2C multiple pull-ups/"
+        },
+        {
+          "subject": {
+            "Sheet": [
+              0,
+              5
+            ]
+          },
+          "kind": "item",
+          "name": "power GND"
+        },
+        {
+          "subject": {
+            "Sheet": [
+              0,
+              5
+            ]
+          },
+          "kind": "item",
+          "name": "power VCC_3V3"
+        }
+      ],
+      "variant": null,
+      "state": null,
+      "message": "power GND at y 85.09, power VCC_3V3 at y 86.36: 1.27 mm",
+      "facts": [],
+      "fingerprint": "DRAW-36:item power GND|item power VCC_3V3|sheet /C107: I2C multiple pull-ups/@d5718f8d",
+      "explain": "docs/checks/draw.md#draw-36",
+      "fix": "line them up, or move one clearly away",
+      "locations": [
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "power GND",
+          "line": 2965,
+          "at": [
+            151.13,
+            85.09
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "power VCC_3V3",
+          "line": 3961,
+          "at": [
+            171.45,
+            86.36
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "sheet /C107: I2C multiple pull-ups/",
+          "at": null
+        }
+      ],
+      "also": [],
+      "short_id": "6fj"
+    },
+    {
+      "check": "DRAW-36",
+      "severity": "suggestion",
+      "confidence": "certain",
+      "board": "test_schematics",
+      "subjects": [
+        {
+          "subject": {
+            "Sheet": [
+              0,
+              5
+            ]
+          },
+          "kind": "sheet",
+          "name": "/C107: I2C multiple pull-ups/"
+        },
+        {
+          "subject": {
+            "Sheet": [
+              0,
+              5
+            ]
+          },
+          "kind": "item",
+          "name": "wire of SCL1_3V3"
+        },
+        {
+          "subject": {
+            "Sheet": [
+              0,
+              5
+            ]
+          },
+          "kind": "item",
+          "name": "wire of VCC_3V3"
+        }
+      ],
+      "variant": null,
+      "state": null,
+      "message": "wire of SCL1_3V3 at x 172.72 could move to x 171.45, in line with wire of VCC_3V3: 1.27 mm",
+      "facts": [],
+      "fingerprint": "DRAW-36:item wire of SCL1_3V3|item wire of VCC_3V3|sheet /C107: I2C multiple pull-ups/@ef4f70cb",
+      "explain": "docs/checks/draw.md#draw-36",
+      "fix": "move it onto that line, or clearly away",
+      "locations": [
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "sheet /C107: I2C multiple pull-ups/",
+          "at": null
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "wire of SCL1_3V3",
+          "line": 1929,
+          "at": [
+            172.72,
+            57.785
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "wire of VCC_3V3",
+          "line": 1489,
+          "at": [
+            171.45,
+            87.63
+          ]
+        }
+      ],
+      "also": [],
+      "short_id": "efz"
+    },
+    {
       "check": "DRAW-41",
       "severity": "suggestion",
       "confidence": "certain",
@@ -20707,7 +18043,7 @@
     }
   ],
   "timing": {
-    "checks_micros": 33950,
-    "total_micros": 38059
+    "checks_micros": 38128,
+    "total_micros": 42063
   }
 }
