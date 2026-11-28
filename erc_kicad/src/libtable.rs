@@ -108,33 +108,42 @@ pub fn expand(uri: &str, var: &dyn Fn(&str) -> Option<String>) -> Option<String>
     Some(out)
 }
 
-/// KiCad's configuration directory of the newest KiCad that has one: `$KICAD_CONFIG_HOME`, else
-/// `<config>/kicad/<version>` (`$XDG_CONFIG_HOME` or `~/.config` on Linux, `~/Library/Preferences` on macOS,
-/// `%APPDATA%` on Windows). One with a library table wins over one with only `kicad_common.json`.
+/// KiCad's configuration directory of the newest KiCad that has one: `<base>/<version>`, the base
+/// `$KICAD_CONFIG_HOME` when set, else `<config>/kicad` (`$XDG_CONFIG_HOME` or `~/.config` on Linux,
+/// `~/Library/Preferences` on macOS, `%APPDATA%` on Windows). One with a library table wins over one with only
+/// `kicad_common.json`.
 pub fn kicad_config_dir() -> Option<PathBuf> {
-    if let Some(d) = std::env::var_os("KICAD_CONFIG_HOME") {
-        return Some(d.into());
-    }
-    let home = std::env::var_os("HOME").map(PathBuf::from);
-    let bases: Vec<PathBuf> = [
-        std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from),
-        home.as_ref().map(|h| h.join(".config")),
-        home.as_ref().map(|h| h.join("Library/Preferences")),
-        std::env::var_os("APPDATA").map(PathBuf::from),
-    ]
-    .into_iter()
-    .flatten()
-    .map(|b| b.join("kicad"))
-    .collect();
-    let dirs: Vec<PathBuf> = VERSIONS
-        .iter()
-        .flat_map(|v| bases.iter().map(move |b| b.join(format!("{v}.0"))))
-        .collect();
+    let dirs = config_dirs(&|k| std::env::var_os(k));
     let has = |d: &PathBuf, files: &[&str]| files.iter().any(|f| d.join(f).is_file());
     dirs.iter()
         .find(|d| has(d, &["sym-lib-table", "fp-lib-table"]))
         .or_else(|| dirs.iter().find(|d| has(d, &["kicad_common.json"])))
         .cloned()
+}
+
+/// The directories KiCad keeps its configuration in, newest version first, with `env` the process environment.
+/// KiCad appends its version to `$KICAD_CONFIG_HOME` as to its own default.
+pub(crate) fn config_dirs(env: &dyn Fn(&str) -> Option<std::ffi::OsString>) -> Vec<PathBuf> {
+    let bases: Vec<PathBuf> = match env("KICAD_CONFIG_HOME").filter(|d| !d.is_empty()) {
+        Some(d) => vec![d.into()],
+        None => {
+            let home = env("HOME").map(PathBuf::from);
+            [
+                env("XDG_CONFIG_HOME").map(PathBuf::from),
+                home.as_ref().map(|h| h.join(".config")),
+                home.as_ref().map(|h| h.join("Library/Preferences")),
+                env("APPDATA").map(PathBuf::from),
+            ]
+            .into_iter()
+            .flatten()
+            .map(|b| b.join("kicad"))
+            .collect()
+        }
+    };
+    VERSIONS
+        .iter()
+        .flat_map(|v| bases.iter().map(move |b| b.join(format!("{v}.0"))))
+        .collect()
 }
 
 /// The data directories (`symbols`, `footprints`, ...) of installed KiCads, where the stock libraries are
@@ -726,6 +735,20 @@ impl FootprintLibraries {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn kicad_config_home_gets_the_version() {
+        let env = |k: &str| match k {
+            "KICAD_CONFIG_HOME" => Some("/cfg".into()),
+            "HOME" => Some("/home/u".into()),
+            _ => None,
+        };
+        let dirs = config_dirs(&env);
+        assert_eq!(dirs[0], PathBuf::from("/cfg/10.0"));
+        assert_eq!(dirs.len(), VERSIONS.len());
+        let plain = config_dirs(&|k: &str| (k == "HOME").then(|| "/home/u".into()));
+        assert_eq!(plain[0], PathBuf::from("/home/u/.config/kicad/10.0"));
+    }
 
     #[test]
     fn table_and_variables() {

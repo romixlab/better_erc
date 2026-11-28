@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- KiCad's configuration under `$KICAD_CONFIG_HOME` is read from its version directory (`10.0`), as KiCad does.
 - DRAW-34: two texts share one margin, so labels on neighbouring 2.54 mm rows pass.
 - Drawing checks see a sheet symbol's shown fields (name, file, own fields).
 - DRAW-36: no move through text, symbols or sheets, none off a line already kept; names the side that can move.
