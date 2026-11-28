@@ -513,9 +513,13 @@ power symbol slides along its wire or stretches it. A move fails when it would:
 - bend a wire at a label or a power symbol (`DRAW-41`);
 - touch or cross another tie, or run through a part's body;
 - run wire over a pin;
-- bring a fourth wire or pin to one point: a four-way junction.
+- bring a fourth wire or pin to one point: a four-way junction;
+- put a new piece of wire, or a label the move carries, over another tie's text, field, pin name, power symbol,
+  sheet box or sheet field;
+- take an item off a line it already shares with a neighbour of its kind: that trades one line for another.
 
-Part bodies are compared as they are.
+Part bodies are compared as they are. When only one of the two can move, the message says which one and where to:
+`wire of X at x 210.82 could move to x 208.28, in line with wire of Y`.
 
 **One finding per item off a line.** Misses that share an item are a group. An item off the line most of the group
 is on is one finding against all of them ("B6_D+ at x 231.12, off the column at x 231.14 of A10, A11, A2 and 6

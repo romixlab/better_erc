@@ -193,8 +193,31 @@ fn miss(axis: Axis, a: &Liner, b: &Liner, snap: i64) -> Option<(i64, i64, i64)> 
     best
 }
 
-/// Two liners that miss each other: the offset and the two values on the axis
-type Missed<'l, 's> = (&'l Liner<'s>, &'l Liner<'s>, i64, i64, i64);
+/// One side of a miss: the liner, where it is on the axis, and whether it can move onto the other's line
+type Side<'l, 's> = (&'l Liner<'s>, i64, bool);
+
+/// Whether a liner other than a part is already in line with a neighbour of its class within `window`: moving it
+/// onto another line would only trade one line for the other
+fn in_line(axis: Axis, liners: &[Liner], l: &Liner, window: i64) -> bool {
+    l.class != Class::Part
+        && liners.iter().any(|o| {
+            let apart = axis.apart(l.item.rect, o.item.rect);
+            let near =
+                o.class == l.class && o.item.name != l.item.name && (0..=window).contains(&apart);
+            near && l.lines.iter().any(|(k, p)| {
+                o.lines
+                    .iter()
+                    .any(|(ko, po)| ko == k && axis.of(*po) == axis.of(*p))
+            })
+        })
+}
+
+/// Two liners that miss each other, by how much
+struct Missed<'l, 's> {
+    a: Side<'l, 's>,
+    b: Side<'l, 's>,
+    off: i64,
+}
 
 /// The parts each label, power symbol or wire is tied to, by symbol and the side its pin leaves the body
 fn sides(scene: &Scene, item: &Item) -> Vec<(usize, Dir)> {
@@ -268,8 +291,9 @@ fn touch(p: Seg, q: Seg) -> bool {
 /// Whether a liner moved across its line by `d` leaves a drawing that works. A wire takes the wires joined at its
 /// ends along, stretched or shortened; a label or a power symbol slides along its wire or stretches it. The move
 /// fails when it would bend a wire at a label or power symbol, drag a wire off a part's pin or a sheet pin (that
-/// moves the part), touch or cross another tie or a part's body, run wire over a pin, or meet three others at one
-/// point (a four-way junction). Parts are not moved.
+/// moves the part), touch or cross another tie, run wire over a pin, meet three others at one point (a four-way
+/// junction), or put a new wire or a label it carries over another tie's text, symbol, sheet or wire ([`blocked`]).
+/// Parts are not moved.
 fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
     let g = scene.geometry;
     if l.class == Class::Part {
@@ -293,6 +317,9 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
     // The new wire drawn and, at each place the move ends on, the wire ends and pins it brings there
     let mut pieces = Vec::new();
     let mut ends = Vec::new();
+    // The boxes of the labels and power symbol the move takes along, where they land
+    let mut carried = Vec::new();
+    let shift = |r: Rect| Rect::of(axis.shifted(r.min, d), axis.shifted(r.max, d));
     if let Some(i) = moving {
         let w = seg(&i);
         let fixed = |p: Pt| {
@@ -315,6 +342,12 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
             }
             ends.push((to, 1 + usize::from(stub) + pins_at(e)));
         }
+        let labels = tie.labels.iter().map(|i| &g.labels[*i]);
+        for lb in labels.filter(|lb| on(w, lb.at)) {
+            let mut items = scene.items.iter();
+            let item = items.find(|it| it.kind == K::Label && it.uuid == lb.uuid);
+            carried.extend(item.map(|it| shift(it.rect)));
+        }
     } else {
         let p = l.lines[0].1;
         let to = axis.shifted(p, d);
@@ -327,6 +360,7 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
         }
         let pin = usize::from(l.class == Class::Power);
         ends.push((to, pin + usize::from(!covered)));
+        carried.push(shift(l.item.rect));
     }
     for (p, brought) in ends {
         let wires: usize = rest
@@ -359,15 +393,30 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
         let mut labels = g.labels.iter().enumerate();
         labels.any(|(i, lb)| !tie.labels.contains(&i) && on(piece, lb.at))
     };
-    let body = |piece: Seg| {
-        let r = Rect::of(piece.0, piece.1);
-        let mut bodies = scene.items.iter().filter(|i| i.kind == K::Body);
-        bodies.any(|b| r.overlaps(b.rect))
-    };
-    pieces.into_iter().all(|piece| {
+    let own = l.item.tie.expect("a tie, looked up above");
+    let clear = pieces.into_iter().all(|piece| {
         let mut wires = g.wires.iter().enumerate();
         let crosses = wires.any(|(i, w)| !own_wire(i) && touch(piece, (w.a, w.b)));
-        !crosses && !over_pin(piece) && !other_label(piece) && !body(piece)
+        !crosses
+            && !over_pin(piece)
+            && !other_label(piece)
+            && !blocked(scene, own, Rect::of(piece.0, piece.1))
+    });
+    clear && carried.into_iter().all(|r| !blocked(scene, own, r))
+}
+
+/// Whether `r` shares area with something not on the tie `own`: a text (a note box by its text), a part's body or
+/// pin, a power symbol, a sheet box, a wire
+fn blocked(scene: &Scene, own: usize, r: Rect) -> bool {
+    scene.items.iter().any(|i| {
+        let rect = match i.kind {
+            _ if i.tie == Some(own) => None,
+            K::TextBox => i.text,
+            K::Body | K::Pin | K::Power | K::Sheet | K::Wire | K::Bus => Some(i.rect),
+            k if k.is_text() => Some(i.rect),
+            _ => None,
+        };
+        rect.is_some_and(|x| r.overlaps(x))
     })
 }
 
@@ -502,8 +551,8 @@ fn group_findings(cx: &Ctx, scene: &Scene, axis: Axis, missed: Vec<Missed>) -> V
         r
     }
     let mut first: BTreeMap<ItemKey, usize> = BTreeMap::new();
-    for (i, (a, b, ..)) in missed.iter().enumerate() {
-        for l in [a, b] {
+    for (i, m) in missed.iter().enumerate() {
+        for l in [m.a.0, m.b.0] {
             let j = *first.entry(item_key(l.item)).or_insert(i);
             let (ri, rj) = (root(&mut group, i), root(&mut group, j));
             group[ri] = rj;
@@ -516,26 +565,29 @@ fn group_findings(cx: &Ctx, scene: &Scene, axis: Axis, missed: Vec<Missed>) -> V
     let mut out = Vec::new();
     for misses in groups.into_values() {
         let mut on: BTreeMap<i64, BTreeSet<ItemKey>> = BTreeMap::new();
-        for (a, b, _, va, vb) in &misses {
-            on.entry(*va).or_default().insert(item_key(a.item));
-            on.entry(*vb).or_default().insert(item_key(b.item));
+        for m in &misses {
+            for (l, v, _) in [m.a, m.b] {
+                on.entry(v).or_default().insert(item_key(l.item));
+            }
         }
         let most = on.values().map(BTreeSet::len).max().unwrap_or(0);
         let line = on.iter().find(|(_, s)| s.len() == most).map(|(v, _)| *v);
         let line = line.filter(|_| most > 1);
         // Each item off the line, with the items on it it misses and by how much
         let mut off: BTreeMap<ItemKey, Off> = BTreeMap::new();
-        for (a, b, d, va, vb) in misses {
-            let (o, v, partner) = match line {
-                Some(line) if *vb == line => (a, *va, b),
-                Some(line) if *va == line => (b, *vb, a),
-                _ => {
-                    out.push(pair_finding(cx, scene, axis, (a, *va), (b, *vb), *d));
-                    continue;
-                }
+        for m in misses {
+            // The item off the line, when it is the one that can move onto it
+            let o = match line {
+                Some(line) if m.b.1 == line && m.a.2 => Some((m.a, m.b.0)),
+                Some(line) if m.a.1 == line && m.b.2 => Some((m.b, m.a.0)),
+                _ => None,
+            };
+            let Some(((o, v, _), partner)) = o else {
+                out.push(pair_finding(cx, scene, axis, m.a, m.b, m.off));
+                continue;
             };
             let e = off.entry(item_key(o.item)).or_insert((o, v, Vec::new()));
-            e.2.push((partner, *d));
+            e.2.push((partner, m.off));
         }
         for (o, v, mut partners) in off.into_values() {
             partners.sort_by_key(|(p, d)| (*d, item_key(p.item)));
@@ -545,7 +597,14 @@ fn group_findings(cx: &Ctx, scene: &Scene, axis: Axis, missed: Vec<Missed>) -> V
             if names.len() == 1 {
                 let (p, d) = partners[0];
                 let line = line.expect("off a line");
-                out.push(pair_finding(cx, scene, axis, (o, v), (p, line), d));
+                out.push(pair_finding(
+                    cx,
+                    scene,
+                    axis,
+                    (o, v, true),
+                    (p, line, false),
+                    d,
+                ));
                 continue;
             }
             out.push(off_finding(
@@ -561,17 +620,42 @@ fn group_findings(cx: &Ctx, scene: &Scene, axis: Axis, missed: Vec<Missed>) -> V
     out
 }
 
-/// A miss between two items
+/// A miss between two items; when only one can move onto the other's line, the message says which
 fn pair_finding(
     cx: &Ctx,
     scene: &Scene,
     axis: Axis,
-    (a, va): (&Liner, i64),
-    (b, vb): (&Liner, i64),
+    (a, va, a_moves): Side,
+    (b, vb, b_moves): Side,
     off: i64,
 ) -> Finding {
     let sheet = sheet_subject(cx, scene);
     let n = axis.name();
+    let (u, len) = (cx.units(), cx.units().len(off));
+    let (message, fix) = match (a_moves, b_moves) {
+        (true, false) | (false, true) => {
+            let ((m, vm), (s, vs)) = if a_moves {
+                ((a, va), (b, vb))
+            } else {
+                ((b, vb), (a, va))
+            };
+            let (from, to) = (u.coord(vm), u.coord(vs));
+            let name = (&m.item.name, &s.item.name);
+            let message = format!(
+                "{} at {n} {from} could move to {n} {to}, in line with {}: {len}",
+                name.0, name.1
+            );
+            (message, "move it onto that line, or clearly away")
+        }
+        _ => {
+            let (from, to) = (u.coord(va), u.coord(vb));
+            let message = format!(
+                "{} at {n} {from}, {} at {n} {to}: {len}",
+                a.item.name, b.item.name
+            );
+            (message, "line them up, or move one clearly away")
+        }
+    };
     cx.finding(&META)
         .subject(sheet)
         .scene_item(sheet, a.item)
@@ -579,15 +663,8 @@ fn pair_finding(
         .key(n)
         .location(location(scene, a.item, point(a)))
         .location(location(scene, b.item, point(b)))
-        .message(format!(
-            "{} at {n} {}, {} at {n} {}: {}",
-            a.item.name,
-            cx.units().coord(va),
-            b.item.name,
-            cx.units().coord(vb),
-            cx.units().len(off)
-        ))
-        .fix("line them up, or move one clearly away")
+        .message(message)
+        .fix(fix)
         .build()
 }
 
@@ -657,9 +734,13 @@ impl Check for Draw36 {
             let reach = (w.max(h) as f64 * share).round() as i64;
             for axis in [Axis::X, Axis::Y] {
                 let liners = liners(scene, axis);
+                let lined: Vec<bool> = liners
+                    .iter()
+                    .map(|l| in_line(axis, &liners, l, window))
+                    .collect();
                 let mut found: BTreeMap<(ItemKey, ItemKey), Missed> = BTreeMap::new();
                 for (i, a) in liners.iter().enumerate() {
-                    for b in &liners[i + 1..] {
+                    for (j, b) in liners.iter().enumerate().skip(i + 1) {
                         if a.class != b.class || a.item.name == b.item.name {
                             continue;
                         }
@@ -690,15 +771,23 @@ impl Check for Draw36 {
                         if a.class != Class::Part && would_join(scene, axis, a, b) {
                             continue;
                         }
-                        if !movable(scene, axis, a, vb - va) && !movable(scene, axis, b, va - vb) {
+                        let (ma, mb) = (
+                            !lined[i] && movable(scene, axis, a, vb - va),
+                            !lined[j] && movable(scene, axis, b, va - vb),
+                        );
+                        if !ma && !mb {
                             continue;
                         }
                         // Two items of one name (two labels `SDA`) are two pairs
                         let key = (item_key(a.item), item_key(b.item));
                         let key = (key.0.min(key.1), key.0.max(key.1));
-                        let e = found.entry(key).or_insert((a, b, off, va, vb));
-                        if off < e.2 {
-                            *e = (a, b, off, va, vb);
+                        let m = Missed {
+                            a: (a, va, ma),
+                            b: (b, vb, mb),
+                            off,
+                        };
+                        if found.get(&key).is_none_or(|e| off < e.off) {
+                            found.insert(key, m);
                         }
                     }
                 }
@@ -725,6 +814,61 @@ inventory::submit!(Registered(&Draw36));
 
 #[cfg(test)]
 mod tests {
+    use crate::testing::fingerprints_of;
+
+    /// A sheet with these items
+    fn sheet(items: &str) -> String {
+        format!(
+            "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\") \
+             (uuid \"e9000000-0000-4000-8000-000000000000\") (paper \"A4\") (lib_symbols) \
+             {items} (sheet_instances (path \"/\" (page \"1\"))))"
+        )
+    }
+
+    /// A wire along y from `x0` to `x1`
+    fn wire(n: u32, y: f64, x0: f64, x1: f64) -> String {
+        format!(
+            "(wire (pts (xy {x0} {y}) (xy {x1} {y})) (stroke (width 0) (type default)) \
+             (uuid \"e9000000-0000-4000-8000-0000000003{n:02}\"))"
+        )
+    }
+
+    /// A note with its text's left end at `x`, `y`
+    fn note(n: u32, x: f64, y: f64) -> String {
+        format!(
+            "(text \"A note across\" (exclude_from_sim no) (at {x} {y} 0) \
+             (effects (font (size 1.27 1.27)) (justify left)) (uuid \"e9000000-0000-4000-8000-0000000004{n:02}\"))"
+        )
+    }
+
+    #[test]
+    fn a_move_must_not_run_over_text() {
+        let wires = wire(1, 50.0, 50.0, 60.0) + &wire(2, 51.27, 65.0, 75.0);
+        assert_eq!(
+            fingerprints_of(&super::Draw36, &sheet(&wires)),
+            ["DRAW-36:item wire of x 50 y 50|item wire of x 65 y 51.27|sheet /"]
+        );
+        // A note on each wire's way to the other's line
+        let notes = wires + &note(1, 50.0, 51.27) + &note(2, 64.0, 50.0);
+        assert_eq!(
+            fingerprints_of(&super::Draw36, &sheet(&notes)),
+            Vec::<String>::new()
+        );
+    }
+
+    #[test]
+    fn a_line_kept_is_not_traded_for_another() {
+        // Each of the two rows has two wires on it: none is moved off its row onto the other
+        let rows = wire(1, 50.0, 50.0, 58.0)
+            + &wire(2, 50.0, 62.0, 70.0)
+            + &wire(3, 51.27, 75.0, 83.0)
+            + &wire(4, 51.27, 87.0, 95.0);
+        assert_eq!(
+            fingerprints_of(&super::Draw36, &sheet(&rows)),
+            Vec::<String>::new()
+        );
+    }
+
     #[test]
     fn fires_on_its_sheet() {
         assert_eq!(
