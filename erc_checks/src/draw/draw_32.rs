@@ -95,6 +95,8 @@ struct Kind {
     setting: Param,
     /// Its stroke colour when neither the setting nor a legend box gives one
     default: Option<(u8, u8, u8)>,
+    /// Earlier default colours a box may still have: accepted as this kind when the default is in force
+    earlier: &'static [(u8, u8, u8)],
 }
 
 /// The note kinds
@@ -104,48 +106,57 @@ const KINDS: [Kind; 8] = [
         alias: None,
         setting: TODO,
         default: Some((0, 131, 143)),
+        earlier: &[],
     },
     Kind {
         name: "Information",
         alias: Some("Info"),
         setting: INFORMATION,
         default: Some((110, 110, 110)),
+        // b125's grey, which drops to 2.1:1 on the dark theme
+        earlier: &[(72, 72, 72)],
     },
     Kind {
         name: "Caution",
         alias: None,
         setting: CAUTION,
         default: Some((167, 118, 1)),
+        earlier: &[],
     },
     Kind {
         name: "Debug",
         alias: None,
         setting: DEBUG,
         default: Some((232, 113, 10)),
+        earlier: &[],
     },
     Kind {
         name: "Critical",
         alias: None,
         setting: CRITICAL,
         default: Some((210, 40, 70)),
+        earlier: &[],
     },
     Kind {
         name: "Layout",
         alias: None,
         setting: LAYOUT,
         default: Some((21, 101, 192)),
+        earlier: &[],
     },
     Kind {
         name: "Cost",
         alias: None,
         setting: COST,
         default: None,
+        earlier: &[],
     },
     Kind {
         name: "Ref",
         alias: None,
         setting: REF,
         default: Some((230, 0, 160)),
+        earlier: &[],
     },
 ];
 
@@ -202,8 +213,9 @@ fn heading_kind(text: &str) -> Option<usize> {
     kind_named(word)
 }
 
-/// A kind's stroke colour, if it has one
-type KindColours = [Option<(u8, u8, u8)>; KINDS.len()];
+/// A kind's stroke colours: the one in force first, then the earlier defaults it still accepts; empty when it has
+/// none
+type KindColours = [Vec<(u8, u8, u8)>; KINDS.len()];
 
 /// A legend box's stroke colour and the path of its sheet
 type LegendBox = ((u8, u8, u8), String);
@@ -240,10 +252,15 @@ fn kind_colours(cx: &Ctx) -> (KindColours, [Source; KINDS.len()]) {
         let k = &KINDS[i];
         let set = cx.colour(&META, k.setting.name).map(|c| (c.r, c.g, c.b));
         let (colour, source) = match (set, &legend[i], k.default) {
-            (Some(c), _, _) => (Some(c), Source::Setting),
-            (None, Some((c, sheet)), _) => (Some(*c), Source::Legend(sheet.clone())),
-            (None, None, Some(c)) => (Some(c), Source::Default),
-            (None, None, None) => (None, Source::None),
+            (Some(c), _, _) => (vec![c], Source::Setting),
+            (None, Some((c, sheet)), _) => (vec![*c], Source::Legend(sheet.clone())),
+            (None, None, Some(c)) => (
+                std::iter::once(c)
+                    .chain(k.earlier.iter().copied())
+                    .collect(),
+                Source::Default,
+            ),
+            (None, None, None) => (Vec::new(), Source::None),
         };
         sources[i] = source;
         colour
@@ -318,11 +335,11 @@ fn note_box(
 ) -> Option<String> {
     let stroke = b.stroke.colour;
     let near =
-        |k: Option<(u8, u8, u8)>| k.zip(stroke).is_some_and(|(k, c)| near_colour(c, k, slack));
-    if b.stroke.style == "solid" && near(colours[INFORMATION_KIND]) {
+        |k: &[(u8, u8, u8)]| stroke.is_some_and(|c| k.iter().any(|k| near_colour(c, *k, slack)));
+    if b.stroke.style == "solid" && near(&colours[INFORMATION_KIND]) {
         return None;
     }
-    let by_colour: Vec<usize> = (0..KINDS.len()).filter(|i| near(colours[*i])).collect();
+    let by_colour: Vec<usize> = (0..KINDS.len()).filter(|i| near(&colours[*i])).collect();
     let heading = || {
         let texts = scene.items.iter().filter(|i| i.kind == K::Text);
         texts
@@ -355,7 +372,10 @@ fn fix(colours: &KindColours) -> String {
     let strokes: Vec<String> = KINDS
         .iter()
         .zip(colours)
-        .filter_map(|(k, c)| c.map(|(r, g, b)| format!("{} rgb({r}, {g}, {b})", k.name)))
+        .filter_map(|(k, c)| {
+            c.first()
+                .map(|(r, g, b)| format!("{} rgb({r}, {g}, {b})", k.name))
+        })
         .collect();
     format!(
         "start the text with a kind ({}), or put it in a box of a kind's stroke ({}); a heading is {} or larger",
@@ -541,10 +561,21 @@ mod tests {
             fingerprints_of(&Draw32, &sheet(&items)),
             Vec::<String>::new()
         );
-        let old = sheet(&[text_box(1, "Old grey", (72, 72, 72))]);
+        let earlier = sheet(&[text_box(1, "Earlier grey", (72, 72, 72))]);
         assert_eq!(
-            fingerprints_of(&Draw32, &old),
-            ["DRAW-32:item text box \"Old grey\"|sheet /"]
+            fingerprints_of(&Draw32, &earlier),
+            Vec::<String>::new(),
+            "b125's grey is still Information by default"
+        );
+        let other = sheet(&[text_box(1, "Other grey", (40, 40, 40))]);
+        assert_eq!(
+            fingerprints_of(&Draw32, &other),
+            ["DRAW-32:item text box \"Other grey\"|sheet /"]
+        );
+        assert_eq!(
+            fingerprints_of_with(&Draw32, &earlier, &information("rgb(110, 110, 110)")),
+            ["DRAW-32:item text box \"Earlier grey\"|sheet /"],
+            "a set colour replaces the earlier ones"
         );
     }
 

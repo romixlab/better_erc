@@ -160,7 +160,7 @@ The first six kinds and their dashed, unfilled boxes come from the front page of
 The colours are moved onto our KiCad theme (`vhrd.json`, `vhrd_dark.json`): TODO is the theme's current-probe teal,
 Caution its ERC-warning amber, Debug its voltage-probe orange, Critical its ERC-error
 crimson (lightened from `rgb(169, 4, 62)`, which drops to 2.5:1 on the dark theme), Layout its bus blue, so a box
-reads as the same thing as the theme item it borrows from. Information is lightened from the b125 grey `rgb(72, 72, 72)`, which drops to 2.1:1 on the dark theme. Ref
+reads as the same thing as the theme item it borrows from. Information is lightened from the b125 grey `rgb(72, 72, 72)`, which drops to 2.1:1 on the dark theme; a box in that grey still reads as Information unless the project sets the colour or draws a legend. Ref
 is a dotted magenta box, set apart from the dashed notes because it holds no note of its own. Every colour keeps at
 least 3:1 contrast on white (PDF) and on the VHRD Dark background `rgb(15, 15, 16)`; the Information grey has 5.1:1
 and 3.8:1.
