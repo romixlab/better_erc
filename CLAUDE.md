@@ -15,6 +15,9 @@ just fmt               # cargo fmt --all
 just run               # start the better_erc app (crate better_erc_app)
 just check             # berc check on the test schematics against test_schematics/berc-baseline.json
 just netlists          # export test_schematics/sources to netlists and SVGs (cached by content hash)
+just book              # the book's check pages and checks nav from erc_book (pages not in git)
+just docs              # serve the book (Zensical through uv); just docs-build builds it strict into site/
+just logo              # export assets/logo/logo.typ to SVG and PNG (typst, ImageMagick, Montserrat)
 just netlist-fixtures  # re-export the per-KiCad-version netlist fixtures with kicad-cli 8, 9, 10 (podman)
 just kicad-fixtures    # re-export erc_kicad's differential-test fixtures with kicad-cli 8, 9, 10 (podman)
 just footprint-fixture # place the footprint test's library footprints on a board again with KiCad 10 (podman)
