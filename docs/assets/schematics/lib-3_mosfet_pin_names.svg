@@ -1,34 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="52.47mm" height="15.62mm" viewBox="32.1900 72.1900 52.4682 15.6200" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#6E6E6E}.b{fill:#1A1A1A}.c{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M37.46 80l-1.27 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="52.47mm" height="15.62mm" viewBox="3219 7219 5247 1562" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#6E6E6E;text-anchor:middle}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:#1A1A1A}.f{fill:#1A1A1A;text-anchor:end}</style>
+<path class="a" d="M3746 8000h-127m381 254v127m0-635v-127m2746 381h-127m381 254v127m0-635v-127"/>
+<g transform="scale(1.15 1)">
+<text x="3203" y="7964" class="b">1</text>
+<text x="3663" y="7964" class="c">Q1</text>
+<text x="3784" y="8164" class="d">NMOS</text>
+<text x="5910" y="8064" class="e">G</text>
+<text x="5811" y="7964" class="b">1</text>
+<text x="6272" y="7964" class="c">Q2</text>
+<text x="6598" y="8164" textLength="890" lengthAdjust="spacingAndGlyphs" class="d">NMOS_GSD</text>
 </g>
-<text x="36.83" y="79.64" text-anchor="middle" class="a">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M40 82.54l0 1.27"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-7233" y="3964" class="b">2</text>
+<text x="-6681" y="3964" class="b">3</text>
+<text x="-7133" y="7064" class="e">S</text>
+<text x="-7233" y="6964" class="b">2</text>
+<text x="-6780" y="7063" class="f">D</text>
+<text x="-6681" y="6964" class="b">3</text>
 </g>
-<text transform="rotate(-90 39.64 83.17)" x="39.64" y="83.17" text-anchor="middle" class="a">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M40 77.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 39.64 76.83)" x="39.64" y="76.83" text-anchor="middle" class="a">3</text>
-<text x="42.13" y="79.64" text-anchor="middle" class="b">Q1</text>
-<text x="43.52" y="81.64" textLength="5.53" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">NMOS</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M67.46 80l-1.27 0"/>
-</g>
-<text x="67.97" y="80.64" class="b">G</text>
-<text x="66.83" y="79.64" text-anchor="middle" class="a">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M70 82.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 70 82.03)" x="70" y="82.67" class="b">S</text>
-<text transform="rotate(-90 69.64 83.17)" x="69.64" y="83.17" text-anchor="middle" class="a">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M70 77.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 70 77.97)" x="70" y="78.6" text-anchor="end" class="b">D</text>
-<text transform="rotate(-90 69.64 76.83)" x="69.64" y="76.83" text-anchor="middle" class="a">3</text>
-<text x="72.13" y="79.64" text-anchor="middle" class="b">Q2</text>
-<text x="75.88" y="81.64" textLength="10.24" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">NMOS_GSD</text>
 </svg>

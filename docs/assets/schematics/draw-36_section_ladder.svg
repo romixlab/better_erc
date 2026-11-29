@@ -1,55 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="74.82mm" height="54.25mm" viewBox="26.4800 20.8126 74.8163 54.2519" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="49.78" y="48.26" width="2.03" height="5.08" rx="0" />
+<svg xmlns="http://www.w3.org/2000/svg" width="74.82mm" height="54.25mm" viewBox="2648 2081 7482 5425" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:none;stroke:#C8141C;stroke-width:15.24}.f{fill:#1A1A1A}.g{fill:none;stroke:#5A5A5A;stroke-width:15.24}.h{fill:#1A1A1A;font-size:339px}</style>
+<path class="a" d="M4978 4826h203v508h-203zm4064 0h203v508h-203zm-2032 0h203v508h-203z"/>
+<path class="b" d="M5080 4826v-254m0 762v254M9144 4826v-254m0 762v254M7112 4826v-254m0 762v254"/>
+<path class="e" d="M9144 6604v127h127l-127 127-127-127h127M7112 6350v127h127l-127 127-127-127h127M5080 6096v127h127l-127 127-127-127h127"/>
+<path class="g" d="M9144 3302h-5588M7112 4572v-1016M5080 5588v508M7112 5588v762M9144 4572v-1270M7112 3556h-3810m1778 254h-2032M9144 5588v1016M5080 4572v-762"/>
+<g transform="scale(1.15 1)">
+<text x="4756" y="5017" class="c">R1</text>
+<text x="4797" y="5271" class="d">10k</text>
+<text x="7963" y="7112" class="d">GND</text>
+<text x="8290" y="5017" class="c">R3</text>
+<text x="8331" y="5271" class="d">10k</text>
+<text x="6197" y="6858" class="d">GND</text>
+<text x="6523" y="5017" class="c">R2</text>
+<text x="6564" y="5271" class="d">10k</text>
+<text x="4430" y="6604" class="d">GND</text>
+<text x="3092" y="3267" class="f">IN2</text>
+<text x="2871" y="3521" class="f">IN1</text>
+<text x="2650" y="3775" class="f">IN0</text>
+<text x="2650" y="2769" textLength="1193" lengthAdjust="spacingAndGlyphs" class="h">Ladder</text>
 </g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M50.8 48.26l0-2.54M50.8 53.34l0 2.54"/>
-</g>
-<text x="54.69" y="50.16" text-anchor="middle" class="a">R1</text>
-<text x="55.17" y="52.7" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">10k</text>
-<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 91.44,66.04 91.44,67.31 92.71,67.31 91.44,68.58 90.17,67.31 91.44,67.31 " />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M91.44 66.04l0 0"/>
-</g>
-<text x="91.58" y="71.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">GND</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="90.42" y="48.26" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M91.44 48.26l0-2.54M91.44 53.34l0 2.54"/>
-</g>
-<text x="95.33" y="50.16" text-anchor="middle" class="a">R3</text>
-<text x="95.81" y="52.7" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">10k</text>
-<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 71.12,63.5 71.12,64.77 72.39,64.77 71.12,66.04 69.85,64.77 71.12,64.77 " />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M71.12 63.5l0 0"/>
-</g>
-<text x="71.26" y="68.58" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">GND</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="70.1" y="48.26" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M71.12 48.26l0-2.54M71.12 53.34l0 2.54"/>
-</g>
-<text x="75.01" y="50.16" text-anchor="middle" class="a">R2</text>
-<text x="75.49" y="52.7" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">10k</text>
-<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 50.8,60.96 50.8,62.23 52.07,62.23 50.8,63.5 49.53,62.23 50.8,62.23 " />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M50.8 60.96l0 0"/>
-</g>
-<text x="50.94" y="66.04" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">GND</text>
-<text x="35.56" y="32.67" textLength="3.35" lengthAdjust="spacingAndGlyphs" class="a">IN2</text>
-<text x="33.02" y="35.21" textLength="3.35" lengthAdjust="spacingAndGlyphs" class="a">IN1</text>
-<text x="30.48" y="37.75" textLength="3.35" lengthAdjust="spacingAndGlyphs" class="a">IN0</text>
-<g style="fill:none;stroke:#5A5A5A;stroke-width:0.1524;">
-<path d="M91.44 33.02l-55.88 0M71.12 45.72l0-10.16M50.8 55.88l0 5.08M71.12 55.88l0 7.62M91.44 45.72l0-12.7M71.12 35.56l-38.1 0M50.8 38.1l-20.32 0M91.44 55.88l0 10.16M50.8 45.72l0-7.62"/>
-</g>
-<text x="30.48" y="27.69" textLength="13.72" font-size="3.39" lengthAdjust="spacingAndGlyphs" class="a">Ladder</text>
 </svg>

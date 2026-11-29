@@ -1,103 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="68.50mm" height="28.27mm" viewBox="12.0262 24.6909 68.4996 28.2696" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#ECECEC}.b{fill:#9A9A9A}.c{fill:#D0D0D0}</style>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 30.48l-2.54 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="68.50mm" height="28.27mm" viewBox="1203 2469 6850 2827" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:#ECECEC;text-anchor:middle}.e{fill:#D0D0D0;text-anchor:middle}</style>
+<path class="a" d="M6350 3048h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254M2286 3048h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254"/>
+<g transform="scale(1.15 1)">
+<text x="5566" y="3112" class="b">Pin_1</text>
+<text x="5411" y="3012" class="c">1</text>
+<text x="5566" y="3366" class="b">Pin_2</text>
+<text x="5411" y="3266" class="c">2</text>
+<text x="5566" y="3620" class="b">Pin_3</text>
+<text x="5411" y="3520" class="c">3</text>
+<text x="5566" y="3874" class="b">Pin_4</text>
+<text x="5411" y="3774" class="c">4</text>
+<text x="5566" y="4128" class="b">Pin_5</text>
+<text x="5411" y="4028" class="c">5</text>
+<text x="5566" y="4382" class="b">Pin_6</text>
+<text x="5411" y="4282" class="c">6</text>
+<text x="5566" y="4636" class="b">Pin_7</text>
+<text x="5411" y="4536" class="c">7</text>
+<text x="5566" y="4890" class="b">Pin_8</text>
+<text x="5411" y="4790" class="c">8</text>
+<text x="6365" y="3889" class="d">J1</text>
+<text x="6476" y="4089" class="e">Conn</text>
+<text x="2032" y="3112" class="b">TXP</text>
+<text x="1877" y="3012" class="c">1</text>
+<text x="2032" y="3366" class="b">TXN</text>
+<text x="1877" y="3266" class="c">2</text>
+<text x="2032" y="3620" class="b">RXP</text>
+<text x="1877" y="3520" class="c">3</text>
+<text x="2032" y="3874" class="b">RXN</text>
+<text x="1877" y="3774" class="c">4</text>
+<text x="2032" y="4128" class="b">CANH</text>
+<text x="1877" y="4028" class="c">5</text>
+<text x="2032" y="4382" class="b">CANL</text>
+<text x="1877" y="4282" class="c">6</text>
+<text x="2032" y="4636" class="b">DP</text>
+<text x="1877" y="4536" class="c">7</text>
+<text x="2032" y="4890" class="b">DM</text>
+<text x="1877" y="4790" class="c">8</text>
+<text x="2837" y="3889" class="d">U1</text>
+<text x="2888" y="4089" class="e">PHY</text>
+<text x="1767" y="4347" class="d">CAN-</text>
+<text x="1767" y="3331" textLength="790" lengthAdjust="spacingAndGlyphs" class="d">ETH_TX_N</text>
+<text x="1767" y="3077" textLength="785" lengthAdjust="spacingAndGlyphs" class="d">ETH_TX_P</text>
+<text x="1767" y="3839" class="d">ETH_RX_N</text>
+<text x="1767" y="3585" class="d">ETH_RX_P</text>
+<text x="1767" y="4093" class="d">CAN+</text>
+<text x="1767" y="4855" class="d">USB_D-</text>
+<text x="1767" y="4601" class="d">USB_DP</text>
+<text x="5301" y="4347" class="d">CAN-</text>
+<text x="5301" y="3331" textLength="790" lengthAdjust="spacingAndGlyphs" class="d">ETH_TX_N</text>
+<text x="5301" y="3077" textLength="785" lengthAdjust="spacingAndGlyphs" class="d">ETH_TX_P</text>
+<text x="5301" y="3839" class="d">ETH_RX_N</text>
+<text x="5301" y="3585" class="d">ETH_RX_P</text>
+<text x="5301" y="4093" class="d">CAN+</text>
+<text x="5301" y="4855" class="d">USB_D-</text>
+<text x="5301" y="4601" class="d">USB_DP</text>
 </g>
-<text x="64.01" y="31.11" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_1</text>
-<text x="62.23" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 33.02l-2.54 0"/>
-</g>
-<text x="64.01" y="33.66" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_2</text>
-<text x="62.23" y="32.66" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 35.56l-2.54 0"/>
-</g>
-<text x="64.01" y="36.2" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_3</text>
-<text x="62.23" y="35.2" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 38.1l-2.54 0"/>
-</g>
-<text x="64.01" y="38.73" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_4</text>
-<text x="62.23" y="37.74" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 40.64l-2.54 0"/>
-</g>
-<text x="64.01" y="41.27" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_5</text>
-<text x="62.23" y="40.28" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 43.18l-2.54 0"/>
-</g>
-<text x="64.01" y="43.81" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_6</text>
-<text x="62.23" y="42.82" text-anchor="middle" class="b">6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 45.72l-2.54 0"/>
-</g>
-<text x="64.01" y="46.35" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_7</text>
-<text x="62.23" y="45.36" text-anchor="middle" class="b">7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 48.26l-2.54 0"/>
-</g>
-<text x="64.01" y="48.9" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_8</text>
-<text x="62.23" y="47.9" text-anchor="middle" class="b">8</text>
-<text x="73.2" y="38.88" text-anchor="middle" class="a">J1</text>
-<text x="74.47" y="40.88" textLength="4.92" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">Conn</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.86 30.48l-2.54 0"/>
-</g>
-<text x="23.37" y="31.11" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">TXP</text>
-<text x="21.59" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.86 33.02l-2.54 0"/>
-</g>
-<text x="23.37" y="33.66" textLength="3.71" lengthAdjust="spacingAndGlyphs" class="a">TXN</text>
-<text x="21.59" y="32.66" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.86 35.56l-2.54 0"/>
-</g>
-<text x="23.37" y="36.2" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">RXP</text>
-<text x="21.59" y="35.2" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.86 38.1l-2.54 0"/>
-</g>
-<text x="23.37" y="38.73" textLength="4.01" lengthAdjust="spacingAndGlyphs" class="a">RXN</text>
-<text x="21.59" y="37.74" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.86 40.64l-2.54 0"/>
-</g>
-<text x="23.37" y="41.27" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">CANH</text>
-<text x="21.59" y="40.28" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.86 43.18l-2.54 0"/>
-</g>
-<text x="23.37" y="43.81" textLength="4.92" lengthAdjust="spacingAndGlyphs" class="a">CANL</text>
-<text x="21.59" y="42.82" text-anchor="middle" class="b">6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.86 45.72l-2.54 0"/>
-</g>
-<text x="23.37" y="46.35" class="a">DP</text>
-<text x="21.59" y="45.36" text-anchor="middle" class="b">7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.86 48.26l-2.54 0"/>
-</g>
-<text x="23.37" y="48.9" class="a">DM</text>
-<text x="21.59" y="47.9" text-anchor="middle" class="b">8</text>
-<text x="32.63" y="38.88" text-anchor="middle" class="a">U1</text>
-<text x="33.21" y="40.88" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">PHY</text>
-<text x="20.32" y="43.47" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN-</text>
-<text x="20.32" y="33.31" textLength="9.09" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">ETH_TX_N</text>
-<text x="20.32" y="30.77" textLength="9.03" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">ETH_TX_P</text>
-<text x="20.32" y="38.39" textLength="9.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">ETH_RX_N</text>
-<text x="20.32" y="35.85" textLength="9.34" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">ETH_RX_P</text>
-<text x="20.32" y="40.93" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN+</text>
-<text x="20.32" y="48.55" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">USB_D-</text>
-<text x="20.32" y="46.01" textLength="7.52" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">USB_DP</text>
-<text x="60.96" y="43.47" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN-</text>
-<text x="60.96" y="33.31" textLength="9.09" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">ETH_TX_N</text>
-<text x="60.96" y="30.77" textLength="9.03" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">ETH_TX_P</text>
-<text x="60.96" y="38.39" textLength="9.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">ETH_RX_N</text>
-<text x="60.96" y="35.85" textLength="9.34" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">ETH_RX_P</text>
-<text x="60.96" y="40.93" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN+</text>
-<text x="60.96" y="48.55" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">USB_D-</text>
-<text x="60.96" y="46.01" textLength="7.52" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">USB_DP</text>
 </svg>

@@ -1,15 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="115.95mm" height="66.24mm" viewBox="36.6400 45.0172 115.9500 66.2423" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#008081}.b{fill:#1A1A1A}</style>
-<text x="53.53" y="107.31" textLength="5.04" lengthAdjust="spacingAndGlyphs" class="a">PORT</text>
-<g style="fill:none;stroke:#008081;stroke-width:0.1524;">
-<path style="fill:none; stroke:#008081; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 52.07,106.68 52.7,107.31 53.34,107.31 53.34,106.05 52.7,106.05 Z" />
-</g>
-<text x="110.49" y="50.45" textLength="5.89" lengthAdjust="spacingAndGlyphs" class="b">STEPA</text>
-<text x="133.35" y="52.99" textLength="6.07" lengthAdjust="spacingAndGlyphs" class="b">STEPB</text>
-<text x="50.8" y="50.45" textLength="5.34" lengthAdjust="spacingAndGlyphs" class="b">ROWA</text>
-<text x="63.5" y="52.99" textLength="5.53" lengthAdjust="spacingAndGlyphs" class="b">ROWB</text>
-<text x="50.8" y="101.25" textLength="3.83" lengthAdjust="spacingAndGlyphs" text-anchor="end" class="b">LOC</text>
-<g style="fill:none;stroke:#5A5A5A;stroke-width:0.1524;">
-<path d="M110.49 50.8l15.24 0M133.35 53.34l15.24 0M40.64 50.8l35.56 0M40.64 53.34l35.56 0M40.64 101.6l10.16 0M40.64 106.68l11.43 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="115.95mm" height="66.24mm" viewBox="3664 4502 11595 6624" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#008081}.b{fill:none;stroke:#008081;stroke-width:15.24}.c{fill:#1A1A1A}.d{fill:#1A1A1A;text-anchor:end}.e{fill:none;stroke:#5A5A5A;stroke-width:15.24}</style>
+<path class="b" d="M5207 10668l64 64h63v-127h-63z"/>
+<path class="e" d="M11049 5080h1524m762 254h1524M4064 5080h3556M4064 5334h3556M4064 10160h1016m-1016 508h1143"/>
+<g transform="scale(1.15 1)">
+<text x="4655" y="10732" class="a">PORT</text>
+<text x="9608" y="5045" class="c">STEPA</text>
+<text x="11596" y="5299" class="c">STEPB</text>
+<text x="4417" y="5045" class="c">ROWA</text>
+<text x="5522" y="5299" class="c">ROWB</text>
+<text x="4417" y="10125" class="d">LOC</text>
 </g>
 </svg>

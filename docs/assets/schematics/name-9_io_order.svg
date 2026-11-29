@@ -1,139 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="66.23mm" height="35.89mm" viewBox="14.2940 24.6909 66.2318 35.8896" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#6E6E6E}.c{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 30.48l-2.54 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="66.23mm" height="35.89mm" viewBox="1429 2469 6623 3589" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}</style>
+<path class="a" d="M2286 3048h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254M6350 3048h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254"/>
+<g transform="scale(1.15 1)">
+<text x="2032" y="3112" class="b">GPIO12</text>
+<text x="1877" y="3012" class="c">1</text>
+<text x="2032" y="3366" class="b">GPIO13</text>
+<text x="1877" y="3266" class="c">2</text>
+<text x="2032" y="3620" class="b">GPIO14</text>
+<text x="1877" y="3520" class="c">3</text>
+<text x="2032" y="3874" class="b">GPIO15</text>
+<text x="1877" y="3774" class="c">4</text>
+<text x="2032" y="4128" class="b">GPIO16</text>
+<text x="1877" y="4028" class="c">5</text>
+<text x="2032" y="4382" class="b">GPIO17</text>
+<text x="1877" y="4282" class="c">6</text>
+<text x="2032" y="4636" class="b">GPIO18</text>
+<text x="1877" y="4536" class="c">7</text>
+<text x="2032" y="4890" class="b">GPIO19</text>
+<text x="1877" y="4790" class="c">8</text>
+<text x="2032" y="5144" class="b">GPIO20</text>
+<text x="1877" y="5044" class="c">9</text>
+<text x="2032" y="5398" class="b">GPIO21</text>
+<text x="1877" y="5298" class="c">10</text>
+<text x="2032" y="5652" class="b">GPIO22</text>
+<text x="1877" y="5552" class="c">11</text>
+<text x="2837" y="4289" class="d">U1</text>
+<text x="3048" y="4489" class="e">RP2040</text>
+<text x="5566" y="3112" class="b">Pin_1</text>
+<text x="5411" y="3012" class="c">1</text>
+<text x="5566" y="3366" class="b">Pin_2</text>
+<text x="5411" y="3266" class="c">2</text>
+<text x="5566" y="3620" class="b">Pin_3</text>
+<text x="5411" y="3520" class="c">3</text>
+<text x="5566" y="3874" class="b">Pin_4</text>
+<text x="5411" y="3774" class="c">4</text>
+<text x="5566" y="4128" class="b">Pin_5</text>
+<text x="5411" y="4028" class="c">5</text>
+<text x="5566" y="4382" class="b">Pin_6</text>
+<text x="5411" y="4282" class="c">6</text>
+<text x="5566" y="4636" class="b">Pin_7</text>
+<text x="5411" y="4536" class="c">7</text>
+<text x="5566" y="4890" class="b">Pin_8</text>
+<text x="5411" y="4790" class="c">8</text>
+<text x="5566" y="5144" class="b">Pin_9</text>
+<text x="5411" y="5044" class="c">9</text>
+<text x="5566" y="5398" class="b">Pin_10</text>
+<text x="5411" y="5298" class="c">10</text>
+<text x="5566" y="5652" class="b">Pin_11</text>
+<text x="5411" y="5552" class="c">11</text>
+<text x="6365" y="4289" class="d">J1</text>
+<text x="6476" y="4489" class="e">Conn</text>
+<text x="1767" y="4855" class="d">IO7</text>
+<text x="1767" y="3331" class="d">IO1</text>
+<text x="1767" y="3077" class="d">IO0</text>
+<text x="1767" y="3585" class="d">IO2</text>
+<text x="1767" y="4601" class="d">IO6</text>
+<text x="1767" y="4347" class="d">IO4</text>
+<text x="1767" y="4093" class="d">IO5</text>
+<text x="1767" y="3839" class="d">IO3</text>
+<text x="1767" y="5617" class="d">LED3</text>
+<text x="1767" y="5363" class="d">LED2</text>
+<text x="1767" y="5109" class="d">LED1</text>
+<text x="5301" y="4855" class="d">IO7</text>
+<text x="5301" y="3331" class="d">IO1</text>
+<text x="5301" y="3077" class="d">IO0</text>
+<text x="5301" y="3585" class="d">IO2</text>
+<text x="5301" y="4601" class="d">IO6</text>
+<text x="5301" y="4347" class="d">IO4</text>
+<text x="5301" y="4093" class="d">IO5</text>
+<text x="5301" y="3839" class="d">IO3</text>
+<text x="5301" y="5617" class="d">LED3</text>
+<text x="5301" y="5363" class="d">LED2</text>
+<text x="5301" y="5109" class="d">LED1</text>
 </g>
-<text x="23.37" y="31.11" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO12</text>
-<text x="21.59" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 33.02l-2.54 0"/>
-</g>
-<text x="23.37" y="33.66" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO13</text>
-<text x="21.59" y="32.66" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 35.56l-2.54 0"/>
-</g>
-<text x="23.37" y="36.2" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO14</text>
-<text x="21.59" y="35.2" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 38.1l-2.54 0"/>
-</g>
-<text x="23.37" y="38.73" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO15</text>
-<text x="21.59" y="37.74" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 40.64l-2.54 0"/>
-</g>
-<text x="23.37" y="41.27" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO16</text>
-<text x="21.59" y="40.28" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 43.18l-2.54 0"/>
-</g>
-<text x="23.37" y="43.81" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO17</text>
-<text x="21.59" y="42.82" text-anchor="middle" class="b">6</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 45.72l-2.54 0"/>
-</g>
-<text x="23.37" y="46.35" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO18</text>
-<text x="21.59" y="45.36" text-anchor="middle" class="b">7</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 48.26l-2.54 0"/>
-</g>
-<text x="23.37" y="48.9" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO19</text>
-<text x="21.59" y="47.9" text-anchor="middle" class="b">8</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 50.8l-2.54 0"/>
-</g>
-<text x="23.37" y="51.44" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO20</text>
-<text x="21.59" y="50.44" text-anchor="middle" class="b">9</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 53.34l-2.54 0"/>
-</g>
-<text x="23.37" y="53.98" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO21</text>
-<text x="21.59" y="52.98" text-anchor="middle" class="b">10</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 55.88l-2.54 0"/>
-</g>
-<text x="23.37" y="56.52" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">GPIO22</text>
-<text x="21.59" y="55.52" text-anchor="middle" class="b">11</text>
-<text x="32.63" y="42.88" text-anchor="middle" class="a">U1</text>
-<text x="35.05" y="44.88" textLength="7.58" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">RP2040</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 30.48l-2.54 0"/>
-</g>
-<text x="64.01" y="31.11" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_1</text>
-<text x="62.23" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 33.02l-2.54 0"/>
-</g>
-<text x="64.01" y="33.66" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_2</text>
-<text x="62.23" y="32.66" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 35.56l-2.54 0"/>
-</g>
-<text x="64.01" y="36.2" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_3</text>
-<text x="62.23" y="35.2" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 38.1l-2.54 0"/>
-</g>
-<text x="64.01" y="38.73" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_4</text>
-<text x="62.23" y="37.74" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 40.64l-2.54 0"/>
-</g>
-<text x="64.01" y="41.27" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_5</text>
-<text x="62.23" y="40.28" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 43.18l-2.54 0"/>
-</g>
-<text x="64.01" y="43.81" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_6</text>
-<text x="62.23" y="42.82" text-anchor="middle" class="b">6</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 45.72l-2.54 0"/>
-</g>
-<text x="64.01" y="46.35" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_7</text>
-<text x="62.23" y="45.36" text-anchor="middle" class="b">7</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 48.26l-2.54 0"/>
-</g>
-<text x="64.01" y="48.9" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_8</text>
-<text x="62.23" y="47.9" text-anchor="middle" class="b">8</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 50.8l-2.54 0"/>
-</g>
-<text x="64.01" y="51.44" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_9</text>
-<text x="62.23" y="50.44" text-anchor="middle" class="b">9</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 53.34l-2.54 0"/>
-</g>
-<text x="64.01" y="53.98" textLength="6.61" lengthAdjust="spacingAndGlyphs" class="a">Pin_10</text>
-<text x="62.23" y="52.98" text-anchor="middle" class="b">10</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 55.88l-2.54 0"/>
-</g>
-<text x="64.01" y="56.52" textLength="6.61" lengthAdjust="spacingAndGlyphs" class="a">Pin_11</text>
-<text x="62.23" y="55.52" text-anchor="middle" class="b">11</text>
-<text x="73.2" y="42.88" text-anchor="middle" class="a">J1</text>
-<text x="74.47" y="44.88" textLength="4.92" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">Conn</text>
-<text x="20.32" y="48.55" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO7</text>
-<text x="20.32" y="33.31" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO1</text>
-<text x="20.32" y="30.77" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO0</text>
-<text x="20.32" y="35.85" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO2</text>
-<text x="20.32" y="46.01" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO6</text>
-<text x="20.32" y="43.47" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO4</text>
-<text x="20.32" y="40.93" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO5</text>
-<text x="20.32" y="38.39" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO3</text>
-<text x="20.32" y="56.17" textLength="4.86" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LED3</text>
-<text x="20.32" y="53.63" textLength="4.86" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LED2</text>
-<text x="20.32" y="51.09" textLength="4.86" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LED1</text>
-<text x="60.96" y="48.55" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO7</text>
-<text x="60.96" y="33.31" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO1</text>
-<text x="60.96" y="30.77" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO0</text>
-<text x="60.96" y="35.85" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO2</text>
-<text x="60.96" y="46.01" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO6</text>
-<text x="60.96" y="43.47" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO4</text>
-<text x="60.96" y="40.93" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO5</text>
-<text x="60.96" y="38.39" textLength="3.35" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">IO3</text>
-<text x="60.96" y="56.17" textLength="4.86" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LED3</text>
-<text x="60.96" y="53.63" textLength="4.86" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LED2</text>
-<text x="60.96" y="51.09" textLength="4.86" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LED1</text>
 </svg>

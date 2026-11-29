@@ -1,35 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="54.66mm" height="17.40mm" viewBox="94.9840 40.4072 54.6585 17.4028" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#6E6E6E}.c{fill:#4A4A4A}</style>
-<g style="fill:#000000;stroke:#000000;stroke-opacity:1.0000;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.2540; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 127.46,46.19 132.54,50 127.46,53.81 Z" />
+<svg xmlns="http://www.w3.org/2000/svg" width="54.66mm" height="17.40mm" viewBox="9498 4041 5466 1740" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A;text-anchor:end}.d{fill:#6E6E6E;text-anchor:middle}.e{fill:#1A1A1A}.f{fill:#1A1A1A;text-anchor:middle}.g{fill:#4A4A4A;text-anchor:middle}</style>
+<path class="a" d="M12746 4619l508 381-508 381zM9898 4746h203v508h-203z"/>
+<path class="b" d="M13254 5000h254m-762-254h-254m254 508h-254M10000 4746v-127m0 635v127"/>
+<g transform="scale(1.15 1)">
+<text x="11503" y="5064" class="c">OUTA</text>
+<text x="11636" y="4964" class="d">1</text>
+<text x="11105" y="4810" textLength="417" lengthAdjust="spacingAndGlyphs" class="e">-INA</text>
+<text x="10973" y="4710" class="d">2</text>
+<text x="11105" y="5318" class="e">+INA</text>
+<text x="10973" y="5218" class="d">3</text>
+<text x="10637" y="4964" class="f">U1A</text>
+<text x="10440" y="5164" class="g">DualAmp</text>
+<text x="8965" y="4964" class="f">R1</text>
+<text x="9007" y="5164" class="g">10k</text>
+<text x="8696" y="4584" textLength="1127" lengthAdjust="spacingAndGlyphs" class="e">SIG_FLOATING</text>
+<text x="11746" y="4965" textLength="954" lengthAdjust="spacingAndGlyphs" class="e">SIG_DRIVEN</text>
+<text x="10863" y="5219" textLength="954" lengthAdjust="spacingAndGlyphs" class="e">SIG_DRIVEN</text>
+<text x="10863" y="4711" textLength="1127" lengthAdjust="spacingAndGlyphs" class="e">SIG_FLOATING</text>
 </g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M132.54 50l2.54 0"/>
-</g>
-<text x="132.29" y="50.63" textLength="4.92" lengthAdjust="spacingAndGlyphs" text-anchor="end" class="a">OUTA</text>
-<text x="133.81" y="49.64" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M127.46 47.46l-2.54 0"/>
-</g>
-<text x="127.71" y="48.09" textLength="4.8" lengthAdjust="spacingAndGlyphs" class="a">-INA</text>
-<text x="126.19" y="47.1" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M127.46 52.54l-2.54 0"/>
-</g>
-<text x="127.71" y="53.17" textLength="4.8" lengthAdjust="spacingAndGlyphs" class="a">+INA</text>
-<text x="126.19" y="52.18" text-anchor="middle" class="b">3</text>
-<text x="122.32" y="49.63" textLength="3.83" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">U1A</text>
-<text x="120.06" y="51.63" textLength="8.37" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">DualAmp</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="98.98" y="47.46" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M100 47.46l0-1.27M100 52.54l0 1.27"/>
-</g>
-<text x="103.1" y="49.63" text-anchor="middle" class="a">R1</text>
-<text x="103.58" y="51.63" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
-<text x="100" y="45.84" textLength="12.96" lengthAdjust="spacingAndGlyphs" class="a">SIG_FLOATING</text>
-<text x="135.08" y="49.65" textLength="10.97" lengthAdjust="spacingAndGlyphs" class="a">SIG_DRIVEN</text>
-<text x="124.92" y="52.19" textLength="10.97" lengthAdjust="spacingAndGlyphs" class="a">SIG_DRIVEN</text>
-<text x="124.92" y="47.11" textLength="12.96" lengthAdjust="spacingAndGlyphs" class="a">SIG_FLOATING</text>
 </svg>

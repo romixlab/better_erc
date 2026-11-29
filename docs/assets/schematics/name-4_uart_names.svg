@@ -1,83 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="152.20mm" height="26.39mm" viewBox="8.7303 24.6909 152.1989 26.3886" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#6E6E6E}.c{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M104.14 30.48l-2.54 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="152.20mm" height="26.39mm" viewBox="873 2469 15220 2639" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">TXD</text>
+<text x="-110" y="-36" class="c">1</text>
 </g>
-<text x="104.65" y="31.11" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">TXD</text>
-<text x="102.87" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M104.14 33.02l-2.54 0"/>
 </g>
-<text x="104.65" y="33.66" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">RXD</text>
-<text x="102.87" y="32.66" text-anchor="middle" class="b">2</text>
-<text x="113.88" y="31.39" text-anchor="middle" class="a">U3</text>
-<text x="115.94" y="33.38" textLength="6.86" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">MODEM</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M144.78 30.48l-2.54 0"/>
+</defs>
+<path class="a" d="M10414 3302h-254m4318 0h-254M2286 3048h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254M6350 3302h-254"/>
+<use href="#a" x="10414" y="3048"/>
+<use href="#a" x="14478" y="3048"/>
+<use href="#a" x="6350" y="3048"/>
+<g transform="scale(1.15 1)">
+<text x="9100" y="3366" class="b">RXD</text>
+<text x="8945" y="3266" class="c">2</text>
+<text x="9903" y="3139" class="d">U3</text>
+<text x="10082" y="3339" class="e">MODEM</text>
+<text x="12634" y="3366" class="b">RXD</text>
+<text x="12479" y="3266" class="c">2</text>
+<text x="13446" y="3139" class="d">U4</text>
+<text x="13502" y="3339" class="e">DBG</text>
+<text x="2032" y="3112" class="b">UART1_TX</text>
+<text x="1877" y="3012" class="c">1</text>
+<text x="2032" y="3366" class="b">UART1_RX</text>
+<text x="1877" y="3266" class="c">2</text>
+<text x="2032" y="3620" class="b">UART2_TX</text>
+<text x="1877" y="3520" class="c">3</text>
+<text x="2032" y="3874" class="b">UART2_RX</text>
+<text x="1877" y="3774" class="c">4</text>
+<text x="2032" y="4128" class="b">UART3_TX</text>
+<text x="1877" y="4028" class="c">5</text>
+<text x="2032" y="4382" class="b">UART3_RX</text>
+<text x="1877" y="4282" class="c">6</text>
+<text x="2209" y="4514" class="d">U1</text>
+<text x="2209" y="4714" class="e">MCU</text>
+<text x="5566" y="3366" class="b">RXD</text>
+<text x="5411" y="3266" class="c">2</text>
+<text x="6381" y="3139" class="d">U2</text>
+<text x="6434" y="3339" class="e">GPS</text>
+<text x="12369" y="3331" textLength="1358" lengthAdjust="spacingAndGlyphs" class="d">DBG_TX_MCU_RX</text>
+<text x="8835" y="3077" textLength="1390" lengthAdjust="spacingAndGlyphs" class="d">MDM_TX_MCU_RX</text>
+<text x="8835" y="3331" textLength="1390" lengthAdjust="spacingAndGlyphs" class="d">MCU_TX_MDM_RX</text>
+<text x="12369" y="3077" textLength="1358" lengthAdjust="spacingAndGlyphs" class="d">MCU_TX_DBG_RX</text>
+<text x="1767" y="3331" class="d">GPS_RX</text>
+<text x="1767" y="3585" textLength="1390" lengthAdjust="spacingAndGlyphs" class="d">MCU_TX_MDM_RX</text>
+<text x="1767" y="3839" textLength="1390" lengthAdjust="spacingAndGlyphs" class="d">MDM_TX_MCU_RX</text>
+<text x="1767" y="4093" textLength="1358" lengthAdjust="spacingAndGlyphs" class="d">MCU_TX_DBG_RX</text>
+<text x="1767" y="4347" textLength="1358" lengthAdjust="spacingAndGlyphs" class="d">DBG_TX_MCU_RX</text>
+<text x="1767" y="3077" class="d">GPS_TX</text>
+<text x="5301" y="3331" class="d">GPS_TX</text>
+<text x="5301" y="3077" class="d">GPS_RX</text>
 </g>
-<text x="145.29" y="31.11" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">TXD</text>
-<text x="143.51" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M144.78 33.02l-2.54 0"/>
-</g>
-<text x="145.29" y="33.66" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">RXD</text>
-<text x="143.51" y="32.66" text-anchor="middle" class="b">2</text>
-<text x="154.63" y="31.39" text-anchor="middle" class="a">U4</text>
-<text x="155.27" y="33.38" textLength="4.01" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">DBG</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 30.48l-2.54 0"/>
-</g>
-<text x="23.37" y="31.11" textLength="9.21" lengthAdjust="spacingAndGlyphs" class="a">UART1_TX</text>
-<text x="21.59" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 33.02l-2.54 0"/>
-</g>
-<text x="23.37" y="33.66" textLength="9.52" lengthAdjust="spacingAndGlyphs" class="a">UART1_RX</text>
-<text x="21.59" y="32.66" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 35.56l-2.54 0"/>
-</g>
-<text x="23.37" y="36.2" textLength="9.21" lengthAdjust="spacingAndGlyphs" class="a">UART2_TX</text>
-<text x="21.59" y="35.2" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 38.1l-2.54 0"/>
-</g>
-<text x="23.37" y="38.73" textLength="9.52" lengthAdjust="spacingAndGlyphs" class="a">UART2_RX</text>
-<text x="21.59" y="37.74" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 40.64l-2.54 0"/>
-</g>
-<text x="23.37" y="41.27" textLength="9.21" lengthAdjust="spacingAndGlyphs" class="a">UART3_TX</text>
-<text x="21.59" y="40.28" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.86 43.18l-2.54 0"/>
-</g>
-<text x="23.37" y="43.81" textLength="9.52" lengthAdjust="spacingAndGlyphs" class="a">UART3_RX</text>
-<text x="21.59" y="42.82" text-anchor="middle" class="b">6</text>
-<text x="25.4" y="45.13" text-anchor="middle" class="a">U1</text>
-<text x="25.4" y="47.13" textLength="4.26" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">MCU</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 30.48l-2.54 0"/>
-</g>
-<text x="64.01" y="31.11" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">TXD</text>
-<text x="62.23" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M63.5 33.02l-2.54 0"/>
-</g>
-<text x="64.01" y="33.66" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">RXD</text>
-<text x="62.23" y="32.66" text-anchor="middle" class="b">2</text>
-<text x="73.38" y="31.39" text-anchor="middle" class="a">U2</text>
-<text x="73.99" y="33.38" textLength="3.95" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GPS</text>
-<text x="142.24" y="33.31" textLength="15.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">DBG_TX_MCU_RX</text>
-<text x="101.6" y="30.77" textLength="15.99" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">MDM_TX_MCU_RX</text>
-<text x="101.6" y="33.31" textLength="15.99" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">MCU_TX_MDM_RX</text>
-<text x="142.24" y="30.77" textLength="15.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">MCU_TX_DBG_RX</text>
-<text x="20.32" y="33.31" textLength="7.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GPS_RX</text>
-<text x="20.32" y="35.85" textLength="15.99" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">MCU_TX_MDM_RX</text>
-<text x="20.32" y="38.39" textLength="15.99" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">MDM_TX_MCU_RX</text>
-<text x="20.32" y="40.93" textLength="15.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">MCU_TX_DBG_RX</text>
-<text x="20.32" y="43.47" textLength="15.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">DBG_TX_MCU_RX</text>
-<text x="20.32" y="30.77" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GPS_TX</text>
-<text x="60.96" y="33.31" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GPS_TX</text>
-<text x="60.96" y="30.77" textLength="7.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GPS_RX</text>
 </svg>

@@ -1,58 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="33.82mm" height="38.48mm" viewBox="62.0400 62.6195 33.8233 38.4800" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#6E6E6E}.c{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="68.58" y="68.58" width="15.24" height="15.24" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M68.58 72.39l-2.54 0"/>
-</g>
-<text x="69.09" y="73.03" class="a">A1</text>
-<text x="67.31" y="72.03" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M68.58 74.93l-2.54 0"/>
-</g>
-<text x="69.09" y="75.56" class="a">A2</text>
-<text x="67.31" y="74.57" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M68.58 77.47l-2.54 0"/>
-</g>
-<text x="69.09" y="78.11" class="a">A3</text>
-<text x="67.31" y="77.11" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M68.58 80.01l-2.54 0"/>
-</g>
-<text x="69.09" y="80.64" class="a">A4</text>
-<text x="67.31" y="79.65" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M83.82 72.39l2.54 0"/>
-</g>
-<text x="83.31" y="73.03" text-anchor="end" class="a">B1</text>
-<text x="85.09" y="72.03" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M83.82 74.93l2.54 0"/>
-</g>
-<text x="83.31" y="75.56" text-anchor="end" class="a">B2</text>
-<text x="85.09" y="74.57" text-anchor="middle" class="b">6</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M83.82 77.47l2.54 0"/>
-</g>
-<text x="83.31" y="78.11" text-anchor="end" class="a">B3</text>
-<text x="85.09" y="77.11" text-anchor="middle" class="b">7</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M83.82 80.01l2.54 0"/>
-</g>
-<text x="83.31" y="80.64" text-anchor="end" class="a">B4</text>
-<text x="85.09" y="79.65" text-anchor="middle" class="b">8</text>
-<text x="72.5" y="67.94" text-anchor="middle" class="a">U1</text>
-<text x="78.85" y="67.94" text-anchor="middle" class="c">U8</text>
-<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 90.17,92.71 90.17,93.98 91.44,93.98 90.17,95.25 88.9,93.98 90.17,93.98 " />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M90.17 92.71l0 0"/>
-</g>
-<text x="90.17" y="97.16" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#5A5A5A;stroke-width:0.1524;">
-<path d="M86.36 72.39l3.81 0M86.36 74.93l3.81 0M86.36 77.47l3.81 0M90.17 72.39l0 2.54 0 2.54 0 15.24"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="33.82mm" height="38.48mm" viewBox="6204 6262 3382 3848" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A}.d{fill:#6E6E6E;text-anchor:middle}.e{fill:#1A1A1A;text-anchor:end}.f{fill:#1A1A1A;text-anchor:middle}.g{fill:#4A4A4A;text-anchor:middle}.h{fill:none;stroke:#C8141C;stroke-width:15.24}.i{fill:none;stroke:#5A5A5A;stroke-width:15.24}</style>
+<path class="a" d="M6858 6858h1524v1524h-1524z"/>
+<path class="b" d="M6858 7239h-254m254 254h-254m254 254h-254m254 254h-254M8382 7239h254m-254 254h254m-254 254h254m-254 254h254"/>
+<path class="h" d="M9017 9271v127h127l-127 127-127-127h127"/>
+<path class="i" d="M8636 7239h381m-381 254h381m-381 254h381m0-508v254 254 1524"/>
+<g transform="scale(1.15 1)">
+<text x="6008" y="7303" class="c">A1</text>
+<text x="5853" y="7203" class="d">1</text>
+<text x="6008" y="7557" class="c">A2</text>
+<text x="5853" y="7457" class="d">2</text>
+<text x="6008" y="7811" class="c">A3</text>
+<text x="5853" y="7711" class="d">3</text>
+<text x="6008" y="8065" class="c">A4</text>
+<text x="5853" y="7965" class="d">4</text>
+<text x="7244" y="7303" class="e">B1</text>
+<text x="7399" y="7203" class="d">5</text>
+<text x="7244" y="7557" class="e">B2</text>
+<text x="7399" y="7457" class="d">6</text>
+<text x="7244" y="7811" class="e">B3</text>
+<text x="7399" y="7711" class="d">7</text>
+<text x="7244" y="8065" class="e">B4</text>
+<text x="7399" y="7965" class="d">8</text>
+<text x="6304" y="6794" class="f">U1</text>
+<text x="6857" y="6794" class="g">U8</text>
+<text x="7841" y="9716" class="g">GND</text>
 </g>
 </svg>

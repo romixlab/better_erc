@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="118.49mm" height="38.34mm" viewBox="16.3200 34.2417 118.4900 38.3383" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#ECECEC}</style>
-<text x="20.32" y="50.45" class="a">NA</text>
-<text x="120.65" y="68.23" class="a">G4</text>
-<text x="119.38" y="65.69" class="a">G3</text>
-<text x="119.38" y="63.15" class="a">G2</text>
-<text x="119.38" y="60.61" class="a">G1</text>
-<text transform="rotate(-90 80.93 57.15)" x="80.93" y="57.15" class="a">LV</text>
-<text transform="rotate(-90 78.39 40.64)" x="78.39" y="40.64" class="a">LW</text>
-<text transform="rotate(-90 45.37 46.99)" x="45.37" y="46.99" class="a">ND</text>
-<text x="40.64" y="52.99" class="a">NB</text>
-<text transform="rotate(-90 25.05 60.96)" x="25.05" y="60.96" class="a">NC</text>
-<g style="fill:none;stroke:#9A9A9A;stroke-width:0.1524;">
-<path d="M78.74 40.64l0 5.08M45.72 46.99l0 5.08M78.74 45.72l12.7 0M81.28 45.72l0 3.81M76.2 54.61l3.81 0M81.28 52.07l0 5.08M40.64 53.34l10.16 0M119.38 60.96l11.43 0M119.38 63.5l11.43 0M119.38 66.04l11.43 0M25.4 52.07l0 8.89M120.65 68.58l10.16 0M20.32 50.8l10.16 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="118.49mm" height="38.34mm" viewBox="1632 3424 11849 3834" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#ECECEC}.b{fill:none;stroke:#9A9A9A;stroke-width:15.24}.c{fill:#D0D0D0;stroke:none}</style>
+<circle class="c" cx="8128" cy="4572" r="46"/>
+<path class="b" d="M7874 4064v508M4572 4699v508M7874 4572h1270m-1016 0v381m-508 508h381m127-254v508M4064 5334h1016m6858 762h1143m-1143 254h1143m-1143 254h1143M2540 5207v889m9525 762h1016M2032 5080h1016"/>
+<g transform="scale(1.15 1)">
+<text x="1767" y="5045" class="a">NA</text>
+<text x="10491" y="6823" class="a">G4</text>
+<text x="10381" y="6569" class="a">G3</text>
+<text x="10381" y="6315" class="a">G2</text>
+<text x="10381" y="6061" class="a">G1</text>
+<text x="3534" y="5299" class="a">NB</text>
 </g>
-<g style="fill:#D0D0D0;stroke:none;">
-<circle cx="81.28" cy="45.72" r="0.46" />
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-4970" y="8093" class="a">LV</text>
+<text x="-3534" y="7839" class="a">LW</text>
+<text x="-4086" y="4537" class="a">ND</text>
+<text x="-5301" y="2505" class="a">NC</text>
 </g>
 </svg>

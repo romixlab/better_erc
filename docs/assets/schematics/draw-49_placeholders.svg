@@ -1,35 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120.54mm" height="52.12mm" viewBox="16.3200 20.4595 120.5363 52.1205" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="100.58" y="60.96" width="2.03" height="5.08" rx="0" />
+<svg xmlns="http://www.w3.org/2000/svg" width="120.54mm" height="52.12mm" viewBox="1632 2046 12054 5212" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:none;stroke:#6E6E6E;stroke-width:15.24;stroke-dasharray:167.64,60.96}.f{fill:#1A1A1A}</style>
+<path class="a" d="M10058 6096h203v508h-203zm2540 0h203v508h-203z"/>
+<path class="b" d="M10160 6096v-254m0 762v254m2540-762v-254m0 762v254"/>
+<path class="e" d="M2032 2540h5080v1016h-5080zm0 2540h5080v1016h-5080z"/>
+<g transform="scale(1.15 1)">
+<text x="9173" y="6287" class="c">R1</text>
+<text x="9215" y="6541" class="d">10k</text>
+<text x="11382" y="6287" class="c">R2</text>
+<text x="11423" y="6541" class="d">10k</text>
+<text x="1850" y="2762" textLength="1017" lengthAdjust="spacingAndGlyphs" class="f">Information:</text>
+<text x="1850" y="2966" class="f">--</text>
+<text x="1850" y="3171" textLength="1953" lengthAdjust="spacingAndGlyphs" class="f">Unregulated, x V .. y V</text>
+<text x="1850" y="3375" textLength="1059" lengthAdjust="spacingAndGlyphs" class="f">Max current:</text>
+<text x="1850" y="5302" textLength="1017" lengthAdjust="spacingAndGlyphs" class="f">Information:</text>
+<text x="1850" y="5506" class="f">--</text>
+<text x="1850" y="5711" textLength="1264" lengthAdjust="spacingAndGlyphs" class="f">Gain = 0.1394</text>
+<text x="1850" y="5915" textLength="2295" lengthAdjust="spacingAndGlyphs" class="f">Vout 3.3 V, 3 x 10 V parts</text>
+<text x="8835" y="2579" class="f">Ripple TBD</text>
+<text x="8835" y="3849" textLength="1154" lengthAdjust="spacingAndGlyphs" class="f">Ripple 20 mV</text>
 </g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M101.6 60.96l0-2.54M101.6 66.04l0 2.54"/>
-</g>
-<text x="105.49" y="62.87" text-anchor="middle" class="a">R1</text>
-<text x="105.97" y="65.41" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">10k</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="125.98" y="60.96" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M127 60.96l0-2.54M127 66.04l0 2.54"/>
-</g>
-<text x="130.89" y="62.87" text-anchor="middle" class="a">R2</text>
-<text x="131.37" y="65.41" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">10k</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="20.32" y="25.4" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="21.27" y="27.62" textLength="11.69" lengthAdjust="spacingAndGlyphs" class="a">Information:</text>
-<text x="21.27" y="29.66" class="a">--</text>
-<text x="21.27" y="31.71" textLength="22.46" lengthAdjust="spacingAndGlyphs" class="a">Unregulated, x V .. y V</text>
-<text x="21.27" y="33.75" textLength="12.18" lengthAdjust="spacingAndGlyphs" class="a">Max current:</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="20.32" y="50.8" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="21.27" y="53.02" textLength="11.69" lengthAdjust="spacingAndGlyphs" class="a">Information:</text>
-<text x="21.27" y="55.06" class="a">--</text>
-<text x="21.27" y="57.11" textLength="14.54" lengthAdjust="spacingAndGlyphs" class="a">Gain = 0.1394</text>
-<text x="21.27" y="59.15" textLength="26.39" lengthAdjust="spacingAndGlyphs" class="a">Vout 3.3 V, 3 x 10 V parts</text>
-<text x="101.6" y="25.79" textLength="10.61" lengthAdjust="spacingAndGlyphs" class="a">Ripple TBD</text>
-<text x="101.6" y="38.48" textLength="13.27" lengthAdjust="spacingAndGlyphs" class="a">Ripple 20 mV</text>
 </svg>

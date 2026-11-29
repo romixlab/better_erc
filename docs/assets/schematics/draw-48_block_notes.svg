@@ -1,65 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="238.75mm" height="159.73mm" viewBox="16.7059 19.5298 238.7541 159.7302" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="24.38" y="35.56" width="2.03" height="5.08" rx="0" />
+<svg xmlns="http://www.w3.org/2000/svg" width="238.75mm" height="159.73mm" viewBox="1671 1953 23875 15973" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:none;stroke:#6E6E6E;stroke-width:15.24;stroke-dasharray:167.64,60.96}.f{fill:#1A1A1A}.g{fill:#1A1A1A;font-size:400px}.h{fill:#1A1A1A;font-size:200px}</style>
+<path class="a" d="M2438 3556h203v508h-203zm0 1270h203v508h-203zm0 6350h203v508h-203zM12471 3556h203v508h-203zm8001 0h203v508h-203z"/>
+<path class="b" d="M2540 3556v-254m0 762v254m0 508v-254m0 762v254m0 5588v-254m0 762v254M12573 3556v-254m0 762v254m8001-762v-254m0 762v254"/>
+<path class="e" d="M3302 3556h5080v1016h-5080zm6858 12954h5080v1016h-5080zm9906-508h5080v1016h-5080z"/>
+<g transform="scale(1.15 1)">
+<text x="2547" y="3747" class="c">R1</text>
+<text x="2589" y="4001" class="d">10k</text>
+<text x="2547" y="5017" class="c">R2</text>
+<text x="2589" y="5271" class="d">4k7</text>
+<text x="2547" y="11367" class="c">R5</text>
+<text x="2589" y="11621" class="d">10k</text>
+<text x="11271" y="3747" class="c">R3</text>
+<text x="11377" y="4001" class="d">100R</text>
+<text x="18229" y="3747" class="c">R4</text>
+<text x="18218" y="4001" class="d">1k</text>
+<text x="2954" y="3778" textLength="1017" lengthAdjust="spacingAndGlyphs" class="f">Information:</text>
+<text x="2954" y="3982" class="f">--</text>
+<text x="2954" y="4187" textLength="1054" lengthAdjust="spacingAndGlyphs" class="f">Gain = 0.32</text>
+<text x="8917" y="16732" textLength="2673" lengthAdjust="spacingAndGlyphs" class="f">R5 holds the line high at reset</text>
+<text x="17531" y="16224" textLength="2904" lengthAdjust="spacingAndGlyphs" class="f">Stray remark far from every block</text>
+<text x="1767" y="2665" textLength="1317" lengthAdjust="spacingAndGlyphs" class="g">Divider</text>
+<text x="1767" y="2920" textLength="2443" lengthAdjust="spacingAndGlyphs" class="h">$0.19 @25 · $0.12 @1k</text>
+<text x="1767" y="10285" textLength="1553" lengthAdjust="spacingAndGlyphs" class="g">Pull-up</text>
+<text x="1767" y="10540" textLength="2443" lengthAdjust="spacingAndGlyphs" class="h">$0.19 @25 · $0.12 @1k</text>
+<text x="10491" y="2665" textLength="1006" lengthAdjust="spacingAndGlyphs" class="g">Filter</text>
+<text x="10491" y="2920" textLength="2443" lengthAdjust="spacingAndGlyphs" class="h">$0.19 @25 · $0.12 @1k</text>
+<text x="17449" y="2665" textLength="2597" lengthAdjust="spacingAndGlyphs" class="g">Charge pump</text>
+<text x="17449" y="2920" textLength="2443" lengthAdjust="spacingAndGlyphs" class="h">$0.19 @25 · $0.12 @1k</text>
 </g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M25.4 35.56l0-2.54M25.4 40.64l0 2.54"/>
-</g>
-<text x="29.29" y="37.47" text-anchor="middle" class="a">R1</text>
-<text x="29.77" y="40.01" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">10k</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="24.38" y="48.26" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M25.4 48.26l0-2.54M25.4 53.34l0 2.54"/>
-</g>
-<text x="29.29" y="50.16" text-anchor="middle" class="a">R2</text>
-<text x="29.77" y="52.7" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">4k7</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="24.38" y="111.76" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M25.4 111.76l0-2.54M25.4 116.84l0 2.54"/>
-</g>
-<text x="29.29" y="113.67" text-anchor="middle" class="a">R5</text>
-<text x="29.77" y="116.2" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">10k</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="124.71" y="35.56" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M125.73 35.56l0-2.54M125.73 40.64l0 2.54"/>
-</g>
-<text x="129.62" y="37.47" text-anchor="middle" class="a">R3</text>
-<text x="130.83" y="40.01" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">100R</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="204.72" y="35.56" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M205.74 35.56l0-2.54M205.74 40.64l0 2.54"/>
-</g>
-<text x="209.63" y="37.47" text-anchor="middle" class="a">R4</text>
-<text x="209.51" y="40.01" text-anchor="middle" class="b">1k</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="33.02" y="35.56" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="33.97" y="37.78" textLength="11.69" lengthAdjust="spacingAndGlyphs" class="a">Information:</text>
-<text x="33.97" y="39.82" class="a">--</text>
-<text x="33.97" y="41.87" textLength="12.12" lengthAdjust="spacingAndGlyphs" class="a">Gain = 0.32</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="101.6" y="165.1" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="102.55" y="167.32" textLength="30.74" lengthAdjust="spacingAndGlyphs" class="a">R5 holds the line high at reset</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="200.66" y="160.02" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="201.61" y="162.24" textLength="33.4" lengthAdjust="spacingAndGlyphs" class="a">Stray remark far from every block</text>
-<text x="20.32" y="26.65" textLength="15.14" font-size="4" lengthAdjust="spacingAndGlyphs" class="a">Divider</text>
-<text x="20.32" y="29.2" textLength="28.09" font-size="2" lengthAdjust="spacingAndGlyphs" class="a">$0.19 @25 · $0.12 @1k</text>
-<text x="20.32" y="102.85" textLength="17.86" font-size="4" lengthAdjust="spacingAndGlyphs" class="a">Pull-up</text>
-<text x="20.32" y="105.4" textLength="28.09" font-size="2" lengthAdjust="spacingAndGlyphs" class="a">$0.19 @25 · $0.12 @1k</text>
-<text x="120.65" y="26.65" textLength="11.57" font-size="4" lengthAdjust="spacingAndGlyphs" class="a">Filter</text>
-<text x="120.65" y="29.2" textLength="28.09" font-size="2" lengthAdjust="spacingAndGlyphs" class="a">$0.19 @25 · $0.12 @1k</text>
-<text x="200.66" y="26.65" textLength="29.86" font-size="4" lengthAdjust="spacingAndGlyphs" class="a">Charge pump</text>
-<text x="200.66" y="29.2" textLength="28.09" font-size="2" lengthAdjust="spacingAndGlyphs" class="a">$0.19 @25 · $0.12 @1k</text>
 </svg>

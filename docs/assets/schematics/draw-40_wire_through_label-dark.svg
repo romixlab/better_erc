@@ -1,26 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="38.50mm" height="40.39mm" viewBox="51.8800 32.1395 38.5004 40.3850" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#ECECEC}.b{fill:#9A9A9A}.c{fill:#D0D0D0}</style>
-<g style="fill:none;stroke:#F24C44;stroke-width:0.2540;">
-<rect x="55.88" y="57.15" width="7.62" height="7.62" rx="0" />
-</g>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 60.96l2.54 0"/>
-</g>
-<text x="62.99" y="61.59" textLength="3.83" lengthAdjust="spacingAndGlyphs" text-anchor="end" class="a">VDD</text>
-<text x="64.77" y="60.6" text-anchor="middle" class="b">1</text>
-<text x="57.26" y="66.04" text-anchor="middle" class="a">U1</text>
-<text x="57.87" y="68.58" textLength="3.95" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">U10</text>
-<g style="fill:none;stroke:#D0D0D0;stroke-width:0.1524;">
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 77.98,39.37 78.74,38.1 " />
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 78.74,38.1 79.5,39.37 " />
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 78.74,40.64 78.74,38.1 " />
-</g>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M78.74 40.64l0 0"/>
-</g>
-<text x="81.78" y="37.47" textLength="9.88" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3_LDO</text>
-<text x="68.58" y="55.53" class="a">FF</text>
-<g style="fill:none;stroke:#9A9A9A;stroke-width:0.1524;">
-<path d="M66.04 60.96l12.7 0 0-20.32"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="38.50mm" height="40.39mm" viewBox="5188 3214 3850 4039" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#F24C44;stroke-width:25.4}.b{fill:none;stroke:#E8C452;stroke-width:15.24}.c{fill:#ECECEC;text-anchor:end}.d{fill:#9A9A9A;text-anchor:middle}.e{fill:#ECECEC;text-anchor:middle}.f{fill:#D0D0D0;text-anchor:middle}.g{fill:none;stroke:#F24C44;stroke-width:15.24}.h{fill:#ECECEC}.i{fill:none;stroke:#9A9A9A;stroke-width:15.24}</style>
+<path class="a" d="M5588 5715h762v762h-762z"/>
+<path class="b" d="M6350 6096h254"/>
+<path class="g" d="M7798 3937l76-127 76 127m-76 127v-254"/>
+<path class="i" d="M6604 6096h1270v-2032"/>
+<g transform="scale(1.15 1)">
+<text x="5477" y="6160" class="c">VDD</text>
+<text x="5632" y="6060" class="d">1</text>
+<text x="4979" y="6604" class="e">U1</text>
+<text x="5032" y="6858" class="f">U10</text>
+<text x="7111" y="3747" class="f">+3V3_LDO</text>
+<text x="5963" y="5553" class="h">FF</text>
 </g>
 </svg>

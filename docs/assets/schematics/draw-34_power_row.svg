@@ -1,31 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="45.04mm" height="13.02mm" viewBox="45.1067 56.9600 45.0416 13.0245" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#4A4A4A}</style>
-<g style="fill:#000000;stroke:#000000;stroke-opacity:1.0000;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 80.01,60.96 80.01,62.23 81.28,62.23 80.01,63.5 78.74,62.23 80.01,62.23 " />
+<svg xmlns="http://www.w3.org/2000/svg" width="45.04mm" height="13.02mm" viewBox="4511 5696 4504 1302" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:15.24}.b{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v127h127l-127 127-127-127h127"/>
 </g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M80.01 60.96l0 0"/>
+<g id="b">
+<g transform="scale(1.15 1)">
+<text x="0" y="508" class="b">GND</text>
 </g>
-<text x="80.01" y="66.04" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GND</text>
-<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 50.8,60.96 50.8,62.23 52.07,62.23 50.8,63.5 49.53,62.23 50.8,62.23 " />
 </g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M50.8 60.96l0 0"/>
-</g>
-<text x="50.8" y="66.04" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GND</text>
-<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 57.15,60.96 57.15,62.23 58.42,62.23 57.15,63.5 55.88,62.23 57.15,62.23 " />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M57.15 60.96l0 0"/>
-</g>
-<text x="57.15" y="66.04" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GND</text>
-<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 84.45,60.96 84.45,62.23 85.72,62.23 84.45,63.5 83.19,62.23 84.45,62.23 " />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M84.46 60.96l0 0"/>
-</g>
-<text x="84.45" y="66.04" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GND</text>
+</defs>
+<use href="#a" x="8001" y="6096"/>
+<use href="#b" x="8001" y="6096"/>
+<use href="#a" x="5080" y="6096"/>
+<use href="#b" x="5080" y="6096"/>
+<use href="#a" x="5715" y="6096"/>
+<use href="#b" x="5715" y="6096"/>
+<use href="#a" x="8446" y="6096"/>
+<use href="#b" x="8446" y="6096"/>
 </svg>

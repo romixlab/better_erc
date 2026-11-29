@@ -1,86 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="190.31mm" height="23.07mm" viewBox="11.3005 24.6909 190.3101 23.0686" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#ECECEC}.b{fill:#9A9A9A}.c{fill:#D0D0D0}</style>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M185.42 30.48l-2.54 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="190.31mm" height="23.07mm" viewBox="1130 2469 19031 2307" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:#ECECEC;text-anchor:middle}.e{fill:#D0D0D0;text-anchor:middle}</style>
+<g class="a">
+<path d="M18542 3048h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254m254 254h-254M2286 3048h-254m4318 0h-254m254 254h-254m4191-254h-127m4318 0h-254m254 254h-254"/>
+<circle cx="10351" cy="3048" r="64"/>
 </g>
-<text x="185.93" y="31.11" textLength="3.77" lengthAdjust="spacingAndGlyphs" class="a">PA0</text>
-<text x="184.15" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M185.42 33.02l-2.54 0"/>
+<g transform="scale(1.15 1)">
+<text x="16168" y="3112" class="b">PA0</text>
+<text x="16013" y="3012" class="c">1</text>
+<text x="16168" y="3366" class="b">PA1</text>
+<text x="16013" y="3266" class="c">2</text>
+<text x="16168" y="3620" class="b">PA2</text>
+<text x="16013" y="3520" class="c">3</text>
+<text x="16168" y="3874" class="b">PA3</text>
+<text x="16013" y="3774" class="c">4</text>
+<text x="16168" y="4128" class="b">PA4</text>
+<text x="16013" y="4028" class="c">5</text>
+<text x="16168" y="4382" class="b">PA5</text>
+<text x="16013" y="4282" class="c">6</text>
+<text x="16968" y="3639" class="d">U5</text>
+<text x="17034" y="3839" class="e">MCU</text>
+<text x="2032" y="3112" class="b"><tspan text-decoration="overline">RESET</tspan></text>
+<text x="1877" y="3012" class="c">1</text>
+<text x="2837" y="3014" class="d">U1</text>
+<text x="2898" y="3214" class="e">HUB</text>
+<text x="5566" y="3112" class="b"><tspan text-decoration="overline">CS</tspan></text>
+<text x="5411" y="3012" class="c">1</text>
+<text x="5566" y="3366" class="b"><tspan text-decoration="overline">WP</tspan></text>
+<text x="5411" y="3266" class="c">2</text>
+<text x="6381" y="3139" class="d">U2</text>
+<text x="6520" y="3339" class="e">FLASH</text>
+<text x="9100" y="3112" class="b">OE</text>
+<text x="8945" y="3012" class="c">1</text>
+<text x="9903" y="3014" class="d">U3</text>
+<text x="9950" y="3214" class="e">EXP</text>
+<text x="12634" y="3112" class="b">TX_P</text>
+<text x="12479" y="3012" class="c">1</text>
+<text x="12634" y="3366" class="b">TX_N</text>
+<text x="12479" y="3266" class="c">2</text>
+<text x="13446" y="3139" class="d">U4</text>
+<text x="13497" y="3339" class="e">PHY</text>
+<text x="12369" y="3077" class="d">LINE_A</text>
+<text x="15903" y="4093" class="d">LINE_A</text>
+<text x="15903" y="3839" class="d">EXP_OE</text>
+<text x="15903" y="3585" textLength="1038" lengthAdjust="spacingAndGlyphs" class="d">FLASH_WP_N</text>
+<text x="15903" y="3331" class="d">FLASH_CS</text>
+<text x="15903" y="3077" textLength="943" lengthAdjust="spacingAndGlyphs" class="d">HUB_RESET</text>
+<text x="15903" y="4347" class="d">LINE_B</text>
+<text x="5301" y="3331" textLength="1038" lengthAdjust="spacingAndGlyphs" class="d">FLASH_WP_N</text>
+<text x="8835" y="3077" class="d">EXP_OE</text>
+<text x="12369" y="3331" class="d">LINE_B</text>
+<text x="5301" y="3077" class="d">FLASH_CS</text>
+<text x="1767" y="3077" textLength="943" lengthAdjust="spacingAndGlyphs" class="d">HUB_RESET</text>
 </g>
-<text x="185.93" y="33.66" textLength="3.77" lengthAdjust="spacingAndGlyphs" class="a">PA1</text>
-<text x="184.15" y="32.66" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M185.42 35.56l-2.54 0"/>
-</g>
-<text x="185.93" y="36.2" textLength="3.77" lengthAdjust="spacingAndGlyphs" class="a">PA2</text>
-<text x="184.15" y="35.2" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M185.42 38.1l-2.54 0"/>
-</g>
-<text x="185.93" y="38.73" textLength="3.77" lengthAdjust="spacingAndGlyphs" class="a">PA3</text>
-<text x="184.15" y="37.74" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M185.42 40.64l-2.54 0"/>
-</g>
-<text x="185.93" y="41.27" textLength="3.77" lengthAdjust="spacingAndGlyphs" class="a">PA4</text>
-<text x="184.15" y="40.28" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M185.42 43.18l-2.54 0"/>
-</g>
-<text x="185.93" y="43.81" textLength="3.77" lengthAdjust="spacingAndGlyphs" class="a">PA5</text>
-<text x="184.15" y="42.82" text-anchor="middle" class="b">6</text>
-<text x="195.13" y="36.38" text-anchor="middle" class="a">U5</text>
-<text x="195.89" y="38.38" textLength="4.26" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">MCU</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.86 30.48l-2.54 0"/>
-</g>
-<text x="23.37" y="31.11" textLength="5.95" lengthAdjust="spacingAndGlyphs" class="a">~{RESET}</text>
-<text x="21.59" y="30.12" text-anchor="middle" class="b">1</text>
-<text x="32.63" y="30.14" text-anchor="middle" class="a">U1</text>
-<text x="33.33" y="32.13" textLength="4.13" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">HUB</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 30.48l-2.54 0"/>
-</g>
-<text x="64.01" y="31.11" textLength="2.68" lengthAdjust="spacingAndGlyphs" class="a">~{CS}</text>
-<text x="62.23" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M63.5 33.02l-2.54 0"/>
-</g>
-<text x="64.01" y="33.66" textLength="2.92" lengthAdjust="spacingAndGlyphs" class="a">~{WP}</text>
-<text x="62.23" y="32.66" text-anchor="middle" class="b">2</text>
-<text x="73.38" y="31.39" text-anchor="middle" class="a">U2</text>
-<text x="74.98" y="33.38" textLength="5.95" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FLASH</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<circle cx="103.5" cy="30.48" r="0.64" />
-<path d="M102.87 30.48l-1.27 0"/>
-</g>
-<text x="104.65" y="31.11" class="a">OE</text>
-<text x="102.87" y="30.12" text-anchor="middle" class="b">1</text>
-<text x="113.88" y="30.14" text-anchor="middle" class="a">U3</text>
-<text x="114.43" y="32.13" textLength="3.83" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">EXP</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M144.78 30.48l-2.54 0"/>
-</g>
-<text x="145.29" y="31.11" textLength="4.62" lengthAdjust="spacingAndGlyphs" class="a">TX_P</text>
-<text x="143.51" y="30.12" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M144.78 33.02l-2.54 0"/>
-</g>
-<text x="145.29" y="33.66" textLength="4.68" lengthAdjust="spacingAndGlyphs" class="a">TX_N</text>
-<text x="143.51" y="32.66" text-anchor="middle" class="b">2</text>
-<text x="154.63" y="31.39" text-anchor="middle" class="a">U4</text>
-<text x="155.21" y="33.38" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">PHY</text>
-<text x="142.24" y="30.77" textLength="6.37" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LINE_A</text>
-<text x="182.88" y="40.93" textLength="6.37" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LINE_A</text>
-<text x="182.88" y="38.39" textLength="7.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">EXP_OE</text>
-<text x="182.88" y="35.85" textLength="11.94" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">FLASH_WP_N</text>
-<text x="182.88" y="33.31" textLength="9.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">FLASH_CS</text>
-<text x="182.88" y="30.77" textLength="10.85" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">HUB_RESET</text>
-<text x="182.88" y="43.47" textLength="6.55" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LINE_B</text>
-<text x="60.96" y="33.31" textLength="11.94" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">FLASH_WP_N</text>
-<text x="101.6" y="30.77" textLength="7.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">EXP_OE</text>
-<text x="142.24" y="33.31" textLength="6.55" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">LINE_B</text>
-<text x="60.96" y="30.77" textLength="9.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">FLASH_CS</text>
-<text x="20.32" y="30.77" textLength="10.85" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">HUB_RESET</text>
 </svg>

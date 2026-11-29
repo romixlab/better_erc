@@ -76,7 +76,8 @@ const PICTURE_OPTIONS: &[&str] = &[
 ];
 
 /// What is done to a picture after kicad-cli draws it, in the cache key: a change here draws every picture again
-const PICTURE_STEPS: &str = "crop 4 mm, shrink 0.01 mm, relative steps, joined groups, text as text, groups written lazily, colour classes";
+const PICTURE_STEPS: &str =
+    "crop 4 mm, shrink to 0.01 mm units, text as text, classes, one path per paint, repeats as use";
 
 /// Netlists and pictures of what changed: what `just netlists` does, on purpose.
 pub fn generate_netlists(themes: &Themes) -> Result<(), PictureError> {
@@ -152,7 +153,9 @@ fn draw(config: &Path, theme: &str, sch_path: &Path, folder: &Path, file_name: &
     fs::copy(&drawn, &path).unwrap_or_else(|e| panic!("{file_name} in {theme}: {status:?}, {e}"));
     fs::remove_file(&drawn).unwrap();
     let svg = fs::read_to_string(&path).unwrap();
-    fs::write(&path, shrink::shrink(&crop::crop(&svg))).unwrap();
+    let small =
+        shrink::shrink(&crop::crop(&svg)).unwrap_or_else(|e| panic!("{file_name} in {theme}: {e}"));
+    fs::write(&path, small).unwrap();
 }
 
 fn export(pictures: Option<(&Themes, &Path)>) {

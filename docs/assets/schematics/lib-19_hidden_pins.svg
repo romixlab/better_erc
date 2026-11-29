@@ -1,51 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="147.00mm" height="22.49mm" viewBox="28.3800 39.1309 147.0039 22.4891" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#6E6E6E}.c{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M113.65 44.92l-1.27 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="147.00mm" height="22.49mm" viewBox="2838 3913 14700 2249" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">A</text>
+<text x="-55" y="-36" class="c">1</text>
 </g>
-<text x="114.16" y="45.55" class="a">A</text>
-<text x="113.02" y="44.56" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M120 56.35l0 1.27"/>
 </g>
-<text transform="rotate(-90 120 55.84)" x="120" y="56.48" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 119.64 56.98)" x="119.64" y="56.98" text-anchor="middle" class="b">3</text>
-<text x="122.13" y="50.88" text-anchor="middle" class="a">U3</text>
-<text x="126.18" y="52.88" textLength="10.85" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">TPD6S300A</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M33.65 44.92l-1.27 0"/>
+</defs>
+<path class="a" d="M12000 5635v127M4000 5635v127M7365 4492h-127m762 1143v127M15365 4492h-127m762 1143v127"/>
+<use href="#a" x="11365" y="4492"/>
+<use href="#a" x="3365" y="4492"/>
+<g transform="scale(1.15 1)">
+<text x="10620" y="5089" class="d">U3</text>
+<text x="10972" y="5289" class="e">TPD6S300A</text>
+<text x="3663" y="5089" class="d">U1</text>
+<text x="4016" y="5289" class="e">TPD6S300A</text>
+<text x="6449" y="4556" class="b">A</text>
+<text x="6350" y="4456" class="c">2</text>
+<text x="7142" y="5089" class="d">U2</text>
+<text x="7494" y="5289" class="e">TPD6S300A</text>
+<text x="13405" y="4556" class="b">A</text>
+<text x="13305" y="4456" class="c">1</text>
+<text x="14098" y="5089" class="d">U4</text>
+<text x="14450" y="5289" class="e">TPD6S300A</text>
 </g>
-<text x="34.16" y="45.55" class="a">A</text>
-<text x="33.02" y="44.56" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M40 56.35l0 1.27"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-4856" y="12064" class="b">GND</text>
+<text x="-4956" y="11964" class="c">3</text>
+<text x="-4856" y="4064" class="b">GND</text>
+<text x="-4956" y="3964" class="c">3</text>
+<text x="-4856" y="8064" class="b">GND</text>
+<text x="-4956" y="7964" class="c">3</text>
+<text x="-4856" y="16064" class="b">GND</text>
+<text x="-4956" y="15964" class="c">3</text>
 </g>
-<text transform="rotate(-90 40 55.84)" x="40" y="56.48" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 39.64 56.98)" x="39.64" y="56.98" text-anchor="middle" class="b">3</text>
-<text x="42.13" y="50.88" text-anchor="middle" class="a">U1</text>
-<text x="46.18" y="52.88" textLength="10.85" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">TPD6S300A</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M73.65 44.92l-1.27 0"/>
-</g>
-<text x="74.16" y="45.55" class="a">A</text>
-<text x="73.02" y="44.56" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M80 56.35l0 1.27"/>
-</g>
-<text transform="rotate(-90 80 55.84)" x="80" y="56.48" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 79.64 56.98)" x="79.64" y="56.98" text-anchor="middle" class="b">3</text>
-<text x="82.13" y="50.88" text-anchor="middle" class="a">U2</text>
-<text x="86.18" y="52.88" textLength="10.85" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">TPD6S300A</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M153.65 44.92l-1.27 0"/>
-</g>
-<text x="154.16" y="45.55" class="a">A</text>
-<text x="153.01" y="44.56" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M160 56.35l0 1.27"/>
-</g>
-<text transform="rotate(-90 160 55.84)" x="160" y="56.48" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 159.64 56.98)" x="159.64" y="56.98" text-anchor="middle" class="b">3</text>
-<text x="162.13" y="50.88" text-anchor="middle" class="a">U4</text>
-<text x="166.18" y="52.88" textLength="10.85" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">TPD6S300A</text>
 </svg>

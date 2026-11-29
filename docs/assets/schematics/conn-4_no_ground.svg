@@ -1,437 +1,263 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="312.89mm" height="28.15mm" viewBox="14.4491 16.5909 312.8872 28.1486" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#6E6E6E}.c{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M270 26.19l0 0"/>
-</g>
-<text transform="rotate(-90 270 25.68)" x="270" y="26.32" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">+5V</text>
-<text transform="rotate(-90 269.64 26.19)" x="269.64" y="26.19" text-anchor="middle" class="b">1</text>
-<text x="270" y="26.82" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+5V</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 24.41)" x="22.38" y="25.05" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 22.02 24.92)" x="22.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.38 27.46l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 26.95)" x="22.38" y="27.59" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">+5V</text>
-<text transform="rotate(-90 22.02 27.46)" x="22.02" y="27.46" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="28.09" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+5V</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 39.65)" x="22.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 22.02 40.16)" x="22.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 22.38l-1.27 0"/>
-</g>
-<text x="24.16" y="23.02" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">TXD</text>
-<text x="23.02" y="22.02" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 24.92l-1.27 0"/>
-</g>
-<text x="24.16" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="23.02" y="24.56" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 27.46l-1.27 0"/>
-</g>
-<text x="24.16" y="28.09" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VCC</text>
-<text x="23.02" y="27.1" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 30l-1.27 0"/>
-</g>
-<text x="24.16" y="30.64" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">RXD</text>
-<text x="23.02" y="29.64" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 32.54l-1.27 0"/>
-</g>
-<text x="24.16" y="33.17" textLength="3.23" lengthAdjust="spacingAndGlyphs" class="a">VIO</text>
-<text x="23.02" y="32.18" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 35.08l-1.27 0"/>
-</g>
-<text x="24.16" y="35.72" textLength="4.92" lengthAdjust="spacingAndGlyphs" class="a">CANL</text>
-<text x="23.02" y="34.72" text-anchor="middle" class="b">6</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 37.62l-1.27 0"/>
-</g>
-<text x="24.16" y="38.26" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">CANH</text>
-<text x="23.02" y="37.26" text-anchor="middle" class="b">7</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 40.16l-1.27 0"/>
-</g>
-<text x="24.16" y="40.8" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">STB</text>
-<text x="23.02" y="39.8" text-anchor="middle" class="b">8</text>
-<text x="32.13" y="30.89" text-anchor="middle" class="a">U1</text>
-<text x="35.61" y="32.88" textLength="9.7" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">TCAN1042</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.38 32.54l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 32.03)" x="22.38" y="32.67" textLength="5.28" lengthAdjust="spacingAndGlyphs" class="a">+3V3</text>
-<text transform="rotate(-90 22.02 32.54)" x="22.02" y="32.54" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="33.17" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M166.38 27.46l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 26.95)" x="166.38" y="27.59" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 27.46)" x="166.02" y="27.46" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="28.09" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 22.38l-1.27 0"/>
-</g>
-<text x="120.16" y="23.02" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">TXD</text>
-<text x="119.02" y="22.02" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 24.92l-1.27 0"/>
-</g>
-<text x="120.16" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="119.02" y="24.56" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 27.46l-1.27 0"/>
-</g>
-<text x="120.16" y="28.09" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VCC</text>
-<text x="119.02" y="27.1" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 30l-1.27 0"/>
-</g>
-<text x="120.16" y="30.64" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">RXD</text>
-<text x="119.02" y="29.64" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 32.54l-1.27 0"/>
-</g>
-<text x="120.16" y="33.17" textLength="3.23" lengthAdjust="spacingAndGlyphs" class="a">VIO</text>
-<text x="119.02" y="32.18" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 35.08l-1.27 0"/>
-</g>
-<text x="120.16" y="35.72" textLength="4.92" lengthAdjust="spacingAndGlyphs" class="a">CANL</text>
-<text x="119.02" y="34.72" text-anchor="middle" class="b">6</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 37.62l-1.27 0"/>
-</g>
-<text x="120.16" y="38.26" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">CANH</text>
-<text x="119.02" y="37.26" text-anchor="middle" class="b">7</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 40.16l-1.27 0"/>
-</g>
-<text x="120.16" y="40.8" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">STB</text>
-<text x="119.02" y="39.8" text-anchor="middle" class="b">8</text>
-<text x="128.13" y="30.89" text-anchor="middle" class="a">U2</text>
-<text x="131.61" y="32.88" textLength="9.7" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">TCAN1042</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M167.65 22.38l-1.27 0"/>
-</g>
-<text x="168.16" y="23.02" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_1</text>
-<text x="167.01" y="22.02" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M167.65 24.92l-1.27 0"/>
-</g>
-<text x="168.16" y="25.55" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_2</text>
-<text x="167.01" y="24.56" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M167.65 27.46l-1.27 0"/>
-</g>
-<text x="168.16" y="28.09" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_3</text>
-<text x="167.01" y="27.1" text-anchor="middle" class="b">3</text>
-<text x="175.95" y="25.89" text-anchor="middle" class="a">J2</text>
-<text x="185.57" y="27.89" textLength="21.61" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">Screw_Terminal_01x03</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M118.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 118.38 39.65)" x="118.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 118.02 40.16)" x="118.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="118.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M78 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 78 27.97)" x="78" y="28.6" textLength="5.4" lengthAdjust="spacingAndGlyphs" text-anchor="end" class="a">Pin_1</text>
-<text transform="rotate(-90 77.64 26.82)" x="77.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M78 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 78 32.03)" x="78" y="32.67" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_2</text>
-<text transform="rotate(-90 77.64 33.17)" x="77.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="78" y="35.88" text-anchor="middle" class="a">J1</text>
-<text x="78" y="37.88" textLength="21.61" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">Screw_Terminal_01x02</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M318 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 318 33.3)" x="318" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 317.64 33.81)" x="317.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="318" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M270 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 269.64 26.82)" x="269.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M270 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 269.64 33.17)" x="269.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="272.1" y="29.64" text-anchor="middle" class="a">C1</text>
-<text x="273.25" y="31.64" textLength="4.98" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">100n</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M270 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 270 33.3)" x="270" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 269.64 33.81)" x="269.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="270" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M318 26.19l0 0"/>
-</g>
-<text transform="rotate(-90 318 25.68)" x="318" y="26.32" textLength="5.28" lengthAdjust="spacingAndGlyphs" class="a">+3V3</text>
-<text transform="rotate(-90 317.64 26.19)" x="317.64" y="26.19" text-anchor="middle" class="b">1</text>
-<text x="318" y="26.82" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M318 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 317.64 26.82)" x="317.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M318 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 317.64 33.17)" x="317.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="320.1" y="29.64" text-anchor="middle" class="a">C2</text>
-<text x="321.25" y="31.64" textLength="4.98" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">100n</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M222 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 222 27.97)" x="222" y="28.6" textLength="5.4" lengthAdjust="spacingAndGlyphs" text-anchor="end" class="a">Pin_1</text>
-<text transform="rotate(-90 221.64 26.82)" x="221.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M222 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 222 32.03)" x="222" y="32.67" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_2</text>
-<text transform="rotate(-90 221.64 33.17)" x="221.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="223.95" y="29.64" text-anchor="middle" class="a">J3</text>
-<text x="228.64" y="31.64" textLength="11.75" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">Conn_01x02</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M118.38 27.46l0 0"/>
-</g>
-<text transform="rotate(-90 118.38 26.95)" x="118.38" y="27.59" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">+5V</text>
-<text transform="rotate(-90 118.02 27.46)" x="118.02" y="27.46" text-anchor="middle" class="b">1</text>
-<text x="118.38" y="28.09" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+5V</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M118.38 32.54l0 0"/>
-</g>
-<text transform="rotate(-90 118.38 32.03)" x="118.38" y="32.67" textLength="5.28" lengthAdjust="spacingAndGlyphs" class="a">+3V3</text>
-<text transform="rotate(-90 118.02 32.54)" x="118.02" y="32.54" text-anchor="middle" class="b">1</text>
-<text x="118.38" y="33.17" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M118.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 118.38 24.41)" x="118.38" y="25.05" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 118.02 24.92)" x="118.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="118.38" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<text x="166.38" y="22.67" textLength="7.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN2_H</text>
-<text x="78" y="26.48" textLength="7.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN1_H</text>
-<text x="166.38" y="25.21" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN2_L</text>
-<text x="118.38" y="35.37" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN2_L</text>
-<text x="118.38" y="22.67" textLength="8.25" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN2_TX</text>
-<text x="22.38" y="35.37" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN1_L</text>
-<text x="22.38" y="37.91" textLength="7.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN1_H</text>
-<text x="118.38" y="30.29" textLength="8.55" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN2_RX</text>
-<text x="22.38" y="30.29" textLength="8.55" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN1_RX</text>
-<text x="118.38" y="37.91" textLength="7.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN2_H</text>
-<text x="22.38" y="22.67" textLength="8.25" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN1_TX</text>
-<text x="78" y="34.1" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CAN1_L</text>
-<text x="272.1" y="29.64" text-anchor="middle" class="a">C1</text>
-<text x="273.25" y="31.64" textLength="4.98" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">100n</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M270 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 269.64 26.82)" x="269.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M270 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 269.64 33.17)" x="269.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="270" y="26.82" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+5V</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M270 26.19l0 0"/>
-</g>
-<text transform="rotate(-90 270 25.68)" x="270" y="26.32" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">+5V</text>
-<text transform="rotate(-90 269.64 26.19)" x="269.64" y="26.19" text-anchor="middle" class="b">1</text>
-<text x="270" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M270 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 270 33.3)" x="270" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 269.64 33.81)" x="269.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="318" y="26.82" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M318 26.19l0 0"/>
-</g>
-<text transform="rotate(-90 318 25.68)" x="318" y="26.32" textLength="5.28" lengthAdjust="spacingAndGlyphs" class="a">+3V3</text>
-<text transform="rotate(-90 317.64 26.19)" x="317.64" y="26.19" text-anchor="middle" class="b">1</text>
-<text x="320.1" y="29.64" text-anchor="middle" class="a">C2</text>
-<text x="321.25" y="31.64" textLength="4.98" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">100n</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M318 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 317.64 26.82)" x="317.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M318 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 317.64 33.17)" x="317.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="318" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M318 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 318 33.3)" x="318" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 317.64 33.81)" x="317.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="118.38" y="33.17" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M118.38 32.54l0 0"/>
-</g>
-<text transform="rotate(-90 118.38 32.03)" x="118.38" y="32.67" textLength="5.28" lengthAdjust="spacingAndGlyphs" class="a">+3V3</text>
-<text transform="rotate(-90 118.02 32.54)" x="118.02" y="32.54" text-anchor="middle" class="b">1</text>
-<text x="118.38" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M118.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 118.38 24.41)" x="118.38" y="25.05" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 118.02 24.92)" x="118.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="118.38" y="28.09" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+5V</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M118.38 27.46l0 0"/>
-</g>
-<text transform="rotate(-90 118.38 26.95)" x="118.38" y="27.59" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">+5V</text>
-<text transform="rotate(-90 118.02 27.46)" x="118.02" y="27.46" text-anchor="middle" class="b">1</text>
-<text x="118.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M118.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 118.38 39.65)" x="118.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 118.02 40.16)" x="118.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="175.95" y="25.89" text-anchor="middle" class="a">J2</text>
-<text x="185.57" y="27.89" textLength="21.61" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">Screw_Terminal_01x03</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M167.65 22.38l-1.27 0"/>
-</g>
-<text x="168.16" y="23.02" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_1</text>
-<text x="167.01" y="22.02" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M167.65 24.92l-1.27 0"/>
-</g>
-<text x="168.16" y="25.55" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_2</text>
-<text x="167.01" y="24.56" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M167.65 27.46l-1.27 0"/>
-</g>
-<text x="168.16" y="28.09" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_3</text>
-<text x="167.01" y="27.1" text-anchor="middle" class="b">3</text>
-<text x="128.13" y="30.89" text-anchor="middle" class="a">U2</text>
-<text x="131.61" y="32.88" textLength="9.7" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">TCAN1042</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 22.38l-1.27 0"/>
-</g>
-<text x="120.16" y="23.02" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">TXD</text>
-<text x="119.02" y="22.02" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 24.92l-1.27 0"/>
-</g>
-<text x="120.16" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="119.02" y="24.56" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 27.46l-1.27 0"/>
-</g>
-<text x="120.16" y="28.09" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VCC</text>
-<text x="119.02" y="27.1" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 30l-1.27 0"/>
-</g>
-<text x="120.16" y="30.64" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">RXD</text>
-<text x="119.02" y="29.64" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 32.54l-1.27 0"/>
-</g>
-<text x="120.16" y="33.17" textLength="3.23" lengthAdjust="spacingAndGlyphs" class="a">VIO</text>
-<text x="119.02" y="32.18" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 35.08l-1.27 0"/>
-</g>
-<text x="120.16" y="35.72" textLength="4.92" lengthAdjust="spacingAndGlyphs" class="a">CANL</text>
-<text x="119.02" y="34.72" text-anchor="middle" class="b">6</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 37.62l-1.27 0"/>
-</g>
-<text x="120.16" y="38.26" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">CANH</text>
-<text x="119.02" y="37.26" text-anchor="middle" class="b">7</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.65 40.16l-1.27 0"/>
-</g>
-<text x="120.16" y="40.8" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">STB</text>
-<text x="119.02" y="39.8" text-anchor="middle" class="b">8</text>
-<text x="166.38" y="28.09" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M166.38 27.46l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 26.95)" x="166.38" y="27.59" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 27.46)" x="166.02" y="27.46" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="33.17" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.38 32.54l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 32.03)" x="22.38" y="32.67" textLength="5.28" lengthAdjust="spacingAndGlyphs" class="a">+3V3</text>
-<text transform="rotate(-90 22.02 32.54)" x="22.02" y="32.54" text-anchor="middle" class="b">1</text>
-<text x="32.13" y="30.89" text-anchor="middle" class="a">U1</text>
-<text x="35.61" y="32.88" textLength="9.7" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">TCAN1042</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 22.38l-1.27 0"/>
-</g>
-<text x="24.16" y="23.02" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">TXD</text>
-<text x="23.02" y="22.02" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 24.92l-1.27 0"/>
-</g>
-<text x="24.16" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="23.02" y="24.56" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 27.46l-1.27 0"/>
-</g>
-<text x="24.16" y="28.09" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VCC</text>
-<text x="23.02" y="27.1" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 30l-1.27 0"/>
-</g>
-<text x="24.16" y="30.64" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">RXD</text>
-<text x="23.02" y="29.64" text-anchor="middle" class="b">4</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 32.54l-1.27 0"/>
-</g>
-<text x="24.16" y="33.17" textLength="3.23" lengthAdjust="spacingAndGlyphs" class="a">VIO</text>
-<text x="23.02" y="32.18" text-anchor="middle" class="b">5</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 35.08l-1.27 0"/>
-</g>
-<text x="24.16" y="35.72" textLength="4.92" lengthAdjust="spacingAndGlyphs" class="a">CANL</text>
-<text x="23.02" y="34.72" text-anchor="middle" class="b">6</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 37.62l-1.27 0"/>
-</g>
-<text x="24.16" y="38.26" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">CANH</text>
-<text x="23.02" y="37.26" text-anchor="middle" class="b">7</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M23.65 40.16l-1.27 0"/>
-</g>
-<text x="24.16" y="40.8" textLength="3.65" lengthAdjust="spacingAndGlyphs" class="a">STB</text>
-<text x="23.02" y="39.8" text-anchor="middle" class="b">8</text>
-<text x="22.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 39.65)" x="22.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 22.02 40.16)" x="22.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="28.09" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+5V</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.38 27.46l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 26.95)" x="22.38" y="27.59" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">+5V</text>
-<text transform="rotate(-90 22.02 27.46)" x="22.02" y="27.46" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M22.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 24.41)" x="22.38" y="25.05" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 22.02 24.92)" x="22.02" y="24.92" text-anchor="middle" class="b">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="312.89mm" height="28.15mm" viewBox="1445 1659 31289 2815" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#4A4A4A;text-anchor:middle}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:none;stroke:#966C00;stroke-width:15.24}.e{fill:#1A1A1A;text-anchor:middle}.f{fill:#1A1A1A;text-anchor:end}</style>
+<defs>
+<g id="a">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+5V</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+5V</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="c">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">TXD</text>
+<text x="-55" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="d">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="-55" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="e">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VCC</text>
+<text x="-55" y="-36" class="c">3</text>
+</g>
+</g>
+<g id="f">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">RXD</text>
+<text x="-55" y="-36" class="c">4</text>
+</g>
+</g>
+<g id="g">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="63" class="b">VIO</text>
+<text x="-55" y="-36" class="c">5</text>
+</g>
+</g>
+<g id="h">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">CANL</text>
+<text x="-55" y="-36" class="c">6</text>
+</g>
+</g>
+<g id="i">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">CANH</text>
+<text x="-55" y="-36" class="c">7</text>
+</g>
+</g>
+<g id="j">
+<g transform="scale(1.15 1)">
+<text x="0" y="63" class="a">+3V3</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+3V3</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="k">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_1</text>
+<text x="-55" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="l">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_2</text>
+<text x="-55" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="m">
+<path class="d" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-44" y="63" class="f">Pin_1</text>
+<text x="55" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="n">
+<path class="d" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<path class="d" d="M2365 4016h-127m9727 0h-127M16765 2746h-127M7800 3254v127M27000 3254v127m4800-127v127M22200 3254v127m4800-127v127m4800-127v127M16765 2746h-127M11965 4016h-127m-9473 0h-127"/>
+<use href="#a" x="27000" y="2619"/>
+<use href="#b" x="2238" y="2492"/>
+<use href="#a" x="2238" y="2746"/>
+<use href="#b" x="2238" y="4016"/>
+<use href="#c" x="2365" y="2238"/>
+<use href="#d" x="2365" y="2492"/>
+<use href="#e" x="2365" y="2746"/>
+<use href="#f" x="2365" y="3000"/>
+<use href="#g" x="2365" y="3254"/>
+<use href="#h" x="2365" y="3508"/>
+<use href="#i" x="2365" y="3762"/>
+<use href="#j" x="2238" y="3254"/>
+<use href="#b" x="16638" y="2746"/>
+<use href="#c" x="11965" y="2238"/>
+<use href="#d" x="11965" y="2492"/>
+<use href="#e" x="11965" y="2746"/>
+<use href="#f" x="11965" y="3000"/>
+<use href="#g" x="11965" y="3254"/>
+<use href="#h" x="11965" y="3508"/>
+<use href="#i" x="11965" y="3762"/>
+<use href="#k" x="16765" y="2238"/>
+<use href="#l" x="16765" y="2492"/>
+<use href="#b" x="11838" y="4016"/>
+<use href="#m" x="7800" y="2746"/>
+<use href="#b" x="31800" y="3381"/>
+<use href="#n" x="27000" y="2746"/>
+<use href="#b" x="27000" y="3381"/>
+<use href="#n" x="31800" y="2746"/>
+<use href="#m" x="22200" y="2746"/>
+<use href="#a" x="11838" y="2746"/>
+<use href="#j" x="11838" y="3254"/>
+<use href="#n" x="27000" y="2746"/>
+<use href="#n" x="31800" y="2746"/>
+<use href="#k" x="16765" y="2238"/>
+<use href="#l" x="16765" y="2492"/>
+<use href="#c" x="11965" y="2238"/>
+<use href="#d" x="11965" y="2492"/>
+<use href="#e" x="11965" y="2746"/>
+<use href="#f" x="11965" y="3000"/>
+<use href="#g" x="11965" y="3254"/>
+<use href="#h" x="11965" y="3508"/>
+<use href="#i" x="11965" y="3762"/>
+<use href="#c" x="2365" y="2238"/>
+<use href="#d" x="2365" y="2492"/>
+<use href="#e" x="2365" y="2746"/>
+<use href="#f" x="2365" y="3000"/>
+<use href="#g" x="2365" y="3254"/>
+<use href="#h" x="2365" y="3508"/>
+<use href="#i" x="2365" y="3762"/>
+<g transform="scale(1.15 1)">
+<text x="2101" y="4080" class="b">STB</text>
+<text x="2002" y="3980" class="c">8</text>
+<text x="2794" y="3089" class="e">U1</text>
+<text x="3097" y="3289" class="a">TCAN1042</text>
+<text x="10449" y="4080" class="b">STB</text>
+<text x="10350" y="3980" class="c">8</text>
+<text x="11142" y="3089" class="e">U2</text>
+<text x="11444" y="3289" class="a">TCAN1042</text>
+<text x="14623" y="2810" class="b">Pin_3</text>
+<text x="14523" y="2710" class="c">3</text>
+<text x="15300" y="2589" class="e">J2</text>
+<text x="16137" y="2789" textLength="1879" lengthAdjust="spacingAndGlyphs" class="a">Screw_Terminal_01x03</text>
+<text x="6783" y="3589" class="e">J1</text>
+<text x="6783" y="3789" textLength="1879" lengthAdjust="spacingAndGlyphs" class="a">Screw_Terminal_01x02</text>
+<text x="23661" y="2964" class="e">C1</text>
+<text x="23761" y="3164" class="a">100n</text>
+<text x="27652" y="2683" class="a">+3V3</text>
+<text x="27835" y="2964" class="e">C2</text>
+<text x="27935" y="3164" class="a">100n</text>
+<text x="19474" y="2964" class="e">J3</text>
+<text x="19882" y="3164" class="a">Conn_01x02</text>
+<text x="10294" y="2556" class="a">GND</text>
+<text x="14468" y="2267" class="e">CAN2_H</text>
+<text x="6783" y="2648" class="e">CAN1_H</text>
+<text x="14468" y="2521" class="e">CAN2_L</text>
+<text x="10294" y="3537" class="e">CAN2_L</text>
+<text x="10294" y="2267" class="e">CAN2_TX</text>
+<text x="1946" y="3537" class="e">CAN1_L</text>
+<text x="1946" y="3791" class="e">CAN1_H</text>
+<text x="10294" y="3029" class="e">CAN2_RX</text>
+<text x="1946" y="3029" class="e">CAN1_RX</text>
+<text x="10294" y="3791" class="e">CAN2_H</text>
+<text x="1946" y="2267" class="e">CAN1_TX</text>
+<text x="6783" y="3410" class="e">CAN1_L</text>
+<text x="23661" y="2964" class="e">C1</text>
+<text x="23761" y="3164" class="a">100n</text>
+<text x="23478" y="2683" class="a">+5V</text>
+<text x="23478" y="3445" class="a">GND</text>
+<text x="27652" y="2683" class="a">+3V3</text>
+<text x="27835" y="2964" class="e">C2</text>
+<text x="27935" y="3164" class="a">100n</text>
+<text x="27652" y="3445" class="a">GND</text>
+<text x="10294" y="3317" class="a">+3V3</text>
+<text x="10294" y="2556" class="a">GND</text>
+<text x="10294" y="2810" class="a">+5V</text>
+<text x="10294" y="4080" class="a">GND</text>
+<text x="15300" y="2589" class="e">J2</text>
+<text x="16137" y="2789" textLength="1879" lengthAdjust="spacingAndGlyphs" class="a">Screw_Terminal_01x03</text>
+<text x="14623" y="2810" class="b">Pin_3</text>
+<text x="14523" y="2710" class="c">3</text>
+<text x="11142" y="3089" class="e">U2</text>
+<text x="11444" y="3289" class="a">TCAN1042</text>
+<text x="10449" y="4080" class="b">STB</text>
+<text x="10350" y="3980" class="c">8</text>
+<text x="14468" y="2810" class="a">GND</text>
+<text x="1946" y="3317" class="a">+3V3</text>
+<text x="2794" y="3089" class="e">U1</text>
+<text x="3097" y="3289" class="a">TCAN1042</text>
+<text x="2101" y="4080" class="b">STB</text>
+<text x="2002" y="3980" class="c">8</text>
+<text x="1946" y="4080" class="a">GND</text>
+<text x="1946" y="2810" class="a">+5V</text>
+<text x="1946" y="2556" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-2785" y="7864" class="b">Pin_2</text>
+<text x="-2884" y="7764" class="c">2</text>
+<text x="-2884" y="26964" class="c">2</text>
+<text x="-2233" y="31864" class="b">+3V3</text>
+<text x="-2277" y="31764" class="c">1</text>
+<text x="-2884" y="31764" class="c">2</text>
+<text x="-2785" y="22264" class="b">Pin_2</text>
+<text x="-2884" y="22164" class="c">2</text>
+<text x="-2123" y="11902" class="b">GND</text>
+<text x="-2167" y="11802" class="c">1</text>
+<text x="-2884" y="26964" class="c">2</text>
+<text x="-2233" y="27064" class="b">+5V</text>
+<text x="-2277" y="26964" class="c">1</text>
+<text x="-2896" y="27064" class="b">GND</text>
+<text x="-2940" y="26964" class="c">1</text>
+<text x="-2233" y="31864" class="b">+3V3</text>
+<text x="-2277" y="31764" class="c">1</text>
+<text x="-2884" y="31764" class="c">2</text>
+<text x="-2896" y="31864" class="b">GND</text>
+<text x="-2940" y="31764" class="c">1</text>
+<text x="-2785" y="11902" class="b">+3V3</text>
+<text x="-2830" y="11802" class="c">1</text>
+<text x="-2123" y="11902" class="b">GND</text>
+<text x="-2167" y="11802" class="c">1</text>
+<text x="-2343" y="11902" class="b">+5V</text>
+<text x="-2388" y="11802" class="c">1</text>
+<text x="-3448" y="11902" class="b">GND</text>
+<text x="-3492" y="11802" class="c">1</text>
+<text x="-2343" y="16702" class="b">GND</text>
+<text x="-2388" y="16602" class="c">1</text>
+<text x="-2785" y="2302" class="b">+3V3</text>
+<text x="-2830" y="2202" class="c">1</text>
+<text x="-3448" y="2302" class="b">GND</text>
+<text x="-3492" y="2202" class="c">1</text>
+<text x="-2343" y="2302" class="b">+5V</text>
+<text x="-2388" y="2202" class="c">1</text>
+<text x="-2123" y="2302" class="b">GND</text>
+<text x="-2167" y="2202" class="c">1</text>
+</g>
 </svg>

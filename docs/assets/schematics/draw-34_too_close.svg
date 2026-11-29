@@ -1,35 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="39.26mm" height="37.84mm" viewBox="31.5600 32.1395 39.2563 37.8450" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="59.94" y="48.26" width="2.03" height="5.08" rx="0" />
+<svg xmlns="http://www.w3.org/2000/svg" width="39.26mm" height="37.84mm" viewBox="3156 3214 3926 3785" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:none;stroke:#C8141C;stroke-width:15.24}.f{fill:none;stroke:#5A5A5A;stroke-width:15.24}.g{fill:none;stroke:#A77601;stroke-width:15.24;stroke-dasharray:167.64,60.96}.h{fill:#1A1A1A;text-anchor:end}.i{fill:#1A1A1A}</style>
+<path class="a" d="M5994 4826h203v508h-203z"/>
+<path class="b" d="M6096 4826v-254m0 762v254"/>
+<path class="e" d="M6096 6096v127h127l-127 127-127-127h127M6020 3937l76-127 76 127m-76 127v-254"/>
+<path class="f" d="M6096 5588v508m0-2032v508"/>
+<path class="g" d="M3556 4572h2413v1016h-2413z"/>
+<g transform="scale(1.15 1)">
+<text x="5639" y="5017" class="c">R1</text>
+<text x="5681" y="5271" class="d">10k</text>
+<text x="5313" y="6604" class="d">GND</text>
+<text x="5313" y="3747" class="d">+5V</text>
+<text x="5108" y="4794" class="h">Near</text>
+<text x="3755" y="5055" textLength="670" lengthAdjust="spacingAndGlyphs" class="i">Caution</text>
 </g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M60.96 48.26l0-2.54M60.96 53.34l0 2.54"/>
-</g>
-<text x="64.85" y="50.16" text-anchor="middle" class="a">R1</text>
-<text x="65.33" y="52.7" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">10k</text>
-<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.96,60.96 60.96,62.23 62.23,62.23 60.96,63.5 59.69,62.23 60.96,62.23 " />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M60.96 60.96l0 0"/>
-</g>
-<text x="61.1" y="66.04" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">GND</text>
-<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.2,39.37 60.96,38.1 " />
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.96,38.1 61.72,39.37 " />
-<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.96,40.64 60.96,38.1 " />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M60.96 40.64l0 0"/>
-</g>
-<text x="61.1" y="37.47" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+5V</text>
-<g style="fill:none;stroke:#5A5A5A;stroke-width:0.1524;">
-<path d="M60.96 55.88l0 5.08M60.96 40.64l0 5.08"/>
-</g>
-<g style="fill:none;stroke:#A77601;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="35.56" y="45.72" width="24.13" height="10.16" rx="0" />
-</g>
-<text x="58.74" y="47.94" textLength="4.56" lengthAdjust="spacingAndGlyphs" text-anchor="end" class="a">Near</text>
-<text x="43.18" y="50.55" textLength="7.7" lengthAdjust="spacingAndGlyphs" class="a">Caution</text>
 </svg>

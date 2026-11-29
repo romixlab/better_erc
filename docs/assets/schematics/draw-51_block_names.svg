@@ -1,83 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="140.08mm" height="121.63mm" viewBox="16.3200 19.5298 140.0800 121.6302" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="105.66" y="111.76" width="2.03" height="5.08" rx="0" />
+<svg xmlns="http://www.w3.org/2000/svg" width="140.08mm" height="121.63mm" viewBox="1632 1953 14008 12163" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:none;stroke:#6E6E6E;stroke-width:15.24;stroke-dasharray:167.64,60.96}.f{fill:#1A1A1A}.g{fill:#1A1A1A;font-size:400px}.h{fill:#1A1A1A;font-size:200px}</style>
+<path class="a" d="M10566 11176h203v508h-203zM2438 3556h203v508h-203zm8128 0h203v508h-203zm1270 0h203v508h-203zM3708 11176h203v508h-203zm-1270 0h203v508h-203z"/>
+<path class="b" d="M10668 11176v-254m0 762v254M2540 3556v-254m0 762v254m8128-762v-254m0 762v254m1270-762v-254m0 762v254M3810 11176v-254m0 762v254M2540 11176v-254m0 762v254"/>
+<path class="e" d="M3302 3556h5080v1016h-5080zm6858 9144h5080v1016h-5080zm0-7620h5080v1016h-5080zM2032 12700h5080v1016h-5080z"/>
+<g transform="scale(1.15 1)">
+<text x="9617" y="11367" class="c">U4</text>
+<text x="9665" y="11621" class="d">LDO</text>
+<text x="2550" y="3747" class="c">U1</text>
+<text x="2597" y="4001" class="d">LDO</text>
+<text x="9617" y="3747" class="c">U2</text>
+<text x="9665" y="4001" class="d">LDO</text>
+<text x="10709" y="3747" class="c">L1</text>
+<text x="10824" y="4001" class="d">10uH</text>
+<text x="3641" y="11367" class="c">L2</text>
+<text x="3783" y="11621" class="d">4.7uH</text>
+<text x="2550" y="11367" class="c">U3</text>
+<text x="2663" y="11621" class="d">BUCK</text>
+<text x="2954" y="3778" textLength="1017" lengthAdjust="spacingAndGlyphs" class="f">Information:</text>
+<text x="2954" y="3982" class="f">--</text>
+<text x="2954" y="4187" textLength="1049" lengthAdjust="spacingAndGlyphs" class="f">Linear 3.3 V</text>
+<text x="8917" y="12922" textLength="1017" lengthAdjust="spacingAndGlyphs" class="f">Information:</text>
+<text x="8917" y="13126" class="f">--</text>
+<text x="8917" y="13331" textLength="764" lengthAdjust="spacingAndGlyphs" class="f">U4 3.3 V</text>
+<text x="8917" y="5302" textLength="1017" lengthAdjust="spacingAndGlyphs" class="f">Information:</text>
+<text x="8917" y="5506" class="f">--</text>
+<text x="8917" y="5711" textLength="764" lengthAdjust="spacingAndGlyphs" class="f">U2 1.8 V</text>
+<text x="1850" y="12922" textLength="1017" lengthAdjust="spacingAndGlyphs" class="f">Information:</text>
+<text x="1850" y="13126" class="f">--</text>
+<text x="1850" y="13331" textLength="607" lengthAdjust="spacingAndGlyphs" class="f">U3 5 V</text>
+<text x="1767" y="10285" textLength="1565" lengthAdjust="spacingAndGlyphs" class="g">5V buck</text>
+<text x="8835" y="10540" textLength="2443" lengthAdjust="spacingAndGlyphs" class="h">$0.19 @25 · $0.12 @1k</text>
+<text x="8835" y="10285" class="g">3V3 LDO</text>
+<text x="1767" y="10540" textLength="2443" lengthAdjust="spacingAndGlyphs" class="h">$0.19 @25 · $0.12 @1k</text>
+<text x="1767" y="2665" textLength="3789" lengthAdjust="spacingAndGlyphs" class="g">3V8 DC-DC 500mA</text>
+<text x="8835" y="2920" textLength="2443" lengthAdjust="spacingAndGlyphs" class="h">$0.19 @25 · $0.12 @1k</text>
+<text x="8835" y="2665" class="g">1V8 LDO</text>
+<text x="1767" y="2920" textLength="2443" lengthAdjust="spacingAndGlyphs" class="h">$0.19 @25 · $0.12 @1k</text>
 </g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M106.68 111.76l0-2.54M106.68 116.84l0 2.54"/>
-</g>
-<text x="110.6" y="113.67" text-anchor="middle" class="a">U4</text>
-<text x="111.15" y="116.2" textLength="3.83" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">LDO</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="24.38" y="35.56" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M25.4 35.56l0-2.54M25.4 40.64l0 2.54"/>
-</g>
-<text x="29.32" y="37.47" text-anchor="middle" class="a">U1</text>
-<text x="29.87" y="40.01" textLength="3.83" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">LDO</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="105.66" y="35.56" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M106.68 35.56l0-2.54M106.68 40.64l0 2.54"/>
-</g>
-<text x="110.6" y="37.47" text-anchor="middle" class="a">U2</text>
-<text x="111.15" y="40.01" textLength="3.83" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">LDO</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="118.36" y="35.56" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M119.38 35.56l0-2.54M119.38 40.64l0 2.54"/>
-</g>
-<text x="123.15" y="37.47" text-anchor="middle" class="a">L1</text>
-<text x="124.48" y="40.01" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">10uH</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="37.08" y="111.76" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M38.1 111.76l0-2.54M38.1 116.84l0 2.54"/>
-</g>
-<text x="41.87" y="113.67" text-anchor="middle" class="a">L2</text>
-<text x="43.5" y="116.2" textLength="5.71" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">4.7uH</text>
-<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
-<rect x="24.38" y="111.76" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M25.4 111.76l0-2.54M25.4 116.84l0 2.54"/>
-</g>
-<text x="29.32" y="113.67" text-anchor="middle" class="a">U3</text>
-<text x="30.62" y="116.2" textLength="5.34" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">BUCK</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="33.02" y="35.56" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="33.97" y="37.78" textLength="11.69" lengthAdjust="spacingAndGlyphs" class="a">Information:</text>
-<text x="33.97" y="39.82" class="a">--</text>
-<text x="33.97" y="41.87" textLength="12.06" lengthAdjust="spacingAndGlyphs" class="a">Linear 3.3 V</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="101.6" y="127" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="102.55" y="129.22" textLength="11.69" lengthAdjust="spacingAndGlyphs" class="a">Information:</text>
-<text x="102.55" y="131.26" class="a">--</text>
-<text x="102.55" y="133.31" textLength="8.79" lengthAdjust="spacingAndGlyphs" class="a">U4 3.3 V</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="101.6" y="50.8" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="102.55" y="53.02" textLength="11.69" lengthAdjust="spacingAndGlyphs" class="a">Information:</text>
-<text x="102.55" y="55.06" class="a">--</text>
-<text x="102.55" y="57.11" textLength="8.79" lengthAdjust="spacingAndGlyphs" class="a">U2 1.8 V</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="20.32" y="127" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="21.27" y="129.22" textLength="11.69" lengthAdjust="spacingAndGlyphs" class="a">Information:</text>
-<text x="21.27" y="131.26" class="a">--</text>
-<text x="21.27" y="133.31" textLength="6.98" lengthAdjust="spacingAndGlyphs" class="a">U3 5 V</text>
-<text x="20.32" y="102.85" textLength="18" font-size="4" lengthAdjust="spacingAndGlyphs" class="a">5V buck</text>
-<text x="101.6" y="105.4" textLength="28.09" font-size="2" lengthAdjust="spacingAndGlyphs" class="a">$0.19 @25 · $0.12 @1k</text>
-<text x="101.6" y="102.85" textLength="19" font-size="4" lengthAdjust="spacingAndGlyphs" class="a">3V3 LDO</text>
-<text x="20.32" y="105.4" textLength="28.09" font-size="2" lengthAdjust="spacingAndGlyphs" class="a">$0.19 @25 · $0.12 @1k</text>
-<text x="20.32" y="26.65" textLength="43.57" font-size="4" lengthAdjust="spacingAndGlyphs" class="a">3V8 DC-DC 500mA</text>
-<text x="101.6" y="29.2" textLength="28.09" font-size="2" lengthAdjust="spacingAndGlyphs" class="a">$0.19 @25 · $0.12 @1k</text>
-<text x="101.6" y="26.65" textLength="19" font-size="4" lengthAdjust="spacingAndGlyphs" class="a">1V8 LDO</text>
-<text x="20.32" y="29.2" textLength="28.09" font-size="2" lengthAdjust="spacingAndGlyphs" class="a">$0.19 @25 · $0.12 @1k</text>
 </svg>

@@ -1,15 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="58.80mm" height="68.96mm" viewBox="16.3200 21.4000 58.8000 68.9600" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#9A9A9A}</style>
-<g style="fill:none;stroke:#E600A0;stroke-width:0.1524;stroke-dasharray:0.030480,0.609600;">
-<rect x="20.32" y="25.4" width="50.8" height="10.16" rx="0" />
+<svg xmlns="http://www.w3.org/2000/svg" width="58.80mm" height="68.96mm" viewBox="1632 2140 5880 6896" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E600A0;stroke-width:15.24;stroke-dasharray:3.05,60.96}.b{fill:#9A9A9A}.c{fill:none;stroke:#6E6E6E;stroke-width:15.24;stroke-dasharray:167.64,60.96}</style>
+<path class="a" d="M2032 2540h5080v1016h-5080zm0 2540h5080v1016h-5080z"/>
+<path class="c" d="M2032 7620h5080v1016h-5080z"/>
+<g transform="scale(1.15 1)">
+<text x="1850" y="2762" textLength="975" lengthAdjust="spacingAndGlyphs" class="b">See N1, N2</text>
+<text x="1850" y="5302" class="b">See N3</text>
+<text x="1850" y="7842" textLength="2910" lengthAdjust="spacingAndGlyphs" class="b">N9 is not a reference without See</text>
 </g>
-<text x="21.27" y="27.62" textLength="11.21" lengthAdjust="spacingAndGlyphs" class="a">See N1, N2</text>
-<g style="fill:none;stroke:#E600A0;stroke-width:0.1524;stroke-dasharray:0.030480,0.609600;">
-<rect x="20.32" y="50.8" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="21.27" y="53.02" textLength="7.1" lengthAdjust="spacingAndGlyphs" class="a">See N3</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="20.32" y="76.2" width="50.8" height="10.16" rx="0" />
-</g>
-<text x="21.27" y="78.42" textLength="33.46" lengthAdjust="spacingAndGlyphs" class="a">N9 is not a reference without See</text>
 </svg>

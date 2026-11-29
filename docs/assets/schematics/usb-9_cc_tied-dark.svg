@@ -1,1069 +1,509 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="359.13mm" height="96.26mm" viewBox="14.9328 12.9336 359.1336 96.2559" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#ECECEC}.b{fill:#9A9A9A}.c{fill:#D0D0D0}</style>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M270 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 270 33.3)" x="270" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 269.64 33.81)" x="269.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="270" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 39.65)" x="166.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 40.16)" x="166.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 24.41)" x="166.38" y="25.05" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 166.02 24.92)" x="166.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 45.24l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 44.73)" x="70.38" y="45.37" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 70.02 45.24)" x="70.02" y="45.24" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 42.7l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 42.19)" x="166.38" y="42.83" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 42.7)" x="166.02" y="42.7" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 22.38l-1.27 0"/>
-</g>
-<text x="312.16" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="311.01" y="22.02" text-anchor="middle" class="b">A1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 24.92l-1.27 0"/>
-</g>
-<text x="312.16" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="311.01" y="24.56" text-anchor="middle" class="b">A4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 27.46l-1.27 0"/>
-</g>
-<text x="312.16" y="28.09" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC1</text>
-<text x="311.01" y="27.1" text-anchor="middle" class="b">A5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 30l-1.27 0"/>
-</g>
-<text x="312.16" y="30.64" class="a">D+</text>
-<text x="311.01" y="29.64" text-anchor="middle" class="b">A6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 32.54l-1.27 0"/>
-</g>
-<text x="312.16" y="33.17" class="a">D-</text>
-<text x="311.01" y="32.18" text-anchor="middle" class="b">A7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 35.08l-1.27 0"/>
-</g>
-<text x="312.16" y="35.72" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU1</text>
-<text x="311.01" y="34.72" text-anchor="middle" class="b">A8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 37.62l-1.27 0"/>
-</g>
-<text x="312.16" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="311.01" y="37.26" text-anchor="middle" class="b">A9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 40.16l-1.27 0"/>
-</g>
-<text x="312.16" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="311.01" y="39.8" textLength="3.71" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">A12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 42.7l-1.27 0"/>
-</g>
-<text x="312.16" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="311.01" y="42.34" text-anchor="middle" class="b">B1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 45.24l-1.27 0"/>
-</g>
-<text x="312.16" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="311.01" y="44.88" text-anchor="middle" class="b">B4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 47.78l-1.27 0"/>
-</g>
-<text x="312.16" y="48.41" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC2</text>
-<text x="311.01" y="47.42" text-anchor="middle" class="b">B5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 50.32l-1.27 0"/>
-</g>
-<text x="312.16" y="50.95" class="a">D+</text>
-<text x="311.01" y="49.96" text-anchor="middle" class="b">B6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 52.86l-1.27 0"/>
-</g>
-<text x="312.16" y="53.49" class="a">D-</text>
-<text x="311.01" y="52.5" text-anchor="middle" class="b">B7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 55.4l-1.27 0"/>
-</g>
-<text x="312.16" y="56.03" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU2</text>
-<text x="311.01" y="55.04" text-anchor="middle" class="b">B8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 57.94l-1.27 0"/>
-</g>
-<text x="312.16" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="311.01" y="57.58" text-anchor="middle" class="b">B9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 60.48l-1.27 0"/>
-</g>
-<text x="312.16" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="311.01" y="60.12" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">B12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 63.02l-1.27 0"/>
-</g>
-<text x="312.16" y="63.66" textLength="6.8" lengthAdjust="spacingAndGlyphs" class="a">SHIELD</text>
-<text x="311.01" y="62.66" text-anchor="middle" class="b">S1</text>
-<text x="319.95" y="42.38" text-anchor="middle" class="a">J3</text>
-<text x="327.57" y="44.38" textLength="17.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">USB_C_Receptacle</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 57.94l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 57.43)" x="310.38" y="58.07" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 310.02 57.94)" x="310.02" y="57.94" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 60.48l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 59.97)" x="310.38" y="60.61" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 60.48)" x="310.02" y="60.48" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 42.7l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 42.19)" x="310.38" y="42.83" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 42.7)" x="310.02" y="42.7" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 45.24l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 44.73)" x="310.38" y="45.37" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 310.02 45.24)" x="310.02" y="45.24" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 63.02l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 62.51)" x="310.38" y="63.15" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 63.02)" x="310.02" y="63.02" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="63.66" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M270 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 269.64 26.82)" x="269.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M270 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 269.64 33.17)" x="269.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="272.1" y="29.64" text-anchor="middle" class="a">R3</text>
-<text x="272.58" y="31.64" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">5k1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M222 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 221.64 26.82)" x="221.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M222 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 221.64 33.17)" x="221.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="224.1" y="29.39" text-anchor="middle" class="a">R2</text>
-<text x="223.47" y="31.39" text-anchor="middle" class="c">0</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 22.38l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 21.87)" x="166.38" y="22.51" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 22.38)" x="166.02" y="22.38" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 37.62l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 37.11)" x="310.38" y="37.75" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 310.02 37.62)" x="310.02" y="37.62" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 24.41)" x="310.38" y="25.05" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 310.02 24.92)" x="310.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 39.65)" x="310.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 40.16)" x="310.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M366 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 365.64 26.82)" x="365.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M366 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 365.64 33.17)" x="365.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="368.1" y="29.64" text-anchor="middle" class="a">R4</text>
-<text x="368.58" y="31.64" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">5k1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 22.38l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 21.87)" x="310.38" y="22.51" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 22.38)" x="310.02" y="22.38" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M366 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 366 33.3)" x="366" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 365.64 33.81)" x="365.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="366" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 22.38l-1.27 0"/>
-</g>
-<text x="168.16" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="167.01" y="22.02" text-anchor="middle" class="b">A1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 24.92l-1.27 0"/>
-</g>
-<text x="168.16" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="167.01" y="24.56" text-anchor="middle" class="b">A4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 27.46l-1.27 0"/>
-</g>
-<text x="168.16" y="28.09" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC1</text>
-<text x="167.01" y="27.1" text-anchor="middle" class="b">A5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 30l-1.27 0"/>
-</g>
-<text x="168.16" y="30.64" class="a">D+</text>
-<text x="167.01" y="29.64" text-anchor="middle" class="b">A6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 32.54l-1.27 0"/>
-</g>
-<text x="168.16" y="33.17" class="a">D-</text>
-<text x="167.01" y="32.18" text-anchor="middle" class="b">A7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 35.08l-1.27 0"/>
-</g>
-<text x="168.16" y="35.72" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU1</text>
-<text x="167.01" y="34.72" text-anchor="middle" class="b">A8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 37.62l-1.27 0"/>
-</g>
-<text x="168.16" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="167.01" y="37.26" text-anchor="middle" class="b">A9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 40.16l-1.27 0"/>
-</g>
-<text x="168.16" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="167.01" y="39.8" textLength="3.71" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">A12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 42.7l-1.27 0"/>
-</g>
-<text x="168.16" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="167.01" y="42.34" text-anchor="middle" class="b">B1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 45.24l-1.27 0"/>
-</g>
-<text x="168.16" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="167.01" y="44.88" text-anchor="middle" class="b">B4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 47.78l-1.27 0"/>
-</g>
-<text x="168.16" y="48.41" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC2</text>
-<text x="167.01" y="47.42" text-anchor="middle" class="b">B5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 50.32l-1.27 0"/>
-</g>
-<text x="168.16" y="50.95" class="a">D+</text>
-<text x="167.01" y="49.96" text-anchor="middle" class="b">B6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 52.86l-1.27 0"/>
-</g>
-<text x="168.16" y="53.49" class="a">D-</text>
-<text x="167.01" y="52.5" text-anchor="middle" class="b">B7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 55.4l-1.27 0"/>
-</g>
-<text x="168.16" y="56.03" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU2</text>
-<text x="167.01" y="55.04" text-anchor="middle" class="b">B8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 57.94l-1.27 0"/>
-</g>
-<text x="168.16" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="167.01" y="57.58" text-anchor="middle" class="b">B9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 60.48l-1.27 0"/>
-</g>
-<text x="168.16" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="167.01" y="60.12" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">B12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 63.02l-1.27 0"/>
-</g>
-<text x="168.16" y="63.66" textLength="6.8" lengthAdjust="spacingAndGlyphs" class="a">SHIELD</text>
-<text x="167.01" y="62.66" text-anchor="middle" class="b">S1</text>
-<text x="175.95" y="42.38" text-anchor="middle" class="a">J2</text>
-<text x="183.57" y="44.38" textLength="17.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">USB_C_Receptacle</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 45.24l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 44.73)" x="166.38" y="45.37" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 166.02 45.24)" x="166.02" y="45.24" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 60.48l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 59.97)" x="166.38" y="60.61" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 60.48)" x="166.02" y="60.48" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 63.02l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 62.51)" x="166.38" y="63.15" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 63.02)" x="166.02" y="63.02" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="63.66" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 57.94l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 57.43)" x="166.38" y="58.07" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 166.02 57.94)" x="166.02" y="57.94" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 24.41)" x="22.38" y="25.05" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 22.02 24.92)" x="22.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 42.7l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 42.19)" x="70.38" y="42.83" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 42.7)" x="70.02" y="42.7" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 39.65)" x="70.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 40.16)" x="70.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 60.48l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 59.97)" x="70.38" y="60.61" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 60.48)" x="70.02" y="60.48" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 22.38l-1.27 0"/>
-</g>
-<text x="72.16" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="71.02" y="22.02" text-anchor="middle" class="b">A1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 24.92l-1.27 0"/>
-</g>
-<text x="72.16" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="71.02" y="24.56" text-anchor="middle" class="b">A4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 27.46l-1.27 0"/>
-</g>
-<text x="72.16" y="28.09" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC1</text>
-<text x="71.02" y="27.1" text-anchor="middle" class="b">A5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 30l-1.27 0"/>
-</g>
-<text x="72.16" y="30.64" class="a">D+</text>
-<text x="71.02" y="29.64" text-anchor="middle" class="b">A6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 32.54l-1.27 0"/>
-</g>
-<text x="72.16" y="33.17" class="a">D-</text>
-<text x="71.02" y="32.18" text-anchor="middle" class="b">A7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 35.08l-1.27 0"/>
-</g>
-<text x="72.16" y="35.72" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU1</text>
-<text x="71.02" y="34.72" text-anchor="middle" class="b">A8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 37.62l-1.27 0"/>
-</g>
-<text x="72.16" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="71.02" y="37.26" text-anchor="middle" class="b">A9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 40.16l-1.27 0"/>
-</g>
-<text x="72.16" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="71.02" y="39.8" textLength="3.71" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">A12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 42.7l-1.27 0"/>
-</g>
-<text x="72.16" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="71.02" y="42.34" text-anchor="middle" class="b">B1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 45.24l-1.27 0"/>
-</g>
-<text x="72.16" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="71.02" y="44.88" text-anchor="middle" class="b">B4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 47.78l-1.27 0"/>
-</g>
-<text x="72.16" y="48.41" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC2</text>
-<text x="71.02" y="47.42" text-anchor="middle" class="b">B5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 50.32l-1.27 0"/>
-</g>
-<text x="72.16" y="50.95" class="a">D+</text>
-<text x="71.02" y="49.96" text-anchor="middle" class="b">B6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 52.86l-1.27 0"/>
-</g>
-<text x="72.16" y="53.49" class="a">D-</text>
-<text x="71.02" y="52.5" text-anchor="middle" class="b">B7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 55.4l-1.27 0"/>
-</g>
-<text x="72.16" y="56.03" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU2</text>
-<text x="71.02" y="55.04" text-anchor="middle" class="b">B8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 57.94l-1.27 0"/>
-</g>
-<text x="72.16" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="71.02" y="57.58" text-anchor="middle" class="b">B9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 60.48l-1.27 0"/>
-</g>
-<text x="72.16" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="71.02" y="60.12" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">B12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 63.02l-1.27 0"/>
-</g>
-<text x="72.16" y="63.66" textLength="6.8" lengthAdjust="spacingAndGlyphs" class="a">SHIELD</text>
-<text x="71.02" y="62.66" text-anchor="middle" class="b">S1</text>
-<text x="79.95" y="42.38" text-anchor="middle" class="a">J1</text>
-<text x="87.57" y="44.38" textLength="17.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">USB_C_Receptacle</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 57.94l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 57.43)" x="70.38" y="58.07" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 70.02 57.94)" x="70.02" y="57.94" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 63.02l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 62.51)" x="70.38" y="63.15" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 63.02)" x="70.02" y="63.02" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="63.66" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 24.41)" x="70.38" y="25.05" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 70.02 24.92)" x="70.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 22.38l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 21.87)" x="70.38" y="22.51" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 22.38)" x="70.02" y="22.38" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 37.62l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 37.11)" x="70.38" y="37.75" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 70.02 37.62)" x="70.02" y="37.62" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M23.65 22.38l-1.27 0"/>
-</g>
-<text x="24.16" y="23.02" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VDD</text>
-<text x="23.02" y="22.02" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M23.65 24.92l-1.27 0"/>
-</g>
-<text x="24.16" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="23.02" y="24.56" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M23.65 27.46l-1.27 0"/>
-</g>
-<text x="24.16" y="28.09" textLength="13.81" lengthAdjust="spacingAndGlyphs" class="a">PA11/USB_DM</text>
-<text x="23.02" y="27.1" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M23.65 30l-1.27 0"/>
-</g>
-<text x="24.16" y="30.64" textLength="13.63" lengthAdjust="spacingAndGlyphs" class="a">PA12/USB_DP</text>
-<text x="23.02" y="29.64" text-anchor="middle" class="b">4</text>
-<text x="26.19" y="32.13" text-anchor="middle" class="a">U1</text>
-<text x="26.19" y="34.13" textLength="9.03" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">MCU_USB</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.38 22.38l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 21.87)" x="22.38" y="22.51" textLength="5.28" lengthAdjust="spacingAndGlyphs" class="a">+3V3</text>
-<text transform="rotate(-90 22.02 22.38)" x="22.02" y="22.38" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="23.02" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 37.62l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 37.11)" x="166.38" y="37.75" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 166.02 37.62)" x="166.02" y="37.62" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M126 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 125.64 26.82)" x="125.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M126 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 125.64 33.17)" x="125.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="128.1" y="29.64" text-anchor="middle" class="a">R1</text>
-<text x="128.58" y="31.64" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">5k1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M126 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 126 33.3)" x="126" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 125.64 33.81)" x="125.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="126" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M30 98.26l0-1.27"/>
-</g>
-<text transform="rotate(-90 29.64 97.62)" x="29.64" y="97.62" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M30 103.34l0 1.27"/>
-</g>
-<text transform="rotate(-90 29.64 103.97)" x="29.64" y="103.97" text-anchor="middle" class="b">2</text>
-<text x="32.1" y="100.39" text-anchor="middle" class="a">R5</text>
-<text x="32.58" y="102.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">5k1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M30 104.61l0 0"/>
-</g>
-<text transform="rotate(-90 30 104.1)" x="30" y="104.74" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 29.64 104.61)" x="29.64" y="104.61" text-anchor="middle" class="b">1</text>
-<text x="30" y="105.25" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<text x="70.38" y="27.75" textLength="5.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC_J1</text>
-<text x="70.38" y="48.07" textLength="5.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC_J1</text>
-<text x="166.38" y="27.75" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC1_J2</text>
-<text x="166.38" y="48.07" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC2_J2</text>
-<text x="126" y="26.48" textLength="5.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC_J1</text>
-<text x="366" y="26.48" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC1_J3</text>
-<text x="222" y="26.48" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC1_J2</text>
-<text x="30" y="97.28" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC2_J3</text>
-<text x="310.38" y="27.75" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC1_J3</text>
-<text x="310.38" y="48.07" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC2_J3</text>
-<text x="22.38" y="30.29" textLength="7.52" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">USB_DP</text>
-<text x="22.38" y="27.75" textLength="7.7" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">USB_DM</text>
-<text x="270" y="26.48" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC1_J2</text>
-<text x="222" y="34.1" textLength="7.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">CC2_J2</text>
-<text x="70.38" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 45.24l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 44.73)" x="70.38" y="45.37" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 70.02 45.24)" x="70.02" y="45.24" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 42.7l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 42.19)" x="70.38" y="42.83" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 42.7)" x="70.02" y="42.7" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 39.65)" x="70.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 40.16)" x="70.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 60.48l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 59.97)" x="70.38" y="60.61" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 60.48)" x="70.02" y="60.48" text-anchor="middle" class="b">1</text>
-<text x="79.95" y="42.38" text-anchor="middle" class="a">J1</text>
-<text x="87.57" y="44.38" textLength="17.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">USB_C_Receptacle</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 22.38l-1.27 0"/>
-</g>
-<text x="72.16" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="71.02" y="22.02" text-anchor="middle" class="b">A1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 24.92l-1.27 0"/>
-</g>
-<text x="72.16" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="71.02" y="24.56" text-anchor="middle" class="b">A4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 27.46l-1.27 0"/>
-</g>
-<text x="72.16" y="28.09" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC1</text>
-<text x="71.02" y="27.1" text-anchor="middle" class="b">A5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 30l-1.27 0"/>
-</g>
-<text x="72.16" y="30.64" class="a">D+</text>
-<text x="71.02" y="29.64" text-anchor="middle" class="b">A6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 32.54l-1.27 0"/>
-</g>
-<text x="72.16" y="33.17" class="a">D-</text>
-<text x="71.02" y="32.18" text-anchor="middle" class="b">A7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 35.08l-1.27 0"/>
-</g>
-<text x="72.16" y="35.72" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU1</text>
-<text x="71.02" y="34.72" text-anchor="middle" class="b">A8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 37.62l-1.27 0"/>
-</g>
-<text x="72.16" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="71.02" y="37.26" text-anchor="middle" class="b">A9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 40.16l-1.27 0"/>
-</g>
-<text x="72.16" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="71.02" y="39.8" textLength="3.71" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">A12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 42.7l-1.27 0"/>
-</g>
-<text x="72.16" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="71.02" y="42.34" text-anchor="middle" class="b">B1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 45.24l-1.27 0"/>
-</g>
-<text x="72.16" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="71.02" y="44.88" text-anchor="middle" class="b">B4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 47.78l-1.27 0"/>
-</g>
-<text x="72.16" y="48.41" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC2</text>
-<text x="71.02" y="47.42" text-anchor="middle" class="b">B5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 50.32l-1.27 0"/>
-</g>
-<text x="72.16" y="50.95" class="a">D+</text>
-<text x="71.02" y="49.96" text-anchor="middle" class="b">B6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 52.86l-1.27 0"/>
-</g>
-<text x="72.16" y="53.49" class="a">D-</text>
-<text x="71.02" y="52.5" text-anchor="middle" class="b">B7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 55.4l-1.27 0"/>
-</g>
-<text x="72.16" y="56.03" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU2</text>
-<text x="71.02" y="55.04" text-anchor="middle" class="b">B8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 57.94l-1.27 0"/>
-</g>
-<text x="72.16" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="71.02" y="57.58" text-anchor="middle" class="b">B9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 60.48l-1.27 0"/>
-</g>
-<text x="72.16" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="71.02" y="60.12" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">B12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M71.65 63.02l-1.27 0"/>
-</g>
-<text x="72.16" y="63.66" textLength="6.8" lengthAdjust="spacingAndGlyphs" class="a">SHIELD</text>
-<text x="71.02" y="62.66" text-anchor="middle" class="b">S1</text>
-<text x="70.38" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 57.94l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 57.43)" x="70.38" y="58.07" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 70.02 57.94)" x="70.02" y="57.94" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="63.66" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 63.02l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 62.51)" x="70.38" y="63.15" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 63.02)" x="70.02" y="63.02" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 24.41)" x="70.38" y="25.05" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 70.02 24.92)" x="70.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 22.38l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 21.87)" x="70.38" y="22.51" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 70.02 22.38)" x="70.02" y="22.38" text-anchor="middle" class="b">1</text>
-<text x="70.38" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M70.38 37.62l0 0"/>
-</g>
-<text transform="rotate(-90 70.38 37.11)" x="70.38" y="37.75" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 70.02 37.62)" x="70.02" y="37.62" text-anchor="middle" class="b">1</text>
-<text x="26.19" y="32.13" text-anchor="middle" class="a">U1</text>
-<text x="26.19" y="34.13" textLength="9.03" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">MCU_USB</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M23.65 22.38l-1.27 0"/>
-</g>
-<text x="24.16" y="23.02" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VDD</text>
-<text x="23.02" y="22.02" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M23.65 24.92l-1.27 0"/>
-</g>
-<text x="24.16" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="23.02" y="24.56" text-anchor="middle" class="b">2</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M23.65 27.46l-1.27 0"/>
-</g>
-<text x="24.16" y="28.09" textLength="13.81" lengthAdjust="spacingAndGlyphs" class="a">PA11/USB_DM</text>
-<text x="23.02" y="27.1" text-anchor="middle" class="b">3</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M23.65 30l-1.27 0"/>
-</g>
-<text x="24.16" y="30.64" textLength="13.63" lengthAdjust="spacingAndGlyphs" class="a">PA12/USB_DP</text>
-<text x="23.02" y="29.64" text-anchor="middle" class="b">4</text>
-<text x="22.38" y="23.02" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.38 22.38l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 21.87)" x="22.38" y="22.51" textLength="5.28" lengthAdjust="spacingAndGlyphs" class="a">+3V3</text>
-<text transform="rotate(-90 22.02 22.38)" x="22.02" y="22.38" text-anchor="middle" class="b">1</text>
-<text x="22.38" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M22.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 22.38 24.41)" x="22.38" y="25.05" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 22.02 24.92)" x="22.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="32.1" y="100.39" text-anchor="middle" class="a">R5</text>
-<text x="32.58" y="102.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">5k1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M30 98.26l0-1.27"/>
-</g>
-<text transform="rotate(-90 29.64 97.62)" x="29.64" y="97.62" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M30 103.34l0 1.27"/>
-</g>
-<text transform="rotate(-90 29.64 103.97)" x="29.64" y="103.97" text-anchor="middle" class="b">2</text>
-<text x="30" y="105.25" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M30 104.61l0 0"/>
-</g>
-<text transform="rotate(-90 30 104.1)" x="30" y="104.74" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 29.64 104.61)" x="29.64" y="104.61" text-anchor="middle" class="b">1</text>
-<text x="126" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M126 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 126 33.3)" x="126" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 125.64 33.81)" x="125.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="128.1" y="29.64" text-anchor="middle" class="a">R1</text>
-<text x="128.58" y="31.64" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">5k1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M126 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 125.64 26.82)" x="125.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M126 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 125.64 33.17)" x="125.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="166.38" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 37.62l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 37.11)" x="166.38" y="37.75" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 166.02 37.62)" x="166.02" y="37.62" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 39.65)" x="166.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 40.16)" x="166.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 24.41)" x="166.38" y="25.05" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 166.02 24.92)" x="166.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 22.38l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 21.87)" x="166.38" y="22.51" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 22.38)" x="166.02" y="22.38" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 42.7l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 42.19)" x="166.38" y="42.83" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 42.7)" x="166.02" y="42.7" text-anchor="middle" class="b">1</text>
-<text x="319.95" y="42.38" text-anchor="middle" class="a">J3</text>
-<text x="327.57" y="44.38" textLength="17.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">USB_C_Receptacle</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 22.38l-1.27 0"/>
-</g>
-<text x="312.16" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="311.01" y="22.02" text-anchor="middle" class="b">A1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 24.92l-1.27 0"/>
-</g>
-<text x="312.16" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="311.01" y="24.56" text-anchor="middle" class="b">A4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 27.46l-1.27 0"/>
-</g>
-<text x="312.16" y="28.09" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC1</text>
-<text x="311.01" y="27.1" text-anchor="middle" class="b">A5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 30l-1.27 0"/>
-</g>
-<text x="312.16" y="30.64" class="a">D+</text>
-<text x="311.01" y="29.64" text-anchor="middle" class="b">A6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 32.54l-1.27 0"/>
-</g>
-<text x="312.16" y="33.17" class="a">D-</text>
-<text x="311.01" y="32.18" text-anchor="middle" class="b">A7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 35.08l-1.27 0"/>
-</g>
-<text x="312.16" y="35.72" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU1</text>
-<text x="311.01" y="34.72" text-anchor="middle" class="b">A8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 37.62l-1.27 0"/>
-</g>
-<text x="312.16" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="311.01" y="37.26" text-anchor="middle" class="b">A9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 40.16l-1.27 0"/>
-</g>
-<text x="312.16" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="311.01" y="39.8" textLength="3.71" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">A12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 42.7l-1.27 0"/>
-</g>
-<text x="312.16" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="311.01" y="42.34" text-anchor="middle" class="b">B1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 45.24l-1.27 0"/>
-</g>
-<text x="312.16" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="311.01" y="44.88" text-anchor="middle" class="b">B4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 47.78l-1.27 0"/>
-</g>
-<text x="312.16" y="48.41" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC2</text>
-<text x="311.01" y="47.42" text-anchor="middle" class="b">B5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 50.32l-1.27 0"/>
-</g>
-<text x="312.16" y="50.95" class="a">D+</text>
-<text x="311.01" y="49.96" text-anchor="middle" class="b">B6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 52.86l-1.27 0"/>
-</g>
-<text x="312.16" y="53.49" class="a">D-</text>
-<text x="311.01" y="52.5" text-anchor="middle" class="b">B7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 55.4l-1.27 0"/>
-</g>
-<text x="312.16" y="56.03" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU2</text>
-<text x="311.01" y="55.04" text-anchor="middle" class="b">B8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 57.94l-1.27 0"/>
-</g>
-<text x="312.16" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="311.01" y="57.58" text-anchor="middle" class="b">B9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 60.48l-1.27 0"/>
-</g>
-<text x="312.16" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="311.01" y="60.12" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">B12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M311.65 63.02l-1.27 0"/>
-</g>
-<text x="312.16" y="63.66" textLength="6.8" lengthAdjust="spacingAndGlyphs" class="a">SHIELD</text>
-<text x="311.01" y="62.66" text-anchor="middle" class="b">S1</text>
-<text x="310.38" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 57.94l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 57.43)" x="310.38" y="58.07" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 310.02 57.94)" x="310.02" y="57.94" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 60.48l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 59.97)" x="310.38" y="60.61" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 60.48)" x="310.02" y="60.48" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 42.7l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 42.19)" x="310.38" y="42.83" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 42.7)" x="310.02" y="42.7" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 45.24l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 44.73)" x="310.38" y="45.37" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 310.02 45.24)" x="310.02" y="45.24" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="63.66" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 63.02l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 62.51)" x="310.38" y="63.15" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 63.02)" x="310.02" y="63.02" text-anchor="middle" class="b">1</text>
-<text x="272.1" y="29.64" text-anchor="middle" class="a">R3</text>
-<text x="272.58" y="31.64" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">5k1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M270 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 269.64 26.82)" x="269.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M270 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 269.64 33.17)" x="269.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="270" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M270 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 270 33.3)" x="270" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 269.64 33.81)" x="269.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 37.62l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 37.11)" x="310.38" y="37.75" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 310.02 37.62)" x="310.02" y="37.62" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 24.92l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 24.41)" x="310.38" y="25.05" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 310.02 24.92)" x="310.02" y="24.92" text-anchor="middle" class="b">1</text>
-<text x="310.38" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 40.16l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 39.65)" x="310.38" y="40.29" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 40.16)" x="310.02" y="40.16" text-anchor="middle" class="b">1</text>
-<text x="368.1" y="29.64" text-anchor="middle" class="a">R4</text>
-<text x="368.58" y="31.64" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">5k1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M366 27.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 365.64 26.82)" x="365.64" y="26.82" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M366 32.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 365.64 33.17)" x="365.64" y="33.17" text-anchor="middle" class="b">2</text>
-<text x="310.38" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M310.38 22.38l0 0"/>
-</g>
-<text transform="rotate(-90 310.38 21.87)" x="310.38" y="22.51" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 310.02 22.38)" x="310.02" y="22.38" text-anchor="middle" class="b">1</text>
-<text x="366" y="34.45" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M366 33.81l0 0"/>
-</g>
-<text transform="rotate(-90 366 33.3)" x="366" y="33.94" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 365.64 33.81)" x="365.64" y="33.81" text-anchor="middle" class="b">1</text>
-<text x="175.95" y="42.38" text-anchor="middle" class="a">J2</text>
-<text x="183.57" y="44.38" textLength="17.62" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">USB_C_Receptacle</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 22.38l-1.27 0"/>
-</g>
-<text x="168.16" y="23.02" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="167.01" y="22.02" text-anchor="middle" class="b">A1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 24.92l-1.27 0"/>
-</g>
-<text x="168.16" y="25.55" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="167.01" y="24.56" text-anchor="middle" class="b">A4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 27.46l-1.27 0"/>
-</g>
-<text x="168.16" y="28.09" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC1</text>
-<text x="167.01" y="27.1" text-anchor="middle" class="b">A5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 30l-1.27 0"/>
-</g>
-<text x="168.16" y="30.64" class="a">D+</text>
-<text x="167.01" y="29.64" text-anchor="middle" class="b">A6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 32.54l-1.27 0"/>
-</g>
-<text x="168.16" y="33.17" class="a">D-</text>
-<text x="167.01" y="32.18" text-anchor="middle" class="b">A7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 35.08l-1.27 0"/>
-</g>
-<text x="168.16" y="35.72" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU1</text>
-<text x="167.01" y="34.72" text-anchor="middle" class="b">A8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 37.62l-1.27 0"/>
-</g>
-<text x="168.16" y="38.26" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="167.01" y="37.26" text-anchor="middle" class="b">A9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 40.16l-1.27 0"/>
-</g>
-<text x="168.16" y="40.8" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="167.01" y="39.8" textLength="3.71" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">A12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 42.7l-1.27 0"/>
-</g>
-<text x="168.16" y="43.34" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="167.01" y="42.34" text-anchor="middle" class="b">B1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 45.24l-1.27 0"/>
-</g>
-<text x="168.16" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="167.01" y="44.88" text-anchor="middle" class="b">B4</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 47.78l-1.27 0"/>
-</g>
-<text x="168.16" y="48.41" textLength="3.95" lengthAdjust="spacingAndGlyphs" class="a">CC2</text>
-<text x="167.01" y="47.42" text-anchor="middle" class="b">B5</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 50.32l-1.27 0"/>
-</g>
-<text x="168.16" y="50.95" class="a">D+</text>
-<text x="167.01" y="49.96" text-anchor="middle" class="b">B6</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 52.86l-1.27 0"/>
-</g>
-<text x="168.16" y="53.49" class="a">D-</text>
-<text x="167.01" y="52.5" text-anchor="middle" class="b">B7</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 55.4l-1.27 0"/>
-</g>
-<text x="168.16" y="56.03" textLength="5.22" lengthAdjust="spacingAndGlyphs" class="a">SBU2</text>
-<text x="167.01" y="55.04" text-anchor="middle" class="b">B8</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 57.94l-1.27 0"/>
-</g>
-<text x="168.16" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text x="167.01" y="57.58" text-anchor="middle" class="b">B9</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 60.48l-1.27 0"/>
-</g>
-<text x="168.16" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text x="167.01" y="60.12" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">B12</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M167.65 63.02l-1.27 0"/>
-</g>
-<text x="168.16" y="63.66" textLength="6.8" lengthAdjust="spacingAndGlyphs" class="a">SHIELD</text>
-<text x="167.01" y="62.66" text-anchor="middle" class="b">S1</text>
-<text x="166.38" y="45.88" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 45.24l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 44.73)" x="166.38" y="45.37" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 166.02 45.24)" x="166.02" y="45.24" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="61.12" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 60.48l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 59.97)" x="166.38" y="60.61" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 60.48)" x="166.02" y="60.48" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="63.66" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">GND</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 63.02l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 62.51)" x="166.38" y="63.15" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
-<text transform="rotate(-90 166.02 63.02)" x="166.02" y="63.02" text-anchor="middle" class="b">1</text>
-<text x="166.38" y="58.58" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">VBUS</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M166.38 57.94l0 0"/>
-</g>
-<text transform="rotate(-90 166.38 57.43)" x="166.38" y="58.07" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
-<text transform="rotate(-90 166.02 57.94)" x="166.02" y="57.94" text-anchor="middle" class="b">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="359.13mm" height="96.26mm" viewBox="1493 1293 35913 9626" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#D0D0D0;text-anchor:middle}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:none;stroke:#E8C452;stroke-width:15.24}.e{fill:#ECECEC;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">VBUS</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">VBUS</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="c">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="-55" y="-36" class="c">A1</text>
+</g>
+</g>
+<g id="d">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VBUS</text>
+<text x="-55" y="-36" class="c">A4</text>
+</g>
+</g>
+<g id="e">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">CC1</text>
+<text x="-55" y="-36" class="c">A5</text>
+</g>
+</g>
+<g id="f">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">D+</text>
+<text x="-55" y="-36" class="c">A6</text>
+</g>
+</g>
+<g id="g">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="63" class="b">D-</text>
+<text x="-55" y="-36" class="c">A7</text>
+</g>
+</g>
+<g id="h">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">SBU1</text>
+<text x="-55" y="-36" class="c">A8</text>
+</g>
+</g>
+<g id="i">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VBUS</text>
+<text x="-55" y="-36" class="c">A9</text>
+</g>
+</g>
+<g id="j">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="-55" y="-36" class="c">A12</text>
+</g>
+</g>
+<g id="k">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="-55" y="-36" class="c">B1</text>
+</g>
+</g>
+<g id="l">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VBUS</text>
+<text x="-55" y="-36" class="c">B4</text>
+</g>
+</g>
+<g id="m">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">CC2</text>
+<text x="-55" y="-36" class="c">B5</text>
+</g>
+</g>
+<g id="n">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">D+</text>
+<text x="-55" y="-36" class="c">B6</text>
+</g>
+</g>
+<g id="o">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">D-</text>
+<text x="-55" y="-36" class="c">B7</text>
+</g>
+</g>
+<g id="p">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">SBU2</text>
+<text x="-55" y="-36" class="c">B8</text>
+</g>
+</g>
+<g id="q">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VBUS</text>
+<text x="-55" y="-36" class="c">B9</text>
+</g>
+</g>
+<g id="r">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="-55" y="-36" class="c">B12</text>
+</g>
+</g>
+<g id="s">
+<path class="d" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="t">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VDD</text>
+<text x="-55" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="u">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="-55" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="v">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">PA11/USB_DM</text>
+<text x="-55" y="-36" class="c">3</text>
+</g>
+</g>
+<g id="w">
+<g transform="scale(1.15 1)">
+<text x="0" y="-190" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">VBUS</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="x">
+<g transform="scale(1.15 1)">
+<text x="0" y="2096" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="y">
+<path class="d" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">SHIELD</text>
+<text x="-55" y="-36" class="c">S1</text>
+<text x="-110" y="-444" class="a">VBUS</text>
+</g>
+</g>
+<g id="z">
+<g transform="scale(1.15 1)">
+<text x="0" y="318" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">VBUS</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="aa">
+<g transform="scale(1.15 1)">
+<text x="0" y="1588" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">VBUS</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<path class="d" d="M31165 6302h-127M27000 3254v127M22200 3254v127M36600 3254v127M16765 6302h-127m-9473 0h-127M2365 3000h-127m10362 254v127M3000 10334v127M2365 3000h-127m762 7334v127M12600 3254v127M27000 3254v127m9600-127v127M16765 6302h-127"/>
+<use href="#a" x="27000" y="3381"/>
+<use href="#a" x="16638" y="4016"/>
+<use href="#b" x="16638" y="2492"/>
+<use href="#b" x="7038" y="4524"/>
+<use href="#a" x="16638" y="4270"/>
+<use href="#c" x="31165" y="2238"/>
+<use href="#d" x="31165" y="2492"/>
+<use href="#e" x="31165" y="2746"/>
+<use href="#f" x="31165" y="3000"/>
+<use href="#g" x="31165" y="3254"/>
+<use href="#h" x="31165" y="3508"/>
+<use href="#i" x="31165" y="3762"/>
+<use href="#j" x="31165" y="4016"/>
+<use href="#k" x="31165" y="4270"/>
+<use href="#l" x="31165" y="4524"/>
+<use href="#m" x="31165" y="4778"/>
+<use href="#n" x="31165" y="5032"/>
+<use href="#o" x="31165" y="5286"/>
+<use href="#p" x="31165" y="5540"/>
+<use href="#q" x="31165" y="5794"/>
+<use href="#r" x="31165" y="6048"/>
+<use href="#b" x="31038" y="5794"/>
+<use href="#a" x="31038" y="6048"/>
+<use href="#a" x="31038" y="4270"/>
+<use href="#b" x="31038" y="4524"/>
+<use href="#a" x="31038" y="6302"/>
+<use href="#s" x="27000" y="2746"/>
+<use href="#s" x="22200" y="2746"/>
+<use href="#a" x="16638" y="2238"/>
+<use href="#b" x="31038" y="3762"/>
+<use href="#b" x="31038" y="2492"/>
+<use href="#a" x="31038" y="4016"/>
+<use href="#s" x="36600" y="2746"/>
+<use href="#a" x="31038" y="2238"/>
+<use href="#a" x="36600" y="3381"/>
+<use href="#c" x="16765" y="2238"/>
+<use href="#d" x="16765" y="2492"/>
+<use href="#e" x="16765" y="2746"/>
+<use href="#f" x="16765" y="3000"/>
+<use href="#g" x="16765" y="3254"/>
+<use href="#h" x="16765" y="3508"/>
+<use href="#i" x="16765" y="3762"/>
+<use href="#j" x="16765" y="4016"/>
+<use href="#k" x="16765" y="4270"/>
+<use href="#l" x="16765" y="4524"/>
+<use href="#m" x="16765" y="4778"/>
+<use href="#n" x="16765" y="5032"/>
+<use href="#o" x="16765" y="5286"/>
+<use href="#p" x="16765" y="5540"/>
+<use href="#q" x="16765" y="5794"/>
+<use href="#r" x="16765" y="6048"/>
+<use href="#b" x="16638" y="4524"/>
+<use href="#a" x="16638" y="6048"/>
+<use href="#a" x="16638" y="6302"/>
+<use href="#b" x="16638" y="5794"/>
+<use href="#a" x="2238" y="2492"/>
+<use href="#a" x="7038" y="4270"/>
+<use href="#a" x="7038" y="4016"/>
+<use href="#a" x="7038" y="6048"/>
+<use href="#c" x="7165" y="2238"/>
+<use href="#d" x="7165" y="2492"/>
+<use href="#e" x="7165" y="2746"/>
+<use href="#f" x="7165" y="3000"/>
+<use href="#g" x="7165" y="3254"/>
+<use href="#h" x="7165" y="3508"/>
+<use href="#i" x="7165" y="3762"/>
+<use href="#j" x="7165" y="4016"/>
+<use href="#k" x="7165" y="4270"/>
+<use href="#l" x="7165" y="4524"/>
+<use href="#m" x="7165" y="4778"/>
+<use href="#n" x="7165" y="5032"/>
+<use href="#o" x="7165" y="5286"/>
+<use href="#p" x="7165" y="5540"/>
+<use href="#q" x="7165" y="5794"/>
+<use href="#r" x="7165" y="6048"/>
+<use href="#b" x="7038" y="5794"/>
+<use href="#a" x="7038" y="6302"/>
+<use href="#b" x="7038" y="2492"/>
+<use href="#a" x="7038" y="2238"/>
+<use href="#b" x="7038" y="3762"/>
+<use href="#t" x="2365" y="2238"/>
+<use href="#u" x="2365" y="2492"/>
+<use href="#v" x="2365" y="2746"/>
+<use href="#b" x="16638" y="3762"/>
+<use href="#s" x="12600" y="2746"/>
+<use href="#a" x="12600" y="3381"/>
+<use href="#s" x="3000" y="9826"/>
+<use href="#w" x="7038" y="4524"/>
+<use href="#x" x="7038" y="4016"/>
+<use href="#c" x="7165" y="2238"/>
+<use href="#d" x="7165" y="2492"/>
+<use href="#e" x="7165" y="2746"/>
+<use href="#f" x="7165" y="3000"/>
+<use href="#g" x="7165" y="3254"/>
+<use href="#h" x="7165" y="3508"/>
+<use href="#i" x="7165" y="3762"/>
+<use href="#j" x="7165" y="4016"/>
+<use href="#k" x="7165" y="4270"/>
+<use href="#l" x="7165" y="4524"/>
+<use href="#m" x="7165" y="4778"/>
+<use href="#n" x="7165" y="5032"/>
+<use href="#o" x="7165" y="5286"/>
+<use href="#p" x="7165" y="5540"/>
+<use href="#q" x="7165" y="5794"/>
+<use href="#r" x="7165" y="6048"/>
+<use href="#y" x="7165" y="6302"/>
+<use href="#w" x="7038" y="2492"/>
+<use href="#t" x="2365" y="2238"/>
+<use href="#u" x="2365" y="2492"/>
+<use href="#v" x="2365" y="2746"/>
+<use href="#s" x="3000" y="9826"/>
+<use href="#s" x="12600" y="2746"/>
+<use href="#z" x="16638" y="3762"/>
+<use href="#w" x="16638" y="2492"/>
+<use href="#x" x="16638" y="2238"/>
+<use href="#c" x="31165" y="2238"/>
+<use href="#d" x="31165" y="2492"/>
+<use href="#e" x="31165" y="2746"/>
+<use href="#f" x="31165" y="3000"/>
+<use href="#g" x="31165" y="3254"/>
+<use href="#h" x="31165" y="3508"/>
+<use href="#i" x="31165" y="3762"/>
+<use href="#j" x="31165" y="4016"/>
+<use href="#k" x="31165" y="4270"/>
+<use href="#l" x="31165" y="4524"/>
+<use href="#m" x="31165" y="4778"/>
+<use href="#n" x="31165" y="5032"/>
+<use href="#o" x="31165" y="5286"/>
+<use href="#p" x="31165" y="5540"/>
+<use href="#q" x="31165" y="5794"/>
+<use href="#r" x="31165" y="6048"/>
+<use href="#y" x="31165" y="6302"/>
+<use href="#z" x="31038" y="5794"/>
+<use href="#s" x="27000" y="2746"/>
+<use href="#aa" x="31038" y="2492"/>
+<use href="#s" x="36600" y="2746"/>
+<use href="#c" x="16765" y="2238"/>
+<use href="#d" x="16765" y="2492"/>
+<use href="#e" x="16765" y="2746"/>
+<use href="#f" x="16765" y="3000"/>
+<use href="#g" x="16765" y="3254"/>
+<use href="#h" x="16765" y="3508"/>
+<use href="#i" x="16765" y="3762"/>
+<use href="#j" x="16765" y="4016"/>
+<use href="#k" x="16765" y="4270"/>
+<use href="#l" x="16765" y="4524"/>
+<use href="#m" x="16765" y="4778"/>
+<use href="#n" x="16765" y="5032"/>
+<use href="#o" x="16765" y="5286"/>
+<use href="#p" x="16765" y="5540"/>
+<use href="#q" x="16765" y="5794"/>
+<use href="#r" x="16765" y="6048"/>
+<use href="#aa" x="16638" y="4524"/>
+<g transform="scale(1.15 1)">
+<text x="27144" y="6366" class="b">SHIELD</text>
+<text x="27045" y="6266" class="c">S1</text>
+<text x="27822" y="4239" class="e">J3</text>
+<text x="28484" y="4439" class="a">USB_C_Receptacle</text>
+<text x="23661" y="2964" class="e">R3</text>
+<text x="23703" y="3164" class="a">5k1</text>
+<text x="19487" y="2939" class="e">R2</text>
+<text x="19432" y="3139" class="a">0</text>
+<text x="32009" y="2964" class="e">R4</text>
+<text x="32050" y="3164" class="a">5k1</text>
+<text x="14623" y="6366" class="b">SHIELD</text>
+<text x="14523" y="6266" class="c">S1</text>
+<text x="15300" y="4239" class="e">J2</text>
+<text x="15963" y="4439" class="a">USB_C_Receptacle</text>
+<text x="6275" y="6366" class="b">SHIELD</text>
+<text x="6176" y="6266" class="c">S1</text>
+<text x="6952" y="4239" class="e">J1</text>
+<text x="7615" y="4439" class="a">USB_C_Receptacle</text>
+<text x="2101" y="3064" class="b">PA12/USB_DP</text>
+<text x="2002" y="2964" class="c">4</text>
+<text x="2277" y="3214" class="e">U1</text>
+<text x="2277" y="3414" class="a">MCU_USB</text>
+<text x="1946" y="2302" class="a">+3V3</text>
+<text x="11139" y="2964" class="e">R1</text>
+<text x="11181" y="3164" class="a">5k1</text>
+<text x="2791" y="10039" class="e">R5</text>
+<text x="2833" y="10239" class="a">5k1</text>
+<text x="2609" y="10525" class="a">GND</text>
+<text x="6120" y="2775" class="e">CC_J1</text>
+<text x="6120" y="4807" class="e">CC_J1</text>
+<text x="14468" y="2775" class="e">CC1_J2</text>
+<text x="14468" y="4807" class="e">CC2_J2</text>
+<text x="10957" y="2648" class="e">CC_J1</text>
+<text x="31826" y="2648" class="e">CC1_J3</text>
+<text x="19304" y="2648" class="e">CC1_J2</text>
+<text x="2609" y="9728" class="e">CC2_J3</text>
+<text x="26990" y="2775" class="e">CC1_J3</text>
+<text x="26990" y="4807" class="e">CC2_J3</text>
+<text x="1946" y="3029" class="e">USB_DP</text>
+<text x="1946" y="2775" class="e">USB_DM</text>
+<text x="23478" y="2648" class="e">CC1_J2</text>
+<text x="19304" y="3410" class="e">CC2_J2</text>
+<text x="6120" y="4588" class="a">VBUS</text>
+<text x="6120" y="4080" class="a">GND</text>
+<text x="6952" y="4239" class="e">J1</text>
+<text x="7615" y="4439" class="a">USB_C_Receptacle</text>
+<text x="6120" y="6366" class="a">GND</text>
+<text x="6120" y="2556" class="a">VBUS</text>
+<text x="6120" y="3826" class="a">VBUS</text>
+<text x="2277" y="3214" class="e">U1</text>
+<text x="2277" y="3414" class="a">MCU_USB</text>
+<text x="2101" y="3064" class="b">PA12/USB_DP</text>
+<text x="2002" y="2964" class="c">4</text>
+<text x="1946" y="2302" class="a">+3V3</text>
+<text x="1946" y="2556" class="a">GND</text>
+<text x="2791" y="10039" class="e">R5</text>
+<text x="2833" y="10239" class="a">5k1</text>
+<text x="2609" y="10525" class="a">GND</text>
+<text x="10957" y="3445" class="a">GND</text>
+<text x="11139" y="2964" class="e">R1</text>
+<text x="11181" y="3164" class="a">5k1</text>
+<text x="14468" y="3826" class="a">VBUS</text>
+<text x="14468" y="2556" class="a">VBUS</text>
+<text x="27822" y="4239" class="e">J3</text>
+<text x="28484" y="4439" class="a">USB_C_Receptacle</text>
+<text x="26990" y="4334" class="a">GND</text>
+<text x="26990" y="4588" class="a">VBUS</text>
+<text x="26990" y="6366" class="a">GND</text>
+<text x="23661" y="2964" class="e">R3</text>
+<text x="23703" y="3164" class="a">5k1</text>
+<text x="23478" y="3445" class="a">GND</text>
+<text x="26990" y="3826" class="a">VBUS</text>
+<text x="26990" y="2556" class="a">VBUS</text>
+<text x="32009" y="2964" class="e">R4</text>
+<text x="32050" y="3164" class="a">5k1</text>
+<text x="26990" y="2302" class="a">GND</text>
+<text x="31826" y="3445" class="a">GND</text>
+<text x="15300" y="4239" class="e">J2</text>
+<text x="15963" y="4439" class="a">USB_C_Receptacle</text>
+<text x="14623" y="6366" class="b">SHIELD</text>
+<text x="14523" y="6266" class="c">S1</text>
+<text x="14468" y="4588" class="a">VBUS</text>
+<text x="14468" y="6366" class="a">GND</text>
+<text x="14468" y="5858" class="a">VBUS</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-2884" y="26964" class="c">2</text>
+<text x="-2884" y="22164" class="c">2</text>
+<text x="-2884" y="36564" class="c">2</text>
+<text x="-1902" y="2302" class="b">+3V3</text>
+<text x="-1946" y="2202" class="c">1</text>
+<text x="-2884" y="12564" class="c">2</text>
+<text x="-9042" y="2964" class="c">2</text>
+<text x="-9052" y="3064" class="b">GND</text>
+<text x="-9097" y="2964" class="c">1</text>
+<text x="-3669" y="7102" class="b">GND</text>
+<text x="-3713" y="7002" class="c">1</text>
+<text x="-5215" y="7102" class="b">GND</text>
+<text x="-5259" y="7002" class="c">1</text>
+<text x="-4994" y="7102" class="b">VBUS</text>
+<text x="-5038" y="7002" class="c">1</text>
+<text x="-5436" y="7102" class="b">GND</text>
+<text x="-5480" y="7002" class="c">1</text>
+<text x="-1902" y="7102" class="b">GND</text>
+<text x="-1946" y="7002" class="c">1</text>
+<text x="-3227" y="7102" class="b">VBUS</text>
+<text x="-3271" y="7002" class="c">1</text>
+<text x="-1902" y="2302" class="b">+3V3</text>
+<text x="-1946" y="2202" class="c">1</text>
+<text x="-2123" y="2302" class="b">GND</text>
+<text x="-2167" y="2202" class="c">1</text>
+<text x="-9042" y="2964" class="c">2</text>
+<text x="-9052" y="3064" class="b">GND</text>
+<text x="-9097" y="2964" class="c">1</text>
+<text x="-2896" y="12664" class="b">GND</text>
+<text x="-2940" y="12564" class="c">1</text>
+<text x="-2884" y="12564" class="c">2</text>
+<text x="-3448" y="16702" class="b">GND</text>
+<text x="-3492" y="16602" class="c">1</text>
+<text x="-3669" y="16702" class="b">GND</text>
+<text x="-3713" y="16602" class="c">1</text>
+<text x="-5215" y="31102" class="b">GND</text>
+<text x="-5259" y="31002" class="c">1</text>
+<text x="-3669" y="31102" class="b">GND</text>
+<text x="-3713" y="31002" class="c">1</text>
+<text x="-3890" y="31102" class="b">VBUS</text>
+<text x="-3934" y="31002" class="c">1</text>
+<text x="-5436" y="31102" class="b">GND</text>
+<text x="-5480" y="31002" class="c">1</text>
+<text x="-2884" y="26964" class="c">2</text>
+<text x="-2896" y="27064" class="b">GND</text>
+<text x="-2940" y="26964" class="c">1</text>
+<text x="-3227" y="31102" class="b">VBUS</text>
+<text x="-3271" y="31002" class="c">1</text>
+<text x="-3448" y="31102" class="b">GND</text>
+<text x="-3492" y="31002" class="c">1</text>
+<text x="-2884" y="36564" class="c">2</text>
+<text x="-1902" y="31102" class="b">GND</text>
+<text x="-1946" y="31002" class="c">1</text>
+<text x="-2896" y="36664" class="b">GND</text>
+<text x="-2940" y="36564" class="c">1</text>
+<text x="-5215" y="16702" class="b">GND</text>
+<text x="-5259" y="16602" class="c">1</text>
+<text x="-5436" y="16702" class="b">GND</text>
+<text x="-5480" y="16602" class="c">1</text>
+<text x="-4994" y="16702" class="b">VBUS</text>
+<text x="-5038" y="16602" class="c">1</text>
+</g>
 </svg>

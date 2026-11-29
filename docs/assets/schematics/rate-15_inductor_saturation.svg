@@ -1,39 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64.42mm" height="16.89mm" viewBox="23.8229 31.1502 64.4248 16.8900" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#6E6E6E}.b{fill:#1A1A1A}.c{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M55 37.46l0-1.27"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64.42mm" height="16.89mm" viewBox="2382 3115 6442 1689" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#6E6E6E;text-anchor:middle}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="b">1</text>
 </g>
-<text transform="rotate(-90 54.64 36.83)" x="54.64" y="36.83" text-anchor="middle" class="a">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M55 42.54l0 1.27"/>
 </g>
-<text transform="rotate(-90 54.64 43.17)" x="54.64" y="43.17" text-anchor="middle" class="a">2</text>
-<text x="56.98" y="39.38" text-anchor="middle" class="b">L2</text>
-<text x="57.65" y="41.38" textLength="3.77" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">2u2</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M80 37.46l0-1.27"/>
+</defs>
+<path class="a" d="M5500 4254v127M8000 4254v127M3000 4254v127"/>
+<use href="#a" x="5500" y="3746"/>
+<use href="#a" x="8000" y="3746"/>
+<use href="#a" x="3000" y="3746"/>
+<g transform="scale(1.15 1)">
+<text x="4955" y="3939" class="c">L2</text>
+<text x="5013" y="4139" class="d">2u2</text>
+<text x="7129" y="3939" class="c">L3</text>
+<text x="7187" y="4139" class="d">4u7</text>
+<text x="2781" y="3939" class="c">L1</text>
+<text x="2786" y="4139" class="d">1u</text>
+<text x="6957" y="3648" class="c">SW3</text>
+<text x="6957" y="4410" class="c">OUT3</text>
+<text x="4783" y="3648" class="c">SW2</text>
+<text x="2609" y="4410" class="c">OUT1</text>
+<text x="4783" y="4410" class="c">OUT2</text>
+<text x="2609" y="3648" class="c">SW1</text>
 </g>
-<text transform="rotate(-90 79.64 36.83)" x="79.64" y="36.83" text-anchor="middle" class="a">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M80 42.54l0 1.27"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-3755" y="5464" class="b">2</text>
+<text x="-3755" y="7964" class="b">2</text>
+<text x="-3755" y="2964" class="b">2</text>
 </g>
-<text transform="rotate(-90 79.64 43.17)" x="79.64" y="43.17" text-anchor="middle" class="a">2</text>
-<text x="81.98" y="39.38" text-anchor="middle" class="b">L3</text>
-<text x="82.65" y="41.38" textLength="3.77" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">4u7</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M30 37.46l0-1.27"/>
-</g>
-<text transform="rotate(-90 29.64 36.83)" x="29.64" y="36.83" text-anchor="middle" class="a">1</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M30 42.54l0 1.27"/>
-</g>
-<text transform="rotate(-90 29.64 43.17)" x="29.64" y="43.17" text-anchor="middle" class="a">2</text>
-<text x="31.98" y="39.38" text-anchor="middle" class="b">L1</text>
-<text x="32.04" y="41.38" text-anchor="middle" class="c">1u</text>
-<text x="80" y="36.48" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">SW3</text>
-<text x="80" y="44.1" textLength="5.04" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">OUT3</text>
-<text x="55" y="36.48" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">SW2</text>
-<text x="30" y="44.1" textLength="5.04" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">OUT1</text>
-<text x="55" y="44.1" textLength="5.04" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">OUT2</text>
-<text x="30" y="36.48" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">SW1</text>
 </svg>

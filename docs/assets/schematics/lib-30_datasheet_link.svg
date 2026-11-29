@@ -1,45 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="223.86mm" height="11.37mm" viewBox="28.3800 44.2109 223.8593 11.3686" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#6E6E6E}.c{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M73.65 50l-1.27 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="223.86mm" height="11.37mm" viewBox="2838 4421 22386 1137" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}</style>
+<path class="a" d="M7365 5000h-127m4127 0h-127m4127 0h-127m4127 0h-127m-15873 0h-127m20127 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="6449" y="5064" class="b">A</text>
+<text x="6350" y="4964" class="c">1</text>
+<text x="7142" y="4964" class="d">U2</text>
+<text x="7363" y="5164" class="e">FIXTURE</text>
+<text x="9927" y="5064" class="b">A</text>
+<text x="9828" y="4964" class="c">1</text>
+<text x="10620" y="4964" class="d">U3</text>
+<text x="10841" y="5164" class="e">FIXTURE</text>
+<text x="13405" y="5064" class="b">A</text>
+<text x="13305" y="4964" class="c">1</text>
+<text x="14098" y="4964" class="d">U4</text>
+<text x="14319" y="5164" class="e">FIXTURE</text>
+<text x="16883" y="5064" class="b">A</text>
+<text x="16784" y="4964" class="c">1</text>
+<text x="17577" y="4964" class="d">U5</text>
+<text x="17797" y="5164" class="e">FIXTURE</text>
+<text x="2970" y="5064" class="b">A</text>
+<text x="2871" y="4964" class="c">1</text>
+<text x="3663" y="4964" class="d">U1</text>
+<text x="3884" y="5164" class="e">FIXTURE</text>
+<text x="20362" y="5064" class="b">A</text>
+<text x="20263" y="4964" class="c">1</text>
+<text x="21055" y="4964" class="d">U6</text>
+<text x="21276" y="5164" class="e">FIXTURE</text>
 </g>
-<text x="74.16" y="50.63" class="a">A</text>
-<text x="73.02" y="49.64" text-anchor="middle" class="b">1</text>
-<text x="82.13" y="49.63" text-anchor="middle" class="a">U2</text>
-<text x="84.67" y="51.63" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FIXTURE</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M113.65 50l-1.27 0"/>
-</g>
-<text x="114.16" y="50.63" class="a">A</text>
-<text x="113.02" y="49.64" text-anchor="middle" class="b">1</text>
-<text x="122.13" y="49.63" text-anchor="middle" class="a">U3</text>
-<text x="124.67" y="51.63" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FIXTURE</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M153.65 50l-1.27 0"/>
-</g>
-<text x="154.16" y="50.63" class="a">A</text>
-<text x="153.01" y="49.64" text-anchor="middle" class="b">1</text>
-<text x="162.13" y="49.63" text-anchor="middle" class="a">U4</text>
-<text x="164.67" y="51.63" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FIXTURE</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M193.65 50l-1.27 0"/>
-</g>
-<text x="194.16" y="50.63" class="a">A</text>
-<text x="193.01" y="49.64" text-anchor="middle" class="b">1</text>
-<text x="202.13" y="49.63" text-anchor="middle" class="a">U5</text>
-<text x="204.67" y="51.63" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FIXTURE</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M33.65 50l-1.27 0"/>
-</g>
-<text x="34.16" y="50.63" class="a">A</text>
-<text x="33.02" y="49.64" text-anchor="middle" class="b">1</text>
-<text x="42.13" y="49.63" text-anchor="middle" class="a">U1</text>
-<text x="44.67" y="51.63" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FIXTURE</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M233.65 50l-1.27 0"/>
-</g>
-<text x="234.16" y="50.63" class="a">A</text>
-<text x="233.01" y="49.64" text-anchor="middle" class="b">1</text>
-<text x="242.13" y="49.63" text-anchor="middle" class="a">U6</text>
-<text x="244.67" y="51.63" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FIXTURE</text>
 </svg>

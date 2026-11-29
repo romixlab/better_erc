@@ -1,60 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="141.35mm" height="59.59mm" viewBox="16.3200 26.4800 141.3500 59.5862" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#D0D0D0}.b{fill:#ECECEC}.c{fill:#9A9A9A}</style>
-<g style="fill:#000000;stroke:#000000;stroke-opacity:1.0000;">
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.2,39.37 60.96,38.1 " />
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.96,38.1 61.72,39.37 " />
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.96,40.64 60.96,38.1 " />
+<svg xmlns="http://www.w3.org/2000/svg" width="141.35mm" height="59.59mm" viewBox="1632 2648 14135 5959" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#F24C44;stroke-width:15.24}.b{fill:#D0D0D0;text-anchor:middle}.c{fill:none;stroke:#F24C44;stroke-width:25.4}.d{fill:none;stroke:#E8C452;stroke-width:15.24}.e{fill:#ECECEC;text-anchor:middle}.f{fill:none;stroke:#9A9A9A;stroke-width:15.24}.g{fill:none;stroke:#6E6E6E;stroke-width:15.24;stroke-dasharray:167.64,60.96}.h{fill:#9A9A9A}</style>
+<path class="a" d="M6020 3937l76-127 76 127m-76 127v-254m0 2286v127h127l-127 127-127-127h127"/>
+<path class="d" d="M6096 4826v-254m0 762v254"/>
+<path class="c" d="M5994 4826h203v508h-203z"/>
+<path class="f" d="M6096 4064v508m0 1016v508"/>
+<path class="g" d="M9017 3048h6350v762h-6350zm0 1016h6350v508h-6350zm0 1016h6350v1016h-6350zM8382 7366h6350v762h-6350zm-6350 0h6350v762h-6350z"/>
+<g transform="scale(1.15 1)">
+<text x="5313" y="3747" class="b">+5V</text>
+<text x="5639" y="5017" class="e">R1</text>
+<text x="5681" y="5271" class="b">10k</text>
+<text x="5313" y="6604" class="b">GND</text>
+<text x="7923" y="3270" textLength="5318" lengthAdjust="spacingAndGlyphs" class="h">This single sentence runs on and on past the end of the line,</text>
+<text x="7923" y="3474" textLength="5192" lengthAdjust="spacingAndGlyphs" class="h">then goes over the next one with no full stop for the reader</text>
+<text x="7923" y="3679" textLength="880" lengthAdjust="spacingAndGlyphs" class="h">to rest at.</text>
+<text x="7923" y="4286" textLength="2889" lengthAdjust="spacingAndGlyphs" class="h">Chained: first (a); then (b): done.</text>
+<text x="7923" y="5302" textLength="1496" lengthAdjust="spacingAndGlyphs" class="h">A short lead line.</text>
+<text x="7923" y="5506" textLength="2395" lengthAdjust="spacingAndGlyphs" class="h">1. One fact in a short item.</text>
+<text x="7923" y="5711" textLength="2705" lengthAdjust="spacingAndGlyphs" class="h">2. Another fact in a short item.</text>
+<text x="7371" y="7588" textLength="5035" lengthAdjust="spacingAndGlyphs" class="h">This box explains the directives to its left line by line and</text>
+<text x="7371" y="7792" textLength="985" lengthAdjust="spacingAndGlyphs" class="h">may run on</text>
+<text x="7371" y="7997" textLength="5239" lengthAdjust="spacingAndGlyphs" class="h">as long as those lines do with no full stop anywhere in it at</text>
+<text x="7371" y="8201" textLength="286" lengthAdjust="spacingAndGlyphs" class="h">all.</text>
+<text x="1850" y="7588" textLength="5113" lengthAdjust="spacingAndGlyphs" class="h">.param RSRC=1 RLOAD=2 RTOP=3 RBOT=4 RSNS=5 RPU=6</text>
+<text x="1850" y="7792" class="h">RPD=7 RGATE=8</text>
+<text x="1850" y="7997" textLength="5097" lengthAdjust="spacingAndGlyphs" class="h">.param CL=1 CRAIL=2 CF=3 CBUS=4 CIN=5 COUT=6 CG=7</text>
+<text x="1850" y="8201" textLength="1022" lengthAdjust="spacingAndGlyphs" class="h">CD=8 CS=9</text>
 </g>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M60.96 40.64l0 0"/>
-</g>
-<text x="61.1" y="37.47" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">+5V</text>
-<g style="fill:none;stroke:#F24C44;stroke-width:0.2540;">
-<rect x="59.94" y="48.26" width="2.03" height="5.08" rx="0" />
-</g>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M60.96 48.26l0-2.54M60.96 53.34l0 2.54"/>
-</g>
-<text x="64.85" y="50.16" text-anchor="middle" class="b">R1</text>
-<text x="65.33" y="52.7" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">10k</text>
-<g style="fill:none;stroke:#D0D0D0;stroke-width:0.1524;">
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.96,60.96 60.96,62.23 62.23,62.23 60.96,63.5 59.69,62.23 60.96,62.23 " />
-</g>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M60.96 60.96l0 0"/>
-</g>
-<text x="61.1" y="66.04" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GND</text>
-<g style="fill:none;stroke:#9A9A9A;stroke-width:0.1524;">
-<path d="M60.96 40.64l0 5.08M60.96 55.88l0 5.08"/>
-</g>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="90.17" y="30.48" width="63.5" height="7.62" rx="0" />
-</g>
-<text x="91.12" y="32.7" textLength="61.16" lengthAdjust="spacingAndGlyphs" class="c">This single sentence runs on and on past the end of the line,</text>
-<text x="91.12" y="34.74" textLength="59.71" lengthAdjust="spacingAndGlyphs" class="c">then goes over the next one with no full stop for the reader</text>
-<text x="91.12" y="36.79" textLength="10.12" lengthAdjust="spacingAndGlyphs" class="c">to rest at.</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="90.17" y="40.64" width="63.5" height="5.08" rx="0" />
-</g>
-<text x="91.12" y="42.86" textLength="33.22" lengthAdjust="spacingAndGlyphs" class="c">Chained: first (a); then (b): done.</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="90.17" y="50.8" width="63.5" height="10.16" rx="0" />
-</g>
-<text x="91.12" y="53.02" textLength="17.2" lengthAdjust="spacingAndGlyphs" class="c">A short lead line.</text>
-<text x="91.12" y="55.06" textLength="27.54" lengthAdjust="spacingAndGlyphs" class="c">1. One fact in a short item.</text>
-<text x="91.12" y="57.11" textLength="31.11" lengthAdjust="spacingAndGlyphs" class="c">2. Another fact in a short item.</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="83.82" y="73.66" width="63.5" height="7.62" rx="0" />
-</g>
-<text x="84.77" y="75.88" textLength="57.9" lengthAdjust="spacingAndGlyphs" class="c">This box explains the directives to its left line by line and</text>
-<text x="84.77" y="77.92" textLength="11.33" lengthAdjust="spacingAndGlyphs" class="c">may run on</text>
-<text x="84.77" y="79.97" textLength="60.25" lengthAdjust="spacingAndGlyphs" class="c">as long as those lines do with no full stop anywhere in it at</text>
-<text x="84.77" y="82.01" textLength="3.29" lengthAdjust="spacingAndGlyphs" class="c">all.</text>
-<g style="fill:none;stroke:#6E6E6E;stroke-width:0.1524;stroke-dasharray:1.6764,0.6096;">
-<rect x="20.32" y="73.66" width="63.5" height="7.62" rx="0" />
-</g>
-<text x="21.27" y="75.88" textLength="58.8" lengthAdjust="spacingAndGlyphs" class="c">.param RSRC=1 RLOAD=2 RTOP=3 RBOT=4 RSNS=5 RPU=6</text>
-<text x="21.27" y="77.92" textLength="16.29" lengthAdjust="spacingAndGlyphs" class="c">RPD=7 RGATE=8</text>
-<text x="21.27" y="79.97" textLength="58.62" lengthAdjust="spacingAndGlyphs" class="c">.param CL=1 CRAIL=2 CF=3 CBUS=4 CIN=5 COUT=6 CG=7</text>
-<text x="21.27" y="82.01" textLength="11.75" lengthAdjust="spacingAndGlyphs" class="c">CD=8 CS=9</text>
 </svg>

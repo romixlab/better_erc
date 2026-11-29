@@ -1,39 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40.63mm" height="48.64mm" viewBox="67.5335 14.3595 40.6269 48.6400" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#ECECEC}.b{fill:#9A9A9A}.c{fill:#D0D0D0}</style>
-<g style="fill:none;stroke:#F24C44;stroke-width:0.2540;">
-<rect x="73.66" y="50.8" width="10.16" height="7.62" rx="0" />
+<svg xmlns="http://www.w3.org/2000/svg" width="40.63mm" height="48.64mm" viewBox="6753 1436 4063 4864" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#F24C44;stroke-width:25.4}.b{fill:none;stroke:#E8C452;stroke-width:15.24}.c{fill:#ECECEC;text-anchor:end}.d{fill:#9A9A9A;text-anchor:middle}.e{fill:#ECECEC;text-anchor:middle}.f{fill:#D0D0D0;text-anchor:middle}.g{fill:none;stroke:#F24C44;stroke-width:15.24}.h{fill:none;stroke:#9A9A9A;stroke-width:15.24}</style>
+<path class="a" d="M7366 5080h1016v762h-1016z"/>
+<path class="b" d="M7620 5080v-254m508 254v-254"/>
+<path class="g" d="M8052 2413l76-127 76 127m-76 127v-254M9576 2159l76-127 76 127m-76 127v-254"/>
+<path class="h" d="M8128 4826v-2286M7620 4826v-254h2032v-2286"/>
+<g transform="scale(1.15 1)">
+<text x="6304" y="5652" class="e">U1</text>
+<text x="6304" y="5906" class="f">U9</text>
+<text x="7306" y="2223" class="f">+3V3_VIO</text>
+<text x="8657" y="1968" class="f">+3V3_LDO</text>
 </g>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M76.2 50.8l0-2.54"/>
-</g>
-<text transform="rotate(-90 76.2 51.31)" x="76.2" y="51.94" textLength="4.92" lengthAdjust="spacingAndGlyphs" text-anchor="end" class="a">VCCA</text>
-<text transform="rotate(-90 75.84 49.53)" x="75.84" y="49.53" text-anchor="middle" class="b">1</text>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M81.28 50.8l0-2.54"/>
-</g>
-<text transform="rotate(-90 81.28 51.31)" x="81.28" y="51.94" textLength="5.1" lengthAdjust="spacingAndGlyphs" text-anchor="end" class="a">VCCB</text>
-<text transform="rotate(-90 80.92 49.53)" x="80.92" y="49.53" text-anchor="middle" class="b">2</text>
-<text x="72.5" y="56.52" text-anchor="middle" class="a">U1</text>
-<text x="72.5" y="59.05" text-anchor="middle" class="c">U9</text>
-<g style="fill:none;stroke:#D0D0D0;stroke-width:0.1524;">
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 80.52,24.13 81.28,22.86 " />
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 81.28,22.86 82.04,24.13 " />
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 81.28,25.4 81.28,22.86 " />
-</g>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M81.28 25.4l0 0"/>
-</g>
-<text x="84.02" y="22.23" textLength="9.27" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3_VIO</text>
-<g style="fill:none;stroke:#D0D0D0;stroke-width:0.1524;">
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 95.76,21.59 96.52,20.32 " />
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 96.52,20.32 97.28,21.59 " />
-<path style="fill:none; stroke:#F24C44; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 96.52,22.86 96.52,20.32 " />
-</g>
-<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
-<path d="M96.52 22.86l0 0"/>
-</g>
-<text x="99.56" y="19.68" textLength="9.88" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">+3V3_LDO</text>
-<g style="fill:none;stroke:#9A9A9A;stroke-width:0.1524;">
-<path d="M81.28 48.26l0-22.86M76.2 48.26l0-2.54 20.32 0 0-22.86"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-4462" y="7683" class="c">VCCA</text>
+<text x="-4307" y="7584" class="d">1</text>
+<text x="-4462" y="8191" class="c">VCCB</text>
+<text x="-4307" y="8092" class="d">2</text>
 </g>
 </svg>

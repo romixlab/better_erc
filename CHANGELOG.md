@@ -35,6 +35,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- Book schematic pictures fall from 9.6 MB to 3.3 MB: repeats drawn once through `<use>`, overbars shown.
 - BOM-3 takes the mount type from the board's pads: thermal vias and shell pegs no longer make a part THT.
 - DRAW-40 leaves a power symbol lined up with a neighbour where it is: wire that lines it up is no detour.
 - DRAW-40 skips a power stub's one bend into its symbol, and says bends, extra length and the redraw in words.

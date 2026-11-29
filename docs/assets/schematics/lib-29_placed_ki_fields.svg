@@ -1,24 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="103.86mm" height="11.37mm" viewBox="28.3800 44.2109 103.8593 11.3686" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
-<style>.a{fill:#1A1A1A}.b{fill:#6E6E6E}.c{fill:#4A4A4A}</style>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M33.65 50l-1.27 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="103.86mm" height="11.37mm" viewBox="2838 4421 10386 1137" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}</style>
+<path class="a" d="M3365 5000h-127m4127 0h-127m4127 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="2970" y="5064" class="b">A</text>
+<text x="2871" y="4964" class="c">1</text>
+<text x="3663" y="4964" class="d">U1</text>
+<text x="3884" y="5164" class="e">FIXTURE</text>
+<text x="6449" y="5064" class="b">A</text>
+<text x="6350" y="4964" class="c">1</text>
+<text x="7142" y="4964" class="d">U2</text>
+<text x="7363" y="5164" class="e">FIXTURE</text>
+<text x="9927" y="5064" class="b">A</text>
+<text x="9828" y="4964" class="c">1</text>
+<text x="10620" y="4964" class="d">U3</text>
+<text x="10841" y="5164" class="e">FIXTURE</text>
 </g>
-<text x="34.16" y="50.63" class="a">A</text>
-<text x="33.02" y="49.64" text-anchor="middle" class="b">1</text>
-<text x="42.13" y="49.63" text-anchor="middle" class="a">U1</text>
-<text x="44.67" y="51.63" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FIXTURE</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M73.65 50l-1.27 0"/>
-</g>
-<text x="74.16" y="50.63" class="a">A</text>
-<text x="73.02" y="49.64" text-anchor="middle" class="b">1</text>
-<text x="82.13" y="49.63" text-anchor="middle" class="a">U2</text>
-<text x="84.67" y="51.63" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FIXTURE</text>
-<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
-<path d="M113.65 50l-1.27 0"/>
-</g>
-<text x="114.16" y="50.63" class="a">A</text>
-<text x="113.02" y="49.64" text-anchor="middle" class="b">1</text>
-<text x="122.13" y="49.63" text-anchor="middle" class="a">U3</text>
-<text x="124.67" y="51.63" textLength="7.82" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">FIXTURE</text>
 </svg>
