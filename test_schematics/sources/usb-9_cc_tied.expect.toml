@@ -57,10 +57,6 @@ check = "TEST-4"
 subjects = ["net VBUS"]
 
 [[finding]]
-check = "USB-1"
-subjects = ["net /CC2_J2", "part J2", "pin J2.B5"]
-
-[[finding]]
 check = "USB-9"
 subjects = ["net /CC1_J2", "net /CC2_J2", "part J2", "part R2", "pin J2.A5", "pin J2.B5"]
 

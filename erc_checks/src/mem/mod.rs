@@ -86,7 +86,8 @@ pub(crate) fn line_pulls(cx: &Ctx, net: NetId, up: bool) -> Vec<Pull> {
             if up { p.up } else { p.down }
         })
         .collect();
+    // A pull behind a series part shows from both nets of the line; the one on its own net (`via` none) sorts first
     out.sort();
-    out.dedup();
+    out.dedup_by_key(|p| p.part);
     out
 }

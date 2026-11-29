@@ -72,7 +72,7 @@ impl Check for Io16 {
             let mut level = String::new();
             let parallel = |rs: &[erc_analysis::pull::Pull]| -> Option<f64> {
                 rs.iter()
-                    .map(|r| cx.values().get(r.part).value.filter(|v| *v > 0.0))
+                    .map(|r| r.ohms(cx.classes(), cx.values()).filter(|v| *v > 0.0))
                     .try_fold(0.0, |g, v| v.map(|v| g + 1.0 / v))
                     .map(|g| 1.0 / g)
             };

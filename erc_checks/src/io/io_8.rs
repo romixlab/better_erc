@@ -132,6 +132,12 @@ mod tests {
     }
 
     #[test]
+    fn pull_up_behind_a_series_resistor() {
+        let found = crate::testing::fingerprints(&super::Io8, "io-8_series_pull");
+        assert_eq!(found, ["IO-8:net /DRDY_B|pin U3.3"], "{found:?}");
+    }
+
+    #[test]
     fn controller_switching_a_resistor() {
         let found = crate::testing::fingerprints(&super::Io8, "logic-7_mcu_switched_resistor");
         assert!(found.is_empty(), "{found:?}");

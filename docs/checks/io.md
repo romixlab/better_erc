@@ -226,6 +226,12 @@ and no pull-up. A controller's own open-drain pin whose net reaches no logic inp
 points on the net and behind one series resistor, as in `LOGIC-7`) switches a resistor or leaves the board: it needs
 no pull and is left out.
 
+A pull-up behind a series resistor still holds the net when the series resistor is small next to it. better_erc counts
+a pull one series resistor, ferrite, net tie or jumper away when the series part is at most a fifth of the pull. For
+example, an MCU reset output that reaches a hub's `RESET_N` through a 1 kΩ resistor, with a 100 kΩ pull-up on the
+hub side, is pulled up. At a fifth, the far side stays within a sixth of the rail of the level driven against the pull.
+The other checks that read pulls, such as `IO-15`, `IO-16`, `CLK-5` and `USB-1`, count them the same way.
+
 **Fix.** Either an external pull, or a line in the programmer report and the firmware's pin setup.
 
 **References.** RP2350 §D.5.1 (RP2350-E9); B200 rev B change list; Ganssle part 2 (RC debouncer).

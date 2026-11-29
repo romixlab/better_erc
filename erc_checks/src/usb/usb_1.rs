@@ -85,7 +85,7 @@ impl Check for Usb1 {
                         let values: Vec<_> = pulls
                             .down
                             .iter()
-                            .map(|p| (p.part, cx.values().get(p.part).value))
+                            .map(|p| (p.part, p.ohms(cx.classes(), cx.values())))
                             .collect();
                         if values
                             .iter()
