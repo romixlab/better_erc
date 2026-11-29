@@ -1,6 +1,6 @@
 //! `DBG-8` Suggest DNM pull-ups on open drain pins; test point detector should highlight those nets
 
-use crate::io::switches_resistor;
+use crate::io::{net_pulls, switches_resistor};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
@@ -28,7 +28,8 @@ impl Check for Dbg8 {
     }
 
     /// A net driven by an open-drain output (pin type open collector, or an IC's `INT`, `ALERT`, `PG`,
-    /// `FAULT` by name) with no resistor, fitted or not, to a rail; I2C lines are I2C-1's. A controller's own
+    /// `FAULT` by name) with no resistor, fitted or not, to a rail, and no fitted pull-up behind a small series part
+    /// ([`erc_analysis::pull::pulls`]); I2C lines are I2C-1's. A controller's own
     /// open-drain pin that reaches no logic input is left out ([`switches_resistor`]).
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -57,6 +58,9 @@ impl Check for Dbg8 {
         }
         let mut out = Vec::new();
         for (net, pins) in nets {
+            if i2c_line(cx, net) {
+                continue;
+            }
             let pulled = net_pins(b, net).any(|pin| {
                 let r = b.pin(pin).part;
                 cx.classes().get(r).is_resistor()
@@ -67,7 +71,7 @@ impl Check for Dbg8 {
                         .filter_map(|p| b.pin(*p).net)
                         .any(|n| power.is_rail(n))
             });
-            if pulled || switches_resistor(cx, net, &pins) {
+            if pulled || !net_pulls(cx, net).up.is_empty() || switches_resistor(cx, net, &pins) {
                 continue;
             }
             let f = pins
@@ -87,6 +91,16 @@ impl Check for Dbg8 {
     }
 }
 
+/// A net any part's pin names as I2C SCL or SDA: I2C-1 judges its pulls
+fn i2c_line(cx: &Ctx, net: NetId) -> bool {
+    let b = cx.board();
+    net_pins(b, net).any(|pin| {
+        functions(&b.pin(pin).name)
+            .iter()
+            .any(|f| matches!(f.function, PinFunction::I2cScl | PinFunction::I2cSda))
+    })
+}
+
 inventory::submit!(Registered(&Dbg8));
 
 #[cfg(test)]
@@ -95,6 +109,12 @@ mod tests {
     fn open_drain_without_pull_up() {
         let found = crate::testing::fingerprints(&super::Dbg8, "dbg-8_open_drain_pull_ups");
         assert_eq!(found, ["DBG-8:net /PMIC_IRQ|pin U2.3"], "{found:?}");
+    }
+
+    #[test]
+    fn pull_up_behind_a_series_resistor() {
+        let found = crate::testing::fingerprints(&super::Dbg8, "io-8_series_pull");
+        assert_eq!(found, ["DBG-8:net /DRDY_B|pin U3.3"], "{found:?}");
     }
 
     #[test]

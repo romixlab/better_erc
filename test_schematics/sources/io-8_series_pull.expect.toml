@@ -18,10 +18,6 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-8"
-subjects = ["net /DRDY_A", "pin U2.3"]
-
-[[finding]]
-check = "DBG-8"
 subjects = ["net /DRDY_B", "pin U3.3"]
 
 [[finding]]

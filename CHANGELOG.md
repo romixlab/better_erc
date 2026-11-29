@@ -44,6 +44,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - PIN-3, PIN-4, SHORT-7 and I2C-4 point at the pins their messages name.
 - RAIL-19 points at the analog supply pins it names instead of their parts.
 - Pulls count through a series part at most a fifth of the pull: IO-8 sees a pull-up behind a 1 kΩ resistor.
+- DBG-8 counts a pull-up behind a small series part, and leaves nets with an I2C pin to I2C-1.
 - A free text's box sits where KiCad draws it: 0.25 mm higher, more in an outline font; it was up to 1 mm low.
 - Sub- and superscript text is measured at its smaller size.
 - KiCad's configuration under `$KICAD_CONFIG_HOME` is read from its version directory (`10.0`), as KiCad does.
