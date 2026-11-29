@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-7_enable_pulls`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-7_enable_pulls](../../assets/schematics/dbg-7_enable_pulls.svg#only-light){ width="2689" }
-![The test schematic dbg-7_enable_pulls](../../assets/schematics/dbg-7_enable_pulls-dark.svg#only-dark){ width="2689" }
+![The test schematic dbg-7_enable_pulls](../../assets/schematics/dbg-7_enable_pulls.svg#only-light){ width="2699" }
+![The test schematic dbg-7_enable_pulls](../../assets/schematics/dbg-7_enable_pulls-dark.svg#only-dark){ width="2699" }
 </div>
 
 ```text

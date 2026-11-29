@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `hs-4_pair_asymmetry`
 
 <div class="berc-sheet" markdown>
-![The test schematic hs-4_pair_asymmetry](../../assets/schematics/hs-4_pair_asymmetry.svg#only-light){ width="2875" }
-![The test schematic hs-4_pair_asymmetry](../../assets/schematics/hs-4_pair_asymmetry-dark.svg#only-dark){ width="2875" }
+![The test schematic hs-4_pair_asymmetry](../../assets/schematics/hs-4_pair_asymmetry.svg#only-light){ width="2880" }
+![The test schematic hs-4_pair_asymmetry](../../assets/schematics/hs-4_pair_asymmetry-dark.svg#only-dark){ width="2880" }
 </div>
 
 ```text

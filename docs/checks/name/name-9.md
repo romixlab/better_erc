@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `name-9_io_order`
 
 <div class="berc-sheet" markdown>
-![The test schematic name-9_io_order](../../assets/schematics/name-9_io_order.svg#only-light){ width="503" }
-![The test schematic name-9_io_order](../../assets/schematics/name-9_io_order-dark.svg#only-dark){ width="503" }
+![The test schematic name-9_io_order](../../assets/schematics/name-9_io_order.svg#only-light){ width="530" }
+![The test schematic name-9_io_order](../../assets/schematics/name-9_io_order-dark.svg#only-dark){ width="530" }
 </div>
 
 ```text

@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `conn-17_look_alike_pinouts`
 
 <div class="berc-sheet" markdown>
-![The test schematic conn-17_look_alike_pinouts](../../assets/schematics/conn-17_look_alike_pinouts.svg#only-light){ width="2885" }
-![The test schematic conn-17_look_alike_pinouts](../../assets/schematics/conn-17_look_alike_pinouts-dark.svg#only-dark){ width="2885" }
+![The test schematic conn-17_look_alike_pinouts](../../assets/schematics/conn-17_look_alike_pinouts.svg#only-light){ width="2938" }
+![The test schematic conn-17_look_alike_pinouts](../../assets/schematics/conn-17_look_alike_pinouts-dark.svg#only-dark){ width="2938" }
 </div>
 
 ```text

@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `gnd-3_split_ground_joints`
 
 <div class="berc-sheet" markdown>
-![The test schematic gnd-3_split_ground_joints](../../assets/schematics/gnd-3_split_ground_joints.svg#only-light){ width="2451" }
-![The test schematic gnd-3_split_ground_joints](../../assets/schematics/gnd-3_split_ground_joints-dark.svg#only-dark){ width="2451" }
+![The test schematic gnd-3_split_ground_joints](../../assets/schematics/gnd-3_split_ground_joints.svg#only-light){ width="2471" }
+![The test schematic gnd-3_split_ground_joints](../../assets/schematics/gnd-3_split_ground_joints-dark.svg#only-dark){ width="2471" }
 </div>
 
 ```text

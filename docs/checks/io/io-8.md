@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `io-8_fet_switched_pull`
 
 <div class="berc-sheet" markdown>
-![The test schematic io-8_fet_switched_pull](../../assets/schematics/io-8_fet_switched_pull.svg#only-light){ width="927" }
-![The test schematic io-8_fet_switched_pull](../../assets/schematics/io-8_fet_switched_pull-dark.svg#only-dark){ width="927" }
+![The test schematic io-8_fet_switched_pull](../../assets/schematics/io-8_fet_switched_pull.svg#only-light){ width="983" }
+![The test schematic io-8_fet_switched_pull](../../assets/schematics/io-8_fet_switched_pull-dark.svg#only-dark){ width="983" }
 </div>
 
 ```text
@@ -74,8 +74,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `io-8_series_pull`
 
 <div class="berc-sheet" markdown>
-![The test schematic io-8_series_pull](../../assets/schematics/io-8_series_pull.svg#only-light){ width="734" }
-![The test schematic io-8_series_pull](../../assets/schematics/io-8_series_pull-dark.svg#only-dark){ width="734" }
+![The test schematic io-8_series_pull](../../assets/schematics/io-8_series_pull.svg#only-light){ width="744" }
+![The test schematic io-8_series_pull](../../assets/schematics/io-8_series_pull-dark.svg#only-dark){ width="744" }
 </div>
 
 ```text
@@ -87,8 +87,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `io-8_switched_pull`
 
 <div class="berc-sheet" markdown>
-![The test schematic io-8_switched_pull](../../assets/schematics/io-8_switched_pull.svg#only-light){ width="739" }
-![The test schematic io-8_switched_pull](../../assets/schematics/io-8_switched_pull-dark.svg#only-dark){ width="739" }
+![The test schematic io-8_switched_pull](../../assets/schematics/io-8_switched_pull.svg#only-light){ width="749" }
+![The test schematic io-8_switched_pull](../../assets/schematics/io-8_switched_pull-dark.svg#only-dark){ width="749" }
 </div>
 
 ```text

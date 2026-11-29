@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dec-8_source_side_caps`
 
 <div class="berc-sheet" markdown>
-![The test schematic dec-8_source_side_caps](../../assets/schematics/dec-8_source_side_caps.svg#only-light){ width="2679" }
-![The test schematic dec-8_source_side_caps](../../assets/schematics/dec-8_source_side_caps-dark.svg#only-dark){ width="2679" }
+![The test schematic dec-8_source_side_caps](../../assets/schematics/dec-8_source_side_caps.svg#only-light){ width="2701" }
+![The test schematic dec-8_source_side_caps](../../assets/schematics/dec-8_source_side_caps-dark.svg#only-dark){ width="2701" }
 </div>
 
 ```text

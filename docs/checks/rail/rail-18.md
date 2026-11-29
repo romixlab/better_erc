@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-18_parallel_regulators`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-18_parallel_regulators](../../assets/schematics/rail-18_parallel_regulators.svg#only-light){ width="2469" }
-![The test schematic rail-18_parallel_regulators](../../assets/schematics/rail-18_parallel_regulators-dark.svg#only-dark){ width="2469" }
+![The test schematic rail-18_parallel_regulators](../../assets/schematics/rail-18_parallel_regulators.svg#only-light){ width="2492" }
+![The test schematic rail-18_parallel_regulators](../../assets/schematics/rail-18_parallel_regulators-dark.svg#only-dark){ width="2492" }
 </div>
 
 ```text

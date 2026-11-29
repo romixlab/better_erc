@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `conn-2_gpio_protection`
 
 <div class="berc-sheet" markdown>
-![The test schematic conn-2_gpio_protection](../../assets/schematics/conn-2_gpio_protection.svg#only-light){ width="1735" }
-![The test schematic conn-2_gpio_protection](../../assets/schematics/conn-2_gpio_protection-dark.svg#only-dark){ width="1735" }
+![The test schematic conn-2_gpio_protection](../../assets/schematics/conn-2_gpio_protection.svg#only-light){ width="1790" }
+![The test schematic conn-2_gpio_protection](../../assets/schematics/conn-2_gpio_protection-dark.svg#only-dark){ width="1790" }
 </div>
 
 ```text

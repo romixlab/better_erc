@@ -35,8 +35,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bom-1_different_parts`
 
 <div class="berc-sheet" markdown>
-![The test schematic bom-1_different_parts](../../assets/schematics/bom-1_different_parts.svg#only-light){ width="1211" }
-![The test schematic bom-1_different_parts](../../assets/schematics/bom-1_different_parts-dark.svg#only-dark){ width="1211" }
+![The test schematic bom-1_different_parts](../../assets/schematics/bom-1_different_parts.svg#only-light){ width="1233" }
+![The test schematic bom-1_different_parts](../../assets/schematics/bom-1_different_parts-dark.svg#only-dark){ width="1233" }
 </div>
 
 ```text
@@ -51,8 +51,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bom-1_values_a_step_apart`
 
 <div class="berc-sheet" markdown>
-![The test schematic bom-1_values_a_step_apart](../../assets/schematics/bom-1_values_a_step_apart.svg#only-light){ width="1214" }
-![The test schematic bom-1_values_a_step_apart](../../assets/schematics/bom-1_values_a_step_apart-dark.svg#only-dark){ width="1214" }
+![The test schematic bom-1_values_a_step_apart](../../assets/schematics/bom-1_values_a_step_apart.svg#only-light){ width="1232" }
+![The test schematic bom-1_values_a_step_apart](../../assets/schematics/bom-1_values_a_step_apart-dark.svg#only-dark){ width="1232" }
 </div>
 
 ```text

@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `wire-13_output_to_nowhere`
 
 <div class="berc-sheet" markdown>
-![The test schematic wire-13_output_to_nowhere](../../assets/schematics/wire-13_output_to_nowhere.svg#only-light){ width="1813" }
-![The test schematic wire-13_output_to_nowhere](../../assets/schematics/wire-13_output_to_nowhere-dark.svg#only-dark){ width="1813" }
+![The test schematic wire-13_output_to_nowhere](../../assets/schematics/wire-13_output_to_nowhere.svg#only-light){ width="1836" }
+![The test schematic wire-13_output_to_nowhere](../../assets/schematics/wire-13_output_to_nowhere-dark.svg#only-dark){ width="1836" }
 </div>
 
 ```text

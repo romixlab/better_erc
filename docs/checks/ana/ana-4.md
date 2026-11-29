@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ana-4_shunt_kelvin`
 
 <div class="berc-sheet" markdown>
-![The test schematic ana-4_shunt_kelvin](../../assets/schematics/ana-4_shunt_kelvin.svg#only-light){ width="2827" }
-![The test schematic ana-4_shunt_kelvin](../../assets/schematics/ana-4_shunt_kelvin-dark.svg#only-dark){ width="2827" }
+![The test schematic ana-4_shunt_kelvin](../../assets/schematics/ana-4_shunt_kelvin.svg#only-light){ width="2868" }
+![The test schematic ana-4_shunt_kelvin](../../assets/schematics/ana-4_shunt_kelvin-dark.svg#only-dark){ width="2868" }
 </div>
 
 ```text

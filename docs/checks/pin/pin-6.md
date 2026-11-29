@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pin-6_unfiltered_inputs`
 
 <div class="berc-sheet" markdown>
-![The test schematic pin-6_unfiltered_inputs](../../assets/schematics/pin-6_unfiltered_inputs.svg#only-light){ width="2470" }
-![The test schematic pin-6_unfiltered_inputs](../../assets/schematics/pin-6_unfiltered_inputs-dark.svg#only-dark){ width="2470" }
+![The test schematic pin-6_unfiltered_inputs](../../assets/schematics/pin-6_unfiltered_inputs.svg#only-light){ width="2495" }
+![The test schematic pin-6_unfiltered_inputs](../../assets/schematics/pin-6_unfiltered_inputs-dark.svg#only-dark){ width="2495" }
 </div>
 
 ```text

@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `clk-5_internal_pull`
 
 <div class="berc-sheet" markdown>
-![The test schematic clk-5_internal_pull](../../assets/schematics/clk-5_internal_pull.svg#only-light){ width="727" }
-![The test schematic clk-5_internal_pull](../../assets/schematics/clk-5_internal_pull-dark.svg#only-dark){ width="727" }
+![The test schematic clk-5_internal_pull](../../assets/schematics/clk-5_internal_pull.svg#only-light){ width="767" }
+![The test schematic clk-5_internal_pull](../../assets/schematics/clk-5_internal_pull-dark.svg#only-dark){ width="767" }
 </div>
 
 ```text
@@ -46,8 +46,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `clk-5_reset_pull_ups`
 
 <div class="berc-sheet" markdown>
-![The test schematic clk-5_reset_pull_ups](../../assets/schematics/clk-5_reset_pull_ups.svg#only-light){ width="2888" }
-![The test schematic clk-5_reset_pull_ups](../../assets/schematics/clk-5_reset_pull_ups-dark.svg#only-dark){ width="2888" }
+![The test schematic clk-5_reset_pull_ups](../../assets/schematics/clk-5_reset_pull_ups.svg#only-light){ width="2940" }
+![The test schematic clk-5_reset_pull_ups](../../assets/schematics/clk-5_reset_pull_ups-dark.svg#only-dark){ width="2940" }
 </div>
 
 ```text

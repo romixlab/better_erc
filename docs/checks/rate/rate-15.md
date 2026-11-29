@@ -35,8 +35,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rate-15_inductor_saturation`
 
 <div class="berc-sheet" markdown>
-![The test schematic rate-15_inductor_saturation](../../assets/schematics/rate-15_inductor_saturation.svg#only-light){ width="499" }
-![The test schematic rate-15_inductor_saturation](../../assets/schematics/rate-15_inductor_saturation-dark.svg#only-dark){ width="499" }
+![The test schematic rate-15_inductor_saturation](../../assets/schematics/rate-15_inductor_saturation.svg#only-light){ width="515" }
+![The test schematic rate-15_inductor_saturation](../../assets/schematics/rate-15_inductor_saturation-dark.svg#only-dark){ width="515" }
 </div>
 
 ```text

@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-11_uart_spi_resistors`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-11_uart_spi_resistors](../../assets/schematics/dbg-11_uart_spi_resistors.svg#only-light){ width="1948" }
-![The test schematic dbg-11_uart_spi_resistors](../../assets/schematics/dbg-11_uart_spi_resistors-dark.svg#only-dark){ width="1948" }
+![The test schematic dbg-11_uart_spi_resistors](../../assets/schematics/dbg-11_uart_spi_resistors.svg#only-light){ width="1957" }
+![The test schematic dbg-11_uart_spi_resistors](../../assets/schematics/dbg-11_uart_spi_resistors-dark.svg#only-dark){ width="1957" }
 </div>
 
 ```text

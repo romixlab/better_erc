@@ -1371,24 +1371,23 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "615cc49e-6000-4e1b-a64d-f5d4d7e4e883")
 		(property "Reference" "U301"
-			(at 75.8541 88.9 0)
+			(at 60.25 67.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "STM32F030F4Px"
-			(at 75.8541 91.44 0)
+			(at 60.25 69.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm"
@@ -1562,10 +1561,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6a52dfd1-33a3-4b22-b1f1-6e9a4dc8120d")
 		(property "Reference" "R301"
-			(at 99.06 60.9599 0)
+			(at 98.25 61.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1574,7 +1572,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 99.06 63.4999 0)
+			(at 98.25 63.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1632,10 +1630,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6e20a273-bc94-41bf-a574-6f21e400bca6")
 		(property "Reference" "U302"
-			(at 154.5941 60.96 0)
+			(at 165.75 71.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1644,7 +1641,7 @@
 			)
 		)
 		(property "Value" "PCA9536DP"
-			(at 154.5941 63.5 0)
+			(at 165.75 73.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1918,10 +1915,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "83017352-6d4a-4042-b8ec-ae67e7e8851d")
 		(property "Reference" "R302"
-			(at 109.22 60.9599 0)
+			(at 108.5 61.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1930,7 +1926,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 109.22 63.4999 0)
+			(at 108.5 63.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)

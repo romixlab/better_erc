@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `short-1_shunted_parts`
 
 <div class="berc-sheet" markdown>
-![The test schematic short-1_shunted_parts](../../assets/schematics/short-1_shunted_parts.svg#only-light){ width="2703" }
-![The test schematic short-1_shunted_parts](../../assets/schematics/short-1_shunted_parts-dark.svg#only-dark){ width="2703" }
+![The test schematic short-1_shunted_parts](../../assets/schematics/short-1_shunted_parts.svg#only-light){ width="2715" }
+![The test schematic short-1_shunted_parts](../../assets/schematics/short-1_shunted_parts-dark.svg#only-dark){ width="2715" }
 </div>
 
 ```text

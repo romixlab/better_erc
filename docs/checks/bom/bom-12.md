@@ -71,8 +71,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bom-12_mpn_vs_fields`
 
 <div class="berc-sheet" markdown>
-![The test schematic bom-12_mpn_vs_fields](../../assets/schematics/bom-12_mpn_vs_fields.svg#only-light){ width="1895" }
-![The test schematic bom-12_mpn_vs_fields](../../assets/schematics/bom-12_mpn_vs_fields-dark.svg#only-dark){ width="1895" }
+![The test schematic bom-12_mpn_vs_fields](../../assets/schematics/bom-12_mpn_vs_fields.svg#only-light){ width="1921" }
+![The test schematic bom-12_mpn_vs_fields](../../assets/schematics/bom-12_mpn_vs_fields-dark.svg#only-dark){ width="1921" }
 </div>
 
 ```text

@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `short-4_low_resistance`
 
 <div class="berc-sheet" markdown>
-![The test schematic short-4_low_resistance](../../assets/schematics/short-4_low_resistance.svg#only-light){ width="2375" }
-![The test schematic short-4_low_resistance](../../assets/schematics/short-4_low_resistance-dark.svg#only-dark){ width="2375" }
+![The test schematic short-4_low_resistance](../../assets/schematics/short-4_low_resistance.svg#only-light){ width="2391" }
+![The test schematic short-4_low_resistance](../../assets/schematics/short-4_low_resistance-dark.svg#only-dark){ width="2391" }
 </div>
 
 ```text

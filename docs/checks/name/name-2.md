@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `name-2_diff_pair_styles`
 
 <div class="berc-sheet" markdown>
-![The test schematic name-2_diff_pair_styles](../../assets/schematics/name-2_diff_pair_styles.svg#only-light){ width="521" }
-![The test schematic name-2_diff_pair_styles](../../assets/schematics/name-2_diff_pair_styles-dark.svg#only-dark){ width="521" }
+![The test schematic name-2_diff_pair_styles](../../assets/schematics/name-2_diff_pair_styles.svg#only-light){ width="548" }
+![The test schematic name-2_diff_pair_styles](../../assets/schematics/name-2_diff_pair_styles-dark.svg#only-dark){ width="548" }
 </div>
 
 ```text

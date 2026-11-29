@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-1_unpowered_pins`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-1_unpowered_pins](../../assets/schematics/rail-1_unpowered_pins.svg#only-light){ width="2504" }
-![The test schematic rail-1_unpowered_pins](../../assets/schematics/rail-1_unpowered_pins-dark.svg#only-dark){ width="2504" }
+![The test schematic rail-1_unpowered_pins](../../assets/schematics/rail-1_unpowered_pins.svg#only-light){ width="2505" }
+![The test schematic rail-1_unpowered_pins](../../assets/schematics/rail-1_unpowered_pins-dark.svg#only-dark){ width="2505" }
 </div>
 
 ```text

@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `logic-3_fan_out`
 
 <div class="berc-sheet" markdown>
-![The test schematic logic-3_fan_out](../../assets/schematics/logic-3_fan_out.svg#only-light){ width="1236" }
-![The test schematic logic-3_fan_out](../../assets/schematics/logic-3_fan_out-dark.svg#only-dark){ width="1236" }
+![The test schematic logic-3_fan_out](../../assets/schematics/logic-3_fan_out.svg#only-light){ width="1278" }
+![The test schematic logic-3_fan_out](../../assets/schematics/logic-3_fan_out-dark.svg#only-dark){ width="1278" }
 </div>
 
 ```text

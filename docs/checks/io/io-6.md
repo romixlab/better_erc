@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `io-6_touch_inputs`
 
 <div class="berc-sheet" markdown>
-![The test schematic io-6_touch_inputs](../../assets/schematics/io-6_touch_inputs.svg#only-light){ width="2120" }
-![The test schematic io-6_touch_inputs](../../assets/schematics/io-6_touch_inputs-dark.svg#only-dark){ width="2120" }
+![The test schematic io-6_touch_inputs](../../assets/schematics/io-6_touch_inputs.svg#only-light){ width="2162" }
+![The test schematic io-6_touch_inputs](../../assets/schematics/io-6_touch_inputs-dark.svg#only-dark){ width="2162" }
 </div>
 
 ```text

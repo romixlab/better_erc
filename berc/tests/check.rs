@@ -117,7 +117,7 @@ fn json_is_the_report_schema_1() {
         .find(|l| l["what"] == "symbol R201")
         .unwrap();
     assert_eq!(r201["file"], "i2c-1_no_pull_ups.kicad_sch");
-    assert_eq!(r201["line"], 2824);
+    assert_eq!(r201["line"], 2816);
 }
 
 #[test]

@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `drv-9_relay_flyback`
 
 <div class="berc-sheet" markdown>
-![The test schematic drv-9_relay_flyback](../../assets/schematics/drv-9_relay_flyback.svg#only-light){ width="2522" }
-![The test schematic drv-9_relay_flyback](../../assets/schematics/drv-9_relay_flyback-dark.svg#only-dark){ width="2522" }
+![The test schematic drv-9_relay_flyback](../../assets/schematics/drv-9_relay_flyback.svg#only-light){ width="2542" }
+![The test schematic drv-9_relay_flyback](../../assets/schematics/drv-9_relay_flyback-dark.svg#only-dark){ width="2542" }
 </div>
 
 ```text

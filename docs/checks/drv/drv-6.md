@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `drv-6_back_to_back`
 
 <div class="berc-sheet" markdown>
-![The test schematic drv-6_back_to_back](../../assets/schematics/drv-6_back_to_back.svg#only-light){ width="2512" }
-![The test schematic drv-6_back_to_back](../../assets/schematics/drv-6_back_to_back-dark.svg#only-dark){ width="2512" }
+![The test schematic drv-6_back_to_back](../../assets/schematics/drv-6_back_to_back.svg#only-light){ width="2531" }
+![The test schematic drv-6_back_to_back](../../assets/schematics/drv-6_back_to_back-dark.svg#only-dark){ width="2531" }
 </div>
 
 ```text

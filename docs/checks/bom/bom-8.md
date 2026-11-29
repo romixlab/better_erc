@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bom-8_led_polarity`
 
 <div class="berc-sheet" markdown>
-![The test schematic bom-8_led_polarity](../../assets/schematics/bom-8_led_polarity.svg#only-light){ width="1082" }
-![The test schematic bom-8_led_polarity](../../assets/schematics/bom-8_led_polarity-dark.svg#only-dark){ width="1082" }
+![The test schematic bom-8_led_polarity](../../assets/schematics/bom-8_led_polarity.svg#only-light){ width="1105" }
+![The test schematic bom-8_led_polarity](../../assets/schematics/bom-8_led_polarity-dark.svg#only-dark){ width="1105" }
 </div>
 
 ```text

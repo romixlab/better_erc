@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `logic-8_polarity`
 
 <div class="berc-sheet" markdown>
-![The test schematic logic-8_polarity](../../assets/schematics/logic-8_polarity.svg#only-light){ width="1388" }
-![The test schematic logic-8_polarity](../../assets/schematics/logic-8_polarity-dark.svg#only-dark){ width="1388" }
+![The test schematic logic-8_polarity](../../assets/schematics/logic-8_polarity.svg#only-light){ width="1411" }
+![The test schematic logic-8_polarity](../../assets/schematics/logic-8_polarity-dark.svg#only-dark){ width="1411" }
 </div>
 
 ```text

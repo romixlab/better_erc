@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-10_crowded_rail`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-10_crowded_rail](../../assets/schematics/dbg-10_crowded_rail.svg#only-light){ width="2669" }
-![The test schematic dbg-10_crowded_rail](../../assets/schematics/dbg-10_crowded_rail-dark.svg#only-dark){ width="2669" }
+![The test schematic dbg-10_crowded_rail](../../assets/schematics/dbg-10_crowded_rail.svg#only-light){ width="2696" }
+![The test schematic dbg-10_crowded_rail](../../assets/schematics/dbg-10_crowded_rail-dark.svg#only-dark){ width="2696" }
 </div>
 
 ```text

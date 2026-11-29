@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lvl-4_translator_pull_ups`
 
 <div class="berc-sheet" markdown>
-![The test schematic lvl-4_translator_pull_ups](../../assets/schematics/lvl-4_translator_pull_ups.svg#only-light){ width="2507" }
-![The test schematic lvl-4_translator_pull_ups](../../assets/schematics/lvl-4_translator_pull_ups-dark.svg#only-dark){ width="2507" }
+![The test schematic lvl-4_translator_pull_ups](../../assets/schematics/lvl-4_translator_pull_ups.svg#only-light){ width="2522" }
+![The test schematic lvl-4_translator_pull_ups](../../assets/schematics/lvl-4_translator_pull_ups-dark.svg#only-dark){ width="2522" }
 </div>
 
 ```text

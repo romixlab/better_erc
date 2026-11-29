@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `mem-3_clk_and_detect_pulls`
 
 <div class="berc-sheet" markdown>
-![The test schematic mem-3_clk_and_detect_pulls](../../assets/schematics/mem-3_clk_and_detect_pulls.svg#only-light){ width="2893" }
-![The test schematic mem-3_clk_and_detect_pulls](../../assets/schematics/mem-3_clk_and_detect_pulls-dark.svg#only-dark){ width="2893" }
+![The test schematic mem-3_clk_and_detect_pulls](../../assets/schematics/mem-3_clk_and_detect_pulls.svg#only-light){ width="2894" }
+![The test schematic mem-3_clk_and_detect_pulls](../../assets/schematics/mem-3_clk_and_detect_pulls-dark.svg#only-dark){ width="2894" }
 </div>
 
 ```text

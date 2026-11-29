@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-14_unplaced_units`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-14_unplaced_units](../../assets/schematics/lib-14_unplaced_units.svg#only-light){ width="1115" }
-![The test schematic lib-14_unplaced_units](../../assets/schematics/lib-14_unplaced_units-dark.svg#only-dark){ width="1115" }
+![The test schematic lib-14_unplaced_units](../../assets/schematics/lib-14_unplaced_units.svg#only-light){ width="1153" }
+![The test schematic lib-14_unplaced_units](../../assets/schematics/lib-14_unplaced_units-dark.svg#only-dark){ width="1153" }
 </div>
 
 ```text

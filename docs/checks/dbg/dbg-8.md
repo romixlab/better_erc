@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-8_open_drain_pull_ups`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-8_open_drain_pull_ups](../../assets/schematics/dbg-8_open_drain_pull_ups.svg#only-light){ width="2668" }
-![The test schematic dbg-8_open_drain_pull_ups](../../assets/schematics/dbg-8_open_drain_pull_ups-dark.svg#only-dark){ width="2668" }
+![The test schematic dbg-8_open_drain_pull_ups](../../assets/schematics/dbg-8_open_drain_pull_ups.svg#only-light){ width="2675" }
+![The test schematic dbg-8_open_drain_pull_ups](../../assets/schematics/dbg-8_open_drain_pull_ups-dark.svg#only-dark){ width="2675" }
 </div>
 
 ```text

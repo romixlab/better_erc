@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `drv-7_half_bridge_snubber`
 
 <div class="berc-sheet" markdown>
-![The test schematic drv-7_half_bridge_snubber](../../assets/schematics/drv-7_half_bridge_snubber.svg#only-light){ width="2475" }
-![The test schematic drv-7_half_bridge_snubber](../../assets/schematics/drv-7_half_bridge_snubber-dark.svg#only-dark){ width="2475" }
+![The test schematic drv-7_half_bridge_snubber](../../assets/schematics/drv-7_half_bridge_snubber.svg#only-light){ width="2505" }
+![The test schematic drv-7_half_bridge_snubber](../../assets/schematics/drv-7_half_bridge_snubber-dark.svg#only-dark){ width="2505" }
 </div>
 
 ```text

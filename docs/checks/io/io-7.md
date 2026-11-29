@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `io-7_button_pulls`
 
 <div class="berc-sheet" markdown>
-![The test schematic io-7_button_pulls](../../assets/schematics/io-7_button_pulls.svg#only-light){ width="2471" }
-![The test schematic io-7_button_pulls](../../assets/schematics/io-7_button_pulls-dark.svg#only-dark){ width="2471" }
+![The test schematic io-7_button_pulls](../../assets/schematics/io-7_button_pulls.svg#only-light){ width="2482" }
+![The test schematic io-7_button_pulls](../../assets/schematics/io-7_button_pulls-dark.svg#only-dark){ width="2482" }
 </div>
 
 ```text

@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-16_heartbeat_led`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-16_heartbeat_led](../../assets/schematics/dbg-16_heartbeat_led.svg#only-light){ width="1948" }
-![The test schematic dbg-16_heartbeat_led](../../assets/schematics/dbg-16_heartbeat_led-dark.svg#only-dark){ width="1948" }
+![The test schematic dbg-16_heartbeat_led](../../assets/schematics/dbg-16_heartbeat_led.svg#only-light){ width="1955" }
+![The test schematic dbg-16_heartbeat_led](../../assets/schematics/dbg-16_heartbeat_led-dark.svg#only-dark){ width="1955" }
 </div>
 
 ```text

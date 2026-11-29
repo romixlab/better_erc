@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `wire-11_unnamed_nets`
 
 <div class="berc-sheet" markdown>
-![The test schematic wire-11_unnamed_nets](../../assets/schematics/wire-11_unnamed_nets.svg#only-light){ width="908" }
-![The test schematic wire-11_unnamed_nets](../../assets/schematics/wire-11_unnamed_nets-dark.svg#only-dark){ width="908" }
+![The test schematic wire-11_unnamed_nets](../../assets/schematics/wire-11_unnamed_nets.svg#only-light){ width="928" }
+![The test schematic wire-11_unnamed_nets](../../assets/schematics/wire-11_unnamed_nets-dark.svg#only-dark){ width="928" }
 </div>
 
 ```text

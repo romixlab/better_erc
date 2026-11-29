@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `hs-9_choke_on_lanes`
 
 <div class="berc-sheet" markdown>
-![The test schematic hs-9_choke_on_lanes](../../assets/schematics/hs-9_choke_on_lanes.svg#only-light){ width="1726" }
-![The test schematic hs-9_choke_on_lanes](../../assets/schematics/hs-9_choke_on_lanes-dark.svg#only-dark){ width="1726" }
+![The test schematic hs-9_choke_on_lanes](../../assets/schematics/hs-9_choke_on_lanes.svg#only-light){ width="1751" }
+![The test schematic hs-9_choke_on_lanes](../../assets/schematics/hs-9_choke_on_lanes-dark.svg#only-dark){ width="1751" }
 </div>
 
 ```text

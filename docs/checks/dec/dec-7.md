@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dec-7_caps_per_pin`
 
 <div class="berc-sheet" markdown>
-![The test schematic dec-7_caps_per_pin](../../assets/schematics/dec-7_caps_per_pin.svg#only-light){ width="2681" }
-![The test schematic dec-7_caps_per_pin](../../assets/schematics/dec-7_caps_per_pin-dark.svg#only-dark){ width="2681" }
+![The test schematic dec-7_caps_per_pin](../../assets/schematics/dec-7_caps_per_pin.svg#only-light){ width="2706" }
+![The test schematic dec-7_caps_per_pin](../../assets/schematics/dec-7_caps_per_pin-dark.svg#only-dark){ width="2706" }
 </div>
 
 ```text

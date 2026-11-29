@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `test-1_unconnected_pins`
 
 <div class="berc-sheet" markdown>
-![The test schematic test-1_unconnected_pins](../../assets/schematics/test-1_unconnected_pins.svg#only-light){ width="1581" }
-![The test schematic test-1_unconnected_pins](../../assets/schematics/test-1_unconnected_pins-dark.svg#only-dark){ width="1581" }
+![The test schematic test-1_unconnected_pins](../../assets/schematics/test-1_unconnected_pins.svg#only-light){ width="1605" }
+![The test schematic test-1_unconnected_pins](../../assets/schematics/test-1_unconnected_pins-dark.svg#only-dark){ width="1605" }
 </div>
 
 ```text

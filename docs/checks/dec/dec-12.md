@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dec-12_reversed_polarized`
 
 <div class="berc-sheet" markdown>
-![The test schematic dec-12_reversed_polarized](../../assets/schematics/dec-12_reversed_polarized.svg#only-light){ width="1577" }
-![The test schematic dec-12_reversed_polarized](../../assets/schematics/dec-12_reversed_polarized-dark.svg#only-dark){ width="1577" }
+![The test schematic dec-12_reversed_polarized](../../assets/schematics/dec-12_reversed_polarized.svg#only-light){ width="1596" }
+![The test schematic dec-12_reversed_polarized](../../assets/schematics/dec-12_reversed_polarized-dark.svg#only-dark){ width="1596" }
 </div>
 
 ```text

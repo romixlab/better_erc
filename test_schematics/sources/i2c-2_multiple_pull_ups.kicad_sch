@@ -2354,7 +2354,7 @@
 		(dnp no)
 		(uuid "08831d71-cc78-4436-8e7d-b98012f3827f")
 		(property "Reference" "Q504"
-			(at 187.96 62.23 90)
+			(at 182.88 69.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2362,7 +2362,7 @@
 			)
 		)
 		(property "Value" "BSS138"
-			(at 187.96 59.69 90)
+			(at 182.88 71.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2491,10 +2491,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2099ca71-826e-476a-94e0-98f55a2b76f2")
 		(property "Reference" "R510"
-			(at 74.93 180.3399 0)
+			(at 74.25 180.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2503,7 +2502,7 @@
 			)
 		)
 		(property "Value" "3K3"
-			(at 74.93 182.8799 0)
+			(at 74.25 182.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2561,10 +2560,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "235203f8-fb11-4f76-8e72-df1b71e0af36")
 		(property "Reference" "R507"
-			(at 27.94 180.3399 0)
+			(at 27.25 180.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2573,7 +2571,7 @@
 			)
 		)
 		(property "Value" "3K3"
-			(at 27.94 182.8799 0)
+			(at 27.25 182.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2764,10 +2762,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3b66cd00-507f-4500-9598-30709e94ac17")
 		(property "Reference" "R509"
-			(at 205.74 38.0999 0)
+			(at 205 38.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2776,7 +2773,7 @@
 			)
 		)
 		(property "Value" "3K3"
-			(at 205.74 40.6399 0)
+			(at 205 40.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2900,10 +2897,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "42f93148-02c1-4f66-8354-6ea0a1f80af6")
 		(property "Reference" "R501"
-			(at 110.49 50.7999 0)
+			(at 109.75 51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2912,7 +2908,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 110.49 53.3399 0)
+			(at 109.75 53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3036,10 +3032,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "63428d09-5213-40aa-90a0-9f835cc9c32c")
 		(property "Reference" "U503"
-			(at 206.6641 93.98 0)
+			(at 218 104.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3048,7 +3043,7 @@
 			)
 		)
 		(property "Value" "PCA9536DP"
-			(at 206.6641 96.52 0)
+			(at 218 106.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3124,10 +3119,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "676be2cb-ae71-42ee-8217-eb384fff05fe")
 		(property "Reference" "R508"
-			(at 38.1 180.3399 0)
+			(at 37.25 180.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3136,7 +3130,7 @@
 			)
 		)
 		(property "Value" "3K3"
-			(at 38.1 182.8799 0)
+			(at 37.25 182.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3194,10 +3188,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6c4ea1b0-f049-42d2-82cd-e66eeedcac48")
 		(property "Reference" "R504"
-			(at 184.15 91.4399 0)
+			(at 183.5 91.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3206,7 +3199,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 184.15 93.9799 0)
+			(at 183.5 93.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3264,10 +3257,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6ed7aaa1-44f8-40c3-80e6-02beabe139d4")
 		(property "Reference" "R511"
-			(at 215.9 38.0999 0)
+			(at 215.25 38.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3276,7 +3268,7 @@
 			)
 		)
 		(property "Value" "3K3"
-			(at 215.9 40.6399 0)
+			(at 215.25 40.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3337,19 +3329,21 @@
 		(dnp no)
 		(uuid "739b1668-d67f-4347-80d3-1fd864342266")
 		(property "Reference" "Q503"
-			(at 187.96 43.18 90)
+			(at 188.75 43.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "BSS138"
-			(at 187.96 40.64 90)
+			(at 188.75 45.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
@@ -3474,10 +3468,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "88ea254c-ac0b-46fb-9ca1-be6a654670e0")
 		(property "Reference" "R503"
-			(at 120.65 50.7999 0)
+			(at 120 51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3486,7 +3479,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 120.65 53.3399 0)
+			(at 120 53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3544,10 +3537,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8ce21e2e-cc55-4e1b-907e-709254d01945")
 		(property "Reference" "U506"
-			(at 251.1141 34.29 0)
+			(at 262.5 44.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3556,7 +3548,7 @@
 			)
 		)
 		(property "Value" "PCA9536DP"
-			(at 251.1141 36.83 0)
+			(at 262.5 46.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3764,10 +3756,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9b9a829e-e02d-42ce-a29f-62744f38b405")
 		(property "Reference" "R502"
-			(at 173.99 91.4399 0)
+			(at 173.25 91.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3776,7 +3767,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 173.99 93.9799 0)
+			(at 173.25 93.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4032,10 +4023,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c9d7ad0a-9ae7-4257-91f4-63a3ed001b9e")
 		(property "Reference" "U501"
-			(at 50.4541 81.28 0)
+			(at 61.75 60 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4044,7 +4034,7 @@
 			)
 		)
 		(property "Value" "STM32F030F4Px"
-			(at 50.4541 83.82 0)
+			(at 61.75 62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4355,10 +4345,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "dfb02fb4-3bc8-4aea-8cf5-1d2b5fbcf837")
 		(property "Reference" "U502"
-			(at 153.3241 60.96 0)
+			(at 164.5 71.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4367,7 +4356,7 @@
 			)
 		)
 		(property "Value" "PCA9536DP"
-			(at 153.3241 63.5 0)
+			(at 164.5 73.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)

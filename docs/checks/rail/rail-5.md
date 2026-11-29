@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-5_unsourced_rail`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-5_unsourced_rail](../../assets/schematics/rail-5_unsourced_rail.svg#only-light){ width="2476" }
-![The test schematic rail-5_unsourced_rail](../../assets/schematics/rail-5_unsourced_rail-dark.svg#only-dark){ width="2476" }
+![The test schematic rail-5_unsourced_rail](../../assets/schematics/rail-5_unsourced_rail.svg#only-light){ width="2493" }
+![The test schematic rail-5_unsourced_rail](../../assets/schematics/rail-5_unsourced_rail-dark.svg#only-dark){ width="2493" }
 </div>
 
 ```text
@@ -57,8 +57,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-5_zener_shunt`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-5_zener_shunt](../../assets/schematics/rail-5_zener_shunt.svg#only-light){ width="661" }
-![The test schematic rail-5_zener_shunt](../../assets/schematics/rail-5_zener_shunt-dark.svg#only-dark){ width="661" }
+![The test schematic rail-5_zener_shunt](../../assets/schematics/rail-5_zener_shunt.svg#only-light){ width="683" }
+![The test schematic rail-5_zener_shunt](../../assets/schematics/rail-5_zener_shunt-dark.svg#only-dark){ width="683" }
 </div>
 
 ```text

@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dec-4_ferrite_beads`
 
 <div class="berc-sheet" markdown>
-![The test schematic dec-4_ferrite_beads](../../assets/schematics/dec-4_ferrite_beads.svg#only-light){ width="2671" }
-![The test schematic dec-4_ferrite_beads](../../assets/schematics/dec-4_ferrite_beads-dark.svg#only-dark){ width="2671" }
+![The test schematic dec-4_ferrite_beads](../../assets/schematics/dec-4_ferrite_beads.svg#only-light){ width="2683" }
+![The test schematic dec-4_ferrite_beads](../../assets/schematics/dec-4_ferrite_beads-dark.svg#only-dark){ width="2683" }
 </div>
 
 ```text

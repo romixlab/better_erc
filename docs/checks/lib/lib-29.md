@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-29_placed_ki_fields`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-29_placed_ki_fields](../../assets/schematics/lib-29_placed_ki_fields.svg#only-light){ width="794" }
-![The test schematic lib-29_placed_ki_fields](../../assets/schematics/lib-29_placed_ki_fields-dark.svg#only-dark){ width="794" }
+![The test schematic lib-29_placed_ki_fields](../../assets/schematics/lib-29_placed_ki_fields.svg#only-light){ width="831" }
+![The test schematic lib-29_placed_ki_fields](../../assets/schematics/lib-29_placed_ki_fields-dark.svg#only-dark){ width="831" }
 </div>
 
 ```text
