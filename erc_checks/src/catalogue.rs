@@ -1,5 +1,5 @@
-//! The check catalogue (`docs/checks.md`) and its detail pages (`docs/checks/*.md`), embedded at build time and
-//! parsed on first use: ids, severities, tiers and titles of all checks, the category order, the explanation of
+//! The check catalogue (`docs/checks.md`) and the check pages (`docs/checks/<category>/<id>.md`), embedded at
+//! build time and parsed on first use: ids, severities, tiers and titles of all checks, the category order, the explanation of
 //! each check and what data it needs. `checks list`, `explain` and the not-run hints read it, so they work
 //! offline; the catalogue sync test holds the registered checks to it.
 
@@ -33,7 +33,7 @@ pub struct Entry {
     pub tier: Tier,
     /// The FEATURES.md ids it depends on, as written (`NET-4, NET-10`, `netlist`)
     pub depends: String,
-    /// The detail page (`i2c`) and anchor (`i2c-3`)
+    /// The check page's directory (`i2c`) and file stem (`i2c-3`): `docs/checks/i2c/i2c-3.md`
     pub page: String,
     pub anchor: String,
 }
@@ -88,7 +88,7 @@ impl Catalogue {
     }
 }
 
-/// `- <a id="i2c-3"></a>🛑 \`I2C-3\` Title · impl: easy (NET-4, NET-10) · [📖](checks/i2c.md#i2c-3) <!-- -->`
+/// `- <a id="i2c-3"></a>🛑 \`I2C-3\` Title · impl: easy (NET-4, NET-10) · [📖](checks/i2c/i2c-3.md) <!-- -->`
 fn parse_entry(line: &str) -> Option<Entry> {
     let rest = line.split_once("</a>")?.1;
     let (emoji, rest) = rest.split_once(' ')?;
@@ -108,7 +108,7 @@ fn parse_entry(line: &str) -> Option<Entry> {
         None => (tier_part, ""),
     };
     let link = rest.split_once(')')?.0;
-    let (page, anchor) = link.split_once(".md#")?;
+    let (page, anchor) = link.strip_suffix(".md")?.split_once('/')?;
     Some(Entry {
         id: id.to_string(),
         category: id.split('-').next()?.to_string(),
@@ -131,56 +131,79 @@ pub fn order_key(id: &str) -> (usize, u32, String) {
     )
 }
 
-/// The detail page section of a check, from its `## \`ID\`` heading to the next heading of that level
+/// A check's page as written by hand: `docs/checks/<category>/<id>.md` without the parts `just book` writes
+/// (between `<!-- berc:NAME -->` and `<!-- berc:NAME-end -->`)
 pub fn detail(id: &str) -> Option<&'static str> {
+    static STRIPPED: LazyLock<Vec<(&'static str, String)>> = LazyLock::new(|| {
+        embedded::PAGES
+            .iter()
+            .map(|(name, text)| (*name, without_generated(text)))
+            .collect()
+    });
     let entry = catalogue().entry(id)?;
-    let page = embedded::PAGES
+    STRIPPED
         .iter()
-        .find(|(name, _)| *name == entry.page)?
-        .1;
-    let heading = format!("## `{id}` ");
-    let start = page.find(&heading)?;
-    let body = &page[start..];
-    let end = body[3..].find("\n## ").map_or(body.len(), |i| i + 4);
-    Some(body[..end].trim_end())
+        .find(|(name, _)| *name == entry.anchor)
+        .map(|(_, text)| text.as_str())
 }
 
-/// What the detail page says a check needs (`the bus, resistor chains`)
+/// A page without its generated parts, blank lines around them folded
+fn without_generated(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut skipping = false;
+    for line in text.lines() {
+        let marker = line.strip_prefix("<!-- berc:");
+        if let Some(m) = marker {
+            skipping = !m.split_whitespace().next().unwrap_or("").ends_with("-end");
+            continue;
+        }
+        if !skipping {
+            out.push_str(line);
+            out.push('\n');
+        }
+    }
+    let mut folded = String::with_capacity(out.len());
+    for line in out.lines() {
+        if line.is_empty() && folded.ends_with("\n\n") {
+            continue;
+        }
+        folded.push_str(line);
+        folded.push('\n');
+    }
+    folded.trim_end().to_owned()
+}
+
+/// What the check page says a check looks at (`The bus, resistor chains.`), its `**Looks at.**` paragraph
 pub fn needs_text(id: &str) -> Option<&'static str> {
     let section = detail(id)?;
-    let line = section.lines().find(|l| l.contains(" · needs: "))?;
-    let after = line.split_once(" · needs: ")?.1;
-    Some(after.split(" · [").next().unwrap_or(after).trim())
+    let line = section
+        .lines()
+        .find_map(|l| l.strip_prefix("**Looks at.** "))?;
+    Some(line.trim())
 }
 
-/// A check's explanation for `explain`: catalogue line and detail page section
+/// A check's explanation for `explain`: catalogue line and check page
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Explanation {
     pub id: String,
     pub title: String,
     pub severity: Severity,
     pub tier: Tier,
-    /// `docs/checks/i2c.md#i2c-3`
+    /// `docs/checks/i2c/i2c-3.md`
     pub link: String,
-    /// The detail page section, Markdown
+    /// The check page as written by hand, Markdown
     pub text: String,
     /// Whether better_erc runs it today
     pub implemented: bool,
 }
 
 impl Explanation {
-    /// The detail page section as Markdown, with a line saying whether better_erc runs the check
+    /// The check page as Markdown, with a line saying whether better_erc runs the check
     pub fn to_markdown(&self) -> String {
-        let mut text = if self.text.is_empty() {
-            format!(
-                "## `{}` {}\n\n{} · impl: {}",
-                self.id,
-                self.title,
-                self.severity,
-                self.tier.name()
-            )
-        } else {
-            self.text.clone()
+        let facts = format!("{} · impl: {}", self.severity, self.tier.name());
+        let mut text = match self.text.split_once('\n') {
+            Some((heading, body)) => format!("{heading}\n\n{facts}\n{body}"),
+            None => format!("# `{}` {}\n\n{facts}", self.id, self.title),
         };
         text += &format!("\n\n*{}* · `{}`\n", self.state_line(), self.link);
         text
@@ -356,7 +379,7 @@ mod tests {
 
     #[test]
     fn index_line() {
-        let e = parse_entry("- <a id=\"i2c-3\"></a>🛑 `I2C-3` Pull-up from two series resistors to nowhere (part of I2C-1) · impl: easy (NET-4, NET-10) · [📖](checks/i2c.md#i2c-3) <!-- CHK-162 -->").unwrap();
+        let e = parse_entry("- <a id=\"i2c-3\"></a>🛑 `I2C-3` Pull-up from two series resistors to nowhere (part of I2C-1) · impl: easy (NET-4, NET-10) · [📖](checks/i2c/i2c-3.md) <!-- CHK-162 -->").unwrap();
         assert_eq!(e.id, "I2C-3");
         assert_eq!(e.category, "I2C");
         assert_eq!(e.severity, Severity::Error);
@@ -367,7 +390,7 @@ mod tests {
         assert_eq!(e.tier, Tier::Easy);
         assert_eq!(e.depends, "NET-4, NET-10");
         assert_eq!((e.page.as_str(), e.anchor.as_str()), ("i2c", "i2c-3"));
-        let w = parse_entry("- <a id=\"lib-3\"></a>⚠️ `LIB-3` MOSFET symbol pins not named G/D/S · impl: easy (netlist) · [📖](checks/lib.md#lib-3)").unwrap();
+        let w = parse_entry("- <a id=\"lib-3\"></a>⚠️ `LIB-3` MOSFET symbol pins not named G/D/S · impl: easy (netlist) · [📖](checks/lib/lib-3.md)").unwrap();
         assert_eq!(
             (w.severity, w.depends.as_str()),
             (Severity::Warning, "netlist")
@@ -378,7 +401,8 @@ mod tests {
     fn explanation_as_text_and_markdown() {
         let e = explain("I2C-3").unwrap();
         let md = e.to_markdown();
-        assert!(md.starts_with("## `I2C-3` Pull-up"), "{md}");
+        assert!(md.starts_with("# `I2C-3` Pull-up"), "{md}");
+        assert!(md.contains("\n\nerror · impl: easy\n"), "{md}");
         assert!(md.contains("**What it catches.**"));
         assert!(md.contains("better_erc runs this check"));
         let text = e.to_text();
@@ -388,7 +412,7 @@ mod tests {
         );
         assert!(text.contains("What it catches. A pull-up"), "{text}");
         assert!(
-            text.contains("resistor chains · catalogue entry\n"),
+            text.contains("Looks at. The bus, resistor chains.\n"),
             "{text}"
         );
         assert!(
@@ -410,9 +434,10 @@ mod tests {
         assert!(c.entries.len() > 500, "{} entries", c.entries.len());
         assert_eq!(c.categories[0].id, "PIN");
         assert!(c.category_index("I2C") < c.category_index("BOM"));
-        assert!(detail("I2C-3").unwrap().starts_with("## `I2C-3` "));
-        assert!(!detail("I2C-3").unwrap().contains("## `I2C-4`"));
-        assert_eq!(needs_text("I2C-3"), Some("the bus, resistor chains"));
+        let page = detail("I2C-3").unwrap();
+        assert!(page.starts_with("# `I2C-3` "), "{page}");
+        assert!(!page.contains("berc:"), "{page}");
+        assert_eq!(needs_text("I2C-3"), Some("The bus, resistor chains."));
         assert!(order_key("I2C-10") > order_key("I2C-9"));
     }
 }

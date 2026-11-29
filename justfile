@@ -35,7 +35,7 @@ lint:
     cargo clippy --workspace --all-targets -- -D warnings
     cargo clippy -p erc_parts -p berc --all-targets --features erc_parts/mx3,berc/mx3 -- -D warnings
     cargo fmt --all --check
-    cargo run -q -p erc_book -- docs --only I2C-7,DEC-4,USB-1 --check
+    cargo run -q -p erc_book -- docs --check
 
 # Format all code
 fmt:
@@ -131,7 +131,7 @@ kicad-fixtures:
 
 # The book's check pages (docs/checks/<category>/) and the checks' nav in zensical.toml (pictures: just netlists), from the catalogue, the checks' metadata and a run of every test schematic (erc_book)
 book:
-    cargo run -q -p erc_book -- docs --only I2C-7,DEC-4,USB-1
+    cargo run -q -p erc_book -- docs
 
 # Serve the book at http://localhost:8000
 docs: book docs-assets

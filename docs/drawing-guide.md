@@ -1,6 +1,6 @@
 # Schematic drawing guide
 
-How to draw a schematic sheet that reads at a glance: where the signal enters and leaves, which way power flows, what every part is and why it was chosen. better_erc checks what a schematic does; this page is about how it looks, because a reviewer who cannot read a sheet quickly misses what is wrong on it. The rules that better_erc can check from the drawing are in the [check catalogue](checks.md#draw-1) as `DRAW` checks, explained on [docs/checks/draw.md](checks/draw.md); connectivity hygiene (labels, flags, buses) is `WIRE`, on [docs/checks/wire.md](checks/wire.md).
+How to draw a schematic sheet that reads at a glance: where the signal enters and leaves, which way power flows, what every part is and why it was chosen. better_erc checks what a schematic does; this page is about how it looks, because a reviewer who cannot read a sheet quickly misses what is wrong on it. The rules that better_erc can check from the drawing are in the [check catalogue](checks.md#draw-1) as `DRAW` checks, explained on [docs/checks/draw.md](checks/draw/index.md); connectivity hygiene (labels, flags, buses) is `WIRE`, on [docs/checks/wire.md](checks/wire/index.md).
 
 Most rules are obvious once said: they get the rule and a one-line reason, with the check that measures it. Rules that are not obvious (a KiCad quirk, a house convention with exact values, a setting) get a sketch, the reasons and the source. The tag on those says how firm they are:
 

@@ -74,7 +74,7 @@ mod ffi {
         message: String,
         /// How to fix it, empty when the check gives no advice
         fix: String,
-        /// The catalogue section that explains the check (`docs/checks/i2c.md#i2c-1`)
+        /// The page that explains the check (`docs/checks/i2c/i2c-1.md`)
         explain: String,
         /// Stable across edits that keep the subjects' names: what waivers and baselines key on
         fingerprint: String,

@@ -289,7 +289,7 @@ Checks are named by their catalogue ID. Only the checks with code are listed her
 - ✅ `DIAG-2` Every catalogue check reported as ran, not run (with why) or planned · `erc_checks/src/engine.rs`
 - ✅ `DIAG-3` One `Finding` type across checks; overlapping checks fold into one finding · `erc_checks/src/finding.rs`
 - ✅ `DIAG-4` Findings sorted worst first and grouped by category · `erc_checks/src/engine.rs`
-- ✅ `DIAG-5` The catalogue and its detail pages embedded in the library, held to the registered checks by a test · `erc_checks/src/catalogue.rs`
+- ✅ `DIAG-5` The catalogue and its check pages embedded in the library, held to the registered checks by a test · `erc_checks/src/catalogue.rs`
 - ✅ `DIAG-6` Test schematics with `.expect.toml` files as the spec, run by one test · `test_schematics/cases/tests/schematics.rs`
 - 📋 `DIAG-7` Level checks `LVL-2`, `LVL-3` and `LVL-10` from the signal-level database (`NET-27`)
 

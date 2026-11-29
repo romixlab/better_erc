@@ -1,17 +1,17 @@
-//! Writes the book's check pages, `docs/checks/<category>/<id>.md`, and the checks' part of the nav in
-//! `zensical.toml`. The pictures of the test schematics in `docs/assets/schematics` come from `just netlists`.
-//! Every test schematic is run once through the checks, as the spec test runs it, so each page shows what
-//! better_erc reports today.
+//! Writes the generated parts of the book's check pages, `docs/checks/<category>/<id>.md` and each category's
+//! `index.md`, and the checks' part of the nav in `zensical.toml`. The pages themselves are written by hand; only
+//! the text between their `<!-- berc:NAME -->` and `<!-- berc:NAME-end -->` lines comes from here. The pictures
+//! of the test schematics in `docs/assets/schematics` come from `just netlists`. Every test schematic is run once
+//! through the checks, as the spec test runs it, so each page shows what better_erc reports today.
 //!
-//! Usage: `erc_book DOCS [--only ID,ID...] [--check]`; without `--only`, every check with a test schematic it
-//! fires on. `--check` writes nothing and fails when a written file would change.
+//! Usage: `erc_book DOCS [--check]`. `--check` writes nothing and fails when a file would change.
 
 mod page;
 
 use erc_cases::{Case, cases, sources};
-use erc_checks::catalogue::catalogue;
+use erc_checks::catalogue::{Entry, catalogue};
 use erc_checks::{Finding, Report};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 
@@ -19,7 +19,7 @@ use std::path::{Path, PathBuf};
 const NAV_START: &str = "    # berc:checks-nav";
 const NAV_END: &str = "    # berc:checks-nav-end";
 
-const USAGE: &str = "usage: erc_book DOCS [--only ID,ID...] [--check]";
+const USAGE: &str = "usage: erc_book DOCS [--check]";
 
 fn main() -> std::process::ExitCode {
     match run() {
@@ -33,91 +33,79 @@ fn main() -> std::process::ExitCode {
 
 fn run() -> Result<(), String> {
     let mut docs = None;
-    let mut only: Option<BTreeSet<String>> = None;
     let mut check = false;
-    let mut args = std::env::args().skip(1);
-    while let Some(a) = args.next() {
+    for a in std::env::args().skip(1) {
         match a.as_str() {
             "--check" => check = true,
-            "--only" => {
-                let ids = args.next().ok_or(USAGE)?;
-                only = Some(ids.split(',').map(str::to_owned).collect());
-            }
             _ if docs.is_none() && !a.starts_with('-') => docs = Some(PathBuf::from(a)),
             _ => return Err(USAGE.to_owned()),
         }
     }
     let docs = docs.ok_or(USAGE)?;
     let runs = run_cases()?;
-    let ids = page_ids(&runs, only.as_ref())?;
     let pictures = docs.join("assets/schematics");
+    let cat = catalogue();
     let mut files = BTreeMap::new();
-    for id in &ids {
-        let (path, text) = page(&docs, &pictures, id, &runs)?;
+    for entry in &cat.entries {
+        let path = docs
+            .join("checks")
+            .join(&entry.page)
+            .join(format!("{}.md", entry.anchor));
+        let text = read(&path)?;
+        let shown = shown(&pictures, entry, &runs);
+        let text = fill(&path, &text, "facts", &page::facts(entry))?;
+        let text = fill(&path, &text, "generated", &page::generated(entry, &shown))?;
+        files.insert(path, text);
+    }
+    for c in &cat.categories {
+        let path = docs
+            .join("checks")
+            .join(c.id.to_lowercase())
+            .join("index.md");
+        let text = fill(&path, &read(&path)?, "checks", &page::index(c))?;
         files.insert(path, text);
     }
     let config = docs
         .parent()
         .unwrap_or(Path::new("."))
         .join("zensical.toml");
-    files.insert(config.clone(), nav(&config, &ids)?);
-    let generated = generated_dirs(&docs.join("checks"))?;
+    files.insert(config.clone(), nav(&config)?);
+    let changed: Vec<(&PathBuf, &String)> = files
+        .iter()
+        .filter(|(p, text)| std::fs::read_to_string(p).ok().as_ref() != Some(*text))
+        .collect();
     if check {
-        let stale = stale(&files, &generated);
-        if !stale.is_empty() {
+        if !changed.is_empty() {
+            let names: Vec<String> = changed
+                .iter()
+                .map(|(p, _)| p.display().to_string())
+                .collect();
             return Err(format!(
                 "the book's check pages are stale, `just book` writes them again:\n  {}",
-                stale.join("\n  ")
+                names.join("\n  ")
             ));
         }
-        println!("{} check pages are current", ids.len());
+        println!("{} check pages are current", cat.entries.len());
         return Ok(());
     }
-    for dir in &generated {
-        std::fs::remove_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
-    }
-    for (path, text) in &files {
-        if let Some(dir) = path.parent() {
-            std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
-        }
+    for (path, text) in &changed {
         std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))?;
     }
-    println!(
-        "{} check pages in {}",
-        ids.len(),
-        docs.join("checks").display()
-    );
+    println!("{} of {} files written", changed.len(), files.len());
     Ok(())
 }
 
-/// The category directories under `docs/checks`: everything in them is generated
-fn generated_dirs(checks: &Path) -> Result<Vec<PathBuf>, String> {
-    let entries = std::fs::read_dir(checks).map_err(|e| format!("{}: {e}", checks.display()))?;
-    Ok(entries
-        .filter_map(Result::ok)
-        .map(|e| e.path())
-        .filter(|p| p.is_dir())
-        .collect())
+fn read(path: &Path) -> Result<String, String> {
+    std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
 }
 
-/// The files that differ from what would be written, and the files in generated directories that would go
-fn stale(files: &BTreeMap<PathBuf, String>, generated: &[PathBuf]) -> Vec<String> {
-    let mut out: Vec<String> = files
-        .iter()
-        .filter(|(p, text)| std::fs::read_to_string(p).ok().as_ref() != Some(*text))
-        .map(|(p, _)| p.display().to_string())
-        .collect();
-    for dir in generated {
-        let Ok(entries) = std::fs::read_dir(dir) else {
-            continue;
-        };
-        for e in entries.filter_map(Result::ok) {
-            if !files.contains_key(&e.path()) {
-                out.push(format!("{} (would be removed)", e.path().display()));
-            }
-        }
-    }
-    out
+fn fill(path: &Path, text: &str, name: &str, body: &str) -> Result<String, String> {
+    page::fill(text, name, body).ok_or_else(|| {
+        format!(
+            "{}: no `<!-- berc:{name} ... -->` and `<!-- berc:{name}-end -->` lines",
+            path.display()
+        )
+    })
 }
 
 /// Every test schematic with what all checks find on it
@@ -131,48 +119,14 @@ fn run_cases() -> Result<Vec<(Case, Report)>, String> {
         .collect()
 }
 
-/// The checks that get a page, in catalogue order: those asked for, else every check some test schematic shows
-/// firing
-fn page_ids(
-    runs: &[(Case, Report)],
-    only: Option<&BTreeSet<String>>,
-) -> Result<Vec<String>, String> {
-    let cat = catalogue();
-    if let Some(unknown) = only
-        .into_iter()
-        .flatten()
-        .find(|id| cat.entry(id).is_none())
-    {
-        return Err(format!("{unknown}: no such check in the catalogue"));
-    }
-    let fired: BTreeSet<&str> = runs
-        .iter()
-        .flat_map(|(_, r)| findings(r))
-        .map(|f| f.check.as_str())
-        .collect();
-    Ok(cat
-        .entries
-        .iter()
-        .map(|e| e.id.clone())
-        .filter(|id| only.map_or(fired.contains(id.as_str()), |o| o.contains(id)))
-        .collect())
-}
-
 fn findings(report: &Report) -> impl Iterator<Item = &Finding> {
     report.findings.iter().chain(&report.candidates)
 }
 
-/// One check's page, its path and text; DRAW findings count on the `draw-*` schematics only, as in the spec test.
-fn page(
-    docs: &Path,
-    pictures: &Path,
-    id: &str,
-    runs: &[(Case, Report)],
-) -> Result<(PathBuf, String), String> {
-    let entry = catalogue()
-        .entry(id)
-        .ok_or_else(|| format!("{id}: no such check in the catalogue"))?;
-    let mut shown: Vec<page::Shown> = Vec::new();
+/// The test schematics a check fires on; DRAW findings count on the `draw-*` schematics only, as in the spec test
+fn shown<'a>(pictures: &Path, entry: &Entry, runs: &'a [(Case, Report)]) -> Vec<page::Shown<'a>> {
+    let id = entry.id.as_str();
+    let mut shown = Vec::new();
     for (case, report) in runs {
         if id.starts_with("DRAW-") && !case.name.starts_with("draw-") {
             continue;
@@ -189,17 +143,13 @@ fn page(
             findings: hits,
         });
     }
-    let path = docs
-        .join("checks")
-        .join(&entry.page)
-        .join(format!("{}.md", id.to_lowercase()));
-    Ok((path, page::render(entry, &shown)))
+    shown
 }
 
-/// `zensical.toml` with the checks' nav between its markers: the catalogue, then each category's page with the
-/// pages of its checks under it
-fn nav(config: &Path, ids: &[String]) -> Result<String, String> {
-    let text = std::fs::read_to_string(config).map_err(|e| format!("{}: {e}", config.display()))?;
+/// `zensical.toml` with the checks' nav between its markers: the catalogue, then each category's index with the
+/// pages of its checks
+fn nav(config: &Path) -> Result<String, String> {
+    let text = read(config)?;
     let (Some(start), Some(end)) = (text.find(NAV_START), text.find(NAV_END)) else {
         return Err(format!(
             "{}: no `{NAV_START}` and `{NAV_END}` lines",
@@ -212,27 +162,18 @@ fn nav(config: &Path, ids: &[String]) -> Result<String, String> {
     );
     for c in &cat.categories {
         let page = c.id.to_lowercase();
-        let pages: Vec<&String> = ids
-            .iter()
-            .filter(|id| id.split('-').next() == Some(c.id.as_str()))
-            .collect();
-        if pages.is_empty() {
-            writeln!(nav, "        {{ \"{}\" = \"checks/{page}.md\" }},", c.title).unwrap();
-            continue;
-        }
         writeln!(
             nav,
-            "        {{ \"{}\" = [\n            \"checks/{page}.md\",",
+            "        {{ {:?} = [\n            \"checks/{page}/index.md\",",
             c.title
         )
         .unwrap();
-        for id in pages {
-            let title = cat.entry(id).map_or("", |e| e.title.as_str());
+        for e in cat.entries.iter().filter(|e| e.category == c.id) {
             writeln!(
                 nav,
                 "            {{ {:?} = \"checks/{page}/{}.md\" }},",
-                format!("{id} {title}"),
-                id.to_lowercase()
+                format!("{} {}", e.id, e.title),
+                e.anchor
             )
             .unwrap();
         }

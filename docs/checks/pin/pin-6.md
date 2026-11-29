@@ -1,0 +1,48 @@
+# `PIN-6` No input filter on a power input
+
+<!-- berc:facts (written by `just book`) -->
+
+| Severity | Status | Implementation |
+|---|---|---|
+| suggestion | runs in better_erc | easy, depends on NET-5 |
+
+**Data it needs:** graph, part classes, rails.
+
+<!-- berc:facts-end -->
+
+**Looks at.** Power inputs, capacitors and ferrites on them.
+
+**What it catches.** A power input that reaches the first switching regulator with no bulk capacitor, ferrite or LC filter of its own, only the regulator's local ceramic.
+
+**Why it matters.** A switching regulator draws its input current in pulses at the switching frequency. Without a filter those pulses run back through the cable, which radiates and fails conducted-emission tests, and they disturb whatever shares the source. In the other direction the cable's noise reaches the regulator.
+
+**Example.** A 2 MHz buck on a 1 m USB cable with only its 10 µF input ceramic: the input ripple current flows in the cable, and a conducted-emission scan of the board shows the switching frequency and its harmonics on the supply lines.
+
+**How to check.** On each input up to the first switching regulator (`NET-5`, switching nodes `NET-6`): is there a capacitor beyond the regulator's own, or a ferrite or inductor in series? Report as a suggestion; the filter that is needed depends on the emission limits.
+
+**Fix.** A ferrite or small inductor with a bulk capacitor, damped so the LC does not ring (an electrolytic or a series R), sized so its output impedance stays below the regulator's negative input impedance.
+
+**References.** SNVA538 (second-order input filter, damping, filter output impedance vs the regulator's input impedance); AN88 (damping the input with a capacitor that has ESR).
+
+<!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only PIN-6` reports on it.
+
+### `pin-6_unfiltered_inputs`
+
+<div class="berc-sheet" markdown>
+![The test schematic pin-6_unfiltered_inputs](../../assets/schematics/pin-6_unfiltered_inputs.svg#only-light)
+![The test schematic pin-6_unfiltered_inputs](../../assets/schematics/pin-6_unfiltered_inputs-dark.svg#only-dark)
+</div>
+
+```text
+  suggestion PIN-6 #vm1     power from J1.A9 (VBUS) (+5V_USB) reaches the switching regulator U1 with only its own C1: no ferrite, inductor or bulk capacitor filters the input
+                            net +5V_USB, part J1, part U1
+                            fix: a ferrite or small inductor with a bulk capacitor, damped (an electrolytic or a series R) so the LC does not ring
+```
+
+PIN-6 also fires on the test schematics of other checks: `leak-1_rail_dividers`, `pin-3_unprotected_outputs`, `pin-4_unfused_inputs`, `rail-18_parallel_regulators`.
+
+<!-- berc:generated-end -->

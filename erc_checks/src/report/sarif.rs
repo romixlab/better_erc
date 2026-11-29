@@ -1,5 +1,5 @@
 //! The report as SARIF 2.1.0 (OASIS), for GitHub code scanning and other SARIF viewers: one run, a rule per check
-//! that ran or found something (id = catalogue id, help = its detail page section), a result per finding at the
+//! that ran or found something (id = catalogue id, help = its check page), a result per finding at the
 //! schematic file and line of its symbols (the design file alone where no line is known), the checks that did not
 //! run as notifications. Our own small structs, only the properties used here.
 

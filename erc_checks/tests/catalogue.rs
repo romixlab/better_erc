@@ -40,8 +40,8 @@ fn registered_checks_match_the_catalogue() {
         }
         if detail(m.id).is_none() || needs_text(m.id).is_none() {
             wrong.push(format!(
-                "{}: no section with a `needs:` line on docs/checks/{}.md",
-                m.id, e.page
+                "{}: no `**Looks at.**` paragraph on docs/checks/{}/{}.md",
+                m.id, e.page, e.anchor
             ));
         }
         for o in m.overlaps {
@@ -84,7 +84,7 @@ fn list_reports_the_rest_as_planned() {
     assert_eq!(planned, all.len() - registered.len());
     let i2c3 = all.iter().find(|c| c.id == "I2C-3").unwrap();
     assert_eq!(i2c3.needs, ["graph", "part classes"]);
-    assert_eq!(i2c3.link, "docs/checks/i2c.md#i2c-3");
+    assert_eq!(i2c3.link, "docs/checks/i2c/i2c-3.md");
     let e = erc_checks::explain("I2C-3").unwrap();
     assert!(e.implemented && e.text.contains("**What it catches.**"));
     assert!(!erc_checks::explain("PIN-1").unwrap().implemented);

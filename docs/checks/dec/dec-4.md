@@ -1,12 +1,16 @@
 # `DEC-4` Caution against ferrite beads without measurements
 
-| | |
-|---|---|
-| Severity | suggestion |
-| Status | runs in better_erc |
-| Looks at | ferrites in power paths |
-| Data it needs | graph, part classes, rails, values |
-| Implementation | easy, depends on NET-5 |
+<!-- berc:facts (written by `just book`) -->
+
+| Severity | Status | Implementation |
+|---|---|---|
+| suggestion | runs in better_erc | easy, depends on NET-5 |
+
+**Data it needs:** graph, part classes, rails, values.
+
+<!-- berc:facts-end -->
+
+**Looks at.** Ferrites in power paths.
 
 **What it catches.** A ferrite bead in series with a supply (between two rails, or between a rail and a part's power pin).
 
@@ -19,6 +23,8 @@
 **Fix.** Check the bead's impedance at the rail current, damp the resonance (a series resistor or a lossy capacitor, as in the ADI article), or use a 0 Ω or an RC filter; measure the ripple either way.
 
 **References.** Ferrite Beads Demystified ("DC bias current considerations", LC resonance and damping); MT-101 "Resonant circuits formed by LC decoupling networks"; Wikipedia, Ferrite bead.
+
+<!-- berc:generated (written by `just book`) -->
 
 ## Settings
 
@@ -35,7 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dec-4_ferrite_beads`
 
 <div class="berc-sheet" markdown>
-![The test schematic dec-4_ferrite_beads](../../assets/schematics/dec-4_ferrite_beads.svg)
+![The test schematic dec-4_ferrite_beads](../../assets/schematics/dec-4_ferrite_beads.svg#only-light)
+![The test schematic dec-4_ferrite_beads](../../assets/schematics/dec-4_ferrite_beads-dark.svg#only-dark)
 </div>
 
 ```text
@@ -48,3 +55,4 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 DEC-4 also fires on the test schematics of other checks: `dec-8_source_side_caps`, `lvl-7_several_rails`, `pin-6_unfiltered_inputs`, `rail-19_unfiltered_analog_supply`, `rail-1_unpowered_pins`, `rail-5_unsourced_rail`, `test-2_duplicate_test_points`.
 
+<!-- berc:generated-end -->

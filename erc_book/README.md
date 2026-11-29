@@ -1,9 +1,9 @@
 # erc_book
 
-Writes the check pages of the better_erc book. Each page holds a check's explanation from `docs/checks/<category>.md`, its severity, data needs and settings from the check's metadata, and the test schematics named for it, with their pictures from `docs/assets/schematics` (`just netlists`) and what better_erc reports there. It also writes the book's check navigation in `zensical.toml`.
+Writes the generated parts of the better_erc book's check pages. Each page `docs/checks/<category>/<id>.md` is written by hand; between its `<!-- berc:NAME -->` marker lines erc_book writes the severity, status and data needs from the catalogue and the check's metadata, its settings, and the test schematics named for it with their pictures from `docs/assets/schematics` (`just netlists`) and what better_erc reports there. It also writes each category's list of checks on its `index.md`. It also writes the book's check navigation in `zensical.toml`.
 
 ```sh
-cargo run -p erc_book -- docs --only I2C-1,RAIL-5,USB-1
+cargo run -p erc_book -- docs
 ```
 
 `just book` runs it; `just docs` and `just docs-build` run `just book` first. The pages are committed; `--check` writes nothing and fails when a page is stale, and `just lint` runs it.

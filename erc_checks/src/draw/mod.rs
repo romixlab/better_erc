@@ -1,5 +1,5 @@
 //! `DRAW` - How the sheet is drawn. The checks read the [`Scene`] of each sheet: item boxes and wire ties, with
-//! the settings shared under `drawing.` declared here, named as the table at the top of `docs/checks/draw.md`.
+//! the settings shared under `drawing.` declared here, named as the table at the top of `docs/checks/draw/index.md`.
 
 use crate::meta::Param;
 use crate::{Ctx, Location};

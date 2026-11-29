@@ -84,7 +84,7 @@ pub struct Finding {
     /// from another (`DRAW-36:item label A|item label B|sheet /@1f0c9a2e`): stable across re-annotation-free edits, what waivers and baselines
     /// key on
     pub fingerprint: String,
-    /// The detail page section (`docs/checks/i2c.md#i2c-1`); the text is [`crate::explain`]
+    /// The check page (`docs/checks/i2c/i2c-1.md`); the text is [`crate::explain`]
     pub explain: String,
     /// How to fix it
     pub fix: Option<String>,
@@ -172,7 +172,7 @@ impl Finding {
 pub struct NotRun {
     pub check: String,
     pub need: String,
-    /// Why it is missing and what would enable the check, then what the detail page says the check needs
+    /// Why it is missing and what would enable the check, then what the check page says the check looks at
     pub hint: String,
 }
 
@@ -354,7 +354,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
         self
     }
 
-    /// A severity other than the catalogue's for this finding, where the detail page says so (`PIN-3`: a
+    /// A severity other than the catalogue's for this finding, where the check page says so (`PIN-3`: a
     /// polyfuse-only output one level lower); the project's override still wins
     pub fn severity(mut self, s: Severity) -> Self {
         self.severity = Some(s);

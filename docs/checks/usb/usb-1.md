@@ -1,12 +1,16 @@
 # `USB-1` Type-C without 5k1
 
-| | |
-|---|---|
-| Severity | error |
-| Status | runs in better_erc |
-| Looks at | Type-C connector, CC pins, resistors to ground |
-| Data it needs | graph, part classes, values, rails |
-| Implementation | easy, depends on NET-5, IMP-6 |
+<!-- berc:facts (written by `just book`) -->
+
+| Severity | Status | Implementation |
+|---|---|---|
+| error | runs in better_erc | easy, depends on NET-5, IMP-6 |
+
+**Data it needs:** graph, part classes, values, rails.
+
+<!-- berc:facts-end -->
+
+**Looks at.** Type-C connector, CC pins, resistors to ground.
 
 **What it catches.** A Type-C receptacle on a sink (a device that takes power) whose CC1 and CC2 have no 5.1 kΩ to ground and go to no CC/PD controller that could present Rd itself.
 
@@ -19,6 +23,8 @@
 **Fix.** One 5.1 kΩ to GND per CC pin (never one shared, see `USB-9`), or a PD controller or port protector with dead-battery Rd.
 
 **References.** Type-C Table 4-28 (Sink CC termination Rd), §4.5.1.2.1 (detecting a valid source-to-sink connection), Table 4-10 (source perspective); AN5225 §11.3.1 (dead-battery Rd on STM32 UCPD); Wikipedia, USB-C "USB 2.0/1.1".
+
+<!-- berc:generated (written by `just book`) -->
 
 ## Settings
 
@@ -36,7 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `usb-1_no_rd`
 
 <div class="berc-sheet" markdown>
-![The test schematic usb-1_no_rd](../../assets/schematics/usb-1_no_rd.svg)
+![The test schematic usb-1_no_rd](../../assets/schematics/usb-1_no_rd.svg#only-light)
+![The test schematic usb-1_no_rd](../../assets/schematics/usb-1_no_rd-dark.svg#only-dark)
 </div>
 
 ```text
@@ -52,3 +59,4 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: one 5.1 kΩ to GND per CC pin, or a PD controller or port protector with dead-battery Rd
 ```
 
+<!-- berc:generated-end -->

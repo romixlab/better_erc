@@ -302,16 +302,16 @@ impl CheckMeta {
         self.params.iter().find(|p| p.name == name)
     }
 
-    /// The detail page section explaining the check: `docs/checks/i2c.md#i2c-3`
+    /// The page explaining the check: `docs/checks/i2c/i2c-3.md`
     pub fn doc_link(&self) -> String {
         doc_link(self.id)
     }
 }
 
-/// `docs/checks/i2c.md#i2c-3` for `I2C-3`
+/// `docs/checks/i2c/i2c-3.md` for `I2C-3`
 pub fn doc_link(id: &str) -> String {
     let category = id.split('-').next().unwrap_or(id).to_lowercase();
-    format!("docs/checks/{category}.md#{}", id.to_lowercase())
+    format!("docs/checks/{category}/{}.md", id.to_lowercase())
 }
 
 /// The style checks: the DRAW checks that judge only how the drawing looks (orientation, alignment, spacing,

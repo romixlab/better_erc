@@ -1,7 +1,8 @@
-//! One check's page: its catalogue line and explanation, its data needs and settings, and the test schematics it
-//! fires on with what better_erc reports there.
+//! The generated parts of the check pages: each page `docs/checks/<category>/<id>.md` is written by hand, and
+//! between its `<!-- berc:NAME -->` and `<!-- berc:NAME-end -->` lines this module writes the facts under the
+//! title, the settings and test schematics at the end, and on a category's `index.md` the list of its checks.
 
-use erc_checks::catalogue::{Entry, detail, needs_text};
+use erc_checks::catalogue::{Category, Entry, catalogue};
 use erc_checks::meta::{COLOUR, PATHS, Param, TEXT};
 use erc_checks::{Finding, meta};
 use std::fmt::Write;
@@ -11,83 +12,82 @@ pub struct Shown<'a> {
     pub case: &'a str,
     /// Whether the schematic is named for this check (`i2c-7_segments` for `I2C-7`); the others are only listed
     pub own: bool,
-    /// Whether the picture exists in `docs/assets/schematics`
+    /// Whether its pictures exist in `docs/assets/schematics`
     pub picture: bool,
     pub findings: Vec<&'a Finding>,
 }
 
-/// The page's Markdown
-pub fn render(entry: &Entry, shown: &[Shown]) -> String {
-    let id = entry.id.as_str();
-    let mut out = format!("# `{id}` {}\n\n", entry.title);
-    facts(&mut out, entry);
-    if let Some(body) = detail(id).map(|d| explanation(d, &entry.page)) {
-        out.push_str(&body);
-        out.push_str("\n\n");
-    }
-    if let Some(check) = meta::check(id) {
-        settings(&mut out, id, check.meta().params);
-    }
-    schematics(&mut out, id, shown);
-    out
+/// The text between a page's `<!-- berc:NAME -->` and `<!-- berc:NAME-end -->` lines replaced by `body`;
+/// `None` when the page lacks them
+pub fn fill(page: &str, name: &str, body: &str) -> Option<String> {
+    let open = format!("<!-- berc:{name} ");
+    let close = format!("<!-- berc:{name}-end -->");
+    let start = page.find(&open)?;
+    let start = start + page[start..].find('\n')? + 1;
+    let end = start + page[start..].find(&close)?;
+    let body = if body.is_empty() {
+        String::new()
+    } else {
+        format!("\n{}\n\n", body.trim_end())
+    };
+    Some(format!("{}{body}{}", &page[..start], &page[end..]))
 }
 
-/// The table under the title: severity, status, what the check needs, what it folds in
-fn facts(out: &mut String, entry: &Entry) {
+/// What the catalogue says: severity, status, implementation, and from the check's code its data and overlaps
+pub fn facts(entry: &Entry) -> String {
     let check = meta::check(&entry.id);
     let status = if check.is_some() {
         "runs in better_erc"
     } else {
         "planned"
     };
-    out.push_str("| | |\n|---|---|\n");
-    writeln!(out, "| Severity | {} |", entry.severity.name()).unwrap();
-    writeln!(out, "| Status | {status} |").unwrap();
-    if let Some(needs) = needs_text(&entry.id) {
-        writeln!(out, "| Looks at | {needs} |").unwrap();
-    }
-    if let Some(c) = check {
-        let m = c.meta();
-        let needs: Vec<String> = m.needs.iter().map(|n| n.name()).collect();
-        writeln!(out, "| Data it needs | {} |", needs.join(", ")).unwrap();
-        if !m.overlaps.is_empty() {
-            let folds: Vec<String> = m.overlaps.iter().map(|o| format!("`{o}`")).collect();
-            writeln!(out, "| Folds in | {} |", folds.join(", ")).unwrap();
-        }
-    }
     let depends = if entry.depends.is_empty() {
         String::new()
     } else {
         format!(", depends on {}", entry.depends)
     };
-    writeln!(out, "| Implementation | {}{depends} |\n", entry.tier.name()).unwrap();
-}
-
-/// The detail page's section without its heading, its severity line and its `Impl.` line (the table above holds
-/// them), with links made relative to `checks/<category>/` instead of `checks/`
-fn explanation(section: &str, category_page: &str) -> String {
-    let body: Vec<&str> = section
-        .lines()
-        .skip(1)
-        .filter(|l| !l.contains(" · needs: ") && !l.starts_with("**Impl.**"))
-        .collect();
-    relink(body.join("\n").trim(), category_page)
-}
-
-/// `](../x)` and `](x.md)` one directory deeper, `](#a)` to the category page's anchor
-fn relink(text: &str, category_page: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(i) = rest.find("](") {
-        out.push_str(&rest[..i + 2]);
-        rest = &rest[i + 2..];
-        if rest.starts_with('#') {
-            write!(out, "../{category_page}.md").unwrap();
-        } else if !rest.starts_with("http://") && !rest.starts_with("https://") {
-            out.push_str("../");
+    let mut out = String::from("| Severity | Status | Implementation |\n|---|---|---|\n");
+    writeln!(
+        out,
+        "| {} | {status} | {}{depends} |",
+        entry.severity.name(),
+        entry.tier.name()
+    )
+    .unwrap();
+    if let Some(c) = check {
+        let m = c.meta();
+        let needs: Vec<String> = m.needs.iter().map(|n| n.name()).collect();
+        write!(out, "\n**Data it needs:** {}.", needs.join(", ")).unwrap();
+        if !m.overlaps.is_empty() {
+            let folds: Vec<String> = m
+                .overlaps
+                .iter()
+                .map(|o| format!("[`{o}`]({})", link(&entry.page, o)))
+                .collect();
+            write!(out, " **Folds in:** {}.", folds.join(", ")).unwrap();
         }
+        out.push('\n');
     }
-    out.push_str(rest);
+    out
+}
+
+/// The link from a page of `from_page`'s category to the page of check `id`
+fn link(from_page: &str, id: &str) -> String {
+    let category = id.split('-').next().unwrap_or(id).to_lowercase();
+    if category == from_page {
+        format!("{}.md", id.to_lowercase())
+    } else {
+        format!("../{category}/{}.md", id.to_lowercase())
+    }
+}
+
+/// The settings and test schematics at the end of a check's page
+pub fn generated(entry: &Entry, shown: &[Shown]) -> String {
+    let mut out = String::new();
+    if let Some(check) = meta::check(&entry.id) {
+        settings(&mut out, &entry.id, check.meta().params);
+    }
+    schematics(&mut out, &entry.id, shown);
     out
 }
 
@@ -97,18 +97,17 @@ fn settings(out: &mut String, id: &str, params: &[Param]) {
         return;
     }
     out.push_str("## Settings\n\n");
-    writeln!(
+    write!(
         out,
         "Set them in the project file under `[checks.\"{id}\"]`, or for one run with `--set {id}.NAME=VALUE`."
     )
     .unwrap();
     if params.iter().any(|p| p.name.starts_with("drawing.")) {
         out.push_str(
-            "A name that starts with `drawing.` is shared by several checks and is set under that name alone.\n",
+            " A name that starts with `drawing.` is shared by several checks and is set under that name alone.",
         );
     }
-    out.push('\n');
-    out.push_str("| Setting | Default | Meaning |\n|---|---|---|\n");
+    out.push_str("\n\n| Setting | Default | Meaning |\n|---|---|---|\n");
     for p in params {
         let name = if p.name.starts_with("drawing.") {
             p.name.to_owned()
@@ -142,8 +141,8 @@ fn default(p: &Param) -> String {
     }
 }
 
-/// Each test schematic named for the check with its picture and the findings as `berc check` prints them, then
-/// the names of the others it fires on
+/// Each test schematic named for the check with its picture (light and dark) and the findings as `berc check`
+/// prints them, then the names of the others it fires on
 fn schematics(out: &mut String, id: &str, shown: &[Shown]) {
     let (own, others): (Vec<&Shown>, Vec<&Shown>) = shown.iter().partition(|s| s.own);
     if !own.is_empty() {
@@ -157,10 +156,10 @@ fn schematics(out: &mut String, id: &str, shown: &[Shown]) {
     for s in own {
         writeln!(out, "### `{}`\n", s.case).unwrap();
         if s.picture {
+            let c = s.case;
             writeln!(
                 out,
-                "<div class=\"berc-sheet\" markdown>\n![The test schematic {}](../../assets/schematics/{}.svg)\n</div>\n",
-                s.case, s.case
+                "<div class=\"berc-sheet\" markdown>\n![The test schematic {c}](../../assets/schematics/{c}.svg#only-light)\n![The test schematic {c}](../../assets/schematics/{c}-dark.svg#only-dark)\n</div>\n"
             )
             .unwrap();
         }
@@ -181,18 +180,53 @@ fn schematics(out: &mut String, id: &str, shown: &[Shown]) {
     }
 }
 
+/// A category's checks, linked, with severity and status
+pub fn index(category: &Category) -> String {
+    let mut out = String::from("| Check | Severity | Status |\n|---|---|---|\n");
+    for e in catalogue()
+        .entries
+        .iter()
+        .filter(|e| e.category == category.id)
+    {
+        let status = if meta::check(&e.id).is_some() {
+            "runs"
+        } else {
+            "planned"
+        };
+        writeln!(
+            out,
+            "| [`{}` {}]({}.md) | {} | {status} |",
+            e.id,
+            e.title.replace('|', "\\|"),
+            e.anchor,
+            e.severity.name()
+        )
+        .unwrap();
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn relinks_one_directory_deeper() {
+    fn fills_between_the_markers() {
+        let page = "# T\n\n<!-- berc:facts (written by `just book`) -->\nold\n<!-- berc:facts-end -->\n\nText\n";
         assert_eq!(
-            relink(
-                "see [a](../checks.md#i2c-1), [b](usb.md#usb-1), [c](#i2c-8), [d](https://x.org)",
-                "i2c"
-            ),
-            "see [a](../../checks.md#i2c-1), [b](../usb.md#usb-1), [c](../i2c.md#i2c-8), [d](https://x.org)"
+            fill(page, "facts", "new").unwrap(),
+            "# T\n\n<!-- berc:facts (written by `just book`) -->\n\nnew\n\n<!-- berc:facts-end -->\n\nText\n"
         );
+        assert_eq!(
+            fill(page, "facts", "").unwrap(),
+            "# T\n\n<!-- berc:facts (written by `just book`) -->\n<!-- berc:facts-end -->\n\nText\n"
+        );
+        assert!(fill(page, "generated", "x").is_none());
+    }
+
+    #[test]
+    fn links_across_categories() {
+        assert_eq!(link("i2c", "I2C-3"), "i2c-3.md");
+        assert_eq!(link("i2c", "RAIL-1"), "../rail/rail-1.md");
     }
 }

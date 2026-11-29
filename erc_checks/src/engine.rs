@@ -332,7 +332,17 @@ fn select(
 
 fn not_run(id: &str, need: Need, why: &str) -> NotRun {
     let hint = match needs_text(id) {
-        Some(n) => format!("{why} (the check needs: {n})"),
+        Some(n) => {
+            // `The bus, resistor chains.` as a clause: `the bus, resistor chains`
+            let n = n.trim_end_matches('.');
+            let mut chars = n.chars();
+            let first = chars.next().map(|c| c.to_lowercase().collect::<String>());
+            format!(
+                "{why} (the check looks at: {}{})",
+                first.unwrap_or_default(),
+                chars.as_str()
+            )
+        }
         None => why.to_string(),
     };
     NotRun {

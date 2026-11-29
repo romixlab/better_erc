@@ -123,7 +123,7 @@ fn needs_overlaps_and_ordering() {
     let f = &report.findings[1];
     assert_eq!(f.fingerprint, "BOM-6:part R3");
     assert_eq!(f.confidence, Confidence::Certain);
-    assert_eq!(f.explain, "docs/checks/bom.md#bom-6");
+    assert_eq!(f.explain, "docs/checks/bom/bom-6.md");
     assert_eq!(f.locations[0].file, "bom-10_values.kicad_sch");
     assert_eq!(f.locations[0].at, Some((60.0, 50.0)));
 
@@ -133,7 +133,7 @@ fn needs_overlaps_and_ordering() {
     };
     assert_eq!(n.need, "layout");
     assert!(n.hint.starts_with("no layout"), "{}", n.hint);
-    assert!(n.hint.contains("(the check needs: "), "{}", n.hint);
+    assert!(n.hint.contains("(the check looks at: "), "{}", n.hint);
     let planned = report
         .checks
         .iter()

@@ -1,0 +1,51 @@
+# `DRV-7` No snubber on a half-bridge output
+
+<!-- berc:facts (written by `just book`) -->
+
+| Severity | Status | Implementation |
+|---|---|---|
+| warning | runs in better_erc | easy, depends on NET-6 |
+
+**Data it needs:** graph, part classes, rails.
+
+<!-- berc:facts-end -->
+
+**Looks at.** Switching nodes (`NET-6`).
+
+**What it catches.** A half-bridge switching node (the midpoint of two FETs in a DC-DC converter, motor driver or class-D stage) with no RC snubber to ground or across the low-side FET, and no footprint for one.
+
+**Why it matters.** The node rings at every edge: the FET's output capacitance resonates with the loop inductance of the layout. The overshoot can exceed the FET's drain rating, and the ringing radiates at tens to hundreds of megahertz. An RC snubber damps it; without at least a footprint the fix needs a rework.
+
+**Example.** A 48 V motor half bridge built with 60 V FETs: a switch-node overshoot of 15-20 V at turn-off, ringing at around 100 MHz, already takes the FETs into avalanche. A snubber sized from the measured ring (AN11160: a capacitor of 1-2 times the node's parasitic capacitance, then the resistor tuned for the lowest peak) damps it to a single overshoot, provided the footprint is there.
+
+**How to check.** Switching nodes (`NET-6`) without a series RC to ground or to the opposite rail.
+
+**Fix.** Place a snubber footprint at each low-side FET (or across the high side); size it from the measured ring frequency (AN11160).
+
+**References.** AN11160 §2 "Designing the snubber - theory", §4 "Designing the snubber - in practice"; SLUA618 §2.8 "Effects of Parasitic Components"; Wikipedia, Snubber "Resistor-capacitor (RC)".
+
+<!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRV-7` reports on it.
+
+### `drv-7_half_bridge_snubber`
+
+<div class="berc-sheet" markdown>
+![The test schematic drv-7_half_bridge_snubber](../../assets/schematics/drv-7_half_bridge_snubber.svg#only-light)
+![The test schematic drv-7_half_bridge_snubber](../../assets/schematics/drv-7_half_bridge_snubber-dark.svg#only-dark)
+</div>
+
+```text
+  warning    DRV-7 #ssa     switching node /PHASE_A of Q1 and Q2 has no RC snubber to ground or a rail, not even a footprint
+                            net /PHASE_A, part Q1, part Q2
+                            fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
+  warning    DRV-7 #eet     switching node /SW1 of U1 has no RC snubber to ground or a rail, not even a footprint
+                            net /SW1, part U1
+                            fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
+```
+
+DRV-7 also fires on the test schematics of other checks: `drv-6_back_to_back`, `hs-9_choke_on_lanes`, `io-16_pull_up_and_down`, `leak-1_rail_dividers`, `pin-3_unprotected_outputs`, `pin-4_unfused_inputs`, `pin-6_unfiltered_inputs`, `rail-18_parallel_regulators`, `wire-14_ground_pin_not_ground`.
+
+<!-- berc:generated-end -->

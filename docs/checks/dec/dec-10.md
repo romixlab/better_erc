@@ -1,0 +1,48 @@
+# `DEC-10` Bypass capacitor on the IC's power pin but not on the rail
+
+<!-- berc:facts (written by `just book`) -->
+
+| Severity | Status | Implementation |
+|---|---|---|
+| error | runs in better_erc | easy, depends on netlist |
+
+**Data it needs:** graph, part classes, rails.
+
+<!-- berc:facts-end -->
+
+**Looks at.** Nets with only passives and power pins.
+
+**What it catches.** A net that holds only power-input pins and capacitors (often one pin and one capacitor), with no regulator output, connector, switch or series part bringing power in.
+
+**Why it matters.** The schematic looks complete at the IC: a supply pin with its 100 nF to ground. But the net name was mistyped or the label never joins the rail, so the IC is unpowered. A normal ERC is satisfied, because a power input "driven" by a capacitor's passive pin passes the pin-type matrix in most tools.
+
+**Example.** B200A: `+5V0_FLT`, the V+ of the two TLV9004 op-amps U201/U202 with C201/C202, had no source in the schematic or on the PCB; the tracks joined the four pads to each other only. All eight analog channels read garbage and the op-amp inputs were back-powered through the IO pins' ESD diodes until rework 1 added the feed from `+5V0_USBIN`. (`RAIL-5` catches the same board from the rail side.)
+
+**How to check.** Every net whose members are power-input pins and capacitor pins only (the capacitors' other pins on ground) is a finding.
+
+**Fix.** Connect the net to its rail (label, ferrite or 0 Ω as intended).
+
+**References.** B200 rev B change list (`+5V0_FLT` has no source); MT-101 for what the capacitor is for.
+
+<!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DEC-10` reports on it.
+
+### `dec-10_unsourced_bypass`
+
+<div class="berc-sheet" markdown>
+![The test schematic dec-10_unsourced_bypass](../../assets/schematics/dec-10_unsourced_bypass.svg#only-light)
+![The test schematic dec-10_unsourced_bypass](../../assets/schematics/dec-10_unsourced_bypass-dark.svg#only-dark)
+</div>
+
+```text
+  error      DEC-10 #w8q    +5V0_FLT holds only power pins (U1.1 (V+) and U2.1 (V+)) and capacitors to ground (C1 and C2): nothing brings power in
+                            net +5V0_FLT
+                            fix: connect the net to its rail (a label, a ferrite or a 0 Ω as intended)
+```
+
+DEC-10 also fires on the test schematics of other checks: `conn-10_few_grounds`, `conn-4_no_ground`, `conn-8_micro_hdmi_pinout`, `hs-15_mipi_lane_parts`, `hs-7_usb_dp_dm_swapped`, `hs-9_choke_on_lanes`, `mem-10_ddr_reset_cke`, `rail-5_unsourced_rail`, `ser-14_can_split_termination`.
+
+<!-- berc:generated-end -->

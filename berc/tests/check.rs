@@ -473,7 +473,7 @@ fn explain_text_and_markdown() {
     );
     assert!(!text.contains("**"));
     let md = stdout(&berc(&["explain", "I2C-3", "--format", "md"]));
-    assert!(md.starts_with("## `I2C-3` "), "{md}");
+    assert!(md.starts_with("# `I2C-3` "), "{md}");
     assert!(md.contains("**Fix.**"));
     // A planned check has its page too
     let planned = stdout(&berc(&["explain", "PIN-1"]));

@@ -7,7 +7,7 @@
 //! checks that can run in parallel, reports the others as [`NotRun`] with what would enable them, folds
 //! overlapping findings and returns a [`Report`] (JSON with a versioned schema, or text).
 //!
-//! The check catalogue (`docs/checks.md`) and its detail pages are embedded at build time: [`explain`] and the
+//! The check catalogue (`docs/checks.md`) and its check pages are embedded at build time: [`explain`] and the
 //! not-run hints work offline, [`list`] gives every catalogue check as implemented or planned, and a test holds
 //! every registered check's id, severity and tier to its catalogue line.
 //!

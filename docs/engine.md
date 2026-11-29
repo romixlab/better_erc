@@ -17,7 +17,7 @@ println!("{}", report.to_text());      // or report.to_json()
 
 1. **Availability.** For every [need](#needs) of the checks, the engine works out what this board has: available, partial (known for some parts: the checks run on those and the report says how many), or missing (with why).
 2. **Checks.** Every check whose needs are all there runs, in parallel (rayon), on one shared context (`Ctx`). The context builds an analysis the first time a check (or the availability of step 1) asks for it and keeps it, so a check pays only for what it uses and nothing is computed twice.
-3. **Not run.** A check with a missing need is reported as `NotRun { check, need, hint }`: the hint says why the data is missing and what would provide it, followed by what the check's detail page says it needs.
+3. **Not run.** A check with a missing need is reported as `NotRun { check, need, hint }`: the hint says why the data is missing and what would provide it, followed by what the check's page says it looks at it needs.
 4. **Overlaps.** A check that overlaps another (the catalogue's `≈`) supersedes that one's finding on the same subjects: the other finding is dropped and named in `also` (`BOM-6 ... (also BOM-5)`).
 5. **Order.** Findings worst first, then in catalogue order (category, number).
 
@@ -36,7 +36,7 @@ One type for every check:
 | `message`, `fix` | what is wrong on this design, and how to fix it |
 | `facts` | the facts it rests on, each with its source (`R601 = 3 kΩ` from `i2c-10_non_equal_pull_ups.kicad_sch`, a threshold from the check's default or the project file) |
 | `fingerprint` | the check id and the sorted subject names (`I2C-10:net /SCL\|net /SDA\|part R601\|part R602`), for drawing checks with `@` and 8 hex digits of the drawn items' UUIDs (and the axis, DRAW-36), so two labels of one name are two findings: what waivers and baselines key on |
-| `explain` | the detail page section (`docs/checks/i2c.md#i2c-10`) |
+| `explain` | the check's page (`docs/checks/i2c/i2c-10.md`) |
 | `locations` | the sheet files and positions of the parts and labels involved, the related ones too |
 | `also` | the overlapping checks this finding folded in |
 
@@ -86,7 +86,7 @@ A symbol's line comes from `erc_kicad`: the s-expression reader borrows its atom
 `berc` (the `berc` crate) is a thin client of the library (`better_erc`); nothing it does is missing there.
 
 - `berc check PROJECT [--variant V] [--only CAT,ID] [--format text|json|sarif|md] [--baseline report.json] [--fail-on error|warning|suggestion] [--require NEED] [--units mm|mil|in]`: `check_path` and `render`. Exit codes 0 clean, 1 findings at or above `--fail-on` (default `error`; with `--baseline` new ones only), 2 usage or import error, 3 a required need unavailable (before 1). `--require` takes the needs by slug, repeated or comma-separated (`graph`, `part-classes`, `values`, `rails`, `rail-voltages`, `pin-roles`, `pin-thresholds`, `pin-functions`, `power-states`, `conduction`, `layout`, `drawing`, `part-db`, `multi-board`; `project:KEY` for a project key a check declares). `--state S` is reserved for power states (NET-8) and refused with exit code 2.
-- `berc explain ID [--format text|md]`: `explain(id)`, the catalogue line and detail page section of any catalogue check, implemented or planned, as plain text or Markdown.
+- `berc explain ID [--format text|md]`: `explain(id)`, the catalogue line and the page of any catalogue check, implemented or planned, as plain text or Markdown.
 - `berc checks list [--tier easy|mid|hard|judgement] [--status ran|not-run|planned] [--project PATH] [--format text|json]`: `list_for(report)`, every catalogue check with severity, tier and state; with `--project` what a run there does with each (ran, not run with the hint, planned), which `--status ran` and `not-run` need.
 - `berc diff --pnp A B [--origin page|aux] [--exclude-dnp] [--exclude-from-bom] [--tolerance MM] [--rotation-tolerance DEG] [--format text|json]`: `better_erc::diff::pnp`, the placements of two designs (PnP files, boards, KiCad projects with their board) footprint by footprint; a board against a PnP file in the PnP frame ([model.md](model.md)). `--exclude-dnp` (KiCad's own flag name) and `--exclude-from-bom` also leave the board's `dnp` and `exclude_from_bom` footprints out, as the PnP file was exported; each side's summary line and the JSON `excluded` object count what was left out. Exit codes 0 the same, 1 different, 2 usage or import error.
 - `berc diff --nets A B [--format text|json]`: `better_erc::diff::nets`, the nets of any two designs with connectivity (a KiCad project or schematic, a netlist, Altium EDIF or WireList, OrCAD, a Smart PDF), each net as the set of pins it connects (`erc_model::netcmp`): nets match by their pins whatever their names, and the report lists renamed, removed and added nets and net class changes. It is the differential between a Smart PDF and an Altium export of the same board, and the first piece of RPT-16 (between two git refs is still to come). Same exit codes. The BOM and findings modes come with RPT-17.
@@ -158,10 +158,10 @@ A finding is `certain` when every fact it rests on comes from the design or a st
 
 ## The catalogue in the binary
 
-`docs/checks.md` and the detail pages under `docs/checks/` are embedded at build time, so these work offline:
+`docs/checks.md` and the check pages `docs/checks/<category>/<id>.md` are embedded at build time, so these work offline:
 
 - `erc_checks::list()`: every catalogue check with its severity, tier, needs and state, `implemented` or `planned`;
-- `erc_checks::explain(id)`: the catalogue line and the detail page section of any check;
+- `erc_checks::explain(id)`: the catalogue line and the page of any check, without its generated parts;
 - the not-run hints.
 
 The catalogue is the source of truth for ids, severities and tiers: `erc_checks/tests/catalogue.rs` parses it and fails when a registered check's id, category, severity or tier differs from its line, when its detail page section or `needs:` line is missing, or when it declares an overlap no catalogue line marks with `≈`.
@@ -190,10 +190,10 @@ A check's thresholds are `Param`s in its `CheckMeta` with a default and a unit (
 
 ## Adding a check
 
-1. The catalogue line in [checks.md](checks.md) and its section on the category's detail page, with the `needs:` line (the not-run hint quotes it).
+1. The catalogue line in [checks.md](checks.md) and the check's page `docs/checks/<category>/<id>.md`: copy a sibling page, keep its `<!-- berc:... -->` marker lines (`just book` fills them) and write the `**Looks at.**` paragraph (the not-run hint quotes it).
 2. `erc_checks/src/<category>/<id>.rs` (`i2c/i2c_3.rs`): a `static META: CheckMeta` with the catalogue's id, category, severity and tier, the needs, overlaps and params; `impl Check` whose `run` builds findings with `cx.finding(&META).net(..).part(..).message(..).fact(..).fix(..).build()`; `inventory::submit!(Registered(&..))`; a unit test on its schematic (`crate::testing::fingerprints`). Add the module to the category's `mod.rs`.
 3. A missing analysis goes into `erc_analysis` (with its test, and its test schematic in `test_schematics/analyses` when it is observable there), a lazy accessor on `Ctx` and, when it is new data, a `Need` with its availability; a missing accessor of the model goes into `erc_model` (with its test).
-4. `test_schematics/sources/<id>_<slug>.kicad_sch` with the failing and the correct case, and its `.expect.toml` (`BLESS=1` writes the findings; a `[[not_run]]` block only by hand, where the page says the check must not run without a need); `just netlists` for the picture. A new check fires on other schematics too: `BLESS=1` and review their findings.
+4. `test_schematics/sources/<id>_<slug>.kicad_sch` with the failing and the correct case, and its `.expect.toml` (`BLESS=1` writes the findings; a `[[not_run]]` block only by hand, where the page says the check must not run without a need); `just netlists` for the picture and `just book` for the page's generated parts. A new check fires on other schematics too: `BLESS=1` and review their findings.
 5. FEATURES.md and CHANGELOG.
 
 ## The checks that run
