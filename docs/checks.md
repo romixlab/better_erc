@@ -1,15 +1,45 @@
-# Better ERC - check catalogue
+# The check catalogue
 
-What better_erc should catch on a schematic or netlist: the checks only, no implementation status. Status of the code (which checks run, parsers, reports, UI) lives in [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) and refers to these IDs. The condensed [schematic review checklist](review-checklist.md) links back here by ID.
+This page lists every check better_erc has or plans, by category: one line per check with its ID, severity and title. Use it to see what better_erc looks for, or to find the check behind an ID in a report. Each line links to the check's own page, which explains what it catches, why it matters, an example, the fix and references.
 
-- **IDs** (`PIN-1`, `I2C-3`) are stable: never renumber or reuse. A new check takes the next free number of its category. A hidden comment (`<!-- CHK-59 -->`) on some entries keeps the number from an earlier internal tracker.
-- **One check, one concern.** A check names one thing that is wrong, so a finding, a waiver, a test schematic and a line of code each map to exactly one ID. An entry that grew several concerns is split: the old ID keeps its first concern (text narrowed, never changed in meaning), the others get new numbers, and a `<!-- split ... -->` comment on the old entry names them.
-- **Severity** of the finding: 🛑 error (board won't work or gets damaged) · ⚠️ warning (risk or margin, depends on the design) · 💡 suggestion (debug aids, tidiness, conventions) · ℹ️ info (worth knowing, not a fix to make).
-- `≈` marks overlaps: merge when implementing.
-- A miss found at assembly or bring-up becomes a new check here, so the list grows from real failures. Entries born that way carry the board in a comment (`<!-- B153A -->`); the full story is in that board's change list.
-- **Detail pages** under [docs/checks/](checks), one per category, explain each check: what it catches, why the board fails, an example, how to detect it and what data that needs, the fix, verified references. The 📖 at the end of an index line links to its section.
-- **Implementation tier** (`impl:` on each line, explained on each check's page): how hard the check is to implement in pure Rust in better_erc, with no LLM. `easy`: the netlist alone (connectivity, pin types, part classes and values), a graph query · `mid`: part data must be built or read first (pin roles, MPN decoding, thresholds, addresses, packages) or a project setting is needed · `hard`: analysis the code lacks (power states, signal following through FETs and translators, per-family datasheet rules, layout geometry) · `judgement`: not a rule, a human or an LLM reads intent or a datasheet's prose, better_erc can only list candidates. In parentheses the FEATURES.md ids it depends on (`NET-7` pin model, `NET-8` power states, `CFG-2` project data, ...), or `netlist` when none.
-- A check that needs data the netlist does not carry (part parameters, pin functions, power states) still belongs here: the code reports it as not run for lack of data (`DIAG-2`), and the review checklist covers it by hand.
+## How to read a line
+
+A line looks like this:
+
+- ⚠️ `I2C-9` Pull-up value outside the recommended range (2.2k-10k): too strong for the sink current (3 mA, 20 mA in Fm+), too weak for the edges ≈ I2C-8 · impl: easy (NET-4, IMP-6) · 📖
+
+Read it from left to right:
+
+1. **Severity.** What a finding of this check means for the board:
+
+    | Mark | Severity | Meaning |
+    |---|---|---|
+    | 🛑 | error | the board will not work or gets damaged |
+    | ⚠️ | warning | a risk or a thin margin, depending on the design |
+    | 💡 | suggestion | debug aids, tidiness, conventions |
+    | ℹ️ | info | worth knowing, not a fix to make |
+
+2. **ID.** The category and a number. An ID is never renumbered or reused, so a waiver, a baseline or a CI rule that names it stays valid.
+3. **Title.** The one thing the check finds wrong. A `≈` after it names a check that overlaps; better_erc reports one finding where both would fire.
+4. **Tier.** How hard the check is to implement without an LLM, with the [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) items it depends on in parentheses:
+
+    | Tier | What the check needs |
+    |---|---|
+    | `easy` | the netlist alone: connectivity, pin types, part classes and values |
+    | `mid` | part data built or read first (pin roles, MPN decoding, thresholds, packages), or a project setting |
+    | `hard` | analysis better_erc does not have yet: power states, signals through FETs and translators, per-family datasheet rules, layout geometry |
+    | `judgement` | not a rule: a person or an LLM reads intent or a datasheet's prose, and better_erc lists candidates |
+
+5. **📖** opens the check's page.
+
+`berc checks list --project PATH` shows which of these checks run on a design. A planned check, or one whose data a design lacks, is listed as not run in the report; the [review checklist](review-checklist.md) covers it by hand.
+
+## Adding a check to the catalogue
+
+- One check names one concern, so a finding, a waiver, a test schematic and the code each map to one ID. An entry that grows several concerns is split: the old ID keeps its first concern, the others get new numbers, and a `<!-- split ... -->` comment on the old entry names them.
+- A new check takes the next free number of its category.
+- A mistake that a review missed and assembly or bring-up found becomes a new check, so the list grows from real failures. A hidden comment on such an entry names the board it came from.
+- [Developing better_erc](development.md#adding-a-check) covers the code, the page and the test schematic.
 
 ## Power
 
