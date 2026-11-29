@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-4_power_leds`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-4_power_leds](../../assets/schematics/dbg-4_power_leds.svg#only-light)
-![The test schematic dbg-4_power_leds](../../assets/schematics/dbg-4_power_leds-dark.svg#only-dark)
+![The test schematic dbg-4_power_leds](../../assets/schematics/dbg-4_power_leds.svg#only-light){ width="2685" }
+![The test schematic dbg-4_power_leds](../../assets/schematics/dbg-4_power_leds-dark.svg#only-dark){ width="2685" }
 </div>
 
 ```text

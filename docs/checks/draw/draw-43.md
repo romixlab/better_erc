@@ -25,8 +25,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-43_sentence_capitals`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-43_sentence_capitals](../../assets/schematics/draw-43_sentence_capitals.svg#only-light)
-![The test schematic draw-43_sentence_capitals](../../assets/schematics/draw-43_sentence_capitals-dark.svg#only-dark)
+![The test schematic draw-43_sentence_capitals](../../assets/schematics/draw-43_sentence_capitals.svg#only-light){ width="716" }
+![The test schematic draw-43_sentence_capitals](../../assets/schematics/draw-43_sentence_capitals-dark.svg#only-dark){ width="716" }
 </div>
 
 ```text

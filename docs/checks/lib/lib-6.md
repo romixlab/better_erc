@@ -35,8 +35,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-6_package_vs_footprint`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-6_package_vs_footprint](../../assets/schematics/lib-6_package_vs_footprint.svg#only-light)
-![The test schematic lib-6_package_vs_footprint](../../assets/schematics/lib-6_package_vs_footprint-dark.svg#only-dark)
+![The test schematic lib-6_package_vs_footprint](../../assets/schematics/lib-6_package_vs_footprint.svg#only-light){ width="895" }
+![The test schematic lib-6_package_vs_footprint](../../assets/schematics/lib-6_package_vs_footprint-dark.svg#only-dark){ width="895" }
 </div>
 
 ```text

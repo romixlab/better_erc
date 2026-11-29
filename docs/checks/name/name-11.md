@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `name-11_negative_rail_names`
 
 <div class="berc-sheet" markdown>
-![The test schematic name-11_negative_rail_names](../../assets/schematics/name-11_negative_rail_names.svg#only-light)
-![The test schematic name-11_negative_rail_names](../../assets/schematics/name-11_negative_rail_names-dark.svg#only-dark)
+![The test schematic name-11_negative_rail_names](../../assets/schematics/name-11_negative_rail_names.svg#only-light){ width="1168" }
+![The test schematic name-11_negative_rail_names](../../assets/schematics/name-11_negative_rail_names-dark.svg#only-dark){ width="1168" }
 </div>
 
 ```text

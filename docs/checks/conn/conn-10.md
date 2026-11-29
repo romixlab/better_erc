@@ -43,8 +43,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `conn-10_few_grounds`
 
 <div class="berc-sheet" markdown>
-![The test schematic conn-10_few_grounds](../../assets/schematics/conn-10_few_grounds.svg#only-light)
-![The test schematic conn-10_few_grounds](../../assets/schematics/conn-10_few_grounds-dark.svg#only-dark)
+![The test schematic conn-10_few_grounds](../../assets/schematics/conn-10_few_grounds.svg#only-light){ width="2473" }
+![The test schematic conn-10_few_grounds](../../assets/schematics/conn-10_few_grounds-dark.svg#only-dark){ width="2473" }
 </div>
 
 ```text

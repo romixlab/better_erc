@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `short-6_io_tied_to_rail`
 
 <div class="berc-sheet" markdown>
-![The test schematic short-6_io_tied_to_rail](../../assets/schematics/short-6_io_tied_to_rail.svg#only-light)
-![The test schematic short-6_io_tied_to_rail](../../assets/schematics/short-6_io_tied_to_rail-dark.svg#only-dark)
+![The test schematic short-6_io_tied_to_rail](../../assets/schematics/short-6_io_tied_to_rail.svg#only-light){ width="1158" }
+![The test schematic short-6_io_tied_to_rail](../../assets/schematics/short-6_io_tied_to_rail-dark.svg#only-dark){ width="1158" }
 </div>
 
 ```text
@@ -46,8 +46,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `short-6_sense_nets`
 
 <div class="berc-sheet" markdown>
-![The test schematic short-6_sense_nets](../../assets/schematics/short-6_sense_nets.svg#only-light)
-![The test schematic short-6_sense_nets](../../assets/schematics/short-6_sense_nets-dark.svg#only-dark)
+![The test schematic short-6_sense_nets](../../assets/schematics/short-6_sense_nets.svg#only-light){ width="711" }
+![The test schematic short-6_sense_nets](../../assets/schematics/short-6_sense_nets-dark.svg#only-dark){ width="711" }
 </div>
 
 ```text

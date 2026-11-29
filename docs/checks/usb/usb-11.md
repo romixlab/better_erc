@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `usb-11_one_orientation`
 
 <div class="berc-sheet" markdown>
-![The test schematic usb-11_one_orientation](../../assets/schematics/usb-11_one_orientation.svg#only-light)
-![The test schematic usb-11_one_orientation](../../assets/schematics/usb-11_one_orientation-dark.svg#only-dark)
+![The test schematic usb-11_one_orientation](../../assets/schematics/usb-11_one_orientation.svg#only-light){ width="2906" }
+![The test schematic usb-11_one_orientation](../../assets/schematics/usb-11_one_orientation-dark.svg#only-dark){ width="2906" }
 </div>
 
 ```text

@@ -35,8 +35,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rate-9_resistor_voltage`
 
 <div class="berc-sheet" markdown>
-![The test schematic rate-9_resistor_voltage](../../assets/schematics/rate-9_resistor_voltage.svg#only-light)
-![The test schematic rate-9_resistor_voltage](../../assets/schematics/rate-9_resistor_voltage-dark.svg#only-dark)
+![The test schematic rate-9_resistor_voltage](../../assets/schematics/rate-9_resistor_voltage.svg#only-light){ width="500" }
+![The test schematic rate-9_resistor_voltage](../../assets/schematics/rate-9_resistor_voltage-dark.svg#only-dark){ width="500" }
 </div>
 
 ```text

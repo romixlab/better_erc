@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-15_no_power_pins`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-15_no_power_pins](../../assets/schematics/lib-15_no_power_pins.svg#only-light)
-![The test schematic lib-15_no_power_pins](../../assets/schematics/lib-15_no_power_pins-dark.svg#only-dark)
+![The test schematic lib-15_no_power_pins](../../assets/schematics/lib-15_no_power_pins.svg#only-light){ width="1126" }
+![The test schematic lib-15_no_power_pins](../../assets/schematics/lib-15_no_power_pins-dark.svg#only-dark){ width="1126" }
 </div>
 
 ```text

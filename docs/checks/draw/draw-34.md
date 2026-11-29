@@ -50,8 +50,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-34_power_row`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-34_power_row](../../assets/schematics/draw-34_power_row.svg#only-light)
-![The test schematic draw-34_power_row](../../assets/schematics/draw-34_power_row-dark.svg#only-dark)
+![The test schematic draw-34_power_row](../../assets/schematics/draw-34_power_row.svg#only-light){ width="360" }
+![The test schematic draw-34_power_row](../../assets/schematics/draw-34_power_row-dark.svg#only-dark){ width="360" }
 </div>
 
 ```text
@@ -63,8 +63,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-34_too_close`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-34_too_close](../../assets/schematics/draw-34_too_close.svg#only-light)
-![The test schematic draw-34_too_close](../../assets/schematics/draw-34_too_close-dark.svg#only-dark)
+![The test schematic draw-34_too_close](../../assets/schematics/draw-34_too_close.svg#only-light){ width="314" }
+![The test schematic draw-34_too_close](../../assets/schematics/draw-34_too_close-dark.svg#only-dark){ width="314" }
 </div>
 
 ```text

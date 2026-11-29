@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `clk-7_reset_capacitors`
 
 <div class="berc-sheet" markdown>
-![The test schematic clk-7_reset_capacitors](../../assets/schematics/clk-7_reset_capacitors.svg#only-light)
-![The test schematic clk-7_reset_capacitors](../../assets/schematics/clk-7_reset_capacitors-dark.svg#only-dark)
+![The test schematic clk-7_reset_capacitors](../../assets/schematics/clk-7_reset_capacitors.svg#only-light){ width="2894" }
+![The test schematic clk-7_reset_capacitors](../../assets/schematics/clk-7_reset_capacitors-dark.svg#only-dark){ width="2894" }
 </div>
 
 ```text

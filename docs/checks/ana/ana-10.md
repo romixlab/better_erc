@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ana-10_opamp_feedback`
 
 <div class="berc-sheet" markdown>
-![The test schematic ana-10_opamp_feedback](../../assets/schematics/ana-10_opamp_feedback.svg#only-light)
-![The test schematic ana-10_opamp_feedback](../../assets/schematics/ana-10_opamp_feedback-dark.svg#only-dark)
+![The test schematic ana-10_opamp_feedback](../../assets/schematics/ana-10_opamp_feedback.svg#only-light){ width="2871" }
+![The test schematic ana-10_opamp_feedback](../../assets/schematics/ana-10_opamp_feedback-dark.svg#only-dark){ width="2871" }
 </div>
 
 ```text

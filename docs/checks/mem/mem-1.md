@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `mem-1_sd_pull_ups`
 
 <div class="berc-sheet" markdown>
-![The test schematic mem-1_sd_pull_ups](../../assets/schematics/mem-1_sd_pull_ups.svg#only-light)
-![The test schematic mem-1_sd_pull_ups](../../assets/schematics/mem-1_sd_pull_ups-dark.svg#only-dark)
+![The test schematic mem-1_sd_pull_ups](../../assets/schematics/mem-1_sd_pull_ups.svg#only-light){ width="2874" }
+![The test schematic mem-1_sd_pull_ups](../../assets/schematics/mem-1_sd_pull_ups-dark.svg#only-dark){ width="2874" }
 </div>
 
 ```text

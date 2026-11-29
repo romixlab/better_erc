@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `logic-7_mcu_open_drain_receiver`
 
 <div class="berc-sheet" markdown>
-![The test schematic logic-7_mcu_open_drain_receiver](../../assets/schematics/logic-7_mcu_open_drain_receiver.svg#only-light)
-![The test schematic logic-7_mcu_open_drain_receiver](../../assets/schematics/logic-7_mcu_open_drain_receiver-dark.svg#only-dark)
+![The test schematic logic-7_mcu_open_drain_receiver](../../assets/schematics/logic-7_mcu_open_drain_receiver.svg#only-light){ width="701" }
+![The test schematic logic-7_mcu_open_drain_receiver](../../assets/schematics/logic-7_mcu_open_drain_receiver-dark.svg#only-dark){ width="701" }
 </div>
 
 ```text
@@ -57,8 +57,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `logic-7_open_drain`
 
 <div class="berc-sheet" markdown>
-![The test schematic logic-7_open_drain](../../assets/schematics/logic-7_open_drain.svg#only-light)
-![The test schematic logic-7_open_drain](../../assets/schematics/logic-7_open_drain-dark.svg#only-dark)
+![The test schematic logic-7_open_drain](../../assets/schematics/logic-7_open_drain.svg#only-light){ width="718" }
+![The test schematic logic-7_open_drain](../../assets/schematics/logic-7_open_drain-dark.svg#only-dark){ width="718" }
 </div>
 
 ```text

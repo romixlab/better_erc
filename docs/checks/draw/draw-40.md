@@ -56,8 +56,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-40_power_sideways`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-40_power_sideways](../../assets/schematics/draw-40_power_sideways.svg#only-light)
-![The test schematic draw-40_power_sideways](../../assets/schematics/draw-40_power_sideways-dark.svg#only-dark)
+![The test schematic draw-40_power_sideways](../../assets/schematics/draw-40_power_sideways.svg#only-light){ width="974" }
+![The test schematic draw-40_power_sideways](../../assets/schematics/draw-40_power_sideways-dark.svg#only-dark){ width="974" }
 </div>
 
 ```text
@@ -85,8 +85,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-40_tie_detour`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-40_tie_detour](../../assets/schematics/draw-40_tie_detour.svg#only-light)
-![The test schematic draw-40_tie_detour](../../assets/schematics/draw-40_tie_detour-dark.svg#only-dark)
+![The test schematic draw-40_tie_detour](../../assets/schematics/draw-40_tie_detour.svg#only-light){ width="361" }
+![The test schematic draw-40_tie_detour](../../assets/schematics/draw-40_tie_detour-dark.svg#only-dark){ width="361" }
 </div>
 
 ```text

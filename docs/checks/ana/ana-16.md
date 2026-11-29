@@ -43,8 +43,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ana-16_gain_resistor_range`
 
 <div class="berc-sheet" markdown>
-![The test schematic ana-16_gain_resistor_range](../../assets/schematics/ana-16_gain_resistor_range.svg#only-light)
-![The test schematic ana-16_gain_resistor_range](../../assets/schematics/ana-16_gain_resistor_range-dark.svg#only-dark)
+![The test schematic ana-16_gain_resistor_range](../../assets/schematics/ana-16_gain_resistor_range.svg#only-light){ width="2868" }
+![The test schematic ana-16_gain_resistor_range](../../assets/schematics/ana-16_gain_resistor_range-dark.svg#only-dark){ width="2868" }
 </div>
 
 ```text

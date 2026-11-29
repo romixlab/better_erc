@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dec-10_unsourced_bypass`
 
 <div class="berc-sheet" markdown>
-![The test schematic dec-10_unsourced_bypass](../../assets/schematics/dec-10_unsourced_bypass.svg#only-light)
-![The test schematic dec-10_unsourced_bypass](../../assets/schematics/dec-10_unsourced_bypass-dark.svg#only-dark)
+![The test schematic dec-10_unsourced_bypass](../../assets/schematics/dec-10_unsourced_bypass.svg#only-light){ width="2354" }
+![The test schematic dec-10_unsourced_bypass](../../assets/schematics/dec-10_unsourced_bypass-dark.svg#only-dark){ width="2354" }
 </div>
 
 ```text

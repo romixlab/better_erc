@@ -27,8 +27,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `name-13_power_net_form`
 
 <div class="berc-sheet" markdown>
-![The test schematic name-13_power_net_form](../../assets/schematics/name-13_power_net_form.svg#only-light)
-![The test schematic name-13_power_net_form](../../assets/schematics/name-13_power_net_form-dark.svg#only-dark)
+![The test schematic name-13_power_net_form](../../assets/schematics/name-13_power_net_form.svg#only-light){ width="530" }
+![The test schematic name-13_power_net_form](../../assets/schematics/name-13_power_net_form-dark.svg#only-dark){ width="530" }
 </div>
 
 ```text

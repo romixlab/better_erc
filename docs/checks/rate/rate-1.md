@@ -37,8 +37,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rate-1_capacitor_voltage`
 
 <div class="berc-sheet" markdown>
-![The test schematic rate-1_capacitor_voltage](../../assets/schematics/rate-1_capacitor_voltage.svg#only-light)
-![The test schematic rate-1_capacitor_voltage](../../assets/schematics/rate-1_capacitor_voltage-dark.svg#only-dark)
+![The test schematic rate-1_capacitor_voltage](../../assets/schematics/rate-1_capacitor_voltage.svg#only-light){ width="1501" }
+![The test schematic rate-1_capacitor_voltage](../../assets/schematics/rate-1_capacitor_voltage-dark.svg#only-dark){ width="1501" }
 </div>
 
 ```text

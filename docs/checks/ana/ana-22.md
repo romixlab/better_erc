@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ana-22_bias_divider_caps`
 
 <div class="berc-sheet" markdown>
-![The test schematic ana-22_bias_divider_caps](../../assets/schematics/ana-22_bias_divider_caps.svg#only-light)
-![The test schematic ana-22_bias_divider_caps](../../assets/schematics/ana-22_bias_divider_caps-dark.svg#only-dark)
+![The test schematic ana-22_bias_divider_caps](../../assets/schematics/ana-22_bias_divider_caps.svg#only-light){ width="2850" }
+![The test schematic ana-22_bias_divider_caps](../../assets/schematics/ana-22_bias_divider_caps-dark.svg#only-dark){ width="2850" }
 </div>
 
 ```text

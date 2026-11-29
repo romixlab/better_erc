@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-29_pin_on_pin`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-29_pin_on_pin](../../assets/schematics/draw-29_pin_on_pin.svg#only-light)
-![The test schematic draw-29_pin_on_pin](../../assets/schematics/draw-29_pin_on_pin-dark.svg#only-dark)
+![The test schematic draw-29_pin_on_pin](../../assets/schematics/draw-29_pin_on_pin.svg#only-light){ width="530" }
+![The test schematic draw-29_pin_on_pin](../../assets/schematics/draw-29_pin_on_pin-dark.svg#only-dark){ width="530" }
 </div>
 
 ```text

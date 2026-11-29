@@ -69,18 +69,26 @@
 
 /* A test schematic as KiCad exports it: its own colours on paper white in either scheme, scrolled sideways on a
    narrow screen rather than shrunk below legibility */
+/* A test schematic on the background of its KiCad theme: white for vhrd.json, near-black for vhrd_dark.json */
 .md-typeset .berc-sheet {
   background: #ffffff;
   border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 0.2rem;
   padding: 0.6rem;
-  overflow-x: auto;
+}
+[data-md-color-scheme="slate"] .md-typeset .berc-sheet {
+  background: #0f0f10;
 }
 .md-typeset .berc-sheet img {
   display: block;
-  min-width: 28rem;
-  width: 100%;
+  margin: 0 auto;
+  max-width: 100%;
   height: auto;
+}
+/* The rule above outweighs the theme's own hiding of the other scheme's picture */
+[data-md-color-scheme="default"] .md-typeset .berc-sheet img[src$="#only-dark"],
+[data-md-color-scheme="slate"] .md-typeset .berc-sheet img[src$="#only-light"] {
+  display: none;
 }
 
 /* The copy button copies a console block's commands: prompts and output stay on the page */

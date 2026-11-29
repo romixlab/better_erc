@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `short-7_shorted_ios`
 
 <div class="berc-sheet" markdown>
-![The test schematic short-7_shorted_ios](../../assets/schematics/short-7_shorted_ios.svg#only-light)
-![The test schematic short-7_shorted_ios](../../assets/schematics/short-7_shorted_ios-dark.svg#only-dark)
+![The test schematic short-7_shorted_ios](../../assets/schematics/short-7_shorted_ios.svg#only-light){ width="1487" }
+![The test schematic short-7_shorted_ios](../../assets/schematics/short-7_shorted_ios-dark.svg#only-dark){ width="1487" }
 </div>
 
 ```text

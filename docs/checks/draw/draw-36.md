@@ -49,8 +49,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-36_near_miss`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-36_near_miss](../../assets/schematics/draw-36_near_miss.svg#only-light)
-![The test schematic draw-36_near_miss](../../assets/schematics/draw-36_near_miss-dark.svg#only-dark)
+![The test schematic draw-36_near_miss](../../assets/schematics/draw-36_near_miss.svg#only-light){ width="720" }
+![The test schematic draw-36_near_miss](../../assets/schematics/draw-36_near_miss-dark.svg#only-dark){ width="720" }
 </div>
 
 ```text
@@ -62,8 +62,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-36_neighbour_rows`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-36_neighbour_rows](../../assets/schematics/draw-36_neighbour_rows.svg#only-light)
-![The test schematic draw-36_neighbour_rows](../../assets/schematics/draw-36_neighbour_rows-dark.svg#only-dark)
+![The test schematic draw-36_neighbour_rows](../../assets/schematics/draw-36_neighbour_rows.svg#only-light){ width="928" }
+![The test schematic draw-36_neighbour_rows](../../assets/schematics/draw-36_neighbour_rows-dark.svg#only-dark){ width="928" }
 </div>
 
 ```text
@@ -75,8 +75,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-36_section_ladder`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-36_section_ladder](../../assets/schematics/draw-36_section_ladder.svg#only-light)
-![The test schematic draw-36_section_ladder](../../assets/schematics/draw-36_section_ladder-dark.svg#only-dark)
+![The test schematic draw-36_section_ladder](../../assets/schematics/draw-36_section_ladder.svg#only-light){ width="599" }
+![The test schematic draw-36_section_ladder](../../assets/schematics/draw-36_section_ladder-dark.svg#only-dark){ width="599" }
 </div>
 
 ```text
@@ -97,8 +97,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-36_unrealisable`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-36_unrealisable](../../assets/schematics/draw-36_unrealisable.svg#only-light)
-![The test schematic draw-36_unrealisable](../../assets/schematics/draw-36_unrealisable-dark.svg#only-dark)
+![The test schematic draw-36_unrealisable](../../assets/schematics/draw-36_unrealisable.svg#only-light){ width="948" }
+![The test schematic draw-36_unrealisable](../../assets/schematics/draw-36_unrealisable-dark.svg#only-dark){ width="948" }
 </div>
 
 ```text

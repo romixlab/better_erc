@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-28_label_off_wire`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-28_label_off_wire](../../assets/schematics/draw-28_label_off_wire.svg#only-light)
-![The test schematic draw-28_label_off_wire](../../assets/schematics/draw-28_label_off_wire-dark.svg#only-dark)
+![The test schematic draw-28_label_off_wire](../../assets/schematics/draw-28_label_off_wire.svg#only-light){ width="639" }
+![The test schematic draw-28_label_off_wire](../../assets/schematics/draw-28_label_off_wire-dark.svg#only-dark){ width="639" }
 </div>
 
 ```text

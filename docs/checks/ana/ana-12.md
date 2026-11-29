@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ana-12_comparator_hysteresis`
 
 <div class="berc-sheet" markdown>
-![The test schematic ana-12_comparator_hysteresis](../../assets/schematics/ana-12_comparator_hysteresis.svg#only-light)
-![The test schematic ana-12_comparator_hysteresis](../../assets/schematics/ana-12_comparator_hysteresis-dark.svg#only-dark)
+![The test schematic ana-12_comparator_hysteresis](../../assets/schematics/ana-12_comparator_hysteresis.svg#only-light){ width="2862" }
+![The test schematic ana-12_comparator_hysteresis](../../assets/schematics/ana-12_comparator_hysteresis-dark.svg#only-dark){ width="2862" }
 </div>
 
 ```text

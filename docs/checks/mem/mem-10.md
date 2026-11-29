@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `mem-10_ddr_reset_cke`
 
 <div class="berc-sheet" markdown>
-![The test schematic mem-10_ddr_reset_cke](../../assets/schematics/mem-10_ddr_reset_cke.svg#only-light)
-![The test schematic mem-10_ddr_reset_cke](../../assets/schematics/mem-10_ddr_reset_cke-dark.svg#only-dark)
+![The test schematic mem-10_ddr_reset_cke](../../assets/schematics/mem-10_ddr_reset_cke.svg#only-light){ width="2886" }
+![The test schematic mem-10_ddr_reset_cke](../../assets/schematics/mem-10_ddr_reset_cke-dark.svg#only-dark){ width="2886" }
 </div>
 
 ```text

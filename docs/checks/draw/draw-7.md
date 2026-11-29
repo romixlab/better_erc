@@ -25,8 +25,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-7_wire_through_body`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-7_wire_through_body](../../assets/schematics/draw-7_wire_through_body.svg#only-light)
-![The test schematic draw-7_wire_through_body](../../assets/schematics/draw-7_wire_through_body-dark.svg#only-dark)
+![The test schematic draw-7_wire_through_body](../../assets/schematics/draw-7_wire_through_body.svg#only-light){ width="456" }
+![The test schematic draw-7_wire_through_body](../../assets/schematics/draw-7_wire_through_body-dark.svg#only-dark){ width="456" }
 </div>
 
 ```text

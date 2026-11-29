@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-19_unfiltered_analog_supply`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-19_unfiltered_analog_supply](../../assets/schematics/rail-19_unfiltered_analog_supply.svg#only-light)
-![The test schematic rail-19_unfiltered_analog_supply](../../assets/schematics/rail-19_unfiltered_analog_supply-dark.svg#only-dark)
+![The test schematic rail-19_unfiltered_analog_supply](../../assets/schematics/rail-19_unfiltered_analog_supply.svg#only-light){ width="2528" }
+![The test schematic rail-19_unfiltered_analog_supply](../../assets/schematics/rail-19_unfiltered_analog_supply-dark.svg#only-dark){ width="2528" }
 </div>
 
 ```text

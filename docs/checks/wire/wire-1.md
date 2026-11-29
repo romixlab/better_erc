@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `wire-1_single_pin_nets`
 
 <div class="berc-sheet" markdown>
-![The test schematic wire-1_single_pin_nets](../../assets/schematics/wire-1_single_pin_nets.svg#only-light)
-![The test schematic wire-1_single_pin_nets](../../assets/schematics/wire-1_single_pin_nets-dark.svg#only-dark)
+![The test schematic wire-1_single_pin_nets](../../assets/schematics/wire-1_single_pin_nets.svg#only-light){ width="522" }
+![The test schematic wire-1_single_pin_nets](../../assets/schematics/wire-1_single_pin_nets-dark.svg#only-dark){ width="522" }
 </div>
 
 ```text

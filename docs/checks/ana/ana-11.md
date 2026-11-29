@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ana-11_unused_channels`
 
 <div class="berc-sheet" markdown>
-![The test schematic ana-11_unused_channels](../../assets/schematics/ana-11_unused_channels.svg#only-light)
-![The test schematic ana-11_unused_channels](../../assets/schematics/ana-11_unused_channels-dark.svg#only-dark)
+![The test schematic ana-11_unused_channels](../../assets/schematics/ana-11_unused_channels.svg#only-light){ width="2851" }
+![The test schematic ana-11_unused_channels](../../assets/schematics/ana-11_unused_channels-dark.svg#only-dark){ width="2851" }
 </div>
 
 ```text

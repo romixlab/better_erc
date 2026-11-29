@@ -29,8 +29,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-9_text_overlap`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-9_text_overlap](../../assets/schematics/draw-9_text_overlap.svg#only-light)
-![The test schematic draw-9_text_overlap](../../assets/schematics/draw-9_text_overlap-dark.svg#only-dark)
+![The test schematic draw-9_text_overlap](../../assets/schematics/draw-9_text_overlap.svg#only-light){ width="208" }
+![The test schematic draw-9_text_overlap](../../assets/schematics/draw-9_text_overlap-dark.svg#only-dark){ width="208" }
 </div>
 
 ```text

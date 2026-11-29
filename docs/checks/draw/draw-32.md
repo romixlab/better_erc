@@ -60,8 +60,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-32_free_text`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-32_free_text](../../assets/schematics/draw-32_free_text.svg#only-light)
-![The test schematic draw-32_free_text](../../assets/schematics/draw-32_free_text-dark.svg#only-dark)
+![The test schematic draw-32_free_text](../../assets/schematics/draw-32_free_text.svg#only-light){ width="846" }
+![The test schematic draw-32_free_text](../../assets/schematics/draw-32_free_text-dark.svg#only-dark){ width="846" }
 </div>
 
 ```text

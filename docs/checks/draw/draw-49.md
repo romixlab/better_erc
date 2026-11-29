@@ -37,8 +37,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-49_placeholders`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-49_placeholders](../../assets/schematics/draw-49_placeholders.svg#only-light)
-![The test schematic draw-49_placeholders](../../assets/schematics/draw-49_placeholders-dark.svg#only-dark)
+![The test schematic draw-49_placeholders](../../assets/schematics/draw-49_placeholders.svg#only-light){ width="964" }
+![The test schematic draw-49_placeholders](../../assets/schematics/draw-49_placeholders-dark.svg#only-dark){ width="964" }
 </div>
 
 ```text

@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `eth-3_mdio_pull_up`
 
 <div class="berc-sheet" markdown>
-![The test schematic eth-3_mdio_pull_up](../../assets/schematics/eth-3_mdio_pull_up.svg#only-light)
-![The test schematic eth-3_mdio_pull_up](../../assets/schematics/eth-3_mdio_pull_up-dark.svg#only-dark)
+![The test schematic eth-3_mdio_pull_up](../../assets/schematics/eth-3_mdio_pull_up.svg#only-light){ width="2856" }
+![The test schematic eth-3_mdio_pull_up](../../assets/schematics/eth-3_mdio_pull_up-dark.svg#only-dark){ width="2856" }
 </div>
 
 ```text

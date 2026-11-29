@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `usb-16_vbus_gnd_pins`
 
 <div class="berc-sheet" markdown>
-![The test schematic usb-16_vbus_gnd_pins](../../assets/schematics/usb-16_vbus_gnd_pins.svg#only-light)
-![The test schematic usb-16_vbus_gnd_pins](../../assets/schematics/usb-16_vbus_gnd_pins-dark.svg#only-dark)
+![The test schematic usb-16_vbus_gnd_pins](../../assets/schematics/usb-16_vbus_gnd_pins.svg#only-light){ width="2908" }
+![The test schematic usb-16_vbus_gnd_pins](../../assets/schematics/usb-16_vbus_gnd_pins-dark.svg#only-dark){ width="2908" }
 </div>
 
 ```text

@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `io-1_drive_sources`
 
 <div class="berc-sheet" markdown>
-![The test schematic io-1_drive_sources](../../assets/schematics/io-1_drive_sources.svg#only-light)
-![The test schematic io-1_drive_sources](../../assets/schematics/io-1_drive_sources-dark.svg#only-dark)
+![The test schematic io-1_drive_sources](../../assets/schematics/io-1_drive_sources.svg#only-light){ width="2881" }
+![The test schematic io-1_drive_sources](../../assets/schematics/io-1_drive_sources-dark.svg#only-dark){ width="2881" }
 </div>
 
 ```text

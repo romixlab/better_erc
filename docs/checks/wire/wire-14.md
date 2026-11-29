@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `wire-14_ground_pin_not_ground`
 
 <div class="berc-sheet" markdown>
-![The test schematic wire-14_ground_pin_not_ground](../../assets/schematics/wire-14_ground_pin_not_ground.svg#only-light)
-![The test schematic wire-14_ground_pin_not_ground](../../assets/schematics/wire-14_ground_pin_not_ground-dark.svg#only-dark)
+![The test schematic wire-14_ground_pin_not_ground](../../assets/schematics/wire-14_ground_pin_not_ground.svg#only-light){ width="2780" }
+![The test schematic wire-14_ground_pin_not_ground](../../assets/schematics/wire-14_ground_pin_not_ground-dark.svg#only-dark){ width="2780" }
 </div>
 
 ```text

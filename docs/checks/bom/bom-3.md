@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bom-3_assembly_mix`
 
 <div class="berc-sheet" markdown>
-![The test schematic bom-3_assembly_mix](../../assets/schematics/bom-3_assembly_mix.svg#only-light)
-![The test schematic bom-3_assembly_mix](../../assets/schematics/bom-3_assembly_mix-dark.svg#only-dark)
+![The test schematic bom-3_assembly_mix](../../assets/schematics/bom-3_assembly_mix.svg#only-light){ width="1273" }
+![The test schematic bom-3_assembly_mix](../../assets/schematics/bom-3_assembly_mix-dark.svg#only-dark){ width="1273" }
 </div>
 
 ```text

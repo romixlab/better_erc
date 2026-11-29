@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `leak-1_rail_dividers`
 
 <div class="berc-sheet" markdown>
-![The test schematic leak-1_rail_dividers](../../assets/schematics/leak-1_rail_dividers.svg#only-light)
-![The test schematic leak-1_rail_dividers](../../assets/schematics/leak-1_rail_dividers-dark.svg#only-dark)
+![The test schematic leak-1_rail_dividers](../../assets/schematics/leak-1_rail_dividers.svg#only-light){ width="2515" }
+![The test schematic leak-1_rail_dividers](../../assets/schematics/leak-1_rail_dividers-dark.svg#only-dark){ width="2515" }
 </div>
 
 ```text

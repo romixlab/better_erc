@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-7_enable_pulls`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-7_enable_pulls](../../assets/schematics/dbg-7_enable_pulls.svg#only-light)
-![The test schematic dbg-7_enable_pulls](../../assets/schematics/dbg-7_enable_pulls-dark.svg#only-dark)
+![The test schematic dbg-7_enable_pulls](../../assets/schematics/dbg-7_enable_pulls.svg#only-light){ width="2689" }
+![The test schematic dbg-7_enable_pulls](../../assets/schematics/dbg-7_enable_pulls-dark.svg#only-dark){ width="2689" }
 </div>
 
 ```text
@@ -52,8 +52,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-7_internal_pull`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-7_internal_pull](../../assets/schematics/dbg-7_internal_pull.svg#only-light)
-![The test schematic dbg-7_internal_pull](../../assets/schematics/dbg-7_internal_pull-dark.svg#only-dark)
+![The test schematic dbg-7_internal_pull](../../assets/schematics/dbg-7_internal_pull.svg#only-light){ width="807" }
+![The test schematic dbg-7_internal_pull](../../assets/schematics/dbg-7_internal_pull-dark.svg#only-dark){ width="807" }
 </div>
 
 ```text

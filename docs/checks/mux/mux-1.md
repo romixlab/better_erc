@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `mux-1_swapped_signals`
 
 <div class="berc-sheet" markdown>
-![The test schematic mux-1_swapped_signals](../../assets/schematics/mux-1_swapped_signals.svg#only-light)
-![The test schematic mux-1_swapped_signals](../../assets/schematics/mux-1_swapped_signals-dark.svg#only-dark)
+![The test schematic mux-1_swapped_signals](../../assets/schematics/mux-1_swapped_signals.svg#only-light){ width="1464" }
+![The test schematic mux-1_swapped_signals](../../assets/schematics/mux-1_swapped_signals-dark.svg#only-dark){ width="1464" }
 </div>
 
 ```text

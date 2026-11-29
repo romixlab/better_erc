@@ -139,11 +139,23 @@ fn shown<'a>(pictures: &Path, entry: &Entry, runs: &'a [(Case, Report)]) -> Vec<
         shown.push(page::Shown {
             case: &case.name,
             own,
-            picture: own && pictures.join(format!("{}.svg", case.name)).is_file(),
+            picture_mm: if own {
+                picture_mm(&pictures.join(format!("{}.svg", case.name)))
+            } else {
+                None
+            },
             findings: hits,
         });
     }
     shown
+}
+
+/// The `width="123.45mm"` of a cropped picture; `None` when there is no picture
+fn picture_mm(path: &Path) -> Option<f64> {
+    let svg = std::fs::read_to_string(path).ok()?;
+    let start = svg.find(" width=\"")? + " width=\"".len();
+    let end = start + svg[start..].find("mm\"")?;
+    svg[start..end].parse().ok()
 }
 
 /// `zensical.toml` with the checks' nav between its markers: the catalogue, then each category's index with the

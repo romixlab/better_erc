@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `short-2_name_collision`
 
 <div class="berc-sheet" markdown>
-![The test schematic short-2_name_collision](../../assets/schematics/short-2_name_collision.svg#only-light)
-![The test schematic short-2_name_collision](../../assets/schematics/short-2_name_collision-dark.svg#only-dark)
+![The test schematic short-2_name_collision](../../assets/schematics/short-2_name_collision.svg#only-light){ width="2051" }
+![The test schematic short-2_name_collision](../../assets/schematics/short-2_name_collision-dark.svg#only-dark){ width="2051" }
 </div>
 
 ```text

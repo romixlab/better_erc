@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `clk-18_clock_fan_out`
 
 <div class="berc-sheet" markdown>
-![The test schematic clk-18_clock_fan_out](../../assets/schematics/clk-18_clock_fan_out.svg#only-light)
-![The test schematic clk-18_clock_fan_out](../../assets/schematics/clk-18_clock_fan_out-dark.svg#only-dark)
+![The test schematic clk-18_clock_fan_out](../../assets/schematics/clk-18_clock_fan_out.svg#only-light){ width="2907" }
+![The test schematic clk-18_clock_fan_out](../../assets/schematics/clk-18_clock_fan_out-dark.svg#only-dark){ width="2907" }
 </div>
 
 ```text

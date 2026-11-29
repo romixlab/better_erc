@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bom-9_graphic_symbols`
 
 <div class="berc-sheet" markdown>
-![The test schematic bom-9_graphic_symbols](../../assets/schematics/bom-9_graphic_symbols.svg#only-light)
-![The test schematic bom-9_graphic_symbols](../../assets/schematics/bom-9_graphic_symbols-dark.svg#only-dark)
+![The test schematic bom-9_graphic_symbols](../../assets/schematics/bom-9_graphic_symbols.svg#only-light){ width="564" }
+![The test schematic bom-9_graphic_symbols](../../assets/schematics/bom-9_graphic_symbols-dark.svg#only-dark){ width="564" }
 </div>
 
 ```text

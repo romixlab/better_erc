@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `short-11_output_conflict`
 
 <div class="berc-sheet" markdown>
-![The test schematic short-11_output_conflict](../../assets/schematics/short-11_output_conflict.svg#only-light)
-![The test schematic short-11_output_conflict](../../assets/schematics/short-11_output_conflict-dark.svg#only-dark)
+![The test schematic short-11_output_conflict](../../assets/schematics/short-11_output_conflict.svg#only-light){ width="1164" }
+![The test schematic short-11_output_conflict](../../assets/schematics/short-11_output_conflict-dark.svg#only-dark){ width="1164" }
 </div>
 
 ```text

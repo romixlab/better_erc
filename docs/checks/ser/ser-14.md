@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ser-14_can_split_termination`
 
 <div class="berc-sheet" markdown>
-![The test schematic ser-14_can_split_termination](../../assets/schematics/ser-14_can_split_termination.svg#only-light)
-![The test schematic ser-14_can_split_termination](../../assets/schematics/ser-14_can_split_termination-dark.svg#only-dark)
+![The test schematic ser-14_can_split_termination](../../assets/schematics/ser-14_can_split_termination.svg#only-light){ width="2928" }
+![The test schematic ser-14_can_split_termination](../../assets/schematics/ser-14_can_split_termination-dark.svg#only-dark){ width="2928" }
 </div>
 
 ```text

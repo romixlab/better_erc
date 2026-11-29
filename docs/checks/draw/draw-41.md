@@ -31,8 +31,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-41_pin_lead`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-41_pin_lead](../../assets/schematics/draw-41_pin_lead.svg#only-light)
-![The test schematic draw-41_pin_lead](../../assets/schematics/draw-41_pin_lead-dark.svg#only-dark)
+![The test schematic draw-41_pin_lead](../../assets/schematics/draw-41_pin_lead.svg#only-light){ width="872" }
+![The test schematic draw-41_pin_lead](../../assets/schematics/draw-41_pin_lead-dark.svg#only-dark){ width="872" }
 </div>
 
 ```text
@@ -53,8 +53,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-41_test_points`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-41_test_points](../../assets/schematics/draw-41_test_points.svg#only-light)
-![The test schematic draw-41_test_points](../../assets/schematics/draw-41_test_points-dark.svg#only-dark)
+![The test schematic draw-41_test_points](../../assets/schematics/draw-41_test_points.svg#only-light){ width="328" }
+![The test schematic draw-41_test_points](../../assets/schematics/draw-41_test_points-dark.svg#only-dark){ width="328" }
 </div>
 
 ```text

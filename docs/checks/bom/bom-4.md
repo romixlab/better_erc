@@ -65,8 +65,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bom-4_placement`
 
 <div class="berc-sheet" markdown>
-![The test schematic bom-4_placement](../../assets/schematics/bom-4_placement.svg#only-light)
-![The test schematic bom-4_placement](../../assets/schematics/bom-4_placement-dark.svg#only-dark)
+![The test schematic bom-4_placement](../../assets/schematics/bom-4_placement.svg#only-light){ width="1602" }
+![The test schematic bom-4_placement](../../assets/schematics/bom-4_placement-dark.svg#only-dark){ width="1602" }
 </div>
 
 ```text
@@ -80,8 +80,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bom-4_resistor_arrays`
 
 <div class="berc-sheet" markdown>
-![The test schematic bom-4_resistor_arrays](../../assets/schematics/bom-4_resistor_arrays.svg#only-light)
-![The test schematic bom-4_resistor_arrays](../../assets/schematics/bom-4_resistor_arrays-dark.svg#only-dark)
+![The test schematic bom-4_resistor_arrays](../../assets/schematics/bom-4_resistor_arrays.svg#only-light){ width="816" }
+![The test schematic bom-4_resistor_arrays](../../assets/schematics/bom-4_resistor_arrays-dark.svg#only-dark){ width="816" }
 </div>
 
 ```text

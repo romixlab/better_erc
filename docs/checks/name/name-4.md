@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `name-4_uart_names`
 
 <div class="berc-sheet" markdown>
-![The test schematic name-4_uart_names](../../assets/schematics/name-4_uart_names.svg#only-light)
-![The test schematic name-4_uart_names](../../assets/schematics/name-4_uart_names-dark.svg#only-dark)
+![The test schematic name-4_uart_names](../../assets/schematics/name-4_uart_names.svg#only-light){ width="1195" }
+![The test schematic name-4_uart_names](../../assets/schematics/name-4_uart_names-dark.svg#only-dark){ width="1195" }
 </div>
 
 ```text

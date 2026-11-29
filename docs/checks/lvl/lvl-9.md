@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lvl-9_gate_reference`
 
 <div class="berc-sheet" markdown>
-![The test schematic lvl-9_gate_reference](../../assets/schematics/lvl-9_gate_reference.svg#only-light)
-![The test schematic lvl-9_gate_reference](../../assets/schematics/lvl-9_gate_reference-dark.svg#only-dark)
+![The test schematic lvl-9_gate_reference](../../assets/schematics/lvl-9_gate_reference.svg#only-light){ width="2522" }
+![The test schematic lvl-9_gate_reference](../../assets/schematics/lvl-9_gate_reference-dark.svg#only-dark){ width="2522" }
 </div>
 
 ```text

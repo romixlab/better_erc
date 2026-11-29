@@ -12,8 +12,8 @@ pub struct Shown<'a> {
     pub case: &'a str,
     /// Whether the schematic is named for this check (`i2c-7_segments` for `I2C-7`); the others are only listed
     pub own: bool,
-    /// Whether its pictures exist in `docs/assets/schematics`
-    pub picture: bool,
+    /// The width of its pictures in `docs/assets/schematics`, millimetres of paper; `None` without pictures
+    pub picture_mm: Option<f64>,
     pub findings: Vec<&'a Finding>,
 }
 
@@ -155,11 +155,12 @@ fn schematics(out: &mut String, id: &str, shown: &[Shown]) {
     }
     for s in own {
         writeln!(out, "### `{}`\n", s.case).unwrap();
-        if s.picture {
+        if let Some(mm) = s.picture_mm {
             let c = s.case;
+            let w = picture_width_px(mm);
             writeln!(
                 out,
-                "<div class=\"berc-sheet\" markdown>\n![The test schematic {c}](../../assets/schematics/{c}.svg#only-light)\n![The test schematic {c}](../../assets/schematics/{c}-dark.svg#only-dark)\n</div>\n"
+                "<div class=\"berc-sheet\" markdown>\n![The test schematic {c}](../../assets/schematics/{c}.svg#only-light){{ width=\"{w}\" }}\n![The test schematic {c}](../../assets/schematics/{c}-dark.svg#only-dark){{ width=\"{w}\" }}\n</div>\n"
             )
             .unwrap();
         }
@@ -178,6 +179,21 @@ fn schematics(out: &mut String, id: &str, shown: &[Shown]) {
         )
         .unwrap();
     }
+}
+
+/// Screen pixels per millimetre of paper: KiCad's usual 1.27 mm text comes out about 10 px high. A wide picture
+/// still shrinks to the page's width.
+const PICTURE_PX_PER_MM: f64 = 8.0;
+
+/// A picture's width on the page, so every schematic shows at the same scale
+fn picture_width_px(mm: f64) -> u32 {
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a picture is a few hundred millimetres wide"
+    )]
+    let px = (mm * PICTURE_PX_PER_MM).round() as u32;
+    px
 }
 
 /// A category's checks, linked, with severity and status

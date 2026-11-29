@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `seq-5_bleeder`
 
 <div class="berc-sheet" markdown>
-![The test schematic seq-5_bleeder](../../assets/schematics/seq-5_bleeder.svg#only-light)
-![The test schematic seq-5_bleeder](../../assets/schematics/seq-5_bleeder-dark.svg#only-dark)
+![The test schematic seq-5_bleeder](../../assets/schematics/seq-5_bleeder.svg#only-light){ width="2501" }
+![The test schematic seq-5_bleeder](../../assets/schematics/seq-5_bleeder-dark.svg#only-dark){ width="2501" }
 </div>
 
 ```text

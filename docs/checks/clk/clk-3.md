@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `clk-3_crystal_case_pads`
 
 <div class="berc-sheet" markdown>
-![The test schematic clk-3_crystal_case_pads](../../assets/schematics/clk-3_crystal_case_pads.svg#only-light)
-![The test schematic clk-3_crystal_case_pads](../../assets/schematics/clk-3_crystal_case_pads-dark.svg#only-dark)
+![The test schematic clk-3_crystal_case_pads](../../assets/schematics/clk-3_crystal_case_pads.svg#only-light){ width="2858" }
+![The test schematic clk-3_crystal_case_pads](../../assets/schematics/clk-3_crystal_case_pads-dark.svg#only-dark){ width="2858" }
 </div>
 
 ```text

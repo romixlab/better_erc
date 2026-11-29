@@ -36,8 +36,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-46_leader_aim`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-46_leader_aim](../../assets/schematics/draw-46_leader_aim.svg#only-light)
-![The test schematic draw-46_leader_aim](../../assets/schematics/draw-46_leader_aim-dark.svg#only-dark)
+![The test schematic draw-46_leader_aim](../../assets/schematics/draw-46_leader_aim.svg#only-light){ width="964" }
+![The test schematic draw-46_leader_aim](../../assets/schematics/draw-46_leader_aim-dark.svg#only-dark){ width="964" }
 </div>
 
 ```text

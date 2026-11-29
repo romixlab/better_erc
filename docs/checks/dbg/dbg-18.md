@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-18_bus_access`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-18_bus_access](../../assets/schematics/dbg-18_bus_access.svg#only-light)
-![The test schematic dbg-18_bus_access](../../assets/schematics/dbg-18_bus_access-dark.svg#only-dark)
+![The test schematic dbg-18_bus_access](../../assets/schematics/dbg-18_bus_access.svg#only-light){ width="2680" }
+![The test schematic dbg-18_bus_access](../../assets/schematics/dbg-18_bus_access-dark.svg#only-dark){ width="2680" }
 </div>
 
 ```text

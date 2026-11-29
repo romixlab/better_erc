@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ana-21_dc_return`
 
 <div class="berc-sheet" markdown>
-![The test schematic ana-21_dc_return](../../assets/schematics/ana-21_dc_return.svg#only-light)
-![The test schematic ana-21_dc_return](../../assets/schematics/ana-21_dc_return-dark.svg#only-dark)
+![The test schematic ana-21_dc_return](../../assets/schematics/ana-21_dc_return.svg#only-light){ width="2848" }
+![The test schematic ana-21_dc_return](../../assets/schematics/ana-21_dc_return-dark.svg#only-dark){ width="2848" }
 </div>
 
 ```text

@@ -41,6 +41,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `io-8_fet_switched_pull`
 
+<div class="berc-sheet" markdown>
+![The test schematic io-8_fet_switched_pull](../../assets/schematics/io-8_fet_switched_pull.svg#only-light){ width="927" }
+![The test schematic io-8_fet_switched_pull](../../assets/schematics/io-8_fet_switched_pull-dark.svg#only-dark){ width="927" }
+</div>
+
 ```text
   suggestion IO-8 #737      U3.3 (DRDY) on /DRDY_B is open-drain with no external pull-up: the controller needs its internal pull-up enabled
                             net /DRDY_B, pin U3.3
@@ -50,8 +55,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `io-8_internal_pulls`
 
 <div class="berc-sheet" markdown>
-![The test schematic io-8_internal_pulls](../../assets/schematics/io-8_internal_pulls.svg#only-light)
-![The test schematic io-8_internal_pulls](../../assets/schematics/io-8_internal_pulls-dark.svg#only-dark)
+![The test schematic io-8_internal_pulls](../../assets/schematics/io-8_internal_pulls.svg#only-light){ width="2908" }
+![The test schematic io-8_internal_pulls](../../assets/schematics/io-8_internal_pulls-dark.svg#only-dark){ width="2908" }
 </div>
 
 ```text
@@ -69,8 +74,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `io-8_series_pull`
 
 <div class="berc-sheet" markdown>
-![The test schematic io-8_series_pull](../../assets/schematics/io-8_series_pull.svg#only-light)
-![The test schematic io-8_series_pull](../../assets/schematics/io-8_series_pull-dark.svg#only-dark)
+![The test schematic io-8_series_pull](../../assets/schematics/io-8_series_pull.svg#only-light){ width="734" }
+![The test schematic io-8_series_pull](../../assets/schematics/io-8_series_pull-dark.svg#only-dark){ width="734" }
 </div>
 
 ```text
@@ -80,6 +85,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `io-8_switched_pull`
+
+<div class="berc-sheet" markdown>
+![The test schematic io-8_switched_pull](../../assets/schematics/io-8_switched_pull.svg#only-light){ width="739" }
+![The test schematic io-8_switched_pull](../../assets/schematics/io-8_switched_pull-dark.svg#only-dark){ width="739" }
+</div>
 
 ```text
   suggestion IO-8 #0bs      U4.3 (DRDY) on /DRDY_C is open-drain with no external pull-up: the controller needs its internal pull-up enabled

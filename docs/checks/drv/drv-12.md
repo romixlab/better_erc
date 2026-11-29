@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `drv-12_base_resistor`
 
 <div class="berc-sheet" markdown>
-![The test schematic drv-12_base_resistor](../../assets/schematics/drv-12_base_resistor.svg#only-light)
-![The test schematic drv-12_base_resistor](../../assets/schematics/drv-12_base_resistor-dark.svg#only-dark)
+![The test schematic drv-12_base_resistor](../../assets/schematics/drv-12_base_resistor.svg#only-light){ width="2500" }
+![The test schematic drv-12_base_resistor](../../assets/schematics/drv-12_base_resistor-dark.svg#only-dark){ width="2500" }
 </div>
 
 ```text

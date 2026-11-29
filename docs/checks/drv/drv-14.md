@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `drv-14_inductive_loads`
 
 <div class="berc-sheet" markdown>
-![The test schematic drv-14_inductive_loads](../../assets/schematics/drv-14_inductive_loads.svg#only-light)
-![The test schematic drv-14_inductive_loads](../../assets/schematics/drv-14_inductive_loads-dark.svg#only-dark)
+![The test schematic drv-14_inductive_loads](../../assets/schematics/drv-14_inductive_loads.svg#only-light){ width="2498" }
+![The test schematic drv-14_inductive_loads](../../assets/schematics/drv-14_inductive_loads-dark.svg#only-dark){ width="2498" }
 </div>
 
 ```text

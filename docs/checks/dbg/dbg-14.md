@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-14_uart_console`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-14_uart_console](../../assets/schematics/dbg-14_uart_console.svg#only-light)
-![The test schematic dbg-14_uart_console](../../assets/schematics/dbg-14_uart_console-dark.svg#only-dark)
+![The test schematic dbg-14_uart_console](../../assets/schematics/dbg-14_uart_console.svg#only-light){ width="866" }
+![The test schematic dbg-14_uart_console](../../assets/schematics/dbg-14_uart_console-dark.svg#only-dark){ width="866" }
 </div>
 
 ```text

@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `mem-8_ddr_zq`
 
 <div class="berc-sheet" markdown>
-![The test schematic mem-8_ddr_zq](../../assets/schematics/mem-8_ddr_zq.svg#only-light)
-![The test schematic mem-8_ddr_zq](../../assets/schematics/mem-8_ddr_zq-dark.svg#only-dark)
+![The test schematic mem-8_ddr_zq](../../assets/schematics/mem-8_ddr_zq.svg#only-light){ width="2859" }
+![The test schematic mem-8_ddr_zq](../../assets/schematics/mem-8_ddr_zq-dark.svg#only-dark){ width="2859" }
 </div>
 
 ```text

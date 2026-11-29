@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-35_small_part_horizontal`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-35_small_part_horizontal](../../assets/schematics/draw-35_small_part_horizontal.svg#only-light)
-![The test schematic draw-35_small_part_horizontal](../../assets/schematics/draw-35_small_part_horizontal-dark.svg#only-dark)
+![The test schematic draw-35_small_part_horizontal](../../assets/schematics/draw-35_small_part_horizontal.svg#only-light){ width="721" }
+![The test schematic draw-35_small_part_horizontal](../../assets/schematics/draw-35_small_part_horizontal-dark.svg#only-dark){ width="721" }
 </div>
 
 ```text

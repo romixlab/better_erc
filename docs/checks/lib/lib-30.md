@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-30_datasheet_link`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-30_datasheet_link](../../assets/schematics/lib-30_datasheet_link.svg#only-light)
-![The test schematic lib-30_datasheet_link](../../assets/schematics/lib-30_datasheet_link-dark.svg#only-dark)
+![The test schematic lib-30_datasheet_link](../../assets/schematics/lib-30_datasheet_link.svg#only-light){ width="1754" }
+![The test schematic lib-30_datasheet_link](../../assets/schematics/lib-30_datasheet_link-dark.svg#only-dark){ width="1754" }
 </div>
 
 ```text

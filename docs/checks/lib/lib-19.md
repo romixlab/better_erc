@@ -46,8 +46,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-19_hidden_pins`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-19_hidden_pins](../../assets/schematics/lib-19_hidden_pins.svg#only-light)
-![The test schematic lib-19_hidden_pins](../../assets/schematics/lib-19_hidden_pins-dark.svg#only-dark)
+![The test schematic lib-19_hidden_pins](../../assets/schematics/lib-19_hidden_pins.svg#only-light){ width="1127" }
+![The test schematic lib-19_hidden_pins](../../assets/schematics/lib-19_hidden_pins-dark.svg#only-dark){ width="1127" }
 </div>
 
 ```text

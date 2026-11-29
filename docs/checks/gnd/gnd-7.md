@@ -55,8 +55,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `gnd-7_chassis_ground`
 
 <div class="berc-sheet" markdown>
-![The test schematic gnd-7_chassis_ground](../../assets/schematics/gnd-7_chassis_ground.svg#only-light)
-![The test schematic gnd-7_chassis_ground](../../assets/schematics/gnd-7_chassis_ground-dark.svg#only-dark)
+![The test schematic gnd-7_chassis_ground](../../assets/schematics/gnd-7_chassis_ground.svg#only-light){ width="2530" }
+![The test schematic gnd-7_chassis_ground](../../assets/schematics/gnd-7_chassis_ground-dark.svg#only-dark){ width="2530" }
 </div>
 
 ```text

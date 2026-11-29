@@ -37,8 +37,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `draw-30_symbols_per_pin_group`
 
 <div class="berc-sheet" markdown>
-![The test schematic draw-30_symbols_per_pin_group](../../assets/schematics/draw-30_symbols_per_pin_group.svg#only-light)
-![The test schematic draw-30_symbols_per_pin_group](../../assets/schematics/draw-30_symbols_per_pin_group-dark.svg#only-dark)
+![The test schematic draw-30_symbols_per_pin_group](../../assets/schematics/draw-30_symbols_per_pin_group.svg#only-light){ width="538" }
+![The test schematic draw-30_symbols_per_pin_group](../../assets/schematics/draw-30_symbols_per_pin_group-dark.svg#only-dark){ width="538" }
 </div>
 
 ```text

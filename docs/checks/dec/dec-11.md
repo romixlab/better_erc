@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dec-11_decade_apart`
 
 <div class="berc-sheet" markdown>
-![The test schematic dec-11_decade_apart](../../assets/schematics/dec-11_decade_apart.svg#only-light)
-![The test schematic dec-11_decade_apart](../../assets/schematics/dec-11_decade_apart-dark.svg#only-dark)
+![The test schematic dec-11_decade_apart](../../assets/schematics/dec-11_decade_apart.svg#only-light){ width="2685" }
+![The test schematic dec-11_decade_apart](../../assets/schematics/dec-11_decade_apart-dark.svg#only-dark){ width="2685" }
 </div>
 
 ```text

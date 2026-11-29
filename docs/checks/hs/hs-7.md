@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `hs-7_usb_dp_dm_swapped`
 
 <div class="berc-sheet" markdown>
-![The test schematic hs-7_usb_dp_dm_swapped](../../assets/schematics/hs-7_usb_dp_dm_swapped.svg#only-light)
-![The test schematic hs-7_usb_dp_dm_swapped](../../assets/schematics/hs-7_usb_dp_dm_swapped-dark.svg#only-dark)
+![The test schematic hs-7_usb_dp_dm_swapped](../../assets/schematics/hs-7_usb_dp_dm_swapped.svg#only-light){ width="2867" }
+![The test schematic hs-7_usb_dp_dm_swapped](../../assets/schematics/hs-7_usb_dp_dm_swapped-dark.svg#only-dark){ width="2867" }
 </div>
 
 ```text

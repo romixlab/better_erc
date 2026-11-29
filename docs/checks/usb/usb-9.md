@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `usb-9_cc_tied`
 
 <div class="berc-sheet" markdown>
-![The test schematic usb-9_cc_tied](../../assets/schematics/usb-9_cc_tied.svg#only-light)
-![The test schematic usb-9_cc_tied](../../assets/schematics/usb-9_cc_tied-dark.svg#only-dark)
+![The test schematic usb-9_cc_tied](../../assets/schematics/usb-9_cc_tied.svg#only-light){ width="2866" }
+![The test schematic usb-9_cc_tied](../../assets/schematics/usb-9_cc_tied-dark.svg#only-dark){ width="2866" }
 </div>
 
 ```text

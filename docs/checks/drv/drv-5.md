@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `drv-5_inverter_gate_resistor`
 
 <div class="berc-sheet" markdown>
-![The test schematic drv-5_inverter_gate_resistor](../../assets/schematics/drv-5_inverter_gate_resistor.svg#only-light)
-![The test schematic drv-5_inverter_gate_resistor](../../assets/schematics/drv-5_inverter_gate_resistor-dark.svg#only-dark)
+![The test schematic drv-5_inverter_gate_resistor](../../assets/schematics/drv-5_inverter_gate_resistor.svg#only-light){ width="2510" }
+![The test schematic drv-5_inverter_gate_resistor](../../assets/schematics/drv-5_inverter_gate_resistor-dark.svg#only-dark){ width="2510" }
 </div>
 
 ```text
