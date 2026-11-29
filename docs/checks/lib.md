@@ -9,7 +9,7 @@ The **Impl.** line rates how hard the check is to build in better_erc, in pure R
 netlist alone: connectivity, pin types, part classes and values), `mid` (part data or a project setting must be built or
 read first), `hard` (analysis or layout geometry the code does not have yet), `judgement` (not a rule: a human or an LLM
 reads intent or datasheet prose, better_erc can at most list candidates). The IDs after "depends on" are
-[FEATURES.md](../../FEATURES.md) items.
+[FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) items.
 
 References used throughout:
 

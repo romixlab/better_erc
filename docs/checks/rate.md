@@ -9,7 +9,7 @@ The **Impl.** line rates how hard the check is to build in better_erc, in pure R
 netlist alone: connectivity, pin types, part classes and values), `mid` (part data or a project setting must be built or
 read first), `hard` (analysis the code does not have yet: power states, following signals, per-family datasheet rules),
 `judgement` (not a rule: a human or an LLM reads intent or datasheet prose, better_erc can at most list candidates). The
-IDs after "depends on" are [FEATURES.md](../../FEATURES.md) items. Every RATE check compares a stress (voltage, current,
+IDs after "depends on" are [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) items. Every RATE check compares a stress (voltage, current,
 power, temperature) with a rating: the stress comes from rail voltages (`NET-5`, from net names today) or the project
 file (`CFG-2`), the rating from the part's MPN in the part database (`CFG-5`); a part without data is reported as not
 checked (`DIAG-2`).

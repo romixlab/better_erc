@@ -1,6 +1,6 @@
 # SEQ checks, explained
 
-Detail page for the `SEQ` category of the [check catalogue](../checks.md#️-seq---sequencing-enables-inrush-discharge).
+Detail page for the `SEQ` category of the [check catalogue](../checks.md#seq-1).
 Each section explains one check: what it catches, why the board fails without it, a concrete example, what
 better_erc needs to find it, the usual fix, and where to read more. The one-line entries in the catalogue stay the
 source of truth for ID, severity and wording; this page is the commentary.

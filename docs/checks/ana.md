@@ -8,7 +8,7 @@ source of truth for ID, severity and wording; this page is the commentary.
 The **Impl.** line says how hard the check is to implement in better_erc without an LLM: `easy` is a graph query on
 the netlist alone, `mid` needs part data or a project setting first, `hard` needs analysis the code does not have
 yet, `judgement` needs a person (better_erc can at most list candidates). The IDs after it are the
-[FEATURES.md](../../FEATURES.md) items the check depends on.
+[FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) items the check depends on.
 
 References used throughout:
 

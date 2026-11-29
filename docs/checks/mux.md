@@ -7,7 +7,7 @@ wording; this page is the commentary.
 
 The **Impl.** line says how hard the check is to build in better_erc without an LLM: `easy` (the netlist alone), `mid`
 (part data or a project setting first), `hard` (analysis the code does not have yet) or `judgement` (a human or an LLM
-decides, better_erc lists candidates), followed by the [FEATURES.md](../../FEATURES.md) items it waits for.
+decides, better_erc lists candidates), followed by the [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) items it waits for.
 
 References used throughout:
 

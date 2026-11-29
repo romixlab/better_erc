@@ -1,13 +1,13 @@
 # IO checks, explained
 
-Detail page for the `IO` category of the [check catalogue](../checks.md#%EF%B8%8F-io---default-states-and-pulls). Each
+Detail page for the `IO` category of the [check catalogue](../checks.md#io-1). Each
 section explains one check: what it catches, why the board fails without it, a concrete example, what better_erc needs
 to find it, the usual fix, and where to read more. The one-line entries in the catalogue stay the source of truth for
 ID, severity and wording; this page is the commentary.
 
 The **Impl.** line says how hard the check is to build in better_erc without an LLM: `easy` (the netlist alone), `mid`
 (part data or a project setting first), `hard` (analysis the code does not have yet) or `judgement` (a human or an LLM
-decides, better_erc lists candidates), followed by the [FEATURES.md](../../FEATURES.md) items it waits for.
+decides, better_erc lists candidates), followed by the [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) items it waits for.
 
 References used throughout:
 

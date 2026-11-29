@@ -1,7 +1,7 @@
 # Schematic review checklist
 
 Condensed from the [check catalogue](checks.md); each bracketed ID links back to its entry there. `VIEW`/`RPT`
-ids are features tracked in [FEATURES.md](../FEATURES.md); until better_erc automates them, they're checked by
+ids are features tracked in [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md); until better_erc automates them, they're checked by
 hand or by Claude on a netlist export.
 
 - *Power input:* reverse polarity, overcurrent, overvoltage protection and a filter on every power input

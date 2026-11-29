@@ -9,7 +9,7 @@ The **Impl.** line rates how hard the check is to build in better_erc, in pure R
 netlist alone: connectivity, pin types, part classes and values), `mid` (part data, a project setting or data read from
 the board file is needed first), `hard` (analysis or layout geometry the code does not have yet), `judgement` (not a
 rule: a human or an LLM reads intent or a document, better_erc can at most list candidates). The IDs after "depends on"
-are [FEATURES.md](../../FEATURES.md) items. Nearly every LAY check needs the board file: `berc textconv` already parses
+are [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) items. Nearly every LAY check needs the board file: `berc textconv` already parses
 `.kicad_pcb` (`TOOL-3`), but no check reads layout data yet.
 
 References used throughout:

@@ -1,10 +1,10 @@
 # PIN checks, explained
 
-Detail page for the `PIN` category of the [check catalogue](../checks.md#️-pin---power-input-and-output-protection).
+Detail page for the `PIN` category of the [check catalogue](../checks.md#pin-1).
 Each section explains one check: what it catches, why the board fails without it, a concrete example, what
 better_erc needs to find it, the usual fix, and where to read more. The one-line entries in the catalogue stay the
 source of truth for ID, severity and wording; this page is the commentary. The `Impl.` line says how hard the check
-is to implement in better_erc and which [FEATURES.md](../../FEATURES.md) items it waits for.
+is to implement in better_erc and which [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) items it waits for.
 
 References used throughout:
 

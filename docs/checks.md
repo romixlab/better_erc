@@ -1,7 +1,7 @@
 # Better ERC - check catalogue
 
 What better_erc should catch on a schematic or netlist: the checks only, no implementation status. Status of the
-code (which checks run, parsers, reports, UI) lives in [FEATURES.md](../FEATURES.md) and refers to these IDs. The
+code (which checks run, parsers, reports, UI) lives in [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) and refers to these IDs. The
 condensed [schematic review checklist](review-checklist.md) links back here by ID.
 
 - **IDs** (`PIN-1`, `I2C-3`) are stable: never renumber or reuse. A new check takes the next free number of its

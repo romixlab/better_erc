@@ -9,7 +9,7 @@ the commentary.
 The **Impl.** line rates how hard the check is to build in better_erc, in pure Rust and without an LLM: `easy` (the
 netlist alone), `mid` (part data or a project setting must be built or read first), `hard` (analysis the code does not
 have yet: power states, following signals, layout geometry), `judgement` (a human or an LLM reads intent, better_erc
-lists candidates). The IDs after "depends on" are [FEATURES.md](../../FEATURES.md) items.
+lists candidates). The IDs after "depends on" are [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) items.
 
 How the PAS checks work, in short. Every passive gets a **technology** with its parameters (MLCC class 1 or 2 and the
 dielectric, wet aluminium, polymer, tantalum, film, thick or thin film, foil, wirewound, ferrite or powder core,
