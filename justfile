@@ -60,9 +60,10 @@ check-baseline:
 
 # Only the changed schematics are exported again; netlists and pictures are cached by content hash. The tests export netlists only.
 
-# Export the test schematics to netlists and SVG pictures with kicad-cli
-netlists:
-    cargo run -p generate_netlists
+# Export the test schematics to netlists and SVG pictures with kicad-cli, the pictures in the light and dark KiCad
+# themes of the directory `themes` (vhrd.json, vhrd_dark.json; BERC_KICAD_THEMES overrides it)
+netlists themes=env("BERC_KICAD_THEMES", "~/git/vhrd_brand/kicad/out"):
+    cargo run -p generate_netlists -- {{themes}}
 
 # Build the better_erc app and the berc command line tool and install them on this PC through binkeep (the sets of
 # deploy/binkeep.toml), the app with its launcher entry and icon

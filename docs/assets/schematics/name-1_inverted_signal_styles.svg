@@ -14,14 +14,14 @@ stroke-linecap:round; stroke-linejoin:round;"
  transform="translate(0 0) scale(1 1)">
 </g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M111.7600 34.2900
 L111.7600 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 111.7600 33.7820)">
 <text x="111.7600" y="34.4170"
@@ -121,7 +121,7 @@ L112.2186 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 111.4044 34.2900)">
 <text x="111.4044" y="34.2900"
@@ -146,7 +146,7 @@ L110.3338 34.6527
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="111.7600" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -244,14 +244,14 @@ L113.2719 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M274.3200 34.2900
 L274.3200 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 274.3200 33.7820)">
 <text x="274.3200" y="34.4170"
@@ -351,7 +351,7 @@ L274.7786 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 273.9644 34.2900)">
 <text x="273.9644" y="34.2900"
@@ -376,7 +376,7 @@ L272.8938 34.6527
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="274.3200" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -474,14 +474,244 @@ L275.8319 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<path d="M233.6800 34.2900
+L233.6800 34.2900
+" />
+</g>
+<g style="fill:none; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<g transform="rotate(-90.000000 233.6800 33.7820)">
+<text x="233.6800" y="34.4170"
+textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
+text-anchor="start" opacity="0" stroke-opacity="0">+3V3</text>
+</g>
+<g class="stroked-text"><desc>+3V3</desc>
+<path d="M233.7757 33.3794
+L233.7757 32.4118
+" />
+<path d="M234.2595 32.8956
+L233.2919 32.8956
+" />
+<path d="M232.9895 31.9279
+L232.9895 31.1417
+" />
+<path d="M232.9895 31.1417
+L233.4733 31.5651
+" />
+<path d="M233.4733 31.5651
+L233.4733 31.3836
+" />
+<path d="M233.4733 31.3836
+L233.5338 31.2627
+" />
+<path d="M233.5338 31.2627
+L233.5943 31.2022
+" />
+<path d="M233.5943 31.2022
+L233.7152 31.1417
+" />
+<path d="M233.7152 31.1417
+L234.0176 31.1417
+" />
+<path d="M234.0176 31.1417
+L234.1386 31.2022
+" />
+<path d="M234.1386 31.2022
+L234.1991 31.2627
+" />
+<path d="M234.1991 31.2627
+L234.2595 31.3836
+" />
+<path d="M234.2595 31.3836
+L234.2595 31.7465
+" />
+<path d="M234.2595 31.7465
+L234.1991 31.8674
+" />
+<path d="M234.1991 31.8674
+L234.1386 31.9279
+" />
+<path d="M232.9895 30.7789
+L234.2595 30.3556
+" />
+<path d="M234.2595 30.3556
+L232.9895 29.9322
+" />
+<path d="M232.9895 29.6298
+L232.9895 28.8436
+" />
+<path d="M232.9895 28.8436
+L233.4733 29.2670
+" />
+<path d="M233.4733 29.2670
+L233.4733 29.0855
+" />
+<path d="M233.4733 29.0855
+L233.5338 28.9646
+" />
+<path d="M233.5338 28.9646
+L233.5943 28.9041
+" />
+<path d="M233.5943 28.9041
+L233.7152 28.8436
+" />
+<path d="M233.7152 28.8436
+L234.0176 28.8436
+" />
+<path d="M234.0176 28.8436
+L234.1386 28.9041
+" />
+<path d="M234.1386 28.9041
+L234.1991 28.9646
+" />
+<path d="M234.1991 28.9646
+L234.2595 29.0855
+" />
+<path d="M234.2595 29.0855
+L234.2595 29.4484
+" />
+<path d="M234.2595 29.4484
+L234.1991 29.5693
+" />
+<path d="M234.1991 29.5693
+L234.1386 29.6298
+" />
+</g></g>
+<g style="fill:none; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<g transform="rotate(-90.000000 233.3244 34.2900)">
+<text x="233.3244" y="34.2900"
+textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
+text-anchor="middle" opacity="0" stroke-opacity="0">1</text>
+</g>
+<g class="stroked-text"><desc>1</desc>
+<path d="M233.1609 33.9270
+L233.1609 34.6527
+" />
+<path d="M233.1609 34.2899
+L231.8909 34.2899
+" />
+<path d="M231.8909 34.2899
+L232.0724 34.4108
+" />
+<path d="M232.0724 34.4108
+L232.1933 34.5318
+" />
+<path d="M232.1933 34.5318
+L232.2538 34.6527
+" />
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="233.6800" y="34.9250"
+textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
+text-anchor="middle" opacity="0" stroke-opacity="0">+3V3</text>
+<g class="stroked-text"><desc>+3V3</desc>
+<path d="M231.4423 34.3857
+L232.4100 34.3857
+" />
+<path d="M231.9261 34.8695
+L231.9261 33.9019
+" />
+<path d="M232.8938 33.5995
+L233.6800 33.5995
+" />
+<path d="M233.6800 33.5995
+L233.2566 34.0833
+" />
+<path d="M233.2566 34.0833
+L233.4381 34.0833
+" />
+<path d="M233.4381 34.0833
+L233.5590 34.1438
+" />
+<path d="M233.5590 34.1438
+L233.6195 34.2043
+" />
+<path d="M233.6195 34.2043
+L233.6800 34.3252
+" />
+<path d="M233.6800 34.3252
+L233.6800 34.6276
+" />
+<path d="M233.6800 34.6276
+L233.6195 34.7486
+" />
+<path d="M233.6195 34.7486
+L233.5590 34.8091
+" />
+<path d="M233.5590 34.8091
+L233.4381 34.8695
+" />
+<path d="M233.4381 34.8695
+L233.0752 34.8695
+" />
+<path d="M233.0752 34.8695
+L232.9543 34.8091
+" />
+<path d="M232.9543 34.8091
+L232.8938 34.7486
+" />
+<path d="M234.0428 33.5995
+L234.4661 34.8695
+" />
+<path d="M234.4661 34.8695
+L234.8895 33.5995
+" />
+<path d="M235.1919 33.5995
+L235.9781 33.5995
+" />
+<path d="M235.9781 33.5995
+L235.5547 34.0833
+" />
+<path d="M235.5547 34.0833
+L235.7362 34.0833
+" />
+<path d="M235.7362 34.0833
+L235.8571 34.1438
+" />
+<path d="M235.8571 34.1438
+L235.9176 34.2043
+" />
+<path d="M235.9176 34.2043
+L235.9781 34.3252
+" />
+<path d="M235.9781 34.3252
+L235.9781 34.6276
+" />
+<path d="M235.9781 34.6276
+L235.9176 34.7486
+" />
+<path d="M235.9176 34.7486
+L235.8571 34.8091
+" />
+<path d="M235.8571 34.8091
+L235.7362 34.8695
+" />
+<path d="M235.7362 34.8695
+L235.3733 34.8695
+" />
+<path d="M235.3733 34.8695
+L235.2524 34.8091
+" />
+<path d="M235.2524 34.8091
+L235.1919 34.7486
+" />
+</g></g>
+<g style="fill:none; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M233.6800 29.2100
 L233.6800 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 233.3244 27.9400)">
 <text x="233.3244" y="27.9400"
@@ -506,14 +736,14 @@ L232.2538 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M233.6800 31.7500
 L233.6800 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 233.3244 33.0200)">
 <text x="233.3244" y="33.0200"
@@ -553,7 +783,7 @@ L233.1609 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="233.6800" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -637,7 +867,11 @@ L234.0126 30.9991
 <path d="M234.0126 30.9991
 L233.9522 30.9386
 " />
-</g><text x="233.6800" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="233.6800" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -727,14 +961,14 @@ L234.6778 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M274.3200 29.2100
 L274.3200 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 273.9644 27.9400)">
 <text x="273.9644" y="27.9400"
@@ -759,14 +993,14 @@ L272.8938 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M274.3200 31.7500
 L274.3200 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 273.9644 33.0200)">
 <text x="273.9644" y="33.0200"
@@ -806,7 +1040,7 @@ L273.8009 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="274.3200" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -908,7 +1142,11 @@ L274.6526 30.3943
 <path d="M274.6526 30.3943
 L274.5922 30.5152
 " />
-</g><text x="274.3200" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="274.3200" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -998,244 +1236,14 @@ L275.3178 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<path d="M233.6800 34.2900
-L233.6800 34.2900
-" />
-</g>
-<g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<g transform="rotate(-90.000000 233.6800 33.7820)">
-<text x="233.6800" y="34.4170"
-textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
-text-anchor="start" opacity="0" stroke-opacity="0">+3V3</text>
-</g>
-<g class="stroked-text"><desc>+3V3</desc>
-<path d="M233.7757 33.3794
-L233.7757 32.4118
-" />
-<path d="M234.2595 32.8956
-L233.2919 32.8956
-" />
-<path d="M232.9895 31.9279
-L232.9895 31.1417
-" />
-<path d="M232.9895 31.1417
-L233.4733 31.5651
-" />
-<path d="M233.4733 31.5651
-L233.4733 31.3836
-" />
-<path d="M233.4733 31.3836
-L233.5338 31.2627
-" />
-<path d="M233.5338 31.2627
-L233.5943 31.2022
-" />
-<path d="M233.5943 31.2022
-L233.7152 31.1417
-" />
-<path d="M233.7152 31.1417
-L234.0176 31.1417
-" />
-<path d="M234.0176 31.1417
-L234.1386 31.2022
-" />
-<path d="M234.1386 31.2022
-L234.1991 31.2627
-" />
-<path d="M234.1991 31.2627
-L234.2595 31.3836
-" />
-<path d="M234.2595 31.3836
-L234.2595 31.7465
-" />
-<path d="M234.2595 31.7465
-L234.1991 31.8674
-" />
-<path d="M234.1991 31.8674
-L234.1386 31.9279
-" />
-<path d="M232.9895 30.7789
-L234.2595 30.3556
-" />
-<path d="M234.2595 30.3556
-L232.9895 29.9322
-" />
-<path d="M232.9895 29.6298
-L232.9895 28.8436
-" />
-<path d="M232.9895 28.8436
-L233.4733 29.2670
-" />
-<path d="M233.4733 29.2670
-L233.4733 29.0855
-" />
-<path d="M233.4733 29.0855
-L233.5338 28.9646
-" />
-<path d="M233.5338 28.9646
-L233.5943 28.9041
-" />
-<path d="M233.5943 28.9041
-L233.7152 28.8436
-" />
-<path d="M233.7152 28.8436
-L234.0176 28.8436
-" />
-<path d="M234.0176 28.8436
-L234.1386 28.9041
-" />
-<path d="M234.1386 28.9041
-L234.1991 28.9646
-" />
-<path d="M234.1991 28.9646
-L234.2595 29.0855
-" />
-<path d="M234.2595 29.0855
-L234.2595 29.4484
-" />
-<path d="M234.2595 29.4484
-L234.1991 29.5693
-" />
-<path d="M234.1991 29.5693
-L234.1386 29.6298
-" />
-</g></g>
-<g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<g transform="rotate(-90.000000 233.3244 34.2900)">
-<text x="233.3244" y="34.2900"
-textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
-text-anchor="middle" opacity="0" stroke-opacity="0">1</text>
-</g>
-<g class="stroked-text"><desc>1</desc>
-<path d="M233.1609 33.9270
-L233.1609 34.6527
-" />
-<path d="M233.1609 34.2899
-L231.8909 34.2899
-" />
-<path d="M231.8909 34.2899
-L232.0724 34.4108
-" />
-<path d="M232.0724 34.4108
-L232.1933 34.5318
-" />
-<path d="M232.1933 34.5318
-L232.2538 34.6527
-" />
-</g></g>
-<g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<text x="233.6800" y="34.9250"
-textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
-text-anchor="middle" opacity="0" stroke-opacity="0">+3V3</text>
-<g class="stroked-text"><desc>+3V3</desc>
-<path d="M231.4423 34.3857
-L232.4100 34.3857
-" />
-<path d="M231.9261 34.8695
-L231.9261 33.9019
-" />
-<path d="M232.8938 33.5995
-L233.6800 33.5995
-" />
-<path d="M233.6800 33.5995
-L233.2566 34.0833
-" />
-<path d="M233.2566 34.0833
-L233.4381 34.0833
-" />
-<path d="M233.4381 34.0833
-L233.5590 34.1438
-" />
-<path d="M233.5590 34.1438
-L233.6195 34.2043
-" />
-<path d="M233.6195 34.2043
-L233.6800 34.3252
-" />
-<path d="M233.6800 34.3252
-L233.6800 34.6276
-" />
-<path d="M233.6800 34.6276
-L233.6195 34.7486
-" />
-<path d="M233.6195 34.7486
-L233.5590 34.8091
-" />
-<path d="M233.5590 34.8091
-L233.4381 34.8695
-" />
-<path d="M233.4381 34.8695
-L233.0752 34.8695
-" />
-<path d="M233.0752 34.8695
-L232.9543 34.8091
-" />
-<path d="M232.9543 34.8091
-L232.8938 34.7486
-" />
-<path d="M234.0428 33.5995
-L234.4661 34.8695
-" />
-<path d="M234.4661 34.8695
-L234.8895 33.5995
-" />
-<path d="M235.1919 33.5995
-L235.9781 33.5995
-" />
-<path d="M235.9781 33.5995
-L235.5547 34.0833
-" />
-<path d="M235.5547 34.0833
-L235.7362 34.0833
-" />
-<path d="M235.7362 34.0833
-L235.8571 34.1438
-" />
-<path d="M235.8571 34.1438
-L235.9176 34.2043
-" />
-<path d="M235.9176 34.2043
-L235.9781 34.3252
-" />
-<path d="M235.9781 34.3252
-L235.9781 34.6276
-" />
-<path d="M235.9781 34.6276
-L235.9176 34.7486
-" />
-<path d="M235.9176 34.7486
-L235.8571 34.8091
-" />
-<path d="M235.8571 34.8091
-L235.7362 34.8695
-" />
-<path d="M235.7362 34.8695
-L235.3733 34.8695
-" />
-<path d="M235.3733 34.8695
-L235.2524 34.8091
-" />
-<path d="M235.2524 34.8091
-L235.1919 34.7486
-" />
-</g></g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M193.0400 29.2100
 L193.0400 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 192.6844 27.9400)">
 <text x="192.6844" y="27.9400"
@@ -1260,14 +1268,14 @@ L191.6138 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M193.0400 31.7500
 L193.0400 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 192.6844 33.0200)">
 <text x="192.6844" y="33.0200"
@@ -1307,7 +1315,7 @@ L192.5209 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="193.0400" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -1355,7 +1363,11 @@ L193.3122 30.6362
 <path d="M193.3122 30.6362
 L194.0983 30.6362
 " />
-</g><text x="193.0400" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="193.0400" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -1445,14 +1457,14 @@ L194.0378 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M152.4000 34.2900
 L152.4000 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 152.4000 33.7820)">
 <text x="152.4000" y="34.4170"
@@ -1552,7 +1564,7 @@ L152.8586 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 152.0444 34.2900)">
 <text x="152.0444" y="34.2900"
@@ -1577,7 +1589,7 @@ L150.9738 34.6527
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="152.4000" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -1675,14 +1687,14 @@ L153.9119 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M152.4000 29.2100
 L152.4000 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 152.0444 27.9400)">
 <text x="152.0444" y="27.9400"
@@ -1707,14 +1719,14 @@ L150.9738 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M152.4000 31.7500
 L152.4000 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 152.0444 33.0200)">
 <text x="152.0444" y="33.0200"
@@ -1754,7 +1766,7 @@ L151.8809 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="152.4000" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -1832,7 +1844,11 @@ L152.6722 30.9991
 <path d="M152.6722 30.9991
 L152.6117 30.9386
 " />
-</g><text x="152.4000" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="152.4000" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -1922,14 +1938,14 @@ L153.3978 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M193.0400 34.2900
 L193.0400 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 193.0400 33.7820)">
 <text x="193.0400" y="34.4170"
@@ -2029,7 +2045,7 @@ L193.4986 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 192.6844 34.2900)">
 <text x="192.6844" y="34.2900"
@@ -2054,7 +2070,7 @@ L191.6138 34.6527
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="193.0400" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -2152,14 +2168,14 @@ L194.5519 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M111.7600 29.2100
 L111.7600 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 111.4044 27.9400)">
 <text x="111.4044" y="27.9400"
@@ -2184,14 +2200,14 @@ L110.3338 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M111.7600 31.7500
 L111.7600 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 111.4044 33.0200)">
 <text x="111.4044" y="33.0200"
@@ -2231,7 +2247,7 @@ L111.2409 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="111.7600" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -2300,7 +2316,11 @@ L111.9717 31.0595
 <path d="M111.9717 31.0595
 L112.7579 31.0595
 " />
-</g><text x="111.7600" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="111.7600" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -2390,14 +2410,14 @@ L112.7578 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M71.1200 34.2900
 L71.1200 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 71.1200 33.7820)">
 <text x="71.1200" y="34.4170"
@@ -2497,7 +2517,7 @@ L71.5786 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 70.7644 34.2900)">
 <text x="70.7644" y="34.2900"
@@ -2522,7 +2542,7 @@ L69.6938 34.6527
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="71.1200" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -2620,14 +2640,14 @@ L72.6319 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M71.1200 29.2100
 L71.1200 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 70.7644 27.9400)">
 <text x="70.7644" y="27.9400"
@@ -2652,14 +2672,14 @@ L69.6938 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M71.1200 31.7500
 L71.1200 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 70.7644 33.0200)">
 <text x="70.7644" y="33.0200"
@@ -2699,7 +2719,7 @@ L70.6009 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="71.1200" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -2753,7 +2773,11 @@ L71.5131 30.0919
 <path d="M71.5131 30.0919
 L71.3922 30.1524
 " />
-</g><text x="71.1200" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="71.1200" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -2843,14 +2867,14 @@ L72.1178 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M22.8600 30.4800
 L20.3200 30.4800
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="23.3680" y="31.1150"
 textLength="8.5489" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3050,7 +3074,7 @@ L31.6869 29.4370
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="21.5900" y="30.1244"
 textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3073,14 +3097,14 @@ L21.2272 29.0538
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M22.8600 33.0200
 L20.3200 33.0200
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="23.3680" y="33.6550"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3193,7 +3217,7 @@ L25.8207 31.9770
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="21.5900" y="32.6644"
 textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3231,14 +3255,14 @@ L21.9529 32.5009
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M22.8600 35.5600
 L20.3200 35.5600
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="23.3680" y="36.1950"
 textLength="2.9246" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3291,7 +3315,7 @@ L26.0626 34.5170
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="21.5900" y="35.2044"
 textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3338,14 +3362,14 @@ L21.1667 34.9200
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M22.8600 38.1000
 L20.3200 38.1000
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="23.3680" y="38.7350"
 textLength="5.7066" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3413,7 +3437,7 @@ L28.8446 37.0570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="21.5900" y="37.7444"
 textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3430,14 +3454,14 @@ L22.0133 37.1576
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M22.8600 40.6400
 L20.3200 40.6400
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="23.3680" y="41.2750"
 textLength="3.0456" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3487,7 +3511,7 @@ L25.5243 40.2519
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="21.5900" y="40.2844"
 textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3540,14 +3564,14 @@ L21.2272 40.0000
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M22.8600 43.1800
 L20.3200 43.1800
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="23.3680" y="43.8150"
 textLength="3.0456" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3594,7 +3618,7 @@ L26.0082 43.2757
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="21.5900" y="42.8244"
 textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3665,7 +3689,7 @@ L21.2272 42.1166
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="30.4800" y="31.1150"
 textLength="2.7432" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -3713,7 +3737,11 @@ L30.9033 30.0919
 <path d="M30.9033 30.0919
 L30.7824 30.1524
 " />
-</g><text x="30.4800" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="30.4800" y="31.1150"
 textLength="4.7389" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">CTRL</text>
 <g class="stroked-text"><desc>CTRL</desc>
@@ -3809,7 +3837,7 @@ L32.0221 29.7895
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="111.7600" y="26.9557"
 textLength="9.0327" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -4024,7 +4052,7 @@ L115.8723 25.6302
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="20.3200" y="43.4657"
 textLength="8.5489" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -4221,7 +4249,7 @@ L24.1904 42.1402
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="193.0400" y="26.9557"
 textLength="11.8146" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -4385,7 +4413,7 @@ L198.3619 25.6302
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="71.1200" y="26.9557"
 textLength="10.8469" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -4609,7 +4637,7 @@ L76.3149 25.2777
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="152.4000" y="26.9557"
 textLength="11.9356" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -4764,7 +4792,7 @@ L157.9637 25.6302
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="20.3200" y="38.3857"
 textLength="11.8146" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -4928,7 +4956,7 @@ L25.6419 37.0602
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="233.6800" y="26.9557"
 textLength="8.4884" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -5146,7 +5174,7 @@ L236.8549 26.2955
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="20.3200" y="35.8457"
 textLength="11.9356" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -5301,204 +5329,7 @@ L25.8837 34.5202
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<text x="274.3200" y="26.9557"
-textLength="8.5489" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
-text-anchor="middle" opacity="0" stroke-opacity="0">USB_D_N</text>
-<g class="stroked-text"><desc>USB_D_N</desc>
-<path d="M270.4495 25.6302
-L270.4495 26.6583
-" />
-<path d="M270.4495 26.6583
-L270.5100 26.7793
-" />
-<path d="M270.5100 26.7793
-L270.5705 26.8398
-" />
-<path d="M270.5705 26.8398
-L270.6914 26.9002
-" />
-<path d="M270.6914 26.9002
-L270.9333 26.9002
-" />
-<path d="M270.9333 26.9002
-L271.0543 26.8398
-" />
-<path d="M271.0543 26.8398
-L271.1148 26.7793
-" />
-<path d="M271.1148 26.7793
-L271.1752 26.6583
-" />
-<path d="M271.1752 26.6583
-L271.1752 25.6302
-" />
-<path d="M271.7196 26.8398
-L271.9010 26.9002
-" />
-<path d="M271.9010 26.9002
-L272.2034 26.9002
-" />
-<path d="M272.2034 26.9002
-L272.3243 26.8398
-" />
-<path d="M272.3243 26.8398
-L272.3848 26.7793
-" />
-<path d="M272.3848 26.7793
-L272.4453 26.6583
-" />
-<path d="M272.4453 26.6583
-L272.4453 26.5374
-" />
-<path d="M272.4453 26.5374
-L272.3848 26.4164
-" />
-<path d="M272.3848 26.4164
-L272.3243 26.3559
-" />
-<path d="M272.3243 26.3559
-L272.2034 26.2955
-" />
-<path d="M272.2034 26.2955
-L271.9615 26.2350
-" />
-<path d="M271.9615 26.2350
-L271.8405 26.1745
-" />
-<path d="M271.8405 26.1745
-L271.7800 26.1140
-" />
-<path d="M271.7800 26.1140
-L271.7196 25.9931
-" />
-<path d="M271.7196 25.9931
-L271.7196 25.8721
-" />
-<path d="M271.7196 25.8721
-L271.7800 25.7512
-" />
-<path d="M271.7800 25.7512
-L271.8405 25.6907
-" />
-<path d="M271.8405 25.6907
-L271.9615 25.6302
-" />
-<path d="M271.9615 25.6302
-L272.2638 25.6302
-" />
-<path d="M272.2638 25.6302
-L272.4453 25.6907
-" />
-<path d="M273.4129 26.2350
-L273.5943 26.2955
-" />
-<path d="M273.5943 26.2955
-L273.6548 26.3559
-" />
-<path d="M273.6548 26.3559
-L273.7152 26.4769
-" />
-<path d="M273.7152 26.4769
-L273.7152 26.6583
-" />
-<path d="M273.7152 26.6583
-L273.6548 26.7793
-" />
-<path d="M273.6548 26.7793
-L273.5943 26.8398
-" />
-<path d="M273.5943 26.8398
-L273.4733 26.9002
-" />
-<path d="M273.4733 26.9002
-L272.9895 26.9002
-" />
-<path d="M272.9895 26.9002
-L272.9895 25.6302
-" />
-<path d="M272.9895 25.6302
-L273.4129 25.6302
-" />
-<path d="M273.4129 25.6302
-L273.5338 25.6907
-" />
-<path d="M273.5338 25.6907
-L273.5943 25.7512
-" />
-<path d="M273.5943 25.7512
-L273.6548 25.8721
-" />
-<path d="M273.6548 25.8721
-L273.6548 25.9931
-" />
-<path d="M273.6548 25.9931
-L273.5943 26.1140
-" />
-<path d="M273.5943 26.1140
-L273.5338 26.1745
-" />
-<path d="M273.5338 26.1745
-L273.4129 26.2350
-" />
-<path d="M273.4129 26.2350
-L272.9895 26.2350
-" />
-<path d="M273.9572 27.0212
-L274.9248 27.0212
-" />
-<path d="M275.2271 26.9002
-L275.2271 25.6302
-" />
-<path d="M275.2271 25.6302
-L275.5295 25.6302
-" />
-<path d="M275.5295 25.6302
-L275.7109 25.6907
-" />
-<path d="M275.7109 25.6907
-L275.8319 25.8117
-" />
-<path d="M275.8319 25.8117
-L275.8924 25.9326
-" />
-<path d="M275.8924 25.9326
-L275.9528 26.1745
-" />
-<path d="M275.9528 26.1745
-L275.9528 26.3559
-" />
-<path d="M275.9528 26.3559
-L275.8924 26.5978
-" />
-<path d="M275.8924 26.5978
-L275.8319 26.7188
-" />
-<path d="M275.8319 26.7188
-L275.7109 26.8398
-" />
-<path d="M275.7109 26.8398
-L275.5295 26.9002
-" />
-<path d="M275.5295 26.9002
-L275.2271 26.9002
-" />
-<path d="M276.1948 27.0212
-L277.1624 27.0212
-" />
-<path d="M277.4647 26.9002
-L277.4647 25.6302
-" />
-<path d="M277.4647 25.6302
-L278.1904 26.9002
-" />
-<path d="M278.1904 26.9002
-L278.1904 25.6302
-" />
-</g></g>
-<g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="20.3200" y="33.3057"
 textLength="9.0327" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -5713,7 +5544,7 @@ L24.4323 31.9802
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="20.3200" y="40.9257"
 textLength="8.4884" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -5931,7 +5762,204 @@ L23.4949 40.2655
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#0F0F0F; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="274.3200" y="26.9557"
+textLength="8.5489" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
+text-anchor="middle" opacity="0" stroke-opacity="0">USB_D_N</text>
+<g class="stroked-text"><desc>USB_D_N</desc>
+<path d="M270.4495 25.6302
+L270.4495 26.6583
+" />
+<path d="M270.4495 26.6583
+L270.5100 26.7793
+" />
+<path d="M270.5100 26.7793
+L270.5705 26.8398
+" />
+<path d="M270.5705 26.8398
+L270.6914 26.9002
+" />
+<path d="M270.6914 26.9002
+L270.9333 26.9002
+" />
+<path d="M270.9333 26.9002
+L271.0543 26.8398
+" />
+<path d="M271.0543 26.8398
+L271.1148 26.7793
+" />
+<path d="M271.1148 26.7793
+L271.1752 26.6583
+" />
+<path d="M271.1752 26.6583
+L271.1752 25.6302
+" />
+<path d="M271.7196 26.8398
+L271.9010 26.9002
+" />
+<path d="M271.9010 26.9002
+L272.2034 26.9002
+" />
+<path d="M272.2034 26.9002
+L272.3243 26.8398
+" />
+<path d="M272.3243 26.8398
+L272.3848 26.7793
+" />
+<path d="M272.3848 26.7793
+L272.4453 26.6583
+" />
+<path d="M272.4453 26.6583
+L272.4453 26.5374
+" />
+<path d="M272.4453 26.5374
+L272.3848 26.4164
+" />
+<path d="M272.3848 26.4164
+L272.3243 26.3559
+" />
+<path d="M272.3243 26.3559
+L272.2034 26.2955
+" />
+<path d="M272.2034 26.2955
+L271.9615 26.2350
+" />
+<path d="M271.9615 26.2350
+L271.8405 26.1745
+" />
+<path d="M271.8405 26.1745
+L271.7800 26.1140
+" />
+<path d="M271.7800 26.1140
+L271.7196 25.9931
+" />
+<path d="M271.7196 25.9931
+L271.7196 25.8721
+" />
+<path d="M271.7196 25.8721
+L271.7800 25.7512
+" />
+<path d="M271.7800 25.7512
+L271.8405 25.6907
+" />
+<path d="M271.8405 25.6907
+L271.9615 25.6302
+" />
+<path d="M271.9615 25.6302
+L272.2638 25.6302
+" />
+<path d="M272.2638 25.6302
+L272.4453 25.6907
+" />
+<path d="M273.4129 26.2350
+L273.5943 26.2955
+" />
+<path d="M273.5943 26.2955
+L273.6548 26.3559
+" />
+<path d="M273.6548 26.3559
+L273.7152 26.4769
+" />
+<path d="M273.7152 26.4769
+L273.7152 26.6583
+" />
+<path d="M273.7152 26.6583
+L273.6548 26.7793
+" />
+<path d="M273.6548 26.7793
+L273.5943 26.8398
+" />
+<path d="M273.5943 26.8398
+L273.4733 26.9002
+" />
+<path d="M273.4733 26.9002
+L272.9895 26.9002
+" />
+<path d="M272.9895 26.9002
+L272.9895 25.6302
+" />
+<path d="M272.9895 25.6302
+L273.4129 25.6302
+" />
+<path d="M273.4129 25.6302
+L273.5338 25.6907
+" />
+<path d="M273.5338 25.6907
+L273.5943 25.7512
+" />
+<path d="M273.5943 25.7512
+L273.6548 25.8721
+" />
+<path d="M273.6548 25.8721
+L273.6548 25.9931
+" />
+<path d="M273.6548 25.9931
+L273.5943 26.1140
+" />
+<path d="M273.5943 26.1140
+L273.5338 26.1745
+" />
+<path d="M273.5338 26.1745
+L273.4129 26.2350
+" />
+<path d="M273.4129 26.2350
+L272.9895 26.2350
+" />
+<path d="M273.9572 27.0212
+L274.9248 27.0212
+" />
+<path d="M275.2271 26.9002
+L275.2271 25.6302
+" />
+<path d="M275.2271 25.6302
+L275.5295 25.6302
+" />
+<path d="M275.5295 25.6302
+L275.7109 25.6907
+" />
+<path d="M275.7109 25.6907
+L275.8319 25.8117
+" />
+<path d="M275.8319 25.8117
+L275.8924 25.9326
+" />
+<path d="M275.8924 25.9326
+L275.9528 26.1745
+" />
+<path d="M275.9528 26.1745
+L275.9528 26.3559
+" />
+<path d="M275.9528 26.3559
+L275.8924 26.5978
+" />
+<path d="M275.8924 26.5978
+L275.8319 26.7188
+" />
+<path d="M275.8319 26.7188
+L275.7109 26.8398
+" />
+<path d="M275.7109 26.8398
+L275.5295 26.9002
+" />
+<path d="M275.5295 26.9002
+L275.2271 26.9002
+" />
+<path d="M276.1948 27.0212
+L277.1624 27.0212
+" />
+<path d="M277.4647 26.9002
+L277.4647 25.6302
+" />
+<path d="M277.4647 25.6302
+L278.1904 26.9002
+" />
+<path d="M278.1904 26.9002
+L278.1904 25.6302
+" />
+</g></g>
+<g style="fill:none; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="20.3200" y="30.7657"
 textLength="10.8469" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -6153,11 +6181,7 @@ L25.1581 29.4402
 <path d="M15.1252 29.0877
 L25.5149 29.0877
 " />
-</g></g>
-<g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<text x="71.1200" y="31.1150"
+</g><text x="71.1200" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">R1</text>
 <g class="stroked-text"><desc>R1</desc>
@@ -6209,7 +6233,11 @@ L71.5131 30.0919
 <path d="M71.5131 30.0919
 L71.3922 30.1524
 " />
-</g><text x="71.1200" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="71.1200" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -6299,14 +6327,14 @@ L72.1178 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M71.1200 29.2100
 L71.1200 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 70.7644 27.9400)">
 <text x="70.7644" y="27.9400"
@@ -6331,14 +6359,14 @@ L69.6938 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M71.1200 31.7500
 L71.1200 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 70.7644 33.0200)">
 <text x="70.7644" y="33.0200"
@@ -6378,7 +6406,7 @@ L70.6009 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="71.1200" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -6476,14 +6504,14 @@ L72.6319 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M71.1200 34.2900
 L71.1200 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 71.1200 33.7820)">
 <text x="71.1200" y="34.4170"
@@ -6583,7 +6611,7 @@ L71.5786 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 70.7644 34.2900)">
 <text x="70.7644" y="34.2900"
@@ -6608,7 +6636,7 @@ L69.6938 34.6527
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="111.7600" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -6677,7 +6705,11 @@ L111.9717 31.0595
 <path d="M111.9717 31.0595
 L112.7579 31.0595
 " />
-</g><text x="111.7600" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="111.7600" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -6767,14 +6799,14 @@ L112.7578 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M111.7600 29.2100
 L111.7600 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 111.4044 27.9400)">
 <text x="111.4044" y="27.9400"
@@ -6799,14 +6831,14 @@ L110.3338 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M111.7600 31.7500
 L111.7600 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 111.4044 33.0200)">
 <text x="111.4044" y="33.0200"
@@ -6846,7 +6878,7 @@ L111.2409 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="111.7600" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -6944,14 +6976,14 @@ L113.2719 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M111.7600 34.2900
 L111.7600 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 111.7600 33.7820)">
 <text x="111.7600" y="34.4170"
@@ -7051,7 +7083,7 @@ L112.2186 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 111.4044 34.2900)">
 <text x="111.4044" y="34.2900"
@@ -7076,7 +7108,7 @@ L110.3338 34.6527
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="193.0400" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -7174,14 +7206,14 @@ L194.5519 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M193.0400 34.2900
 L193.0400 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 193.0400 33.7820)">
 <text x="193.0400" y="34.4170"
@@ -7281,7 +7313,7 @@ L193.4986 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 192.6844 34.2900)">
 <text x="192.6844" y="34.2900"
@@ -7306,7 +7338,7 @@ L191.6138 34.6527
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="152.4000" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -7384,7 +7416,11 @@ L152.6722 30.9991
 <path d="M152.6722 30.9991
 L152.6117 30.9386
 " />
-</g><text x="152.4000" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="152.4000" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -7474,14 +7510,14 @@ L153.3978 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M152.4000 29.2100
 L152.4000 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 152.0444 27.9400)">
 <text x="152.0444" y="27.9400"
@@ -7506,14 +7542,14 @@ L150.9738 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M152.4000 31.7500
 L152.4000 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 152.0444 33.0200)">
 <text x="152.0444" y="33.0200"
@@ -7553,7 +7589,7 @@ L151.8809 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="152.4000" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -7651,14 +7687,14 @@ L153.9119 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M152.4000 34.2900
 L152.4000 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 152.4000 33.7820)">
 <text x="152.4000" y="34.4170"
@@ -7758,7 +7794,7 @@ L152.8586 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 152.0444 34.2900)">
 <text x="152.0444" y="34.2900"
@@ -7783,7 +7819,7 @@ L150.9738 34.6527
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="193.0400" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -7831,7 +7867,11 @@ L193.3122 30.6362
 <path d="M193.3122 30.6362
 L194.0983 30.6362
 " />
-</g><text x="193.0400" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="193.0400" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -7921,14 +7961,14 @@ L194.0378 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M193.0400 29.2100
 L193.0400 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 192.6844 27.9400)">
 <text x="192.6844" y="27.9400"
@@ -7953,14 +7993,14 @@ L191.6138 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M193.0400 31.7500
 L193.0400 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 192.6844 33.0200)">
 <text x="192.6844" y="33.0200"
@@ -8000,237 +8040,7 @@ L192.5209 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<text x="233.6800" y="34.9250"
-textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
-text-anchor="middle" opacity="0" stroke-opacity="0">+3V3</text>
-<g class="stroked-text"><desc>+3V3</desc>
-<path d="M231.4423 34.3857
-L232.4100 34.3857
-" />
-<path d="M231.9261 34.8695
-L231.9261 33.9019
-" />
-<path d="M232.8938 33.5995
-L233.6800 33.5995
-" />
-<path d="M233.6800 33.5995
-L233.2566 34.0833
-" />
-<path d="M233.2566 34.0833
-L233.4381 34.0833
-" />
-<path d="M233.4381 34.0833
-L233.5590 34.1438
-" />
-<path d="M233.5590 34.1438
-L233.6195 34.2043
-" />
-<path d="M233.6195 34.2043
-L233.6800 34.3252
-" />
-<path d="M233.6800 34.3252
-L233.6800 34.6276
-" />
-<path d="M233.6800 34.6276
-L233.6195 34.7486
-" />
-<path d="M233.6195 34.7486
-L233.5590 34.8091
-" />
-<path d="M233.5590 34.8091
-L233.4381 34.8695
-" />
-<path d="M233.4381 34.8695
-L233.0752 34.8695
-" />
-<path d="M233.0752 34.8695
-L232.9543 34.8091
-" />
-<path d="M232.9543 34.8091
-L232.8938 34.7486
-" />
-<path d="M234.0428 33.5995
-L234.4661 34.8695
-" />
-<path d="M234.4661 34.8695
-L234.8895 33.5995
-" />
-<path d="M235.1919 33.5995
-L235.9781 33.5995
-" />
-<path d="M235.9781 33.5995
-L235.5547 34.0833
-" />
-<path d="M235.5547 34.0833
-L235.7362 34.0833
-" />
-<path d="M235.7362 34.0833
-L235.8571 34.1438
-" />
-<path d="M235.8571 34.1438
-L235.9176 34.2043
-" />
-<path d="M235.9176 34.2043
-L235.9781 34.3252
-" />
-<path d="M235.9781 34.3252
-L235.9781 34.6276
-" />
-<path d="M235.9781 34.6276
-L235.9176 34.7486
-" />
-<path d="M235.9176 34.7486
-L235.8571 34.8091
-" />
-<path d="M235.8571 34.8091
-L235.7362 34.8695
-" />
-<path d="M235.7362 34.8695
-L235.3733 34.8695
-" />
-<path d="M235.3733 34.8695
-L235.2524 34.8091
-" />
-<path d="M235.2524 34.8091
-L235.1919 34.7486
-" />
-</g></g>
-<g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<path d="M233.6800 34.2900
-L233.6800 34.2900
-" />
-</g>
-<g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<g transform="rotate(-90.000000 233.6800 33.7820)">
-<text x="233.6800" y="34.4170"
-textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
-text-anchor="start" opacity="0" stroke-opacity="0">+3V3</text>
-</g>
-<g class="stroked-text"><desc>+3V3</desc>
-<path d="M233.7757 33.3794
-L233.7757 32.4118
-" />
-<path d="M234.2595 32.8956
-L233.2919 32.8956
-" />
-<path d="M232.9895 31.9279
-L232.9895 31.1417
-" />
-<path d="M232.9895 31.1417
-L233.4733 31.5651
-" />
-<path d="M233.4733 31.5651
-L233.4733 31.3836
-" />
-<path d="M233.4733 31.3836
-L233.5338 31.2627
-" />
-<path d="M233.5338 31.2627
-L233.5943 31.2022
-" />
-<path d="M233.5943 31.2022
-L233.7152 31.1417
-" />
-<path d="M233.7152 31.1417
-L234.0176 31.1417
-" />
-<path d="M234.0176 31.1417
-L234.1386 31.2022
-" />
-<path d="M234.1386 31.2022
-L234.1991 31.2627
-" />
-<path d="M234.1991 31.2627
-L234.2595 31.3836
-" />
-<path d="M234.2595 31.3836
-L234.2595 31.7465
-" />
-<path d="M234.2595 31.7465
-L234.1991 31.8674
-" />
-<path d="M234.1991 31.8674
-L234.1386 31.9279
-" />
-<path d="M232.9895 30.7789
-L234.2595 30.3556
-" />
-<path d="M234.2595 30.3556
-L232.9895 29.9322
-" />
-<path d="M232.9895 29.6298
-L232.9895 28.8436
-" />
-<path d="M232.9895 28.8436
-L233.4733 29.2670
-" />
-<path d="M233.4733 29.2670
-L233.4733 29.0855
-" />
-<path d="M233.4733 29.0855
-L233.5338 28.9646
-" />
-<path d="M233.5338 28.9646
-L233.5943 28.9041
-" />
-<path d="M233.5943 28.9041
-L233.7152 28.8436
-" />
-<path d="M233.7152 28.8436
-L234.0176 28.8436
-" />
-<path d="M234.0176 28.8436
-L234.1386 28.9041
-" />
-<path d="M234.1386 28.9041
-L234.1991 28.9646
-" />
-<path d="M234.1991 28.9646
-L234.2595 29.0855
-" />
-<path d="M234.2595 29.0855
-L234.2595 29.4484
-" />
-<path d="M234.2595 29.4484
-L234.1991 29.5693
-" />
-<path d="M234.1991 29.5693
-L234.1386 29.6298
-" />
-</g></g>
-<g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;">
-<g transform="rotate(-90.000000 233.3244 34.2900)">
-<text x="233.3244" y="34.2900"
-textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
-text-anchor="middle" opacity="0" stroke-opacity="0">1</text>
-</g>
-<g class="stroked-text"><desc>1</desc>
-<path d="M233.1609 33.9270
-L233.1609 34.6527
-" />
-<path d="M233.1609 34.2899
-L231.8909 34.2899
-" />
-<path d="M231.8909 34.2899
-L232.0724 34.4108
-" />
-<path d="M232.0724 34.4108
-L232.1933 34.5318
-" />
-<path d="M232.1933 34.5318
-L232.2538 34.6527
-" />
-</g></g>
-<g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="274.3200" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -8332,7 +8142,11 @@ L274.6526 30.3943
 <path d="M274.6526 30.3943
 L274.5922 30.5152
 " />
-</g><text x="274.3200" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="274.3200" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -8422,14 +8236,14 @@ L275.3178 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M274.3200 29.2100
 L274.3200 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 273.9644 27.9400)">
 <text x="273.9644" y="27.9400"
@@ -8454,14 +8268,14 @@ L272.8938 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M274.3200 31.7500
 L274.3200 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 273.9644 33.0200)">
 <text x="273.9644" y="33.0200"
@@ -8501,7 +8315,7 @@ L273.8009 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="233.6800" y="31.1150"
 textLength="2.6827" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -8585,7 +8399,11 @@ L234.0126 30.9991
 <path d="M234.0126 30.9991
 L233.9522 30.9386
 " />
-</g><text x="233.6800" y="31.1150"
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="233.6800" y="31.1150"
 textLength="3.6503" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
 text-anchor="middle" opacity="0" stroke-opacity="0">10k</text>
 <g class="stroked-text"><desc>10k</desc>
@@ -8675,14 +8493,14 @@ L234.6778 30.6967
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M233.6800 29.2100
 L233.6800 26.6700
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 233.3244 27.9400)">
 <text x="233.3244" y="27.9400"
@@ -8707,14 +8525,14 @@ L232.2538 28.3027
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M233.6800 31.7500
 L233.6800 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 233.3244 33.0200)">
 <text x="233.3244" y="33.0200"
@@ -8754,7 +8572,237 @@ L233.1609 32.6570
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<text x="233.6800" y="34.9250"
+textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
+text-anchor="middle" opacity="0" stroke-opacity="0">+3V3</text>
+<g class="stroked-text"><desc>+3V3</desc>
+<path d="M231.4423 34.3857
+L232.4100 34.3857
+" />
+<path d="M231.9261 34.8695
+L231.9261 33.9019
+" />
+<path d="M232.8938 33.5995
+L233.6800 33.5995
+" />
+<path d="M233.6800 33.5995
+L233.2566 34.0833
+" />
+<path d="M233.2566 34.0833
+L233.4381 34.0833
+" />
+<path d="M233.4381 34.0833
+L233.5590 34.1438
+" />
+<path d="M233.5590 34.1438
+L233.6195 34.2043
+" />
+<path d="M233.6195 34.2043
+L233.6800 34.3252
+" />
+<path d="M233.6800 34.3252
+L233.6800 34.6276
+" />
+<path d="M233.6800 34.6276
+L233.6195 34.7486
+" />
+<path d="M233.6195 34.7486
+L233.5590 34.8091
+" />
+<path d="M233.5590 34.8091
+L233.4381 34.8695
+" />
+<path d="M233.4381 34.8695
+L233.0752 34.8695
+" />
+<path d="M233.0752 34.8695
+L232.9543 34.8091
+" />
+<path d="M232.9543 34.8091
+L232.8938 34.7486
+" />
+<path d="M234.0428 33.5995
+L234.4661 34.8695
+" />
+<path d="M234.4661 34.8695
+L234.8895 33.5995
+" />
+<path d="M235.1919 33.5995
+L235.9781 33.5995
+" />
+<path d="M235.9781 33.5995
+L235.5547 34.0833
+" />
+<path d="M235.5547 34.0833
+L235.7362 34.0833
+" />
+<path d="M235.7362 34.0833
+L235.8571 34.1438
+" />
+<path d="M235.8571 34.1438
+L235.9176 34.2043
+" />
+<path d="M235.9176 34.2043
+L235.9781 34.3252
+" />
+<path d="M235.9781 34.3252
+L235.9781 34.6276
+" />
+<path d="M235.9781 34.6276
+L235.9176 34.7486
+" />
+<path d="M235.9176 34.7486
+L235.8571 34.8091
+" />
+<path d="M235.8571 34.8091
+L235.7362 34.8695
+" />
+<path d="M235.7362 34.8695
+L235.3733 34.8695
+" />
+<path d="M235.3733 34.8695
+L235.2524 34.8091
+" />
+<path d="M235.2524 34.8091
+L235.1919 34.7486
+" />
+</g></g>
+<g style="fill:none; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<path d="M233.6800 34.2900
+L233.6800 34.2900
+" />
+</g>
+<g style="fill:none; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<g transform="rotate(-90.000000 233.6800 33.7820)">
+<text x="233.6800" y="34.4170"
+textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
+text-anchor="start" opacity="0" stroke-opacity="0">+3V3</text>
+</g>
+<g class="stroked-text"><desc>+3V3</desc>
+<path d="M233.7757 33.3794
+L233.7757 32.4118
+" />
+<path d="M234.2595 32.8956
+L233.2919 32.8956
+" />
+<path d="M232.9895 31.9279
+L232.9895 31.1417
+" />
+<path d="M232.9895 31.1417
+L233.4733 31.5651
+" />
+<path d="M233.4733 31.5651
+L233.4733 31.3836
+" />
+<path d="M233.4733 31.3836
+L233.5338 31.2627
+" />
+<path d="M233.5338 31.2627
+L233.5943 31.2022
+" />
+<path d="M233.5943 31.2022
+L233.7152 31.1417
+" />
+<path d="M233.7152 31.1417
+L234.0176 31.1417
+" />
+<path d="M234.0176 31.1417
+L234.1386 31.2022
+" />
+<path d="M234.1386 31.2022
+L234.1991 31.2627
+" />
+<path d="M234.1991 31.2627
+L234.2595 31.3836
+" />
+<path d="M234.2595 31.3836
+L234.2595 31.7465
+" />
+<path d="M234.2595 31.7465
+L234.1991 31.8674
+" />
+<path d="M234.1991 31.8674
+L234.1386 31.9279
+" />
+<path d="M232.9895 30.7789
+L234.2595 30.3556
+" />
+<path d="M234.2595 30.3556
+L232.9895 29.9322
+" />
+<path d="M232.9895 29.6298
+L232.9895 28.8436
+" />
+<path d="M232.9895 28.8436
+L233.4733 29.2670
+" />
+<path d="M233.4733 29.2670
+L233.4733 29.0855
+" />
+<path d="M233.4733 29.0855
+L233.5338 28.9646
+" />
+<path d="M233.5338 28.9646
+L233.5943 28.9041
+" />
+<path d="M233.5943 28.9041
+L233.7152 28.8436
+" />
+<path d="M233.7152 28.8436
+L234.0176 28.8436
+" />
+<path d="M234.0176 28.8436
+L234.1386 28.9041
+" />
+<path d="M234.1386 28.9041
+L234.1991 28.9646
+" />
+<path d="M234.1991 28.9646
+L234.2595 29.0855
+" />
+<path d="M234.2595 29.0855
+L234.2595 29.4484
+" />
+<path d="M234.2595 29.4484
+L234.1991 29.5693
+" />
+<path d="M234.1991 29.5693
+L234.1386 29.6298
+" />
+</g></g>
+<g style="fill:none; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
+<g transform="rotate(-90.000000 233.3244 34.2900)">
+<text x="233.3244" y="34.2900"
+textLength="1.4127" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
+text-anchor="middle" opacity="0" stroke-opacity="0">1</text>
+</g>
+<g class="stroked-text"><desc>1</desc>
+<path d="M233.1609 33.9270
+L233.1609 34.6527
+" />
+<path d="M233.1609 34.2899
+L231.8909 34.2899
+" />
+<path d="M231.8909 34.2899
+L232.0724 34.4108
+" />
+<path d="M232.0724 34.4108
+L232.1933 34.5318
+" />
+<path d="M232.1933 34.5318
+L232.2538 34.6527
+" />
+</g></g>
+<g style="fill:none; 
+stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <text x="274.3200" y="34.9250"
 textLength="5.2832" font-size="1.6933" lengthAdjust="spacingAndGlyphs"
@@ -8852,14 +8900,14 @@ L275.8319 34.7486
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#840000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <path d="M274.3200 34.2900
 L274.3200 34.2900
 " />
 </g>
 <g style="fill:none; 
-stroke:#006464; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 274.3200 33.7820)">
 <text x="274.3200" y="34.4170"
@@ -8959,7 +9007,7 @@ L274.7786 29.6298
 " />
 </g></g>
 <g style="fill:none; 
-stroke:#A90000; stroke-width:0.1524; stroke-opacity:1; 
+stroke:#6E6E6E; stroke-width:0.1524; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
 <g transform="rotate(-90.000000 273.9644 34.2900)">
 <text x="273.9644" y="34.2900"
