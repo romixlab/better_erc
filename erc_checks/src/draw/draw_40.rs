@@ -1,8 +1,8 @@
 //! `DRAW-40` Power or tie wiring much longer than it needs, with a cheaper drawing at hand
 
 use super::{
-    ALIGN_SNAP, ALIGN_WINDOW, CLEARANCE_PART, CLEARANCE_POWER, CLEARANCE_TEXT, location, nm,
-    sheet_subject,
+    ALIGN_REACH, ALIGN_SNAP, ALIGN_WINDOW, CLEARANCE_PART, CLEARANCE_POWER, CLEARANCE_TEXT,
+    location, nm, sheet_subject,
 };
 use crate::meta::*;
 use crate::units::Units;
@@ -106,6 +106,7 @@ static META: CheckMeta = CheckMeta {
         CLEARANCE_TEXT,
         ALIGN_WINDOW,
         ALIGN_SNAP,
+        ALIGN_REACH,
     ],
 };
 
@@ -128,9 +129,11 @@ struct Weights {
     clearance_part: i64,
     clearance_power: i64,
     clearance_text: i64,
-    /// Near-miss window and snap distance a candidate's symbol is kept out of, same as `DRAW-36`
+    /// Near-miss window and snap distance a candidate's symbol is kept out of, and the reach as a share of the
+    /// page's longer side: what `DRAW-36` compares power symbols within
     align_window: i64,
     align_snap: i64,
+    align_reach: f64,
 }
 
 impl Weights {
@@ -154,6 +157,7 @@ impl Weights {
             clearance_text: nm(cx, &META, &CLEARANCE_TEXT),
             align_window: nm(cx, &META, &ALIGN_WINDOW),
             align_snap: nm(cx, &META, &ALIGN_SNAP),
+            align_reach: cx.param(&META, ALIGN_REACH.name),
         }
     }
 
@@ -212,11 +216,13 @@ fn crowds(scene: &Scene, tie: usize, w: &Weights, rect: Rect, own: i64, skip_wir
     })
 }
 
-/// Whether a power symbol placed with its pin at `at` (box `rect`) would read as a near miss (`DRAW-36`) against
-/// another one already on the sheet: off its row or column by more than zero and less than the snap distance,
-/// within the alignment window or on the side of a part this tie also reaches
-fn near_miss(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> bool {
+/// How far a power symbol with its pin at `at` (box `rect`) sits off the rows and columns of the other power symbols
+/// near it, the way `DRAW-36` compares two of them: neighbours within the alignment window, or tied to a side of a
+/// part this tie also reaches, never farther apart than the reach
+fn offsets(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> Vec<i64> {
     let g = scene.geometry;
+    let (page_w, page_h) = g.paper_size;
+    let reach = (page_w.max(page_h) as f64 * w.align_reach).round() as i64;
     let sides_of = |t: usize| -> Vec<(usize, Dir)> {
         scene.ties[t]
             .pins
@@ -226,6 +232,7 @@ fn near_miss(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> bool
             .collect()
     };
     let my_sides = sides_of(tie);
+    let mut out = Vec::new();
     for item in &scene.items {
         if item.kind != ItemKind::Power || own_tie(scene, tie, item) {
             continue;
@@ -248,16 +255,26 @@ fn near_miss(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> bool
             } else {
                 (rect.min.y - item.rect.max.y).max(item.rect.min.y - rect.max.y)
             };
-            if apart < 0 || (apart > w.align_window && !same_side) {
+            if apart < 0 || apart > reach || (apart > w.align_window && !same_side) {
                 continue;
             }
-            let off = (av - bv).abs();
-            if off > 0 && off < w.align_snap {
-                return true;
-            }
+            out.push((av - bv).abs());
         }
     }
-    false
+    out
+}
+
+/// Whether a power symbol placed with its pin at `at` (box `rect`) would read as a near miss (`DRAW-36`) against
+/// another one already on the sheet: off its row or column by more than zero and less than the snap distance
+fn near_miss(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> bool {
+    let off = offsets(scene, tie, w, rect, at);
+    off.into_iter().any(|o| o > 0 && o < w.align_snap)
+}
+
+/// Whether a power symbol with its pin at `at` (box `rect`) shares a row or a column with another power symbol near
+/// it: wire that only brings it onto that line is no detour, so a redraw keeps the symbol where it is
+fn lined_up(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> bool {
+    offsets(scene, tie, w, rect, at).contains(&0)
 }
 
 /// A piece of a drawing: straight wire between two points
@@ -669,7 +686,8 @@ fn judge(scene: &Scene, w: &Weights, t: usize, units: Units) -> Option<Judged> {
     }
     let power = powers.first().map(|s| &g.symbols[*s]);
     let pin = power.and_then(|s| s.pins.first());
-    // The box of a power symbol a straight drop would place a copy of, to score it for DRAW-34 and DRAW-36
+    // The box of the tie's power symbol, to tell whether it is lined up and to score a straight drop's copy of it
+    // for DRAW-34 and DRAW-36
     let template = power.map(|s| {
         let shown = s
             .fields
@@ -678,6 +696,7 @@ fn judge(scene: &Scene, w: &Weights, t: usize, units: Units) -> Option<Judged> {
         let rect = shown.fold(s.outline(), |r, f| r.union(f.text.bbox));
         (rect, s.pins.first().map_or(s.at, |p| p.at))
     });
+    let held = template.is_some_and(|(rect, at)| lined_up(scene, t, w, rect, at));
     let ends = tie
         .pins
         .iter()
@@ -715,7 +734,10 @@ fn judge(scene: &Scene, w: &Weights, t: usize, units: Units) -> Option<Judged> {
         units,
     };
     let direct = joined(&site, &gs, target, to, rail, stub_into);
-    let drop = to.and_then(|d| straight_drops(&site, &gs, d, target, rail, template));
+    // A held symbol stays where it is: only the wires to it are drawn again
+    let drop = to
+        .filter(|_| !held)
+        .and_then(|d| straight_drops(&site, &gs, d, target, rail, template));
     let best = [direct, drop]
         .into_iter()
         .flatten()
@@ -748,7 +770,8 @@ impl Check for Draw40 {
     /// Scores a tie that runs longer than the detour limit, and the two ways to draw it again: pin groups dropped
     /// to symbols of their own, or joined by L paths to the existing symbol. A candidate that would run through,
     /// or fall short of its margin to, anything already drawn (`DRAW-7`, `DRAW-9`, `DRAW-34`), or place a new
-    /// symbol as a near miss of another (`DRAW-36`), is dropped. A suggestion only: the candidates ignore parts that would have to move.
+    /// symbol as a near miss of another (`DRAW-36`), is dropped. A symbol lined up with another stays where it is:
+    /// only the L paths to it are tried. A suggestion only: the candidates ignore parts that would have to move.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let w = Weights::of(cx);
         let mut out = Vec::new();
@@ -846,7 +869,17 @@ mod tests {
         );
     }
 
-    /// A GND run 1.5 steps out from U1.5,6,7: the redraw says where the symbol goes and counts its bends as
+    /// U1.5,6,7 run 1.5 steps out to a wire down to a GND on the row of R1's GND: the wire that only lines the
+    /// symbol up is no detour, and the symbol stays where it is, so no finding
+    #[test]
+    fn a_lined_up_symbol_stays() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Draw40, "draw-40_lined_up"),
+            Vec::<String>::new()
+        );
+    }
+
+    /// The same tie with no symbol to line up with: the redraw says where the symbol goes and counts its bends as
     /// the drawing's are counted (one, where the collector turns)
     #[test]
     fn the_redraw_says_where_the_symbol_goes() {

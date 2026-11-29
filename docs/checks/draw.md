@@ -60,9 +60,9 @@ project file (`CFG-2`); see [clearance margins](../drawing-guide.md#room-around-
 | `drawing.route.w_len`, `.w_bend`, `.w_cross`, `.w_cross_near`, `.w_symbol`, `.w_detour` | 1, 2, 4, 8, 6, 4 | the routing cost weights ([routing is a weighed compromise](../drawing-guide.md#routing-is-a-weighed-compromise)), `DRAW-40` |
 | `drawing.route.detour_max` | 1.5 | drawn length over Manhattan length of a tie above which `DRAW-40` looks for a cheaper drawing |
 | `drawing.pin_lead` | 1.27 mm | straight wire at a pin or power symbol before the first bend (`DRAW-41`), and the least wire between two pins (`DRAW-29`) |
-| `drawing.align.window` | 20.32 mm | neighbourhood within which items must align exactly (`DRAW-36`) |
-| `drawing.align.snap` | 5.08 mm | offsets below this (and above zero) are near misses (`DRAW-36`) |
-| `drawing.align.reach` | 0.5 | farthest apart two items may be and still be compared, as a share of the page's longer side (`DRAW-36`) |
+| `drawing.align.window` | 20.32 mm | neighbourhood within which items must align exactly (`DRAW-36`, `DRAW-40`) |
+| `drawing.align.snap` | 5.08 mm | offsets below this (and above zero) are near misses (`DRAW-36`, `DRAW-40`) |
+| `drawing.align.reach` | 0.5 | farthest apart two items may be and still be compared, as a share of the page's longer side (`DRAW-36`, `DRAW-40`) |
 | `drawing.font` | KiCad's default font | font family a text that names none is measured in; `KiCad Font` is the stroke font ([text extents](#text-extents)) |
 | `drawing.label.stub_extra` | 1.27 mm | stub a local label needs beyond its text length (`DRAW-28`) |
 | `drawing.heading_size` | 2.54 mm | text size of a section heading (`DRAW-31`, `DRAW-32`) |
@@ -662,6 +662,12 @@ point where three meet is a junction. Report the drawn tie and the cheapest cand
 bends and wire length, then what to move where and the bends and length that gives ("wire of GND at x 86.36 y 72.39
 has 1 bend and 31.75 mm of wire; moving GND to x 88.9 y 92.71, straight below U1.5,6,7, takes 1 bend and 27.94 mm").
 A suggestion only: the candidates ignore parts that would have to move.
+
+A power or ground symbol that shares a row or a column with another power symbol near it is lined up, as `DRAW-36`
+compares them: within `drawing.align.window`, or tied to the same side of a part, and never farther apart than
+`drawing.align.reach`. Wire that only brings a symbol onto that line is no detour, so a lined-up symbol stays where
+it is and only the wires to it are drawn again. For example, U401's GND pins run down to a GND on the row of
+C404's GND: no straight drop moves that symbol.
 
 A power or ground stub, one pin wired to one symbol, may bend once right where the wire into its symbol starts.
 That bend often lifts the symbol clear of a pin name or a field, so it is not counted. For example, a wire that
