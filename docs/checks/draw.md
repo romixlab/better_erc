@@ -656,11 +656,12 @@ already drawn. Power and ground ties weigh their bends and detours `drawing.rout
 are read where a power symbol ends them, or among pins of one part tied without a label; `PWR_FLAG` stubs are not
 part of the tie. Candidates are drawn the way the guide asks: each starts with the pin lead (`drawing.pin_lead`,
 its bend counted) and enters the symbol along its axis with a lead; a straight drop ends level with the tie's own
-symbol, so it stays on the section's power or ground row; a candidate touching another net's wire is dropped. Report the drawn cost and
-the cheapest candidate in words: the drawn tie's bends and wire length, how much longer it is than the shortest
-route, and the redraw with its own bends and length ("wire of GND at x 86.36 y 72.39 has 3 bends and 80.01 mm of
-wire, 44.45 mm more than the shortest route; a straight drop from U1.5,6,7 to GND has 2 bends and 15.24 mm"). A
-suggestion only: the candidates ignore parts that would have to move.
+symbol, so it stays on the section's power or ground row; a candidate touching another net's wire is dropped. The
+drawn tie and every candidate count their bends the same way: a corner where exactly two wires meet is a bend, and a
+point where three meet is a junction. Report the drawn tie and the cheapest candidate in words: the drawn tie's
+bends and wire length, then what to move where and the bends and length that gives ("wire of GND at x 86.36 y 72.39
+has 1 bend and 31.75 mm of wire; moving GND to x 88.9 y 92.71, straight below U1.5,6,7, takes 1 bend and 27.94 mm").
+A suggestion only: the candidates ignore parts that would have to move.
 
 A power or ground stub, one pin wired to one symbol, may bend once right where the wire into its symbol starts.
 That bend often lifts the symbol clear of a pin name or a field, so it is not counted. For example, a wire that

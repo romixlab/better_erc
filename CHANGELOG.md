@@ -49,6 +49,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - 60 checks relate the parts, pins and nets their messages name; a test over the test schematics keeps it so.
+- DRAW-40 counts a redraw's bends as it counts the drawing's, and says where the symbol moves.
 - PIN-3, PIN-4, SHORT-7 and I2C-4 point at the pins their messages name.
 - RAIL-19 points at the analog supply pins it names instead of their parts.
 - Pulls count through a series part at most a fifth of the pull: IO-8 sees a pull-up behind a 1 kΩ resistor.
