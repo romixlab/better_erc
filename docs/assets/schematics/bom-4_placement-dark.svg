@@ -1,786 +1,293 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="203.74mm" height="83.23mm" viewBox="16.1423 16.5909 203.7383 83.2286">
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<svg xmlns="http://www.w3.org/2000/svg" width="203.74mm" height="83.23mm" viewBox="16.1423 16.5909 203.7383 83.2286" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
+<style>.a{fill:#9A9A9A}.b{fill:#ECECEC}.c{fill:#D0D0D0}</style>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M80 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M79.48 26.46l0 .73M79.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 79.64 26.82)" x="79.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M80 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M78.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M81.89 29.33l-.42-.61M81.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M83.1 29.33l-.73 0M82.74 29.33l0-1.27-.12.18-.13.12-.12.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M81.83 31.33l-.73 0M81.47 31.33l0-1.27-.12.18-.13.12-.12.06M82.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M83.58 31.33l0-1.27M83.7 30.85l.37.48M84.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 79.64 33.17)" x="79.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="82.1" y="29.39" text-anchor="middle" class="b">R1</text>
+<text x="82.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M120 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M119.48 26.46l0 .73M119.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 119.64 26.82)" x="119.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M120 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M118.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M121.89 29.33l-.42-.61M121.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M123.04 28.06l-.61 0-.06.6.06-.06.12-.06.31 0 .12.06.06.06.06.13 0 .3-.06.12-.06.06-.12.06-.31 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M121.83 31.33l-.73 0M121.47 31.33l0-1.27-.12.18-.13.12-.12.06M122.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M123.58 31.33l0-1.27M123.7 30.85l.37.48M124.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 119.64 33.17)" x="119.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="122.1" y="29.39" text-anchor="middle" class="b">R5</text>
+<text x="122.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M130 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M129.48 26.46l0 .73M129.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 129.64 26.82)" x="129.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M130 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M128.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M131.89 29.33l-.42-.61M131.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M132.98 28.06l-.24 0-.12.06-.07.06-.12.18-.06.24 0 .49.06.12.06.06.13.06.24 0 .12-.06.06-.06.06-.12 0-.3-.06-.13-.06-.06-.12-.06-.24 0-.13.06-.06.06-.06.13"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M131.83 31.33l-.73 0M131.47 31.33l0-1.27-.12.18-.13.12-.12.06M132.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M133.58 31.33l0-1.27M133.7 30.85l.37.48M134.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 129.64 33.17)" x="129.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="132.1" y="29.39" text-anchor="middle" class="b">R6</text>
+<text x="132.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M190 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M189.48 26.46l0 .73M189.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 189.64 26.82)" x="189.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M190 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M188.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M191.89 29.33l-.42-.61M191.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M193.1 29.33l-.73 0M192.74 29.33l0-1.27-.12.18-.13.12-.12.06M193.58 28.18l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M191.83 31.33l-.73 0M191.47 31.33l0-1.27-.12.18-.13.12-.12.06M192.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M193.58 31.21l.06.06-.06.06-.06-.06.06-.06 0 .12M194.13 30.18l.06-.06.12-.06.3 0 .12.06.06.06.06.12 0 .12-.06.18-.72.73.78 0M195.4 31.33l0-1.27M195.52 30.85l.36.48M195.88 30.48l-.48.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 189.64 33.17)" x="189.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="192.71" y="29.39" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">R12</text>
+<text x="193.49" y="31.39" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10.2k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M180 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M179.48 26.46l0 .73M179.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 179.64 26.82)" x="179.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M180 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M178.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M181.89 29.33l-.42-.61M181.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M183.1 29.33l-.73 0M182.74 29.33l0-1.27-.12.18-.13.12-.12.06M184.31 29.33l-.73 0M183.95 29.33l0-1.27-.13.18-.12.12-.12.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M181.83 31.33l-.73 0M181.47 31.33l0-1.27-.12.18-.13.12-.12.06M182.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M183.58 31.21l.06.06-.06.06-.06-.06.06-.06 0 .12M184.13 30.18l.06-.06.12-.06.3 0 .12.06.06.06.06.12 0 .12-.06.18-.72.73.78 0M185.4 31.33l0-1.27M185.52 30.85l.36.48M185.88 30.48l-.48.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 179.64 33.17)" x="179.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="182.71" y="29.39" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">R11</text>
+<text x="183.49" y="31.39" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10.2k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M170 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M169.48 26.46l0 .73M169.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 169.64 26.82)" x="169.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M170 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M168.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M171.89 29.33l-.42-.61M171.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M173.1 29.33l-.73 0M172.74 29.33l0-1.27-.12.18-.13.12-.12.06M173.88 28.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M171.83 31.33l-.73 0M171.47 31.33l0-1.27-.12.18-.13.12-.12.06M172.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M173.58 31.33l0-1.27M173.7 30.85l.37.48M174.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 169.64 33.17)" x="169.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="172.71" y="29.39" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">R10</text>
+<text x="172.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M160 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M159.48 26.46l0 .73M159.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 159.64 26.82)" x="159.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M160 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M158.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M161.89 29.33l-.42-.61M161.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M162.49 29.33l.25 0 .12-.06.06-.06.12-.18.06-.24 0-.49-.06-.12-.06-.06-.12-.06-.24 0-.13.06-.06.06-.06.12 0 .3.06.12.06.07.13.06.24 0 .12-.06.06-.07.06-.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M161.83 31.33l-.73 0M161.47 31.33l0-1.27-.12.18-.13.12-.12.06M162.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M163.58 31.33l0-1.27M163.7 30.85l.37.48M164.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 159.64 33.17)" x="159.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="162.1" y="29.39" text-anchor="middle" class="b">R9</text>
+<text x="162.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M210 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M209.48 26.46l0 .73M209.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 209.64 26.82)" x="209.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M210 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M208.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M211.89 29.33l-.42-.61M211.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M213.1 29.33l-.73 0M212.74 29.33l0-1.27-.12.18-.13.12-.12.06M214.19 28.48l0 .85M213.88 28l-.3.91.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M211.83 31.33l-.73 0M211.47 31.33l0-1.27-.12.18-.13.12-.12.06M212.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M213.58 31.21l.06.06-.06.06-.06-.06.06-.06 0 .12M214.13 30.18l.06-.06.12-.06.3 0 .12.06.06.06.06.12 0 .12-.06.18-.72.73.78 0M215.4 31.33l0-1.27M215.52 30.85l.36.48M215.88 30.48l-.48.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 209.64 33.17)" x="209.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="212.71" y="29.39" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">R14</text>
+<text x="213.49" y="31.39" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10.2k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M200 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M199.48 26.46l0 .73M199.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 199.64 26.82)" x="199.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M200 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M198.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M201.89 29.33l-.42-.61M201.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M203.1 29.33l-.73 0M202.74 29.33l0-1.27-.12.18-.13.12-.12.06M203.52 28.06l.79 0-.43.48.19 0 .12.06.06.06.06.13 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M201.83 31.33l-.73 0M201.47 31.33l0-1.27-.12.18-.13.12-.12.06M202.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M203.58 31.21l.06.06-.06.06-.06-.06.06-.06 0 .12M204.13 30.18l.06-.06.12-.06.3 0 .12.06.06.06.06.12 0 .12-.06.18-.72.73.78 0M205.4 31.33l0-1.27M205.52 30.85l.36.48M205.88 30.48l-.48.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 199.64 33.17)" x="199.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="202.71" y="29.39" textLength="3.89" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">R13</text>
+<text x="203.49" y="31.39" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10.2k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M150 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M149.48 26.46l0 .73M149.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 149.64 26.82)" x="149.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M150 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M148.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M151.89 29.33l-.42-.61M151.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M152.62 28.6l-.13-.06-.06-.06-.06-.12 0-.06.06-.12.06-.06.13-.06.24 0 .12.06.06.06.06.12 0 .06-.06.12-.06.06-.12.06-.24 0-.13.06-.06.06-.06.13 0 .24.06.12.06.06.13.06.24 0 .12-.06.06-.06.06-.12 0-.24-.06-.13-.06-.06-.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M151.83 31.33l-.73 0M151.47 31.33l0-1.27-.12.18-.13.12-.12.06M152.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M153.58 31.33l0-1.27M153.7 30.85l.37.48M154.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 149.64 33.17)" x="149.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="152.1" y="29.39" text-anchor="middle" class="b">R8</text>
+<text x="152.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M140 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M139.48 26.46l0 .73M139.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 139.64 26.82)" x="139.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M140 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M138.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M141.89 29.33l-.42-.61M141.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M142.31 28.06l.85 0-.54 1.27"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M141.83 31.33l-.73 0M141.47 31.33l0-1.27-.12.18-.13.12-.12.06M142.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M143.58 31.33l0-1.27M143.7 30.85l.37.48M144.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 139.64 33.17)" x="139.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="142.1" y="29.39" text-anchor="middle" class="b">R7</text>
+<text x="142.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M90 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M89.48 26.46l0 .73M89.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 89.64 26.82)" x="89.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M90 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M88.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M91.89 29.33l-.42-.61M91.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M92.37 28.18l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M91.83 31.33l-.73 0M91.47 31.33l0-1.27-.12.18-.13.12-.12.06M92.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M93.58 31.33l0-1.27M93.7 30.85l.37.48M94.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 89.64 33.17)" x="89.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="92.1" y="29.39" text-anchor="middle" class="b">R2</text>
+<text x="92.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M110 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M109.48 26.46l0 .73M109.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 109.64 26.82)" x="109.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M110 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M108.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M111.89 29.33l-.42-.61M111.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M112.98 28.48l0 .85M112.68 28l-.31.91.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M111.83 31.33l-.73 0M111.47 31.33l0-1.27-.12.18-.13.12-.12.06M112.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M113.58 31.33l0-1.27M113.7 30.85l.37.48M114.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 109.64 33.17)" x="109.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="112.1" y="29.39" text-anchor="middle" class="b">R4</text>
+<text x="112.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M100 27.46l0-1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M99.48 26.46l0 .73M99.48 26.82l-1.27 0 .18.13.12.12.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 99.64 26.82)" x="99.64" y="26.82" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M100 32.54l0 1.27"/>
 </g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M98.33 33.54l-.06-.06-.06-.12 0-.31.06-.12.06-.06.12-.06.12 0 .19.06.72.73 0-.79"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M101.89 29.33l-.42-.61M101.16 29.33l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M102.31 28.06l.79 0-.42.48.18 0 .12.06.06.06.06.13 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M101.83 31.33l-.73 0M101.47 31.33l0-1.27-.12.18-.13.12-.12.06M102.61 30.06l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M103.58 31.33l0-1.27M103.7 30.85l.37.48M104.07 30.48l-.49.49"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text transform="rotate(-90 99.64 33.17)" x="99.64" y="33.17" text-anchor="middle" class="a">2</text>
+<text x="102.1" y="29.39" text-anchor="middle" class="b">R3</text>
+<text x="102.58" y="31.39" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">10k</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 72.38l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.38 71.69l.42 1.27.43-1.27M25.65 72.96l0-1.27.3 0 .18.06.12.12.06.12.06.24 0 .19-.06.24-.06.12-.12.12-.18.06-.3 0M26.92 72.96l0-1.27.3 0 .18.06.12.12.06.12.06.24 0 .19-.06.24-.06.12-.12.12-.18.06-.3 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M23.38 71.86l-.73 0M23.02 71.86l0-1.27-.13.18-.12.12-.12.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="73.02" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="b">VDD</text>
+<text x="23.02" y="72.02" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 74.92l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M25.23 74.29l-.13-.06-.18 0-.18.06-.12.12-.06.12-.06.24 0 .19.06.24.06.12.12.12.18.06.12 0 .19-.06.06-.06 0-.42-.25 0M25.83 75.5l0-1.27.73 1.27 0-1.27M27.16 75.5l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.65 73.25l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.19-.73.72.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="75.56" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="b">GND</text>
+<text x="23.02" y="74.56" text-anchor="middle" class="a">2</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 77.46l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 78.04l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M26.07 76.77l.12 0 .12.06.06.06.07.12.06.24 0 .31-.06.24-.07.12-.06.06-.12.06-.12 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.59 75.67l.79 0-.43.48.19 0 .12.07.06.06.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="78.09" class="b">D0</text>
+<text x="23.02" y="77.1" text-anchor="middle" class="a">3</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 80l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 80.58l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M26.5 80.58l-.73 0M26.13 80.58l0-1.27-.12.18-.12.12-.12.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M23.26 78.63l0 .85M22.95 78.15l-.3.91.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="80.64" class="b">D1</text>
+<text x="23.02" y="79.64" text-anchor="middle" class="a">4</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 82.54l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 83.12l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M25.77 81.97l.06-.06.12-.06.3 0 .12.06.07.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M23.32 80.75l-.61 0-.06.61.06-.06.12-.07.31 0 .12.07.06.06.06.12 0 .3-.06.12-.06.06-.12.06-.31 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="83.17" class="b">D2</text>
+<text x="23.02" y="82.18" text-anchor="middle" class="a">5</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 85.08l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 85.66l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M25.71 84.39l.79 0-.43.48.18 0 .12.06.07.06.06.13 0 .3-.06.12-.07.06-.12.06-.36 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M23.26 83.29l-.24 0-.13.06-.06.06-.12.18-.06.25 0 .48.06.12.06.06.12.06.25 0 .12-.06.06-.06.06-.12 0-.3-.06-.12-.06-.06-.12-.07-.25 0-.12.07-.06.06-.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="85.72" class="b">D3</text>
+<text x="23.02" y="84.72" text-anchor="middle" class="a">6</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 87.62l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.38 86.93l.72 0M24.74 88.2l0-1.27M25.41 86.93l.84 1.27M26.25 86.93l-.84 1.27"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.59 85.83l.85 0-.55 1.27"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="88.25" class="b">TX</text>
+<text x="23.02" y="87.26" text-anchor="middle" class="a">7</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 90.16l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M25.29 90.74l-.43-.61M24.56 90.74l0-1.27.48 0 .13.06.06.06.06.12 0 .18-.06.12-.06.06-.13.06-.48 0M25.71 89.47l.85 1.27M26.56 89.47l-.85 1.27"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.89 88.92l-.12-.07-.06-.06-.06-.12 0-.06.06-.12.06-.06.12-.06.25 0 .12.06.06.06.06.12 0 .06-.06.12-.06.06-.12.07-.25 0-.12.06-.06.06-.06.12 0 .24.06.12.06.06.12.06.25 0 .12-.06.06-.06.06-.12 0-.24-.06-.12-.06-.06-.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="90.8" class="b">RX</text>
+<text x="23.02" y="89.8" text-anchor="middle" class="a">8</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 92.7l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 93.28l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M26.37 92.43l0 .85M26.07 91.95l-.3.91.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.77 92.18l.25 0 .12-.06.06-.06.12-.18.06-.24 0-.49-.06-.12-.06-.06-.12-.06-.25 0-.12.06-.06.06-.06.12 0 .31.06.12.06.06.12.06.25 0 .12-.06.06-.06.06-.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="93.33" class="b">D4</text>
+<text x="23.02" y="92.34" text-anchor="middle" class="a">9</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 95.24l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 95.82l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M26.44 94.55l-.61 0-.06.6.06-.06.12-.06.3 0 .12.06.07.06.06.13 0 .3-.06.12-.07.06-.12.06-.3 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.77 94.72l-.72 0M22.41 94.72l0-1.27-.12.18-.12.12-.12.06M23.56 93.45l.12 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.12 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M31.16 82.06l0 1.03.06.12.06.06.13.06.24 0 .12-.06.06-.06.06-.12 0-1.03M32.43 82.18l.06-.06.13-.06.3 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M31.16 85.33l0-1.27.43.91.42-.91 0 1.27M33.34 85.21l-.06.06-.18.06-.12 0-.18-.06-.12-.12-.07-.12-.06-.24 0-.19.06-.24.07-.12.12-.12.18-.06.12 0 .18.06.06.06M33.88 84.06l0 1.03.07.12.06.06.12.06.24 0 .12-.06.06-.06.06-.12 0-1.03M35.4 84.6l-.12-.06-.06-.06-.06-.12 0-.06.06-.12.06-.06.12-.06.24 0 .12.06.06.06.06.12 0 .06-.06.12-.06.06-.12.06-.24 0-.12.06-.06.06-.06.13 0 .24.06.12.06.06.12.06.24 0 .12-.06.06-.06.06-.12 0-.24-.06-.13-.06-.06-.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="95.88" class="b">D5</text>
+<text x="23.02" y="94.88" text-anchor="middle" class="a">10</text>
+<text x="32.13" y="83.39" text-anchor="middle" class="b">U2</text>
+<text x="33.49" y="85.39" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">MCU8</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 22.38l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.38 21.69l.42 1.27.43-1.27M25.65 22.96l0-1.27.3 0 .18.06.12.12.06.12.06.24 0 .19-.06.24-.06.12-.12.12-.18.06-.3 0M26.92 22.96l0-1.27.3 0 .18.06.12.12.06.12.06.24 0 .19-.06.24-.06.12-.12.12-.18.06-.3 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M23.38 21.86l-.73 0M23.02 21.86l0-1.27-.13.18-.12.12-.12.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="23.02" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="b">VDD</text>
+<text x="23.02" y="22.02" text-anchor="middle" class="a">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 24.92l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M25.23 24.29l-.13-.06-.18 0-.18.06-.12.12-.06.12-.06.24 0 .19.06.24.06.12.12.12.18.06.12 0 .19-.06.06-.06 0-.42-.25 0M25.83 25.5l0-1.27.73 1.27 0-1.27M27.16 25.5l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.65 23.25l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.19-.73.72.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="25.55" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="b">GND</text>
+<text x="23.02" y="24.56" text-anchor="middle" class="a">2</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 27.46l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 28.04l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M26.07 26.77l.12 0 .12.06.06.06.07.12.06.24 0 .31-.06.24-.07.12-.06.06-.12.06-.12 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.59 25.67l.79 0-.43.48.19 0 .12.07.06.06.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="28.09" class="b">D0</text>
+<text x="23.02" y="27.1" text-anchor="middle" class="a">3</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 30l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 30.58l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M26.5 30.58l-.73 0M26.13 30.58l0-1.27-.12.18-.12.12-.12.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M23.26 28.63l0 .85M22.95 28.15l-.3.91.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="30.64" class="b">D1</text>
+<text x="23.02" y="29.64" text-anchor="middle" class="a">4</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 32.54l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 33.12l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M25.77 31.97l.06-.06.12-.06.3 0 .12.06.07.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M23.32 30.75l-.61 0-.06.61.06-.06.12-.07.31 0 .12.07.06.06.06.12 0 .3-.06.12-.06.06-.12.06-.31 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="33.17" class="b">D2</text>
+<text x="23.02" y="32.18" text-anchor="middle" class="a">5</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 35.08l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 35.66l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M25.71 34.39l.79 0-.43.48.18 0 .12.06.07.06.06.13 0 .3-.06.12-.07.06-.12.06-.36 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M23.26 33.29l-.24 0-.13.06-.06.06-.12.18-.06.25 0 .48.06.12.06.06.12.06.25 0 .12-.06.06-.06.06-.12 0-.3-.06-.12-.06-.06-.12-.07-.25 0-.12.07-.06.06-.06.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="35.72" class="b">D3</text>
+<text x="23.02" y="34.72" text-anchor="middle" class="a">6</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 37.62l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.38 36.93l.72 0M24.74 38.2l0-1.27M25.41 36.93l.84 1.27M26.25 36.93l-.84 1.27"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.59 35.83l.85 0-.55 1.27"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="38.26" class="b">TX</text>
+<text x="23.02" y="37.26" text-anchor="middle" class="a">7</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 40.16l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M25.29 40.74l-.43-.61M24.56 40.74l0-1.27.48 0 .13.06.06.06.06.12 0 .18-.06.12-.06.06-.13.06-.48 0M25.71 39.47l.85 1.27M26.56 39.47l-.85 1.27"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.89 38.92l-.12-.07-.06-.06-.06-.12 0-.06.06-.12.06-.06.12-.06.25 0 .12.06.06.06.06.12 0 .06-.06.12-.06.06-.12.07-.25 0-.12.06-.06.06-.06.12 0 .24.06.12.06.06.12.06.25 0 .12-.06.06-.06.06-.12 0-.24-.06-.12-.06-.06-.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="40.8" class="b">RX</text>
+<text x="23.02" y="39.8" text-anchor="middle" class="a">8</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 42.7l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 43.28l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M26.37 42.43l0 .85M26.07 41.95l-.3.91.79 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.77 42.18l.25 0 .12-.06.06-.06.12-.18.06-.24 0-.49-.06-.12-.06-.06-.12-.06-.25 0-.12.06-.06.06-.06.12 0 .31.06.12.06.06.12.06.25 0 .12-.06.06-.06.06-.12"/>
-</g>
-</g>
-<g style="fill:none; stroke:#E8C452; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="24.16" y="43.34" class="b">D4</text>
+<text x="23.02" y="42.34" text-anchor="middle" class="a">9</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
 <path d="M23.65 45.24l-1.27 0"/>
 </g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M24.56 45.82l0-1.27.3 0 .18.06.13.12.06.12.06.24 0 .19-.06.24-.06.12-.13.12-.18.06-.3 0M26.44 44.55l-.61 0-.06.6.06-.06.12-.06.3 0 .12.06.07.06.06.13 0 .3-.06.12-.07.06-.12.06-.3 0-.12-.06-.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M22.77 44.72l-.72 0M22.41 44.72l0-1.27-.12.18-.12.12-.12.06M23.56 43.45l.12 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.12 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M31.16 32.06l0 1.03.06.12.06.06.13.06.24 0 .12-.06.06-.06.06-.12 0-1.03M33.16 33.33l-.73 0M32.8 33.33l0-1.27-.12.18-.13.12-.12.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#D0D0D0; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M31.16 35.33l0-1.27.43.91.42-.91 0 1.27M33.34 35.21l-.06.06-.18.06-.12 0-.18-.06-.12-.12-.07-.12-.06-.24 0-.19.06-.24.07-.12.12-.12.18-.06.12 0 .18.06.06.06M33.88 34.06l0 1.03.07.12.06.06.12.06.24 0 .12-.06.06-.06.06-.12 0-1.03M35.4 34.6l-.12-.06-.06-.06-.06-.12 0-.06.06-.12.06-.06.12-.06.24 0 .12.06.06.06.06.12 0 .06-.06.12-.06.06-.12.06-.24 0-.12.06-.06.06-.06.13 0 .24.06.12.06.06.12.06.24 0 .12-.06.06-.06.06-.12 0-.24-.06-.13-.06-.06-.12-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M177.76 33.56l.97 0M178.25 34.04l0-.97M179.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M180.36 32.77l.43 1.27.42-1.27M181.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M197.76 33.56l.97 0M198.25 34.04l0-.97M199.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M200.36 32.77l.43 1.27.42-1.27M201.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M209.79 26.3l-.06.06-.18.06-.12 0-.19-.06-.12-.12-.06-.12-.06-.24 0-.19.06-.24.06-.12.12-.12.19-.06.12 0 .18.06.06.06M210.21 25.15l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.47 45.11l.61 0M21.35 45.47l.43-1.27.42 1.27M23.23 44.2l-.61 0-.06.61.06-.07.12-.06.31 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.31 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M159.49 25.76l.18.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.07-.43 0M160.27 25.27l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M157.76 33.56l.97 0M158.25 34.04l0-.97M159.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M160.36 32.77l.43 1.27.42-1.27M161.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M169.49 25.76l.18.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.07-.43 0M170.21 25.15l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M167.76 33.56l.97 0M168.25 34.04l0-.97M169.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M170.36 32.77l.43 1.27.42-1.27M171.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.47 42.57l.61 0M21.35 42.93l.43-1.27.42 1.27M23.17 42.08l0 .85M22.86 41.6l-.3.91.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M21.47 34.95l.61 0M21.35 35.31l.43-1.27.42 1.27M22.5 34.04l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M179.79 26.3l-.06.06-.18.06-.12 0-.19-.06-.12-.12-.06-.12-.06-.24 0-.19.06-.24.06-.12.12-.12.19-.06.12 0 .18.06.06.06M180.57 25.15l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M199.79 26.3l-.06.06-.18.06-.12 0-.19-.06-.12-.12-.06-.12-.06-.24 0-.19.06-.24.06-.12.12-.12.19-.06.12 0 .18.06.06.06M200.27 25.27l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M189.79 26.3l-.06.06-.18.06-.12 0-.19-.06-.12-.12-.06-.12-.06-.24 0-.19.06-.24.06-.12.12-.12.19-.06.12 0 .18.06.06.06M191 26.42l-.73 0M190.64 26.42l0-1.27-.13.18-.12.12-.12.06"/>
-</g>
-<g class="stroked-text">
-<path d="M187.76 33.56l.97 0M188.25 34.04l0-.97M189.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M190.36 32.77l.43 1.27.42-1.27M191.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.47 32.41l.61 0M21.35 32.77l.43-1.27.42 1.27M22.56 31.62l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M21.47 27.33l.61 0M21.35 27.69l.43-1.27.42 1.27M22.86 26.42l.12 0 .13.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.13.06-.12 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M129.09 26.06l.61 0M128.97 26.42l.43-1.27.42 1.27M130.85 25.15l-.61 0-.06.61.06-.07.12-.06.31 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.31 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.41 23.94l-.12-.06-.18 0-.18.06-.12.12-.06.12-.06.24 0 .19.06.24.06.12.12.12.18.06.12 0 .18-.06.06-.06 0-.42-.24 0M22.02 25.15l0-1.27.72 1.27 0-1.27M23.35 25.15l0-1.27.3 0 .18.06.12.12.06.12.06.24 0 .19-.06.24-.06.12-.12.12-.18.06-.3 0"/>
-</g>
-<g class="stroked-text">
-<path d="M139.49 25.76l.18.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.07-.43 0M140.57 25.15l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M119.09 26.06l.61 0M118.97 26.42l.43-1.27.42 1.27M120.79 25.57l0 .85M120.48 25.09l-.3.91.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M117.76 33.56l.97 0M118.25 34.04l0-.97M119.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M120.36 32.77l.43 1.27.42-1.27M121.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M127.76 33.56l.97 0M128.25 34.04l0-.97M129.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M130.36 32.77l.43 1.27.42-1.27M131.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M20.14 22.13l.97 0M20.63 22.61l0-.97M21.59 21.34l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M22.74 21.34l.43 1.27.42-1.27M23.89 21.34l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.41 73.94l-.12-.06-.18 0-.18.06-.12.12-.06.12-.06.24 0 .19.06.24.06.12.12.12.18.06.12 0 .18-.06.06-.06 0-.42-.24 0M22.02 75.15l0-1.27.72 1.27 0-1.27M23.35 75.15l0-1.27.3 0 .18.06.12.12.06.12.06.24 0 .19-.06.24-.06.12-.12.12-.18.06-.3 0"/>
-</g>
-<g class="stroked-text">
-<path d="M22.17 90.27l-.06.06-.18.06-.12 0-.19-.06-.12-.12-.06-.12-.06-.24 0-.19.06-.24.06-.12.12-.12.19-.06.12 0 .18.06.06.06M23.38 90.39l-.73 0M23.02 90.39l0-1.27-.13.18-.12.12-.12.06"/>
-</g>
-<g class="stroked-text">
-<path d="M22.17 92.81l-.06.06-.18.06-.12 0-.19-.06-.12-.12-.06-.12-.06-.24 0-.19.06-.24.06-.12.12-.12.19-.06.12 0 .18.06.06.06M22.65 91.78l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M22.17 95.35l-.06.06-.18.06-.12 0-.19-.06-.12-.12-.06-.12-.06-.24 0-.19.06-.24.06-.12.12-.12.19-.06.12 0 .18.06.06.06M22.59 94.2l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.87 84.65l.18.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.07-.43 0M22.59 84.04l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.87 82.11l.18.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.07-.43 0M22.65 81.62l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M99.09 26.06l.61 0M98.97 26.42l.43-1.27.42 1.27M100.18 25.27l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M107.76 33.56l.97 0M108.25 34.04l0-.97M109.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M110.36 32.77l.43 1.27.42-1.27M111.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M109.09 26.06l.61 0M108.97 26.42l.43-1.27.42 1.27M110.12 25.15l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.87 77.03l.18.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.07-.43 0M22.95 76.42l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M89.09 26.06l.61 0M88.97 26.42l.43-1.27.42 1.27M90.91 26.42l-.73 0M90.54 26.42l0-1.27-.12.18-.12.12-.12.06"/>
-</g>
-<g class="stroked-text">
-<path d="M97.76 33.56l.97 0M98.25 34.04l0-.97M99.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M100.36 32.77l.43 1.27.42-1.27M101.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M22.17 87.73l-.06.06-.18.06-.12 0-.19-.06-.12-.12-.06-.12-.06-.24 0-.19.06-.24.06-.12.12-.12.19-.06.12 0 .18.06.06.06M22.95 86.58l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M77.76 33.56l.97 0M78.25 34.04l0-.97M79.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M80.36 32.77l.43 1.27.42-1.27M81.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M87.76 33.56l.97 0M88.25 34.04l0-.97M89.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M90.36 32.77l.43 1.27.42-1.27M91.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M79.09 26.06l.61 0M78.97 26.42l.43-1.27.42 1.27M80.48 25.15l.12 0 .13.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.13.06-.12 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.47 29.87l.61 0M21.35 30.23l.43-1.27.42 1.27M23.29 30.23l-.73 0M22.92 30.23l0-1.27-.12.18-.12.12-.12.06"/>
-</g>
-<g class="stroked-text">
-<path d="M137.76 33.56l.97 0M138.25 34.04l0-.97M139.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M140.36 32.77l.43 1.27.42-1.27M141.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M20.14 72.13l.97 0M20.63 72.61l0-.97M21.59 71.34l.79 0-.42.48.18 0 .12.06.06.06.06.13 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M22.74 71.34l.43 1.27.42-1.27M23.89 71.34l.79 0-.43.48.19 0 .12.06.06.06.06.13 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M149.49 25.76l.18.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.07-.43 0M151 26.42l-.73 0M150.64 26.42l0-1.27-.13.18-.12.12-.12.06"/>
-</g>
-<g class="stroked-text">
-<path d="M147.76 33.56l.97 0M148.25 34.04l0-.97M149.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M150.36 32.77l.43 1.27.42-1.27M151.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M21.87 79.57l.18.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.07-.43 0M23.38 80.23l-.73 0M23.02 80.23l0-1.27-.13.18-.12.12-.12.06"/>
-</g>
-<g class="stroked-text">
-<path d="M207.76 33.56l.97 0M208.25 34.04l0-.97M209.21 32.77l.79 0-.42.48.18 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.36 0-.13-.06-.06-.06M210.36 32.77l.43 1.27.42-1.27M211.51 32.77l.79 0-.43.48.19 0 .12.06.06.07.06.12 0 .3-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-</g>
+<text x="24.16" y="45.88" class="b">D5</text>
+<text x="23.02" y="44.88" text-anchor="middle" class="a">10</text>
+<text x="32.13" y="33.38" text-anchor="middle" class="b">U1</text>
+<text x="33.49" y="35.38" textLength="5.46" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">MCU8</text>
+<text x="180" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="200" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="210" y="26.48" text-anchor="middle" class="b">C3</text>
+<text x="22.38" y="45.53" text-anchor="middle" class="b">A5</text>
+<text x="160" y="26.48" text-anchor="middle" class="b">B2</text>
+<text x="160" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="170" y="26.48" text-anchor="middle" class="b">B3</text>
+<text x="170" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="22.38" y="42.99" text-anchor="middle" class="b">A4</text>
+<text x="22.38" y="35.37" text-anchor="middle" class="b">A3</text>
+<text x="180" y="26.48" text-anchor="middle" class="b">C0</text>
+<text x="200" y="26.48" text-anchor="middle" class="b">C2</text>
+<text x="190" y="26.48" text-anchor="middle" class="b">C1</text>
+<text x="190" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="22.38" y="32.83" text-anchor="middle" class="b">A2</text>
+<text x="22.38" y="27.75" text-anchor="middle" class="b">A0</text>
+<text x="130" y="26.48" text-anchor="middle" class="b">A5</text>
+<text x="22.38" y="25.21" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">GND</text>
+<text x="140" y="26.48" text-anchor="middle" class="b">B0</text>
+<text x="120" y="26.48" text-anchor="middle" class="b">A4</text>
+<text x="120" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="130" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="22.38" y="22.67" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="22.38" y="75.21" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">GND</text>
+<text x="22.38" y="90.45" text-anchor="middle" class="b">C1</text>
+<text x="22.38" y="92.99" text-anchor="middle" class="b">C2</text>
+<text x="22.38" y="95.53" text-anchor="middle" class="b">C3</text>
+<text x="22.38" y="85.37" text-anchor="middle" class="b">B3</text>
+<text x="22.38" y="82.83" text-anchor="middle" class="b">B2</text>
+<text x="100" y="26.48" text-anchor="middle" class="b">A2</text>
+<text x="110" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="110" y="26.48" text-anchor="middle" class="b">A3</text>
+<text x="22.38" y="77.75" text-anchor="middle" class="b">B0</text>
+<text x="90" y="26.48" text-anchor="middle" class="b">A1</text>
+<text x="100" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="22.38" y="87.91" text-anchor="middle" class="b">C0</text>
+<text x="80" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="90" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="80" y="26.48" text-anchor="middle" class="b">A0</text>
+<text x="22.38" y="30.29" text-anchor="middle" class="b">A1</text>
+<text x="140" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="22.38" y="72.67" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="150" y="26.48" text-anchor="middle" class="b">B1</text>
+<text x="150" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
+<text x="22.38" y="80.29" text-anchor="middle" class="b">B1</text>
+<text x="210" y="34.1" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="b">+3V3</text>
 </svg>

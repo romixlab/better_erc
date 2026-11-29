@@ -1,36 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="115.95mm" height="66.24mm" viewBox="36.6400 45.0172 115.9500 66.2423">
-<g style="fill:none; stroke:#50BFBE; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M53.93 107.26l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M55.44 105.99l.25 0 .12.06.12.12.06.24 0 .43-.06.24-.12.12-.12.06-.25 0-.12-.06-.12-.12-.06-.24 0-.43.06-.24.12-.12.12-.06M57.26 107.26l-.42-.61M56.53 107.26l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M57.62 105.99l.73 0M57.99 107.26l0-1.27"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="115.95mm" height="66.24mm" viewBox="36.6400 45.0172 115.9500 66.2423" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
+<style>.a{fill:#50BFBE}.b{fill:#ECECEC}</style>
+<text x="53.53" y="107.31" textLength="5.04" lengthAdjust="spacingAndGlyphs" class="a">PORT</text>
+<g style="fill:none;stroke:#50BFBE;stroke-width:0.1524;">
+<path style="fill:none; stroke:#50BFBE; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 52.07,106.68 52.7,107.31 53.34,107.31 53.34,106.05 52.7,106.05 Z" />
 </g>
-<path style="fill:none; 
-stroke:#50BFBE; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 52.07,106.68
-52.7,107.31
-53.34,107.31
-53.34,106.05
-52.7,106.05
-Z" />
-</g>
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M110.83 50.23l.18.06.31 0 .12-.06.06-.06.06-.12 0-.13-.06-.12-.06-.06-.12-.06-.25-.06-.12-.06-.06-.06-.06-.12 0-.12.06-.12.06-.06.12-.06.31 0 .18.06M111.92 49.02l.73 0M112.28 50.29l0-1.27M113.07 49.62l.42 0M113.67 50.29l-.6 0 0-1.27.6 0M114.22 50.29l0-1.27.48 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.48 0M115.43 49.92l.6 0M115.31 50.29l.42-1.27.42 1.27"/>
-</g>
-<g class="stroked-text">
-<path d="M133.69 52.77l.18.06.31 0 .12-.06.06-.06.06-.12 0-.13-.06-.12-.06-.06-.12-.06-.25-.06-.12-.06-.06-.06-.06-.12 0-.12.06-.12.06-.06.12-.06.31 0 .18.06M134.78 51.56l.73 0M135.14 52.83l0-1.27M135.93 52.16l.42 0M136.53 52.83l-.6 0 0-1.27.6 0M137.08 52.83l0-1.27.48 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.48 0M138.77 52.16l.18.06.06.06.06.12 0 .19-.06.12-.06.06-.12.06-.48 0 0-1.27.42 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.06-.42 0"/>
-</g>
-<g class="stroked-text">
-<path d="M51.93 50.29l-.43-.61M51.2 50.29l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M52.71 49.02l.25 0 .12.06.12.12.06.24 0 .42-.06.25-.12.12-.12.06-.25 0-.12-.06-.12-.12-.06-.25 0-.42.06-.24.12-.12.12-.06M53.68 49.02l.3 1.27.25-.91.24.91.3-1.27M55.19 49.92l.61 0M55.07 50.29l.43-1.27.42 1.27"/>
-</g>
-<g class="stroked-text">
-<path d="M64.63 52.83l-.43-.61M63.9 52.83l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M65.41 51.56l.25 0 .12.06.12.12.06.24 0 .42-.06.25-.12.12-.12.06-.25 0-.12-.06-.12-.12-.06-.25 0-.42.06-.24.12-.12.12-.06M66.38 51.56l.3 1.27.25-.91.24.91.3-1.27M68.38 52.16l.18.06.06.06.06.12 0 .19-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.06-.43 0"/>
-</g>
-<g class="stroked-text">
-<path d="M47.98 101.09l-.61 0 0-1.27M48.64 99.82l.25 0 .12.06.12.12.06.24 0 .42-.06.25-.12.12-.12.06-.25 0-.12-.06-.12-.12-.06-.25 0-.42.06-.24.12-.12.12-.06M50.46 100.97l-.06.06-.18.06-.12 0-.19-.06-.12-.12-.06-.13-.06-.24 0-.18.06-.24.06-.12.12-.12.19-.06.12 0 .18.06.06.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="110.49" y="50.45" textLength="5.89" lengthAdjust="spacingAndGlyphs" class="b">STEPA</text>
+<text x="133.35" y="52.99" textLength="6.07" lengthAdjust="spacingAndGlyphs" class="b">STEPB</text>
+<text x="50.8" y="50.45" textLength="5.34" lengthAdjust="spacingAndGlyphs" class="b">ROWA</text>
+<text x="63.5" y="52.99" textLength="5.53" lengthAdjust="spacingAndGlyphs" class="b">ROWB</text>
+<text x="50.8" y="101.25" textLength="3.83" lengthAdjust="spacingAndGlyphs" text-anchor="end" class="b">LOC</text>
+<g style="fill:none;stroke:#9A9A9A;stroke-width:0.1524;">
 <path d="M110.49 50.8l15.24 0M133.35 53.34l15.24 0M40.64 50.8l35.56 0M40.64 53.34l35.56 0M40.64 101.6l10.16 0M40.64 106.68l11.43 0"/>
 </g>
 </svg>

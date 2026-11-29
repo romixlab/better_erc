@@ -76,7 +76,7 @@ const PICTURE_OPTIONS: &[&str] = &[
 ];
 
 /// What is done to a picture after kicad-cli draws it, in the cache key: a change here draws every picture again
-const PICTURE_STEPS: &str = "crop 4 mm, shrink 0.01 mm, relative steps, joined groups";
+const PICTURE_STEPS: &str = "crop 4 mm, shrink 0.01 mm, relative steps, joined groups, text as text, groups written lazily, colour classes";
 
 /// Netlists and pictures of what changed: what `just netlists` does, on purpose.
 pub fn generate_netlists(themes: &Themes) -> Result<(), PictureError> {

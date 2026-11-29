@@ -1,40 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="118.49mm" height="38.34mm" viewBox="16.3200 34.2417 118.4900 38.3383">
-<g style="fill:none; stroke:#ECECEC; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M20.72 50.29l0-1.27.73 1.27 0-1.27M21.99 49.92l.61 0M21.87 50.29l.42-1.27.43 1.27"/>
-</g>
-<g class="stroked-text">
-<path d="M121.72 66.86l-.12-.06-.18 0-.19.06-.12.12-.06.12-.06.24 0 .18.06.24.06.13.12.12.19.06.12 0 .18-.06.06-.06 0-.43-.24 0M122.87 67.22l0 .85M122.56 66.74l-.3.9.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M120.45 64.32l-.12-.06-.18 0-.19.06-.12.12-.06.12-.06.24 0 .18.06.24.06.13.12.12.19.06.12 0 .18-.06.06-.06 0-.43-.24 0M120.93 64.26l.79 0-.43.48.19 0 .12.06.06.06.06.12 0 .31-.06.12-.06.06-.12.06-.37 0-.12-.06-.06-.06"/>
-</g>
-<g class="stroked-text">
-<path d="M120.45 61.78l-.12-.06-.18 0-.19.06-.12.12-.06.12-.06.24 0 .18.06.24.06.13.12.12.19.06.12 0 .18-.06.06-.06 0-.43-.24 0M120.99 61.84l.06-.06.12-.06.31 0 .12.06.06.06.06.12 0 .12-.06.18-.73.73.79 0"/>
-</g>
-<g class="stroked-text">
-<path d="M120.45 59.24l-.12-.06-.18 0-.19.06-.12.12-.06.12-.06.24 0 .18.06.24.06.13.12.12.19.06.12 0 .18-.06.06-.06 0-.43-.24 0M121.72 60.45l-.73 0M121.35 60.45l0-1.27-.12.18-.12.12-.12.06"/>
-</g>
-<g class="stroked-text">
-<path d="M80.77 56.14l0 .61-1.27 0M79.5 55.9l1.27-.42-1.27-.43"/>
-</g>
-<g class="stroked-text">
-<path d="M78.23 39.63l0 .61-1.27 0M76.96 39.33l1.27-.3-.91-.24.91-.25-1.27-.3"/>
-</g>
-<g class="stroked-text">
-<path d="M45.21 46.59l-1.27 0 1.27-.73-1.27 0M45.21 45.26l-1.27 0 0-.31.06-.18.12-.12.12-.06.24-.06.18 0 .24.06.13.06.12.12.06.18 0 .31"/>
-</g>
-<g class="stroked-text">
-<path d="M41.04 52.83l0-1.27.73 1.27 0-1.27M42.8 52.16l.18.06.06.06.06.12 0 .19-.06.12-.06.06-.12.06-.49 0 0-1.27.43 0 .12.06.06.06.06.12 0 .12-.06.12-.06.06-.12.06-.43 0"/>
-</g>
-<g class="stroked-text">
-<path d="M24.89 60.56l-1.27 0 1.27-.73-1.27 0M24.77 58.5l.06.06.06.18 0 .12-.06.19-.12.12-.13.06-.24.06-.18 0-.24-.06-.12-.06-.12-.12-.06-.19 0-.12.06-.18.06-.06"/>
-</g>
-</g>
-<g style="fill:none; stroke:#9A9A9A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<svg xmlns="http://www.w3.org/2000/svg" width="118.49mm" height="38.34mm" viewBox="16.3200 34.2417 118.4900 38.3383" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
+<style>.a{fill:#ECECEC}</style>
+<text x="20.32" y="50.45" class="a">NA</text>
+<text x="120.65" y="68.23" class="a">G4</text>
+<text x="119.38" y="65.69" class="a">G3</text>
+<text x="119.38" y="63.15" class="a">G2</text>
+<text x="119.38" y="60.61" class="a">G1</text>
+<text transform="rotate(-90 80.93 57.15)" x="80.93" y="57.15" class="a">LV</text>
+<text transform="rotate(-90 78.39 40.64)" x="78.39" y="40.64" class="a">LW</text>
+<text transform="rotate(-90 45.37 46.99)" x="45.37" y="46.99" class="a">ND</text>
+<text x="40.64" y="52.99" class="a">NB</text>
+<text transform="rotate(-90 25.05 60.96)" x="25.05" y="60.96" class="a">NC</text>
+<g style="fill:none;stroke:#9A9A9A;stroke-width:0.1524;">
 <path d="M78.74 40.64l0 5.08M45.72 46.99l0 5.08M78.74 45.72l12.7 0M81.28 45.72l0 3.81M76.2 54.61l3.81 0M81.28 52.07l0 5.08M40.64 53.34l10.16 0M119.38 60.96l11.43 0M119.38 63.5l11.43 0M119.38 66.04l11.43 0M25.4 52.07l0 8.89M120.65 68.58l10.16 0M20.32 50.8l10.16 0"/>
 </g>
-<g style="fill:#D0D0D0; fill-opacity:1.0000; stroke:none;">
+<g style="fill:#D0D0D0;stroke:none;">
 <circle cx="81.28" cy="45.72" r="0.46" />
 </g>
 </svg>

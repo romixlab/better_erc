@@ -1,72 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="26.04mm" height="37.84mm" viewBox="55.4081 32.1395 26.0409 37.8450">
-<g style="fill:#000000; fill-opacity:1.0000;stroke:#000000; stroke-opacity:1.0000; stroke-linecap:round; stroke-linejoin:round;" transform="translate(0 0) scale(1 1)">
-<path style="fill:none; 
-stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 60.96,60.96
-60.96,62.23
-62.23,62.23
-60.96,63.5
-59.69,62.23
-60.96,62.23
-" />
+<svg xmlns="http://www.w3.org/2000/svg" width="26.04mm" height="37.84mm" viewBox="55.4081 32.1395 26.0409 37.8450" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
+<style>.a{fill:#4A4A4A}.b{fill:#1A1A1A}</style>
+<g style="fill:#000000;stroke:#000000;stroke-opacity:1.0000;">
+<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.96,60.96 60.96,62.23 62.23,62.23 60.96,63.5 59.69,62.23 60.96,62.23 " />
 </g>
-<g style="fill:none; stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
 <path d="M60.96 60.96l0 0"/>
 </g>
-<g style="fill:none; stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M60.13 64.78l-.12-.07-.18 0-.18.07-.12.12-.06.12-.06.24 0 .18.06.24.06.12.12.12.18.06.12 0 .18-.06.06-.06 0-.42-.24 0M60.74 65.98l0-1.27.72 1.27 0-1.27M62.07 65.98l0-1.27.3 0 .18.07.12.12.06.12.06.24 0 .18-.06.24-.06.12-.12.12-.18.06-.3 0"/>
-</g>
-</g>
-<g style="fill:none; stroke:#C8141C; stroke-width:0.2540; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="61.1" y="66.04" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">GND</text>
+<g style="fill:none;stroke:#C8141C;stroke-width:0.2540;">
 <rect x="59.94" y="48.26" width="2.03" height="5.08" rx="0" />
 </g>
-<g style="fill:none; stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
 <path d="M60.96 48.26l0-2.54M60.96 53.34l0 2.54"/>
 </g>
-<g style="fill:none; stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M64.64 50.11l-.42-.61M63.91 50.11l0-1.27.49 0 .12.06.06.06.06.12 0 .18-.06.12-.06.06-.12.06-.49 0M65.85 50.11l-.73 0M65.49 50.11l0-1.27-.13.18-.12.12-.12.06"/>
+<text x="64.85" y="50.16" text-anchor="middle" class="b">R1</text>
+<text x="65.33" y="52.7" textLength="3.65" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">10k</text>
+<g style="fill:none;stroke:#4A4A4A;stroke-width:0.1524;">
+<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.2,39.37 60.96,38.1 " />
+<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.96,38.1 61.72,39.37 " />
+<path style="fill:none; stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;fill:none" d="M 60.96,40.64 60.96,38.1 " />
 </g>
-</g>
-<g style="fill:none; stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M64.58 52.65l-.73 0M64.22 52.65l0-1.27-.12.18-.13.12-.12.06M65.36 51.38l.13 0 .12.06.06.06.06.12.06.24 0 .31-.06.24-.06.12-.06.06-.12.06-.13 0-.12-.06-.06-.06-.06-.12-.06-.24 0-.31.06-.24.06-.12.06-.06.12-.06M66.33 52.65l0-1.27M66.45 52.17l.37.48M66.82 51.8l-.49.49"/>
-</g>
-<path style="fill:none; 
-stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 60.2,39.37
-60.96,38.1
-" />
-<path style="fill:none; 
-stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 60.96,38.1
-61.72,39.37
-" />
-<path style="fill:none; 
-stroke:#C8141C; stroke-width:0.1524; stroke-opacity:1; 
-stroke-linecap:round; stroke-linejoin:round;fill:none"
-d="M 60.96,40.64
-60.96,38.1
-" />
-</g>
-<g style="fill:none; stroke:#966C00; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<g style="fill:none;stroke:#966C00;stroke-width:0.1524;">
 <path d="M60.96 40.64l0 0"/>
 </g>
-<g style="fill:none; stroke:#4A4A4A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M59.47 36.93l.97 0M59.95 37.41l0-.97M61.65 36.14l-.61 0-.06.6.06-.06.12-.06.3 0 .13.06.06.06.06.13 0 .3-.06.12-.06.06-.13.06-.3 0-.12-.06-.06-.06M62.07 36.14l.42 1.27.43-1.27"/>
-</g>
-</g>
-<g style="fill:none; stroke:#5A5A5A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
+<text x="61.1" y="37.47" textLength="4.07" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="a">+5V</text>
+<g style="fill:none;stroke:#5A5A5A;stroke-width:0.1524;">
 <path d="M60.96 55.88l0 5.08M60.96 40.64l0 5.08"/>
 </g>
-<g style="fill:none; stroke:#1A1A1A; stroke-width:0.1524; stroke-opacity:1; stroke-linecap:round; stroke-linejoin:round;">
-<g class="stroked-text">
-<path d="M64.14 50.39l.25 0 .12.06.12.12.06.24 0 .42-.06.25-.12.12-.12.06-.25 0-.12-.06-.12-.12-.06-.25 0-.42.06-.24.12-.12.12-.06M65.11 50.81l.3.85.31-.85M66.68 51.6l-.12.06-.24 0-.12-.06-.06-.12 0-.49.06-.12.12-.06.24 0 .12.06.06.12 0 .12-.6.12M67.29 51.66l0-.85M67.29 51.05l.06-.12.06-.06.12-.06.12 0M68.86 50.81l.49 0M69.04 50.39l0 1.09.06.12.12.06.13 0M69.77 51.66l0-1.27M70.31 51.66l0-.67-.06-.12-.12-.06-.18 0-.12.06-.06.06M71.4 51.6l-.12.06-.24 0-.12-.06-.06-.12 0-.49.06-.12.12-.06.24 0 .12.06.06.12 0 .12-.6.12M72.85 50.81l.31.85.3-.85M74.49 51.66l0-.67-.06-.12-.13-.06-.24 0-.12.06M74.49 51.6l-.13.06-.3 0-.12-.06-.06-.12 0-.13.06-.12.12-.06.3 0 .13-.06M75.27 51.66l-.12-.06-.06-.12 0-1.09M76.3 50.81l0 .85M75.76 50.81l0 .67.06.12.12.06.18 0 .12-.06.06-.06M77.39 51.6l-.12.06-.24 0-.13-.06-.06-.12 0-.49.06-.12.13-.06.24 0 .12.06.06.12 0 .12-.61.12"/>
-</g>
-</g>
+<text x="63.5" y="51.82" textLength="14.29" lengthAdjust="spacingAndGlyphs" class="b">Over the value</text>
 </svg>
