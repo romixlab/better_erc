@@ -357,6 +357,15 @@ impl Styles {
     }
 }
 
+impl Finding {
+    /// The finding as the text report writes it, without colours: severity, check, message, subjects, facts, fix
+    pub fn to_text(&self) -> String {
+        let mut out = String::new();
+        write_finding(&mut out, self, &Styles::new(false));
+        out
+    }
+}
+
 fn write_finding(out: &mut String, f: &Finding, st: &Styles) {
     let estimate = match f.confidence {
         Confidence::Estimate => " (estimate)",

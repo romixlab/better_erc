@@ -28,12 +28,15 @@ nav = [
         { "Signal levels" = "signal-levels.md" },
         { "Developing better_erc" = "development.md" },
     ] },
-    # berc:checks-nav
+    # berc:checks-nav (written by `just book`, do not edit by hand)
     { "Checks" = [
         { "Catalogue" = "checks.md" },
         { "Power input and output protection" = "checks/pin.md" },
         { "Rails and regulators" = "checks/rail.md" },
-        { "Decoupling and datasheet passives" = "checks/dec.md" },
+        { "Decoupling and datasheet passives" = [
+            "checks/dec.md",
+            { "DEC-4 Caution against ferrite beads without measurements" = "checks/dec/dec-4.md" },
+        ] },
         { "Sequencing, enables, inrush, discharge" = "checks/seq.md" },
         { "Grounds and isolation" = "checks/gnd.md" },
         { "MOSFETs, switches and drivers" = "checks/drv.md" },
@@ -48,13 +51,19 @@ nav = [
         { "Pin functions" = "checks/mux.md" },
         { "Boot modes and strapping pins" = "checks/boot.md" },
         { "Clocks and reset" = "checks/clk.md" },
-        { "I2C" = "checks/i2c.md" },
+        { "I2C" = [
+            "checks/i2c.md",
+            { "I2C-7 Series tie resistor on an I2C line too high (over 100 Ω)" = "checks/i2c/i2c-7.md" },
+        ] },
         { "UART, SPI, CAN, RS-485, LVDS and whole-bus checks" = "checks/ser.md" },
         { "Ethernet" = "checks/eth.md" },
         { "Memory (DDR, eMMC, SD, flash)" = "checks/mem.md" },
         { "High speed" = "checks/hs.md" },
         { "RF" = "checks/rf.md" },
-        { "USB and Type-C" = "checks/usb.md" },
+        { "USB and Type-C" = [
+            "checks/usb.md",
+            { "USB-1 Type-C without 5k1" = "checks/usb/usb-1.md" },
+        ] },
         { "Connector protection and pinout" = "checks/conn.md" },
         { "Analog and sensing" = "checks/ana.md" },
         { "Ratings and derating" = "checks/rate.md" },

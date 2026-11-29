@@ -1527,6 +1527,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "erc_book"
+version = "0.6.8"
+dependencies = [
+ "erc_cases",
+ "erc_checks",
+]
+
+[[package]]
 name = "erc_cases"
 version = "0.6.8"
 dependencies = [

@@ -1,0 +1,14 @@
+[package]
+name = "erc_book"
+description = "Writes the book's check pages: each check's explanation, settings and test schematics with what better_erc finds on them"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+publish = false
+
+[dependencies]
+erc_cases = { path = "../test_schematics/cases" }
+erc_checks = { path = "../erc_checks" }

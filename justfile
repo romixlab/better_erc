@@ -128,12 +128,17 @@ kicad-fixtures:
     {{ kicad }}:10.0 kicad-cli sch export netlist -o alias.kicad10.net alias.kicad_sch
     {{ kicad }}:10.0 kicad-cli sch export netlist -o alias_pro.kicad10.net alias_pro.kicad_sch
 
+# The book's check pages (docs/checks/<category>/), their test schematics' pictures and the checks' nav in
+# zensical.toml, from the catalogue, the checks' metadata and a run of every test schematic (erc_book)
+book:
+    cargo run -q -p erc_book -- docs --only I2C-7,DEC-4,USB-1
+
 # Serve the book at http://localhost:8000
-docs: docs-assets
+docs: book docs-assets
     uv run zensical serve
 
 # Build the book strict into site/
-docs-build: docs-assets
+docs-build: book docs-assets
     uv run zensical build --clean --strict
 
 # What the book needs beside its pages, none of it in git: the logo files in docs/assets/logo, the book kit's
