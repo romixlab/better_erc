@@ -1,11 +1,12 @@
 //! Exports the test schematics in `test_schematics/sources` to netlists (cached by content hash in
-//! `test_schematics/generated_netlists`, gitignored) and SVG pictures (`generated_pictures`, committed) with
-//! kicad-cli. Tests call [`get_netlist_path`], which exports the netlists first, once per test process, and leaves
+//! `test_schematics/generated_netlists`, gitignored) and SVG pictures (`docs/assets/schematics`, committed: the
+//! book shows them on the check pages, cropped to what they draw) with kicad-cli. Tests call [`get_netlist_path`], which exports the netlists first, once per test process, and leaves
 //! the tracked pictures alone; `just netlists` ([`generate_netlists`]) exports the pictures too, the one way they
 //! change. Which pictures are current is remembered in `generated_pictures_cache` (committed, one empty marker per
 //! schematic and content hash): a picture is drawn again only when its schematic changes, never for a new kicad-cli
 //! or a fresh clone.
 
+mod crop;
 pub mod project;
 
 use sha2::{Digest, Sha256};
@@ -21,7 +22,7 @@ pub fn generate_netlists() {
 
 fn export(with_pictures: bool) {
     let generated_netlists_folder = get_parent_folder("generated_netlists").unwrap();
-    let generated_pictures_folder = get_parent_folder("generated_pictures").unwrap();
+    let generated_pictures_folder = pictures_folder();
     let pictures_cache_folder = get_parent_folder("generated_pictures_cache").unwrap();
     println!("generated netlists folder: {:?}", generated_netlists_folder);
     let kicad_cli_path = kicad_cli_path();
@@ -82,6 +83,31 @@ fn export(with_pictures: bool) {
     }
 
     println!("Cache hits: {cache_hits}");
+    if with_pictures {
+        crop_pictures(&generated_pictures_folder);
+    }
+}
+
+/// The book's folder of test schematic pictures, `docs/assets/schematics`
+fn pictures_folder() -> PathBuf {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/assets/schematics");
+    fs::create_dir_all(&path).unwrap();
+    fs::canonicalize(path).unwrap()
+}
+
+/// Every picture cropped to what it draws; cropping is idempotent, so only a fresh export changes
+fn crop_pictures(folder: &Path) {
+    for entry in fs::read_dir(folder).unwrap().filter_map(Result::ok) {
+        let path = entry.path();
+        if path.extension().and_then(|e| e.to_str()) != Some("svg") {
+            continue;
+        }
+        let svg = fs::read_to_string(&path).unwrap();
+        let cropped = crop::crop(&svg);
+        if cropped != svg {
+            fs::write(&path, cropped).unwrap();
+        }
+    }
 }
 
 /// The netlist exported from `sources/{name}.kicad_sch`, exporting what changed first (once per process, so
@@ -150,12 +176,20 @@ fn kicad_cli_path() -> &'static Path {
     Path::new("kicad-cli")
 }
 
+/// Every test schematic: each `<name>.kicad_sch` of `sources` but the project root, and `<name>/<name>.kicad_sch` of
+/// a case with a project of its own
 fn collect_schematics() -> Vec<PathBuf> {
     let path = get_parent_folder("sources").unwrap();
     fs::read_dir(path)
         .unwrap()
         .filter_map(|e| {
             let Ok(e) = e else { return None };
+            if e.path().is_dir() {
+                let own = e
+                    .path()
+                    .join(format!("{}.kicad_sch", e.file_name().to_str()?));
+                return own.is_file().then_some(own);
+            }
             if e.file_name().to_str() == Some("test_schematics.kicad_sch") {
                 // skip root schematic
                 return None;

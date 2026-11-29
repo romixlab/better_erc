@@ -30,11 +30,12 @@ test-full:
     BERC_HW_FULL=1 cargo test --workspace
     cargo test -p erc_parts -p berc --features erc_parts/mx3,berc/mx3
 
-# Clippy with warnings as errors, and the format check
+# Clippy with warnings as errors, the format check, and that the book's check pages are current
 lint:
     cargo clippy --workspace --all-targets -- -D warnings
     cargo clippy -p erc_parts -p berc --all-targets --features erc_parts/mx3,berc/mx3 -- -D warnings
     cargo fmt --all --check
+    cargo run -q -p erc_book -- docs --only I2C-7,DEC-4,USB-1 --check
 
 # Format all code
 fmt:
@@ -128,8 +129,7 @@ kicad-fixtures:
     {{ kicad }}:10.0 kicad-cli sch export netlist -o alias.kicad10.net alias.kicad_sch
     {{ kicad }}:10.0 kicad-cli sch export netlist -o alias_pro.kicad10.net alias_pro.kicad_sch
 
-# The book's check pages (docs/checks/<category>/), their test schematics' pictures and the checks' nav in
-# zensical.toml, from the catalogue, the checks' metadata and a run of every test schematic (erc_book)
+# The book's check pages (docs/checks/<category>/) and the checks' nav in zensical.toml (pictures: just netlists), from the catalogue, the checks' metadata and a run of every test schematic (erc_book)
 book:
     cargo run -q -p erc_book -- docs --only I2C-7,DEC-4,USB-1
 

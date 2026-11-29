@@ -27,10 +27,12 @@ test_schematics/generated_netlists
 # the footer stamp, the generated check pages and their pictures)
 /site
 /docs/assets/logo/
-/docs/checks/*/
 /docs/javascripts/vz-stamp-age.js
 /docs/javascripts/vz-refs.js
 /docs/stylesheets/vz-code.css
 /docs/stylesheets/vz-refs.css
 /docs-overrides/partials/vz-stamp.html
 .venv/
+
+# KiCad's local view settings, left by kicad-cli beside a test case with a project of its own
+*.kicad_prl

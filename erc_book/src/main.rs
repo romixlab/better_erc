@@ -1,16 +1,17 @@
-//! Writes the book's check pages, `docs/checks/<category>/<id>.md`, with the test schematics' pictures cropped into
-//! `docs/assets/schematics`, and the checks' part of the nav in `zensical.toml`. Every test schematic is run once
-//! through the checks, as the spec test runs it, so each page shows what better_erc reports today.
+//! Writes the book's check pages, `docs/checks/<category>/<id>.md`, and the checks' part of the nav in
+//! `zensical.toml`. The pictures of the test schematics in `docs/assets/schematics` come from `just netlists`.
+//! Every test schematic is run once through the checks, as the spec test runs it, so each page shows what
+//! better_erc reports today.
 //!
-//! Usage: `erc_book DOCS [--only ID,ID...]`; without `--only`, every check with a test schematic it fires on.
+//! Usage: `erc_book DOCS [--only ID,ID...] [--check]`; without `--only`, every check with a test schematic it
+//! fires on. `--check` writes nothing and fails when a written file would change.
 
-mod crop;
 mod page;
 
 use erc_cases::{Case, cases, sources};
 use erc_checks::catalogue::catalogue;
 use erc_checks::{Finding, Report};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 
@@ -18,37 +19,105 @@ use std::path::{Path, PathBuf};
 const NAV_START: &str = "    # berc:checks-nav";
 const NAV_END: &str = "    # berc:checks-nav-end";
 
-fn main() -> Result<(), String> {
+const USAGE: &str = "usage: erc_book DOCS [--only ID,ID...] [--check]";
+
+fn main() -> std::process::ExitCode {
+    match run() {
+        Ok(()) => std::process::ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("erc_book: {e}");
+            std::process::ExitCode::FAILURE
+        }
+    }
+}
+
+fn run() -> Result<(), String> {
+    let mut docs = None;
+    let mut only: Option<BTreeSet<String>> = None;
+    let mut check = false;
     let mut args = std::env::args().skip(1);
-    let usage = "usage: erc_book DOCS [--only ID,ID...]";
-    let docs = PathBuf::from(args.next().ok_or(usage)?);
-    let only: Option<BTreeSet<String>> = match (args.next().as_deref(), args.next()) {
-        (None, _) => None,
-        (Some("--only"), Some(ids)) => Some(ids.split(',').map(str::to_owned).collect()),
-        _ => return Err(usage.to_owned()),
-    };
+    while let Some(a) = args.next() {
+        match a.as_str() {
+            "--check" => check = true,
+            "--only" => {
+                let ids = args.next().ok_or(USAGE)?;
+                only = Some(ids.split(',').map(str::to_owned).collect());
+            }
+            _ if docs.is_none() && !a.starts_with('-') => docs = Some(PathBuf::from(a)),
+            _ => return Err(USAGE.to_owned()),
+        }
+    }
+    let docs = docs.ok_or(USAGE)?;
     let runs = run_cases()?;
     let ids = page_ids(&runs, only.as_ref())?;
     let pictures = docs.join("assets/schematics");
-    clear_generated(&docs.join("checks"))?;
-    if pictures.exists() {
-        std::fs::remove_dir_all(&pictures).map_err(|e| format!("{}: {e}", pictures.display()))?;
-    }
-    std::fs::create_dir_all(&pictures).map_err(|e| format!("{}: {e}", pictures.display()))?;
+    let mut files = BTreeMap::new();
     for id in &ids {
-        write_page(&docs, &pictures, id, &runs)?;
+        let (path, text) = page(&docs, &pictures, id, &runs)?;
+        files.insert(path, text);
     }
     let config = docs
         .parent()
         .unwrap_or(Path::new("."))
         .join("zensical.toml");
-    write_nav(&config, &ids)?;
+    files.insert(config.clone(), nav(&config, &ids)?);
+    let generated = generated_dirs(&docs.join("checks"))?;
+    if check {
+        let stale = stale(&files, &generated);
+        if !stale.is_empty() {
+            return Err(format!(
+                "the book's check pages are stale, `just book` writes them again:\n  {}",
+                stale.join("\n  ")
+            ));
+        }
+        println!("{} check pages are current", ids.len());
+        return Ok(());
+    }
+    for dir in &generated {
+        std::fs::remove_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    }
+    for (path, text) in &files {
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+        }
+        std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))?;
+    }
     println!(
         "{} check pages in {}",
         ids.len(),
         docs.join("checks").display()
     );
     Ok(())
+}
+
+/// The category directories under `docs/checks`: everything in them is generated
+fn generated_dirs(checks: &Path) -> Result<Vec<PathBuf>, String> {
+    let entries = std::fs::read_dir(checks).map_err(|e| format!("{}: {e}", checks.display()))?;
+    Ok(entries
+        .filter_map(Result::ok)
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .collect())
+}
+
+/// The files that differ from what would be written, and the files in generated directories that would go
+fn stale(files: &BTreeMap<PathBuf, String>, generated: &[PathBuf]) -> Vec<String> {
+    let mut out: Vec<String> = files
+        .iter()
+        .filter(|(p, text)| std::fs::read_to_string(p).ok().as_ref() != Some(*text))
+        .map(|(p, _)| p.display().to_string())
+        .collect();
+    for dir in generated {
+        let Ok(entries) = std::fs::read_dir(dir) else {
+            continue;
+        };
+        for e in entries.filter_map(Result::ok) {
+            if !files.contains_key(&e.path()) {
+                out.push(format!("{} (would be removed)", e.path().display()));
+            }
+        }
+    }
+    out
 }
 
 /// Every test schematic with what all checks find on it
@@ -93,26 +162,13 @@ fn findings(report: &Report) -> impl Iterator<Item = &Finding> {
     report.findings.iter().chain(&report.candidates)
 }
 
-/// Removes the category directories under `docs/checks`: everything in them is generated
-fn clear_generated(checks: &Path) -> Result<(), String> {
-    let entries = std::fs::read_dir(checks).map_err(|e| format!("{}: {e}", checks.display()))?;
-    for e in entries.filter_map(Result::ok) {
-        if e.path().is_dir() {
-            std::fs::remove_dir_all(e.path())
-                .map_err(|err| format!("{}: {err}", e.path().display()))?;
-        }
-    }
-    Ok(())
-}
-
-/// One check's page and the pictures of the test schematics named for it; DRAW findings count on the `draw-*`
-/// schematics only, as in the spec test.
-fn write_page(
+/// One check's page, its path and text; DRAW findings count on the `draw-*` schematics only, as in the spec test.
+fn page(
     docs: &Path,
     pictures: &Path,
     id: &str,
     runs: &[(Case, Report)],
-) -> Result<(), String> {
+) -> Result<(PathBuf, String), String> {
     let entry = catalogue()
         .entry(id)
         .ok_or_else(|| format!("{id}: no such check in the catalogue"))?;
@@ -129,32 +185,20 @@ fn write_page(
         shown.push(page::Shown {
             case: &case.name,
             own,
-            picture: own && copy_picture(pictures, &case.name)?,
+            picture: own && pictures.join(format!("{}.svg", case.name)).is_file(),
             findings: hits,
         });
     }
-    let dir = docs.join("checks").join(&entry.page);
-    std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
-    let path = dir.join(format!("{}.md", id.to_lowercase()));
-    std::fs::write(&path, page::render(entry, &shown))
-        .map_err(|e| format!("{}: {e}", path.display()))
+    let path = docs
+        .join("checks")
+        .join(&entry.page)
+        .join(format!("{}.md", id.to_lowercase()));
+    Ok((path, page::render(entry, &shown)))
 }
 
-/// The schematic's picture from `test_schematics/generated_pictures`, cropped; `false` when `just netlists` has
-/// not drawn it yet
-fn copy_picture(pictures: &Path, case: &str) -> Result<bool, String> {
-    let from = sources().join(format!("../generated_pictures/{case}.svg"));
-    let Ok(svg) = std::fs::read_to_string(&from) else {
-        return Ok(false);
-    };
-    let to = pictures.join(format!("{case}.svg"));
-    std::fs::write(&to, crop::crop(&svg)).map_err(|e| format!("{}: {e}", to.display()))?;
-    Ok(true)
-}
-
-/// The checks' nav between the markers of `zensical.toml`: the catalogue, then each category's page with the
+/// `zensical.toml` with the checks' nav between its markers: the catalogue, then each category's page with the
 /// pages of its checks under it
-fn write_nav(config: &Path, ids: &[String]) -> Result<(), String> {
+fn nav(config: &Path, ids: &[String]) -> Result<String, String> {
     let text = std::fs::read_to_string(config).map_err(|e| format!("{}: {e}", config.display()))?;
     let (Some(start), Some(end)) = (text.find(NAV_START), text.find(NAV_END)) else {
         return Err(format!(
@@ -195,6 +239,5 @@ fn write_nav(config: &Path, ids: &[String]) -> Result<(), String> {
         nav.push_str("        ] },\n");
     }
     nav.push_str("    ] },\n");
-    let out = format!("{}{nav}{}", &text[..start], &text[end..]);
-    std::fs::write(config, out).map_err(|e| format!("{}: {e}", config.display()))
+    Ok(format!("{}{nav}{}", &text[..start], &text[end..]))
 }
