@@ -20,7 +20,7 @@
     "infos": 0,
     "waived": 0,
     "candidates": 0,
-    "ran": 165,
+    "ran": 164,
     "not_run": 9,
     "planned": 458
   },
@@ -46,7 +46,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 91
+      "micros": 77
     },
     {
       "id": "PIN-4",
@@ -55,7 +55,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 0
     },
     {
       "id": "PIN-5",
@@ -157,7 +157,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1228
+      "micros": 246
     },
     {
       "id": "RAIL-2",
@@ -187,7 +187,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 134
+      "micros": 166
     },
     {
       "id": "RAIL-6",
@@ -280,7 +280,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 1
     },
     {
       "id": "RAIL-19",
@@ -289,7 +289,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 150
+      "micros": 181
     },
     {
       "id": "RAIL-20",
@@ -347,7 +347,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 52
+      "micros": 89
     },
     {
       "id": "DEC-2",
@@ -402,7 +402,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 25
     },
     {
       "id": "DEC-9",
@@ -418,7 +418,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 66
+      "micros": 70
     },
     {
       "id": "DEC-11",
@@ -427,7 +427,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 8
     },
     {
       "id": "DEC-12",
@@ -436,7 +436,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 6
     },
     {
       "id": "DEC-13",
@@ -480,7 +480,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 3
     },
     {
       "id": "SEQ-6",
@@ -531,7 +531,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 19
     },
     {
       "id": "GND-4",
@@ -561,7 +561,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 72
     },
     {
       "id": "DRV-1",
@@ -598,7 +598,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 14
     },
     {
       "id": "DRV-6",
@@ -607,7 +607,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 20
     },
     {
       "id": "DRV-7",
@@ -632,7 +632,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 17
     },
     {
       "id": "DRV-10",
@@ -694,7 +694,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 10
     },
     {
       "id": "DRV-18",
@@ -773,7 +773,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 66
+      "micros": 73
     },
     {
       "id": "SHORT-2",
@@ -782,7 +782,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 201
+      "micros": 213
     },
     {
       "id": "SHORT-3",
@@ -800,7 +800,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 89
+      "micros": 94
     },
     {
       "id": "SHORT-5",
@@ -809,7 +809,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 449
+      "micros": 443
     },
     {
       "id": "SHORT-6",
@@ -818,7 +818,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 33
+      "micros": 26
     },
     {
       "id": "SHORT-7",
@@ -827,7 +827,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 89
+      "micros": 621
     },
     {
       "id": "SHORT-8",
@@ -857,7 +857,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 49
+      "micros": 171
     },
     {
       "id": "SHORT-12",
@@ -866,7 +866,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1253
+      "micros": 4690
     },
     {
       "id": "WIRE-1",
@@ -875,7 +875,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 612
+      "micros": 1243
     },
     {
       "id": "WIRE-2",
@@ -884,7 +884,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 99
+      "micros": 100
     },
     {
       "id": "WIRE-3",
@@ -965,7 +965,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 69
+      "micros": 72
     },
     {
       "id": "WIRE-14",
@@ -974,7 +974,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 384
+      "micros": 381
     },
     {
       "id": "WIRE-15",
@@ -1088,7 +1088,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 90
+      "micros": 82
     },
     {
       "id": "LEAK-2",
@@ -1160,7 +1160,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 124
+      "micros": 113
     },
     {
       "id": "LVL-5",
@@ -1183,7 +1183,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 2526
+      "micros": 1208
     },
     {
       "id": "LVL-8",
@@ -1199,7 +1199,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 374
+      "micros": 366
     },
     {
       "id": "LVL-10",
@@ -1250,7 +1250,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 11,
-      "micros": 206
+      "micros": 203
     },
     {
       "id": "IO-2",
@@ -1287,7 +1287,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 160
+      "micros": 158
     },
     {
       "id": "IO-7",
@@ -1305,7 +1305,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 347
+      "micros": 344
     },
     {
       "id": "IO-9",
@@ -1321,7 +1321,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 156
+      "micros": 154
     },
     {
       "id": "IO-11",
@@ -1330,7 +1330,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 10
     },
     {
       "id": "IO-12",
@@ -1360,7 +1360,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 330
+      "micros": 324
     },
     {
       "id": "IO-16",
@@ -1369,7 +1369,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 243
+      "micros": 249
     },
     {
       "id": "IO-17",
@@ -1406,7 +1406,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 401
+      "micros": 389
     },
     {
       "id": "LOGIC-4",
@@ -1445,7 +1445,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 133
+      "micros": 130
     },
     {
       "id": "MUX-1",
@@ -1454,7 +1454,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4813
+      "micros": 2392
     },
     {
       "id": "MUX-2",
@@ -1596,7 +1596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 7
     },
     {
       "id": "CLK-4",
@@ -1612,7 +1612,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 338
+      "micros": 322
     },
     {
       "id": "CLK-6",
@@ -1621,7 +1621,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 304
+      "micros": 295
     },
     {
       "id": "CLK-7",
@@ -1630,7 +1630,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 345
+      "micros": 318
     },
     {
       "id": "CLK-8",
@@ -1713,7 +1713,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8358
+      "micros": 298
     },
     {
       "id": "CLK-19",
@@ -1729,7 +1729,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 42
+      "micros": 24
     },
     {
       "id": "I2C-2",
@@ -1738,7 +1738,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 3,
-      "micros": 83
+      "micros": 88
     },
     {
       "id": "I2C-3",
@@ -1747,7 +1747,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 65
+      "micros": 50
     },
     {
       "id": "I2C-4",
@@ -1756,7 +1756,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 84
+      "micros": 72
     },
     {
       "id": "I2C-5",
@@ -1779,7 +1779,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 80
+      "micros": 66
     },
     {
       "id": "I2C-8",
@@ -1795,7 +1795,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 153
+      "micros": 157
     },
     {
       "id": "I2C-10",
@@ -1804,7 +1804,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 134
+      "micros": 132
     },
     {
       "id": "I2C-11",
@@ -1862,7 +1862,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 26
+      "micros": 18
     },
     {
       "id": "I2C-19",
@@ -1990,7 +1990,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 9
     },
     {
       "id": "SER-15",
@@ -2083,7 +2083,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 251
+      "micros": 239
     },
     {
       "id": "ETH-4",
@@ -2169,7 +2169,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 16
     },
     {
       "id": "MEM-2",
@@ -2222,7 +2222,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 261
+      "micros": 249
     },
     {
       "id": "MEM-9",
@@ -2238,7 +2238,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 6
     },
     {
       "id": "MEM-11",
@@ -2282,7 +2282,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 158
+      "micros": 154
     },
     {
       "id": "HS-5",
@@ -2321,7 +2321,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 6
     },
     {
       "id": "HS-10",
@@ -2365,7 +2365,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 805
+      "micros": 801
     },
     {
       "id": "HS-16",
@@ -2467,7 +2467,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 9
     },
     {
       "id": "USB-5",
@@ -2504,7 +2504,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 33
+      "micros": 30
     },
     {
       "id": "USB-10",
@@ -2513,7 +2513,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 22
+      "micros": 10
     },
     {
       "id": "USB-11",
@@ -2522,7 +2522,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 41
+      "micros": 32
     },
     {
       "id": "USB-12",
@@ -2596,7 +2596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 149
+      "micros": 124
     },
     {
       "id": "CONN-3",
@@ -2612,7 +2612,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 9
     },
     {
       "id": "CONN-5",
@@ -2658,7 +2658,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 13
     },
     {
       "id": "CONN-11",
@@ -2711,7 +2711,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 8
     },
     {
       "id": "CONN-18",
@@ -2755,7 +2755,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 8
     },
     {
       "id": "ANA-4",
@@ -2764,7 +2764,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 193
+      "micros": 187
     },
     {
       "id": "ANA-5",
@@ -2808,7 +2808,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 7
     },
     {
       "id": "ANA-11",
@@ -2826,7 +2826,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 5
     },
     {
       "id": "ANA-13",
@@ -2856,7 +2856,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 6
     },
     {
       "id": "ANA-17",
@@ -2902,7 +2902,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 180
+      "micros": 174
     },
     {
       "id": "ANA-23",
@@ -3455,7 +3455,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 843
+      "micros": 838
     },
     {
       "id": "DBG-2",
@@ -3464,7 +3464,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 144
+      "micros": 142
     },
     {
       "id": "DBG-3",
@@ -3473,7 +3473,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 33
+      "micros": 28
     },
     {
       "id": "DBG-4",
@@ -3482,7 +3482,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 40
+      "micros": 66
     },
     {
       "id": "DBG-5",
@@ -3505,7 +3505,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 317
+      "micros": 335
     },
     {
       "id": "DBG-8",
@@ -3514,7 +3514,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 343
+      "micros": 341
     },
     {
       "id": "DBG-9",
@@ -3530,7 +3530,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 33
+      "micros": 67
     },
     {
       "id": "DBG-11",
@@ -3539,7 +3539,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 326
+      "micros": 327
     },
     {
       "id": "DBG-12",
@@ -3562,7 +3562,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 143
+      "micros": 147
     },
     {
       "id": "DBG-15",
@@ -3587,7 +3587,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 278
+      "micros": 274
     },
     {
       "id": "DBG-18",
@@ -3596,7 +3596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 14,
-      "micros": 8511
+      "micros": 494
     },
     {
       "id": "DBG-19",
@@ -3647,7 +3647,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 20,
-      "micros": 513
+      "micros": 508
     },
     {
       "id": "TEST-2",
@@ -3656,7 +3656,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 36
+      "micros": 25
     },
     {
       "id": "TEST-3",
@@ -3672,7 +3672,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 55
+      "micros": 71
     },
     {
       "id": "TEST-5",
@@ -3681,7 +3681,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 28,
-      "micros": 685
+      "micros": 653
     },
     {
       "id": "TEST-6",
@@ -3704,7 +3704,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 344
+      "micros": 323
     },
     {
       "id": "BOM-2",
@@ -3720,7 +3720,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 224
+      "micros": 212
     },
     {
       "id": "BOM-4",
@@ -3729,7 +3729,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2800
+      "micros": 130
     },
     {
       "id": "BOM-5",
@@ -3738,7 +3738,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3478
+      "micros": 344
     },
     {
       "id": "BOM-6",
@@ -3747,7 +3747,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 348
+      "micros": 335
     },
     {
       "id": "BOM-7",
@@ -3763,7 +3763,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 6
     },
     {
       "id": "BOM-9",
@@ -3772,7 +3772,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 345
+      "micros": 323
     },
     {
       "id": "BOM-10",
@@ -3781,7 +3781,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 22
+      "micros": 21
     },
     {
       "id": "BOM-11",
@@ -3790,7 +3790,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 32
+      "micros": 15
     },
     {
       "id": "BOM-12",
@@ -3816,7 +3816,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 165
+      "micros": 378
     },
     {
       "id": "BOM-15",
@@ -3839,7 +3839,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 88
+      "micros": 81
     },
     {
       "id": "BOM-18",
@@ -3882,7 +3882,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 152
+      "micros": 149
     },
     {
       "id": "NAME-1",
@@ -3891,7 +3891,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 83
+      "micros": 70
     },
     {
       "id": "NAME-2",
@@ -3900,7 +3900,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3719
+      "micros": 43
     },
     {
       "id": "NAME-3",
@@ -3916,7 +3916,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 65
+      "micros": 63
     },
     {
       "id": "NAME-5",
@@ -3925,7 +3925,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 141
+      "micros": 126
     },
     {
       "id": "NAME-6",
@@ -3934,7 +3934,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 65
+      "micros": 61
     },
     {
       "id": "NAME-7",
@@ -3943,7 +3943,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 1626
+      "micros": 1511
     },
     {
       "id": "NAME-8",
@@ -3959,7 +3959,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 223
+      "micros": 67
     },
     {
       "id": "NAME-10",
@@ -3968,7 +3968,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 83
+      "micros": 66
     },
     {
       "id": "NAME-11",
@@ -3977,7 +3977,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 380
+      "micros": 138
     },
     {
       "id": "NAME-12",
@@ -3986,7 +3986,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 83
+      "micros": 39
     },
     {
       "id": "NAME-13",
@@ -3995,7 +3995,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 15
+      "micros": 12
     },
     {
       "id": "DRAW-1",
@@ -4046,7 +4046,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 16868
+      "micros": 13763
     },
     {
       "id": "DRAW-8",
@@ -4062,7 +4062,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 15986
+      "micros": 15691
     },
     {
       "id": "DRAW-10",
@@ -4197,7 +4197,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 262
+      "micros": 3077
     },
     {
       "id": "DRAW-29",
@@ -4206,7 +4206,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2852
+      "micros": 4833
     },
     {
       "id": "DRAW-30",
@@ -4215,7 +4215,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 322
+      "micros": 2307
     },
     {
       "id": "DRAW-31",
@@ -4231,7 +4231,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 63
+      "micros": 5353
     },
     {
       "id": "DRAW-33",
@@ -4247,7 +4247,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 29,
-      "micros": 44825
+      "micros": 40219
     },
     {
       "id": "DRAW-35",
@@ -4256,7 +4256,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 28
     },
     {
       "id": "DRAW-36",
@@ -4265,7 +4265,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 27762
+      "micros": 7141
     },
     {
       "id": "DRAW-37",
@@ -4295,7 +4295,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 846
+      "micros": 828
     },
     {
       "id": "DRAW-41",
@@ -4304,7 +4304,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5644
+      "micros": 4823
     },
     {
       "id": "DRAW-42",
@@ -4323,7 +4323,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2309
+      "micros": 125
     },
     {
       "id": "DRAW-44",
@@ -4332,7 +4332,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 471
+      "micros": 2412
     },
     {
       "id": "DRAW-45",
@@ -4341,7 +4341,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 144
+      "micros": 125
     },
     {
       "id": "DRAW-46",
@@ -4350,7 +4350,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 2
     },
     {
       "id": "DRAW-47",
@@ -4359,7 +4359,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 3741
     },
     {
       "id": "DRAW-48",
@@ -4368,7 +4368,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1642
+      "micros": 76
     },
     {
       "id": "DRAW-49",
@@ -4377,7 +4377,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2844
+      "micros": 608
     },
     {
       "id": "DRAW-50",
@@ -4396,7 +4396,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 74
+      "micros": 12
     },
     {
       "id": "LIB-1",
@@ -4419,7 +4419,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 36
+      "micros": 8
     },
     {
       "id": "LIB-4",
@@ -4442,7 +4442,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1198
+      "micros": 223
     },
     {
       "id": "LIB-7",
@@ -4500,7 +4500,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 6
     },
     {
       "id": "LIB-15",
@@ -4509,7 +4509,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1063
+      "micros": 535
     },
     {
       "id": "LIB-16",
@@ -4539,7 +4539,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 9
     },
     {
       "id": "LIB-20",
@@ -4611,7 +4611,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 23
+      "micros": 9
     },
     {
       "id": "LIB-30",
@@ -4620,16 +4620,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
-    },
-    {
-      "id": "LIB-31",
-      "title": "Footprint's SMD or through-hole attribute disagrees with its pads (a QFN with thermal vias or a USB-C receptacle with shell pegs marked through-hole): wrong position files and BOM-3 mix ≈ BOM-3",
-      "severity": "warning",
-      "tier": "easy",
-      "status": "ran",
-      "findings": 0,
-      "micros": 26
+      "micros": 7
     },
     {
       "id": "LAY-1",
@@ -4825,6 +4816,88 @@
           "name": "VCC"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              43
+            ]
+          },
+          "kind": "part",
+          "name": "U201"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              44
+            ]
+          },
+          "kind": "part",
+          "name": "U202"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              45
+            ]
+          },
+          "kind": "part",
+          "name": "U203"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              46
+            ]
+          },
+          "kind": "part",
+          "name": "U204"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              47
+            ]
+          },
+          "kind": "part",
+          "name": "U301"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              48
+            ]
+          },
+          "kind": "part",
+          "name": "U302"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              61
+            ]
+          },
+          "kind": "part",
+          "name": "U601"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              62
+            ]
+          },
+          "kind": "part",
+          "name": "U602"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC has loads (U201, U202, U203, U204, U301, U302, U601 and U602) but no source: no regulator, connector, switch or series part brings power to it",
@@ -4832,7 +4905,80 @@
       "fingerprint": "RAIL-5:net VCC",
       "explain": "docs/checks/rail.md#rail-5",
       "fix": "add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U201",
+          "line": 1913,
+          "at": [
+            49.53,
+            97.79
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U202",
+          "line": 2104,
+          "at": [
+            107.95,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U203",
+          "line": 2192,
+          "at": [
+            172.72,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U204",
+          "line": 1627,
+          "at": [
+            243.84,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol U301",
+          "line": 1366,
+          "at": [
+            73.66,
+            68.58
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol U302",
+          "line": 1627,
+          "at": [
+            152.4,
+            71.12
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol U601",
+          "line": 1726,
+          "at": [
+            68.58,
+            63.5
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol U602",
+          "line": 1502,
+          "at": [
+            147.32,
+            66.04
+          ]
+        }
+      ],
       "also": [
         "RAIL-1"
       ],
@@ -4855,6 +5001,18 @@
           "name": "VCC2_3V3"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              53
+            ]
+          },
+          "kind": "part",
+          "name": "U405"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC2_3V3 has loads (U405) but no source: no regulator, connector, switch or series part brings power to it",
@@ -4862,7 +5020,17 @@
       "fingerprint": "RAIL-5:net VCC2_3V3",
       "explain": "docs/checks/rail.md#rail-5",
       "fix": "add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U405",
+          "line": 3701,
+          "at": [
+            276.86,
+            154.94
+          ]
+        }
+      ],
       "also": [
         "RAIL-1"
       ],
@@ -4885,6 +5053,28 @@
           "name": "VCC_1V2"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              52
+            ]
+          },
+          "kind": "part",
+          "name": "U404"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              55
+            ]
+          },
+          "kind": "part",
+          "name": "U407"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC_1V2 has loads (U404 and U407) but no source: no regulator, connector, switch or series part brings power to it",
@@ -4892,7 +5082,26 @@
       "fingerprint": "RAIL-5:net VCC_1V2",
       "explain": "docs/checks/rail.md#rail-5",
       "fix": "add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U404",
+          "line": 7589,
+          "at": [
+            210.82,
+            204.47
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U407",
+          "line": 4473,
+          "at": [
+            289.56,
+            201.93
+          ]
+        }
+      ],
       "also": [
         "RAIL-1"
       ],
@@ -4915,6 +5124,28 @@
           "name": "VCC_1V8"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              54
+            ]
+          },
+          "kind": "part",
+          "name": "U406"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              60
+            ]
+          },
+          "kind": "part",
+          "name": "U506"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC_1V8 has loads (U406 and U506) but no source: no regulator, connector, switch or series part brings power to it",
@@ -4922,7 +5153,26 @@
       "fingerprint": "RAIL-5:net VCC_1V8",
       "explain": "docs/checks/rail.md#rail-5",
       "fix": "add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U506",
+          "line": 3539,
+          "at": [
+            248.92,
+            44.45
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U406",
+          "line": 5524,
+          "at": [
+            288.29,
+            57.15
+          ]
+        }
+      ],
       "also": [
         "RAIL-1"
       ],
@@ -4945,6 +5195,88 @@
           "name": "VCC_3V3"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              49
+            ]
+          },
+          "kind": "part",
+          "name": "U401"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              50
+            ]
+          },
+          "kind": "part",
+          "name": "U402"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              51
+            ]
+          },
+          "kind": "part",
+          "name": "U403"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              52
+            ]
+          },
+          "kind": "part",
+          "name": "U404"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              56
+            ]
+          },
+          "kind": "part",
+          "name": "U408"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              57
+            ]
+          },
+          "kind": "part",
+          "name": "U501"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              58
+            ]
+          },
+          "kind": "part",
+          "name": "U502"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              59
+            ]
+          },
+          "kind": "part",
+          "name": "U503"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC_3V3 has loads (U401, U402, U403, U404, U408, U501, U502 and U503) but no source: no regulator, connector, switch or series part brings power to it",
@@ -4952,7 +5284,80 @@
       "fingerprint": "RAIL-5:net VCC_3V3",
       "explain": "docs/checks/rail.md#rail-5",
       "fix": "add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U501",
+          "line": 4027,
+          "at": [
+            48.26,
+            60.96
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U502",
+          "line": 4350,
+          "at": [
+            151.13,
+            71.12
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U503",
+          "line": 3031,
+          "at": [
+            204.47,
+            104.14
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U401",
+          "line": 5888,
+          "at": [
+            87.63,
+            73.66
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U402",
+          "line": 6357,
+          "at": [
+            190.5,
+            83.82
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U403",
+          "line": 5238,
+          "at": [
+            210.82,
+            116.84
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U404",
+          "line": 7589,
+          "at": [
+            210.82,
+            204.47
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U408",
+          "line": 3547,
+          "at": [
+            233.68,
+            248.92
+          ]
+        }
+      ],
       "also": [
         "RAIL-1"
       ],
@@ -5379,6 +5784,88 @@
           "name": "VCC"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              43
+            ]
+          },
+          "kind": "part",
+          "name": "U201"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              44
+            ]
+          },
+          "kind": "part",
+          "name": "U202"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              45
+            ]
+          },
+          "kind": "part",
+          "name": "U203"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              46
+            ]
+          },
+          "kind": "part",
+          "name": "U204"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              47
+            ]
+          },
+          "kind": "part",
+          "name": "U301"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              48
+            ]
+          },
+          "kind": "part",
+          "name": "U302"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              61
+            ]
+          },
+          "kind": "part",
+          "name": "U601"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              62
+            ]
+          },
+          "kind": "part",
+          "name": "U602"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC feeds 11 power pins of U201, U202, U203, U204, U301, U302, U601 and U602 and has no capacitor to a ground",
@@ -5386,7 +5873,80 @@
       "fingerprint": "DEC-1:net VCC",
       "explain": "docs/checks/dec.md#dec-1",
       "fix": "a 100 nF ceramic from the rail to ground at each power pin, plus bulk on the rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U201",
+          "line": 1913,
+          "at": [
+            49.53,
+            97.79
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U202",
+          "line": 2104,
+          "at": [
+            107.95,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U203",
+          "line": 2192,
+          "at": [
+            172.72,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U204",
+          "line": 1627,
+          "at": [
+            243.84,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol U301",
+          "line": 1366,
+          "at": [
+            73.66,
+            68.58
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol U302",
+          "line": 1627,
+          "at": [
+            152.4,
+            71.12
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol U601",
+          "line": 1726,
+          "at": [
+            68.58,
+            63.5
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol U602",
+          "line": 1502,
+          "at": [
+            147.32,
+            66.04
+          ]
+        }
+      ],
       "also": [],
       "short_id": "6b4"
     },
@@ -5407,6 +5967,18 @@
           "name": "VCC2_3V3"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              53
+            ]
+          },
+          "kind": "part",
+          "name": "U405"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC2_3V3 feeds 1 power pin of U405 and has no capacitor to a ground",
@@ -5414,7 +5986,17 @@
       "fingerprint": "DEC-1:net VCC2_3V3",
       "explain": "docs/checks/dec.md#dec-1",
       "fix": "a 100 nF ceramic from the rail to ground at each power pin, plus bulk on the rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U405",
+          "line": 3701,
+          "at": [
+            276.86,
+            154.94
+          ]
+        }
+      ],
       "also": [],
       "short_id": "6vn"
     },
@@ -5435,6 +6017,28 @@
           "name": "VCC_1V2"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              52
+            ]
+          },
+          "kind": "part",
+          "name": "U404"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              55
+            ]
+          },
+          "kind": "part",
+          "name": "U407"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC_1V2 feeds 2 power pins of U404 and U407 and has no capacitor to a ground",
@@ -5442,7 +6046,26 @@
       "fingerprint": "DEC-1:net VCC_1V2",
       "explain": "docs/checks/dec.md#dec-1",
       "fix": "a 100 nF ceramic from the rail to ground at each power pin, plus bulk on the rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U404",
+          "line": 7589,
+          "at": [
+            210.82,
+            204.47
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U407",
+          "line": 4473,
+          "at": [
+            289.56,
+            201.93
+          ]
+        }
+      ],
       "also": [],
       "short_id": "djg"
     },
@@ -5463,6 +6086,28 @@
           "name": "VCC_1V8"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              54
+            ]
+          },
+          "kind": "part",
+          "name": "U406"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              60
+            ]
+          },
+          "kind": "part",
+          "name": "U506"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC_1V8 feeds 2 power pins of U406 and U506 and has no capacitor to a ground",
@@ -5470,7 +6115,26 @@
       "fingerprint": "DEC-1:net VCC_1V8",
       "explain": "docs/checks/dec.md#dec-1",
       "fix": "a 100 nF ceramic from the rail to ground at each power pin, plus bulk on the rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U506",
+          "line": 3539,
+          "at": [
+            248.92,
+            44.45
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U406",
+          "line": 5524,
+          "at": [
+            288.29,
+            57.15
+          ]
+        }
+      ],
       "also": [],
       "short_id": "4nq"
     },
@@ -5491,6 +6155,88 @@
           "name": "VCC_3V3"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              49
+            ]
+          },
+          "kind": "part",
+          "name": "U401"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              50
+            ]
+          },
+          "kind": "part",
+          "name": "U402"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              51
+            ]
+          },
+          "kind": "part",
+          "name": "U403"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              52
+            ]
+          },
+          "kind": "part",
+          "name": "U404"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              56
+            ]
+          },
+          "kind": "part",
+          "name": "U408"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              57
+            ]
+          },
+          "kind": "part",
+          "name": "U501"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              58
+            ]
+          },
+          "kind": "part",
+          "name": "U502"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              59
+            ]
+          },
+          "kind": "part",
+          "name": "U503"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC_3V3 feeds 10 power pins of U401, U402, U403, U404, U408, U501, U502 and U503 and has no capacitor to a ground",
@@ -5498,7 +6244,80 @@
       "fingerprint": "DEC-1:net VCC_3V3",
       "explain": "docs/checks/dec.md#dec-1",
       "fix": "a 100 nF ceramic from the rail to ground at each power pin, plus bulk on the rail",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U501",
+          "line": 4027,
+          "at": [
+            48.26,
+            60.96
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U502",
+          "line": 4350,
+          "at": [
+            151.13,
+            71.12
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U503",
+          "line": 3031,
+          "at": [
+            204.47,
+            104.14
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U401",
+          "line": 5888,
+          "at": [
+            87.63,
+            73.66
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U402",
+          "line": 6357,
+          "at": [
+            190.5,
+            83.82
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U403",
+          "line": 5238,
+          "at": [
+            210.82,
+            116.84
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U404",
+          "line": 7589,
+          "at": [
+            210.82,
+            204.47
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U408",
+          "line": 3547,
+          "at": [
+            233.68,
+            248.92
+          ]
+        }
+      ],
       "also": [],
       "short_id": "sm1"
     },
@@ -6905,6 +7724,28 @@
           "name": "R511"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              36
+            ]
+          },
+          "kind": "part",
+          "name": "R507"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              37
+            ]
+          },
+          "kind": "part",
+          "name": "R508"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "I2C bus /C107: I2C multiple pull-ups/I2C1_1V8: R509, R510, R511 pull up besides the pair R507 and R508",
@@ -6951,6 +7792,24 @@
           "at": [
             222.25,
             46.99
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R507",
+          "line": 2556,
+          "at": [
+            25.4,
+            181.61
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R508",
+          "line": 3119,
+          "at": [
+            35.56,
+            181.61
           ]
         },
         {
@@ -7754,6 +8613,638 @@
           "name": "test_schematics"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              0
+            ]
+          },
+          "kind": "part",
+          "name": "J401"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              1
+            ]
+          },
+          "kind": "part",
+          "name": "Q401"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              2
+            ]
+          },
+          "kind": "part",
+          "name": "Q402"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              3
+            ]
+          },
+          "kind": "part",
+          "name": "Q403"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              4
+            ]
+          },
+          "kind": "part",
+          "name": "Q404"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              5
+            ]
+          },
+          "kind": "part",
+          "name": "Q503"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              6
+            ]
+          },
+          "kind": "part",
+          "name": "Q504"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              7
+            ]
+          },
+          "kind": "part",
+          "name": "R201"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              8
+            ]
+          },
+          "kind": "part",
+          "name": "R202"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              9
+            ]
+          },
+          "kind": "part",
+          "name": "R203"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              10
+            ]
+          },
+          "kind": "part",
+          "name": "R204"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              11
+            ]
+          },
+          "kind": "part",
+          "name": "R205"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              12
+            ]
+          },
+          "kind": "part",
+          "name": "R301"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              13
+            ]
+          },
+          "kind": "part",
+          "name": "R302"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              14
+            ]
+          },
+          "kind": "part",
+          "name": "R401"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              15
+            ]
+          },
+          "kind": "part",
+          "name": "R402"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              16
+            ]
+          },
+          "kind": "part",
+          "name": "R403"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              17
+            ]
+          },
+          "kind": "part",
+          "name": "R404"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              18
+            ]
+          },
+          "kind": "part",
+          "name": "R405"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              19
+            ]
+          },
+          "kind": "part",
+          "name": "R406"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              20
+            ]
+          },
+          "kind": "part",
+          "name": "R407"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              21
+            ]
+          },
+          "kind": "part",
+          "name": "R408"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              22
+            ]
+          },
+          "kind": "part",
+          "name": "R409"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              23
+            ]
+          },
+          "kind": "part",
+          "name": "R410"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              24
+            ]
+          },
+          "kind": "part",
+          "name": "R411"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              25
+            ]
+          },
+          "kind": "part",
+          "name": "R412"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              26
+            ]
+          },
+          "kind": "part",
+          "name": "R413"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              27
+            ]
+          },
+          "kind": "part",
+          "name": "R414"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              28
+            ]
+          },
+          "kind": "part",
+          "name": "R415"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              29
+            ]
+          },
+          "kind": "part",
+          "name": "R416"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              30
+            ]
+          },
+          "kind": "part",
+          "name": "R501"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              31
+            ]
+          },
+          "kind": "part",
+          "name": "R502"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              32
+            ]
+          },
+          "kind": "part",
+          "name": "R503"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              33
+            ]
+          },
+          "kind": "part",
+          "name": "R504"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              34
+            ]
+          },
+          "kind": "part",
+          "name": "R505"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              35
+            ]
+          },
+          "kind": "part",
+          "name": "R506"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              36
+            ]
+          },
+          "kind": "part",
+          "name": "R507"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              37
+            ]
+          },
+          "kind": "part",
+          "name": "R508"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              38
+            ]
+          },
+          "kind": "part",
+          "name": "R509"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              39
+            ]
+          },
+          "kind": "part",
+          "name": "R510"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              40
+            ]
+          },
+          "kind": "part",
+          "name": "R511"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              41
+            ]
+          },
+          "kind": "part",
+          "name": "R601"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              42
+            ]
+          },
+          "kind": "part",
+          "name": "R602"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              43
+            ]
+          },
+          "kind": "part",
+          "name": "U201"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              44
+            ]
+          },
+          "kind": "part",
+          "name": "U202"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              45
+            ]
+          },
+          "kind": "part",
+          "name": "U203"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              46
+            ]
+          },
+          "kind": "part",
+          "name": "U204"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              47
+            ]
+          },
+          "kind": "part",
+          "name": "U301"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              48
+            ]
+          },
+          "kind": "part",
+          "name": "U302"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              49
+            ]
+          },
+          "kind": "part",
+          "name": "U401"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              50
+            ]
+          },
+          "kind": "part",
+          "name": "U402"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              51
+            ]
+          },
+          "kind": "part",
+          "name": "U403"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              52
+            ]
+          },
+          "kind": "part",
+          "name": "U404"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              53
+            ]
+          },
+          "kind": "part",
+          "name": "U405"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              54
+            ]
+          },
+          "kind": "part",
+          "name": "U406"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              55
+            ]
+          },
+          "kind": "part",
+          "name": "U407"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              56
+            ]
+          },
+          "kind": "part",
+          "name": "U408"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              57
+            ]
+          },
+          "kind": "part",
+          "name": "U501"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              58
+            ]
+          },
+          "kind": "part",
+          "name": "U502"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              59
+            ]
+          },
+          "kind": "part",
+          "name": "U503"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              60
+            ]
+          },
+          "kind": "part",
+          "name": "U506"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              61
+            ]
+          },
+          "kind": "part",
+          "name": "U601"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              62
+            ]
+          },
+          "kind": "part",
+          "name": "U602"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "no part has an MPN: 63 parts in the BOM (J401, Q401, Q402, Q403, Q404, Q503, Q504, R201, R202, R203, R204, R205, R301, R302, R401, R402, R403, R404, R405, R406, R407, R408, R409, R410, R411, R412, R413, R414, R415, R416, R501, R502, R503, R504, R505, R506, R507, R508, R509, R510, R511, R601, R602, U201, U202, U203, U204, U301, U302, U401, U402, U403, U404, U405, U406, U407, U408, U501, U502, U503, U506, U601, U602) leave the choice to the assembler",
@@ -7761,7 +9252,575 @@
       "fingerprint": "BOM-14:board test_schematics",
       "explain": "docs/checks/bom.md#bom-14",
       "fix": "add an MPN field (`MPN`, `Mpn1`) to the parts, with alternates for passives",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol R201",
+          "line": 2824,
+          "at": [
+            139.7,
+            95.25
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol R202",
+          "line": 2280,
+          "at": [
+            149.86,
+            95.25
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol R203",
+          "line": 2482,
+          "at": [
+            210.82,
+            95.25
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol R204",
+          "line": 2688,
+          "at": [
+            220.98,
+            95.25
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol R205",
+          "line": 2618,
+          "at": [
+            210.82,
+            82.55
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U201",
+          "line": 1913,
+          "at": [
+            49.53,
+            97.79
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U202",
+          "line": 2104,
+          "at": [
+            107.95,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U203",
+          "line": 2192,
+          "at": [
+            172.72,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U204",
+          "line": 1627,
+          "at": [
+            243.84,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol Q503",
+          "line": 3329,
+          "at": [
+            182.88,
+            44.45
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol Q504",
+          "line": 2346,
+          "at": [
+            182.88,
+            63.5
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R501",
+          "line": 2895,
+          "at": [
+            107.95,
+            52.07
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R502",
+          "line": 3759,
+          "at": [
+            171.45,
+            92.71
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R503",
+          "line": 3469,
+          "at": [
+            118.11,
+            52.07
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R504",
+          "line": 3189,
+          "at": [
+            181.61,
+            92.71
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R505",
+          "line": 4438,
+          "at": [
+            143.51,
+            106.68
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R506",
+          "line": 2626,
+          "at": [
+            143.51,
+            109.22
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R507",
+          "line": 2556,
+          "at": [
+            25.4,
+            181.61
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R508",
+          "line": 3119,
+          "at": [
+            35.56,
+            181.61
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R509",
+          "line": 2759,
+          "at": [
+            203.2,
+            39.37
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R510",
+          "line": 2486,
+          "at": [
+            72.39,
+            181.61
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R511",
+          "line": 3259,
+          "at": [
+            213.36,
+            39.37
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U501",
+          "line": 4027,
+          "at": [
+            48.26,
+            60.96
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U502",
+          "line": 4350,
+          "at": [
+            151.13,
+            71.12
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U503",
+          "line": 3031,
+          "at": [
+            204.47,
+            104.14
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U506",
+          "line": 3539,
+          "at": [
+            248.92,
+            44.45
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol J401",
+          "line": 5167,
+          "at": [
+            121.92,
+            120.65
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol Q401",
+          "line": 5748,
+          "at": [
+            210.82,
+            154.94
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol Q402",
+          "line": 7247,
+          "at": [
+            210.82,
+            173.99
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol Q403",
+          "line": 6013,
+          "at": [
+            222.25,
+            57.15
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol Q404",
+          "line": 4329,
+          "at": [
+            222.25,
+            76.2
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R401",
+          "line": 7111,
+          "at": [
+            147.32,
+            64.77
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R402",
+          "line": 4763,
+          "at": [
+            147.32,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R403",
+          "line": 4123,
+          "at": [
+            157.48,
+            64.77
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R404",
+          "line": 6777,
+          "at": [
+            157.48,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R405",
+          "line": 6710,
+          "at": [
+            182.88,
+            119.38
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R406",
+          "line": 6153,
+          "at": [
+            182.88,
+            121.92
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R407",
+          "line": 3921,
+          "at": [
+            231.14,
+            149.86
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R408",
+          "line": 5097,
+          "at": [
+            241.3,
+            149.86
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R409",
+          "line": 7387,
+          "at": [
+            242.57,
+            52.07
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R410",
+          "line": 4403,
+          "at": [
+            243.84,
+            196.85
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R411",
+          "line": 4693,
+          "at": [
+            252.73,
+            52.07
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R412",
+          "line": 4193,
+          "at": [
+            254.0,
+            196.85
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R413",
+          "line": 6511,
+          "at": [
+            182.88,
+            251.46
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R414",
+          "line": 6290,
+          "at": [
+            182.88,
+            254.0
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R415",
+          "line": 6220,
+          "at": [
+            201.93,
+            243.84
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol R416",
+          "line": 5612,
+          "at": [
+            212.09,
+            243.84
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U401",
+          "line": 5888,
+          "at": [
+            87.63,
+            73.66
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U402",
+          "line": 6357,
+          "at": [
+            190.5,
+            83.82
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U403",
+          "line": 5238,
+          "at": [
+            210.82,
+            116.84
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U404",
+          "line": 7589,
+          "at": [
+            210.82,
+            204.47
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U405",
+          "line": 3701,
+          "at": [
+            276.86,
+            154.94
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U406",
+          "line": 5524,
+          "at": [
+            288.29,
+            57.15
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U407",
+          "line": 4473,
+          "at": [
+            289.56,
+            201.93
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U408",
+          "line": 3547,
+          "at": [
+            233.68,
+            248.92
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol R301",
+          "line": 1557,
+          "at": [
+            96.52,
+            62.23
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol R302",
+          "line": 1913,
+          "at": [
+            106.68,
+            62.23
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol U301",
+          "line": 1366,
+          "at": [
+            73.66,
+            68.58
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol U302",
+          "line": 1627,
+          "at": [
+            152.4,
+            71.12
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol R601",
+          "line": 1656,
+          "at": [
+            91.44,
+            57.15
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol R602",
+          "line": 1300,
+          "at": [
+            101.6,
+            57.15
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol U601",
+          "line": 1726,
+          "at": [
+            68.58,
+            63.5
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol U602",
+          "line": 1502,
+          "at": [
+            147.32,
+            66.04
+          ]
+        }
+      ],
       "also": [],
       "short_id": "6bz"
     },
@@ -7802,6 +9861,88 @@
           "name": "U501.5"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              49
+            ]
+          },
+          "kind": "part",
+          "name": "U401"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              50
+            ]
+          },
+          "kind": "part",
+          "name": "U402"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              51
+            ]
+          },
+          "kind": "part",
+          "name": "U403"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              52
+            ]
+          },
+          "kind": "part",
+          "name": "U404"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              56
+            ]
+          },
+          "kind": "part",
+          "name": "U408"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              57
+            ]
+          },
+          "kind": "part",
+          "name": "U501"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              58
+            ]
+          },
+          "kind": "part",
+          "name": "U502"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              59
+            ]
+          },
+          "kind": "part",
+          "name": "U503"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "analog supply U401.5 (VDDA) and U501.5 (VDDA) on VCC_3V3 shares VCC_3V3 with the digital supply pins of U401, U402, U403, U404, U408, U501, U502 and U503 on the same net: no ferrite, RC or regulator filters it",
@@ -7820,12 +9961,66 @@
           ]
         },
         {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U502",
+          "line": 4350,
+          "at": [
+            151.13,
+            71.12
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U503",
+          "line": 3031,
+          "at": [
+            204.47,
+            104.14
+          ]
+        },
+        {
           "file": "i2c-7_segments.kicad_sch",
           "what": "symbol U401",
           "line": 5888,
           "at": [
             87.63,
             73.66
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U402",
+          "line": 6357,
+          "at": [
+            190.5,
+            83.82
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U403",
+          "line": 5238,
+          "at": [
+            210.82,
+            116.84
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U404",
+          "line": 7589,
+          "at": [
+            210.82,
+            204.47
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U408",
+          "line": 3547,
+          "at": [
+            233.68,
+            248.92
           ]
         }
       ],
@@ -7879,6 +10074,88 @@
           "name": "U601.5"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              43
+            ]
+          },
+          "kind": "part",
+          "name": "U201"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              44
+            ]
+          },
+          "kind": "part",
+          "name": "U202"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              45
+            ]
+          },
+          "kind": "part",
+          "name": "U203"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              46
+            ]
+          },
+          "kind": "part",
+          "name": "U204"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              47
+            ]
+          },
+          "kind": "part",
+          "name": "U301"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              48
+            ]
+          },
+          "kind": "part",
+          "name": "U302"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              61
+            ]
+          },
+          "kind": "part",
+          "name": "U601"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              62
+            ]
+          },
+          "kind": "part",
+          "name": "U602"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "analog supply U201.5 (VDDA), U301.5 (VDDA) and U601.5 (VDDA) on VCC shares VCC with the digital supply pins of U201, U202, U203, U204, U301, U302, U601 and U602 on the same net: no ferrite, RC or regulator filters it",
@@ -7897,6 +10174,33 @@
           ]
         },
         {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U202",
+          "line": 2104,
+          "at": [
+            107.95,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U203",
+          "line": 2192,
+          "at": [
+            172.72,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U204",
+          "line": 1627,
+          "at": [
+            243.84,
+            100.33
+          ]
+        },
+        {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
           "what": "symbol U301",
           "line": 1366,
@@ -7906,12 +10210,30 @@
           ]
         },
         {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol U302",
+          "line": 1627,
+          "at": [
+            152.4,
+            71.12
+          ]
+        },
+        {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
           "what": "symbol U601",
           "line": 1726,
           "at": [
             68.58,
             63.5
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol U602",
+          "line": 1502,
+          "at": [
+            147.32,
+            66.04
           ]
         }
       ],
@@ -8387,6 +10709,88 @@
           "name": "VCC"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              43
+            ]
+          },
+          "kind": "part",
+          "name": "U201"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              44
+            ]
+          },
+          "kind": "part",
+          "name": "U202"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              45
+            ]
+          },
+          "kind": "part",
+          "name": "U203"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              46
+            ]
+          },
+          "kind": "part",
+          "name": "U204"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              47
+            ]
+          },
+          "kind": "part",
+          "name": "U301"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              48
+            ]
+          },
+          "kind": "part",
+          "name": "U302"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              61
+            ]
+          },
+          "kind": "part",
+          "name": "U601"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              62
+            ]
+          },
+          "kind": "part",
+          "name": "U602"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC feeds 8 parts directly (U201, U202, U203, U204, U301, U302, U601 and U602): no branch can be isolated or measured",
@@ -8404,7 +10808,80 @@
       "fingerprint": "DBG-10:net VCC",
       "explain": "docs/checks/dbg.md#dbg-10",
       "fix": "a 0 Ω (or ferrite, or solder jumper) at the start of each block's branch",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U201",
+          "line": 1913,
+          "at": [
+            49.53,
+            97.79
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U202",
+          "line": 2104,
+          "at": [
+            107.95,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U203",
+          "line": 2192,
+          "at": [
+            172.72,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-1_no_pull_ups.kicad_sch",
+          "what": "symbol U204",
+          "line": 1627,
+          "at": [
+            243.84,
+            100.33
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol U301",
+          "line": 1366,
+          "at": [
+            73.66,
+            68.58
+          ]
+        },
+        {
+          "file": "i2c-9_non_standard_pull_ups.kicad_sch",
+          "what": "symbol U302",
+          "line": 1627,
+          "at": [
+            152.4,
+            71.12
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol U601",
+          "line": 1726,
+          "at": [
+            68.58,
+            63.5
+          ]
+        },
+        {
+          "file": "i2c-10_non_equal_pull_ups.kicad_sch",
+          "what": "symbol U602",
+          "line": 1502,
+          "at": [
+            147.32,
+            66.04
+          ]
+        }
+      ],
       "also": [],
       "short_id": "h69"
     },
@@ -8425,6 +10902,88 @@
           "name": "VCC_3V3"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              49
+            ]
+          },
+          "kind": "part",
+          "name": "U401"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              50
+            ]
+          },
+          "kind": "part",
+          "name": "U402"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              51
+            ]
+          },
+          "kind": "part",
+          "name": "U403"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              52
+            ]
+          },
+          "kind": "part",
+          "name": "U404"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              56
+            ]
+          },
+          "kind": "part",
+          "name": "U408"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              57
+            ]
+          },
+          "kind": "part",
+          "name": "U501"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              58
+            ]
+          },
+          "kind": "part",
+          "name": "U502"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              59
+            ]
+          },
+          "kind": "part",
+          "name": "U503"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "VCC_3V3 feeds 8 parts directly (U401, U402, U403, U404, U408, U501, U502 and U503): no branch can be isolated or measured",
@@ -8442,7 +11001,80 @@
       "fingerprint": "DBG-10:net VCC_3V3",
       "explain": "docs/checks/dbg.md#dbg-10",
       "fix": "a 0 Ω (or ferrite, or solder jumper) at the start of each block's branch",
-      "locations": [],
+      "locations": [
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U501",
+          "line": 4027,
+          "at": [
+            48.26,
+            60.96
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U502",
+          "line": 4350,
+          "at": [
+            151.13,
+            71.12
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U503",
+          "line": 3031,
+          "at": [
+            204.47,
+            104.14
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U401",
+          "line": 5888,
+          "at": [
+            87.63,
+            73.66
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U402",
+          "line": 6357,
+          "at": [
+            190.5,
+            83.82
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U403",
+          "line": 5238,
+          "at": [
+            210.82,
+            116.84
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U404",
+          "line": 7589,
+          "at": [
+            210.82,
+            204.47
+          ]
+        },
+        {
+          "file": "i2c-7_segments.kicad_sch",
+          "what": "symbol U408",
+          "line": 3547,
+          "at": [
+            233.68,
+            248.92
+          ]
+        }
+      ],
       "also": [],
       "short_id": "vcx"
     },
@@ -14009,6 +16641,18 @@
           "name": "U506"
         }
       ],
+      "related": [
+        {
+          "subject": {
+            "Part": [
+              0,
+              57
+            ]
+          },
+          "kind": "part",
+          "name": "U501"
+        }
+      ],
       "variant": null,
       "state": null,
       "message": "U501-U506: U504-U505 missing",
@@ -14027,6 +16671,15 @@
       "explain": "docs/checks/name.md#name-5",
       "fix": "re-annotate before the first release; afterwards keep gaps and note removals in the change list",
       "locations": [
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol U501",
+          "line": 4027,
+          "at": [
+            48.26,
+            60.96
+          ]
+        },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
           "what": "symbol U503",
@@ -14061,6 +16714,58 @@
           },
           "kind": "board",
           "name": "test_schematics"
+        }
+      ],
+      "related": [
+        {
+          "subject": {
+            "Net": [
+              0,
+              39
+            ]
+          },
+          "kind": "net",
+          "name": "VCC"
+        },
+        {
+          "subject": {
+            "Net": [
+              0,
+              40
+            ]
+          },
+          "kind": "net",
+          "name": "VCC2_3V3"
+        },
+        {
+          "subject": {
+            "Net": [
+              0,
+              41
+            ]
+          },
+          "kind": "net",
+          "name": "VCC_1V2"
+        },
+        {
+          "subject": {
+            "Net": [
+              0,
+              42
+            ]
+          },
+          "kind": "net",
+          "name": "VCC_1V8"
+        },
+        {
+          "subject": {
+            "Net": [
+              0,
+              43
+            ]
+          },
+          "kind": "net",
+          "name": "VCC_3V3"
         }
       ],
       "variant": null,
@@ -16435,7 +19140,7 @@
     }
   ],
   "timing": {
-    "checks_micros": 54902,
-    "total_micros": 58282
+    "checks_micros": 50550,
+    "total_micros": 53642
   }
 }
