@@ -20,7 +20,14 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// The pulls of a net in the variant checked
 pub(crate) fn net_pulls(cx: &Ctx, net: NetId) -> Pulls {
-    pulls(cx.view(), cx.classes(), cx.values(), cx.power(), net)
+    pulls(
+        cx.view(),
+        cx.classes(),
+        cx.values(),
+        cx.power(),
+        cx.feeds(),
+        net,
+    )
 }
 
 /// A pin that can set its net's level: an output, bidirectional, tri-state, power or open-drain pin of a fitted

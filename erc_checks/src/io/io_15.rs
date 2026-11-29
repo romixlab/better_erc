@@ -72,7 +72,7 @@ impl Check for Io15 {
                         Some(EcadPinType::Output | EcadPinType::PowerOut)
                     )
             });
-            if push_pull || !net_pulls(cx, net).up.is_empty() {
+            if push_pull || net_pulls(cx, net).pulled_up() {
                 continue;
             }
             out.push(

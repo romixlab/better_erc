@@ -1,0 +1,74 @@
+# What better_erc finds on io-8_fet_switched_pull.kicad_sch (erc_checks/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board io-8_fet_switched_pull"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /DRDY_B", "pin U3.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "HS-4"
+subjects = ["net /GATE_N", "net /GATE_P", "part Q1", "part Q2"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE_N", "part Q2"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE_P", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE_S", "part Q3"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE_T", "part Q4"]
+
+[[finding]]
+check = "IO-8"
+subjects = ["net /DRDY_B", "pin U3.3"]
+
+[[finding]]
+check = "LOGIC-7"
+subjects = ["net /DRDY_A", "part U2"]
+
+[[finding]]
+check = "LOGIC-7"
+subjects = ["net /DRDY_B", "part U3"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD_S", "pin Q3.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD_T", "pin Q4.3"]

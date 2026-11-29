@@ -49,7 +49,7 @@ impl Check for Ana22 {
             if power.is_power_net(net) || net_pins(b, net).count() < 3 {
                 continue;
             }
-            let p = pulls(cx.view(), cx.classes(), cx.values(), power, net);
+            let p = pulls(cx.view(), cx.classes(), cx.values(), power, cx.feeds(), net);
             if p.up.is_empty() || p.down.is_empty() {
                 continue;
             }

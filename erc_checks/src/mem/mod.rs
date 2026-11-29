@@ -82,7 +82,14 @@ pub(crate) fn line_pulls(cx: &Ctx, net: NetId, up: bool) -> Vec<Pull> {
     let mut out: Vec<Pull> = line_nets(cx, net)
         .into_iter()
         .flat_map(|n| {
-            let p = pulls(cx.view(), cx.classes(), cx.values(), cx.power(), n);
+            let p = pulls(
+                cx.view(),
+                cx.classes(),
+                cx.values(),
+                cx.power(),
+                cx.feeds(),
+                n,
+            );
             if up { p.up } else { p.down }
         })
         .collect();

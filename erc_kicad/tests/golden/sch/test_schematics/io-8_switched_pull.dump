@@ -1,0 +1,193 @@
+board io-8_switched_pull
+label / local DRDY_A at 22.38,30 net /DRDY_A
+label / local DRDY_A at 52.38,27.46 net /DRDY_A
+label / local DRDY_A at 90,33.81 net /DRDY_A
+label / local DRDY_B at 22.38,32.54 net /DRDY_B
+label / local DRDY_B at 52.38,57.46 net /DRDY_B
+label / local DRDY_B at 100,33.81 net /DRDY_B
+label / local DRDY_C at 22.38,35.08 net /DRDY_C
+label / local DRDY_C at 52.38,87.46 net /DRDY_C
+label / local DRDY_C at 90,63.81 net /DRDY_C
+label / local ONE_EN at 22.38,37.62 net /ONE_EN
+label / local ONE_EN at 90,56.19 net /ONE_EN
+label / local PU_EN at 22.38,27.46 net /PU_EN
+label / local PU_EN at 90,26.19 net /PU_EN
+label / local PU_EN at 100,26.19 net /PU_EN
+label / power +3V3 at 22.38,22.38 net +3V3
+label / power +3V3 at 52.38,22.38 net +3V3
+label / power +3V3 at 52.38,52.38 net +3V3
+label / power +3V3 at 52.38,82.38 net +3V3
+label / power GND at 22.38,24.92 net GND
+label / power GND at 52.38,24.92 net GND
+label / power GND at 52.38,54.92 net GND
+label / power GND at 52.38,84.92 net GND
+net +3V3 class = Default @ sch io-8_switched_pull.kicad_sch note "effective net class"
+net +3V3 kind power
+net /DRDY_A class = Default @ sch io-8_switched_pull.kicad_sch note "effective net class"
+net /DRDY_A kind named
+net /DRDY_B class = Default @ sch io-8_switched_pull.kicad_sch note "effective net class"
+net /DRDY_B kind named
+net /DRDY_C class = Default @ sch io-8_switched_pull.kicad_sch note "effective net class"
+net /DRDY_C kind named
+net /ONE_EN class = Default @ sch io-8_switched_pull.kicad_sch note "effective net class"
+net /ONE_EN kind named
+net /PU_EN class = Default @ sch io-8_switched_pull.kicad_sch note "effective net class"
+net /PU_EN kind named
+net GND class = Default @ sch io-8_switched_pull.kicad_sch note "effective net class"
+net GND kind power
+part R1 field Value = 4.7k @ sch io-8_switched_pull.kicad_sch
+part R1 flag dnp = no @ sch io-8_switched_pull.kicad_sch
+part R1 flag exclude_from_sim = no @ sch io-8_switched_pull.kicad_sch
+part R1 flag in_bom = yes @ sch io-8_switched_pull.kicad_sch
+part R1 flag on_board = yes @ sch io-8_switched_pull.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 5e7e5a12-0000-4000-8000-000000000047 line 155 at 90,30 rot 0
+part R1 value = text 4.7k @ sch io-8_switched_pull.kicad_sch note "from the Value field"
+part R2 field Value = 4.7k @ sch io-8_switched_pull.kicad_sch
+part R2 flag dnp = no @ sch io-8_switched_pull.kicad_sch
+part R2 flag exclude_from_sim = no @ sch io-8_switched_pull.kicad_sch
+part R2 flag in_bom = yes @ sch io-8_switched_pull.kicad_sch
+part R2 flag on_board = yes @ sch io-8_switched_pull.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 5e7e5a12-0000-4000-8000-000000000052 line 163 at 100,30 rot 0
+part R2 value = text 4.7k @ sch io-8_switched_pull.kicad_sch note "from the Value field"
+part R3 field Value = 4.7k @ sch io-8_switched_pull.kicad_sch
+part R3 flag dnp = no @ sch io-8_switched_pull.kicad_sch
+part R3 flag exclude_from_sim = no @ sch io-8_switched_pull.kicad_sch
+part R3 flag in_bom = yes @ sch io-8_switched_pull.kicad_sch
+part R3 flag on_board = yes @ sch io-8_switched_pull.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 5e7e5a12-0000-4000-8000-000000000057 line 171 at 90,60 rot 0
+part R3 value = text 4.7k @ sch io-8_switched_pull.kicad_sch note "from the Value field"
+part U1 field Value = MCU_IO4 @ sch io-8_switched_pull.kicad_sch
+part U1 flag dnp = no @ sch io-8_switched_pull.kicad_sch
+part U1 flag exclude_from_sim = no @ sch io-8_switched_pull.kicad_sch
+part U1 flag in_bom = yes @ sch io-8_switched_pull.kicad_sch
+part U1 flag on_board = yes @ sch io-8_switched_pull.kicad_sch
+part U1 lib MCU_Fixture:MCU_IO4 sheet / symbol MCU_Fixture:MCU_IO4
+part U1 unit 1 sheet / uuid 5e7e5a12-0000-4000-8000-000000000008 line 75 at 30,30 rot 0
+part U1 value = text MCU_IO4 @ sch io-8_switched_pull.kicad_sch note "from the Value field"
+part U2 field Value = Light @ sch io-8_switched_pull.kicad_sch
+part U2 flag dnp = no @ sch io-8_switched_pull.kicad_sch
+part U2 flag exclude_from_sim = no @ sch io-8_switched_pull.kicad_sch
+part U2 flag in_bom = yes @ sch io-8_switched_pull.kicad_sch
+part U2 flag on_board = yes @ sch io-8_switched_pull.kicad_sch
+part U2 lib Sensor_Fixture:Light sheet / symbol Sensor_Fixture:Light
+part U2 unit 1 sheet / uuid 5e7e5a12-0000-4000-8000-000000000021 line 101 at 60,30 rot 0
+part U2 value = text Light @ sch io-8_switched_pull.kicad_sch note "from the Value field"
+part U3 field Value = Light @ sch io-8_switched_pull.kicad_sch
+part U3 flag dnp = no @ sch io-8_switched_pull.kicad_sch
+part U3 flag exclude_from_sim = no @ sch io-8_switched_pull.kicad_sch
+part U3 flag in_bom = yes @ sch io-8_switched_pull.kicad_sch
+part U3 flag on_board = yes @ sch io-8_switched_pull.kicad_sch
+part U3 lib Sensor_Fixture:Light sheet / symbol Sensor_Fixture:Light
+part U3 unit 1 sheet / uuid 5e7e5a12-0000-4000-8000-000000000030 line 119 at 60,60 rot 0
+part U3 value = text Light @ sch io-8_switched_pull.kicad_sch note "from the Value field"
+part U4 field Value = Light @ sch io-8_switched_pull.kicad_sch
+part U4 flag dnp = no @ sch io-8_switched_pull.kicad_sch
+part U4 flag exclude_from_sim = no @ sch io-8_switched_pull.kicad_sch
+part U4 flag in_bom = yes @ sch io-8_switched_pull.kicad_sch
+part U4 flag on_board = yes @ sch io-8_switched_pull.kicad_sch
+part U4 lib Sensor_Fixture:Light sheet / symbol Sensor_Fixture:Light
+part U4 unit 1 sheet / uuid 5e7e5a12-0000-4000-8000-000000000039 line 137 at 60,90 rot 0
+part U4 value = text Light @ sch io-8_switched_pull.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net /PU_EN
+pin R1 1 type = passive @ sch io-8_switched_pull.kicad_sch
+pin R1 2 name "" unit 1 net /DRDY_A
+pin R1 2 type = passive @ sch io-8_switched_pull.kicad_sch
+pin R2 1 name "" unit 1 net /PU_EN
+pin R2 1 type = passive @ sch io-8_switched_pull.kicad_sch
+pin R2 2 name "" unit 1 net /DRDY_B
+pin R2 2 type = passive @ sch io-8_switched_pull.kicad_sch
+pin R3 1 name "" unit 1 net /ONE_EN
+pin R3 1 type = passive @ sch io-8_switched_pull.kicad_sch
+pin R3 2 name "" unit 1 net /DRDY_C
+pin R3 2 type = passive @ sch io-8_switched_pull.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch io-8_switched_pull.kicad_sch
+pin U1 2 name VSS unit 1 net GND
+pin U1 2 type = power_in @ sch io-8_switched_pull.kicad_sch
+pin U1 3 name PA0 unit 1 net /PU_EN
+pin U1 3 type = bidirectional @ sch io-8_switched_pull.kicad_sch
+pin U1 4 name PA1 unit 1 net /DRDY_A
+pin U1 4 type = bidirectional @ sch io-8_switched_pull.kicad_sch
+pin U1 5 name PA2 unit 1 net /DRDY_B
+pin U1 5 type = bidirectional @ sch io-8_switched_pull.kicad_sch
+pin U1 6 name PA3 unit 1 net /DRDY_C
+pin U1 6 type = bidirectional @ sch io-8_switched_pull.kicad_sch
+pin U1 7 name PA4 unit 1 net /ONE_EN
+pin U1 7 type = bidirectional @ sch io-8_switched_pull.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3
+pin U2 1 type = power_in @ sch io-8_switched_pull.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch io-8_switched_pull.kicad_sch
+pin U2 3 name DRDY unit 1 net /DRDY_A
+pin U2 3 type = open_collector @ sch io-8_switched_pull.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch io-8_switched_pull.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch io-8_switched_pull.kicad_sch
+pin U3 3 name DRDY unit 1 net /DRDY_B
+pin U3 3 type = open_collector @ sch io-8_switched_pull.kicad_sch
+pin U4 1 name VDD unit 1 net +3V3
+pin U4 1 type = power_in @ sch io-8_switched_pull.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch io-8_switched_pull.kicad_sch
+pin U4 3 name DRDY unit 1 net /DRDY_C
+pin U4 3 type = open_collector @ sch io-8_switched_pull.kicad_sch
+sheet / name "" file io-8_switched_pull.kicad_sch uuid /
+source file io-8_switched_pull.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:MCU_IO4 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Reference U
+symbol MCU_Fixture:MCU_IO4 field Value MCU_IO4
+symbol MCU_Fixture:MCU_IO4 hash a51c2cf0c2e5fd40
+symbol MCU_Fixture:MCU_IO4 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 units 1
+symbol Sensor_Fixture:Light description "Ambient light sensor"
+symbol Sensor_Fixture:Light field Description "Ambient light sensor"
+symbol Sensor_Fixture:Light field Reference U
+symbol Sensor_Fixture:Light field Value Light
+symbol Sensor_Fixture:Light hash 034455b78d22378e
+symbol Sensor_Fixture:Light pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Sensor_Fixture:Light pin 2 unit 1 body 1 name GND type power_in style line
+symbol Sensor_Fixture:Light pin 3 unit 1 body 1 name DRDY type open_collector style line
+symbol Sensor_Fixture:Light units 1
+symbol Switch:SW_Push description "Push button switch, generic, two pins"
+symbol Switch:SW_Push field Description "Push button switch, generic, two pins"
+symbol Switch:SW_Push field Reference SW
+symbol Switch:SW_Push field Value SW_Push
+symbol Switch:SW_Push hash b034fc69a532597f
+symbol Switch:SW_Push pin 1 unit 1 body 1 name 1 type passive style line
+symbol Switch:SW_Push pin 2 unit 1 body 1 name 2 type passive style line
+symbol Switch:SW_Push units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

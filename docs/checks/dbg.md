@@ -229,8 +229,9 @@ minute.
 **How to check.** Nets driven by an open-drain pin with no resistor to a rail, populated or not; list them in the
 test point report (`RPT-15`) too. better_erc (`erc_checks/src/dbg/dbg_8.rs`) leaves out a controller's own
 open-drain pin whose net reaches no logic input (as in `LOGIC-7`): it switches a resistor or leaves the board, and no
-reader relies on a pull. A fitted pull-up behind a small series part counts as a pull, as in `IO-8`, and a net that
-any part's pin names as I2C SCL or SDA is left to `I2C-1`.
+reader relies on a pull. A fitted pull-up behind a small series part counts as a pull, as in `IO-8`, and so does a
+switched pull-up fed from a controller's pin or a transistor switch (`IO-8` describes both). A net that any part's
+pin names as I2C SCL or SDA is left to `I2C-1`.
 
 **Fix.** A DNM (or fitted) 10 kΩ to the IO rail of the reader, plus a test point.
 

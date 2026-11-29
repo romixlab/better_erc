@@ -38,11 +38,18 @@ impl Check for Usb10 {
             };
             let down = |p| {
                 connected(cx, p).map_or(Vec::new(), |net| {
-                    pulls(cx.view(), cx.classes(), cx.values(), cx.power(), net)
-                        .down
-                        .iter()
-                        .map(|d| d.part)
-                        .collect()
+                    pulls(
+                        cx.view(),
+                        cx.classes(),
+                        cx.values(),
+                        cx.power(),
+                        cx.feeds(),
+                        net,
+                    )
+                    .down
+                    .iter()
+                    .map(|d| d.part)
+                    .collect()
                 })
             };
             let (rd_cc, rd_vconn) = (down(cc), down(vconn));

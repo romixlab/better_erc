@@ -94,7 +94,7 @@ impl Check for Io8 {
                 let part = b.pin(p).part;
                 cx.fitted(part) && cx.classes().get(part).is_programmable()
             });
-            if !reader || !net_pulls(cx, net).up.is_empty() || switches_resistor(cx, net, &pins) {
+            if !reader || net_pulls(cx, net).pulled_up() || switches_resistor(cx, net, &pins) {
                 continue;
             }
             out.push(

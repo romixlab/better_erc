@@ -33,7 +33,14 @@ impl Check for Clk5 {
         let b = cx.board();
         let mut out = Vec::new();
         for (net, pins) in active_low_reset_nets(cx) {
-            let p = pulls(cx.view(), cx.classes(), cx.values(), cx.power(), net);
+            let p = pulls(
+                cx.view(),
+                cx.classes(),
+                cx.values(),
+                cx.power(),
+                cx.feeds(),
+                net,
+            );
             if !p.up.is_empty() || !push_pull_outputs(cx, net).is_empty() {
                 continue;
             }

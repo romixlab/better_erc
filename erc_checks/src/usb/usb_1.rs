@@ -78,7 +78,14 @@ impl Check for Usb1 {
                         if net_pins(b, net).any(|p| cc_controller_pin(cx, p)) {
                             continue;
                         }
-                        let pulls = pulls(cx.view(), cx.classes(), cx.values(), cx.power(), net);
+                        let pulls = pulls(
+                            cx.view(),
+                            cx.classes(),
+                            cx.values(),
+                            cx.power(),
+                            cx.feeds(),
+                            net,
+                        );
                         if !pulls.up.is_empty() {
                             continue;
                         }

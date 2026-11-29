@@ -232,6 +232,20 @@ example, an MCU reset output that reaches a hub's `RESET_N` through a 1 kΩ resi
 hub side, is pulled up. At a fifth, the far side stays within a sixth of the rail of the level driven against the pull.
 The other checks that read pulls, such as `IO-15`, `IO-16`, `CLK-5` and `USB-1`, count them the same way.
 
+A switched pull-up is a pull-up whose far end is not a rail but a net that goes high only on command. It saves the
+current through the pulls while the bus is idle, or keeps an unpowered device from being back-fed. better_erc knows
+two kinds:
+
+- A controller's push-pull pin that feeds pull resistors and nothing else, leading to at least two signal nets. For
+  example, an MCU output `HUB_I2C_EN` that feeds the two pull-ups of an I2C bus. A signal net carries an IC's or a
+  connector's pin; a pin that drives two gates or LEDs through series resistors feeds no pulls.
+- A net that a MOSFET's drain-source or a BJT's collector-emitter path switches onto a rail, such as the drain of a
+  high-side P-MOSFET. Back-to-back MOSFETs in series count too. A dual transistor whose drain and source pins sit on
+  more than one net is left out, since its channels cannot be told apart.
+
+A switched pull-up holds the net high only while it is switched on. `IO-8`, `IO-15` and `DBG-8` ask whether a net has a
+pull-up at all, so they count it. The checks of static levels, such as `IO-16`, `CLK-5` and `USB-1`, do not.
+
 **Fix.** Either an external pull, or a line in the programmer report and the firmware's pin setup.
 
 **References.** RP2350 §D.5.1 (RP2350-E9); B200 rev B change list; Ganssle part 2 (RC debouncer).
@@ -402,7 +416,7 @@ cannot go inactive is a fault signal nobody looks at.
 pull-up, and with the MCU in reset the fault line floats (B153A hardware reference §3).
 
 **How to check.** KiCad's `open_collector`/`open_emitter` pin type (`IMP-1`), or open-drain roles from part data
-(`NET-7`), on a net with no resistor to a rail. A pin with a no-connect flag is left out: the designer left the
+(`NET-7`), on a net with no resistor to a rail and no switched pull-up (as in `IO-8`). A pin with a no-connect flag is left out: the designer left the
 output open on purpose (the controller polls instead).
 
 **Fix.** A pull-up to the receiver's IO rail (10-100 kΩ), or a line in the programmer report (`RPT-13`) if the internal

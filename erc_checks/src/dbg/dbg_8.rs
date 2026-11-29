@@ -71,7 +71,7 @@ impl Check for Dbg8 {
                         .filter_map(|p| b.pin(*p).net)
                         .any(|n| power.is_rail(n))
             });
-            if pulled || !net_pulls(cx, net).up.is_empty() || switches_resistor(cx, net, &pins) {
+            if pulled || net_pulls(cx, net).pulled_up() || switches_resistor(cx, net, &pins) {
                 continue;
             }
             let f = pins
