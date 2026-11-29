@@ -8,27 +8,17 @@
 | Data it needs | graph, part classes, values, rails |
 | Implementation | easy, depends on NET-5, IMP-6 |
 
-**What it catches.** A Type-C receptacle on a sink (a device that takes power) whose CC1 and CC2 have no 5.1 kΩ to
-ground and go to no CC/PD controller that could present Rd itself.
+**What it catches.** A Type-C receptacle on a sink (a device that takes power) whose CC1 and CC2 have no 5.1 kΩ to ground and go to no CC/PD controller that could present Rd itself.
 
-**Why it matters.** A Type-C source keeps VBUS off until it sees Rd on a CC pin: that is how it knows a sink is
-attached and which way the plug is turned. Without Rd a C-to-C cable from a laptop or a Type-C charger gives no
-power at all. The board still "works" on the bench with a C-to-A cable, whose A end always has VBUS and whose C
-plug carries its own 56 kΩ Rp, so the mistake survives until the first customer with a modern laptop.
+**Why it matters.** A Type-C source keeps VBUS off until it sees Rd on a CC pin: that is how it knows a sink is attached and which way the plug is turned. Without Rd a C-to-C cable from a laptop or a Type-C charger gives no power at all. The board still "works" on the bench with a C-to-A cable, whose A end always has VBUS and whose C plug carries its own 56 kΩ Rp, so the mistake survives until the first customer with a modern laptop.
 
-**Example.** B200A (rePort) does it right: CC1 and CC2 of J1601 each have their own 5K1 to GND (R1603, R1604), a
-USB 2.0 sink with default power and no PD. Leave them out and the rePort is dead on every C-to-C host.
+**Example.** B200A (rePort) does it right: CC1 and CC2 of J1601 each have their own 5K1 to GND (R1603, R1604), a USB 2.0 sink with default power and no PD. Leave them out and the rePort is dead on every C-to-C host.
 
-**How to check.** Find Type-C receptacles by symbol or pin names (CC1/CC2, A5/B5), follow each CC net: a resistor
-of 5.1 kΩ (±20 %, or ±10 % if the sink reads the advertised current) to a ground net, or a pin of a part that
-terminates CC itself, must be there.
+**How to check.** Find Type-C receptacles by symbol or pin names (CC1/CC2, A5/B5), follow each CC net: a resistor of 5.1 kΩ (±20 %, or ±10 % if the sink reads the advertised current) to a ground net, or a pin of a part that terminates CC itself, must be there.
 
-**Fix.** One 5.1 kΩ to GND per CC pin (never one shared, see `USB-9`), or a PD controller or port protector with
-dead-battery Rd.
+**Fix.** One 5.1 kΩ to GND per CC pin (never one shared, see `USB-9`), or a PD controller or port protector with dead-battery Rd.
 
-**References.** Type-C Table 4-28 (Sink CC termination Rd), §4.5.1.2.1 (detecting a valid source-to-sink
-connection), Table 4-10 (source perspective); AN5225 §11.3.1 (dead-battery Rd on STM32 UCPD); Wikipedia, USB-C
-"USB 2.0/1.1".
+**References.** Type-C Table 4-28 (Sink CC termination Rd), §4.5.1.2.1 (detecting a valid source-to-sink connection), Table 4-10 (source perspective); AN5225 §11.3.1 (dead-battery Rd on STM32 UCPD); Wikipedia, USB-C "USB 2.0/1.1".
 
 ## Settings
 

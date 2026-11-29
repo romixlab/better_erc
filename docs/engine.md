@@ -1,12 +1,6 @@
 # The check engine
 
-`erc_checks` runs the checks of the [catalogue](checks.md) on a design of the [board model](model.md). Each check is
-one file with its catalogue id, the data it needs and a pure function from the design to findings; the engine works
-out which checks can run on a design, runs them in parallel, says which could not run and what would enable them,
-and returns one report. `erc_analysis` holds what the checks build on ([The analyses](#the-analyses)): part classes,
-values, rails and grounds, the I2C bus recogniser, drawing facts and graph queries, each built once per board and
-variant in the check context. The library crate `better_erc` re-exports all of it (see [model.md](model.md)
-"The crates").
+`erc_checks` runs the checks of the [catalogue](checks.md) on a design of the [board model](model.md). Each check is one file with its catalogue id, the data it needs and a pure function from the design to findings; the engine works out which checks can run on a design, runs them in parallel, says which could not run and what would enable them, and returns one report. `erc_analysis` holds what the checks build on ([The analyses](#the-analyses)): part classes, values, rails and grounds, the I2C bus recogniser, drawing facts and graph queries, each built once per board and variant in the check context. The library crate `better_erc` re-exports all of it (see [model.md](model.md) "The crates").
 
 ## A run
 
@@ -19,19 +13,12 @@ let report = run_imported(&imported, &RunOptions::default())?;
 println!("{}", report.to_text());      // or report.to_json()
 ```
 
-`RunOptions` picks a variant by name (`DNP` and field overrides of KiCad 10 variants apply), restricts the run to
-some check ids or categories (`I2C-3`, `BOM`), and carries the project's [`Config`](#thresholds-and-overrides). A run
-goes board by board:
+`RunOptions` picks a variant by name (`DNP` and field overrides of KiCad 10 variants apply), restricts the run to some check ids or categories (`I2C-3`, `BOM`), and carries the project's [`Config`](#thresholds-and-overrides). A run goes board by board:
 
-1. **Availability.** For every [need](#needs) of the checks, the engine works out what this board has: available,
-   partial (known for some parts: the checks run on those and the report says how many), or missing (with why).
-2. **Checks.** Every check whose needs are all there runs, in parallel (rayon), on one shared context (`Ctx`). The
-   context builds an analysis the first time a check (or the availability of step 1) asks for it and keeps it, so
-   a check pays only for what it uses and nothing is computed twice.
-3. **Not run.** A check with a missing need is reported as `NotRun { check, need, hint }`: the hint says why the
-   data is missing and what would provide it, followed by what the check's detail page says it needs.
-4. **Overlaps.** A check that overlaps another (the catalogue's `≈`) supersedes that one's finding on the same
-   subjects: the other finding is dropped and named in `also` (`BOM-6 ... (also BOM-5)`).
+1. **Availability.** For every [need](#needs) of the checks, the engine works out what this board has: available, partial (known for some parts: the checks run on those and the report says how many), or missing (with why).
+2. **Checks.** Every check whose needs are all there runs, in parallel (rayon), on one shared context (`Ctx`). The context builds an analysis the first time a check (or the availability of step 1) asks for it and keeps it, so a check pays only for what it uses and nothing is computed twice.
+3. **Not run.** A check with a missing need is reported as `NotRun { check, need, hint }`: the hint says why the data is missing and what would provide it, followed by what the check's detail page says it needs.
+4. **Overlaps.** A check that overlaps another (the catalogue's `≈`) supersedes that one's finding on the same subjects: the other finding is dropped and named in `also` (`BOM-6 ... (also BOM-5)`).
 5. **Order.** Findings worst first, then in catalogue order (category, number).
 
 ## Findings
@@ -55,9 +42,7 @@ One type for every check:
 
 ## A run on a path
 
-What `berc check` does, and what the MCP server and the GUI reuse: `erc_checks::project` (cargo feature `import`,
-on by default) opens a path through the importer registry, runs the engine, compares with a baseline and decides
-the exit code as data.
+What `berc check` does, and what the MCP server and the GUI reuse: `erc_checks::project` (cargo feature `import`, on by default) opens a path through the importer registry, runs the engine, compares with a baseline and decides the exit code as data.
 
 ```rust
 use better_erc::{CheckOptions, Format, Need, Severity, check_path, read_baseline};
@@ -73,96 +58,45 @@ print!("{}", run.render(Format::Sarif, false));
 std::process::exit(run.verdict.exit.code().into());
 ```
 
-- `Project::open(path)`: a design file (whatever an importer reads), or a directory: its `.kicad_pro` when there is
-  exactly one, else the one file an importer is surest about; several equally likely files are an error naming
-  them. `Project::open_files(main, others)`: a design whose files were picked one by one (the app's Altium and
-  OrCAD pickers), read as if beside each other. `Project::variants()` lists the variants (shell completion uses
-  it), `Project::check(&opts)` runs.
-- `CheckRun { dir, main, importer, report, verdict }`; `render(format, color)` gives text (coloured on request),
-  JSON, SARIF (file URIs relative to the current directory) or Markdown.
-- `Verdict { exit, fail_on, failing, unavailable }`: `Exit::Unavailable` (code 3) when a required need is missing
-  on a board, else `Exit::Findings` (1) when findings at or above `fail_on` exist (with a baseline: new ones only;
-  candidates never count), else `Exit::Clean` (0).
-- `CheckError`: the path does not exist, holds no design or several, the import failed, the run options do not
-  fit the design (unknown variant or check), the baseline cannot be read or has another schema; all exit code 2.
+- `Project::open(path)`: a design file (whatever an importer reads), or a directory: its `.kicad_pro` when there is exactly one, else the one file an importer is surest about; several equally likely files are an error naming them. `Project::open_files(main, others)`: a design whose files were picked one by one (the app's Altium and OrCAD pickers), read as if beside each other. `Project::variants()` lists the variants (shell completion uses it), `Project::check(&opts)` runs.
+- `CheckRun { dir, main, importer, report, verdict }`; `render(format, color)` gives text (coloured on request), JSON, SARIF (file URIs relative to the current directory) or Markdown.
+- `Verdict { exit, fail_on, failing, unavailable }`: `Exit::Unavailable` (code 3) when a required need is missing on a board, else `Exit::Findings` (1) when findings at or above `fail_on` exist (with a baseline: new ones only; candidates never count), else `Exit::Clean` (0).
+- `CheckError`: the path does not exist, holds no design or several, the import failed, the run options do not fit the design (unknown variant or check), the baseline cannot be read or has another schema; all exit code 2.
 
 ## The report
 
 `Report { schema, tool, summary, checks, findings, candidates, notes, timing, baseline }`:
 
-- `summary`: each board (tool, sheets, parts, nets, variants, layout or not), the counts per severity, and how many
-  checks ran, did not run and are planned;
-- `checks`: every catalogue check with its status: `ran` (finding count, time), `not_run` (need and hint) or
-  `planned` (in the catalogue, no code yet);
-- `notes`: import notes (what the importer read past), analysis notes (an I2C part in no known role) and coverage
-  notes (a need known for only some parts).
+- `summary`: each board (tool, sheets, parts, nets, variants, layout or not), the counts per severity, and how many checks ran, did not run and are planned;
+- `checks`: every catalogue check with its status: `ran` (finding count, time), `not_run` (need and hint) or `planned` (in the catalogue, no code yet);
+- `notes`: import notes (what the importer read past), analysis notes (an I2C part in no known role) and coverage notes (a need known for only some parts).
 
-- `baseline`: after `compare` with a previous report, the delta: how many findings are new and unchanged, and the
-  baseline's findings that are gone (`fixed`); each finding carries `baseline: new | unchanged`. Findings are
-  matched by board and fingerprint, a fingerprint found twice in the baseline matches two findings, candidates are
-  not compared.
+- `baseline`: after `compare` with a previous report, the delta: how many findings are new and unchanged, and the baseline's findings that are gone (`fixed`); each finding carries `baseline: new | unchanged`. Findings are matched by board and fingerprint, a fingerprint found twice in the baseline matches two findings, candidates are not compared.
 
-`to_json` writes it with a versioned schema (`schema: 1`, `erc_checks::report::SCHEMA_VERSION`; `baseline` and a
-location's `line` are optional fields, absent when empty), `from_json` reads it back. The renderings:
+`to_json` writes it with a versioned schema (`schema: 1`, `erc_checks::report::SCHEMA_VERSION`; `baseline` and a location's `line` are optional fields, absent when empty), `from_json` reads it back. The renderings:
 
-- `to_text` (`to_text_color` with ANSI colours): findings worst first, grouped by category, new ones marked, then
-  candidates, the fixed findings, the checks that did not run with what would enable each, the notes and a summary
-  line;
-- `to_markdown`: a headline with the counts, the baseline delta, a table of the findings, and the fixed findings,
-  candidates, not-run checks and notes folded in `<details>`, for a pull request comment;
-- `to_sarif(uri_base, main)`: SARIF 2.1.0 with our own small structs (`report::sarif`): one run, a rule per check
-  that ran or found something (id = catalogue id, short description = its title, help = its detail page section,
-  default level from the catalogue's severity), a result per finding with level error → `error`, warning →
-  `warning`, suggestion and info → `note` (a candidate is `kind: review`, level `none`), located at the schematic
-  file and line of its symbols, or the label files of its nets, or the design file alone; a partial fingerprint
-  `berc/v1` (board and fingerprint) so code scanning tracks a finding across commits; `baselineState` after a
-  compare; the checks that did not run as notifications.
+- `to_text` (`to_text_color` with ANSI colours): findings worst first, grouped by category, new ones marked, then candidates, the fixed findings, the checks that did not run with what would enable each, the notes and a summary line;
+- `to_markdown`: a headline with the counts, the baseline delta, a table of the findings, and the fixed findings, candidates, not-run checks and notes folded in `<details>`, for a pull request comment;
+- `to_sarif(uri_base, main)`: SARIF 2.1.0 with our own small structs (`report::sarif`): one run, a rule per check that ran or found something (id = catalogue id, short description = its title, help = its detail page section, default level from the catalogue's severity), a result per finding with level error → `error`, warning → `warning`, suggestion and info → `note` (a candidate is `kind: review`, level `none`), located at the schematic file and line of its symbols, or the label files of its nets, or the design file alone; a partial fingerprint `berc/v1` (board and fingerprint) so code scanning tracks a finding across commits; `baselineState` after a compare; the checks that did not run as notifications.
 
-A symbol's line comes from `erc_kicad`: the s-expression reader borrows its atoms from the file text, so
-`sexpr::Lines` finds the line of any expression without the parser tracking positions, and `UnitPlacement::line`
-keeps it in the model.
+A symbol's line comes from `erc_kicad`: the s-expression reader borrows its atoms from the file text, so `sexpr::Lines` finds the line of any expression without the parser tracking positions, and `UnitPlacement::line` keeps it in the model.
 
 ## The command line
 
 `berc` (the `berc` crate) is a thin client of the library (`better_erc`); nothing it does is missing there.
 
-- `berc check PROJECT [--variant V] [--only CAT,ID] [--format text|json|sarif|md] [--baseline report.json]
-  [--fail-on error|warning|suggestion] [--require NEED] [--units mm|mil|in]`: `check_path` and `render`. Exit codes 0 clean, 1 findings
-  at or above `--fail-on` (default `error`; with `--baseline` new ones only), 2 usage or import error, 3 a required
-  need unavailable (before 1). `--require` takes the needs by slug, repeated or comma-separated (`graph`,
-  `part-classes`, `values`, `rails`, `rail-voltages`, `pin-roles`, `pin-thresholds`, `pin-functions`,
-  `power-states`, `conduction`, `layout`, `drawing`, `part-db`, `multi-board`; `project:KEY` for a project key a
-  check declares). `--state S` is reserved for power states (NET-8) and refused with exit code 2.
-- `berc explain ID [--format text|md]`: `explain(id)`, the catalogue line and detail page section of any catalogue
-  check, implemented or planned, as plain text or Markdown.
-- `berc checks list [--tier easy|mid|hard|judgement] [--status ran|not-run|planned] [--project PATH]
-  [--format text|json]`: `list_for(report)`, every catalogue check with severity, tier and state; with `--project`
-  what a run there does with each (ran, not run with the hint, planned), which `--status ran` and `not-run` need.
-- `berc diff --pnp A B [--origin page|aux] [--exclude-dnp] [--exclude-from-bom] [--tolerance MM] [--rotation-tolerance DEG] [--format text|json]`:
-  `better_erc::diff::pnp`, the placements of two designs (PnP files, boards, KiCad projects with their board)
-  footprint by footprint; a board against a PnP file in the PnP frame ([model.md](model.md)). `--exclude-dnp` (KiCad's
-  own flag name) and `--exclude-from-bom` also leave the board's `dnp` and `exclude_from_bom` footprints out, as the
-  PnP file was exported; each side's summary line and the JSON `excluded` object count what was left out. Exit codes 0 the
-  same, 1 different, 2 usage or import error.
-- `berc diff --nets A B [--format text|json]`: `better_erc::diff::nets`, the nets of any two designs with
-  connectivity (a KiCad project or schematic, a netlist, Altium EDIF or WireList, OrCAD, a Smart PDF), each net as
-  the set of pins it connects (`erc_model::netcmp`): nets match by their pins whatever their names, and the report
-  lists renamed, removed and added nets and net class changes. It is the differential between a Smart PDF and an
-  Altium export of the same board, and the first piece of RPT-16 (between two git refs is still to come). Same exit
-  codes. The BOM and findings modes come with RPT-17.
+- `berc check PROJECT [--variant V] [--only CAT,ID] [--format text|json|sarif|md] [--baseline report.json] [--fail-on error|warning|suggestion] [--require NEED] [--units mm|mil|in]`: `check_path` and `render`. Exit codes 0 clean, 1 findings at or above `--fail-on` (default `error`; with `--baseline` new ones only), 2 usage or import error, 3 a required need unavailable (before 1). `--require` takes the needs by slug, repeated or comma-separated (`graph`, `part-classes`, `values`, `rails`, `rail-voltages`, `pin-roles`, `pin-thresholds`, `pin-functions`, `power-states`, `conduction`, `layout`, `drawing`, `part-db`, `multi-board`; `project:KEY` for a project key a check declares). `--state S` is reserved for power states (NET-8) and refused with exit code 2.
+- `berc explain ID [--format text|md]`: `explain(id)`, the catalogue line and detail page section of any catalogue check, implemented or planned, as plain text or Markdown.
+- `berc checks list [--tier easy|mid|hard|judgement] [--status ran|not-run|planned] [--project PATH] [--format text|json]`: `list_for(report)`, every catalogue check with severity, tier and state; with `--project` what a run there does with each (ran, not run with the hint, planned), which `--status ran` and `not-run` need.
+- `berc diff --pnp A B [--origin page|aux] [--exclude-dnp] [--exclude-from-bom] [--tolerance MM] [--rotation-tolerance DEG] [--format text|json]`: `better_erc::diff::pnp`, the placements of two designs (PnP files, boards, KiCad projects with their board) footprint by footprint; a board against a PnP file in the PnP frame ([model.md](model.md)). `--exclude-dnp` (KiCad's own flag name) and `--exclude-from-bom` also leave the board's `dnp` and `exclude_from_bom` footprints out, as the PnP file was exported; each side's summary line and the JSON `excluded` object count what was left out. Exit codes 0 the same, 1 different, 2 usage or import error.
+- `berc diff --nets A B [--format text|json]`: `better_erc::diff::nets`, the nets of any two designs with connectivity (a KiCad project or schematic, a netlist, Altium EDIF or WireList, OrCAD, a Smart PDF), each net as the set of pins it connects (`erc_model::netcmp`): nets match by their pins whatever their names, and the report lists renamed, removed and added nets and net class changes. It is the differential between a Smart PDF and an Altium export of the same board, and the first piece of RPT-16 (between two git refs is still to come). Same exit codes. The BOM and findings modes come with RPT-17.
 - `berc textconv FILE`: readable git diffs of KiCad files (README "Readable git diffs").
 
-Text goes through `anstream`, so colour is dropped on a pipe and with `NO_COLOR`; a spinner on stderr shows what a
-run is doing once it has taken two seconds, never when stderr is not a terminal. Shell completion (`COMPLETE=bash
-berc`, `zsh`, `fish`) asks berc itself and offers check ids and categories from the embedded catalogue, the needs,
-and the variants of the design in the current directory, each with its help text. `berc --version` names the
-version, git commit and commit time.
+Text goes through `anstream`, so colour is dropped on a pipe and with `NO_COLOR`; a spinner on stderr shows what a run is doing once it has taken two seconds, never when stderr is not a terminal. Shell completion (`COMPLETE=bash berc`, `zsh`, `fish`) asks berc itself and offers check ids and categories from the embedded catalogue, the needs, and the variants of the design in the current directory, each with its help text. `berc --version` names the version, git commit and commit time.
 
 ## The analyses
 
-`Ctx` holds the design, the board, the variant checked and the project's `Config`, and builds each analysis of
-`erc_analysis` on first use (a `OnceLock` each, shared read-only by the checks running in parallel). Every derived fact
-is a `Fact` with `Provenance::Derived { rule }` (or `Assumed` for a guess), so a finding can name the rule it rests on.
+`Ctx` holds the design, the board, the variant checked and the project's `Config`, and builds each analysis of `erc_analysis` on first use (a `OnceLock` each, shared read-only by the checks running in parallel). Every derived fact is a `Fact` with `Provenance::Derived { rule }` (or `Assumed` for a guess), so a finding can name the rule it rests on.
 
 | accessor | analysis | what it holds | need |
 |---|---|---|---|
@@ -182,67 +116,23 @@ is a `Fact` with `Provenance::Derived { rule }` (or `Assumed` for a guess), so a
 | `connector::is_shell_pin`, `type_c_pin`, `is_plug` | `connector` | shell, shield and mounting pins (`SHIELD`, `MP`, `S1`); a Type-C contact by number (`A5` CC1, `B6` D+ of row B, `A4` VBUS) or name (`CC2`, `VCONN`, `DN1`); a plug by its symbol | `Graph` |
 | `interface::usb_data`, `is_mdio`, `can_line`, `sd_pins`, `ddr_pin`, `is_mipi_lane`, `is_high_speed_lane` | `interface` | interface pins and nets by name: USB D+/D- (`USBDP`, `PA12/USB_DP`, `DN1`), MDIO, CANH/CANL, SD and eMMC `CMD`, `DAT0`-`DAT7`, `CLK`, `CD`, `WP` (`DAT3/CD` is both), DDR `ZQ`, reset and `CKE`, MIPI D-PHY lanes (`DSI_D0P`), multi-gigabit lanes (`SSTX+`, `PCIE_TX0_P`, `PERP0`, Type-C `TX1+`) | `Graph` |
 
-**Part classes.** A library symbol decides by its library and name (`Device:R`, `Transistor_FET:*`,
-`Regulator_Linear:*`, `MCU_*`, `74xGxx:*`, `Connector:USB_C_*`); a kind the name leaves open is taken from the
-description (`P-Channel`, `Schottky`, `bidirectional TVS`, `step-down`). A symbol of an unknown library is classified
-by its description and keywords, matched as whole words in order (a `gate driver` is no MOSFET, a `load switch` no
-switch, `isolated` is no isolator). The designator prefix is the last resort, an assumption a finding reports as an
-estimate.
+**Part classes.** A library symbol decides by its library and name (`Device:R`, `Transistor_FET:*`, `Regulator_Linear:*`, `MCU_*`, `74xGxx:*`, `Connector:USB_C_*`); a kind the name leaves open is taken from the description (`P-Channel`, `Schottky`, `bidirectional TVS`, `step-down`). A symbol of an unknown library is classified by its description and keywords, matched as whole words in order (a `gate driver` is no MOSFET, a `load switch` no switch, `isolated` is no isolator). The designator prefix is the last resort, an assumption a finding reports as an estimate.
 
-**Rails and grounds** (`power`, NET-5 first layer). A net name is read by a grammar (`read_name`): voltage tokens
-`+3V3`, `3V3`, `-5V`, `+5V`, `12V0`, `3.3V`, `3P3V`; power words `VDD*`, `VCC*`, `VBUS`, `VBAT`, `VIN`, `VSYS`,
-`VREF`, `VDDA`, `AVDD`, `+V...`, `V+`, `V-`, `VEE` (a negative rail, not a ground); ground words `GND*`, `AGND`,
-`DGND`, `PGND`, `VSS*`, `GND_ISO`, `CHASSIS`, `SHIELD`, `EARTH`, `PE`, `0V`; and signal words (`EN`, `PG`, `SENSE`,
-`FB`, `SCL`, `TX`, ...) that make a name a signal whatever voltage it mentions (`VDD_EN`, `SCL1_3V3`, `VIO_DISCH`). A rail name ending in
-`S` or `SP` (`VIO_S`, `VBUS_SP`) names a sense or set-point copy of the rail: the net is a rail only with a power
-pin, a power symbol or a regulator on it. The sheet path
-is left out and auto-named nets have no name to read. A net is a rail by its name, a power symbol on it (not
-`PWR_FLAG`), or power pins of components on it; a ground by its name or by pins named like a ground. `NetSource` is
-the hook for the project file (CFG-2), whose declarations rank first. A rail's voltage is a `Facts<f64>`: the name's
-reading (`Derived`, "voltage from the net name"; a name with a `NEG` marker and no sign reads negative and its rule
-says so), the project's when there is one. `PowerOptions::strict` reads voltages from `+xVy` only, as the first
-better_erc did (NAME-7). Grounds joined by a fitted net tie, jumper, 0 Ω resistor, ferrite or inductor form one
-`GroundGroup`; every fitted part on two grounds is a `GroundLink` with its `Joint` (an R or C to chassis, an IC with
-AGND and DGND pins). Switching nodes (the net between an IC and an inductor that no name makes a rail) are neither
-rail nor ground.
+**Rails and grounds** (`power`, NET-5 first layer). A net name is read by a grammar (`read_name`): voltage tokens `+3V3`, `3V3`, `-5V`, `+5V`, `12V0`, `3.3V`, `3P3V`; power words `VDD*`, `VCC*`, `VBUS`, `VBAT`, `VIN`, `VSYS`, `VREF`, `VDDA`, `AVDD`, `+V...`, `V+`, `V-`, `VEE` (a negative rail, not a ground); ground words `GND*`, `AGND`, `DGND`, `PGND`, `VSS*`, `GND_ISO`, `CHASSIS`, `SHIELD`, `EARTH`, `PE`, `0V`; and signal words (`EN`, `PG`, `SENSE`, `FB`, `SCL`, `TX`, ...) that make a name a signal whatever voltage it mentions (`VDD_EN`, `SCL1_3V3`, `VIO_DISCH`). A rail name ending in `S` or `SP` (`VIO_S`, `VBUS_SP`) names a sense or set-point copy of the rail: the net is a rail only with a power pin, a power symbol or a regulator on it. The sheet path is left out and auto-named nets have no name to read. A net is a rail by its name, a power symbol on it (not `PWR_FLAG`), or power pins of components on it; a ground by its name or by pins named like a ground. `NetSource` is the hook for the project file (CFG-2), whose declarations rank first. A rail's voltage is a `Facts<f64>`: the name's reading (`Derived`, "voltage from the net name"; a name with a `NEG` marker and no sign reads negative and its rule says so), the project's when there is one. `PowerOptions::strict` reads voltages from `+xVy` only, as the first better_erc did (NAME-7). Grounds joined by a fitted net tie, jumper, 0 Ω resistor, ferrite or inductor form one `GroundGroup`; every fitted part on two grounds is a `GroundLink` with its `Joint` (an R or C to chassis, an IC with AGND and DGND pins). Switching nodes (the net between an IC and an inductor that no name makes a rail) are neither rail nor ground.
 
-**I2C** (`i2c`, NET-4). A bus is a pair of nets named alike with `SCL` and `SDA`; its pull-up a pair of resistors
-meeting on one net; a resistor, ferrite, net tie or jumper per line to another bus a tie (one direct segment), a FET
-per line a discrete translator (the BSS138 pair, with the nets of its gates), a translator IC, bus buffer or isolator
-with another bus on its other side a translator (one logical bus, several direct segments). Only the fitted parts of the variant count, so a
-pull-up made DNP is no pull-up. Pin roles will add pins named `SCL`/`SDA` as a source (NET-7).
+**I2C** (`i2c`, NET-4). A bus is a pair of nets named alike with `SCL` and `SDA`; its pull-up a pair of resistors meeting on one net; a resistor, ferrite, net tie or jumper per line to another bus a tie (one direct segment), a FET per line a discrete translator (the BSS138 pair, with the nets of its gates), a translator IC, bus buffer or isolator with another bus on its other side a translator (one logical bus, several direct segments). Only the fitted parts of the variant count, so a pull-up made DNP is no pull-up. Pin roles will add pins named `SCL`/`SDA` as a source (NET-7).
 
-**Drawing facts** (`drawing`): what the WIRE, NAME and SHORT checks need beyond connectivity. Labels keep their kind
-(`local`, `global`, `hierarchical`, `sheet_pin`, `power`, `local_power` for KiCad 10 local power symbols,
-`directive`), sheet, position, net and whether they dangle; the analysis adds the scope and the matching.
+**Drawing facts** (`drawing`): what the WIRE, NAME and SHORT checks need beyond connectivity. Labels keep their kind (`local`, `global`, `hierarchical`, `sheet_pin`, `power`, `local_power` for KiCad 10 local power symbols, `directive`), sheet, position, net and whether they dangle; the analysis adds the scope and the matching.
 
-**Pin functions by name** (`pin_name`, the name layer of pin roles, NET-7): a pin name is split into alternates at
-`/` (`PA13/JTMS-SWDIO`) and words at `_`, `-` and spaces; each word is matched whole (`SWDIO`, `TRACESWO`, `NRST`,
-`TXD`, `MOSI`, `NSS`, `EN`, `SHDN`, `ALERT`, `PGOOD`), past an overbar (`~{RESET}`), a leading `n` or trailing `N`
-(active low) and a number (`EN2`, `INT1`); a few names are read whole (`CHIP_PU`), and `RUN` is a reset, `MCO` and
-`CLKOUT` clock outputs. `active_low` says whether a pin name marks its signal active low: an alternate with a marker
-([`names::active_low`](#the-analyses)) or a name active low by definition (`MCLR`, `XRES`, `RUN`, `CHIP_PU`). A pin
-named by its port alone (`PA13`) says nothing until alternate functions are known (NET-12); the DBG, TEST and CLK
-checks do not judge a part whose names state no debug port, UART or reset.
+**Pin functions by name** (`pin_name`, the name layer of pin roles, NET-7): a pin name is split into alternates at `/` (`PA13/JTMS-SWDIO`) and words at `_`, `-` and spaces; each word is matched whole (`SWDIO`, `TRACESWO`, `NRST`, `TXD`, `MOSI`, `NSS`, `EN`, `SHDN`, `ALERT`, `PGOOD`), past an overbar (`~{RESET}`), a leading `n` or trailing `N` (active low) and a number (`EN2`, `INT1`); a few names are read whole (`CHIP_PU`), and `RUN` is a reset, `MCO` and `CLKOUT` clock outputs. `active_low` says whether a pin name marks its signal active low: an alternate with a marker ([`names::active_low`](#the-analyses)) or a name active low by definition (`MCLR`, `XRES`, `RUN`, `CHIP_PU`). A pin named by its port alone (`PA13`) says nothing until alternate functions are known (NET-12); the DBG, TEST and CLK checks do not judge a part whose names state no debug port, UART or reset.
 
-**Names** (`names`): the name grammar beyond power, plain functions over a net or pin name (no context needed).
-`active_low` reads an active-low marker and its style (`~{X}`, `~X`, `X_N`, `X_n`, `nX` and `NRST`, `X#`, `Xn`);
-`diff_half` the half of a differential pair (`_P`/`_N`, `+`/`-`, `DP`/`DM`, `_H`/`_L`, `CANH`/`CANL`), `pair_halves`
-the complete pairs among names (a glued `XP`/`XN` only where both exist) and the halves left alone; `numbered` a
-family member (`IO4`: `IO`, 4); `gpio` the GPIO a pin name gives (`PA5`, `GPIO17`, `IO5`, `P0.12`); `uart_pin` and
-`uart_words` the UART line of a pin name (`USART1_TX`, `U0TXD`; not a CAN, Ethernet, SPI or USB `TX`) and the `TX`/`RX`
-words of a net name; `normalised` the form under which two names mean one net (case, separators, a leading `+`, one
-active-low marker style). `graph::series_paths` follows two-terminal parts in series from a net, through the nets a
-caller lets it pass (no rail or ground), for the SHORT checks' chains.
+**Names** (`names`): the name grammar beyond power, plain functions over a net or pin name (no context needed). `active_low` reads an active-low marker and its style (`~{X}`, `~X`, `X_N`, `X_n`, `nX` and `NRST`, `X#`, `Xn`); `diff_half` the half of a differential pair (`_P`/`_N`, `+`/`-`, `DP`/`DM`, `_H`/`_L`, `CANH`/`CANL`), `pair_halves` the complete pairs among names (a glued `XP`/`XN` only where both exist) and the halves left alone; `numbered` a family member (`IO4`: `IO`, 4); `gpio` the GPIO a pin name gives (`PA5`, `GPIO17`, `IO5`, `P0.12`); `uart_pin` and `uart_words` the UART line of a pin name (`USART1_TX`, `U0TXD`; not a CAN, Ethernet, SPI or USB `TX`) and the `TX`/`RX` words of a net name; `normalised` the form under which two names mean one net (case, separators, a leading `+`, one active-low marker style). `graph::series_paths` follows two-terminal parts in series from a net, through the nets a caller lets it pass (no rail or ground), for the SHORT checks' chains.
 
-The analyses have their own test schematics in `test_schematics/analyses` (`power`, `parts` with a KiCad 10 variant,
-`drawing` with a sub-sheet), each with a sidecar `<name>.expect.toml` of what they find, one line per fact
-(`erc_analysis/tests/analyses.rs`; `BLESS=1` rewrites them).
+The analyses have their own test schematics in `test_schematics/analyses` (`power`, `parts` with a KiCad 10 variant, `drawing` with a sub-sheet), each with a sidecar `<name>.expect.toml` of what they find, one line per fact (`erc_analysis/tests/analyses.rs`; `BLESS=1` rewrites them).
 
 ## Needs
 
-`Need` is the data contract between a check and the design. The engine asks the context, so availability comes from
-the same analyses the checks then use:
+`Need` is the data contract between a check and the design. The engine asks the context, so availability comes from the same analyses the checks then use:
 
 | need | available when |
 |---|---|
@@ -260,20 +150,11 @@ the same analyses the checks then use:
 
 ## Values
 
-Checks read a part's value from the model (`Part::value`), never a tool's field by its name. The importer fills it by
-the tool's convention, as a fact whose note names the field: KiCad's `Value`; Altium's `Value`, else `Comment` (where
-Altium designers put an IC's part number), in the EDIF and WireList import and the Smart PDF alike. The field itself
-stays as the tool wrote it. `erc_analysis::value::value_text` gives the text a value was read from (a KiCad variant's
-override of `Value` first, then the field of the value's source whose text reads as that value), so a finding can
-name it: the fact is `Value`, or `Value (from Comment)`.
+Checks read a part's value from the model (`Part::value`), never a tool's field by its name. The importer fills it by the tool's convention, as a fact whose note names the field: KiCad's `Value`; Altium's `Value`, else `Comment` (where Altium designers put an IC's part number), in the EDIF and WireList import and the Smart PDF alike. The field itself stays as the tool wrote it. `erc_analysis::value::value_text` gives the text a value was read from (a KiCad variant's override of `Value` first, then the field of the value's source whose text reads as that value), so a finding can name it: the fact is `Value`, or `Value (from Comment)`.
 
 ## Certainty
 
-A finding is `certain` when every fact it rests on comes from the design or a stated source, an `estimate` when one
-is assumed (a default, a designator prefix) or reconstructed (`Provenance::is_estimate`): a Smart PDF's property
-bound to its part by where the popup is drawn (`PdfConfidence::Position`), or anything on a board whose nets were
-traced from a drawing (`SourceInfo::connectivity` with `PdfConfidence::Geometry`). A Smart PDF's netlist, read from
-its bookmarks, is as certain as a netlist file.
+A finding is `certain` when every fact it rests on comes from the design or a stated source, an `estimate` when one is assumed (a default, a designator prefix) or reconstructed (`Provenance::is_estimate`): a Smart PDF's property bound to its part by where the popup is drawn (`PdfConfidence::Position`), or anything on a board whose nets were traced from a drawing (`SourceInfo::connectivity` with `PdfConfidence::Geometry`). A Smart PDF's netlist, read from its bookmarks, is as certain as a netlist file.
 
 ## The catalogue in the binary
 
@@ -283,16 +164,11 @@ its bookmarks, is as certain as a netlist file.
 - `erc_checks::explain(id)`: the catalogue line and the detail page section of any check;
 - the not-run hints.
 
-The catalogue is the source of truth for ids, severities and tiers: `erc_checks/tests/catalogue.rs` parses it and
-fails when a registered check's id, category, severity or tier differs from its line, when its detail page section
-or `needs:` line is missing, or when it declares an overlap no catalogue line marks with `≈`.
+The catalogue is the source of truth for ids, severities and tiers: `erc_checks/tests/catalogue.rs` parses it and fails when a registered check's id, category, severity or tier differs from its line, when its detail page section or `needs:` line is missing, or when it declares an overlap no catalogue line marks with `≈`.
 
 ## Test schematics and expectations
 
-Every schematic in `test_schematics/sources` is named after the check it is for, `<id>_<slug>.kicad_sch`
-(`i2c-7_segments.kicad_sch`), holds failing cases next to correct ones that must not fire, and has a sidecar
-`<id>_<slug>.expect.toml` with every finding the engine must report on it, and, by hand, the checks that must not
-run on it where a detail page says so:
+Every schematic in `test_schematics/sources` is named after the check it is for, `<id>_<slug>.kicad_sch` (`i2c-7_segments.kicad_sch`), holds failing cases next to correct ones that must not fire, and has a sidecar `<id>_<slug>.expect.toml` with every finding the engine must report on it, and, by hand, the checks that must not run on it where a detail page says so:
 
 ```toml
 [[finding]]
@@ -306,39 +182,18 @@ check = "LAY-1"
 need = "layout"
 ```
 
-`test_schematics/cases/tests/schematics.rs` imports each schematic with `erc_kicad`, runs every registered check and compares
-with the sidecar: the findings exactly, in both directions; the `[[not_run]]` entries as a subset, each one must be
-reported as not run with its need, while other checks not running is fine (every check runs on every schematic, so
-listing them all would make each new check rewrite every sidecar). It fails on a difference, on a schematic without a
-sidecar (or the other way round), on a name that does not start with a catalogue id, and on a registered check that
-no schematic shows firing. `BLESS=1 cargo test -p erc_checks --test schematics` rewrites the findings from what the
-engine finds, for review in the diff, and keeps the sidecar's `[[not_run]]` blocks as they are; it never adds any.
-`just netlists` exports the SVG pictures of the schematics.
+`test_schematics/cases/tests/schematics.rs` imports each schematic with `erc_kicad`, runs every registered check and compares with the sidecar: the findings exactly, in both directions; the `[[not_run]]` entries as a subset, each one must be reported as not run with its need, while other checks not running is fine (every check runs on every schematic, so listing them all would make each new check rewrite every sidecar). It fails on a difference, on a schematic without a sidecar (or the other way round), on a name that does not start with a catalogue id, and on a registered check that no schematic shows firing. `BLESS=1 cargo test -p erc_checks --test schematics` rewrites the findings from what the engine finds, for review in the diff, and keeps the sidecar's `[[not_run]]` blocks as they are; it never adds any. `just netlists` exports the SVG pictures of the schematics.
 
 ## Thresholds and overrides
 
-A check's thresholds are `Param`s in its `CheckMeta` with a default and a unit (`I2C-7` `max_tie` = 100 Ω, `I2C-9`
-`min_pull_up` and `max_pull_up`). `Config` is what a project changes: a severity per check, a value per
-`CHECK-ID.param`, checks to leave out. A path setting (unit `paths`, such as `drawing.notes`) names files relative to
-the project directory, separated by commas; `Project::check` reads them before the run, and a file it cannot read
-stops the run with an error. The better_erc project file (CFG-2) will fill it; a finding names the source
-of the threshold it used.
+A check's thresholds are `Param`s in its `CheckMeta` with a default and a unit (`I2C-7` `max_tie` = 100 Ω, `I2C-9` `min_pull_up` and `max_pull_up`). `Config` is what a project changes: a severity per check, a value per `CHECK-ID.param`, checks to leave out. A path setting (unit `paths`, such as `drawing.notes`) names files relative to the project directory, separated by commas; `Project::check` reads them before the run, and a file it cannot read stops the run with an error. The better_erc project file (CFG-2) will fill it; a finding names the source of the threshold it used.
 
 ## Adding a check
 
-1. The catalogue line in [checks.md](checks.md) and its section on the category's detail page, with the `needs:`
-   line (the not-run hint quotes it).
-2. `erc_checks/src/<category>/<id>.rs` (`i2c/i2c_3.rs`): a `static META: CheckMeta` with the catalogue's id,
-   category, severity and tier, the needs, overlaps and params; `impl Check` whose `run` builds findings with
-   `cx.finding(&META).net(..).part(..).message(..).fact(..).fix(..).build()`; `inventory::submit!(Registered(&..))`;
-   a unit test on its schematic (`crate::testing::fingerprints`). Add the module to the category's `mod.rs`.
-3. A missing analysis goes into `erc_analysis` (with its test, and its test schematic in `test_schematics/analyses`
-   when it is observable there), a lazy accessor on `Ctx` and, when it is new data, a `Need` with its availability;
-   a missing accessor of the model goes into `erc_model` (with its test).
-4. `test_schematics/sources/<id>_<slug>.kicad_sch` with the failing and the correct case, and its
-   `.expect.toml` (`BLESS=1` writes the findings; a `[[not_run]]` block only by hand, where the page says the check
-   must not run without a need); `just netlists` for the picture. A new check fires on other schematics too:
-   `BLESS=1` and review their findings.
+1. The catalogue line in [checks.md](checks.md) and its section on the category's detail page, with the `needs:` line (the not-run hint quotes it).
+2. `erc_checks/src/<category>/<id>.rs` (`i2c/i2c_3.rs`): a `static META: CheckMeta` with the catalogue's id, category, severity and tier, the needs, overlaps and params; `impl Check` whose `run` builds findings with `cx.finding(&META).net(..).part(..).message(..).fact(..).fix(..).build()`; `inventory::submit!(Registered(&..))`; a unit test on its schematic (`crate::testing::fingerprints`). Add the module to the category's `mod.rs`.
+3. A missing analysis goes into `erc_analysis` (with its test, and its test schematic in `test_schematics/analyses` when it is observable there), a lazy accessor on `Ctx` and, when it is new data, a `Need` with its availability; a missing accessor of the model goes into `erc_model` (with its test).
+4. `test_schematics/sources/<id>_<slug>.kicad_sch` with the failing and the correct case, and its `.expect.toml` (`BLESS=1` writes the findings; a `[[not_run]]` block only by hand, where the page says the check must not run without a need); `just netlists` for the picture. A new check fires on other schematics too: `BLESS=1` and review their findings.
 5. FEATURES.md and CHANGELOG.
 
 ## The checks that run
@@ -489,5 +344,4 @@ of the threshold it used.
 | `ETH-3` | an MDIO line with no pull-up in `min_pull_up`..`max_pull_up` (1k-10k) | `eth-3_mdio_pull_up` |
 | `SER-14` | two 50-70 Ω resistors between lines to one transceiver's CANH and CANL with no fitted capacitor from the centre to ground | `ser-14_can_split_termination` |
 
-The I2C buses come from `erc_analysis::i2c` ([The analyses](#the-analyses)), ported from the first analysis code (the
-removed `erc_core`). Pin roles will replace the names as the way to find a bus (NET-4, NET-7).
+The I2C buses come from `erc_analysis::i2c` ([The analyses](#the-analyses)), ported from the first analysis code (the removed `erc_core`). Pin roles will replace the names as the way to find a bus (NET-4, NET-7).

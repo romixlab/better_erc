@@ -8,27 +8,17 @@
 | Data it needs | graph, part classes, rails, values |
 | Implementation | easy, depends on NET-5 |
 
-**What it catches.** A ferrite bead in series with a supply (between two rails, or between a rail and a part's power
-pin).
+**What it catches.** A ferrite bead in series with a supply (between two rails, or between a rail and a part's power pin).
 
-**Why it matters.** A bead is an inductor at low frequency and a resistor only in a band; with the decoupling
-capacitor behind it it forms an LC low-pass with a resonant peak, often in the hundreds of kHz to a few MHz, where it
-*amplifies* noise instead of filtering it. Its impedance also drops with DC bias current (`DEC-9`). A bead added "for
-cleanliness" without looking at the impedance curve at the operating current or measuring the result can make the
-rail worse.
+**Why it matters.** A bead is an inductor at low frequency and a resistor only in a band; with the decoupling capacitor behind it it forms an LC low-pass with a resonant peak, often in the hundreds of kHz to a few MHz, where it *amplifies* noise instead of filtering it. Its impedance also drops with DC bias current (`DEC-9`). A bead added "for cleanliness" without looking at the impedance curve at the operating current or measuring the result can make the rail worse.
 
-**Example.** An 0603 bead feeding an ADC's AVDD with 10 µF behind it: a low-frequency inductance of about 1 µH with
-10 µF resonates near 50 kHz, in the band of a switching regulator's ripple and its harmonics, and the AVDD ripple at
-that frequency is higher than without the bead.
+**Example.** An 0603 bead feeding an ADC's AVDD with 10 µF behind it: a low-frequency inductance of about 1 µH with 10 µF resonates near 50 kHz, in the band of a switching regulator's ripple and its harmonics, and the AVDD ripple at that frequency is higher than without the bead.
 
-**How to check.** Ferrites (designator `FB`/`L` with a bead value or library class) in series on a rail; report
-each as a suggestion with the LC resonance computed from the bead inductance and the capacitance behind it.
+**How to check.** Ferrites (designator `FB`/`L` with a bead value or library class) in series on a rail; report each as a suggestion with the LC resonance computed from the bead inductance and the capacitance behind it.
 
-**Fix.** Check the bead's impedance at the rail current, damp the resonance (a series resistor or a lossy capacitor,
-as in the ADI article), or use a 0 Ω or an RC filter; measure the ripple either way.
+**Fix.** Check the bead's impedance at the rail current, damp the resonance (a series resistor or a lossy capacitor, as in the ADI article), or use a 0 Ω or an RC filter; measure the ripple either way.
 
-**References.** Ferrite Beads Demystified ("DC bias current considerations", LC resonance and damping); MT-101
-"Resonant circuits formed by LC decoupling networks"; Wikipedia, Ferrite bead.
+**References.** Ferrite Beads Demystified ("DC bias current considerations", LC resonance and damping); MT-101 "Resonant circuits formed by LC decoupling networks"; Wikipedia, Ferrite bead.
 
 ## Settings
 

@@ -1,6 +1,5 @@
 <div class="berc-hero" markdown>
-![better_erc](assets/logo/better_erc-light.svg){ .berc-hero--light }
-![better_erc](assets/logo/better_erc-dark.svg){ .berc-hero--dark }
+![better_erc](assets/logo/better_erc-light.svg){ .berc-hero--light } ![better_erc](assets/logo/better_erc-dark.svg){ .berc-hero--dark }
 </div>
 
 # better_erc { .visually-hidden }

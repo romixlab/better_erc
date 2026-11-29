@@ -1,32 +1,15 @@
 # Better ERC - check catalogue
 
-What better_erc should catch on a schematic or netlist: the checks only, no implementation status. Status of the
-code (which checks run, parsers, reports, UI) lives in [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) and refers to these IDs. The
-condensed [schematic review checklist](review-checklist.md) links back here by ID.
+What better_erc should catch on a schematic or netlist: the checks only, no implementation status. Status of the code (which checks run, parsers, reports, UI) lives in [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) and refers to these IDs. The condensed [schematic review checklist](review-checklist.md) links back here by ID.
 
-- **IDs** (`PIN-1`, `I2C-3`) are stable: never renumber or reuse. A new check takes the next free number of its
-  category. A hidden comment (`<!-- CHK-59 -->`) on some entries keeps the number from an earlier internal tracker.
-- **One check, one concern.** A check names one thing that is wrong, so a finding, a waiver, a test schematic and a
-  line of code each map to exactly one ID. An entry that grew several concerns is split: the old ID keeps its first
-  concern (text narrowed, never changed in meaning), the others get new numbers, and a `<!-- split ... -->` comment
-  on the old entry names them.
-- **Severity** of the finding: 🛑 error (board won't work or gets damaged) · ⚠️ warning (risk or margin, depends
-  on the design) · 💡 suggestion (debug aids, tidiness, conventions) · ℹ️ info (worth knowing, not a fix to make).
+- **IDs** (`PIN-1`, `I2C-3`) are stable: never renumber or reuse. A new check takes the next free number of its category. A hidden comment (`<!-- CHK-59 -->`) on some entries keeps the number from an earlier internal tracker.
+- **One check, one concern.** A check names one thing that is wrong, so a finding, a waiver, a test schematic and a line of code each map to exactly one ID. An entry that grew several concerns is split: the old ID keeps its first concern (text narrowed, never changed in meaning), the others get new numbers, and a `<!-- split ... -->` comment on the old entry names them.
+- **Severity** of the finding: 🛑 error (board won't work or gets damaged) · ⚠️ warning (risk or margin, depends on the design) · 💡 suggestion (debug aids, tidiness, conventions) · ℹ️ info (worth knowing, not a fix to make).
 - `≈` marks overlaps: merge when implementing.
-- A miss found at assembly or bring-up becomes a new check here, so the list grows from real failures. Entries
-  born that way carry the board in a comment (`<!-- B153A -->`); the full story is in that board's change list.
-- **Detail pages** under [docs/checks/](checks/), one per category, explain each check: what it catches, why the board
-  fails, an example, how to detect it and what data that needs, the fix, verified references. The 📖 at the end of an
-  index line links to its section.
-- **Implementation tier** (`impl:` on each line, from the detail page): how hard the check is to implement in pure
-  Rust in better_erc, with no LLM. `easy`: the netlist alone (connectivity, pin types, part classes and values), a
-  graph query · `mid`: part data must be built or read first (pin roles, MPN decoding, thresholds, addresses,
-  packages) or a project setting is needed · `hard`: analysis the code lacks (power states, signal following through
-  FETs and translators, per-family datasheet rules, layout geometry) · `judgement`: not a rule, a human or an LLM
-  reads intent or a datasheet's prose, better_erc can only list candidates. In parentheses the FEATURES.md ids it
-  depends on (`NET-7` pin model, `NET-8` power states, `CFG-2` project data, ...), or `netlist` when none.
-- A check that needs data the netlist does not carry (part parameters, pin functions, power states) still belongs
-  here: the code reports it as not run for lack of data (`DIAG-2`), and the review checklist covers it by hand.
+- A miss found at assembly or bring-up becomes a new check here, so the list grows from real failures. Entries born that way carry the board in a comment (`<!-- B153A -->`); the full story is in that board's change list.
+- **Detail pages** under [docs/checks/](checks/), one per category, explain each check: what it catches, why the board fails, an example, how to detect it and what data that needs, the fix, verified references. The 📖 at the end of an index line links to its section.
+- **Implementation tier** (`impl:` on each line, from the detail page): how hard the check is to implement in pure Rust in better_erc, with no LLM. `easy`: the netlist alone (connectivity, pin types, part classes and values), a graph query · `mid`: part data must be built or read first (pin roles, MPN decoding, thresholds, addresses, packages) or a project setting is needed · `hard`: analysis the code lacks (power states, signal following through FETs and translators, per-family datasheet rules, layout geometry) · `judgement`: not a rule, a human or an LLM reads intent or a datasheet's prose, better_erc can only list candidates. In parentheses the FEATURES.md ids it depends on (`NET-7` pin model, `NET-8` power states, `CFG-2` project data, ...), or `netlist` when none.
+- A check that needs data the netlist does not carry (part parameters, pin functions, power states) still belongs here: the code reports it as not run for lack of data (`DIAG-2`), and the review checklist covers it by hand.
 
 ## Power
 
