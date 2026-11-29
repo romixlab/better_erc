@@ -1,6 +1,7 @@
 //! `USB-4` USB shield connected through L/R/C, or not connected
 
 use super::connected;
+use crate::gnd::links;
 use crate::meta::*;
 use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
@@ -43,29 +44,6 @@ pub(crate) fn signal_grounds(cx: &Ctx) -> BTreeSet<NetId> {
     } else {
         with_ic
     }
-}
-
-/// The fitted two-pin parts from `net` to another net that `to` accepts, with that net
-pub(crate) fn links(cx: &Ctx, net: NetId, to: &dyn Fn(NetId) -> bool) -> Vec<(PartId, NetId)> {
-    let b = cx.board();
-    let mut out: Vec<(PartId, NetId)> = net_pins(b, net)
-        .filter_map(|pin| {
-            let part = b.pin(pin).part;
-            if !cx.fitted(part) || b.part(part).pins.len() != 2 {
-                return None;
-            }
-            let far = b
-                .part(part)
-                .pins
-                .iter()
-                .filter(|q| **q != pin)
-                .find_map(|q| b.pin(*q).net)?;
-            (far != net && to(far)).then_some((part, far))
-        })
-        .collect();
-    out.sort();
-    out.dedup();
-    out
 }
 
 fn is_usb(class: PartClass) -> bool {
