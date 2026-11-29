@@ -1,0 +1,142 @@
+# The better_erc book: `just docs` serves it, `just docs-build` builds it strict into site/.
+[project]
+site_name = "better_erc"
+site_url = "https://berc.vhrd.tech/"
+site_description = "Schematic checks for KiCad that know what an I2C bus, a pull-up or a power rail is"
+site_author = "Roman Isaikin"
+copyright = "Copyright &copy; 2026 Roman Isaikin, MIT or Apache-2.0"
+repo_url = "https://github.com/romixlab/better_erc"
+repo_name = "romixlab/better_erc"
+edit_uri = "edit/main/docs/"
+
+nav = [
+    { "Introduction" = "index.md" },
+    { "Getting started" = "start.md" },
+    { "What better_erc does" = "features.md" },
+    { "The project file" = "project-file.md" },
+    { "Checks in CI" = "ci.md" },
+    { "Drawing guide" = "drawing-guide.md" },
+    { "Review checklist" = "review-checklist.md" },
+    { "Part facts" = "parts.md" },
+    { "Placing fields" = "place-fields.md" },
+    { "Footprint review" = "footprint-review.md" },
+    { "Probe access" = "probe-access.md" },
+    { "Readable git diffs" = "git-diffs.md" },
+    { "Inside better_erc" = [
+        { "The check engine" = "engine.md" },
+        { "The board model" = "model.md" },
+        { "Signal levels" = "signal-levels.md" },
+        { "Developing better_erc" = "development.md" },
+    ] },
+    # berc:checks-nav
+    { "Checks" = [
+        { "Catalogue" = "checks.md" },
+        { "Power input and output protection" = "checks/pin.md" },
+        { "Rails and regulators" = "checks/rail.md" },
+        { "Decoupling and datasheet passives" = "checks/dec.md" },
+        { "Sequencing, enables, inrush, discharge" = "checks/seq.md" },
+        { "Grounds and isolation" = "checks/gnd.md" },
+        { "MOSFETs, switches and drivers" = "checks/drv.md" },
+        { "Batteries and chargers" = "checks/bat.md" },
+        { "Shorts and net collisions" = "checks/short.md" },
+        { "Connectivity hygiene" = "checks/wire.md" },
+        { "Backfeed between power domains" = "checks/bkf.md" },
+        { "Leakage and low power" = "checks/leak.md" },
+        { "Logic levels and IO banks" = "checks/lvl.md" },
+        { "Default states and pulls" = "checks/io.md" },
+        { "Pin logic and fan-out" = "checks/logic.md" },
+        { "Pin functions" = "checks/mux.md" },
+        { "Boot modes and strapping pins" = "checks/boot.md" },
+        { "Clocks and reset" = "checks/clk.md" },
+        { "I2C" = "checks/i2c.md" },
+        { "UART, SPI, CAN, RS-485, LVDS and whole-bus checks" = "checks/ser.md" },
+        { "Ethernet" = "checks/eth.md" },
+        { "Memory (DDR, eMMC, SD, flash)" = "checks/mem.md" },
+        { "High speed" = "checks/hs.md" },
+        { "RF" = "checks/rf.md" },
+        { "USB and Type-C" = "checks/usb.md" },
+        { "Connector protection and pinout" = "checks/conn.md" },
+        { "Analog and sensing" = "checks/ana.md" },
+        { "Ratings and derating" = "checks/rate.md" },
+        { "Passive selection: technology vs where it sits" = "checks/pas.md" },
+        { "Known errata" = "checks/err.md" },
+        { "Debug access, indicators, rework options" = "checks/dbg.md" },
+        { "Test points and testability" = "checks/test.md" },
+        { "BOM hygiene" = "checks/bom.md" },
+        { "Naming and conventions" = "checks/name.md" },
+        { "Drawing style" = "checks/draw.md" },
+        { "Library, symbols and footprints" = "checks/lib.md" },
+        { "Layout, placement and fabrication" = "checks/lay.md" },
+    ] },
+    # berc:checks-nav-end
+]
+
+# The look: the logo (assets/logo, copied into docs/assets/logo by `just docs-assets`), its signal cyan as the
+# accent (docs/stylesheets/brand.css), apple-touch and ICO links in docs-overrides/main.html.
+# vz-code.css, the code colours, and vz-stamp-age.js, the footer stamp's age from the reader's clock: written by `just
+# docs-assets` (vz assets, vz stamp), not in git
+extra_css = ["stylesheets/brand.css", "stylesheets/vz-code.css"]
+extra_javascript = ["javascripts/vz-stamp-age.js"]
+
+# Zensical's default extensions, written out because a [project.markdown_extensions] table replaces them all; one
+# change: the `console` and `rust` fences take the book kit's lexers (commands and flags coloured; every macro call)
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc = { permalink = true, slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } } }
+
+[project.markdown_extensions.pymdownx]
+arithmatex = { generic = true }
+betterem = {}
+caret = {}
+details = {}
+emoji = { emoji_generator = "zensical.extensions.emoji.to_svg", emoji_index = "zensical.extensions.emoji.twemoji" }
+highlight = { anchor_linenums = true, line_spans = "__span", pygments_lang_class = true, extend_pygments_lang = [{ name = "console", lang = "vz-console" }, { name = "rust", lang = "vz-rust" }] }
+inlinehilite = {}
+keys = {}
+magiclink = {}
+mark = {}
+smartsymbols = {}
+superfences = { custom_fences = [{ name = "mermaid", class = "mermaid" }] }
+tabbed = { alternate_style = true, combine_header_slug = true }
+tasklist = { custom_checkbox = true }
+tilde = {}
+
+[project.theme]
+custom_dir = "docs-overrides"
+favicon = "assets/logo/icon-small.svg"
+logo = "assets/logo/mark-light.svg"
+language = "en"
+features = [
+    "content.code.copy",
+    "navigation.footer",
+    "navigation.indexes",
+    "navigation.path",
+    "navigation.prune",
+    "navigation.top",
+    "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+primary = "custom"
+accent = "custom"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+primary = "custom"
+accent = "custom"

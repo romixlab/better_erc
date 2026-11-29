@@ -22,3 +22,15 @@ target/
 .DS_Store
 
 test_schematics/generated_netlists
+
+# The book: the built site, and what `just docs-assets` and `just book` write (logo copies, the book kit's assets,
+# the footer stamp, the generated check pages and their pictures)
+/site
+/docs/assets/logo/
+/docs/assets/schematics/
+/docs/javascripts/vz-stamp-age.js
+/docs/javascripts/vz-refs.js
+/docs/stylesheets/vz-code.css
+/docs/stylesheets/vz-refs.css
+/docs-overrides/partials/vz-stamp.html
+.venv/

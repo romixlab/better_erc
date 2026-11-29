@@ -128,6 +128,22 @@ kicad-fixtures:
     {{ kicad }}:10.0 kicad-cli sch export netlist -o alias.kicad10.net alias.kicad_sch
     {{ kicad }}:10.0 kicad-cli sch export netlist -o alias_pro.kicad10.net alias_pro.kicad_sch
 
+# Serve the book at http://localhost:8000
+docs: docs-assets
+    uv run zensical serve
+
+# Build the book strict into site/
+docs-build: docs-assets
+    uv run zensical build --clean --strict
+
+# What the book needs beside its pages, none of it in git: the logo files in docs/assets/logo, the book kit's
+# assets (the code colours) and the footer's build stamp with the script that shows its age
+docs-assets:
+    uv run vz assets
+    uv run vz stamp --name better_erc
+    mkdir -p docs/assets/logo
+    cp assets/logo/mark-light.svg assets/logo/mark-dark.svg assets/logo/better_erc-light.svg assets/logo/better_erc-dark.svg assets/logo/icon-small.svg assets/logo/favicon.ico assets/logo/png/icon-180.png docs/assets/logo/
+
 # Export the logo from assets/logo/logo.typ: SVG of each variant, the PNG files, favicon.ico. Needs typst 0.13 or
 # newer, ImageMagick and Montserrat (SIL OFL, not in the repo)
 logo: logo-marks logo-lockups logo-icons logo-png

@@ -1,0 +1,89 @@
+/* The book's colours from the logo (assets/README.md): the signal cyan as the accent, darkened on white for text
+   contrast (5.4:1); the header in the page's colour, so the logo carries the cyan. */
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0e7490;
+  --md-primary-fg-color--light: #0891b2;
+  --md-primary-fg-color--dark: #155e75;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+  --md-accent-fg-color: #0e7490;
+  --md-accent-fg-color--transparent: #0891b21a;
+  --md-accent-bg-color: #ffffff;
+  --md-typeset-a-color: #0e7490;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #22d3ee;
+  --md-primary-fg-color--light: #67e8f9;
+  --md-primary-fg-color--dark: #0891b2;
+  --md-primary-bg-color: var(--md-default-bg-color);
+  --md-primary-bg-color--light: var(--md-default-bg-color--light);
+  --md-accent-fg-color: #67e8f9;
+  --md-accent-fg-color--transparent: #22d3ee1f;
+  --md-accent-bg-color: var(--md-default-bg-color);
+  --md-typeset-a-color: #22d3ee;
+}
+
+.md-header {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-search__form {
+  background-color: var(--md-default-fg-color--lightest);
+}
+.md-header .md-search__input::placeholder,
+.md-header .md-search__icon {
+  color: var(--md-default-fg-color--light);
+}
+
+/* The mark for each scheme: zensical.toml's theme.logo is the light one */
+[data-md-color-scheme="slate"] .md-logo img {
+  content: url("../assets/logo/mark-dark.svg");
+}
+.md-header__button.md-logo img {
+  height: 1.6rem;
+}
+
+/* The home page: the logo is the title, the h1 stays for screen readers and search */
+.md-typeset .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.md-typeset .berc-hero {
+  margin: 0.5rem 0 1.5rem;
+  text-align: center;
+}
+.md-typeset .berc-hero img {
+  width: min(420px, 90%);
+}
+[data-md-color-scheme="default"] .md-typeset .berc-hero .berc-hero--dark,
+[data-md-color-scheme="slate"] .md-typeset .berc-hero .berc-hero--light {
+  display: none;
+}
+
+/* A test schematic as KiCad exports it: its own colours on paper white in either scheme, scrolled sideways on a
+   narrow screen rather than shrunk below legibility */
+.md-typeset .berc-sheet {
+  background: #ffffff;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  padding: 0.6rem;
+  overflow-x: auto;
+}
+.md-typeset .berc-sheet img {
+  display: block;
+  min-width: 36rem;
+  width: 100%;
+  height: auto;
+}
+
+/* The copy button copies a console block's commands: prompts and output stay on the page */
+.highlight code[data-md-copying] :is(.gp, .go) {
+  display: none;
+}

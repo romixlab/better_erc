@@ -15,6 +15,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - LIB-31: a footprint whose SMD or through-hole attribute disagrees with its pads (thermal vias and shell pegs left out).
 - `Finding::related`, `berc::Violation::related`: what a message names beyond the subjects, outside the fingerprint; I2C-4 relates its pull-downs.
+- A book built with Zensical from `docs/`: `just docs` serves it, `just docs-build` builds it strict.
 - A logo: a check mark drawn as a schematic wire, light, dark and one-colour, from `assets/logo/logo.typ` (`just logo`).
 - `grounds.enclosure` (`none`, `metal_ground`, `metal_chassis`): where GND-7 wants connector shields and case bonds.
 - DRAW-32 note kind Ref: magenta box, `Ref:` prefix, or text starting `See N4`; the run notes where note colours came from.

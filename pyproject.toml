@@ -1,0 +1,9 @@
+# The book's site (docs/, zensical.toml). Not a Python package of the crates: `uv run zensical ...` through
+# `just docs` and `just docs-build`.
+[project]
+name = "better-erc-book"
+version = "0.6.8"
+requires-python = ">=3.12"
+# the book kit vhrd-zensical: the `console` and `rust` fences' lexers, the code colours and the `vz` command that
+# writes the footer stamp; its `zensical` extra pins the Zensical release the kit is tested against
+dependencies = ["vhrd-zensical[zensical]==0.2.1"]
