@@ -10,6 +10,7 @@
 
 mod crop;
 pub mod project;
+mod shrink;
 
 use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
@@ -74,6 +75,9 @@ const PICTURE_OPTIONS: &[&str] = &[
     "KiCad Font",
 ];
 
+/// What is done to a picture after kicad-cli draws it, in the cache key: a change here draws every picture again
+const PICTURE_STEPS: &str = "crop 4 mm, shrink 0.01 mm, relative steps, joined groups";
+
 /// Netlists and pictures of what changed: what `just netlists` does, on purpose.
 pub fn generate_netlists(themes: &Themes) -> Result<(), PictureError> {
     let config = kicad_config(themes)?;
@@ -117,10 +121,11 @@ fn picture_hash(schematic: &[u8], themes: &Themes) -> String {
     for o in PICTURE_OPTIONS {
         hasher.update(o.as_bytes());
     }
+    hasher.update(PICTURE_STEPS.as_bytes());
     hex::encode(hasher.finalize())
 }
 
-/// One schematic drawn in one theme to `<folder>/<name><suffix>.svg`, without its date
+/// One schematic drawn in one theme to `<folder>/<name><suffix>.svg`, cropped to what it draws and shrunk
 fn draw(config: &Path, theme: &str, sch_path: &Path, folder: &Path, file_name: &str, suffix: &str) {
     // Emptied first: a schematic with sheets leaves a picture per sheet there, and the book shows the root only
     let scratch = config.join("out");
@@ -146,7 +151,8 @@ fn draw(config: &Path, theme: &str, sch_path: &Path, folder: &Path, file_name: &
     // The scratch folder is on the temporary file system: a copy, not a rename
     fs::copy(&drawn, &path).unwrap_or_else(|e| panic!("{file_name} in {theme}: {status:?}, {e}"));
     fs::remove_file(&drawn).unwrap();
-    drop_svg_date(&path);
+    let svg = fs::read_to_string(&path).unwrap();
+    fs::write(&path, shrink::shrink(&crop::crop(&svg))).unwrap();
 }
 
 fn export(pictures: Option<(&Themes, &Path)>) {
@@ -206,9 +212,6 @@ fn export(pictures: Option<(&Themes, &Path)>) {
     }
 
     println!("Cache hits: {cache_hits}");
-    if pictures.is_some() {
-        crop_pictures(&generated_pictures_folder);
-    }
 }
 
 /// The book's folder of test schematic pictures, `docs/assets/schematics`
@@ -216,21 +219,6 @@ fn pictures_folder() -> PathBuf {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/assets/schematics");
     fs::create_dir_all(&path).unwrap();
     fs::canonicalize(path).unwrap()
-}
-
-/// Every picture cropped to what it draws; cropping is idempotent, so only a fresh export changes
-fn crop_pictures(folder: &Path) {
-    for entry in fs::read_dir(folder).unwrap().filter_map(Result::ok) {
-        let path = entry.path();
-        if path.extension().and_then(|e| e.to_str()) != Some("svg") {
-            continue;
-        }
-        let svg = fs::read_to_string(&path).unwrap();
-        let cropped = crop::crop(&svg);
-        if cropped != svg {
-            fs::write(&path, cropped).unwrap();
-        }
-    }
 }
 
 /// The netlist exported from `sources/{name}.kicad_sch`, exporting what changed first (once per process, so
@@ -259,24 +247,6 @@ pub fn get_netlist_path(name: &str) -> PathBuf {
     } else {
         paths.remove(0)
     }
-}
-
-/// KiCad writes the export time into the SVG's `<title>`; the pictures are committed, so without this every
-/// regeneration (a fresh clone, a newer KiCad) would show all of them as changed
-fn drop_svg_date(svg_path: &Path) {
-    let Ok(svg) = fs::read_to_string(svg_path) else {
-        return;
-    };
-    let without_date = svg
-        .lines()
-        .map(|line| match (line.find("<title>"), line.find(" date ")) {
-            (Some(_), Some(date)) => format!("{}</title>", &line[..date]),
-            _ => line.to_string(),
-        })
-        .collect::<Vec<_>>()
-        .join("\n")
-        + "\n";
-    fs::write(svg_path, without_date).unwrap();
 }
 
 fn remove_outdated(folder: &Path, file_name: &str) {
