@@ -2,7 +2,7 @@
 [project]
 site_name = "better_erc"
 site_url = "https://berc.vhrd.tech/"
-site_description = "Schematic checks for KiCad that know what an I2C bus, a pull-up or a power rail is"
+site_description = "Design checks for electronics, from digital to RF, that know what an I2C bus, a pull-up or a power rail is"
 site_author = "Roman Isaikin"
 copyright = "Copyright &copy; 2026 Roman Isaikin, MIT or Apache-2.0"
 repo_url = "https://github.com/romixlab/better_erc"

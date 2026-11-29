@@ -4,7 +4,7 @@
 
 # better_erc { .visually-hidden }
 
-better_erc checks KiCad schematics for the mistakes a design review catches. The ERC built into an EDA tool checks pin types: an output driving an output, an input left open. better_erc knows the circuit: an I2C bus without pull-ups, a USB-C receptacle without its CC resistors, a rail that nothing powers, a capacitor rated below its working voltage.
+better_erc checks electronics designs, from digital and power to analog and RF, for the mistakes a design review catches. The ERC built into an EDA tool checks pin types: an output driving an output, an input left open. better_erc knows the circuit: an I2C bus without pull-ups, a USB-C receptacle without its CC resistors, a rail that nothing powers, a capacitor rated below its working voltage.
 
 Every check has an ID such as `I2C-1`, made of its category and a number. The ID never changes, so a waiver, a baseline or a CI rule that names it stays valid. Each check has a page in this book with what it catches, why it matters, how to fix it, and a test schematic with the finding better_erc reports on it.
 
