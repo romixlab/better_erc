@@ -85,6 +85,9 @@ mod ffi {
         /// apart
         style: bool,
         subjects: Vec<Subject>,
+        /// What the message names besides the subjects (`part R302`, a pull-down beside the pull-ups): an editor
+        /// points at these too; they are not in the fingerprint
+        related: Vec<Subject>,
         locations: Vec<Location>,
     }
 
@@ -206,14 +209,8 @@ fn violation(f: &Finding) -> ffi::Violation {
         fingerprint: f.fingerprint.clone(),
         short_id: f.short_id.clone(),
         style: erc_checks::is_style(&f.check),
-        subjects: f
-            .subjects
-            .iter()
-            .map(|s| ffi::Subject {
-                kind: s.kind.clone(),
-                name: s.name.clone(),
-            })
-            .collect(),
+        subjects: f.subjects.iter().map(subject).collect(),
+        related: f.related.iter().map(subject).collect(),
         locations: f
             .locations
             .iter()
@@ -226,6 +223,13 @@ fn violation(f: &Finding) -> ffi::Violation {
                 y_mm: l.at.map_or(0.0, |(_, y)| y),
             })
             .collect(),
+    }
+}
+
+fn subject(s: &erc_checks::SubjectRef) -> ffi::Subject {
+    ffi::Subject {
+        kind: s.kind.clone(),
+        name: s.name.clone(),
     }
 }
 
@@ -270,6 +274,16 @@ mod tests {
             vs.iter().map(|v| v.short_id.clone()).collect()
         };
         assert_eq!(short(&found), short(&again), "the same in a second run");
+    }
+
+    #[test]
+    fn related_subjects_cross_the_bridge() {
+        let main = format!("{SOURCES}/i2c-4_strap_gated_bus.kicad_sch");
+        let found = check(&main, &[], ffi::Units::Mm, &[]).unwrap();
+        let i2c4 = found.iter().find(|v| v.check == "I2C-4").unwrap();
+        let related: Vec<&str> = i2c4.related.iter().map(|s| s.name.as_str()).collect();
+        assert_eq!(related, ["R3", "R4"]);
+        assert!(!i2c4.fingerprint.contains("R3"), "{}", i2c4.fingerprint);
     }
 
     #[test]

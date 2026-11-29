@@ -44,12 +44,13 @@ One type for every check:
 | `severity` | `error`, `warning`, `suggestion` (the catalogue's 🛑 ⚠️ 💡) or `info`; the project can override it |
 | `confidence` | `certain`; `estimate` when it rests on an assumed fact (a part class taken from the designator prefix); `candidate` for the judgement checks, a list for a human or an LLM, never counted as an error |
 | `board`, `subjects` | the board, and the nets, parts, pins, sheets, labels or pads involved, each with its id and display name (`net /SDA`, `part R3`) |
+| `related` | what else the message names (the pull-downs beside an I2C bus's pull-ups), as `subjects` are written: editors point at these too, the fingerprint leaves them out |
 | `variant`, `state` | the variant checked; the power state (once power states exist) |
 | `message`, `fix` | what is wrong on this design, and how to fix it |
 | `facts` | the facts it rests on, each with its source (`R601 = 3 kΩ` from `i2c-10_non_equal_pull_ups.kicad_sch`, a threshold from the check's default or the project file) |
 | `fingerprint` | the check id and the sorted subject names (`I2C-10:net /SCL\|net /SDA\|part R601\|part R602`), for drawing checks with `@` and 8 hex digits of the drawn items' UUIDs (and the axis, DRAW-36), so two labels of one name are two findings: what waivers and baselines key on |
 | `explain` | the detail page section (`docs/checks/i2c.md#i2c-10`) |
-| `locations` | the sheet files and positions of the parts and labels involved |
+| `locations` | the sheet files and positions of the parts and labels involved, the related ones too |
 | `also` | the overlapping checks this finding folded in |
 
 ## A run on a path

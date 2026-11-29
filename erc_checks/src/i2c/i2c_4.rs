@@ -77,6 +77,7 @@ impl Check for I2c4 {
                     .collect();
                 out.push(
                     f.pin(pin)
+                        .related_parts(straps.iter().copied())
                         .severity(Severity::Info)
                         .message(format!(
                             "I2C bus {}: pull-ups {} and {} go to {name}, driven by push-pull {}, with pull-down{} {} on the lines: a strap-gated bus, idle only once the GPIO is high",
@@ -134,6 +135,21 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn strap_gated_bus_relates_its_pull_downs() {
+        let report = crate::testing::report_with(
+            &super::I2c4,
+            "i2c-4_strap_gated_bus",
+            &crate::RunOptions::default(),
+        );
+        let related: Vec<&str> = report.findings[0]
+            .related
+            .iter()
+            .map(|s| s.name.as_str())
+            .collect();
+        assert_eq!(related, ["R3", "R4"]);
     }
 
     #[test]

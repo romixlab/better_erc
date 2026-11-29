@@ -70,6 +70,10 @@ pub struct Finding {
     /// Board name (a design can have several)
     pub board: String,
     pub subjects: Vec<SubjectRef>,
+    /// What the message names besides the subjects (the pull-downs beside the pull-ups it is about): an editor
+    /// points at these too, but they stay out of the fingerprint, so adding one keeps waivers and short ids
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub related: Vec<SubjectRef>,
     /// The variant it was found in, when the run was for one
     pub variant: Option<String>,
     /// The power state it was found in (NET-8)
@@ -177,6 +181,7 @@ pub struct FindingBuilder<'c, 'a> {
     cx: &'c Ctx<'a>,
     meta: &'static CheckMeta,
     subjects: Vec<Subject>,
+    related: Vec<Subject>,
     message: String,
     facts: Vec<FindingFact>,
     fix: Option<String>,
@@ -197,6 +202,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             cx,
             meta,
             subjects: Vec::new(),
+            related: Vec::new(),
             message: String::new(),
             facts: Vec::new(),
             fix: None,
@@ -242,6 +248,37 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
 
     pub fn pins(self, pins: impl IntoIterator<Item = erc_model::PinId>) -> Self {
         pins.into_iter().fold(self, |f, p| f.pin(p))
+    }
+
+    /// Something the message names that the finding is not about (a pull-down beside the pull-ups, the GPIO that
+    /// drives a rail): [`Finding::related`], out of the fingerprint. A subject already among the subjects is left out
+    pub fn related(mut self, s: Subject) -> Self {
+        if !self.related.contains(&s) {
+            self.related.push(s);
+        }
+        self
+    }
+
+    /// [`FindingBuilder::related`] for parts of the context's board
+    pub fn related_parts(self, parts: impl IntoIterator<Item = erc_model::PartId>) -> Self {
+        let b = self.cx.board_id;
+        parts
+            .into_iter()
+            .fold(self, |f, p| f.related(Subject::Part(b, p)))
+    }
+
+    /// [`FindingBuilder::related`] for pins of the context's board
+    pub fn related_pins(self, pins: impl IntoIterator<Item = erc_model::PinId>) -> Self {
+        let b = self.cx.board_id;
+        pins.into_iter()
+            .fold(self, |f, p| f.related(Subject::Pin(b, p)))
+    }
+
+    /// [`FindingBuilder::related`] for nets of the context's board
+    pub fn related_nets(self, nets: impl IntoIterator<Item = erc_model::NetId>) -> Self {
+        let b = self.cx.board_id;
+        nets.into_iter()
+            .fold(self, |f, n| f.related(Subject::Net(b, n)))
     }
 
     /// A thing drawn on `sheet` that has no id: a subject by name, in the fingerprint like any other. The caller
@@ -338,11 +375,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             .map(|s| subject_ref(board, *s))
             .chain(self.items)
             .collect();
-        subjects.sort_by(|a, b| {
-            kind_order(&a.kind)
-                .cmp(&kind_order(&b.kind))
-                .then_with(|| natural_cmp(&a.name, &b.name))
-        });
+        sort_refs(&mut subjects);
         let mut names: Vec<String> = subjects.iter().map(|s| s.to_string()).collect();
         names.sort();
         let mut fingerprint = format!("{}:{}", self.meta.id, names.join("|"));
@@ -352,9 +385,18 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             fingerprint.push('@');
             fingerprint.push_str(&key_hash(&keys));
         }
+        let related: Vec<Subject> = self
+            .related
+            .into_iter()
+            .filter(|s| !self.subjects.contains(s))
+            .collect();
+        let mut related_refs: Vec<SubjectRef> =
+            related.iter().map(|s| subject_ref(board, *s)).collect();
+        sort_refs(&mut related_refs);
         let mut locations: Vec<Location> = self
             .subjects
             .iter()
+            .chain(&related)
             .flat_map(|s| locations(board, *s))
             .chain(self.locations)
             .collect();
@@ -381,6 +423,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             },
             board: board.name.clone(),
             subjects,
+            related: related_refs,
             variant: self
                 .cx
                 .variant
@@ -399,6 +442,15 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             short_id: String::new(),
         }
     }
+}
+
+/// Subjects by kind (board, sheet, net, part, pin, ...), then by name in natural order
+fn sort_refs(refs: &mut [SubjectRef]) {
+    refs.sort_by(|a, b| {
+        kind_order(&a.kind)
+            .cmp(&kind_order(&b.kind))
+            .then_with(|| natural_cmp(&a.name, &b.name))
+    });
 }
 
 fn kind_order(kind: &str) -> usize {
