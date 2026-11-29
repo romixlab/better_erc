@@ -517,7 +517,8 @@ goes into every conversion. The datasheet separates ADC_AVDD "to allow noise fil
 RC filter (33 Ω, 4.7 µF) for the even more sensitive VREG_AVDD.
 
 **How to check.** Analog supply pins by name; walk back to the source rail; a path with only 0 Ω or nothing is the
-finding.
+finding. The finding points at each analog supply pin it names, the rail and any 0 Ω part on the path, so an editor
+highlights the pins themselves.
 
 **Fix.** A ferrite or a small RC (sized to the pin's current) with the decoupling on the pin side (`DEC-8`), or a
 separate LDO; keep a 0 Ω footprint for the option.

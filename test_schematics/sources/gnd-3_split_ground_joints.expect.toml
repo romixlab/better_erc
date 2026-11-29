@@ -42,7 +42,7 @@ subjects = ["net +3V3", "part J1"]
 
 [[finding]]
 check = "RAIL-19"
-subjects = ["net +3V3", "part U1", "part U3"]
+subjects = ["net +3V3", "pin U1.1", "pin U3.1"]
 
 [[finding]]
 check = "SHORT-3"

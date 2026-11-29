@@ -70,7 +70,7 @@ subjects = ["board i2c-1_no_pull_ups"]
 
 [[finding]]
 check = "RAIL-19"
-subjects = ["net VCC", "part U201"]
+subjects = ["net VCC", "pin U201.5"]
 
 [[finding]]
 check = "RAIL-5"

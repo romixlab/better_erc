@@ -82,7 +82,6 @@ impl Check for Rail19 {
             if digital.is_empty() {
                 continue;
             }
-            let users: BTreeSet<PartId> = analog_pins.iter().map(|p| b.pin(*p).part).collect();
             let how = if ties.is_empty() {
                 "on the same net".to_string()
             } else {
@@ -96,7 +95,7 @@ impl Check for Rail19 {
                 cx.finding(&META)
                     .net(net)
                     .nets(digital_nets.iter().copied())
-                    .parts(users.iter().copied())
+                    .pins(analog_pins.iter().copied())
                     .parts(ties.iter().copied())
                     .message(format!(
                         "analog supply {} on {} shares {} with the digital supply pins of {} {how}: no ferrite, RC or regulator filters it",
@@ -138,8 +137,8 @@ mod tests {
         assert_eq!(
             found,
             [
-                "RAIL-19:net +3V3|net +3V3_VDDA|part R1|part U2",
-                "RAIL-19:net +3V3|part U1"
+                "RAIL-19:net +3V3|net +3V3_VDDA|part R1|pin U2.2",
+                "RAIL-19:net +3V3|pin U1.2"
             ],
             "{found:?}"
         );

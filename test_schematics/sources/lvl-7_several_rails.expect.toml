@@ -66,7 +66,7 @@ subjects = ["net +5V", "part J1"]
 
 [[finding]]
 check = "RAIL-19"
-subjects = ["net +3V3", "part U3"]
+subjects = ["net +3V3", "pin U3.2"]
 
 [[finding]]
 check = "TEST-4"
