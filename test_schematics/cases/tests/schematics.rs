@@ -6,16 +6,13 @@
 //! compares; a schematic without expectations, expectations without a schematic, or a registered check that no
 //! expectation shows firing fails it. `BLESS=1` rewrites the findings from what the engine finds, for review in
 //! the diff, and keeps the sidecar's `[[not_run]]` blocks as they are (it never adds any). `DRAW` findings are
-//! compared on the `draw-*` schematics only: the others were written for their circuit, not drawn for style. A
-//! `<id>_<slug>.theme.json` beside a schematic is the colour theme of its run, a `<id>_<slug>.parts.lock.toml` its
-//! parts snapshot; `<id>_<slug>.settings` holds its settings, one `KEY=VALUE` per line as `--set` takes them, file
-//! paths relative to the schematic's directory. A case that needs a KiCad project of its own (text variables) lives
-//! in a directory `<id>_<slug>/` holding `<id>_<slug>.kicad_sch`, its `.kicad_pro` and its sidecars, so the sources
-//! directory keeps one project.
+//! compared on the `draw-*` schematics only: the others were written for their circuit, not drawn for style. The
+//! cases and their other sidecars: [`erc_cases`].
 
+use erc_cases::{cases, sources};
 use erc_checks::catalogue::catalogue;
-use erc_checks::{Confidence, Finding, Report, RunOptions, registered, run_imported};
-use erc_model::{Board, DirFiles, ImportOptions, Imported};
+use erc_checks::{Confidence, Finding, Report, registered};
+use erc_model::Board;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::fmt::Write;
@@ -52,13 +49,6 @@ struct ExpectNotRun {
     need: String,
 }
 
-fn sources() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../sources")
-        .canonicalize()
-        .unwrap()
-}
-
 /// What the engine found, in the sidecar's terms
 fn actual(report: &Report) -> Expect {
     let mut findings: Vec<ExpectFinding> = report
@@ -91,7 +81,7 @@ fn actual(report: &Report) -> Expect {
 
 fn write_sidecar(path: &Path, name: &str, e: &Expect) {
     let mut out = format!(
-        "# What better_erc finds on {name}.kicad_sch (erc_checks/tests/schematics.rs; BLESS=1 rewrites it)\n"
+        "# What better_erc finds on {name}.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)\n"
     );
     for f in &e.findings {
         writeln!(out, "\n[[finding]]\ncheck = {:?}", f.check).unwrap();
@@ -114,72 +104,21 @@ fn write_sidecar(path: &Path, name: &str, e: &Expect) {
     std::fs::write(path, out).unwrap();
 }
 
-/// Every test case by name with the directory it is in: each `<name>.kicad_sch` of `sources` but the project root,
-/// and each directory `<name>/` holding `<name>.kicad_sch`; sorted by name
-fn cases(sources: &Path) -> Vec<(String, PathBuf)> {
-    let mut cases: Vec<(String, PathBuf)> = std::fs::read_dir(sources)
-        .unwrap()
-        .filter_map(|e| e.ok())
-        .filter_map(|e| {
-            let n = e.file_name().to_str()?.to_owned();
-            let p = e.path();
-            if p.is_dir() {
-                p.join(format!("{n}.kicad_sch")).is_file().then_some((n, p))
-            } else {
-                let stem = n.strip_suffix(".kicad_sch")?;
-                // The project root that joins all sheets into one project
-                (stem != "test_schematics").then(|| (stem.to_owned(), sources.to_path_buf()))
-            }
-        })
-        .collect();
-    cases.sort();
-    cases
-}
-
-/// Imports the case `name` in `dir` and runs every registered check with its theme, parts snapshot and settings
-fn run_case(name: &str, dir: &Path) -> (Imported, Report) {
-    let imported = erc_kicad::project::read(
-        &DirFiles(dir.to_path_buf()),
-        &format!("{name}.kicad_sch"),
-        &ImportOptions::default(),
-    )
-    .unwrap();
-    let mut opts = RunOptions::default();
-    if let Ok(text) = std::fs::read_to_string(dir.join(format!("{name}.theme.json"))) {
-        opts.config
-            .themes
-            .push(erc_kicad::theme::read(&text).unwrap());
-    }
-    if let Ok(text) = std::fs::read_to_string(dir.join(format!("{name}.parts.lock.toml"))) {
-        let lock = erc_parts::PartsLock::parse(&format!("{name}.parts.lock.toml"), &text).unwrap();
-        opts.parts = Some(std::sync::Arc::new(lock));
-    }
-    if let Ok(text) = std::fs::read_to_string(dir.join(format!("{name}.settings"))) {
-        for line in text.lines().filter(|l| !l.trim().is_empty()) {
-            let (k, v) = line.split_once('=').expect("KEY=VALUE");
-            opts.config.set_text(k.trim(), v.trim()).unwrap();
-        }
-        opts.config.read_paths(dir).unwrap();
-    }
-    let report = run_imported(&imported, &opts).unwrap();
-    (imported, report)
-}
-
 #[test]
 fn schematics_match_their_expectations() {
     let sources = sources();
-    let cases = cases(&sources);
+    let cases = cases(&sources).unwrap();
     let bless = std::env::var_os("BLESS").is_some();
     let mut failed = Vec::new();
     let mut fired = BTreeSet::new();
-    for (name, dir) in &cases {
-        let id = name.split('_').next().unwrap().to_uppercase();
-        if catalogue().entry(&id).is_none() {
+    for case in &cases {
+        let (name, dir) = (&case.name, &case.dir);
+        if catalogue().entry(&case.id()).is_none() {
             failed.push(format!(
                 "{name}.kicad_sch: name does not start with a catalogue id (`i2c-3_slug`)"
             ));
         }
-        let (_, report) = run_case(name, dir);
+        let report = case.run().unwrap_or_else(|e| panic!("{name}: {e}"));
         // RPT-27: a fingerprint and a short id each name one finding of the run
         let mut seen = BTreeSet::new();
         let mut ids = BTreeSet::new();
@@ -254,13 +193,13 @@ fn schematics_match_their_expectations() {
         }
     }
     let case_dirs: Vec<PathBuf> = std::iter::once(sources.clone())
-        .chain(cases.iter().map(|(_, d)| d.clone()))
+        .chain(cases.iter().map(|c| c.dir.clone()))
         .collect();
     for d in case_dirs.iter().collect::<BTreeSet<_>>() {
         for e in std::fs::read_dir(d).unwrap().filter_map(|e| e.ok()) {
             let n = e.file_name().to_string_lossy().to_string();
             if let Some(stem) = n.strip_suffix(".expect.toml")
-                && !cases.iter().any(|(x, xd)| x == stem && xd == d)
+                && !cases.iter().any(|c| c.name == stem && &c.dir == d)
             {
                 failed.push(format!("{n}: no {stem}.kicad_sch beside it"));
             }
@@ -409,8 +348,12 @@ fn named_but_not_subjects(board: &Board, f: &Finding) -> Vec<String> {
 fn messages_name_only_their_subjects() {
     let sources = sources();
     let mut failed = Vec::new();
-    for (name, dir) in &cases(&sources) {
-        let (imported, report) = run_case(name, dir);
+    for case in &cases(&sources).unwrap() {
+        let name = &case.name;
+        let imported = case.import().unwrap_or_else(|e| panic!("{name}: {e}"));
+        let report = case
+            .run_on(&imported)
+            .unwrap_or_else(|e| panic!("{name}: {e}"));
         for f in report.findings.iter().chain(&report.candidates) {
             let board = imported
                 .design

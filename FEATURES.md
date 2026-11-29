@@ -631,7 +631,7 @@ The checks run in `erc_checks` ([docs/engine.md](docs/engine.md)), one file per 
 - ✅ `DIAG-6` Test schematics as the spec: `<id>_<slug>.kicad_sch` with an `.expect.toml` of findings (exact) and
   hand-written not-run assertions (a subset); one test runs the engine on all of them, and fails on a schematic without
   expectations or a check no schematic shows firing (`BLESS=1` rewrites the findings, keeps the not-run blocks) ·
-  `erc_checks/tests/schematics.rs`
+  `test_schematics/cases/tests/schematics.rs`
 
 - 📋 `DIAG-7` Level checks from the signal-level database (`NET-27`): `LVL-2` (a driver's VOH/VOL against the
   receiver's VIH/VIL across families and rails), `LVL-3` (I2C thresholds that make a translator unnecessary) and

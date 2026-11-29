@@ -1,4 +1,4 @@
-# What better_erc finds on drv-17_led_resistor.kicad_sch (erc_checks/tests/schematics.rs; BLESS=1 rewrites it)
+# What better_erc finds on drv-17_led_resistor.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
 check = "BOM-14"

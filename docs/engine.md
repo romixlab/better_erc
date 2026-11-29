@@ -306,7 +306,7 @@ check = "LAY-1"
 need = "layout"
 ```
 
-`erc_checks/tests/schematics.rs` imports each schematic with `erc_kicad`, runs every registered check and compares
+`test_schematics/cases/tests/schematics.rs` imports each schematic with `erc_kicad`, runs every registered check and compares
 with the sidecar: the findings exactly, in both directions; the `[[not_run]]` entries as a subset, each one must be
 reported as not run with its need, while other checks not running is fine (every check runs on every schematic, so
 listing them all would make each new check rewrite every sidecar). It fails on a difference, on a schematic without a
