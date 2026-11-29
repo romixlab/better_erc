@@ -46,7 +46,7 @@ part R4 flag exclude_from_sim = no @ sch draw-29_pin_on_pin.kicad_sch
 part R4 flag in_bom = yes @ sch draw-29_pin_on_pin.kicad_sch
 part R4 flag on_board = yes @ sch draw-29_pin_on_pin.kicad_sch
 part R4 lib Device:R sheet / symbol Device:R
-part R4 unit 1 sheet / uuid d2900000-0000-4000-8000-00000000000f line 27 at 76.2,52.07 rot 0
+part R4 unit 1 sheet / uuid d2900000-0000-4000-8000-00000000000f line 27 at 76.2,51.435 rot 0
 part R4 value = text 10k @ sch draw-29_pin_on_pin.kicad_sch note "from the Value field"
 part R5 field Value = 10k @ sch draw-29_pin_on_pin.kicad_sch
 part R5 flag dnp = no @ sch draw-29_pin_on_pin.kicad_sch

@@ -295,16 +295,16 @@ standard: AoE (space around symbols). Checks: `DRAW-34`, `DRAW-9`.
 
 ### Pins never join pins
 
-Two pins meet through at least one major grid step (2.54 mm) of wire, never pin end on pin end. Why: a pin-on-pin
+Two pins meet through at least the pin lead (1.27 mm, 50 mil) of wire, never pin end on pin end. Why: a pin-on-pin
 joint is invisible, has nowhere to add a branch, and opens silently when one part is moved. `DRAW-29`
 
 ### Straight out of a pin, straight into a power symbol
 
-A wire leaves a pin along the pin's own axis for at least one major grid step (2.54 mm) before its first bend, and
+A wire leaves a pin along the pin's own axis for at least the pin lead (1.27 mm, 50 mil) before its first bend, and
 enters a pin or a power or ground symbol the same way: no bend right at a pin end. Why: the direction of the pin
 and of the symbol stays readable, and a corner at a pin end is not mistaken for a junction. Source: house (Roman,
 31 Oct 2026, the VDD pin of a real board's TMUX1511 bending straight up into `+3V3_LDO`). `DRAW-41`
-(`drawing.pin_lead`, default 2.54 mm)
+(`drawing.pin_lead`, default 1.27 mm)
 
 A test point is the exception: its tip may touch a wire from any side, at the wire's end or in its middle. A test
 point marks a place on the net where a probe lands, so it leads nowhere and has no direction to keep readable. For

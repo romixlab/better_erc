@@ -71,7 +71,7 @@ impl Check for Draw29 {
                             .location(location(scene, ia, a.at))
                             .location(location(scene, ib, b.at))
                             .message(format!("{} {how} {}", at(cx, ia, a.at), at(cx, ib, b.at)))
-                            .fix("move the parts apart: at least one major grid step of wire between two pins")
+                            .fix("move the parts apart: at least the pin lead (`drawing.pin_lead`) of wire between two pins")
                             .build(),
                     );
                 }

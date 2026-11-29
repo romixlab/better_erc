@@ -112,7 +112,7 @@ pub(crate) const ALIGN_REACH: Param = Param {
 
 pub(crate) const PIN_LEAD: Param = Param {
     name: "drawing.pin_lead",
-    default: 2.54,
+    default: 1.27,
     unit: "mm",
     doc: "straight wire at a pin or power symbol before the first bend",
     choices: &[],

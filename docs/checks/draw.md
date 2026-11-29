@@ -59,7 +59,7 @@ project file (`CFG-2`); see [clearance margins](../drawing-guide.md#room-around-
 | `drawing.bus_hint.members` | 4 | nets a group needs before `DRAW-39` suggests a bus |
 | `drawing.route.w_len`, `.w_bend`, `.w_cross`, `.w_cross_near`, `.w_symbol`, `.w_detour` | 1, 2, 4, 8, 6, 4 | the routing cost weights ([routing is a weighed compromise](../drawing-guide.md#routing-is-a-weighed-compromise)), `DRAW-40` |
 | `drawing.route.detour_max` | 1.5 | drawn length over Manhattan length of a tie above which `DRAW-40` looks for a cheaper drawing |
-| `drawing.pin_lead` | 2.54 mm | straight wire at a pin or power symbol before the first bend (`DRAW-41`) |
+| `drawing.pin_lead` | 1.27 mm | straight wire at a pin or power symbol before the first bend (`DRAW-41`), and the least wire between two pins (`DRAW-29`) |
 | `drawing.align.window` | 20.32 mm | neighbourhood within which items must align exactly (`DRAW-36`) |
 | `drawing.align.snap` | 5.08 mm | offsets below this (and above zero) are near misses (`DRAW-36`) |
 | `drawing.align.reach` | 0.5 | farthest apart two items may be and still be compared, as a share of the page's longer side (`DRAW-36`) |
@@ -397,8 +397,8 @@ long as the text box plus one grid step. A label on a pin or a joint without a s
 
 **Impl.** mid · depends on NET-26
 
-A pin-on-pin joint is invisible, cannot take a branch, and opens silently when a part is moved; at least one major
-grid step (2.54 mm) of wire goes between two pins.
+A pin-on-pin joint is invisible, cannot take a branch, and opens silently when a part is moved; at least
+`drawing.pin_lead` (1.27 mm, 50 mil, by default) of wire goes between two pins.
 
 **Scope.** A power symbol on a pin is normal and not reported; two pins facing each other over less than `drawing.pin_lead` of wire count as joined.
 
@@ -669,7 +669,7 @@ against a straight drop per part like any other tie: both drawings are fine, the
 **Impl.** mid · depends on NET-26
 
 A wire leaves a pin, and enters a pin or a power symbol's pin, along that pin's axis for at least
-`drawing.pin_lead` (default one major grid step, 2.54 mm) before it bends: the pin's direction stays readable and
+`drawing.pin_lead` (default 1.27 mm, 50 mil) before it bends: the pin's direction stays readable and
 the corner is not mistaken for a junction. Found from the wire segment that ends at the pin: shorter than the
 setting, or perpendicular to the pin's axis (the pin's direction after the symbol's rotation and mirror). The pin's
 end point decides, whatever its length; a pin ending on the middle of a wire is a tee, not a bend (no finding),

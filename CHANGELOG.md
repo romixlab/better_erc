@@ -28,6 +28,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- `drawing.pin_lead` defaults to 1.27 mm (50 mil): DRAW-41 passes a 1.27 mm run out of a pin, DRAW-29 a 1.27 mm gap.
 - BOM-1 pairs only values of one case size, power, voltage, tolerance and dielectric: parts one part could replace.
 - IO-8, IO-15 and DBG-8 count switched pull-ups: fed from a controller pin or switched onto a rail by a transistor.
 - GND-7 with `metal_chassis`: a chassis net bonded to signal grounds at more than one point is a finding.
