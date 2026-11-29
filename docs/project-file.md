@@ -93,7 +93,7 @@ their default.
 
 The rating checks read these through `Ctx::derating`, and name the factor and its source in their findings.
 
-## `[checks]` and `[drawing]`: check settings
+## `[checks]`, `[drawing]` and `[grounds]`: check settings
 
 - `disabled`: check ids not to run.
 - `severity`: a severity per check id (`error`, `warning`, `suggestion`, `info`) over the catalogue's.
@@ -110,6 +110,8 @@ The rating checks read these through `Ctx::derating`, and name the factor and it
   `[drawing.note.colour] information = "rgb(72, 72, 72)"` gives a note kind its box stroke colour for `DRAW-32`;
   the keys are `todo`, `information`, `caution`, `debug`, `critical`, `layout` and `cost`
   ([note kinds](checks/draw.md#draw-32)).
+- `[grounds]`: the grounding settings several checks share. `enclosure` is `none` (the default), `metal_ground`
+  or `metal_chassis` ([GND-7](checks/gnd.md#gnd-7)).
 
 A check id the catalogue does not have is a warning; a threshold no check declares is an unknown key. `--set
 NAME=VALUE` on the command line wins over the file.

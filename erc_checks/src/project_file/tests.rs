@@ -83,6 +83,16 @@ fn check_settings_and_drawing_settings() {
 }
 
 #[test]
+fn grounds_settings() {
+    let p = ProjectFile::parse("berc.toml", "[grounds]\nenclosure = \"metal_chassis\"\n").unwrap();
+    assert_eq!(p.warnings, Vec::<String>::new());
+    assert_eq!(p.config.params.get("grounds.enclosure"), Some(&2.0));
+    assert!(
+        err("[grounds]\nenclosure = \"wood\"\n").starts_with("b.berc.toml: grounds.enclosure: ")
+    );
+}
+
+#[test]
 fn note_colours_are_a_table() {
     let p = ProjectFile::parse(
         "berc.toml",

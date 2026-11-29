@@ -29,10 +29,6 @@ check = "DEC-1"
 subjects = ["net +3V3"]
 
 [[finding]]
-check = "GND-7"
-subjects = ["net GND", "part J2"]
-
-[[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J1.5"]
 

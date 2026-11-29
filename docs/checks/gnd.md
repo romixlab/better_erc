@@ -190,29 +190,56 @@ application's standard asks.
 **References.** SLLA353 (VIOWM, VIORM, VIOTM, VISO, VIOSM definitions); SLLA284 §3.1 (parameters of interest), §4.3;
 IEC 60384-14.
 
-## `GND-7` Chassis or shield ground tied to signal ground, or floating, without a decision <a id="gnd-7"></a>
+## `GND-7` Connector shield or case bond not straight on the ground the enclosure asks for <a id="gnd-7"></a>
 
-⚠️ warning · needs: chassis and shield nets, what joins them to signal ground · [catalogue entry](../checks.md#gnd-7)
+⚠️ warning · needs: connector shell pins, mounting holes, chassis nets, the project's enclosure · [catalogue entry](../checks.md#gnd-7)
 
 **Impl.** easy · depends on NET-5
 
-**What it catches.** A chassis, shield, earth or mounting-hole net that is joined to signal ground directly with no
-note, or connected to nothing, where the board should make an explicit choice (direct, R, C, R‖C).
+**What it catches.** A connector shell, or with a metal case a mounting hole, that does not go straight to the ground
+the product's enclosure asks for, and a chassis or earth net joined to no signal ground.
 
-**Why it matters.** Both extremes can be right and both can be wrong: a direct bond lets ESD and cable-shield
-currents flow through signal ground; a floating shield does not shield and charges up until it arcs; a capacitor gives
-a high-frequency bond without a DC ground loop. The netlist usually shows whatever the symbol library defaulted to,
-not a decision.
+**Why it matters.** A cable shield and a metal case work only when they are bonded with low inductance at the point
+where the cable enters. An electrostatic discharge (ESD) on the shell rises in about a nanosecond, and an electrical
+fast transient (EFT) burst on the cable carries energy up to about 100 MHz. A resistor, capacitor or ferrite in series
+with the shell is a high impedance at those frequencies. The discharge then finds another path, often through the
+signal lines and the interface chip. The same impedance lets common-mode noise stay on the shield, and the cable
+radiates it. A direct bond at the connector, with several vias, gives those currents a short path to the plane or
+the case. A floating chassis net is the worst case: it does not shield and charges up until it arcs.
 
-**Example.** A USB-C receptacle whose shell pins are on `GND` through the footprint, on a board in a metal enclosure
-earthed through the mains: the USB cable shield becomes a ground loop between the PC and the device. The usual
-alternative is the shell through 1 MΩ ‖ 4.7 nF to `GND` (`USB-4`).
+**The enclosure setting.** Where the shield goes depends on what the product is built into, not on a preference.
+The project states it as `grounds.enclosure` in the project file:
 
-**How to check.** Nets named `CHASSIS`, `SHIELD`, `EARTH`, `PE`, connector shell pins and mounting holes (`NET-5`);
-report what joins them to signal ground: nothing, a direct connection, or the R/C network, for the reviewer to confirm.
+| `grounds.enclosure` | Product | Shield and case bonds go |
+|---|---|---|
+| `none` (default) | plastic case, or no case | straight to `GND` |
+| `metal_ground` | metal case bonded to `GND`, with no chassis net of its own | straight to `GND`, mounting holes too |
+| `metal_chassis` | metal case on a chassis net | straight to the chassis net, which joins `GND` at one point |
 
-**Fix.** Decide per product (enclosure, cable, earth) and draw it: a net tie, a resistor, a capacitor or both, at the
-connector.
+A metal case screwed to the board's ground plane is `metal_ground`: the case is the ground, so the shell and the
+mounting holes go straight to `GND`. Mains equipment whose chassis is protective earth is `metal_chassis`: the shell
+and the case go to the chassis or `PE` net, and that net joins `GND` once, usually near the connectors. With `none`,
+mounting holes are not judged, because a plastic case carries no current.
 
-**References.** SLLA368 §5 (direct and capacitive connection to protection earth); Ott chapter 3; Wikipedia, Chassis
-ground; Wikipedia, Ground loop (electricity).
+"Straight" means on the net itself, or joined to it by a net tie, a jumper or a 0 Ω resistor. A resistor, capacitor,
+inductor or ferrite between the shell and that ground is a finding. A project that wants such a part for a reason of
+its own, such as a measured emissions result, waives the finding and states the reason in the waiver.
+
+**Example.** A USB-C receptacle whose shell pins sit on a net `SHIELD` that reaches `GND` only through 1 MΩ and
+4.7 nF, on a board in a plastic case: GND-7 reports that the shell reaches `GND` only through R1 and C2. With the
+shell pins on `GND` directly, the default `none` passes it. The same board in an earthed metal case, set to
+`metal_chassis`, gets a finding for a shell on `GND` and none for a shell on the chassis net.
+
+**How to check.** better_erc (`erc_checks/src/gnd/gnd_7.rs`) reads the connector shell pins (`SHIELD`, `SH`, `S1`,
+`MP`) and the mounting-hole pads that are on a net. For each, it asks whether the net is the wanted ground, is joined
+to it by a 0 Ω link, or reaches it only through a resistor, capacitor, inductor or ferrite. A shell that reaches no
+ground at all is left to `CONN-16` and `USB-4`. Separately, a net named `CHASSIS`, `SHIELD`, `EARTH` or `PE` that no
+part joins to a signal ground is a finding in every enclosure.
+
+**Fix.** Put the shield and case bond pins on the wanted net at the connector, with several vias. With a chassis
+net, join it to `GND` at one point near the connectors.
+
+**References.** SLLA368 §5 (direct and capacitive connection to protection earth); Ott chapter 3 and §16.2 (shield
+termination at the entry); Type-C §3.10.1 (shell and mid-plate to the PCB ground plane, receptacle to chassis);
+IEC 61000-4-2 (ESD) and IEC 61000-4-4 (EFT/burst) for the test pulses; Wikipedia, Chassis ground; Wikipedia, Ground
+loop (electricity).

@@ -26,7 +26,11 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "GND-7"
-subjects = ["net GND", "part J4"]
+subjects = ["net /SHIELD_J1", "part FB1", "pin J1.S1"]
+
+[[finding]]
+check = "GND-7"
+subjects = ["net /SHIELD_J2", "part C1", "part R5", "pin J2.S1"]
 
 [[finding]]
 check = "RAIL-1"
@@ -59,14 +63,6 @@ subjects = ["net GND"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net VBUS"]
-
-[[finding]]
-check = "USB-4"
-subjects = ["net /SHIELD_J1", "part FB1", "part J1"]
-
-[[finding]]
-check = "USB-4"
-subjects = ["net /SHIELD_J2", "part C1", "part J2", "part R5"]
 
 [[finding]]
 check = "USB-4"

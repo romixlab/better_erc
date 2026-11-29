@@ -21,6 +21,10 @@ check = "DRV-7"
 subjects = ["net /SW2", "part U2"]
 
 [[finding]]
+check = "GND-7"
+subjects = ["net /SHIELD", "part C1", "part R5", "pin J1.3"]
+
+[[finding]]
 check = "NAME-7"
 subjects = ["board wire-14_ground_pin_not_ground"]
 
@@ -47,10 +51,6 @@ subjects = ["net /SW"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
-
-[[finding]]
-check = "USB-4"
-subjects = ["net /SHIELD", "part C1", "part J1", "part R5"]
 
 [[finding]]
 check = "WIRE-14"

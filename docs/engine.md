@@ -451,7 +451,7 @@ of the threshold it used.
 | `DRV-14` | a motor, solenoid or transformer switched by a transistor with no freewheel path | `drv-14_inductive_loads` |
 | `DRV-17` | an LED (string) with both ends on stiff nodes, no resistor or LED driver | `drv-17_led_resistor` |
 | `GND-3` | an analog ground joined to the other grounds at no point or at two or more | `gnd-3_split_ground_joints` |
-| `GND-7` | a floating chassis or earth net; a connector shell or mounting hole straight on signal ground | `gnd-7_chassis_ground` |
+| `GND-7` | a floating chassis or earth net; a connector shell, or with a metal case a mounting hole, not straight on the ground `grounds.enclosure` names (GND, or the chassis net) | `gnd-7_chassis_ground` |
 | `SEQ-5` | a rail above `min_voltage` (50 V) with capacitors and no bleeder resistor | `seq-5_bleeder` |
 | `LEAK-1` | an always-on resistor divider from a rail to ground drawing over `max_current` (100 µA) | `leak-1_rail_dividers` |
 | `LVL-4` | a BSS138-pair shifter with its pull-ups on the wrong side's rail or above its devices' supply | `lvl-4_translator_pull_ups` |
@@ -465,7 +465,7 @@ of the threshold it used.
 | `RAIL-18` | a rail driven by two or more regulators | `rail-18_parallel_regulators` |
 | `RAIL-19` | an analog supply pin on the digital supply's net, or behind 0 Ω, jumpers or net ties only | `rail-19_unfiltered_analog_supply` |
 | `USB-1` | a Type-C receptacle CC pin with no 5.1 kΩ (± `tolerance`) to ground and no IC CC pin on its net; a pull-up (Rp) is a source | `usb-1_no_rd` |
-| `USB-4` | a USB connector shell connected to nothing, reaching the signal ground only through L, ferrite, R or C, or reaching no ground | `usb-4_shield` |
+| `USB-4` | a USB connector shell connected to nothing, or reaching no ground | `usb-4_shield` |
 | `USB-9` | a Type-C receptacle's CC1 and CC2 on one net or joined by 0 Ω | `usb-9_cc_tied` |
 | `USB-10` | a Type-C plug with resistors to ground on both CC (A5) and VCONN (B5) | `usb-10_plug_rd` |
 | `USB-11` | a Type-C receptacle with A6/B6 or A7/B7 not joined (directly, 0 Ω, or through one IC such as a mux) | `usb-11_one_orientation` |

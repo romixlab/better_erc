@@ -429,12 +429,17 @@ impl Availability {
     }
 }
 
-/// The prefix of a setting several checks share
-const SHARED: &str = "drawing.";
+/// The prefixes of the settings several checks share, each a table of the project file (`[drawing]`, `[grounds]`)
+const SHARED: &[&str] = &["drawing.", "grounds."];
+
+/// Whether a setting is shared by several checks rather than one check's own
+fn shared(name: &str) -> bool {
+    SHARED.iter().any(|p| name.starts_with(p))
+}
 
 /// The key of a threshold in [`Config::params`]
 fn param_key(meta: &CheckMeta, name: &str) -> String {
-    if name.starts_with(SHARED) {
+    if shared(name) {
         name.to_string()
     } else {
         format!("{}.{name}", meta.id)
@@ -645,7 +650,7 @@ impl<'a> Ctx<'a> {
         if self.config.params.contains_key(&param_key(meta, name)) {
             Provenance::ProjectFile {
                 file: self.config.file.clone().unwrap_or_default(),
-                key: if name.starts_with(SHARED) {
+                key: if shared(name) {
                     name.to_string()
                 } else {
                     format!("checks.{}.{name}", meta.id)

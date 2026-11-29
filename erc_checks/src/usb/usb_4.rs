@@ -1,15 +1,14 @@
-//! `USB-4` USB shield connected through L/R/C, or not connected
+//! `USB-4` USB shield not connected, or reaching no ground
 
 use super::connected;
 use crate::gnd::links;
 use crate::meta::*;
-use crate::text::{and_list, designators, pin_list};
+use crate::text::pin_list;
 use crate::{Ctx, Finding};
-use erc_analysis::access::is_zero_ohm;
 use erc_analysis::connector::is_shell_pin;
 use erc_analysis::graph::net_pins;
 use erc_model::class::ConnectorKind;
-use erc_model::{NetId, PartClass, PartId, PinId};
+use erc_model::{NetId, PartClass, PinId};
 use std::collections::BTreeSet;
 
 pub struct Usb4;
@@ -65,9 +64,8 @@ impl Check for Usb4 {
         &META
     }
 
-    /// The shell pins of each USB connector: connected to nothing, on a net that reaches a signal ground only
-    /// through an inductor, ferrite, resistor or capacitor, or on a net that reaches no ground. A shell on a signal
-    /// ground, joined to one by a 0 Ω link, or on a ground of its own (a chassis bond) is a decision taken.
+    /// The shell pins of each USB connector: connected to nothing, or on a net that reaches no ground. A shell on
+    /// a ground, or joined to one by any two-pin part, is GND-7's to judge against the product's enclosure.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -98,48 +96,19 @@ impl Check for Usb4 {
                             b.part(part).designator,
                             pin_list(cx, &shells)
                         ))
-                        .fix("shell straight to the ground plane with several vias, or a chosen chassis bond (RC or direct) noted on the schematic (GND-7)")
+                        .fix("shell straight to the ground plane with several vias, or to the chassis net in a metal case (GND-7)")
                         .build(),
                 );
                 continue;
             }
             for net in nets {
-                if signal.contains(&net) {
+                // On a ground, or a part to one: GND-7 judges it against the enclosure
+                if signal.contains(&net)
+                    || power.is_ground(net)
+                    || !links(cx, net, &|n| power.is_ground(n)).is_empty()
+                {
                     continue;
                 }
-                let tied = links(cx, net, &|n| signal.contains(&n))
-                    .iter()
-                    .any(|(p, _)| is_zero_ohm(cx.view(), cx.classes(), cx.values(), *p));
-                if tied {
-                    continue;
-                }
-                let through: Vec<(PartId, NetId)> = links(cx, net, &|n| power.is_ground(n))
-                    .into_iter()
-                    .filter(|(p, _)| {
-                        let c = cx.classes().get(*p);
-                        c.is_resistor()
-                            || c.is_capacitor()
-                            || matches!(c, PartClass::Inductor | PartClass::FerriteBead)
-                    })
-                    .collect();
-                let what = if !through.is_empty() {
-                    let parts: Vec<String> = through
-                        .iter()
-                        .map(|(p, _)| {
-                            format!(
-                                "{} ({})",
-                                b.part(*p).designator,
-                                cx.classes().get(*p).name()
-                            )
-                        })
-                        .collect();
-                    format!("reaches ground only through {}", and_list(&parts))
-                } else if power.is_ground(net) {
-                    // A ground of its own (CHASSIS): a bond chosen on purpose
-                    continue;
-                } else {
-                    "reaches no ground".to_string()
-                };
                 let pins: Vec<PinId> = shells
                     .iter()
                     .copied()
@@ -147,24 +116,15 @@ impl Check for Usb4 {
                     .collect();
                 out.push(
                     cx.finding(&META)
-                        .part(part)
                         .net(net)
-                        .parts(through.iter().map(|(p, _)| *p))
+                        .pins(pins.iter().copied())
                         .message(format!(
-                            "USB connector {}: shell {} on {} {}: confirm the shield termination is a decision",
+                            "USB connector {}: shell {} on {} reaches no ground: the cable shield ends in an antenna and ESD on the shell has no path",
                             b.part(part).designator,
                             pin_list(cx, &pins),
                             b.net(net).name,
-                            what
                         ))
-                        .fix(if through.is_empty() {
-                            "shell straight to the ground plane with several vias, and to chassis where there is one".to_string()
-                        } else {
-                            format!(
-                                "a series ferrite or inductor is high impedance where the shield must be low: shell straight to ground, or keep the RC ({}) as a noted decision (GND-7)",
-                                designators(cx, through.iter().map(|(p, _)| *p))
-                            )
-                        })
+                        .fix("shell straight to the ground plane with several vias, or to the chassis net in a metal case (GND-7)")
                         .build(),
                 );
             }
@@ -180,14 +140,6 @@ mod tests {
     #[test]
     fn shield_terminations() {
         let found = crate::testing::fingerprints(&super::Usb4, "usb-4_shield");
-        assert_eq!(
-            found,
-            [
-                "USB-4:net /SHIELD_J1|part FB1|part J1",
-                "USB-4:net /SHIELD_J2|part C1|part J2|part R5",
-                "USB-4:part J3|pin J3.6",
-            ],
-            "{found:?}"
-        );
+        assert_eq!(found, ["USB-4:part J3|pin J3.6"], "{found:?}");
     }
 }

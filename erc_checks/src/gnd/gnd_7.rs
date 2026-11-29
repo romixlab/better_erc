@@ -1,13 +1,25 @@
-//! `GND-7` Chassis or shield ground tied to signal ground, or floating, without a decision
+//! `GND-7` Connector shields and case bonds against the product's enclosure, and floating chassis nets
 
-use super::designators;
+use super::{designators, links};
 use crate::meta::*;
+use crate::text::pin_list;
 use crate::{Ctx, Finding};
+use erc_analysis::access::is_zero_ohm;
+use erc_analysis::connector::is_shell_pin;
 use erc_analysis::power::GroundKind;
 use erc_model::{NetId, PartClass, PartId, PinId};
 use std::collections::BTreeMap;
 
 pub struct Gnd7;
+
+/// What the product's enclosure is, which decides where connector shields and case bonds go
+const ENCLOSURE: Param = Param {
+    name: "grounds.enclosure",
+    default: 0.0,
+    unit: "",
+    doc: "none: plastic or no case, shields straight to GND; metal_ground: metal case bonded to GND, shields and case bonds straight to GND; metal_chassis: metal case on a chassis net, shields and case bonds straight to chassis, chassis joined to GND",
+    choices: &["none", "metal_ground", "metal_chassis"],
+};
 
 static META: CheckMeta = CheckMeta {
     id: "GND-7",
@@ -17,18 +29,8 @@ static META: CheckMeta = CheckMeta {
     scope: Scope::Board,
     needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Rails],
     overlaps: &[],
-    params: &[],
+    params: &[ENCLOSURE],
 };
-
-/// A connector's shell, shield or mounting pin by name (`SHIELD`, `SH1`, `SHELL`, `MP`, `MH2`, `MOUNT`)
-fn shell_pin_name(name: &str) -> bool {
-    let n = name.to_uppercase();
-    let base = n.trim_end_matches(|c: char| c.is_ascii_digit());
-    matches!(
-        base,
-        "SHIELD" | "SH" | "SHELL" | "SHLD" | "MP" | "MH" | "MOUNT" | "MOUNTING" | "CASE"
-    )
-}
 
 /// A signal-side ground: what a chassis is joined to
 fn signal_ground(k: GroundKind) -> bool {
@@ -38,17 +40,33 @@ fn signal_ground(k: GroundKind) -> bool {
     )
 }
 
+/// How a shield or case bond net reaches the ground it must go to
+enum Reach {
+    /// On it, or joined to it by a net tie, jumper or 0 Ω
+    Direct,
+    /// Joined to it only through these resistors, capacitors, inductors or ferrites
+    Through(Vec<PartId>),
+    /// On a signal ground where the chassis is wanted
+    Elsewhere,
+    /// No ground at all: CONN-16 and USB-4 report a floating shell
+    Nowhere,
+}
+
 impl Check for Gnd7 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
-    /// A chassis or earth net that no fitted part joins to a signal ground (floating), and connector shell pins or
-    /// mounting-hole pads straight on a signal ground with no part between: no drawn decision either way. A
-    /// resistor, capacitor, both, a net tie, 0 Ω or ferrite between them is the decision, drawn.
+    /// A chassis or earth net that no fitted part joins to a signal ground (floating); then each connector shell
+    /// pin, and with a metal case each mounting-hole pad on a net, that does not reach its ground directly:
+    /// `GND` for `none` and `metal_ground`, the chassis net for `metal_chassis`. A net tie, jumper or 0 Ω is
+    /// direct; a resistor, capacitor, inductor or ferrite in series is a finding, which a project that wants one
+    /// waives.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
+        let enclosure = cx.choice(&META, ENCLOSURE.name);
+        let chassis = enclosure == "metal_chassis";
         let mut out = Vec::new();
         for (net, g) in &power.grounds {
             if !matches!(g.kind, GroundKind::Chassis | GroundKind::Earth) {
@@ -73,52 +91,106 @@ impl Check for Gnd7 {
                         "{} is joined to no signal ground: a floating shield does not shield and charges up until it arcs",
                         b.net(*net).name
                     ))
-                    .fix("decide per product (enclosure, cable, earth) and draw it at the connector: a net tie, a resistor, a capacitor or R ‖ C to ground")
+                    .fix("join the chassis net to GND at one point, with a net tie or 0 Ω near the connectors")
                     .build(),
             );
         }
-        let mut direct: BTreeMap<(PartId, NetId), Vec<PinId>> = BTreeMap::new();
+        let mut bonds: BTreeMap<(PartId, NetId), Vec<PinId>> = BTreeMap::new();
         for part in cx.view().fitted_components() {
             let class = cx.classes().get(part);
             let hole = class == PartClass::MountingHole;
-            if !(hole || class.is_connector()) {
+            if !(class.is_connector() || hole && enclosure != "none") {
                 continue;
             }
             for p in &b.part(part).pins {
                 let pin = b.pin(*p);
-                let Some(net) = pin.net else { continue };
-                let on_signal_ground = power
-                    .grounds
-                    .get(&net)
-                    .is_some_and(|g| signal_ground(g.kind));
-                if on_signal_ground && (hole || shell_pin_name(&pin.name)) {
-                    direct.entry((part, net)).or_default().push(*p);
+                if let Some(net) = pin.net
+                    && (hole || is_shell_pin(pin))
+                {
+                    bonds.entry((part, net)).or_default().push(*p);
                 }
             }
         }
-        for ((part, net), pins) in direct {
+        let wanted = if chassis { "the chassis net" } else { "GND" };
+        for ((part, net), pins) in bonds {
             let what = if cx.classes().get(part) == PartClass::MountingHole {
-                format!("mounting hole {}", designators(cx, [part]))
+                format!("case bond {}", designators(cx, [part]))
             } else {
                 format!(
                     "shell of {} ({})",
                     designators(cx, [part]),
-                    crate::text::pin_list(cx, &pins)
+                    pin_list(cx, &pins)
                 )
             };
+            let f = cx.finding(&META).net(net).pins(pins.iter().copied());
+            let (f, how) = match reach(cx, net, chassis) {
+                Reach::Direct | Reach::Nowhere => continue,
+                Reach::Through(parts) => (
+                    f.parts(parts.iter().copied()),
+                    format!(
+                        "reaches {wanted} only through {}",
+                        designators(cx, parts.iter().copied())
+                    ),
+                ),
+                Reach::Elsewhere => (f, format!("is on {}, not {wanted}", b.net(net).name)),
+            };
             out.push(
-                cx.finding(&META)
-                    .part(part)
-                    .net(net)
-                    .message(format!(
-                        "the {what} is on {} directly: cable-shield and ESD currents flow through signal ground, and nothing says it was chosen",
-                        b.net(net).name
-                    ))
-                    .fix("a chassis net joined to ground by a part you choose (net tie, 0 Ω, R ‖ C such as 1 MΩ ‖ 4.7 nF), at the connector")
-                    .build(),
+                f.message(format!(
+                    "the {what} {how}: with grounds.enclosure = {enclosure} it goes straight to {wanted}"
+                ))
+                .fix(if chassis {
+                    "shield and case bond pins on the chassis net at the connector, the chassis joined to GND at one point; a project that wants a series part waives this finding"
+                } else {
+                    "shield and case bond pins straight on GND at the connector, with several vias; a project that wants a series part waives this finding"
+                })
+                .build(),
             );
         }
         out
+    }
+}
+
+/// How `net` reaches the ground it must go to: a chassis or earth net when `chassis`, else a signal ground
+fn reach(cx: &Ctx, net: NetId, chassis: bool) -> Reach {
+    let power = cx.power();
+    let kind = |n: NetId| power.grounds.get(&n).map(|g| g.kind);
+    let target = |n: NetId| {
+        kind(n).is_some_and(|k| {
+            if chassis {
+                matches!(k, GroundKind::Chassis | GroundKind::Earth)
+            } else {
+                signal_ground(k)
+            }
+        })
+    };
+    if target(net) {
+        return Reach::Direct;
+    }
+    if chassis && kind(net).is_some_and(signal_ground) {
+        return Reach::Elsewhere;
+    }
+    let to_target = links(cx, net, &target);
+    if to_target
+        .iter()
+        .any(|(p, _)| is_zero_ohm(cx.view(), cx.classes(), cx.values(), *p))
+    {
+        return Reach::Direct;
+    }
+    let mut through: Vec<PartId> = to_target
+        .iter()
+        .map(|(p, _)| *p)
+        .filter(|p| {
+            let c = cx.classes().get(*p);
+            c.is_resistor()
+                || c.is_capacitor()
+                || matches!(c, PartClass::Inductor | PartClass::FerriteBead)
+        })
+        .collect();
+    through.dedup();
+    if through.is_empty() {
+        Reach::Nowhere
+    } else {
+        Reach::Through(through)
     }
 }
 
@@ -126,29 +198,56 @@ inventory::submit!(Registered(&Gnd7));
 
 #[cfg(test)]
 mod tests {
-    use super::shell_pin_name;
+    use crate::RunOptions;
+    use crate::testing::fingerprints_with;
 
+    fn found(enclosure: &str) -> Vec<String> {
+        let mut opts = RunOptions::default();
+        opts.config
+            .set_text("grounds.enclosure", enclosure)
+            .expect("a word of grounds.enclosure");
+        fingerprints_with(&super::Gnd7, "gnd-7_chassis_ground", &opts)
+    }
+
+    // J1's shell on GND, J2's on Chassis, which R1 (1M) and C2 (4.7n) join to GND; J3's on SHIELD_ETH, joined to
+    // nothing; H1 on GND, H2 on Chassis
     #[test]
-    fn shell_names() {
-        for n in ["SHIELD", "SH1", "Shell", "MP", "MH2"] {
-            assert!(shell_pin_name(n), "{n}");
-        }
-        for n in ["GND", "VBUS", "SHDN", "MISO"] {
-            assert!(!shell_pin_name(n), "{n}");
-        }
+    fn plastic_case() {
+        assert_eq!(
+            found("none"),
+            [
+                "GND-7:net /SHIELD_ETH",
+                "GND-7:net Chassis|part C2|part R1|pin J2.S1"
+            ]
+        );
+        assert_eq!(
+            crate::testing::fingerprints(&super::Gnd7, "gnd-7_chassis_ground"),
+            found("none"),
+            "none is the default"
+        );
     }
 
     #[test]
-    fn chassis_decisions() {
-        let found = crate::testing::fingerprints(&super::Gnd7, "gnd-7_chassis_ground");
+    fn metal_case_on_ground() {
         assert_eq!(
-            found,
+            found("metal_ground"),
             [
                 "GND-7:net /SHIELD_ETH",
-                "GND-7:net GND|part H1",
-                "GND-7:net GND|part J1"
-            ],
-            "{found:?}"
+                "GND-7:net Chassis|part C2|part R1|pin H2.1",
+                "GND-7:net Chassis|part C2|part R1|pin J2.S1"
+            ]
+        );
+    }
+
+    #[test]
+    fn metal_case_on_chassis() {
+        assert_eq!(
+            found("metal_chassis"),
+            [
+                "GND-7:net /SHIELD_ETH",
+                "GND-7:net GND|pin H1.1",
+                "GND-7:net GND|pin J1.S1"
+            ]
         );
     }
 }

@@ -37,22 +37,6 @@ check = "DEC-7"
 subjects = ["net +3V3", "part U4"]
 
 [[finding]]
-check = "GND-7"
-subjects = ["net GND", "part J1"]
-
-[[finding]]
-check = "GND-7"
-subjects = ["net GND", "part J2"]
-
-[[finding]]
-check = "GND-7"
-subjects = ["net GND", "part J3"]
-
-[[finding]]
-check = "GND-7"
-subjects = ["net GND", "part J4"]
-
-[[finding]]
 check = "I2C-1"
 subjects = ["net /DDC1_SCL", "net /DDC1_SDA"]
 

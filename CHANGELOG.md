@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `grounds.enclosure` (`none`, `metal_ground`, `metal_chassis`): where GND-7 wants connector shields and case bonds.
 - erc_kicad measures text in its face or `ImportOptions::default_font`, outline fonts as KiCad does (HarfBuzz).
 - `drawing.font`: the font texts are measured in; unset, KiCad's own default font, live from eeschema through the C++ bridge.
 - `drawing.note.colour.<kind>`: a note kind's box stroke colour (DRAW-32); unset, a legend box in the project gives it.
@@ -26,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- GND-7 judges shields against `grounds.enclosure`; a series part on a shield is a finding. USB-4 leaves that to GND-7.
 - BOM-4 needs 4 resistors, a common array value and case, and parts within `spread_max` (10 mm) on the layout.
 - DRAW-32: a note's kind comes from its box colour or a `Kind:` prefix; Cost is a kind; cost lines and unbolded headings pass.
 - `check_path`, `Project::open_with` and `Project::open_edited` take `OpenOptions`; `berc::check` takes settings (C++ bridge).

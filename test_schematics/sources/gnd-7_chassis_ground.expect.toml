@@ -18,11 +18,7 @@ subjects = ["net /SHIELD_ETH"]
 
 [[finding]]
 check = "GND-7"
-subjects = ["net GND", "part H1"]
-
-[[finding]]
-check = "GND-7"
-subjects = ["net GND", "part J1"]
+subjects = ["net Chassis", "part C2", "part R1", "pin J2.S1"]
 
 [[finding]]
 check = "NAME-7"

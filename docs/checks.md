@@ -110,7 +110,7 @@ condensed [schematic review checklist](review-checklist.md) links back here by I
 - <a id="gnd-4"></a>🛑 `GND-4` Net crossing an isolation barrier: a label or power symbol of one side used on the other (`GND` on the isolated side) · impl: mid (NET-7, NET-5) · [📖](checks/gnd.md#gnd-4) <!-- 21 Oct 2026 -->
 - <a id="gnd-5"></a>🛑 `GND-5` Non-isolated part or structure spanning the barrier: a pull-up, capacitor, resistor or protection diode between the two sides, a debug header ground, a shield or a mounting hole bonded on both · impl: mid (NET-7, NET-5) · [📖](checks/gnd.md#gnd-5) <!-- 21 Oct 2026 -->
 - <a id="gnd-6"></a>💡 `GND-6` Isolation rating of the isolators, transformers and Y capacitors vs the voltage the barrier must hold · impl: mid (CFG-2, NET-7) · [📖](checks/gnd.md#gnd-6) <!-- 21 Oct 2026 -->
-- <a id="gnd-7"></a>⚠️ `GND-7` Chassis or shield ground tied straight to signal ground, or left floating, without a decision (R, C, or direct) ≈ USB-4 · impl: easy (NET-5) · [📖](checks/gnd.md#gnd-7) <!-- 21 Oct 2026 -->
+- <a id="gnd-7"></a>⚠️ `GND-7` Connector shield or case bond not straight on the ground the enclosure asks for (`grounds.enclosure`), or a floating chassis net ≈ USB-4 · impl: easy (NET-5) · [📖](checks/gnd.md#gnd-7) <!-- 21 Oct 2026 -->
 
 ### 🎚️ DRV - MOSFETs, switches and drivers
 - <a id="drv-1"></a>🛑 `DRV-1` MOSFET gate threshold vs driving level · impl: mid (NET-7, NET-5) · [📖](checks/drv.md#drv-1) <!-- CHK-30 -->
@@ -421,7 +421,7 @@ condensed [schematic review checklist](review-checklist.md) links back here by I
 - <a id="usb-1"></a>🛑 `USB-1` Type-C without 5k1 · impl: easy (NET-5, IMP-6) · [📖](checks/usb.md#usb-1) <!-- CHK-86 -->
 - <a id="usb-2"></a>⚠️ `USB-2` No overvoltage protection on Type-C CC and SBU · impl: mid (NET-7, NET-10) · [📖](checks/usb.md#usb-2) <!-- CHK-55 -->
 - <a id="usb-3"></a>⚠️ `USB-3` Directly exposed Type-C SBU: resistance must be over the "safe state" zSBUTermination > 950k · impl: mid (NET-7, IMP-6) · [📖](checks/usb.md#usb-3) <!-- CHK-13 -->
-- <a id="usb-4"></a>⚠️ `USB-4` USB shield connected through L/R/C, or not connected · impl: easy (netlist) · [📖](checks/usb.md#usb-4) <!-- CHK-38 -->
+- <a id="usb-4"></a>⚠️ `USB-4` USB shield not connected, or reaching no ground · impl: easy (netlist) · [📖](checks/usb.md#usb-4) <!-- CHK-38 -->
 - <a id="usb-5"></a>⚠️ `USB-5` USB device: more than 10 µF on VBUS (the host sees a short at attach) · impl: mid (NET-5, NET-10, IMP-6) · [📖](checks/usb.md#usb-5) <!-- CHK-46; split 21 Oct 2026: USB-6 -->
 - <a id="usb-6"></a>⚠️ `USB-6` USB host port with less than 120 µF bulk on VBUS · impl: mid (NET-5, CFG-2, IMP-6) · [📖](checks/usb.md#usb-6) <!-- from USB-5 -->
 - <a id="usb-7"></a>🛑 `USB-7` More than one Rd or Rp source on a CC line: a fixed Rd next to a PD controller's own Rd, or two Rp; two in parallel are out of spec and break PD · impl: mid (NET-7, NET-12, IMP-6) · [📖](checks/usb.md#usb-7) <!-- 21 Oct 2026; B153A -->

@@ -477,7 +477,7 @@ SWD pinouts); catalogue `LIB-2`.
 **Impl.** easy · depends on netlist
 
 **What it catches.** Shell, shield or mounting pins of a connector that are unconnected or on a net of their own,
-with no recorded decision (ground, chassis, through R/C, or isolated on purpose).
+with no recorded decision (ground, chassis, or isolated on purpose).
 
 **Why it matters.** A metal shell is the first thing an ESD strike or a cable shield touches; floating, it
 discharges into whatever trace is closest instead of a defined path, and a cable shield ending on it shields
@@ -491,8 +491,8 @@ need the same decision for ESD and shielding.
 **How to check.** Connector pins named or typed as shield, shell, mounting or `MP` that are unconnected or alone on
 their net; a waiver records "isolated on purpose".
 
-**Fix.** Tie the shell to ground or chassis, directly or through the R/C network the design calls for
-(`GND-7`, `USB-4`); put the decision in a schematic note.
+**Fix.** Tie the shell straight to `GND`, or to the chassis net in a metal case, as `grounds.enclosure` states
+(`GND-7`).
 
 **References.** Ott §2.15 (shield terminations), §15.7 (ESD grounding), §16.2 (PCB-to-chassis ground connection);
 SLVA680 §1 (chassis connection next to the TVS and the connector shield).

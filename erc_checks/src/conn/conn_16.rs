@@ -57,7 +57,7 @@ impl Check for Conn16 {
                         b.part(part).designator,
                         pin_list(cx, &floating)
                     ))
-                    .fix("tie the shell to ground or chassis, directly or through the R/C network the design calls for (GND-7, USB-4), and note the decision on the schematic")
+                    .fix("tie the shell straight to GND, or to the chassis net in a metal case, as grounds.enclosure states (GND-7)")
                     .build(),
             );
         }
