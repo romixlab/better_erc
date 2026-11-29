@@ -41,6 +41,8 @@ impl Check for Lvl9 {
                 pull(s.low)
             };
             let mut wrong: Vec<(NetId, String)> = Vec::new();
+            // The low side's rail, where a reason names it
+            let mut named: Vec<NetId> = Vec::new();
             for g in s
                 .gates
                 .iter()
@@ -68,6 +70,9 @@ impl Check for Lvl9 {
                     None
                 };
                 if let Some(why) = why {
+                    if power.is_rail(g) {
+                        named.extend(expected);
+                    }
                     wrong.push((g, why));
                 }
             }
@@ -79,6 +84,7 @@ impl Check for Lvl9 {
                 cx.finding(&META)
                     .parts(s.fets)
                     .nets(wrong.iter().map(|(g, _)| *g))
+                    .related_nets(named)
                     .message(format!(
                         "shifter {} and {} between {} and {}: the gate {}",
                         b.part(s.fets[0]).designator,

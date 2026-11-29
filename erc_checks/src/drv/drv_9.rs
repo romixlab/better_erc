@@ -61,6 +61,7 @@ impl Check for Drv9 {
                     cx.finding(&META)
                         .part(k)
                         .net(net)
+                        .related_parts(switches.iter().copied())
                         .message(format!(
                             "relay {} is switched on {} by {} with no flyback diode, TVS or RC: the coil's kick takes the switch into avalanche",
                             b.part(k).designator,

@@ -54,6 +54,7 @@ impl Check for Bom14 {
             return vec![
                 cx.finding(&META)
                     .subject(Subject::Board(cx.board_id))
+                    .related_parts(missing.iter().copied())
                     .message(format!(
                         "no part has an MPN: {} parts in the BOM ({}) leave the choice to the assembler",
                         missing.len(),

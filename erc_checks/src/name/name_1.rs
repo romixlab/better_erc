@@ -75,6 +75,7 @@ impl Check for Name1 {
         vec![
             cx.finding(&META)
                 .nets(others)
+                .related_nets(by_style.values().flat_map(|nets| nets.iter().take(3).copied()))
                 .message(format!(
                     "active-low signals are marked in {} styles: {}",
                     by_style.len(),

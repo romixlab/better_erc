@@ -22,6 +22,8 @@ pub(crate) struct Stress {
     pub source: Provenance,
     /// The inputs it rests on
     pub inputs: Vec<(String, String)>,
+    /// The nets `how` names
+    pub nets: Vec<erc_model::NetId>,
 }
 
 impl From<component::Working> for Stress {
@@ -33,6 +35,7 @@ impl From<component::Working> for Stress {
             how: w.how,
             source: w.source,
             inputs: w.inputs,
+            nets: w.nets,
         }
     }
 }
@@ -55,6 +58,7 @@ pub(crate) fn field_stress(
         how: format!("{} field", f.from),
         source: f.source,
         inputs: vec![(format!("{reference}.{}", f.from), f.text)],
+        nets: Vec::new(),
     })
 }
 
@@ -94,6 +98,7 @@ pub(crate) fn judge_rating(
                 stress.source.clone(),
             );
             j.inputs(&stress.inputs);
+            j.nets(&stress.nets);
             j.input(
                 format!("{}.{fact}", c.field),
                 rated.to_string(),
@@ -154,6 +159,7 @@ pub(crate) fn judge_minimum(
                 format_si(s.value, unit),
                 s.how
             ))
+            .related_nets(s.nets.iter().copied())
             .fact(&f.from, &f.text, f.source.clone())
             .fact(s.what, format_si(s.value, unit), s.source.clone())
             .input(format!("{reference}.{}", f.from), &f.text)
@@ -195,6 +201,7 @@ pub(crate) fn judge_minimum(
             if let Some(s) = stress {
                 j.inputs(&s.inputs);
                 if rated <= s.value {
+                    j.nets(&s.nets);
                     j.miss(format!(
                         "{} rated, not above the {} {} ({})",
                         format_si(rated, unit),

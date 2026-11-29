@@ -183,6 +183,7 @@ impl Check for Io11 {
                 .copied()
                 .filter(|p| b.pin(*p).net == Some(gate))
                 .collect();
+            let named = pulls_on.clone();
             let how = if pulls_on.is_empty() {
                 "no resistor to its source".to_string()
             } else {
@@ -195,6 +196,8 @@ impl Check for Io11 {
                 cx.finding(&META)
                     .part(fet)
                     .net(gate)
+                    .related_pins(gate_pin.iter().copied())
+                    .related_parts(named)
                     .message(format!(
                         "{} gate {} on {}: {how}; it floats while its driver is in reset, high-Z or unpowered",
                         b.part(fet).designator,

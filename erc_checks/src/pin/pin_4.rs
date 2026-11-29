@@ -58,6 +58,8 @@ impl Check for Pin4 {
                 cx.finding(&META)
                     .pins(port.pins.iter().copied())
                     .net(port.net)
+                    .related_parts(between.iter().copied())
+                    .related_parts(loads.iter().map(|p| b.pin(*p).part))
                     .message(format!(
                         "power comes in on {} ({}) and reaches {}{path} with no fuse, polyfuse or eFuse on the way",
                         pin_list(cx, &port.pins),

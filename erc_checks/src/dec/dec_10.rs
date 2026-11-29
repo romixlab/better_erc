@@ -58,6 +58,8 @@ impl Check for Dec10 {
             out.push(
                 cx.finding(&META)
                     .net(net)
+                    .related_pins(loads.iter().copied())
+                    .related_parts(caps.iter().copied())
                     .message(format!(
                         "{} holds only power pins ({}) and capacitors to ground ({}): nothing brings power in",
                         b.net(net).name,

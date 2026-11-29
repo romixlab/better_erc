@@ -85,6 +85,7 @@ impl Check for Drv12 {
                 cx.finding(&META)
                     .part(q)
                     .net(base)
+                    .related_pins(drivers.iter().copied())
                     .message(format!(
                         "the base of {} is on {} with {} and no resistor: the base-emitter junction clamps the pin and draws its short-circuit current",
                         b.part(q).designator,

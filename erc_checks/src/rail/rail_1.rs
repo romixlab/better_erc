@@ -49,7 +49,10 @@ impl Check for Rail1 {
         for (net, pins) in by_net {
             let name = &b.net(net).name;
             let parts = designators(cx, pins.iter().map(|p| b.pin(*p).part));
-            let f = cx.finding(&META).net(net);
+            let f = cx
+                .finding(&META)
+                .net(net)
+                .related_pins(pins.iter().copied());
             let found = if let Some(part) = one_part(cx, net) {
                 let what = if b.net(net).kind == NetKind::Unconnected {
                     "connected to nothing".to_string()

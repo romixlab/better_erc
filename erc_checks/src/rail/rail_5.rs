@@ -46,11 +46,13 @@ impl Check for Rail5 {
             let with_caps = if caps.is_empty() {
                 String::new()
             } else {
-                format!(" and {}", designators(cx, caps))
+                format!(" and {}", designators(cx, caps.iter().copied()))
             };
             out.push(
                 cx.finding(&META)
                     .net(*net)
+                    .related_parts(loads.iter().map(|p| b.pin(*p).part))
+                    .related_parts(caps)
                     .message(format!(
                         "{} has loads ({}{with_caps}) but no source: no regulator, connector, switch or series part brings power to it",
                         b.net(*net).name,

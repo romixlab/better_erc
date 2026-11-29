@@ -63,21 +63,29 @@ impl Check for Dec7 {
                 if got < pins.len() {
                     let small_caps =
                         format!("capacitors of at most {}", format_si(max, Unit::Farad));
-                    let left = if small.is_empty() {
-                        format!("there are no {small_caps} on it")
+                    let (left, after) = if small.is_empty() {
+                        (format!("there are no {small_caps} on it"), Vec::new())
                     } else if served.is_empty() {
-                        format!("{got} of the {} {small_caps} serve it", small.len())
+                        (
+                            format!("{got} of the {} {small_caps} serve it", small.len()),
+                            Vec::new(),
+                        )
                     } else {
-                        format!(
-                            "{got} of the {} {small_caps} are left for it after {}",
-                            small.len(),
-                            designators(cx, served.clone())
+                        (
+                            format!(
+                                "{got} of the {} {small_caps} are left for it after {}",
+                                small.len(),
+                                designators(cx, served.clone())
+                            ),
+                            served.clone(),
                         )
                     };
                     out.push(
                         cx.finding(&META)
                             .part(*part)
                             .net(*net)
+                            .related_pins(pins.iter().copied())
+                            .related_parts(after)
                             .message(format!(
                                 "{} has {} power pin{} on {} ({}) and {left}",
                                 b.part(*part).designator,

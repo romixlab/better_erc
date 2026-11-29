@@ -111,6 +111,7 @@ impl Check for Logic3 {
                 cx.finding(&META)
                     .net(n)
                     .part(b.pin(*driver).part)
+                    .related_pins([*driver])
                     .message(format!(
                         "{}{} drives {inputs} inputs from {}",
                         if is_clock { "clock " } else { "" },

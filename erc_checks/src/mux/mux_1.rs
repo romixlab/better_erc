@@ -84,6 +84,7 @@ impl Check for Mux1 {
                         cx.finding(&META)
                             .net(n)
                             .parts(wrong.iter().map(|(p, _)| b.pin(*p).part))
+                            .related_pins(wrong.iter().map(|(p, _)| *p))
                             .message(format!(
                                 "net {} ({}) lands on {}",
                                 net.name,
@@ -142,6 +143,7 @@ impl Check for Mux1 {
                     cx.finding(&META)
                         .net(n)
                         .parts(ps.iter().map(|p| b.pin(*p).part))
+                        .related_pins(ps.iter().copied())
                         .message(format!("net {}: {why} ({})", net.name, what.join(", ")))
                         .fix("cross the UART: TX of one part to RX of the other")
                         .build(),

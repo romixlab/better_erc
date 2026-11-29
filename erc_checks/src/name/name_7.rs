@@ -45,6 +45,7 @@ impl Check for Name7 {
         vec![
             cx.finding(&META)
                 .subject(Subject::Board(BoardId(cx.board_id.0)))
+                .related_nets(strict.rails.keys().copied())
                 .message(format!(
                     "no rail name reads as `+xVy` ({}): strict mode finds no voltage; the full grammar reads {loose} of {of}",
                     names.join(", ")

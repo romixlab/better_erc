@@ -242,6 +242,8 @@ pub(crate) struct Working {
     pub source: Provenance,
     /// The inputs it rests on, for a finding's input hash
     pub inputs: Vec<(String, String)>,
+    /// The nets `how` names (`+5V`, `GND`); none for a field
+    pub nets: Vec<erc_model::NetId>,
 }
 
 /// The working voltage of a two-terminal part: its `Vworking` field, else the larger difference between the
@@ -256,6 +258,7 @@ pub(crate) fn working_voltage(cx: &Ctx, p: PartId) -> Option<Working> {
             how: format!("{} field", f.from),
             source: f.source,
             inputs: vec![(format!("{reference}.{}", f.from), f.text)],
+            nets: Vec::new(),
         });
     }
     let board = cx.board();
@@ -316,6 +319,7 @@ pub(crate) fn working_voltage(cx: &Ctx, p: PartId) -> Option<Working> {
             (format!("net {na}"), format!("{amin}..{amax}")),
             (format!("net {nb}"), format!("{bmin}..{bmax}")),
         ],
+        nets: vec![a, b],
     })
 }
 
@@ -331,6 +335,8 @@ pub(crate) struct Judged<'c> {
     pub missing: Vec<&'static str>,
     inputs: Vec<(String, String)>,
     facts: Vec<(String, String, Provenance)>,
+    /// Nets the miss lines name, related to the finding
+    nets: Vec<erc_model::NetId>,
 }
 
 impl<'c> Judged<'c> {
@@ -343,6 +349,16 @@ impl<'c> Judged<'c> {
             missing: Vec::new(),
             inputs: vec![("mpn".to_owned(), c.mpn.to_owned())],
             facts: Vec::new(),
+            nets: Vec::new(),
+        }
+    }
+
+    /// Nets the miss lines name (a working voltage's `+5V` and `GND`)
+    pub fn nets(&mut self, nets: &[erc_model::NetId]) {
+        for n in nets {
+            if !self.nets.contains(n) {
+                self.nets.push(*n);
+            }
         }
     }
 
@@ -434,6 +450,7 @@ pub(crate) fn report(
                 j.mpn,
                 j.misses.join("; ")
             ))
+            .related_nets(j.nets.iter().copied())
             .fix(fix);
         for (n, v) in &j.inputs {
             f = f.input(n, v);

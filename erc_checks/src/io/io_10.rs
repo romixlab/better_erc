@@ -41,6 +41,7 @@ impl Check for Io10 {
             out.push(
                 pins.iter()
                     .fold(cx.finding(&META).net(net), |f, p| f.pin(*p))
+                    .related_pins(connectors.iter().copied())
                     .message(format!(
                         "{} on {}: only {} can drive it, the input floats while nothing is plugged in",
                         pin_list(cx, &pins),

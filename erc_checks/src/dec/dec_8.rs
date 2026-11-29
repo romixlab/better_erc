@@ -59,6 +59,8 @@ impl Check for Dec8 {
                     cx.finding(&META)
                         .part(part)
                         .net(pin_side)
+                        .related_parts(source_caps.iter().copied())
+                        .related_nets([source])
                         .message(format!(
                             "{} behind {} {} feeds {} power pin{} and has no capacitor; {} sit on the source side {}",
                             b.net(pin_side).name,

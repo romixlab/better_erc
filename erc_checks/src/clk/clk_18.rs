@@ -94,6 +94,7 @@ impl Check for Clk18 {
             out.push(
                 pins.iter()
                     .fold(cx.finding(&META).net(net), |f, p| f.pin(*p))
+                    .related_pins(loads.iter().copied())
                     .message(format!(
                         "{} drives the clock {} straight into {} loads ({}): a branched route rings and each load sees the others' reflections",
                         pin_list(cx, &pins),

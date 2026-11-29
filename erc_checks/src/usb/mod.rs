@@ -42,3 +42,14 @@ pub(crate) fn connected(cx: &Ctx, pin: PinId) -> Option<NetId> {
     }
     p.net.filter(|n| net_degree(b, *n) >= 2)
 }
+
+/// The nets a Type-C connector's VBUS contacts are connected to, for a message that names VBUS
+pub(crate) fn vbus_nets(cx: &Ctx, part: PartId) -> Vec<NetId> {
+    let mut nets: Vec<NetId> = type_c_pins(cx.board(), part, TypeCPin::Vbus)
+        .into_iter()
+        .filter_map(|p| connected(cx, p))
+        .collect();
+    nets.sort();
+    nets.dedup();
+    nets
+}

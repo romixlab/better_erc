@@ -87,6 +87,7 @@ impl Check for Logic8 {
             };
             let mut pairs = Vec::new();
             let mut parts = Vec::new();
+            let mut pins = Vec::new();
             for (what, from, pin) in &sources {
                 for (input, to) in &inputs {
                     if Some(*input) == *pin || !mismatch(*from, *to) {
@@ -101,6 +102,8 @@ impl Check for Logic8 {
                     ));
                     parts.extend(pin.map(|p| b.pin(p).part));
                     parts.push(b.pin(*input).part);
+                    pins.extend(*pin);
+                    pins.push(*input);
                 }
             }
             if pairs.is_empty() {
@@ -110,6 +113,7 @@ impl Check for Logic8 {
                 cx.finding(&META)
                     .net(n)
                     .parts(parts)
+                    .related_pins(pins)
                     .message(format!("{}: {}", net.name, pairs.join("; ")))
                     .fix("fix the wiring, add an inverter, or rename so the polarity is visible")
                     .build(),

@@ -69,6 +69,8 @@ impl Check for Drv5 {
                 cx.finding(&META)
                     .part(q)
                     .net(g)
+                    .related_nets([d])
+                    .related_pins(drivers.iter().copied())
                     .message(format!(
                         "{} inverts with a pull-up on {}, and its gate {} is driven straight by {}: the gate edge couples through Cgd and drives the drain below ground",
                         b.part(q).designator,

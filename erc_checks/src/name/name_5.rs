@@ -93,6 +93,7 @@ impl Check for Name5 {
             out.push(
                 cx.finding(&META)
                     .parts(around)
+                    .related_parts([parts[&first], parts[&last]])
                     .message(format!(
                         "{prefix}{first}-{prefix}{last}: {} missing",
                         missing.join(", ")

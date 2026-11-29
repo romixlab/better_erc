@@ -97,6 +97,7 @@ impl Check for Rail19 {
                     .nets(digital_nets.iter().copied())
                     .pins(analog_pins.iter().copied())
                     .parts(ties.iter().copied())
+                    .related_parts(digital.iter().map(|p| b.pin(*p).part))
                     .message(format!(
                         "analog supply {} on {} shares {} with the digital supply pins of {} {how}: no ferrite, RC or regulator filters it",
                         pin_list(cx, &analog_pins),

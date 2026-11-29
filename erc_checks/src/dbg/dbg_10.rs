@@ -43,6 +43,7 @@ impl Check for Dbg10 {
             out.push(
                 cx.finding(&META)
                     .net(*rail)
+                    .related_parts(loads.keys().copied())
                     .message(format!(
                         "{} feeds {} parts directly ({}): no branch can be isolated or measured",
                         b.net(*rail).name,

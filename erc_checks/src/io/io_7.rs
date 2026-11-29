@@ -47,6 +47,8 @@ impl Check for Io7 {
                     cx.finding(&META)
                         .net(net)
                         .part(sw)
+                        .related_nets([far])
+                        .related_parts(same.iter().copied())
                         .message(format!(
                             "{} pulls {} to {} and {} pulls it there too: the button does nothing",
                             b.part(sw).designator,

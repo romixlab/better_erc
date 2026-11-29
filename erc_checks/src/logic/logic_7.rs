@@ -136,6 +136,7 @@ impl Check for Logic7 {
                 cx.finding(&META)
                     .net(n)
                     .parts(driver_parts.iter().copied())
+                    .related_pins(drivers.iter().copied())
                     .message(format!(
                         "{} is driven only by {kind} output{} {} and has no {missing}: it floats when released",
                         b.net(n).name,

@@ -62,6 +62,11 @@ impl Check for Name2 {
             out.push(
                 cx.finding(&META)
                     .nets(others)
+                    .related_nets(
+                        by_style
+                            .values()
+                            .flat_map(|v| v.iter().take(2).flat_map(|(a, c)| [nets[*a], nets[*c]])),
+                    )
                     .message(format!(
                         "differential pairs are named in {} styles: {}",
                         by_style.len(),

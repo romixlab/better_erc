@@ -68,6 +68,7 @@ impl Check for Clk14 {
                 push_pull
                     .iter()
                     .fold(cx.finding(&META).net(net), |f, p| f.pin(*p))
+                    .related_pins(others.iter().copied())
                     .message(format!(
                         "{} drives the reset net {} push-pull, against {with}: a reset line is wired-OR, open-drain sources and one pull-up",
                         pin_list(cx, &push_pull),

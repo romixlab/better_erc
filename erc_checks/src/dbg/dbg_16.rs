@@ -47,6 +47,7 @@ impl Check for Dbg16 {
         vec![
             cx.finding(&META)
                 .parts(leds.iter().copied())
+                .related_parts(mcus.iter().copied())
                 .message(format!(
                     "no LED is driven by {}: {} only show power",
                     designators(cx, mcus.iter().copied()),

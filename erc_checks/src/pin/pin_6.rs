@@ -91,17 +91,19 @@ impl Check for Pin6 {
                 if series || bulk || !own_only {
                     continue;
                 }
-                let own = caps_on(*vin);
-                let own = if own.is_empty() {
+                let own_caps = caps_on(*vin);
+                let own = if own_caps.is_empty() {
                     "no capacitor at all".to_string()
                 } else {
-                    format!("only its own {}", designators(cx, own))
+                    format!("only its own {}", designators(cx, own_caps.iter().copied()))
                 };
                 out.push(
                     cx.finding(&META)
                         .part(port.part)
                         .parts(regulators.iter().copied())
                         .net(port.net)
+                        .related_pins(port.pins.iter().copied())
+                        .related_parts(own_caps)
                         .message(format!(
                             "power from {} ({}) reaches the switching regulator {} with {own}: no ferrite, inductor or bulk capacitor filters the input",
                             pin_list(cx, &port.pins),

@@ -54,6 +54,7 @@ impl Check for Ana4 {
                     cx.finding(&META)
                         .part(shunt)
                         .net(end)
+                        .related_pins(sense.iter().copied())
                         .message(format!(
                             "shunt {} ends on {} and {} senses on {} too: any copper of that net is in the measurement",
                             b.part(shunt).designator,

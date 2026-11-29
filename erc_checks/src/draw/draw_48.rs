@@ -131,8 +131,13 @@ impl Check for Draw48 {
                     "block \"{}\" ({parts}) has no note{what}: nothing says what it does or why",
                     b.name
                 );
+                let named = b
+                    .references
+                    .iter()
+                    .filter_map(|r| cx.board().part_by_designator(r));
                 out.extend(finding(cx, &META, scene, b).map(|f| {
-                    f.message(message)
+                    f.related_parts(named)
+                        .message(message)
                         .fix("a note box beside the block (Information, or See N.. for a note in the board's notes)")
                         .build()
                 }));

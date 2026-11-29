@@ -90,6 +90,7 @@ impl Check for Drv6 {
                     cx.finding(&META)
                         .parts([q1, q2])
                         .net(m)
+                        .related_nets([x1, x2])
                         .message(format!(
                             "{} ({} at {}) and {} ({} at {}) are in series between {} and {} with their body diodes the same way: current from {} flows through both diodes",
                             b.part(q1).designator,

@@ -46,6 +46,7 @@ impl Check for Io6 {
             out.push(
                 pins.iter()
                     .fold(cx.finding(&META).net(net), |f, p| f.pin(*p))
+                    .related_parts(touch.iter().copied())
                     .message(format!(
                         "{} on {} float and {} can touch the net: a touch sensor, it flips with a finger or ESD",
                         pin_list(cx, &pins),

@@ -46,6 +46,7 @@ impl Check for Mem3 {
                         .part(part)
                         .pin(pin)
                         .parts(ups.iter().map(|u| u.part))
+                        .related_nets([net])
                         .message(format!(
                             "clock {} ({}) has a pull-up, {}: CLK is driven push-pull, the pull-up only adds load and a stub on the fastest line",
                             pin_list(cx, &[pin]),

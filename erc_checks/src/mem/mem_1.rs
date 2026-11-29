@@ -59,6 +59,7 @@ impl Check for Mem1 {
             });
             for pin in lines {
                 let name = &b.pin(pin).name;
+                let mut named = Vec::new();
                 let what = match connected(cx, pin) {
                     None => {
                         let low_dat = sd_pins(name).iter().any(|f| {
@@ -90,6 +91,7 @@ impl Check for Mem1 {
                             if outside.len() < ups.len() || outside.is_empty() {
                                 continue;
                             }
+                            named = ups.iter().map(|u| u.part).collect();
                             format!(
                                 "({}) is pulled up by {}, outside {}..{}",
                                 b.net(net).name,
@@ -100,7 +102,7 @@ impl Check for Mem1 {
                         }
                     }
                 };
-                let mut f = cx.finding(&META).part(part).pin(pin);
+                let mut f = cx.finding(&META).part(part).pin(pin).related_parts(named);
                 if let Some(net) = connected(cx, pin) {
                     f = f.net(net);
                 }

@@ -140,7 +140,13 @@ impl Check for Gnd7 {
                     pin_list(cx, &pins)
                 )
             };
-            let f = cx.finding(&META).net(net).pins(pins.iter().copied());
+            // The message names signal ground as GND: point at that net where the board has it
+            let ground = (!chassis).then(|| b.net_by_name(wanted)).flatten();
+            let f = cx
+                .finding(&META)
+                .net(net)
+                .pins(pins.iter().copied())
+                .related_nets(ground);
             let (f, how) = match reach(cx, net, chassis) {
                 Reach::Direct | Reach::Nowhere => continue,
                 Reach::Through(parts) => (

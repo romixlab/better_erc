@@ -48,6 +48,8 @@ impl Check for Dbg7 {
                 if power.is_ground(net) {
                     continue;
                 }
+                let mut named_parts = Vec::new();
+                let mut named_pins = Vec::new();
                 let how = if power.is_rail(net) {
                     format!("tied to {}", b.net(net).name)
                 } else {
@@ -59,24 +61,35 @@ impl Check for Dbg7 {
                         .filter(|p| *p != pin && !cx.classes().get(b.pin(*p).part).is_resistor())
                         .collect();
                     match (up.is_empty(), down.is_empty()) {
-                        (false, _) => format!(
-                            "pulled up by {} with no footprint to pull it down",
-                            designators(cx, up)
-                        ),
-                        (_, false) => format!(
-                            "pulled down by {} with no footprint to pull it up",
-                            designators(cx, down)
-                        ),
+                        (false, _) => {
+                            named_parts.clone_from(&up);
+                            format!(
+                                "pulled up by {} with no footprint to pull it down",
+                                designators(cx, up)
+                            )
+                        }
+                        (_, false) => {
+                            named_parts.clone_from(&down);
+                            format!(
+                                "pulled down by {} with no footprint to pull it up",
+                                designators(cx, down)
+                            )
+                        }
                         // A pin left open on purpose: the part's own internal pull holds it
                         _ if drivers.is_empty() && internal_pull(b, pin).is_some() => continue,
                         _ if drivers.is_empty() => "left with no pull either way".into(),
-                        _ => format!("driven by {} only", pin_list(cx, &drivers)),
+                        _ => {
+                            named_pins.clone_from(&drivers);
+                            format!("driven by {} only", pin_list(cx, &drivers))
+                        }
                     }
                 };
                 out.push(
                     cx.finding(&META)
                         .pin(pin)
                         .net(net)
+                        .related_parts(named_parts)
+                        .related_pins(named_pins)
                         .message(format!("{} {how}", pin_list(cx, &[pin])))
                         .fix("drive EN through a resistor (or from a GPIO with a pull) and add a DNM resistor to the other level")
                         .build(),

@@ -56,6 +56,7 @@ impl Check for Io8 {
                     cx.finding(&META)
                         .net(net)
                         .part(sw)
+                        .related_nets([far])
                         .message(format!(
                             "{} pulls {} to {} with no external {pull}: the reader needs an internal {pull} to see it {level} while released",
                             b.part(sw).designator,

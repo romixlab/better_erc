@@ -63,6 +63,8 @@ impl Check for Pin3 {
                 .finding(&META)
                 .pins(port.pins.iter().copied())
                 .net(port.net)
+                .related_parts(between.iter().copied())
+                .related_parts(loads.iter().map(|p| b.pin(*p).part))
                 .message(format!(
                     "{} hands {} out to the connector {path}: a short there pulls down the rail {} run from",
                     pin_list(cx, &port.pins),

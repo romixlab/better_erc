@@ -62,7 +62,7 @@ impl Check for Ana11 {
                 && power.is_power_net(n)
             {
                 Some(
-                    f.pins(u.inp.into_iter().chain(u.inn)).message(format!(
+                    f.pins(u.inp.into_iter().chain(u.inn)).related_nets([p, n]).message(format!(
                         "op-amp {}: both inputs on rails ({} and {}): outside the common-mode range or with a large differential voltage",
                         u.label(b),
                         b.net(p).name,
@@ -77,6 +77,7 @@ impl Check for Ana11 {
                 let at_rail = pos.contains(&p) || neg.contains(&p) || power.is_ground(p);
                 at_rail.then(|| {
                     f.pins(u.inp)
+                        .related_nets([p])
                         .message(format!(
                             "op-amp {}: a follower with its input on {}, a supply rail: unless the output swings to that rail the loop saturates",
                             u.label(b),

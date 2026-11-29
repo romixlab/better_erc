@@ -99,6 +99,7 @@ fn from_voltage(cx: &Ctx, p: PartId) -> Option<Stress> {
             }
         },
         inputs,
+        nets: w.nets,
     })
 }
 

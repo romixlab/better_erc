@@ -69,6 +69,8 @@ impl Check for Mem8 {
         for pin in zq {
             let mut what = Vec::new();
             let mut parts: Vec<PartId> = Vec::new();
+            let mut named_nets = Vec::new();
+            let mut named_pins: Vec<PinId> = Vec::new();
             let net = connected(cx, pin);
             match net {
                 None => what.push("is connected to nothing".to_string()),
@@ -97,6 +99,7 @@ impl Check for Mem8 {
                         ));
                     }
                     if !shared.is_empty() {
+                        named_pins.extend(shared.iter().copied());
                         what.push(format!(
                             "shares its resistor with {}",
                             pin_list(cx, &shared)
@@ -111,6 +114,7 @@ impl Check for Mem8 {
                         if let Some(far) = far
                             && !power.is_ground(far)
                         {
+                            named_nets.push(far);
                             what.push(format!(
                                 "{} goes to {}, not VSS",
                                 b.part(*r).designator,
@@ -143,7 +147,12 @@ impl Check for Mem8 {
                     }
                 }
             }
-            let mut f = cx.finding(&META).pin(pin).parts(parts.iter().copied());
+            let mut f = cx
+                .finding(&META)
+                .pin(pin)
+                .parts(parts.iter().copied())
+                .related_nets(named_nets)
+                .related_pins(named_pins);
             if let Some(net) = net {
                 f = f.net(net);
             }

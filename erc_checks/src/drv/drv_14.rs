@@ -42,6 +42,7 @@ impl Check for Drv14 {
                     cx.finding(&META)
                         .part(load)
                         .net(net)
+                        .related_parts(switches.iter().copied())
                         .message(format!(
                             "{} {} is switched on {} by {} with no freewheel diode, TVS or snubber: interrupting its current drives the switch into avalanche",
                             class.name(),

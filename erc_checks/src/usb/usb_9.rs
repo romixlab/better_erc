@@ -1,6 +1,6 @@
 //! `USB-9` CC1 and CC2 tied together on a receptacle
 
-use super::{connected, pin, type_c};
+use super::{connected, pin, type_c, vbus_nets};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
@@ -64,6 +64,7 @@ impl Check for Usb9 {
                     .pins([cc1, cc2])
                     .nets([n1, n2])
                     .parts(ties.iter().copied())
+                    .related_nets(vbus_nets(cx, part))
                     .message(format!(
                         "Type-C receptacle {}: {} {}: an e-marked cable's Ra lands on the sink's Rd and the source does not turn VBUS on; orientation detection and PD are gone",
                         b.part(part).designator,

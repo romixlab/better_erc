@@ -314,6 +314,7 @@ impl Check for Bom4 {
             let mut f = cx
                 .finding(&META)
                 .parts(rs.iter().copied())
+                .related_parts(hosts.iter().copied())
                 .message(format!(
                     "{} × {}{pkg} ({}) between {} {other}{placement}: {} instead of {} placements",
                     rs.len(),

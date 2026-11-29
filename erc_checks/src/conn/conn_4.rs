@@ -45,6 +45,7 @@ impl Check for Conn4 {
             out.push(
                 cx.finding(&META)
                     .part(part)
+                    .related_nets(nets.iter().copied())
                     .message(format!(
                         "connector {} carries {} and no ground: the return current takes whatever path is left (a shield, another cable, mains earth)",
                         b.part(part).designator,

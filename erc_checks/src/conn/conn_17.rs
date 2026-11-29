@@ -111,6 +111,7 @@ impl Check for Conn17 {
                     out.push(
                         cx.finding(&META)
                             .parts([x, y])
+                            .related_nets(clashes.iter().flat_map(|(_, n1, n2)| [*n1, *n2]))
                             .message(format!(
                                 "{} and {} are the same connector ({key}) with power in different places: {}; a cable or module meant for one fits the other",
                                 b.part(x).designator,

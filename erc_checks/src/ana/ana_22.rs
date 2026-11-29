@@ -78,6 +78,7 @@ impl Check for Ana22 {
                 cx.finding(&META)
                     .net(net)
                     .parts(p.parts())
+                    .related_parts(amps.iter().copied())
                     .message(format!(
                         "bias divider {} on {} feeds {} with no capacitor to ground: the supply's noise rides on the bias",
                         designators(cx, p.parts()),

@@ -1,6 +1,6 @@
 //! `USB-1` Type-C without 5k1
 
-use super::{connected, pin, type_c};
+use super::{connected, pin, type_c, vbus_nets};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
@@ -72,6 +72,7 @@ impl Check for Usb1 {
                 let Some(cc) = pin(cx, part, role) else {
                     continue;
                 };
+                let mut named = Vec::new();
                 let what = match connected(cx, cc) {
                     None => "is connected to nothing".to_string(),
                     Some(net) => {
@@ -103,6 +104,7 @@ impl Check for Usb1 {
                         if values.is_empty() {
                             format!("on {} has no resistor to ground", b.net(net).name)
                         } else {
+                            named = values.iter().map(|(r, _)| *r).collect();
                             let list: Vec<String> = values
                                 .iter()
                                 .map(|(r, v)| {
@@ -122,7 +124,12 @@ impl Check for Usb1 {
                         }
                     }
                 };
-                let mut f = cx.finding(&META).part(part).pin(cc);
+                let mut f = cx
+                    .finding(&META)
+                    .part(part)
+                    .pin(cc)
+                    .related_nets(vbus_nets(cx, part))
+                    .related_parts(named);
                 if let Some(net) = connected(cx, cc) {
                     f = f.net(net);
                 }

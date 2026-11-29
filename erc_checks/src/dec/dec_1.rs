@@ -36,6 +36,7 @@ impl Check for Dec1 {
             out.push(
                 cx.finding(&META)
                     .net(*net)
+                    .related_parts(loads.keys().copied())
                     .message(format!(
                         "{} feeds {pins} power pin{} of {} and has no capacitor to a ground",
                         b.net(*net).name,

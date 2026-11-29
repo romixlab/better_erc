@@ -52,6 +52,7 @@ impl Check for Clk6 {
             out.push(
                 pins.iter()
                     .fold(cx.finding(&META).net(net), |f, p| f.pin(*p))
+                    .related_parts(buttons.iter().copied())
                     .message(format!(
                         "{} on {}: reset button {} with no capacitor; each bounce is a reset (hw debounce: none)",
                         pin_list(cx, &pins),

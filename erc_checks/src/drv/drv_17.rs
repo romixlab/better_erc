@@ -122,6 +122,7 @@ impl Check for Drv17 {
             out.push(
                 cx.finding(&META)
                     .parts(string.iter().copied())
+                    .related_nets(ends.iter().copied())
                     .message(format!(
                         "{} {} between {} and {} with no series resistor or current limit: only the source's own resistance sets the current",
                         designators(cx, string.iter().copied()),

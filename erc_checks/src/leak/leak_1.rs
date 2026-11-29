@@ -112,6 +112,7 @@ impl Check for Leak1 {
                     .finding(&META)
                     .net(*rail)
                     .parts(path.parts.iter().copied())
+                    .related_nets([path.end])
                     .fact(
                         "divider resistance",
                         format_si(ohms, Unit::Ohm),

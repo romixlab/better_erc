@@ -42,6 +42,7 @@ impl Check for I2c2 {
                 cx.finding(&META)
                     .nets(lines(bus))
                     .parts(bus.redundant_pull_ups.iter().copied())
+                    .related_parts([pu.scl, pu.sda])
                     .message(format!(
                         "I2C bus {}: {} pull up besides the pair {} and {}",
                         bus.name,

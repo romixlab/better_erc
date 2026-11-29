@@ -68,6 +68,7 @@ impl Check for Usb16 {
                         .part(part)
                         .pins(open.iter().copied())
                         .nets(if nets.len() > 1 { nets.clone() } else { BTreeSet::new() })
+                        .related_nets(pins.iter().filter_map(|p| b.pin(*p).net))
                         .message(format!(
                             "Type-C receptacle {}: {} pins not bussed together: {}; the contacts left carry the cable's whole current",
                             b.part(part).designator,

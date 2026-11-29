@@ -31,7 +31,8 @@ impl Check for Test5 {
     /// by pin names
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        let mut lines: BTreeMap<NetId, String> = BTreeMap::new();
+        // Each line with what it belongs to, and the net that names its bus (an SPI bus by its clock)
+        let mut lines: BTreeMap<NetId, (String, Option<NetId>)> = BTreeMap::new();
         for part in programmable(cx) {
             for (pin, f) in named_pins(cx, part) {
                 let kind = match f.function {
@@ -42,25 +43,27 @@ impl Check for Test5 {
                 if let Some(net) = b.pin(pin).net
                     && !cx.power().is_power_net(net)
                 {
-                    lines.entry(net).or_insert_with(|| kind.into());
+                    lines.entry(net).or_insert_with(|| (kind.into(), None));
                 }
             }
         }
         for (kind, name, nets) in buses(cx) {
+            let naming = nets.iter().copied().find(|n| b.net(*n).name == name);
             for net in nets {
                 lines
                     .entry(net)
-                    .or_insert_with(|| format!("{kind} bus {name}"));
+                    .or_insert_with(|| (format!("{kind} bus {name}"), naming));
             }
         }
         let mut out = Vec::new();
-        for (net, what) in lines {
+        for (net, (what, naming)) in lines {
             if !reach(cx.view(), cx.classes(), cx.power(), net).is_empty() {
                 continue;
             }
             out.push(
                 cx.finding(&META)
                     .net(net)
+                    .related_nets(naming)
                     .message(format!(
                         "{} ({what}) has no test point or header pin",
                         b.net(net).name
