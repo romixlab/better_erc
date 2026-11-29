@@ -1,29 +1,71 @@
 # Probe access
 
-`berc probe-access PROJECT` lists every net of a board with where a probe reaches it, per board side: the pads on it a hand probe can touch, and its vias. It answers "can I put a probe on this net from the top, from the bottom?" for hand probing during development, so a tool that makes nets reachable (`hwb pcb tent-vias` in the hw repo opens vias) only has to handle the rest.
+During bring-up you want to put a probe on a net, and the board is already built. `berc probe-access` lists every net of a board with where a hand probe reaches it, from the top and from the bottom: test points, connector pins, the pads of ordinary parts, and vias. Run it on a layout before ordering boards, to find the nets you could not reach.
 
-It counts more than the `DBG` and `TEST` checks do: those ask for a test point or a connector, a hand probe also touches the pads of ordinary parts.
+The `DBG` and `TEST` checks ask for a test point or a connector on important nets. Probe access counts more than they do, because a hand probe also touches the pads of a resistor or a SOIC.
+
+## A first run
+
+Point it at a KiCad project with a board file:
+
+```console
+$ berc probe-access hw/board
+net      top  bottom  vias  access
++3V3     yes  yes     0     R1.1 (top), R5.2 (bottom)
+/A/IN    yes  -       1     R1.2 (top)
+/CTL.EN  -    -       0
+/DATA2   -    -       0
+GLOB     -    yes     0     R5.1 (bottom)
+GND      yes  -       1     TP1.1 (top)
+top: 3 of 6 nets without access
+bottom: 4 of 6 nets without access
+```
+
+Each row is one net. The `top` and `bottom` columns say whether a probe reaches it from that side: `yes`, `series` when only through a series part, or `-`. Then come the number of vias on the net and the pads a probe can touch, best first. The last two lines count the nets without access on each side.
+
+Here `/CTL.EN` and `/DATA2` have no access at all. They need a test point, or a via opened for probing.
 
 ## What counts as access
 
-- **Test points and connectors**, fitted or not, by their part class (`erc_analysis::access::is_access`): a DNP header's footprint is still there to touch. The class comes from the schematic.
-- **Not every connector.** One of a kind that is shielded or fine pitch by nature never counts: USB (A, B, micro, C), HDMI, RJ45, card sockets, FPC/FFC, coax, as the part class names the kind. Any other connector (pin headers, terminal blocks, barrel jacks, a connector of no known kind such as a board-to-board one) counts only when its footprint's pads are at least `--connector-pitch-min` apart, default 1.27 mm: the nearest two numbered pads, centre to centre. A pad that does not count is still listed, with why.
-- **Pads KiCad marks as test points** (pad property `pad_prop_testpoint`), for a footprint placed on the board only. Without a schematic these are the only access.
-- **Two-terminal passives** (resistor, capacitor, inductor, ferrite, diode, LED, fuse, two pad numbers) of `--passive-size-min` (`passive_size_min`, default 0402, metric 1005) and larger: 0201 and 01005 do not count. The size is the case code in the footprint name (`R_0402_1005Metric`). A footprint without one (`D_SOD-523`, a power inductor) counts when its pad centres are at least 0.8 of the minimum size's body length apart, 0.8 mm for 0402.
-- **Any other part** (an IC, a transistor, a crystal, a switch, a solder jumper) by pitch: its pads count when the nearest two pads of different numbers are at least `--part-pitch-min` (`part_pitch_mm_min`, default 0.65 mm) apart: SOT, SOIC, TSSOP at 0.65 mm count, 0.5 mm does not. A footprint with one pad number has no pitch and counts.
-- **Never a pad under the part's body**, whatever the pitch:
-  - every pad of a footprint whose library or name has a bottom-terminated package word: `QFN` (`VQFN`, `UFQFPN`), `DFN`, `SON` (`WSON`, `X2SON`), `LGA`, `BGA`, `CSP` (`WLCSP`);
-  - in any other footprint, a surface-mount pad enclosed on all four sides by pads of other numbers (an exposed thermal pad, an inner ball), and its thermal vias.
-- A pad is **on a side** when it has copper and a mask opening there: an SMD pad on its footprint's side, a through-hole pad (`*.Cu`, `*.Mask`) on both.
-- **Behind one series part**: a pad that counts one series resistor, ferrite, net tie or jumper away (`series_neighbours`; a pull to a rail or ground does not count). The series part's own pad on the far net is not listed. The side's reach is `series` when only such access is there. A net tie is copper of one net, so access through one is marked `tied` and makes the reach `direct`.
+A pad counts when a hand probe can land on it safely. The rules, from the most obvious to the least:
 
-Parts are counted fitted or not. A footprint without a part in the schematic (a board-only mounting hole) counts only through a pad marked as a test point.
+1. **Test points and connectors**, by their part class from the schematic, fitted or not: a DNP header's footprint is still there to touch.
+2. **Pads KiCad marks as test points** (pad property `pad_prop_testpoint`). Without a schematic, these are the only access.
+3. **Two-terminal passives** (resistor, capacitor, inductor, ferrite, diode, LED, fuse) of case size 0402 and larger. The size is the case code in the footprint name, such as `R_0402_1005Metric`. A footprint without one, such as `D_SOD-523`, counts when its pad centres are at least 0.8 of the minimum size's body length apart: 0.8 mm for 0402.
+4. **Leads of any other part** (an IC, a transistor, a crystal, a switch) when the nearest two pads of different numbers are at least 0.65 mm apart. SOT, SOIC and 0.65 mm TSSOP count; a 0.5 mm pitch does not. A footprint with a single pad number has no pitch and counts.
 
-## Output
+Some pads never count:
 
-The text form is a table: net, reach on top and bottom (`yes`, `series`, `-`), the number of vias, the pads with their sides. A net lists the pads that count first, on the net itself before behind a series part, test points before connectors before other parts' pads. The last lines count the nets without access per side.
+- **Connectors that are shielded or fine pitch by nature**: USB (A, B, micro, C), HDMI, RJ45, card sockets, FPC and FFC, coax. Any other connector, such as a pin header, a terminal block or a board-to-board connector, counts only when its nearest two numbered pads are at least 1.27 mm apart.
+- **Pads under the part's body**: every pad of a bottom-terminated package, by the words `QFN`, `DFN`, `SON`, `LGA`, `BGA` or `CSP` in the footprint's library or name. In any other footprint, a surface-mount pad enclosed on all four sides by pads of other numbers, such as an exposed thermal pad, and its thermal vias.
 
-`--format json` gives the typed result of `better_erc::probe::ProbeAccess`:
+A pad that does not count is still listed, with the reason.
+
+A footprint without a part in the schematic, such as a board-only mounting hole, counts only through a pad marked as a test point.
+
+## Sides and series parts
+
+A pad is on a side when it has copper and a mask opening there. A surface-mount pad is on its footprint's side; a through-hole pad is on both.
+
+When a net has no pad of its own, a pad one series part away still helps: a series resistor, ferrite, net tie or jumper. That side's reach is then `series`. A pull to a rail or ground is not a series path. A net tie joins copper of one net, so access through a net tie is marked `tied` and counts as direct.
+
+## Change the limits
+
+The three limits are options:
+
+```sh
+berc probe-access hw/board --passive-size-min 0603 --part-pitch-min 1.27
+```
+
+| Option | Default | What counts |
+|---|---|---|
+| `--connector-pitch-min MM` | 1.27 | a connector whose nearest two pads are at least this far apart |
+| `--passive-size-min SIZE` | 0402 | a two-terminal passive of this case size or larger |
+| `--part-pitch-min MM` | 0.65 | any other part whose nearest two leads are at least this far apart |
+
+## JSON output
+
+`--format json` gives the full result, for scripts that open vias or plan a test fixture:
 
 ```json
 {
@@ -38,11 +80,11 @@ The text form is a table: net, reach on top and bottom (`yes`, `series`, `-`), t
       "top": "series",
       "bottom": "none",
       "access": [
-        { "reference": "TP3", "pad": "1", "kind": "test_point", "sides": ["top"], "series": "R12",
+        { "reference": "TP3", "pad": "1", "kind": "test_point", "sides": ["top"], "series": "R12", "tied": false,
           "pitch_mm": null, "size": null, "not_counted": null },
-        { "reference": "J4", "pad": "A8", "kind": "connector", "sides": ["top"], "series": null,
+        { "reference": "J4", "pad": "A8", "kind": "connector", "sides": ["top"], "series": null, "tied": false,
           "pitch_mm": 0.5, "size": null, "not_counted": { "why": "kind", "kind": "UsbC" } },
-        { "reference": "U1", "pad": "21", "kind": "part_pad", "sides": ["top"], "series": null,
+        { "reference": "U1", "pad": "21", "kind": "part_pad", "sides": ["top"], "series": null, "tied": false,
           "pitch_mm": null, "size": null, "not_counted": { "why": "under_body" } }
       ],
       "vias": [
@@ -53,26 +95,31 @@ The text form is a table: net, reach on top and bottom (`yes`, `series`, `-`), t
 }
 ```
 
-- `power`: `rail` or `ground` from the power analysis, else `null`.
-- `pads`: the pads on the net, of any footprint; a net of one pad has nothing to probe between.
-- `top`, `bottom`: `direct`, `series` or `none`, from the access that counts.
-- `access[].kind`: `test_point`, `connector` or `part_pad` (a pad of any other part).
-- `access[].pitch_mm`: the pitch the pad was judged by: a connector's pad pitch, a part's lead pitch, the pad distance of a passive without a case code; `null` for a test point, a one-pad footprint, a pad under the body and a passive judged by its size.
-- `access[].size`: the case code a passive was judged by (`"0402"`), else `null`.
-- `access[].not_counted`: `null` when the pad counts, else why:
+| Field | Meaning |
+|---|---|
+| `power` | `rail` or `ground` from the power analysis, else `null` |
+| `pads` | the pads on the net, of any footprint; a net of one pad has nothing to probe between |
+| `top`, `bottom` | `direct`, `series` or `none` |
+| `access[].kind` | `test_point`, `connector` or `part_pad` |
+| `access[].series` | the series part the access is behind, else `null` |
+| `access[].tied` | true when the access is through a net tie |
+| `access[].pitch_mm` | the pitch the pad was judged by, else `null` |
+| `access[].size` | the case code a passive was judged by (`"0402"`), else `null` |
+| `access[].not_counted` | `null` when the pad counts, else why (below) |
+| `vias[].sides` | the outer copper layers the via reaches; a blind via from the top reaches only `top` |
 
 | `why` | Other fields | Meaning |
 |---|---|---|
-| `kind` | `kind`: `"UsbC"` | a kind of connector that never counts |
+| `kind` | `kind`, such as `"UsbC"` | a kind of connector that never counts |
 | `pitch` | `pitch_mm`, `min_mm` | finer than the minimum pitch |
 | `size` | `size`, `min` | a passive below the minimum case size |
 | `under_body` | none | a pad under the part's body |
 
-- `vias[].sides`: the outer copper layers the via reaches; a blind via from the top reaches only `top`.
+`schema` changes when a field changes meaning or goes away. New fields, access kinds and reasons may appear without it, so a reader should ignore fields it does not know and not require a known `kind` or `why`.
 
-`schema` changes when a field changes meaning or goes away. New fields, access kinds and reasons may appear without it, so a reader ignores fields it does not know and does not require a known `kind` or `why`.
+The exit code is 0 when the nets are listed, and 2 on a usage or read error, or when there is no board file.
 
-## Library
+## From Rust
 
 ```rust
 let opts = better_erc::probe::ProbeOptions::default();
@@ -82,4 +129,4 @@ for n in p.nets.iter().filter(|n| n.top == better_erc::probe::Reach::None) {
 }
 ```
 
-`probe::of(design, board, config, &opts)` does the same on a design already open.
+`better_erc::probe::of(design, board, config, &opts)` does the same on a design already open.

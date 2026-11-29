@@ -1,23 +1,10 @@
 # Checks in CI
 
-```sh
-berc check PROJECT [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
-                   [--baseline report.json] [--fail-on error|warning|suggestion] [--require NEED]
-                   [--set NAME=VALUE] [--theme THEME.json] [--units mm|mil|in] [--no-related]
-```
+Run `berc check` in a CI job and every push of a board gets the same review. This page shows a working GitHub Actions job first, then explains the parts you can change: when the job fails, how to adopt better_erc on a board that already has findings, and which output format goes where.
 
-`PROJECT` is a directory with one design in it (its `.kicad_pro`) or a design file. `--units` writes positions and lengths in messages in mm (default), mil or in, to match the editor's coordinate display; it wins over the project file's `[report] units = "mil"`. Item names and the JSON report's positions stay in mm. Text, Markdown and SARIF also list what a finding's message names besides its subjects (`related:`); `--no-related` leaves that out. Exit codes:
+## A GitHub Actions job
 
-| code | meaning |
-|---|---|
-| 0 | no finding at or above `--fail-on` (default `error`) |
-| 1 | findings at or above `--fail-on`; with `--baseline`, only findings that are not in the baseline count |
-| 2 | usage or import error: no such path, several designs in the directory, an unreadable file, an unknown variant or check, a baseline of another schema |
-| 3 | a `--require`d need is not available on a board (`--require layout` without a `.kicad_pcb`); wins over 1 |
-
-`--format json` writes the report with its versioned schema; that file is also what `--baseline` takes: findings are matched by board and fingerprint (check id and the names of the nets and parts involved), marked new or unchanged, and the fixed ones listed. `--format sarif` writes SARIF 2.1.0: one rule per catalogue check, error → `error`, warning → `warning`, suggestion → `note`, each finding located at the schematic file and the line of its symbol (the file alone where no line is known). `--format md` is a summary for a pull request comment. `--state` is reserved for power states and refused until they exist.
-
-A GitHub Actions job that fails on errors, shows the findings in code scanning on the schematic files and puts the Markdown summary on the run page:
+This job installs `berc`, fails on errors, shows the findings in GitHub code scanning on the schematic files, and puts a Markdown summary on the run page:
 
 ```yaml
 name: schematic checks
@@ -45,10 +32,124 @@ jobs:
           category: better_erc
 ```
 
-Run it from the repository root with a relative project path: the SARIF file names the schematic files relative to the current directory, which is what code scanning expects. To adopt better_erc on a board with known findings, commit a baseline (`berc check hw/board --format json > hw/board/berc-baseline.json`) and add `--baseline hw/board/berc-baseline.json`: from then on only new findings fail the job.
+Run it from the repository root with a relative project path. The SARIF file names the schematic files relative to the current directory, which is what code scanning expects.
 
-Facts the schematic cannot state live in the project file next to the design, `<name>.berc.toml` (else `berc.toml`): net voltages, derating factors, check settings, and waivers for findings accepted on this design. `berc waive hw/board I2C-1 R5 --reason "..."` appends a waiver; a waived finding stays in the report, marked, and no longer fails the run. See [docs/project-file.md](project-file.md).
+## When the job fails
 
-Some checks read files kept with the board. `--set drawing.notes=../doc/notes.md` names the board's notes file, a Markdown file with one `## N13 · title` heading per note, relative to the project directory; `DRAW-50` then reports each `See N13` on a sheet that points at a note the file lacks. Without the setting that check does not run. The project file sets it too, as `notes` under `[drawing]`.
+`berc check` exits with 1 when a finding is at or above the `--fail-on` severity, `error` by default. To fail on warnings too:
 
-In this repository `just check` runs `berc check` on the test schematics against the committed `test_schematics/berc-baseline.json` (they have findings on purpose), and `just check-baseline` rewrites it.
+```sh
+berc check hw/board --fail-on warning
+```
+
+A waived finding never fails the run; see [Waivers](waivers.md). The exit codes:
+
+| Code | Meaning |
+|---|---|
+| 0 | no finding at or above `--fail-on` |
+| 1 | findings at or above `--fail-on`; with `--baseline`, only new ones count |
+| 2 | usage or import error: no such path, several designs in the directory, an unreadable file, an unknown variant or check, a baseline of another schema |
+| 3 | a `--require`d need is not available on a board; wins over 1 |
+
+## Adopt better_erc on a board with findings
+
+A board that already has findings would fail the job from the first day. A baseline fixes that: it records today's findings, and from then on only new ones fail.
+
+1. Write the baseline and commit it:
+
+    ```sh
+    berc check hw/board --format json > hw/board/berc-baseline.json
+    ```
+
+2. Pass it to every run:
+
+    ```sh
+    berc check hw/board --baseline hw/board/berc-baseline.json
+    ```
+
+The report then marks each finding new or unchanged, and lists the baseline's findings that are gone as fixed:
+
+```text
+0 errors, 1 warning, 0 suggestions, 0 info, 0 candidates · baseline: 0 new, 1 unchanged, 0 fixed · checks: 8 ran, 0 not run, 458 planned · 0 ms
+```
+
+Findings are matched by board and fingerprint: the check ID and the names of the nets and parts involved. Moving parts or redrawing a sheet keeps a finding unchanged; renaming its subjects makes it new.
+
+## Require the data a check needs
+
+A check that lacks data does not run, and by default that does not fail the job. When a board must always be checked with its layout, say so:
+
+```console
+$ berc check hw/board --require layout
+berc: error: required layout not available on board: no layout: import the project with its .kicad_pcb
+```
+
+The exit code is then 3. `--require` takes need names, repeated or comma-separated:
+
+| Need | Data |
+|---|---|
+| `graph`, `part-classes`, `values`, `variant` | the netlist, what kind each part is, part values, what is fitted |
+| `rails`, `rail-voltages` | which nets are rails and grounds, and their voltages |
+| `layout`, `drawing`, `geometry`, `colour-theme` | the board file, the schematic's labels and flags, its drawn geometry, a colour theme |
+| `parts-lock`, `part-db` | the [parts snapshot](parts.md), a part database |
+| `multi-board` | boards joined through connectors |
+| `project:KEY` | a project setting a check needs, such as `project:drawing.notes` |
+
+`pin-roles`, `pin-thresholds`, `pin-functions`, `power-states` and `conduction` name data better_erc cannot provide yet.
+
+## Output formats
+
+| `--format` | Use it for |
+|---|---|
+| `text` (default) | a terminal; findings worst first, then the checks that did not run and the notes |
+| `json` | scripts and baselines: the report with a versioned schema |
+| `sarif` | GitHub code scanning: SARIF 2.1.0 |
+| `md` | a pull request comment or a job summary |
+
+In SARIF, each catalogue check is one rule, and each finding is a result located at the schematic file and the line of its symbol, or at the file alone where no line is known. Severities map as error to `error`, warning to `warning` and suggestion to `note`.
+
+The Markdown summary starts with the counts and a table of the findings, and folds the notes into a `<details>` block:
+
+```text
+### better_erc: 0 errors, 1 warning, 0 suggestions
+
+**board** (kicad: 1 sheets, 4 parts, 23 nets)
+
+| | Check | Finding | Subjects |
+|---|---|---|---|
+| ⚠️ | `I2C-9` `#ttq` | I2C bus /I2C: pull-up R301 1 kΩ, R302 1 kΩ outside 2.2 kΩ..10 kΩ<br>Fix: pick a value inside the window for the bus voltage and mode (TI SLVA689) | net /SCL, net /SDA, part R301, part R302 |
+```
+
+## Settings for one run
+
+The [project file](project-file.md) holds a board's settings, committed beside it. For a single run, `--set` gives a setting over its default and over the file:
+
+```sh
+berc check hw/board --set I2C-9.min_pull_up=1000 --set drawing.notes=../doc/notes.md
+```
+
+## Reference: berc check
+
+```sh
+berc check PROJECT [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
+                   [--baseline report.json] [--fail-on error|warning|suggestion] [--require NEED]
+                   [--set NAME=VALUE] [--theme THEME.json] [--units mm|mil|in] [--no-related]
+```
+
+| Option | What it does |
+|---|---|
+| `PROJECT` | a directory with one design in it (its `.kicad_pro`), or a design file: `.kicad_pro`, `.kicad_sch`, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a PnP file |
+| `--variant V` | check this variant, with its DNP flags and field overrides, instead of the base design |
+| `--only CAT,ID` | only these categories and check IDs (`I2C,BOM-5`); a finding id (`#k3f`) keeps only that finding |
+| `--format` | `text`, `json`, `sarif` or `md` |
+| `--baseline FILE` | a previous JSON report: only new findings fail |
+| `--fail-on` | the severity that fails the run: `error` (default), `warning` or `suggestion` |
+| `--require NEED` | data that must be there on every board, else exit code 3 |
+| `--set NAME=VALUE` | a setting over its default and over the project file, repeatable |
+| `--theme FILE` | a KiCad colour theme ([DRAW-42](checks/draw/draw-42.md) judges colours on it), repeatable |
+| `--units` | positions and lengths in messages in `mm` (default), `mil` or `in`; over the project file's `[report] units` |
+| `--no-related` | leave out the parts and nets a message names besides its subjects (the `related:` line); JSON always has them |
+
+`--state` is reserved for power states and refused until they exist.
+
+In the better_erc repository, `just check` runs `berc check` on the test schematics against the committed `test_schematics/berc-baseline.json`, since they have findings on purpose, and `just check-baseline` rewrites it.

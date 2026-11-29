@@ -1,8 +1,8 @@
 # Getting started
 
-better_erc runs in three places: the `berc` command line tool, the KiCad fork's schematic editor, and the desktop app. This page installs `berc`, runs the checks on a KiCad project and sets up readable git diffs.
+This page takes you from nothing to a first check of your own KiCad project. You install the `berc` command line tool, run it on a design, read what it reports, and tune one check with a project file. It takes about ten minutes.
 
-## Installing berc
+## Install berc
 
 You need a Rust toolchain, 1.92 or newer, from [rustup](https://rustup.rs). Install the command line tool straight from the repository:
 
@@ -10,49 +10,131 @@ You need a Rust toolchain, 1.92 or newer, from [rustup](https://rustup.rs). Inst
 cargo install --locked --git https://github.com/romixlab/better_erc berc
 ```
 
-From a clone, `just install` builds and installs both binaries, `berc` and the desktop app `better_erc`. Without [just](https://github.com/casey/just), install them by hand:
+Check that it is on your `PATH`. The version line names the git commit the binary was built from and that commit's time:
 
-```sh
-cargo install --locked --path berc             # the berc command line tool
-cargo install --locked --path better_erc_app   # the desktop app (binary better_erc)
+```console
+$ berc --version
+berc 0.6.8 (fbb81da, commit 29 Nov 2026 08:54 UTC)
 ```
 
-`berc --version` shows the version, the git commit it was built from and that commit's time.
+Shell completion offers check IDs, categories and the variants of the design in the current directory. Add one line to your shell's start file:
 
-The mx3 part store as a part source (`berc parts refresh` and `berc fp accept` without `--from`) is the cargo feature `mx3`, off by default: `cargo install --locked --path berc --features mx3`. It adds an HTTP client (reqwest with rustls); the default build has no network code.
+- bash, in `~/.bashrc`: `source <(COMPLETE=bash berc)`
+- zsh, in `~/.zshrc`: `source <(COMPLETE=zsh berc)`
+- fish, in `~/.config/fish/config.fish`: `COMPLETE=fish berc | source`
 
-Shell completion: add `source <(COMPLETE=bash berc)` to `~/.bashrc`, `source <(COMPLETE=zsh berc)` to `~/.zshrc`, or `COMPLETE=fish berc | source` to `~/.config/fish/config.fish`.
+## Check a design
 
-## Checking a KiCad project
-
-Point `berc check` at a project's directory, its `.kicad_pro` or its root `.kicad_sch`:
-
-```sh
-berc check hw/board                  # findings worst first, the checks that could not run and why
-berc explain I2C-3                   # what a check catches, why it matters, how to fix it
-berc checks list --project hw/board  # every catalogue check: ran, not run (and why), planned
-```
-
-Each finding names its check, such as `I2C-3`, and the parts and nets it is about. A check that lacks data, such as a rail voltage, does not guess: the report lists it as not run, with what would enable it. The [project file](project-file.md) gives that data, sets thresholds and records waivers. [Checks in CI](ci.md) covers JSON, SARIF and Markdown output, exit codes and baselines.
-
-From Rust, the same run is `erc_checks::check_path` (or `erc_checks::Project::open` and `check`); see [the check engine](engine.md).
-
-## Checking inside KiCad
-
-The KiCad fork links better_erc into eeschema through the `better_erc_cxx` bridge. Its Electrical Rules Checker runs the better_erc checks beside KiCad's own, on the open sheets including unsaved edits, and lists the drawing style findings in a group of their own. The fork is the `vhrd/10.0` branch of [romixlab/kicad-source-mirror](https://github.com/romixlab/kicad-source-mirror/tree/vhrd/10.0).
-
-## Readable git diffs
-
-`berc textconv` turns KiCad files into sorted, line-oriented text, so `git diff` shows changed parts, values, nets and settings instead of raw s-expressions. Set it up once per machine and once per repository:
+Point `berc check` at a project directory, its `.kicad_pro` or its root `.kicad_sch`. better_erc reads the KiCad files itself, so KiCad does not need to be installed:
 
 ```sh
-git config --global diff.kicad.textconv "berc textconv"
-printf '*.kicad_sch diff=kicad\n*.kicad_pcb diff=kicad\n*.kicad_pro diff=kicad\n' >> .gitattributes
-git diff
+berc check hw/board
 ```
 
-[Readable git diffs](git-diffs.md) has the details.
+The report lists the findings worst first, grouped by category. Here is one finding from `board.kicad_sch`, a small test schematic with an I2C bus whose pull-ups are 1 kΩ:
 
-## The desktop app
+```text
+I2C - I2C
+  warning    I2C-9 #ttq     I2C bus /I2C: pull-up R301 1 kΩ, R302 1 kΩ outside 2.2 kΩ..10 kΩ
+                            net /SCL, net /SDA, part R301, part R302
+                            R301 = 1 kΩ (sch board.kicad_sch)
+                            R302 = 1 kΩ (sch board.kicad_sch)
+                            window = 2.2 kΩ..10 kΩ (derived I2C-9 default)
+                            fix: pick a value inside the window for the bus voltage and mode (TI SLVA689)
+```
 
-Start the app with `better_erc` once installed, or `just run` from a clone. It opens any design the importers read, shows its findings with their explanations, and has tabs for nets, I2C buses and footprint review.
+A finding has these parts, top to bottom:
+
+- **Severity and check ID.** `warning` is the severity; `I2C-9` is the check that fired. The ID never changes, so a waiver or a CI rule that names it stays valid.
+- **Finding id.** `#ttq` names this one finding in this run. Use it to show only this finding (`--only '#ttq'`) or to waive it.
+- **Message.** What is wrong on this design, with the values it found.
+- **Subjects.** The nets and parts involved, as KiCad names them.
+- **Facts.** The values the verdict rests on and where each came from: the schematic file, or the check's default.
+- **Fix.** How to repair it.
+
+The last line sums the run up:
+
+```text
+1 error, 7 warnings, 11 suggestions, 0 info, 0 candidates · checks: 160 ran, 14 not run, 458 planned · 3 ms
+```
+
+The exit code is 1 when any finding is an error, and 0 otherwise. [Checks in CI](ci.md) shows how to change that threshold.
+
+## Learn what a check is about
+
+Every check has a page in this book, and `berc explain` prints it in the terminal:
+
+```console
+$ berc explain I2C-9
+I2C-9 Pull-up value outside the recommended range
+
+warning · impl: easy
+
+Looks at. Pull-up value.
+
+What it catches. A pull-up below Rp(min) ≈ (VDD − 0.4 V) / 3 mA (≈ 1 kΩ at 3.3 V, 470 Ω at 1.8 V) or above the usual 10 kΩ, or a value that does not parse.
+...
+```
+
+To list every check with its severity and whether it runs on your design, use `berc checks list --project hw/board`.
+
+## When a check does not run
+
+Some checks need data that a schematic does not hold, such as a rail voltage or a part's rated voltage. Such a check never guesses. The report lists it under **Not run**, with what it needs and how to provide it:
+
+```text
+Not run
+  RATE-1   needs parts snapshot: no parts snapshot beside the project: `berc parts refresh` writes parts.lock.toml (CFG-9) (the check looks at: rail voltage across the capacitor, its voltage rating (value field or MPN))
+  DRAW-50  needs project file: drawing.notes: `drawing.notes` is not set: --set drawing.notes=FILE or the better_erc project file (CFG-2) (the check looks at: the schematic drawing (geometry), the setting `drawing.notes`)
+```
+
+The hint names the step that enables the check. Here, `RATE-1` needs the [parts snapshot](parts.md), and `DRAW-50` needs a setting in the [project file](project-file.md).
+
+## Tune a check with a project file
+
+Say the 1 kΩ pull-ups above are deliberate: the bus runs in Fast-mode Plus. Tell better_erc so in a project file. It is a TOML file beside the design, named after it: `board.berc.toml` for `board.kicad_pro` or `board.kicad_sch`.
+
+```toml
+[checks."I2C-9"]
+min_pull_up = 1000
+```
+
+Run the check again, and the finding is gone:
+
+```console
+$ berc check board.kicad_sch --only I2C
+board (kicad: 1 sheets, 4 parts, 23 nets)
+
+0 errors, 0 warnings, 0 suggestions, 0 info, 0 candidates · checks: 8 ran, 0 not run, 458 planned · 0 ms
+```
+
+`--only` takes check IDs and categories, comma-separated (`--only I2C,BOM-5`). The project file also gives net voltages, rating margins and accepted findings; [the project file](project-file.md) covers each of them.
+
+## Check inside KiCad
+
+A fork of KiCad links better_erc into the schematic editor. Its Electrical Rules Checker runs the better_erc checks beside KiCad's own, on the open sheets including unsaved edits, and lists the drawing findings in a group of their own. The fork is the `vhrd/10.0` branch of [romixlab/kicad-source-mirror](https://github.com/romixlab/kicad-source-mirror/tree/vhrd/10.0).
+
+## Install from a clone
+
+From a clone of the repository, `just install` builds and installs both binaries: `berc` and the desktop app `better_erc`. Without [just](https://github.com/casey/just), install them with cargo:
+
+```sh
+cargo install --locked --path berc             # the command line tool
+cargo install --locked --path better_erc_app   # the desktop app, binary better_erc
+```
+
+The desktop app opens any design the importers read and shows its findings with their explanations. It has tabs for nets, I2C buses and [footprint review](footprint-review-app.md). Start it with `better_erc`, or `just run` from the clone.
+
+The default build has no network code. The cargo feature `mx3` adds the mx3 part store as a part source for `berc parts refresh` and `berc fp accept`, through an HTTP client (reqwest with rustls):
+
+```sh
+cargo install --locked --path berc --features mx3
+```
+
+## Where to go next
+
+- [The project file](project-file.md): net voltages, rating margins and check settings.
+- [Waivers](waivers.md): accept a finding that holds on this design.
+- [Checks in CI](ci.md): output formats, exit codes and baselines.
+- [Readable git diffs](git-diffs.md): `git diff` of KiCad files as readable text.
+- [The drawing guide](drawing-guide.md): how to draw a sheet that reads at a glance.

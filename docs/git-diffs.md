@@ -1,36 +1,94 @@
 # Readable git diffs
 
-`git diff` of a `.kicad_sch`, `.kicad_pcb` or `.kicad_pro` is mostly noise: UUIDs, instance paths, coordinates, items written in a new order on every save, and - for the project file - dozens of new-but-default settings added the moment a newer KiCad opens and saves an older project. `berc textconv` turns one KiCad file into sorted, line-oriented text (one fact per line, no UUIDs, no coordinates), and git can diff that instead. The stored files don't change; `git diff`, `git log -p`, `git show` and lazygit all show the readable form.
+A `git diff` of a KiCad file is mostly noise: UUIDs, instance paths, coordinates, items written in a new order on every save. `berc textconv` turns a KiCad file into sorted, line-oriented text, one fact per line, and git diffs that text instead. Set it up once, and `git diff`, `git log -p`, `git show` and lazygit all show which parts, values, nets and settings changed.
 
-A `.kicad_sch`'s cached library symbols (`lib_symbols`) print their fields - `Datasheet`, `Footprint`, `Mpn1`, ... - as their own `Name=value` lines, a hash underneath for the rest of the symbol (pins, graphics, sub-symbols). `berc fp accept --footprint` (see [Accepting a review](footprint-review.md#accepting-a-review)) writes the `Footprint` field into every sheet's `lib_symbols` copy, so this is what turns that fix into a one-line diff instead of a changed hash taken on faith.
+## Set it up
 
-With `berc` installed (see [Install](start.md)), tell git which files to convert, in the repo with the KiCad files (`.gitattributes`, committed, or `.git/info/attributes` for yourself only):
+1. Tell git how to convert KiCad files, once per computer:
 
-```gitattributes
-*.kicad_sch diff=kicad
-*.kicad_pcb diff=kicad
-*.kicad_pro diff=kicad
+    ```sh
+    git config --global diff.kicad.textconv "berc textconv"
+    ```
+
+2. Tell git which files to convert, in each repository with KiCad files. Commit this as `.gitattributes`, or put it in `.git/info/attributes` for yourself only:
+
+    ```gitattributes
+    *.kicad_sch diff=kicad
+    *.kicad_pcb diff=kicad
+    *.kicad_pro diff=kicad
+    ```
+
+The stored files do not change: only what git shows you does. [Getting started](start.md) covers installing `berc`.
+
+## What a diff looks like
+
+Changing one resistor's value from 1K to 2.2K gives this diff:
+
+```diff
+@@ -2,7 +2,7 @@ kicad_sch version 20231120, eeschema 8.0
+ paper A5
+ 
+ # symbols (4)
+-R301 1K  lib=Device:R
++R301 2.2K  lib=Device:R
+   Description=Resistor
+ R302 1K  lib=Device:R
+   Description=Resistor
 ```
 
-And how to convert them, once per machine:
+Moving parts around a sheet gives no diff at all, and neither does a save that only reorders items: positions and the order of items are not in the text. To see the raw diff once, pass `--no-textconv`.
 
-```sh
-git config --global diff.kicad.textconv "berc textconv"
+## What the text shows
+
+**Schematics.** The title block; sub-sheets with their file, page and pins; and every symbol on one line, with its fields under it:
+
+```text
+R104 10k  lib=Device:R  fp=Resistor_SMD:R_0402_1005Metric  dnp  no_bom
 ```
 
-No `diff.kicad.cachetextconv`: `berc textconv` is fast enough that caching it isn't worth the staleness it buys (0.12 s on a 17 MB `.kicad_pcb`, 8 ms on the largest `.kicad_sch` of a real hardware repository). `cachetextconv` would keep the converted text in git notes (`refs/notes/textconv/kicad`), per blob and per textconv command: git stores the command as the cache's validity and drops the cache when the configured command differs. A `berc` upgrade keeps the same command, so after one that changes the output format, old blobs keep showing their old (but still cached) text until the command changes or the notes ref is cleared. `git diff --stat` and `--numstat` still count raw lines; that is git, not berc. To see the raw diff once, pass `--no-textconv`.
+Units of one part are grouped, and pin alternates and variant overrides are shown where they differ from the symbol. Power symbols, labels, wires, junctions and graphics are counted. No-connects are listed by the pin they sit on (`nc U201.5 PA3`). Text and text boxes are shown in full, with newlines as `\n`, and tables as rows.
 
-Turning `cachetextconv` on anyway (a very large repository, a slow disk): clear the cache once per clone after every `berc` upgrade that changes textconv's output:
+**Library symbols in a schematic.** Each cached library symbol prints its fields (`Datasheet`, `Footprint`, `Mpn1`, ...) as `Name=value` lines, and a short hash for the rest (pins, graphics, units). An edited symbol shows as one changed line. So when [`berc fp accept --footprint`](footprint-review.md#recording-a-review) writes the `Footprint` field into every sheet's copy of a symbol, the diff shows the field, not a changed hash taken on faith.
+
+**Boards.** The stackup, design rules and plot settings, one per line; every footprint with its fields, 3D model, variant overrides and the net of each pad:
+
+```text
+C206 100nF  fp=Capacitor_SMD:C_0402_1005Metric  side=top  rot=90  smd
+```
+
+Nets are listed with their pad, track and via counts. Tracks and zones are counted per layer, vias by size, and zones with their settings, together with the board outline size, texts and dimensions.
+
+**Project files.** Every setting is a dotted path:
+
+```text
+board.design_settings.defaults.zones.min_clearance = 0.3
+```
+
+Net classes, the sheet list and other named lists are keyed by name, so adding one shows as one line.
+
+**Anything else.** An element `berc textconv` does not know is printed as a one-line s-expression under `# other`, so nothing is silently dropped. A file that is not a KiCad s-expression comes out as it is.
+
+## Why a newer KiCad adds no noise
+
+Opening an older project in a newer KiCad and saving it can add dozens of settings to the `.kicad_pro`, all at their defaults. `berc textconv` folds them away: a setting equal to KiCad 10.0.6's own default, or to JSON's "nothing here" value (`false`, `0`, `""`, `[]`, `{}`), is not printed. One summary line per top-level section counts what was folded.
+
+The table of KiCad defaults covers the zone and rule-severity defaults, the ERC pin conflict matrix and `reuse_designators`. Every other setting gets only the "nothing here" test, which can hide a setting that is meaningfully zero. `berc textconv --all FILE` shows every line.
+
+## Options
+
+| Option | What it adds |
+|---|---|
+| `--with-geometry` | positions (footprints rounded to 0.1 mm), rotations, wires and tracks, for when placement is what you are reviewing |
+| `--all` | `.kicad_pro` only: the settings folded away as KiCad's defaults |
+
+## Why there is no cache
+
+git can cache converted text with `diff.kicad.cachetextconv`, but it is not worth it here. `berc textconv` takes 0.12 s on a 17 MB `.kicad_pcb` and 8 ms on a large `.kicad_sch`.
+
+A cache also goes stale. git keeps it in notes (`refs/notes/textconv/kicad`) and drops it only when the configured command changes. A `berc` upgrade keeps the same command, so old blobs would keep their old text after an upgrade that changes the output. If you turn the cache on anyway, for a very large repository or a slow disk, clear it after each such upgrade:
 
 ```sh
 git update-ref -d refs/notes/textconv/kicad
 ```
 
-What the text shows:
-
-- Schematic: title block; sub-sheets with file, page and pins; every symbol as `R104 10k  lib=Device:R  fp=Resistor_SMD:R_0402_1005Metric  dnp  no_bom` with its fields under it (sorted), units of one part grouped, pin alternates, and variant overrides only where they differ from the symbol; power symbols counted per net; no-connects by the pin they sit on (`nc U201.5 PA3`); labels, global and hierarchical labels counted; text and text boxes in full (newlines as `\n`); tables as rows; wires, junctions and graphics counted; a short hash per library symbol, so an edited symbol shows as one changed line.
-- Board: stackup, design rules and plot settings one per line; every footprint as `C206 100nF  fp=Capacitor_SMD:C_0402_1005Metric  side=top  rot=90  smd` with its fields, 3D model, variant overrides and the net of each pad; nets with pad, track and via counts; per-layer track and zone counts; vias by size; zones with their settings; the board outline size; text and dimensions.
-- Project file: every setting as a dotted path (`board.design_settings.defaults.zones.min_clearance = 0.3`); net classes, the sheet list and other named lists keyed by name instead of position, so adding or removing one shows as one line; a setting that matches KiCad 10.0.6's own default (`pro_defaults`, transcribed from the KiCad source - no headless KiCad here to generate a fresh project file instead) or JSON's own "nothing here" value (`false`, `0`, `""`, `[]`, `{}`) is folded into one summary line per top-level section instead of printed, so opening a project in a newer KiCad and saving it - which can add dozens of such settings - shows as a small diff. The table covers the zone and DRC/ERC rule-severity defaults, the ERC pin conflict matrix and `reuse_designators`; anything else only gets the JSON-emptiness check, which can hide a setting that is genuinely and meaningfully zero. `--all` always shows every line.
-- Anything berc doesn't know is printed as a one-line s-expression in `# other`, so nothing is silently dropped. A file that isn't a KiCad s-expression comes out as it is.
-
-`berc textconv --with-geometry FILE` adds positions (footprints rounded to 0.1 mm), wires and tracks, for when placement is what you are reviewing. `--all` (`.kicad_pro` only) shows settings otherwise folded as looking like KiCad's default.
+`git diff --stat` and `--numstat` count the raw lines, whatever textconv shows.

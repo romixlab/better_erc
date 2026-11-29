@@ -1,18 +1,157 @@
 # The project file
 
-A design says a lot about itself, but not everything a review needs: what voltage a net carries when its name does not say, how much margin a part must keep below its rating, which checks a project runs differently, and which findings were looked at and accepted. The project file holds these facts, next to the design and committed with it, so a CI run, another PC and a reviewer all see the same ones.
+A design says a lot about itself, but not everything a review needs. It may not say what voltage a net carries, how much margin a part must keep below its rating, or that a check should run differently on this board. The project file holds these facts beside the design, committed with it, so a CI run, another computer and a reviewer all see the same ones.
 
-## Where it is
+## A first project file
 
-`<name>.berc.toml` next to `<name>.kicad_pro`, else `berc.toml` in the same directory. For a design opened from another file (a `.kicad_sch`, a netlist) `<name>` is that file's name without its extension. `berc check`, `berc place-fields` and `berc waive` read it whenever they open the design; the library does the same in `Project::open` (`Project::file`).
+The project file is a TOML file named after the design: `board.berc.toml` beside `board.kicad_pro`. If no such file exists, better_erc reads `berc.toml` in the same directory instead. For a design opened from another file, such as a `.kicad_sch` or a netlist, the name is that file's name without its extension.
 
-A file that is not TOML, or a key with a wrong value, stops the run with exit code 2 and a message naming the file and the key:
+A common first entry is the voltage of a net whose name does not say it:
 
-```text
-berc: error: hw/board/board.berc.toml: derating.resistor_p: a factor from 1 to 10, not 0.8
+```toml
+[nets.VBAT]
+voltage = { min = 3.0, max = 4.2, nominal = 3.7 }
 ```
 
-A key better_erc does not know is a warning, shown under the report's notes (`project board.berc.toml: unknown key `intent`, ignored`), so a file written for a newer version still works with an older one.
+With this, the checks that compare ratings or levels against a rail voltage can run on `VBAT`. `berc check`, `berc place-fields` and `berc waive` read the file each time they open the design.
+
+## What goes in it
+
+| Table | What it holds |
+|---|---|
+| `[nets]` | the voltage of a net |
+| `[derating]` | how far below its rating a part must work |
+| `[checks]` | checks to skip, severities and thresholds |
+| `[drawing]`, `[grounds]` | settings shared by several checks and tools |
+| `[report]` | the units messages are written in |
+| `[parts]` | where the parts snapshot lives |
+| `[[waiver]]` | findings accepted on this design, see [Waivers](waivers.md) |
+
+The sections below take them one at a time.
+
+## Give a net its voltage
+
+Each net gets a table under `[nets]`, keyed by the net's name as the schematic has it. Quote a name that holds anything other than letters, digits, `_` and `-`, such as `"+3V3"` or `"/I2C/SDA"`.
+
+`voltage` is one value in volts, or a range:
+
+| Form | Meaning |
+|---|---|
+| `voltage = 3.3` | the net is at 3.3 V |
+| `voltage = { min = 3.0, max = 4.2, nominal = 3.7 }` | the net moves between `min` and `max`; checks compute with `nominal` |
+| `voltage = { min = 9, max = 36 }` | a range without a nominal value; a check that needs one value falls back on the net name |
+
+A net with a voltage counts as a rail in the power analysis. When the voltage is 0 V and the name reads as a ground, it counts as a ground instead.
+
+The project file's voltage ranks above the one the name gives (`+3V3` reads as 3.3 V). Both are kept, and a finding names the source it used, such as `nets."+3V3".voltage`. A net name that no board has is listed as a note in the report.
+
+## Set the rating margins
+
+A derating factor `k` asks for a rating of at least `k` times the working value. With `ceramic_capacitor_v = 1.5`, a ceramic capacitor on a 3.3 V rail needs a rating of 5 V or more.
+
+```toml
+[derating]
+ceramic_capacitor_v = 2.0
+```
+
+A factor runs from 1 to 10. A key the file does not set keeps its default. The rating checks name the factor they used and its source in their findings.
+
+| Key | Default | Parts and rating |
+|---|---|---|
+| `ceramic_capacitor_v` | 1.5 | Ceramic capacitors (class I and II), rated voltage over working voltage |
+| `electrolytic_capacitor_v` | 1.25 | Aluminium electrolytic capacitors, rated voltage over working voltage |
+| `polymer_capacitor_v` | 1.25 | Aluminium polymer capacitors, rated voltage over working voltage |
+| `tantalum_capacitor_v` | 2.0 | Tantalum capacitors with an MnO2 cathode, rated voltage over working voltage |
+| `tantalum_polymer_capacitor_v` | 1.25 | Tantalum polymer capacitors, rated voltage over working voltage |
+| `film_capacitor_v` | 1.25 | Film capacitors, rated voltage over working voltage |
+| `resistor_p` | 2.0 | Resistors, rated power over dissipated power |
+| `resistor_v` | 1.25 | Resistors, limiting element voltage over working voltage |
+| `inductor_isat` | 1.3 | Inductors, saturation current over peak current |
+| `inductor_irms` | 1.25 | Inductors, rated (heating) current over RMS current |
+| `ferrite_bead_i` | 1.25 | Ferrite beads, rated current over working current |
+| `diode_vr` | 1.25 | Diodes, rated reverse voltage over working reverse voltage |
+| `mosfet_vds` | 1.25 | MOSFETs, rated drain-source voltage over working voltage |
+
+## Change how a check runs
+
+The `[checks]` table turns checks off, changes their severity and sets their thresholds:
+
+```toml
+[checks]
+disabled = ["NAME-5"]
+severity = { "I2C-3" = "warning" }
+
+[checks."I2C-9"]
+min_pull_up = 2200
+```
+
+- `disabled` lists check IDs not to run.
+- `severity` gives a check a severity over the catalogue's: `error`, `warning`, `suggestion` or `info`.
+- `[checks."ID"]` sets the check's thresholds by the names it declares. Each check's page lists them under **Settings**, with their defaults.
+
+A threshold given on the command line with `--set ID.NAME=VALUE` wins over the file. A check ID the catalogue does not have is a warning in the report.
+
+## Shared drawing and grounding settings
+
+Some settings are used by several checks and tools at once, so they have names of their own instead of a check ID. They go in the `[drawing]` and `[grounds]` tables, nested by their dotted names: `[drawing.fields] hide_defaults = "always"` sets `drawing.fields.hide_defaults`.
+
+```toml
+[drawing]
+notes = "../doc/notes.md"
+font = "IBM Plex Sans"
+
+[drawing.fields]
+hide_defaults = "always"
+
+[drawing.note.colour]
+caution = "rgb(194, 194, 0)"
+
+[grounds]
+enclosure = "metal_chassis"
+```
+
+The settings you are most likely to set:
+
+| Setting | What it does |
+|---|---|
+| `drawing.notes` | the board's notes files, relative to the project directory, separated by commas; [DRAW-50](checks/draw/draw-50.md) checks each `See N13` on a sheet against them |
+| `drawing.font` | the font a text that names none is measured in ([text extents](checks/draw/index.md#text-extents)) |
+| `drawing.fields.hide_defaults` | `in_the_way` (default) or `always`: when [`berc place-fields`](place-fields.md) hides a rating at its default |
+| `drawing.fields.rating_rounding_max` | the most, in percent, that a rounded `Voltage` or `Power` text may differ from the rating it states ([BOM-12](checks/bom/bom-12.md)); default 1 |
+| `drawing.note.colour.KIND` | a note kind's box colour for [DRAW-32](checks/draw/draw-32.md), over a legend box on a sheet; kinds are `todo`, `information`, `caution`, `debug`, `critical`, `layout`, `cost` and `ref` |
+| `grounds.enclosure` | `none` (default), `metal_ground` or `metal_chassis`: what [GND-7](checks/gnd/gnd-7.md) expects connector shells and mounting holes to bond to |
+
+The [DRAW checks overview](checks/draw/index.md) lists every `drawing.*` setting with its default. `--set NAME=VALUE` on the command line wins over the file here too.
+
+## Report units and the parts snapshot
+
+Messages write positions and lengths in millimetres. To match an editor set to mils or inches, set the units for the project; `--units` on the command line wins over it:
+
+```toml
+[report]
+units = "mil"
+```
+
+The [parts snapshot](parts.md) is `parts.lock.toml` in the project directory. To keep it elsewhere, give its path relative to the project directory. A path outside the directory is refused.
+
+```toml
+[parts]
+lock = "data/parts.lock.toml"
+```
+
+## When the file has a mistake
+
+A file that is not valid TOML, or a key with a wrong value, stops the run with exit code 2. The message names the file and the key:
+
+```text
+berc: error: board.berc.toml: derating.resistor_p: a factor from 1 to 10, not 0.8
+```
+
+A key better_erc does not know is only a warning, so a file written for a newer version still works with an older one. The warning shows under the report's notes:
+
+```text
+  project board.berc.toml: unknown key `intent`, ignored
+```
 
 ## An example
 
@@ -45,105 +184,4 @@ reason = "the pull-up sits on the mating board"
 expires = 2027-06-30
 ```
 
-## `[nets]`: net voltages
-
-One table per net, by the net's name as the schematic has it (`"+3V3"`, `"/I2C/SDA"`; names with characters other than letters, digits, `_` and `-` are quoted). `voltage` is one value in volts, or a range:
-
-| Form | Meaning |
-|---|---|
-| `voltage = 3.3` | the net is at 3.3 V |
-| `voltage = { min = 3.0, max = 4.2, nominal = 3.7 }` | the net moves between min and max; checks compute with nominal |
-| `voltage = { min = 9, max = 36 }` | a range without a nominal value: checks that need one value fall back on the net name |
-
-A net with a voltage is a rail in the power analysis (of the kind its name reads as, a supply otherwise), or a ground when the voltage is 0 V and the name reads as one. The project's voltage ranks above the one the name gives (`+3V3` read as 3.3 V); both are kept, so a finding names where its voltage came from (`nets."+3V3".voltage`, project file). A net name no board has is a note in the report.
-
-## `[derating]`: margin below the rating
-
-Each factor `k` asks for a rating of at least `k` times the working value: with `ceramic_capacitor_v = 1.5`, a capacitor on a 3.3 V rail needs a rating of 5 V or more. A factor runs from 1 to 10; keys the file does not set keep their default.
-
-| Key | Default | Parts and rating |
-|---|---|---|
-| `ceramic_capacitor_v` | 1.5 | Ceramic capacitors (class I and II), rated voltage over working voltage |
-| `electrolytic_capacitor_v` | 1.25 | Aluminium electrolytic capacitors, rated voltage over working voltage |
-| `polymer_capacitor_v` | 1.25 | Aluminium polymer capacitors, rated voltage over working voltage |
-| `tantalum_capacitor_v` | 2.0 | Tantalum capacitors with an MnO2 cathode, rated voltage over working voltage |
-| `tantalum_polymer_capacitor_v` | 1.25 | Tantalum polymer capacitors, rated voltage over working voltage |
-| `film_capacitor_v` | 1.25 | Film capacitors, rated voltage over working voltage |
-| `resistor_p` | 2.0 | Resistors, rated power over dissipated power |
-| `resistor_v` | 1.25 | Resistors, limiting element voltage over working voltage |
-| `inductor_isat` | 1.3 | Inductors, saturation current over peak current |
-| `inductor_irms` | 1.25 | Inductors, rated (heating) current over RMS current |
-| `ferrite_bead_i` | 1.25 | Ferrite beads, rated current over working current |
-| `diode_vr` | 1.25 | Diodes, rated reverse voltage over working reverse voltage |
-| `mosfet_vds` | 1.25 | MOSFETs, rated drain-source voltage over working voltage |
-
-The rating checks read these through `Ctx::derating`, and name the factor and its source in their findings.
-
-## `[checks]`, `[drawing]` and `[grounds]`: check settings
-
-- `disabled`: check ids not to run.
-- `severity`: a severity per check id (`error`, `warning`, `suggestion`, `info`) over the catalogue's.
-- `[checks."ID"]`: the check's thresholds by the names it declares, the same as `--set ID.NAME=VALUE` takes (`[checks."I2C-9"] min_pull_up = 2200`).
-- `[drawing]`: the settings several checks, `berc place-fields` and `berc fields sync` share, by their dotted names (`[drawing.fields] hide_defaults = "always"` is `drawing.fields.hide_defaults`). `[drawing.fields] rating_rounding_max = 1` is the most, in percent, that a rounded `Voltage` or `Power` text may differ from the rating it states ([BOM-12](checks/bom/bom-12.md)). `notes = "../doc/notes.md"` names the board's notes file that `DRAW-50` reads, relative to the project directory; several files are separated by commas. `font = "IBM Plex Sans"` is the font a text that names none is measured in (`drawing.font`, see [text extents](checks/draw/index.md#text-extents)). `[drawing.note.colour] caution = "rgb(194, 194, 0)"` gives a note kind its box stroke colour for `DRAW-32`, over a legend box on a sheet; the keys are `todo`, `information`, `caution`, `debug`, `critical`, `layout`, `cost` and `ref` ([note kinds](checks/draw/draw-32.md)).
-- `[grounds]`: the grounding settings several checks share. `enclosure` is `none` (the default), `metal_ground` or `metal_chassis` ([GND-7](checks/gnd/gnd-7.md)).
-
-A check id the catalogue does not have is a warning; a threshold no check declares is an unknown key. `--set NAME=VALUE` on the command line wins over the file.
-
-## `[parts]`: the parts snapshot
-
-- `lock`: where the parts snapshot is, relative to the project directory (default `parts.lock.toml`). A path outside the directory is refused. `berc parts refresh` writes it there and `berc check` reads it from there; see the README, "Part facts: the parts snapshot".
-
-## `[[waiver]]`: accepted findings
-
-A waiver accepts one finding for this project. The finding stays in the report, marked `[waived]` with who accepted it and why, and no longer fails the run or counts in the error and warning totals (the summary counts it as waived). SARIF marks it as an accepted external suppression.
-
-| Key | Required | Meaning |
-|---|---|---|
-| `fingerprint` | yes | the finding's fingerprint: check id and the sorted names of its subjects (`I2C-1:net /SDA\|part R5`), as the JSON report gives it |
-| `who` | yes | who accepted it |
-| `date` | yes | when (`2026-11-25`) |
-| `reason` | yes | why it holds on this design |
-| `input_hash` | no | the finding's input hash when it was judged |
-| `expires` | no | the last day it applies |
-| `board` | no | only on this board, for a design with several |
-
-The fingerprint does not change when a sheet is redrawn or parts move, only when the subjects change. So a waiver can outlive what it judged: a capacitor accepted at 6.3 V on a 3.3 V rail would stay accepted after the rail became 5 V. Checks that judge values (ratings, part data against requirements) give their findings an input hash: the hash of every value the verdict rests on, written `in1:` and 16 hex digits and shown under the finding in the text report. A waiver that holds an input hash applies only while the finding's hash is the same; when any input changes, the waiver is stale, the finding counts again, and the report says so:
-
-```text
-project board.berc.toml: waiver of RATE-1:part C4 (Jane Doe, 2026-11-25) is stale, the finding stands: its inputs changed (in1:3f0c... then, in1:91aa... now)
-```
-
-An expired waiver does not apply either, and a waiver that matches no finding (fixed, or its subjects renamed) is a note, so the file can be cleaned up. The JSON report lists every waiver with what it met (`waivers`) and each finding's waiver with its status (`applied`, `stale`, `expired`).
-
-The first answer to a finding is a better design; a waiver is for what holds on this design only.
-
-### `berc waive`
-
-```sh
-berc waive PROJECT FINDING [SUBJECT...] --reason TEXT [--who NAME] [--expires DATE] [--variant V] [--all]
-```
-
-Checks the design, picks the finding and appends its waiver to the project file, creating `<name>.berc.toml` when there is none. The rest of the file is left as it is. `FINDING` is a check id with subject names that pick one finding (`berc waive hw/board I2C-1 R5`), or a fingerprint (`berc waive hw/board 'I2C-1:net /SDA|part R5'`). The waiver keeps the finding's input hash. `--who` defaults to `git config user.name`; `--all` waives every finding that matches instead of refusing when several do.
-
-| Code | Meaning |
-|---|---|
-| 0 | written |
-| 1 | no finding matches, it is already waived, or several match without `--all` |
-| 2 | usage, import or write error |
-
-## For checks: input hashes and derating
-
-A check that judges values names each input of its verdict on the finding builder, and the builder hashes them:
-
-```rust
-cx.finding(&META)
-    .part(c)
-    .input("C4.Vworking", vworking)
-    .input("Mpn1.rated_voltage", rated)
-    .input("derating.ceramic_capacitor_v", cx.derating().ceramic_capacitor_v)
-    .fact("derating", k, cx.derating().source("ceramic_capacitor_v"))
-    .message(..)
-    .build()
-```
-
-The hash is `erc_checks::finding::input_hash`: the `name=value` lines sorted and hashed, so the order of the inputs does not matter and any changed name or value gives another hash. Name every value the verdict rests on, and only those: a value that does not change the verdict would make waivers stale for nothing.
+This file holds one entry of each kind. From Rust, `erc_checks::Project::open` reads the same file (`Project::file`).
