@@ -18,8 +18,8 @@ $ berc check hw/board
 
 ## Where to start
 
-- [Getting started](start.md) installs `berc`, runs the checks and sets up readable git diffs.
-- [The project file](project-file.md) gives rail voltages, thresholds and waivers.
+- [Getting started](start.md) installs `berc`, runs the checks on a design and reads the report.
+- [The project file](project-file.md) gives rail voltages, rating margins and check settings, and [waivers](waivers.md) accept findings that hold on one design.
 - [Checks in CI](ci.md) covers output formats, exit codes and baselines.
 - [The drawing guide](drawing-guide.md) explains how to draw a sheet that reads at a glance; the `DRAW` checks automate part of it.
 - [The check catalogue](checks.md) lists every check, implemented or planned, by category.
@@ -27,8 +27,8 @@ $ berc check hw/board
 ## The rest of the book
 
 - [What better_erc does](features.md): every tool and what works today.
-- [The review checklist](review-checklist.md): the catalogue condensed into a schematic review pass.
-- [Part facts](parts.md), [placing fields](place-fields.md) and [footprint review](footprint-review.md): the parts snapshot and the tools built on it.
-- [Probe access](probe-access.md): where a hand probe reaches each net of a board.
 - [Readable git diffs](git-diffs.md): `berc textconv` for KiCad files.
-- [The check engine](engine.md), [the board model](model.md) and [signal levels](signal-levels.md): how better_erc works inside, and how to add a check.
+- [The review checklist](review-checklist.md): the catalogue as one review pass over a schematic.
+- [Part facts](parts.md), [placing fields](place-fields.md), [footprint review](footprint-review.md) and [reviewing footprints in the app](footprint-review-app.md): the parts snapshot and the tools built on it.
+- [Probe access](probe-access.md): where a hand probe reaches each net of a board.
+- [The check engine](engine.md), [the board model](model.md), [the importers](importers.md), [signal levels](signal-levels.md) and [developing better_erc](development.md): how better_erc works inside, and how to add a check.
