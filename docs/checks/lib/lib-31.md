@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lib-31_mount_attribute`
 
+<div class="berc-sheet" markdown>
+![The test schematic lib-31_mount_attribute](../../assets/schematics/lib-31_mount_attribute.svg#only-light){ width="1098" }
+![The test schematic lib-31_mount_attribute](../../assets/schematics/lib-31_mount_attribute-dark.svg#only-dark){ width="1098" }
+</div>
+
 ```text
   warning    LIB-31 #86r    Fixture:USB_C_Receptacle_ShellPegs (J1): attribute through-hole, but every soldered pin is SMD; its through-hole pads are shell or mounting pegs (pad SH)
                             part J1

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="137.31mm" height="55.45mm" viewBox="17.9869 19.1309 137.3134 55.4486" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="1.69">
+<style>.a{fill:#ECECEC}.b{fill:#9A9A9A}.c{fill:#D0D0D0}</style>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M103.65 24.92l-1.27 0"/>
+</g>
+<text x="104.16" y="25.55" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VDD</text>
+<text x="103.02" y="24.56" text-anchor="middle" class="b">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M103.65 27.46l-1.27 0"/>
+</g>
+<text x="104.16" y="28.09" class="a">IO</text>
+<text x="103.02" y="27.1" text-anchor="middle" class="b">2</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M103.65 30l-1.27 0"/>
+</g>
+<text x="104.16" y="30.64" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
+<text x="103.02" y="29.64" text-anchor="middle" class="b">3</text>
+<text x="110" y="30.64" text-anchor="middle" class="a">U3</text>
+<text x="110" y="30.64" textLength="3.29" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">IC3</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M143.65 24.92l-1.27 0"/>
+</g>
+<text x="144.16" y="25.55" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VDD</text>
+<text x="143.01" y="24.56" text-anchor="middle" class="b">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M143.65 27.46l-1.27 0"/>
+</g>
+<text x="144.16" y="28.09" class="a">IO</text>
+<text x="143.01" y="27.1" text-anchor="middle" class="b">2</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M143.65 30l-1.27 0"/>
+</g>
+<text x="144.16" y="30.64" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
+<text x="143.01" y="29.64" text-anchor="middle" class="b">3</text>
+<text x="150" y="30.64" text-anchor="middle" class="a">U4</text>
+<text x="150" y="30.64" textLength="3.29" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">IC3</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M23.65 67.46l-1.27 0"/>
+</g>
+<text x="24.16" y="68.09" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
+<text x="23.02" y="67.1" text-anchor="middle" class="b">A1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M23.65 64.92l-1.27 0"/>
+</g>
+<text x="24.16" y="65.56" textLength="5.1" lengthAdjust="spacingAndGlyphs" class="a">VBUS</text>
+<text x="23.02" y="64.56" text-anchor="middle" class="b">A4</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M23.65 70l-1.27 0"/>
+</g>
+<text x="24.16" y="70.64" textLength="6.8" lengthAdjust="spacingAndGlyphs" class="a">SHIELD</text>
+<text x="23.02" y="69.64" text-anchor="middle" class="b">SH</text>
+<text x="30" y="70.64" text-anchor="middle" class="a">J1</text>
+<text x="30" y="70.64" textLength="4.01" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">USB</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M63.65 64.92l-1.27 0"/>
+</g>
+<text x="64.16" y="65.56" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_1</text>
+<text x="63.02" y="64.56" text-anchor="middle" class="b">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M63.65 67.46l-1.27 0"/>
+</g>
+<text x="64.16" y="68.09" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_2</text>
+<text x="63.02" y="67.1" text-anchor="middle" class="b">2</text>
+<text x="70" y="70.64" text-anchor="middle" class="a">J2</text>
+<text x="70" y="70.64" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">HDR2</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M23.65 24.92l-1.27 0"/>
+</g>
+<text x="24.16" y="25.55" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VDD</text>
+<text x="23.02" y="24.56" text-anchor="middle" class="b">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M23.65 27.46l-1.27 0"/>
+</g>
+<text x="24.16" y="28.09" class="a">IO</text>
+<text x="23.02" y="27.1" text-anchor="middle" class="b">2</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M23.65 30l-1.27 0"/>
+</g>
+<text x="24.16" y="30.64" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
+<text x="23.02" y="29.64" text-anchor="middle" class="b">3</text>
+<text x="30" y="30.64" text-anchor="middle" class="a">U1</text>
+<text x="30" y="30.64" textLength="3.29" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">IC3</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M63.65 24.92l-1.27 0"/>
+</g>
+<text x="64.16" y="25.55" textLength="3.83" lengthAdjust="spacingAndGlyphs" class="a">VDD</text>
+<text x="63.02" y="24.56" text-anchor="middle" class="b">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M63.65 27.46l-1.27 0"/>
+</g>
+<text x="64.16" y="28.09" class="a">IO</text>
+<text x="63.02" y="27.1" text-anchor="middle" class="b">2</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M63.65 30l-1.27 0"/>
+</g>
+<text x="64.16" y="30.64" textLength="4.07" lengthAdjust="spacingAndGlyphs" class="a">GND</text>
+<text x="63.02" y="29.64" text-anchor="middle" class="b">3</text>
+<text x="70" y="30.64" text-anchor="middle" class="a">U2</text>
+<text x="70" y="30.64" textLength="3.29" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">IC3</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M103.65 64.92l-1.27 0"/>
+</g>
+<text x="104.16" y="65.56" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_1</text>
+<text x="103.02" y="64.56" text-anchor="middle" class="b">1</text>
+<g style="fill:none;stroke:#E8C452;stroke-width:0.1524;">
+<path d="M103.65 67.46l-1.27 0"/>
+</g>
+<text x="104.16" y="68.09" textLength="5.4" lengthAdjust="spacingAndGlyphs" class="a">Pin_2</text>
+<text x="103.02" y="67.1" text-anchor="middle" class="b">2</text>
+<text x="110" y="70.64" text-anchor="middle" class="a">J3</text>
+<text x="110" y="70.64" textLength="5.28" lengthAdjust="spacingAndGlyphs" text-anchor="middle" class="c">HDR2</text>
+</svg>

@@ -68,6 +68,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `draw-40_sideways_symbol`
 
+<div class="berc-sheet" markdown>
+![The test schematic draw-40_sideways_symbol](../../assets/schematics/draw-40_sideways_symbol.svg#only-light){ width="311" }
+![The test schematic draw-40_sideways_symbol](../../assets/schematics/draw-40_sideways_symbol-dark.svg#only-dark){ width="311" }
+</div>
+
 ```text
   suggestion DRAW-40 #a65   wire of GND at x 86.36 y 72.39 has 2 bends and 36.83 mm of wire; moving GND to x 88.9 y 92.71, straight below U1.5,6,7, takes 1 bend and 27.94 mm
                             sheet /, item wire of GND (U1.5,6,7)
@@ -75,6 +80,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `draw-40_stub_column`
+
+<div class="berc-sheet" markdown>
+![The test schematic draw-40_stub_column](../../assets/schematics/draw-40_stub_column.svg#only-light){ width="271" }
+![The test schematic draw-40_stub_column](../../assets/schematics/draw-40_stub_column-dark.svg#only-dark){ width="271" }
+</div>
 
 ```text
   suggestion DRAW-40 #0z9   wire of GND at x 86.36 y 72.39 has 1 bend and 31.75 mm of wire; moving GND to x 88.9 y 92.71, straight below U1.5,6,7, takes 1 bend and 27.94 mm
