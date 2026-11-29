@@ -16,7 +16,7 @@
     "variant": null,
     "errors": 9,
     "warnings": 39,
-    "suggestions": 134,
+    "suggestions": 125,
     "infos": 0,
     "waived": 0,
     "candidates": 0,
@@ -46,7 +46,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 124
+      "micros": 101
     },
     {
       "id": "PIN-4",
@@ -71,7 +71,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 106
     },
     {
       "id": "PIN-7",
@@ -157,7 +157,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 215
+      "micros": 776
     },
     {
       "id": "RAIL-2",
@@ -187,7 +187,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 122
+      "micros": 192
     },
     {
       "id": "RAIL-6",
@@ -280,7 +280,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 91
     },
     {
       "id": "RAIL-19",
@@ -289,7 +289,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 146
+      "micros": 650
     },
     {
       "id": "RAIL-20",
@@ -347,7 +347,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 48
+      "micros": 190
     },
     {
       "id": "DEC-2",
@@ -370,7 +370,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 8
     },
     {
       "id": "DEC-5",
@@ -393,7 +393,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 11
     },
     {
       "id": "DEC-8",
@@ -402,7 +402,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 21
     },
     {
       "id": "DEC-9",
@@ -418,7 +418,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 65
+      "micros": 90
     },
     {
       "id": "DEC-11",
@@ -427,7 +427,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 11
     },
     {
       "id": "DEC-12",
@@ -436,7 +436,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 8
     },
     {
       "id": "DEC-13",
@@ -531,7 +531,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 3
     },
     {
       "id": "GND-4",
@@ -561,7 +561,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 15
     },
     {
       "id": "DRV-1",
@@ -598,7 +598,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 14
     },
     {
       "id": "DRV-6",
@@ -607,7 +607,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 22
     },
     {
       "id": "DRV-7",
@@ -616,7 +616,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 14
     },
     {
       "id": "DRV-8",
@@ -632,7 +632,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 19
     },
     {
       "id": "DRV-10",
@@ -773,7 +773,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 63
+      "micros": 75
     },
     {
       "id": "SHORT-2",
@@ -782,7 +782,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 203
+      "micros": 205
     },
     {
       "id": "SHORT-3",
@@ -791,7 +791,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 106
+      "micros": 113
     },
     {
       "id": "SHORT-4",
@@ -800,7 +800,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 92
+      "micros": 90
     },
     {
       "id": "SHORT-5",
@@ -809,7 +809,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 482
+      "micros": 458
     },
     {
       "id": "SHORT-6",
@@ -818,7 +818,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 36
+      "micros": 26
     },
     {
       "id": "SHORT-7",
@@ -827,7 +827,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 93
+      "micros": 86
     },
     {
       "id": "SHORT-8",
@@ -857,7 +857,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 64
+      "micros": 46
     },
     {
       "id": "SHORT-12",
@@ -866,7 +866,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1689
+      "micros": 1250
     },
     {
       "id": "WIRE-1",
@@ -875,7 +875,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 400
+      "micros": 288
     },
     {
       "id": "WIRE-2",
@@ -884,7 +884,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 126
+      "micros": 127
     },
     {
       "id": "WIRE-3",
@@ -949,7 +949,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 2
     },
     {
       "id": "WIRE-12",
@@ -965,7 +965,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 94
+      "micros": 68
     },
     {
       "id": "WIRE-14",
@@ -974,7 +974,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 527
+      "micros": 386
     },
     {
       "id": "WIRE-15",
@@ -1088,7 +1088,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 84
+      "micros": 86
     },
     {
       "id": "LEAK-2",
@@ -1160,7 +1160,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 121
+      "micros": 119
     },
     {
       "id": "LVL-5",
@@ -1183,7 +1183,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 1210
+      "micros": 1213
     },
     {
       "id": "LVL-8",
@@ -1199,7 +1199,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 386
+      "micros": 501
     },
     {
       "id": "LVL-10",
@@ -1250,7 +1250,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 11,
-      "micros": 203
+      "micros": 252
     },
     {
       "id": "IO-2",
@@ -1287,7 +1287,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 164
+      "micros": 211
     },
     {
       "id": "IO-7",
@@ -1296,7 +1296,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 9
     },
     {
       "id": "IO-8",
@@ -1305,7 +1305,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 341
+      "micros": 467
     },
     {
       "id": "IO-9",
@@ -1321,7 +1321,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 155
+      "micros": 212
     },
     {
       "id": "IO-11",
@@ -1330,7 +1330,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 13
     },
     {
       "id": "IO-12",
@@ -1360,7 +1360,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 330
+      "micros": 461
     },
     {
       "id": "IO-16",
@@ -1369,7 +1369,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 119
+      "micros": 165
     },
     {
       "id": "IO-17",
@@ -1406,7 +1406,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 396
+      "micros": 539
     },
     {
       "id": "LOGIC-4",
@@ -1436,7 +1436,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 109
+      "micros": 91
     },
     {
       "id": "LOGIC-8",
@@ -1445,7 +1445,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 136
+      "micros": 133
     },
     {
       "id": "MUX-1",
@@ -1454,7 +1454,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2755
+      "micros": 2354
     },
     {
       "id": "MUX-2",
@@ -1596,7 +1596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 6
     },
     {
       "id": "CLK-4",
@@ -1612,7 +1612,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 443
+      "micros": 326
     },
     {
       "id": "CLK-6",
@@ -1621,7 +1621,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 316
+      "micros": 295
     },
     {
       "id": "CLK-7",
@@ -1630,7 +1630,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 316
+      "micros": 306
     },
     {
       "id": "CLK-8",
@@ -1681,7 +1681,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 301
+      "micros": 1114
     },
     {
       "id": "CLK-15",
@@ -1690,7 +1690,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 293
+      "micros": 289
     },
     {
       "id": "CLK-16",
@@ -1713,7 +1713,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 311
+      "micros": 297
     },
     {
       "id": "CLK-19",
@@ -1729,7 +1729,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 486
+      "micros": 490
     },
     {
       "id": "I2C-2",
@@ -1738,7 +1738,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 3,
-      "micros": 76
+      "micros": 78
     },
     {
       "id": "I2C-3",
@@ -1747,7 +1747,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 46
+      "micros": 50
     },
     {
       "id": "I2C-4",
@@ -1756,7 +1756,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 55
+      "micros": 57
     },
     {
       "id": "I2C-5",
@@ -1779,7 +1779,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 68
+      "micros": 66
     },
     {
       "id": "I2C-8",
@@ -1795,7 +1795,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 147
+      "micros": 574
     },
     {
       "id": "I2C-10",
@@ -1804,7 +1804,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 130
+      "micros": 146
     },
     {
       "id": "I2C-11",
@@ -1862,7 +1862,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 18
+      "micros": 79
     },
     {
       "id": "I2C-19",
@@ -1990,7 +1990,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 13
     },
     {
       "id": "SER-15",
@@ -2083,7 +2083,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 239
+      "micros": 281
     },
     {
       "id": "ETH-4",
@@ -2169,7 +2169,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 24
     },
     {
       "id": "MEM-2",
@@ -2185,7 +2185,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 15
     },
     {
       "id": "MEM-4",
@@ -2222,7 +2222,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 262
+      "micros": 269
     },
     {
       "id": "MEM-9",
@@ -2282,7 +2282,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 152
+      "micros": 158
     },
     {
       "id": "HS-5",
@@ -2305,7 +2305,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 7
     },
     {
       "id": "HS-8",
@@ -2365,7 +2365,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 792
+      "micros": 801
     },
     {
       "id": "HS-16",
@@ -2467,7 +2467,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 10
     },
     {
       "id": "USB-5",
@@ -2504,7 +2504,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 26
+      "micros": 34
     },
     {
       "id": "USB-10",
@@ -2513,7 +2513,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 20
     },
     {
       "id": "USB-11",
@@ -2522,7 +2522,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 36
+      "micros": 46
     },
     {
       "id": "USB-12",
@@ -2596,7 +2596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 134
+      "micros": 131
     },
     {
       "id": "CONN-3",
@@ -2642,7 +2642,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 7
     },
     {
       "id": "CONN-9",
@@ -2755,7 +2755,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 9
     },
     {
       "id": "ANA-4",
@@ -2808,7 +2808,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 7
     },
     {
       "id": "ANA-11",
@@ -2817,7 +2817,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 5
     },
     {
       "id": "ANA-12",
@@ -2856,7 +2856,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 7
     },
     {
       "id": "ANA-17",
@@ -3455,7 +3455,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 842
+      "micros": 859
     },
     {
       "id": "DBG-2",
@@ -3464,7 +3464,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 145
+      "micros": 142
     },
     {
       "id": "DBG-3",
@@ -3482,7 +3482,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 38
+      "micros": 51
     },
     {
       "id": "DBG-5",
@@ -3505,7 +3505,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 312
+      "micros": 434
     },
     {
       "id": "DBG-8",
@@ -3514,7 +3514,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 334
+      "micros": 463
     },
     {
       "id": "DBG-9",
@@ -3530,7 +3530,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 31
+      "micros": 47
     },
     {
       "id": "DBG-11",
@@ -3539,7 +3539,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 326
+      "micros": 449
     },
     {
       "id": "DBG-12",
@@ -3562,7 +3562,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 147
+      "micros": 198
     },
     {
       "id": "DBG-15",
@@ -3578,7 +3578,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 17
     },
     {
       "id": "DBG-17",
@@ -3587,7 +3587,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 278
+      "micros": 389
     },
     {
       "id": "DBG-18",
@@ -3596,7 +3596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 14,
-      "micros": 487
+      "micros": 678
     },
     {
       "id": "DBG-19",
@@ -3647,7 +3647,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 20,
-      "micros": 514
+      "micros": 490
     },
     {
       "id": "TEST-2",
@@ -3656,7 +3656,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 38
+      "micros": 37
     },
     {
       "id": "TEST-3",
@@ -3672,7 +3672,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 52
+      "micros": 53
     },
     {
       "id": "TEST-5",
@@ -3704,7 +3704,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 371
+      "micros": 380
     },
     {
       "id": "BOM-2",
@@ -3720,7 +3720,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 286
+      "micros": 284
     },
     {
       "id": "BOM-4",
@@ -3729,7 +3729,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 175
+      "micros": 470
     },
     {
       "id": "BOM-5",
@@ -3738,7 +3738,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 478
+      "micros": 1474
     },
     {
       "id": "BOM-6",
@@ -3747,7 +3747,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 458
+      "micros": 1202
     },
     {
       "id": "BOM-7",
@@ -3763,7 +3763,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 6
     },
     {
       "id": "BOM-9",
@@ -3772,7 +3772,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 457
+      "micros": 330
     },
     {
       "id": "BOM-10",
@@ -3781,7 +3781,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 23
     },
     {
       "id": "BOM-11",
@@ -3790,7 +3790,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 19
     },
     {
       "id": "BOM-12",
@@ -3816,7 +3816,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 143
+      "micros": 184
     },
     {
       "id": "BOM-15",
@@ -3839,7 +3839,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 82
+      "micros": 109
     },
     {
       "id": "BOM-18",
@@ -3882,7 +3882,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 149
+      "micros": 208
     },
     {
       "id": "NAME-1",
@@ -3891,7 +3891,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 63
+      "micros": 88
     },
     {
       "id": "NAME-2",
@@ -3900,7 +3900,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 66
+      "micros": 50
     },
     {
       "id": "NAME-3",
@@ -3916,7 +3916,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 68
+      "micros": 62
     },
     {
       "id": "NAME-5",
@@ -3925,7 +3925,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 139
+      "micros": 146
     },
     {
       "id": "NAME-6",
@@ -3934,7 +3934,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 63
+      "micros": 85
     },
     {
       "id": "NAME-7",
@@ -3943,7 +3943,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 1593
+      "micros": 2019
     },
     {
       "id": "NAME-8",
@@ -3959,7 +3959,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 306
+      "micros": 64
     },
     {
       "id": "NAME-10",
@@ -3968,7 +3968,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 261
+      "micros": 61
     },
     {
       "id": "NAME-11",
@@ -3977,7 +3977,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 608
+      "micros": 140
     },
     {
       "id": "NAME-12",
@@ -3986,7 +3986,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 147
+      "micros": 42
     },
     {
       "id": "NAME-13",
@@ -3995,7 +3995,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 52
+      "micros": 13
     },
     {
       "id": "DRAW-1",
@@ -4046,7 +4046,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 38361
+      "micros": 13484
     },
     {
       "id": "DRAW-8",
@@ -4062,7 +4062,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 21306
+      "micros": 25231
     },
     {
       "id": "DRAW-10",
@@ -4197,7 +4197,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 6470
+      "micros": 881
     },
     {
       "id": "DRAW-29",
@@ -4206,7 +4206,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7463
+      "micros": 1752
     },
     {
       "id": "DRAW-30",
@@ -4215,7 +4215,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 266
+      "micros": 263
     },
     {
       "id": "DRAW-31",
@@ -4226,12 +4226,12 @@
     },
     {
       "id": "DRAW-32",
-      "title": "Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout, Cost) by its box colour or its prefix",
+      "title": "Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout, Cost, Ref) by its box colour or its prefix",
       "severity": "suggestion",
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8170
+      "micros": 4012
     },
     {
       "id": "DRAW-33",
@@ -4246,17 +4246,17 @@
       "severity": "suggestion",
       "tier": "hard",
       "status": "ran",
-      "findings": 38,
-      "micros": 39862
+      "findings": 29,
+      "micros": 47778
     },
     {
       "id": "DRAW-35",
-      "title": "Two- to four-pin part tied to a supply or ground drawn horizontal",
+      "title": "Capacitor between a rail and ground drawn horizontal",
       "severity": "suggestion",
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 189
+      "micros": 1396
     },
     {
       "id": "DRAW-36",
@@ -4265,7 +4265,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 6929
+      "micros": 6933
     },
     {
       "id": "DRAW-37",
@@ -4295,7 +4295,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 1292
+      "micros": 1501
     },
     {
       "id": "DRAW-41",
@@ -4304,7 +4304,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 9574
+      "micros": 3870
     },
     {
       "id": "DRAW-42",
@@ -4323,7 +4323,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3679
+      "micros": 117
     },
     {
       "id": "DRAW-44",
@@ -4332,7 +4332,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 3767
+      "micros": 1582
     },
     {
       "id": "DRAW-45",
@@ -4341,7 +4341,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2800
+      "micros": 522
     },
     {
       "id": "DRAW-46",
@@ -4359,7 +4359,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7684
+      "micros": 2100
     },
     {
       "id": "DRAW-48",
@@ -4368,7 +4368,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 84
+      "micros": 1729
     },
     {
       "id": "DRAW-49",
@@ -4377,7 +4377,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 620
+      "micros": 2554
     },
     {
       "id": "DRAW-50",
@@ -4396,7 +4396,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 11
     },
     {
       "id": "LIB-1",
@@ -4419,7 +4419,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 7
     },
     {
       "id": "LIB-4",
@@ -4442,7 +4442,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 301
+      "micros": 302
     },
     {
       "id": "LIB-7",
@@ -4500,7 +4500,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 9
     },
     {
       "id": "LIB-15",
@@ -4509,7 +4509,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 714
+      "micros": 711
     },
     {
       "id": "LIB-16",
@@ -4539,7 +4539,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 9
     },
     {
       "id": "LIB-20",
@@ -4611,7 +4611,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 9
     },
     {
       "id": "LIB-30",
@@ -4620,7 +4620,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 7
     },
     {
       "id": "LAY-1",
@@ -14871,7 +14871,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power GND at x 49.53 y 124.78 is 1.27 mm short of its margin to U201 Value at x 59.4 y 120.65",
+      "message": "power GND at x 49.53 y 124.78 is 0.64 mm short of its margin to U201 Value at x 59.4 y 120.65",
       "facts": [],
       "fingerprint": "DRAW-34:item U201 Value|item power GND|sheet /C20: I2C no pull-ups/@ac78cfe8",
       "explain": "docs/checks/draw.md#draw-34",
@@ -14943,7 +14943,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power VCC at x 107.95 y 86.04 is 1.27 mm short of its margin to U202 Reference at x 112.62 y 90.17",
+      "message": "power VCC at x 107.95 y 86.04 is 0.64 mm short of its margin to U202 Reference at x 112.62 y 90.17",
       "facts": [],
       "fingerprint": "DRAW-34:item U202 Reference|item power VCC|sheet /C20: I2C no pull-ups/@bebebbe7",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15015,7 +15015,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U203 Reference at x 177.39 y 90.17 is 1.27 mm short of its margin to power VCC at x 172.72 y 86.04",
+      "message": "U203 Reference at x 177.39 y 90.17 is 0.64 mm short of its margin to power VCC at x 172.72 y 86.04",
       "facts": [],
       "fingerprint": "DRAW-34:item U203 Reference|item power VCC|sheet /C20: I2C no pull-ups/@757a0d7c",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15087,7 +15087,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U204 Reference at x 248.51 y 90.17 is 1.27 mm short of its margin to power VCC at x 243.84 y 86.04",
+      "message": "U204 Reference at x 248.51 y 90.17 is 0.64 mm short of its margin to power VCC at x 243.84 y 86.04",
       "facts": [],
       "fingerprint": "DRAW-34:item U204 Reference|item power VCC|sheet /C20: I2C no pull-ups/@a866615e",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15159,7 +15159,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U301 Value at x 83.53 y 91.44 is 1.27 mm short of its margin to power GND at x 73.66 y 95.57",
+      "message": "U301 Value at x 83.53 y 91.44 is 0.64 mm short of its margin to power GND at x 73.66 y 95.57",
       "facts": [],
       "fingerprint": "DRAW-34:item U301 Value|item power GND|sheet /C20: I2C non standard pull-ups/@d597fde6",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15231,7 +15231,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power VCC at x 152.4 y 56.83 is 1.27 mm short of its margin to U302 Reference at x 157.07 y 60.96",
+      "message": "power VCC at x 152.4 y 56.83 is 0.64 mm short of its margin to U302 Reference at x 157.07 y 60.96",
       "facts": [],
       "fingerprint": "DRAW-34:item U302 Reference|item power VCC|sheet /C20: I2C non standard pull-ups/@51d08e5b",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15303,7 +15303,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U401 Value at x 97.5 y 96.52 is 1.27 mm short of its margin to power GND at x 87.63 y 100.65",
+      "message": "U401 Value at x 97.5 y 96.52 is 0.64 mm short of its margin to power GND at x 87.63 y 100.65",
       "facts": [],
       "fingerprint": "DRAW-34:item U401 Value|item power GND|sheet /C22: I2C Segments/@be4cc793",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15375,7 +15375,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power VCC_3V3 at x 190.5 y 69.53 is 1.27 mm short of its margin to U402 Reference at x 195.17 y 73.66",
+      "message": "power VCC_3V3 at x 190.5 y 69.53 is 0.64 mm short of its margin to U402 Reference at x 195.17 y 73.66",
       "facts": [],
       "fingerprint": "DRAW-34:item U402 Reference|item power VCC_3V3|sheet /C22: I2C Segments/@37cac319",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15447,7 +15447,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U403 Reference at x 215.49 y 106.68 is 1.27 mm short of its margin to power VCC_3V3 at x 210.82 y 102.55",
+      "message": "U403 Reference at x 215.49 y 106.68 is 0.64 mm short of its margin to power VCC_3V3 at x 210.82 y 102.55",
       "facts": [],
       "fingerprint": "DRAW-34:item U403 Reference|item power VCC_3V3|sheet /C22: I2C Segments/@1eb75de5",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15519,7 +15519,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U405 Reference at x 281.53 y 144.78 is 1.27 mm short of its margin to power VCC2_3V3 at x 276.86 y 140.65",
+      "message": "U405 Reference at x 281.53 y 144.78 is 0.64 mm short of its margin to power VCC2_3V3 at x 276.86 y 140.65",
       "facts": [],
       "fingerprint": "DRAW-34:item U405 Reference|item power VCC2_3V3|sheet /C22: I2C Segments/@7e38ba8a",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15591,7 +15591,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power VCC_1V8 at x 288.29 y 42.86 is 1.27 mm short of its margin to U406 Reference at x 292.96 y 46.99",
+      "message": "power VCC_1V8 at x 288.29 y 42.86 is 0.64 mm short of its margin to U406 Reference at x 292.96 y 46.99",
       "facts": [],
       "fingerprint": "DRAW-34:item U406 Reference|item power VCC_1V8|sheet /C22: I2C Segments/@b4c13794",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15663,7 +15663,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U407 Reference at x 294.23 y 191.77 is 1.27 mm short of its margin to power VCC_1V2 at x 289.56 y 187.64",
+      "message": "U407 Reference at x 294.23 y 191.77 is 0.64 mm short of its margin to power VCC_1V2 at x 289.56 y 187.64",
       "facts": [],
       "fingerprint": "DRAW-34:item U407 Reference|item power VCC_1V2|sheet /C22: I2C Segments/@e9dccb89",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15735,7 +15735,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U408 Reference at x 238.35 y 238.76 is 1.27 mm short of its margin to power VCC_3V3 at x 233.68 y 234.63",
+      "message": "U408 Reference at x 238.35 y 238.76 is 0.64 mm short of its margin to power VCC_3V3 at x 233.68 y 234.63",
       "facts": [],
       "fingerprint": "DRAW-34:item U408 Reference|item power VCC_3V3|sheet /C22: I2C Segments/@b6cfede6",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15807,7 +15807,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power GND at x 48.26 y 87.95 is 1.27 mm short of its margin to U501 Value at x 58.13 y 83.82",
+      "message": "power GND at x 48.26 y 87.95 is 0.64 mm short of its margin to U501 Value at x 58.13 y 83.82",
       "facts": [],
       "fingerprint": "DRAW-34:item U501 Value|item power GND|sheet /C107: I2C multiple pull-ups/@96a61eb3",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15879,7 +15879,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power VCC_3V3 at x 151.13 y 56.83 is 1.27 mm short of its margin to U502 Reference at x 155.8 y 60.96",
+      "message": "power VCC_3V3 at x 151.13 y 56.83 is 0.64 mm short of its margin to U502 Reference at x 155.8 y 60.96",
       "facts": [],
       "fingerprint": "DRAW-34:item U502 Reference|item power VCC_3V3|sheet /C107: I2C multiple pull-ups/@415abe0e",
       "explain": "docs/checks/draw.md#draw-34",
@@ -15951,7 +15951,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power VCC_3V3 at x 204.47 y 89.85 is 1.27 mm short of its margin to U503 Reference at x 209.14 y 93.98",
+      "message": "power VCC_3V3 at x 204.47 y 89.85 is 0.64 mm short of its margin to U503 Reference at x 209.14 y 93.98",
       "facts": [],
       "fingerprint": "DRAW-34:item U503 Reference|item power VCC_3V3|sheet /C107: I2C multiple pull-ups/@e379f4bb",
       "explain": "docs/checks/draw.md#draw-34",
@@ -16023,7 +16023,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power VCC_1V8 at x 248.92 y 30.16 is 1.27 mm short of its margin to U506 Reference at x 253.59 y 34.29",
+      "message": "power VCC_1V8 at x 248.92 y 30.16 is 0.64 mm short of its margin to U506 Reference at x 253.59 y 34.29",
       "facts": [],
       "fingerprint": "DRAW-34:item U506 Reference|item power VCC_1V8|sheet /C107: I2C multiple pull-ups/@95de5c64",
       "explain": "docs/checks/draw.md#draw-34",
@@ -16095,7 +16095,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U601 Value at x 78.45 y 86.36 is 1.27 mm short of its margin to power GND at x 68.58 y 90.49",
+      "message": "U601 Value at x 78.45 y 86.36 is 0.64 mm short of its margin to power GND at x 68.58 y 90.49",
       "facts": [],
       "fingerprint": "DRAW-34:item U601 Value|item power GND|sheet /C20: I2C non equal pull-ups/@079f50ae",
       "explain": "docs/checks/draw.md#draw-34",
@@ -16167,7 +16167,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "U602 Reference at x 151.99 y 55.88 is 1.27 mm short of its margin to power VCC at x 147.32 y 51.75",
+      "message": "U602 Reference at x 151.99 y 55.88 is 0.64 mm short of its margin to power VCC at x 147.32 y 51.75",
       "facts": [],
       "fingerprint": "DRAW-34:item U602 Reference|item power VCC|sheet /C20: I2C non equal pull-ups/@f04a2e35",
       "explain": "docs/checks/draw.md#draw-34",
@@ -16229,7 +16229,7 @@
       ],
       "variant": null,
       "state": null,
-      "message": "power VCC2_3V3 at x 231.14 y 140.65 is 1.69 mm short of its margin to power VCC2_3V3 at x 241.3 y 140.65",
+      "message": "power VCC2_3V3 at x 231.14 y 140.65 is 0.42 mm short of its margin to power VCC2_3V3 at x 241.3 y 140.65",
       "facts": [],
       "fingerprint": "DRAW-34:item power VCC2_3V3|sheet /C22: I2C Segments/@b549529f",
       "explain": "docs/checks/draw.md#draw-34",
@@ -16261,574 +16261,6 @@
       ],
       "also": [],
       "short_id": "05r"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_1V2"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_1V2 at x 215.9 y 185.1 is 0.48 mm short of its margin to power VCC_3V3 at x 205.74 y 185.1",
-      "facts": [],
-      "fingerprint": "DRAW-34:item power VCC_1V2|item power VCC_3V3|sheet /C22: I2C Segments/@97b5280a",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_1V2",
-          "line": 3855,
-          "at": [
-            215.9,
-            185.1025
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 6087,
-          "at": [
-            205.74,
-            185.1025
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "s64"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_1V2"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_1V2 at x 243.84 y 187.64 is 0.48 mm short of its margin to power VCC_1V2 at x 254 y 187.64",
-      "facts": [],
-      "fingerprint": "DRAW-34:item power VCC_1V2|sheet /C22: I2C Segments/@d2b29cbd",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_1V2",
-          "line": 4899,
-          "at": [
-            243.84,
-            187.6425
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_1V2",
-          "line": 5458,
-          "at": [
-            254.0,
-            187.6425
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "8np"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_1V8"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_1V8 at x 35.56 y 172.4 is 0.48 mm short of its margin to power VCC_1V8 at x 25.4 y 172.4",
-      "facts": [],
-      "fingerprint": "DRAW-34:item power VCC_1V8|sheet /C107: I2C multiple pull-ups/@1b6c4287",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power VCC_1V8",
-          "line": 3627,
-          "at": [
-            35.56,
-            172.4025
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power VCC_1V8",
-          "line": 4284,
-          "at": [
-            25.4,
-            172.4025
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "0hq"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_1V8"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_1V8 at x 203.2 y 30.16 is 0.48 mm short of its margin to power VCC_1V8 at x 213.36 y 30.16",
-      "facts": [],
-      "fingerprint": "DRAW-34:item power VCC_1V8|sheet /C107: I2C multiple pull-ups/@572a1362",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power VCC_1V8",
-          "line": 2148,
-          "at": [
-            203.2,
-            30.1625
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power VCC_1V8",
-          "line": 4505,
-          "at": [
-            213.36,
-            30.1625
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "0vh"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_1V8"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_1V8 at x 242.57 y 42.86 is 0.48 mm short of its margin to power VCC_1V8 at x 252.73 y 42.86",
-      "facts": [],
-      "fingerprint": "DRAW-34:item power VCC_1V8|sheet /C22: I2C Segments/@07f2a943",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_1V8",
-          "line": 5822,
-          "at": [
-            242.57,
-            42.8625
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_1V8",
-          "line": 7321,
-          "at": [
-            252.73,
-            42.8625
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "hv3"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_3V3 at x 181.61 y 83.5 is 0.48 mm short of its margin to power VCC_3V3 at x 171.45 y 83.5",
-      "facts": [],
-      "fingerprint": "DRAW-34:item power VCC_3V3|sheet /C107: I2C multiple pull-ups/@0e877e5c",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 2214,
-          "at": [
-            181.61,
-            83.5025
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 3961,
-          "at": [
-            171.45,
-            83.5025
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "0ta"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C107: I2C multiple pull-ups/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              5
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_3V3 at x 118.11 y 42.86 is 0.48 mm short of its margin to power VCC_3V3 at x 107.95 y 42.86",
-      "facts": [],
-      "fingerprint": "DRAW-34:item power VCC_3V3|sheet /C107: I2C multiple pull-ups/@e1392c69",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 2420,
-          "at": [
-            118.11,
-            42.8625
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 3403,
-          "at": [
-            107.95,
-            42.8625
-          ]
-        },
-        {
-          "file": "i2c-2_multiple_pull_ups.kicad_sch",
-          "what": "sheet /C107: I2C multiple pull-ups/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "xyn"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_3V3 at x 212.09 y 234.63 is 0.48 mm short of its margin to power VCC_3V3 at x 201.93 y 234.63",
-      "facts": [],
-      "fingerprint": "DRAW-34:item power VCC_3V3|sheet /C22: I2C Segments/@64f36595",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 4057,
-          "at": [
-            212.09,
-            234.6325
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 7045,
-          "at": [
-            201.93,
-            234.6325
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "bjf"
-    },
-    {
-      "check": "DRAW-34",
-      "severity": "suggestion",
-      "confidence": "certain",
-      "board": "test_schematics",
-      "subjects": [
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "sheet",
-          "name": "/C22: I2C Segments/"
-        },
-        {
-          "subject": {
-            "Sheet": [
-              0,
-              4
-            ]
-          },
-          "kind": "item",
-          "name": "power VCC_3V3"
-        }
-      ],
-      "variant": null,
-      "state": null,
-      "message": "power VCC_3V3 at x 157.48 y 55.56 is 0.48 mm short of its margin to power VCC_3V3 at x 147.32 y 55.56",
-      "facts": [],
-      "fingerprint": "DRAW-34:item power VCC_3V3|sheet /C22: I2C Segments/@dea0c8c5",
-      "explain": "docs/checks/draw.md#draw-34",
-      "fix": "give them room: move one, or set the drawing.clearance margins",
-      "locations": [
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 5392,
-          "at": [
-            157.48,
-            55.5625
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "power VCC_3V3",
-          "line": 6847,
-          "at": [
-            147.32,
-            55.5625
-          ]
-        },
-        {
-          "file": "i2c-7_segments.kicad_sch",
-          "what": "sheet /C22: I2C Segments/",
-          "at": null
-        }
-      ],
-      "also": [],
-      "short_id": "agb"
     },
     {
       "check": "DRAW-36",
@@ -17092,10 +16524,15 @@
       "kind": "coverage",
       "at": "test_schematics",
       "message": "rail voltages: 4 of 5 parts have rails with a voltage; checks ran on those"
+    },
+    {
+      "kind": "analysis",
+      "at": "test_schematics",
+      "message": "note colours (DRAW-32): TODO, Information, Caution, Debug, Critical, Layout, Ref the drawing guide's defaults; Cost none (prefix only)"
     }
   ],
   "timing": {
-    "checks_micros": 52984,
-    "total_micros": 56211
+    "checks_micros": 59001,
+    "total_micros": 61985
   }
 }
