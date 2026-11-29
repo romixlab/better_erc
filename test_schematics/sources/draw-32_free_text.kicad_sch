@@ -43,6 +43,6 @@
 (text_box "Keep this short" (exclude_from_sim yes) (at 90.17 64.77 0) (size 38.1 10.16) (margins 0.9525 0.95 0.9525 0.9525) (stroke (width 0.1524) (type dash) (color 167 118 1 1)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d3200000-0000-4000-8000-000000000012"))
 (group "wrong heading" (uuid "d3200000-0000-4000-8000-000000000013") (members "d3200000-0000-4000-8000-000000000011" "d3200000-0000-4000-8000-000000000012"))
 (text_box "No kind at all" (exclude_from_sim yes) (at 90.17 80.01 0) (size 38.1 10.16) (margins 0.9525 0.95 0.9525 0.9525) (stroke (width 0.1524) (type dash) (color 1 2 3 1)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d3200000-0000-4000-8000-000000000014"))
-(text_box "Gain 20" (exclude_from_sim yes) (at 30.48 30.48 0) (size 20.32 5.08) (margins 0.9525 0.95 0.9525 0.9525) (stroke (width 0.1524) (type solid) (color 72 72 72 1)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d3200000-0000-4000-8000-000000000015"))
+(text_box "Gain 20" (exclude_from_sim yes) (at 30.48 30.48 0) (size 20.32 5.08) (margins 0.9525 0.95 0.9525 0.9525) (stroke (width 0.1524) (type solid) (color 110 110 110 1)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d3200000-0000-4000-8000-000000000015"))
 (sheet_instances (path "/" (page "1")))
 )

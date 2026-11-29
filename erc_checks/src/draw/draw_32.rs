@@ -36,7 +36,7 @@ const TODO: Param = colour(
 );
 const INFORMATION: Param = colour(
     "drawing.note.colour.information",
-    "stroke colour of an Information note box; unset: a legend box's, else rgb(72, 72, 72)",
+    "stroke colour of an Information note box; unset: a legend box's, else rgb(110, 110, 110)",
 );
 const CAUTION: Param = colour(
     "drawing.note.colour.caution",
@@ -109,7 +109,7 @@ const KINDS: [Kind; 8] = [
         name: "Information",
         alias: Some("Info"),
         setting: INFORMATION,
-        default: Some((72, 72, 72)),
+        default: Some((110, 110, 110)),
     },
     Kind {
         name: "Caution",
@@ -532,16 +532,16 @@ mod tests {
 
     #[test]
     fn information_is_dark_grey_and_parameter_boxes_share_it() {
-        let solid = text_box(2, "R1 = 10k", (72, 72, 72)).replace("(type dash)", "(type solid)");
+        let solid = text_box(2, "R1 = 10k", (110, 110, 110)).replace("(type dash)", "(type solid)");
         let items = [
-            text_box(1, "How the divider was found", (72, 72, 72)),
+            text_box(1, "How the divider was found", (110, 110, 110)),
             solid,
         ];
         assert_eq!(
             fingerprints_of(&Draw32, &sheet(&items)),
             Vec::<String>::new()
         );
-        let old = sheet(&[text_box(1, "Old grey", (110, 110, 110))]);
+        let old = sheet(&[text_box(1, "Old grey", (72, 72, 72))]);
         assert_eq!(
             fingerprints_of(&Draw32, &old),
             ["DRAW-32:item text box \"Old grey\"|sheet /"]
@@ -588,7 +588,7 @@ mod tests {
         let both = sheet(&[note, legend]);
         assert_eq!(fingerprints_of(&Draw32, &both), Vec::<String>::new());
         assert_eq!(
-            fingerprints_of_with(&Draw32, &both, &information("rgb(72, 72, 72)")),
+            fingerprints_of_with(&Draw32, &both, &information("rgb(110, 110, 110)")),
             ["DRAW-32:item text box \"Gain = 0.1394\"|sheet /"],
             "the setting wins over the legend"
         );

@@ -79,7 +79,7 @@ good:  Low-pass filter              DC-DC 3V3
 Heading: free text, KiCad default font, **2.54 mm, bold**, theme colour, justified left bottom, 2.54 mm above the
 section's top edge. Bold is the house style, but the checks take any free text at a heading size as a heading.
 Sections side by side share their heading row, and sections stacked share their left edge (`DRAW-45`); the gap between any two sections is at least `drawing.section_gap` (`DRAW-44`). Parameter box: a KiCad text box, 1.27 mm normal text, stroke 0.1524 mm solid in the Information grey
-(`rgb(72, 72, 72)` unless the project gives Information another colour), no fill, right under the heading. Heading and box are a KiCad group, so they move together.
+(`rgb(110, 110, 110)` unless the project gives Information another colour), no fill, right under the heading. Heading and box are a KiCad group, so they move together.
 
 **Source.** house (Roman, 31 Oct 2026; second review: headings in one row, more gap); EMA and Altium for blocks by
 function. Check: `DRAW-31` (sections without a heading, candidates), `DRAW-44`, `DRAW-45`.
@@ -135,7 +135,7 @@ by itself.
 | Kind | Use for | Stroke colour | b125 original | Stroke |
 |---|---|---|---|---|
 | TODO | open work on the sheet | `rgb(0, 131, 143)` teal | `rgb(0, 194, 194)` | 0.1524 mm dash |
-| Information | design intent, how a value was found, how the circuit works | `rgb(72, 72, 72)` grey | `rgb(72, 72, 72)` | 0.1524 mm dash |
+| Information | design intent, how a value was found, how the circuit works | `rgb(110, 110, 110)` grey | `rgb(72, 72, 72)` | 0.1524 mm dash |
 | Caution | a trap for the next designer: do not change to X5R, keep this order | `rgb(167, 118, 1)` amber | `rgb(194, 194, 0)` | 0.1524 mm dash |
 | Debug | test points, jumpers, bring-up and simulation-only setup | `rgb(232, 113, 10)` orange | `rgb(221, 133, 0)` | 0.1524 mm dash |
 | Critical | a mistake here breaks or damages the board | `rgb(210, 40, 70)` crimson | `rgb(194, 0, 0)` | 0.254 mm dash |
@@ -160,10 +160,10 @@ The first six kinds and their dashed, unfilled boxes come from the front page of
 The colours are moved onto our KiCad theme (`vhrd.json`, `vhrd_dark.json`): TODO is the theme's current-probe teal,
 Caution its ERC-warning amber, Debug its voltage-probe orange, Critical its ERC-error
 crimson (lightened from `rgb(169, 4, 62)`, which drops to 2.5:1 on the dark theme), Layout its bus blue, so a box
-reads as the same thing as the theme item it borrows from. Information keeps the b125 grey `rgb(72, 72, 72)`. Ref
+reads as the same thing as the theme item it borrows from. Information is lightened from the b125 grey `rgb(72, 72, 72)`, which drops to 2.1:1 on the dark theme. Ref
 is a dotted magenta box, set apart from the dashed notes because it holds no note of its own. Every colour keeps at
-least 3:1 contrast on white (PDF) and on the VHRD Dark background `rgb(15, 15, 16)`, except the Information grey:
-9.2:1 on white, but only 2.1:1 on VHRD Dark.
+least 3:1 contrast on white (PDF) and on the VHRD Dark background `rgb(15, 15, 16)`; the Information grey has 5.1:1
+and 3.8:1.
 
 Each box is a group of two items:
 

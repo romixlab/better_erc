@@ -31,7 +31,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - GND-7 with `metal_chassis`: a chassis net bonded to signal grounds at more than one point is a finding.
 - GND-7 judges shields against `grounds.enclosure`; a series part on a shield is a finding. USB-4 leaves that to GND-7.
 - BOM-4 needs 4 resistors, a common array value and case, and parts within `spread_max` (10 mm) on the layout.
-- DRAW-32: Information and parameter boxes default to grey rgb(72, 72, 72), not rgb(110, 110, 110).
+- DRAW-32: Information and parameter boxes default to grey rgb(110, 110, 110), which keeps 3:1 on the dark theme.
 - DRAW-34: a power symbol shares one margin with another or with a text, as two texts do.
 - DRAW-41 lets a test point's tip touch a wire from any side; DRAW-7 flags a wire through a one-pin symbol's body.
 - DRAW-35 checks only capacitors between a rail and ground; resistors, ferrites and diodes tied to power may lie horizontal.

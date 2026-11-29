@@ -13,6 +13,6 @@
 )
 (text_box "See N1, N2" (exclude_from_sim no) (at 20.32 25.4 0) (size 50.8 10.16) (margins 0.9525 0.95 0.9525 0.9525) (stroke (width 0.1524) (type dot) (color 230 0 160 1)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d50000000-0000-4000-8000-000000000001"))
 (text_box "See N3" (exclude_from_sim no) (at 20.32 50.8 0) (size 50.8 10.16) (margins 0.9525 0.95 0.9525 0.9525) (stroke (width 0.1524) (type dot) (color 230 0 160 1)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d50000000-0000-4000-8000-000000000002"))
-(text_box "N9 is not a reference without See" (exclude_from_sim no) (at 20.32 76.2 0) (size 50.8 10.16) (margins 0.9525 0.95 0.9525 0.9525) (stroke (width 0.1524) (type dash) (color 72 72 72 1)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d50000000-0000-4000-8000-000000000003"))
+(text_box "N9 is not a reference without See" (exclude_from_sim no) (at 20.32 76.2 0) (size 50.8 10.16) (margins 0.9525 0.95 0.9525 0.9525) (stroke (width 0.1524) (type dash) (color 110 110 110 1)) (fill (type none)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d50000000-0000-4000-8000-000000000003"))
 (sheet_instances (path "/" (page "1")))
 )

@@ -483,7 +483,7 @@ legend box used, so a wrong colour can be traced to its source.
 **Scope.** Accepted outside a note box: section and group headings (text at `drawing.group_heading_size` or larger,
 bold or not), a bold or kind-named text grouped with a text box (the box's heading), the captions in a sheet box,
 simulator directives, cost lines, pointers to notes and texts with a kind prefix. A parameter box (a solid stroke in
-the Information colour, `rgb(72, 72, 72)` by default) needs no kind.
+the Information colour, `rgb(110, 110, 110)` by default) needs no kind.
 
 ## `DRAW-33` Note laid out as a table in plain text (aligned columns, one `name: value` per line) <a id="draw-33"></a>
 
