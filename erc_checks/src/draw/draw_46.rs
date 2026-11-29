@@ -1,14 +1,29 @@
 //! `DRAW-46` Leader into a small part off its centre, not diagonal, or clipped by the outline
 
-use super::draw_35::small_part;
 use super::{COLOUR_SLACK, near_colour, nm, one};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::scene::{Item, ItemKind as K, Scene};
-use erc_model::Pt;
-use erc_model::geometry::{DrawnGraphic, Rect};
+use erc_model::geometry::{DrawnGraphic, DrawnSymbol, Rect};
+use erc_model::{PartClass, Pt};
 
 pub struct Draw46;
+
+/// Whether the part is a discrete one (R, C, L, ferrite bead, diode, fuse), whatever its pin count
+fn small_part(cx: &Ctx, s: &DrawnSymbol) -> bool {
+    let part = cx.board().part_by_designator(&s.reference);
+    part.is_some_and(|p| {
+        matches!(
+            cx.classes().get(p),
+            PartClass::Resistor
+                | PartClass::Capacitor { .. }
+                | PartClass::Inductor
+                | PartClass::FerriteBead
+                | PartClass::Diode { .. }
+                | PartClass::Fuse { .. }
+        )
+    })
+}
 
 const CLEAR: Param = Param {
     name: "drawing.leader.clear",

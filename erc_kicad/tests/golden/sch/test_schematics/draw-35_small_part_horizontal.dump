@@ -1,10 +1,14 @@
 board draw-35_small_part_horizontal
 label / local PULL at 45.72,50.8 net /PULL
 label / local STANDS at 88.9,45.72 net /STANDS
+label / power +3V3 at 101.6,96.52 net +3V3
 label / power +5V_IN at 43.18,73.66 net +5V_IN
 label / power +5V_OUT at 78.74,73.66 net +5V_OUT
 label / power GND at 71.12,50.8 net GND
 label / power GND at 101.6,60.96 net GND
+label / power GND at 121.92,101.6 net GND
+net +3V3 class = Default @ sch draw-35_small_part_horizontal.kicad_sch note "effective net class"
+net +3V3 kind power
 net +5V_IN class = Default @ sch draw-35_small_part_horizontal.kicad_sch note "effective net class"
 net +5V_IN kind power
 net +5V_OUT class = Default @ sch draw-35_small_part_horizontal.kicad_sch note "effective net class"
@@ -15,13 +19,21 @@ net /STANDS class = Default @ sch draw-35_small_part_horizontal.kicad_sch note "
 net /STANDS kind named
 net GND class = Default @ sch draw-35_small_part_horizontal.kicad_sch note "effective net class"
 net GND kind power
+part C1 field Value = 100n @ sch draw-35_small_part_horizontal.kicad_sch
+part C1 flag dnp = no @ sch draw-35_small_part_horizontal.kicad_sch
+part C1 flag exclude_from_sim = no @ sch draw-35_small_part_horizontal.kicad_sch
+part C1 flag in_bom = yes @ sch draw-35_small_part_horizontal.kicad_sch
+part C1 flag on_board = yes @ sch draw-35_small_part_horizontal.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid d3500000-0000-4000-8000-000000000026 line 58 at 111.76,101.6 rot 90
+part C1 value = text 100n @ sch draw-35_small_part_horizontal.kicad_sch note "from the Value field"
 part R1 field Value = 10k @ sch draw-35_small_part_horizontal.kicad_sch
 part R1 flag dnp = no @ sch draw-35_small_part_horizontal.kicad_sch
 part R1 flag exclude_from_sim = no @ sch draw-35_small_part_horizontal.kicad_sch
 part R1 flag in_bom = yes @ sch draw-35_small_part_horizontal.kicad_sch
 part R1 flag on_board = yes @ sch draw-35_small_part_horizontal.kicad_sch
 part R1 lib Device:R sheet / symbol Device:R
-part R1 unit 1 sheet / uuid d3500000-0000-4000-8000-000000000003 line 30 at 60.96,50.8 rot 90
+part R1 unit 1 sheet / uuid d3500000-0000-4000-8000-000000000003 line 38 at 60.96,50.8 rot 90
 part R1 value = text 10k @ sch draw-35_small_part_horizontal.kicad_sch note "from the Value field"
 part R2 field Value = 10k @ sch draw-35_small_part_horizontal.kicad_sch
 part R2 flag dnp = no @ sch draw-35_small_part_horizontal.kicad_sch
@@ -29,7 +41,7 @@ part R2 flag exclude_from_sim = no @ sch draw-35_small_part_horizontal.kicad_sch
 part R2 flag in_bom = yes @ sch draw-35_small_part_horizontal.kicad_sch
 part R2 flag on_board = yes @ sch draw-35_small_part_horizontal.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid d3500000-0000-4000-8000-00000000000b line 35 at 101.6,50.8 rot 0
+part R2 unit 1 sheet / uuid d3500000-0000-4000-8000-00000000000b line 43 at 101.6,50.8 rot 0
 part R2 value = text 10k @ sch draw-35_small_part_horizontal.kicad_sch note "from the Value field"
 part R3 field Value = 0R @ sch draw-35_small_part_horizontal.kicad_sch
 part R3 flag dnp = no @ sch draw-35_small_part_horizontal.kicad_sch
@@ -37,8 +49,12 @@ part R3 flag exclude_from_sim = no @ sch draw-35_small_part_horizontal.kicad_sch
 part R3 flag in_bom = yes @ sch draw-35_small_part_horizontal.kicad_sch
 part R3 flag on_board = yes @ sch draw-35_small_part_horizontal.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid d3500000-0000-4000-8000-000000000017 line 43 at 60.96,78.74 rot 90
+part R3 unit 1 sheet / uuid d3500000-0000-4000-8000-000000000017 line 51 at 60.96,78.74 rot 90
 part R3 value = qty 0 ohm @ sch draw-35_small_part_horizontal.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +3V3
+pin C1 1 type = passive @ sch draw-35_small_part_horizontal.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch draw-35_small_part_horizontal.kicad_sch
 pin R1 1 name "" unit 1 net /PULL
 pin R1 1 type = passive @ sch draw-35_small_part_horizontal.kicad_sch
 pin R1 2 name "" unit 1 net GND
@@ -55,6 +71,14 @@ sheet / name "" file draw-35_small_part_horizontal.kicad_sch uuid /
 source file draw-35_small_part_horizontal.kicad_sch
 source tool kicad
 source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 0e6eab50cd3b1f83
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
 symbol Device:R field Reference R
 symbol Device:R field Value R
 symbol Device:R hash 3e34c61bed684ede

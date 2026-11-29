@@ -1,11 +1,11 @@
-//! `DRAW-35` Two- to four-pin part tied to a supply or ground drawn horizontal
+//! `DRAW-35` Capacitor between a rail and ground drawn horizontal
 
 use super::{at, one};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::scene::{ItemKind as K, Scene};
+use erc_model::NetId;
 use erc_model::geometry::{DrawnPin, DrawnSymbol};
-use erc_model::{NetId, PartClass};
 
 pub struct Draw35;
 
@@ -13,7 +13,7 @@ const MAX_PINS: Param = Param {
     name: "max_pins",
     default: 4.0,
     unit: "",
-    doc: "pins of the largest part that stands on the voltage axis",
+    doc: "pins of the largest capacitor that stands on the voltage axis",
     choices: &[],
 };
 
@@ -28,20 +28,10 @@ static META: CheckMeta = CheckMeta {
     params: &[MAX_PINS],
 };
 
-/// Whether a part of this class stands on the voltage axis: discrete parts, whatever their pin count
-pub(super) fn small_part(cx: &Ctx, s: &DrawnSymbol) -> bool {
+/// Whether the symbol is a capacitor
+fn capacitor(cx: &Ctx, s: &DrawnSymbol) -> bool {
     let part = cx.board().part_by_designator(&s.reference);
-    part.is_some_and(|p| {
-        matches!(
-            cx.classes().get(p),
-            PartClass::Resistor
-                | PartClass::Capacitor { .. }
-                | PartClass::Inductor
-                | PartClass::FerriteBead
-                | PartClass::Diode { .. }
-                | PartClass::Fuse { .. }
-        )
-    })
+    part.is_some_and(|p| cx.classes().get(p).is_capacitor())
 }
 
 /// The net of a drawn pin, by the part's designator and the pin's number
@@ -63,8 +53,8 @@ impl Check for Draw35 {
         &META
     }
 
-    /// Small discrete parts with a rail or ground pin that points left or right. A part between two rails, ground not among them, sits in the power path
-    /// (a ferrite, a shunt), where lying down is right.
+    /// Capacitors with one pin on a rail and one on ground (decoupling, bulk) whose rail or ground pin points left or
+    /// right. Other parts tied to power (a pull-up, a series ferrite, a clamp) may lie either way.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let power = cx.power();
         let max = cx.param(&META, MAX_PINS.name) as usize;
@@ -73,17 +63,13 @@ impl Check for Draw35 {
             for (i, s) in scene.geometry.symbols.iter().enumerate() {
                 let pins: Vec<&DrawnPin> = s.pins.iter().filter(|p| !p.hidden).collect();
                 let small = (2..=max).contains(&pins.len());
-                if s.power || !small || !small_part(cx, s) {
+                if s.power || !small || !capacitor(cx, s) {
                     continue;
                 }
                 let nets: Vec<Option<NetId>> = pins.iter().map(|p| net_of(cx, s, p)).collect();
-                let rails = nets.iter().flatten().filter(|n| power.is_rail(**n)).count();
-                let grounds = nets
-                    .iter()
-                    .flatten()
-                    .filter(|n| power.is_ground(**n))
-                    .count();
-                if rails >= 2 && grounds == 0 {
+                let rail = nets.iter().flatten().any(|n| power.is_rail(*n));
+                let ground = nets.iter().flatten().any(|n| power.is_ground(*n));
+                if !(rail && ground) {
                     continue;
                 }
                 let on_power =
@@ -119,7 +105,7 @@ mod tests {
     fn fires_on_its_sheet() {
         assert_eq!(
             crate::testing::fingerprints(&super::Draw35, "draw-35_small_part_horizontal"),
-            ["DRAW-35:item R1 body|sheet /"]
+            ["DRAW-35:item C1 body|sheet /"]
         );
     }
 }

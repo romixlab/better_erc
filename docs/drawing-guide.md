@@ -315,11 +315,12 @@ signal flow read better, such as a level shifter whose line side faces the conne
 symbols put inputs left and outputs right, so the default keeps the flow readable; a hint only, never a warning,
 since the drawer can see the flow better than the tool. `DRAW-12`
 
-### Small parts to a rail or ground stand vertical
+### Decoupling and bulk capacitors stand vertical
 
-Diodes, TVS, capacitors, resistors and other 2- to 4-pin parts with a pin on a supply or ground (a BAT54S clamp to a
-rail and to ground, a pull-down, a TVS to ground) are drawn vertical: rail end up, ground end down. Why: the part
-then sits on the vertical voltage axis and reads as a shunt, not as a part in the signal path. `DRAW-35`
+A capacitor between a supply and ground (decoupling, bulk) is drawn vertical: rail end up, ground end down. Why: the
+capacitor then sits on the vertical voltage axis, and a row of them reads at a glance as the rail's decoupling.
+Other parts tied to a supply or ground may lie either way. A pull-up runs from its rail to the signal it holds, and
+a series ferrite or a shunt resistor sits in the power path, so lying horizontal reads right for them. `DRAW-35`
 
 ## Power and ground
 

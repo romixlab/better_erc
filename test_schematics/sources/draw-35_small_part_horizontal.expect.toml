@@ -6,6 +6,10 @@ subjects = ["board draw-35_small_part_horizontal"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net +5V_IN"]
 
 [[finding]]
@@ -14,7 +18,7 @@ subjects = ["net +5V_OUT"]
 
 [[finding]]
 check = "DRAW-35"
-subjects = ["item R1 body", "sheet /"]
+subjects = ["item C1 body", "sheet /"]
 
 [[finding]]
 check = "DRAW-40"
@@ -29,8 +33,12 @@ check = "DRAW-41"
 subjects = ["item power GND", "sheet /"]
 
 [[finding]]
-check = "NAME-7"
-subjects = ["board draw-35_small_part_horizontal"]
+check = "DRAW-41"
+subjects = ["item power GND", "sheet /"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
 
 [[finding]]
 check = "TEST-4"

@@ -513,17 +513,19 @@ sheet box whose pin it ends on (coming in from outside). Report per sheet, close
 **Fix.** `berc place-fields PROJECT` moves the fields of each symbol in the way into a column beside its body, on
 the side where the column hits nothing (see the README, "Placing fields").
 
-## `DRAW-35` Two- to four-pin part tied to a supply or ground drawn horizontal <a id="draw-35"></a>
+## `DRAW-35` Capacitor between a rail and ground drawn horizontal <a id="draw-35"></a>
 
 💡 suggestion · needs: the schematic drawing (geometry) · [catalogue entry](../checks.md#draw-35)
 
 **Impl.** mid · depends on NET-5, NET-26
 
-A diode, TVS, resistor or capacitor with a pin on a rail or ground (a BAT54S clamp, a pull-down, a TVS) reads as a
-shunt when it stands on the vertical voltage axis, and as a part in the signal path when it lies horizontal. Found
-from the direction of its rail or ground pins after the placement transform: pointing left or right is a finding.
+A decoupling or bulk capacitor, one pin on a rail and one on ground, reads as the rail's decoupling when it stands
+on the vertical voltage axis, and as a part in the signal path when it lies horizontal. Found from the direction of
+its rail and ground pins after the placement transform: pointing left or right is a finding.
 
-**Scope.** Discrete classes only (R, C, L, ferrite bead, diode, fuse) with up to `DRAW-35.max_pins` (default 4) pins, not ICs; a part between two rails with no ground (a series ferrite or shunt) may lie horizontal.
+**Scope.** Capacitors only, with up to `DRAW-35.max_pins` (default 4) shown pins, and only those with a pin on a rail
+and a pin on ground. Resistors, inductors, ferrites and diodes tied to power are not checked: a pull-up or pull-down
+runs from its rail to the signal it holds, and a series part sits in the power path, so either direction reads right.
 
 ## `DRAW-36` Near-miss alignment <a id="draw-36"></a>
 
