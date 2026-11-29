@@ -5,14 +5,6 @@ check = "BOM-14"
 subjects = ["board io-11_gate_pulls"]
 
 [[finding]]
-check = "BOM-4"
-subjects = ["net GND", "part R5", "part R6", "part R7"]
-
-[[finding]]
-check = "BOM-4"
-subjects = ["part R1", "part R2"]
-
-[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

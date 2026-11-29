@@ -130,16 +130,49 @@ couple the elements thermally.
 elements, 1206 size) replace them.
 
 **How to check.** Identical resistors whose one end goes to pins of the same part (or the same connector) and whose
-other end is shared (a rail) or free; groups of 2, 4 or 8. better_erc (`erc_checks/src/bom/bom_4.rs`): fitted
-two-pin resistors of one value and case whose one end is on signal pins of the same IC or connector (one resistor per
-net, not a supply net) and whose other ends share a net (pull-ups) or are all apart (series resistors); a group of
-`min_group` (2) or more is one finding, named with the parts on both sides, and a group inside a bigger one is the
-bigger one's.
+other end is shared (a rail) or free. better_erc (`erc_checks/src/bom/bom_4.rs`) looks at fitted two-pin resistors
+of one value and case whose one end is on signal pins of the same IC or connector (one resistor per net, not a supply
+net) and whose other ends share a net (pull-ups) or are all apart (series resistors). A group inside a bigger one is
+the bigger one's finding.
 
-**Fix.** Use an isolated-element array where values and layout allow; keep discrete parts where rework or precision
-matters.
+A group becomes a finding only when an array would really replace it, which takes three conditions:
 
-**References.** Bourns, *CAT/CAY16 Series - Chip Resistor Arrays* (2, 4 or 8 isolated elements, "How To Order")
+1. The group has at least `min_group` resistors (4 by default). Two resistors save one placement, which rarely pays
+   for a less common part.
+2. A common isolated array holds the value and case size. The table below lists what several makers stock; a value
+   outside the E24 series or outside 10 Ω to 1 MΩ, or a case size not in the table, gets no finding.
+3. With a layout (`.kicad_pcb`), the resistors sit within `spread_max` (10 mm by default) of each other, centre to
+   centre. Only the largest set that does counts; it must still reach `min_group`. Without a layout, the finding says
+   that placement was not checked.
+
+| Element case | Elements | Values | Examples |
+|---|---|---|---|
+| 0201 | 2, 4 | E24, 10 Ω to 1 MΩ | Panasonic EXB14V, EXB18V |
+| 0402 | 2, 4 | E24, 10 Ω to 1 MΩ | Panasonic EXB24V, EXB28V |
+| 0603 | 2, 4 | E24, 10 Ω to 1 MΩ | Panasonic EXB34V, EXB38V; Bourns CAT16 |
+
+The table is kept small on purpose: it lists only what more than one maker offers in the common value series.
+Arrays of 8 elements and 0805 elements exist but are rarer, so the check does not propose them.
+
+For example, four 10 kΩ 0402 pull-ups from one MCU to `+3V3`, placed 2 mm apart, give "1 × 4-element 0402 array
+instead of 4 placements". The same four resistors 20 mm apart give no finding, and so do four 10.2 kΩ resistors,
+because 10.2 kΩ is an E96 value.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `min_group` | 4 | the smallest group worth an array |
+| `spread_max` | 10 mm | how far apart the resistors of a group may sit on the board |
+
+Both are set under `[checks."BOM-4"]` in the project file.
+
+**Fix.** The finding names the arrays that place the group, for example "1 × 4-element 0402 array and 1 discrete".
+Use isolated-element arrays where the routing allows; keep discrete parts where rework or precision matters.
+
+**References.** Panasonic, *Chip Resistors Array, EXB type* (1 Mar 2020, document AOC0000C14): sizes, element counts
+and the 10 Ω to 1 MΩ E24 range at ±5 %
+([industrial.panasonic.com](https://industrial.panasonic.com/cdbs/www-data/pdf/AOC0000/AOC0000C14.pdf)). Samsung
+Electro-Mechanics, *Chip Resistor* catalogue (Mar 2022): 0201 and 0402 element arrays of 2 and 4, 10 Ω to 1 MΩ.
+Bourns, *CAT/CAY16 Series - Chip Resistor Arrays* (2, 4 or 8 isolated elements, "How To Order")
 ([bourns.com/docs/Product-Datasheets/CATCAY.pdf](https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf)).
 
 ## `BOM-5` No TODOs or "calculate later" values left <a id="bom-5"></a>

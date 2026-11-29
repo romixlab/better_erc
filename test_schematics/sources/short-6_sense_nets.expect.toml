@@ -5,10 +5,6 @@ check = "BOM-14"
 subjects = ["board short-6_sense_nets"]
 
 [[finding]]
-check = "BOM-4"
-subjects = ["part R1", "part R2"]
-
-[[finding]]
 check = "DBG-3"
 subjects = ["part U1", "part U2"]
 

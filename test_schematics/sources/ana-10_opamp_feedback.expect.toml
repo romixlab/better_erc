@@ -17,10 +17,6 @@ check = "BOM-14"
 subjects = ["board ana-10_opamp_feedback"]
 
 [[finding]]
-check = "BOM-4"
-subjects = ["part R2", "part R3", "part R4"]
-
-[[finding]]
 check = "CONN-4"
 subjects = ["part J1"]
 

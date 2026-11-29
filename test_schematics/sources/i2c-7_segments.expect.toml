@@ -25,30 +25,6 @@ check = "BOM-14"
 subjects = ["board i2c-7_segments"]
 
 [[finding]]
-check = "BOM-4"
-subjects = ["net /SDA2_EN", "part R402", "part R404"]
-
-[[finding]]
-check = "BOM-4"
-subjects = ["net VCC2_3V3", "part R407", "part R408"]
-
-[[finding]]
-check = "BOM-4"
-subjects = ["net VCC_1V2", "part R410", "part R412"]
-
-[[finding]]
-check = "BOM-4"
-subjects = ["net VCC_1V8", "part R409", "part R411"]
-
-[[finding]]
-check = "BOM-4"
-subjects = ["net VCC_3V3", "part R401", "part R403"]
-
-[[finding]]
-check = "BOM-4"
-subjects = ["net VCC_3V3", "part R415", "part R416"]
-
-[[finding]]
 check = "CLK-5"
 subjects = ["net unconnected-(U401-NRST-Pad4)", "pin U401.4"]
 

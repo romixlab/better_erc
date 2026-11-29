@@ -26,6 +26,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- BOM-4 needs 4 resistors, a common array value and case, and parts within `spread_max` (10 mm) on the layout.
 - DRAW-32: a note's kind comes from its box colour or a `Kind:` prefix; Cost is a kind; cost lines and unbolded headings pass.
 - `check_path`, `Project::open_with` and `Project::open_edited` take `OpenOptions`; `berc::check` takes settings (C++ bridge).
 - `just install` installs better_erc and berc through binkeep (`deploy/binkeep.toml`), the launcher entry linked by binkeep: `tpm install` refuses once `binkeep adopt` took the stack.

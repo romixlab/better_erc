@@ -5,10 +5,6 @@ check = "BOM-14"
 subjects = ["board mux-1_swapped_signals"]
 
 [[finding]]
-check = "BOM-4"
-subjects = ["net /+3V3", "part R1", "part R2"]
-
-[[finding]]
 check = "CONN-2"
 subjects = ["net /DEBUG_TX", "pin J1.1", "pin U1.12"]
 
