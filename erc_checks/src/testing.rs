@@ -38,15 +38,20 @@ fn case_dir(schematic: &str) -> std::path::PathBuf {
     }
 }
 
-/// The report of `check` alone on the test schematic `<schematic>.kicad_sch` with these options
-pub fn report_with(check: &'static dyn Check, schematic: &str, opts: &RunOptions) -> crate::Report {
-    let imported = erc_kicad::project::read(
+/// The design of the test schematic `<schematic>.kicad_sch`, with its board file when it has one
+pub fn design(schematic: &str) -> erc_model::Design {
+    erc_kicad::project::read(
         &DirFiles(case_dir(schematic)),
         &format!("{schematic}.kicad_sch"),
         &ImportOptions::default(),
     )
-    .unwrap();
-    run_with(&[check], &imported.design, opts).unwrap()
+    .unwrap()
+    .design
+}
+
+/// The report of `check` alone on the test schematic `<schematic>.kicad_sch` with these options
+pub fn report_with(check: &'static dyn Check, schematic: &str, opts: &RunOptions) -> crate::Report {
+    run_with(&[check], &design(schematic), opts).unwrap()
 }
 
 /// The fingerprints of what `check` finds on a schematic given as its text, sorted

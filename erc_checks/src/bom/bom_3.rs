@@ -203,4 +203,29 @@ mod tests {
             ["BOM-3:part J4", "BOM-3:part R7"]
         );
     }
+
+    /// The mount type comes from the pads, not the attribute: U1's thermal vias and J1's shell pegs are no
+    /// through-hole pins, J3's plated pins are
+    #[test]
+    fn mount_by_pads() {
+        use erc_analysis::package::{Mount, Package};
+        let design = crate::testing::design("lib-31_mount_attribute");
+        let b = &design.boards[0];
+        let mounts: Vec<(&str, Option<Mount>)> = (0..b.parts.len())
+            .map(erc_model::PartId::from_index)
+            .map(|p| {
+                (
+                    b.part(p).designator.as_str(),
+                    Package::of(b, p).and_then(|k| k.mount),
+                )
+            })
+            .collect();
+        let tht: Vec<&str> = mounts
+            .iter()
+            .filter(|m| m.1 == Some(Mount::Tht))
+            .map(|m| m.0)
+            .collect();
+        assert_eq!(tht, ["J2", "J3"]);
+        assert!(mounts.iter().all(|m| m.1.is_some()), "{mounts:?}");
+    }
 }

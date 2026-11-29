@@ -1,0 +1,223 @@
+board lib-31_mount_attribute
+fp J1 lib Fixture:USB_C_Receptacle_ShellPegs value USB side front at 100,115 rot 0 mount through_hole
+fp J1 text F.Fab USB at 100,115 size 1
+fp J1 text F.SilkS J1 at 100,115 size 1
+fp J2 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value HDR2 side front at 115,115 rot 0 mount through_hole
+fp J2 text F.Fab HDR2 at 115,115 size 1
+fp J2 text F.SilkS J2 at 115,115 size 1
+fp J3 lib Fixture:PinHeader_1x02_AttrSmd value HDR2 side front at 130,115 rot 0 mount smd
+fp J3 text F.Fab HDR2 at 130,115 size 1
+fp J3 text F.SilkS J3 at 130,115 size 1
+fp U1 lib Fixture:QFN-2-1EP_ThermalVias value IC3 side front at 100,100 rot 0 mount through_hole
+fp U1 text F.Fab IC3 at 100,100 size 1
+fp U1 text F.SilkS U1 at 100,100 size 1
+fp U2 lib Package_SO:SOIC-3 value IC3 side front at 115,100 rot 0 mount smd
+fp U2 text F.Fab IC3 at 115,100 size 1
+fp U2 text F.SilkS U2 at 115,100 size 1
+fp U3 lib Fixture:QFN-2-1EP_UnmarkedVia value IC3 side front at 130,100 rot 0 mount smd
+fp U3 text F.Fab IC3 at 130,100 size 1
+fp U3 text F.SilkS U3 at 130,100 size 1
+fp U4 lib Fixture:QFN-2-1EP_HeatsinkVia value IC3 side front at 145,100 rot 0 mount smd
+fp U4 text F.Fab IC3 at 145,100 size 1
+fp U4 text F.SilkS U4 at 145,100 size 1
+layout file lib-31_mount_attribute.kicad_pcb
+net unconnected-(J1-GND-PadA1) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(J1-GND-PadA1) kind unconnected
+net unconnected-(J1-SHIELD-PadSH) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(J1-SHIELD-PadSH) kind unconnected
+net unconnected-(J1-VBUS-PadA4) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(J1-VBUS-PadA4) kind unconnected
+net unconnected-(J2-Pin_1-Pad1) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(J2-Pin_1-Pad1) kind unconnected
+net unconnected-(J2-Pin_2-Pad2) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(J2-Pin_2-Pad2) kind unconnected
+net unconnected-(J3-Pin_1-Pad1) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(J3-Pin_1-Pad1) kind unconnected
+net unconnected-(J3-Pin_2-Pad2) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(J3-Pin_2-Pad2) kind unconnected
+net unconnected-(U1-GND-Pad3) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U1-GND-Pad3) kind unconnected
+net unconnected-(U1-IO-Pad2) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U1-IO-Pad2) kind unconnected
+net unconnected-(U1-VDD-Pad1) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U1-VDD-Pad1) kind unconnected
+net unconnected-(U2-GND-Pad3) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U2-GND-Pad3) kind unconnected
+net unconnected-(U2-IO-Pad2) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U2-IO-Pad2) kind unconnected
+net unconnected-(U2-VDD-Pad1) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U2-VDD-Pad1) kind unconnected
+net unconnected-(U3-GND-Pad3) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U3-GND-Pad3) kind unconnected
+net unconnected-(U3-IO-Pad2) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U3-IO-Pad2) kind unconnected
+net unconnected-(U3-VDD-Pad1) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U3-VDD-Pad1) kind unconnected
+net unconnected-(U4-GND-Pad3) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U4-GND-Pad3) kind unconnected
+net unconnected-(U4-IO-Pad2) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U4-IO-Pad2) kind unconnected
+net unconnected-(U4-VDD-Pad1) class = Default @ sch lib-31_mount_attribute.kicad_sch note "effective net class"
+net unconnected-(U4-VDD-Pad1) kind unconnected
+pad J1 "" kind np_thru_hole shape circle at 97.1,112.4 rot 0 size 0.65,0.65 drill 0.65,0.65 layers *.Cu,*.Mask
+pad J1 A1 kind smd shape rect at 100.5,111.3 rot 0 size 0.3,1.1 layers F.Cu,F.Paste,F.Mask
+pad J1 A4 kind smd shape rect at 99.5,111.3 rot 0 size 0.3,1.1 layers F.Cu,F.Paste,F.Mask
+pad J1 SH #2 kind thru_hole shape oval at 104.3,111.9 rot 0 size 1,2.1 drill 0.6,1.7 layers *.Cu,*.Mask func SHIELD
+pad J1 SH kind thru_hole shape oval at 95.7,111.9 rot 0 size 1,2.1 drill 0.6,1.7 layers *.Cu,*.Mask func SHIELD
+pad J2 1 kind thru_hole shape rect at 115,115 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask
+pad J2 2 kind thru_hole shape oval at 115,117.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask
+pad J3 1 kind thru_hole shape rect at 130,115 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask
+pad J3 2 kind thru_hole shape oval at 130,117.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask
+pad U1 "" kind smd shape rect at 100,100 rot 0 size 0.7,0.7 layers F.Paste
+pad U1 1 kind smd shape rect at 98.6,100 rot 0 size 0.6,0.25 layers F.Cu,F.Paste,F.Mask
+pad U1 2 kind smd shape rect at 101.4,100 rot 0 size 0.6,0.25 layers F.Cu,F.Paste,F.Mask
+pad U1 3 #2 kind smd shape rect at 100,100 rot 0 size 1.7,1.7 layers F.Cu,F.Paste,F.Mask
+pad U1 3 #3 kind thru_hole shape circle at 100.5,100 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu,*.Mask
+pad U1 3 kind thru_hole shape circle at 99.5,100 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu,*.Mask
+pad U2 1 kind smd shape rect at 112.5,100 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 2 kind smd shape rect at 117.5,99.4 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 3 kind smd shape rect at 117.5,100.6 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U3 "" #2 kind smd shape rect at 130,100 rot 0 size 0.7,0.7 layers F.Paste
+pad U3 "" #3 kind thru_hole shape circle at 130.5,100 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu,*.Mask
+pad U3 "" kind thru_hole shape circle at 129.5,100 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu,*.Mask
+pad U3 1 kind smd shape rect at 128.6,100 rot 0 size 0.6,0.25 layers F.Cu,F.Paste,F.Mask
+pad U3 2 kind smd shape rect at 131.4,100 rot 0 size 0.6,0.25 layers F.Cu,F.Paste,F.Mask
+pad U3 3 kind smd shape rect at 130,100 rot 0 size 1.7,1.7 layers F.Cu,F.Paste,F.Mask
+pad U4 "" kind smd shape rect at 145,100 rot 0 size 0.7,0.7 layers F.Paste
+pad U4 1 kind smd shape rect at 143.6,100 rot 0 size 0.6,0.25 layers F.Cu,F.Paste,F.Mask
+pad U4 2 kind smd shape rect at 146.4,100 rot 0 size 0.6,0.25 layers F.Cu,F.Paste,F.Mask
+pad U4 3 #2 kind smd shape rect at 145,100 rot 0 size 1.7,1.7 layers F.Cu,F.Paste,F.Mask
+pad U4 3 #3 kind thru_hole shape circle at 145.5,100 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu,*.Mask prop pad_prop_heatsink
+pad U4 3 kind thru_hole shape circle at 144.5,100 rot 0 size 0.5,0.5 drill 0.2,0.2 layers *.Cu,*.Mask prop pad_prop_heatsink
+part J1 field Footprint = Fixture:USB_C_Receptacle_ShellPegs @ sch lib-31_mount_attribute.kicad_sch
+part J1 field Value = USB @ sch lib-31_mount_attribute.kicad_sch
+part J1 flag dnp = no @ sch lib-31_mount_attribute.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lib-31_mount_attribute.kicad_sch
+part J1 flag in_bom = yes @ sch lib-31_mount_attribute.kicad_sch
+part J1 flag on_board = yes @ sch lib-31_mount_attribute.kicad_sch
+part J1 lib Fixture:USB sheet / symbol Fixture:USB
+part J1 unit 1 sheet / uuid 1b310000-0000-4000-8000-000000000018 line 73 at 30,70 rot 0
+part J1 value = text USB @ sch lib-31_mount_attribute.kicad_sch note "from the Value field"
+part J2 field Footprint = Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical @ sch lib-31_mount_attribute.kicad_sch
+part J2 field Value = HDR2 @ sch lib-31_mount_attribute.kicad_sch
+part J2 flag dnp = no @ sch lib-31_mount_attribute.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lib-31_mount_attribute.kicad_sch
+part J2 flag in_bom = yes @ sch lib-31_mount_attribute.kicad_sch
+part J2 flag on_board = yes @ sch lib-31_mount_attribute.kicad_sch
+part J2 lib Fixture:HDR2 sheet / symbol Fixture:HDR2
+part J2 unit 1 sheet / uuid 1b310000-0000-4000-8000-000000000022 line 81 at 70,70 rot 0
+part J2 value = text HDR2 @ sch lib-31_mount_attribute.kicad_sch note "from the Value field"
+part J3 field Footprint = Fixture:PinHeader_1x02_AttrSmd @ sch lib-31_mount_attribute.kicad_sch
+part J3 field Value = HDR2 @ sch lib-31_mount_attribute.kicad_sch
+part J3 flag dnp = no @ sch lib-31_mount_attribute.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lib-31_mount_attribute.kicad_sch
+part J3 flag in_bom = yes @ sch lib-31_mount_attribute.kicad_sch
+part J3 flag on_board = yes @ sch lib-31_mount_attribute.kicad_sch
+part J3 lib Fixture:HDR2 sheet / symbol Fixture:HDR2
+part J3 unit 1 sheet / uuid 1b310000-0000-4000-8000-000000000025 line 88 at 110,70 rot 0
+part J3 value = text HDR2 @ sch lib-31_mount_attribute.kicad_sch note "from the Value field"
+part U1 field Footprint = Fixture:QFN-2-1EP_ThermalVias @ sch lib-31_mount_attribute.kicad_sch
+part U1 field Value = IC3 @ sch lib-31_mount_attribute.kicad_sch
+part U1 flag dnp = no @ sch lib-31_mount_attribute.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lib-31_mount_attribute.kicad_sch
+part U1 flag in_bom = yes @ sch lib-31_mount_attribute.kicad_sch
+part U1 flag on_board = yes @ sch lib-31_mount_attribute.kicad_sch
+part U1 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U1 unit 1 sheet / uuid 1b310000-0000-4000-8000-000000000002 line 41 at 30,30 rot 0
+part U1 value = text IC3 @ sch lib-31_mount_attribute.kicad_sch note "from the Value field"
+part U2 field Footprint = Package_SO:SOIC-3 @ sch lib-31_mount_attribute.kicad_sch
+part U2 field Value = IC3 @ sch lib-31_mount_attribute.kicad_sch
+part U2 flag dnp = no @ sch lib-31_mount_attribute.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lib-31_mount_attribute.kicad_sch
+part U2 flag in_bom = yes @ sch lib-31_mount_attribute.kicad_sch
+part U2 flag on_board = yes @ sch lib-31_mount_attribute.kicad_sch
+part U2 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U2 unit 1 sheet / uuid 1b310000-0000-4000-8000-000000000006 line 49 at 70,30 rot 0
+part U2 value = text IC3 @ sch lib-31_mount_attribute.kicad_sch note "from the Value field"
+part U3 field Footprint = Fixture:QFN-2-1EP_UnmarkedVia @ sch lib-31_mount_attribute.kicad_sch
+part U3 field Value = IC3 @ sch lib-31_mount_attribute.kicad_sch
+part U3 flag dnp = no @ sch lib-31_mount_attribute.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lib-31_mount_attribute.kicad_sch
+part U3 flag in_bom = yes @ sch lib-31_mount_attribute.kicad_sch
+part U3 flag on_board = yes @ sch lib-31_mount_attribute.kicad_sch
+part U3 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U3 unit 1 sheet / uuid 1b310000-0000-4000-8000-000000000010 line 57 at 110,30 rot 0
+part U3 value = text IC3 @ sch lib-31_mount_attribute.kicad_sch note "from the Value field"
+part U4 field Footprint = Fixture:QFN-2-1EP_HeatsinkVia @ sch lib-31_mount_attribute.kicad_sch
+part U4 field Value = IC3 @ sch lib-31_mount_attribute.kicad_sch
+part U4 flag dnp = no @ sch lib-31_mount_attribute.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lib-31_mount_attribute.kicad_sch
+part U4 flag in_bom = yes @ sch lib-31_mount_attribute.kicad_sch
+part U4 flag on_board = yes @ sch lib-31_mount_attribute.kicad_sch
+part U4 lib Fixture:IC3 sheet / symbol Fixture:IC3
+part U4 unit 1 sheet / uuid 1b310000-0000-4000-8000-000000000014 line 65 at 150,30 rot 0
+part U4 value = text IC3 @ sch lib-31_mount_attribute.kicad_sch note "from the Value field"
+pin J1 A1 name GND unit 1 net unconnected-(J1-GND-PadA1)
+pin J1 A1 type = passive @ sch lib-31_mount_attribute.kicad_sch
+pin J1 A4 name VBUS unit 1 net unconnected-(J1-VBUS-PadA4)
+pin J1 A4 type = passive @ sch lib-31_mount_attribute.kicad_sch
+pin J1 SH name SHIELD unit 1 net unconnected-(J1-SHIELD-PadSH)
+pin J1 SH type = passive @ sch lib-31_mount_attribute.kicad_sch
+pin J2 1 name Pin_1 unit 1 net unconnected-(J2-Pin_1-Pad1)
+pin J2 1 type = passive @ sch lib-31_mount_attribute.kicad_sch
+pin J2 2 name Pin_2 unit 1 net unconnected-(J2-Pin_2-Pad2)
+pin J2 2 type = passive @ sch lib-31_mount_attribute.kicad_sch
+pin J3 1 name Pin_1 unit 1 net unconnected-(J3-Pin_1-Pad1)
+pin J3 1 type = passive @ sch lib-31_mount_attribute.kicad_sch
+pin J3 2 name Pin_2 unit 1 net unconnected-(J3-Pin_2-Pad2)
+pin J3 2 type = passive @ sch lib-31_mount_attribute.kicad_sch
+pin U1 1 name VDD unit 1 net unconnected-(U1-VDD-Pad1)
+pin U1 1 type = power_in @ sch lib-31_mount_attribute.kicad_sch
+pin U1 2 name IO unit 1 net unconnected-(U1-IO-Pad2)
+pin U1 2 type = bidirectional @ sch lib-31_mount_attribute.kicad_sch
+pin U1 3 name GND unit 1 net unconnected-(U1-GND-Pad3)
+pin U1 3 type = power_in @ sch lib-31_mount_attribute.kicad_sch
+pin U2 1 name VDD unit 1 net unconnected-(U2-VDD-Pad1)
+pin U2 1 type = power_in @ sch lib-31_mount_attribute.kicad_sch
+pin U2 2 name IO unit 1 net unconnected-(U2-IO-Pad2)
+pin U2 2 type = bidirectional @ sch lib-31_mount_attribute.kicad_sch
+pin U2 3 name GND unit 1 net unconnected-(U2-GND-Pad3)
+pin U2 3 type = power_in @ sch lib-31_mount_attribute.kicad_sch
+pin U3 1 name VDD unit 1 net unconnected-(U3-VDD-Pad1)
+pin U3 1 type = power_in @ sch lib-31_mount_attribute.kicad_sch
+pin U3 2 name IO unit 1 net unconnected-(U3-IO-Pad2)
+pin U3 2 type = bidirectional @ sch lib-31_mount_attribute.kicad_sch
+pin U3 3 name GND unit 1 net unconnected-(U3-GND-Pad3)
+pin U3 3 type = power_in @ sch lib-31_mount_attribute.kicad_sch
+pin U4 1 name VDD unit 1 net unconnected-(U4-VDD-Pad1)
+pin U4 1 type = power_in @ sch lib-31_mount_attribute.kicad_sch
+pin U4 2 name IO unit 1 net unconnected-(U4-IO-Pad2)
+pin U4 2 type = bidirectional @ sch lib-31_mount_attribute.kicad_sch
+pin U4 3 name GND unit 1 net unconnected-(U4-GND-Pad3)
+pin U4 3 type = power_in @ sch lib-31_mount_attribute.kicad_sch
+sheet / name "" file lib-31_mount_attribute.kicad_sch uuid /
+source file lib-31_mount_attribute.kicad_pcb
+source file lib-31_mount_attribute.kicad_sch
+source tool kicad
+source version 8.0
+symbol Fixture:HDR2 description "Pin header"
+symbol Fixture:HDR2 field Description "Pin header"
+symbol Fixture:HDR2 field Reference J
+symbol Fixture:HDR2 field Value HDR2
+symbol Fixture:HDR2 hash c1fdd6fbe6224157
+symbol Fixture:HDR2 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Fixture:HDR2 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Fixture:HDR2 units 1
+symbol Fixture:IC3 description "Integrated circuit"
+symbol Fixture:IC3 field Description "Integrated circuit"
+symbol Fixture:IC3 field Reference U
+symbol Fixture:IC3 field Value IC3
+symbol Fixture:IC3 hash 6f15e4bca5e251b7
+symbol Fixture:IC3 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Fixture:IC3 pin 2 unit 1 body 1 name IO type bidirectional style line
+symbol Fixture:IC3 pin 3 unit 1 body 1 name GND type power_in style line
+symbol Fixture:IC3 units 1
+symbol Fixture:USB description "USB-C receptacle"
+symbol Fixture:USB field Description "USB-C receptacle"
+symbol Fixture:USB field Reference J
+symbol Fixture:USB field Value USB
+symbol Fixture:USB hash 869b2d20e79e7a96
+symbol Fixture:USB pin A1 unit 1 body 1 name GND type passive style line
+symbol Fixture:USB pin A4 unit 1 body 1 name VBUS type passive style line
+symbol Fixture:USB pin SH unit 1 body 1 name SHIELD type passive style line
+symbol Fixture:USB units 1

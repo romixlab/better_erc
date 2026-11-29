@@ -1,9 +1,10 @@
 //! Packages: what a part's footprint says about how it is assembled. The footprint name gives the case size of a
 //! chip part (`R_0402_1005Metric` is an 0402) and the mount type (`Resistor_SMD`, `PinHeader_1x04_P2.54mm`,
-//! `TO-220-3_Vertical`); the board file, when it was read, says the mount type for sure (`attr smd` or
-//! `through_hole`) and the side a footprint sits on.
+//! `TO-220-3_Vertical`); the board file, when it was read, says the side a footprint sits on and, through its pads,
+//! the mount type for sure ([`PadMount`]). The footprint's own attribute (`attr smd` or `through_hole`) comes from
+//! the library and is often wrong: a QFN with thermal vias or a USB-C receptacle with shell pegs marked through-hole.
 
-use erc_model::layout::Side;
+use erc_model::layout::{Footprint, Layout, Pad, Side};
 use erc_model::{Board, PartId};
 use serde::{Deserialize, Serialize};
 
@@ -32,7 +33,8 @@ pub struct Package {
     pub name: String,
     /// The imperial case code of a chip part (`0402`), from the name
     pub size: Option<&'static str>,
-    /// SMD or through-hole: the board file's attribute when it was read, else the name's reading
+    /// SMD or through-hole: the footprint's pads when the board file was read and the footprint is in the BOM,
+    /// else its attribute, else the name's reading
     pub mount: Option<Mount>,
     /// The side of the board, when the board file was read
     pub side: Option<Side>,
@@ -161,24 +163,31 @@ impl Package {
         })
     }
 
-    /// A part's package: its Footprint field, with the board file's mount attribute and side when the layout was
-    /// read and has the part's footprint
+    /// A part's package: its Footprint field, with the board file's side and mount type (by the pads, else the
+    /// attribute) when the layout was read and has the part's footprint
     pub fn of(board: &Board, part: PartId) -> Option<Package> {
         let field = board.part(part).field("Footprint").unwrap_or("");
-        let footprint = board
-            .layout
-            .as_ref()
-            .and_then(|l| l.footprints.iter().find(|f| f.part == Some(part)));
+        let placed = board.layout.as_ref().and_then(|l| {
+            l.footprints
+                .iter()
+                .find(|f| f.part == Some(part))
+                .map(|f| (l, f))
+        });
         let mut p = match Package::from_footprint(field) {
             Some(p) => p,
-            None => Package::from_footprint(&footprint?.lib_id)?,
+            None => Package::from_footprint(&placed?.1.lib_id)?,
         };
-        if let Some(f) = footprint {
+        if let Some((layout, f)) = placed {
             p.side = Some(f.side);
-            match f.attrs.mount.as_deref() {
-                Some("smd") => p.mount = Some(Mount::Smd),
-                Some("through_hole") => p.mount = Some(Mount::Tht),
-                _ => {}
+            // A footprint left out of the BOM (a test point, a net tie, a logo) is not assembled: its pads say
+            // nothing about a soldering step
+            let assembled = !f.attrs.exclude_from_bom && !f.attrs.board_only;
+            if let Some(m) = PadMount::of(layout, f)
+                .filter(|_| assembled)
+                .map(|r| r.mount)
+                .or_else(|| attribute_mount(f))
+            {
+                p.mount = Some(m);
             }
         }
         Some(p)
@@ -187,6 +196,148 @@ impl Package {
     /// The case size when there is one, else the footprint name: what tells two packages of one value apart
     pub fn short(&self) -> &str {
         self.size.unwrap_or(&self.name)
+    }
+}
+
+/// The mount type a footprint's attribute claims (`attr smd`, `attr through_hole`); `None` when unspecified
+pub fn attribute_mount(f: &Footprint) -> Option<Mount> {
+    match f.attrs.mount.as_deref() {
+        Some("smd") => Some(Mount::Smd),
+        Some("through_hole") => Some(Mount::Tht),
+        _ => None,
+    }
+}
+
+/// Why a plated through-hole pad does not make its footprint through-hole
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum NotSoldered {
+    /// A via of an exposed or thermal pad: the number of an SMD pad, or a small drill inside one
+    ThermalVia,
+    /// A shell, shield or mounting peg: a shield or mount number or pin name (`SH`, `S1`, `MP`, `SHIELD`), an
+    /// unnumbered pad, or KiCad's mechanical or castellated fabrication property
+    Peg,
+}
+
+impl NotSoldered {
+    /// How a finding names pads of this kind (`thermal vias`)
+    pub fn name(self) -> &'static str {
+        match self {
+            NotSoldered::ThermalVia => "thermal vias",
+            NotSoldered::Peg => "shell or mounting pegs",
+        }
+    }
+}
+
+/// A plated through-hole pad the mount type leaves out
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PegPad {
+    /// The pad number, empty for an unnumbered pad
+    pub number: String,
+    /// Why it does not count
+    pub why: NotSoldered,
+    /// KiCad's fabrication property says so too (`pad_prop_heatsink`, `pad_prop_mechanical`,
+    /// `pad_prop_castellated`), so KiCad's DRC also leaves the pad out of its footprint type check
+    pub marked: bool,
+}
+
+/// A footprint's mount type read from its pads: through-hole when at least one soldered pin is a plated
+/// through-hole pad, else SMD when it has a numbered SMD copper pad. A footprint with SMD pins and through-hole
+/// shell pegs is SMD: the pegs go through the board as pin-in-paste in the same reflow pass
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PadMount {
+    /// What the pads say
+    pub mount: Mount,
+    /// The numbers of the soldered plated through-hole pads, in pad order, each once
+    pub through: Vec<String>,
+    /// The plated through-hole pads left out, in pad order
+    pub left_out: Vec<PegPad>,
+}
+
+/// Number prefixes and pin names of shields, shells and mounting pegs; a number may add digits (`S1`, `MP2`)
+const PEG_WORDS: &[&str] = &[
+    "S", "SH", "SHLD", "SHIELD", "SHELL", "MP", "MH", "MNT", "MOUNT", "CASE",
+];
+
+/// The largest drill that counts as a thermal via inside an SMD pad, nm
+const THERMAL_VIA_DRILL_MAX_NM: i64 = 500_000;
+
+/// `SH`, `S1`, `MP2`, `shield`: a peg word with digits after it, or a pin name that is one
+fn peg_name(text: &str) -> bool {
+    let base = text.trim_end_matches(|c: char| c.is_ascii_digit());
+    PEG_WORDS.iter().any(|w| base.eq_ignore_ascii_case(w))
+}
+
+fn on_copper(pad: &Pad) -> bool {
+    pad.layers.iter().any(|l| l.ends_with(".Cu"))
+}
+
+/// `pt` lies inside the pad's rectangle (its rotation counted the way KiCad turns pads, y down)
+fn inside(pad: &Pad, pt: erc_model::layout::Pt) -> bool {
+    let (dx, dy) = ((pt.x - pad.at.x) as f64, (pt.y - pad.at.y) as f64);
+    let (sin, cos) = pad.rotation.to_radians().sin_cos();
+    let (lx, ly) = (dx * cos - dy * sin, dx * sin + dy * cos);
+    lx.abs() <= pad.size.x as f64 / 2.0 && ly.abs() <= pad.size.y as f64 / 2.0
+}
+
+impl PadMount {
+    /// The mount type of a placed footprint by its pads; `None` when it has no soldered pad (a mounting hole, a
+    /// logo)
+    pub fn of(layout: &Layout, f: &Footprint) -> Option<PadMount> {
+        let pads: Vec<&Pad> = f.pads.iter().map(|id| layout.pad(*id)).collect();
+        let smd: Vec<&Pad> = pads
+            .iter()
+            .copied()
+            .filter(|p| p.kind == "smd" && on_copper(p))
+            .collect();
+        let mut through: Vec<String> = Vec::new();
+        let mut left_out = Vec::new();
+        for pad in pads.iter().filter(|p| p.kind == "thru_hole") {
+            let property = pad.property.as_deref().unwrap_or("");
+            let marked = matches!(
+                property,
+                "pad_prop_heatsink" | "pad_prop_mechanical" | "pad_prop_castellated"
+            );
+            let small = pad
+                .drill
+                .is_some_and(|d| d.x.max(d.y) <= THERMAL_VIA_DRILL_MAX_NM);
+            let why = if property == "pad_prop_mechanical"
+                || peg_name(&pad.number)
+                || pad.pin_function.as_deref().is_some_and(peg_name)
+            {
+                Some(NotSoldered::Peg)
+            } else if property == "pad_prop_heatsink"
+                || smd
+                    .iter()
+                    .any(|s| s.number == pad.number || (small && inside(s, pad.at)))
+            {
+                Some(NotSoldered::ThermalVia)
+            } else if marked || pad.number.is_empty() {
+                Some(NotSoldered::Peg)
+            } else {
+                None
+            };
+            match why {
+                Some(why) => left_out.push(PegPad {
+                    number: pad.number.clone(),
+                    why,
+                    marked,
+                }),
+                None if !through.contains(&pad.number) => through.push(pad.number.clone()),
+                None => {}
+            }
+        }
+        let mount = if !through.is_empty() {
+            Mount::Tht
+        } else if smd.iter().any(|p| !p.number.is_empty()) {
+            Mount::Smd
+        } else {
+            return None;
+        };
+        Some(PadMount {
+            mount,
+            through,
+            left_out,
+        })
     }
 }
 

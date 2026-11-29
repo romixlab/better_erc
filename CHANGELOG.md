@@ -28,6 +28,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- BOM-3 takes the mount type from the board's pads: thermal vias and shell pegs no longer make a part THT.
 - DRAW-40 skips a power stub's one bend into its symbol, and says bends, extra length and the redraw in words.
 - `drawing.pin_lead` defaults to 1.27 mm (50 mil): DRAW-41 passes a 1.27 mm run out of a pin, DRAW-29 a 1.27 mm gap.
 - BOM-1 pairs only values of one case size, power, voltage, tolerance and dielectric: parts one part could replace.

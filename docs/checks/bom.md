@@ -110,8 +110,10 @@ Often the odd part is there by accident and has an SMT or same-size twin.
 
 **How to check.** Group footprints by package size and mount type from the footprint name or library data; report
 minorities. better_erc (`erc_checks/src/bom/bom_3.rs`, `erc_analysis::package`) reads each fitted part's footprint:
-the chip case size (`R_0402_1005Metric` is 0402), SMD or through-hole (from the name, or the board file's attribute
-when it was read) and the side (board file). Among the fitted parts it reports the minority mount type, each minority
+the chip case size (`R_0402_1005Metric` is 0402), SMD or through-hole and the side (board file). With the board
+file, the pads give the mount type: through-hole only when a soldered pin is a plated through-hole pad, so thermal vias
+and shell pegs do not count (`LIB-31` lists them). Without it, or for a footprint left out of the BOM, the footprint's
+attribute or name gives it. Among the fitted parts it reports the minority mount type, each minority
 case size, each minority connector family (the footprint name up to its part number, with the pitch: `JST_PH
 P2.00mm`, `PinHeader P2.54mm`; only connectors whose family is a choice, not USB, HDMI, RJ45, card or coax), and the
 minority side; a minority is a group of at most `minority` (0.2) of its kind. A part in two minorities (a THT header
