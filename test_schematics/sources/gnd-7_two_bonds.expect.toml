@@ -1,0 +1,41 @@
+# What better_erc finds on gnd-7_two_bonds.kicad_sch (erc_checks/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board gnd-7_two_bonds"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net VBUS"]
+
+[[finding]]
+check = "GND-3"
+subjects = ["net /AGND", "net GND"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board gnd-7_two_bonds"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /AGND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net Chassis"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net VBUS"]
+
+[[finding]]
+check = "USB-16"
+subjects = ["part J1", "pin J1.A9"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /AGND", "pin R2.2"]

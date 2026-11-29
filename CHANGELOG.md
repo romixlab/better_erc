@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- GND-7 with `metal_chassis`: a chassis net bonded to signal grounds at more than one point is a finding.
 - GND-7 judges shields against `grounds.enclosure`; a series part on a shield is a finding. USB-4 leaves that to GND-7.
 - BOM-4 needs 4 resistors, a common array value and case, and parts within `spread_max` (10 mm) on the layout.
 - DRAW-32: a note's kind comes from its box colour or a `Kind:` prefix; Cost is a kind; cost lines and unbolded headings pass.

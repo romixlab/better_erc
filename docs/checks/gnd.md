@@ -236,6 +236,12 @@ to it by a 0 Ω link, or reaches it only through a resistor, capacitor, inductor
 ground at all is left to `CONN-16` and `USB-4`. Separately, a net named `CHASSIS`, `SHIELD`, `EARTH` or `PE` that no
 part joins to a signal ground is a finding in every enclosure.
 
+With `metal_chassis`, better_erc also counts the bonds between each chassis net and the signal grounds. The parts
+across the same two nets form one bond, so a resistor in parallel with a capacitor is one bond, and so is a single net
+tie. More than one bond is a finding that names each bond's parts: the chassis then joins `GND` and `AGND` at two
+points, and shield currents loop between them. The netlist cannot tell two parts across the same two nets apart by
+where they sit, so those always count as one bond.
+
 **Fix.** Put the shield and case bond pins on the wanted net at the connector, with several vias. With a chassis
 net, join it to `GND` at one point near the connectors.
 

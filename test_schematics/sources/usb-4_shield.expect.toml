@@ -26,6 +26,10 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "GND-7"
+subjects = ["net /CHASSIS"]
+
+[[finding]]
+check = "GND-7"
 subjects = ["net /SHIELD_J1", "part FB1", "pin J1.S1"]
 
 [[finding]]

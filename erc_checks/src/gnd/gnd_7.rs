@@ -2,13 +2,13 @@
 
 use super::{designators, links};
 use crate::meta::*;
-use crate::text::pin_list;
+use crate::text::{and_list, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::access::is_zero_ohm;
 use erc_analysis::connector::is_shell_pin;
-use erc_analysis::power::GroundKind;
+use erc_analysis::power::{GroundKind, Joint};
 use erc_model::{NetId, PartClass, PartId, PinId};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Gnd7;
 
@@ -57,7 +57,8 @@ impl Check for Gnd7 {
         &META
     }
 
-    /// A chassis or earth net that no fitted part joins to a signal ground (floating); then each connector shell
+    /// A chassis or earth net that no fitted part joins to a signal ground (floating), and with `metal_chassis`
+    /// one joined at more than one point ([`bonds`]); then each connector shell
     /// pin, and with a metal case each mounting-hole pad on a net, that does not reach its ground directly:
     /// `GND` for `none` and `metal_ground`, the chassis net for `metal_chassis`. A net tie, jumper or 0 Ω is
     /// direct; a resistor, capacitor, inductor or ferrite in series is a finding, which a project that wants one
@@ -72,16 +73,33 @@ impl Check for Gnd7 {
             if !matches!(g.kind, GroundKind::Chassis | GroundKind::Earth) {
                 continue;
             }
-            let joined = power.ground_links.iter().any(|l| {
-                l.grounds.contains(net)
-                    && l.grounds.iter().any(|o| {
-                        power
-                            .grounds
-                            .get(o)
-                            .is_some_and(|og| signal_ground(og.kind))
+            let bonds = bonds(cx, *net);
+            if chassis && bonds.len() > 1 {
+                let list: Vec<String> = bonds
+                    .iter()
+                    .map(|parts| {
+                        parts
+                            .iter()
+                            .map(|p| b.part(*p).designator.as_str())
+                            .collect::<Vec<_>>()
+                            .join(" ‖ ")
                     })
-            });
-            if joined {
+                    .collect();
+                out.push(
+                    cx.finding(&META)
+                        .net(*net)
+                        .parts(bonds.iter().flatten().copied())
+                        .message(format!(
+                            "{} joins signal ground at {} points ({}): shield and ESD currents loop between them through the ground plane",
+                            b.net(*net).name,
+                            bonds.len(),
+                            and_list(&list)
+                        ))
+                        .fix("keep one bond between the chassis net and GND, near the connectors")
+                        .build(),
+                );
+            }
+            if !bonds.is_empty() {
                 continue;
             }
             out.push(
@@ -148,6 +166,23 @@ impl Check for Gnd7 {
         }
         out
     }
+}
+
+/// The bonds between the chassis or earth net `net` and the signal grounds: the parts across the same pair of
+/// nets form one bond (R ‖ C), a part with more than two pins (an IC, a connector) is none
+fn bonds(cx: &Ctx, net: NetId) -> Vec<Vec<PartId>> {
+    let power = cx.power();
+    let mut by_pair: BTreeMap<BTreeSet<NetId>, Vec<PartId>> = BTreeMap::new();
+    for l in &power.ground_links {
+        let signal = l
+            .grounds
+            .iter()
+            .any(|o| power.grounds.get(o).is_some_and(|g| signal_ground(g.kind)));
+        if l.joint != Joint::Part && l.grounds.contains(&net) && signal {
+            by_pair.entry(l.grounds.clone()).or_default().push(l.part);
+        }
+    }
+    by_pair.into_values().collect()
 }
 
 /// How `net` reaches the ground it must go to: a chassis or earth net when `chassis`, else a signal ground
@@ -236,6 +271,23 @@ mod tests {
                 "GND-7:net Chassis|part C2|part R1|pin H2.1",
                 "GND-7:net Chassis|part C2|part R1|pin J2.S1"
             ]
+        );
+    }
+
+    #[test]
+    fn chassis_bonded_once() {
+        let mut opts = RunOptions::default();
+        opts.config
+            .set_text("grounds.enclosure", "metal_chassis")
+            .expect("a word of grounds.enclosure");
+        assert_eq!(
+            fingerprints_with(&super::Gnd7, "gnd-7_two_bonds", &opts),
+            ["GND-7:net Chassis|part C1|part R1|part R2"]
+        );
+        assert_eq!(
+            crate::testing::fingerprints(&super::Gnd7, "gnd-7_two_bonds"),
+            Vec::<String>::new(),
+            "only metal_chassis counts bonds"
         );
     }
 
