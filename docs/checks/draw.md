@@ -657,8 +657,14 @@ are read where a power symbol ends them, or among pins of one part tied without 
 part of the tie. Candidates are drawn the way the guide asks: each starts with the pin lead (`drawing.pin_lead`,
 its bend counted) and enters the symbol along its axis with a lead; a straight drop ends level with the tie's own
 symbol, so it stays on the section's power or ground row; a candidate touching another net's wire is dropped. Report the drawn cost and
-the cheapest candidate with its cost ("straight drop from D2..D4 to a
-second GND: 16 instead of 19"). A suggestion only: the candidates ignore parts that would have to move.
+the cheapest candidate in words: the drawn tie's bends and wire length, how much longer it is than the shortest
+route, and the redraw with its own bends and length ("wire of GND at x 86.36 y 72.39 has 3 bends and 80.01 mm of
+wire, 44.45 mm more than the shortest route; a straight drop from U1.5,6,7 to GND has 2 bends and 15.24 mm"). A
+suggestion only: the candidates ignore parts that would have to move.
+
+A power or ground stub, one pin wired to one symbol, may bend once right where the wire into its symbol starts.
+That bend often lifts the symbol clear of a pin name or a field, so it is not counted. For example, a wire that
+leaves U905.2 to the right and turns up into the `+VIO` symbol has no counted bend and is no finding.
 A shared rail wire (several parts joined on one power wire with one symbol, as on a clamp or LDO rail) is weighed
 against a straight drop per part like any other tie: both drawings are fine, the cheaper wins (Roman, 31 Oct 2026).
 

@@ -305,16 +305,36 @@ fn crossing(a: Seg, b: Seg) -> Option<Pt> {
 }
 
 /// Bends of a drawn tie: points where exactly two wires end, across each other
-fn bends(scene: &Scene, wires: &[usize]) -> usize {
+fn bends(scene: &Scene, wires: &[usize]) -> Vec<Pt> {
     let mut ends: BTreeMap<Pt, Vec<bool>> = BTreeMap::new();
     for w in wires.iter().map(|w| &scene.geometry.wires[*w]) {
         for p in [w.a, w.b] {
             ends.entry(p).or_default().push(w.a.x == w.b.x);
         }
     }
-    ends.values()
-        .filter(|e| e.len() == 2 && e[0] != e[1])
-        .count()
+    ends.into_iter()
+        .filter(|(_, e)| e.len() == 2 && e[0] != e[1])
+        .map(|(p, _)| p)
+        .collect()
+}
+
+/// Whether a power or ground stub (one pin to one symbol) bends only once, where the wire into its symbol starts:
+/// that bend often lifts the symbol clear of text, so it is not counted
+fn bend_before_symbol(
+    scene: &Scene,
+    wires: &[usize],
+    bent: &[Pt],
+    gs: &[Group],
+    symbol: &DrawnSymbol,
+) -> bool {
+    let (Some(pin), [corner]) = (symbol.pins.first(), bent) else {
+        return false;
+    };
+    let stub = matches!(gs, [g] if g.pins.len() == 1);
+    stub && wires
+        .iter()
+        .map(|w| &scene.geometry.wires[*w])
+        .any(|w| (w.a == pin.at && w.b == *corner) || (w.b == pin.at && w.a == *corner))
 }
 
 /// Pins of one side of one symbol, in order along that side
@@ -413,6 +433,9 @@ fn lead_kept(path: &[Seg], side: Dir, into: Option<Dir>, step: i64) -> Option<us
 struct Redraw {
     cost: f64,
     what: String,
+    bends: usize,
+    /// Wire length, nm
+    wire: i64,
 }
 
 /// What a candidate is scored against
@@ -487,8 +510,10 @@ fn straight_drops(
     let w = site.w;
     let mut cost = w.symbol * (gs.len() - 1) as f64;
     let mut wire = 0;
+    let mut bends = 0;
     for g in gs {
         let (segs, bent) = g.drop_to(to, row, w.step)?;
+        bends += bent + usize::from(g.pins.len() > 1);
         if site.blocked(&segs) || site.crowded(&segs) {
             return None;
         }
@@ -503,7 +528,9 @@ fn straight_drops(
     let names: Vec<String> = gs.iter().map(Group::name).collect();
     Some(Redraw {
         cost: cost + site.wire_cost(wire),
-        what: format!("straight drop from {} to {rail}", names.join(" and ")),
+        what: format!("a straight drop from {} to {rail}", names.join(" and ")),
+        bends,
+        wire,
     })
 }
 
@@ -513,6 +540,7 @@ fn joined(site: &Site, gs: &[Group], target: Pt, into: Option<Dir>, rail: &str) 
     let (scene, w, tie) = (site.scene, site.w, site.tie);
     let mut cost = 0.0;
     let mut wire = 0;
+    let mut bends = 0;
     for g in gs {
         let (mut segs, a, b) = g.collect(w.step);
         let dist = |p: Pt| (p.x - target.x).abs() + (p.y - target.y).abs();
@@ -524,15 +552,17 @@ fn joined(site: &Site, gs: &[Group], target: Pt, into: Option<Dir>, rail: &str) 
                 || site.crowded(&path)
                 || site.crowded(&segs);
             let cost = w.bend * bent as f64 + crossings(scene, w, tie, &path);
-            (!blocked).then_some((cost, path))
+            (!blocked).then_some((cost, bent, path))
         };
-        let (path_cost, path) = ells(from, target)
+        let (path_cost, bent, path) = ells(from, target)
             .into_iter()
             .filter_map(scored)
             .min_by(|p, q| p.0.total_cmp(&q.0))?;
         cost += path_cost + crossings(scene, w, tie, &segs);
         // The collector's far end is a corner
-        cost += w.bend * usize::from(g.pins.len() > 1) as f64;
+        let corner = usize::from(g.pins.len() > 1);
+        cost += w.bend * corner as f64;
+        bends += bent + corner;
         segs.extend(path);
         wire += length(&segs);
     }
@@ -540,6 +570,8 @@ fn joined(site: &Site, gs: &[Group], target: Pt, into: Option<Dir>, rail: &str) 
     Some(Redraw {
         cost: cost + site.wire_cost(wire),
         what: format!("a direct path to {rail} at {at}"),
+        bends,
+        wire,
     })
 }
 
@@ -587,7 +619,7 @@ fn routed_wires(scene: &Scene, tie: &Tie) -> Vec<usize> {
 /// The tie's scored drawing and its cheapest candidate, when the tie is one this check reads: wires between pins
 /// and a power symbol, or pins of one part tied together. A tie with a label goes on elsewhere and has no known end.
 /// Power and ground ties are looked at with any bend, a signal only past the detour limit: signals may bend more.
-fn judge(scene: &Scene, w: &Weights, t: usize, units: Units) -> Option<(f64, Redraw, f64)> {
+fn judge(scene: &Scene, w: &Weights, t: usize, units: Units) -> Option<Judged> {
     let g = scene.geometry;
     let tie = &scene.ties[t];
     let powers: Vec<usize> = tie
@@ -621,7 +653,10 @@ fn judge(scene: &Scene, w: &Weights, t: usize, units: Units) -> Option<(f64, Red
     let ratio = drawn as f64 / span.max(1) as f64;
     let power = powers.first().map(|s| &g.symbols[*s]);
     let w = &w.of_class(power.map(|s| s.value.as_str()));
-    let bent = bends(scene, &wires);
+    let corners = bends(scene, &wires);
+    let free = power
+        .is_some_and(|s| powers.len() == 1 && bend_before_symbol(scene, &wires, &corners, &gs, s));
+    let bent = corners.len() - usize::from(free);
     if span == 0 || (ratio <= w.max && (power.is_none() || bent == 0)) {
         return None;
     }
@@ -657,7 +692,26 @@ fn judge(scene: &Scene, w: &Weights, t: usize, units: Units) -> Option<(f64, Red
         .into_iter()
         .flatten()
         .min_by(|a, b| a.cost.total_cmp(&b.cost))?;
-    (best.cost + w.min_saving <= cost).then_some((cost, best, ratio))
+    (best.cost + w.min_saving <= cost).then_some(Judged {
+        bends: bent,
+        wire: drawn,
+        span,
+        best,
+    })
+}
+
+/// A tie worth a finding: how it is drawn and the cheaper redraw
+struct Judged {
+    bends: usize,
+    /// Drawn wire length and the Manhattan length of the tie, nm
+    wire: i64,
+    span: i64,
+    best: Redraw,
+}
+
+/// `1 bend`, `3 bends`
+fn bends_text(n: usize) -> String {
+    format!("{n} bend{}", if n == 1 { "" } else { "s" })
 }
 
 impl Check for Draw40 {
@@ -676,7 +730,7 @@ impl Check for Draw40 {
         for scene in cx.scenes() {
             let sheet = sheet_subject(cx, scene);
             for t in 0..scene.ties.len() {
-                let Some((cost, best, ratio)) = judge(scene, &w, t, cx.units()) else {
+                let Some(j) = judge(scene, &w, t, cx.units()) else {
                     continue;
                 };
                 let wire = scene.ties[t].wires[0];
@@ -700,13 +754,7 @@ impl Check for Draw40 {
                         .subject(sheet)
                         .item(sheet, format!("{} ({})", item.name, names.join(", ")))
                         .location(location(scene, item, at))
-                        .message(format!(
-                            "{what} at {} runs {ratio:.1} times its Manhattan length: {} costs {:.0} instead of {:.0}",
-                            cx.units().xy(at.x, at.y),
-                            best.what,
-                            best.cost,
-                            cost
-                        ))
+                        .message(message(cx.units(), &what, at, &j))
                         .fix("redraw the tie the cheaper way")
                         .build(),
                 );
@@ -714,6 +762,26 @@ impl Check for Draw40 {
         }
         out
     }
+}
+
+/// What is wrong with the drawn tie and the redraw, in words: "wire of GND at x 50.8 y 45.72 has 3 bends and 25.4 mm
+/// of wire, 10.16 mm more than the shortest route; a straight drop from U1.5,6,7 to GND has 1 bend and 7.62 mm"
+fn message(units: Units, what: &str, at: Pt, j: &Judged) -> String {
+    let detour = j.wire - j.span;
+    let over = if detour > 0 {
+        format!(", {} more than the shortest route", units.len(detour))
+    } else {
+        String::new()
+    };
+    format!(
+        "{what} at {} has {} and {} of wire{over}; {} has {} and {}",
+        units.xy(at.x, at.y),
+        bends_text(j.bends),
+        units.len(j.wire),
+        j.best.what,
+        bends_text(j.best.bends),
+        units.len(j.best.wire),
+    )
 }
 
 inventory::submit!(Registered(&Draw40));
@@ -746,6 +814,16 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Draw40, "draw-40_power_sideways"),
             ["DRAW-40:item wire of +5V (R1.1)|sheet /"]
+        );
+    }
+
+    /// U1.5 runs right and bends once up into its +5V symbol, U1.7 once down into GND: a bend right before the
+    /// symbol of a one-pin stub is not counted, so neither is a finding
+    #[test]
+    fn one_bend_before_the_symbol() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Draw40, "draw-40_bend_before_symbol"),
+            Vec::<String>::new()
         );
     }
 
