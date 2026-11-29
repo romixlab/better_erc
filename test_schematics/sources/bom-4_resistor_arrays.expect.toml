@@ -2,7 +2,7 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part R1", "part R2", "part R3", "part R4", "part R7", "part R8"]
+subjects = ["part R1", "part R2", "part R3", "part R4", "part R8"]
 
 [[finding]]
 check = "BOM-11"

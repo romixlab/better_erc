@@ -1,10 +1,6 @@
 # What better_erc finds on bom-12_mpn_vs_fields.kicad_sch (erc_checks/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
-check = "BOM-1"
-subjects = ["part R1", "part R4"]
-
-[[finding]]
 check = "BOM-12"
 subjects = ["item C2 Voltage", "part C2"]
 

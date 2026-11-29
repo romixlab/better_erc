@@ -51,6 +51,14 @@ reports two values one step apart in the smallest series that has both (`ESeries
 4.7 kΩ and 5.1 kΩ in E24, 4.99 kΩ and 5.11 kΩ in E96, 1 µF and 2.2 µF in E3, with the parts of both. The role filter
 waits for pin roles (`NET-7`); until then every pair is listed and the ones in dividers and filters are waived.
 
+Two values can become one only if one part can replace both. better_erc therefore pairs only parts of one kind: the
+same case size, power rating, voltage rating, tolerance and dielectric. The case size comes from the `Package` field,
+else from the footprint name. The ratings come from the `Power`, `Voltage`, `Tolerance` and `Dielectric` fields, else
+from the board's defaults (`DEFAULT_R_POWER` and the others), else from the value text (`100nF 50V X7R`). A property
+that one part states and the other does not also keeps them apart. For example, a 1 kΩ 0402 63 mW resistor and a
+1.2 kΩ 0805 500 mW resistor are never paired, and neither are a 1 µF 6.3 V and a 2.2 µF 25 V capacitor in one case.
+The finding names the shared case size (`in 0402`).
+
 **Fix.** Pick one value where the circuit allows; leave dividers and filters alone.
 
 **References.** E series (step sizes per series); B125 rev B change list ("From the VB125A assembly"); B135 rev C
