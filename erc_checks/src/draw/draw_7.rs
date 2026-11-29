@@ -46,4 +46,12 @@ mod tests {
             ["DRAW-7:item R1 body|item wire of THROUGH|sheet /"]
         );
     }
+
+    #[test]
+    fn wire_through_a_one_pin_body() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Draw7, "draw-41_test_points"),
+            ["DRAW-7:item TP4 body|item wire of OVER|sheet /"]
+        );
+    }
 }

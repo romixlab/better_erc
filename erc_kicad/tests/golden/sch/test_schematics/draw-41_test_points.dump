@@ -1,0 +1,99 @@
+board draw-41_test_points
+label / local END at 30.48,63.5 net /END
+label / local HOLE at 30.48,101.6 net /HOLE
+label / local MID at 30.48,50.8 net /MID
+label / local OVER at 30.48,88.9 net /OVER
+label / local PAD at 30.48,76.2 net /PAD
+net /END class = Default @ sch draw-41_test_points.kicad_sch note "effective net class"
+net /END kind named
+net /HOLE class = Default @ sch draw-41_test_points.kicad_sch note "effective net class"
+net /HOLE kind named
+net /MID class = Default @ sch draw-41_test_points.kicad_sch note "effective net class"
+net /MID kind named
+net /OVER class = Default @ sch draw-41_test_points.kicad_sch note "effective net class"
+net /OVER kind named
+net /PAD class = Default @ sch draw-41_test_points.kicad_sch note "effective net class"
+net /PAD kind named
+net unconnected-(H1-Pad1) class = Default @ sch draw-41_test_points.kicad_sch note "effective net class"
+net unconnected-(H1-Pad1) kind unconnected
+net unconnected-(TP1-Pad1) class = Default @ sch draw-41_test_points.kicad_sch note "effective net class"
+net unconnected-(TP1-Pad1) kind unconnected
+net unconnected-(TP3-Pad1) class = Default @ sch draw-41_test_points.kicad_sch note "effective net class"
+net unconnected-(TP3-Pad1) kind unconnected
+net unconnected-(TP4-Pad1) class = Default @ sch draw-41_test_points.kicad_sch note "effective net class"
+net unconnected-(TP4-Pad1) kind unconnected
+part H1 field Value = H1 @ sch draw-41_test_points.kicad_sch
+part H1 flag dnp = no @ sch draw-41_test_points.kicad_sch
+part H1 flag exclude_from_sim = no @ sch draw-41_test_points.kicad_sch
+part H1 flag in_bom = yes @ sch draw-41_test_points.kicad_sch
+part H1 flag on_board = yes @ sch draw-41_test_points.kicad_sch
+part H1 lib Mechanical:MountingHole_Pad sheet / symbol Mechanical:MountingHole_Pad
+part H1 unit 1 sheet / uuid d4110000-0000-4000-8000-000000000011 line 42 at 50.8,101.6 rot 0
+part H1 value = text H1 @ sch draw-41_test_points.kicad_sch note "from the Value field"
+part TP1 field Value = TestPoint @ sch draw-41_test_points.kicad_sch
+part TP1 flag dnp = no @ sch draw-41_test_points.kicad_sch
+part TP1 flag exclude_from_sim = no @ sch draw-41_test_points.kicad_sch
+part TP1 flag in_bom = yes @ sch draw-41_test_points.kicad_sch
+part TP1 flag on_board = yes @ sch draw-41_test_points.kicad_sch
+part TP1 lib Connector:TestPoint_Probe sheet / symbol Connector:TestPoint_Probe
+part TP1 unit 1 sheet / uuid d4110000-0000-4000-8000-000000000001 line 30 at 50.8,50.8 rot 0
+part TP1 value = text TestPoint @ sch draw-41_test_points.kicad_sch note "from the Value field"
+part TP2 field Value = TestPoint @ sch draw-41_test_points.kicad_sch
+part TP2 flag dnp = no @ sch draw-41_test_points.kicad_sch
+part TP2 flag exclude_from_sim = no @ sch draw-41_test_points.kicad_sch
+part TP2 flag in_bom = yes @ sch draw-41_test_points.kicad_sch
+part TP2 flag on_board = yes @ sch draw-41_test_points.kicad_sch
+part TP2 lib Connector:TestPoint_Probe sheet / symbol Connector:TestPoint_Probe
+part TP2 unit 1 sheet / uuid d4110000-0000-4000-8000-000000000005 line 33 at 50.8,63.5 rot 0
+part TP2 value = text TestPoint @ sch draw-41_test_points.kicad_sch note "from the Value field"
+part TP3 field Value = TestPoint @ sch draw-41_test_points.kicad_sch
+part TP3 flag dnp = no @ sch draw-41_test_points.kicad_sch
+part TP3 flag exclude_from_sim = no @ sch draw-41_test_points.kicad_sch
+part TP3 flag in_bom = yes @ sch draw-41_test_points.kicad_sch
+part TP3 flag on_board = yes @ sch draw-41_test_points.kicad_sch
+part TP3 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP3 unit 1 sheet / uuid d4110000-0000-4000-8000-000000000009 line 36 at 50.8,76.2 rot 0
+part TP3 value = text TestPoint @ sch draw-41_test_points.kicad_sch note "from the Value field"
+part TP4 field Value = TestPoint @ sch draw-41_test_points.kicad_sch
+part TP4 flag dnp = no @ sch draw-41_test_points.kicad_sch
+part TP4 flag exclude_from_sim = no @ sch draw-41_test_points.kicad_sch
+part TP4 flag in_bom = yes @ sch draw-41_test_points.kicad_sch
+part TP4 flag on_board = yes @ sch draw-41_test_points.kicad_sch
+part TP4 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP4 unit 1 sheet / uuid d4110000-0000-4000-8000-00000000000d line 39 at 50.8,88.9 rot 90
+part TP4 value = text TestPoint @ sch draw-41_test_points.kicad_sch note "from the Value field"
+pin H1 1 name 1 unit 1 net unconnected-(H1-Pad1)
+pin H1 1 type = passive @ sch draw-41_test_points.kicad_sch
+pin TP1 1 name 1 unit 1 net unconnected-(TP1-Pad1)
+pin TP1 1 type = passive @ sch draw-41_test_points.kicad_sch
+pin TP2 1 name 1 unit 1 net /END
+pin TP2 1 type = passive @ sch draw-41_test_points.kicad_sch
+pin TP3 1 name 1 unit 1 net unconnected-(TP3-Pad1)
+pin TP3 1 type = passive @ sch draw-41_test_points.kicad_sch
+pin TP4 1 name 1 unit 1 net unconnected-(TP4-Pad1)
+pin TP4 1 type = passive @ sch draw-41_test_points.kicad_sch
+sheet / name "" file draw-41_test_points.kicad_sch uuid /
+source file draw-41_test_points.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:TestPoint description "test point"
+symbol Connector:TestPoint field Description "test point"
+symbol Connector:TestPoint field Reference TP
+symbol Connector:TestPoint field Value TestPoint
+symbol Connector:TestPoint hash b791e8f2e728231f
+symbol Connector:TestPoint pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:TestPoint units 1
+symbol Connector:TestPoint_Probe description "test point, probe"
+symbol Connector:TestPoint_Probe field Description "test point, probe"
+symbol Connector:TestPoint_Probe field Reference TP
+symbol Connector:TestPoint_Probe field Value TestPoint_Probe
+symbol Connector:TestPoint_Probe hash 7e7fe0825caccafc
+symbol Connector:TestPoint_Probe pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:TestPoint_Probe units 1
+symbol Mechanical:MountingHole_Pad description "mounting hole with a pad"
+symbol Mechanical:MountingHole_Pad field Description "mounting hole with a pad"
+symbol Mechanical:MountingHole_Pad field Reference H
+symbol Mechanical:MountingHole_Pad field Value MountingHole_Pad
+symbol Mechanical:MountingHole_Pad hash 9f273cabe2813edf
+symbol Mechanical:MountingHole_Pad pin 1 unit 1 body 1 name 1 type passive style line
+symbol Mechanical:MountingHole_Pad units 1

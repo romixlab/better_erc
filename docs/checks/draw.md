@@ -151,7 +151,7 @@ Overlapping and zero-length pieces make junctions nobody drew.
 
 A wire over a body looks like a pin connection; over text it makes both unreadable.
 
-**Scope.** A wire through a symbol body, a power symbol or a pin of another net; a wire over text (fields, labels, notes) is `DRAW-9`.
+**Scope.** A wire through a symbol body, a power symbol or a pin of another net; a wire over text (fields, labels, notes) is `DRAW-9`. A wire on a part's own pin may cross that part's body, except for a symbol with one shown pin (a test point pad, a mounting hole): its wire ends at the pin's tip, and one running through its circle is a finding.
 
 ## `DRAW-8` Reference or value reading vertically: the fields of a rotated part turned with it instead of being placed horizontally <a id="draw-8"></a>
 
@@ -660,7 +660,9 @@ A wire leaves a pin, and enters a pin or a power symbol's pin, along that pin's 
 the corner is not mistaken for a junction. Found from the wire segment that ends at the pin: shorter than the
 setting, or perpendicular to the pin's axis (the pin's direction after the symbol's rotation and mirror). The pin's
 end point decides, whatever its length; a pin ending on the middle of a wire is a tee, not a bend (no finding),
-but a tee right at the pin tip counts.
+but a tee right at the pin tip counts. A test point (part class from its library symbol) is not checked across its
+axis: its tip may touch a wire from any side, since it marks a place on the net and leads nowhere. Mounting holes,
+antenna feeds and other one-pin parts are checked like any part; a wire through a one-pin symbol's body is `DRAW-7`.
 
 ## `DRAW-42` Touching items too close in colour <a id="draw-42"></a>
 

@@ -291,6 +291,11 @@ and of the symbol stays readable, and a corner at a pin end is not mistaken for 
 31 Oct 2026, the VDD pin of a real board's TMUX1511 bending straight up into `+3V3_LDO`). `DRAW-41`
 (`drawing.pin_lead`, default 2.54 mm)
 
+A test point is the exception: its tip may touch a wire from any side, at the wire's end or in its middle. A test
+point marks a place on the net where a probe lands, so it leads nowhere and has no direction to keep readable. For
+example, a probe-shaped test point whose tip rests on a horizontal signal wire is drawn right. Other one-pin symbols
+(a mounting hole, an antenna feed) have a lead like any part and follow the rule.
+
 ## Signal flow
 
 ### Signals run left to right
@@ -432,7 +437,9 @@ place the eye jumps to the wrong wire.
 
 ### Wires never run through a symbol, a label or text
 
-Why: a wire over a body looks like a pin connection, over text it makes both unreadable. `DRAW-7`
+Why: a wire over a body looks like a pin connection, over text it makes both unreadable. This holds for the wire
+of a one-pin symbol's own net too: a test point pad or a mounting hole drawn as a circle sits at the end of its pin,
+and its wire ends at the pin's tip instead of running through the circle. `DRAW-7`
 
 ### Routing is a weighed compromise
 

@@ -12,7 +12,8 @@ use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 /// Whether a pair can never be a finding: two wires, two pins, two things of one symbol as the library drew them,
-/// a wire on the thing it connects to (a part's pin, a sheet's pin), a label along its own wire or on its own pin, two
+/// a wire on the thing it connects to (a part's pin, a sheet's pin; not the body of a one-pin symbol, whose wire
+/// should end at the pin's tip), a label along its own wire or on its own pin, two
 /// things grouped on purpose (a note heading and its box)
 pub(super) fn exempt(scene: &Scene, a: &Item, b: &Item) -> bool {
     if (a.kind.is_wire() && b.kind.is_wire()) || (a.kind == K::Pin && b.kind == K::Pin) {
@@ -30,7 +31,7 @@ pub(super) fn exempt(scene: &Scene, a: &Item, b: &Item) -> bool {
         (K::Wire, K::Pin | K::Power)
         | (K::Label, K::Pin | K::Power)
         | (K::Pin | K::Power, K::Label) => joined,
-        (K::Wire, K::Body) => on_part(scene, first, second),
+        (K::Wire, K::Body) => on_part(scene, first, second) && !one_pin(scene, second),
         (K::Wire, K::Sheet) => on_sheet_pin(scene, first, second),
         (K::Wire, K::Label) => joined && along(scene, first, second),
         _ => false,
@@ -42,6 +43,13 @@ fn on_part(scene: &Scene, w: &Item, body: &Item) -> bool {
     w.tie
         .zip(body.owner)
         .is_some_and(|(tie, part)| scene.ties[tie].pins.iter().any(|p| p.symbol == part))
+}
+
+/// Whether the body is of a symbol with one pin shown (a test point pad, a mounting hole): nothing of its own net
+/// needs to run through it
+fn one_pin(scene: &Scene, body: &Item) -> bool {
+    let symbol = body.owner.and_then(|o| scene.geometry.symbols.get(o));
+    symbol.is_some_and(|s| s.pins.iter().filter(|p| !p.hidden).count() == 1)
 }
 
 /// Whether the wire `w` ends on a pin of the sheet box `sheet` and stays outside the box: it comes in from the pin's

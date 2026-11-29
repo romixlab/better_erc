@@ -1,0 +1,13 @@
+# What better_erc finds on draw-41_test_points.kicad_sch (erc_checks/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "DRAW-41"
+subjects = ["item H1.1 pin", "sheet /"]
+
+[[finding]]
+check = "DRAW-7"
+subjects = ["item TP4 body", "item wire of OVER", "sheet /"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /END", "pin TP2.1"]
