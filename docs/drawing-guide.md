@@ -261,7 +261,9 @@ at page width.
 | `drawing.clearance.packed` | 0.127 mm | a part's body, pins and fields against another part's, in tight spacing |
 
 Two items are too close when their boxes, each grown by its own margin, overlap: two parts closer than 2.54 mm (one
-major grid), a field closer than 1.905 mm to another part, two labels closer than 1.27 mm. A part's own fields and
+major grid), a field closer than 1.905 mm to another part, two labels closer than 0.635 mm. Two texts share one
+margin, the larger of theirs, and a power symbol counts as text, since its box is mostly its name. For example, two
+ground symbols side by side need 1.27 mm between their names, so a row of them at 5.08 mm pitch passes. A part's own fields and
 pin names against its own body are exempt (they sit next to it on purpose); a label against the wire it lies on is
 exempt, and so is a wire against the sheet box whose pin it ends on. `drawing.clearance.spacing` is `tight` by
 default: parts packed on purpose (a resistor pair at grid pitch, a column of test points) keep only the packed margin

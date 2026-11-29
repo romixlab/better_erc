@@ -1,0 +1,5 @@
+# What better_erc finds on draw-34_power_row.kicad_sch (erc_checks/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "DRAW-34"
+subjects = ["item power GND", "sheet /"]

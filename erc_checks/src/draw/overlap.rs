@@ -246,11 +246,13 @@ impl Margins {
     }
 
     /// The margins of the two items against each other. Two texts share one margin, the larger: labels and pin
-    /// names on neighbouring grid rows are as far apart as text is set.
+    /// names on neighbouring grid rows are as far apart as text is set. A power symbol counts as text here, its box
+    /// is mostly its name: two ground symbols at 5.08 mm pitch need one margin between their names, not two.
     fn between(self, a: &Item, b: &Item) -> (i64, i64) {
+        let text_like = |i: &Item| i.kind.is_text() || i.kind == K::Power;
         if self.spacing == Spacing::Tight && two_parts(a, b) {
             (self.packed, self.packed)
-        } else if a.kind.is_text() && b.kind.is_text() {
+        } else if text_like(a) && text_like(b) {
             (self.around(a).max(self.around(b)), 0)
         } else {
             (self.around(a), self.around(b))

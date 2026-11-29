@@ -83,6 +83,22 @@ mod tests {
     }
 
     #[test]
+    fn power_symbols_share_one_margin() {
+        // Ground symbols at 6.35 mm pitch keep one margin between their names, at 4.445 mm they do not
+        let found = crate::testing::report_with(
+            &super::Draw34,
+            "draw-34_power_row",
+            &crate::RunOptions::default(),
+        );
+        let messages: Vec<&str> = found.findings.iter().map(|f| f.message.as_str()).collect();
+        assert_eq!(messages.len(), 1, "{messages:?}");
+        assert!(
+            messages[0].contains("x 80.01") && messages[0].contains("x 84.46"),
+            "{messages:?}"
+        );
+    }
+
+    #[test]
     fn writes_positions_and_lengths_in_the_run_units() {
         let message = |units| {
             let mut opts = crate::RunOptions::default();

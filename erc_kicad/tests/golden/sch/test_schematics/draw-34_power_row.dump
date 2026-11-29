@@ -1,0 +1,16 @@
+board draw-34_power_row
+label / power GND at 50.8,60.96 net GND dangling
+label / power GND at 57.15,60.96 net GND dangling
+label / power GND at 80.01,60.96 net GND dangling
+label / power GND at 84.455,60.96 net GND dangling
+net GND class = Default @ sch draw-34_power_row.kicad_sch note "effective net class"
+net GND kind power
+sheet / name "" file draw-34_power_row.kicad_sch uuid /
+source file draw-34_power_row.kicad_sch
+source tool kicad
+source version 8.0
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash aa8c3f475abe7609
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
