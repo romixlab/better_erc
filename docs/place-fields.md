@@ -1,4 +1,4 @@
-## Placing fields
+# Placing fields
 
 ```sh
 berc place-fields PROJECT [--sheet NAME] [--write] [--set NAME=VALUE]

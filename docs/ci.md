@@ -1,4 +1,4 @@
-## Checks in CI
+# Checks in CI
 
 ```sh
 berc check PROJECT [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
@@ -61,7 +61,7 @@ commit a baseline (`berc check hw/board --format json > hw/board/berc-baseline.j
 Facts the schematic cannot state live in the project file next to the design, `<name>.berc.toml` (else
 `berc.toml`): net voltages, derating factors, check settings, and waivers for findings accepted on this design.
 `berc waive hw/board I2C-1 R5 --reason "..."` appends a waiver; a waived finding stays in the report, marked, and no
-longer fails the run. See [docs/project-file.md](docs/project-file.md).
+longer fails the run. See [docs/project-file.md](project-file.md).
 
 Some checks read files kept with the board. `--set drawing.notes=../doc/notes.md` names the board's notes file, a
 Markdown file with one `## N13 · title` heading per note, relative to the project directory; `DRAW-50` then reports

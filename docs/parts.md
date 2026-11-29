@@ -1,4 +1,4 @@
-## Part facts: the parts snapshot
+# Part facts: the parts snapshot
 
 The checks that compare a part's MPNs with what its instance asks for (value, tolerance, dielectric, package, ratings)
 and the footprint review read part facts from one committed file beside the project, `parts.lock.toml`, like
@@ -11,7 +11,7 @@ berc parts refresh PROJECT --from parts.toml [--check] [--symbols DIR] [--footpr
 `berc parts refresh` writes the snapshot again from a part source. It holds every MPN field (`Mpn1`, `MPN_2`,
 `Manufacturer_Part_Number`, ...) of the parts fitted in the base design or any variant, and per MPN the facts the
 checks use: each with its value, the source that stated it, its rank and when. With a board file it also holds, for
-the review hash of each board footprint's library footprint ([`berc fp hash`](#footprint-review), the board copy's
+the review hash of each board footprint's library footprint ([`berc fp hash`](footprint-review.md), the board copy's
 where no library file is found; `--symbols` and `--footprints` as for `berc fp check`) and each MPN placed with it,
 the footprint reviews that cover the pair. An MPN taken off the board leaves the file. The file is sorted and has one line per
 fact, so its git diff after a refresh shows exactly what changed in the source: a new value, a retracted review.
@@ -52,7 +52,7 @@ from `parts.lock.toml` (`BOM-12` and `LIB-6` hold them to the same values):
 A `Voltage` or `Power` text states a rating when it equals the rating. It also states it when it is a close
 rounding: the rating rounded half up to the precision of the text. The two may differ by at most
 `drawing.fields.rating_rounding_max` percent of the rating. The default is 1; set it with `--set` or in the [project
-file](docs/project-file.md).
+file](project-file.md).
 
 So `63mW` states 62.5 mW (1/16 W, 0.8 % apart), while `62mW` and `0.1W` do not. A fraction such as `1/16W` is not
 rounded. A field that already states the rating keeps its text.

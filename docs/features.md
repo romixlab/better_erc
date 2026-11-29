@@ -1,16 +1,18 @@
-## What works today
+# What better_erc does
+
+better_erc is early. The KiCad diff tool is ready for daily use. The checks run from the shell and in CI with `berc check`, as a Rust library and inside the KiCad fork; the desktop app is a first prototype. This page lists what works today; [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) tracks every item with its status.
 
 - **`berc textconv`**: `.kicad_sch`, `.kicad_pcb` and `.kicad_pro` files as sorted, line-oriented text for
   `git diff`, `git log -p` and anything else that uses git's textconv. See
-  [Readable git diffs](#readable-git-diffs).
-- **Import** into one board model ([docs/model.md](docs/model.md)): KiCad 8, 9 and 10 projects, schematics, boards
+  [Readable git diffs](git-diffs.md).
+- **Import** into one board model ([docs/model.md](model.md)): KiCad 8, 9 and 10 projects, schematics, boards
   and netlists read by better_erc itself (`erc_kicad`), OrCAD Capture netlists (pstxnet, pstxprt, pstchip), Altium
   EDIF plus WireList, Altium Smart PDFs (the netlist in their bookmarks: vendor boards that come as nothing but a
   PDF), and pick-and-place CSV files from KiCad, Altium and Allegro (`erc_import`), all picked by one importer
   registry.
 - **Checks** (`erc_checks`), run on a KiCad project read by better_erc itself (`erc_kicad`), with one finding
   type, a report of which checks ran and which could not run for lack of data, and the report as JSON or text
-  ([docs/engine.md](docs/engine.md)):
+  ([docs/engine.md](engine.md)):
   - I2C buses found from net names, including segments behind ties and voltage translators; missing, redundant,
     unequal or out-of-range pull-ups, pull-ups through series resistors to nowhere, series resistors that are
     too large (`I2C-1`, `I2C-2`, `I2C-3`, `I2C-7`, `I2C-9`, `I2C-10`)
@@ -22,28 +24,28 @@
 - **`berc check`**: the checks on a KiCad project (or a KiCad netlist, Altium, OrCAD, Smart PDF or PnP file) from the shell
   or a CI job, as text, JSON, SARIF (GitHub code scanning) or Markdown (a PR comment), with an exit code by
   severity and a baseline so only new findings fail. `berc explain ID` and `berc checks list` show the catalogue.
-  See [Checks in CI](#checks-in-ci).
+  See [Checks in CI](ci.md).
 - **`berc diff --pnp A B`**: two pick-and-place files, two boards, or a board and the PnP file exported from it
   compared footprint by footprint (position, rotation, side, value, package), with tolerances.
 - **`berc diff --nets A B`**: the nets of any two designs (a schematic, a netlist, an Altium export, a Smart PDF)
   compared as the pins each net connects, whatever their names: renamed, removed and added nets.
 - **`berc place-fields PROJECT`**: symbol fields that overlap something (`DRAW-9`, `DRAW-34`) moved into a column
-  beside their body; a dry run by default, `--write` edits the schematic. See [Placing fields](#placing-fields).
+  beside their body; a dry run by default, `--write` edits the schematic. See [Placing fields](place-fields.md).
 - **`berc probe-access PROJECT`**: where a hand probe reaches each net, per board side: test point, connector and
   part pads (also one series part away) and the vias, as a table or JSON. See
-  [docs/probe-access.md](docs/probe-access.md).
+  [docs/probe-access.md](probe-access.md).
 - **`berc fp`**: footprint review. `berc fp hash` prints a footprint's review hash, the same for a library file and
   every board copy of it; `berc fp check` checks every (library footprint hash, MPN) pair against the footprint reviews
   of the parts snapshot, `berc fp check --lib` every symbol of a symbol library against a part source's reviews,
   `berc fp todo` lists what a board needs reviewed, one line per footprint with its families and MPNs under it, and `berc fp accept` records a
   review in the part source; `berc fp model` reads each footprint's 3D models and measures them against it. See
-  [Footprint review](#footprint-review).
+  [Footprint review](footprint-review.md).
 - **The app** (`better_erc`, egui, crate `better_erc_app`): an import tab that opens any design the registry reads
   (and Altium or OrCAD files picked one by one) and shows its findings with their explanations and the checks that
   did not run, and tabs for nets (power rails, grounds and switching nodes from names and pin types), I2C buses,
   style findings and inputs; a footprint review tab that draws a footprint over its datasheet drawing and records
-  the review in the part source (see [Reviewing in the app](#reviewing-in-the-app)).
+  the review in the part source (see [Reviewing in the app](footprint-review.md#reviewing-in-the-app)).
 - **Signal levels** (crate `erc_levels`): a database of the levels logic families, buses and differential
   standards define (74xx and CD4000, JEDEC LVCMOS/SSTL/HSTL, I2C, RS-485, CAN, LVDS, ECL, USB, Ethernet and more),
-  every number with the document, table and page it was read from. See [docs/signal-levels.md](docs/signal-levels.md).
+  every number with the document, table and page it was read from. See [docs/signal-levels.md](signal-levels.md).
 - **The library** (crate `better_erc`): all of the above for Rust code in one dependency.

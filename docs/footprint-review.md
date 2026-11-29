@@ -1,11 +1,11 @@
-## Footprint review
+# Footprint review
 
 A footprint checked once against its datasheet should not have to be checked again on the next board, unless it
 changed. `berc fp` keeps that record as a footprint review in the part source: the footprint by its review hash, and
 the parts it fits, each by its MPN or a whole family by its MPN's decoding (a review of an 0402 resistor footprint
 against Yageo's RC series datasheet covers every RC0402 resistor). What a review signs is the library footprint:
 a board copy's own edits are reported, never signed. The parts snapshot
-([`parts.lock.toml`](#part-facts-the-parts-snapshot)) holds, for each library footprint hash and each MPN placed with
+([`parts.lock.toml`](parts.md)) holds, for each library footprint hash and each MPN placed with
 it, the reviews that cover the pair, so a check runs offline. Nothing is stored on the symbols.
 
 `berc fp hash` prints a footprint's review hash, `fp1:` and 16 hex digits:
@@ -85,7 +85,7 @@ reviewed as. Without a parts snapshot the command exits 2, naming `berc parts re
 footprint is ok, not fitted or board-only and every copy up to date, 1 otherwise, 2 when the project or the snapshot
 can't be read.
 
-### Where a review was made
+## Where a review was made
 
 A review is made against one datasheet, and records where, so the review can be looked at again:
 
@@ -104,7 +104,7 @@ A review is made against one datasheet, and records where, so the review can be 
 A review is never edited or deleted: a new one is recorded, and a wrong one is retracted. The parts snapshot holds
 the reviews its pairs name, so its git diff after a refresh shows a new or a retracted review.
 
-### What to review for a board
+## What to review for a board
 
 `berc fp todo` lists what a board's footprints need reviewed: one line per library footprint hash (the board copy's
 where no library file is found), and under it one
@@ -133,7 +133,7 @@ was not updated from the library), and `reviews`, every review an entry names; t
 `better_erc::fp::todo`. `files` lists every file the list was made from (what the app's review tab watches). The exit
 code is 0 when there is nothing to review or fix, 1 otherwise, 2 when the project or the snapshot can't be read.
 
-### Accepting a review
+## Accepting a review
 
 `berc fp accept` records a review of board footprints in a part source, then refreshes the project's parts snapshot
 from it:
@@ -158,7 +158,7 @@ records nothing.
 
 `--from FILE` is the part source: a file in the snapshot's own shape, whose `[[review]]` list the review is added to.
 Without it, a berc built with the `mx3` feature records the review in the mx3 part store (`fp/review/accept`),
-found as for [`berc parts refresh`](#part-facts-the-parts-snapshot), and refreshes the snapshot from there.
+found as for [`berc parts refresh`](parts.md), and refreshes the snapshot from there.
 
 `--footprint LIB:NAME` also sets the library symbol's own `Footprint` field to it, the value `berc fp check` showed
 as the one the board places: written into the library's `.kicad_sym` (or the symbol's file in a `.kicad_symdir`),
@@ -173,7 +173,7 @@ symbol, a part without an MPN, an MPN to cover that no reference carries, a fami
 none, a hash that is not `fp1:` and 16 hex digits. The exit code is 0 when recorded (or a dry run), 2 otherwise.
 `--format json` holds the covers, the MPNs left out, the review as the source stored it and the snapshot refreshed.
 
-### Checking a symbol library
+## Checking a symbol library
 
 `berc fp check --lib` checks a symbol library itself, before any board uses it: each symbol that names its MPNs,
 the hash of the library footprint its `Footprint` field names paired with each MPN, judged against the reviews a part
@@ -211,7 +211,7 @@ footprint may be in: an exact name, or a prefix ending `*` (`--allow 'VHRD_*'`).
 its `Footprint` names, that is none of them is reported, naming it. Given none, there is no rule and nothing is
 reported: a project only sets this once it has a library convention to enforce.
 
-### 3D models against the footprint
+## 3D models against the footprint
 
 `berc fp model` reads each footprint's 3D models (STEP) and measures them against the footprint: the third source of
 truth beside the datasheet drawing and the footprint itself.
@@ -243,7 +243,7 @@ unreadable, `LIB-23` out of the courtyard, `LIB-24` a pad without a lead, `LIB-2
 `LIB-27` turned by an angle that is not a multiple of 90°, `LIB-28` no model shown (`berc explain LIB-24`). The exit
 code is 1 on any warning, 0 when there are only suggestions (no model, not in mm) or nothing, 2 on a read error.
 
-### Reviewing in the app
+## Reviewing in the app
 
 The app's Footprint review tab does the review itself: it draws a footprint over the datasheet's drawing, and Accept
 records a review of its hash for the MPNs it fits in the part source, as `berc fp accept` does. The part source is a
@@ -410,7 +410,7 @@ says so.
    tab's list. Accept stays disabled, saying why, until a row with MPNs and a footprint is picked, a part source is
    set, a datasheet is open and the scale is set on the page shown.
 
-#### Files changed on disk
+### Files changed on disk
 
 The tab shows the files as they are on disk. It watches every file it read: the board and its schematics, the library
 tables, the symbol libraries, the footprint files, the 3D models and the datasheet. A file saved in KiCad or another
@@ -420,7 +420,7 @@ it says what was read again and when. A reload keeps the view: the page, the sca
 camera and the list's filter. The review status follows the file, so a footprint changed since its review shows the
 review as changed. A file counts as changed only when its content changed; what Accept writes reloads nothing.
 
-#### With a SpaceMouse
+### With a SpaceMouse
 
 A 3Dconnexion SpaceMouse drives the review through [spacenavd](https://spacenav.sourceforge.net/), the free driver
 (`sudo pacman -S spacenavd`, `sudo systemctl enable --now spacenavd`; other distros: their spacenavd package). The

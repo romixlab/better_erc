@@ -1,4 +1,4 @@
-## Readable git diffs
+# Readable git diffs
 
 `git diff` of a `.kicad_sch`, `.kicad_pcb` or `.kicad_pro` is mostly noise: UUIDs, instance paths, coordinates,
 items written in a new order on every save, and - for the project file - dozens of new-but-default settings
@@ -8,11 +8,11 @@ don't change; `git diff`, `git log -p`, `git show` and lazygit all show the read
 
 A `.kicad_sch`'s cached library symbols (`lib_symbols`) print their fields - `Datasheet`, `Footprint`, `Mpn1`,
 ... - as their own `Name=value` lines, a hash underneath for the rest of the symbol (pins, graphics, sub-symbols).
-`berc fp accept --footprint` (see [Accepting a review](#accepting-a-review)) writes the `Footprint` field into every
+`berc fp accept --footprint` (see [Accepting a review](footprint-review.md#accepting-a-review)) writes the `Footprint` field into every
 sheet's `lib_symbols` copy, so this is what turns that fix into a one-line diff instead of a changed hash taken on
 faith.
 
-With `berc` installed (see [Install](#install)), tell git which files to convert, in the repo with the KiCad
+With `berc` installed (see [Install](start.md)), tell git which files to convert, in the repo with the KiCad
 files (`.gitattributes`, committed, or `.git/info/attributes` for yourself only):
 
 ```gitattributes
