@@ -865,3 +865,21 @@ pass without it.
 **Fix.** Close the schematic in KiCad and run `berc fix datasheet-links --write`. Each stale link becomes `mx3:` and a reference to each MPN field, in field order. The symbol's copy in `lib_symbols` takes the library symbol's `Datasheet`. Fix the library first (`kilib lint --rule datasheet-link --write` in kicad-library).
 
 **References.** kicad-library `LIB-39`; mx3 `docs/kicad-datasheet.md`.
+
+## `LIB-31` Footprint's SMD or through-hole attribute disagrees with its pads <a id="lib-31"></a>
+
+⚠️ warning · needs: the board file · [catalogue entry](../checks.md#lib-31)
+
+**Impl.** easy
+
+**What it catches.** A footprint whose attribute (`attr smd` or `attr through_hole`) says one mount type while its pads say the other. A footprint is through-hole when at least one soldered pin is a plated through-hole pad. Three kinds of through-hole pad do not count. A thermal via has the number of an SMD pad, or is a drill of 0.5 mm or less inside one. A shell or mounting peg is unnumbered, has a shield or mount number or pin name (`SH`, `S1`, `MP`, `SHIELD`), or carries KiCad's mechanical fabrication property. A pad marked heatsink or castellated counts as one of these too. A footprint with SMD pins and through-hole shell pegs is SMD: the pegs are soldered as pin-in-paste in the same reflow pass. An SMD footprint whose thermal vias or pegs have no fabrication property is a suggestion of its own.
+
+**Why it matters.** The attribute decides whether the footprint goes into the pick-and-place and position files, and how the assembly house quotes the board. KiCad's own DRC compares the attribute with the pads, counting every plated through-hole pad without a fabrication property, so libraries often mark a QFN with thermal vias through-hole to keep it quiet. The board then looks like it needs a through-hole soldering step it does not have (`BOM-3`).
+
+**Example.** b153b: U201, U202, U301, U401 and U501 are QFNs whose thermal vias are through-hole pads of the exposed pad's number, and J401 and J501 are SMD USB-C connectors with through-hole shell pegs. All seven are marked through-hole; only the pin headers J701 and J702 are.
+
+**How to check.** Each placed footprint's pads (`erc_analysis::package::PadMount`) against its attribute, one finding per library footprint with all its parts. Footprints with no attribute or no soldered pad are not looked at.
+
+**Fix.** Set the footprint's attribute to SMD in the library (Footprint Properties, Component type) and update the board from the library. Mark the thermal vias as heatsink pads and the pegs as mechanical pads (Pad Properties, Fabrication property), so KiCad's DRC agrees with the new type.
+
+**References.** KiCad PCB, footprint type mismatch DRC (`footprint_type_mismatch`).

@@ -730,6 +730,7 @@ condensed [schematic review checklist](review-checklist.md) links back here by I
 - <a id="lib-28"></a>💡 `LIB-28` Footprint with copper pads and no 3D model shown (none, or every one hidden) · impl: easy (IMP-21) · [📖](checks/lib.md#lib-28) <!-- 13 Nov 2026, TOOL-12 -->
 - <a id="lib-29"></a>⚠️ `LIB-29` Placed symbol carrying a `ki_` field (`ki_fp_filters`, `ki_keywords`): library-symbol properties that KiCad's schematic parity then reports as missing in the footprint · impl: easy · [📖](checks/lib.md#lib-29) <!-- 26 Nov 2026 -->
 - <a id="lib-30"></a>⚠️ `LIB-30` Placed symbol whose `mx3:` Datasheet link references an MPN field the symbol lacks, or misses one it has (a field added later goes unnamed) · impl: easy · [📖](checks/lib.md#lib-30) <!-- 27 Nov 2026 -->
+- <a id="lib-31"></a>⚠️ `LIB-31` Footprint's SMD or through-hole attribute disagrees with its pads (a QFN with thermal vias or a USB-C receptacle with shell pegs marked through-hole): wrong position files and BOM-3 mix ≈ BOM-3 · impl: easy (TOOL-3) · [📖](checks/lib.md#lib-31) <!-- 29 Nov 2026; B153B -->
 
 ## Layout
 

@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- LIB-31: a footprint whose SMD or through-hole attribute disagrees with its pads (thermal vias and shell pegs left out).
 - `grounds.enclosure` (`none`, `metal_ground`, `metal_chassis`): where GND-7 wants connector shields and case bonds.
 - DRAW-32 note kind Ref: magenta box, `Ref:` prefix, or text starting `See N4`; the run notes where note colours came from.
 - erc_kicad measures text in its face or `ImportOptions::default_font`, outline fonts as KiCad does (HarfBuzz).

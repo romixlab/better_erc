@@ -41,6 +41,22 @@ check = "DEC-1"
 subjects = ["net unconnected-(U4-VDD-Pad1)"]
 
 [[finding]]
+check = "LIB-31"
+subjects = ["part J1"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part J3"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-31"
+subjects = ["part U3"]
+
+[[finding]]
 check = "NAME-7"
 subjects = ["board lib-31_mount_attribute"]
 
