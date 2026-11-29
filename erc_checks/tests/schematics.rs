@@ -15,7 +15,7 @@
 
 use erc_checks::catalogue::catalogue;
 use erc_checks::{Confidence, Report, RunOptions, registered, run_imported};
-use erc_model::{DirFiles, ImportOptions};
+use erc_model::{DirFiles, ImportOptions, Imported};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::fmt::Write;
@@ -136,6 +136,36 @@ fn cases(sources: &Path) -> Vec<(String, PathBuf)> {
     cases
 }
 
+/// Imports the case `name` in `dir` and runs every registered check with its theme, parts snapshot and settings
+fn run_case(name: &str, dir: &Path) -> (Imported, Report) {
+    let imported = erc_kicad::project::read(
+        &DirFiles(dir.to_path_buf()),
+        &format!("{name}.kicad_sch"),
+        &ImportOptions::default(),
+    )
+    .unwrap();
+    let mut opts = RunOptions::default();
+    if let Ok(text) = std::fs::read_to_string(dir.join(format!("{name}.theme.json"))) {
+        opts.config
+            .themes
+            .push(erc_kicad::theme::read(&text).unwrap());
+    }
+    if let Ok(text) = std::fs::read_to_string(dir.join(format!("{name}.parts.lock.toml"))) {
+        let lock =
+            erc_parts::PartsLock::parse(&format!("{name}.parts.lock.toml"), &text).unwrap();
+        opts.parts = Some(std::sync::Arc::new(lock));
+    }
+    if let Ok(text) = std::fs::read_to_string(dir.join(format!("{name}.settings"))) {
+        for line in text.lines().filter(|l| !l.trim().is_empty()) {
+            let (k, v) = line.split_once('=').expect("KEY=VALUE");
+            opts.config.set_text(k.trim(), v.trim()).unwrap();
+        }
+        opts.config.read_paths(dir).unwrap();
+    }
+    let report = run_imported(&imported, &opts).unwrap();
+    (imported, report)
+}
+
 #[test]
 fn schematics_match_their_expectations() {
     let sources = sources();
@@ -150,31 +180,7 @@ fn schematics_match_their_expectations() {
                 "{name}.kicad_sch: name does not start with a catalogue id (`i2c-3_slug`)"
             ));
         }
-        let imported = erc_kicad::project::read(
-            &DirFiles(dir.clone()),
-            &format!("{name}.kicad_sch"),
-            &ImportOptions::default(),
-        )
-        .unwrap();
-        let mut opts = RunOptions::default();
-        if let Ok(text) = std::fs::read_to_string(dir.join(format!("{name}.theme.json"))) {
-            opts.config
-                .themes
-                .push(erc_kicad::theme::read(&text).unwrap());
-        }
-        if let Ok(text) = std::fs::read_to_string(dir.join(format!("{name}.parts.lock.toml"))) {
-            let lock =
-                erc_parts::PartsLock::parse(&format!("{name}.parts.lock.toml"), &text).unwrap();
-            opts.parts = Some(std::sync::Arc::new(lock));
-        }
-        if let Ok(text) = std::fs::read_to_string(dir.join(format!("{name}.settings"))) {
-            for line in text.lines().filter(|l| !l.trim().is_empty()) {
-                let (k, v) = line.split_once('=').expect("KEY=VALUE");
-                opts.config.set_text(k.trim(), v.trim()).unwrap();
-            }
-            opts.config.read_paths(dir).unwrap();
-        }
-        let report = run_imported(&imported, &opts).unwrap();
+        let (_, report) = run_case(name, dir);
         // RPT-27: a fingerprint and a short id each name one finding of the run
         let mut seen = BTreeSet::new();
         let mut ids = BTreeSet::new();
