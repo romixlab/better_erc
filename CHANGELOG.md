@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - `grounds.enclosure` (`none`, `metal_ground`, `metal_chassis`): where GND-7 wants connector shields and case bonds.
+- DRAW-32 note kind Ref: magenta box, `Ref:` prefix, or text starting `See N4`; the run notes where note colours came from.
 - erc_kicad measures text in its face or `ImportOptions::default_font`, outline fonts as KiCad does (HarfBuzz).
 - `drawing.font`: the font texts are measured in; unset, KiCad's own default font, live from eeschema through the C++ bridge.
 - `drawing.note.colour.<kind>`: a note kind's box stroke colour (DRAW-32); unset, a legend box in the project gives it.
@@ -30,6 +31,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - GND-7 with `metal_chassis`: a chassis net bonded to signal grounds at more than one point is a finding.
 - GND-7 judges shields against `grounds.enclosure`; a series part on a shield is a finding. USB-4 leaves that to GND-7.
 - BOM-4 needs 4 resistors, a common array value and case, and parts within `spread_max` (10 mm) on the layout.
+- DRAW-32: Information and parameter boxes default to grey rgb(72, 72, 72), not rgb(110, 110, 110).
 - DRAW-34: a power symbol shares one margin with another or with a text, as two texts do.
 - DRAW-41 lets a test point's tip touch a wire from any side; DRAW-7 flags a wire through a one-pin symbol's body.
 - DRAW-35 checks only capacitors between a rail and ground; resistors, ferrites and diodes tied to power may lie horizontal.

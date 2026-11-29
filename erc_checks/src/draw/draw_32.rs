@@ -1,7 +1,8 @@
 //! `DRAW-32` Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout,
-//! Cost) by its box's stroke colour or its text's prefix
+//! Cost, Ref) by its box's stroke colour or its text's prefix
 
 use super::block::is_cost;
+use super::draw_50::note_id;
 use super::{COLOUR_SLACK, HEADING_SIZE, is_directive, near_colour, nm, one};
 use crate::meta::*;
 use crate::{Ctx, Finding};
@@ -35,7 +36,7 @@ const TODO: Param = colour(
 );
 const INFORMATION: Param = colour(
     "drawing.note.colour.information",
-    "stroke colour of an Information note box; unset: a legend box's, else rgb(110, 110, 110)",
+    "stroke colour of an Information note box; unset: a legend box's, else rgb(72, 72, 72)",
 );
 const CAUTION: Param = colour(
     "drawing.note.colour.caution",
@@ -57,6 +58,10 @@ const COST: Param = colour(
     "drawing.note.colour.cost",
     "stroke colour of a Cost note box; unset: a legend box's, else none",
 );
+const REF: Param = colour(
+    "drawing.note.colour.ref",
+    "stroke colour of a Ref note box (a pointer to notes elsewhere); unset: a legend box's, else rgb(230, 0, 160)",
+);
 
 static META: CheckMeta = CheckMeta {
     id: "DRAW-32",
@@ -77,6 +82,7 @@ static META: CheckMeta = CheckMeta {
         CRITICAL,
         LAYOUT,
         COST,
+        REF,
     ],
 };
 
@@ -91,8 +97,8 @@ struct Kind {
     default: Option<(u8, u8, u8)>,
 }
 
-/// The note kinds. Information and the parameter box share a grey by default; the first is dashed, the second solid.
-const KINDS: [Kind; 7] = [
+/// The note kinds
+const KINDS: [Kind; 8] = [
     Kind {
         name: "TODO",
         alias: None,
@@ -103,7 +109,7 @@ const KINDS: [Kind; 7] = [
         name: "Information",
         alias: Some("Info"),
         setting: INFORMATION,
-        default: Some((110, 110, 110)),
+        default: Some((72, 72, 72)),
     },
     Kind {
         name: "Caution",
@@ -135,13 +141,22 @@ const KINDS: [Kind; 7] = [
         setting: COST,
         default: None,
     },
+    Kind {
+        name: "Ref",
+        alias: None,
+        setting: REF,
+        default: Some((230, 0, 160)),
+    },
 ];
+
+/// The index of the Information kind in [`KINDS`]: a parameter box is drawn solid in its colour, a note dashed
+const INFORMATION_KIND: usize = 1;
 
 /// The index of the Cost kind in [`KINDS`]
 const COST_KIND: usize = 6;
 
-/// The grey of a parameter box's solid stroke
-const PARAMETER_BOX: (u8, u8, u8) = (110, 110, 110);
+/// The index of the Ref kind in [`KINDS`]
+const REF_KIND: usize = 7;
 
 /// The kind a word names, case ignored
 fn kind_named(word: &str) -> Option<usize> {
@@ -158,6 +173,17 @@ fn prefix_kind(text: &str) -> Option<usize> {
         return None;
     }
     kind_named(head)
+}
+
+/// Whether a text points at notes elsewhere: it starts with `See` and a list of note ids (`See N4`, `see N12, N14`)
+fn is_ref(text: &str) -> bool {
+    let mut words = text.split_whitespace();
+    let see = words.next().is_some_and(|w| w.eq_ignore_ascii_case("see"));
+    let id = words
+        .next()
+        .map(|w| w.trim_end_matches([',', '.', ';', ':']))
+        .and_then(note_id);
+    see && id.is_some()
 }
 
 /// The kind a legend box defines: its whole text is the kind's name, a colon after it or not (`Caution`, `TODO:`)
@@ -179,20 +205,72 @@ fn heading_kind(text: &str) -> Option<usize> {
 /// A kind's stroke colour, if it has one
 type KindColours = [Option<(u8, u8, u8)>; KINDS.len()];
 
-/// The stroke colour of each kind: its setting, else the first legend box of the board, else its default
-fn kind_colours(cx: &Ctx) -> KindColours {
-    let mut legend: KindColours = [None; KINDS.len()];
-    let boxes = cx.scenes().iter().flat_map(|s| &s.geometry.text_boxes);
-    for b in boxes {
-        if let (Some(k), Some(c)) = (legend_kind(&b.text.text), b.stroke.colour) {
-            legend[k].get_or_insert((c.r, c.g, c.b));
+/// A legend box's stroke colour and the path of its sheet
+type LegendBox = ((u8, u8, u8), String);
+
+/// Where a kind's colour came from
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum Source {
+    /// The project's `drawing.note.colour.<kind>`
+    Setting,
+    /// A legend box on the sheet of this path
+    Legend(String),
+    /// The drawing guide's colour
+    Default,
+    /// No colour: the kind is known by prefix only
+    None,
+}
+
+/// The stroke colour of each kind and where it came from: its setting, else the first legend box of the board, else
+/// its default
+fn kind_colours(cx: &Ctx) -> (KindColours, [Source; KINDS.len()]) {
+    let mut legend: [Option<LegendBox>; KINDS.len()] = std::array::from_fn(|_| None);
+    for scene in cx.scenes() {
+        let sheet = scene
+            .sheet
+            .map_or_else(|| "/".to_owned(), |s| cx.board().sheet_path(s));
+        for b in &scene.geometry.text_boxes {
+            if let (Some(k), Some(c)) = (legend_kind(&b.text.text), b.stroke.colour) {
+                legend[k].get_or_insert(((c.r, c.g, c.b), sheet.clone()));
+            }
         }
     }
-    std::array::from_fn(|i| {
+    let mut sources: [Source; KINDS.len()] = std::array::from_fn(|_| Source::None);
+    let colours = std::array::from_fn(|i| {
         let k = &KINDS[i];
         let set = cx.colour(&META, k.setting.name).map(|c| (c.r, c.g, c.b));
-        set.or(legend[i]).or(k.default)
-    })
+        let (colour, source) = match (set, &legend[i], k.default) {
+            (Some(c), _, _) => (Some(c), Source::Setting),
+            (None, Some((c, sheet)), _) => (Some(*c), Source::Legend(sheet.clone())),
+            (None, None, Some(c)) => (Some(c), Source::Default),
+            (None, None, None) => (None, Source::None),
+        };
+        sources[i] = source;
+        colour
+    });
+    (colours, sources)
+}
+
+/// The run's note on where the kinds' colours came from: `note colours (DRAW-32): TODO, Ref from the legend on
+/// /Notes/; Information from drawing.note.colour; the others the drawing guide's`
+fn colour_note(sources: &[Source; KINDS.len()]) -> String {
+    let mut by_source: std::collections::BTreeMap<&Source, Vec<&str>> = Default::default();
+    for (k, s) in KINDS.iter().zip(sources) {
+        by_source.entry(s).or_default().push(k.name);
+    }
+    let parts: Vec<String> = by_source
+        .iter()
+        .map(|(s, kinds)| {
+            let kinds = kinds.join(", ");
+            match s {
+                Source::Setting => format!("{kinds} from drawing.note.colour"),
+                Source::Legend(sheet) => format!("{kinds} from the legend on {sheet}"),
+                Source::Default => format!("{kinds} the drawing guide's defaults"),
+                Source::None => format!("{kinds} none (prefix only)"),
+            }
+        })
+        .collect();
+    format!("note colours (DRAW-32): {}", parts.join("; "))
 }
 
 /// What is wrong with a free text item, if anything
@@ -219,7 +297,7 @@ fn free_text(
     let caption = sheets.any(|o| o.rect.contains(t.bbox.min) && o.rect.contains(t.bbox.max));
     let is_heading = t.size.0 >= heading.0.min(heading.1);
     let box_heading = in_box && (t.bold || heading_kind(&t.text).is_some());
-    let tagged = is_cost(&t.text) || prefix_kind(&t.text).is_some();
+    let tagged = is_cost(&t.text) || is_ref(&t.text) || prefix_kind(&t.text).is_some();
     if caption || is_heading || box_heading || tagged {
         return None;
     }
@@ -241,7 +319,7 @@ fn note_box(
     let stroke = b.stroke.colour;
     let near =
         |k: Option<(u8, u8, u8)>| k.zip(stroke).is_some_and(|(k, c)| near_colour(c, k, slack));
-    if b.stroke.style == "solid" && near(Some(PARAMETER_BOX)) {
+    if b.stroke.style == "solid" && near(colours[INFORMATION_KIND]) {
         return None;
     }
     let by_colour: Vec<usize> = (0..KINDS.len()).filter(|i| near(colours[*i])).collect();
@@ -256,6 +334,7 @@ fn note_box(
     let by_word = prefix_kind(text)
         .or_else(|| legend_kind(text))
         .or_else(|| is_cost(text).then_some(COST_KIND))
+        .or_else(|| is_ref(text).then_some(REF_KIND))
         .or_else(heading);
     match (by_colour.first(), by_word) {
         (None, None) => Some(format!(
@@ -292,7 +371,8 @@ impl Check for Draw32 {
     }
 
     /// Free text that is neither a section or group heading, nor a note heading in a group with its box, nor a
-    /// sheet box's caption, nor a simulator directive, nor a cost line, nor of a kind by its prefix; text boxes of no
+    /// sheet box's caption, nor a simulator directive, nor a cost line, nor a pointer to notes, nor of a kind by its
+    /// prefix; text boxes of no
     /// kind by stroke colour or prefix, or whose colour and prefix name different kinds.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let heading = (
@@ -300,7 +380,8 @@ impl Check for Draw32 {
             nm(cx, &META, &GROUP_HEADING_SIZE),
         );
         let slack = cx.param(&META, COLOUR_SLACK.name);
-        let colours = kind_colours(cx);
+        let (colours, sources) = kind_colours(cx);
+        cx.note(colour_note(&sources));
         let fix = fix(&colours);
         let mut out = Vec::new();
         for scene in cx.scenes() {
@@ -430,13 +511,64 @@ mod tests {
     }
 
     #[test]
+    fn pointers_to_notes_are_ref() {
+        assert!(is_ref("See N4"));
+        assert!(is_ref("see N12, N14"));
+        assert!(is_ref("See N18 for fw impl."));
+        assert!(!is_ref("user hack, see N16"));
+        assert!(!is_ref("See the datasheet"));
+        let items = [
+            text(1, "See N4", 1.27),
+            text_box(1, "see N12, N14", (1, 2, 3)),
+            text_box(2, "user hack, see N16", (230, 0, 160)),
+            text_box(3, "Keep R5 at 10k", (230, 0, 160)),
+            text_box(4, "Ref: pinout in N2", (1, 2, 3)),
+        ];
+        assert_eq!(
+            fingerprints_of(&Draw32, &sheet(&items)),
+            Vec::<String>::new()
+        );
+    }
+
+    #[test]
+    fn information_is_dark_grey_and_parameter_boxes_share_it() {
+        let solid = text_box(2, "R1 = 10k", (72, 72, 72)).replace("(type dash)", "(type solid)");
+        let items = [
+            text_box(1, "How the divider was found", (72, 72, 72)),
+            solid,
+        ];
+        assert_eq!(
+            fingerprints_of(&Draw32, &sheet(&items)),
+            Vec::<String>::new()
+        );
+        let old = sheet(&[text_box(1, "Old grey", (110, 110, 110))]);
+        assert_eq!(
+            fingerprints_of(&Draw32, &old),
+            ["DRAW-32:item text box \"Old grey\"|sheet /"]
+        );
+    }
+
+    #[test]
+    fn colour_sources_are_noted() {
+        let mut sources: [Source; KINDS.len()] = std::array::from_fn(|_| Source::Default);
+        sources[0] = Source::Legend("/Notes/".to_owned());
+        sources[1] = Source::Setting;
+        sources[COST_KIND] = Source::None;
+        assert_eq!(
+            colour_note(&sources),
+            "note colours (DRAW-32): Information from drawing.note.colour; TODO from the legend on /Notes/; \
+             Caution, Debug, Critical, Layout, Ref the drawing guide's defaults; Cost none (prefix only)"
+        );
+    }
+
+    #[test]
     fn colour_from_the_setting() {
-        let schematic = sheet(&[text_box(1, "Gain = 0.1394", (72, 72, 72))]);
+        let schematic = sheet(&[text_box(1, "Gain = 0.1394", (90, 90, 90))]);
         assert_eq!(
             fingerprints_of(&Draw32, &schematic),
             ["DRAW-32:item text box \"Gain = 0.1394\"|sheet /"]
         );
-        let opts = information("rgb(72, 72, 72)");
+        let opts = information("rgb(90, 90, 90)");
         assert_eq!(
             fingerprints_of_with(&Draw32, &schematic, &opts),
             Vec::<String>::new()
@@ -447,18 +579,34 @@ mod tests {
 
     #[test]
     fn colour_from_a_legend_box() {
-        let note = text_box(1, "See N4", (230, 0, 160));
-        let legend = text_box(2, "Info:", (230, 0, 160));
+        let note = text_box(1, "Gain = 0.1394", (0, 150, 60));
+        let legend = text_box(2, "Info:", (0, 150, 60));
         assert_eq!(
             fingerprints_of(&Draw32, &sheet(std::slice::from_ref(&note))),
-            ["DRAW-32:item text box \"See N4\"|sheet /"]
+            ["DRAW-32:item text box \"Gain = 0.1394\"|sheet /"]
         );
         let both = sheet(&[note, legend]);
         assert_eq!(fingerprints_of(&Draw32, &both), Vec::<String>::new());
         assert_eq!(
             fingerprints_of_with(&Draw32, &both, &information("rgb(72, 72, 72)")),
-            ["DRAW-32:item text box \"See N4\"|sheet /"],
+            ["DRAW-32:item text box \"Gain = 0.1394\"|sheet /"],
             "the setting wins over the legend"
+        );
+    }
+
+    #[test]
+    fn the_run_notes_a_legend_and_its_sheet() {
+        let both = sheet(&[
+            text_box(1, "Gain = 0.1394", (0, 150, 60)),
+            text_box(2, "Info:", (0, 150, 60)),
+        ]);
+        let report = crate::testing::report_of(&Draw32, &both);
+        let notes: Vec<&str> = report.notes.iter().map(|n| n.message.as_str()).collect();
+        assert!(
+            notes
+                .iter()
+                .any(|n| n.contains("Information from the legend on /")),
+            "{notes:?}"
         );
     }
 }

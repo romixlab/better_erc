@@ -17,7 +17,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::Read;
 use std::path::Path;
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 
 /// What a project changes about the checks: the hook the project file (CFG-2) fills
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -461,6 +461,8 @@ pub struct Ctx<'a> {
     i2c: OnceLock<I2cBuses>,
     drawing: OnceLock<Drawing>,
     scenes: OnceLock<Vec<Scene<'a>>>,
+    /// What checks noted about the run, apart from findings; checks run in parallel, so behind a lock
+    check_notes: Mutex<Vec<String>>,
 }
 
 impl<'a> Ctx<'a> {
@@ -483,6 +485,7 @@ impl<'a> Ctx<'a> {
             i2c: OnceLock::new(),
             drawing: OnceLock::new(),
             scenes: OnceLock::new(),
+            check_notes: Mutex::new(Vec::new()),
         }
     }
 
@@ -698,12 +701,29 @@ impl<'a> Ctx<'a> {
         FindingBuilder::new(self, meta)
     }
 
-    /// Notes of the analyses built during the run (what they could not place)
+    /// Notes of the analyses built during the run (what they could not place), then what checks noted
     pub fn notes(&self) -> Vec<String> {
         let mut notes = Vec::new();
         if let Some(i2c) = self.i2c.get() {
             notes.extend(i2c.notes.iter().cloned());
         }
+        let checks = self
+            .check_notes
+            .lock()
+            .expect("no check panics while noting");
+        notes.extend(checks.iter().cloned());
         notes
+    }
+
+    /// Notes something about the run that is no finding, such as where a check took its settings from; the same
+    /// note twice is kept once
+    pub fn note(&self, message: String) {
+        let mut notes = self
+            .check_notes
+            .lock()
+            .expect("no check panics while noting");
+        if !notes.contains(&message) {
+            notes.push(message);
+        }
     }
 }

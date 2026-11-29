@@ -28,7 +28,7 @@ static META: CheckMeta = CheckMeta {
 };
 
 /// A note id, `N` and a number (`N13`), as its number
-fn note_id(word: &str) -> Option<u32> {
+pub(super) fn note_id(word: &str) -> Option<u32> {
     let digits = word.strip_prefix('N')?;
     let all = !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit());
     all.then(|| digits.parse().ok()).flatten()

@@ -81,7 +81,7 @@ project file (`CFG-2`); see [clearance margins](../drawing-guide.md#room-around-
 | `drawing.note.item_words` | 15 | most words in a sentence of a note item (`DRAW-47`) |
 | `drawing.note.item_marks` | 3 | most `;`, `:` and `(` in one sentence of a note (`DRAW-47`) |
 | `drawing.note.colour_slack` | 8 | counts per RGB channel a note box colour may be off its kind's colour (`DRAW-32`) |
-| `drawing.note.colour.todo`, `.information`, `.caution`, `.debug`, `.critical`, `.layout`, `.cost` | unset | a note kind's box stroke colour, `rgb(r, g, b)`; unset: a legend box's, else the [drawing guide's](../drawing-guide.md#notes-live-in-boxes-by-kind) (`DRAW-32`) |
+| `drawing.note.colour.todo`, `.information`, `.caution`, `.debug`, `.critical`, `.layout`, `.cost`, `.ref` | unset | a note kind's box stroke colour, `rgb(r, g, b)`; unset: a legend box's, else the [drawing guide's](../drawing-guide.md#notes-live-in-boxes-by-kind) (`DRAW-32`) |
 | `drawing.block.reach` | 25.4 mm | how far from a block's nearest part or heading a note may stand and still belong to it (`DRAW-48`) |
 | `drawing.block.tie` | 2.54 mm | blocks this much farther from a note than the nearest one get the note too (`DRAW-48`) |
 | `drawing.notes` | unset | the board's notes files, paths relative to the project directory, separated by commas (`DRAW-50`) |
@@ -438,7 +438,7 @@ a puzzle. House style (Roman, 31 Oct 2026).
 **How to check.** Sections are clusters of symbol and wire boxes joined when closer than the section gap; whether
 the heading names the function is judgement, so better_erc lists sections without any heading.
 
-## `DRAW-32` Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout, Cost) by its box colour or its prefix <a id="draw-32"></a>
+## `DRAW-32` Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout, Cost, Ref) by its box colour or its prefix <a id="draw-32"></a>
 
 💡 suggestion · needs: text and text boxes · [catalogue entry](../checks.md#draw-32)
 
@@ -452,31 +452,38 @@ one kind while its prefix or heading names another.
 instruction look the same. A note's kind tells the reader at a glance what it is and how much it matters. House style
 (Roman, 31 Oct 2026).
 
-**How a note gets its kind.** A note has one of seven kinds: TODO, Information, Caution, Debug, Critical, Layout and
-Cost. Its kind comes from either of two marks:
+**How a note gets its kind.** A note has one of eight kinds: TODO, Information, Caution, Debug, Critical, Layout,
+Cost and Ref (a pointer to notes kept elsewhere). Its kind comes from either of two marks:
 
 - the stroke colour of its text box, within `drawing.note.colour_slack` counts per channel of the kind's colour;
 - a prefix: the first word of its text, followed by a colon, names the kind (`TODO:`, `Information:` or `Info:`,
-  `Caution:`, `Debug:`, `Critical:`, `Layout:`, `Cost:`), case ignored. For a text box, the first word of a text
+  `Caution:`, `Debug:`, `Critical:`, `Layout:`, `Cost:`, `Ref:`), case ignored. For a text box, the first word of a text
   grouped with the box (its heading, `Caution` or `Caution: back-feed`) counts as well.
 
 A prefix tags a short text without a box, or a box on a sheet that does not use colours. For example, the free text
 `Debug: J3 shorts the boot pin` is a Debug note, and so is a plain black box whose text starts with `debug:`. A cost
-line (`$0.19 @25 · $0.12 @1k`, also after a label such as `Sheet:`) is a Cost note by itself, with no prefix.
+line (`$0.19 @25 · $0.12 @1k`, also after a label such as `Sheet:`) is a Cost note by itself, with no prefix, and a
+text that starts with `See` and a note number (`See N4`, `see N12, N14`, `See N18 for the firmware`) is a Ref note by
+itself. The note number list must come first: `see N16` at the end of a sentence leaves the note's kind to its colour.
 
-**Where the colours come from.** Each kind's colour comes from the first of these that gives one:
+**Where the colours come from.** The way to set them is a legend: a sheet with one text box per kind, each box's whole
+text the kind's name and its stroke the kind's colour ([drawing guide](../drawing-guide.md#notes-live-in-boxes-by-kind)).
+Each kind's colour comes from the first of these that gives one:
 
 1. The setting `drawing.note.colour.<kind>` in the project file, such as
-   `[drawing.note.colour] information = "rgb(72, 72, 72)"`.
-2. A legend: a text box anywhere on the board whose whole text is the kind's name, with or without a colon
+   `[drawing.note.colour] caution = "rgb(194, 194, 0)"`, for a project without a legend sheet.
+2. A legend box: a text box anywhere on the board whose whole text is the kind's name, with or without a colon
    (`Caution`, `Info:`). Its stroke colour is the kind's colour; the first such box in sheet order counts.
-3. The colours of the [drawing guide](../drawing-guide.md#notes-live-in-boxes-by-kind). Cost has none, so a Cost box
-   needs a setting, a legend or a prefix.
+3. The colours of the [drawing guide](../drawing-guide.md#notes-live-in-boxes-by-kind), only as the fallback. Cost
+   has none, so a Cost box needs a setting, a legend or a prefix.
+
+The run notes once where the colours came from (`note colours (DRAW-32): ...` under Notes), naming the sheet of each
+legend box used, so a wrong colour can be traced to its source.
 
 **Scope.** Accepted outside a note box: section and group headings (text at `drawing.group_heading_size` or larger,
 bold or not), a bold or kind-named text grouped with a text box (the box's heading), the captions in a sheet box,
-simulator directives, cost lines and texts with a kind prefix. A parameter box (a solid stroke in the guide's grey
-`rgb(110, 110, 110)`) needs no kind.
+simulator directives, cost lines, pointers to notes and texts with a kind prefix. A parameter box (a solid stroke in
+the Information colour, `rgb(72, 72, 72)` by default) needs no kind.
 
 ## `DRAW-33` Note laid out as a table in plain text (aligned columns, one `name: value` per line) <a id="draw-33"></a>
 

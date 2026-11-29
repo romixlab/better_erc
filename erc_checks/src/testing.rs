@@ -60,10 +60,7 @@ pub fn fingerprints_of_with(
     schematic: &str,
     opts: &RunOptions,
 ) -> Vec<String> {
-    let files = erc_model::MemFiles::default().with("sheet.kicad_sch", schematic);
-    let imported =
-        erc_kicad::project::read(&files, "sheet.kicad_sch", &ImportOptions::default()).unwrap();
-    let report = run_with(&[check], &imported.design, opts).unwrap();
+    let report = report_of_with(check, schematic, opts);
     let mut f: Vec<String> = report
         .findings
         .iter()
@@ -72,6 +69,19 @@ pub fn fingerprints_of_with(
         .collect();
     f.sort();
     f
+}
+
+/// The report of `check` alone on a schematic given as its text
+pub fn report_of(check: &'static dyn Check, schematic: &str) -> crate::Report {
+    report_of_with(check, schematic, &RunOptions::default())
+}
+
+/// [`report_of`] with these options
+fn report_of_with(check: &'static dyn Check, schematic: &str, opts: &RunOptions) -> crate::Report {
+    let files = erc_model::MemFiles::default().with("sheet.kicad_sch", schematic);
+    let imported =
+        erc_kicad::project::read(&files, "sheet.kicad_sch", &ImportOptions::default()).unwrap();
+    run_with(&[check], &imported.design, opts).unwrap()
 }
 
 /// The options of a run with the parts snapshot beside the test schematic (`<schematic>.parts.lock.toml`)

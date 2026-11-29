@@ -78,8 +78,8 @@ good:  Low-pass filter              DC-DC 3V3
 
 Heading: free text, KiCad default font, **2.54 mm, bold**, theme colour, justified left bottom, 2.54 mm above the
 section's top edge. Bold is the house style, but the checks take any free text at a heading size as a heading.
-Sections side by side share their heading row, and sections stacked share their left edge (`DRAW-45`); the gap between any two sections is at least `drawing.section_gap` (`DRAW-44`). Parameter box: a KiCad text box, 1.27 mm normal text, stroke 0.1524 mm solid in the note grey
-(`rgb(110, 110, 110)`), no fill, right under the heading. Heading and box are a KiCad group, so they move together.
+Sections side by side share their heading row, and sections stacked share their left edge (`DRAW-45`); the gap between any two sections is at least `drawing.section_gap` (`DRAW-44`). Parameter box: a KiCad text box, 1.27 mm normal text, stroke 0.1524 mm solid in the Information grey
+(`rgb(72, 72, 72)` unless the project gives Information another colour), no fill, right under the heading. Heading and box are a KiCad group, so they move together.
 
 **Source.** house (Roman, 31 Oct 2026; second review: headings in one row, more gap); EMA and Altium for blocks by
 function. Check: `DRAW-31` (sections without a heading, candidates), `DRAW-44`, `DRAW-45`.
@@ -126,31 +126,44 @@ KiCad text box of one of the kinds below, each with its colour, and a bold headi
 split into several boxes, one per topic.
 
 A short note can carry its kind in a prefix instead: the first word of its text, followed by a colon, names the kind
-(`TODO:`, `Information:` or `Info:`, `Caution:`, `Debug:`, `Critical:`, `Layout:`, `Cost:`, case ignored). A prefix
-works on a free text without a box, such as `Debug: J3 shorts the boot pin`, and on a box of any colour, for a sheet
-that does not colour its notes. A cost line (`$0.19 @25 · $0.12 @1k`) is a Cost note by itself.
+(`TODO:`, `Information:` or `Info:`, `Caution:`, `Debug:`, `Critical:`, `Layout:`, `Cost:`, `Ref:`, case ignored). A
+prefix works on a free text without a box, such as `Debug: J3 shorts the boot pin`, and on a box of any colour, for a
+sheet that does not colour its notes. Two kinds also need no prefix: a cost line (`$0.19 @25 · $0.12 @1k`) is a Cost
+note by itself, and a text that starts with `See` and a list of note numbers (`See N4`, `see N12, N14`) is a Ref note
+by itself.
 
 | Kind | Use for | Stroke colour | b125 original | Stroke |
 |---|---|---|---|---|
 | TODO | open work on the sheet | `rgb(0, 131, 143)` teal | `rgb(0, 194, 194)` | 0.1524 mm dash |
-| Information | design intent, how a value was found, how the circuit works | `rgb(110, 110, 110)` grey | `rgb(72, 72, 72)` | 0.1524 mm dash |
+| Information | design intent, how a value was found, how the circuit works | `rgb(72, 72, 72)` grey | `rgb(72, 72, 72)` | 0.1524 mm dash |
 | Caution | a trap for the next designer: do not change to X5R, keep this order | `rgb(167, 118, 1)` amber | `rgb(194, 194, 0)` | 0.1524 mm dash |
 | Debug | test points, jumpers, bring-up and simulation-only setup | `rgb(232, 113, 10)` orange | `rgb(221, 133, 0)` | 0.1524 mm dash |
 | Critical | a mistake here breaks or damages the board | `rgb(210, 40, 70)` crimson | `rgb(194, 0, 0)` | 0.254 mm dash |
 | Layout | placement and routing instructions for the layout | `rgb(21, 101, 192)` blue | `rgb(0, 0, 194)` | 0.254 mm dash |
 | Cost | the price of a part, a block or a sheet | none: a prefix or a cost line | none | none |
+| Ref | a pointer to notes kept elsewhere: `See N4`, `See N12, N14` | `rgb(230, 0, 160)` magenta | none | 0.1524 mm dot |
 
-A project with colours of its own sets them in two ways. The setting `drawing.note.colour.<kind>` in the project file
-gives a kind its colour (`[drawing.note.colour] information = "rgb(72, 72, 72)"`). Without the setting, a legend box
-does it: a text box anywhere in the project whose whole text is the kind's name (`Caution` or `Caution:`) lends the
-kind its stroke colour. The setting wins over the legend, and the legend over the colours in the table.
+The colours in the table are only the fallback. A project sets its own colours by drawing them: a legend sheet with
+one text box per kind, each box's whole text the kind's name (`Caution` or `Caution:`) and its stroke the kind's
+colour. better_erc reads the legend from whichever sheet holds it and takes each kind's colour from its legend box, so
+the colours live in the schematic, where the reader sees them, and change with it. For example, a `Legend` page with
+seven boxes reading `TODO`, `Information`, `Caution`, `Debug`, `Critical`, `Layout` and `Ref` sets all seven colours;
+a kind without a legend box keeps the table's colour.
+
+The setting `drawing.note.colour.<kind>` in the project file (`[drawing.note.colour] caution = "rgb(194, 194, 0)"`)
+overrides both, for a project that cannot add a legend sheet. So each kind's colour comes from the setting, else the
+legend box, else the table. Every run that checks notes says in its notes where the colours came from, for example
+`note colours (DRAW-32): TODO, Caution from the legend on /Legend/; Information, Debug, Critical, Layout, Ref the
+drawing guide's defaults; Cost none (prefix only)`.
 
 The first six kinds and their dashed, unfilled boxes come from the front page of b125 (`vb125_eth_fdcan_pro.kicad_sch`).
 The colours are moved onto our KiCad theme (`vhrd.json`, `vhrd_dark.json`): TODO is the theme's current-probe teal,
-Information its note grey, Caution its ERC-warning amber, Debug its voltage-probe orange, Critical its ERC-error
+Caution its ERC-warning amber, Debug its voltage-probe orange, Critical its ERC-error
 crimson (lightened from `rgb(169, 4, 62)`, which drops to 2.5:1 on the dark theme), Layout its bus blue, so a box
-reads as the same thing as the theme item it borrows from. Every colour keeps at least 3:1 contrast on white (PDF)
-and on the VHRD Dark background `rgb(15, 15, 16)`.
+reads as the same thing as the theme item it borrows from. Information keeps the b125 grey `rgb(72, 72, 72)`. Ref
+is a dotted magenta box, set apart from the dashed notes because it holds no note of its own. Every colour keeps at
+least 3:1 contrast on white (PDF) and on the VHRD Dark background `rgb(15, 15, 16)`, except the Information grey:
+9.2:1 on white, but only 2.1:1 on VHRD Dark.
 
 Each box is a group of two items:
 
