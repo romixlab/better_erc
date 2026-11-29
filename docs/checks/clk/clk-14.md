@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    CLK-14 #mf0    U2.1 (~{RESET}) drives the reset net /NRST push-pull, against J1.1 (Pin_1) and U1.3 (NRST): a reset line is wired-OR, open-drain sources and one pull-up
                             net /NRST, pin U2.1
+                            related: pin J1.1, pin U1.3
                             fix: an open-drain source (a supervisor with open-drain output, a GPIO in open-drain mode), or a series resistor where push-pull cannot be avoided
 ```
 

@@ -43,12 +43,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: connect every VBUS and GND contact, with copper sized for the current
   error      USB-16 #jkk    Type-C receptacle J1: GND pins not bussed together: J1.B12 (GND) connected to nothing; the contacts left carry the cable's whole current
                             part J1, pin J1.B12
+                            related: net GND, net unconnected-(J1-GND-PadB12)
                             fix: connect every VBUS and GND contact, with copper sized for the current
   error      USB-16 #7w2    Type-C receptacle J1: VBUS pins not bussed together: J1.B4 (VBUS) and J1.B9 (VBUS) connected to nothing; the contacts left carry the cable's whole current
                             part J1, pin J1.B4, pin J1.B9
+                            related: net VBUS, net unconnected-(J1-VBUS-PadB4), net unconnected-(J1-VBUS-PadB9)
                             fix: connect every VBUS and GND contact, with copper sized for the current
   error      USB-16 #xdd    Type-C receptacle J3: GND pins not bussed together: J3.A12 (GND) connected to nothing; the contacts left carry the cable's whole current
                             part J3, pin J3.A12
+                            related: net GND, net unconnected-(J3-GND-PadA12)
                             fix: connect every VBUS and GND contact, with copper sized for the current
 ```
 

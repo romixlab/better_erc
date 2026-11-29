@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      DRV-9 #bec     relay K1 is switched on /K1_COIL by Q1 with no flyback diode, TVS or RC: the coil's kick takes the switch into avalanche
                             net /K1_COIL, part K1
+                            related: part Q1
                             fix: a diode across the coil (cathode to the supply side), with a Zener in series for fast release; or a TVS where the driver has the headroom
 ```
 

@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      LVL-9 #7dr     shifter Q3 and Q4 between /I2C_3V3 and /I2C_5V: the gate +5V (5 V) is above the low side's rail +3V3 (3.3 V): the FETs never open and the low side follows the high side up
                             net +5V, part Q3, part Q4
+                            related: net +3V3
                             fix: gates to the lower rail, sources on the lower side, drains on the higher side
 ```
 

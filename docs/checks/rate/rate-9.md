@@ -42,6 +42,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    RATE-9 #prw    R1 Mpn1 RC0402FR-071ML: 50 V rated, 48 V working (+48V (48 V) to GND (0 V)), 1.04× < 1.25×
                             part R1, item R1 Mpn1
+                            related: net +48V, net GND
                             working V = 48 V (+48V (48 V) to GND (0 V)) (derived voltage from the net name)
                             Mpn1.rated_voltage = 50 (partdb parts.lock.toml RC0402FR-071ML rated_voltage (manual))
                             derating.resistor_v = 1.25 (derived default derating.resistor_v)

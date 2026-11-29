@@ -40,9 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    PIN-4 #h1d     power comes in on J1.1 (Pin_1) (+12V_IN) and reaches U1 with no fuse, polyfuse or eFuse on the way
                             net +12V_IN, pin J1.1
+                            related: part U1
                             fix: a fuse or polyfuse sized per PIN-7, PIN-10, PIN-15 right after the connector, or an eFuse that also covers inrush and overvoltage
   warning    PIN-4 #2hw     power comes in on BT1.1 (+) (/VBAT) and reaches U2 with no fuse, polyfuse or eFuse on the way
                             net /VBAT, pin BT1.1
+                            related: part U2
                             fix: a fuse or polyfuse sized per PIN-7, PIN-10, PIN-15 right after the connector, or an eFuse that also covers inrush and overvoltage
 ```
 

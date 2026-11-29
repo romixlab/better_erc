@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion DBG-16 #61p    no LED is driven by U1: D1 and D2 only show power
                             part D1, part D2
+                            related: part U1
                             fix: one LED on a free GPIO, ideally one with a timer output
 ```
 

@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    DRV-14 #tht    solenoid SOL1 is switched on /VALVE_SW by Q1 with no freewheel diode, TVS or snubber: interrupting its current drives the switch into avalanche
                             net /VALVE_SW, part SOL1
+                            related: part Q1
                             fix: a freewheel diode (fast or Schottky) across the load, or a TVS across the switch where a fast decay is needed
 ```
 

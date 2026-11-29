@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    DRV-5 #y3j     Q1 inverts with a pull-up on /EN_OUT, and its gate /RST_MCU is driven straight by U1.3 (PA0): the gate edge couples through Cgd and drives the drain below ground
                             net /RST_MCU, part Q1
+                            related: net /EN_OUT, pin U1.3
                             fix: a gate series resistor (100 Ω to 1 kΩ), a stronger pull-up, or a logic inverter
 ```
 

@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion PIN-6 #vm1     power from J1.A9 (VBUS) (+5V_USB) reaches the switching regulator U1 with only its own C1: no ferrite, inductor or bulk capacitor filters the input
                             net +5V_USB, part J1, part U1
+                            related: part C1, pin J1.A9
                             fix: a ferrite or small inductor with a bulk capacitor, damped (an electrolytic or a series R) so the LC does not ring
 ```
 

@@ -40,9 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      USB-9 #z59     Type-C receptacle J2: J2.A5 (CC1) and J2.B5 (CC2) joined by R2: an e-marked cable's Ra lands on the sink's Rd and the source does not turn VBUS on; orientation detection and PD are gone
                             net /CC1_J2, net /CC2_J2, part J2, part R2, pin J2.A5, pin J2.B5
+                            related: net VBUS
                             fix: a separate 5.1 kΩ to GND on each CC pin, or a controller with two CC pins
   error      USB-9 #nyr     Type-C receptacle J1: J1.A5 (CC1) and J1.B5 (CC2) on one net, /CC_J1: an e-marked cable's Ra lands on the sink's Rd and the source does not turn VBUS on; orientation detection and PD are gone
                             net /CC_J1, part J1, pin J1.A5, pin J1.B5
+                            related: net VBUS
                             fix: a separate 5.1 kΩ to GND on each CC pin, or a controller with two CC pins
 ```
 

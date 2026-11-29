@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    DEC-1 #8s5     +3V3_IO feeds 1 power pin of U1 and has no capacitor to a ground
                             net +3V3_IO
+                            related: part U1
                             fix: a 100 nF ceramic from the rail to ground at each power pin, plus bulk on the rail
 ```
 

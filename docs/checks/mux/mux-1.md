@@ -40,21 +40,27 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      MUX-1 #eb0     net /I2C1_SCL (SCL) lands on U2.4 SDA (SDA)
                             net /I2C1_SCL, part U2
+                            related: pin U2.4
                             fix: swap the connection, or rename the net if the name is the error
   error      MUX-1 #027     net /I2C1_SDA (SDA) lands on U2.3 SCL (SCL)
                             net /I2C1_SDA, part U2
+                            related: pin U2.3
                             fix: swap the connection, or rename the net if the name is the error
   error      MUX-1 #pk5     net /SPI_MISO (MISO) lands on U3.4 MOSI (MOSI)
                             net /SPI_MISO, part U3
+                            related: pin U3.4
                             fix: swap the connection, or rename the net if the name is the error
   error      MUX-1 #hwx     net /SPI_MOSI (MOSI) lands on U3.5 MISO (MISO)
                             net /SPI_MOSI, part U3
+                            related: pin U3.5
                             fix: swap the connection, or rename the net if the name is the error
   error      MUX-1 #em6     net /UART_RX: RX pins meet with no TX: nothing drives the line (U1.9 PA10/USART1_RX, U4.4 RX)
                             net /UART_RX, part U1, part U4
+                            related: pin U1.9, pin U4.4
                             fix: cross the UART: TX of one part to RX of the other
   error      MUX-1 #t0a     net /UART_TX: TX pins of two parts meet: both drive the line (U1.8 PA9/USART1_TX, U4.3 TX)
                             net /UART_TX, part U1, part U4
+                            related: pin U1.8, pin U4.3
                             fix: cross the UART: TX of one part to RX of the other
 ```
 

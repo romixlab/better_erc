@@ -48,12 +48,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      RAIL-1 #t6n    power pin U4.1 (V+) on +3V3_OPA, which joins nothing else: the part is not powered
                             net +3V3_OPA, part U4
+                            related: pin U4.1
                             fix: wire the pin to its rail; place the power unit of a multi-unit symbol; make hidden power pins visible in the library
   error      RAIL-1 #7ye    power pins U3.1 (VCC) are on /VDD_EN, which is a signal, not a rail
                             net /VDD_EN, part U3
+                            related: pin U3.1
                             fix: wire the pins to their rail, or rename the net if it is one
   error      RAIL-1 #c07    power pin U2.1 (VCC) connected to nothing: the part is not powered
                             net unconnected-(U2-VCC-Pad1), part U2
+                            related: pin U2.1
                             fix: wire the pin to its rail; place the power unit of a multi-unit symbol; make hidden power pins visible in the library
 ```
 

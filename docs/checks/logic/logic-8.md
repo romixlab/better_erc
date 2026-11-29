@@ -40,12 +40,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    LOGIC-8 #cdg   /HUB_RESET_N: net name /HUB_RESET_N (active low) into U6.3 RESET (active high)
                             net /HUB_RESET_N, part U6
+                            related: pin U6.3
                             fix: fix the wiring, add an inverter, or rename so the polarity is visible
   warning    LOGIC-8 #rch   /PG_A: U1.3 PGOOD (active high) into U2.3 ~{EN} (active low)
                             net /PG_A, part U1, part U2
+                            related: pin U1.3, pin U2.3
                             fix: fix the wiring, add an inverter, or rename so the polarity is visible
   warning    LOGIC-8 #n00   /RST_B: U4.3 ~{RESET} (active low) into U5.3 RESET (active high)
                             net /RST_B, part U4, part U5
+                            related: pin U4.3, pin U5.3
                             fix: fix the wiring, add an inverter, or rename so the polarity is visible
 ```
 

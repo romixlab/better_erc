@@ -40,9 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      IO-7 #3a6      SW1 pulls /BTN_A to GND and R1 pulls it there too: the button does nothing (also IO-8)
                             net /BTN_A, part SW1
+                            related: net GND, part R1
                             fix: pull towards the other level
   error      IO-7 #s6q      SW2 pulls /BTN_B to +3V3 and R2 pulls it there too: the button does nothing (also IO-8)
                             net /BTN_B, part SW2
+                            related: net +3V3, part R2
                             fix: pull towards the other level
 ```
 

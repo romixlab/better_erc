@@ -62,9 +62,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion IO-8 #dh6      SW2 pulls /BTN_DN to +3V3 with no external pull-down: the reader needs an internal pull-down to see it low while released
                             net /BTN_DN, part SW2
+                            related: net +3V3
                             fix: an external pull-down, or the internal one enabled in the firmware's pin setup and noted in the programmer report
   suggestion IO-8 #xb0      SW1 pulls /BTN_UP to GND with no external pull-up: the reader needs an internal pull-up to see it high while released
                             net /BTN_UP, part SW1
+                            related: net GND
                             fix: an external pull-up, or the internal one enabled in the firmware's pin setup and noted in the programmer report
   suggestion IO-8 #6b4      U2.3 (DRDY) on /LIGHT_DRDY is open-drain with no external pull-up: the controller needs its internal pull-up enabled
                             net /LIGHT_DRDY, pin U2.3

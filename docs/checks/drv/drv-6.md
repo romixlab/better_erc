@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      DRV-6 #19p     Q3 (source at /MID_B) and Q4 (drain at /MID_B) are in series between +3V3 and /VREF_OUT with their body diodes the same way: current from +3V3 flows through both diodes
                             net /MID_B, part Q3, part Q4
+                            related: net +3V3, net /VREF_OUT
                             fix: turn one FET around so the sources (or drains) meet in the middle, and drive both gates together
 ```
 

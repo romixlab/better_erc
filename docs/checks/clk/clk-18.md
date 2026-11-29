@@ -40,9 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion CLK-18 #a1g    X1.3 (OUT) drives the clock /CLK25 straight into 2 loads (U2.3 (XI) and U3.3 (OSC_IN)): a branched route rings and each load sees the others' reflections
                             net /CLK25, pin X1.3
+                            related: pin U2.3, pin U3.3
                             fix: a clock buffer (CDCLVC11xx class), or one series resistor per branch at the driver; daisy-chain only for low frequencies
   suggestion CLK-18 #ekp    U1.3 (PA8/RCC_MCO) drives the clock /MCO_OUT straight into 2 loads (U6.3 (XI) and U7.3 (XI)): a branched route rings and each load sees the others' reflections
                             net /MCO_OUT, pin U1.3
+                            related: pin U6.3, pin U7.3
                             fix: a clock buffer (CDCLVC11xx class), or one series resistor per branch at the driver; daisy-chain only for low frequencies
 ```
 

@@ -40,9 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    IO-6 #4d5      U1.5 (A3) on /TOUCH_FAR float and TP3 can touch the net: a touch sensor, it flips with a finger or ESD (also IO-1)
                             net /TOUCH_FAR, pin U1.5
+                            related: part TP3
                             fix: a pull (10-100 kΩ) on the board side, and ESD protection where it leaves the enclosure
   warning    IO-6 #qcy      U1.3 (A1) on /TOUCH_TP float and TP1 can touch the net: a touch sensor, it flips with a finger or ESD (also IO-1)
                             net /TOUCH_TP, pin U1.3
+                            related: part TP1
                             fix: a pull (10-100 kΩ) on the board side, and ESD protection where it leaves the enclosure
 ```
 

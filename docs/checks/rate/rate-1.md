@@ -44,6 +44,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    RATE-1 #fgz    C1 Mpn1 GRM188R61C105KA93D: 16 V rated, 12 V working (+12V (12 V) to GND (0 V)), 1.33× < 1.5×
                             part C1, item C1 Mpn1
+                            related: net +12V, net GND
                             working V = 12 V (+12V (12 V) to GND (0 V)) (derived voltage from the net name)
                             Mpn1.rated_voltage = 16 (partdb parts.lock.toml GRM188R61C105KA93D rated_voltage (manual))
                             derating.ceramic_capacitor_v = 1.5 (derived default derating.ceramic_capacitor_v)
@@ -64,6 +65,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:14dce2dcf3f4aaae
   warning    RATE-1 #kh6    C8: Vreq_min 10 V is below the working 12 V (+12V (12 V) to GND (0 V))
                             part C8, item C8 Vreq_min
+                            related: net +12V, net GND
                             Vreq_min = 10V (sch rate-1_capacitor_voltage.kicad_sch)
                             working = 12 V (derived voltage from the net name)
                             fix: raise Vreq_min to the rating this board needs, above the working value

@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    CONN-4 #c9j    connector J1 carries /CAN1_H, /CAN1_L and no ground: the return current takes whatever path is left (a shield, another cable, mains earth)
                             part J1
+                            related: net /CAN1_H, net /CAN1_L
                             fix: a ground pin next to the signals; for a differential bus the transceiver's reference ground, or a documented reason why the other end provides it
 ```
 

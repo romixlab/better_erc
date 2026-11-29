@@ -49,6 +49,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    LEAK-1 #dch    divider R1, R2 (2 kΩ) from +3V3 to GND draws 1.65 mA in every power state
                             net +3V3, part R1, part R2
+                            related: net GND
                             divider resistance = 2 kΩ (derived the Value fields along the chain, in series)
                             max_current = 100 µA (derived LEAK-1 default)
                             rail voltage = 3.3 V (derived voltage from the net name)

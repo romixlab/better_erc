@@ -48,9 +48,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      LOGIC-7 #0wr   /RST_R is driven only by open-collector (open-drain) output U1.4 and has no pull-up: it floats when released
                             net /RST_R, part U1
+                            related: pin U1.4
                             fix: a pull-up to the receiver's rail, sized per IO-17
   error      LOGIC-7 #c53   /RST is driven only by open-collector (open-drain) output U1.3 and has no pull-up: it floats when released
                             net /RST, part U1
+                            related: pin U1.3
                             fix: a pull-up to the receiver's rail, sized per IO-17
 ```
 
@@ -64,6 +66,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      LOGIC-7 #4vb   /CMP1 is driven only by open-collector (open-drain) output U1.3 and has no pull-up: it floats when released
                             net /CMP1, part U1
+                            related: pin U1.3
                             fix: a pull-up to the receiver's rail, sized per IO-17
 ```
 

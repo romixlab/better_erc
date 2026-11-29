@@ -40,9 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      DRV-17 #jxp    D1 sits between GND and /STATUS with no series resistor or current limit: only the source's own resistance sets the current
                             part D1
+                            related: net /STATUS, net GND
                             fix: a series resistor (V - Vf) / I, or an LED driver
   error      DRV-17 #qc6    D2 and D3 sit in series between /STRING_K and +5V with no series resistor or current limit: only the source's own resistance sets the current
                             part D2, part D3
+                            related: net +5V, net /STRING_K
                             fix: a series resistor (V - Vf) / I, or an LED driver
 ```
 

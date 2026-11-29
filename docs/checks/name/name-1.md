@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion NAME-1 #hf7    active-low signals are marked in 3 styles: ~{X} (1: /~{HUB_RESET}); X_N (2: /FLASH_WP_N, /SPI_CS_N); nX (1: /nPWR_FAULT)
                             net /nPWR_FAULT, net /~{HUB_RESET}
+                            related: net /FLASH_WP_N, net /SPI_CS_N
                             fix: one style for the project, X_N as most nets use it (`~{...}` renders as an overbar, `_N` survives every tool)
 ```
 

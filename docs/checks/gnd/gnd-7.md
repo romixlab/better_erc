@@ -65,6 +65,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: join the chassis net to GND at one point, with a net tie or 0 Ω near the connectors
   warning    GND-7 #rz2     the shell of J2 (J2.S1 (SHIELD)) reaches GND only through C2 and R1: with grounds.enclosure = none it goes straight to GND
                             net Chassis, part C2, part R1, pin J2.S1
+                            related: net GND
                             fix: shield and case bond pins straight on GND at the connector, with several vias; a project that wants a series part waives this finding
 ```
 

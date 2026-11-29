@@ -48,6 +48,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion ANA-4 #4rx     shunt R1 ends on GND and U1.4 (IN-) senses on GND too: any copper of that net is in the measurement
                             net GND, part R1
+                            related: pin U1.4
                             max_shunt = 1 (derived ANA-4 default)
                             fix: a sense net of its own (ISENSE_N) joined to the power net by a net tie at the shunt pad, routed as a pair
 ```

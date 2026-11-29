@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion NAME-5 #eny    R1-R5: R3 missing
                             part R2, part R4
+                            related: part R1, part R5
                             revision = A (sch name-5_designator_gaps.kicad_sch)
                             fix: re-annotate before the first release; afterwards keep gaps and note removals in the change list
 ```

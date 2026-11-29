@@ -47,9 +47,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion DRAW-48 #kpq   block "Charge pump" (R4) has no note: nothing says what it does or why
                             sheet /, item block Charge pump
+                            related: part R4
                             fix: a note box beside the block (Information, or See N.. for a note in the board's notes)
   suggestion DRAW-48 #3sm   block "Filter" (R3) has no note: nothing says what it does or why
                             sheet /, item block Filter
+                            related: part R3
                             fix: a note box beside the block (Information, or See N.. for a note in the board's notes)
 ```
 

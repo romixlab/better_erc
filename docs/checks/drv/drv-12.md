@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      DRV-12 #mks    the base of Q1 is on /BUZZ with U1.3 (PA0) and no resistor: the base-emitter junction clamps the pin and draws its short-circuit current
                             net /BUZZ, part Q1
+                            related: pin U1.3
                             fix: a base resistor sized for the collector current over the minimum gain (1-10 kΩ for small loads), or a pre-biased transistor (DTC, PDTC)
 ```
 

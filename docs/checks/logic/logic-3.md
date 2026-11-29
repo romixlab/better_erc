@@ -49,10 +49,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion LOGIC-3 #g5b   clock /LATCH_CLK drives 4 inputs from U1.3
                             net /LATCH_CLK, part U1
+                            related: pin U1.3
                             clock_fan_out = 3 (derived LOGIC-3 default)
                             fix: a buffer (74LVC1G125, a clock buffer for clocks), series termination at the driver, or a daisy-chain route
   suggestion LOGIC-3 #3t1   /RESET drives 8 inputs from U1.4
                             net /RESET, part U1
+                            related: pin U1.4
                             fan_out = 8 (derived LOGIC-3 default)
                             fix: a buffer (74LVC1G125, a clock buffer for clocks), series termination at the driver, or a daisy-chain route
 ```

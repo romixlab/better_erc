@@ -40,9 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    CONN-17 #0xa   J5 and J6 are the same connector (footprint Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical) with power in different places: pin 1: GND on J5, +5V on J6; pin 2: +3V3 on J5, /GPS_TX on J6; a cable or module meant for one fits the other
                             part J5, part J6
+                            related: net +3V3, net +5V, net /GPS_TX, net GND
                             fix: the same power and ground positions on every connector of a type, or different connector types, keyings or colours for different functions
   warning    CONN-17 #wyd   J6 and J9 are the same connector (footprint Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical) with power in different places: pin 1: +5V on J6, GND on J9; pin 2: /GPS_TX on J6, +3V3 on J9; a cable or module meant for one fits the other
                             part J6, part J9
+                            related: net +3V3, net +5V, net /GPS_TX, net GND
                             fix: the same power and ground positions on every connector of a type, or different connector types, keyings or colours for different functions
 ```
 

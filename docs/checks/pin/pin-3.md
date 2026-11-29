@@ -40,12 +40,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    PIN-3 #1km     J3.1 (Pin_1) hands +3V3 out to the connector directly: a short there pulls down the rail U2 and U3 run from
                             net +3V3, pin J3.1
+                            related: part U2, part U3
                             fix: a current-limited load switch or eFuse per output (TPS2553, TPS25947 class) with its fault output read by the MCU, or a separate regulator for the outputs
   suggestion PIN-3 #q99     J2.1 (Pin_1) hands +3V3_OUT out to the connector through F2 only: a short there pulls down the rail U2 and U3 run from
                             net +3V3_OUT, pin J2.1
+                            related: part F2, part U2, part U3
                             fix: a current-limited load switch or eFuse per output (TPS2553, TPS25947 class) with its fault output read by the MCU, or a separate regulator for the outputs
   suggestion PIN-3 #fzd     J2.2 (Pin_2) hands +5V0_OUT out to the connector through F3 only: a short there pulls down the rail U1 and U4 run from
                             net +5V0_OUT, pin J2.2
+                            related: part F3, part U1, part U4
                             fix: a current-limited load switch or eFuse per output (TPS2553, TPS25947 class) with its fault output read by the MCU, or a separate regulator for the outputs
 ```
 

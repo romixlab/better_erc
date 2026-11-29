@@ -43,6 +43,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 10-100 kΩ to the logic rail (or to ground), matching the switch's other side (MEM-5)
   warning    MEM-3 #prs     clock J1.5 (CLK) (/SD1_CK) has a pull-up, R6: CLK is driven push-pull, the pull-up only adds load and a stub on the fastest line
                             part J1, part R6, pin J1.5
+                            related: net /SD1_CK
                             fix: remove the CLK pull-up; keep a 22-33 Ω series resistor at the host if needed
 ```
 

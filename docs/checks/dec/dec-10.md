@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      DEC-10 #w8q    +5V0_FLT holds only power pins (U1.1 (V+) and U2.1 (V+)) and capacitors to ground (C1 and C2): nothing brings power in
                             net +5V0_FLT
+                            related: part C1, part C2, pin U1.1, pin U2.1
                             fix: connect the net to its rail (a label, a ferrite or a 0 Ω as intended)
 ```
 

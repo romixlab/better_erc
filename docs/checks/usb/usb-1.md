@@ -49,11 +49,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      USB-1 #nbd     Type-C receptacle J1: J1.A5 (CC1) on /CC1_J1 has no resistor to ground and goes to no CC controller: a Type-C source never turns VBUS on
                             net /CC1_J1, part J1, pin J1.A5
+                            related: net VBUS
                             rd = 5.1 kΩ (derived USB-1 default)
                             tolerance = 0.2 (derived USB-1 default)
                             fix: one 5.1 kΩ to GND per CC pin, or a PD controller or port protector with dead-battery Rd
   error      USB-1 #63m     Type-C receptacle J1: J1.B5 (CC2) on /CC2_J1 has only R1 10 kΩ to ground, not 5.1 kΩ and goes to no CC controller: a Type-C source never turns VBUS on
                             net /CC2_J1, part J1, pin J1.B5
+                            related: net VBUS, part R1
                             rd = 5.1 kΩ (derived USB-1 default)
                             tolerance = 0.2 (derived USB-1 default)
                             fix: one 5.1 kΩ to GND per CC pin, or a PD controller or port protector with dead-battery Rd

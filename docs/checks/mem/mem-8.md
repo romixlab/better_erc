@@ -49,16 +49,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      MEM-8 #xjt     ZQ U2.3 (ZQ) R2 goes to +1V35, not VSS: drive strength and on-die termination calibrate against the wrong reference
                             net /ZQ2, part R2, pin U2.3
+                            related: net +1V35
                             zq_resistance = 240 Ω (derived MEM-8 default)
                             tolerance = 0.01 (derived MEM-8 default)
                             fix: one 240 Ω 1 % resistor from each ZQ pin to VSS, close to the pin
   error      MEM-8 #0dz     ZQ U3.3 (ZQ) shares its resistor with U4.3 (ZQ): drive strength and on-die termination calibrate against the wrong reference
                             net /ZQ34, part R3, pin U3.3
+                            related: pin U4.3
                             zq_resistance = 240 Ω (derived MEM-8 default)
                             tolerance = 0.01 (derived MEM-8 default)
                             fix: one 240 Ω 1 % resistor from each ZQ pin to VSS, close to the pin
   error      MEM-8 #95n     ZQ U4.3 (ZQ) shares its resistor with U3.3 (ZQ): drive strength and on-die termination calibrate against the wrong reference
                             net /ZQ34, part R3, pin U4.3
+                            related: pin U3.3
                             zq_resistance = 240 Ω (derived MEM-8 default)
                             tolerance = 0.01 (derived MEM-8 default)
                             fix: one 240 Ω 1 % resistor from each ZQ pin to VSS, close to the pin

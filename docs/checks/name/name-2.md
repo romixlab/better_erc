@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion NAME-2 #3af    differential pairs are named in 2 styles: X_P/X_N (2: /ETH_RX_P//ETH_RX_N, /ETH_TX_P//ETH_TX_N); X+/X- (1: /CAN+//CAN-)
                             net /CAN+, net /CAN-
+                            related: net /ETH_RX_N, net /ETH_RX_P, net /ETH_TX_N, net /ETH_TX_P
                             fix: one style the layout tool pairs by (`_P`/`_N` or `+`/`-` in KiCad), X_P/X_N as most pairs use it
   suggestion NAME-2 #b67    /USB_DP and /USB_D- look like the two halves of one pair in two styles: a layout tool does not pair them
                             net /USB_D-, net /USB_DP

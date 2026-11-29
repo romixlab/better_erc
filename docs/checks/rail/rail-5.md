@@ -48,9 +48,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      RAIL-5 #tz6    +3V3_WEAK has loads (U8 and U9) but no source: no regulator, connector, switch or series part brings power to it (also RAIL-1)
                             net +3V3_WEAK
+                            related: part U8, part U9
                             fix: add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail
   error      RAIL-5 #mr2    +5V0_FLT has loads (U1 and U2 and C1 and C2) but no source: no regulator, connector, switch or series part brings power to it (also RAIL-1)
                             net +5V0_FLT
+                            related: part C1, part C2, part U1, part U2
                             fix: add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail
 ```
 
@@ -64,9 +66,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      RAIL-5 #91r    /+V_ISO has loads (U3 and C3) but no source: no regulator, connector, switch or series part brings power to it (also RAIL-1)
                             net /+V_ISO
+                            related: part C3, part U3
                             fix: add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail
   error      RAIL-5 #gn5    /+V_NOZ has loads (U2 and C2) but no source: no regulator, connector, switch or series part brings power to it (also RAIL-1)
                             net /+V_NOZ
+                            related: part C2, part U2
                             fix: add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail
 ```
 

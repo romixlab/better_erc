@@ -57,6 +57,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 10 kΩ (up to 47 kΩ) from CMD and every DAT line to the card's VDD (SD) or VCCQ (eMMC), near the socket
   warning    MEM-1 #r5j     SD socket J1.2 (DAT3/CD) (/SD_D3) is pulled up by R4 1 kΩ, outside 10 kΩ..100 kΩ: open-drain during identification and tri-stated between commands, it floats
                             net /SD_D3, part J1, pin J1.2
+                            related: part R4
                             window = 10 kΩ..100 kΩ (derived MEM-1 default)
                             fix: 10 kΩ (up to 47 kΩ) from CMD and every DAT line to the card's VDD (SD) or VCCQ (eMMC), near the socket
   warning    MEM-1 #vg4     SD socket J1.1 (DAT2) is connected to nothing: open-drain during identification and tri-stated between commands, it floats

@@ -43,10 +43,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: wire the channel as a follower with its input at mid-supply, or any voltage inside the input and output ranges
   warning    ANA-11 #pmy    op-amp U2 unit 2: a follower with its input on GND, a supply rail: unless the output swings to that rail the loop saturates (estimate)
                             part U2, pin U2.5
+                            related: net GND
                             output swing to the rail = not reaching it (assumed ANA-11: output swing not known (no part data), assumed not rail to rail)
                             fix: wire the channel as a follower with its input at mid-supply, or any voltage inside the input and output ranges
   warning    ANA-11 #neh    op-amp U3 unit 2: both inputs on rails (GND and GND): outside the common-mode range or with a large differential voltage
                             part U3, pin U3.5, pin U3.6
+                            related: net GND
                             fix: wire the channel as a follower with its input at mid-supply, or any voltage inside the input and output ranges
 ```
 

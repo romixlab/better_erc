@@ -42,6 +42,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    RATE-2 #cpr    R1 Mpn1 RC0603FR-07100RL: 100 mW rated, 250 mW dissipated (5 V² / 100 Ω across +5V (5 V) to GND (0 V)), 0.40× < 2×
                             part R1, item R1 Mpn1
+                            related: net +5V, net GND
                             dissipated W = 250 mW (5 V² / 100 Ω across +5V (5 V) to GND (0 V)) (derived V²/R from the working voltage and the value)
                             Mpn1.power = 0.1 (partdb parts.lock.toml RC0603FR-07100RL power (manual))
                             derating.resistor_p = 2 (derived default derating.resistor_p)
@@ -62,12 +63,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:3e057191ea2205d2
   warning    RATE-2 #p4v    R7 Mpn1 RC0603FR-07100RL: 100 mW rated, not above the dissipated 250 mW (5 V² / 100 Ω across +5V (5 V) to GND (0 V))
                             part R7, item R7 Mpn1
+                            related: net +5V, net GND
                             R7.Preq_min = 100mW (sch rate-2_resistor_power.kicad_sch)
                             Mpn1.power = 0.1 (partdb parts.lock.toml RC0603FR-07100RL power (manual))
                             fix: a larger package, a higher value where the function allows, or resistors sharing the power
                             input in1:997a7df08a3761f0
   warning    RATE-2 #0jk    R7: Preq_min 100 mW is below the dissipated 250 mW (5 V² / 100 Ω across +5V (5 V) to GND (0 V))
                             part R7, item R7 Preq_min
+                            related: net +5V, net GND
                             Preq_min = 100mW (sch rate-2_resistor_power.kicad_sch)
                             dissipated = 250 mW (derived V²/R from the working voltage and the value)
                             fix: raise Preq_min to the rating this board needs, above the dissipated value

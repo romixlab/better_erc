@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion NAME-7 #zbx    no rail name reads as `+xVy` (+3.3V, +5V, VDD_1V8): strict mode finds no voltage; the full grammar reads 3 of 3
                             board name-7_no_strict_power_names
+                            related: net +3.3V, net +5V, net VDD_1V8
                             power names = strict: `+`, volts, `V`, decimals (`+3V3`) (derived erc_analysis::power::read_name, strict)
                             fix: name rails `+3V3`, `+5V0`, or run in non-strict mode and check what it picked up
 ```

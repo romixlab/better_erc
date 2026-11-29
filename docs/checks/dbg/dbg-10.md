@@ -48,6 +48,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion DBG-10 #qmq    +3V3 feeds 6 parts directly (U1, U2, U3, U4, U5 and U6): no branch can be isolated or measured
                             net +3V3
+                            related: part U1, part U2, part U3, part U4, part U5, part U6
                             max_parts = 5 (derived DBG-10 default)
                             fix: a 0 Ω (or ferrite, or solder jumper) at the start of each block's branch
 ```

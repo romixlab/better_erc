@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    DEC-8 #t0v     +3V3_VDDA behind resistor R1 feeds 1 power pin and has no capacitor; C1 and C2 sit on the source side +3V3_DCDC
                             net +3V3_VDDA, part R1
+                            related: net +3V3_DCDC, part C1, part C2
                             fix: put the capacitors on the load side, at the pins
 ```
 

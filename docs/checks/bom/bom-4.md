@@ -72,6 +72,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion BOM-4 #pc6     4 × 10 kΩ 0402 (R1, R2, R3, R4) between U1 and /+3V3, placed within 10 mm of each other: 1 × 4-element 0402 array instead of 4 placements
                             net /+3V3, part R1, part R2, part R3, part R4
+                            related: part U1
                             min_group = 4 (derived BOM-4 default)
                             spread_max = 10 mm (derived BOM-4 default)
                             fix: 0402 isolated resistor arrays (Panasonic EXB class) where the routing allows; keep discrete parts where rework or precision matters
@@ -87,6 +88,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion BOM-4 #6rv     4 × 10 kΩ 0402 (R1, R2, R3, R4) between U1 and /+3V3; placement not checked (no layout): 1 × 4-element 0402 array instead of 4 placements
                             net /+3V3, part R1, part R2, part R3, part R4
+                            related: part U1
                             min_group = 4 (derived BOM-4 default)
                             spread_max = 10 mm (derived BOM-4 default)
                             fix: 0402 isolated resistor arrays (Panasonic EXB class) where the routing allows; keep discrete parts where rework or precision matters

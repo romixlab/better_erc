@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion CLK-6 #m9d     U3.3 (RESET) on /PHY_RESET: reset button SW3 with no capacitor; each bounce is a reset (hw debounce: none)
                             net /PHY_RESET, pin U3.3
+                            related: part SW3
                             fix: 100 nF to ground on the reset net (with the pull-up, a time constant in the ms range)
 ```
 

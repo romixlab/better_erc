@@ -40,6 +40,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion ANA-22 #dak    bias divider R1 and R2 on /BIAS feeds U1 with no capacitor to ground: the supply's noise rides on the bias
                             net /BIAS, part R1, part R2
+                            related: part U1
                             fix: a capacitor from the midpoint to ground (corner well below the signal band), or a buffered reference
 ```
 

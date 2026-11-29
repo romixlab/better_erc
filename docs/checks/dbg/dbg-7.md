@@ -43,9 +43,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: drive EN through a resistor (or from a GPIO with a pull) and add a DNM resistor to the other level
   suggestion DBG-7 #b29     U2.4 (EN) pulled up by R1 with no footprint to pull it down
                             net /EN_U2, pin U2.4
+                            related: part R1
                             fix: drive EN through a resistor (or from a GPIO with a pull) and add a DNM resistor to the other level
   suggestion DBG-7 #7pq     U3.4 (EN) driven by U5.3 (PA0) only
                             net /EN_U3, pin U3.4
+                            related: pin U5.3
                             fix: drive EN through a resistor (or from a GPIO with a pull) and add a DNM resistor to the other level
 ```
 

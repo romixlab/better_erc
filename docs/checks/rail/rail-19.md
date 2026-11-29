@@ -40,9 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion RAIL-19 #et9   analog supply U2.2 (VDDA) on +3V3_VDDA shares +3V3 with the digital supply pins of U1, U2 and U4 through R1 only: no ferrite, RC or regulator filters it
                             net +3V3, net +3V3_VDDA, part R1, pin U2.2
+                            related: part U1, part U2, part U4
                             fix: a ferrite or a small RC with the decoupling on the pin side, or a separate LDO; keep a 0 Ω footprint as the option
   suggestion RAIL-19 #0yn   analog supply U1.2 (VDDA) on +3V3 shares +3V3 with the digital supply pins of U1, U2 and U4 on the same net: no ferrite, RC or regulator filters it
                             net +3V3, pin U1.2
+                            related: part U1, part U2, part U4
                             fix: a ferrite or a small RC with the decoupling on the pin side, or a separate LDO; keep a 0 Ω footprint as the option
 ```
 

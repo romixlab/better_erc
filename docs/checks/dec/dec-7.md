@@ -48,6 +48,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   warning    DEC-7 #d6k     U1 has 4 power pins on +3V3 (U1.1 (VDD), U1.2 (VDD), U1.3 (VDD) and U1.4 (VDD)) and 2 of the 4 capacitors of at most 1 µF are left for it after U2 and U3
                             net +3V3, part U1
+                            related: part U2, part U3, pin U1.1, pin U1.2, pin U1.3, pin U1.4
                             max_decoupling = 1 µF (derived DEC-7 default)
                             fix: one capacitor per power pin, placed at the pin
 ```
