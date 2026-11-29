@@ -54,7 +54,7 @@ struct ExpectNotRun {
 
 fn sources() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../test_schematics/sources")
+        .join("../sources")
         .canonicalize()
         .unwrap()
 }

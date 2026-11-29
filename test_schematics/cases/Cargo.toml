@@ -1,0 +1,20 @@
+[package]
+name = "erc_cases"
+description = "The test schematics as cases: each one loaded with its sidecars and run through the checks, for the spec test and the book"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+publish = false
+
+[dependencies]
+erc_checks = { path = "../../erc_checks" }
+erc_kicad = { path = "../../erc_kicad" }
+erc_model = { path = "../../erc_model" }
+erc_parts = { path = "../../erc_parts" }
+
+[dev-dependencies]
+serde = { version = "1.0", features = ["derive"] }
+toml = "1"

@@ -27,6 +27,7 @@ members = [
     "erc_parts",
     "erc_step",
     "erc_fake_mx3",
+    "test_schematics/cases",
     "test_schematics/generate_netlists",
 ]
 
