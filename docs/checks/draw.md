@@ -32,6 +32,10 @@ slant, and measured as KiCad's outline font does: HarfBuzz's advances with kerni
 match `kicad-cli`'s to 0.001 mm. The box height stays the text size, as for the stroke font: an outline font's cap
 height at KiCad's scale is within a few percent of it. A family the system does not have is measured in the stroke
 font, and the run's notes say so once. `_{sub}` and `^{super}` text is measured at its smaller size.
+A free text (not a field or a label) sits higher than its anchor and justification alone say, and its box follows
+it. KiCad lifts every free text by 0.25 mm, and a text in an outline font by a further 0.4 times the amount its line
+box (the face's ascender plus descender) exceeds the text size. A 1.5 mm cost line in IBM Plex Sans sits 0.84 mm
+above where a field with the same anchor would, nearly half its height.
 
 **Style checks.** <a id="style-checks"></a> Some checks judge only how the drawing looks: DRAW-1, 2, 5, 7 to 14,
 16 to 18, 21, 24, 27 to 38 and 40 to 49 (`erc_checks::STYLE`). An editor shows their findings as a group of their

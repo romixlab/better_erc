@@ -5,6 +5,7 @@
 
 use super::font;
 use erc_model::ImportOptions;
+use read_fonts::TableProvider;
 use std::cell::RefCell;
 use std::collections::{BTreeSet, HashMap};
 use std::path::PathBuf;
@@ -52,6 +53,8 @@ struct Face {
     data: Vec<u8>,
     index: u32,
     shaper: harfrust::ShaperData,
+    /// The line box over the font size as KiCad scales it: FreeType's ascender plus descender at KiCad's face size
+    line_box: f64,
 }
 
 impl Face {
@@ -83,11 +86,13 @@ impl Face {
         let (data, index) = db.with_face_data(id, |d, i| (d.to_vec(), i))?;
         let font = harfrust::FontRef::from_index(&data, index).ok()?;
         let shaper = harfrust::ShaperData::new(&font);
+        let line_box = line_box(&font);
         Some((
             Face {
                 data,
                 index,
                 shaper,
+                line_box,
             },
             exact,
         ))
@@ -114,6 +119,23 @@ impl Face {
         }
         cursor
     }
+}
+
+/// A face's line box over the font size as KiCad scales it. FreeType scales the `hhea` ascender and descender to
+/// KiCad's face size and rounds them out to whole pixels; KiCad scales the sum back by the face size.
+fn line_box(font: &harfrust::FontRef) -> f64 {
+    let (Ok(head), Ok(hhea)) = (font.head(), font.hhea()) else {
+        return 0.0;
+    };
+    let em = f64::from(head.units_per_em().max(1));
+    let pixels_26_6 = (FACE_SIZE * GLYPH_RESOLUTION) as f64 / DEFAULT_DPI;
+    let pixel = |units: i16, round: fn(f64) -> f64| {
+        round(f64::from(units) * pixels_26_6 / em / 64.0) * 64.0
+    };
+    let ascender = pixel(hhea.ascender().to_i16(), f64::ceil);
+    let descender = -pixel(hhea.descender().to_i16(), f64::floor);
+    let scaled = (ascender + descender) * DEFAULT_DPI / GLYPH_RESOLUTION as f64;
+    scaled * SIZE_COMPENSATION / FACE_SIZE as f64
 }
 
 /// The fonts of one import: the default font, the faces loaded so far and the families not found
@@ -180,6 +202,21 @@ impl Fonts {
         }
         self.faces.borrow_mut().insert(key, found.clone());
         found
+    }
+
+    /// The height of a line in the outline face a text is drawn in (`face` the text's own family, `None` for the
+    /// default font), at `size`, from its ascender to its descender; `None` in the stroke font
+    pub fn line_height(&self, size: f64, face: Option<&str>, style: (bool, bool)) -> Option<f64> {
+        let family = match face {
+            Some(f) => outline(Some(f)),
+            None => self.default.as_deref(),
+        }?;
+        let key = FaceKey {
+            family: family.to_owned(),
+            bold: style.0,
+            italic: style.1,
+        };
+        self.face(key).map(|f| f.line_box * size)
     }
 
     /// The width of one line with its markup, in the units of `size` (the font's width), drawn in `face` (the
@@ -250,6 +287,20 @@ mod tests {
         let w = f.line_width("SBU2_GPIO_OD", 1.27, None, (false, false));
         assert!((w - 12.7760).abs() < 2e-3, "{w}");
         assert!(f.missing().is_empty());
+    }
+
+    #[test]
+    fn plex_line_box_as_freetype_rounds_it() {
+        let f = fixture_fonts(Some("IBM Plex Sans"));
+        // hhea 1025 and -275 of 1000 units at 358.25 pixels (face size 1433/64 pt): 368 and 99 whole pixels, by 1.4
+        let h = f
+            .line_height(1.0, None, (false, false))
+            .expect("Plex is an outline face");
+        assert!((h - 467.0 / 358.25 * 1.4).abs() < 1e-9, "{h}");
+        assert!(
+            f.line_height(1.0, Some("KiCad Font"), (false, false))
+                .is_none()
+        );
     }
 
     #[test]

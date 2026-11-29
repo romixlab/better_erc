@@ -25,9 +25,14 @@ const GLOBAL_LEAD_FLAT: f64 = 0.6;
 const GLOBAL_LEAD_ARROW: f64 = 1.35;
 /// Where a hierarchical label's text starts, over the text height
 const HIERARCHICAL_LEAD: f64 = 1.3;
-/// How far KiCad lifts a free text with bottom justification: a fixed part and a part of the text height
+/// How far KiCad lifts a free text above its anchor, whatever its justification (`SCH_TEXT::GetSchematicTextOffset`)
 const TEXT_LIFT: i64 = 250_000;
+/// How far a free text's letters sit above a box of the text height on its anchor, over the text height: none for
+/// top justification, this for bottom, half of it for centre
 const TEXT_LIFT_RATIO: f64 = 0.13;
+/// KiCad lifts a free text in an outline font by this share of its line box beyond the text height, so that it
+/// sits where a field would (`SCH_TEXT::GetOffsetToMatchSCH_FIELD`)
+const OUTLINE_LIFT_RATIO: f64 = 0.4;
 /// Room inside a global label's flag around its text, over the text height
 const LABEL_FLAG_MARGIN: f64 = 0.375;
 
@@ -629,13 +634,31 @@ fn label(fonts: &Fonts, item: &Sexp, head: &str, lines: &Lines) -> Option<DrawnL
     })
 }
 
+/// How far above its box on the anchor a free text's letters sit, towards the top of its letters: the place of the
+/// letters in the box by the justification, and in an outline font KiCad's lift to where a field would sit
+fn free_text_lift(fonts: &Fonts, e: &Effects) -> i64 {
+    let size = e.size.0 as f64;
+    let place = match e.valign {
+        VAlign::Top => 0.0,
+        VAlign::Center => TEXT_LIFT_RATIO / 2.0,
+        VAlign::Bottom => TEXT_LIFT_RATIO,
+    };
+    let line = fonts.line_height(size, e.face.as_deref(), (e.bold, e.italic));
+    let outline = line.map_or(0.0, |h| ((h - size) * OUTLINE_LIFT_RATIO).round());
+    (size * place) as i64 + outline as i64
+}
+
 fn free_text(fonts: &Fonts, item: &Sexp, lines: &Lines) -> Option<DrawnText> {
     let a = item.child("at")?;
     let e = effects(item);
     let mut at = point(a)?;
     let vertical = is_vertical(a.num(2).unwrap_or(0.0).round() as i32);
-    if e.valign == VAlign::Bottom {
-        at.y -= TEXT_LIFT + (e.size.0 as f64 * TEXT_LIFT_RATIO) as i64;
+    let lift = free_text_lift(fonts, &e);
+    at.y -= TEXT_LIFT;
+    if vertical {
+        at.x -= lift;
+    } else {
+        at.y -= lift;
     }
     let text = make_text(
         fonts,

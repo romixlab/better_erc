@@ -202,3 +202,30 @@ fn every_text_of_a_sheet_matches_kicad_output() {
     }
     assert!(compared >= 300, "only {compared} texts compared");
 }
+
+/// A free text's box covers its letters where KiCad draws them: lifted above its anchor by a fixed 0.25 mm and, in
+/// an outline font, by a share of its line box. The letters' top and baseline below were read off
+/// `kicad-cli sch export svg` of the fixture with IBM Plex Sans as the default font, rendered at 25 px/mm.
+#[test]
+fn free_text_sits_where_kicad_draws_it() {
+    let (s, _) = sheet("text_place.kicad_sch", &opts(Some(PLEX)));
+    let drawn = [
+        ("HHHH 15", 18.40, 19.84),
+        ("HHHH 30", 37.04, 40.00),
+        ("HHHH 127", 58.60, 59.80),
+        ("HHHH 15b", 77.44, 79.00),
+        // The stroke font's letters with its pen width
+        ("HHHH stroke", 18.84 + 80.0, 20.48 + 80.0),
+    ];
+    for (text, top, base) in drawn {
+        let t = s.texts.iter().find(|t| t.text.text == text).unwrap();
+        let (y0, y1) = (
+            t.text.bbox.min.y as f64 / 1e6,
+            t.text.bbox.max.y as f64 / 1e6,
+        );
+        assert!(
+            (y0 - top).abs() < 0.15 && (y1 - base).abs() < 0.15,
+            "{text}: box y {y0:.3}..{y1:.3}, KiCad's letters {top:.2}..{base:.2}"
+        );
+    }
+}

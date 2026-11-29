@@ -14,6 +14,8 @@ erc_model = { path = "../erc_model" }
 fontdb = { version = "0.24", default-features = false, features = ["fontconfig", "memmap"] }
 # HarfBuzz's shaping, as KiCad measures outline-font text
 harfrust = { version = "0.12", default-features = false, features = ["std"] }
+# A face's ascender and descender (hhea), as FreeType gives KiCad its line height; harfrust's own font reader
+read-fonts = { version = "0.41", default-features = false, features = ["std"] }
 regex = "1"
 serde_json = "1"
 

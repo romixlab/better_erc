@@ -1577,6 +1577,7 @@ dependencies = [
  "fontdb",
  "generate_netlists",
  "harfrust",
+ "read-fonts 0.41.0",
  "regex",
  "serde_json",
 ]
