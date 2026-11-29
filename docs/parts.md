@@ -1,52 +1,157 @@
-# Part facts: the parts snapshot
+# Part facts
 
-The checks that compare a part's MPNs with what its instance asks for (value, tolerance, dielectric, package, ratings) and the footprint review read part facts from one committed file beside the project, `parts.lock.toml`, like `Cargo.lock`. A check run never asks a server: CI runs offline and gives the same result on every PC.
+Some checks need to know what a part really is: the voltage rating of the capacitor an MPN orders, the case of a resistor, whether a footprint was reviewed for it. better_erc reads those facts from one file committed beside the project, the parts snapshot `parts.lock.toml`, much as Cargo reads `Cargo.lock`. A check run never asks a server, so CI runs offline and gives the same result on every PC.
 
-```sh
-berc parts refresh PROJECT --from parts.toml [--check] [--symbols DIR] [--footprints DIR] [--format text|json]
+You need the snapshot as soon as a board's parts carry MPN fields and you want the rating checks, the BOM checks against MPNs, or [footprint review](footprint-review.md). Without it those checks report themselves as not run.
+
+## Writing the snapshot
+
+`berc parts refresh` writes the snapshot from a part source. Here the source is a hand-filled file, `parts.toml`:
+
+```console
+$ berc parts refresh --from parts.toml
+./parts.lock.toml: 6 MPNs (0 not found), 6 footprint pairs (4 covered) from file parts.toml: written
 ```
 
-`berc parts refresh` writes the snapshot again from a part source. It holds every MPN field (`Mpn1`, `MPN_2`, `Manufacturer_Part_Number`, ...) of the parts fitted in the base design or any variant, and per MPN the facts the checks use: each with its value, the source that stated it, its rank and when. With a board file it also holds, for the review hash of each board footprint's library footprint ([`berc fp hash`](footprint-review.md), the board copy's where no library file is found; `--symbols` and `--footprints` as for `berc fp check`) and each MPN placed with it, the footprint reviews that cover the pair. An MPN taken off the board leaves the file. The file is sorted and has one line per fact, so its git diff after a refresh shows exactly what changed in the source: a new value, a retracted review.
+The project is the current directory unless you name one (`berc parts refresh hw/board --from parts.toml`). A second run with nothing changed in the board or the source writes nothing and says `unchanged`.
 
-| key | what |
+Commit `parts.lock.toml` with the board. From then on `berc check` and `berc fp check` read it.
+
+## What the snapshot holds
+
+The snapshot holds every MPN field (`Mpn1`, `MPN_2`, `Manufacturer_Part_Number` and so on) of the parts fitted in the base design or in any variant. For each MPN it keeps the facts the checks use, each with its value, the source that stated it, its rank and when:
+
+```toml
+[[part]]
+mpn = "A-1"
+match = "found"
+missing = ["case_eia", "dielectric", "inductance", "power", "resistance", "saturation_current", "technology", "tolerance"]
+facts = [
+    { key = "capacitance", value = 0.0000001, unit = "F", source = "manual", rank = 100, at = "2026-11-25T00:00:00Z" },
+    { key = "rated_voltage", value = 25.0, unit = "V", source = "manual", rank = 100, at = "2026-11-25T00:00:00Z" },
+]
+```
+
+With a board file, the snapshot also holds the footprint reviews. For the review hash of each board footprint's library footprint and each MPN placed with it, it lists the reviews that cover the pair (the board copy's hash is used where no library file is found). `--symbols` and `--footprints` add libraries to search, as for `berc fp check`.
+
+The file is sorted, with one line per fact. So its git diff after a refresh shows exactly what changed in the source: a new value, a new review, a retracted one. An MPN taken off the board leaves the file. Edits by hand are lost on the next refresh.
+
+## Keeping the snapshot current
+
+An MPN on the board that the snapshot lacks is a finding, [BOM-20](checks/bom/bom-20.md), until the next refresh. A new part cannot reach the BOM unchecked:
+
+```console
+$ berc check . --only BOM-20
+board (kicad: 1 sheets, 7 parts, 7 nets, layout)
+
+BOM - BOM hygiene
+  warning    BOM-20 #r80    MPN A-2 on U1, U5 is not in the parts snapshot: its facts and footprint reviews are not checked
+                            part U1, part U5
+                            fix: run `berc parts refresh` and commit parts.lock.toml
+```
+
+In CI, `--check` writes nothing and exits 1 when the snapshot is out of date:
+
+```console
+$ berc parts refresh --check --from parts.toml
+./parts.lock.toml: 6 MPNs (1 not found), 6 footprint pairs (3 covered) from file parts.toml: out of date (not written)
+```
+
+The project file can put the snapshot elsewhere, inside the project directory: `[parts] lock = "data/parts.lock.toml"` (see [the project file](project-file.md)).
+
+## Where part data comes from
+
+`--from FILE` takes part data from a file in the snapshot's own shape: hand-filled facts, or another board's snapshot.
+
+Without `--from`, a berc built with the `mx3` cargo feature asks the mx3 part store for the facts by MPN (`params/by_mpn`) and the reviews of each pair (`fp/review/check`). It finds the store as the mx3 command line does:
+
+- the URL from `MX3_URL`, else `[share] mx3_url` in tpm's `config.toml` (`TPM_ROOT`, else `~/git/tpm`), else `http://localhost:3000`;
+- the token from `MX3_TOKEN`, else `~/.config/mx3/token` (written by `mx3 token set`).
+
+The token is sent only in the request header and is never printed. A default build has no network code; [Getting started](start.md) shows how to build with the feature.
+
+## Writing display fields from the snapshot
+
+A resistor's or capacitor's display fields should state what all its MPNs guarantee. `berc fields sync` writes them from the snapshot. By default it is a dry run that lists each change:
+
+```console
+$ berc fields sync .
+C2 Voltage: add 25V
+C3 Dielectric: remove X7R (the board default)
+C5 Voltage: remove 25V (the board default)
+C6 Dielectric: remove X5R (the board default)
+R3 Power: remove 167mW (the board default)
+C4 Voltage: left alone, Mpn1 CL05A104KA5NNNC has no rated_voltage
+Dry run: 0 fields set, 1 added, 4 removed in 1 files; 1 left alone; --write edits the files.
+```
+
+Run `berc parts refresh` first, since the fields follow the snapshot. Close the schematic in KiCad, then run again with `--write` to edit the `.kicad_sch` files in place; every other byte stays. A run after `--write` finds nothing to do, and the [BOM-12](checks/bom/bom-12.md) findings on these fields are gone.
+
+### What each field states
+
+| Field | Value written |
+|---|---|
+| `Voltage` (capacitors), `Power` (resistors) | the lowest rating over all MPNs: `25V`; a power below 1 W in whole mW (62.5 mW is `63mW`), or with more digits where that rounds too far (`2.5mW`); 1 W or more as `1W` |
+| `Dielectric` (capacitors) | the worst code of the ceramic MPNs, the one every other code covers (`X5R` for `X5R` and `X7R`) |
+| `Package` | the case every MPN has (`0402`) |
+
+### Board defaults are taken off the part
+
+A field equal to the board default is removed from the part. The defaults are the text variables `DEFAULT_C_PACKAGE`, `DEFAULT_C_VOLTAGE`, `DEFAULT_C_DIELECTRIC`, `DEFAULT_R_PACKAGE` and `DEFAULT_R_POWER`, which a drawing sheet can show once for the whole board.
+
+A part without the field whose value is off the default gets one, shown and placed as [`berc place-fields`](place-fields.md) places fields; `--set` takes its `drawing.fields.*` settings. Only these four fields change, and nothing else is removed.
+
+### When a field is left alone
+
+A field is left as it is, and listed with the reason, when an MPN lacks the fact (no rated voltage, no `case_eia`), a dielectric code does not read, or the MPNs differ in case. A part with no MPN in the snapshot is not touched.
+
+### Rounded ratings
+
+A `Voltage` or `Power` text states a rating when it equals the rating, or when it is a close rounding: the rating rounded half up to the precision of the text. The two may differ by at most `drawing.fields.rating_rounding_max` percent of the rating, 1 by default; set it with `--set` or in the project file.
+
+So `63mW` states 62.5 mW (1/16 W, 0.8 % apart), while `62mW` and `0.1W` do not. A fraction such as `1/16W` is not rounded. A field that already states the rating keeps its text.
+
+## Fixing mx3: datasheet links
+
+A symbol's `Datasheet` field can be an `mx3:` link such as `mx3:${Mpn1} ${Mpn2}`. KiCad's Show Datasheet then opens the document library's document for the symbol's part numbers. KiCad has no wildcard over fields, so the link must name each MPN field.
+
+[LIB-30](checks/lib/lib-30.md) warns when a placed symbol's link names an MPN field the symbol lacks (KiCad shows `${Mpn2}` unresolved), or misses one it has. An empty field counts as present; a vendor URL or an empty `Datasheet` is never looked at. `berc fix datasheet-links` rewrites such links:
+
+```console
+$ berc fix datasheet-links .
+board.kicad_sch U6: mx3:${Mpn1} ${Mpn2} -> mx3:${Mpn1}
+Dry run: 1 links and 0 lib_symbols copies in 1 files; 0 left alone; --write edits the files.
+```
+
+Each link becomes `mx3:` and a reference to each of the symbol's MPN fields, in field order. Each copy in the schematic's `lib_symbols` whose `Datasheet` is an `mx3:` link takes the library symbol's text, found through the project's and KiCad's `sym-lib-table` or `--symbols`. Only the `Datasheet` text changes. Fix the library first, so the copies take its corrected links.
+
+`--write` edits the files. It refuses while KiCad holds the project or a sheet (a `~NAME.kicad_pro.lck` or `~NAME.kicad_sch.lck` lock file), since KiCad's next save would overwrite the fix.
+
+## Reference
+
+### Facts the checks read
+
+| Key | What it holds |
 |---|---|
 | `capacitance`, `resistance`, `inductance` | the value, in F, Ω, H |
 | `tolerance` | below and above the value, in % or in its unit |
 | `rated_voltage`, `power`, `saturation_current` | ratings, in V, W, A |
 | `dielectric`, `technology`, `case_eia` | words: `X7R`, `thick_film`, `0402` |
 
-`--from FILE` takes part data from a file in the snapshot's own shape: hand-filled facts, or another board's snapshot. Without it, a berc built with the `mx3` feature asks the mx3 part store: the facts by MPN (`params/by_mpn`) and the reviews of each pair (`fp/review/check`). It finds the store as the mx3 command line does: the URL from `MX3_URL`, else `[share] mx3_url` in tpm's `config.toml` (`TPM_ROOT`, else `~/git/tpm`), else `http://localhost:3000`; the token from `MX3_TOKEN`, else `~/.config/mx3/token` (`mx3 token set`). The token is sent only in the request header and never printed. `--check` writes nothing and exits 1 when the snapshot is out of date, for a CI step; exit 2 is a design, source or file error. The project file can put the snapshot elsewhere: `[parts] lock = "data/parts.lock.toml"`.
+### Commands
 
-An MPN on the board that the snapshot lacks is a finding, `BOM-20`, until the next refresh: a new part cannot reach the BOM unchecked. Without a snapshot the checks that need it report themselves as not run.
+| Command | What it takes | Options |
+|---|---|---|
+| `berc parts refresh [PROJECT]` | a directory with one design, or a design file; default `.` | `--from FILE`, `--symbols DIR`, `--footprints DIR`, `--check`, `--format text` or `json` |
+| `berc fields sync PROJECT` | a directory with one `.kicad_pro`, or the `.kicad_pro` | `--write`, `--set NAME=VALUE` |
+| `berc fix datasheet-links [PROJECT]` | a directory with one `.kicad_pro`, the `.kicad_pro` or the root `.kicad_sch`; default `.` | `--write`, `--symbols DIR` |
 
-## Display fields from the snapshot
+### Exit codes
 
-```sh
-berc fields sync PROJECT [--write] [--set NAME=VALUE]
-```
+| Command | 0 | 1 | 2 |
+|---|---|---|---|
+| `berc parts refresh` | written or unchanged | out of date (`--check`) | the design, the source or the file failed |
+| `berc fields sync` | planned or written | | usage, read or write error, or no snapshot |
+| `berc fix datasheet-links` | planned or written | | usage, read or write error, or KiCad holds a project file |
 
-A resistor's or capacitor's display fields state what all its MPNs guarantee, and `berc fields sync` writes them from `parts.lock.toml` (`BOM-12` and `LIB-6` hold them to the same values):
-
-| Field | Value |
-|---|---|
-| `Voltage` (capacitors), `Power` (resistors) | the lowest rating over all MPNs: `25V`; a power below 1 W in whole mW (62.5 mW is `63mW`) or with more digits where that rounds too far (`2.5mW`), one of 1 W or more as `1W` |
-| `Dielectric` (capacitors) | the worst code of the ceramic MPNs, the one every other code covers (`X5R` for `X5R` and `X7R`) |
-| `Package` | the case every MPN has (`0402`) |
-
-A `Voltage` or `Power` text states a rating when it equals the rating. It also states it when it is a close rounding: the rating rounded half up to the precision of the text. The two may differ by at most `drawing.fields.rating_rounding_max` percent of the rating. The default is 1; set it with `--set` or in the [project file](project-file.md).
-
-So `63mW` states 62.5 mW (1/16 W, 0.8 % apart), while `62mW` and `0.1W` do not. A fraction such as `1/16W` is not rounded. A field that already states the rating keeps its text.
-
-A field equal to the board default (for a rating: a default that states it), the text variables `DEFAULT_C_PACKAGE`, `DEFAULT_C_VOLTAGE`, `DEFAULT_C_DIELECTRIC`, `DEFAULT_R_PACKAGE` and `DEFAULT_R_POWER`, is removed from the part. A part without the field that is off the default gets one, shown and placed as `place-fields` places fields (`--set` takes its `drawing.*` settings). Only these four fields change; nothing else is removed. An MPN missing the fact (no rated voltage, no `case_eia`), a dielectric code that is not read, or MPNs that differ in case leave the field as it is and are listed with the reason. A part with no MPN in the snapshot is not touched.
-
-The default is a dry run: one line per field, then the totals. `--write` edits the `.kicad_sch` files in place and keeps every other byte. Close the schematic in KiCad first, and run `berc parts refresh` before, since the fields follow the snapshot. A run after `--write` finds nothing to do, and the `BOM-12` findings on these fields are gone. Exit code 2: a design or file error, or no snapshot.
-
-## mx3: Datasheet links
-
-```sh
-berc fix datasheet-links PROJECT [--write] [--symbols DIR]
-```
-
-A part symbol's `Datasheet` can be an `mx3:` link, `mx3:${Mpn1} ${Mpn2}`: KiCad's Show Datasheet then opens the library's document of the symbol's part numbers. KiCad has no wildcard over fields, so the link names each MPN field. `LIB-30` warns when a placed symbol's link references an MPN field the symbol lacks (KiCad shows `${Mpn5}` unresolved), or misses one it has (a field added later). An empty field counts as had; a vendor URL or an empty `Datasheet` is never looked at.
-
-`berc fix datasheet-links` rewrites each such link to `mx3:` and a reference to each of the symbol's MPN fields, in field order. Each copy in the schematic's `lib_symbols` whose `Datasheet` is an `mx3:` link takes the library symbol's text, found through the project's and KiCad's `sym-lib-table` or `--symbols`. Only the `Datasheet` text changes. A dry run by default; `--write` refuses while KiCad holds the project or a sheet (its `~NAME.kicad_pro.lck` or `~NAME.kicad_sch.lck`), since KiCad's next save would overwrite the fix.
+Both editing commands write nothing when any file fails to edit.
