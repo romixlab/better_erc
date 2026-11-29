@@ -127,3 +127,45 @@ kicad-fixtures:
     {{ kicad }}:9.0 kicad-cli sch export netlist -o alias.kicad9.net alias.kicad_sch
     {{ kicad }}:10.0 kicad-cli sch export netlist -o alias.kicad10.net alias.kicad_sch
     {{ kicad }}:10.0 kicad-cli sch export netlist -o alias_pro.kicad10.net alias_pro.kicad_sch
+
+# Export the logo from assets/logo/logo.typ: SVG of each variant, the PNG files, favicon.ico. Needs typst 0.13 or
+# newer, ImageMagick and Montserrat (SIL OFL, not in the repo)
+logo: logo-marks logo-lockups logo-icons logo-png
+
+# The mark alone: light, dark, one colour (currentColor)
+logo-marks:
+    just _logo mark-light.svg mark light
+    just _logo mark-dark.svg mark dark
+    just _logo mark-mono.svg mark mono
+    sed -i 's/#000000/currentColor/g' assets/logo/mark-mono.svg
+
+# The mark with the wordmark, horizontal and stacked, each light, dark and one colour
+logo-lockups:
+    just _logo better_erc-light.svg horizontal light
+    just _logo better_erc-dark.svg horizontal dark
+    just _logo better_erc-mono.svg horizontal mono
+    just _logo better_erc-stacked-light.svg stacked light
+    just _logo better_erc-stacked-dark.svg stacked dark
+    just _logo better_erc-stacked-mono.svg stacked mono
+    sed -i 's/#000000/currentColor/g' assets/logo/better_erc-mono.svg assets/logo/better_erc-stacked-mono.svg
+
+# The icons: the tile icon, the small one, its PNG sizes and favicon.ico
+logo-icons:
+    just _logo icon.svg icon
+    just _logo icon-small.svg icon-small
+    just _logo png/icon-small-16.png icon-small light 16
+    just _logo png/icon-small-32.png icon-small light 32
+    just _logo png/icon-small-48.png icon-small light 48
+    magick assets/logo/png/icon-small-16.png assets/logo/png/icon-small-32.png assets/logo/png/icon-small-48.png assets/logo/favicon.ico
+
+# The large PNG files: apple-touch and app icons, the lockups, the social card
+logo-png:
+    just _logo png/icon-180.png icon light 180
+    just _logo png/icon-512.png icon light 512
+    just _logo png/better_erc-light-1280.png horizontal light 1280
+    just _logo png/better_erc-dark-1280.png horizontal dark 1280
+    just _logo png/social.png social
+
+# One variant: the output's extension picks the format, size is the longer side in pixels (empty: natural size)
+_logo out kind theme="light" size="":
+    typst compile --ppi 72 --input kind={{kind}} --input theme={{theme}} --input size={{size}} assets/logo/render.typ assets/logo/{{out}}
