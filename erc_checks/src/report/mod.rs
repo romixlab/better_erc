@@ -186,17 +186,21 @@ impl Report {
     /// Plain text: findings worst first and grouped by category (in catalogue order), candidates, the checks
     /// that did not run with what would enable them, notes, the baseline delta, and a summary line
     pub fn to_text(&self) -> String {
-        self.text(false)
+        self.to_text_with(Render::default())
     }
 
     /// [`Report::to_text`] with ANSI colours (severity, headings, new findings), for a terminal; a writer like
     /// `anstream` strips them again on a pipe or with `NO_COLOR`
     pub fn to_text_color(&self) -> String {
-        self.text(true)
+        self.to_text_with(Render {
+            color: true,
+            ..Render::default()
+        })
     }
 
-    fn text(&self, color: bool) -> String {
-        let st = Styles::new(color);
+    /// [`Report::to_text`] as `render` says: coloured or not, with or without the related subjects
+    pub fn to_text_with(&self, render: Render) -> String {
+        let st = Styles::new(render.color);
         let mut out = String::new();
         for b in &self.summary.boards {
             let variant = self
@@ -237,7 +241,7 @@ impl Report {
                 )
                 .unwrap();
             }
-            write_finding(&mut out, f, &st);
+            write_finding(&mut out, f, &st, render.related);
         }
         if !self.candidates.is_empty() {
             writeln!(
@@ -248,7 +252,7 @@ impl Report {
             )
             .unwrap();
             for f in &self.candidates {
-                write_finding(&mut out, f, &st);
+                write_finding(&mut out, f, &st, render.related);
             }
         }
         if let Some(d) = &self.baseline
@@ -262,7 +266,7 @@ impl Report {
             )
             .unwrap();
             for f in &d.fixed {
-                write_finding(&mut out, f, &st);
+                write_finding(&mut out, f, &st, render.related);
             }
         }
         let not_run: Vec<&NotRun> = self.not_run().collect();
@@ -324,6 +328,26 @@ pub(crate) fn plural(n: usize, w: &str) -> String {
     format!("{n} {w}{}", if n == 1 { "" } else { "s" })
 }
 
+/// How [`Report::to_text_with`], [`Report::to_markdown_with`] and [`Report::to_sarif_with`] render: the default
+/// is plain, with the related subjects
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Render {
+    /// ANSI colours, text only
+    pub color: bool,
+    /// [`Finding::related`]: a dim `related:` line in text, a line in the Markdown subjects cell, SARIF
+    /// `relatedLocations`
+    pub related: bool,
+}
+
+impl Default for Render {
+    fn default() -> Self {
+        Render {
+            color: false,
+            related: true,
+        }
+    }
+}
+
 /// The colours of the text rendering; all plain without colour
 struct Styles {
     bold: Style,
@@ -358,15 +382,16 @@ impl Styles {
 }
 
 impl Finding {
-    /// The finding as the text report writes it, without colours: severity, check, message, subjects, facts, fix
+    /// The finding as the text report writes it, without colours: severity, check, message, subjects, related
+    /// subjects, facts, fix
     pub fn to_text(&self) -> String {
         let mut out = String::new();
-        write_finding(&mut out, self, &Styles::new(false));
+        write_finding(&mut out, self, &Styles::new(false), true);
         out
     }
 }
 
-fn write_finding(out: &mut String, f: &Finding, st: &Styles) {
+fn write_finding(out: &mut String, f: &Finding, st: &Styles, related: bool) {
     let estimate = match f.confidence {
         Confidence::Estimate => " (estimate)",
         _ => "",
@@ -399,6 +424,19 @@ fn write_finding(out: &mut String, f: &Finding, st: &Styles) {
     .unwrap();
     let subjects: Vec<String> = f.subjects.iter().map(|s| s.to_string()).collect();
     writeln!(out, "  {:<10} {:<14} {}", "", "", subjects.join(", ")).unwrap();
+    if related && !f.related.is_empty() {
+        let names: Vec<String> = f.related.iter().map(|s| s.to_string()).collect();
+        writeln!(
+            out,
+            "  {:<10} {:<14} {}related: {}{}",
+            "",
+            "",
+            st.dim.render(),
+            names.join(", "),
+            st.dim.render_reset()
+        )
+        .unwrap();
+    }
     for fact in &f.facts {
         writeln!(
             out,

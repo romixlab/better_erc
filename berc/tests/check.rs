@@ -61,7 +61,43 @@ fn scratch(name: &str) -> PathBuf {
 fn text_matches_the_snapshot() {
     let out = berc(&["check", i2c1().to_str().unwrap(), "--only", "I2C"]);
     assert_eq!(code(&out), 1, "{}", stderr(&out));
-    let text = stdout(&out);
+    matches_snapshot(&stdout(&out), "check_i2c-1.txt");
+}
+
+/// The I2C-4 test schematic: one finding whose message names pull-downs besides its subjects
+fn i2c4() -> PathBuf {
+    sources().join("i2c-4_strap_gated_bus.kicad_sch")
+}
+
+/// The related parts get a line of their own under the subjects; `--no-related` leaves it out
+#[test]
+fn text_lists_the_related_subjects() {
+    let p = i2c4();
+    let out = berc(&["check", p.to_str().unwrap(), "--only", "I2C-4"]);
+    assert_eq!(code(&out), 0, "{}", stderr(&out));
+    matches_snapshot(&stdout(&out), "check_i2c-4.txt");
+    assert!(stdout(&out).contains("\n                            related: part R3, part R4\n"));
+    let quiet = berc(&[
+        "check",
+        p.to_str().unwrap(),
+        "--only",
+        "I2C-4",
+        "--no-related",
+    ]);
+    assert!(!stdout(&quiet).contains("related:"), "{}", stdout(&quiet));
+    let again = berc(&[
+        "check",
+        p.to_str().unwrap(),
+        "--only",
+        "I2C-4",
+        "--no-related",
+        "--related",
+    ]);
+    assert_eq!(stdout(&again).matches("related:").count(), 1);
+}
+
+/// `text` with the run time and the planned count masked, against `tests/fixtures/NAME` (`BLESS=1` writes it)
+fn matches_snapshot(text: &str, name: &str) {
     assert!(!text.contains('\x1b'), "colour codes on a pipe: {text:?}");
     // The run time changes between runs, the number of planned checks with every check added
     let (head, tail) = text.rsplit_once(" · ").unwrap();
@@ -71,7 +107,9 @@ fn text_matches_the_snapshot() {
     let start = head[..end].rfind(' ').unwrap() + 1;
     head.replace_range(start..end, "N");
     let text = format!("{head} · N ms\n");
-    let snapshot = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/check_i2c-1.txt");
+    let snapshot = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/fixtures")
+        .join(name);
     if std::env::var_os("BLESS").is_some() {
         std::fs::write(&snapshot, &text).unwrap();
     }
@@ -81,6 +119,81 @@ fn text_matches_the_snapshot() {
         expected,
         "differs from {} (BLESS=1 to update)",
         snapshot.display()
+    );
+}
+
+/// SARIF: the related parts are `relatedLocations` at their symbols, named as logical locations, and not among the
+/// result's own `locations`; `--no-related` leaves them out
+#[test]
+fn sarif_relates_what_the_message_names() {
+    let p = i2c4();
+    let args = [
+        "check",
+        p.to_str().unwrap(),
+        "--only",
+        "I2C-4",
+        "--format",
+        "sarif",
+    ];
+    let v = json(&berc(&args));
+    let r = &v["runs"][0]["results"][0];
+    assert_eq!(r["ruleId"], "I2C-4");
+    let related = r["relatedLocations"].as_array().unwrap();
+    let names: Vec<&str> = related
+        .iter()
+        .map(|l| l["logicalLocations"][0]["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["R3", "R4"]);
+    for l in related {
+        let logical = &l["logicalLocations"][0];
+        assert_eq!(logical["kind"], "part");
+        assert_eq!(
+            logical["fullyQualifiedName"],
+            format!("part {}", logical["name"].as_str().unwrap())
+        );
+        let pl = &l["physicalLocation"];
+        assert!(
+            pl["artifactLocation"]["uri"]
+                .as_str()
+                .unwrap()
+                .ends_with("i2c-4_strap_gated_bus.kicad_sch")
+        );
+        assert!(pl["region"]["startLine"].as_u64().unwrap() >= 1);
+        assert_eq!(
+            l["message"]["text"],
+            format!("symbol {}", logical["name"].as_str().unwrap())
+        );
+    }
+    let own: Vec<&str> = r["locations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|l| l["message"]["text"].as_str())
+        .collect();
+    assert!(!own.contains(&"symbol R3"), "{own:?}");
+    let quiet = json(&berc(&[&args[..], &["--no-related"]].concat()));
+    assert!(
+        quiet["runs"][0]["results"][0]
+            .get("relatedLocations")
+            .is_none()
+    );
+}
+
+/// Markdown: the related parts under the subjects, in smaller type
+#[test]
+fn markdown_lists_the_related_subjects() {
+    let p = i2c4();
+    let md = stdout(&berc(&[
+        "check",
+        p.to_str().unwrap(),
+        "--only",
+        "I2C-4",
+        "--format",
+        "md",
+    ]));
+    assert!(
+        md.contains("<br><sub>related: part R3, part R4</sub> |"),
+        "{md}"
     );
 }
 

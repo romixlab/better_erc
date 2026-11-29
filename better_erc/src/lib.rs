@@ -54,8 +54,8 @@ pub mod usage;
 pub use erc_checks::{
     Availability, BaselineState, CheckError, CheckInfo, CheckOptions, CheckRun, CheckState,
     Confidence, Config, Delta, Exit, Explanation, Finding, FindingFact, Format, ListedCheck,
-    Location, Need, NotRun, OpenOptions, Project, Report, RunOptions, RunState, Severity, Stage,
-    Status, SubjectRef, Tier, Unavailable, Units, Verdict, check_path, explain, list, list_for,
-    read_baseline,
+    Location, Need, NotRun, OpenOptions, Project, Render, Report, RunOptions, RunState, Severity,
+    Stage, Status, SubjectRef, Tier, Unavailable, Units, Verdict, check_path, explain, list,
+    list_for, read_baseline,
 };
 pub use erc_model::{Board, Design};

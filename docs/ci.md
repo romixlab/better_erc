@@ -3,10 +3,10 @@
 ```sh
 berc check PROJECT [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
                    [--baseline report.json] [--fail-on error|warning|suggestion] [--require NEED]
-                   [--set NAME=VALUE] [--theme THEME.json] [--units mm|mil|in]
+                   [--set NAME=VALUE] [--theme THEME.json] [--units mm|mil|in] [--no-related]
 ```
 
-`PROJECT` is a directory with one design in it (its `.kicad_pro`) or a design file. `--units` writes positions and lengths in messages in mm (default), mil or in, to match the editor's coordinate display; it wins over the project file's `[report] units = "mil"`. Item names and the JSON report's positions stay in mm. Exit codes:
+`PROJECT` is a directory with one design in it (its `.kicad_pro`) or a design file. `--units` writes positions and lengths in messages in mm (default), mil or in, to match the editor's coordinate display; it wins over the project file's `[report] units = "mil"`. Item names and the JSON report's positions stay in mm. Text, Markdown and SARIF also list what a finding's message names besides its subjects (`related:`); `--no-related` leaves that out. Exit codes:
 
 | code | meaning |
 |---|---|

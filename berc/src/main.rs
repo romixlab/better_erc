@@ -34,7 +34,7 @@ const DIFF_AFTER_HELP: &str = "Exit codes: 0 the same, 1 different, 2 usage or i
 const CHECK_AFTER_HELP: &str = "Exit codes: 0 nothing at or above --fail-on, 1 findings at or above --fail-on \
 (with --baseline: new ones only), 2 usage or import error, 3 a --require'd need is not available.\n\nEach \
 finding ends with its id (`#k3f`): the same while the finding is, unique in the run.\n\nExamples:\n  \
-berc check hw/board\n  berc check hw/board --only '#k3f'";
+berc check hw/board\n  berc check hw/board --only '#k3f'\n  berc check hw/board --format sarif --no-related";
 
 /// Exit codes of `berc waive`, under its --help
 const WAIVE_AFTER_HELP: &str = "Exit codes: 0 written, 1 no finding or several match (without --all), 2 usage, \
@@ -642,6 +642,13 @@ struct CheckArgs {
     #[arg(long, value_name = "NEED", value_delimiter = ',', value_parser = parse_need,
           add = ArgValueCandidates::new(complete::needs))]
     require: Vec<Need>,
+    /// List what a finding's message names besides its subjects (the default): a dim `related:` line in text,
+    /// the subjects cell in Markdown, `relatedLocations` in SARIF
+    #[arg(long, overrides_with = "no_related")]
+    related: bool,
+    /// Leave the related parts, pins and nets out of text, Markdown and SARIF; JSON always has them
+    #[arg(long, overrides_with = "related")]
+    no_related: bool,
 }
 
 #[derive(clap::Args)]
@@ -1177,7 +1184,13 @@ fn check(args: CheckArgs) -> ExitCode {
         Format::Sarif => better_erc::Format::Sarif,
         Format::Md => better_erc::Format::Md,
     };
-    let out = run.render(format, true);
+    let out = run.render(
+        format,
+        better_erc::Render {
+            color: true,
+            related: !args.no_related,
+        },
+    );
     if matches!(args.format, Format::Text) {
         // anstream drops the colours on a pipe and with NO_COLOR
         let _ = anstream::stdout().lock().write_all(out.as_bytes());

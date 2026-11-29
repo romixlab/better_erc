@@ -57,6 +57,20 @@ pub struct Location {
     pub line: Option<u32>,
     /// Position in millimetres, when known
     pub at: Option<(f64, f64)>,
+    /// The related subject this location shows (`part R302`), one of [`Finding::related`]; `None` for the
+    /// subjects' own locations and the check's
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub related: Option<String>,
+}
+
+impl Location {
+    /// The same place: file, what, line and position, whoever it is shown for
+    fn same_place(&self, other: &Location) -> bool {
+        self.file == other.file
+            && self.what == other.what
+            && self.line == other.line
+            && self.at == other.at
+    }
 }
 
 /// One thing a check found
@@ -396,10 +410,19 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
         let mut locations: Vec<Location> = self
             .subjects
             .iter()
-            .chain(&related)
             .flat_map(|s| locations(board, *s))
             .chain(self.locations)
             .collect();
+        // A related subject's locations the subjects do not already show (a related pin of a subject part)
+        for s in &related {
+            let name = subject_ref(board, *s).to_string();
+            for mut l in self::locations(board, *s) {
+                if !locations.iter().any(|o| o.same_place(&l)) {
+                    l.related = Some(name.clone());
+                    locations.push(l);
+                }
+            }
+        }
         locations.sort_by(|a, b| {
             natural_cmp(&a.file, &b.file).then_with(|| natural_cmp(&a.what, &b.what))
         });
@@ -524,6 +547,7 @@ fn locations(board: &Board, s: Subject) -> Vec<Location> {
                 what: format!("symbol {}{}", part.designator, on_page(u.sheet)),
                 line: u.line,
                 at: u.at.map(|a| mm(a.at)),
+                related: None,
             })
             .collect::<Vec<_>>()
     };
@@ -542,6 +566,7 @@ fn locations(board: &Board, s: Subject) -> Vec<Location> {
                 what: format!("{} label {}{}", l.kind.name(), l.text, on_page(l.sheet)),
                 line: None,
                 at: l.at.map(mm),
+                related: None,
             })
             .collect(),
         Subject::Sheet(_, s) => vec![Location {
@@ -549,6 +574,7 @@ fn locations(board: &Board, s: Subject) -> Vec<Location> {
             what: format!("sheet {}{}", board.sheet_path(s), on_page(s)),
             line: None,
             at: None,
+            related: None,
         }],
         Subject::Label(_, l) => {
             let l = board.label(l);
@@ -557,6 +583,7 @@ fn locations(board: &Board, s: Subject) -> Vec<Location> {
                 what: format!("{} label {}{}", l.kind.name(), l.text, on_page(l.sheet)),
                 line: None,
                 at: l.at.map(mm),
+                related: None,
             }]
         }
         Subject::Board(_) | Subject::Pad(..) => Vec::new(),

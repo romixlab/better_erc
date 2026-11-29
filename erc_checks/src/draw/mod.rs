@@ -234,6 +234,7 @@ fn location(scene: &Scene, item: &Item, p: Pt) -> Location {
         what: item.name.clone(),
         line: item.line,
         at: Some((p.x as f64 / MM, p.y as f64 / MM)),
+        related: None,
     }
 }
 

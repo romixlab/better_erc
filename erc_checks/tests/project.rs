@@ -57,7 +57,7 @@ fn open_check_and_verdict() {
     assert_eq!((d.new, d.unchanged, d.fixed.len()), (0, 3, 0));
     assert!(
         again
-            .render(Format::Json, false)
+            .render(Format::Json, erc_checks::Render::default())
             .contains("\"baseline\": \"unchanged\"")
     );
 }

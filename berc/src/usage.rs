@@ -23,6 +23,7 @@ const MEANINGFUL_FLAGS: &[&str] = &[
     "lib",
     "footprints",
     "symbols",
+    "no_related",
 ];
 
 /// The signals of a run: the subcommand path, then one per meaningful flag given on the command line

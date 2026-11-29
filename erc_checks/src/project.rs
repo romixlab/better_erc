@@ -9,7 +9,7 @@ use crate::meta::{Need, Severity};
 use crate::project_file::waiver;
 use crate::project_file::{self, ProjectFile, ProjectFileError};
 use crate::report::Note;
-use crate::report::{Report, SCHEMA_VERSION};
+use crate::report::{Render, Report, SCHEMA_VERSION};
 use erc_import::Registry;
 use erc_model::{
     Confidence, DirFiles, Files, ImportError, ImportOptions, Imported, MemFiles, Source, Time,
@@ -663,14 +663,17 @@ pub enum Format {
 }
 
 impl CheckRun {
-    /// The report in `format`; `color` only changes text
-    pub fn render(&self, format: Format, color: bool) -> String {
+    /// The report in `format`, as `render` says; JSON is always the whole report
+    pub fn render(&self, format: Format, render: Render) -> String {
         match format {
-            Format::Text if color => self.report.to_text_color(),
-            Format::Text => self.report.to_text(),
+            Format::Text => self.report.to_text_with(render),
             Format::Json => self.report.to_json() + "\n",
-            Format::Sarif => self.report.to_sarif(&uri_base(&self.dir), &self.main) + "\n",
-            Format::Md => self.report.to_markdown(),
+            Format::Sarif => {
+                self.report
+                    .to_sarif_with(&uri_base(&self.dir), &self.main, render)
+                    + "\n"
+            }
+            Format::Md => self.report.to_markdown_with(render),
         }
     }
 }

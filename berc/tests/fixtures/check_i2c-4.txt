@@ -1,0 +1,14 @@
+i2c-4_strap_gated_bus (kicad: 1 sheets, 6 parts, 6 nets)
+
+I2C - I2C
+  info       I2C-4 #a32     I2C bus /I2C_I2C: pull-ups R1 and R2 go to /I2C_EN, driven by push-pull U1.3, with pull-downs R3, R4 on the lines: a strap-gated bus, idle only once the GPIO is high
+                            net /I2C_EN, net /I2C_SCL, net /I2C_SDA, part R1, part R2, pin U1.3
+                            related: part R3, part R4
+                            fix: drive the GPIO high before the bus is used, and note it in the firmware's pin setup
+
+Notes
+  coverage i2c-4_strap_gated_bus: part classes: 5 of 6 parts have a class from the library symbol or its description (1 by designator prefix, assumed; 0 unknown); checks ran on those
+  analysis i2c-4_strap_gated_bus: I2C bus /I2C_I2C: R3 (resistor) is on the bus in no known role
+  analysis i2c-4_strap_gated_bus: I2C bus /I2C_I2C: R4 (resistor) is on the bus in no known role
+
+0 errors, 0 warnings, 0 suggestions, 1 info, 0 candidates · checks: 1 ran, 0 not run, N planned · N ms

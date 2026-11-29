@@ -1,7 +1,7 @@
 //! The report as Markdown for a pull request comment: a headline with the counts, the baseline delta, a table of
 //! the findings worst first, and the fixed findings, candidates, not-run checks and notes folded away.
 
-use super::{Report, plural};
+use super::{Render, Report, plural};
 use crate::finding::{BaselineState, Confidence, Finding};
 use crate::meta::Severity;
 use std::fmt::Write;
@@ -9,6 +9,11 @@ use std::fmt::Write;
 impl Report {
     /// GitHub-flavoured Markdown, for a PR comment
     pub fn to_markdown(&self) -> String {
+        self.to_markdown_with(Render::default())
+    }
+
+    /// [`Report::to_markdown`] with or without the related subjects (`render.color` is not used)
+    pub fn to_markdown_with(&self, render: Render) -> String {
         let s = &self.summary;
         let mut out = String::new();
         let headline = if s.errors + s.warnings + s.suggestions + s.infos == 0 {
@@ -52,7 +57,7 @@ impl Report {
         }
         if !self.findings.is_empty() {
             out.push('\n');
-            table(&mut out, &self.findings);
+            table(&mut out, &self.findings, render.related);
         }
         if let Some(d) = &self.baseline
             && !d.fixed.is_empty()
@@ -60,14 +65,14 @@ impl Report {
             details(
                 &mut out,
                 &format!("Fixed since the baseline ({})", d.fixed.len()),
-                |o| table(o, &d.fixed),
+                |o| table(o, &d.fixed, render.related),
             );
         }
         if !self.candidates.is_empty() {
             details(
                 &mut out,
                 &format!("Candidates to judge ({})", self.candidates.len()),
-                |o| table(o, &self.candidates),
+                |o| table(o, &self.candidates, render.related),
             );
         }
         let not_run: Vec<_> = self.not_run().collect();
@@ -95,7 +100,7 @@ impl Report {
     }
 }
 
-fn table(out: &mut String, findings: &[Finding]) {
+fn table(out: &mut String, findings: &[Finding], related: bool) {
     writeln!(out, "| | Check | Finding | Subjects |").unwrap();
     writeln!(out, "|---|---|---|---|").unwrap();
     for f in findings {
@@ -127,13 +132,22 @@ fn table(out: &mut String, findings: &[Finding]) {
             write!(message, "<br>Fix: {}", cell(fix)).unwrap();
         }
         let subjects: Vec<String> = f.subjects.iter().map(|s| s.to_string()).collect();
+        let mut subjects = cell(&subjects.join(", "));
+        if related && !f.related.is_empty() {
+            let names: Vec<String> = f.related.iter().map(|s| s.to_string()).collect();
+            write!(
+                subjects,
+                "<br><sub>related: {}</sub>",
+                cell(&names.join(", "))
+            )
+            .unwrap();
+        }
         writeln!(
             out,
-            "| {} | `{}` `#{}` | {message} | {} |",
+            "| {} | `{}` `#{}` | {message} | {subjects} |",
             emoji(f),
             f.check,
             f.short_id,
-            cell(&subjects.join(", "))
         )
         .unwrap();
     }

@@ -1,9 +1,10 @@
 //! The report as SARIF 2.1.0 (OASIS), for GitHub code scanning and other SARIF viewers: one run, a rule per check
 //! that ran or found something (id = catalogue id, help = its check page), a result per finding at the
-//! schematic file and line of its symbols (the design file alone where no line is known), the checks that did not
-//! run as notifications. Our own small structs, only the properties used here.
+//! schematic file and line of its symbols (the design file alone where no line is known), what its message names
+//! besides as `relatedLocations` (a logical location where nothing is drawn), the checks that did not run as
+//! notifications. Small structs of its own, only the properties used here.
 
-use super::{Report, Status};
+use super::{Render, Report, Status};
 use crate::catalogue::{catalogue, detail};
 use crate::finding::{BaselineState, Confidence, Finding};
 use crate::meta::Severity;
@@ -105,6 +106,9 @@ pub struct SarifResult {
     pub level: &'static str,
     pub message: Text,
     pub locations: Vec<SarifLocation>,
+    /// [`Finding::related`]: where each is drawn, its name and kind as a logical location
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub related_locations: Vec<SarifLocation>,
     pub partial_fingerprints: BTreeMap<&'static str, String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub baseline_state: Option<&'static str>,
@@ -126,9 +130,23 @@ pub struct Suppression {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SarifLocation {
-    pub physical_location: PhysicalLocation,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub physical_location: Option<PhysicalLocation>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub logical_locations: Vec<LogicalLocation>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub message: Option<Text>,
+}
+
+/// A subject by name, for a viewer that cannot open the schematic (`R302`, kind `part`)
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LogicalLocation {
+    pub name: String,
+    /// `part R302`
+    pub fully_qualified_name: String,
+    /// `part`, `pin`, `net`, ...
+    pub kind: String,
 }
 
 #[derive(Serialize)]
@@ -180,6 +198,11 @@ impl Report {
     /// consumer resolves it: relative to the repository root for GitHub, `hw/board/`); `main` is the design file,
     /// the location of a finding whose subjects have no file of their own.
     pub fn to_sarif_log(&self, uri_base: &str, main: &str) -> Log {
+        self.to_sarif_log_with(uri_base, main, Render::default())
+    }
+
+    /// [`Report::to_sarif_log`] with or without `relatedLocations` (`render.color` is not used)
+    pub fn to_sarif_log_with(&self, uri_base: &str, main: &str, render: Render) -> Log {
         let cat = catalogue();
         let mut rules: Vec<Rule> = Vec::new();
         let mut index: BTreeMap<String, usize> = BTreeMap::new();
@@ -230,7 +253,7 @@ impl Report {
         let mut results = Vec::new();
         for f in self.findings.iter().chain(&self.candidates) {
             let i = rule_index(&f.check, &mut rules);
-            results.push(result(f, i, uri_base, main));
+            results.push(result(f, i, uri_base, main, render.related));
         }
         let notifications = self
             .not_run()
@@ -271,36 +294,61 @@ impl Report {
 
     /// [`Report::to_sarif_log`] as pretty JSON
     pub fn to_sarif(&self, uri_base: &str, main: &str) -> String {
-        serde_json::to_string_pretty(&self.to_sarif_log(uri_base, main)).expect("SARIF serialises")
+        self.to_sarif_with(uri_base, main, Render::default())
+    }
+
+    /// [`Report::to_sarif_log_with`] as pretty JSON
+    pub fn to_sarif_with(&self, uri_base: &str, main: &str, render: Render) -> String {
+        serde_json::to_string_pretty(&self.to_sarif_log_with(uri_base, main, render))
+            .expect("SARIF serialises")
     }
 }
 
-fn result(f: &Finding, rule_index: usize, uri_base: &str, main: &str) -> SarifResult {
+fn result(
+    f: &Finding,
+    rule_index: usize,
+    uri_base: &str,
+    main: &str,
+    related: bool,
+) -> SarifResult {
     let uri = |file: &str| format!("{uri_base}{}", uri_encode(file));
+    let physical = |l: &crate::finding::Location| SarifLocation {
+        physical_location: Some(PhysicalLocation {
+            artifact_location: ArtifactLocation { uri: uri(&l.file) },
+            region: l.line.map(|n| Region { start_line: n }),
+        }),
+        logical_locations: Vec::new(),
+        message: Some(Text {
+            text: l.what.clone(),
+        }),
+    };
     let mut locations: Vec<SarifLocation> = f
         .locations
         .iter()
-        .map(|l| SarifLocation {
-            physical_location: PhysicalLocation {
-                artifact_location: ArtifactLocation { uri: uri(&l.file) },
-                region: l.line.map(|n| Region { start_line: n }),
-            },
-            message: Some(Text {
-                text: l.what.clone(),
-            }),
-        })
+        .filter(|l| l.related.is_none())
+        .map(physical)
         .collect();
     // Symbols with a line first: the first location is the one a viewer shows
-    locations.sort_by_key(|l| l.physical_location.region.is_none());
+    locations.sort_by_key(|l| {
+        l.physical_location
+            .as_ref()
+            .is_none_or(|p| p.region.is_none())
+    });
     if locations.is_empty() {
         locations.push(SarifLocation {
-            physical_location: PhysicalLocation {
+            physical_location: Some(PhysicalLocation {
                 artifact_location: ArtifactLocation { uri: uri(main) },
                 region: None,
-            },
+            }),
+            logical_locations: Vec::new(),
             message: None,
         });
     }
+    let related_locations = if related {
+        related_locations(f, &physical)
+    } else {
+        Vec::new()
+    };
     let subjects: Vec<String> = f.subjects.iter().map(|s| s.to_string()).collect();
     let mut text = f.message.clone();
     if !subjects.is_empty() {
@@ -321,6 +369,7 @@ fn result(f: &Finding, rule_index: usize, uri_base: &str, main: &str) -> SarifRe
         },
         message: Text { text },
         locations,
+        related_locations,
         partial_fingerprints: BTreeMap::from([(
             "berc/v1",
             format!("{}:{}", f.board, f.fingerprint),
@@ -353,6 +402,40 @@ fn result(f: &Finding, rule_index: usize, uri_base: &str, main: &str) -> SarifRe
             fix: f.fix.clone(),
         },
     }
+}
+
+/// Each related subject where the finding's locations draw it, else by name alone
+fn related_locations(
+    f: &Finding,
+    physical: &dyn Fn(&crate::finding::Location) -> SarifLocation,
+) -> Vec<SarifLocation> {
+    let mut out = Vec::new();
+    for r in &f.related {
+        let name = r.to_string();
+        let logical = || LogicalLocation {
+            name: r.name.clone(),
+            fully_qualified_name: name.clone(),
+            kind: r.kind.clone(),
+        };
+        let mut drawn: Vec<SarifLocation> = f
+            .locations
+            .iter()
+            .filter(|l| l.related.as_deref() == Some(name.as_str()))
+            .map(|l| SarifLocation {
+                logical_locations: vec![logical()],
+                ..physical(l)
+            })
+            .collect();
+        if drawn.is_empty() {
+            drawn.push(SarifLocation {
+                physical_location: None,
+                logical_locations: vec![logical()],
+                message: Some(Text { text: name.clone() }),
+            });
+        }
+        out.extend(drawn);
+    }
+    out
 }
 
 /// A relative path as a URI reference: everything but unreserved characters and `/` percent-encoded
