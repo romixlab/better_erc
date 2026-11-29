@@ -22,11 +22,11 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +3V3", "part J1"]
+subjects = ["net +3V3", "pin J1.1"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +3V3_B", "part J1"]
+subjects = ["net +3V3_B", "pin J1.2"]
 
 [[finding]]
 check = "TEST-4"

@@ -76,7 +76,8 @@ impl Check for I2c4 {
                     .map(|p| b.part(*p).designator.as_str())
                     .collect();
                 out.push(
-                    f.severity(Severity::Info)
+                    f.pin(pin)
+                        .severity(Severity::Info)
                         .message(format!(
                             "I2C bus {}: pull-ups {} and {} go to {name}, driven by push-pull {}, with pull-down{} {} on the lines: a strap-gated bus, idle only once the GPIO is high",
                             bus.name,
@@ -147,12 +148,15 @@ mod tests {
                 .collect()
         };
         // R1, R2 to I2C_EN, U1's PA1/PP; R3, R4 pull the lines down for straps
-        let fp = "I2C-4:net /I2C_EN|net /I2C_SCL|net /I2C_SDA|part R1|part R2".to_owned();
+        let fp = "I2C-4:net /I2C_EN|net /I2C_SCL|net /I2C_SDA|part R1|part R2";
         assert_eq!(
             severities("i2c-4_strap_gated_bus"),
-            [(fp.clone(), Severity::Info)]
+            [(format!("{fp}|pin U1.3"), Severity::Info)]
         );
         // The same bus without the pull-downs
-        assert_eq!(severities("i2c-4_gpio_pull_ups"), [(fp, Severity::Error)]);
+        assert_eq!(
+            severities("i2c-4_gpio_pull_ups"),
+            [(fp.to_owned(), Severity::Error)]
+        );
     }
 }

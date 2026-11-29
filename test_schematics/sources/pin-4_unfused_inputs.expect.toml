@@ -98,11 +98,11 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +12V_IN", "part J1"]
+subjects = ["net +12V_IN", "pin J1.1"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net /VBAT", "part BT1"]
+subjects = ["net /VBAT", "pin BT1.1"]
 
 [[finding]]
 check = "PIN-6"

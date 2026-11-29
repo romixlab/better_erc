@@ -107,19 +107,19 @@ subjects = ["net +9V"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +12V_IN", "part J3"]
+subjects = ["net +12V_IN", "pin J3.1"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +5V_IN", "part J5"]
+subjects = ["net +5V_IN", "pin J5.1"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +5V_USB", "part J1"]
+subjects = ["net +5V_USB", "pin J1.A9"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +5V_USB2", "part J2"]
+subjects = ["net +5V_USB2", "pin J2.A9"]
 
 [[finding]]
 check = "PIN-6"

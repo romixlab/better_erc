@@ -42,11 +42,11 @@ subjects = ["net /PHY_RST", "pin U5.3"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +3V3", "part J1"]
+subjects = ["net +3V3", "pin J1.3"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +3V3", "part J2"]
+subjects = ["net +3V3", "pin J2.3"]
 
 [[finding]]
 check = "TEST-1"

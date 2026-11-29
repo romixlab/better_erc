@@ -65,7 +65,7 @@ subjects = ["net /USB_D_P", "part U1", "pin U1.1", "pin U1.2"]
 
 [[finding]]
 check = "SHORT-7"
-subjects = ["net /USB_D_P", "part U1"]
+subjects = ["net /USB_D_P", "pin U1.1", "pin U1.2"]
 
 [[finding]]
 check = "TEST-4"

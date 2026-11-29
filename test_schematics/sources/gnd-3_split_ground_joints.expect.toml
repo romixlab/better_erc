@@ -38,7 +38,7 @@ subjects = ["net /AIN2", "pin U3.5"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +3V3", "part J1"]
+subjects = ["net +3V3", "pin J1.1"]
 
 [[finding]]
 check = "RAIL-19"

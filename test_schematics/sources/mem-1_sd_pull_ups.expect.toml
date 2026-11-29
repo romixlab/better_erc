@@ -74,7 +74,7 @@ subjects = ["part J1", "pin J1.1"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +3V3", "part J1"]
+subjects = ["net +3V3", "pin J1.4"]
 
 [[finding]]
 check = "RAIL-5"

@@ -32,7 +32,7 @@ also = ["RAIL-1"]
 
 [[finding]]
 check = "SHORT-7"
-subjects = ["net /SPI_SCK", "part U1", "part U2"]
+subjects = ["net /SPI_SCK", "pin U1.3", "pin U2.3"]
 
 [[finding]]
 check = "TEST-4"

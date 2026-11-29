@@ -32,6 +32,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- PIN-3, PIN-4, SHORT-7 and I2C-4 point at the pins their messages name.
 - RAIL-19 points at the analog supply pins it names instead of their parts.
 - Pulls count through a series part at most a fifth of the pull: IO-8 sees a pull-up behind a 1 kΩ resistor.
 - Sub- and superscript text is measured at its smaller size.

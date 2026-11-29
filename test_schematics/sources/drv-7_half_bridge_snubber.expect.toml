@@ -74,7 +74,7 @@ subjects = ["net /LG_B", "part Q4"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +12V", "part J1"]
+subjects = ["net +12V", "pin J1.1"]
 
 [[finding]]
 check = "TEST-4"

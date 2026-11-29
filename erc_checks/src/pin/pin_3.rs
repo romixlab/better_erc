@@ -61,7 +61,7 @@ impl Check for Pin3 {
             };
             let mut f = cx
                 .finding(&META)
-                .part(port.part)
+                .pins(port.pins.iter().copied())
                 .net(port.net)
                 .message(format!(
                     "{} hands {} out to the connector {path}: a short there pulls down the rail {} run from",
@@ -89,9 +89,9 @@ mod tests {
         assert_eq!(
             found,
             [
-                "PIN-3:net +3V3_OUT|part J2",
-                "PIN-3:net +3V3|part J3",
-                "PIN-3:net +5V0_OUT|part J2"
+                "PIN-3:net +3V3_OUT|pin J2.1",
+                "PIN-3:net +3V3|pin J3.1",
+                "PIN-3:net +5V0_OUT|pin J2.2"
             ],
             "{found:?}"
         );

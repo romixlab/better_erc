@@ -71,7 +71,7 @@ impl Check for Short7 {
             out.push(
                 cx.finding(&META)
                     .net(net)
-                    .parts(io.iter().map(|q| b.pin(*q).part))
+                    .pins(io.iter().copied())
                     .message(format!(
                         "{}: IOs {} are tied together; firmware must never drive them against each other",
                         b.net(net).name,
@@ -93,7 +93,7 @@ mod tests {
     fn ios_tied_together() {
         assert_eq!(
             crate::testing::fingerprints(&super::Short7, "short-7_shorted_ios"),
-            ["SHORT-7:net /SPI_SCK|part U1|part U2"]
+            ["SHORT-7:net /SPI_SCK|pin U1.3|pin U2.3"]
         );
     }
 }

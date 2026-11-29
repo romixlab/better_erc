@@ -30,7 +30,7 @@ subjects = ["net /+3V3"]
 
 [[finding]]
 check = "I2C-4"
-subjects = ["net /I2C_EN", "net /I2C_SCL", "net /I2C_SDA", "part R1", "part R2"]
+subjects = ["net /I2C_EN", "net /I2C_SCL", "net /I2C_SDA", "part R1", "part R2", "pin U1.3"]
 
 [[finding]]
 check = "RAIL-5"

@@ -56,7 +56,7 @@ impl Check for Pin4 {
             };
             out.push(
                 cx.finding(&META)
-                    .part(port.part)
+                    .pins(port.pins.iter().copied())
                     .net(port.net)
                     .message(format!(
                         "power comes in on {} ({}) and reaches {}{path} with no fuse, polyfuse or eFuse on the way",
@@ -81,7 +81,7 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Pin4, "pin-4_unfused_inputs");
         assert_eq!(
             found,
-            ["PIN-4:net +12V_IN|part J1", "PIN-4:net /VBAT|part BT1"],
+            ["PIN-4:net +12V_IN|pin J1.1", "PIN-4:net /VBAT|pin BT1.1"],
             "{found:?}"
         );
     }

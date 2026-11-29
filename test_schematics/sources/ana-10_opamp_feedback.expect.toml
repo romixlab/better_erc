@@ -55,7 +55,7 @@ subjects = ["board ana-10_opamp_feedback"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +5V", "part J3"]
+subjects = ["net +5V", "pin J3.2"]
 
 [[finding]]
 check = "TEST-4"

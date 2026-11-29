@@ -55,7 +55,7 @@ also = ["I2C-1"]
 
 [[finding]]
 check = "PIN-4"
-subjects = ["net +5V", "part J1"]
+subjects = ["net +5V", "pin J1.3"]
 
 [[finding]]
 check = "RAIL-5"
