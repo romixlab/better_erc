@@ -36,7 +36,7 @@ const CHECK_AFTER_HELP: &str = "Exit codes: 0 nothing at or above --fail-on, 1 f
 finding ends with its id (`#k3f`): the same while the finding is, unique in the run.\n\nText and Markdown \
 merge repeats: of each check and severity, the first 3 findings in full, the rest as one `N more of the same` line \
 with their subjects. --no-merge shows each one; the exit code and the counts always include every finding.\n\n\
-Examples:\n  berc check hw/board\n  berc check hw/board --no-merge\n  berc check hw/board --only '#k3f'\n  \
+Examples:\n  berc check\n  berc check hw/board --no-merge\n  berc check hw/board --only '#k3f'\n  \
 berc check hw/board --format sarif --no-related";
 
 /// Exit codes of `berc waive`, under its --help
@@ -92,7 +92,7 @@ berc fp model Lib.pretty/SOT-23.kicad_mod";
 const PLACE_FIELDS_AFTER_HELP: &str = "Exit codes: 0 planned (or written), 2 usage, read or write error; nothing \
 is written when any file fails to edit.\n\nA written file differs only in the moved fields' (at ...) and justify, \
 the hidden fields' (hide yes), and its moved symbols lose (fields_autoplaced yes), so KiCad keeps the new places. Close the schematic in KiCad \
-before --write.\n\nExamples:\n  berc place-fields hw/board\n  berc place-fields hw/board --sheet power --write";
+before --write.\n\nExamples:\n  berc place-fields\n  berc place-fields hw/board\n  berc place-fields hw/board --sheet power --write";
 
 /// Exit codes of `berc probe-access`, under its --help
 const PROBE_ACCESS_AFTER_HELP: &str = "Exit codes: 0 listed, 2 usage or read error, no board file.\n\nExamples:\n  \
@@ -102,7 +102,7 @@ berc probe-access hw/board --passive-size-min 0603 --part-pitch-min 1.27";
 /// Exit codes of `berc fields sync`, under its --help
 const FIELDS_SYNC_AFTER_HELP: &str = "Exit codes: 0 planned (or written), 2 usage, read or write error, no \
 parts.lock.toml; nothing is written when any file fails to edit.\n\nClose the schematic in KiCad before --write. \
-Run `berc parts refresh` first.\n\nExamples:\n  berc fields sync hw/board\n  berc fields sync hw/board --write";
+Run `berc parts refresh` first.\n\nExamples:\n  berc fields sync\n  berc fields sync hw/board\n  berc fields sync hw/board --write";
 
 /// Exit codes of `berc fix datasheet-links`, under its --help
 const FIX_DATASHEET_LINKS_AFTER_HELP: &str = "Exit codes: 0 planned (or written), 2 usage, read or write error, \
@@ -126,8 +126,8 @@ struct Cli {
 enum Command {
     /// Run the checks on a design, for CI: text, JSON, SARIF or Markdown, exit code by severity
     ///
-    /// PROJECT is a directory with one design in it (its .kicad_pro) or a design file: .kicad_pro, .kicad_sch,
-    /// a KiCad netlist, Altium EDIF, OrCAD pstxnet, a PnP file.
+    /// PROJECT (default: the current directory) is a directory with one design in it (its .kicad_pro) or a design
+    /// file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a PnP file.
     #[command(after_help = CHECK_AFTER_HELP)]
     Check(CheckArgs),
     /// Accept a finding for this project: append a [[waiver]] to its project file
@@ -279,7 +279,7 @@ enum FieldsCommand {
 #[derive(clap::Args)]
 struct FieldsSyncArgs {
     /// The design: a directory with one .kicad_pro, or the .kicad_pro
-    #[arg(value_hint = ValueHint::AnyPath)]
+    #[arg(value_hint = ValueHint::AnyPath, default_value = ".")]
     project: PathBuf,
     /// Edit the .kicad_sch files in place; without it nothing is written
     #[arg(long)]
@@ -608,7 +608,7 @@ struct WaiveArgs {
 #[derive(clap::Args)]
 struct CheckArgs {
     /// The design: a directory or a file
-    #[arg(value_hint = ValueHint::AnyPath)]
+    #[arg(value_hint = ValueHint::AnyPath, default_value = ".")]
     project: PathBuf,
     /// Check this variant (DNP and field overrides applied) instead of the base design
     #[arg(long, value_name = "V", add = ArgValueCandidates::new(complete::variants))]
@@ -664,7 +664,7 @@ struct CheckArgs {
 #[derive(clap::Args)]
 struct PlaceFieldsArgs {
     /// The design: a directory with one .kicad_pro, or the .kicad_pro
-    #[arg(value_hint = ValueHint::AnyPath)]
+    #[arg(value_hint = ValueHint::AnyPath, default_value = ".")]
     project: PathBuf,
     /// Only this sheet: its name in the parent sheet or its file
     #[arg(long, value_name = "NAME")]

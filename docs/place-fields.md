@@ -75,7 +75,7 @@ The style of every layout comes from the `drawing.fields` settings, given with `
 | `drawing.fields.hide_defaults` | `in_the_way` | `in_the_way`: a default rating is hidden only where the fields need room; `always`: wherever it is shown |
 
 ```sh
-berc place-fields PROJECT [--sheet NAME] [--write] [--set NAME=VALUE]
+berc place-fields [PROJECT] [--sheet NAME] [--write] [--set NAME=VALUE]
 ```
 
-`PROJECT` is a directory, a `.kicad_pro` or a `.kicad_sch`. The exit code is 0 when the layout is planned or written, and 2 on a usage, read or write error. Nothing is written when any file fails to edit.
+`PROJECT` is a directory, a `.kicad_pro` or a `.kicad_sch`, and the current directory by default. The exit code is 0 when the layout is planned or written, and 2 on a usage, read or write error. Nothing is written when any file fails to edit.

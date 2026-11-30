@@ -31,6 +31,8 @@ Point `berc check` at a project directory, its `.kicad_pro` or its root `.kicad_
 berc check hw/board
 ```
 
+Without a path, `berc check` checks the design in the current directory.
+
 The report lists the findings worst first, grouped by category. Here is one finding from `board.kicad_sch`, a small test schematic with an I2C bus whose pull-ups are 1 kΩ:
 
 ```text

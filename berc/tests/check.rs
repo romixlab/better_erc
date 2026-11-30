@@ -202,6 +202,33 @@ fn merging_keeps_counts_exit_code_and_machine_formats() {
     assert!(!md_full.contains("more of the same"));
 }
 
+/// Without a path, `berc check`, `berc place-fields` and `berc fields sync` take the design in the current
+/// directory
+#[test]
+fn project_defaults_to_the_current_directory() {
+    let dir = scratch("check_bare");
+    std::fs::copy(i2c1(), dir.join("i2c-1_no_pull_ups.kicad_sch")).unwrap();
+    let out = berc_in(&dir, &["check", "--only", "I2C"]);
+    assert_eq!(code(&out), 1, "{}", stderr(&out));
+    let text = stdout(&out);
+    assert!(text.starts_with("i2c-1_no_pull_ups (kicad: "), "{text}");
+    assert_eq!(
+        text.lines().filter(|l| is_finding_line(l)).count(),
+        3,
+        "{text}"
+    );
+    let place = berc_in(&dir, &["place-fields"]);
+    assert_eq!(code(&place), 0, "{}", stderr(&place));
+    assert!(stdout(&place).contains("Dry run: "), "{}", stdout(&place));
+    // Past argument parsing: it finds the design and asks for its parts snapshot
+    let sync = berc_in(&dir, &["fields", "sync"]);
+    assert!(
+        stderr(&sync).contains("no parts snapshot beside the project"),
+        "{}",
+        stderr(&sync)
+    );
+}
+
 /// A finding's first line in the text report: `  warning    IO-1 #rpm      ...`
 fn is_finding_line(l: &str) -> bool {
     let mut words = l.split_whitespace();

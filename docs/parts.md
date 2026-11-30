@@ -143,7 +143,7 @@ Each link becomes `mx3:` and a reference to each of the symbol's MPN fields, in 
 | Command | What it takes | Options |
 |---|---|---|
 | `berc parts refresh [PROJECT]` | a directory with one design, or a design file; default `.` | `--from FILE`, `--symbols DIR`, `--footprints DIR`, `--check`, `--format text` or `json` |
-| `berc fields sync PROJECT` | a directory with one `.kicad_pro`, or the `.kicad_pro` | `--write`, `--set NAME=VALUE` |
+| `berc fields sync [PROJECT]` | a directory with one `.kicad_pro`, or the `.kicad_pro`; default `.` | `--write`, `--set NAME=VALUE` |
 | `berc fix datasheet-links [PROJECT]` | a directory with one `.kicad_pro`, the `.kicad_pro` or the root `.kicad_sch`; default `.` | `--write`, `--symbols DIR` |
 
 ### Exit codes
