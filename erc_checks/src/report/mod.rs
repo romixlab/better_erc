@@ -446,12 +446,13 @@ fn write_rest(out: &mut String, r: &merge::Rest, st: &Styles) {
     };
     writeln!(
         out,
-        "  {}{:<10}{} {:<14} {} more of the same{new}: {}",
+        "  {}{:<10}{} {:<14} {} more of the same{new}{}: {}",
         sev.render(),
         r.severity.name(),
         sev.render_reset(),
         r.check,
         r.count,
+        r.names_count(),
         r.subjects()
     )
     .unwrap();

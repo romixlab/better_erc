@@ -64,7 +64,7 @@ One check often fires on many parts of a design, such as a missing field on ever
   warning    IO-1           2 more of the same: U9.3, U9.5
 ```
 
-A check with four findings shows all four, since a line for one finding saves nothing. A long list of names ends with a count, such as `and 12 others`. To see every finding in full, with its finding id, add `--no-merge`. Merging changes only what the text and Markdown reports show. The exit code, the counts in the last line, and the JSON and SARIF reports always include every finding.
+A check with four findings shows all four, since a line for one finding saves nothing. A long list of names ends with a count, such as `and 12 others`. When the folded findings name more parts than there are findings, the line says how many parts, as in `3 more of the same (17 parts)`. To see every finding in full, with its finding id, add `--no-merge`. Merging changes only what the text and Markdown reports show. The exit code, the counts in the last line, and the JSON and SARIF reports always include every finding.
 
 ## Read the summary line
 

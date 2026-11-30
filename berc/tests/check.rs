@@ -175,6 +175,12 @@ fn merging_keeps_counts_exit_code_and_machine_formats() {
         rests.iter().any(|l| l.contains(" others")),
         "a long subject list is cut: {rests:?}"
     );
+    assert!(
+        rests
+            .iter()
+            .any(|l| l.contains(" more of the same (17 parts): R301, R302")),
+        "more parts than findings are counted: {rests:?}"
+    );
     let shown = text.lines().filter(|l| is_finding_line(l)).count();
     assert_eq!(shown + folded, findings.len());
     let shown_full = stdout(&full).lines().filter(|l| is_finding_line(l)).count();

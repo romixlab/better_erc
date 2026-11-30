@@ -31,6 +31,10 @@ pub(crate) struct Rest {
     pub names: Vec<String>,
     /// The distinct subject names left out of `names`
     pub names_left: usize,
+    /// All distinct subject names of the merged findings
+    pub names_total: usize,
+    /// What the names are: `parts`, `pins` or `subjects` where they mix or are neither
+    pub kind: &'static str,
 }
 
 impl Rest {
@@ -39,23 +43,30 @@ impl Rest {
             .first()
             .expect("a merged run holds at least two findings");
         let mut seen = BTreeSet::new();
-        let all: Vec<&str> = findings
-            .iter()
-            .flat_map(|f| {
-                ["part", "pin"]
-                    .iter()
-                    .map(|kind| {
-                        f.subjects
-                            .iter()
-                            .filter(|s| s.kind == *kind)
-                            .collect::<Vec<_>>()
-                    })
-                    .find(|named| !named.is_empty())
-                    .unwrap_or_else(|| f.subjects.iter().collect())
-            })
-            .map(|s| s.name.as_str())
-            .filter(|n| seen.insert(*n))
-            .collect();
+        let mut kinds = BTreeSet::new();
+        let mut all: Vec<&str> = Vec::new();
+        for f in findings {
+            let (kind, named) = ["part", "pin"]
+                .iter()
+                .map(|kind| {
+                    let named: Vec<_> = f.subjects.iter().filter(|s| s.kind == *kind).collect();
+                    (*kind, named)
+                })
+                .find(|(_, named)| !named.is_empty())
+                .unwrap_or_else(|| ("", f.subjects.iter().collect()));
+            kinds.insert(kind);
+            all.extend(
+                named
+                    .into_iter()
+                    .map(|s| s.name.as_str())
+                    .filter(|n| seen.insert(*n)),
+            );
+        }
+        let kind = match kinds.into_iter().collect::<Vec<_>>()[..] {
+            ["part"] => "parts",
+            ["pin"] => "pins",
+            _ => "subjects",
+        };
         let mut names = Vec::new();
         let mut chars = 0;
         for n in &all {
@@ -75,7 +86,19 @@ impl Rest {
                 .filter(|f| f.baseline == Some(BaselineState::New))
                 .count(),
             names_left: all.len() - names.len(),
+            names_total: all.len(),
+            kind,
             names,
+        }
+    }
+
+    /// ` (17 parts)` where the merged findings name more subjects than there are findings, else nothing, so a
+    /// count of findings never reads as a count of names
+    pub fn names_count(&self) -> String {
+        if self.names_total > self.count {
+            format!(" ({} {})", self.names_total, self.kind)
+        } else {
+            String::new()
         }
     }
 

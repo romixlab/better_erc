@@ -57,6 +57,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- A merged line counts the parts when its findings name more parts than findings: `3 more of the same (17 parts)`.
 - `berc --help` shows the right about text for `fp` and `textconv`; they were swapped.
 - 60 checks relate the parts, pins and nets their messages name; a test over the test schematics keeps it so.
 - DRAW-40 counts a redraw's bends as it counts the drawing's, and says where the symbol moves.

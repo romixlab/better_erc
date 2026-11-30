@@ -120,10 +120,11 @@ fn table(out: &mut String, findings: &[Finding], render: Render) {
                 };
                 writeln!(
                     out,
-                    "| {} | `{}` | {} more of the same{new} | {} |",
+                    "| {} | `{}` | {} more of the same{new}{} | {} |",
                     severity_emoji(r.severity),
                     r.check,
                     r.count,
+                    r.names_count(),
                     cell(&r.subjects())
                 )
                 .unwrap();
