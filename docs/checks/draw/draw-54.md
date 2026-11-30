@@ -38,6 +38,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `draw-54_scattered_parts`
 
+<div class="berc-sheet" markdown>
+![The test schematic draw-54_scattered_parts](../../assets/schematics/draw-54_scattered_parts.svg#only-light){ width="1896" }
+![The test schematic draw-54_scattered_parts](../../assets/schematics/draw-54_scattered_parts-dark.svg#only-dark){ width="1896" }
+</div>
+
 ```text
   suggestion DRAW-54 #hq9   R5 stands 163.32 mm from the nearest other part of its nets (TP1 on /SIG), more than 100
                             sheet /, part R5, item R5 body

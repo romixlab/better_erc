@@ -39,6 +39,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `draw-53_label_share`
 
+<div class="berc-sheet" markdown>
+![The test schematic draw-53_label_share](../../assets/schematics/draw-53_label_share.svg#only-light){ width="985" }
+![The test schematic draw-53_label_share](../../assets/schematics/draw-53_label_share-dark.svg#only-dark){ width="985" }
+</div>
+
 ```text
   suggestion DRAW-53 #pmk   24 of 24 joined pins (100%) reach their net by a label, not a wire: more than 60%
                             sheet /

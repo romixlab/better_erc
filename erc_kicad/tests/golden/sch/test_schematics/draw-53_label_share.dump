@@ -1,0 +1,248 @@
+board draw-53_label_share
+label / local L1 at 38.1,43.18 net /L1
+label / local L1 at 139.7,96.52 net /L1
+label / local L2 at 38.1,58.42 net /L2
+label / local L2 at 58.42,43.18 net /L2
+label / local L3 at 58.42,58.42 net /L3
+label / local L3 at 78.74,43.18 net /L3
+label / local L4 at 78.74,58.42 net /L4
+label / local L4 at 99.06,43.18 net /L4
+label / local L5 at 99.06,58.42 net /L5
+label / local L5 at 119.38,43.18 net /L5
+label / local L6 at 119.38,58.42 net /L6
+label / local L6 at 139.7,43.18 net /L6
+label / local L7 at 38.1,81.28 net /L7
+label / local L7 at 139.7,58.42 net /L7
+label / local L8 at 38.1,96.52 net /L8
+label / local L8 at 58.42,81.28 net /L8
+label / local L9 at 58.42,96.52 net /L9
+label / local L9 at 78.74,81.28 net /L9
+label / local L10 at 78.74,96.52 net /L10
+label / local L10 at 99.06,81.28 net /L10
+label / local L11 at 99.06,96.52 net /L11
+label / local L11 at 119.38,81.28 net /L11
+label / local L12 at 119.38,96.52 net /L12
+label / local L12 at 139.7,81.28 net /L12
+net /L1 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L1 kind named
+net /L2 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L2 kind named
+net /L3 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L3 kind named
+net /L4 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L4 kind named
+net /L5 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L5 kind named
+net /L6 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L6 kind named
+net /L7 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L7 kind named
+net /L8 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L8 kind named
+net /L9 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L9 kind named
+net /L10 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L10 kind named
+net /L11 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L11 kind named
+net /L12 class = Default @ sch draw-53_label_share.kicad_sch note "effective net class"
+net /L12 kind named
+part R1 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R1 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R1 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R1 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R1 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid d5300000-0000-4000-8000-000000000002 line 70 at 38.1,50.8 rot 0
+part R1 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R2 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R2 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R2 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R2 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid d5300000-0000-4000-8000-000000000009 line 75 at 58.42,50.8 rot 0
+part R2 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R3 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R3 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R3 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R3 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid d5300000-0000-4000-8000-000000000010 line 80 at 78.74,50.8 rot 0
+part R3 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R4 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R4 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R4 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R4 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid d5300000-0000-4000-8000-000000000017 line 85 at 99.06,50.8 rot 0
+part R4 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R5 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R5 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R5 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R5 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R5 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid d5300000-0000-4000-8000-00000000001e line 90 at 119.38,50.8 rot 0
+part R5 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R6 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R6 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R6 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R6 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R6 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid d5300000-0000-4000-8000-000000000025 line 95 at 139.7,50.8 rot 0
+part R6 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R7 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R7 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R7 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R7 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R7 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid d5300000-0000-4000-8000-00000000002c line 100 at 38.1,88.9 rot 0
+part R7 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R8 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R8 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R8 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R8 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R8 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid d5300000-0000-4000-8000-000000000033 line 105 at 58.42,88.9 rot 0
+part R8 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R9 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R9 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R9 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R9 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R9 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid d5300000-0000-4000-8000-00000000003a line 110 at 78.74,88.9 rot 0
+part R9 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R10 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R10 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R10 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R10 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R10 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid d5300000-0000-4000-8000-000000000041 line 115 at 99.06,88.9 rot 0
+part R10 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R11 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R11 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R11 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R11 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R11 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid d5300000-0000-4000-8000-000000000048 line 120 at 119.38,88.9 rot 0
+part R11 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+part R12 field Value = 10k @ sch draw-53_label_share.kicad_sch
+part R12 flag dnp = no @ sch draw-53_label_share.kicad_sch
+part R12 flag exclude_from_sim = no @ sch draw-53_label_share.kicad_sch
+part R12 flag in_bom = yes @ sch draw-53_label_share.kicad_sch
+part R12 flag on_board = yes @ sch draw-53_label_share.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid d5300000-0000-4000-8000-00000000004f line 125 at 139.7,88.9 rot 0
+part R12 value = text 10k @ sch draw-53_label_share.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net /L1
+pin R1 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R1 2 name "" unit 1 net /L2
+pin R1 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R2 1 name "" unit 1 net /L2
+pin R2 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R2 2 name "" unit 1 net /L3
+pin R2 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R3 1 name "" unit 1 net /L3
+pin R3 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R3 2 name "" unit 1 net /L4
+pin R3 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R4 1 name "" unit 1 net /L4
+pin R4 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R4 2 name "" unit 1 net /L5
+pin R4 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R5 1 name "" unit 1 net /L5
+pin R5 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R5 2 name "" unit 1 net /L6
+pin R5 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R6 1 name "" unit 1 net /L6
+pin R6 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R6 2 name "" unit 1 net /L7
+pin R6 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R7 1 name "" unit 1 net /L7
+pin R7 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R7 2 name "" unit 1 net /L8
+pin R7 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R8 1 name "" unit 1 net /L8
+pin R8 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R8 2 name "" unit 1 net /L9
+pin R8 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R9 1 name "" unit 1 net /L9
+pin R9 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R9 2 name "" unit 1 net /L10
+pin R9 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R10 1 name "" unit 1 net /L10
+pin R10 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R10 2 name "" unit 1 net /L11
+pin R10 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R11 1 name "" unit 1 net /L11
+pin R11 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R11 2 name "" unit 1 net /L12
+pin R11 2 type = passive @ sch draw-53_label_share.kicad_sch
+pin R12 1 name "" unit 1 net /L12
+pin R12 1 type = passive @ sch draw-53_label_share.kicad_sch
+pin R12 2 name "" unit 1 net /L1
+pin R12 2 type = passive @ sch draw-53_label_share.kicad_sch
+sheet / name "" file draw-53_label_share.kicad_sch uuid /
+source file draw-53_label_share.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:TestPoint description "test point"
+symbol Connector:TestPoint field Description "test point"
+symbol Connector:TestPoint field Reference TP
+symbol Connector:TestPoint field Value TestPoint
+symbol Connector:TestPoint hash d00642046aa6144f
+symbol Connector:TestPoint pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:TestPoint units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 4985abd619884438
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash b5a14eb0ef25d41d
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 7f7587bd4e54ea91
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash cf1f3d11a41471c7
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash fdd2169bf65faa94
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash aa8c3f475abe7609
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
+symbol power:PWR_FLAG field Reference "#FLG"
+symbol power:PWR_FLAG field Value PWR_FLAG
+symbol power:PWR_FLAG hash 8f072fbe48bbd6c0
+symbol power:PWR_FLAG pin 1 unit 0 body 0 name "" type power_out style line
+symbol power:PWR_FLAG units 1 power global

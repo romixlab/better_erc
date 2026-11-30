@@ -41,6 +41,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `draw-52_label_islands`
 
+<div class="berc-sheet" markdown>
+![The test schematic draw-52_label_islands](../../assets/schematics/draw-52_label_islands.svg#only-light){ width="1431" }
+![The test schematic draw-52_label_islands](../../assets/schematics/draw-52_label_islands-dark.svg#only-dark){ width="1431" }
+</div>
+
 ```text
   suggestion DRAW-52 #mkf   C1 and R2 are wired only to each other and joined to the sheet by labels only (NET_B, NET_C)
                             sheet /, part C1, part R2, item C1 body, item R2 body

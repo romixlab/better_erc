@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `wire-18_two_names`
 
+<div class="berc-sheet" markdown>
+![The test schematic wire-18_two_names](../../assets/schematics/wire-18_two_names.svg#only-light){ width="1083" }
+![The test schematic wire-18_two_names](../../assets/schematics/wire-18_two_names-dark.svg#only-dark){ width="1083" }
+</div>
+
 ```text
   warning    WIRE-18 #p2e   one wire carries `+12V` and `+12V_F1`: the netlist keeps one name and drops the rest
                             sheet /, item label +12V_F1, item power +12V
