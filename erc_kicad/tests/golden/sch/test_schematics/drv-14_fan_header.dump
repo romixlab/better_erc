@@ -1,0 +1,180 @@
+board drv-14_fan_header
+label / local FAN_12V at 33.02,33.02 net /FAN_12V
+label / local FAN_12V at 55.88,26.67 net /FAN_12V
+label / local FAN_12V at 73.66,29.21 net /FAN_12V
+label / local FAN_EN at 33.02,27.94 net /FAN_EN
+label / local FAN_PWM at 73.66,34.29 net /FAN_PWM
+label / local FAN_PWM at 99.06,33.02 net /FAN_PWM
+label / local FAN_PWM_GATE at 99.06,27.94 net /FAN_PWM_GATE
+label / local FAN_TACH at 73.66,31.75 net /FAN_TACH
+label / local PUMP_GATE at 55.88,63.5 net /PUMP_GATE
+label / local PUMP_SW at 40.64,69.85 net /PUMP_SW
+label / local PUMP_SW at 55.88,68.58 net /PUMP_SW
+label / power +12V at 33.02,30.48 net +12V
+label / power +12V at 40.64,62.23 net +12V
+label / power GND at 55.88,34.29 net GND
+label / power GND at 55.88,66.04 net GND
+label / power GND at 73.66,26.67 net GND
+label / power GND at 99.06,30.48 net GND
+net +12V class = Default @ sch drv-14_fan_header.kicad_sch note "effective net class"
+net +12V kind power
+net /FAN_12V class = Default @ sch drv-14_fan_header.kicad_sch note "effective net class"
+net /FAN_12V kind named
+net /FAN_EN class = Default @ sch drv-14_fan_header.kicad_sch note "effective net class"
+net /FAN_EN kind named
+net /FAN_PWM class = Default @ sch drv-14_fan_header.kicad_sch note "effective net class"
+net /FAN_PWM kind named
+net /FAN_PWM_GATE class = Default @ sch drv-14_fan_header.kicad_sch note "effective net class"
+net /FAN_PWM_GATE kind named
+net /FAN_TACH class = Default @ sch drv-14_fan_header.kicad_sch note "effective net class"
+net /FAN_TACH kind named
+net /PUMP_GATE class = Default @ sch drv-14_fan_header.kicad_sch note "effective net class"
+net /PUMP_GATE kind named
+net /PUMP_SW class = Default @ sch drv-14_fan_header.kicad_sch note "effective net class"
+net /PUMP_SW kind named
+net GND class = Default @ sch drv-14_fan_header.kicad_sch note "effective net class"
+net GND kind power
+part D1 field Value = SS14 @ sch drv-14_fan_header.kicad_sch
+part D1 flag dnp = no @ sch drv-14_fan_header.kicad_sch
+part D1 flag exclude_from_sim = no @ sch drv-14_fan_header.kicad_sch
+part D1 flag in_bom = yes @ sch drv-14_fan_header.kicad_sch
+part D1 flag on_board = yes @ sch drv-14_fan_header.kicad_sch
+part D1 lib Device:D sheet / symbol Device:D
+part D1 unit 1 sheet / uuid d014fa40-0000-4000-8000-00000000000b line 103 at 55.88,30.48 rot 0
+part D1 value = text SS14 @ sch drv-14_fan_header.kicad_sch note "from the Value field"
+part J1 field Value = FAN @ sch drv-14_fan_header.kicad_sch
+part J1 flag dnp = no @ sch drv-14_fan_header.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-14_fan_header.kicad_sch
+part J1 flag in_bom = yes @ sch drv-14_fan_header.kicad_sch
+part J1 flag on_board = yes @ sch drv-14_fan_header.kicad_sch
+part J1 lib Motor:Fan_4pin sheet / symbol Motor:Fan_4pin
+part J1 unit 1 sheet / uuid d014fa40-0000-4000-8000-000000000013 line 119 at 81.28,30.48 rot 0
+part J1 value = text FAN @ sch drv-14_fan_header.kicad_sch note "from the Value field"
+part M1 field Value = Motor_DC @ sch drv-14_fan_header.kicad_sch
+part M1 flag dnp = no @ sch drv-14_fan_header.kicad_sch
+part M1 flag exclude_from_sim = no @ sch drv-14_fan_header.kicad_sch
+part M1 flag in_bom = yes @ sch drv-14_fan_header.kicad_sch
+part M1 flag on_board = yes @ sch drv-14_fan_header.kicad_sch
+part M1 lib Motor:Motor_DC sheet / symbol Motor:Motor_DC
+part M1 unit 1 sheet / uuid d014fa40-0000-4000-8000-000000000023 line 157 at 40.64,66.04 rot 0
+part M1 value = text Motor_DC @ sch drv-14_fan_header.kicad_sch note "from the Value field"
+part Q1 field Value = AO3401 @ sch drv-14_fan_header.kicad_sch
+part Q1 flag dnp = no @ sch drv-14_fan_header.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch drv-14_fan_header.kicad_sch
+part Q1 flag in_bom = yes @ sch drv-14_fan_header.kicad_sch
+part Q1 flag on_board = yes @ sch drv-14_fan_header.kicad_sch
+part Q1 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q1 unit 1 sheet / uuid d014fa40-0000-4000-8000-000000000004 line 85 at 40.64,30.48 rot 0
+part Q1 value = text AO3401 @ sch drv-14_fan_header.kicad_sch note "from the Value field"
+part Q2 field Value = BSS138 @ sch drv-14_fan_header.kicad_sch
+part Q2 flag dnp = no @ sch drv-14_fan_header.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch drv-14_fan_header.kicad_sch
+part Q2 flag in_bom = yes @ sch drv-14_fan_header.kicad_sch
+part Q2 flag on_board = yes @ sch drv-14_fan_header.kicad_sch
+part Q2 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q2 unit 1 sheet / uuid d014fa40-0000-4000-8000-00000000001c line 139 at 106.68,30.48 rot 0
+part Q2 value = text BSS138 @ sch drv-14_fan_header.kicad_sch note "from the Value field"
+part Q3 field Value = AO3400 @ sch drv-14_fan_header.kicad_sch
+part Q3 flag dnp = no @ sch drv-14_fan_header.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch drv-14_fan_header.kicad_sch
+part Q3 flag in_bom = yes @ sch drv-14_fan_header.kicad_sch
+part Q3 flag on_board = yes @ sch drv-14_fan_header.kicad_sch
+part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q3 unit 1 sheet / uuid d014fa40-0000-4000-8000-00000000002a line 173 at 63.5,66.04 rot 0
+part Q3 value = text AO3400 @ sch drv-14_fan_header.kicad_sch note "from the Value field"
+pin D1 1 name K unit 1 net /FAN_12V
+pin D1 1 type = passive @ sch drv-14_fan_header.kicad_sch
+pin D1 2 name A unit 1 net GND
+pin D1 2 type = passive @ sch drv-14_fan_header.kicad_sch
+pin J1 1 name - unit 1 net GND
+pin J1 1 type = passive @ sch drv-14_fan_header.kicad_sch
+pin J1 2 name + unit 1 net /FAN_12V
+pin J1 2 type = passive @ sch drv-14_fan_header.kicad_sch
+pin J1 3 name Tacho unit 1 net /FAN_TACH
+pin J1 3 type = passive @ sch drv-14_fan_header.kicad_sch
+pin J1 4 name PWM unit 1 net /FAN_PWM
+pin J1 4 type = input @ sch drv-14_fan_header.kicad_sch
+pin M1 1 name + unit 1 net +12V
+pin M1 1 type = passive @ sch drv-14_fan_header.kicad_sch
+pin M1 2 name - unit 1 net /PUMP_SW
+pin M1 2 type = passive @ sch drv-14_fan_header.kicad_sch
+pin Q1 1 name G unit 1 net /FAN_EN
+pin Q1 1 type = input @ sch drv-14_fan_header.kicad_sch
+pin Q1 2 name S unit 1 net +12V
+pin Q1 2 type = passive @ sch drv-14_fan_header.kicad_sch
+pin Q1 3 name D unit 1 net /FAN_12V
+pin Q1 3 type = passive @ sch drv-14_fan_header.kicad_sch
+pin Q2 1 name G unit 1 net /FAN_PWM_GATE
+pin Q2 1 type = input @ sch drv-14_fan_header.kicad_sch
+pin Q2 2 name S unit 1 net GND
+pin Q2 2 type = passive @ sch drv-14_fan_header.kicad_sch
+pin Q2 3 name D unit 1 net /FAN_PWM
+pin Q2 3 type = passive @ sch drv-14_fan_header.kicad_sch
+pin Q3 1 name G unit 1 net /PUMP_GATE
+pin Q3 1 type = input @ sch drv-14_fan_header.kicad_sch
+pin Q3 2 name S unit 1 net GND
+pin Q3 2 type = passive @ sch drv-14_fan_header.kicad_sch
+pin Q3 3 name D unit 1 net /PUMP_SW
+pin Q3 3 type = passive @ sch drv-14_fan_header.kicad_sch
+sheet / name "" file drv-14_fan_header.kicad_sch uuid /
+source file drv-14_fan_header.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:D description Diode
+symbol Device:D field Description Diode
+symbol Device:D field Reference D
+symbol Device:D field Value D
+symbol Device:D hash a2cd49c810dae14f
+symbol Device:D pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D units 1
+symbol Device:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Reference Q
+symbol Device:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Device:Q_NMOS_GSD hash 06dd853b5ca1d89f
+symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_NMOS_GSD units 1
+symbol Device:Q_PMOS_GSD description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Reference Q
+symbol Device:Q_PMOS_GSD field Value Q_PMOS_GSD
+symbol Device:Q_PMOS_GSD hash 41c7ea549151bc17
+symbol Device:Q_PMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_PMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_PMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_PMOS_GSD units 1
+symbol Motor:Fan_4pin description "Fan, tacho output, PWM input, 4-pin connector"
+symbol Motor:Fan_4pin field Description "Fan, tacho output, PWM input, 4-pin connector"
+symbol Motor:Fan_4pin field Reference M
+symbol Motor:Fan_4pin field Value Fan_4pin
+symbol Motor:Fan_4pin hash 3e839ea8932599f9
+symbol Motor:Fan_4pin pin 1 unit 1 body 1 name - type passive style line
+symbol Motor:Fan_4pin pin 2 unit 1 body 1 name + type passive style line
+symbol Motor:Fan_4pin pin 3 unit 1 body 1 name Tacho type passive style line
+symbol Motor:Fan_4pin pin 4 unit 1 body 1 name PWM type input style line
+symbol Motor:Fan_4pin units 1
+symbol Motor:Motor_DC description "DC Motor"
+symbol Motor:Motor_DC field Description "DC Motor"
+symbol Motor:Motor_DC field Reference M
+symbol Motor:Motor_DC field Value Motor_DC
+symbol Motor:Motor_DC hash 202ed1e672fc89ef
+symbol Motor:Motor_DC pin 1 unit 1 body 1 name + type passive style line
+symbol Motor:Motor_DC pin 2 unit 1 body 1 name - type passive style line
+symbol Motor:Motor_DC units 1
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

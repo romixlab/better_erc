@@ -18,7 +18,7 @@
 
 **Example.** On B200A `+5V0_FLT` (V+ of the two TLV9004 op-amps U201/U202, C201, C202) has no source in the schematic and none on the PCB: the tracks join the four pads to each other only. All eight analog channels read garbage and the op-amp inputs are back-powered from the IO pins (rework 1: a ferrite from `+5V0_USBIN`).
 
-**How to check.** Walk each rail back through two-pin series parts (ferrites, 0 Ω, fuses, switches) until a source is found (`NET-5` needs sources and ties for this); a rail with loads and no source is the finding. A resistor above `max_feed` stops the walk, except into a rail a zener holds to ground: a series resistor with a zener shunt (`+VAUX` through 330 Ω, a 5.1 V zener on `+V_OPA`) is a shunt regulator, and the rail is sourced. A zener alone, with no resistor from a sourced rail, sources nothing. `RAIL-1` reads sources the same way.
+**How to check.** Walk each rail back through two-pin series parts (ferrites, 0 Ω, fuses, switches) until a source is found (`NET-5` needs sources and ties for this); a rail with loads and no source is the finding. A resistor above `max_feed` stops the walk, except into a rail a zener holds to ground: a series resistor with a zener shunt (`+VAUX` through 330 Ω, a 5.1 V zener on `+V_OPA`) is a shunt regulator, and the rail is sourced. A zener alone, with no resistor from a sourced rail, sources nothing. A diode whose anode sits on a rail with a voltage sources its cathode's net: a reverse-protection or diode-OR feed (a 1N4148 from `+12V` into an LDO's input) is a source even when nothing on the sheet reaches `+12V`, which is that rail's own finding. The diode passes power only from anode to cathode, and the cathode's net gets no voltage of its own (it sits a diode drop below the rail). `RAIL-1` reads sources the same way.
 
 **Fix.** Add the missing link; put a test point on every rail so bring-up measures it first.
 
@@ -37,6 +37,20 @@ Set them in the project file under `[checks."RAIL-5"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RAIL-5` reports on it.
+
+### `rail-5_diode_feed`
+
+<div class="berc-sheet" markdown>
+![The test schematic rail-5_diode_feed](../../assets/schematics/rail-5_diode_feed.svg#only-light){ width="576" }
+![The test schematic rail-5_diode_feed](../../assets/schematics/rail-5_diode_feed-dark.svg#only-dark){ width="576" }
+</div>
+
+```text
+  error      RAIL-5 #mag    /VIN_REV has loads (U2 and C2) but no source: no regulator, connector, switch or series part brings power to it (also RAIL-1)
+                            net /VIN_REV
+                            related: part C2, part U2
+                            fix: add the missing link (a ferrite or 0 Ω from the rail meant to feed it); put a test point on every rail
+```
 
 ### `rail-5_unsourced_rail`
 

@@ -89,4 +89,10 @@ mod tests {
             "{found:?}"
         );
     }
+
+    #[test]
+    fn diode_from_a_rail_feeds_its_cathode() {
+        let found = crate::testing::fingerprints(&super::Rail5, "rail-5_diode_feed");
+        assert_eq!(found, ["RAIL-5:net /VIN_REV"], "{found:?}");
+    }
 }

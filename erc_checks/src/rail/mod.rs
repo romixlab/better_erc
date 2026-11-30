@@ -32,10 +32,14 @@ pub(crate) fn feeds_power(cx: &Ctx, meta: &CheckMeta) -> impl Fn(&Link) -> bool 
 }
 
 /// The nets any source reaches, with the link parts on the way; a resistor of any value into a net a zener holds
-/// to ground (a shunt regulator) feeds it
+/// to ground (a shunt regulator) feeds it. A diode whose anode sits on a rail with a voltage feeds its cathode's
+/// net, whether or not a source reaches that rail (a reverse-protection or diode-OR feed): an unfed rail is its own
+/// finding, and the nets behind it are not reported again. The cathode's net sits a diode drop below the rail and
+/// keeps no voltage of its own.
 pub(crate) fn fed(cx: &Ctx, meta: &CheckMeta) -> BTreeMap<NetId, Vec<PartId>> {
     let pass = feeds_power(cx, meta);
     let feeds = cx.feeds();
+    let power = cx.power();
     let mut fed = feeds.fed_by(
         &[
             SourceKind::Regulator,
@@ -46,6 +50,19 @@ pub(crate) fn fed(cx: &Ctx, meta: &CheckMeta) -> BTreeMap<NetId, Vec<PartId>> {
         ],
         &pass,
     );
+    let from_rails: Vec<(NetId, PartId)> = feeds
+        .links
+        .iter()
+        .filter(|l| l.kind == LinkKind::Diode && power.is_rail(l.a) && power.volts(l.a).is_some())
+        .filter_map(|l| Some((l.other(l.a)?, l.part)))
+        .filter(|(cathode, _)| !fed.contains_key(cathode))
+        .collect();
+    for (cathode, diode) in from_rails {
+        for (n, rest) in feeds.reach([cathode], &pass) {
+            fed.entry(n)
+                .or_insert_with(|| std::iter::once(diode).chain(rest).collect());
+        }
+    }
     loop {
         let shunted: Vec<(NetId, Vec<PartId>)> = feeds
             .links

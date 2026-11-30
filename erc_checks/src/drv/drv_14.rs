@@ -68,4 +68,10 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Drv14, "drv-14_inductive_loads");
         assert_eq!(found, ["DRV-14:net /VALVE_SW|part SOL1"], "{found:?}");
     }
+
+    #[test]
+    fn fan_pwm_pin_is_no_load_path() {
+        let found = crate::testing::fingerprints(&super::Drv14, "drv-14_fan_header");
+        assert_eq!(found, ["DRV-14:net /PUMP_SW|part M1"], "{found:?}");
+    }
 }

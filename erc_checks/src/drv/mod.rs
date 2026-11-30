@@ -115,10 +115,34 @@ pub(crate) fn suppressors(cx: &Ctx, a: NetId, b: NetId) -> Vec<Vec<PartId>> {
         .collect()
 }
 
-/// The nets of an inductive load's pins that a switch drives with nothing to take the kick: each with the
-/// transistors (and, with `ics`, the IC outputs' parts) switching it. A switched pin is clamped by a suppressor
-/// ([`suppressors`]) to another pin of the load, across the transistor to its other main terminal, or to a rail or
-/// ground; by an IC switch whose pin named `COM` sits on another pin of the load (a ULN2003's internal diodes).
+/// Pin names of a motor's or fan's control and feedback pins, apart from its windings: a 4-pin fan's `PWM` input and
+/// `Tacho` output
+const CONTROL_PINS: &[&str] = &["PWM", "TACH", "TACHO", "FG", "RPM", "SENSE", "CTRL"];
+
+/// Whether a load's pin carries the load current: not typed as a logic pin (input, output, bidirectional,
+/// tri-state, open collector or emitter) and not named like a control pin ([`CONTROL_PINS`])
+fn load_path(cx: &Ctx, pin: PinId) -> bool {
+    let pin = cx.board().pin(pin);
+    let logic = matches!(
+        pin.etype.get(),
+        Some(
+            EcadPinType::Input
+                | EcadPinType::Output
+                | EcadPinType::Bidirectional
+                | EcadPinType::TriState
+                | EcadPinType::OpenCollector
+                | EcadPinType::OpenEmitter
+        )
+    );
+    !logic && !CONTROL_PINS.contains(&pin.name.to_uppercase().as_str())
+}
+
+/// The nets of an inductive load's current-carrying pins ([`load_path`]) that a switch drives with nothing to take
+/// the kick: each with the transistors (and, with `ics`, the IC outputs' parts) switching it. A transistor on a
+/// control pin (a fan's PWM input) switches no load current and is left out. A switched pin is clamped by a
+/// suppressor ([`suppressors`]) to another pin of the load, across the transistor to its other main terminal, or to
+/// a rail or ground; by an IC switch whose pin named `COM` sits on another pin of the load (a ULN2003's internal
+/// diodes).
 pub(crate) fn unclamped(cx: &Ctx, load: PartId, ics: bool) -> Vec<(NetId, BTreeSet<PartId>)> {
     let b = cx.board();
     let power = cx.power();
@@ -126,6 +150,7 @@ pub(crate) fn unclamped(cx: &Ctx, load: PartId, ics: bool) -> Vec<(NetId, BTreeS
         .part(load)
         .pins
         .iter()
+        .filter(|p| load_path(cx, **p))
         .filter_map(|p| b.pin(*p).net)
         .collect();
     let mut out = Vec::new();

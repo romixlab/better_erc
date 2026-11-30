@@ -7,8 +7,10 @@ use crate::{Ctx, Finding};
 use erc_analysis::access::series_neighbours;
 use erc_analysis::analog::is_analog_input;
 use erc_analysis::graph::net_pins;
+use erc_analysis::pull::Pulls;
 use erc_analysis::value::format_si;
 use erc_model::{NetId, PartClass, PartId, Unit};
+use std::collections::BTreeSet;
 
 pub struct Io16;
 
@@ -31,8 +33,9 @@ impl Check for Io16 {
     /// A signal net with a fitted resistor to a rail and another to a ground, unless the net or one series part
     /// away reaches an analog input by name or by the alternate chosen on the placed symbol (`FB`, `ADC`, `VREF`,
     /// `PA5/ADC1_IN5`, amplifier inputs), a pin of an op-amp, comparator, regulator or load switch (feedback, enable
-    /// and UVLO thresholds are dividers on purpose), or a [`sense_divider`]; with the divided voltage where values
-    /// and the rail's voltage are known
+    /// and UVLO thresholds are dividers on purpose), a [`sense_divider`], or a divider whose pull-ups all come from
+    /// rails above the supplies of its readers ([`above_readers`]); with the divided voltage where values and the
+    /// rail's voltage are known
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -65,7 +68,7 @@ impl Check for Io16 {
                                 | PartClass::LoadSwitch
                         ))
             });
-            if analog || sense_divider(cx, net, &p.up) {
+            if analog || sense_divider(cx, net, &p.up) || above_readers(cx, &reach, &p) {
                 continue;
             }
             let mut f = cx.finding(&META).net(net).parts(p.parts());
@@ -144,6 +147,51 @@ fn sense_divider(cx: &Ctx, net: NetId, ups: &[erc_analysis::pull::Pull]) -> bool
     })
 }
 
+/// Whether every pull-up comes from a rail above the highest rail any reader of the net sits on: the fitted parts
+/// with a pin on `reach`, two-terminal passives and the pulls left out, each with a pin on a rail of known voltage
+/// (an IC's supply, a module header's 3.3 V pin). Such a pull-up alone would drive the input past its supply, so
+/// the pull-down is what makes it work: the pair scales a higher rail down to be measured (12 V into an ADC), not a
+/// logic level. A reader with no rail of known voltage leaves the IO voltage unknown, and the check stays.
+fn above_readers(cx: &Ctx, reach: &[NetId], p: &Pulls) -> bool {
+    let b = cx.board();
+    let power = cx.power();
+    let pulls: BTreeSet<PartId> = p.parts().collect();
+    let readers: BTreeSet<PartId> = reach
+        .iter()
+        .flat_map(|n| net_pins(b, *n))
+        .map(|pin| b.pin(pin).part)
+        .filter(|part| {
+            let class = cx.classes().get(*part);
+            cx.fitted(*part)
+                && !pulls.contains(part)
+                && !(class.is_resistor()
+                    || class.is_capacitor()
+                    || class.is_diode()
+                    || matches!(class, PartClass::Inductor | PartClass::FerriteBead))
+        })
+        .collect();
+    let supply = |part: PartId| {
+        b.part(part)
+            .pins
+            .iter()
+            .filter_map(|pin| b.pin(*pin).net)
+            .filter(|n| power.is_rail(*n))
+            .filter_map(|n| power.volts(n))
+            .reduce(f64::max)
+    };
+    let Some(io) = readers
+        .iter()
+        .map(|r| supply(*r))
+        .try_fold(f64::NEG_INFINITY, |m, v| v.map(|v| m.max(v)))
+    else {
+        return false;
+    };
+    !readers.is_empty()
+        && p.up
+            .iter()
+            .all(|u| power.volts(u.to).is_some_and(|v| v > io + 1e-6))
+}
+
 inventory::submit!(Registered(&Io16));
 
 #[cfg(test)]
@@ -158,6 +206,12 @@ mod tests {
     fn chosen_adc_alternate_is_a_sense_divider() {
         let found = crate::testing::fingerprints(&super::Io16, "io-16_adc_alternate");
         assert_eq!(found, ["IO-16:net /LEVEL_B|part R3|part R4"], "{found:?}");
+    }
+
+    #[test]
+    fn divider_from_a_rail_above_its_reader() {
+        let found = crate::testing::fingerprints(&super::Io16, "io-16_high_rail_divider");
+        assert_eq!(found, ["IO-16:net /BOOT_SEL|part R3|part R4"], "{found:?}");
     }
 
     #[test]

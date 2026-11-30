@@ -1,0 +1,66 @@
+# What better_erc finds on rail-5_diode_feed.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rail-5_diode_feed"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_AUX"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN_LDO"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN_REV"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /VIN_REV"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_AUX"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN_LDO"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN_REV"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
