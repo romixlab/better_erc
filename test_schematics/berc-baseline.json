@@ -16,11 +16,11 @@
     "variant": null,
     "errors": 9,
     "warnings": 39,
-    "suggestions": 104,
+    "suggestions": 105,
     "infos": 0,
     "waived": 0,
     "candidates": 0,
-    "ran": 165,
+    "ran": 169,
     "not_run": 9,
     "planned": 458
   },
@@ -46,7 +46,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 77
+      "micros": 917
     },
     {
       "id": "PIN-4",
@@ -55,7 +55,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 864
     },
     {
       "id": "PIN-5",
@@ -71,7 +71,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 50
+      "micros": 1042
     },
     {
       "id": "PIN-7",
@@ -157,7 +157,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 842
+      "micros": 1769
     },
     {
       "id": "RAIL-2",
@@ -187,7 +187,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 202
+      "micros": 193
     },
     {
       "id": "RAIL-6",
@@ -280,7 +280,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 15
     },
     {
       "id": "RAIL-19",
@@ -289,7 +289,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 708
+      "micros": 364
     },
     {
       "id": "RAIL-20",
@@ -347,7 +347,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 289
+      "micros": 130
     },
     {
       "id": "DEC-2",
@@ -370,7 +370,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 9
     },
     {
       "id": "DEC-5",
@@ -402,7 +402,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 78
     },
     {
       "id": "DEC-9",
@@ -418,7 +418,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 77
+      "micros": 237
     },
     {
       "id": "DEC-11",
@@ -427,7 +427,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 25
     },
     {
       "id": "DEC-12",
@@ -436,7 +436,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 12
     },
     {
       "id": "DEC-13",
@@ -480,7 +480,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 4
     },
     {
       "id": "SEQ-6",
@@ -531,7 +531,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 20
     },
     {
       "id": "GND-4",
@@ -561,7 +561,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 56
     },
     {
       "id": "DRV-1",
@@ -598,7 +598,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 40
     },
     {
       "id": "DRV-6",
@@ -607,7 +607,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 20
+      "micros": 69
     },
     {
       "id": "DRV-7",
@@ -616,7 +616,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 44
     },
     {
       "id": "DRV-8",
@@ -632,7 +632,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 22
     },
     {
       "id": "DRV-10",
@@ -655,7 +655,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 54
     },
     {
       "id": "DRV-13",
@@ -671,7 +671,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 19
     },
     {
       "id": "DRV-15",
@@ -694,7 +694,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 39
     },
     {
       "id": "DRV-18",
@@ -773,7 +773,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 68
+      "micros": 237
     },
     {
       "id": "SHORT-2",
@@ -782,7 +782,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 205
+      "micros": 678
     },
     {
       "id": "SHORT-3",
@@ -791,7 +791,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 118
+      "micros": 272
     },
     {
       "id": "SHORT-4",
@@ -800,7 +800,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 89
+      "micros": 210
     },
     {
       "id": "SHORT-5",
@@ -809,7 +809,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 444
+      "micros": 1490
     },
     {
       "id": "SHORT-6",
@@ -818,7 +818,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 26
+      "micros": 80
     },
     {
       "id": "SHORT-7",
@@ -827,7 +827,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 458
+      "micros": 1021
     },
     {
       "id": "SHORT-8",
@@ -857,7 +857,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 52
+      "micros": 163
     },
     {
       "id": "SHORT-12",
@@ -866,7 +866,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1405
+      "micros": 2744
     },
     {
       "id": "WIRE-1",
@@ -875,7 +875,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 331
+      "micros": 353
     },
     {
       "id": "WIRE-2",
@@ -884,7 +884,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 111
+      "micros": 191
     },
     {
       "id": "WIRE-3",
@@ -949,7 +949,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 6
     },
     {
       "id": "WIRE-12",
@@ -965,7 +965,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 83
+      "micros": 148
     },
     {
       "id": "WIRE-14",
@@ -974,7 +974,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 442
+      "micros": 659
     },
     {
       "id": "WIRE-15",
@@ -996,6 +996,15 @@
       "severity": "suggestion",
       "tier": "mid",
       "status": "planned"
+    },
+    {
+      "id": "WIRE-18",
+      "title": "Wire joining two different net names (`+12V` wired to `+12V_F1`): one name silently vanishes",
+      "severity": "warning",
+      "tier": "mid",
+      "status": "ran",
+      "findings": 0,
+      "micros": 1064
     },
     {
       "id": "BKF-1",
@@ -1088,7 +1097,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 96
+      "micros": 95
     },
     {
       "id": "LEAK-2",
@@ -1160,7 +1169,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 135
+      "micros": 124
     },
     {
       "id": "LVL-5",
@@ -1183,7 +1192,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 1374
+      "micros": 1121
     },
     {
       "id": "LVL-8",
@@ -1199,7 +1208,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 385
+      "micros": 1185
     },
     {
       "id": "LVL-10",
@@ -1250,7 +1259,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 11,
-      "micros": 205
+      "micros": 494
     },
     {
       "id": "IO-2",
@@ -1287,7 +1296,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 160
+      "micros": 356
     },
     {
       "id": "IO-7",
@@ -1296,7 +1305,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 13
     },
     {
       "id": "IO-8",
@@ -1305,7 +1314,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 344
+      "micros": 641
     },
     {
       "id": "IO-9",
@@ -1321,7 +1330,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 156
+      "micros": 307
     },
     {
       "id": "IO-11",
@@ -1330,7 +1339,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 22
     },
     {
       "id": "IO-12",
@@ -1360,7 +1369,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 326
+      "micros": 343
     },
     {
       "id": "IO-16",
@@ -1369,7 +1378,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 238
+      "micros": 309
     },
     {
       "id": "IO-17",
@@ -1406,7 +1415,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 385
+      "micros": 471
     },
     {
       "id": "LOGIC-4",
@@ -1436,7 +1445,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 128
+      "micros": 197
     },
     {
       "id": "LOGIC-8",
@@ -1445,7 +1454,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 161
+      "micros": 239
     },
     {
       "id": "MUX-1",
@@ -1454,7 +1463,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2704
+      "micros": 2820
     },
     {
       "id": "MUX-2",
@@ -1596,7 +1605,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 14
     },
     {
       "id": "CLK-4",
@@ -1612,7 +1621,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 357
+      "micros": 364
     },
     {
       "id": "CLK-6",
@@ -1621,7 +1630,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 344
+      "micros": 374
     },
     {
       "id": "CLK-7",
@@ -1630,7 +1639,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 362
+      "micros": 359
     },
     {
       "id": "CLK-8",
@@ -1681,7 +1690,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 326
+      "micros": 353
     },
     {
       "id": "CLK-15",
@@ -1690,7 +1699,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 328
+      "micros": 359
     },
     {
       "id": "CLK-16",
@@ -1713,7 +1722,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 308
+      "micros": 353
     },
     {
       "id": "CLK-19",
@@ -1729,7 +1738,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 395
+      "micros": 46
     },
     {
       "id": "I2C-2",
@@ -1738,7 +1747,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 3,
-      "micros": 102
+      "micros": 367
     },
     {
       "id": "I2C-3",
@@ -1747,7 +1756,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 59
+      "micros": 102
     },
     {
       "id": "I2C-4",
@@ -1756,7 +1765,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 82
+      "micros": 150
     },
     {
       "id": "I2C-5",
@@ -1779,7 +1788,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 77
+      "micros": 123
     },
     {
       "id": "I2C-8",
@@ -1795,7 +1804,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 166
+      "micros": 282
     },
     {
       "id": "I2C-10",
@@ -1804,7 +1813,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 155
+      "micros": 230
     },
     {
       "id": "I2C-11",
@@ -1862,7 +1871,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 59
+      "micros": 29
     },
     {
       "id": "I2C-19",
@@ -1990,7 +1999,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 36
+      "micros": 18
     },
     {
       "id": "SER-15",
@@ -2083,7 +2092,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 815
+      "micros": 369
     },
     {
       "id": "ETH-4",
@@ -2169,7 +2178,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 20
     },
     {
       "id": "MEM-2",
@@ -2185,7 +2194,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 11
     },
     {
       "id": "MEM-4",
@@ -2222,7 +2231,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 252
+      "micros": 201
     },
     {
       "id": "MEM-9",
@@ -2238,7 +2247,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 5
     },
     {
       "id": "MEM-11",
@@ -2282,7 +2291,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 151
+      "micros": 134
     },
     {
       "id": "HS-5",
@@ -2305,7 +2314,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 5
     },
     {
       "id": "HS-8",
@@ -2321,7 +2330,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 5
     },
     {
       "id": "HS-10",
@@ -2365,7 +2374,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 792
+      "micros": 829
     },
     {
       "id": "HS-16",
@@ -2444,7 +2453,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 16
     },
     {
       "id": "USB-2",
@@ -2467,7 +2476,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 23
     },
     {
       "id": "USB-5",
@@ -2504,7 +2513,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 75
     },
     {
       "id": "USB-10",
@@ -2513,7 +2522,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 11
     },
     {
       "id": "USB-11",
@@ -2522,7 +2531,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 32
+      "micros": 114
     },
     {
       "id": "USB-12",
@@ -2559,7 +2568,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 10
     },
     {
       "id": "USB-17",
@@ -2596,7 +2605,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 130
+      "micros": 426
     },
     {
       "id": "CONN-3",
@@ -2612,7 +2621,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 44
     },
     {
       "id": "CONN-5",
@@ -2642,7 +2651,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 29
     },
     {
       "id": "CONN-9",
@@ -2658,7 +2667,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 79
     },
     {
       "id": "CONN-11",
@@ -2702,7 +2711,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 16
     },
     {
       "id": "CONN-17",
@@ -2711,7 +2720,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 20
     },
     {
       "id": "CONN-18",
@@ -2755,7 +2764,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 21
     },
     {
       "id": "ANA-4",
@@ -2764,7 +2773,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 196
+      "micros": 411
     },
     {
       "id": "ANA-5",
@@ -2808,7 +2817,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 61
     },
     {
       "id": "ANA-11",
@@ -2817,7 +2826,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 20
     },
     {
       "id": "ANA-12",
@@ -2826,7 +2835,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 19
     },
     {
       "id": "ANA-13",
@@ -2856,7 +2865,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 32
     },
     {
       "id": "ANA-17",
@@ -2893,7 +2902,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 20
     },
     {
       "id": "ANA-22",
@@ -2902,7 +2911,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 175
+      "micros": 1749
     },
     {
       "id": "ANA-23",
@@ -3455,7 +3464,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 839
+      "micros": 1758
     },
     {
       "id": "DBG-2",
@@ -3464,7 +3473,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 141
+      "micros": 122
     },
     {
       "id": "DBG-3",
@@ -3473,7 +3482,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 29
+      "micros": 182
     },
     {
       "id": "DBG-4",
@@ -3482,7 +3491,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 128
+      "micros": 141
     },
     {
       "id": "DBG-5",
@@ -3505,7 +3514,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 977
+      "micros": 1086
     },
     {
       "id": "DBG-8",
@@ -3514,7 +3523,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1046
+      "micros": 1213
     },
     {
       "id": "DBG-9",
@@ -3530,7 +3539,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 208
+      "micros": 261
     },
     {
       "id": "DBG-11",
@@ -3539,7 +3548,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1013
+      "micros": 1113
     },
     {
       "id": "DBG-12",
@@ -3562,7 +3571,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 172
+      "micros": 263
     },
     {
       "id": "DBG-15",
@@ -3578,7 +3587,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 18
     },
     {
       "id": "DBG-17",
@@ -3587,7 +3596,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 311
+      "micros": 844
     },
     {
       "id": "DBG-18",
@@ -3596,7 +3605,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 14,
-      "micros": 493
+      "micros": 895
     },
     {
       "id": "DBG-19",
@@ -3647,7 +3656,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 20,
-      "micros": 577
+      "micros": 461
     },
     {
       "id": "TEST-2",
@@ -3656,7 +3665,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 23
+      "micros": 42
     },
     {
       "id": "TEST-3",
@@ -3672,7 +3681,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 40
+      "micros": 38
     },
     {
       "id": "TEST-5",
@@ -3681,7 +3690,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 28,
-      "micros": 639
+      "micros": 2365
     },
     {
       "id": "TEST-6",
@@ -3704,7 +3713,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 325
+      "micros": 828
     },
     {
       "id": "BOM-2",
@@ -3720,7 +3729,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 240
+      "micros": 925
     },
     {
       "id": "BOM-4",
@@ -3729,7 +3738,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 132
+      "micros": 321
     },
     {
       "id": "BOM-5",
@@ -3738,7 +3747,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 337
+      "micros": 423
     },
     {
       "id": "BOM-6",
@@ -3747,7 +3756,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 335
+      "micros": 1824
     },
     {
       "id": "BOM-7",
@@ -3763,7 +3772,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 15
     },
     {
       "id": "BOM-9",
@@ -3772,7 +3781,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1274
+      "micros": 595
     },
     {
       "id": "BOM-10",
@@ -3781,7 +3790,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 21
+      "micros": 27
     },
     {
       "id": "BOM-11",
@@ -3790,7 +3799,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 16
     },
     {
       "id": "BOM-12",
@@ -3816,7 +3825,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 377
+      "micros": 350
     },
     {
       "id": "BOM-15",
@@ -3839,7 +3848,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 80
+      "micros": 296
     },
     {
       "id": "BOM-18",
@@ -3882,7 +3891,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 149
+      "micros": 592
     },
     {
       "id": "NAME-1",
@@ -3891,7 +3900,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 61
+      "micros": 162
     },
     {
       "id": "NAME-2",
@@ -3900,7 +3909,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 42
+      "micros": 129
     },
     {
       "id": "NAME-3",
@@ -3916,7 +3925,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 61
+      "micros": 229
     },
     {
       "id": "NAME-5",
@@ -3925,7 +3934,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 122
+      "micros": 566
     },
     {
       "id": "NAME-6",
@@ -3934,7 +3943,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 63
+      "micros": 169
     },
     {
       "id": "NAME-7",
@@ -3943,7 +3952,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 1483
+      "micros": 3342
     },
     {
       "id": "NAME-8",
@@ -3959,7 +3968,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 58
+      "micros": 227
     },
     {
       "id": "NAME-10",
@@ -3968,7 +3977,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 60
+      "micros": 232
     },
     {
       "id": "NAME-11",
@@ -3977,7 +3986,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 137
+      "micros": 500
     },
     {
       "id": "NAME-12",
@@ -3986,7 +3995,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 39
+      "micros": 127
     },
     {
       "id": "NAME-13",
@@ -3995,7 +4004,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 13
+      "micros": 56
     },
     {
       "id": "DRAW-1",
@@ -4046,7 +4055,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 11929
+      "micros": 15906
     },
     {
       "id": "DRAW-8",
@@ -4062,7 +4071,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 13608
+      "micros": 14589
     },
     {
       "id": "DRAW-10",
@@ -4197,7 +4206,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 258
+      "micros": 3763
     },
     {
       "id": "DRAW-29",
@@ -4206,7 +4215,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1416
+      "micros": 4097
     },
     {
       "id": "DRAW-30",
@@ -4215,7 +4224,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 260
+      "micros": 2050
     },
     {
       "id": "DRAW-31",
@@ -4231,7 +4240,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 39
+      "micros": 2852
     },
     {
       "id": "DRAW-33",
@@ -4247,7 +4256,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 10,
-      "micros": 41499
+      "micros": 34894
     },
     {
       "id": "DRAW-35",
@@ -4256,7 +4265,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 24
+      "micros": 2131
     },
     {
       "id": "DRAW-36",
@@ -4265,7 +4274,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 24328
+      "micros": 11496
     },
     {
       "id": "DRAW-37",
@@ -4295,7 +4304,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 2238
+      "micros": 2482
     },
     {
       "id": "DRAW-41",
@@ -4304,7 +4313,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2446
+      "micros": 4837
     },
     {
       "id": "DRAW-42",
@@ -4323,7 +4332,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1565
+      "micros": 1512
     },
     {
       "id": "DRAW-44",
@@ -4332,7 +4341,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 1261
+      "micros": 744
     },
     {
       "id": "DRAW-45",
@@ -4341,7 +4350,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1395
+      "micros": 1626
     },
     {
       "id": "DRAW-46",
@@ -4350,7 +4359,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 74
+      "micros": 7
     },
     {
       "id": "DRAW-47",
@@ -4359,7 +4368,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 16
     },
     {
       "id": "DRAW-48",
@@ -4368,7 +4377,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2055
+      "micros": 1294
     },
     {
       "id": "DRAW-49",
@@ -4377,7 +4386,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2049
+      "micros": 1588
     },
     {
       "id": "DRAW-50",
@@ -4396,7 +4405,34 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 15
+    },
+    {
+      "id": "DRAW-52",
+      "title": "Label island: a part, or a few parts wired only to each other, joined to its sheet by labels alone",
+      "severity": "suggestion",
+      "tier": "mid",
+      "status": "ran",
+      "findings": 0,
+      "micros": 3755
+    },
+    {
+      "id": "DRAW-53",
+      "title": "Sheet whose parts reach their nets by labels more than by wires",
+      "severity": "suggestion",
+      "tier": "mid",
+      "status": "ran",
+      "findings": 0,
+      "micros": 2113
+    },
+    {
+      "id": "DRAW-54",
+      "title": "Part placed far from every other part of its signal nets",
+      "severity": "suggestion",
+      "tier": "mid",
+      "status": "ran",
+      "findings": 1,
+      "micros": 3193
     },
     {
       "id": "LIB-1",
@@ -4419,7 +4455,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 15
     },
     {
       "id": "LIB-4",
@@ -4442,7 +4478,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 253
+      "micros": 377
     },
     {
       "id": "LIB-7",
@@ -4500,7 +4536,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 28
     },
     {
       "id": "LIB-15",
@@ -4509,7 +4545,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 518
+      "micros": 1063
     },
     {
       "id": "LIB-16",
@@ -4539,7 +4575,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 13
     },
     {
       "id": "LIB-20",
@@ -4611,7 +4647,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 43
     },
     {
       "id": "LIB-30",
@@ -4620,7 +4656,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 33
     },
     {
       "id": "LIB-31",
@@ -4629,7 +4665,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 50
     },
     {
       "id": "LAY-1",
@@ -4922,7 +4958,8 @@
           "at": [
             49.53,
             97.79
-          ]
+          ],
+          "related": "part U201"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -4931,7 +4968,8 @@
           "at": [
             107.95,
             100.33
-          ]
+          ],
+          "related": "part U202"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -4940,7 +4978,8 @@
           "at": [
             172.72,
             100.33
-          ]
+          ],
+          "related": "part U203"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -4949,7 +4988,8 @@
           "at": [
             243.84,
             100.33
-          ]
+          ],
+          "related": "part U204"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -4958,7 +4998,8 @@
           "at": [
             73.66,
             68.58
-          ]
+          ],
+          "related": "part U301"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -4967,7 +5008,8 @@
           "at": [
             152.4,
             71.12
-          ]
+          ],
+          "related": "part U302"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -4976,7 +5018,8 @@
           "at": [
             68.58,
             63.5
-          ]
+          ],
+          "related": "part U601"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -4985,7 +5028,8 @@
           "at": [
             147.32,
             66.04
-          ]
+          ],
+          "related": "part U602"
         }
       ],
       "also": [
@@ -5037,7 +5081,8 @@
           "at": [
             276.86,
             154.94
-          ]
+          ],
+          "related": "part U405"
         }
       ],
       "also": [
@@ -5099,7 +5144,8 @@
           "at": [
             210.82,
             204.47
-          ]
+          ],
+          "related": "part U404"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -5108,7 +5154,8 @@
           "at": [
             289.56,
             201.93
-          ]
+          ],
+          "related": "part U407"
         }
       ],
       "also": [
@@ -5170,7 +5217,8 @@
           "at": [
             248.92,
             44.45
-          ]
+          ],
+          "related": "part U506"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -5179,7 +5227,8 @@
           "at": [
             288.29,
             57.15
-          ]
+          ],
+          "related": "part U406"
         }
       ],
       "also": [
@@ -5301,7 +5350,8 @@
           "at": [
             48.26,
             60.96
-          ]
+          ],
+          "related": "part U501"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -5310,7 +5360,8 @@
           "at": [
             151.13,
             71.12
-          ]
+          ],
+          "related": "part U502"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -5319,7 +5370,8 @@
           "at": [
             204.47,
             104.14
-          ]
+          ],
+          "related": "part U503"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -5328,7 +5380,8 @@
           "at": [
             87.63,
             73.66
-          ]
+          ],
+          "related": "part U401"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -5337,7 +5390,8 @@
           "at": [
             190.5,
             83.82
-          ]
+          ],
+          "related": "part U402"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -5346,7 +5400,8 @@
           "at": [
             210.82,
             116.84
-          ]
+          ],
+          "related": "part U403"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -5355,7 +5410,8 @@
           "at": [
             210.82,
             204.47
-          ]
+          ],
+          "related": "part U404"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -5364,7 +5420,8 @@
           "at": [
             233.68,
             248.92
-          ]
+          ],
+          "related": "part U408"
         }
       ],
       "also": [
@@ -5890,7 +5947,8 @@
           "at": [
             49.53,
             97.79
-          ]
+          ],
+          "related": "part U201"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -5899,7 +5957,8 @@
           "at": [
             107.95,
             100.33
-          ]
+          ],
+          "related": "part U202"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -5908,7 +5967,8 @@
           "at": [
             172.72,
             100.33
-          ]
+          ],
+          "related": "part U203"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -5917,7 +5977,8 @@
           "at": [
             243.84,
             100.33
-          ]
+          ],
+          "related": "part U204"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -5926,7 +5987,8 @@
           "at": [
             73.66,
             68.58
-          ]
+          ],
+          "related": "part U301"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -5935,7 +5997,8 @@
           "at": [
             152.4,
             71.12
-          ]
+          ],
+          "related": "part U302"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -5944,7 +6007,8 @@
           "at": [
             68.58,
             63.5
-          ]
+          ],
+          "related": "part U601"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -5953,7 +6017,8 @@
           "at": [
             147.32,
             66.04
-          ]
+          ],
+          "related": "part U602"
         }
       ],
       "also": [],
@@ -6003,7 +6068,8 @@
           "at": [
             276.86,
             154.94
-          ]
+          ],
+          "related": "part U405"
         }
       ],
       "also": [],
@@ -6063,7 +6129,8 @@
           "at": [
             210.82,
             204.47
-          ]
+          ],
+          "related": "part U404"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -6072,7 +6139,8 @@
           "at": [
             289.56,
             201.93
-          ]
+          ],
+          "related": "part U407"
         }
       ],
       "also": [],
@@ -6132,7 +6200,8 @@
           "at": [
             248.92,
             44.45
-          ]
+          ],
+          "related": "part U506"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -6141,7 +6210,8 @@
           "at": [
             288.29,
             57.15
-          ]
+          ],
+          "related": "part U406"
         }
       ],
       "also": [],
@@ -6261,7 +6331,8 @@
           "at": [
             48.26,
             60.96
-          ]
+          ],
+          "related": "part U501"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -6270,7 +6341,8 @@
           "at": [
             151.13,
             71.12
-          ]
+          ],
+          "related": "part U502"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -6279,7 +6351,8 @@
           "at": [
             204.47,
             104.14
-          ]
+          ],
+          "related": "part U503"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -6288,7 +6361,8 @@
           "at": [
             87.63,
             73.66
-          ]
+          ],
+          "related": "part U401"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -6297,7 +6371,8 @@
           "at": [
             190.5,
             83.82
-          ]
+          ],
+          "related": "part U402"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -6306,7 +6381,8 @@
           "at": [
             210.82,
             116.84
-          ]
+          ],
+          "related": "part U403"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -6315,7 +6391,8 @@
           "at": [
             210.82,
             204.47
-          ]
+          ],
+          "related": "part U404"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -6324,7 +6401,8 @@
           "at": [
             233.68,
             248.92
-          ]
+          ],
+          "related": "part U408"
         }
       ],
       "also": [],
@@ -7810,7 +7888,8 @@
           "at": [
             25.4,
             181.61
-          ]
+          ],
+          "related": "part R507"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -7819,7 +7898,8 @@
           "at": [
             35.56,
             181.61
-          ]
+          ],
+          "related": "part R508"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9269,7 +9349,8 @@
           "at": [
             139.7,
             95.25
-          ]
+          ],
+          "related": "part R201"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -9278,7 +9359,8 @@
           "at": [
             149.86,
             95.25
-          ]
+          ],
+          "related": "part R202"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -9287,7 +9369,8 @@
           "at": [
             210.82,
             95.25
-          ]
+          ],
+          "related": "part R203"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -9296,7 +9379,8 @@
           "at": [
             220.98,
             95.25
-          ]
+          ],
+          "related": "part R204"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -9305,7 +9389,8 @@
           "at": [
             210.82,
             82.55
-          ]
+          ],
+          "related": "part R205"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -9314,7 +9399,8 @@
           "at": [
             49.53,
             97.79
-          ]
+          ],
+          "related": "part U201"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -9323,7 +9409,8 @@
           "at": [
             107.95,
             100.33
-          ]
+          ],
+          "related": "part U202"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -9332,7 +9419,8 @@
           "at": [
             172.72,
             100.33
-          ]
+          ],
+          "related": "part U203"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -9341,7 +9429,8 @@
           "at": [
             243.84,
             100.33
-          ]
+          ],
+          "related": "part U204"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9350,7 +9439,8 @@
           "at": [
             182.88,
             44.45
-          ]
+          ],
+          "related": "part Q503"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9359,7 +9449,8 @@
           "at": [
             182.88,
             63.5
-          ]
+          ],
+          "related": "part Q504"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9368,7 +9459,8 @@
           "at": [
             107.95,
             52.07
-          ]
+          ],
+          "related": "part R501"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9377,7 +9469,8 @@
           "at": [
             171.45,
             92.71
-          ]
+          ],
+          "related": "part R502"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9386,7 +9479,8 @@
           "at": [
             118.11,
             52.07
-          ]
+          ],
+          "related": "part R503"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9395,7 +9489,8 @@
           "at": [
             181.61,
             92.71
-          ]
+          ],
+          "related": "part R504"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9404,7 +9499,8 @@
           "at": [
             143.51,
             106.68
-          ]
+          ],
+          "related": "part R505"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9413,7 +9509,8 @@
           "at": [
             143.51,
             109.22
-          ]
+          ],
+          "related": "part R506"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9422,7 +9519,8 @@
           "at": [
             25.4,
             181.61
-          ]
+          ],
+          "related": "part R507"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9431,7 +9529,8 @@
           "at": [
             35.56,
             181.61
-          ]
+          ],
+          "related": "part R508"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9440,7 +9539,8 @@
           "at": [
             203.2,
             39.37
-          ]
+          ],
+          "related": "part R509"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9449,7 +9549,8 @@
           "at": [
             72.39,
             181.61
-          ]
+          ],
+          "related": "part R510"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9458,7 +9559,8 @@
           "at": [
             213.36,
             39.37
-          ]
+          ],
+          "related": "part R511"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9467,7 +9569,8 @@
           "at": [
             48.26,
             60.96
-          ]
+          ],
+          "related": "part U501"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9476,7 +9579,8 @@
           "at": [
             151.13,
             71.12
-          ]
+          ],
+          "related": "part U502"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9485,7 +9589,8 @@
           "at": [
             204.47,
             104.14
-          ]
+          ],
+          "related": "part U503"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9494,7 +9599,8 @@
           "at": [
             248.92,
             44.45
-          ]
+          ],
+          "related": "part U506"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9503,7 +9609,8 @@
           "at": [
             121.92,
             120.65
-          ]
+          ],
+          "related": "part J401"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9512,7 +9619,8 @@
           "at": [
             210.82,
             154.94
-          ]
+          ],
+          "related": "part Q401"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9521,7 +9629,8 @@
           "at": [
             210.82,
             173.99
-          ]
+          ],
+          "related": "part Q402"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9530,7 +9639,8 @@
           "at": [
             222.25,
             57.15
-          ]
+          ],
+          "related": "part Q403"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9539,7 +9649,8 @@
           "at": [
             222.25,
             76.2
-          ]
+          ],
+          "related": "part Q404"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9548,7 +9659,8 @@
           "at": [
             147.32,
             64.77
-          ]
+          ],
+          "related": "part R401"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9557,7 +9669,8 @@
           "at": [
             147.32,
             100.33
-          ]
+          ],
+          "related": "part R402"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9566,7 +9679,8 @@
           "at": [
             157.48,
             64.77
-          ]
+          ],
+          "related": "part R403"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9575,7 +9689,8 @@
           "at": [
             157.48,
             100.33
-          ]
+          ],
+          "related": "part R404"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9584,7 +9699,8 @@
           "at": [
             182.88,
             119.38
-          ]
+          ],
+          "related": "part R405"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9593,7 +9709,8 @@
           "at": [
             182.88,
             121.92
-          ]
+          ],
+          "related": "part R406"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9602,7 +9719,8 @@
           "at": [
             231.14,
             149.86
-          ]
+          ],
+          "related": "part R407"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9611,7 +9729,8 @@
           "at": [
             241.3,
             149.86
-          ]
+          ],
+          "related": "part R408"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9620,7 +9739,8 @@
           "at": [
             242.57,
             52.07
-          ]
+          ],
+          "related": "part R409"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9629,7 +9749,8 @@
           "at": [
             243.84,
             196.85
-          ]
+          ],
+          "related": "part R410"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9638,7 +9759,8 @@
           "at": [
             252.73,
             52.07
-          ]
+          ],
+          "related": "part R411"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9647,7 +9769,8 @@
           "at": [
             254.0,
             196.85
-          ]
+          ],
+          "related": "part R412"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9656,7 +9779,8 @@
           "at": [
             182.88,
             251.46
-          ]
+          ],
+          "related": "part R413"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9665,7 +9789,8 @@
           "at": [
             182.88,
             254.0
-          ]
+          ],
+          "related": "part R414"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9674,7 +9799,8 @@
           "at": [
             201.93,
             243.84
-          ]
+          ],
+          "related": "part R415"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9683,7 +9809,8 @@
           "at": [
             212.09,
             243.84
-          ]
+          ],
+          "related": "part R416"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9692,7 +9819,8 @@
           "at": [
             87.63,
             73.66
-          ]
+          ],
+          "related": "part U401"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9701,7 +9829,8 @@
           "at": [
             190.5,
             83.82
-          ]
+          ],
+          "related": "part U402"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9710,7 +9839,8 @@
           "at": [
             210.82,
             116.84
-          ]
+          ],
+          "related": "part U403"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9719,7 +9849,8 @@
           "at": [
             210.82,
             204.47
-          ]
+          ],
+          "related": "part U404"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9728,7 +9859,8 @@
           "at": [
             276.86,
             154.94
-          ]
+          ],
+          "related": "part U405"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9737,7 +9869,8 @@
           "at": [
             288.29,
             57.15
-          ]
+          ],
+          "related": "part U406"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9746,7 +9879,8 @@
           "at": [
             289.56,
             201.93
-          ]
+          ],
+          "related": "part U407"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -9755,7 +9889,8 @@
           "at": [
             233.68,
             248.92
-          ]
+          ],
+          "related": "part U408"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -9764,7 +9899,8 @@
           "at": [
             96.52,
             62.23
-          ]
+          ],
+          "related": "part R301"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -9773,7 +9909,8 @@
           "at": [
             106.68,
             62.23
-          ]
+          ],
+          "related": "part R302"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -9782,7 +9919,8 @@
           "at": [
             73.66,
             68.58
-          ]
+          ],
+          "related": "part U301"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -9791,7 +9929,8 @@
           "at": [
             152.4,
             71.12
-          ]
+          ],
+          "related": "part U302"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -9800,7 +9939,8 @@
           "at": [
             91.44,
             57.15
-          ]
+          ],
+          "related": "part R601"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -9809,7 +9949,8 @@
           "at": [
             101.6,
             57.15
-          ]
+          ],
+          "related": "part R602"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -9818,7 +9959,8 @@
           "at": [
             68.58,
             63.5
-          ]
+          ],
+          "related": "part U601"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -9827,7 +9969,8 @@
           "at": [
             147.32,
             66.04
-          ]
+          ],
+          "related": "part U602"
         }
       ],
       "also": [],
@@ -9976,7 +10119,8 @@
           "at": [
             151.13,
             71.12
-          ]
+          ],
+          "related": "part U502"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -9985,7 +10129,8 @@
           "at": [
             204.47,
             104.14
-          ]
+          ],
+          "related": "part U503"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -10003,7 +10148,8 @@
           "at": [
             190.5,
             83.82
-          ]
+          ],
+          "related": "part U402"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -10012,7 +10158,8 @@
           "at": [
             210.82,
             116.84
-          ]
+          ],
+          "related": "part U403"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -10021,7 +10168,8 @@
           "at": [
             210.82,
             204.47
-          ]
+          ],
+          "related": "part U404"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -10030,7 +10178,8 @@
           "at": [
             233.68,
             248.92
-          ]
+          ],
+          "related": "part U408"
         }
       ],
       "also": [],
@@ -10189,7 +10338,8 @@
           "at": [
             107.95,
             100.33
-          ]
+          ],
+          "related": "part U202"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -10198,7 +10348,8 @@
           "at": [
             172.72,
             100.33
-          ]
+          ],
+          "related": "part U203"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -10207,7 +10358,8 @@
           "at": [
             243.84,
             100.33
-          ]
+          ],
+          "related": "part U204"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -10225,7 +10377,8 @@
           "at": [
             152.4,
             71.12
-          ]
+          ],
+          "related": "part U302"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -10243,7 +10396,8 @@
           "at": [
             147.32,
             66.04
-          ]
+          ],
+          "related": "part U602"
         }
       ],
       "also": [],
@@ -10825,7 +10979,8 @@
           "at": [
             49.53,
             97.79
-          ]
+          ],
+          "related": "part U201"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -10834,7 +10989,8 @@
           "at": [
             107.95,
             100.33
-          ]
+          ],
+          "related": "part U202"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -10843,7 +10999,8 @@
           "at": [
             172.72,
             100.33
-          ]
+          ],
+          "related": "part U203"
         },
         {
           "file": "i2c-1_no_pull_ups.kicad_sch",
@@ -10852,7 +11009,8 @@
           "at": [
             243.84,
             100.33
-          ]
+          ],
+          "related": "part U204"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -10861,7 +11019,8 @@
           "at": [
             73.66,
             68.58
-          ]
+          ],
+          "related": "part U301"
         },
         {
           "file": "i2c-9_non_standard_pull_ups.kicad_sch",
@@ -10870,7 +11029,8 @@
           "at": [
             152.4,
             71.12
-          ]
+          ],
+          "related": "part U302"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -10879,7 +11039,8 @@
           "at": [
             68.58,
             63.5
-          ]
+          ],
+          "related": "part U601"
         },
         {
           "file": "i2c-10_non_equal_pull_ups.kicad_sch",
@@ -10888,7 +11049,8 @@
           "at": [
             147.32,
             66.04
-          ]
+          ],
+          "related": "part U602"
         }
       ],
       "also": [],
@@ -11018,7 +11180,8 @@
           "at": [
             48.26,
             60.96
-          ]
+          ],
+          "related": "part U501"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -11027,7 +11190,8 @@
           "at": [
             151.13,
             71.12
-          ]
+          ],
+          "related": "part U502"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -11036,7 +11200,8 @@
           "at": [
             204.47,
             104.14
-          ]
+          ],
+          "related": "part U503"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -11045,7 +11210,8 @@
           "at": [
             87.63,
             73.66
-          ]
+          ],
+          "related": "part U401"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -11054,7 +11220,8 @@
           "at": [
             190.5,
             83.82
-          ]
+          ],
+          "related": "part U402"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -11063,7 +11230,8 @@
           "at": [
             210.82,
             116.84
-          ]
+          ],
+          "related": "part U403"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -11072,7 +11240,8 @@
           "at": [
             210.82,
             204.47
-          ]
+          ],
+          "related": "part U404"
         },
         {
           "file": "i2c-7_segments.kicad_sch",
@@ -11081,7 +11250,8 @@
           "at": [
             233.68,
             248.92
-          ]
+          ],
+          "related": "part U408"
         }
       ],
       "also": [],
@@ -16687,7 +16857,8 @@
           "at": [
             48.26,
             60.96
-          ]
+          ],
+          "related": "part U501"
         },
         {
           "file": "i2c-2_multiple_pull_ups.kicad_sch",
@@ -17760,6 +17931,138 @@
       ],
       "also": [],
       "short_id": "efz"
+    },
+    {
+      "check": "DRAW-54",
+      "severity": "suggestion",
+      "confidence": "certain",
+      "board": "test_schematics",
+      "subjects": [
+        {
+          "subject": {
+            "Sheet": [
+              0,
+              5
+            ]
+          },
+          "kind": "sheet",
+          "name": "/C107: I2C multiple pull-ups/"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              36
+            ]
+          },
+          "kind": "part",
+          "name": "R507"
+        },
+        {
+          "subject": {
+            "Sheet": [
+              0,
+              5
+            ]
+          },
+          "kind": "item",
+          "name": "R507 body"
+        }
+      ],
+      "related": [
+        {
+          "subject": {
+            "Net": [
+              0,
+              32
+            ]
+          },
+          "kind": "net",
+          "name": "/C107: I2C multiple pull-ups/SCL1_1V8"
+        },
+        {
+          "subject": {
+            "Part": [
+              0,
+              6
+            ]
+          },
+          "kind": "part",
+          "name": "Q504"
+        }
+      ],
+      "variant": null,
+      "state": null,
+      "message": "R507 stands 151.38 mm from the nearest other part of its nets (Q504 on /C107: I2C multiple pull-ups/SCL1_1V8), more than 100",
+      "facts": [],
+      "fingerprint": "DRAW-54:item R507 body|part R507|sheet /C107: I2C multiple pull-ups/@a66a1be4",
+      "explain": "docs/checks/draw/draw-54.md",
+      "fix": "move the part next to the parts it works with, and wire it to them",
+      "locations": [
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "Q504 body",
+          "line": 2346,
+          "at": [
+            182.88,
+            64.4525
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "R507 body",
+          "line": 2555,
+          "at": [
+            25.4,
+            181.61
+          ]
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "local label SCL1_1V8",
+          "at": [
+            50.8,
+            190.5
+          ],
+          "related": "net /C107: I2C multiple pull-ups/SCL1_1V8"
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "local label SCL1_1V8",
+          "at": [
+            222.25,
+            49.53
+          ],
+          "related": "net /C107: I2C multiple pull-ups/SCL1_1V8"
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "sheet /C107: I2C multiple pull-ups/",
+          "at": null
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol Q504",
+          "line": 2346,
+          "at": [
+            182.88,
+            63.5
+          ],
+          "related": "part Q504"
+        },
+        {
+          "file": "i2c-2_multiple_pull_ups.kicad_sch",
+          "what": "symbol R507",
+          "line": 2555,
+          "at": [
+            25.4,
+            181.61
+          ]
+        }
+      ],
+      "also": [],
+      "input_hash": "in1:d821be55dea71fe2",
+      "short_id": "5kd"
     }
   ],
   "candidates": [],
@@ -17781,7 +18084,7 @@
     }
   ],
   "timing": {
-    "checks_micros": 53163,
-    "total_micros": 55839
+    "checks_micros": 43637,
+    "total_micros": 45636
   }
 }

@@ -29,6 +29,10 @@ check = "DRAW-41"
 subjects = ["item R3.1 pin", "sheet /"]
 
 [[finding]]
+check = "DRAW-52"
+subjects = ["item R2 body", "part R2", "sheet /"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
 
@@ -43,3 +47,7 @@ subjects = ["net /LONGNAME", "pin R3.1"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /OFF", "pin R2.1"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label ONPIN", "item power GND", "sheet /"]

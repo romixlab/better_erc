@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="135.37mm" height="48.36mm" viewBox="2688 1972 13537 4836" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:15.24}.b{fill:#4A4A4A;text-anchor:middle}.c{fill:none;stroke:#C8141C;stroke-width:25.4}.d{fill:none;stroke:#966C00;stroke-width:15.24}.e{fill:#1A1A1A;text-anchor:middle}.f{fill:#008081}.g{fill:none;stroke:#008081;stroke-width:15.24}.h{fill:#1A1A1A}.i{fill:none;stroke:#5A5A5A;stroke-width:15.24}</style>
+<path class="a" d="M7620 5842v127h127l-127 127-127-127h127M10160 4318v-127l-102-63 102-64 102 64-102 63m-76-254 76-127 76 127m-76 127v-254m2540 2032v127h127l-127 127-127-127h127M5004 3937l76-127 76 127m-76 127v-254m0 2032v127h127l-127 127-127-127h127"/>
+<path class="d" d="M7620 4826v-254m0 762v254m2540-762v-254m0 762v254m5080-762v-254m0 762v254M5080 4826v-254m0 762v254m7620-762v-254m0 762v254"/>
+<path class="c" d="M7518 4826h203v508h-203zm2540 0h203v508h-203zm5080 0h203v508h-203zm-10160 0h203v508h-203zm7620 0h203v508h-203z"/>
+<path class="g" d="M10160 6350l64 64h63v-127h-63z"/>
+<path class="i" d="M15240 4572v-254m0 1270v254M12700 4572v-762M5080 5588v254m5080-254v762M5080 4572v-508m7620 1524v254M7620 4572v-762m2540 762v-508M7620 5588v254"/>
+<g transform="scale(1.15 1)">
+<text x="6639" y="6414" class="b">GND</text>
+<text x="9089" y="4001" textLength="838" lengthAdjust="spacingAndGlyphs" class="b">PWR_FLAG</text>
+<text x="6964" y="5017" class="e">R2</text>
+<text x="7006" y="5271" class="b">10k</text>
+<text x="8899" y="3747" class="b">+3V3</text>
+<text x="11056" y="6414" class="b">GND</text>
+<text x="4482" y="3747" class="b">+12V</text>
+<text x="9173" y="5017" class="e">R3</text>
+<text x="9215" y="5271" class="b">10k</text>
+<text x="13590" y="5017" class="e">R5</text>
+<text x="13632" y="5271" class="b">10k</text>
+<text x="4430" y="6414" class="b">GND</text>
+<text x="4756" y="5017" class="e">R1</text>
+<text x="4797" y="5271" class="b">10k</text>
+<text x="11382" y="5017" class="e">R4</text>
+<text x="11423" y="5271" class="b">10k</text>
+<text x="8962" y="6350" class="f">DIV_OUT</text>
+<text x="6626" y="4283" class="h">SIG_A</text>
+<text x="8835" y="5807" class="h">DIV</text>
+<text x="13252" y="5807" class="h">DIV</text>
+<text x="13252" y="4283" class="h">SIG_C</text>
+<text x="11043" y="4283" class="h">SIG_C</text>
+<text x="4417" y="4283" class="h">+12V_F1</text>
+<text x="6626" y="3775" class="h">SIG_B</text>
+<text x="11043" y="3775" class="h">SIG_C</text>
+<text x="2650" y="2515" textLength="10562" lengthAdjust="spacingAndGlyphs" class="h">+12V wired to +12V_F1, SIG_A wired to SIG_B. Quiet: PWR_FLAG on +3V3, a port name beside a net name, one name twice</text>
+<text x="9089" y="4001" textLength="838" lengthAdjust="spacingAndGlyphs" class="b">PWR_FLAG</text>
+<text x="8899" y="3747" class="b">+3V3</text>
+</g>
+</svg>

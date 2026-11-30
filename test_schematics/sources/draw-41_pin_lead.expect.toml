@@ -67,3 +67,7 @@ subjects = ["net /SRC", "pin R4.1"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /TEE", "pin R5.1"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item power +5V", "item power GND", "sheet /"]

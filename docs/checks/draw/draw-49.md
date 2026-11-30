@@ -28,6 +28,8 @@ A note headed by one of those words is open itself. The heading is the first wor
 
 A heading without such a word (`Information`) is never reported for itself.
 
+A legend box, whose whole text is a note kind's name (`TODO`, `Caution:`), is not read: it defines the kind's colour for `DRAW-32` and holds no open work.
+
 <!-- berc:generated (written by `just book`) -->
 
 ## Test schematics

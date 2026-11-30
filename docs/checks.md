@@ -193,6 +193,7 @@ Read it from left to right:
 - <a id="wire-15"></a>💡 `WIRE-15` Four-way wire junction, or a label placed over several wires: the connection is ambiguous to a reader · impl: mid (TOOL-3) · [📖](checks/wire/wire-15.md) <!-- 21 Oct 2026 -->
 - <a id="wire-16"></a>🛑 `WIRE-16` Bus mismatch: a member net not in the bus it joins, bus widths that differ, indices out of range · impl: mid (TOOL-3) · [📖](checks/wire/wire-16.md) <!-- 21 Oct 2026 -->
 - <a id="wire-17"></a>💡 `WIRE-17` ERC or DRC rules silenced in the project file: list them in the report, they hide findings · impl: mid (TOOL-3) · [📖](checks/wire/wire-17.md) <!-- 21 Oct 2026 -->
+- <a id="wire-18"></a>⚠️ `WIRE-18` Wire joining two different net names (`+12V` wired to `+12V_F1`): one name silently vanishes · impl: mid (NET-26) · [📖](checks/wire/wire-18.md) <!-- 30 Nov 2026 -->
 
 ### ↩️ BKF - Backfeed between power domains
 - <a id="bkf-1"></a>🛑 `BKF-1` Power backfeed through IO, suggest Ioff capable buffers · impl: hard (NET-8, NET-7) · [📖](checks/bkf/bkf-1.md) <!-- CHK-2 -->
@@ -711,6 +712,9 @@ Read it from left to right:
 - <a id="draw-49"></a>⚠️ `DRAW-49` Placeholder left in a note, a text or a field (`x V .. y V`, `TBD`, `???`, an empty `Max current:`) ≈ BOM-5 · impl: easy (NET-26) · [📖](checks/draw/draw-49.md) <!-- 25 Nov 2026; B153B -->
 - <a id="draw-50"></a>⚠️ `DRAW-50` Note reference (`See N12`) to a note the board's notes file does not have · impl: mid (NET-26, CFG-2) · [📖](checks/draw/draw-50.md) <!-- 25 Nov 2026; B153B -->
 - <a id="draw-51"></a>ℹ️ `DRAW-51` Block name that contradicts its parts: a DC-DC or buck with a linear regulator and no inductor, an LDO with an inductor · impl: mid (NET-26) · [📖](checks/draw/draw-51.md) <!-- 25 Nov 2026; B153B -->
+- <a id="draw-52"></a>💡 `DRAW-52` Label island: a part, or a few parts wired only to each other, joined to its sheet by labels alone · impl: mid (NET-26) · [📖](checks/draw/draw-52.md) <!-- 30 Nov 2026 -->
+- <a id="draw-53"></a>💡 `DRAW-53` Sheet whose parts reach their nets by labels more than by wires · impl: mid (NET-26) · [📖](checks/draw/draw-53.md) <!-- 30 Nov 2026 -->
+- <a id="draw-54"></a>💡 `DRAW-54` Part placed far from every other part of its signal nets · impl: mid (NET-5, NET-26) · [📖](checks/draw/draw-54.md) <!-- 30 Nov 2026 -->
 
 ### 📚 LIB - Library, symbols and footprints
 - <a id="lib-1"></a>⚠️ `LIB-1` Symbol pin names differ from the same part elsewhere in the database · impl: mid (CFG-5, NET-7) · [📖](checks/lib/lib-1.md) <!-- CHK-78; split 21 Oct 2026: LIB-4, LIB-5 -->

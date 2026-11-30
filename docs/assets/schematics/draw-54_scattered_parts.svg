@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236.97mm" height="124.74mm" viewBox="2688 1954 23697 12474" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:15.24}.b{fill:#4A4A4A;text-anchor:middle}.c{fill:none;stroke:#966C00;stroke-width:15.24}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#FCF3F4;stroke:none}.f{fill:none;stroke:#C8141C;stroke-width:25.4}.g{fill:#6E6E6E;text-anchor:middle}.h{fill:none;stroke:#C8141C;stroke-width:50.8}.i{fill:#1A1A1A}.j{fill:none;stroke:#5A5A5A;stroke-width:15.24}.k{fill:#2E2E2E;stroke:none}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v127h127l-127 127-127-127h127"/>
+</g>
+<g id="b">
+<g transform="scale(1.15 1)">
+<text x="12" y="572" class="b">GND</text>
+</g>
+</g>
+</defs>
+<path class="e" d="M4445 10033h254v508h-254z"/>
+<circle class="k" cx="5080" cy="5842" r="46"/>
+<path class="c" d="M8890 6350v254M4445 10160h-381m381 254h-381M6350 6502v-279m0 483v279M5080 6350v-254m0 762v254m0-2286v-254m0 762v254m20320 6858v-254m0 762v254M7620 4826v-254m0 762v254M25400 4826v-254m0 762v254"/>
+<g class="a">
+<path d="M25324 11811l76-127 76 127m-76 127v-254M5004 4191l76-127 76 127m-76 127v-254"/>
+<circle cx="8890" cy="6274" r="76"/>
+</g>
+<path class="f" d="M4445 10033h254v508h-254zM4978 6350h203v508h-203zm0-1524h203v508h-203zm20320 7620h203v508h-203zM7518 4826h203v508h-203zm17780 0h203v508h-203z"/>
+<path class="h" d="M6147 6528h406m-406 152h406"/>
+<path class="j" d="M5080 4572v-254M6350 6985v254M4064 10160h-508M25400 5588v254m0-1270v-254M5080 7112v254M8890 6604v254M3810 10414v508m254-508h-254M7620 4572v-254m0 1270v254m-1270 0v381M5080 5842h1270M5080 5588v508m20320 7112v254m0-1270v-254"/>
+<use href="#a" x="7620" y="5842"/>
+<use href="#a" x="6350" y="7239"/>
+<use href="#b" x="6350" y="7239"/>
+<use href="#a" x="5080" y="7366"/>
+<use href="#b" x="5080" y="7366"/>
+<use href="#a" x="3810" y="10922"/>
+<use href="#a" x="25400" y="13462"/>
+<use href="#b" x="25400" y="13462"/>
+<use href="#a" x="25400" y="5842"/>
+<g transform="scale(1.15 1)">
+<text x="6639" y="6414" class="b">GND</text>
+<text x="8110" y="6160" class="d">TP1</text>
+<text x="8340" y="6414" class="b">TestPoint</text>
+<text x="3326" y="11494" class="b">GND</text>
+<text x="3700" y="10124" class="g">1</text>
+<text x="3700" y="10378" class="g">2</text>
+<text x="4301" y="9970" class="d">J1</text>
+<text x="4709" y="10732" class="b">Conn_01x02</text>
+<text x="5970" y="6541" class="d">C1</text>
+<text x="6070" y="6794" class="b">100n</text>
+<text x="4756" y="6541" class="d">R2</text>
+<text x="4797" y="6794" class="b">10k</text>
+<text x="22151" y="11621" class="b">+3V3</text>
+<text x="4482" y="4001" class="b">+3V3</text>
+<text x="4756" y="5017" class="d">R1</text>
+<text x="4797" y="5271" class="b">10k</text>
+<text x="22425" y="12637" class="d">R3</text>
+<text x="22467" y="12891" class="b">10k</text>
+<text x="6964" y="5017" class="d">R4</text>
+<text x="7006" y="5271" class="b">10k</text>
+<text x="22425" y="5017" class="d">R5</text>
+<text x="22467" y="5271" class="b">10k</text>
+<text x="22099" y="6414" class="b">GND</text>
+<text x="4859" y="5807" class="i">SIG</text>
+<text x="22087" y="4283" class="i">SIG</text>
+<text x="7730" y="6823" class="i">SIG</text>
+<text x="3092" y="10125" class="i">SIG</text>
+<text x="6626" y="4283" class="i">SIG</text>
+<text x="2650" y="2515" textLength="8537" lengthAdjust="spacingAndGlyphs" class="i">R5 stands far from the other parts of SIG. Quiet: R4 (near), J1 and TP1 (expected), R3 (rails only)</text>
+</g>
+</svg>

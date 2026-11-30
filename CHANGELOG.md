@@ -19,6 +19,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LOGIC-7 reports a fan tach behind a connector with no pull-up, and counts a pull inside the mated part (CFG-11).
 - DRV-14 checks inductive loads behind connectors, a fan's power pins, never its PWM input (CFG-11).
 - 26 built-in pinouts and modules: fans, servo, USB, debug headers, Qwiic, Pmod, mikroBUS, Blue Pill, Pico, ESP32 DevKitC and more (CFG-11).
+- `WIRE-18`: a wire carrying two different net names, such as `+12V` wired straight to `+12V_F1`.
+- `DRAW-54`: a part farther than `distance_max` (100 mm) from every other part of its signal nets (NET-26).
+- `DRAW-53`: a sheet whose parts reach their nets by labels more than by wires, over `share_max` (NET-26).
+- `DRAW-52`: a part, or a few parts wired only to each other, joined to its sheet by labels alone (NET-26).
 - `berc check` merges repeats in text and Markdown: three per check and severity, then one line; `--no-merge` shows all (RPT-28).
 - LIB-31: a footprint whose SMD or through-hole attribute disagrees with its pads (thermal vias and shell pegs left out).
 - `berc check` lists related subjects: a dim `related:` line, the Markdown subjects cell, SARIF `relatedLocations`; `--no-related` turns it off.
@@ -67,6 +71,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- DRAW-49 skips legend boxes (a box whose whole text is a note kind, `TODO`): they define DRAW-32 colours.
 - A merged line counts the parts when its findings name more parts than findings: `3 more of the same (17 parts)`.
 - `berc --help` shows the right about text for `fp` and `textconv`; they were swapped.
 - 60 checks relate the parts, pins and nets their messages name; a test over the test schematics keeps it so.

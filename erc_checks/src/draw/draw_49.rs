@@ -1,5 +1,6 @@
 //! `DRAW-49` Placeholder left in a note, a text or a field
 
+use super::draw_32::legend_kind;
 use super::one;
 use crate::meta::*;
 use crate::placeholder::{heading_word, placeholder, placeholders_in};
@@ -87,7 +88,7 @@ impl Check for Draw49 {
         &META
     }
 
-    /// Every text, text box and table cell of each sheet, then every field of each part but its reference and value
+    /// Every text, text box (legend boxes aside) and table cell of each sheet, then every field of each part but its reference and value
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for scene in cx.scenes() {
@@ -96,8 +97,10 @@ impl Check for Draw49 {
             let boxes = scene.items.iter().filter(|i| i.kind == K::TextBox);
             let tables = scene.items.iter().filter(|i| i.kind == K::Table);
             let free = texts.zip(&g.texts).map(|(i, t)| Note::free(i, &t.text));
+            // A legend box (its whole text a note kind's name, `TODO`) defines a colour for DRAW-32: no open work
             let boxed = boxes
                 .zip(&g.text_boxes)
+                .filter(|(_, b)| legend_kind(&b.text.text).is_none())
                 .map(|(i, b)| Note::boxed(i, &b.text));
             let cells = tables.zip(&g.tables).map(|(i, t)| {
                 let spots = t.cells.iter().flat_map(|c| placeholders_in(&c.text.text));
@@ -168,3 +171,24 @@ impl Check for Draw49 {
 }
 
 inventory::submit!(Registered(&Draw49));
+
+#[cfg(test)]
+mod tests {
+    use crate::draw::draw_32::tests::{sheet, text_box};
+    use crate::testing::fingerprints_of;
+
+    #[test]
+    fn legend_box_is_no_placeholder() {
+        let teal = (0, 131, 143);
+        let legend = sheet(&[text_box(1, "TODO", teal), text_box(2, "TODO:", teal)]);
+        assert_eq!(
+            fingerprints_of(&super::Draw49, &legend),
+            Vec::<String>::new()
+        );
+        let open = sheet(&[text_box(1, "TODO: pick the fuse", teal)]);
+        assert_eq!(
+            fingerprints_of(&super::Draw49, &open),
+            ["DRAW-49:item text box \"TODO: pick the fuse\"|sheet /"]
+        );
+    }
+}

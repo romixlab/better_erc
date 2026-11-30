@@ -198,7 +198,7 @@ fn is_ref(text: &str) -> bool {
 }
 
 /// The kind a legend box defines: its whole text is the kind's name, a colon after it or not (`Caution`, `TODO:`)
-fn legend_kind(text: &str) -> Option<usize> {
+pub(super) fn legend_kind(text: &str) -> Option<usize> {
     let t = text.trim();
     kind_named(t.strip_suffix(':').unwrap_or(t))
 }
@@ -428,12 +428,12 @@ impl Check for Draw32 {
 inventory::submit!(Registered(&Draw32));
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
     use crate::testing::{fingerprints_of, fingerprints_of_with};
 
     /// A sheet with these items
-    fn sheet(items: &[String]) -> String {
+    pub(in crate::draw) fn sheet(items: &[String]) -> String {
         format!(
             "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\") \
              (uuid \"e3200000-0000-4000-8000-000000000000\") (paper \"A4\") (lib_symbols) \
@@ -453,7 +453,7 @@ mod tests {
     }
 
     /// A dashed text box at row `n` with this stroke colour
-    fn text_box(n: u32, s: &str, (r, g, b): (u8, u8, u8)) -> String {
+    pub(in crate::draw) fn text_box(n: u32, s: &str, (r, g, b): (u8, u8, u8)) -> String {
         format!(
             "(text_box \"{s}\" (exclude_from_sim yes) (at 120 {} 0) (size 38.1 7.62) \
              (stroke (width 0.1524) (type dash) (color {r} {g} {b} 1)) (fill (type none)) \

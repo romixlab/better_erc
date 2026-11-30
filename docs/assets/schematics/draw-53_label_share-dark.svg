@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="123.10mm" height="80.80mm" viewBox="2670 1972 12310 8080" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#F24C44;stroke-width:25.4}.b{fill:none;stroke:#E8C452;stroke-width:15.24}.c{fill:#ECECEC;text-anchor:middle}.d{fill:#D0D0D0;text-anchor:middle}.e{fill:#ECECEC}.f{fill:none;stroke:#9A9A9A;stroke-width:15.24}.g{fill:#9A9A9A}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h203v508h-203z"/>
+</g>
+</defs>
+<path class="b" d="M5842 8636v-254m0 762v254M7874 8636v-254m0 762v254M3810 8636v-254m0 762v254M9906 8636v-254m0 762v254M11938 4826v-254m0 762v254m0 3048v-254m0 762v254M5842 4826v-254m0 762v254m8128 3048v-254m0 762v254m0-4572v-254m0 762v254M3810 4826v-254m0 762v254M9906 4826v-254m0 762v254M7874 4826v-254m0 762v254"/>
+<path class="f" d="M3810 5588v254M5842 9398v254m0-4064v254M3810 9398v254M5842 8382v-254M3810 4572v-254m0 4064v-254m8128 1270v254M9906 8382v-254M7874 4572v-254m0 1270v254m6096 2540v-254m0 1270v254M11938 5588v254m0-1270v-254M7874 8382v-254m0 1270v254M9906 4572v-254m0 5080v254M11938 8382v-254M9906 5588v254M13970 4572v-254m0 1270v254M5842 4572v-254"/>
+<use href="#a" x="5740" y="8636"/>
+<use href="#a" x="7772" y="8636"/>
+<use href="#a" x="3708" y="8636"/>
+<use href="#a" x="9804" y="8636"/>
+<use href="#a" x="11836" y="4826"/>
+<use href="#a" x="11836" y="8636"/>
+<use href="#a" x="5740" y="4826"/>
+<use href="#a" x="13868" y="8636"/>
+<use href="#a" x="13868" y="4826"/>
+<use href="#a" x="3708" y="4826"/>
+<use href="#a" x="9804" y="4826"/>
+<use href="#a" x="7772" y="4826"/>
+<g transform="scale(1.15 1)">
+<text x="5418" y="8827" class="c">R8</text>
+<text x="5460" y="9081" class="d">10k</text>
+<text x="7185" y="8827" class="c">R9</text>
+<text x="7227" y="9081" class="d">10k</text>
+<text x="3651" y="8827" class="c">R7</text>
+<text x="3693" y="9081" class="d">10k</text>
+<text x="9005" y="8827" class="c">R10</text>
+<text x="8994" y="9081" class="d">10k</text>
+<text x="10719" y="5017" class="c">R5</text>
+<text x="10761" y="5271" class="d">10k</text>
+<text x="10772" y="8827" class="c">R11</text>
+<text x="10761" y="9081" class="d">10k</text>
+<text x="5418" y="5017" class="c">R2</text>
+<text x="5460" y="5271" class="d">10k</text>
+<text x="12539" y="8827" class="c">R12</text>
+<text x="12528" y="9081" class="d">10k</text>
+<text x="12486" y="5017" class="c">R6</text>
+<text x="12528" y="5271" class="d">10k</text>
+<text x="3651" y="5017" class="c">R1</text>
+<text x="3693" y="5271" class="d">10k</text>
+<text x="8952" y="5017" class="c">R4</text>
+<text x="8994" y="5271" class="d">10k</text>
+<text x="7185" y="5017" class="c">R3</text>
+<text x="7227" y="5271" class="d">10k</text>
+<text x="12148" y="4283" class="e">L6</text>
+<text x="3313" y="4283" class="e">L1</text>
+<text x="12148" y="5807" class="e">L7</text>
+<text x="5080" y="4283" class="e">L2</text>
+<text x="10381" y="8093" class="e">L11</text>
+<text x="3313" y="5807" class="e">L2</text>
+<text x="10381" y="9617" class="e">L12</text>
+<text x="6847" y="4283" class="e">L3</text>
+<text x="5080" y="5807" class="e">L3</text>
+<text x="8614" y="4283" class="e">L4</text>
+<text x="8614" y="8093" class="e">L10</text>
+<text x="8614" y="9617" class="e">L11</text>
+<text x="3313" y="9617" class="e">L8</text>
+<text x="6847" y="5807" class="e">L4</text>
+<text x="8614" y="5807" class="e">L5</text>
+<text x="12148" y="9617" class="e">L1</text>
+<text x="12148" y="8093" class="e">L12</text>
+<text x="5080" y="9617" class="e">L9</text>
+<text x="5080" y="8093" class="e">L8</text>
+<text x="10381" y="4283" class="e">L5</text>
+<text x="10381" y="5807" class="e">L6</text>
+<text x="6847" y="9617" class="e">L10</text>
+<text x="6847" y="8093" class="e">L9</text>
+<text x="3313" y="8093" class="e">L7</text>
+<text x="2650" y="2515" textLength="7106" lengthAdjust="spacingAndGlyphs" class="g">Twelve resistors joined by labels alone: every joined pin reaches its net by a label</text>
+</g>
+</svg>
