@@ -41,6 +41,50 @@ fn unreadable_file_is_a_plain_error_when_piped() {
     assert!(out.stdout.is_empty());
 }
 
+/// Each command's line in `berc --help` carries its own about text
+#[test]
+fn help_lists_each_command_with_its_about() {
+    let out = berc(&["--help"]);
+    assert!(out.status.success());
+    let help = String::from_utf8(out.stdout).unwrap();
+    let commands = help
+        .split_once("Commands:\n")
+        .and_then(|(_, rest)| rest.split_once("\n\n"))
+        .expect("a Commands section")
+        .0;
+    let about: Vec<(&str, &str)> = commands
+        .lines()
+        .map(|l| {
+            let l = l.trim_start();
+            l.split_once(' ').map_or((l, ""), |(n, a)| (n, a.trim()))
+        })
+        .collect();
+    let expected = [
+        ("check", "Run the checks on a design, for CI"),
+        ("waive", "Accept a finding for this project"),
+        ("explain", "Explain a check of the catalogue"),
+        ("place-fields", "Move symbol fields that overlap something"),
+        ("probe-access", "Where a probe reaches each net of a board"),
+        ("diff", "Compare two designs"),
+        ("checks", "The check catalogue"),
+        ("fp", "Footprint review: the review hash of a footprint"),
+        ("parts", "The parts snapshot"),
+        ("fields", "The display fields of resistors and capacitors"),
+        ("fix", "Fix what a check finds"),
+        ("usage", "How often each command ran on this PC"),
+        (
+            "textconv",
+            "Print a .kicad_sch, .kicad_pcb or .kicad_pro as sorted",
+        ),
+        ("help", "Print this message"),
+    ];
+    assert_eq!(about.len(), expected.len(), "{commands}");
+    for ((name, text), (want_name, want_start)) in about.iter().zip(expected) {
+        assert_eq!(*name, want_name, "{commands}");
+        assert!(text.starts_with(want_start), "{name}: {text:?}");
+    }
+}
+
 #[test]
 fn completion_scripts_for_bash_zsh_and_fish() {
     for shell in ["bash", "zsh", "fish"] {

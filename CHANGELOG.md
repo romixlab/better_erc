@@ -56,6 +56,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- `berc --help` shows the right about text for `fp` and `textconv`; they were swapped.
 - 60 checks relate the parts, pins and nets their messages name; a test over the test schematics keeps it so.
 - DRAW-40 counts a redraw's bends as it counts the drawing's, and says where the symbol moves.
 - PIN-3, PIN-4, SHORT-7 and I2C-4 point at the pins their messages name.

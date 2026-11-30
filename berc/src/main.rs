@@ -189,15 +189,6 @@ enum Command {
         #[command(subcommand)]
         command: ChecksCommand,
     },
-    /// Print a .kicad_sch, .kicad_pcb or .kicad_pro as sorted, line-oriented text for git diff
-    ///
-    /// One fact per line, no UUIDs, no coordinates, so re-saving or reordering never shows as a change.
-    /// Set up once (see README "Readable git diffs"):
-    ///   .gitattributes:  *.kicad_sch diff=kicad
-    ///                    *.kicad_pcb diff=kicad
-    ///                    *.kicad_pro diff=kicad
-    ///   git config --global diff.kicad.textconv "berc textconv"
-    ///   git config --global diff.kicad.cachetextconv true
     /// Footprint review: the review hash of a footprint, every board footprint against its symbol's
     Fp {
         #[command(subcommand)]
@@ -224,6 +215,15 @@ enum Command {
     /// ~/.local/state/berc/usage.tsv; nothing is sent anywhere. BERC_USAGE=off records nothing. Commands never run
     /// show 0, so unused ones stand out.
     Usage,
+    /// Print a .kicad_sch, .kicad_pcb or .kicad_pro as sorted, line-oriented text for git diff
+    ///
+    /// One fact per line, no UUIDs, no coordinates, so re-saving or reordering never shows as a change.
+    /// Set up once (see README "Readable git diffs"):
+    ///   .gitattributes:  *.kicad_sch diff=kicad
+    ///                    *.kicad_pcb diff=kicad
+    ///                    *.kicad_pro diff=kicad
+    ///   git config --global diff.kicad.textconv "berc textconv"
+    ///   git config --global diff.kicad.cachetextconv true
     #[command(verbatim_doc_comment)]
     Textconv {
         /// The KiCad file (git passes a temporary copy of each side)
