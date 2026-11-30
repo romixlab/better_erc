@@ -1,0 +1,29 @@
+# ARM standard JTAG connector, 20 pins, 2.54 mm. Source: Arm, "ARM DS-5 ARM DSTREAM System and Interface Design
+# Reference Guide" (DUI0499), issue K, version 5.24, Mar 2016, "ARM DSTREAM Target Interface Connections":
+# table 2-6 (ARM JTAG 20 interface pinout) and table 2-7 (ARM JTAG 20 signals, I/O seen from the probe).
+# Seen from the debug probe. Pin 2 is NC in DSTREAM; some probes and boards use it as VCC (ULINKpro guide: "VCC
+# (optional)"). nSRST is driven low by the probe and also sensed (table 2-7: input/output), so it is open drain here.
+# nTRST polarity and drive are configurable in the probe; it is pulled strong low to reset.
+description = "ARM standard JTAG 20-pin (2.54 mm), seen from the debug probe"
+
+[pins]
+"1" = { role = "input", signal = "VTREF" }
+"2" = { role = "nc", signal = "NC" }
+"3" = { role = "output", signal = "nTRST" }
+"4" = { role = "ground", signal = "GND", net = "GND" }
+"5" = { role = "output", signal = "TDI" }
+"6" = { role = "ground", signal = "GND", net = "GND" }
+"7" = { role = "bidirectional", signal = "TMS/SWDIO" }
+"8" = { role = "ground", signal = "GND", net = "GND" }
+"9" = { role = "output", signal = "TCK/SWCLK" }
+"10" = { role = "ground", signal = "GND", net = "GND" }
+"11" = { role = "input", signal = "RTCK" }
+"12" = { role = "ground", signal = "GND", net = "GND" }
+"13" = { role = "input", signal = "TDO/SWO" }
+"14" = { role = "ground", signal = "GND", net = "GND" }
+"15" = { role = "open_collector", signal = "nSRST" }
+"16" = { role = "ground", signal = "GND", net = "GND" }
+"17" = { role = "output", signal = "DBGRQ" }
+"18" = { role = "ground", signal = "GND", net = "GND" }
+"19" = { role = "input", signal = "DBGACK" }
+"20" = { role = "ground", signal = "GND", net = "GND" }

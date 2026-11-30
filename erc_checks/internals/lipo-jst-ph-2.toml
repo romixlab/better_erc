@@ -1,0 +1,10 @@
+# 1-cell LiPo battery on JST-PH 2-pin, SparkFun/Adafruit polarity. Source: SparkFun, "LiPo-Charger-Basic-v10" schematic
+# (PRT-10217), 11 Oct 2010, JP7 "LiPo Battery" (pin 1 GND, pin 2 VBAT); SparkFun, "Battery Technologies" tutorial,
+# "Lithium Polymer" (SparkFun LiPo cells come on a 2-pin JST connector).
+# Seen from the battery: it gives power on pin 2. 3.7 V is the nominal cell voltage (about 3.0-4.2 V in use).
+# Variant: other vendors' JST-PH batteries are sold with the opposite polarity; check the cell before plugging it in.
+description = "1-cell LiPo battery, JST-PH 2-pin (SparkFun/Adafruit polarity: pin 1 minus, pin 2 plus)"
+
+[pins]
+"1" = { role = "ground", signal = "GND" }
+"2" = { role = "supply_out", volts = 3.7, signal = "VBAT" }

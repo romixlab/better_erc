@@ -1,0 +1,66 @@
+# What better_erc finds on rail-18_module_schematic.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rail-18_module_schematic"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /INT", "pin J5.4", "pin U4.2"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /3V3_SENSOR"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /INT", "pin J5.4"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /3V3_SENSOR", "part U4"]
+
+[[finding]]
+check = "IO-8"
+subjects = ["net /INT", "pin J5.4"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rail-18_module_schematic"]
+
+[[finding]]
+check = "RAIL-18"
+subjects = ["net /3V3_SENSOR", "part J5", "part U3"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +5V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U4", "pin U4.3", "pin U4.4", "pin U4.5", "pin U4.6", "pin U4.7"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /3V3_SENSOR"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

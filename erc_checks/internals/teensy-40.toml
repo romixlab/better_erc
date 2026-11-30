@@ -1,0 +1,77 @@
+# PJRC Teensy 4.0 (MIMXRT1062DVL6B), the 28 outer pins only.
+# Sources: PJRC Teensy 4.0 schematic, www.pjrc.com/teensy/schematic40.png (single sheet, not dated; an image,
+# so not in the document library); PJRC "Welcome to Teensy 4.0" pinout card card10a_rev2_web.pdf
+# (library: datasheets/pjrc.com/card10a_rev2_web.pdf, ~Dec 2020), front side.
+# HEADERS UNVERIFIED: the PJRC schematic draws the pins as labels on U1, with no header parts or designators.
+# Row names here follow the pins they carry: P0_12 (GND, 0-12) and P13_23 (VIN, GND, 3.3V, 23-13).
+# Header pin 1 of each row is the pin at the USB end.
+# Module pin numbers (no vendor numbering exists): counterclockwise seen from the top with USB at the left:
+# 1 = GND at the USB end of the 0-12 row, 2-14 = pins 0-12, 15-25 = pins 13-23, 26 = 3.3V, 27 = GND, 28 = VIN.
+# Power: USB VBUS -> F1 500 mA fuse -> L2 ferrite -> VIN (cuttable VUSB-VIN pads); U4 TLV75733P makes 3.3V from VIN.
+# The card gives VIN 3.6-5.5 V and 3.3V 250 mA max. Pin 13 drives LED D3 through R1 470R to GND.
+# The end pads (On/Off, Program, GND, 3.3V, VBat) and the bottom pads are not described here.
+description = "PJRC Teensy 4.0: two 14-pin rows, VIN joined to USB VBUS through a fuse, TLV75733P 3.3 V regulator onboard"
+
+[headers]
+P0_12 = { pins = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+] }
+P13_23 = { pins = [
+  "28",
+  "27",
+  "26",
+  "25",
+  "24",
+  "23",
+  "22",
+  "21",
+  "20",
+  "19",
+  "18",
+  "17",
+  "16",
+  "15",
+] }
+
+[pins]
+"1" = { role = "ground", signal = "GND", net = "GND" }
+"2" = { role = "bidirectional", signal = "0" }
+"3" = { role = "bidirectional", signal = "1" }
+"4" = { role = "bidirectional", signal = "2" }
+"5" = { role = "bidirectional", signal = "3" }
+"6" = { role = "bidirectional", signal = "4" }
+"7" = { role = "bidirectional", signal = "5" }
+"8" = { role = "bidirectional", signal = "6" }
+"9" = { role = "bidirectional", signal = "7" }
+"10" = { role = "bidirectional", signal = "8" }
+"11" = { role = "bidirectional", signal = "9" }
+"12" = { role = "bidirectional", signal = "10" }
+"13" = { role = "bidirectional", signal = "11" }
+"14" = { role = "bidirectional", signal = "12" }
+"15" = { role = "bidirectional", signal = "13" }
+"16" = { role = "bidirectional", signal = "14" }
+"17" = { role = "bidirectional", signal = "15" }
+"18" = { role = "bidirectional", signal = "16" }
+"19" = { role = "bidirectional", signal = "17" }
+"20" = { role = "bidirectional", signal = "18" }
+"21" = { role = "bidirectional", signal = "19" }
+"22" = { role = "bidirectional", signal = "20" }
+"23" = { role = "bidirectional", signal = "21" }
+"24" = { role = "bidirectional", signal = "22" }
+"25" = { role = "bidirectional", signal = "23" }
+"26" = { role = "regulator_out", volts = 3.3, signal = "3.3V", net = "3V3" }
+"27" = { role = "ground", signal = "GND", net = "GND" }
+"28" = { role = "supply", volts = 5, signal = "VIN", net = "VIN" }

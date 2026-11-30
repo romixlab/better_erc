@@ -1,0 +1,85 @@
+# Espressif ESP32-C3-DevKitC-02 (ESP32-C3-WROOM-02 module).
+# Sources: Espressif ESP32-C3-DevKitC-02 schematic SCH_ESP32-C3-DEVKITC-02_V1_1_20210126A, rev V1.1, sheet 2 of 2
+# (library: datasheets/Espressif/SCH_ESP32-C3-DEVKITC-02_V1_1_20210126A.pdf), J1/J3 at the top right of sheet 2;
+# esp-dev-kits documentation, ESP32-C3-DevKitC-02 user guide, "Header Block", pp. 6-7, pin names J1/J3
+# (library: datasheets/Espressif/esp-dev-kits-en-master-esp32c3.pdf, release master, 2026-11-24).
+# Header designators J1 and J3 (CON15X1_2P54) as on the schematic and in the user guide.
+# Module pin numbers (no vendor numbering across both rows): 1-15 = J1 pins 1-15, 16-30 = J3 pins 1-15.
+# Power: USB VBUS -> D1 (1N5819HW) -> VCC_5V (the 5V pins); U2 SGM2212-3.3 makes VCC_3V3 (the 3V3 pins) from VCC_5V.
+# RST (CHIP_PU): R5 10K to VCC_3V3, C6 1uF to GND, RST button, Q1 auto-program.
+# GPIO8: R20 10K to VCC_3V3, also the RGB LED data input through R17 0R. GPIO9: BOOT button and Q2, no resistor.
+# GPIO18/GPIO19 reach the USB connector only through R2/R3, which are not fitted; USB goes to the CP2102N.
+# RX/TX (GPIO20/GPIO21) go to the CP2102N through R21/R22 0R.
+description = "ESP32-C3-DevKitC-02: two 15-pin rows (J1, J3), USB VBUS to 5V through a Schottky diode, SGM2212-3.3 LDO onboard"
+
+[headers]
+J1 = { pins = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+] }
+J3 = { pins = [
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "21",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "29",
+  "30",
+] }
+
+[pins]
+"1" = { role = "ground", signal = "GND", net = "GND" }
+"2" = { role = "regulator_out", volts = 3.3, signal = "3V3", net = "3V3" }
+"3" = { role = "regulator_out", volts = 3.3, signal = "3V3", net = "3V3" }
+# CHIP_PU; R5 10K to VCC_3V3.
+"4" = { role = "input", signal = "RST", pull = "up" }
+"5" = { role = "ground", signal = "GND", net = "GND" }
+"6" = { role = "bidirectional", signal = "GPIO4" }
+"7" = { role = "bidirectional", signal = "GPIO5" }
+"8" = { role = "bidirectional", signal = "GPIO6" }
+"9" = { role = "bidirectional", signal = "GPIO7" }
+"10" = { role = "ground", signal = "GND", net = "GND" }
+# R20 10K to VCC_3V3 (strapping pin).
+"11" = { role = "bidirectional", signal = "GPIO8", pull = "up" }
+"12" = { role = "bidirectional", signal = "GPIO9" }
+"13" = { role = "supply", volts = 5, signal = "5V", net = "5V" }
+"14" = { role = "supply", volts = 5, signal = "5V", net = "5V" }
+"15" = { role = "ground", signal = "GND", net = "GND" }
+"16" = { role = "ground", signal = "GND", net = "GND" }
+"17" = { role = "bidirectional", signal = "GPIO0" }
+"18" = { role = "bidirectional", signal = "GPIO1" }
+"19" = { role = "bidirectional", signal = "GPIO2" }
+"20" = { role = "bidirectional", signal = "GPIO3" }
+"21" = { role = "ground", signal = "GND", net = "GND" }
+"22" = { role = "bidirectional", signal = "GPIO10" }
+"23" = { role = "ground", signal = "GND", net = "GND" }
+# GPIO20, U0RXD.
+"24" = { role = "bidirectional", signal = "RX" }
+# GPIO21, U0TXD.
+"25" = { role = "bidirectional", signal = "TX" }
+"26" = { role = "ground", signal = "GND", net = "GND" }
+"27" = { role = "bidirectional", signal = "GPIO18" }
+"28" = { role = "bidirectional", signal = "GPIO19" }
+"29" = { role = "ground", signal = "GND", net = "GND" }
+"30" = { role = "ground", signal = "GND", net = "GND" }

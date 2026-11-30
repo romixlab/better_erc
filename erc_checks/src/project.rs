@@ -409,6 +409,30 @@ impl Project {
                 })?),
                 None => None,
             };
+        let mut project_file = project_file;
+        if let Some(pf) = &mut project_file {
+            // A module's internals given as its own schematic (CFG-11), read like the design
+            let module = |path: &str| {
+                let src = Source::new(path.to_owned(), files);
+                let (importer, _) = registry
+                    .pick(&src)
+                    .ok_or_else(|| "no importer reads it".to_owned())?;
+                let imported = importer
+                    .import(&src, &ImportOptions::default())
+                    .map_err(|e| e.to_string())?;
+                imported
+                    .design
+                    .boards
+                    .into_iter()
+                    .next()
+                    .ok_or_else(|| "it holds no board".to_owned())
+            };
+            pf.read_schematics(&module)
+                .map_err(|error| CheckError::ProjectFile {
+                    dir: dir.clone(),
+                    error,
+                })?;
+        }
         let font = font(opts, project_file.as_ref());
         progress(Stage::Importing(main.clone()));
         let import = ImportOptions {

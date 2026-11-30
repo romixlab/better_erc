@@ -13,6 +13,12 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- Part internals: an `Internals` symbol field or `[parts.REF]` gives connector and module pins their roles (CFG-11).
+- `[internals.NAME]` in the project file: a pinout of your own, or a module given by its own schematic (CFG-11).
+- RAIL-18 sees an external regulator paralleled with a module's onboard regulator (CFG-11).
+- LOGIC-7 reports a fan tach behind a connector with no pull-up, and counts a pull inside the mated part (CFG-11).
+- DRV-14 checks inductive loads behind connectors, a fan's power pins, never its PWM input (CFG-11).
+- 26 built-in pinouts and modules: fans, servo, USB, debug headers, Qwiic, Pmod, mikroBUS, Blue Pill, Pico, ESP32 DevKitC and more (CFG-11).
 - `berc check` merges repeats in text and Markdown: three per check and severity, then one line; `--no-merge` shows all (RPT-28).
 - LIB-31: a footprint whose SMD or through-hole attribute disagrees with its pads (thermal vias and shell pegs left out).
 - `berc check` lists related subjects: a dim `related:` line, the Markdown subjects cell, SARIF `relatedLocations`; `--no-related` turns it off.

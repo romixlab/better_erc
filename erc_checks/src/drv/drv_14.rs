@@ -23,20 +23,29 @@ impl Check for Drv14 {
         &META
     }
 
-    /// A fitted motor, solenoid or transformer with a pin switched by a transistor and no freewheel diode, TVS or
-    /// RC across the load or the switch. Loads behind connectors need the project file to say they are inductive
-    /// (CFG-2); relays are `DRV-9`.
+    /// A fitted motor, solenoid or transformer, or a part whose internals have inductive load pins (CFG-11: a fan
+    /// behind a connector), with a load pin switched by a transistor and no freewheel diode, TVS or RC across the
+    /// load or the switch. Relays are `DRV-9`.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
         for load in cx.view().fitted_components() {
             let class = cx.classes().get(load);
-            if !matches!(
+            let behind = b
+                .part(load)
+                .pins
+                .iter()
+                .any(|p| b.internals.role(*p).is_some_and(|r| r.inductive));
+            let what = if matches!(
                 class,
                 PartClass::Motor | PartClass::Solenoid | PartClass::Transformer
             ) {
+                class.name().to_owned()
+            } else if behind {
+                format!("the inductive load on {}", class.name())
+            } else {
                 continue;
-            }
+            };
             for (net, switches) in unclamped(cx, load, false) {
                 out.push(
                     cx.finding(&META)
@@ -44,8 +53,7 @@ impl Check for Drv14 {
                         .net(net)
                         .related_parts(switches.iter().copied())
                         .message(format!(
-                            "{} {} is switched on {} by {} with no freewheel diode, TVS or snubber: interrupting its current drives the switch into avalanche",
-                            class.name(),
+                            "{what} {} is switched on {} by {} with no freewheel diode, TVS or snubber: interrupting its current drives the switch into avalanche",
                             b.part(load).designator,
                             b.net(net).name,
                             designators(cx, switches.iter().copied())
@@ -73,5 +81,13 @@ mod tests {
     fn fan_pwm_pin_is_no_load_path() {
         let found = crate::testing::fingerprints(&super::Drv14, "drv-14_fan_header");
         assert_eq!(found, ["DRV-14:net /PUMP_SW|part M1"], "{found:?}");
+    }
+
+    #[test]
+    fn fans_behind_connectors() {
+        // 3-wire fans J1 and J3 (pc-fan-3pin) switched low side by Q1 and Q3, J3 with freewheel diode D3; fan M2
+        // (pc-fan-4pin) on plain pins, its PWM input switched by Q2
+        let found = crate::testing::fingerprints(&super::Drv14, "drv-14_fan_connector");
+        assert_eq!(found, ["DRV-14:net /FAN1_LOW|part J1"], "{found:?}");
     }
 }

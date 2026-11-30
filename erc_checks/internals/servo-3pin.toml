@@ -1,0 +1,12 @@
+# Hobby RC servo, 3-wire. Source: Hitec RCD, "General Servo Information" (Hitec servo manual, undated),
+# "Wire Color Meanings" (black ground, red centre power, third wire signal), "Pulse Data" (3-5 V pulse, 50 Hz) and
+# "Voltage Range" (4.8-6 V). Pin numbers as KiCad Motor:Motor_Servo numbers them (1 PWM, 2 +, 3 -), the Futaba, Hitec and
+# JR order. Variant: AirTronics servos use another order (KiCad Motor:Motor_Servo_AirTronics: 1 +, 2 -, 3 PWM); wire
+# colours differ by maker (signal white, yellow or orange; minus black or brown). The servo drives its motor internally,
+# so the power pins carry no inductive load to the board. The supply voltage is not fixed by any standard.
+description = "Hobby RC servo, 3-wire (Futaba, Hitec, JR order: signal, power, ground)"
+
+[pins]
+"1" = { role = "input", signal = "Signal" }
+"2" = { role = "supply_in", signal = "Power" }
+"3" = { role = "ground", signal = "Ground" }

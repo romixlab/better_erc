@@ -1,0 +1,107 @@
+# ST Nucleo-32 (MB1180), pin assignment of NUCLEO-L432KC (STM32L432KCU6), default solder bridges.
+# Sources: UM1956 Rev 6 (Mar 2025) "STM32 Nucleo-32 boards (MB1180)" (library: datasheets/ST/en.DM00231744.pdf):
+# Table 16 "ARDUINO Nano connectors on NUCLEO-L432KC" (p. 30), Table 6 OSC clock configurations (p. 20),
+# Tables 7-8 solder bridges (pp. 21-22, defaults in bold), section 7.4 power supply (pp. 17-19);
+# MB1180 schematic Rev C.1, 2015-06-05, sheet 2 of 3 "MCU" (CN3, CN4, U3, U6, D3, D4) and sheet 3 (ST-LINK)
+# (library: datasheets/ST/MB1180.pdf, from ST's nucleo-32pins_sch.zip). The L432KC ships on MB1180-L432KC-C02.
+# Header designators CN3 and CN4 (Header 15X1_male) as on schematic sheet 2 and in UM1956.
+# Module pin numbers: the 30-pin Arduino Nano DIP numbering: 1-15 = CN3 pins 1-15, 16-30 = CN4 pins 15 down to 1.
+# Power: VIN -> U6 LD1117S50 -> E5V -> D3 (STPS2L30A) -> +5V; ST-LINK USB U5V -> D4 -> +5V;
+# U3 LD39050PU33R makes +3V3 from +5V (SB14 on); VDD = +3V3 through JP1; AVDD = VDD through bead L1.
+# RESET appears on CN3-3 and CN4-3 (one net NRST): no pull resistor, C11 100nF, button B1, ST-LINK T_NRST through SB9 (on).
+# SB16 and SB18 are on by default: CN4-7 (A5, PA6) is joined to CN3-8 (D5, PB6), CN4-8 (A4, PA5) to CN3-7 (D4, PB7).
+# STM32L boards are delivered with the LSE crystal on PC14/PC15 and SB6/SB8 off: CN3-10 (D7) and CN3-11 (D8) are unconnected.
+# A7 (PA2) is also the ST-LINK virtual COM TX (SB2 on). D13 (PB3) drives LD3 through SB15 (on) and R23 510R.
+description = "ST Nucleo-32 (MB1180, NUCLEO-L432KC defaults): two 15-pin Arduino Nano rows (CN3, CN4), VIN to +5V by LD1117-5.0, +3V3 from LD39050"
+
+[headers]
+CN3 = { pins = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+] }
+CN4 = { pins = [
+  "30",
+  "29",
+  "28",
+  "27",
+  "26",
+  "25",
+  "24",
+  "23",
+  "22",
+  "21",
+  "20",
+  "19",
+  "18",
+  "17",
+  "16",
+] }
+
+[pins]
+# PA9.
+"1" = { role = "bidirectional", signal = "D1" }
+# PA10.
+"2" = { role = "bidirectional", signal = "D0" }
+"3" = { role = "input", signal = "RESET", net = "NRST" }
+"4" = { role = "ground", signal = "GND", net = "GND" }
+# PA12.
+"5" = { role = "bidirectional", signal = "D2" }
+# PB0.
+"6" = { role = "bidirectional", signal = "D3" }
+# PB7, joined to A4 (PA5) by SB18.
+"7" = { role = "bidirectional", signal = "D4", net = "PA5_PB7" }
+# PB6, joined to A5 (PA6) by SB16.
+"8" = { role = "bidirectional", signal = "D5", net = "PA6_PB6" }
+# PB1.
+"9" = { role = "bidirectional", signal = "D6" }
+# PC14 only with SB6 on; off by default on STM32L boards.
+"10" = { role = "nc", signal = "D7" }
+# PC15 only with SB8 on; off by default on STM32L boards.
+"11" = { role = "nc", signal = "D8" }
+# PA8.
+"12" = { role = "bidirectional", signal = "D9" }
+# PA11.
+"13" = { role = "bidirectional", signal = "D10" }
+# PB5.
+"14" = { role = "bidirectional", signal = "D11" }
+# PB4.
+"15" = { role = "bidirectional", signal = "D12" }
+# PB3.
+"16" = { role = "bidirectional", signal = "D13" }
+"17" = { role = "regulator_out", volts = 3.3, signal = "+3V3", net = "3V3" }
+# AVDD (VDD through bead L1).
+"18" = { role = "passive", signal = "AREF", net = "AVDD" }
+# PA0.
+"19" = { role = "bidirectional", signal = "A0" }
+# PA1.
+"20" = { role = "bidirectional", signal = "A1" }
+# PA3.
+"21" = { role = "bidirectional", signal = "A2" }
+# PA4.
+"22" = { role = "bidirectional", signal = "A3" }
+# PA5, joined to D4 (PB7) by SB18.
+"23" = { role = "bidirectional", signal = "A4", net = "PA5_PB7" }
+# PA6, joined to D5 (PB6) by SB16.
+"24" = { role = "bidirectional", signal = "A5", net = "PA6_PB6" }
+# PA7.
+"25" = { role = "bidirectional", signal = "A6" }
+# PA2.
+"26" = { role = "bidirectional", signal = "A7" }
+"27" = { role = "supply", volts = 5, signal = "+5V", net = "5V" }
+"28" = { role = "input", signal = "RESET", net = "NRST" }
+"29" = { role = "ground", signal = "GND", net = "GND" }
+# Input to LD1117S50, 7-12 V.
+"30" = { role = "supply_in", signal = "VIN", net = "VIN" }

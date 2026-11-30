@@ -119,9 +119,13 @@ pub(crate) fn suppressors(cx: &Ctx, a: NetId, b: NetId) -> Vec<Vec<PartId>> {
 /// `Tacho` output
 const CONTROL_PINS: &[&str] = &["PWM", "TACH", "TACHO", "FG", "RPM", "SENSE", "CTRL"];
 
-/// Whether a load's pin carries the load current: not typed as a logic pin (input, output, bidirectional,
-/// tri-state, open collector or emitter) and not named like a control pin ([`CONTROL_PINS`])
+/// Whether a load's pin carries the load current: a pin whose internals role says so (CFG-11: a fan's power pins,
+/// not its PWM input); else not typed as a logic pin (input, output, bidirectional, tri-state, open collector or
+/// emitter) and not named like a control pin ([`CONTROL_PINS`])
 fn load_path(cx: &Ctx, pin: PinId) -> bool {
+    if let Some(role) = cx.board().internals.role(pin) {
+        return role.inductive;
+    }
     let pin = cx.board().pin(pin);
     let logic = matches!(
         pin.etype.get(),

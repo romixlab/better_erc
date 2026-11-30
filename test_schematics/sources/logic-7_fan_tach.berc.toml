@@ -1,0 +1,3 @@
+[parts.J4]
+internals = "pc-fan-4pin"
+value = "Conn_01x04"

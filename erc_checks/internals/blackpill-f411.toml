@@ -1,0 +1,109 @@
+# WeAct Black Pill V3.1 (STM32F411CEU6, MiniF4x1Cx).
+# Source: WeAct Studio "MiniF4 Bottom有V3.1字样 V3.1" schematic, MiniF4x1Cx_V31 SchDoc.pdf, revision V3.1, 2021-04-17,
+# sheet 1 of 1, github.com/WeActStudio/WeActStudio.MiniSTM32F4x1 Hardware/ (library: datasheets/raw.githubusercontent.com).
+# Header designators P2, P1 (Header 20) and P3 (SWD, Header 4H) as on that sheet, zones B-C 1 and D4.
+# Module pin numbers (no vendor numbering exists): 1-20 = P2 pins 1-20 (PB12 ... 3.3V),
+# 21-40 = P1 pins 1-20 (5V ... VB), 41-44 = P3 pins 1-4.
+# Power: USB-C VBUS reaches the 5V net through diode D4 (bypass bridge SB1 open by default);
+# U2 (SOT23-3 LDO) makes 3.3V from 5V. VB feeds VBAT through BAT54C D1, the other diode from 3.3V.
+# NRST: R4 10K pull-up is marked NC (not fitted); C3 0.1uF to GND and reset button only.
+# BOOT0 (not on the rows): R2 10K to GND, button to 3.3V. PB2 (BOOT1): R3 10K to GND.
+# PA0: user key through R1 330R to GND. PC13: blue LED D2 with R5 1.5K to 3.3V.
+# PC14/PC15: 32.768 kHz crystal Y1. PA4-PA7 also go to the optional SPI flash footprint U3 (not fitted).
+description = "WeAct STM32F411CEU6 Black Pill V3.1: two 20-pin rows (P1, P2), SWD header P3, USB-C to 5V through a diode, onboard 3.3 V LDO"
+
+[headers]
+P2 = { pins = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+] }
+P1 = { pins = [
+  "21",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "29",
+  "30",
+  "31",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "39",
+  "40",
+] }
+P3 = { pins = ["41", "42", "43", "44"] }
+
+[pins]
+"1" = { role = "bidirectional", signal = "PB12" }
+"2" = { role = "bidirectional", signal = "PB13" }
+"3" = { role = "bidirectional", signal = "PB14" }
+"4" = { role = "bidirectional", signal = "PB15" }
+"5" = { role = "bidirectional", signal = "PA8" }
+"6" = { role = "bidirectional", signal = "PA9" }
+"7" = { role = "bidirectional", signal = "PA10" }
+"8" = { role = "bidirectional", signal = "PA11" }
+"9" = { role = "bidirectional", signal = "PA12" }
+"10" = { role = "bidirectional", signal = "PA15" }
+"11" = { role = "bidirectional", signal = "PB3" }
+"12" = { role = "bidirectional", signal = "PB4" }
+"13" = { role = "bidirectional", signal = "PB5" }
+"14" = { role = "bidirectional", signal = "PB6" }
+"15" = { role = "bidirectional", signal = "PB7" }
+"16" = { role = "bidirectional", signal = "PB8" }
+"17" = { role = "bidirectional", signal = "PB9" }
+"18" = { role = "supply", volts = 5, signal = "5V", net = "5V" }
+"19" = { role = "ground", signal = "GND", net = "GND" }
+"20" = { role = "regulator_out", volts = 3.3, signal = "3.3V", net = "3V3" }
+"21" = { role = "supply", volts = 5, signal = "5V", net = "5V" }
+"22" = { role = "ground", signal = "GND", net = "GND" }
+"23" = { role = "regulator_out", volts = 3.3, signal = "3.3V", net = "3V3" }
+"24" = { role = "bidirectional", signal = "PB10" }
+# R3 10K to GND.
+"25" = { role = "bidirectional", signal = "PB2", pull = "down" }
+"26" = { role = "bidirectional", signal = "PB1" }
+"27" = { role = "bidirectional", signal = "PB0" }
+"28" = { role = "bidirectional", signal = "PA7" }
+"29" = { role = "bidirectional", signal = "PA6" }
+"30" = { role = "bidirectional", signal = "PA5" }
+"31" = { role = "bidirectional", signal = "PA4" }
+"32" = { role = "bidirectional", signal = "PA3" }
+"33" = { role = "bidirectional", signal = "PA2" }
+"34" = { role = "bidirectional", signal = "PA1" }
+"35" = { role = "bidirectional", signal = "PA0" }
+# R4 10K pull-up not fitted (NC); only the MCU's internal pull-up.
+"36" = { role = "input", signal = "NRST", net = "NRST" }
+"37" = { role = "bidirectional", signal = "PC15" }
+"38" = { role = "bidirectional", signal = "PC14" }
+"39" = { role = "bidirectional", signal = "PC13" }
+# Backup battery input, through D1 to VBAT (1.65-3.6 V).
+"40" = { role = "supply_in", signal = "VB", net = "VB" }
+"41" = { role = "regulator_out", volts = 3.3, signal = "3.3V", net = "3V3" }
+"42" = { role = "bidirectional", signal = "SWDIO" }
+"43" = { role = "bidirectional", signal = "SWCLK" }
+"44" = { role = "ground", signal = "GND", net = "GND" }

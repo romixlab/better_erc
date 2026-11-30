@@ -300,6 +300,7 @@ Checks are named by their catalogue ID. Only the checks with code are listed her
 - 🚧 `CFG-3` Waivers by fingerprint with reason and expiry, stale ones reported; `berc waive`. Missing: one-click waiver in the app, voting · `erc_checks/src/finding.rs`
 - ✅ `CFG-9` Parts snapshot `parts.lock.toml`: the part facts and footprint reviews the checks use, written by `berc parts refresh` from a part source · `erc_parts`
 - ✅ `CFG-10` Units of positions in messages: mm, mil or in · `erc_checks/src/units.rs`
+- ✅ `CFG-11` Part internals: pin roles of connectors and modules from the `Internals` field, built-ins, `[parts.REF]` and module schematics ([docs/part-internals.md](docs/part-internals.md)) · `erc_checks/src/internals/`
 - 📋 `CFG-4` File-based config format for open source
 - 📋 `CFG-5` Custom rules for parts in the database
 - 📋 `CFG-6` Selection constraints in the part database: typed passive parameters, conditions on project intent, pin profiles

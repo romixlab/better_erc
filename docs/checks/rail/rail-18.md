@@ -30,6 +30,22 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RAIL-18` reports on it.
 
+### `rail-18_bluepill_regulator`
+
+```text
+  error      RAIL-18 #8qb   the outputs of J3 and U1 all drive /3V3_EXT: parallel regulators fight, the higher one takes the load
+                            net /3V3_EXT, part J3, part U1
+                            fix: one regulator for the current needed, a part made for paralleling with ballast, or ORing diodes when two sources are meant (PIN-12)
+```
+
+### `rail-18_module_schematic`
+
+```text
+  error      RAIL-18 #n70   the outputs of J5 and U3 all drive /3V3_SENSOR: parallel regulators fight, the higher one takes the load
+                            net /3V3_SENSOR, part J5, part U3
+                            fix: one regulator for the current needed, a part made for paralleling with ballast, or ORing diodes when two sources are meant (PIN-12)
+```
+
 ### `rail-18_parallel_regulators`
 
 <div class="berc-sheet" markdown>

@@ -15,6 +15,7 @@ nav = [
     { "What better_erc does" = "features.md" },
     { "Running checks" = [
         { "The project file" = "project-file.md" },
+        { "Part internals" = "part-internals.md" },
         { "Waivers" = "waivers.md" },
         { "Checks in CI" = "ci.md" },
         { "Readable git diffs" = "git-diffs.md" },

@@ -38,6 +38,23 @@ Set them in the project file under `[checks."LOGIC-7"]`, or for one run with `--
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LOGIC-7` reports on it.
 
+### `logic-7_fan_tach`
+
+```text
+  error      LOGIC-7 #gv3   /TACH1 is driven only by open-collector (open-drain) output J1.3 and has no pull-up: it floats when released
+                            net /TACH1, part J1
+                            related: pin J1.3
+                            fix: a pull-up to the receiver's rail, sized per IO-17
+  error      LOGIC-7 #m21   /TACH2 is driven only by open-collector (open-drain) output J2.3 and has no pull-up: it floats when released
+                            net /TACH2, part J2
+                            related: pin J2.3
+                            fix: a pull-up to the receiver's rail, sized per IO-17
+  error      LOGIC-7 #qfn   /TACH4 is driven only by open-collector (open-drain) output J4.3 and has no pull-up: it floats when released
+                            net /TACH4, part J4
+                            related: pin J4.3
+                            fix: a pull-up to the receiver's rail, sized per IO-17
+```
+
 ### `logic-7_mcu_open_drain_receiver`
 
 <div class="berc-sheet" markdown>

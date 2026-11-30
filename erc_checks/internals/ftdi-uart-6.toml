@@ -1,0 +1,13 @@
+# FTDI TTL-232R cable, 6-way 0.1 in header. Source: FTDI, "TTL-232R TTL to USB Serial Converter Range of Cables"
+# datasheet, FT_000054, version 2.01, section 4.1 (figure 4.1, header pin out) and section 4.2 (table 4.1, signal
+# descriptions: 1 GND, 2 CTS# input, 3 VCC +5 V output, 4 TXD output, 5 RXD input, 6 RTS# output) and tables 4.2/4.4
+# (VCC 4.25-5.25 V on both the -5V and -3V3 cables). Seen from the cable; the -3V3 cable has 3.3 V signals but 5 V VCC.
+description = "FTDI TTL-232R 6-pin UART cable header, seen from the cable"
+
+[pins]
+"1" = { role = "ground", signal = "GND" }
+"2" = { role = "input", signal = "CTS#" }
+"3" = { role = "supply_out", volts = 5, signal = "VCC" }
+"4" = { role = "output", signal = "TXD" }
+"5" = { role = "input", signal = "RXD" }
+"6" = { role = "output", signal = "RTS#" }

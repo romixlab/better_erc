@@ -160,6 +160,9 @@ pub struct Board {
     /// The schematic drawing (`NET-26`); `None` for a source without one (a netlist, a PDF)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub geometry: Option<crate::geometry::Geometry>,
+    /// What sits behind the pins of connectors and modules (CFG-11); filled before a run, never by an importer
+    #[serde(default, skip_serializing_if = "crate::internals::Internals::is_empty")]
+    pub internals: crate::internals::Internals,
 }
 
 /// A sheet instance in the hierarchy

@@ -1,0 +1,19 @@
+# ARM Cortex Debug connector, 10 pins, 1.27 mm. Source: Arm, "ULINKpro User's Guide" (101416), version 1.0,
+# "Hardware Description > Target Interfaces > Cortex Debug (10-pin)" (pinout figure and signal tables: nRESET is an
+# open-collector/open-drain output) and "Introduction > CoreSight Technology > Connectors" (position 7 is a key with no pin).
+# Seen from the debug probe. VTref (named VCC in that figure) is sensed by the probe to set its I/O levels.
+# Pin 8 is TDI in JTAG mode and not connected in SWD mode. Pin 9 GNDDetect: the target ties it to ground so the probe
+# can detect it; probes either ground it or sense it, so it is passive here.
+description = "ARM Cortex Debug 10-pin (1.27 mm), SWD/JTAG, seen from the debug probe"
+
+[pins]
+"1" = { role = "input", signal = "VTref" }
+"2" = { role = "bidirectional", signal = "SWDIO/TMS" }
+"3" = { role = "ground", signal = "GND", net = "GND" }
+"4" = { role = "output", signal = "SWCLK/TCK" }
+"5" = { role = "ground", signal = "GND", net = "GND" }
+"6" = { role = "input", signal = "SWO/TDO" }
+"7" = { role = "nc", signal = "KEY" }
+"8" = { role = "output", signal = "NC/TDI" }
+"9" = { role = "passive", signal = "GNDDetect" }
+"10" = { role = "open_collector", signal = "nRESET" }

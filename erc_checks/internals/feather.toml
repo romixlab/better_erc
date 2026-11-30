@@ -1,0 +1,82 @@
+# Adafruit Feather, the generic 28-pin board as the Feather specification defines it.
+# Source: Adafruit Learning System, "Adafruit Feather" guide, page "Feather Specification"
+# (learn.adafruit.com/adafruit-feather/feather-specification, last edited 2024-03-08; a web page, fetched 2026-11-30):
+# sections "Feather & Wing Sizes", "Power" (VBUS, VBAT, 3.3V output, ENable input), "Other Pins", "Pin Naming".
+# HEADERS UNVERIFIED: the specification has no schematic and no header designators; the row names Left and Right
+# are the specification's own, seen with USB at the top. Header pin 1 of each row is the pin nearest the USB end.
+# The 12-pin Right row lines up with the last 12 positions of the 16-pin Left row (BAT beside A0).
+# Module pin numbers (no vendor numbering exists): counterclockwise seen from the top with USB at the top:
+# 1-16 = Left row top to bottom (RST ... free pin), 17-28 = Right row bottom to top (SDA ... BAT).
+# Power per the specification: USB is VBUS from the USB port (4.5-5.5 V); BAT is the LiPo (3.0-3.7 V);
+# 3.3V comes from the mainboard regulator; EN disables that regulator and "we tend to" pull it up with 100K.
+# Per-board details (RST pull-up, AREF connection, what the free pin does) vary between Feathers.
+description = "Adafruit Feather (generic, per the Feather specification): 16-pin Left and 12-pin Right rows, onboard 3.3 V regulator from USB or BAT"
+
+[headers]
+Left = { pins = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+] }
+Right = { pins = [
+  "28",
+  "27",
+  "26",
+  "25",
+  "24",
+  "23",
+  "22",
+  "21",
+  "20",
+  "19",
+  "18",
+  "17",
+] }
+
+[pins]
+# Active-low reset; the specification does not fix a pull-up.
+"1" = { role = "input", signal = "RST" }
+"2" = { role = "regulator_out", volts = 3.3, signal = "3.3V", net = "3V3" }
+# Not connected on boards whose chip has no external reference.
+"3" = { role = "passive", signal = "AREF" }
+"4" = { role = "ground", signal = "GND", net = "GND" }
+"5" = { role = "bidirectional", signal = "A0" }
+"6" = { role = "bidirectional", signal = "A1" }
+"7" = { role = "bidirectional", signal = "A2" }
+"8" = { role = "bidirectional", signal = "A3" }
+"9" = { role = "bidirectional", signal = "A4" }
+"10" = { role = "bidirectional", signal = "A5" }
+"11" = { role = "bidirectional", signal = "SCK" }
+"12" = { role = "bidirectional", signal = "MO" }
+"13" = { role = "bidirectional", signal = "MI" }
+"14" = { role = "bidirectional", signal = "RX" }
+"15" = { role = "bidirectional", signal = "TX" }
+# The free pin "*": GPIO, a module breakout or GND, board by board.
+"16" = { role = "passive", signal = "*" }
+"17" = { role = "bidirectional", signal = "SDA" }
+"18" = { role = "bidirectional", signal = "SCL" }
+"19" = { role = "bidirectional", signal = "D5" }
+"20" = { role = "bidirectional", signal = "D6" }
+"21" = { role = "bidirectional", signal = "D9" }
+"22" = { role = "bidirectional", signal = "D10" }
+"23" = { role = "bidirectional", signal = "D11" }
+"24" = { role = "bidirectional", signal = "D12" }
+"25" = { role = "bidirectional", signal = "D13" }
+# VBUS from the USB port.
+"26" = { role = "supply", volts = 5, signal = "USB", net = "VBUS" }
+# Regulator enable; the specification recommends a 100K pull-up.
+"27" = { role = "input", signal = "EN", pull = "up" }
+"28" = { role = "supply", volts = 3.7, signal = "BAT", net = "VBAT" }

@@ -23,6 +23,7 @@ pub mod footprint;
 pub mod fphash;
 pub mod geometry;
 pub mod import;
+pub mod internals;
 pub mod layout;
 pub mod netcmp;
 pub mod placecmp;
@@ -41,6 +42,7 @@ pub use import::{
     Confidence, Files, ImportError, ImportNote, ImportOptions, Imported, Importer, MemFiles,
     NoteKind, Source,
 };
+pub use internals::{Internals, Join, PinRole, Pull, RoleKind};
 pub use layout::{Layout, Nm, Pt};
 pub use value::{ESeries, Quantity, Reading, Unit, Value, ValueWarning, Written};
 pub use view::View;

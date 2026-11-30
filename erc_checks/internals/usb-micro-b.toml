@@ -1,0 +1,16 @@
+# USB 2.0 Micro-B receptacle. Source: USB-IF, "Universal Serial Bus Micro-USB Cables and Connectors Specification",
+# revision 1.01, 4 Apr 2007, section 4.2 (table 4-2, pin assignments: 1 VBUS, 2 D-, 3 D+, 4 ID, 5 GND, shell shield;
+# the ID pin of a Micro-B plug is not connected or has more than 100 kohm to ground).
+# Pin numbers as KiCad Connector:USB_B_Micro numbers them; the shield is "SH" from KiCad 10.0.4 on and "6" before.
+# The thing behind the pins is the mated Micro-B plug, whose cable leads to a host or an OTG A-device: it gives VBUS.
+# A Micro-AB receptacle (OTG, KiCad Connector:USB_OTG) can also take a Micro-A plug and is not covered here.
+description = "USB 2.0 Micro-B receptacle (KiCad Connector:USB_B_Micro numbering)"
+
+[pins]
+"1" = { role = "supply_out", volts = 5, signal = "VBUS" }
+"2" = { role = "bidirectional", signal = "D-" }
+"3" = { role = "bidirectional", signal = "D+" }
+"4" = { role = "passive", signal = "ID" }
+"5" = { role = "ground", signal = "GND" }
+"6" = { role = "shield", signal = "Shield" }
+"SH" = { role = "shield", signal = "Shield" }

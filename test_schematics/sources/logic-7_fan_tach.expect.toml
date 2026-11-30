@@ -1,0 +1,104 @@
+# What better_erc finds on logic-7_fan_tach.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board logic-7_fan_tach"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /PWM1", "pin J1.4", "pin U2.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /PWM2", "pin J2.4", "pin U3.4"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /PWM1", "pin U2.4"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /PWM2", "pin U3.4"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /TACH1", "pin J1.3"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /TACH2", "pin J2.3"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /TACH4", "pin J4.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /PWM3", "pin J3.4"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /PWM4", "pin J4.4"]
+also = ["IO-6"]
+
+[[finding]]
+check = "LOGIC-7"
+subjects = ["net /TACH1", "part J1"]
+
+[[finding]]
+check = "LOGIC-7"
+subjects = ["net /TACH2", "part J2"]
+
+[[finding]]
+check = "LOGIC-7"
+subjects = ["net /TACH4", "part J4"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R11", "part R20", "part R21", "part R30", "part R31", "part R40"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.7"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /PWM3", "pin J3.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /PWM4", "pin J4.4"]

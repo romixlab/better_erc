@@ -14,7 +14,7 @@ use crate::graph::net_pins;
 use crate::power::Power;
 use crate::value::Values;
 use erc_model::class::{DiodeKind, PartClass};
-use erc_model::{EcadPinType, NetId, NetKind, PartId, PinId, View};
+use erc_model::{EcadPinType, NetId, NetKind, PartId, PinId, RoleKind, View};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
@@ -58,6 +58,8 @@ pub enum LinkKind {
     NetTie,
     /// A MOSFET's drain-source or a BJT's collector-emitter path: a discrete switch
     Transistor,
+    /// Pins joined inside a module on its own copper (CFG-11)
+    Internal,
 }
 
 /// A fitted two-terminal part between two nets that are not grounds
@@ -92,7 +94,7 @@ impl Link {
     /// Passes DC with no filtering to speak of: a 0 Ω resistor, a jumper, a net tie
     pub fn transparent(&self) -> bool {
         match self.kind {
-            LinkKind::Jumper | LinkKind::NetTie => true,
+            LinkKind::Jumper | LinkKind::NetTie | LinkKind::Internal => true,
             LinkKind::Resistor => self.ohms == Some(0.0),
             _ => false,
         }
@@ -107,6 +109,36 @@ pub struct Feeds {
     pub links: Vec<Link>,
     /// The zeners from each net to a ground, cathode on the net: with a series resistor in front, a shunt regulator
     pub shunts: BTreeMap<NetId, Vec<PartId>>,
+}
+
+/// Links between the nets of pins joined inside a module (CFG-11), fitted parts only, grounds left out: each net
+/// to the first one of its join
+fn internal_links(view: View, power: &Power) -> Vec<Link> {
+    let b = view.board;
+    let mut out = Vec::new();
+    for join in &b.internals.joins {
+        let mut nets: Vec<(NetId, PartId)> = Vec::new();
+        for pin in &join.pins {
+            let p = b.pin(*pin);
+            let Some(net) = p.net else { continue };
+            if !view.fitted(p.part) || power.is_ground(net) || nets.iter().any(|(n, _)| *n == net) {
+                continue;
+            }
+            nets.push((net, p.part));
+        }
+        let Some(&(first, _)) = nets.first() else {
+            continue;
+        };
+        out.extend(nets.iter().skip(1).map(|&(net, part)| Link {
+            part,
+            kind: LinkKind::Internal,
+            a: first,
+            b: net,
+            ohms: None,
+            forward: None,
+        }));
+    }
+    out
 }
 
 /// A pin name that states a regulator's output: `OUT`, `VOUT`, `VOUT2`, `VO`, `OUTPUT`
@@ -130,21 +162,31 @@ impl Feeds {
                     continue;
                 }
                 let power_out = pin.etype.get() == Some(&EcadPinType::PowerOut);
-                let kind = match class {
-                    PartClass::Regulator { .. }
-                        if power_out
-                            || is_output_name(&pin.name)
-                            || power.switching_nodes.contains(&net) =>
-                    {
-                        Some(SourceKind::Regulator)
+                let role = b.internals.role(*pin_id).map(|r| r.kind);
+                let kind = match (role, class) {
+                    // What sits behind the pin says it (CFG-11): a module's own regulator, power from outside, or
+                    // a pin that brings no power at all (a fan's supply input, a tach output)
+                    (Some(RoleKind::RegulatorOut), _) => Some(SourceKind::Regulator),
+                    (Some(RoleKind::SupplyOut | RoleKind::Supply), _) => {
+                        Some(SourceKind::Connector)
                     }
-                    PartClass::LoadSwitch if power_out || is_output_name(&pin.name) => {
-                        Some(SourceKind::LoadSwitch)
-                    }
-                    PartClass::Connector { .. } => Some(SourceKind::Connector),
-                    PartClass::Battery => Some(SourceKind::Battery),
-                    _ if power_out => Some(SourceKind::PowerOut),
-                    _ => None,
+                    (Some(_), _) => None,
+                    (None, class) => match class {
+                        PartClass::Regulator { .. }
+                            if power_out
+                                || is_output_name(&pin.name)
+                                || power.switching_nodes.contains(&net) =>
+                        {
+                            Some(SourceKind::Regulator)
+                        }
+                        PartClass::LoadSwitch if power_out || is_output_name(&pin.name) => {
+                            Some(SourceKind::LoadSwitch)
+                        }
+                        PartClass::Connector { .. } => Some(SourceKind::Connector),
+                        PartClass::Battery => Some(SourceKind::Battery),
+                        _ if power_out => Some(SourceKind::PowerOut),
+                        _ => None,
+                    },
                 };
                 if let Some(kind) = kind {
                     feeds.sources.entry(net).or_default().push(Source {
@@ -161,6 +203,7 @@ impl Feeds {
                 feeds.shunts.entry(net).or_default().push(part);
             }
         }
+        feeds.links.extend(internal_links(view, power));
         feeds
     }
 

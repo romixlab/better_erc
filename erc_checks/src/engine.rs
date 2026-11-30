@@ -92,6 +92,8 @@ pub fn run_with(
 ) -> Result<Report, RunError> {
     let start = Instant::now();
     let selected = select(checks, opts)?;
+    let (design, internals_notes) = crate::internals::apply(design, &opts.config);
+    let design = &*design;
     let variants: Vec<Option<erc_model::VariantId>> = design
         .boards
         .iter()
@@ -117,7 +119,14 @@ pub fn run_with(
             )
         })
         .collect();
-    let mut notes = Vec::new();
+    let mut notes: Vec<Note> = internals_notes
+        .into_iter()
+        .map(|message| Note {
+            kind: "internals".into(),
+            at: String::new(),
+            message,
+        })
+        .collect();
     let checks_start = Instant::now();
     for (bi, board) in design.boards.iter().enumerate() {
         let board_id = BoardId::from_index(bi);

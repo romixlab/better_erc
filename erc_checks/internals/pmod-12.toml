@@ -1,0 +1,21 @@
+# Digilent Pmod, 12-pin, GPIO. Source: Digilent, "Digilent Pmod Interface Specification" (file version 1.3.1), revised
+# 28 Oct 2020, section 5.1 (Pmod Interface Type 1A, expanded GPIO: 1-4 IO1-IO4, 5 GND, 6 VCC, 7-10 IO5-IO8, 11 GND,
+# 12 VCC); section 3, "Power Supply" (the host powers the module; 3.3 V is the norm, a host may switch the power pins to 5 V).
+# The peripheral may use any IO pin as input, output or bidirectional, so all are bidirectional. VCC direction is set by
+# whether this connector is a host port or a module, so it is `supply` and has no fixed volts. A 12-pin module ties its
+# two GND pins and its two VCC pins together.
+description = "Digilent Pmod 12-pin, GPIO (interface type 1A)"
+
+[pins]
+"1" = { role = "bidirectional", signal = "IO1" }
+"2" = { role = "bidirectional", signal = "IO2" }
+"3" = { role = "bidirectional", signal = "IO3" }
+"4" = { role = "bidirectional", signal = "IO4" }
+"5" = { role = "ground", signal = "GND", net = "GND" }
+"6" = { role = "supply", signal = "VCC", net = "VCC" }
+"7" = { role = "bidirectional", signal = "IO5" }
+"8" = { role = "bidirectional", signal = "IO6" }
+"9" = { role = "bidirectional", signal = "IO7" }
+"10" = { role = "bidirectional", signal = "IO8" }
+"11" = { role = "ground", signal = "GND", net = "GND" }
+"12" = { role = "supply", signal = "VCC", net = "VCC" }

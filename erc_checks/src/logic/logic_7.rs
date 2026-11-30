@@ -4,7 +4,7 @@ use crate::io::switches_resistor;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
-use erc_model::{EcadPinType, NetId, PartClass, PinId};
+use erc_model::{EcadPinType, NetId, PartClass, PinId, Pull};
 use std::collections::BTreeSet;
 
 pub struct Logic7;
@@ -73,7 +73,8 @@ impl Check for Logic7 {
     /// (KiCad pin types), with a pin of another part to receive, and no resistor (or LED and resistor) up to a rail for
     /// open collectors, down to ground for open emitters. A bidirectional pin is not counted as a driver: its
     /// direction (and internal pull) needs pin roles (`NET-7`). A controller's open-drain pin that reaches no logic
-    /// input switches a resistor or leaves the board, and is left out ([`switches_resistor`]).
+    /// input switches a resistor or leaves the board, and is left out ([`switches_resistor`]). Part internals
+    /// (CFG-11) type a connector's pins (a fan's tach is open collector) and count a pull inside the mated thing.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -119,7 +120,14 @@ impl Check for Logic7 {
                     power.is_ground(m)
                 }
             };
-            if pulled(cx, n, hops, &target) {
+            // A pin on the net whose internals pull it (CFG-11: a 4-wire fan's PWM input, a module's EN)
+            let own_pull = if up { Pull::Up } else { Pull::Down };
+            let pulled_inside = pins.iter().any(|p| {
+                b.internals
+                    .role(*p)
+                    .is_some_and(|r| r.pull == Some(own_pull))
+            });
+            if pulled_inside || pulled(cx, n, hops, &target) {
                 continue;
             }
             let shown: Vec<String> = drivers.iter().map(|p| b.pin_name(*p)).collect();
@@ -176,6 +184,23 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Logic7, "logic-7_mcu_open_drain_receiver"),
             ["LOGIC-7:net /RST_R|part U1", "LOGIC-7:net /RST|part U1"]
+        );
+    }
+
+    #[test]
+    fn fan_tach_behind_a_connector() {
+        // Four 4-wire fans (pc-fan-4pin): J1, J2 by their Internals field, J4 by the project file; the tach of J1, J2
+        // and J4 only pulled down (R11, R21, R41), J3's pulled up by R30. Open-drain U2 and U3 drive the fans' PWM
+        // inputs, which the fans pull up themselves.
+        let found = crate::testing::fingerprints(&super::Logic7, "logic-7_fan_tach");
+        assert_eq!(
+            found,
+            [
+                "LOGIC-7:net /TACH1|part J1",
+                "LOGIC-7:net /TACH2|part J2",
+                "LOGIC-7:net /TACH4|part J4"
+            ],
+            "{found:?}"
         );
     }
 }

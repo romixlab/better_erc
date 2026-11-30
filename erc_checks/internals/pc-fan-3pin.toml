@@ -1,0 +1,11 @@
+# PC fan, 3-wire (tach, no PWM input). Source: Intel, "4-Wire Pulse Width Modulation (PWM) Controlled Fans Specification",
+# rev 1.3, Sep 2005, section 4.1.6 (table 1: pins 1-3 GND, 12 V, Sense) and section 2.1.3 (tach output open collector);
+# Noctua, "Noctua PWM specifications white paper", "Connectors and cables" (a 4-pin fan plugs into a 3-pin header,
+# so pins 1-3 are the same). The Intel document defines the 4-wire fan only; the 3-wire pinout is its first three pins.
+# Variant: pin 3 is the tachometer (Sense). Speed is controlled through the voltage on pin 2.
+description = "PC fan, 3-wire with tachometer (pins 1-3 of the Intel 4-wire fan pinout)"
+
+[pins]
+"1" = { role = "ground", signal = "GND", load = "inductive" }
+"2" = { role = "supply_in", volts = 12, signal = "12 V", load = "inductive" }
+"3" = { role = "open_collector", signal = "Sense" }

@@ -1,0 +1,14 @@
+# USB 2.0 Standard-A connector. Source: USB-IF, "Universal Serial Bus Specification", revision 2.0, 27 Apr 2000,
+# section 6.5.2 (table 6-1, USB connector termination assignment: 1 VBUS, 2 D-, 3 D+, 4 GND, shell shield).
+# Pin numbers as KiCad Connector:USB_A numbers them; the shield is "SH" from KiCad 10.0.4 on and "5" before.
+# The thing behind the pins is the mated plug and what sits behind it. KiCad's USB_A symbol is used both for host
+# receptacles (the mated device takes VBUS) and for plugs on devices (the mated host gives VBUS), so VBUS is `supply`.
+description = "USB 2.0 Type-A connector (KiCad Connector:USB_A numbering)"
+
+[pins]
+"1" = { role = "supply", volts = 5, signal = "VBUS" }
+"2" = { role = "bidirectional", signal = "D-" }
+"3" = { role = "bidirectional", signal = "D+" }
+"4" = { role = "ground", signal = "GND" }
+"5" = { role = "shield", signal = "Shield" }
+"SH" = { role = "shield", signal = "Shield" }

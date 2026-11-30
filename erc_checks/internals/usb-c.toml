@@ -1,0 +1,29 @@
+# USB 2.0 Type-C receptacle, 16 pins. Source: USB-IF, "Universal Serial Bus Type-C Cable and Connector Specification",
+# release 2.0, Aug 2019, section 3.2.3 (table 3-5, receptacle pin assignments for USB 2.0-only support, and its notes:
+# all VBUS pins are joined in the plug, SBU pins are not connected unless a mode needs them; the plug carries only one
+# D+/D- pair, so Dp1/Dp2 and Dn1/Dn2 are not joined by the plug).
+# Pin numbers as KiCad Connector:USB_C_Receptacle_USB2.0_16P numbers them; the shield is "SH" from KiCad 10.0.4 on and
+# "S1" before. The thing behind the pins is the mated plug and what sits behind it, a source or a sink: VBUS direction
+# is not fixed. 5 V is the default VBUS; a USB PD source may raise it after negotiation.
+# CC is bidirectional: the mated port presents Rp or Rd and may send USB PD on it.
+description = "USB 2.0 Type-C receptacle, 16 pins (KiCad Connector:USB_C_Receptacle_USB2.0_16P numbering)"
+
+[pins]
+"A1" = { role = "ground", signal = "GND", net = "GND" }
+"A12" = { role = "ground", signal = "GND", net = "GND" }
+"B1" = { role = "ground", signal = "GND", net = "GND" }
+"B12" = { role = "ground", signal = "GND", net = "GND" }
+"A4" = { role = "supply", volts = 5, signal = "VBUS", net = "VBUS" }
+"A9" = { role = "supply", volts = 5, signal = "VBUS", net = "VBUS" }
+"B4" = { role = "supply", volts = 5, signal = "VBUS", net = "VBUS" }
+"B9" = { role = "supply", volts = 5, signal = "VBUS", net = "VBUS" }
+"A5" = { role = "bidirectional", signal = "CC1" }
+"B5" = { role = "bidirectional", signal = "CC2" }
+"A6" = { role = "bidirectional", signal = "Dp1" }
+"A7" = { role = "bidirectional", signal = "Dn1" }
+"B6" = { role = "bidirectional", signal = "Dp2" }
+"B7" = { role = "bidirectional", signal = "Dn2" }
+"A8" = { role = "passive", signal = "SBU1" }
+"B8" = { role = "passive", signal = "SBU2" }
+"S1" = { role = "shield", signal = "Shield" }
+"SH" = { role = "shield", signal = "Shield" }

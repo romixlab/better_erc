@@ -1,0 +1,3 @@
+[internals.sensor-board]
+schematic = "modules/sensor-board.kicad_sch"
+description = "Sensor board with its own 3.3 V regulator"

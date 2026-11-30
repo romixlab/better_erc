@@ -1,0 +1,101 @@
+# Espressif ESP32-DevKitC V4 (ESP32-WROOM-32 family module).
+# Sources: Espressif ESP32_DevKitc_V4 schematic, rev V4, 2020-02-25, sheet 1 of 1
+# (library: datasheets/Espressif/esp32_devkitc_v4_sch.pdf), section "Connector" for J2/J3, "Power Supply", "Micro USB 5V&USB-UART";
+# esp-dev-kits documentation, ESP32-DevKitC V4 user guide, section 1.1.5 "Header Block", pp. 4-5, pin names J2/J3
+# (library: datasheets/Espressif/esp-dev-kits-en-master-esp32.pdf, release master, 2026-11-24).
+# Header designators J2 and J3 (CON19X1_2P54) as on the schematic and in the user guide.
+# Module pin numbers (no vendor numbering across both rows): 1-19 = J2 pins 1-19, 20-38 = J3 pins 1-19.
+# Power: USB VBUS -> D3 (BAT760-7) -> EXT_5V (the 5V pin); U2 AMS1117-3.3 makes VDD33 (the 3V3 pin) from EXT_5V.
+# EN: R11 10K to VDD33, C9 0.1uF to GND, EN button; also pulled low by Q1 (DTR/RTS auto-program).
+# IO0: BOOT button and Q2 (auto-program), no resistor on the board. TX/RX go to the CP2102N through R17/R18 0R.
+# D0-D3, CMD and CLK are the module's SPI flash lines. IO16/IO17 are used inside WROVER modules.
+description = "ESP32-DevKitC V4: two 19-pin rows (J2, J3), USB VBUS to 5V through a Schottky diode, AMS1117-3.3 onboard"
+
+[headers]
+J2 = { pins = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+] }
+J3 = { pins = [
+  "20",
+  "21",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "29",
+  "30",
+  "31",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+] }
+
+[pins]
+"1" = { role = "regulator_out", volts = 3.3, signal = "3V3", net = "3V3" }
+# R11 10K to VDD33.
+"2" = { role = "input", signal = "EN", pull = "up" }
+# GPIO36, input only.
+"3" = { role = "input", signal = "VP" }
+# GPIO39, input only.
+"4" = { role = "input", signal = "VN" }
+"5" = { role = "input", signal = "IO34" }
+"6" = { role = "input", signal = "IO35" }
+"7" = { role = "bidirectional", signal = "IO32" }
+"8" = { role = "bidirectional", signal = "IO33" }
+"9" = { role = "bidirectional", signal = "IO25" }
+"10" = { role = "bidirectional", signal = "IO26" }
+"11" = { role = "bidirectional", signal = "IO27" }
+"12" = { role = "bidirectional", signal = "IO14" }
+"13" = { role = "bidirectional", signal = "IO12" }
+"14" = { role = "ground", signal = "GND", net = "GND" }
+"15" = { role = "bidirectional", signal = "IO13" }
+"16" = { role = "bidirectional", signal = "D2" }
+"17" = { role = "bidirectional", signal = "D3" }
+"18" = { role = "bidirectional", signal = "CMD" }
+"19" = { role = "supply", volts = 5, signal = "5V", net = "5V" }
+"20" = { role = "ground", signal = "GND", net = "GND" }
+"21" = { role = "bidirectional", signal = "IO23" }
+"22" = { role = "bidirectional", signal = "IO22" }
+# GPIO1, U0TXD.
+"23" = { role = "bidirectional", signal = "TX" }
+# GPIO3, U0RXD.
+"24" = { role = "bidirectional", signal = "RX" }
+"25" = { role = "bidirectional", signal = "IO21" }
+"26" = { role = "ground", signal = "GND", net = "GND" }
+"27" = { role = "bidirectional", signal = "IO19" }
+"28" = { role = "bidirectional", signal = "IO18" }
+"29" = { role = "bidirectional", signal = "IO5" }
+"30" = { role = "bidirectional", signal = "IO17" }
+"31" = { role = "bidirectional", signal = "IO16" }
+"32" = { role = "bidirectional", signal = "IO4" }
+"33" = { role = "bidirectional", signal = "IO0" }
+"34" = { role = "bidirectional", signal = "IO2" }
+"35" = { role = "bidirectional", signal = "IO15" }
+"36" = { role = "bidirectional", signal = "D1" }
+"37" = { role = "bidirectional", signal = "D0" }
+"38" = { role = "bidirectional", signal = "CLK" }

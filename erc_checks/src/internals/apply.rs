@@ -1,0 +1,248 @@
+//! Writing internals into a design before a run: the roles of the pins of every part that names internals (the
+//! `Internals` field, or `[parts.REF]` in the project file), the project file's own pin roles over them, the pins
+//! joined inside each module instance, and a pin type fact for pins whose role says how they drive.
+
+use super::def::PinDef;
+use super::{FIELD, InternalsDef, Spec, builtin};
+use crate::ctx::Config;
+use erc_model::{
+    Board, Design, EcadPinType, Fact, Facts, Internals, Join, PartId, PinId, PinRole, Provenance,
+    RoleKind,
+};
+use std::borrow::Cow;
+use std::collections::{BTreeMap, BTreeSet};
+
+/// The pin type a role states, for the pins whose role says how they drive: the signal roles, and the power roles
+/// that bring power onto a net. A pin that takes power or returns it keeps its symbol's type: a fan's ground pin may
+/// sit on a switched net, which a power-input type would make a rail.
+fn pin_type(kind: RoleKind) -> Option<EcadPinType> {
+    Some(match kind {
+        RoleKind::Input => EcadPinType::Input,
+        RoleKind::Output => EcadPinType::Output,
+        RoleKind::OpenCollector => EcadPinType::OpenCollector,
+        RoleKind::Bidirectional => EcadPinType::Bidirectional,
+        RoleKind::RegulatorOut | RoleKind::SupplyOut => EcadPinType::PowerOut,
+        RoleKind::NotConnected => EcadPinType::NoConnect,
+        RoleKind::Ground
+        | RoleKind::SupplyIn
+        | RoleKind::Supply
+        | RoleKind::Passive
+        | RoleKind::Shield => return None,
+    })
+}
+
+/// An internals entry by name: the project file's, else a built-in
+fn lookup<'c>(config: &'c Config, name: &str) -> Option<&'c InternalsDef> {
+    config.internals.get(name).or_else(|| builtin::get(name))
+}
+
+/// The design with every board's internals filled, and notes on what could not be used. The design is copied only
+/// when some part names internals or the project file sets pin roles.
+pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<String>) {
+    let mut notes = Vec::new();
+    for (designator, s) in &config.parts {
+        let found: Vec<&Board> = design
+            .boards
+            .iter()
+            .filter(|b| b.part_by_designator(designator).is_some())
+            .collect();
+        if found.is_empty() {
+            notes.push(format!(
+                "project file parts.{designator}: no board has a part {designator}"
+            ));
+        }
+        for b in found {
+            let Some(part) = b.part_by_designator(designator).map(|p| b.part(p)) else {
+                continue;
+            };
+            for (key, was) in [("value", &s.value), ("footprint", &s.footprint)] {
+                let field = if key == "value" { "Value" } else { "Footprint" };
+                let now = part.field(field).unwrap_or("");
+                if let Some(was) = was
+                    && was != now
+                {
+                    notes.push(format!(
+                        "project file parts.{designator}.{key}: {designator} is now {now:?}, not {was:?}: check that its pin roles still fit"
+                    ));
+                }
+            }
+        }
+    }
+    let wanted = |b: &Board| {
+        b.parts
+            .iter()
+            .any(|p| p.field(FIELD).is_some() || config.parts.contains_key(&p.designator))
+    };
+    if !design.boards.iter().any(wanted) {
+        return (Cow::Borrowed(design), notes);
+    }
+    let mut out = design.clone();
+    for b in &mut out.boards {
+        if wanted(b) {
+            fill(b, config, &mut notes);
+        }
+    }
+    (Cow::Owned(out), notes)
+}
+
+/// The facts collected for one board
+#[derive(Default)]
+struct Collect {
+    roles: BTreeMap<PinId, Facts<PinRole>>,
+    /// Pins by instance and net
+    nets: BTreeMap<(String, String), BTreeSet<PinId>>,
+    /// The source of each instance-and-net, for its join
+    net_source: BTreeMap<(String, String), Provenance>,
+}
+
+impl Collect {
+    fn add(&mut self, pin: PinId, def: &PinDef, instance: &str, fact: Fact<()>) {
+        if let Some(net) = &def.net {
+            let key = (instance.to_owned(), net.clone());
+            self.nets.entry(key.clone()).or_default().insert(pin);
+            self.net_source
+                .entry(key)
+                .or_insert_with(|| fact.source.clone());
+        }
+        self.roles
+            .entry(pin)
+            .or_default()
+            .set(fact.map(|()| def.role.clone()));
+    }
+}
+
+/// Fills one board's internals
+fn fill(b: &mut Board, config: &Config, notes: &mut Vec<String>) {
+    let file = config.file.clone().unwrap_or_default();
+    let mut c = Collect::default();
+    let mut headers: BTreeMap<(String, String), PartId> = BTreeMap::new();
+    for (i, part) in b.parts.iter().enumerate() {
+        let id = PartId::from_index(i);
+        let own = config.parts.get(&part.designator);
+        // An entry's roles rank as internals wherever the name came from, under the project file's own pin roles
+        let (text, origin) = match (own.and_then(|s| s.internals.as_deref()), part.field(FIELD)) {
+            (Some(t), _) => (
+                t,
+                format!("project file parts.{}.internals", part.designator),
+            ),
+            (None, Some(t)) if !t.trim().is_empty() => {
+                (t, format!("{} field {FIELD}", part.designator))
+            }
+            _ => ("", String::new()),
+        };
+        if !text.is_empty() {
+            let Some(spec) = Spec::parse(text) else {
+                notes.push(format!(
+                    "{origin}: {text:?} is not name[@instance][:header], ignored"
+                ));
+                continue;
+            };
+            let Some(def) = lookup(config, &spec.name) else {
+                notes.push(format!(
+                    "{origin}: no internals {:?} (built-in or [internals] in the project file), ignored",
+                    spec.name
+                ));
+                continue;
+            };
+            let instance = match (&spec.instance, def.headers.is_empty()) {
+                (Some(i), _) => format!("{}@{i}", spec.name),
+                (None, true) => format!("{} {}", spec.name, part.designator),
+                (None, false) => spec.name.clone(),
+            };
+            let map: Option<&Vec<String>> =
+                match &spec.header {
+                    Some(h) => {
+                        let Some(list) = def.headers.get(h) else {
+                            let known: Vec<&str> = def.headers.keys().map(String::as_str).collect();
+                            notes.push(format!(
+                                "{origin}: {} has no header {h} (it has {}), ignored",
+                                spec.name,
+                                if known.is_empty() {
+                                    "none".to_owned()
+                                } else {
+                                    known.join(", ")
+                                }
+                            ));
+                            continue;
+                        };
+                        if let Some(other) = headers.insert((instance.clone(), h.clone()), id) {
+                            notes.push(format!(
+                            "{origin}: {} is also {spec}; name the instances ({}@A:{h}, {}@B:{h})",
+                            b.parts[other.index()].designator, spec.name, spec.name
+                        ));
+                        }
+                        Some(list)
+                    }
+                    None => None,
+                };
+            for pin in &part.pins {
+                let number = &b.pins[pin.index()].number;
+                let module_pin = match map {
+                    Some(list) => number
+                        .parse::<usize>()
+                        .ok()
+                        .and_then(|n| n.checked_sub(1))
+                        .and_then(|n| list.get(n)),
+                    None => Some(number),
+                };
+                let Some(module_pin) = module_pin else {
+                    continue;
+                };
+                let Some(pd) = def.pins.get(module_pin) else {
+                    continue;
+                };
+                let source = Provenance::Internals {
+                    name: spec.to_string(),
+                    pin: module_pin.clone(),
+                };
+                c.add(*pin, pd, &instance, Fact::new((), source));
+            }
+        }
+        if let Some(own) = own {
+            for (number, pd) in &own.pins {
+                let mut found = false;
+                for pin in part
+                    .pins
+                    .iter()
+                    .filter(|p| b.pins[p.index()].number == *number)
+                {
+                    found = true;
+                    let source = Provenance::ProjectFile {
+                        file: file.clone(),
+                        key: format!("parts.{}.pins.\"{number}\"", part.designator),
+                    };
+                    c.add(*pin, pd, &part.designator, Fact::new((), source));
+                }
+                if !found {
+                    notes.push(format!(
+                        "project file parts.{}.pins.\"{number}\": {} has no pin {number}",
+                        part.designator, part.designator
+                    ));
+                }
+            }
+        }
+    }
+    for (pin, facts) in &c.roles {
+        let Some(best) = facts.resolve() else {
+            continue;
+        };
+        if let Some(t) = pin_type(best.value.kind) {
+            let fact = Fact::new(t, best.source.clone()).with_rank(best.rank);
+            b.pins[pin.index()].etype.set(fact);
+        }
+    }
+    let joins = c
+        .nets
+        .into_iter()
+        .filter(|(_, pins)| pins.len() > 1)
+        .map(|(key, pins)| Join {
+            name: format!("{} {}", key.0, key.1),
+            source: c.net_source[&key].clone(),
+            pins: pins.into_iter().collect(),
+        })
+        .collect();
+    b.internals = Internals {
+        roles: c.roles,
+        joins,
+    };
+}

@@ -1,0 +1,83 @@
+# Arduino Nano (classic, ATmega328P, A000005).
+# Sources: Arduino Nano schematic "NanoV3.3", 2019-01-23, sheet 1/1 (library: datasheets/docs.arduino.cc/A000005-schematics.pdf);
+# Arduino Nano user manual A000005, modified 2026-11-19, p. 2 "Power" (VIN is pin 30, +5V is pin 27)
+# (library: datasheets/docs.arduino.cc/A000005-datasheet.pdf).
+# Header designators J1 and J2 (XXXX_STRIPNANO, 15 pins each) as on the schematic, zone A1-A2.
+# Module pin numbers: the 30-pin DIP numbering the user manual uses: 1-15 = J1 pins 1-15,
+# 16-30 = J2 pins 15 down to 1 (pin 30 = VIN, pin 27 = +5V).
+# Power: VUSB -> D1 (SS1P3L) -> +5V; IC2 LM1117IMPX-5.0 makes +5V from VIN; 3V3 comes from the FT232RL 3V3OUT pin.
+# RESET appears on J1-3 and J2-3 (one net): RP1D 1K to +5V, reset button to GND, C4 100nF to FT232RL DTR (auto-reset).
+# D0/RX and D1/TX go to the FT232RL through RP1A/RP1B 1K. D13/SCK drives LED L through RP2A 1K.
+# AREF has C1 100nF to GND. A6/A7 are ADC-only inputs on the ATmega328P (TQFP ADC6/ADC7).
+description = "Arduino Nano (ATmega328P): two 15-pin rows (J1, J2), VIN to +5V by LM1117-5.0, USB to +5V through a diode, 3V3 from the FT232RL"
+
+[headers]
+J1 = { pins = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+] }
+J2 = { pins = [
+  "30",
+  "29",
+  "28",
+  "27",
+  "26",
+  "25",
+  "24",
+  "23",
+  "22",
+  "21",
+  "20",
+  "19",
+  "18",
+  "17",
+  "16",
+] }
+
+[pins]
+"1" = { role = "bidirectional", signal = "D1/TX" }
+"2" = { role = "bidirectional", signal = "D0/RX" }
+# RP1D 1K to +5V.
+"3" = { role = "input", signal = "RESET", pull = "up", net = "RESET" }
+"4" = { role = "ground", signal = "GND", net = "GND" }
+"5" = { role = "bidirectional", signal = "D2" }
+"6" = { role = "bidirectional", signal = "D3" }
+"7" = { role = "bidirectional", signal = "D4" }
+"8" = { role = "bidirectional", signal = "D5" }
+"9" = { role = "bidirectional", signal = "D6" }
+"10" = { role = "bidirectional", signal = "D7" }
+"11" = { role = "bidirectional", signal = "D8" }
+"12" = { role = "bidirectional", signal = "D9" }
+"13" = { role = "bidirectional", signal = "D10" }
+"14" = { role = "bidirectional", signal = "D11/MOSI" }
+"15" = { role = "bidirectional", signal = "D12/MISO" }
+"16" = { role = "bidirectional", signal = "D13/SCK" }
+"17" = { role = "regulator_out", volts = 3.3, signal = "3V3", net = "3V3" }
+"18" = { role = "passive", signal = "AREF", net = "AREF" }
+"19" = { role = "bidirectional", signal = "A0" }
+"20" = { role = "bidirectional", signal = "A1" }
+"21" = { role = "bidirectional", signal = "A2" }
+"22" = { role = "bidirectional", signal = "A3" }
+"23" = { role = "bidirectional", signal = "A4" }
+"24" = { role = "bidirectional", signal = "A5" }
+"25" = { role = "passive", signal = "A6" }
+"26" = { role = "passive", signal = "A7" }
+"27" = { role = "supply", volts = 5, signal = "+5V", net = "5V" }
+# RP1D 1K to +5V.
+"28" = { role = "input", signal = "RESET", pull = "up", net = "RESET" }
+"29" = { role = "ground", signal = "GND", net = "GND" }
+# Unregulated input to the LM1117-5.0 (7-15 V per the user manual).
+"30" = { role = "supply_in", signal = "VIN", net = "VIN" }

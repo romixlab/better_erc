@@ -53,6 +53,12 @@ pub struct Config {
     /// config laid over it sets them
     #[serde(default)]
     pub units: Option<Units>,
+    /// Internals entries the project defines, by name (CFG-11)
+    #[serde(default)]
+    pub internals: BTreeMap<String, crate::internals::InternalsDef>,
+    /// What the project states about parts, by reference: internals and pin roles (CFG-11)
+    #[serde(default)]
+    pub parts: BTreeMap<String, crate::internals::PartSettings>,
 }
 
 /// The largest file a path setting may name
@@ -107,6 +113,10 @@ impl Config {
         if other.units.is_some() {
             self.units = other.units;
         }
+        self.internals
+            .extend(other.internals.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.parts
+            .extend(other.parts.iter().map(|(k, v)| (k.clone(), v.clone())));
     }
 
     /// Sets a threshold by its key: a setting of `CHECK-ID.param`, or a shared one by its own name. A key no

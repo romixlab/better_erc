@@ -30,6 +30,15 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRV-14` reports on it.
 
+### `drv-14_fan_connector`
+
+```text
+  warning    DRV-14 #64d    the inductive load on connector J1 is switched on /FAN1_LOW by Q1 with no freewheel diode, TVS or snubber: interrupting its current drives the switch into avalanche
+                            net /FAN1_LOW, part J1
+                            related: part Q1
+                            fix: a freewheel diode (fast or Schottky) across the load, or a TVS across the switch where a fast decay is needed
+```
+
 ### `drv-14_fan_header`
 
 <div class="berc-sheet" markdown>

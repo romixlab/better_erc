@@ -4,9 +4,29 @@ use crate::{Check, RunOptions, run_with};
 use erc_model::{DirFiles, ImportOptions};
 use std::path::Path;
 
-/// The fingerprints of what `check` finds on `test_schematics/sources/<schematic>.kicad_sch`, sorted
+/// The fingerprints of what `check` finds on `test_schematics/sources/<schematic>.kicad_sch`, sorted, with the
+/// project file beside it (`<schematic>.berc.toml`) when there is one
 pub fn fingerprints(check: &'static dyn Check, schematic: &str) -> Vec<String> {
-    fingerprints_with(check, schematic, &RunOptions::default())
+    fingerprints_with(check, schematic, &with_project(schematic))
+}
+
+/// The options of a run with the project file beside the test schematic (`<schematic>.berc.toml`), the defaults
+/// without one
+pub fn with_project(schematic: &str) -> RunOptions {
+    let file = format!("{schematic}.berc.toml");
+    let mut opts = RunOptions::default();
+    if let Ok(text) = std::fs::read_to_string(case_dir(schematic).join(&file)) {
+        let mut project = crate::project_file::ProjectFile::parse(&file, &text).unwrap();
+        let dir = case_dir(schematic);
+        let module = |path: &str| {
+            erc_kicad::project::read(&DirFiles(dir.clone()), path, &ImportOptions::default())
+                .map(|i| i.design.boards.into_iter().next().unwrap())
+                .map_err(|e| e.to_string())
+        };
+        project.read_schematics(&module).unwrap();
+        opts.config.overlay(&project.config);
+    }
+    opts
 }
 
 /// [`fingerprints`] with these options

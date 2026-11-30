@@ -1,0 +1,14 @@
+# Tag-Connect TC2030 footprint, SWD pinout of the TC2030-CTX cable. Source: Tag-Connect, "TC2030-CTX Plug-of-Nails Cable"
+# (TC2030-CTX_1.pdf, undated), "Connections" (6-pin TC2030 footprint: 1 VCC, 2 SWDIO/TMS, 3 nRESET, 4 SWCLK/TCK,
+# 5 GND (also connected to GNDDetect), 6 SWO/TDO; the cable maps them to the 10-pin Cortex Debug connector).
+# Seen from the debug probe behind the cable: VCC is the probe's VTref sense input; nRESET is open drain as on the
+# Cortex Debug connector (see swd-10).
+description = "Tag-Connect TC2030 (TC2030-CTX SWD cable), seen from the debug probe"
+
+[pins]
+"1" = { role = "input", signal = "VCC" }
+"2" = { role = "bidirectional", signal = "SWDIO/TMS" }
+"3" = { role = "open_collector", signal = "nRESET" }
+"4" = { role = "output", signal = "SWCLK/TCK" }
+"5" = { role = "ground", signal = "GND" }
+"6" = { role = "input", signal = "SWO/TDO" }

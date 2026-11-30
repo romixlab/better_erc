@@ -1,0 +1,114 @@
+# Espressif ESP32-S3-DevKitC-1 v1.1 (ESP32-S3-WROOM-1/1U/2 module).
+# Sources: Espressif ESP32-S3-DevKitC-1 schematic SCH_ESP32-S3-DevKitC-1_V1.1_20221130, rev V1.1, sheet 2 of 2
+# (library: datasheets/Espressif/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf), J1/J3 at the top right of sheet 2;
+# esp-dev-kits documentation, ESP32-S3-DevKitC-1 v1.1 user guide, "Header Block", pp. 7-8, pin names J1/J3
+# (library: datasheets/Espressif/esp-dev-kits-en-master-esp32s3.pdf, release master, 2026-11-24).
+# Header designators J1 and J3 (CON22X1) as on the schematic and in the user guide.
+# Module pin numbers (no vendor numbering across both rows): 1-22 = J1 pins 1-22, 23-44 = J3 pins 1-22.
+# Power: UART USB VBUS -> D1 and ESP USB VBUSB -> D7 (both 1N5819HW) -> VCC_5V (the 5V pin);
+# U2 SGM2212-3.3 makes VCC_3V3; the 3V3 pins are ESP_3V3, joined to VCC_3V3 through R24 0R.
+# RST (CHIP_PU): R5 10K to ESP_3V3, C6 1uF to GND, RST button, Q1 auto-program.
+# GPIO0: BOOT button and Q2, no resistor. GPIO38 drives the RGB LED (user guide, J3 pin 10).
+# GPIO19/GPIO20 are wired straight to the ESP USB connector J4 (D-/D+) with ESD diodes.
+# TX/RX (GPIO43/GPIO44) go to the CP2102N through R21/R22 0R.
+# GPIO35-GPIO37 are used by the octal PSRAM inside modules that have it.
+description = "ESP32-S3-DevKitC-1 v1.1: two 22-pin rows (J1, J3), both USB VBUS inputs to 5V through Schottky diodes, SGM2212-3.3 LDO onboard"
+
+[headers]
+J1 = { pins = [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "21",
+  "22",
+] }
+J3 = { pins = [
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "29",
+  "30",
+  "31",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "39",
+  "40",
+  "41",
+  "42",
+  "43",
+  "44",
+] }
+
+[pins]
+"1" = { role = "regulator_out", volts = 3.3, signal = "3V3", net = "3V3" }
+"2" = { role = "regulator_out", volts = 3.3, signal = "3V3", net = "3V3" }
+# CHIP_PU; R5 10K to ESP_3V3.
+"3" = { role = "input", signal = "RST", pull = "up" }
+"4" = { role = "bidirectional", signal = "GPIO4" }
+"5" = { role = "bidirectional", signal = "GPIO5" }
+"6" = { role = "bidirectional", signal = "GPIO6" }
+"7" = { role = "bidirectional", signal = "GPIO7" }
+"8" = { role = "bidirectional", signal = "GPIO15" }
+"9" = { role = "bidirectional", signal = "GPIO16" }
+"10" = { role = "bidirectional", signal = "GPIO17" }
+"11" = { role = "bidirectional", signal = "GPIO18" }
+"12" = { role = "bidirectional", signal = "GPIO8" }
+"13" = { role = "bidirectional", signal = "GPIO3" }
+"14" = { role = "bidirectional", signal = "GPIO46" }
+"15" = { role = "bidirectional", signal = "GPIO9" }
+"16" = { role = "bidirectional", signal = "GPIO10" }
+"17" = { role = "bidirectional", signal = "GPIO11" }
+"18" = { role = "bidirectional", signal = "GPIO12" }
+"19" = { role = "bidirectional", signal = "GPIO13" }
+"20" = { role = "bidirectional", signal = "GPIO14" }
+"21" = { role = "supply", volts = 5, signal = "5V", net = "5V" }
+"22" = { role = "ground", signal = "GND", net = "GND" }
+"23" = { role = "ground", signal = "GND", net = "GND" }
+# GPIO43, U0TXD.
+"24" = { role = "bidirectional", signal = "TX" }
+# GPIO44, U0RXD.
+"25" = { role = "bidirectional", signal = "RX" }
+"26" = { role = "bidirectional", signal = "GPIO1" }
+"27" = { role = "bidirectional", signal = "GPIO2" }
+"28" = { role = "bidirectional", signal = "GPIO42" }
+"29" = { role = "bidirectional", signal = "GPIO41" }
+"30" = { role = "bidirectional", signal = "GPIO40" }
+"31" = { role = "bidirectional", signal = "GPIO39" }
+"32" = { role = "bidirectional", signal = "GPIO38" }
+"33" = { role = "bidirectional", signal = "GPIO37" }
+"34" = { role = "bidirectional", signal = "GPIO36" }
+"35" = { role = "bidirectional", signal = "GPIO35" }
+"36" = { role = "bidirectional", signal = "GPIO0" }
+"37" = { role = "bidirectional", signal = "GPIO45" }
+"38" = { role = "bidirectional", signal = "GPIO48" }
+"39" = { role = "bidirectional", signal = "GPIO47" }
+"40" = { role = "bidirectional", signal = "GPIO21" }
+"41" = { role = "bidirectional", signal = "GPIO20" }
+"42" = { role = "bidirectional", signal = "GPIO19" }
+"43" = { role = "ground", signal = "GND", net = "GND" }
+"44" = { role = "ground", signal = "GND", net = "GND" }

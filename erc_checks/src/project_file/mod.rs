@@ -74,8 +74,41 @@ pub struct ProjectFile {
     pub waivers: Vec<Waiver>,
     /// The parts snapshot's settings (CFG-9)
     pub parts: PartsSettings,
+    /// Modules given by their own schematic, `[internals.NAME] schematic = "..."` (CFG-11), by name; read with
+    /// [`ProjectFile::read_schematics`]
+    pub schematics: BTreeMap<String, ModuleSchematic>,
     /// Keys this better_erc does not know, and other things read but not used
     pub warnings: Vec<String>,
+}
+
+/// A module whose internals are its own schematic
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ModuleSchematic {
+    /// The schematic's path relative to the project directory
+    pub file: String,
+    pub description: String,
+}
+
+impl ProjectFile {
+    /// Reads every module schematic ([`ProjectFile::schematics`]) through `import`, which opens a path relative to
+    /// the project directory, and adds its internals to the config
+    pub fn read_schematics(
+        &mut self,
+        import: &dyn Fn(&str) -> Result<erc_model::Board, String>,
+    ) -> Result<(), ProjectFileError> {
+        for (name, m) in &self.schematics {
+            let err = |message: String| ProjectFileError::Key {
+                file: self.file.clone(),
+                key: format!("internals.{}.schematic", toml_key(name)),
+                message,
+            };
+            let board = import(&m.file).map_err(|e| err(format!("{}: {e}", m.file)))?;
+            let def = crate::internals::reduce::reduce(&board, &m.description)
+                .map_err(|e| err(format!("{}: {e}", m.file)))?;
+            self.config.internals.insert(name.clone(), def);
+        }
+        Ok(())
+    }
 }
 
 /// `[parts]`: where the parts snapshot is
@@ -237,6 +270,7 @@ impl ProjectFile {
         };
         let mut waivers = Vec::new();
         let mut parts = PartsSettings::default();
+        let mut schematics = BTreeMap::new();
         for (key, v) in &table {
             match key.as_str() {
                 "nets" => read_nets(&mut r, v, &mut config.nets)?,
@@ -244,7 +278,8 @@ impl ProjectFile {
                 "checks" => read_checks(&mut r, v, &mut config)?,
                 table @ ("drawing" | "grounds") => read_settings(&mut r, table, v, &mut config)?,
                 "waiver" => waivers = read_waivers(&mut r, v)?,
-                "parts" => parts = read_parts(&mut r, v)?,
+                "parts" => parts = read_parts(&mut r, v, &mut config)?,
+                "internals" => read_internals(&mut r, v, &mut config, &mut schematics)?,
                 "report" => read_report(&mut r, v, &mut config)?,
                 _ => r.unknown(key),
             }
@@ -254,6 +289,7 @@ impl ProjectFile {
             config,
             waivers,
             parts,
+            schematics,
             warnings: r.warnings,
         })
     }
@@ -338,24 +374,135 @@ fn read_report(r: &mut Reader, v: &Value, config: &mut Config) -> Result<(), Pro
     Ok(())
 }
 
-/// `[parts]`: `lock`, a relative path inside the project directory
-fn read_parts(r: &mut Reader, v: &Value) -> Result<PartsSettings, ProjectFileError> {
+/// Whether a path stays inside the project directory: relative, no `..`
+fn inside_dir(p: &str) -> bool {
+    !p.is_empty()
+        && !std::path::Path::new(p).is_absolute()
+        && !p.split(['/', '\\']).any(|c| c == "..")
+}
+
+/// A mistake in an internals entry or a pin role, as this file's error
+fn def_err(r: &Reader, e: crate::internals::def::DefError) -> ProjectFileError {
+    r.err(&e.key, e.message)
+}
+
+/// `[internals.NAME]`: internals entries the project defines (CFG-11), in the built-ins' format; a built-in's name
+/// is refused
+fn read_internals(
+    r: &mut Reader,
+    v: &Value,
+    config: &mut Config,
+    schematics: &mut BTreeMap<String, ModuleSchematic>,
+) -> Result<(), ProjectFileError> {
+    for (name, v) in r.table("internals", v)? {
+        let path = format!("internals.{}", toml_key(name));
+        if crate::internals::Spec::parse(name)
+            .is_none_or(|s| s.instance.is_some() || s.header.is_some())
+        {
+            return Err(r.err(&path, "a name of letters, digits, `-`, `_` and `.`"));
+        }
+        if crate::internals::builtin::get(name).is_some() {
+            return Err(r.err(
+                &path,
+                format!("{name} is a built-in; give this entry another name"),
+            ));
+        }
+        let t = r.table(&path, v)?;
+        if let Some(file) = t.get("schematic") {
+            let p = format!("{path}.schematic");
+            let file = r.string(&p, file)?;
+            if !inside_dir(file) {
+                return Err(r.err(
+                    &p,
+                    format!("a path inside the project directory, not {file:?}"),
+                ));
+            }
+            let mut description = String::new();
+            for (k, v) in t {
+                match k.as_str() {
+                    "schematic" => {}
+                    "description" => r
+                        .string(&format!("{path}.{k}"), v)?
+                        .clone_into(&mut description),
+                    _ => {
+                        return Err(r.err(
+                            &format!("{path}.{k}"),
+                            "a module given by its schematic takes only schematic and description",
+                        ));
+                    }
+                }
+            }
+            schematics.insert(
+                name.to_owned(),
+                ModuleSchematic {
+                    file: file.to_owned(),
+                    description,
+                },
+            );
+            continue;
+        }
+        let def = crate::internals::InternalsDef::read(&path, t).map_err(|e| def_err(r, e))?;
+        config.internals.insert(name.to_owned(), def);
+    }
+    Ok(())
+}
+
+/// `[parts.REF]`: a part's internals and own pin roles (CFG-11)
+fn read_part(
+    r: &mut Reader,
+    path: &str,
+    v: &Value,
+) -> Result<crate::internals::PartSettings, ProjectFileError> {
+    let mut s = crate::internals::PartSettings::default();
+    for (key, v) in r.table(path, v)? {
+        let p = format!("{path}.{key}");
+        match key.as_str() {
+            "internals" => {
+                let text = r.string(&p, v)?;
+                if crate::internals::Spec::parse(text).is_none() {
+                    return Err(r.err(&p, format!("name[@instance][:header], not {text:?}")));
+                }
+                s.internals = Some(text.to_owned());
+            }
+            "value" => s.value = Some(r.string(&p, v)?.to_owned()),
+            "footprint" => s.footprint = Some(r.string(&p, v)?.to_owned()),
+            "pins" => {
+                for (n, v) in r.table(&p, v)? {
+                    let pin = crate::internals::def::read_pin(&format!("{p}.{}", toml_key(n)), v)
+                        .map_err(|e| def_err(r, e))?;
+                    s.pins.insert(n.clone(), pin);
+                }
+            }
+            _ => r.unknown(&p),
+        }
+    }
+    Ok(s)
+}
+
+/// `[parts]`: `lock`, a relative path inside the project directory; every other key is a part's reference
+fn read_parts(
+    r: &mut Reader,
+    v: &Value,
+    config: &mut Config,
+) -> Result<PartsSettings, ProjectFileError> {
     let mut parts = PartsSettings::default();
     for (key, v) in r.table("parts", v)? {
         let path = format!("parts.{key}");
         match key.as_str() {
             "lock" => {
                 let p = r.string(&path, v)?;
-                let inside = !p.is_empty()
-                    && !std::path::Path::new(p).is_absolute()
-                    && !p.split(['/', '\\']).any(|c| c == "..");
-                if !inside {
+                if !inside_dir(p) {
                     return Err(r.err(
                         &path,
                         format!("a path inside the project directory, not {p:?}"),
                     ));
                 }
                 parts.lock = Some(p.to_owned());
+            }
+            _ if v.is_table() => {
+                let path = format!("parts.{}", toml_key(key));
+                let part = read_part(r, &path, v)?;
+                config.parts.insert(key.clone(), part);
             }
             _ => r.unknown(&path),
         }

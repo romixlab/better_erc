@@ -1,0 +1,14 @@
+# SparkFun Qwiic / Adafruit STEMMA QT, JST-SH 4-pin. Sources: SparkFun, "Qwiic Connect System" page (sparkfun.com/qwiic,
+# read Nov 2026), guidelines (pinout GND / 3.3V / SDA / SCL, boards must be 3.3 V) and "What's the pinout again?";
+# SparkFun, "SparkFun Qwiic Adapter" schematic, v10, 27 Nov 2017 (J1, J3, J4: 1 GND, 2 VCC, 3 SDA, 4 SCL);
+# Adafruit, "Introducing Adafruit STEMMA QT", "Technical Specs" (same pin order; V+ is 3-5 V; the I2C device has the
+# pull-ups to V+). The SparkFun cable drawing (ACCA-1571, 2017) numbers the cable housing the other way round.
+# Either end can be controller or device, so power is `supply` and SDA/SCL are `bidirectional` with no pull: whether
+# the mated board pulls up is not fixed. volts is the Qwiic 3.3 V; STEMMA QT boards may run the same pin at 5 V.
+description = "SparkFun Qwiic / Adafruit STEMMA QT I2C, JST-SH 4-pin"
+
+[pins]
+"1" = { role = "ground", signal = "GND" }
+"2" = { role = "supply", volts = 3.3, signal = "3.3V" }
+"3" = { role = "bidirectional", signal = "SDA" }
+"4" = { role = "bidirectional", signal = "SCL" }

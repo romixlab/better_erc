@@ -1,0 +1,89 @@
+# What better_erc finds on drv-14_fan_connector.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board drv-14_fan_connector"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DRV-14"
+subjects = ["net /FAN1_LOW", "part J1"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /FAN1_GATE", "pin Q1.1"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /FAN3_GATE", "pin Q3.1"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /PWM2_GATE", "pin Q2.1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /FAN1_GATE", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /FAN3_GATE", "part Q3"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /PWM2_GATE", "part Q2"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part J1", "part J3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /FAN1_GATE", "pin Q1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /FAN3_GATE", "pin Q3.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /PWM2_GATE", "pin Q2.1"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /TACH1", "pin J1.3"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /TACH2", "pin M2.3"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /TACH3", "pin J3.3"]

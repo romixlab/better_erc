@@ -24,7 +24,8 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | `[checks]` | checks to skip, severities and thresholds |
 | `[drawing]`, `[grounds]` | settings shared by several checks and tools |
 | `[report]` | the units messages are written in |
-| `[parts]` | where the parts snapshot lives |
+| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](part-internals.md) |
+| `[internals]` | connector pinouts and modules of your own, see [Part internals](part-internals.md) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](waivers.md) |
 
 The sections below take them one at a time.
@@ -139,6 +140,16 @@ The [parts snapshot](parts.md) is `parts.lock.toml` in the project directory. To
 lock = "data/parts.lock.toml"
 ```
 
+## Pin roles of connectors and modules
+
+A part's symbol field `Internals` names the connector pinout or the module it is; `[parts.REF]` sets pin roles by reference, and `[internals.NAME]` defines a pinout of your own. [Part internals](part-internals.md) describes them.
+
+```toml
+[parts.J5]
+internals = "pc-fan-3pin"
+value = "Conn_01x03"
+```
+
 ## When the file has a mistake
 
 A file that is not valid TOML, or a key with a wrong value, stops the run with exit code 2. The message names the file and the key:
@@ -175,6 +186,9 @@ hide_defaults = "always"
 
 [parts]
 lock = "parts.lock.toml"
+[parts.J5]
+internals = "pc-fan-3pin"
+value = "Conn_01x03"
 
 [[waiver]]
 fingerprint = "I2C-1:net /SDA|part R5"

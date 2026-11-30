@@ -1,0 +1,26 @@
+# MikroElektronika mikroBUS socket, 16 pins. Source: MikroElektronika, "mikroBUS Standard Specifications", revision 2.00,
+# May 2015, page 6 "Pinout specification" (left header AN, RST, CS, SCK, MISO, MOSI, +3.3V, GND; right header PWM, INT,
+# RX, TX, SCL, SDA, +5V, GND, names seen from the mainboard) and page 11 (add-on boards label UART from their own side).
+# The standard draws the pins without numbers; 1-16 run down the left header from AN and up the right header from GND,
+# as Microchip numbers them (e.g. WBZ451HPE Curiosity board user guide, section 3.7, table 3-6).
+# Seen from the add-on (click) board: it drives AN, MISO, RX (its TX) and INT; it takes RST, CS, SCK, MOSI, TX (its RX)
+# and PWM. Click boards may use these pins as GPIO in other directions. Both GND pins are joined on the add-on board.
+description = "MikroElektronika mikroBUS socket, 16 pins, seen from the add-on board"
+
+[pins]
+"1" = { role = "output", signal = "AN" }
+"2" = { role = "input", signal = "RST" }
+"3" = { role = "input", signal = "CS" }
+"4" = { role = "input", signal = "SCK" }
+"5" = { role = "output", signal = "MISO" }
+"6" = { role = "input", signal = "MOSI" }
+"7" = { role = "supply", volts = 3.3, signal = "+3.3V" }
+"8" = { role = "ground", signal = "GND", net = "GND" }
+"9" = { role = "ground", signal = "GND", net = "GND" }
+"10" = { role = "supply", volts = 5, signal = "+5V" }
+"11" = { role = "bidirectional", signal = "SDA" }
+"12" = { role = "bidirectional", signal = "SCL" }
+"13" = { role = "input", signal = "TX" }
+"14" = { role = "output", signal = "RX" }
+"15" = { role = "output", signal = "INT" }
+"16" = { role = "input", signal = "PWM" }

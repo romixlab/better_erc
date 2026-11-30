@@ -27,6 +27,8 @@ pub enum Provenance {
     KicadProject { file: String },
     /// The better_erc project file, with the key the fact was read from
     ProjectFile { file: String, key: String },
+    /// Part internals (CFG-11) the design names on a part: a built-in or project-file entry by name, and the pin
+    Internals { name: String, pin: String },
     /// An entry of the part database
     PartDb { file: String, entry: String },
     /// The lab's part store, by its part id
@@ -53,6 +55,7 @@ impl Provenance {
         match self {
             Provenance::Manual { .. } => Rank::MANUAL,
             Provenance::ProjectFile { .. } => Rank::PROJECT,
+            Provenance::Internals { .. } => Rank::INTERNALS,
             Provenance::Schematic { .. }
             | Provenance::Netlist { .. }
             | Provenance::Board { .. }
@@ -94,6 +97,7 @@ impl Provenance {
             Provenance::Pdf { .. } => "pdf",
             Provenance::KicadProject { .. } => "pro",
             Provenance::ProjectFile { .. } => "project",
+            Provenance::Internals { .. } => "internals",
             Provenance::PartDb { .. } => "partdb",
             Provenance::Store { .. } => "store",
             Provenance::Vendor { .. } => "vendor",
@@ -116,6 +120,7 @@ impl Provenance {
             | Provenance::KicadProject { file } => vec![file],
             Provenance::Pdf { file, confidence } => vec![file, confidence.name()],
             Provenance::ProjectFile { file, key } => vec![file, key],
+            Provenance::Internals { name, pin } => vec![name, pin],
             Provenance::PartDb { file, entry } => vec![file, entry],
             Provenance::Store { part } => vec![part],
             Provenance::Vendor { name } | Provenance::Distributor { name } => vec![name],
@@ -145,6 +150,10 @@ impl Provenance {
             "project" if two => Provenance::ProjectFile {
                 file: a(0)?,
                 key: a(1)?,
+            },
+            "internals" if two => Provenance::Internals {
+                name: a(0)?,
+                pin: a(1)?,
             },
             "partdb" if two => Provenance::PartDb {
                 file: a(0)?,
@@ -214,6 +223,8 @@ impl Rank {
     pub const MANUAL: Rank = Rank(1000);
     /// The better_erc project file
     pub const PROJECT: Rank = Rank(900);
+    /// Part internals the design names on a part (CFG-11): over a generic symbol's pin types, under the project file
+    pub const INTERNALS: Rank = Rank(850);
     /// The design files themselves (schematic, board, KiCad project, netlist)
     pub const DESIGN: Rank = Rank(800);
     /// Read from a drawing rather than stated by the design: attached by position or traced from a PDF's geometry

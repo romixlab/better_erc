@@ -1,6 +1,6 @@
 //! The test schematics in `test_schematics/sources` as cases. A case is `<id>_<slug>.kicad_sch` with its sidecars:
-//! a `.theme.json` colour theme, a `.parts.lock.toml` parts snapshot and a `.settings` file of `KEY=VALUE` lines as
-//! `--set` takes them. A case that needs a KiCad project of its own lives in a directory `<id>_<slug>/`. The spec
+//! a `.theme.json` colour theme, a `.parts.lock.toml` parts snapshot, a `.berc.toml` project file and a `.settings`
+//! file of `KEY=VALUE` lines as `--set` takes them. A case that needs a KiCad project of its own lives in a directory `<id>_<slug>/`. The spec
 //! test (`tests/schematics.rs`) runs each case against its `.expect.toml`; the book shows each case on its check's
 //! page.
 
@@ -117,7 +117,7 @@ impl Case {
         }
     }
 
-    /// The run options its sidecars give: colour theme, parts snapshot, settings
+    /// The run options its sidecars give: colour theme, parts snapshot, project file, settings
     ///
     /// # Errors
     /// When a sidecar cannot be read or does not parse.
@@ -131,6 +131,30 @@ impl Case {
             let file = format!("{}.parts.lock.toml", self.name);
             let lock = erc_parts::PartsLock::parse(&file, &text).map_err(CaseError::Parts)?;
             opts.parts = Some(std::sync::Arc::new(lock));
+        }
+        if let Some(text) = self.sidecar(".berc.toml")? {
+            let file = format!("{}.berc.toml", self.name);
+            let mut project = erc_checks::project_file::ProjectFile::parse(&file, &text)
+                .map_err(|e| CaseError::Setting(e.to_string()))?;
+            let module = |path: &str| {
+                erc_kicad::project::read(
+                    &DirFiles(self.dir.clone()),
+                    path,
+                    &ImportOptions::default(),
+                )
+                .map_err(|e| e.to_string())
+                .and_then(|i| {
+                    i.design
+                        .boards
+                        .into_iter()
+                        .next()
+                        .ok_or_else(|| "no board".to_owned())
+                })
+            };
+            project
+                .read_schematics(&module)
+                .map_err(|e| CaseError::Setting(e.to_string()))?;
+            opts.config.overlay(&project.config);
         }
         if let Some(text) = self.sidecar(".settings")? {
             for line in text.lines().filter(|l| !l.trim().is_empty()) {
