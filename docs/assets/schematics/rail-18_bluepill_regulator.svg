@@ -1,0 +1,437 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="277.03mm" height="62.41mm" viewBox="1154 -818 27703 6241" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_1</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_2</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="c">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_3</text>
+<text x="-110" y="-36" class="c">3</text>
+</g>
+</g>
+<g id="d">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_4</text>
+<text x="-110" y="-36" class="c">4</text>
+</g>
+</g>
+<g id="e">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_5</text>
+<text x="-110" y="-36" class="c">5</text>
+</g>
+</g>
+<g id="f">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_6</text>
+<text x="-110" y="-36" class="c">6</text>
+</g>
+</g>
+<g id="g">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_7</text>
+<text x="-110" y="-36" class="c">7</text>
+</g>
+</g>
+<g id="h">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="63" class="b">Pin_8</text>
+<text x="-110" y="-36" class="c">8</text>
+</g>
+</g>
+<g id="i">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_9</text>
+<text x="-110" y="-36" class="c">9</text>
+</g>
+</g>
+<g id="j">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_10</text>
+<text x="-110" y="-36" class="c">10</text>
+</g>
+</g>
+<g id="k">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_11</text>
+<text x="-110" y="-36" class="c">11</text>
+</g>
+</g>
+<g id="l">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_12</text>
+<text x="-110" y="-36" class="c">12</text>
+</g>
+</g>
+<g id="m">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_13</text>
+<text x="-110" y="-36" class="c">13</text>
+</g>
+</g>
+<g id="n">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="63" class="b">Pin_14</text>
+<text x="-110" y="-36" class="c">14</text>
+</g>
+</g>
+<g id="o">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_15</text>
+<text x="-110" y="-36" class="c">15</text>
+</g>
+</g>
+<g id="p">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_16</text>
+<text x="-110" y="-36" class="c">16</text>
+</g>
+</g>
+<g id="q">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_17</text>
+<text x="-110" y="-36" class="c">17</text>
+</g>
+</g>
+<g id="r">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_18</text>
+<text x="-110" y="-36" class="c">18</text>
+</g>
+</g>
+<g id="s">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_19</text>
+<text x="-110" y="-36" class="c">19</text>
+</g>
+</g>
+<g id="t">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="e">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="u">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="e">+5V</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+5V</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="v">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="w">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VO</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="x">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M2032 4953h-254m20574 0h-254m5334 0h-254m-20066 0h-254M12192 2794h-254m5842 0v127M2032 4953h-254M17780 2794v127M12192 2794h-254M7112 4953h-254m20574 0h-254m-4826 0h-254"/>
+<use href="#a" x="2032" y="127"/>
+<use href="#b" x="2032" y="381"/>
+<use href="#c" x="2032" y="635"/>
+<use href="#d" x="2032" y="889"/>
+<use href="#e" x="2032" y="1143"/>
+<use href="#f" x="2032" y="1397"/>
+<use href="#g" x="2032" y="1651"/>
+<use href="#h" x="2032" y="1905"/>
+<use href="#i" x="2032" y="2159"/>
+<use href="#j" x="2032" y="2413"/>
+<use href="#k" x="2032" y="2667"/>
+<use href="#l" x="2032" y="2921"/>
+<use href="#m" x="2032" y="3175"/>
+<use href="#n" x="2032" y="3429"/>
+<use href="#o" x="2032" y="3683"/>
+<use href="#p" x="2032" y="3937"/>
+<use href="#q" x="2032" y="4191"/>
+<use href="#r" x="2032" y="4445"/>
+<use href="#s" x="2032" y="4699"/>
+<use href="#a" x="22352" y="127"/>
+<use href="#b" x="22352" y="381"/>
+<use href="#c" x="22352" y="635"/>
+<use href="#d" x="22352" y="889"/>
+<use href="#e" x="22352" y="1143"/>
+<use href="#f" x="22352" y="1397"/>
+<use href="#g" x="22352" y="1651"/>
+<use href="#h" x="22352" y="1905"/>
+<use href="#i" x="22352" y="2159"/>
+<use href="#j" x="22352" y="2413"/>
+<use href="#k" x="22352" y="2667"/>
+<use href="#l" x="22352" y="2921"/>
+<use href="#m" x="22352" y="3175"/>
+<use href="#n" x="22352" y="3429"/>
+<use href="#o" x="22352" y="3683"/>
+<use href="#p" x="22352" y="3937"/>
+<use href="#q" x="22352" y="4191"/>
+<use href="#r" x="22352" y="4445"/>
+<use href="#s" x="22352" y="4699"/>
+<use href="#a" x="27432" y="127"/>
+<use href="#b" x="27432" y="381"/>
+<use href="#c" x="27432" y="635"/>
+<use href="#d" x="27432" y="889"/>
+<use href="#e" x="27432" y="1143"/>
+<use href="#f" x="27432" y="1397"/>
+<use href="#g" x="27432" y="1651"/>
+<use href="#h" x="27432" y="1905"/>
+<use href="#i" x="27432" y="2159"/>
+<use href="#j" x="27432" y="2413"/>
+<use href="#k" x="27432" y="2667"/>
+<use href="#l" x="27432" y="2921"/>
+<use href="#m" x="27432" y="3175"/>
+<use href="#n" x="27432" y="3429"/>
+<use href="#o" x="27432" y="3683"/>
+<use href="#p" x="27432" y="3937"/>
+<use href="#q" x="27432" y="4191"/>
+<use href="#r" x="27432" y="4445"/>
+<use href="#s" x="27432" y="4699"/>
+<use href="#t" x="27178" y="4699"/>
+<use href="#t" x="22098" y="381"/>
+<use href="#u" x="11938" y="2794"/>
+<use href="#a" x="7112" y="127"/>
+<use href="#b" x="7112" y="381"/>
+<use href="#c" x="7112" y="635"/>
+<use href="#d" x="7112" y="889"/>
+<use href="#e" x="7112" y="1143"/>
+<use href="#f" x="7112" y="1397"/>
+<use href="#g" x="7112" y="1651"/>
+<use href="#h" x="7112" y="1905"/>
+<use href="#i" x="7112" y="2159"/>
+<use href="#j" x="7112" y="2413"/>
+<use href="#k" x="7112" y="2667"/>
+<use href="#l" x="7112" y="2921"/>
+<use href="#m" x="7112" y="3175"/>
+<use href="#n" x="7112" y="3429"/>
+<use href="#o" x="7112" y="3683"/>
+<use href="#p" x="7112" y="3937"/>
+<use href="#q" x="7112" y="4191"/>
+<use href="#r" x="7112" y="4445"/>
+<use href="#s" x="7112" y="4699"/>
+<use href="#t" x="6858" y="4699"/>
+<use href="#v" x="12192" y="2286"/>
+<use href="#w" x="12192" y="2540"/>
+<use href="#t" x="11938" y="2286"/>
+<use href="#t" x="6858" y="4953"/>
+<use href="#u" x="22098" y="635"/>
+<use href="#t" x="17780" y="2921"/>
+<use href="#x" x="17780" y="2286"/>
+<use href="#u" x="1778" y="635"/>
+<use href="#t" x="1778" y="381"/>
+<use href="#a" x="2032" y="127"/>
+<use href="#b" x="2032" y="381"/>
+<use href="#c" x="2032" y="635"/>
+<use href="#d" x="2032" y="889"/>
+<use href="#e" x="2032" y="1143"/>
+<use href="#f" x="2032" y="1397"/>
+<use href="#g" x="2032" y="1651"/>
+<use href="#h" x="2032" y="1905"/>
+<use href="#i" x="2032" y="2159"/>
+<use href="#j" x="2032" y="2413"/>
+<use href="#k" x="2032" y="2667"/>
+<use href="#l" x="2032" y="2921"/>
+<use href="#m" x="2032" y="3175"/>
+<use href="#n" x="2032" y="3429"/>
+<use href="#o" x="2032" y="3683"/>
+<use href="#p" x="2032" y="3937"/>
+<use href="#q" x="2032" y="4191"/>
+<use href="#r" x="2032" y="4445"/>
+<use href="#s" x="2032" y="4699"/>
+<use href="#x" x="17780" y="2286"/>
+<use href="#v" x="12192" y="2286"/>
+<use href="#w" x="12192" y="2540"/>
+<use href="#a" x="7112" y="127"/>
+<use href="#b" x="7112" y="381"/>
+<use href="#c" x="7112" y="635"/>
+<use href="#d" x="7112" y="889"/>
+<use href="#e" x="7112" y="1143"/>
+<use href="#f" x="7112" y="1397"/>
+<use href="#g" x="7112" y="1651"/>
+<use href="#h" x="7112" y="1905"/>
+<use href="#i" x="7112" y="2159"/>
+<use href="#j" x="7112" y="2413"/>
+<use href="#k" x="7112" y="2667"/>
+<use href="#l" x="7112" y="2921"/>
+<use href="#m" x="7112" y="3175"/>
+<use href="#n" x="7112" y="3429"/>
+<use href="#o" x="7112" y="3683"/>
+<use href="#p" x="7112" y="3937"/>
+<use href="#q" x="7112" y="4191"/>
+<use href="#r" x="7112" y="4445"/>
+<use href="#s" x="7112" y="4699"/>
+<use href="#a" x="27432" y="127"/>
+<use href="#b" x="27432" y="381"/>
+<use href="#c" x="27432" y="635"/>
+<use href="#d" x="27432" y="889"/>
+<use href="#e" x="27432" y="1143"/>
+<use href="#f" x="27432" y="1397"/>
+<use href="#g" x="27432" y="1651"/>
+<use href="#h" x="27432" y="1905"/>
+<use href="#i" x="27432" y="2159"/>
+<use href="#j" x="27432" y="2413"/>
+<use href="#k" x="27432" y="2667"/>
+<use href="#l" x="27432" y="2921"/>
+<use href="#m" x="27432" y="3175"/>
+<use href="#n" x="27432" y="3429"/>
+<use href="#o" x="27432" y="3683"/>
+<use href="#p" x="27432" y="3937"/>
+<use href="#q" x="27432" y="4191"/>
+<use href="#r" x="27432" y="4445"/>
+<use href="#s" x="27432" y="4699"/>
+<use href="#a" x="22352" y="127"/>
+<use href="#b" x="22352" y="381"/>
+<use href="#c" x="22352" y="635"/>
+<use href="#d" x="22352" y="889"/>
+<use href="#e" x="22352" y="1143"/>
+<use href="#f" x="22352" y="1397"/>
+<use href="#g" x="22352" y="1651"/>
+<use href="#h" x="22352" y="1905"/>
+<use href="#i" x="22352" y="2159"/>
+<use href="#j" x="22352" y="2413"/>
+<use href="#k" x="22352" y="2667"/>
+<use href="#l" x="22352" y="2921"/>
+<use href="#m" x="22352" y="3175"/>
+<use href="#n" x="22352" y="3429"/>
+<use href="#o" x="22352" y="3683"/>
+<use href="#p" x="22352" y="3937"/>
+<use href="#q" x="22352" y="4191"/>
+<use href="#r" x="22352" y="4445"/>
+<use href="#s" x="22352" y="4699"/>
+<g transform="scale(1.15 1)">
+<text x="1811" y="5017" class="b">Pin_20</text>
+<text x="1657" y="4917" class="c">20</text>
+<text x="2209" y="2604" class="d">J2</text>
+<text x="2209" y="2604" textLength="959" lengthAdjust="spacingAndGlyphs" class="e">BluePill_P4</text>
+<text x="19481" y="5017" class="b">Pin_20</text>
+<text x="19326" y="4917" class="c">20</text>
+<text x="19878" y="2604" class="d">J4</text>
+<text x="19878" y="2604" textLength="959" lengthAdjust="spacingAndGlyphs" class="e">BluePill_P4</text>
+<text x="23898" y="5017" class="b">Pin_20</text>
+<text x="23743" y="4917" class="c">20</text>
+<text x="24296" y="2604" class="d">J5</text>
+<text x="24296" y="2604" textLength="959" lengthAdjust="spacingAndGlyphs" class="e">BluePill_P3</text>
+<text x="6229" y="5017" class="b">Pin_20</text>
+<text x="6074" y="4917" class="c">20</text>
+<text x="6626" y="2604" class="d">J3</text>
+<text x="6626" y="2604" textLength="959" lengthAdjust="spacingAndGlyphs" class="e">BluePill_P3</text>
+<text x="10646" y="2858" class="b">VI</text>
+<text x="10491" y="2758" class="c">3</text>
+<text x="11043" y="2604" class="d">U1</text>
+<text x="11043" y="2604" textLength="1164" lengthAdjust="spacingAndGlyphs" class="e">AMS1117-3.3</text>
+<text x="15461" y="2604" class="d">C1</text>
+<text x="15461" y="2604" class="e">10u</text>
+<text x="1546" y="191" class="e">+3V3</text>
+<text x="5963" y="4474" class="d">3V3_EXT</text>
+<text x="15461" y="2188" class="d">3V3_EXT</text>
+<text x="10381" y="2569" class="d">3V3_EXT</text>
+<text x="19216" y="156" class="d">3V3_B</text>
+<text x="23633" y="4474" class="d">3V3_B</text>
+<text x="1546" y="4982" class="d">LED</text>
+<text x="2209" y="2604" class="d">J2</text>
+<text x="2209" y="2604" textLength="959" lengthAdjust="spacingAndGlyphs" class="e">BluePill_P4</text>
+<text x="1811" y="5017" class="b">Pin_20</text>
+<text x="1657" y="4917" class="c">20</text>
+<text x="1546" y="191" class="e">+3V3</text>
+<text x="1546" y="445" class="e">GND</text>
+<text x="1546" y="699" class="e">+5V</text>
+<text x="15461" y="2604" class="d">C1</text>
+<text x="15461" y="2604" class="e">10u</text>
+<text x="15461" y="2985" class="e">GND</text>
+<text x="19216" y="699" class="e">+5V</text>
+<text x="5963" y="5017" class="e">GND</text>
+<text x="10381" y="2350" class="e">GND</text>
+<text x="11043" y="2604" class="d">U1</text>
+<text x="11043" y="2604" textLength="1164" lengthAdjust="spacingAndGlyphs" class="e">AMS1117-3.3</text>
+<text x="10646" y="2858" class="b">VI</text>
+<text x="10491" y="2758" class="c">3</text>
+<text x="5963" y="4763" class="e">GND</text>
+<text x="6626" y="2604" class="d">J3</text>
+<text x="6626" y="2604" textLength="959" lengthAdjust="spacingAndGlyphs" class="e">BluePill_P3</text>
+<text x="6229" y="5017" class="b">Pin_20</text>
+<text x="6074" y="4917" class="c">20</text>
+<text x="10381" y="2858" class="e">+5V</text>
+<text x="19216" y="445" class="e">GND</text>
+<text x="23633" y="4763" class="e">GND</text>
+<text x="24296" y="2604" class="d">J5</text>
+<text x="24296" y="2604" textLength="959" lengthAdjust="spacingAndGlyphs" class="e">BluePill_P3</text>
+<text x="23898" y="5017" class="b">Pin_20</text>
+<text x="23743" y="4917" class="c">20</text>
+<text x="19878" y="2604" class="d">J4</text>
+<text x="19878" y="2604" textLength="959" lengthAdjust="spacingAndGlyphs" class="e">BluePill_P4</text>
+<text x="19481" y="5017" class="b">Pin_20</text>
+<text x="19326" y="4917" class="c">20</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-2485" y="17744" class="c">2</text>
+<text x="-66" y="1842" class="b">+3V3</text>
+<text x="-110" y="1742" class="c">1</text>
+<text x="-66" y="1842" class="b">+3V3</text>
+<text x="-110" y="1742" class="c">1</text>
+<text x="-287" y="1842" class="b">GND</text>
+<text x="-331" y="1742" class="c">1</text>
+<text x="-508" y="1842" class="b">+5V</text>
+<text x="-552" y="1742" class="c">1</text>
+<text x="-2485" y="17744" class="c">2</text>
+<text x="-2496" y="17844" class="b">GND</text>
+<text x="-2540" y="17744" class="c">1</text>
+<text x="-508" y="22162" class="b">+5V</text>
+<text x="-552" y="22062" class="c">1</text>
+<text x="-4263" y="6922" class="b">GND</text>
+<text x="-4307" y="6822" class="c">1</text>
+<text x="-1943" y="12002" class="b">GND</text>
+<text x="-1988" y="11902" class="c">1</text>
+<text x="-4042" y="6922" class="b">GND</text>
+<text x="-4086" y="6822" class="c">1</text>
+<text x="-2385" y="12002" class="b">+5V</text>
+<text x="-2430" y="11902" class="c">1</text>
+<text x="-287" y="22162" class="b">GND</text>
+<text x="-331" y="22062" class="c">1</text>
+<text x="-4042" y="27242" class="b">GND</text>
+<text x="-4086" y="27142" class="c">1</text>
+</g>
+</svg>

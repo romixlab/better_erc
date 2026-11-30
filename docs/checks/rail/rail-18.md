@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rail-18_bluepill_regulator`
 
+<div class="berc-sheet" markdown>
+![The test schematic rail-18_bluepill_regulator](../../assets/schematics/rail-18_bluepill_regulator.svg#only-light){ width="2216" }
+![The test schematic rail-18_bluepill_regulator](../../assets/schematics/rail-18_bluepill_regulator-dark.svg#only-dark){ width="2216" }
+</div>
+
 ```text
   error      RAIL-18 #8qb   the outputs of J3 and U1 all drive /3V3_EXT: parallel regulators fight, the higher one takes the load
                             net /3V3_EXT, part J3, part U1
@@ -39,6 +44,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `rail-18_module_schematic`
+
+<div class="berc-sheet" markdown>
+![The test schematic rail-18_module_schematic](../../assets/schematics/rail-18_module_schematic.svg#only-light){ width="1451" }
+![The test schematic rail-18_module_schematic](../../assets/schematics/rail-18_module_schematic-dark.svg#only-dark){ width="1451" }
+</div>
 
 ```text
   error      RAIL-18 #n70   the outputs of J5 and U3 all drive /3V3_SENSOR: parallel regulators fight, the higher one takes the load

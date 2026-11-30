@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `drv-14_fan_connector`
 
+<div class="berc-sheet" markdown>
+![The test schematic drv-14_fan_connector](../../assets/schematics/drv-14_fan_connector.svg#only-light){ width="2220" }
+![The test schematic drv-14_fan_connector](../../assets/schematics/drv-14_fan_connector-dark.svg#only-dark){ width="2220" }
+</div>
+
 ```text
   warning    DRV-14 #64d    the inductive load on connector J1 is switched on /FAN1_LOW by Q1 with no freewheel diode, TVS or snubber: interrupting its current drives the switch into avalanche
                             net /FAN1_LOW, part J1

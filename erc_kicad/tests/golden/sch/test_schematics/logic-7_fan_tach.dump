@@ -1,0 +1,375 @@
+board logic-7_fan_tach
+label / local PWM1 at 17.78,29.21 net /PWM1
+label / local PWM1 at 68.58,153.67 net /PWM1
+label / local PWM2 at 119.38,153.67 net /PWM2
+label / local PWM2 at 170.18,29.21 net /PWM2
+label / local PWM3 at 17.78,92.71 net /PWM3
+label / local PWM4 at 170.18,92.71 net /PWM4
+label / local PWM_DRV at 17.78,153.67 net /PWM_DRV
+label / local PWM_DRV at 68.58,148.59 net /PWM_DRV
+label / local PWM_DRV at 119.38,148.59 net /PWM_DRV
+label / local TACH1 at 17.78,26.67 net /TACH1
+label / local TACH1 at 76.2,21.59 net /TACH1
+label / local TACH1 at 127,21.59 net /TACH1
+label / local TACH1_MCU at 17.78,143.51 net /TACH1_MCU
+label / local TACH1_MCU at 76.2,29.21 net /TACH1_MCU
+label / local TACH2 at 170.18,26.67 net /TACH2
+label / local TACH2 at 228.6,21.59 net /TACH2
+label / local TACH2 at 279.4,21.59 net /TACH2
+label / local TACH2_MCU at 17.78,146.05 net /TACH2_MCU
+label / local TACH2_MCU at 228.6,29.21 net /TACH2_MCU
+label / local TACH3 at 17.78,90.17 net /TACH3
+label / local TACH3 at 76.2,85.09 net /TACH3
+label / local TACH3 at 127,85.09 net /TACH3
+label / local TACH3_MCU at 17.78,148.59 net /TACH3_MCU
+label / local TACH3_MCU at 127,92.71 net /TACH3_MCU
+label / local TACH4 at 170.18,90.17 net /TACH4
+label / local TACH4 at 228.6,85.09 net /TACH4
+label / local TACH4 at 279.4,85.09 net /TACH4
+label / local TACH4_MCU at 17.78,151.13 net /TACH4_MCU
+label / local TACH4_MCU at 228.6,92.71 net /TACH4_MCU
+label / power +3V3 at 17.78,158.75 net +3V3
+label / power +3V3 at 68.58,156.21 net +3V3
+label / power +3V3 at 76.2,92.71 net +3V3
+label / power +3V3 at 119.38,156.21 net +3V3
+label / power +12V at 17.78,24.13 net +12V
+label / power +12V at 17.78,87.63 net +12V
+label / power +12V at 170.18,24.13 net +12V
+label / power +12V at 170.18,87.63 net +12V
+label / power GND at 17.78,21.59 net GND
+label / power GND at 17.78,85.09 net GND
+label / power GND at 17.78,161.29 net GND
+label / power GND at 68.58,151.13 net GND
+label / power GND at 119.38,151.13 net GND
+label / power GND at 127,29.21 net GND
+label / power GND at 170.18,21.59 net GND
+label / power GND at 170.18,85.09 net GND
+label / power GND at 279.4,29.21 net GND
+label / power GND at 279.4,92.71 net GND
+net +3V3 class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net +3V3 kind power
+net +12V class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net +12V kind power
+net /PWM1 class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /PWM1 kind named
+net /PWM2 class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /PWM2 kind named
+net /PWM3 class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /PWM3 kind named
+net /PWM4 class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /PWM4 kind named
+net /PWM_DRV class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /PWM_DRV kind named
+net /TACH1 class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /TACH1 kind named
+net /TACH1_MCU class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /TACH1_MCU kind named
+net /TACH2 class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /TACH2 kind named
+net /TACH2_MCU class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /TACH2_MCU kind named
+net /TACH3 class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /TACH3 kind named
+net /TACH3_MCU class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /TACH3_MCU kind named
+net /TACH4 class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /TACH4 kind named
+net /TACH4_MCU class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net /TACH4_MCU kind named
+net GND class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-PA5-Pad7) class = Default @ sch logic-7_fan_tach.kicad_sch note "effective net class"
+net unconnected-(U1-PA5-Pad7) kind unconnected
+part J1 field Internals = pc-fan-4pin @ sch logic-7_fan_tach.kicad_sch
+part J1 field Value = FAN1 @ sch logic-7_fan_tach.kicad_sch
+part J1 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part J1 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part J1 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part J1 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part J1 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J1 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000001 line 100 at 25.4,25.4 rot 0
+part J1 value = text FAN1 @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part J2 field Internals = pc-fan-4pin @ sch logic-7_fan_tach.kicad_sch
+part J2 field Value = FAN2 @ sch logic-7_fan_tach.kicad_sch
+part J2 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part J2 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part J2 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part J2 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J2 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000017 line 153 at 177.8,25.4 rot 0
+part J2 value = text FAN2 @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part J3 field Internals = pc-fan-4pin @ sch logic-7_fan_tach.kicad_sch
+part J3 field Value = FAN3 @ sch logic-7_fan_tach.kicad_sch
+part J3 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part J3 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part J3 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part J3 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part J3 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J3 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-00000000002d line 206 at 25.4,88.9 rot 0
+part J3 value = text FAN3 @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part J4 field Value = Conn_01x04 @ sch logic-7_fan_tach.kicad_sch
+part J4 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part J4 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part J4 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part J4 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part J4 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J4 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000043 line 259 at 177.8,88.9 rot 0
+part J4 value = text Conn_01x04 @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part R10 field Value = 1k @ sch logic-7_fan_tach.kicad_sch
+part R10 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part R10 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part R10 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part R10 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-00000000000c line 127 at 76.2,25.4 rot 0
+part R10 value = text 1k @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part R11 field Value = 10k @ sch logic-7_fan_tach.kicad_sch
+part R11 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part R11 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part R11 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part R11 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000011 line 137 at 127,25.4 rot 0
+part R11 value = text 10k @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part R20 field Value = 1k @ sch logic-7_fan_tach.kicad_sch
+part R20 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part R20 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part R20 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part R20 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part R20 lib Device:R sheet / symbol Device:R
+part R20 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000022 line 180 at 228.6,25.4 rot 0
+part R20 value = text 1k @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part R21 field Value = 10k @ sch logic-7_fan_tach.kicad_sch
+part R21 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part R21 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part R21 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part R21 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part R21 lib Device:R sheet / symbol Device:R
+part R21 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000027 line 190 at 279.4,25.4 rot 0
+part R21 value = text 10k @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part R30 field Value = 10k @ sch logic-7_fan_tach.kicad_sch
+part R30 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part R30 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part R30 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part R30 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part R30 lib Device:R sheet / symbol Device:R
+part R30 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000038 line 233 at 76.2,88.9 rot 0
+part R30 value = text 10k @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part R31 field Value = 1k @ sch logic-7_fan_tach.kicad_sch
+part R31 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part R31 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part R31 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part R31 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part R31 lib Device:R sheet / symbol Device:R
+part R31 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-00000000003e line 249 at 127,88.9 rot 0
+part R31 value = text 1k @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part R40 field Value = 1k @ sch logic-7_fan_tach.kicad_sch
+part R40 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part R40 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part R40 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part R40 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part R40 lib Device:R sheet / symbol Device:R
+part R40 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-00000000004e line 285 at 228.6,88.9 rot 0
+part R40 value = text 1k @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part R41 field Value = 10k @ sch logic-7_fan_tach.kicad_sch
+part R41 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part R41 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part R41 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part R41 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part R41 lib Device:R sheet / symbol Device:R
+part R41 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000053 line 295 at 279.4,88.9 rot 0
+part R41 value = text 10k @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part U1 field Value = STM32F030F4P6 @ sch logic-7_fan_tach.kicad_sch
+part U1 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part U1 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part U1 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part U1 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part U1 lib MCU_ST_STM32F0:STM32F030F4Px sheet / symbol MCU_ST_STM32F0:STM32F030F4Px
+part U1 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000059 line 311 at 25.4,152.4 rot 0
+part U1 value = text STM32F030F4P6 @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part U2 field Value = 74LVC1G07 @ sch logic-7_fan_tach.kicad_sch
+part U2 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part U2 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part U2 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part U2 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part U2 lib 74xGxx:74LVC1G07 sheet / symbol 74xGxx:74LVC1G07
+part U2 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-00000000006b line 344 at 76.2,152.4 rot 0
+part U2 value = text 74LVC1G07 @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+part U3 field Value = 74LVC1G07 @ sch logic-7_fan_tach.kicad_sch
+part U3 flag dnp = no @ sch logic-7_fan_tach.kicad_sch
+part U3 flag exclude_from_sim = no @ sch logic-7_fan_tach.kicad_sch
+part U3 flag in_bom = yes @ sch logic-7_fan_tach.kicad_sch
+part U3 flag on_board = yes @ sch logic-7_fan_tach.kicad_sch
+part U3 lib 74xGxx:74LVC1G07 sheet / symbol 74xGxx:74LVC1G07
+part U3 unit 1 sheet / uuid 1a7e0f00-0000-4000-8000-000000000076 line 370 at 127,152.4 rot 0
+part U3 value = text 74LVC1G07 @ sch logic-7_fan_tach.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net GND
+pin J1 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +12V
+pin J1 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /TACH1
+pin J1 3 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /PWM1
+pin J1 4 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J2 1 name Pin_1 unit 1 net GND
+pin J2 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J2 2 name Pin_2 unit 1 net +12V
+pin J2 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /TACH2
+pin J2 3 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /PWM2
+pin J2 4 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J3 1 name Pin_1 unit 1 net GND
+pin J3 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J3 2 name Pin_2 unit 1 net +12V
+pin J3 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /TACH3
+pin J3 3 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J3 4 name Pin_4 unit 1 net /PWM3
+pin J3 4 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J4 1 name Pin_1 unit 1 net GND
+pin J4 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J4 2 name Pin_2 unit 1 net +12V
+pin J4 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J4 3 name Pin_3 unit 1 net /TACH4
+pin J4 3 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin J4 4 name Pin_4 unit 1 net /PWM4
+pin J4 4 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R10 1 name "" unit 1 net /TACH1
+pin R10 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R10 2 name "" unit 1 net /TACH1_MCU
+pin R10 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R11 1 name "" unit 1 net /TACH1
+pin R11 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R11 2 name "" unit 1 net GND
+pin R11 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R20 1 name "" unit 1 net /TACH2
+pin R20 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R20 2 name "" unit 1 net /TACH2_MCU
+pin R20 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R21 1 name "" unit 1 net /TACH2
+pin R21 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R21 2 name "" unit 1 net GND
+pin R21 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R30 1 name "" unit 1 net /TACH3
+pin R30 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R30 2 name "" unit 1 net +3V3
+pin R30 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R31 1 name "" unit 1 net /TACH3
+pin R31 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R31 2 name "" unit 1 net /TACH3_MCU
+pin R31 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R40 1 name "" unit 1 net /TACH4
+pin R40 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R40 2 name "" unit 1 net /TACH4_MCU
+pin R40 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R41 1 name "" unit 1 net /TACH4
+pin R41 1 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin R41 2 name "" unit 1 net GND
+pin R41 2 type = passive @ sch logic-7_fan_tach.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch logic-7_fan_tach.kicad_sch
+pin U1 2 name PA0 unit 1 net /TACH1_MCU
+pin U1 2 type = bidirectional @ sch logic-7_fan_tach.kicad_sch
+pin U1 3 name PA1 unit 1 net /TACH2_MCU
+pin U1 3 type = bidirectional @ sch logic-7_fan_tach.kicad_sch
+pin U1 4 name PA2 unit 1 net /TACH3_MCU
+pin U1 4 type = bidirectional @ sch logic-7_fan_tach.kicad_sch
+pin U1 5 name PA3 unit 1 net /TACH4_MCU
+pin U1 5 type = bidirectional @ sch logic-7_fan_tach.kicad_sch
+pin U1 6 name PA4 unit 1 net /PWM_DRV
+pin U1 6 type = bidirectional @ sch logic-7_fan_tach.kicad_sch
+pin U1 7 name PA5 unit 1 net unconnected-(U1-PA5-Pad7)
+pin U1 7 type = bidirectional @ sch logic-7_fan_tach.kicad_sch
+pin U1 8 name VSS unit 1 net GND
+pin U1 8 type = power_in @ sch logic-7_fan_tach.kicad_sch
+pin U2 2 name A unit 1 net /PWM_DRV
+pin U2 2 type = input @ sch logic-7_fan_tach.kicad_sch
+pin U2 3 name GND unit 1 net GND
+pin U2 3 type = power_in @ sch logic-7_fan_tach.kicad_sch
+pin U2 4 name Y unit 1 net /PWM1
+pin U2 4 type = open_collector @ sch logic-7_fan_tach.kicad_sch
+pin U2 5 name VCC unit 1 net +3V3
+pin U2 5 type = power_in @ sch logic-7_fan_tach.kicad_sch
+pin U3 2 name A unit 1 net /PWM_DRV
+pin U3 2 type = input @ sch logic-7_fan_tach.kicad_sch
+pin U3 3 name GND unit 1 net GND
+pin U3 3 type = power_in @ sch logic-7_fan_tach.kicad_sch
+pin U3 4 name Y unit 1 net /PWM2
+pin U3 4 type = open_collector @ sch logic-7_fan_tach.kicad_sch
+pin U3 5 name VCC unit 1 net +3V3
+pin U3 5 type = power_in @ sch logic-7_fan_tach.kicad_sch
+sheet / name "" file logic-7_fan_tach.kicad_sch uuid /
+source file logic-7_fan_tach.kicad_sch
+source tool kicad
+source version 8.0
+symbol 74xGxx:74LVC1G07 description "Single Buffer Gate, Open Drain"
+symbol 74xGxx:74LVC1G07 field Description "Single Buffer Gate, Open Drain"
+symbol 74xGxx:74LVC1G07 field Reference U
+symbol 74xGxx:74LVC1G07 field Value 74LVC1G07
+symbol 74xGxx:74LVC1G07 hash cebc073915dc91be
+symbol 74xGxx:74LVC1G07 pin 2 unit 1 body 1 name A type input style line
+symbol 74xGxx:74LVC1G07 pin 3 unit 1 body 1 name GND type power_in style line
+symbol 74xGxx:74LVC1G07 pin 4 unit 1 body 1 name Y type open_collector style line
+symbol 74xGxx:74LVC1G07 pin 5 unit 1 body 1 name VCC type power_in style line
+symbol 74xGxx:74LVC1G07 units 1
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Reference U
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 80d7ab8ac90ad60f
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference U
+symbol Device:R field Value R
+symbol Device:R hash 708fe1f92d9ec6b0
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_ST_STM32F0:STM32F030F4Px description "ARM Cortex-M0 MCU, 16KB flash, 4KB RAM"
+symbol MCU_ST_STM32F0:STM32F030F4Px field Description "ARM Cortex-M0 MCU, 16KB flash, 4KB RAM"
+symbol MCU_ST_STM32F0:STM32F030F4Px field Reference U
+symbol MCU_ST_STM32F0:STM32F030F4Px field Value STM32F030F4Px
+symbol MCU_ST_STM32F0:STM32F030F4Px hash 80f068bea7560eae
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 2 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 3 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 4 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 5 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 6 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 7 unit 1 body 1 name PA5 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 8 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32F0:STM32F030F4Px units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 019d787c748efccb
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash ef0820e5208777ea
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash 00b96bbb5ee764f8
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 60e78f0d0fff07f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

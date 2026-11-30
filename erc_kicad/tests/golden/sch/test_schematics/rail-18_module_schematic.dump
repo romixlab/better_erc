@@ -1,0 +1,171 @@
+board rail-18_module_schematic
+label / local 3V3_SENSOR at 17.78,21.59 net /3V3_SENSOR
+label / local 3V3_SENSOR at 68.58,25.4 net /3V3_SENSOR
+label / local 3V3_SENSOR at 127,21.59 net /3V3_SENSOR
+label / local 3V3_SENSOR at 170.18,31.75 net /3V3_SENSOR
+label / local INT at 17.78,29.21 net /INT
+label / local INT at 170.18,16.51 net /INT
+label / power +5V at 17.78,26.67 net +5V
+label / power +5V at 68.58,27.94 net +5V
+label / power GND at 17.78,24.13 net GND
+label / power GND at 68.58,22.86 net GND
+label / power GND at 127,29.21 net GND
+label / power GND at 170.18,34.29 net GND
+net +5V class = Default @ sch rail-18_module_schematic.kicad_sch note "effective net class"
+net +5V kind power
+net /3V3_SENSOR class = Default @ sch rail-18_module_schematic.kicad_sch note "effective net class"
+net /3V3_SENSOR kind named
+net /INT class = Default @ sch rail-18_module_schematic.kicad_sch note "effective net class"
+net /INT kind named
+net GND class = Default @ sch rail-18_module_schematic.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U4-PA1-Pad3) class = Default @ sch rail-18_module_schematic.kicad_sch note "effective net class"
+net unconnected-(U4-PA1-Pad3) kind unconnected
+net unconnected-(U4-PA2-Pad4) class = Default @ sch rail-18_module_schematic.kicad_sch note "effective net class"
+net unconnected-(U4-PA2-Pad4) kind unconnected
+net unconnected-(U4-PA3-Pad5) class = Default @ sch rail-18_module_schematic.kicad_sch note "effective net class"
+net unconnected-(U4-PA3-Pad5) kind unconnected
+net unconnected-(U4-PA4-Pad6) class = Default @ sch rail-18_module_schematic.kicad_sch note "effective net class"
+net unconnected-(U4-PA4-Pad6) kind unconnected
+net unconnected-(U4-PA5-Pad7) class = Default @ sch rail-18_module_schematic.kicad_sch note "effective net class"
+net unconnected-(U4-PA5-Pad7) kind unconnected
+part C3 field Value = 10u @ sch rail-18_module_schematic.kicad_sch
+part C3 flag dnp = no @ sch rail-18_module_schematic.kicad_sch
+part C3 flag exclude_from_sim = no @ sch rail-18_module_schematic.kicad_sch
+part C3 flag in_bom = yes @ sch rail-18_module_schematic.kicad_sch
+part C3 flag on_board = yes @ sch rail-18_module_schematic.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid ba5e0000-0000-4000-8000-000000000015 line 150 at 127,25.4 rot 0
+part C3 value = text 10u @ sch rail-18_module_schematic.kicad_sch note "from the Value field"
+part J5 field Internals = sensor-board:J1 @ sch rail-18_module_schematic.kicad_sch
+part J5 field Value = SENSOR @ sch rail-18_module_schematic.kicad_sch
+part J5 flag dnp = no @ sch rail-18_module_schematic.kicad_sch
+part J5 flag exclude_from_sim = no @ sch rail-18_module_schematic.kicad_sch
+part J5 flag in_bom = yes @ sch rail-18_module_schematic.kicad_sch
+part J5 flag on_board = yes @ sch rail-18_module_schematic.kicad_sch
+part J5 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J5 unit 1 sheet / uuid ba5e0000-0000-4000-8000-000000000001 line 99 at 25.4,25.4 rot 0
+part J5 value = text SENSOR @ sch rail-18_module_schematic.kicad_sch note "from the Value field"
+part U3 field Value = AMS1117-3.3 @ sch rail-18_module_schematic.kicad_sch
+part U3 flag dnp = no @ sch rail-18_module_schematic.kicad_sch
+part U3 flag exclude_from_sim = no @ sch rail-18_module_schematic.kicad_sch
+part U3 flag in_bom = yes @ sch rail-18_module_schematic.kicad_sch
+part U3 flag on_board = yes @ sch rail-18_module_schematic.kicad_sch
+part U3 lib Regulator_Linear:AMS1117-3.3 sheet / symbol Regulator_Linear:AMS1117-3.3
+part U3 unit 1 sheet / uuid ba5e0000-0000-4000-8000-00000000000c line 126 at 76.2,25.4 rot 0
+part U3 value = text AMS1117-3.3 @ sch rail-18_module_schematic.kicad_sch note "from the Value field"
+part U4 field Value = STM32F030F4P6 @ sch rail-18_module_schematic.kicad_sch
+part U4 flag dnp = no @ sch rail-18_module_schematic.kicad_sch
+part U4 flag exclude_from_sim = no @ sch rail-18_module_schematic.kicad_sch
+part U4 flag in_bom = yes @ sch rail-18_module_schematic.kicad_sch
+part U4 flag on_board = yes @ sch rail-18_module_schematic.kicad_sch
+part U4 lib MCU_ST_STM32F0:STM32F030F4Px sheet / symbol MCU_ST_STM32F0:STM32F030F4Px
+part U4 unit 1 sheet / uuid ba5e0000-0000-4000-8000-00000000001b line 166 at 177.8,25.4 rot 0
+part U4 value = text STM32F030F4P6 @ sch rail-18_module_schematic.kicad_sch note "from the Value field"
+pin C3 1 name "" unit 1 net /3V3_SENSOR
+pin C3 1 type = passive @ sch rail-18_module_schematic.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch rail-18_module_schematic.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /3V3_SENSOR
+pin J5 1 type = passive @ sch rail-18_module_schematic.kicad_sch
+pin J5 2 name Pin_2 unit 1 net GND
+pin J5 2 type = passive @ sch rail-18_module_schematic.kicad_sch
+pin J5 3 name Pin_3 unit 1 net +5V
+pin J5 3 type = passive @ sch rail-18_module_schematic.kicad_sch
+pin J5 4 name Pin_4 unit 1 net /INT
+pin J5 4 type = passive @ sch rail-18_module_schematic.kicad_sch
+pin U3 1 name GND unit 1 net GND
+pin U3 1 type = power_in @ sch rail-18_module_schematic.kicad_sch
+pin U3 2 name VO unit 1 net /3V3_SENSOR
+pin U3 2 type = power_out @ sch rail-18_module_schematic.kicad_sch
+pin U3 3 name VI unit 1 net +5V
+pin U3 3 type = power_in @ sch rail-18_module_schematic.kicad_sch
+pin U4 1 name VDD unit 1 net /3V3_SENSOR
+pin U4 1 type = power_in @ sch rail-18_module_schematic.kicad_sch
+pin U4 2 name PA0 unit 1 net /INT
+pin U4 2 type = bidirectional @ sch rail-18_module_schematic.kicad_sch
+pin U4 3 name PA1 unit 1 net unconnected-(U4-PA1-Pad3)
+pin U4 3 type = bidirectional @ sch rail-18_module_schematic.kicad_sch
+pin U4 4 name PA2 unit 1 net unconnected-(U4-PA2-Pad4)
+pin U4 4 type = bidirectional @ sch rail-18_module_schematic.kicad_sch
+pin U4 5 name PA3 unit 1 net unconnected-(U4-PA3-Pad5)
+pin U4 5 type = bidirectional @ sch rail-18_module_schematic.kicad_sch
+pin U4 6 name PA4 unit 1 net unconnected-(U4-PA4-Pad6)
+pin U4 6 type = bidirectional @ sch rail-18_module_schematic.kicad_sch
+pin U4 7 name PA5 unit 1 net unconnected-(U4-PA5-Pad7)
+pin U4 7 type = bidirectional @ sch rail-18_module_schematic.kicad_sch
+pin U4 8 name VSS unit 1 net GND
+pin U4 8 type = power_in @ sch rail-18_module_schematic.kicad_sch
+sheet / name "" file rail-18_module_schematic.kicad_sch uuid /
+source file rail-18_module_schematic.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Reference U
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 80d7ab8ac90ad60f
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference U
+symbol Device:C field Value C
+symbol Device:C hash b3170cf25922f631
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol MCU_ST_STM32F0:STM32F030F4Px description "ARM Cortex-M0 MCU, 16KB flash, 4KB RAM"
+symbol MCU_ST_STM32F0:STM32F030F4Px field Description "ARM Cortex-M0 MCU, 16KB flash, 4KB RAM"
+symbol MCU_ST_STM32F0:STM32F030F4Px field Reference U
+symbol MCU_ST_STM32F0:STM32F030F4Px field Value STM32F030F4Px
+symbol MCU_ST_STM32F0:STM32F030F4Px hash 80f068bea7560eae
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 2 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 3 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 4 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 5 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 6 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 7 unit 1 body 1 name PA5 type bidirectional style line
+symbol MCU_ST_STM32F0:STM32F030F4Px pin 8 unit 1 body 1 name VSS type power_in style line
+symbol MCU_ST_STM32F0:STM32F030F4Px units 1
+symbol Regulator_Linear:AMS1117-3.3 description "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"
+symbol Regulator_Linear:AMS1117-3.3 field Description "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"
+symbol Regulator_Linear:AMS1117-3.3 field Reference U
+symbol Regulator_Linear:AMS1117-3.3 field Value AMS1117-3.3
+symbol Regulator_Linear:AMS1117-3.3 hash dcf6229fe3551f6d
+symbol Regulator_Linear:AMS1117-3.3 pin 1 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:AMS1117-3.3 pin 2 unit 1 body 1 name VO type power_out style line
+symbol Regulator_Linear:AMS1117-3.3 pin 3 unit 1 body 1 name VI type power_in style line
+symbol Regulator_Linear:AMS1117-3.3 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 019d787c748efccb
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash ef0820e5208777ea
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash 00b96bbb5ee764f8
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 60e78f0d0fff07f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

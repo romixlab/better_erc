@@ -1,0 +1,265 @@
+board drv-14_fan_connector
+label / local FAN1_GATE at 119.38,22.86 net /FAN1_GATE
+label / local FAN1_LOW at 17.78,22.86 net /FAN1_LOW
+label / local FAN1_LOW at 119.38,27.94 net /FAN1_LOW
+label / local FAN3_GATE at 119.38,86.36 net /FAN3_GATE
+label / local FAN3_LOW at 17.78,86.36 net /FAN3_LOW
+label / local FAN3_LOW at 119.38,91.44 net /FAN3_LOW
+label / local FAN3_LOW at 177.8,92.71 net /FAN3_LOW
+label / local PWM2 at 170.18,29.21 net /PWM2
+label / local PWM2 at 271.78,27.94 net /PWM2
+label / local PWM2_GATE at 271.78,22.86 net /PWM2_GATE
+label / local TACH1 at 17.78,27.94 net /TACH1
+label / local TACH1 at 76.2,21.59 net /TACH1
+label / local TACH2 at 170.18,26.67 net /TACH2
+label / local TACH2 at 228.6,21.59 net /TACH2
+label / local TACH3 at 17.78,91.44 net /TACH3
+label / local TACH3 at 76.2,85.09 net /TACH3
+label / power +3V3 at 76.2,29.21 net +3V3
+label / power +3V3 at 76.2,92.71 net +3V3
+label / power +3V3 at 228.6,29.21 net +3V3
+label / power +12V at 17.78,25.4 net +12V
+label / power +12V at 17.78,88.9 net +12V
+label / power +12V at 170.18,24.13 net +12V
+label / power +12V at 177.8,85.09 net +12V
+label / power GND at 119.38,25.4 net GND
+label / power GND at 119.38,88.9 net GND
+label / power GND at 170.18,21.59 net GND
+label / power GND at 271.78,25.4 net GND
+net +3V3 class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net +3V3 kind power
+net +12V class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net +12V kind power
+net /FAN1_GATE class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net /FAN1_GATE kind named
+net /FAN1_LOW class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net /FAN1_LOW kind named
+net /FAN3_GATE class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net /FAN3_GATE kind named
+net /FAN3_LOW class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net /FAN3_LOW kind named
+net /PWM2 class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net /PWM2 kind named
+net /PWM2_GATE class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net /PWM2_GATE kind named
+net /TACH1 class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net /TACH1 kind named
+net /TACH2 class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net /TACH2 kind named
+net /TACH3 class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net /TACH3 kind named
+net GND class = Default @ sch drv-14_fan_connector.kicad_sch note "effective net class"
+net GND kind power
+part D3 field Value = SS14 @ sch drv-14_fan_connector.kicad_sch
+part D3 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part D3 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part D3 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part D3 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part D3 lib Device:D sheet / symbol Device:D
+part D3 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-000000000046 line 272 at 177.8,88.9 rot 0
+part D3 value = text SS14 @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+part J1 field Internals = pc-fan-3pin @ sch drv-14_fan_connector.kicad_sch
+part J1 field Value = FAN1 @ sch drv-14_fan_connector.kicad_sch
+part J1 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part J1 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part J1 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J1 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-000000000001 line 105 at 25.4,25.4 rot 0
+part J1 value = text FAN1 @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+part J3 field Internals = pc-fan-3pin @ sch drv-14_fan_connector.kicad_sch
+part J3 field Value = FAN3 @ sch drv-14_fan_connector.kicad_sch
+part J3 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part J3 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part J3 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part J3 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part J3 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J3 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-000000000030 line 219 at 25.4,88.9 rot 0
+part J3 value = text FAN3 @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+part M2 field Internals = pc-fan-4pin @ sch drv-14_fan_connector.kicad_sch
+part M2 field Value = FAN2 @ sch drv-14_fan_connector.kicad_sch
+part M2 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part M2 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part M2 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part M2 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part M2 lib Motor:Fan_4pin_Generic sheet / symbol Motor:Fan_4pin_Generic
+part M2 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-000000000017 line 158 at 177.8,25.4 rot 0
+part M2 value = text FAN2 @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+part Q1 field Value = AO3400 @ sch drv-14_fan_connector.kicad_sch
+part Q1 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part Q1 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part Q1 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part Q1 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q1 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-00000000000f line 140 at 127,25.4 rot 0
+part Q1 value = text AO3400 @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+part Q2 field Value = BSS138 @ sch drv-14_fan_connector.kicad_sch
+part Q2 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part Q2 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part Q2 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part Q2 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q2 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-000000000028 line 201 at 279.4,25.4 rot 0
+part Q2 value = text BSS138 @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+part Q3 field Value = AO3400 @ sch drv-14_fan_connector.kicad_sch
+part Q3 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part Q3 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part Q3 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q3 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-00000000003e line 254 at 127,88.9 rot 0
+part Q3 value = text AO3400 @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch drv-14_fan_connector.kicad_sch
+part R1 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part R1 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part R1 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part R1 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-000000000009 line 124 at 76.2,25.4 rot 0
+part R1 value = text 10k @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch drv-14_fan_connector.kicad_sch
+part R2 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part R2 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part R2 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part R2 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-000000000022 line 185 at 228.6,25.4 rot 0
+part R2 value = text 10k @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch drv-14_fan_connector.kicad_sch
+part R3 flag dnp = no @ sch drv-14_fan_connector.kicad_sch
+part R3 flag exclude_from_sim = no @ sch drv-14_fan_connector.kicad_sch
+part R3 flag in_bom = yes @ sch drv-14_fan_connector.kicad_sch
+part R3 flag on_board = yes @ sch drv-14_fan_connector.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid d1fa0c00-0000-4000-8000-000000000038 line 238 at 76.2,88.9 rot 0
+part R3 value = text 10k @ sch drv-14_fan_connector.kicad_sch note "from the Value field"
+pin D3 1 name K unit 1 net +12V
+pin D3 1 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin D3 2 name A unit 1 net /FAN3_LOW
+pin D3 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /FAN1_LOW
+pin J1 1 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +12V
+pin J1 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /TACH1
+pin J1 3 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /FAN3_LOW
+pin J3 1 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin J3 2 name Pin_2 unit 1 net +12V
+pin J3 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /TACH3
+pin J3 3 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin M2 1 name - unit 1 net GND
+pin M2 1 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin M2 2 name + unit 1 net +12V
+pin M2 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin M2 3 name S unit 1 net /TACH2
+pin M2 3 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin M2 4 name C unit 1 net /PWM2
+pin M2 4 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin Q1 1 name G unit 1 net /FAN1_GATE
+pin Q1 1 type = input @ sch drv-14_fan_connector.kicad_sch
+pin Q1 2 name S unit 1 net GND
+pin Q1 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin Q1 3 name D unit 1 net /FAN1_LOW
+pin Q1 3 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin Q2 1 name G unit 1 net /PWM2_GATE
+pin Q2 1 type = input @ sch drv-14_fan_connector.kicad_sch
+pin Q2 2 name S unit 1 net GND
+pin Q2 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin Q2 3 name D unit 1 net /PWM2
+pin Q2 3 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin Q3 1 name G unit 1 net /FAN3_GATE
+pin Q3 1 type = input @ sch drv-14_fan_connector.kicad_sch
+pin Q3 2 name S unit 1 net GND
+pin Q3 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin Q3 3 name D unit 1 net /FAN3_LOW
+pin Q3 3 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin R1 1 name "" unit 1 net /TACH1
+pin R1 1 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin R1 2 name "" unit 1 net +3V3
+pin R1 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin R2 1 name "" unit 1 net /TACH2
+pin R2 1 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin R2 2 name "" unit 1 net +3V3
+pin R2 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin R3 1 name "" unit 1 net /TACH3
+pin R3 1 type = passive @ sch drv-14_fan_connector.kicad_sch
+pin R3 2 name "" unit 1 net +3V3
+pin R3 2 type = passive @ sch drv-14_fan_connector.kicad_sch
+sheet / name "" file drv-14_fan_connector.kicad_sch uuid /
+source file drv-14_fan_connector.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x03 description "Generic connector, single row, 01x03"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector, single row, 01x03"
+symbol Connector_Generic:Conn_01x03 field Reference U
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash 508df5764a35e62c
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Device:D description Diode
+symbol Device:D field Description Diode
+symbol Device:D field Reference U
+symbol Device:D field Value D
+symbol Device:D hash 20874b3079e962b6
+symbol Device:D pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D units 1
+symbol Device:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Reference U
+symbol Device:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Device:Q_NMOS_GSD hash 25a534d73fa35899
+symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_NMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference U
+symbol Device:R field Value R
+symbol Device:R hash 708fe1f92d9ec6b0
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Motor:Fan_4pin_Generic description "Fan, 4-pin"
+symbol Motor:Fan_4pin_Generic field Description "Fan, 4-pin"
+symbol Motor:Fan_4pin_Generic field Reference U
+symbol Motor:Fan_4pin_Generic field Value Fan_4pin_Generic
+symbol Motor:Fan_4pin_Generic hash 220114b07cb0aa92
+symbol Motor:Fan_4pin_Generic pin 1 unit 1 body 1 name - type passive style line
+symbol Motor:Fan_4pin_Generic pin 2 unit 1 body 1 name + type passive style line
+symbol Motor:Fan_4pin_Generic pin 3 unit 1 body 1 name S type passive style line
+symbol Motor:Fan_4pin_Generic pin 4 unit 1 body 1 name C type passive style line
+symbol Motor:Fan_4pin_Generic units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 019d787c748efccb
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash ef0820e5208777ea
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash 00b96bbb5ee764f8
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 60e78f0d0fff07f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

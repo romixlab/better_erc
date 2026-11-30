@@ -40,6 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `logic-7_fan_tach`
 
+<div class="berc-sheet" markdown>
+![The test schematic logic-7_fan_tach](../../assets/schematics/logic-7_fan_tach.svg#only-light){ width="2222" }
+![The test schematic logic-7_fan_tach](../../assets/schematics/logic-7_fan_tach-dark.svg#only-dark){ width="2222" }
+</div>
+
 ```text
   error      LOGIC-7 #gv3   /TACH1 is driven only by open-collector (open-drain) output J1.3 and has no pull-up: it floats when released
                             net /TACH1, part J1
