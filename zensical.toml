@@ -718,6 +718,7 @@ nav = [
             { "DRAW-49 Placeholder left in a note, a text or a field (`x V .. y V`, `TBD`, `???`, an empty `Max current:`) ≈ BOM-5" = "checks/draw/draw-49.md" },
             { "DRAW-50 Note reference (`See N12`) to a note the board's notes file does not have" = "checks/draw/draw-50.md" },
             { "DRAW-51 Block name that contradicts its parts: a DC-DC or buck with a linear regulator and no inductor, an LDO with an inductor" = "checks/draw/draw-51.md" },
+            { "DRAW-52 Label island: a part, or a few parts wired only to each other, joined to its sheet by labels alone" = "checks/draw/draw-52.md" },
         ] },
         { "Library, symbols and footprints" = [
             "checks/lib/index.md",
