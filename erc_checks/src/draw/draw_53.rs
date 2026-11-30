@@ -9,7 +9,7 @@ pub struct Draw53;
 
 const SHARE_MAX: Param = Param {
     name: "share_max",
-    default: 0.6,
+    default: 0.4,
     unit: "",
     doc: "largest share of a sheet's joined pins that may reach their net by a label rather than a wire",
     choices: &[],
@@ -111,7 +111,7 @@ mod tests {
             o
         };
         let sheet = "draw-54_scattered_parts";
-        assert!(fingerprints_with(&super::Draw53, sheet, &opts(0.6)).is_empty());
+        assert!(fingerprints_with(&super::Draw53, sheet, &opts(0.4)).is_empty());
         assert_eq!(
             fingerprints_with(&super::Draw53, sheet, &opts(0.3)),
             ["DRAW-53:sheet /"]
