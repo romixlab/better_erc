@@ -195,6 +195,7 @@ nav = [
             { "WIRE-15 Four-way wire junction, or a label placed over several wires: the connection is ambiguous to a reader" = "checks/wire/wire-15.md" },
             { "WIRE-16 Bus mismatch: a member net not in the bus it joins, bus widths that differ, indices out of range" = "checks/wire/wire-16.md" },
             { "WIRE-17 ERC or DRC rules silenced in the project file: list them in the report, they hide findings" = "checks/wire/wire-17.md" },
+            { "WIRE-18 Wire joining two different net names (`+12V` wired to `+12V_F1`): one name silently vanishes" = "checks/wire/wire-18.md" },
         ] },
         { "Backfeed between power domains" = [
             "checks/bkf/index.md",

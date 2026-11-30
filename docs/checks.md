@@ -193,6 +193,7 @@ Read it from left to right:
 - <a id="wire-15"></a>💡 `WIRE-15` Four-way wire junction, or a label placed over several wires: the connection is ambiguous to a reader · impl: mid (TOOL-3) · [📖](checks/wire/wire-15.md) <!-- 21 Oct 2026 -->
 - <a id="wire-16"></a>🛑 `WIRE-16` Bus mismatch: a member net not in the bus it joins, bus widths that differ, indices out of range · impl: mid (TOOL-3) · [📖](checks/wire/wire-16.md) <!-- 21 Oct 2026 -->
 - <a id="wire-17"></a>💡 `WIRE-17` ERC or DRC rules silenced in the project file: list them in the report, they hide findings · impl: mid (TOOL-3) · [📖](checks/wire/wire-17.md) <!-- 21 Oct 2026 -->
+- <a id="wire-18"></a>⚠️ `WIRE-18` Wire joining two different net names (`+12V` wired to `+12V_F1`): one name silently vanishes · impl: mid (NET-26) · [📖](checks/wire/wire-18.md) <!-- 30 Nov 2026 -->
 
 ### ↩️ BKF - Backfeed between power domains
 - <a id="bkf-1"></a>🛑 `BKF-1` Power backfeed through IO, suggest Ioff capable buffers · impl: hard (NET-8, NET-7) · [📖](checks/bkf/bkf-1.md) <!-- CHK-2 -->

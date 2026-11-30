@@ -146,6 +146,7 @@ Checks are named by their catalogue ID. Only the checks with code are listed her
 - ✅ `WIRE-11` Large or multi-sheet auto-named net · `wire/wire_11.rs`
 - ✅ `WIRE-13` Output whose net reaches no input · `wire/wire_13.rs`
 - ✅ `WIRE-14` Ground-named pin on a net that is no ground · `wire/wire_14.rs`
+- ✅ `WIRE-18` Wire carrying two different net names (`+12V` wired to `+12V_F1`) · `wire/wire_18.rs`
 - ✅ `NAME-1` Active-low net names in several marker styles · `name/name_1.rs`
 - ✅ `NAME-2` Differential pairs in several naming styles · `name/name_2.rs`
 - 🚧 `NAME-4` UART nets named by one end, or joining two TX or two RX pins. Missing: pins named by their port only (`NET-12`) · `name/name_4.rs`

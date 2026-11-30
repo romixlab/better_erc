@@ -35,5 +35,6 @@ References used throughout:
 | [`WIRE-15` Four-way wire junction, or a label placed over several wires: the connection is ambiguous to a reader](wire-15.md) | suggestion | planned |
 | [`WIRE-16` Bus mismatch: a member net not in the bus it joins, bus widths that differ, indices out of range](wire-16.md) | error | planned |
 | [`WIRE-17` ERC or DRC rules silenced in the project file: list them in the report, they hide findings](wire-17.md) | suggestion | planned |
+| [`WIRE-18` Wire joining two different net names (`+12V` wired to `+12V_F1`): one name silently vanishes](wire-18.md) | warning | runs |
 
 <!-- berc:checks-end -->

@@ -47,3 +47,7 @@ subjects = ["net /LONGNAME", "pin R3.1"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /OFF", "pin R2.1"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label ONPIN", "item power GND", "sheet /"]

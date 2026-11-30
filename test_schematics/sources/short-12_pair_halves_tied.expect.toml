@@ -82,3 +82,7 @@ subjects = ["net VBUS"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /USB_D_N", "pin J1.2"]
+
+[[finding]]
+check = "WIRE-18"
+subjects = ["item label ETH_TX_N", "item label ETH_TX_P", "sheet /"]

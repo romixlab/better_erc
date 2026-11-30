@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `WIRE-18`: a wire carrying two different net names, such as `+12V` wired straight to `+12V_F1`.
 - `DRAW-54`: a part farther than `distance_max` (100 mm) from every other part of its signal nets (NET-26).
 - `DRAW-53`: a sheet whose parts reach their nets by labels more than by wires, over `share_max` (NET-26).
 - `DRAW-52`: a part, or a few parts wired only to each other, joined to its sheet by labels alone (NET-26).
