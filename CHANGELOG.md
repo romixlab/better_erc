@@ -35,6 +35,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- DRV-14 and DRV-9 judge only switches on a load's current-carrying pins, not on a fan's PWM or tacho pin.
 - IO-16 skips a divider whose pull-ups come from rails above the supply of every part reading the net.
 - RAIL-5 and RAIL-1 count a diode from a rail with a voltage as a source of its cathode's net.
 - The book's guide pages read top to bottom: an example first, reference tables last; waivers, KiCad tips, the app's footprint review and the importers get pages of their own.

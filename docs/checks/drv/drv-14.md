@@ -18,7 +18,7 @@
 
 **Example.** A 12 V solenoid valve on a connector, switched by a low-side NMOS with no diode: the FET avalanches at every turn-off; it survives only if its avalanche energy rating covers the solenoid's stored energy.
 
-**How to check.** Switches whose load is an inductive part (by class) or a connector declared as inductive in the project; look for a diode, TVS or RC across the load or the switch.
+**How to check.** Switches whose load is an inductive part (by class) or a connector declared as inductive in the project; look for a diode, TVS or RC across the load or the switch. Only a switch on a pin that carries the load current counts. A pin typed as a logic pin (input, output, bidirectional, tri-state, open collector or emitter) or named like a control pin (`PWM`, `Tacho`, `TACH`, `FG`, `RPM`, `SENSE`, `CTRL`) carries none. For example, a BSS138 that pulls a 4-pin fan's `PWM` input low switches a signal, while the P-MOSFET on the fan's `+` pin switches the motor and needs the diode.
 
 **Fix.** A freewheel diode (fast or Schottky) across the load, or a TVS across the switch where a fast decay is needed.
 
@@ -29,6 +29,20 @@
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRV-14` reports on it.
+
+### `drv-14_fan_header`
+
+<div class="berc-sheet" markdown>
+![The test schematic drv-14_fan_header](../../assets/schematics/drv-14_fan_header.svg#only-light){ width="752" }
+![The test schematic drv-14_fan_header](../../assets/schematics/drv-14_fan_header-dark.svg#only-dark){ width="752" }
+</div>
+
+```text
+  warning    DRV-14 #694    motor M1 is switched on /PUMP_SW by Q3 with no freewheel diode, TVS or snubber: interrupting its current drives the switch into avalanche
+                            net /PUMP_SW, part M1
+                            related: part Q3
+                            fix: a freewheel diode (fast or Schottky) across the load, or a TVS across the switch where a fast decay is needed
+```
 
 ### `drv-14_inductive_loads`
 
