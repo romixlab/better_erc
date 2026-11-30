@@ -80,5 +80,5 @@ pub use project::{
     CheckError, CheckOptions, CheckRun, Exit, Format, OpenOptions, Project, Stage, Unavailable,
     Verdict, check_path, read_baseline,
 };
-pub use report::{Delta, Render, Report, Status};
+pub use report::{Delta, MERGE_SHOWN, Render, Report, Status};
 pub use units::Units;

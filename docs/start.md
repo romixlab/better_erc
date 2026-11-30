@@ -52,13 +52,29 @@ A finding has these parts, top to bottom:
 - **Facts.** The values the verdict rests on and where each came from: the schematic file, or the check's default.
 - **Fix.** How to repair it.
 
+## When a check fires many times
+
+One check often fires on many parts of a design, such as a missing field on every resistor. To keep such repeats from burying the rest, the report merges them. Of each check and severity, it shows the first three findings in full and folds the rest into one line. That line counts the folded findings and names their parts, or their pins or nets where a finding names no part:
+
+```text
+  warning    IO-1 #rpm      U6.3 (CP) on unconnected-(U6-CP-Pad3): nothing drives the net, the input floats
+                            net unconnected-(U6-CP-Pad3), pin U6.3
+                            fix: a driver, or a pull to the safe level
+  ...
+  warning    IO-1           2 more of the same: U9.3, U9.5
+```
+
+A check with four findings shows all four, since a line for one finding saves nothing. A long list of names ends with a count, such as `and 12 others`. To see every finding in full, with its finding id, add `--no-merge`. Merging changes only what the text and Markdown reports show. The exit code, the counts in the last line, and the JSON and SARIF reports always include every finding.
+
+## Read the summary line
+
 The last line sums the run up:
 
 ```text
 1 error, 7 warnings, 11 suggestions, 0 info, 0 candidates · checks: 160 ran, 14 not run, 458 planned · 3 ms
 ```
 
-The exit code is 1 when any finding is an error, and 0 otherwise. [Checks in CI](ci.md) shows how to change that threshold.
+When the report merged findings, the line also says how many, as in `· 86 merged (--no-merge shows all)`. The exit code is 1 when any finding is an error, and 0 otherwise. [Checks in CI](ci.md) shows how to change that threshold.
 
 ## Learn what a check is about
 

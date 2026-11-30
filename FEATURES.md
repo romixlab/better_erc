@@ -335,6 +335,7 @@ Checks are named by their catalogue ID. Only the checks with code are listed her
 - ✅ `RPT-24` SARIF 2.1.0 output for GitHub code scanning · `erc_checks/src/report/sarif.rs`
 - ✅ `RPT-25` Markdown report for a pull request comment · `erc_checks/src/report/markdown.rs`
 - ✅ `RPT-27` Short finding ids (`BOM-14 #2s5`), unique in a run and stable while the finding stays · `erc_checks/src/short_id.rs`
+- ✅ `RPT-28` Repeats merged in text and Markdown: three findings per check and severity, the rest on one line · `erc_checks/src/report/merge.rs`
 
 ## Views (`VIEW`)
 

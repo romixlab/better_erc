@@ -2,7 +2,10 @@
 //! and rendered as text, Markdown ([`markdown`]) and SARIF 2.1 ([`sarif`]).
 
 pub mod markdown;
+mod merge;
 pub mod sarif;
+
+pub use merge::MERGE_SHOWN;
 
 use crate::catalogue::catalogue;
 use crate::finding::{BaselineState, Confidence, Finding, NotRun};
@@ -224,7 +227,14 @@ impl Report {
         }
         let cat = catalogue();
         let mut category = None;
-        for f in &self.findings {
+        for item in merge::items(&self.findings, render.merge) {
+            let f = match item {
+                merge::Item::Full(f) => f,
+                merge::Item::Rest(r) => {
+                    write_rest(&mut out, &r, &st);
+                    continue;
+                }
+            };
             let c = f.check.split('-').next().unwrap_or("");
             if category != Some(c) {
                 category = Some(c);
@@ -251,9 +261,7 @@ impl Report {
                 st.bold.render_reset()
             )
             .unwrap();
-            for f in &self.candidates {
-                write_finding(&mut out, f, &st, render.related);
-            }
+            write_findings(&mut out, &self.candidates, &st, render);
         }
         if let Some(d) = &self.baseline
             && !d.fixed.is_empty()
@@ -265,9 +273,7 @@ impl Report {
                 st.bold.render_reset()
             )
             .unwrap();
-            for f in &d.fixed {
-                write_finding(&mut out, f, &st, render.related);
-            }
+            write_findings(&mut out, &d.fixed, &st, render);
         }
         let not_run: Vec<&NotRun> = self.not_run().collect();
         if !not_run.is_empty() {
@@ -288,13 +294,28 @@ impl Report {
                 writeln!(out, "  {} {}: {}", n.kind, n.at, n.message).unwrap();
             }
         }
-        writeln!(out, "\n{}", self.summary_line()).unwrap();
+        writeln!(out, "\n{}", self.summary_line_merged(self.merged(render))).unwrap();
         out
+    }
+
+    /// How many findings `render` merges away in the text and Markdown reports: of the findings, the candidates
+    /// and the baseline's fixed findings
+    pub fn merged(&self, render: Render) -> usize {
+        let fixed = self.baseline.as_ref().map_or(&[][..], |d| &d.fixed[..]);
+        [&self.findings[..], &self.candidates[..], fixed]
+            .iter()
+            .map(|l| merge::merged(l, render.merge))
+            .sum()
     }
 
     /// `2 errors, 0 warnings, ... · checks: 11 ran, 0 not run, 502 planned · 3 ms`, with the baseline delta when
     /// there is one
     pub fn summary_line(&self) -> String {
+        self.summary_line_merged(0)
+    }
+
+    /// [`Report::summary_line`], saying how many findings were merged when any were
+    fn summary_line_merged(&self, merged: usize) -> String {
         let s = &self.summary;
         let baseline = self.baseline.as_ref().map_or(String::new(), |d| {
             format!(
@@ -309,8 +330,13 @@ impl Report {
         } else {
             String::new()
         };
+        let merged = if merged > 0 {
+            format!(" · {merged} merged (--no-merge shows all)")
+        } else {
+            String::new()
+        };
         format!(
-            "{}, {}, {}, {} info, {}{waived}{baseline} · checks: {} ran, {} not run, {} planned · {} ms",
+            "{}, {}, {}, {} info, {}{waived}{baseline}{merged} · checks: {} ran, {} not run, {} planned · {} ms",
             plural(s.errors, "error"),
             plural(s.warnings, "warning"),
             plural(s.suggestions, "suggestion"),
@@ -329,7 +355,7 @@ pub(crate) fn plural(n: usize, w: &str) -> String {
 }
 
 /// How [`Report::to_text_with`], [`Report::to_markdown_with`] and [`Report::to_sarif_with`] render: the default
-/// is plain, with the related subjects
+/// is plain, with the related subjects, repeats merged
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Render {
     /// ANSI colours, text only
@@ -337,6 +363,9 @@ pub struct Render {
     /// [`Finding::related`]: a dim `related:` line in text, a line in the Markdown subjects cell, SARIF
     /// `relatedLocations`
     pub related: bool,
+    /// Of each run of findings with the same check and severity, show the first [`MERGE_SHOWN`] in full and the
+    /// rest as one line with their count and subjects; text and Markdown only, SARIF always has every finding
+    pub merge: bool,
 }
 
 impl Default for Render {
@@ -344,6 +373,7 @@ impl Default for Render {
         Render {
             color: false,
             related: true,
+            merge: true,
         }
     }
 }
@@ -389,6 +419,42 @@ impl Finding {
         write_finding(&mut out, self, &Styles::new(false), true);
         out
     }
+}
+
+/// A list of findings, merged as `render` says
+fn write_findings(out: &mut String, findings: &[Finding], st: &Styles, render: Render) {
+    for item in merge::items(findings, render.merge) {
+        match item {
+            merge::Item::Full(f) => write_finding(out, f, st, render.related),
+            merge::Item::Rest(r) => write_rest(out, &r, st),
+        }
+    }
+}
+
+/// `  warning    IO-1           2 more of the same: U9.3, U9.5`
+fn write_rest(out: &mut String, r: &merge::Rest, st: &Styles) {
+    let sev = st.severity(r.severity);
+    let new = if r.new > 0 {
+        format!(
+            " {}({} new){}",
+            st.new.render(),
+            r.new,
+            st.new.render_reset()
+        )
+    } else {
+        String::new()
+    };
+    writeln!(
+        out,
+        "  {}{:<10}{} {:<14} {} more of the same{new}: {}",
+        sev.render(),
+        r.severity.name(),
+        sev.render_reset(),
+        r.check,
+        r.count,
+        r.subjects()
+    )
+    .unwrap();
 }
 
 fn write_finding(out: &mut String, f: &Finding, st: &Styles, related: bool) {

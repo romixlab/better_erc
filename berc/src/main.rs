@@ -33,8 +33,11 @@ const DIFF_AFTER_HELP: &str = "Exit codes: 0 the same, 1 different, 2 usage or i
 /// Exit codes of `berc check`, under its --help
 const CHECK_AFTER_HELP: &str = "Exit codes: 0 nothing at or above --fail-on, 1 findings at or above --fail-on \
 (with --baseline: new ones only), 2 usage or import error, 3 a --require'd need is not available.\n\nEach \
-finding ends with its id (`#k3f`): the same while the finding is, unique in the run.\n\nExamples:\n  \
-berc check hw/board\n  berc check hw/board --only '#k3f'\n  berc check hw/board --format sarif --no-related";
+finding ends with its id (`#k3f`): the same while the finding is, unique in the run.\n\nText and Markdown \
+merge repeats: of each check and severity, the first 3 findings in full, the rest as one `N more of the same` line \
+with their subjects. --no-merge shows each one; the exit code and the counts always include every finding.\n\n\
+Examples:\n  berc check hw/board\n  berc check hw/board --no-merge\n  berc check hw/board --only '#k3f'\n  \
+berc check hw/board --format sarif --no-related";
 
 /// Exit codes of `berc waive`, under its --help
 const WAIVE_AFTER_HELP: &str = "Exit codes: 0 written, 1 no finding or several match (without --all), 2 usage, \
@@ -649,6 +652,13 @@ struct CheckArgs {
     /// Leave the related parts, pins and nets out of text, Markdown and SARIF; JSON always has them
     #[arg(long, overrides_with = "related")]
     no_related: bool,
+    /// Show the first 3 findings of each check and severity in full and the rest as one line with their count and
+    /// subjects (the default); text and Markdown only
+    #[arg(long, overrides_with = "no_merge")]
+    merge: bool,
+    /// Show every finding in full in text and Markdown; JSON and SARIF always have every finding
+    #[arg(long, overrides_with = "merge")]
+    no_merge: bool,
 }
 
 #[derive(clap::Args)]
@@ -1189,6 +1199,7 @@ fn check(args: CheckArgs) -> ExitCode {
         better_erc::Render {
             color: true,
             related: !args.no_related,
+            merge: !args.no_merge,
         },
     );
     if matches!(args.format, Format::Text) {

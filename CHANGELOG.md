@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `berc check` merges repeats in text and Markdown: three per check and severity, then one line; `--no-merge` shows all (RPT-28).
 - LIB-31: a footprint whose SMD or through-hole attribute disagrees with its pads (thermal vias and shell pegs left out).
 - `berc check` lists related subjects: a dim `related:` line, the Markdown subjects cell, SARIF `relatedLocations`; `--no-related` turns it off.
 - `Finding::related`, `berc::Violation::related`: what a message names beyond the subjects, outside the fingerprint; I2C-4 relates its pull-downs.

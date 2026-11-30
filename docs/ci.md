@@ -108,6 +108,8 @@ The exit code is then 3. `--require` takes need names, repeated or comma-separat
 
 In SARIF, each catalogue check is one rule, and each finding is a result located at the schematic file and the line of its symbol, or at the file alone where no line is known. Severities map as error to `error`, warning to `warning` and suggestion to `note`.
 
+Text and Markdown merge repeats: of each check and severity, the first three findings appear in full and the rest share one `more of the same` line or table row. JSON and SARIF always list every finding, since scripts, baselines and code scanning read them. The exit code counts every finding either way.
+
 The Markdown summary starts with the counts and a table of the findings, and folds the notes into a `<details>` block:
 
 ```text
@@ -134,6 +136,7 @@ berc check hw/board --set I2C-9.min_pull_up=1000 --set drawing.notes=../doc/note
 berc check PROJECT [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
                    [--baseline report.json] [--fail-on error|warning|suggestion] [--require NEED]
                    [--set NAME=VALUE] [--theme THEME.json] [--units mm|mil|in] [--no-related]
+                   [--no-merge]
 ```
 
 | Option | What it does |
@@ -149,6 +152,7 @@ berc check PROJECT [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
 | `--theme FILE` | a KiCad colour theme ([DRAW-42](checks/draw/draw-42.md) judges colours on it), repeatable |
 | `--units` | positions and lengths in messages in `mm` (default), `mil` or `in`; over the project file's `[report] units` |
 | `--no-related` | leave out the parts and nets a message names besides its subjects (the `related:` line); JSON always has them |
+| `--no-merge` | show every finding in full in text and Markdown; by default the findings of one check and severity past the first three share one `more of the same` line |
 
 `--state` is reserved for power states and refused until they exist.
 

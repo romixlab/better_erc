@@ -1,6 +1,7 @@
 //! The report as Markdown for a pull request comment: a headline with the counts, the baseline delta, a table of
 //! the findings worst first, and the fixed findings, candidates, not-run checks and notes folded away.
 
+use super::merge::{self, Item};
 use super::{Render, Report, plural};
 use crate::finding::{BaselineState, Confidence, Finding};
 use crate::meta::Severity;
@@ -12,7 +13,8 @@ impl Report {
         self.to_markdown_with(Render::default())
     }
 
-    /// [`Report::to_markdown`] with or without the related subjects (`render.color` is not used)
+    /// [`Report::to_markdown`] with or without the related subjects, repeats merged or not (`render.color` is not
+    /// used)
     pub fn to_markdown_with(&self, render: Render) -> String {
         let s = &self.summary;
         let mut out = String::new();
@@ -57,7 +59,7 @@ impl Report {
         }
         if !self.findings.is_empty() {
             out.push('\n');
-            table(&mut out, &self.findings, render.related);
+            table(&mut out, &self.findings, render);
         }
         if let Some(d) = &self.baseline
             && !d.fixed.is_empty()
@@ -65,14 +67,14 @@ impl Report {
             details(
                 &mut out,
                 &format!("Fixed since the baseline ({})", d.fixed.len()),
-                |o| table(o, &d.fixed, render.related),
+                |o| table(o, &d.fixed, render),
             );
         }
         if !self.candidates.is_empty() {
             details(
                 &mut out,
                 &format!("Candidates to judge ({})", self.candidates.len()),
-                |o| table(o, &self.candidates, render.related),
+                |o| table(o, &self.candidates, render),
             );
         }
         let not_run: Vec<_> = self.not_run().collect();
@@ -90,9 +92,13 @@ impl Report {
                 }
             });
         }
+        let merged = match self.merged(render) {
+            0 => String::new(),
+            n => format!(" · {n} merged (`--no-merge` shows all)"),
+        };
         writeln!(
             out,
-            "\n<sub>{} · checks: {} ran, {} not run, {} planned · `berc explain ID` for any check</sub>",
+            "\n<sub>{} · checks: {} ran, {} not run, {} planned{merged} · `berc explain ID` for any check</sub>",
             self.tool, s.ran, s.not_run, s.planned
         )
         .unwrap();
@@ -100,10 +106,30 @@ impl Report {
     }
 }
 
-fn table(out: &mut String, findings: &[Finding], related: bool) {
+fn table(out: &mut String, findings: &[Finding], render: Render) {
     writeln!(out, "| | Check | Finding | Subjects |").unwrap();
     writeln!(out, "|---|---|---|---|").unwrap();
-    for f in findings {
+    for item in merge::items(findings, render.merge) {
+        let f = match item {
+            Item::Full(f) => f,
+            Item::Rest(r) => {
+                let new = if r.new > 0 {
+                    format!(" (**{} new**)", r.new)
+                } else {
+                    String::new()
+                };
+                writeln!(
+                    out,
+                    "| {} | `{}` | {} more of the same{new} | {} |",
+                    severity_emoji(r.severity),
+                    r.check,
+                    r.count,
+                    cell(&r.subjects())
+                )
+                .unwrap();
+                continue;
+            }
+        };
         let mut message = cell(&f.message);
         if f.confidence == Confidence::Estimate {
             message += " *(estimate)*";
@@ -133,7 +159,7 @@ fn table(out: &mut String, findings: &[Finding], related: bool) {
         }
         let subjects: Vec<String> = f.subjects.iter().map(|s| s.to_string()).collect();
         let mut subjects = cell(&subjects.join(", "));
-        if related && !f.related.is_empty() {
+        if render.related && !f.related.is_empty() {
             let names: Vec<String> = f.related.iter().map(|s| s.to_string()).collect();
             write!(
                 subjects,
@@ -164,7 +190,11 @@ fn emoji(f: &Finding) -> &'static str {
     if f.confidence == Confidence::Candidate {
         return "🔎";
     }
-    match f.severity {
+    severity_emoji(f.severity)
+}
+
+fn severity_emoji(s: Severity) -> &'static str {
+    match s {
         Severity::Error => "🛑",
         Severity::Warning => "⚠️",
         Severity::Suggestion => "💡",

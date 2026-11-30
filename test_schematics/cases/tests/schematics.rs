@@ -11,7 +11,7 @@
 
 use erc_cases::{cases, sources};
 use erc_checks::catalogue::catalogue;
-use erc_checks::{Confidence, Finding, Report, registered};
+use erc_checks::{Confidence, Finding, Render, Report, registered};
 use erc_model::Board;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -188,7 +188,10 @@ fn schematics_match_their_expectations() {
                 .collect();
             failed.push(format!(
                 "{name}: expected but not found {missing:#?}\nfound but not expected {extra:#?}\nexpected not to run, but ran or lacked another need: {not_run_missing:?}\n{}",
-                report.to_text()
+                report.to_text_with(Render {
+                    merge: false,
+                    ..Render::default()
+                })
             ));
         }
     }

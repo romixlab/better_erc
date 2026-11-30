@@ -96,6 +96,117 @@ fn text_lists_the_related_subjects() {
     assert_eq!(stdout(&again).matches("related:").count(), 1);
 }
 
+/// The logic-3 test schematic: five IO-1 warnings, one per floating input
+fn logic3() -> PathBuf {
+    sources().join("logic-3_fan_out.kicad_sch")
+}
+
+/// Text merges repeats: the first three IO-1 warnings in full, the other two as one line naming their pins
+#[test]
+fn text_merges_repeats() {
+    let out = berc(&["check", logic3().to_str().unwrap(), "--only", "IO-1"]);
+    assert_eq!(code(&out), 0, "{}", stderr(&out));
+    matches_snapshot(&stdout(&out), "check_logic-3_merged.txt");
+    assert!(
+        stdout(&out).contains("\n  warning    IO-1           2 more of the same: U9.3, U9.5\n"),
+        "{}",
+        stdout(&out)
+    );
+}
+
+/// `--no-merge` shows every finding in full, as JSON has them; the last flag of `--merge` and `--no-merge` wins
+#[test]
+fn no_merge_shows_every_finding() {
+    let p = logic3();
+    let args = ["check", p.to_str().unwrap(), "--only", "IO-1"];
+    let out = berc(&[&args[..], &["--no-merge"]].concat());
+    assert_eq!(code(&out), 0, "{}", stderr(&out));
+    matches_snapshot(&stdout(&out), "check_logic-3_no_merge.txt");
+    assert!(!stdout(&out).contains("more of the same"));
+    let ids: Vec<String> = json(&berc(&[&args[..], &["--format", "json"]].concat()))["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| format!("#{} ", f["short_id"].as_str().unwrap()))
+        .collect();
+    assert_eq!(ids.len(), 5);
+    for id in &ids {
+        assert!(stdout(&out).contains(id.as_str()), "{id}");
+    }
+    let again = berc(&[&args[..], &["--no-merge", "--merge"]].concat());
+    assert!(stdout(&again).contains("2 more of the same"));
+}
+
+/// Merging changes only what text and Markdown show: the exit code, the counts, JSON and SARIF keep every finding
+#[test]
+fn merging_keeps_counts_exit_code_and_machine_formats() {
+    let p = sources().join("test_schematics.kicad_sch");
+    let args = ["check", p.to_str().unwrap(), "--fail-on", "suggestion"];
+    let merged = berc(&args);
+    let full = berc(&[&args[..], &["--no-merge"]].concat());
+    assert_eq!(code(&merged), code(&full));
+    let summary = |o: &Output| {
+        let text = stdout(o);
+        let line = text.lines().last().unwrap().to_owned();
+        line.split(" · ").next().unwrap().to_owned()
+    };
+    assert_eq!(summary(&merged), summary(&full));
+    let text = stdout(&merged);
+    let line = text.lines().last().unwrap();
+    let v = json(&berc(&[&args[..], &["--format", "json"]].concat()));
+    let findings = v["findings"].as_array().unwrap();
+    let rests: Vec<&str> = text
+        .lines()
+        .filter(|l| l.contains(" more of the same"))
+        .collect();
+    let folded: usize = rests
+        .iter()
+        .map(|l| {
+            let head = &l[..l.find(" more of the same").unwrap()];
+            head.rsplit(' ').next().unwrap().parse::<usize>().unwrap()
+        })
+        .sum();
+    assert!(folded > 0, "{text}");
+    assert!(
+        line.contains(&format!(" · {folded} merged (--no-merge shows all) · ")),
+        "{line}"
+    );
+    assert!(
+        rests.iter().any(|l| l.contains(" others")),
+        "a long subject list is cut: {rests:?}"
+    );
+    let shown = text.lines().filter(|l| is_finding_line(l)).count();
+    assert_eq!(shown + folded, findings.len());
+    let shown_full = stdout(&full).lines().filter(|l| is_finding_line(l)).count();
+    assert_eq!(shown_full, findings.len());
+    let sarif = json(&berc(&[&args[..], &["--format", "sarif"]].concat()));
+    assert_eq!(
+        sarif["runs"][0]["results"].as_array().unwrap().len(),
+        findings.len()
+    );
+    let md = stdout(&berc(&[&args[..], &["--format", "md"]].concat()));
+    assert!(md.contains(" more of the same | "), "{md}");
+    assert!(
+        md.contains(&format!(" · {folded} merged (`--no-merge` shows all) · ")),
+        "{md}"
+    );
+    let md_full = stdout(&berc(
+        &[&args[..], &["--format", "md", "--no-merge"]].concat(),
+    ));
+    assert!(!md_full.contains("more of the same"));
+}
+
+/// A finding's first line in the text report: `  warning    IO-1 #rpm      ...`
+fn is_finding_line(l: &str) -> bool {
+    let mut words = l.split_whitespace();
+    l.starts_with("  ")
+        && matches!(
+            words.next(),
+            Some("error" | "warning" | "suggestion" | "info")
+        )
+        && words.nth(1).is_some_and(|id| id.starts_with('#'))
+}
+
 /// `text` with the run time and the planned count masked, against `tests/fixtures/NAME` (`BLESS=1` writes it)
 fn matches_snapshot(text: &str, name: &str) {
     assert!(!text.contains('\x1b'), "colour codes on a pipe: {text:?}");
