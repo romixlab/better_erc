@@ -1,0 +1,148 @@
+board io-16_high_rail_divider
+label / local BOOT_SEL at 30.48,64.77 net /BOOT_SEL
+label / local BOOT_SEL at 45.72,57.15 net /BOOT_SEL
+label / local BOOT_SEL at 93.98,45.72 net /BOOT_SEL
+label / local V12_SENSE at 30.48,34.29 net /V12_SENSE
+label / local V12_SENSE at 45.72,26.67 net /V12_SENSE
+label / local V12_SENSE at 60.96,26.67 net /V12_SENSE
+label / local V12_SENSE at 93.98,43.18 net /V12_SENSE
+label / power +3V3 at 30.48,57.15 net +3V3
+label / power +3V3 at 93.98,48.26 net +3V3
+label / power +12V at 30.48,26.67 net +12V
+label / power GND at 45.72,34.29 net GND
+label / power GND at 45.72,64.77 net GND
+label / power GND at 60.96,34.29 net GND
+net +3V3 class = Default @ sch io-16_high_rail_divider.kicad_sch note "effective net class"
+net +3V3 kind power
+net +12V class = Default @ sch io-16_high_rail_divider.kicad_sch note "effective net class"
+net +12V kind power
+net /BOOT_SEL class = Default @ sch io-16_high_rail_divider.kicad_sch note "effective net class"
+net /BOOT_SEL kind named
+net /V12_SENSE class = Default @ sch io-16_high_rail_divider.kicad_sch note "effective net class"
+net /V12_SENSE kind named
+net GND class = Default @ sch io-16_high_rail_divider.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 100n @ sch io-16_high_rail_divider.kicad_sch
+part C1 flag dnp = no @ sch io-16_high_rail_divider.kicad_sch
+part C1 flag exclude_from_sim = no @ sch io-16_high_rail_divider.kicad_sch
+part C1 flag in_bom = yes @ sch io-16_high_rail_divider.kicad_sch
+part C1 flag on_board = yes @ sch io-16_high_rail_divider.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 10160e1a-0000-4000-8000-00000000000f line 102 at 60.96,30.48 rot 0
+part C1 value = text 100n @ sch io-16_high_rail_divider.kicad_sch note "from the Value field"
+part J1 field Value = "MCU module" @ sch io-16_high_rail_divider.kicad_sch
+part J1 flag dnp = no @ sch io-16_high_rail_divider.kicad_sch
+part J1 flag exclude_from_sim = no @ sch io-16_high_rail_divider.kicad_sch
+part J1 flag in_bom = yes @ sch io-16_high_rail_divider.kicad_sch
+part J1 flag on_board = yes @ sch io-16_high_rail_divider.kicad_sch
+part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J1 unit 1 sheet / uuid 10160e1a-0000-4000-8000-000000000022 line 150 at 101.6,45.72 rot 0
+part J1 value = text "MCU module" @ sch io-16_high_rail_divider.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch io-16_high_rail_divider.kicad_sch
+part R1 flag dnp = no @ sch io-16_high_rail_divider.kicad_sch
+part R1 flag exclude_from_sim = no @ sch io-16_high_rail_divider.kicad_sch
+part R1 flag in_bom = yes @ sch io-16_high_rail_divider.kicad_sch
+part R1 flag on_board = yes @ sch io-16_high_rail_divider.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 10160e1a-0000-4000-8000-000000000003 line 70 at 30.48,30.48 rot 0
+part R1 value = text 10k @ sch io-16_high_rail_divider.kicad_sch note "from the Value field"
+part R2 field Value = 3.3k @ sch io-16_high_rail_divider.kicad_sch
+part R2 flag dnp = no @ sch io-16_high_rail_divider.kicad_sch
+part R2 flag exclude_from_sim = no @ sch io-16_high_rail_divider.kicad_sch
+part R2 flag in_bom = yes @ sch io-16_high_rail_divider.kicad_sch
+part R2 flag on_board = yes @ sch io-16_high_rail_divider.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 10160e1a-0000-4000-8000-000000000009 line 86 at 45.72,30.48 rot 0
+part R2 value = text 3.3k @ sch io-16_high_rail_divider.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch io-16_high_rail_divider.kicad_sch
+part R3 flag dnp = no @ sch io-16_high_rail_divider.kicad_sch
+part R3 flag exclude_from_sim = no @ sch io-16_high_rail_divider.kicad_sch
+part R3 flag in_bom = yes @ sch io-16_high_rail_divider.kicad_sch
+part R3 flag on_board = yes @ sch io-16_high_rail_divider.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 10160e1a-0000-4000-8000-000000000015 line 118 at 30.48,60.96 rot 0
+part R3 value = text 10k @ sch io-16_high_rail_divider.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch io-16_high_rail_divider.kicad_sch
+part R4 flag dnp = no @ sch io-16_high_rail_divider.kicad_sch
+part R4 flag exclude_from_sim = no @ sch io-16_high_rail_divider.kicad_sch
+part R4 flag in_bom = yes @ sch io-16_high_rail_divider.kicad_sch
+part R4 flag on_board = yes @ sch io-16_high_rail_divider.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 10160e1a-0000-4000-8000-00000000001b line 134 at 45.72,60.96 rot 0
+part R4 value = text 10k @ sch io-16_high_rail_divider.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /V12_SENSE
+pin C1 1 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /V12_SENSE
+pin J1 1 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /BOOT_SEL
+pin J1 2 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin J1 3 name Pin_3 unit 1 net +3V3
+pin J1 3 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin R1 1 name "" unit 1 net +12V
+pin R1 1 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin R1 2 name "" unit 1 net /V12_SENSE
+pin R1 2 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin R2 1 name "" unit 1 net /V12_SENSE
+pin R2 1 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin R3 2 name "" unit 1 net /BOOT_SEL
+pin R3 2 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin R4 1 name "" unit 1 net /BOOT_SEL
+pin R4 1 type = passive @ sch io-16_high_rail_divider.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch io-16_high_rail_divider.kicad_sch
+sheet / name "" file io-16_high_rail_divider.kicad_sch uuid /
+source file io-16_high_rail_divider.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x03 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash a7ec9647f5161425
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
