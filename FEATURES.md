@@ -286,6 +286,8 @@ Checks are named by their catalogue ID. Only the checks with code are listed her
   - ✅ `DRAW-50` `See N12` reference to a note the notes file lacks
   - ✅ `DRAW-51` Block name that contradicts its parts
   - ✅ `DRAW-52` Label island: parts joined to their sheet by labels alone (`parts_max`, `pins_max`)
+  - ✅ `DRAW-53` Sheet joined by labels more than by wires (`share_max`, `pins_min`)
+  - ✅ `DRAW-54` Part far from every other part of its signal nets (`distance_max`)
 - ✅ `DIAG-1` Parts on an I2C bus in no known role are analysis notes, not findings · `erc_analysis/src/i2c.rs`
 - ✅ `DIAG-2` Every catalogue check reported as ran, not run (with why) or planned · `erc_checks/src/engine.rs`
 - ✅ `DIAG-3` One `Finding` type across checks; overlapping checks fold into one finding · `erc_checks/src/finding.rs`

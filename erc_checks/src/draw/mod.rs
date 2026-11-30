@@ -29,6 +29,8 @@ mod draw_49;
 mod draw_50;
 mod draw_51;
 mod draw_52;
+mod draw_53;
+mod draw_54;
 mod draw_7;
 mod draw_9;
 mod links;

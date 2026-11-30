@@ -13,6 +13,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `DRAW-54`: a part farther than `distance_max` (100 mm) from every other part of its signal nets (NET-26).
+- `DRAW-53`: a sheet whose parts reach their nets by labels more than by wires, over `share_max` (NET-26).
 - `DRAW-52`: a part, or a few parts wired only to each other, joined to its sheet by labels alone (NET-26).
 - `berc check` merges repeats in text and Markdown: three per check and severity, then one line; `--no-merge` shows all (RPT-28).
 - LIB-31: a footprint whose SMD or through-hole attribute disagrees with its pads (thermal vias and shell pegs left out).

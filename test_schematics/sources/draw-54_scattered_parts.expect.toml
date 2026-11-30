@@ -1,0 +1,45 @@
+# What better_erc finds on draw-54_scattered_parts.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board draw-54_scattered_parts"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG", "sheet /"]
+
+[[finding]]
+check = "DRAW-28"
+subjects = ["item label SIG", "sheet /"]
+
+[[finding]]
+check = "DRAW-32"
+subjects = ["item text \"R5 stands far from the o...\"", "sheet /"]
+
+[[finding]]
+check = "DRAW-54"
+subjects = ["item R5 body", "part R5", "sheet /"]
+
+[[finding]]
+check = "IO-16"
+subjects = ["net Net-(R1-Pad2)", "part R1", "part R2"]
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +3V3", "part R1", "part R2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
