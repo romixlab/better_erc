@@ -1,0 +1,160 @@
+board rail-5_diode_feed
+label / local VIN_LDO at 30.48,26.67 net /VIN_LDO
+label / local VIN_LDO at 45.72,26.67 net /VIN_LDO
+label / local VIN_LDO at 68.58,27.94 net /VIN_LDO
+label / local VIN_REV at 30.48,64.77 net /VIN_REV
+label / local VIN_REV at 45.72,57.15 net /VIN_REV
+label / local VIN_REV at 68.58,58.42 net /VIN_REV
+label / power +3V3 at 68.58,33.02 net +3V3
+label / power +3V3_AUX at 68.58,63.5 net +3V3_AUX
+label / power +12V at 30.48,34.29 net +12V
+label / power +12V at 30.48,57.15 net +12V
+label / power GND at 45.72,34.29 net GND
+label / power GND at 45.72,64.77 net GND
+label / power GND at 68.58,30.48 net GND
+label / power GND at 68.58,60.96 net GND
+net +3V3 class = Default @ sch rail-5_diode_feed.kicad_sch note "effective net class"
+net +3V3 kind power
+net +3V3_AUX class = Default @ sch rail-5_diode_feed.kicad_sch note "effective net class"
+net +3V3_AUX kind power
+net +12V class = Default @ sch rail-5_diode_feed.kicad_sch note "effective net class"
+net +12V kind power
+net /VIN_LDO class = Default @ sch rail-5_diode_feed.kicad_sch note "effective net class"
+net /VIN_LDO kind named
+net /VIN_REV class = Default @ sch rail-5_diode_feed.kicad_sch note "effective net class"
+net /VIN_REV kind named
+net GND class = Default @ sch rail-5_diode_feed.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 1u @ sch rail-5_diode_feed.kicad_sch
+part C1 flag dnp = no @ sch rail-5_diode_feed.kicad_sch
+part C1 flag exclude_from_sim = no @ sch rail-5_diode_feed.kicad_sch
+part C1 flag in_bom = yes @ sch rail-5_diode_feed.kicad_sch
+part C1 flag on_board = yes @ sch rail-5_diode_feed.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 5e00d1d0-0000-4000-8000-000000000009 line 96 at 45.72,30.48 rot 0
+part C1 value = text 1u @ sch rail-5_diode_feed.kicad_sch note "from the Value field"
+part C2 field Value = 1u @ sch rail-5_diode_feed.kicad_sch
+part C2 flag dnp = no @ sch rail-5_diode_feed.kicad_sch
+part C2 flag exclude_from_sim = no @ sch rail-5_diode_feed.kicad_sch
+part C2 flag in_bom = yes @ sch rail-5_diode_feed.kicad_sch
+part C2 flag on_board = yes @ sch rail-5_diode_feed.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 5e00d1d0-0000-4000-8000-00000000001e line 152 at 45.72,60.96 rot 0
+part C2 value = text 1u @ sch rail-5_diode_feed.kicad_sch note "from the Value field"
+part D1 field Value = 1N4148W @ sch rail-5_diode_feed.kicad_sch
+part D1 flag dnp = no @ sch rail-5_diode_feed.kicad_sch
+part D1 flag exclude_from_sim = no @ sch rail-5_diode_feed.kicad_sch
+part D1 flag in_bom = yes @ sch rail-5_diode_feed.kicad_sch
+part D1 flag on_board = yes @ sch rail-5_diode_feed.kicad_sch
+part D1 lib Device:D sheet / symbol Device:D
+part D1 unit 1 sheet / uuid 5e00d1d0-0000-4000-8000-000000000003 line 80 at 30.48,30.48 rot 0
+part D1 value = text 1N4148W @ sch rail-5_diode_feed.kicad_sch note "from the Value field"
+part D2 field Value = 1N4148W @ sch rail-5_diode_feed.kicad_sch
+part D2 flag dnp = no @ sch rail-5_diode_feed.kicad_sch
+part D2 flag exclude_from_sim = no @ sch rail-5_diode_feed.kicad_sch
+part D2 flag in_bom = yes @ sch rail-5_diode_feed.kicad_sch
+part D2 flag on_board = yes @ sch rail-5_diode_feed.kicad_sch
+part D2 lib Device:D sheet / symbol Device:D
+part D2 unit 1 sheet / uuid 5e00d1d0-0000-4000-8000-000000000018 line 136 at 30.48,60.96 rot 0
+part D2 value = text 1N4148W @ sch rail-5_diode_feed.kicad_sch note "from the Value field"
+part U1 field Value = AMS1117-3.3 @ sch rail-5_diode_feed.kicad_sch
+part U1 flag dnp = no @ sch rail-5_diode_feed.kicad_sch
+part U1 flag exclude_from_sim = no @ sch rail-5_diode_feed.kicad_sch
+part U1 flag in_bom = yes @ sch rail-5_diode_feed.kicad_sch
+part U1 flag on_board = yes @ sch rail-5_diode_feed.kicad_sch
+part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U1 unit 1 sheet / uuid 5e00d1d0-0000-4000-8000-000000000010 line 112 at 76.2,30.48 rot 0
+part U1 value = text AMS1117-3.3 @ sch rail-5_diode_feed.kicad_sch note "from the Value field"
+part U2 field Value = AMS1117-3.3 @ sch rail-5_diode_feed.kicad_sch
+part U2 flag dnp = no @ sch rail-5_diode_feed.kicad_sch
+part U2 flag exclude_from_sim = no @ sch rail-5_diode_feed.kicad_sch
+part U2 flag in_bom = yes @ sch rail-5_diode_feed.kicad_sch
+part U2 flag on_board = yes @ sch rail-5_diode_feed.kicad_sch
+part U2 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U2 unit 1 sheet / uuid 5e00d1d0-0000-4000-8000-000000000025 line 168 at 76.2,60.96 rot 0
+part U2 value = text AMS1117-3.3 @ sch rail-5_diode_feed.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /VIN_LDO
+pin C1 1 type = passive @ sch rail-5_diode_feed.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch rail-5_diode_feed.kicad_sch
+pin C2 1 name "" unit 1 net /VIN_REV
+pin C2 1 type = passive @ sch rail-5_diode_feed.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch rail-5_diode_feed.kicad_sch
+pin D1 1 name K unit 1 net /VIN_LDO
+pin D1 1 type = passive @ sch rail-5_diode_feed.kicad_sch
+pin D1 2 name A unit 1 net +12V
+pin D1 2 type = passive @ sch rail-5_diode_feed.kicad_sch
+pin D2 1 name K unit 1 net +12V
+pin D2 1 type = passive @ sch rail-5_diode_feed.kicad_sch
+pin D2 2 name A unit 1 net /VIN_REV
+pin D2 2 type = passive @ sch rail-5_diode_feed.kicad_sch
+pin U1 1 name VIN unit 1 net /VIN_LDO
+pin U1 1 type = power_in @ sch rail-5_diode_feed.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch rail-5_diode_feed.kicad_sch
+pin U1 3 name VOUT unit 1 net +3V3
+pin U1 3 type = power_out @ sch rail-5_diode_feed.kicad_sch
+pin U2 1 name VIN unit 1 net /VIN_REV
+pin U2 1 type = power_in @ sch rail-5_diode_feed.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch rail-5_diode_feed.kicad_sch
+pin U2 3 name VOUT unit 1 net +3V3_AUX
+pin U2 3 type = power_out @ sch rail-5_diode_feed.kicad_sch
+sheet / name "" file rail-5_diode_feed.kicad_sch uuid /
+source file rail-5_diode_feed.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:D description Diode
+symbol Device:D field Description Diode
+symbol Device:D field Reference D
+symbol Device:D field Value D
+symbol Device:D hash a2cd49c810dae14f
+symbol Device:D pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+3V3_AUX description "Power symbol +3V3_AUX"
+symbol power:+3V3_AUX field Description "Power symbol +3V3_AUX"
+symbol power:+3V3_AUX field Reference "#PWR"
+symbol power:+3V3_AUX field Value +3V3_AUX
+symbol power:+3V3_AUX hash 50f8f90d29168e0c
+symbol power:+3V3_AUX pin 1 unit 1 body 1 name +3V3_AUX type power_in style line
+symbol power:+3V3_AUX units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

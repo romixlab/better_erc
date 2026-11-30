@@ -35,6 +35,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- RAIL-5 and RAIL-1 count a diode from a rail with a voltage as a source of its cathode's net.
 - The book's guide pages read top to bottom: an example first, reference tables last; waivers, KiCad tips, the app's footprint review and the importers get pages of their own.
 - Book schematic pictures fall from 9.6 MB to 3.3 MB: repeats drawn once through `<use>`, overbars shown.
 - BOM-3 takes the mount type from the board's pads: thermal vias and shell pegs no longer make a part THT.
