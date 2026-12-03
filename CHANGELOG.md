@@ -71,6 +71,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- DRAW-36 pairs part bodies only at one rotation, half a turn apart counting as the same.
 - DRAW-40 proposes a symbol per pin group only where the new symbols clear each other's text.
 - TEST-1 skips pins with a no-connect flag: the flag is the decision the check asks for.
 - DRAW-49 skips legend boxes (a box whose whole text is a note kind, `TODO`): they define DRAW-32 colours.

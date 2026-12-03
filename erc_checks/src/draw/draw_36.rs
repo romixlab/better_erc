@@ -454,6 +454,17 @@ fn akin(scene: &Scene, axis: Axis, a: &Liner, b: &Liner) -> bool {
     })
 }
 
+/// Whether two parts stand at the same rotation, half a turn apart counting as the same: their outlines then lie
+/// the same way. A part a quarter turn off has the edges and centre of another outline: a test point at 180 degrees
+/// and one at 90 degrees never line up body to body.
+fn same_turn(scene: &Scene, a: &Item, b: &Item) -> bool {
+    let turn = |i: &Item| {
+        i.owner
+            .map(|o| scene.geometry.symbols[o].rotation.rem_euclid(180))
+    };
+    turn(a) == turn(b)
+}
+
 /// What lines up inside a section, with the side a ladder is pulled to: rows of ground and of supply symbols with
 /// rail labels, columns of input and of output ports
 struct Ladder<'s> {
@@ -771,7 +782,9 @@ impl Check for Draw36 {
                         if a.class == Class::Wire && one_symbol(scene, a.item, b.item) {
                             continue;
                         }
-                        if a.class == Class::Part && !akin(scene, axis, a, b) {
+                        if a.class == Class::Part
+                            && !(same_turn(scene, a.item, b.item) && akin(scene, axis, a, b))
+                        {
                             continue;
                         }
                         // A side of a part is a column (left, right) or a row (top, bottom): along it its labels
@@ -1004,6 +1017,19 @@ mod tests {
                 "DRAW-36:item label IN1|item label IN2|sheet /",
                 "DRAW-36:item section Ladder ground symbols|sheet /",
                 "DRAW-36:item section Ladder input ports|sheet /"
+            ]
+        );
+    }
+
+    /// TP1 at 180 degrees and TP2 at 90 degrees miss by 2.03 mm (b153b TP505, TP506): parts a quarter turn
+    /// apart are no pair. TP3 and TP4, both at 90 degrees, are, and so are TP5 at 0 and TP6 at 180 degrees.
+    #[test]
+    fn parts_pair_only_at_one_rotation() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Draw36, "draw-36_turned_parts"),
+            [
+                "DRAW-36:item TP3 body|item TP4 body|sheet /",
+                "DRAW-36:item TP5 body|item TP6 body|sheet /"
             ]
         );
     }
