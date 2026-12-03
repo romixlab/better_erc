@@ -12,7 +12,7 @@
 
 **Looks at.** Text boxes.
 
-Rule: [note boxes are lists and tables](../../drawing-guide.md#note-boxes-are-lists-and-tables-not-paragraphs). In a note box, a sentence longer than `drawing.note.item_words` words, or with more than `drawing.note.item_marks` of `;`, `:` and `(`. A sentence runs over line ends until a full stop or a new item. Skipped: SPICE directives, the explanation box beside them (any box flush right of a directive box, within `drawing.clearance.text`), and table cells.
+Rule: [note boxes are lists and tables](../../drawing-guide.md#note-boxes-are-lists-and-tables-not-paragraphs). In a note box, a sentence longer than `drawing.note.item_words` words, or with more than `drawing.note.item_marks` of `;`, `:` and `(`. A sentence runs over line ends until a full stop or a new item. A list item's finding names the count and the limit, and its fix is a shorter item or two items: the note is a list already. Skipped: SPICE directives, the explanation box beside them (any box flush right of a directive box, within `drawing.clearance.text`), and table cells.
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -29,6 +29,19 @@ Set them in the project file under `[checks."DRAW-47"]`, or for one run with `--
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRAW-47` reports on it.
+
+### `draw-47_long_list_item`
+
+<div class="berc-sheet" markdown>
+![The test schematic draw-47_long_list_item](../../assets/schematics/draw-47_long_list_item.svg#only-light){ width="1123" }
+![The test schematic draw-47_long_list_item](../../assets/schematics/draw-47_long_list_item-dark.svg#only-dark){ width="1123" }
+</div>
+
+```text
+  suggestion DRAW-47 #x3m   text box "Pull-up R1 holds the lin...": item "R1 keeps the bus ..." has 25 words, at most 15
+                            sheet /, item text box "Pull-up R1 holds the lin..."
+                            fix: shorten the long item or split it in two
+```
 
 ### `draw-47_run_on_note`
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140.36mm" height="37.84mm" viewBox="5541 3214 14036 3785" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:15.24}.b{fill:#4A4A4A;text-anchor:middle}.c{fill:none;stroke:#C8141C;stroke-width:25.4}.d{fill:none;stroke:#966C00;stroke-width:15.24}.e{fill:#1A1A1A;text-anchor:middle}.f{fill:none;stroke:#5A5A5A;stroke-width:15.24}.g{fill:none;stroke:#6E6E6E;stroke-width:15.24;stroke-dasharray:167.64,60.96}.h{fill:#1A1A1A}</style>
+<path class="a" d="M6096 6096v127h127l-127 127-127-127h127M6020 3937l76-127 76 127m-76 127v-254"/>
+<path class="d" d="M6096 4826v-254m0 762v254"/>
+<path class="c" d="M5994 4826h203v508h-203z"/>
+<path class="f" d="M6096 5588v508m0-2032v508"/>
+<path class="g" d="M9017 4064h10160v1524h-10160z"/>
+<g transform="scale(1.15 1)">
+<text x="5313" y="6604" class="b">GND</text>
+<text x="5639" y="5017" class="e">R1</text>
+<text x="5681" y="5271" class="b">10k</text>
+<text x="5313" y="3747" class="b">+5V</text>
+<text x="7923" y="4286" textLength="2731" lengthAdjust="spacingAndGlyphs" class="h">Pull-up R1 holds the line high:</text>
+<text x="7923" y="4490" textLength="7090" lengthAdjust="spacingAndGlyphs" class="h">1. R1 keeps the bus at +5V while the host is off and nothing else drives the line,</text>
+<text x="7923" y="4695" textLength="3594" lengthAdjust="spacingAndGlyphs" class="h">so the reader never sees a floating input.</text>
+<text x="7923" y="4899" textLength="2426" lengthAdjust="spacingAndGlyphs" class="h">2. 10k suits a 100 kHz bus.</text>
+</g>
+</svg>

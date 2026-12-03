@@ -71,6 +71,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- DRAW-47 names the count and limit for a long list item and says to shorten or split it.
 - DRAW-36 pairs part bodies only at one rotation, half a turn apart counting as the same.
 - DRAW-40 proposes a symbol per pin group only where the new symbols clear each other's text.
 - TEST-1 skips pins with a no-connect flag: the flag is the decision the check asks for.
