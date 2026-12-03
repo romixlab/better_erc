@@ -71,6 +71,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- TEST-1 skips pins with a no-connect flag: the flag is the decision the check asks for.
 - DRAW-49 skips legend boxes (a box whose whole text is a note kind, `TODO`): they define DRAW-32 colours.
 - A merged line counts the parts when its findings name more parts than findings: `3 more of the same (17 parts)`.
 - `berc --help` shows the right about text for `fp` and `textconv`; they were swapped.

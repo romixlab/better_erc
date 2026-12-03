@@ -35,14 +35,6 @@ check = "SHORT-3"
 subjects = ["net /NRST2", "net GND", "part C1", "part SW2"]
 
 [[finding]]
-check = "TEST-1"
-subjects = ["part U1", "pin U1.4"]
-
-[[finding]]
-check = "TEST-1"
-subjects = ["part U2", "pin U2.4"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

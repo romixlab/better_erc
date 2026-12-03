@@ -38,14 +38,6 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
-check = "TEST-1"
-subjects = ["part U1", "pin U1.4", "pin U1.5", "pin U1.6"]
-
-[[finding]]
-check = "TEST-1"
-subjects = ["part U2", "pin U2.3"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

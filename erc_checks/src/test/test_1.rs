@@ -23,8 +23,9 @@ impl Check for Test1 {
         &META
     }
 
-    /// Per fitted IC, the pins that connect to nothing (no net, a net of their own, or a no-connect flag), so no
-    /// test point can reach them: outputs first, then by pin. Pins typed no-connect are left out.
+    /// Per fitted IC, the pins that connect to nothing (no net or a net of their own), so no test point can reach
+    /// them: outputs first, then by pin. Pins typed no-connect and pins with a no-connect flag are left out: the flag
+    /// is the decision the check asks for.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -41,7 +42,8 @@ impl Check for Test1 {
                 .filter(|p| {
                     let pin = b.pin(*p);
                     pin.etype.get() != Some(&EcadPinType::NoConnect)
-                        && (pin.no_connect || pin.net.is_none_or(|n| net_degree(b, n) <= 1))
+                        && !pin.no_connect
+                        && pin.net.is_none_or(|n| net_degree(b, n) <= 1)
                 })
                 .collect();
             if pins.is_empty() {
@@ -69,15 +71,10 @@ impl Check for Test1 {
                 .map(|p| {
                     let pin = b.pin(*p);
                     let kind = pin.etype.get().map_or("?", |t| t.name());
-                    let flag = if pin.no_connect {
-                        ", no-connect flag"
-                    } else {
-                        ""
-                    };
                     if pin.name.is_empty() || pin.name == "~" {
-                        format!("{} ({kind}{flag})", b.pin_name(*p))
+                        format!("{} ({kind})", b.pin_name(*p))
                     } else {
-                        format!("{} {} ({kind}{flag})", b.pin_name(*p), pin.name)
+                        format!("{} {} ({kind})", b.pin_name(*p), pin.name)
                     }
                 })
                 .collect();
@@ -108,10 +105,6 @@ mod tests {
     #[test]
     fn unconnected_pins() {
         let found = crate::testing::fingerprints(&super::Test1, "test-1_unconnected_pins");
-        assert_eq!(
-            found,
-            ["TEST-1:part U2|pin U2.4|pin U2.5|pin U2.6"],
-            "{found:?}"
-        );
+        assert_eq!(found, ["TEST-1:part U2|pin U2.4|pin U2.6"], "{found:?}");
     }
 }

@@ -55,7 +55,7 @@ also = ["RAIL-1"]
 
 [[finding]]
 check = "TEST-1"
-subjects = ["part U1", "pin U1.4", "pin U1.5", "pin U1.6", "pin U1.7"]
+subjects = ["part U1", "pin U1.7"]
 
 [[finding]]
 check = "TEST-4"

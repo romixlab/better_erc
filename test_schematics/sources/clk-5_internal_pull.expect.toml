@@ -42,11 +42,11 @@ subjects = ["part U2"]
 
 [[finding]]
 check = "TEST-1"
-subjects = ["part U1", "pin U1.1", "pin U1.2"]
+subjects = ["part U1", "pin U1.1"]
 
 [[finding]]
 check = "TEST-1"
-subjects = ["part U2", "pin U2.1", "pin U2.2"]
+subjects = ["part U2", "pin U2.1"]
 
 [[finding]]
 check = "TEST-4"

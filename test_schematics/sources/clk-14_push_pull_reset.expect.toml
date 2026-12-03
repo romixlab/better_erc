@@ -45,10 +45,6 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J2.3"]
 
 [[finding]]
-check = "TEST-1"
-subjects = ["part U1", "pin U1.4"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 
