@@ -16,7 +16,7 @@ Rule: [routing is a weighed compromise](../../drawing-guide.md#routing-is-a-weig
 
 **What it catches.** A tie (the wires of one power net, or of a few pins tied together, between its pins and its power symbols) whose drawn length is more than `drawing.route.detour_max` times its Manhattan length (the half-perimeter of the box around its pins and symbols), where a cheaper drawing exists by the routing cost.
 
-**How to check.** Score the drawn tie with the `drawing.route.*` weights (length in grid steps, bends, crossings with other nets, crossings within one grid step of a pin end or junction, extra symbols, detour ratio). Score the candidates: each pin group dropped straight along its pin axis to a symbol of its own, and the pin groups joined by the shortest L-shaped path to the existing symbol, counting the crossings each would make with the wires already drawn. Power and ground ties weigh their bends and detours `drawing.route.k_power` / `k_ground` times; ties are read where a power symbol ends them, or among pins of one part tied without a label; `PWR_FLAG` stubs are not part of the tie. Candidates are drawn the way the guide asks: each starts with the pin lead (`drawing.pin_lead`, its bend counted) and enters the symbol along its axis with a lead; a straight drop ends level with the tie's own symbol, so it stays on the section's power or ground row; a candidate touching another net's wire is dropped. The drawn tie and every candidate count their bends the same way: a corner where exactly two wires meet is a bend, and a point where three meet is a junction. Report the drawn tie and the cheapest candidate in words: the drawn tie's bends and wire length, then what to move where and the bends and length that gives ("wire of GND at x 86.36 y 72.39 has 1 bend and 31.75 mm of wire; moving GND to x 88.9 y 92.71, straight below U1.5,6,7, takes 1 bend and 27.94 mm"). A suggestion only: the candidates ignore parts that would have to move.
+**How to check.** Score the drawn tie with the `drawing.route.*` weights (length in grid steps, bends, crossings with other nets, crossings within one grid step of a pin end or junction, extra symbols, detour ratio). Score the candidates: each pin group dropped straight along its pin axis to a symbol of its own, and the pin groups joined by the shortest L-shaped path to the existing symbol, counting the crossings each would make with the wires already drawn. Power and ground ties weigh their bends and detours `drawing.route.k_power` / `k_ground` times; ties are read where a power symbol ends them, or among pins of one part tied without a label; `PWR_FLAG` stubs are not part of the tie. Candidates are drawn the way the guide asks: each starts with the pin lead (`drawing.pin_lead`, its bend counted) and enters the symbol along its axis with a lead; a straight drop ends level with the tie's own symbol, so it stays on the section's power or ground row; a candidate touching another net's wire is dropped, and so is a straight drop whose symbols, text included, come within `drawing.clearance.power` of anything drawn or of each other. The drawn tie and every candidate count their bends the same way: a corner where exactly two wires meet is a bend, and a point where three meet is a junction. Report the drawn tie and the cheapest candidate in words: the drawn tie's bends and wire length, then what to move where and the bends and length that gives ("wire of GND at x 86.36 y 72.39 has 1 bend and 31.75 mm of wire; moving GND to x 88.9 y 92.71, straight below U1.5,6,7, takes 1 bend and 27.94 mm"). A suggestion only: the candidates ignore parts that would have to move.
 
 A power or ground symbol that shares a row or a column with another power symbol near it is lined up, as `DRAW-36` compares them: within `drawing.align.window`, or tied to the same side of a part, and never farther apart than `drawing.align.reach`. Wire that only brings a symbol onto that line is no detour, so a lined-up symbol stays where it is and only the wires to it are drawn again. For example, U401's GND pins run down to a GND on the row of C404's GND: no straight drop moves that symbol.
 
@@ -52,6 +52,19 @@ Set them in the project file under `[checks."DRAW-40"]`, or for one run with `--
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRAW-40` reports on it.
+
+### `draw-40_drops_crowd_each_other`
+
+<div class="berc-sheet" markdown>
+![The test schematic draw-40_drops_crowd_each_other](../../assets/schematics/draw-40_drops_crowd_each_other.svg#only-light){ width="605" }
+![The test schematic draw-40_drops_crowd_each_other](../../assets/schematics/draw-40_drops_crowd_each_other-dark.svg#only-dark){ width="605" }
+</div>
+
+```text
+  suggestion DRAW-40 #vyz   shared rail wire of +3V3_LDO at x 88.9 y 45.72 has 2 bends and 30.48 mm of wire; a +3V3_LDO of its own straight above each of R3.1 and R4.1 (at x 88.9 y 38.1, x 104.14 y 38.1), takes 0 bends and 15.24 mm
+                            sheet /, item wire of +3V3_LDO (R3.1, R4.1)
+                            fix: redraw the tie the cheaper way
+```
 
 ### `draw-40_power_sideways`
 

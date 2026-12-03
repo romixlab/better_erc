@@ -488,18 +488,14 @@ impl Site<'_, '_> {
             .any(|s| crowds(self.scene, self.tie, self.w, Rect::of(s.0, s.1), 0, true))
     }
 
-    /// Whether a power symbol the size of `template` (anchored at `template_at`), moved so its pin lands on
-    /// `at`, would crowd (`DRAW-34`) or near-miss (`DRAW-36`) anything else already drawn
-    fn symbol_blocked(&self, template: Rect, template_at: Pt, at: Pt) -> bool {
-        let rect = shift(template, at.x - template_at.x, at.y - template_at.y);
-        crowds(
-            self.scene,
-            self.tie,
-            self.w,
-            rect,
-            self.w.clearance_power,
-            false,
-        ) || near_miss(self.scene, self.tie, self.w, rect, at)
+    /// Whether a power symbol with its pin on `at` (box `rect`) would crowd (`DRAW-34`) or near-miss (`DRAW-36`)
+    /// anything else already drawn, or crowd one of the symbols the same redraw places (`placed`)
+    fn symbol_blocked(&self, rect: Rect, at: Pt, placed: &[Rect]) -> bool {
+        let margin = self.w.clearance_power;
+        let near = |p: &Rect| rect.grown(margin).overlaps(p.grown(margin));
+        crowds(self.scene, self.tie, self.w, rect, margin, false)
+            || near_miss(self.scene, self.tie, self.w, rect, at)
+            || placed.iter().any(near)
     }
 
     /// Length and detour of a redraw with this much wire
@@ -534,15 +530,19 @@ fn straight_drops(
     let mut wire = 0;
     let mut bends = 0;
     let mut ends = Vec::new();
+    // The symbols this redraw places so far: each must also clear the others
+    let mut placed = Vec::new();
     for g in gs {
         let (segs, end) = g.drop_to(to, row, w.step)?;
         if site.blocked(&segs) || site.crowded(&segs) {
             return None;
         }
-        if let Some((rect, at)) = template
-            && site.symbol_blocked(rect, at, end)
-        {
-            return None;
+        if let Some((rect, at)) = template {
+            let rect = shift(rect, end.x - at.x, end.y - at.y);
+            if site.symbol_blocked(rect, end, &placed) {
+                return None;
+            }
+            placed.push(rect);
         }
         let bent = counted_bends(&segs, (g.pins.len() == 1).then_some(end));
         bends += bent;
@@ -926,6 +926,16 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Draw40, "draw-40_wire_through_label"),
             Vec::<String>::new()
+        );
+    }
+
+    /// Two drops 7.62 mm apart would place two `+3V3_LDO` symbols whose texts overlap (b153b D904, D905): that
+    /// redraw is no candidate. The same pair 15.24 mm apart keeps it.
+    #[test]
+    fn the_drops_clear_each_other() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Draw40, "draw-40_drops_crowd_each_other"),
+            ["DRAW-40:item wire of +3V3_LDO (R3.1, R4.1)|sheet /"]
         );
     }
 }

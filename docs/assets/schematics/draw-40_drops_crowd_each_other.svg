@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="75.61mm" height="40.38mm" viewBox="4525 2960 7561 4039" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:25.4}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:none;stroke:#C8141C;stroke-width:15.24}.f{fill:none;stroke:#5A5A5A;stroke-width:15.24}.g{fill:#2E2E2E;stroke:none}</style>
+<defs>
+<g id="a">
+<path class="e" d="M0 0v127h127l-127 127-127-127h127"/>
+</g>
+<g id="b">
+<g transform="scale(1.15 1)">
+<text x="12" y="508" class="d">GND</text>
+</g>
+</g>
+<g id="c">
+<g transform="scale(1.15 1)">
+<text x="264" y="-318" class="d">+3V3_LDO</text>
+</g>
+</g>
+</defs>
+<g class="g">
+<circle cx="5842" cy="4318" r="46"/>
+<circle cx="10414" cy="4318" r="46"/>
+</g>
+<path class="a" d="M5740 4826h203v508h-203zm3048 0h203v508h-203zm-3810 0h203v508h-203zm5334 0h203v508h-203z"/>
+<path class="b" d="M5842 4826v-254m0 762v254M8890 4826v-254m0 762v254M5080 4826v-254m0 762v254m5334-762v-254m0 762v254"/>
+<path class="e" d="M6274 3683l76-127 76 127m-76 127v-254m4496 127 76-127 76 127m-76 127v-254"/>
+<path class="f" d="M5080 4572v-254m762 254v-254m4572 0h508m-5080 0h508v-508m4572 508v-508M8890 4318h1524m0 1270v508M8890 4572v-254m1524 254v-254M5842 5588v508M5080 5588v508M8890 5588v508M5080 4318h762"/>
+<use href="#a" x="5842" y="6096"/>
+<use href="#b" x="5842" y="6096"/>
+<use href="#a" x="5080" y="6096"/>
+<use href="#b" x="5080" y="6096"/>
+<use href="#c" x="6350" y="3810"/>
+<use href="#c" x="10922" y="3810"/>
+<use href="#a" x="10414" y="6096"/>
+<use href="#b" x="10414" y="6096"/>
+<use href="#a" x="8890" y="6096"/>
+<use href="#b" x="8890" y="6096"/>
+<g transform="scale(1.15 1)">
+<text x="5418" y="5017" class="c">R2</text>
+<text x="5460" y="5271" class="d">10k</text>
+<text x="8069" y="5017" class="c">R3</text>
+<text x="8110" y="5271" class="d">10k</text>
+<text x="4756" y="5017" class="c">R1</text>
+<text x="4797" y="5271" class="d">10k</text>
+<text x="9394" y="5017" class="c">R4</text>
+<text x="9436" y="5271" class="d">10k</text>
+</g>
+</svg>

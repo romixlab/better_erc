@@ -1,0 +1,21 @@
+# What better_erc finds on draw-40_drops_crowd_each_other.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board draw-40_drops_crowd_each_other"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_LDO"]
+
+[[finding]]
+check = "DRAW-40"
+subjects = ["item wire of +3V3_LDO (R3.1, R4.1)", "sheet /"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_LDO"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
