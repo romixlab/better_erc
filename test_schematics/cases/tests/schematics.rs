@@ -357,14 +357,22 @@ fn messages_name_only_their_subjects() {
         let report = case
             .run_on(&imported)
             .unwrap_or_else(|e| panic!("{name}: {e}"));
+        // Linked boards (NET-13): a finding of the system names items of the flattened board
+        let opts = case.options().unwrap_or_else(|e| panic!("{name}: {e}"));
+        let (linked, _) = erc_checks::link::apply(&imported.design, &opts.config);
+        let system = (!linked.links.is_empty()).then(|| erc_model::system::flatten(&linked));
         for f in report.findings.iter().chain(&report.candidates) {
-            let board = imported
-                .design
+            let board = linked
                 .boards
                 .iter()
                 .find(|b| b.name == f.board)
                 .expect("a finding's board is in the design");
-            let missing = named_but_not_subjects(board, f);
+            let mut missing = named_but_not_subjects(board, f);
+            if let Some(sys) = &system
+                && !missing.is_empty()
+            {
+                missing = named_but_not_subjects(&sys.design.boards[0], f);
+            }
             if !missing.is_empty() {
                 failed.push(format!(
                     "{name}: {} names {} beyond its subjects: {}",

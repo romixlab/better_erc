@@ -18,7 +18,6 @@
 pub mod apply;
 pub mod builtin;
 pub mod def;
-pub mod reduce;
 
 pub use apply::apply;
 pub use def::{InternalsDef, PinDef};
@@ -96,6 +95,32 @@ pub struct PartSettings {
     /// The Footprint the part had when these were written; a part with another one is reported
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub footprint: Option<String>,
+    /// How the part's pins pair with a linked board's header (NET-13); `None`: by number
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub map: Option<erc_model::LinkMap>,
+}
+
+/// The internals a part names and where the name came from (`project file parts.J5.internals`, `J5 field
+/// Internals`): the project file's `[parts.REF]` over the field, on the host board (`host`) only
+pub(crate) fn named(
+    part: &erc_model::Part,
+    config: &crate::ctx::Config,
+    host: bool,
+) -> Option<(String, String)> {
+    let own = host
+        .then(|| config.parts.get(&part.designator))
+        .flatten()
+        .and_then(|s| s.internals.as_deref());
+    match (own, part.field(FIELD)) {
+        (Some(t), _) => Some((
+            t.to_owned(),
+            format!("project file parts.{}.internals", part.designator),
+        )),
+        (None, Some(t)) if !t.trim().is_empty() => {
+            Some((t.to_owned(), format!("{} field {FIELD}", part.designator)))
+        }
+        _ => None,
+    }
 }
 
 #[cfg(test)]

@@ -81,6 +81,9 @@ pub enum PartClass {
     NetTie,
     /// A solder jumper or a jumper header
     Jumper,
+    /// A connector mated to another board's connector in a system of boards (NET-13): its pins carry nets from
+    /// board to board, and nothing enters or leaves the system there
+    Mated,
     Fiducial,
     MountingHole,
     /// An integrated circuit with no more specific class
@@ -247,6 +250,7 @@ impl PartClass {
             PartClass::Transformer => "transformer",
             PartClass::NetTie => "net tie",
             PartClass::Jumper => "jumper",
+            PartClass::Mated => "mated connector",
             PartClass::Fiducial => "fiducial",
             PartClass::MountingHole => "mounting hole",
             PartClass::Ic => "IC",

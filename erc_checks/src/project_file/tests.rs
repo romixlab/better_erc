@@ -261,3 +261,71 @@ fn unknown_report_units_are_refused() {
     assert!(e.contains("report.units"), "{e}");
     assert!(e.contains("mm, mil or in"), "{e}");
 }
+
+#[test]
+fn linked_boards_and_pin_maps() {
+    use crate::link::LinkedKind;
+    use erc_model::LinkMap;
+    let f = ProjectFile::parse(
+        "b.berc.toml",
+        r#"
+[internals.fixture]
+project = "../fixture_breakout"
+description = "Test fixture breakout"
+
+[internals.sensor]
+schematic = "modules/sensor.kicad_sch"
+
+[parts.J1]
+internals = "fixture:J9"
+map = "reversed"
+
+[parts.J2]
+map = { "20" = "1", "19" = "2" }
+
+[parts.J3]
+map = "by-number"
+"#,
+    )
+    .unwrap();
+    let fixture = &f.config.linked["fixture"];
+    assert_eq!(
+        (
+            fixture.kind,
+            fixture.path.as_str(),
+            fixture.description.as_str()
+        ),
+        (
+            LinkedKind::Project,
+            "../fixture_breakout",
+            "Test fixture breakout"
+        )
+    );
+    assert_eq!(f.config.linked["sensor"].kind, LinkedKind::Schematic);
+    assert!(f.config.internals.is_empty(), "a linked board is no pinout");
+    assert_eq!(f.config.parts["J1"].map, Some(LinkMap::Reversed));
+    assert_eq!(
+        f.config.parts["J2"].map,
+        Some(LinkMap::Table(vec![
+            ("19".into(), "2".into()),
+            ("20".into(), "1".into())
+        ]))
+    );
+    assert_eq!(f.config.parts["J3"].map, Some(LinkMap::ByNumber));
+    assert_eq!(
+        err("[internals.m]\nproject = \"/abs/m\"\n"),
+        "b.berc.toml: internals.m.project: a path relative to the project directory, not \"/abs/m\""
+    );
+    assert_eq!(
+        err("[internals.m]\nproject = \"m\"\nschematic = \"m.kicad_sch\"\n"),
+        "b.berc.toml: internals.m: project or schematic, not both"
+    );
+    assert_eq!(
+        err("[internals.m]\nproject = \"m\"\npins = {}\n"),
+        "b.berc.toml: internals.m.pins: a linked board takes only project and description"
+    );
+    assert_eq!(
+        err("[parts.J1]\nmap = \"crossed\"\n"),
+        "b.berc.toml: parts.J1.map: by-number, reversed or a table of pins, not \"crossed\""
+    );
+}

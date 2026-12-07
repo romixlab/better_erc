@@ -78,6 +78,21 @@ pub enum Subject {
     Pad(BoardId, crate::layout::PadId),
 }
 
+impl Subject {
+    /// The board it is on
+    pub fn board(self) -> BoardId {
+        match self {
+            Subject::Board(b)
+            | Subject::Part(b, _)
+            | Subject::Pin(b, _)
+            | Subject::Net(b, _)
+            | Subject::Sheet(b, _)
+            | Subject::Label(b, _)
+            | Subject::Pad(b, _) => b,
+        }
+    }
+}
+
 /// A design: one board, or a system of boards joined through connectors
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Design {

@@ -74,38 +74,25 @@ pub struct ProjectFile {
     pub waivers: Vec<Waiver>,
     /// The parts snapshot's settings (CFG-9)
     pub parts: PartsSettings,
-    /// Modules given by their own schematic, `[internals.NAME] schematic = "..."` (CFG-11), by name; read with
-    /// [`ProjectFile::read_schematics`]
-    pub schematics: BTreeMap<String, ModuleSchematic>,
     /// Keys this better_erc does not know, and other things read but not used
     pub warnings: Vec<String>,
 }
 
-/// A module whose internals are its own schematic
-#[derive(Clone, Debug, Default, PartialEq)]
-pub struct ModuleSchematic {
-    /// The schematic's path relative to the project directory
-    pub file: String,
-    pub description: String,
-}
-
 impl ProjectFile {
-    /// Reads every module schematic ([`ProjectFile::schematics`]) through `import`, which opens a path relative to
-    /// the project directory, and adds its internals to the config
-    pub fn read_schematics(
+    /// Reads the board of every `[internals.NAME]` with `project` or `schematic` (NET-13), `dir` the project
+    /// directory
+    pub fn read_linked(
         &mut self,
-        import: &dyn Fn(&str) -> Result<erc_model::Board, String>,
+        dir: &std::path::Path,
+        opts: &erc_model::ImportOptions,
     ) -> Result<(), ProjectFileError> {
-        for (name, m) in &self.schematics {
-            let err = |message: String| ProjectFileError::Key {
+        for (name, def) in &mut self.config.linked {
+            let board = crate::link::read(dir, def, opts).map_err(|e| ProjectFileError::Key {
                 file: self.file.clone(),
-                key: format!("internals.{}.schematic", toml_key(name)),
-                message,
-            };
-            let board = import(&m.file).map_err(|e| err(format!("{}: {e}", m.file)))?;
-            let def = crate::internals::reduce::reduce(&board, &m.description)
-                .map_err(|e| err(format!("{}: {e}", m.file)))?;
-            self.config.internals.insert(name.clone(), def);
+                key: format!("internals.{}.{}", toml_key(name), def.kind.key()),
+                message: format!("{}: {e}", def.path),
+            })?;
+            def.board = Some(std::sync::Arc::new(board));
         }
         Ok(())
     }
@@ -270,7 +257,6 @@ impl ProjectFile {
         };
         let mut waivers = Vec::new();
         let mut parts = PartsSettings::default();
-        let mut schematics = BTreeMap::new();
         for (key, v) in &table {
             match key.as_str() {
                 "nets" => read_nets(&mut r, v, &mut config.nets)?,
@@ -279,7 +265,7 @@ impl ProjectFile {
                 table @ ("drawing" | "grounds") => read_settings(&mut r, table, v, &mut config)?,
                 "waiver" => waivers = read_waivers(&mut r, v)?,
                 "parts" => parts = read_parts(&mut r, v, &mut config)?,
-                "internals" => read_internals(&mut r, v, &mut config, &mut schematics)?,
+                "internals" => read_internals(&mut r, v, &mut config)?,
                 "report" => read_report(&mut r, v, &mut config)?,
                 _ => r.unknown(key),
             }
@@ -289,7 +275,6 @@ impl ProjectFile {
             config,
             waivers,
             parts,
-            schematics,
             warnings: r.warnings,
         })
     }
@@ -381,6 +366,11 @@ fn inside_dir(p: &str) -> bool {
         && !p.split(['/', '\\']).any(|c| c == "..")
 }
 
+/// Whether a path is relative and names a place: a linked project may sit beside this one (`../fixture`)
+fn relative(p: &str) -> bool {
+    !p.is_empty() && !std::path::Path::new(p).is_absolute()
+}
+
 /// A mistake in an internals entry or a pin role, as this file's error
 fn def_err(r: &Reader, e: crate::internals::def::DefError) -> ProjectFileError {
     r.err(&e.key, e.message)
@@ -388,12 +378,7 @@ fn def_err(r: &Reader, e: crate::internals::def::DefError) -> ProjectFileError {
 
 /// `[internals.NAME]`: internals entries the project defines (CFG-11), in the built-ins' format; a built-in's name
 /// is refused
-fn read_internals(
-    r: &mut Reader,
-    v: &Value,
-    config: &mut Config,
-    schematics: &mut BTreeMap<String, ModuleSchematic>,
-) -> Result<(), ProjectFileError> {
+fn read_internals(r: &mut Reader, v: &Value, config: &mut Config) -> Result<(), ProjectFileError> {
     for (name, v) in r.table("internals", v)? {
         let path = format!("internals.{}", toml_key(name));
         if crate::internals::Spec::parse(name)
@@ -408,43 +393,85 @@ fn read_internals(
             ));
         }
         let t = r.table(&path, v)?;
-        if let Some(file) = t.get("schematic") {
-            let p = format!("{path}.schematic");
-            let file = r.string(&p, file)?;
-            if !inside_dir(file) {
-                return Err(r.err(
-                    &p,
-                    format!("a path inside the project directory, not {file:?}"),
-                ));
-            }
-            let mut description = String::new();
-            for (k, v) in t {
-                match k.as_str() {
-                    "schematic" => {}
-                    "description" => r
-                        .string(&format!("{path}.{k}"), v)?
-                        .clone_into(&mut description),
-                    _ => {
-                        return Err(r.err(
-                            &format!("{path}.{k}"),
-                            "a module given by its schematic takes only schematic and description",
-                        ));
-                    }
-                }
-            }
-            schematics.insert(
-                name.to_owned(),
-                ModuleSchematic {
-                    file: file.to_owned(),
-                    description,
-                },
-            );
+        if let Some(def) = read_linked(r, &path, t)? {
+            config.linked.insert(name.to_owned(), def);
             continue;
         }
         let def = crate::internals::InternalsDef::read(&path, t).map_err(|e| def_err(r, e))?;
         config.internals.insert(name.to_owned(), def);
     }
     Ok(())
+}
+
+/// `[internals.NAME]` with `project` or `schematic`: a linked board (NET-13); `None` for a pinout entry
+fn read_linked(
+    r: &mut Reader,
+    path: &str,
+    t: &Table,
+) -> Result<Option<crate::link::LinkedDef>, ProjectFileError> {
+    use crate::link::LinkedKind;
+    let kind = match (t.contains_key("project"), t.contains_key("schematic")) {
+        (false, false) => return Ok(None),
+        (true, true) => return Err(r.err(path, "project or schematic, not both")),
+        (true, false) => LinkedKind::Project,
+        (false, true) => LinkedKind::Schematic,
+    };
+    let mut def = crate::link::LinkedDef {
+        kind,
+        path: String::new(),
+        description: String::new(),
+        board: None,
+    };
+    for (k, v) in t {
+        let p = format!("{path}.{k}");
+        match k.as_str() {
+            "project" | "schematic" => {
+                let file = r.string(&p, v)?;
+                if !relative(file) {
+                    return Err(r.err(
+                        &p,
+                        format!("a path relative to the project directory, not {file:?}"),
+                    ));
+                }
+                file.clone_into(&mut def.path);
+            }
+            "description" => r.string(&p, v)?.clone_into(&mut def.description),
+            _ => {
+                return Err(r.err(
+                    &p,
+                    format!("a linked board takes only {} and description", kind.key()),
+                ));
+            }
+        }
+    }
+    Ok(Some(def))
+}
+
+/// `[parts.REF] map`: `"by-number"`, `"reversed"`, or a table of host pin to header pin (NET-13)
+fn read_map(r: &mut Reader, path: &str, v: &Value) -> Result<erc_model::LinkMap, ProjectFileError> {
+    use erc_model::LinkMap;
+    if let Some(t) = v.as_table() {
+        if t.len() > crate::internals::def::PINS_MAX {
+            return Err(r.err(
+                path,
+                format!("at most {} pins", crate::internals::def::PINS_MAX),
+            ));
+        }
+        let mut pairs = Vec::with_capacity(t.len());
+        for (a, b) in t {
+            let b = r.string(&format!("{path}.{}", toml_key(a)), b)?;
+            pairs.push((a.clone(), b.to_owned()));
+        }
+        return Ok(LinkMap::Table(pairs));
+    }
+    match r.string(path, v)? {
+        "by-number" => Ok(LinkMap::ByNumber),
+        "reversed" => Ok(LinkMap::Reversed),
+        o => Err(r.err(
+            path,
+            format!("by-number, reversed or a table of pins, not {o:?}"),
+        )),
+    }
 }
 
 /// `[parts.REF]`: a part's internals and own pin roles (CFG-11)
@@ -466,6 +493,7 @@ fn read_part(
             }
             "value" => s.value = Some(r.string(&p, v)?.to_owned()),
             "footprint" => s.footprint = Some(r.string(&p, v)?.to_owned()),
+            "map" => s.map = Some(read_map(r, &p, v)?),
             "pins" => {
                 for (n, v) in r.table(&p, v)? {
                     let pin = crate::internals::def::read_pin(&format!("{p}.{}", toml_key(n)), v)

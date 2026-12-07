@@ -92,7 +92,8 @@ pub fn run_with(
 ) -> Result<Report, RunError> {
     let start = Instant::now();
     let selected = select(checks, opts)?;
-    let (design, internals_notes) = crate::internals::apply(design, &opts.config);
+    let (linked, link_notes) = crate::link::apply(design, &opts.config);
+    let (design, internals_notes) = crate::internals::apply(&linked, &opts.config);
     let design = &*design;
     let variants: Vec<Option<erc_model::VariantId>> = design
         .boards
@@ -119,77 +120,51 @@ pub fn run_with(
             )
         })
         .collect();
-    let mut notes: Vec<Note> = internals_notes
-        .into_iter()
-        .map(|message| Note {
-            kind: "internals".into(),
+    let note = |kind: &str| {
+        let kind = kind.to_owned();
+        move |message| Note {
+            kind: kind.clone(),
             at: String::new(),
             message,
-        })
-        .collect();
+        }
+    };
+    let mut notes: Vec<Note> = link_notes.into_iter().map(note("link")).collect();
+    notes.extend(internals_notes.into_iter().map(note("internals")));
     let checks_start = Instant::now();
+    // Boards joined through connectors: the electrical checks run once on the system as one board (NET-13)
+    let system = (!design.links.is_empty()).then(|| erc_model::system::flatten(design));
     for (bi, board) in design.boards.iter().enumerate() {
-        let board_id = BoardId::from_index(bi);
         // A system check runs once, on the first board's context
-        let here: Vec<&&'static dyn Check> = selected
+        let here: Vec<&'static dyn Check> = selected
             .iter()
-            .filter(|c| c.meta().scope == Scope::Board || bi == 0)
-            .collect();
-        let cx = Ctx::new(design, board_id, variants[bi], &opts.config)
-            .with_parts(opts.parts.as_deref());
-        let mut avail: BTreeMap<String, Availability> = BTreeMap::new();
-        let mut runnable = Vec::new();
-        for c in here {
-            let mut missing = None;
-            for need in c.meta().needs {
-                let a = avail
-                    .entry(need.name())
-                    .or_insert_with(|| cx.availability(*need))
-                    .clone();
-                if let Availability::Missing { why } = a {
-                    missing = Some((*need, why));
-                    break;
-                }
-            }
-            match missing {
-                Some((need, why)) => {
-                    let o = outcomes.get_mut(c.meta().id).expect("selected");
-                    o.not_run
-                        .get_or_insert_with(|| not_run(c.meta().id, need, &why));
-                }
-                None => runnable.push(*c),
-            }
-        }
-        for (need, a) in &avail {
-            if let Availability::Partial { have, of, what } = a {
-                notes.push(Note {
-                    kind: "coverage".into(),
-                    at: board.name.clone(),
-                    message: format!(
-                        "{need}: {have} of {of} parts have {what}; checks ran on those"
-                    ),
-                });
-            }
-        }
-        let results: Vec<(&'static str, Vec<Finding>, u64)> = runnable
-            .par_iter()
-            .map(|c| {
-                let t = Instant::now();
-                let f = c.run(&cx);
-                (c.meta().id, f, t.elapsed().as_micros() as u64)
+            .copied()
+            .filter(|c| match system {
+                Some(_) => on_each_board(c.meta()),
+                None => c.meta().scope == Scope::Board || bi == 0,
             })
             .collect();
-        for (id, findings, micros) in results {
-            let o = outcomes.get_mut(id).expect("selected");
-            o.ran = true;
-            o.findings.extend(findings);
-            o.micros += micros;
+        let cx = Ctx::new(design, BoardId::from_index(bi), variants[bi], &opts.config)
+            .with_parts(opts.parts.as_deref());
+        let found = pass(&cx, &here, &board.name, &mut outcomes, &mut notes);
+        add(&mut outcomes, found);
+    }
+    if let Some(sys) = &system {
+        let here: Vec<&'static dyn Check> = selected
+            .iter()
+            .copied()
+            .filter(|c| !on_each_board(c.meta()))
+            .collect();
+        let flat = &sys.design.boards[0];
+        let variant = opts.variant.as_ref().and_then(|v| flat.variant_by_name(v));
+        let cx = Ctx::new(&sys.design, BoardId(0), variant, &opts.config)
+            .with_parts(opts.parts.as_deref());
+        let mut found = pass(&cx, &here, &flat.name, &mut outcomes, &mut notes);
+        for (_, findings, _) in &mut found {
+            for f in findings {
+                map_back(f, sys, design);
+            }
         }
-        notes.extend(cx.notes().into_iter().map(|m| Note {
-            kind: "analysis".into(),
-            at: board.name.clone(),
-            message: m,
-        }));
+        add(&mut outcomes, found);
     }
     let checks_micros = checks_start.elapsed().as_micros() as u64;
 
@@ -305,6 +280,107 @@ pub fn run_with(
         baseline: None,
         waivers: Vec::new(),
     })
+}
+
+/// What one check found on one board, and how long it took
+type Found = Vec<(&'static str, Vec<Finding>, u64)>;
+
+/// Runs `checks` on one board's context: a check that misses a need is marked not run in `outcomes`, notes on
+/// coverage and the analyses go to `notes`, the rest run in parallel
+fn pass(
+    cx: &Ctx,
+    checks: &[&'static dyn Check],
+    board: &str,
+    outcomes: &mut BTreeMap<&'static str, Outcome>,
+    notes: &mut Vec<Note>,
+) -> Found {
+    let mut avail: BTreeMap<String, Availability> = BTreeMap::new();
+    let mut runnable = Vec::new();
+    for c in checks {
+        let mut missing = None;
+        for need in c.meta().needs {
+            let a = avail
+                .entry(need.name())
+                .or_insert_with(|| cx.availability(*need))
+                .clone();
+            if let Availability::Missing { why } = a {
+                missing = Some((*need, why));
+                break;
+            }
+        }
+        match missing {
+            Some((need, why)) => {
+                let o = outcomes.get_mut(c.meta().id).expect("selected");
+                o.not_run
+                    .get_or_insert_with(|| not_run(c.meta().id, need, &why));
+            }
+            None => runnable.push(*c),
+        }
+    }
+    for (need, a) in &avail {
+        if let Availability::Partial { have, of, what } = a {
+            notes.push(Note {
+                kind: "coverage".into(),
+                at: board.to_owned(),
+                message: format!("{need}: {have} of {of} parts have {what}; checks ran on those"),
+            });
+        }
+    }
+    let found = runnable
+        .par_iter()
+        .map(|c| {
+            let t = Instant::now();
+            let f = c.run(cx);
+            (c.meta().id, f, t.elapsed().as_micros() as u64)
+        })
+        .collect();
+    notes.extend(cx.notes().into_iter().map(|m| Note {
+        kind: "analysis".into(),
+        at: board.to_owned(),
+        message: m,
+    }));
+    found
+}
+
+/// What a pass found, added to the checks' outcomes
+fn add(outcomes: &mut BTreeMap<&'static str, Outcome>, found: Found) {
+    for (id, findings, micros) in found {
+        let o = outcomes.get_mut(id).expect("selected");
+        o.ran = true;
+        o.findings.extend(findings);
+        o.micros += micros;
+    }
+}
+
+/// Whether a check reads a board as drawn, named or bought, and so runs on each board of a system, never on the
+/// boards joined (NET-13): names, drawing, library, BOM and layout checks, and those that compare net names
+fn on_each_board(meta: &crate::meta::CheckMeta) -> bool {
+    const CATEGORIES: [&str; 5] = ["BOM", "NAME", "DRAW", "LIB", "LAY"];
+    // Net names that differ only in case (WIRE-2), unnamed nets that cross sheets (WIRE-11): the names are each
+    // board's own
+    const CHECKS: [&str; 2] = ["WIRE-2", "WIRE-11"];
+    CATEGORIES.contains(&meta.category)
+        || CHECKS.contains(&meta.id)
+        || meta.needs.iter().any(|n| {
+            matches!(
+                n,
+                Need::Drawing | Need::Geometry | Need::Layout | Need::ColourTheme
+            )
+        })
+}
+
+/// A finding on the flattened system pointed back at the boards' own items; it is reported under the board all its
+/// subjects are on, else under the host
+fn map_back(f: &mut Finding, sys: &erc_model::system::System, design: &Design) {
+    for s in f.subjects.iter_mut().chain(f.related.iter_mut()) {
+        s.subject = sys.map.subject(s.subject);
+    }
+    let mut boards = f.subjects.iter().map(|s| s.subject.board());
+    if let Some(first) = boards.next()
+        && boards.all(|b| b == first)
+    {
+        design.board(first).name.clone_into(&mut f.board);
+    }
 }
 
 /// The checks `opts` selects: all but the disabled ones, or the ids and categories of `only`

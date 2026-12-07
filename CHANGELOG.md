@@ -13,9 +13,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
-- `erc_model::system`: linked boards flattened into one board, nets joined only through mated pins (NET-13).
+- `[internals.NAME] project` or `schematic` links another board to a header part, one board per instance (NET-13).
+- Linked boards: electrical checks run once on the boards joined, nets joined only through mated pins (NET-13).
+- `[parts.REF] map`: a link's pins pair by number, reversed, or by a table (NET-13).
 - Part internals: an `Internals` symbol field or `[parts.REF]` gives connector and module pins their roles (CFG-11).
-- `[internals.NAME]` in the project file: a pinout of your own, or a module given by its own schematic (CFG-11).
+- `[internals.NAME]` in the project file: a pinout of your own (CFG-11).
 - RAIL-18 sees an external regulator paralleled with a module's onboard regulator (CFG-11).
 - LOGIC-7 reports a fan tach behind a connector with no pull-up, and counts a pull inside the mated part (CFG-11).
 - DRV-14 checks inductive loads behind connectors, a fan's power pins, never its PWM input (CFG-11).

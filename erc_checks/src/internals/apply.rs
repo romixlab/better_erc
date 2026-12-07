@@ -40,9 +40,10 @@ fn lookup<'c>(config: &'c Config, name: &str) -> Option<&'c InternalsDef> {
 /// when some part names internals or the project file sets pin roles.
 pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<String>) {
     let mut notes = Vec::new();
+    // The project file's parts are the host's: a linked board has its own project file (NET-13)
+    let host = &design.boards[..design.boards.len().min(1)];
     for (designator, s) in &config.parts {
-        let found: Vec<&Board> = design
-            .boards
+        let found: Vec<&Board> = host
             .iter()
             .filter(|b| b.part_by_designator(designator).is_some())
             .collect();
@@ -68,18 +69,23 @@ pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<S
             }
         }
     }
-    let wanted = |b: &Board| {
-        b.parts
-            .iter()
-            .any(|p| p.field(FIELD).is_some() || config.parts.contains_key(&p.designator))
+    let wanted = |bi: usize, b: &Board| {
+        b.parts.iter().any(|p| {
+            p.field(FIELD).is_some() || (bi == 0 && config.parts.contains_key(&p.designator))
+        })
     };
-    if !design.boards.iter().any(wanted) {
+    if !design
+        .boards
+        .iter()
+        .enumerate()
+        .any(|(bi, b)| wanted(bi, b))
+    {
         return (Cow::Borrowed(design), notes);
     }
     let mut out = design.clone();
-    for b in &mut out.boards {
-        if wanted(b) {
-            fill(b, config, &mut notes);
+    for (bi, b) in out.boards.iter_mut().enumerate() {
+        if wanted(bi, b) {
+            fill(b, config, bi == 0, &mut notes);
         }
     }
     (Cow::Owned(out), notes)
@@ -111,32 +117,26 @@ impl Collect {
     }
 }
 
-/// Fills one board's internals
-fn fill(b: &mut Board, config: &Config, notes: &mut Vec<String>) {
+/// Fills one board's internals; the project file's `[parts.REF]` only on the host
+fn fill(b: &mut Board, config: &Config, host: bool, notes: &mut Vec<String>) {
     let file = config.file.clone().unwrap_or_default();
     let mut c = Collect::default();
     let mut headers: BTreeMap<(String, String), PartId> = BTreeMap::new();
     for (i, part) in b.parts.iter().enumerate() {
         let id = PartId::from_index(i);
-        let own = config.parts.get(&part.designator);
+        let own = host.then(|| config.parts.get(&part.designator)).flatten();
         // An entry's roles rank as internals wherever the name came from, under the project file's own pin roles
-        let (text, origin) = match (own.and_then(|s| s.internals.as_deref()), part.field(FIELD)) {
-            (Some(t), _) => (
-                t,
-                format!("project file parts.{}.internals", part.designator),
-            ),
-            (None, Some(t)) if !t.trim().is_empty() => {
-                (t, format!("{} field {FIELD}", part.designator))
-            }
-            _ => ("", String::new()),
-        };
-        if !text.is_empty() {
-            let Some(spec) = Spec::parse(text) else {
+        if let Some((text, origin)) = super::named(part, config, host) {
+            let Some(spec) = Spec::parse(&text) else {
                 notes.push(format!(
                     "{origin}: {text:?} is not name[@instance][:header], ignored"
                 ));
                 continue;
             };
+            // A linked board brings its own parts (NET-13): [`crate::link`] joins it
+            if config.linked.contains_key(&spec.name) {
+                continue;
+            }
             let Some(def) = lookup(config, &spec.name) else {
                 notes.push(format!(
                     "{origin}: no internals {:?} (built-in or [internals] in the project file), ignored",

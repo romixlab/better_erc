@@ -186,31 +186,3 @@ fn nothing_named_leaves_the_design_alone() {
     assert!(matches!(d, std::borrow::Cow::Borrowed(_)));
     assert!(notes.is_empty());
 }
-
-#[test]
-fn a_module_schematic_reduces_to_roles() {
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../test_schematics/sources/rail-18_module_schematic");
-    let board = erc_kicad::project::read(
-        &erc_model::DirFiles(dir),
-        "modules/sensor-board.kicad_sch",
-        &erc_model::ImportOptions::default(),
-    )
-    .unwrap()
-    .design
-    .boards
-    .remove(0);
-    let def = reduce::reduce(&board, "sensor").unwrap();
-    assert_eq!(def.headers["J1"], ["J1.1", "J1.2", "J1.3", "J1.4"]);
-    let role = |n: &str| {
-        let r = &def.pins[n].role;
-        (r.kind.name(), r.volts, r.pull)
-    };
-    assert_eq!(role("J1.1"), ("regulator_out", Some(3.3), None));
-    assert_eq!(role("J1.2"), ("ground", None, None));
-    assert_eq!(role("J1.3"), ("supply_in", Some(5.0), None));
-    assert_eq!(
-        role("J1.4"),
-        ("open_collector", None, Some(erc_model::Pull::Up))
-    );
-}

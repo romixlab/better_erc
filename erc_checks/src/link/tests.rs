@@ -1,0 +1,93 @@
+use super::*;
+use crate::internals::PartSettings;
+use crate::testing::{design, with_project};
+
+const CASE: &str = "rail-18_module_schematic";
+
+/// The case's design and config, J5 naming `internals` from the project file when given
+fn case(internals: &[(&str, &str)]) -> (Design, Config) {
+    let mut config = with_project(CASE).config;
+    for (part, text) in internals {
+        config.parts.insert(
+            (*part).to_owned(),
+            PartSettings {
+                internals: Some((*text).to_owned()),
+                ..PartSettings::default()
+            },
+        );
+    }
+    (design(CASE), config)
+}
+
+#[test]
+fn a_header_part_links_its_board() {
+    let (design, config) = case(&[]);
+    let (linked, notes) = apply(&design, &config);
+    assert!(notes.is_empty(), "{notes:?}");
+    let names: Vec<&str> = linked.boards.iter().map(|b| b.name.as_str()).collect();
+    assert_eq!(names, [CASE, "sensor-board"]);
+    let module = &linked.boards[1];
+    assert_eq!(module.sheets[0].file, "modules/sensor-board.kicad_sch");
+    let [link] = &linked.links[..] else {
+        panic!("one link: {:?}", linked.links)
+    };
+    assert_eq!(linked.boards[0].part(link.a.1).designator, "J5");
+    assert_eq!(
+        (link.b.0, module.part(link.b.1).designator.as_str()),
+        (BoardId(1), "J1")
+    );
+    assert_eq!(link.map, LinkMap::ByNumber);
+    assert_eq!(link.pairs(&linked).len(), 4);
+}
+
+#[test]
+fn instances_are_boards_of_their_own() {
+    let (design, config) = case(&[("J5", "sensor-board@A:J1"), ("U4", "sensor-board@B:J1")]);
+    let (linked, notes) = apply(&design, &config);
+    assert!(notes.is_empty(), "{notes:?}");
+    let names: Vec<&str> = linked.boards.iter().map(|b| b.name.as_str()).collect();
+    assert_eq!(names, [CASE, "sensor-board@A", "sensor-board@B"]);
+    assert_eq!(linked.links.len(), 2);
+}
+
+#[test]
+fn what_cannot_be_linked_is_noted() {
+    let (design, config) = case(&[("J5", "sensor-board"), ("U4", "sensor-board:J7")]);
+    let (linked, notes) = apply(&design, &config);
+    assert!(linked.links.is_empty());
+    assert_eq!(
+        notes,
+        [
+            "project file parts.J5.internals: \"sensor-board\" names no header part of sensor-board: write sensor-board:REF, not linked",
+            "project file parts.U4.internals: modules/sensor-board.kicad_sch has no part J7, not linked",
+        ]
+    );
+    let (design, config) = case(&[("U4", "sensor-board:J1")]);
+    let (linked, notes) = apply(&design, &config);
+    assert_eq!(linked.links.len(), 1);
+    assert_eq!(
+        notes,
+        [
+            "project file parts.U4.internals: J5 is also sensor-board:J1; name the instances (sensor-board@A:J1, sensor-board@B:J1), not linked"
+        ]
+    );
+    let (design, mut config) = case(&[]);
+    config
+        .linked
+        .get_mut("sensor-board")
+        .expect("in the case")
+        .board = None;
+    let (_, notes) = apply(&design, &config);
+    assert_eq!(
+        notes,
+        ["J5 field Internals: the board of sensor-board was not read, not linked"]
+    );
+}
+
+#[test]
+fn no_link_leaves_the_design_alone() {
+    let design = design("drv-14_fan_header");
+    let (d, notes) = apply(&design, &Config::default());
+    assert!(matches!(d, Cow::Borrowed(_)));
+    assert!(notes.is_empty());
+}

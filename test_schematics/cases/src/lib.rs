@@ -136,23 +136,8 @@ impl Case {
             let file = format!("{}.berc.toml", self.name);
             let mut project = erc_checks::project_file::ProjectFile::parse(&file, &text)
                 .map_err(|e| CaseError::Setting(e.to_string()))?;
-            let module = |path: &str| {
-                erc_kicad::project::read(
-                    &DirFiles(self.dir.clone()),
-                    path,
-                    &ImportOptions::default(),
-                )
-                .map_err(|e| e.to_string())
-                .and_then(|i| {
-                    i.design
-                        .boards
-                        .into_iter()
-                        .next()
-                        .ok_or_else(|| "no board".to_owned())
-                })
-            };
             project
-                .read_schematics(&module)
+                .read_linked(&self.dir, &ImportOptions::default())
                 .map_err(|e| CaseError::Setting(e.to_string()))?;
             opts.config.overlay(&project.config);
         }

@@ -17,13 +17,9 @@ pub fn with_project(schematic: &str) -> RunOptions {
     let mut opts = RunOptions::default();
     if let Ok(text) = std::fs::read_to_string(case_dir(schematic).join(&file)) {
         let mut project = crate::project_file::ProjectFile::parse(&file, &text).unwrap();
-        let dir = case_dir(schematic);
-        let module = |path: &str| {
-            erc_kicad::project::read(&DirFiles(dir.clone()), path, &ImportOptions::default())
-                .map(|i| i.design.boards.into_iter().next().unwrap())
-                .map_err(|e| e.to_string())
-        };
-        project.read_schematics(&module).unwrap();
+        project
+            .read_linked(&case_dir(schematic), &ImportOptions::default())
+            .unwrap();
         opts.config.overlay(&project.config);
     }
     opts

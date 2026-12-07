@@ -70,19 +70,6 @@ impl SystemMap {
             Subject::Pad(_, p) => Subject::Pad(BoardId(0), p),
         }
     }
-
-    /// The board a subject of the flattened board came from
-    pub fn board_of(&self, s: Subject) -> BoardId {
-        match self.subject(s) {
-            Subject::Board(b)
-            | Subject::Part(b, _)
-            | Subject::Pin(b, _)
-            | Subject::Net(b, _)
-            | Subject::Sheet(b, _)
-            | Subject::Label(b, _)
-            | Subject::Pad(b, _) => b,
-        }
-    }
 }
 
 /// A designator on the flattened board: the host's as it is, another board's behind its name (`bluepill@A/U1`), a

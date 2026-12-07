@@ -21,6 +21,7 @@ pub mod engine;
 pub mod fields_sync;
 pub mod finding;
 pub mod internals;
+pub mod link;
 pub mod meta;
 #[cfg(feature = "import")]
 pub mod project;

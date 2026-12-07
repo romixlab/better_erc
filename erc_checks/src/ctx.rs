@@ -59,6 +59,9 @@ pub struct Config {
     /// What the project states about parts, by reference: internals and pin roles (CFG-11)
     #[serde(default)]
     pub parts: BTreeMap<String, crate::internals::PartSettings>,
+    /// Boards the project links to its parts, by entry name (NET-13)
+    #[serde(default)]
+    pub linked: BTreeMap<String, crate::link::LinkedDef>,
 }
 
 /// The largest file a path setting may name
@@ -117,6 +120,8 @@ impl Config {
             .extend(other.internals.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.parts
             .extend(other.parts.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.linked
+            .extend(other.linked.iter().map(|(k, v)| (k.clone(), v.clone())));
     }
 
     /// Sets a threshold by its key: a setting of `CHECK-ID.param`, or a shared one by its own name. A key no
@@ -531,7 +536,23 @@ impl<'a> Ctx<'a> {
 
     /// Part classes (Need::PartClasses)
     pub fn classes(&self) -> &PartClasses {
-        self.classes.get_or_init(|| PartClasses::of(self.board()))
+        self.classes.get_or_init(|| {
+            let mut classes = PartClasses::of(self.board());
+            // Both ends of a link on this board: the boards of a system flattened into one (NET-13)
+            for l in &self.design.links {
+                if l.a.0 == self.board_id && l.b.0 == self.board_id {
+                    for (_, part) in [l.a, l.b] {
+                        classes.0[part.index()] = erc_model::Fact::new(
+                            erc_model::PartClass::Mated,
+                            Provenance::Derived {
+                                rule: "a connector linked to another board's (NET-13)".into(),
+                            },
+                        );
+                    }
+                }
+            }
+            classes
+        })
     }
 
     /// Every part's Value field read in its class's unit, in the variant checked (Need::Values)

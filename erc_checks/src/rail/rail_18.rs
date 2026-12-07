@@ -115,12 +115,12 @@ mod tests {
 
     #[test]
     fn module_regulator_paralleled() {
-        // J5 is header J1 of a sensor board whose own schematic (the project file's [internals.sensor-board]) has
-        // an AMS1117 driving J1.1; U3 drives the same pin from the host board
+        // J5 is header J1 of a sensor board linked from its own schematic (the project file's
+        // [internals.sensor-board], NET-13): its AMS1117 U1 drives J1.1, and U3 drives the same pin from the host
         let found = crate::testing::fingerprints(&super::Rail18, "rail-18_module_schematic");
         assert_eq!(
             found,
-            ["RAIL-18:net /3V3_SENSOR|part J5|part U3"],
+            ["RAIL-18:net /3V3_SENSOR = sensor-board/+3V3|part U3|part sensor-board/U1"],
             "{found:?}"
         );
     }
