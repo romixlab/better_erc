@@ -1,0 +1,368 @@
+board ana-26_switch_supply
+label / local COM_5 at 60.96,243.84 net /COM_5
+label / local DP1_4 at 60.96,198.12 net /DP1_4
+label / local DP_4 at 60.96,193.04 net /DP_4
+label / local DP_4 at 76.2,201.93 net /DP_4
+label / local FAULT at 60.96,91.44 net /FAULT
+label / local INJ at 83.82,92.71 net /INJ
+label / local MEAS at 60.96,40.64 net /MEAS
+label / local NC_2 at 60.96,96.52 net /NC_2
+label / local NC_2 at 83.82,100.33 net /NC_2
+label / local NO_1 at 60.96,43.18 net /NO_1
+label / local NO_1 at 76.2,49.53 net /NO_1
+label / local NO_2 at 60.96,93.98 net /NO_2
+label / local NO_2 at 76.2,100.33 net /NO_2
+label / local OUT_3 at 60.96,147.32 net /OUT_3
+label / local OUT_3 at 76.2,143.51 net /OUT_3
+label / local VSW at 25.4,252.73 net /VSW
+label / local VSW at 40.64,243.84 net /VSW
+label / power +3V3 at 40.64,40.64 net +3V3
+label / power +3V3 at 40.64,45.72 net +3V3
+label / power +3V3 at 40.64,91.44 net +3V3
+label / power +3V3 at 40.64,96.52 net +3V3
+label / power +3V3 at 40.64,149.86 net +3V3
+label / power +3V3 at 40.64,193.04 net +3V3
+label / power +3V3 at 40.64,248.92 net +3V3
+label / power +3V3 at 76.2,92.71 net +3V3
+label / power +5V at 25.4,245.11 net +5V
+label / power +5V at 40.64,198.12 net +5V
+label / power +5V at 76.2,194.31 net +5V
+label / power +12V at 60.96,144.78 net +12V
+label / power +12V at 60.96,246.38 net +12V
+label / power +12V at 76.2,41.91 net +12V
+label / power +15V at 40.64,142.24 net +15V
+label / power -12V at 60.96,45.72 net -12V
+label / power -12V at 60.96,142.24 net -12V
+label / power -12V at 60.96,200.66 net -12V
+label / power -15V at 40.64,144.78 net -15V
+label / power GND at 40.64,43.18 net GND
+label / power GND at 40.64,93.98 net GND
+label / power GND at 40.64,147.32 net GND
+label / power GND at 40.64,195.58 net GND
+label / power GND at 40.64,200.66 net GND
+label / power GND at 40.64,246.38 net GND
+label / power GND at 76.2,151.13 net GND
+net +3V3 class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net +5V kind power
+net +12V class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net +12V kind power
+net +15V class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net +15V kind power
+net -12V class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net -12V kind power
+net -15V class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net -15V kind power
+net /COM_5 class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /COM_5 kind named
+net /DP1_4 class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /DP1_4 kind named
+net /DP_4 class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /DP_4 kind named
+net /FAULT class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /FAULT kind named
+net /INJ class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /INJ kind named
+net /MEAS class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /MEAS kind named
+net /NC_2 class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /NC_2 kind named
+net /NO_1 class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /NO_1 kind named
+net /NO_2 class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /NO_2 kind named
+net /OUT_3 class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /OUT_3 kind named
+net /VSW class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net /VSW kind named
+net GND class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U4-2D+-Pad9) class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net unconnected-(U4-2D+-Pad9) kind unconnected
+net unconnected-(U4-2D--Pad10) class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net unconnected-(U4-2D--Pad10) kind unconnected
+net unconnected-(U4-D--Pad6) class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net unconnected-(U4-D--Pad6) kind unconnected
+net unconnected-(U5-NC-Pad6) class = Default @ sch ana-26_switch_supply.kicad_sch note "effective net class"
+net unconnected-(U5-NC-Pad6) kind unconnected
+part R1 field Value = 1k @ sch ana-26_switch_supply.kicad_sch
+part R1 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part R1 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part R1 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part R1 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000021 line 179 at 76.2,45.72 rot 0
+part R1 value = text 1k @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch ana-26_switch_supply.kicad_sch
+part R2 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part R2 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part R2 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part R2 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000044 line 232 at 76.2,96.52 rot 0
+part R2 value = text 10k @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part R3 field Value = 1k @ sch ana-26_switch_supply.kicad_sch
+part R3 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part R3 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part R3 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part R3 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000050 line 248 at 83.82,96.52 rot 0
+part R3 value = text 1k @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch ana-26_switch_supply.kicad_sch
+part R4 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part R4 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part R4 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part R4 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000077 line 315 at 76.2,147.32 rot 0
+part R4 value = text 10k @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part R5 field Value = 22 @ sch ana-26_switch_supply.kicad_sch
+part R5 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part R5 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part R5 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part R5 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000107 line 385 at 76.2,198.12 rot 0
+part R5 value = text 22 @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part R6 field Value = 10k @ sch ana-26_switch_supply.kicad_sch
+part R6 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part R6 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part R6 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part R6 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000129 line 437 at 25.4,248.92 rot 0
+part R6 value = text 10k @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part U1 field Value = SPDT_Switch @ sch ana-26_switch_supply.kicad_sch
+part U1 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part U1 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part U1 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part U1 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part U1 lib Analog_Fixture:SPDT_Switch sheet / symbol Analog_Fixture:SPDT_Switch
+part U1 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000008 line 137 at 50.8,45.72 rot 0
+part U1 value = text SPDT_Switch @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part U2 field Value = SPDT_Switch @ sch ana-26_switch_supply.kicad_sch
+part U2 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part U2 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part U2 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part U2 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part U2 lib Analog_Fixture:SPDT_Switch sheet / symbol Analog_Fixture:SPDT_Switch
+part U2 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000032 line 196 at 50.8,96.52 rot 0
+part U2 value = text SPDT_Switch @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part U3 field Value = Mux_Dual_Supply @ sch ana-26_switch_supply.kicad_sch
+part U3 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part U3 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part U3 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part U3 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part U3 lib Analog_Fixture:Mux_Dual_Supply sheet / symbol Analog_Fixture:Mux_Dual_Supply
+part U3 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000061 line 259 at 50.8,147.32 rot 0
+part U3 value = text Mux_Dual_Supply @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part U4 field Value = USB_Mux @ sch ana-26_switch_supply.kicad_sch
+part U4 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part U4 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part U4 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part U4 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part U4 lib Analog_Fixture:USB_Mux sheet / symbol Analog_Fixture:USB_Mux
+part U4 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000092 line 332 at 50.8,198.12 rot 0
+part U4 value = text USB_Mux @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+part U5 field Value = SPDT_Switch @ sch ana-26_switch_supply.kicad_sch
+part U5 flag dnp = no @ sch ana-26_switch_supply.kicad_sch
+part U5 flag exclude_from_sim = no @ sch ana-26_switch_supply.kicad_sch
+part U5 flag in_bom = yes @ sch ana-26_switch_supply.kicad_sch
+part U5 flag on_board = yes @ sch ana-26_switch_supply.kicad_sch
+part U5 lib Analog_Fixture:SPDT_Switch sheet / symbol Analog_Fixture:SPDT_Switch
+part U5 unit 1 sheet / uuid a2600000-0000-4000-8000-000000000118 line 402 at 50.8,248.92 rot 0
+part U5 value = text SPDT_Switch @ sch ana-26_switch_supply.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net +12V
+pin R1 1 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R1 2 name "" unit 1 net /NO_1
+pin R1 2 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R2 2 name "" unit 1 net /NO_2
+pin R2 2 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R3 1 name "" unit 1 net /INJ
+pin R3 1 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R3 2 name "" unit 1 net /NC_2
+pin R3 2 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R4 1 name "" unit 1 net /OUT_3
+pin R4 1 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R5 1 name "" unit 1 net +5V
+pin R5 1 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R5 2 name "" unit 1 net /DP_4
+pin R5 2 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R6 1 name "" unit 1 net +5V
+pin R6 1 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin R6 2 name "" unit 1 net /VSW
+pin R6 2 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U1 1 name V+ unit 1 net +3V3
+pin U1 1 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U1 3 name IN unit 1 net +3V3
+pin U1 3 type = input @ sch ana-26_switch_supply.kicad_sch
+pin U1 4 name COM unit 1 net /MEAS
+pin U1 4 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U1 5 name NO unit 1 net /NO_1
+pin U1 5 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U1 6 name NC unit 1 net -12V
+pin U1 6 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U2 1 name V+ unit 1 net +3V3
+pin U2 1 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U2 3 name IN unit 1 net +3V3
+pin U2 3 type = input @ sch ana-26_switch_supply.kicad_sch
+pin U2 4 name COM unit 1 net /FAULT
+pin U2 4 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U2 5 name NO unit 1 net /NO_2
+pin U2 5 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U2 6 name NC unit 1 net /NC_2
+pin U2 6 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U3 1 name VDD unit 1 net +15V
+pin U3 1 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U3 2 name VSS unit 1 net -15V
+pin U3 2 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U3 3 name GND unit 1 net GND
+pin U3 3 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U3 4 name A0 unit 1 net +3V3
+pin U3 4 type = input @ sch ana-26_switch_supply.kicad_sch
+pin U3 5 name S1 unit 1 net -12V
+pin U3 5 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U3 6 name S2 unit 1 net +12V
+pin U3 6 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U3 7 name D unit 1 net /OUT_3
+pin U3 7 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U4 1 name VCC unit 1 net +3V3
+pin U4 1 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U4 3 name S unit 1 net +5V
+pin U4 3 type = input @ sch ana-26_switch_supply.kicad_sch
+pin U4 4 name ~{OE} unit 1 net GND
+pin U4 4 type = input @ sch ana-26_switch_supply.kicad_sch
+pin U4 5 name D+ unit 1 net /DP_4
+pin U4 5 type = bidirectional @ sch ana-26_switch_supply.kicad_sch
+pin U4 6 name D- unit 1 net unconnected-(U4-D--Pad6)
+pin U4 6 type = bidirectional @ sch ana-26_switch_supply.kicad_sch
+pin U4 7 name 1D+ unit 1 net /DP1_4
+pin U4 7 type = bidirectional @ sch ana-26_switch_supply.kicad_sch
+pin U4 8 name 1D- unit 1 net -12V
+pin U4 8 type = bidirectional @ sch ana-26_switch_supply.kicad_sch
+pin U4 9 name 2D+ unit 1 net unconnected-(U4-2D+-Pad9)
+pin U4 9 type = bidirectional @ sch ana-26_switch_supply.kicad_sch
+pin U4 10 name 2D- unit 1 net unconnected-(U4-2D--Pad10)
+pin U4 10 type = bidirectional @ sch ana-26_switch_supply.kicad_sch
+pin U5 1 name V+ unit 1 net /VSW
+pin U5 1 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch ana-26_switch_supply.kicad_sch
+pin U5 3 name IN unit 1 net +3V3
+pin U5 3 type = input @ sch ana-26_switch_supply.kicad_sch
+pin U5 4 name COM unit 1 net /COM_5
+pin U5 4 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U5 5 name NO unit 1 net +12V
+pin U5 5 type = passive @ sch ana-26_switch_supply.kicad_sch
+pin U5 6 name NC unit 1 net unconnected-(U5-NC-Pad6)
+pin U5 6 type = passive @ sch ana-26_switch_supply.kicad_sch
+sheet / name "" file ana-26_switch_supply.kicad_sch uuid /
+source file ana-26_switch_supply.kicad_sch
+source tool kicad
+source version 8.0
+symbol Analog_Fixture:Mux_Dual_Supply description "Analog multiplexer, 2:1, dual supply, test symbol"
+symbol Analog_Fixture:Mux_Dual_Supply field Description "Analog multiplexer, 2:1, dual supply, test symbol"
+symbol Analog_Fixture:Mux_Dual_Supply field Reference U
+symbol Analog_Fixture:Mux_Dual_Supply field Value Mux_Dual_Supply
+symbol Analog_Fixture:Mux_Dual_Supply hash 255642b5fbc08b73
+symbol Analog_Fixture:Mux_Dual_Supply pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Analog_Fixture:Mux_Dual_Supply pin 2 unit 1 body 1 name VSS type power_in style line
+symbol Analog_Fixture:Mux_Dual_Supply pin 3 unit 1 body 1 name GND type power_in style line
+symbol Analog_Fixture:Mux_Dual_Supply pin 4 unit 1 body 1 name A0 type input style line
+symbol Analog_Fixture:Mux_Dual_Supply pin 5 unit 1 body 1 name S1 type passive style line
+symbol Analog_Fixture:Mux_Dual_Supply pin 6 unit 1 body 1 name S2 type passive style line
+symbol Analog_Fixture:Mux_Dual_Supply pin 7 unit 1 body 1 name D type passive style line
+symbol Analog_Fixture:Mux_Dual_Supply units 1
+symbol Analog_Fixture:SPDT_Switch description "Analog switch, SPDT, single supply, test symbol"
+symbol Analog_Fixture:SPDT_Switch field Description "Analog switch, SPDT, single supply, test symbol"
+symbol Analog_Fixture:SPDT_Switch field Reference U
+symbol Analog_Fixture:SPDT_Switch field Value SPDT_Switch
+symbol Analog_Fixture:SPDT_Switch hash aa323ed6c5174337
+symbol Analog_Fixture:SPDT_Switch pin 1 unit 1 body 1 name V+ type power_in style line
+symbol Analog_Fixture:SPDT_Switch pin 2 unit 1 body 1 name GND type power_in style line
+symbol Analog_Fixture:SPDT_Switch pin 3 unit 1 body 1 name IN type input style line
+symbol Analog_Fixture:SPDT_Switch pin 4 unit 1 body 1 name COM type passive style line
+symbol Analog_Fixture:SPDT_Switch pin 5 unit 1 body 1 name NO type passive style line
+symbol Analog_Fixture:SPDT_Switch pin 6 unit 1 body 1 name NC type passive style line
+symbol Analog_Fixture:SPDT_Switch units 1
+symbol Analog_Fixture:USB_Mux description "High-speed USB 2.0 1:2 multiplexer/demultiplexer switch, test symbol"
+symbol Analog_Fixture:USB_Mux field Description "High-speed USB 2.0 1:2 multiplexer/demultiplexer switch, test symbol"
+symbol Analog_Fixture:USB_Mux field Reference U
+symbol Analog_Fixture:USB_Mux field Value USB_Mux
+symbol Analog_Fixture:USB_Mux hash 7cae1e41b7a4e24b
+symbol Analog_Fixture:USB_Mux pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Analog_Fixture:USB_Mux pin 2 unit 1 body 1 name GND type power_in style line
+symbol Analog_Fixture:USB_Mux pin 3 unit 1 body 1 name S type input style line
+symbol Analog_Fixture:USB_Mux pin 4 unit 1 body 1 name ~{OE} type input style line
+symbol Analog_Fixture:USB_Mux pin 5 unit 1 body 1 name D+ type bidirectional style line
+symbol Analog_Fixture:USB_Mux pin 6 unit 1 body 1 name D- type bidirectional style line
+symbol Analog_Fixture:USB_Mux pin 7 unit 1 body 1 name 1D+ type bidirectional style line
+symbol Analog_Fixture:USB_Mux pin 8 unit 1 body 1 name 1D- type bidirectional style line
+symbol Analog_Fixture:USB_Mux pin 9 unit 1 body 1 name 2D+ type bidirectional style line
+symbol Analog_Fixture:USB_Mux pin 10 unit 1 body 1 name 2D- type bidirectional style line
+symbol Analog_Fixture:USB_Mux units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash fdd2169bf65faa94
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:+15V field Reference "#PWR"
+symbol power:+15V field Value +15V
+symbol power:+15V hash 8ec1aaeba0a16731
+symbol power:+15V pin 1 unit 1 body 1 name +15V type power_in style line
+symbol power:+15V units 1 power global
+symbol power:-12V description "Power symbol -12V"
+symbol power:-12V field Description "Power symbol -12V"
+symbol power:-12V field Reference "#PWR"
+symbol power:-12V field Value -12V
+symbol power:-12V hash 60c5268167b3f816
+symbol power:-12V pin 1 unit 1 body 1 name -12V type power_in style line
+symbol power:-12V units 1 power global
+symbol power:-15V description "Power symbol -15V"
+symbol power:-15V field Description "Power symbol -15V"
+symbol power:-15V field Reference "#PWR"
+symbol power:-15V field Value -15V
+symbol power:-15V hash 2aee239e3a31605f
+symbol power:-15V pin 1 unit 1 body 1 name -15V type power_in style line
+symbol power:-15V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

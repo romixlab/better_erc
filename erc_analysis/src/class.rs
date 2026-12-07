@@ -235,6 +235,7 @@ fn by_library(lib: &str, name: &str) -> Option<PartClass> {
         "Isolator" => PartClass::Isolator,
         "Amplifier_Operational" => PartClass::Opamp,
         "Comparator" => PartClass::Comparator,
+        "Analog_Switch" => PartClass::AnalogSwitch,
         "Memory_Flash" => PartClass::Memory {
             kind: Some(MemoryKind::Flash),
         },
@@ -280,6 +281,21 @@ fn by_library(lib: &str, name: &str) -> Option<PartClass> {
     })
 }
 
+/// An analog switch or multiplexer by its words: `analog switch`, `analog multiplexer`, `bilateral switch`, or a
+/// multiplexer that calls itself a switch (`USB 2.0 1:2 Multiplexer/Demultiplexer Switch`); a logic data selector
+/// (`quad 2-input multiplexer`) is not one
+fn analog_switch(t: &Text) -> bool {
+    t.any(&[
+        "analog switch",
+        "analog switches",
+        "analog multiplexer",
+        "analog demultiplexer",
+        "analog mux",
+        "bilateral switch",
+        "bilateral switches",
+    ]) || (t.any(&["multiplexer", "demultiplexer", "mux"]) && t.any(&["switch", "usb"]))
+}
+
 /// From the description, keywords and symbol name, lower case; the order matters (a `gate driver` is no
 /// MOSFET, a `crystal oscillator` no crystal, a `load switch` no switch)
 fn by_description(t: &Text) -> Option<PartClass> {
@@ -306,6 +322,8 @@ fn by_description(t: &Text) -> Option<PartClass> {
             "microprocessor",
         ]) {
             P::Soc
+        } else if analog_switch(t) {
+            P::AnalogSwitch
         } else if t.has("driver") {
             // Gate, LED, motor, relay drivers are ICs, not the part they drive
             P::Ic
@@ -655,6 +673,7 @@ fn refine(class: PartClass, t: &Text) -> PartClass {
                 None
             },
         },
+        P::Logic { .. } if analog_switch(t) => P::AnalogSwitch,
         P::Logic { family: None } => P::Logic {
             family: logic_family(t),
         },
@@ -934,6 +953,20 @@ mod tests {
             })
         );
         assert_eq!(desc("Low power op-amp, rail to rail"), Some(P::Opamp));
+        assert_eq!(
+            desc("ESD-Protected, High-Speed USB 2.0 1:2 Multiplexer/Demultiplexer Switch"),
+            Some(P::AnalogSwitch)
+        );
+        assert_eq!(
+            desc("Single SPDT analog switch, 0.8 Ohm"),
+            Some(P::AnalogSwitch)
+        );
+        assert_eq!(desc("Quad bilateral switch"), Some(P::AnalogSwitch));
+        assert_eq!(
+            desc("Quad 2-input multiplexer"),
+            None,
+            "a logic data selector"
+        );
         assert_eq!(desc("DC Motor"), Some(P::Motor));
         assert_eq!(
             desc("Stepper motor driver"),

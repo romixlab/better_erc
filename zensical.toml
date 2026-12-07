@@ -507,6 +507,7 @@ nav = [
             { "ANA-23 Sense path from a shunt through a copper trace or a part with high TCR (copper is 3900 ppm/°C), or sense lines taken from the power pads instead of Kelvin points ≈ ANA-4" = "checks/ana/ana-23.md" },
             { "ANA-24 Weakest link along a chain (signal, reference, power or clock path: reference → buffer → ADC, sensor → amp → filter → ADC, LDO → reference → DAC, oscillator → PLL → converter) whose noise, offset, drift, accuracy, bandwidth, jitter, PSRR or leakage swamps what a precise part of the chain delivers; figures from part data, combined by the class figure table, no pair-specific rules ≈ PAS-40, BOM-19" = "checks/ana/ana-24.md" },
             { "ANA-25 Over-specified part a chain cannot use: its contribution on every figure it is graded on is negligible against the rest of the chain or below what the sink resolves (lost cost) ≈ PAS-41, BOM-19" = "checks/ana/ana-25.md" },
+            { "ANA-26 Signal on an analog switch or mux pin (COM, NO, NC, S, D, X, Y, Z, D±) beyond the switch's supply: its ESD diodes conduct, back-power the switch and leak into the other channels; tolerant and USB switches below their supply only ≈ ANA-20, BKF-7" = "checks/ana/ana-26.md" },
         ] },
         { "Ratings and derating" = [
             "checks/rate/index.md",

@@ -197,6 +197,7 @@ Checks are named by their catalogue ID. Only the checks with code are listed her
 - ✅ `ANA-16` Op-amp gain resistors or feedback capacitors out of range · `ana/ana_16.rs`
 - ✅ `ANA-21` Op-amp input with no DC return · `ana/ana_21.rs`
 - ✅ `ANA-22` Bias divider into an op-amp with no capacitor to ground · `ana/ana_22.rs`
+- 🚧 `ANA-26` Signal on an analog switch or mux pin beyond the switch's supply. Missing: the part's absolute maximum from part data (no fact key yet), NET-10 beyond one resistor · `ana/ana_26.rs`
 - ✅ `CLK-3` Crystal case pads left unconnected · `clk/clk_3.rs`
 - ✅ `CLK-5` Active-low reset input with no pull-up or driver · `clk/clk_5.rs`
 - ✅ `CLK-6` Reset button with no capacitor to ground · `clk/clk_6.rs`

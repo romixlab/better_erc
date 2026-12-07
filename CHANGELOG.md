@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- ANA-26 reports an analog switch or mux channel beyond the switch's supply; analog switches get a part class.
 - USB-20 reports STM32 UCPD dead-battery pins left open, crossed, or strapped against the Type-C port role (USB-20).
 - `[internals.NAME] project` or `schematic` links another board to a header part, one board per instance (NET-13).
 - Linked boards: electrical checks run once on the boards joined, nets joined only through mated pins (NET-13).

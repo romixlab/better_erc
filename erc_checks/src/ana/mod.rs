@@ -1,5 +1,6 @@
 //! `ANA` - analog: shunts and their sense amplifiers, op-amp feedback, unused channels, comparator hysteresis,
-//! resistor ranges, DC return paths and bias dividers; amplifier pins by name ([`erc_analysis::analog`])
+//! resistor ranges, DC return paths, bias dividers and analog switch supplies; amplifier pins by name
+//! ([`erc_analysis::analog`])
 
 mod ana_10;
 mod ana_11;
@@ -7,6 +8,7 @@ mod ana_12;
 mod ana_16;
 mod ana_21;
 mod ana_22;
+mod ana_26;
 mod ana_3;
 mod ana_4;
 

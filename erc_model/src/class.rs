@@ -68,6 +68,9 @@ pub enum PartClass {
     },
     Opamp,
     Comparator,
+    /// An analog switch or multiplexer: CMOS channels that pass a signal only within the part's supply (`ADG419`,
+    /// `TS3USB221`, `74HC4051`)
+    AnalogSwitch,
     /// A logic gate, flip-flop, buffer or mux of a logic family
     Logic {
         family: Option<LogicFamily>,
@@ -244,6 +247,7 @@ impl PartClass {
             PartClass::Transceiver { .. } => "transceiver",
             PartClass::Opamp => "op-amp",
             PartClass::Comparator => "comparator",
+            PartClass::AnalogSwitch => "analog switch",
             PartClass::Logic { .. } => "logic",
             PartClass::Fuse { .. } => "fuse",
             PartClass::Battery => "battery",
@@ -459,6 +463,7 @@ impl PartClass {
                 | PartClass::Transceiver { .. }
                 | PartClass::Opamp
                 | PartClass::Comparator
+                | PartClass::AnalogSwitch
                 | PartClass::Logic { .. }
                 | PartClass::Oscillator
                 | PartClass::Ic
