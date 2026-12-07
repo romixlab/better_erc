@@ -134,3 +134,58 @@ fn a_finding_only_the_flipped_plug_has_names_the_orientation() {
         "{messages:?}"
     );
 }
+
+/// The locations of the findings of `check` on the case reported under `board` (the host's name for one whose
+/// subjects span boards): what is there, its file and whether it has a position
+fn locations_on(check: &str, case: &str, board: &str) -> Vec<Vec<(String, String, bool)>> {
+    let check = *crate::meta::registered()
+        .iter()
+        .find(|c| c.meta().id == check)
+        .expect("the check is registered");
+    let report = crate::testing::report_with(check, case, &with_project(case));
+    report
+        .findings
+        .iter()
+        .filter(|f| f.board == board)
+        .map(|f| {
+            f.locations
+                .iter()
+                .map(|l| (l.what.clone(), l.file.clone(), l.at.is_some()))
+                .collect()
+        })
+        .collect()
+}
+
+#[test]
+fn a_finding_on_a_linked_board_shows_on_the_host_connector() {
+    let case = "short-5_fixture_short";
+    // The shorted net is the host's GND too, so the finding is the host's
+    let [found] = &locations_on("SHORT-5", case, case)[..] else {
+        panic!("one SHORT-5")
+    };
+    let host = format!("{case}.kicad_sch");
+    assert!(
+        found.contains(&("linked board dut through J1".to_owned(), host, true)),
+        "{found:?}"
+    );
+    assert!(
+        found.iter().all(|(what, _, _)| !what.contains("probe")),
+        "the finding names nothing of the probe: {found:?}"
+    );
+}
+
+#[test]
+fn a_finding_on_a_board_on_needles_shows_on_a_needle() {
+    let case = "test-8_pogo_needles";
+    let found = locations_on("BOM-14", case, "dut");
+    let host: Vec<Vec<&str>> = found
+        .iter()
+        .map(|f| {
+            f.iter()
+                .filter(|(_, file, _)| *file == format!("{case}.kicad_sch"))
+                .map(|(what, _, _)| what.as_str())
+                .collect()
+        })
+        .collect();
+    assert_eq!(host, [["linked board dut through TP1"]]);
+}

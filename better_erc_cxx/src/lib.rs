@@ -287,6 +287,21 @@ mod tests {
     }
 
     #[test]
+    fn a_linked_board_finding_has_a_place_on_the_host() {
+        let case = "short-5_fixture_short";
+        let main = format!("{SOURCES}/{case}/{case}.kicad_sch");
+        let found = check(&main, &[], ffi::Units::Mm, &[]).unwrap();
+        let short5 = found.iter().find(|v| v.check == "SHORT-5").unwrap();
+        let on_host: Vec<(&str, f64, f64)> = short5
+            .locations
+            .iter()
+            .filter(|l| l.file == format!("{case}.kicad_sch") && l.has_pos)
+            .map(|l| (l.what.as_str(), l.x_mm, l.y_mm))
+            .collect();
+        assert_eq!(on_host, [("linked board dut through J1", 25.4, 160.0)]);
+    }
+
+    #[test]
     fn edited_text_replaces_the_file() {
         let main = format!("{SOURCES}/ana-3_shunt_filters.kicad_sch");
         let other =

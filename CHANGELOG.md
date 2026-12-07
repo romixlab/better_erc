@@ -28,6 +28,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Reports end with a needle table per position link: needle, pad, both nets, margin, state (NET-13).
 - docs/part-internals.md explains position links: keys, placement, what the needle checks report (NET-13).
 - Test schematics of two and three linked boards: pull-ups across the header, a short only the system has (NET-13).
+- Findings on a linked board also point at the host connector or needle linking it, so KiCad marks them (NET-13).
 - Part internals: an `Internals` symbol field or `[parts.REF]` gives connector and module pins their roles (CFG-11).
 - `[internals.NAME]` in the project file: a pinout of your own (CFG-11).
 - RAIL-18 sees an external regulator paralleled with a module's onboard regulator (CFG-11).

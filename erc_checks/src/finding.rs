@@ -423,10 +423,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
                 }
             }
         }
-        locations.sort_by(|a, b| {
-            natural_cmp(&a.file, &b.file).then_with(|| natural_cmp(&a.what, &b.what))
-        });
-        locations.dedup();
+        sort_locations(&mut locations);
         Finding {
             check: self.meta.id.to_string(),
             severity: self.cx.severity_or(self.meta, self.severity),
@@ -465,6 +462,13 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             short_id: String::new(),
         }
     }
+}
+
+/// Locations by file, then by what is there, in natural order, without repeats
+pub(crate) fn sort_locations(locations: &mut Vec<Location>) {
+    locations
+        .sort_by(|a, b| natural_cmp(&a.file, &b.file).then_with(|| natural_cmp(&a.what, &b.what)));
+    locations.dedup();
 }
 
 /// Subjects by kind (board, sheet, net, part, pin, ...), then by name in natural order
@@ -519,7 +523,7 @@ fn mm(p: erc_model::Pt) -> (f64, f64) {
 }
 
 /// Where a subject is drawn: a part's placed units, a pin's part, a net's labels
-fn locations(board: &Board, s: Subject) -> Vec<Location> {
+pub(crate) fn locations(board: &Board, s: Subject) -> Vec<Location> {
     // A board read from a PDF: its sheets are pages of that file, the sheet files it names are not there
     let pdf = match &board.source.connectivity {
         Some(Provenance::Pdf { file, .. }) => Some(file.as_str()),

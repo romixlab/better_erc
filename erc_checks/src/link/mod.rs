@@ -21,6 +21,7 @@ use std::path::Path;
 use std::sync::Arc;
 
 pub mod cable;
+pub(crate) mod locate;
 #[cfg(test)]
 mod tests;
 

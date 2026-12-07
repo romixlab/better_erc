@@ -146,6 +146,10 @@ pub fn run_with(
         &mut notes,
     );
     let checks_micros = checks_start.elapsed().as_micros() as u64;
+    crate::link::locate::add_host_locations(
+        design,
+        outcomes.values_mut().flat_map(|o| o.findings.iter_mut()),
+    );
 
     let mut all: Vec<Finding> = Vec::new();
     let mut statuses = Vec::new();
