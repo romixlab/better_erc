@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `erc_model::system`: linked boards flattened into one board, nets joined only through mated pins (NET-13).
 - Part internals: an `Internals` symbol field or `[parts.REF]` gives connector and module pins their roles (CFG-11).
 - `[internals.NAME]` in the project file: a pinout of your own, or a module given by its own schematic (CFG-11).
 - RAIL-18 sees an external regulator paralleled with a module's onboard regulator (CFG-11).

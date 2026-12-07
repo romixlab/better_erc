@@ -53,7 +53,8 @@ pub struct ProjectNets<'c> {
 
 impl NetSource for ProjectNets<'_> {
     fn net(&self, board: &Board, net: NetId) -> Option<NetDecl> {
-        let name = &board.net(net).name;
+        // A joined net of linked boards takes what the project states about its first member (NET-13)
+        let name = erc_model::system::primary_name(&board.net(net).name);
         let v = self.config.nets.get(name)?.voltage?;
         let file = self.config.file.clone().unwrap_or_default();
         let source = Provenance::ProjectFile {

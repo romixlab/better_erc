@@ -703,7 +703,8 @@ impl<'a> Ctx<'a> {
 
     /// What the project states about a net of this board, by its name
     pub fn project_net(&self, net: erc_model::NetId) -> Option<&NetFacts> {
-        self.config.nets.get(&self.board().net(net).name)
+        let name = &self.board().net(net).name;
+        self.config.nets.get(erc_model::system::primary_name(name))
     }
 
     /// Starts a finding of the check `meta` on this board

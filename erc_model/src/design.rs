@@ -106,10 +106,13 @@ impl Design {
     }
 }
 
-/// Two boards mated through a connector on each (from the project file)
+/// Two boards mated through a connector on each (NET-13): a part of the host and the header part of the board
+/// plugged into it
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BoardLink {
+    /// The host's part
     pub a: (BoardId, PartId),
+    /// The linked board's header part
     pub b: (BoardId, PartId),
     pub map: LinkMap,
     pub source: Provenance,
@@ -120,8 +123,51 @@ pub struct BoardLink {
 pub enum LinkMap {
     /// Pin n to pin n
     ByNumber,
-    /// Explicit pairs of pin numbers (a mate table, a cable)
+    /// Explicit pairs of pin numbers, the host's first (a mate table, a cable); pins not listed are not joined
     Table(Vec<(String, String)>),
+    /// Pin n to pin N+1-n, N the host part's highest pin number: an FFC with contacts on the same side at both ends
+    Reversed,
+}
+
+impl BoardLink {
+    /// The pins the link joins, each pair as (the host's pin, the header's pin). Pins that repeat a number
+    /// (connector `MP` pins) pair in their order on the part.
+    pub fn pairs(&self, design: &Design) -> Vec<(PinId, PinId)> {
+        let (ba, pa) = self.a;
+        let (bb, pb) = self.b;
+        let (a, b) = (design.board(ba), design.board(bb));
+        let zip = |na: &str, nb: &str, out: &mut Vec<(PinId, PinId)>| {
+            out.extend(a.pins_by_number(pa, na).zip(b.pins_by_number(pb, nb)));
+        };
+        let mut out = Vec::new();
+        let mut numbers: Vec<&str> = a
+            .part(pa)
+            .pins
+            .iter()
+            .map(|p| a.pin(*p).number.as_str())
+            .collect();
+        numbers.sort_unstable();
+        numbers.dedup();
+        match &self.map {
+            LinkMap::ByNumber => numbers.iter().for_each(|n| zip(n, n, &mut out)),
+            LinkMap::Table(pairs) => pairs.iter().for_each(|(na, nb)| zip(na, nb, &mut out)),
+            LinkMap::Reversed => {
+                let count = numbers
+                    .iter()
+                    .filter_map(|n| n.parse::<u32>().ok())
+                    .max()
+                    .unwrap_or(0);
+                for n in &numbers {
+                    if let Ok(k) = n.parse::<u32>()
+                        && (1..=count).contains(&k)
+                    {
+                        zip(n, &(count + 1 - k).to_string(), &mut out);
+                    }
+                }
+            }
+        }
+        out
+    }
 }
 
 /// Which tool and files a board was read from

@@ -1,0 +1,201 @@
+use super::*;
+use crate::design::{LinkMap, Part, PartFlags, PinInst, Sheet};
+use crate::fact::{Facts, Provenance};
+
+/// A board of two-pin parts, each pin on the net named beside it (`""` for no net)
+fn board(name: &str, parts: &[(&str, [&str; 2])]) -> Board {
+    let mut b = Board {
+        name: name.into(),
+        sheets: vec![Sheet {
+            name: String::new(),
+            file: format!("{name}.kicad_sch"),
+            parent: None,
+            uuid_path: String::new(),
+            page: None,
+            rev: None,
+        }],
+        ..Board::default()
+    };
+    for (designator, nets) in parts {
+        let part = PartId::from_index(b.parts.len());
+        let mut pins = Vec::new();
+        for (i, net) in nets.iter().enumerate() {
+            let pin = PinId::from_index(b.pins.len());
+            let net = (!net.is_empty()).then(|| match b.net_by_name(net) {
+                Some(n) => n,
+                None => {
+                    b.nets.push(Net {
+                        name: (*net).into(),
+                        kind: if net.starts_with("Net-(") {
+                            NetKind::Auto
+                        } else if net.starts_with('+') || *net == "GND" {
+                            NetKind::Power
+                        } else {
+                            NetKind::Named
+                        },
+                        class: Facts::default(),
+                        pins: Vec::new(),
+                        labels: Vec::new(),
+                    });
+                    NetId::from_index(b.nets.len() - 1)
+                }
+            });
+            if let Some(n) = net {
+                b.nets[n.index()].pins.push(pin);
+            }
+            b.pins.push(PinInst {
+                part,
+                number: (i + 1).to_string(),
+                name: String::new(),
+                unit: 1,
+                etype: Facts::default(),
+                hidden: false,
+                net,
+                no_connect: false,
+                alt: None,
+            });
+            pins.push(pin);
+        }
+        b.parts.push(Part {
+            designator: (*designator).into(),
+            symbol: None,
+            lib_id: String::new(),
+            sheet: SheetId(0),
+            units: Vec::new(),
+            fields: Vec::new(),
+            blank_fields: Vec::new(),
+            value: Facts::default(),
+            flags: PartFlags::default(),
+            variants: Vec::new(),
+            pins,
+            ties: Vec::new(),
+        });
+    }
+    b
+}
+
+fn link(a: (usize, usize), b: (usize, usize), map: LinkMap) -> BoardLink {
+    BoardLink {
+        a: (BoardId::from_index(a.0), PartId::from_index(a.1)),
+        b: (BoardId::from_index(b.0), PartId::from_index(b.1)),
+        map,
+        source: Provenance::Assumed {
+            rule: "test".into(),
+        },
+    }
+}
+
+fn net_names(d: &Design) -> Vec<String> {
+    let mut n: Vec<String> = d.boards[0].nets.iter().map(|n| n.name.clone()).collect();
+    n.sort();
+    n
+}
+
+#[test]
+fn joins_only_through_linked_pins() {
+    // Host J1 carries /3V3_EXT and GND; the module's header P1 carries +3V3 and GND. Both boards have a VBUS net
+    // of their own, which no link pairs.
+    let host = board(
+        "host",
+        &[
+            ("J1", ["/3V3_EXT", "GND"]),
+            ("R1", ["/3V3_EXT", "VBUS"]),
+            ("#PWR01", ["GND", ""]),
+        ],
+    );
+    let module = board(
+        "bluepill@A",
+        &[("P1", ["+3V3", "GND"]), ("U1", ["+3V3", "VBUS"])],
+    );
+    let design = Design {
+        boards: vec![host, module],
+        links: vec![link((0, 0), (1, 0), LinkMap::ByNumber)],
+    };
+    let sys = flatten(&design);
+    assert_eq!(
+        net_names(&sys.design),
+        [
+            "/3V3_EXT = bluepill@A/+3V3",
+            "GND = bluepill@A/GND",
+            "VBUS",
+            "bluepill@A/VBUS"
+        ]
+    );
+    let flat = &sys.design.boards[0];
+    let designators: Vec<&str> = flat.parts.iter().map(|p| p.designator.as_str()).collect();
+    assert_eq!(
+        designators,
+        ["J1", "R1", "#PWR01", "bluepill@A/P1", "bluepill@A/U1"]
+    );
+    assert!(
+        !flat.is_component(PartId(2)),
+        "a virtual part stays virtual"
+    );
+    let rail = flat.net_by_name("/3V3_EXT = bluepill@A/+3V3").unwrap();
+    assert_eq!(flat.net(rail).kind, NetKind::Power);
+    assert_eq!(flat.net(rail).pins.len(), 4);
+    assert_eq!(primary_name(&flat.net(rail).name), "/3V3_EXT");
+    assert_eq!(
+        sys.map.subject(Subject::Net(BoardId(0), rail)),
+        Subject::Net(BoardId(0), NetId(0)),
+        "a joined net maps to its host member"
+    );
+    let u1 = flat.part_by_designator("bluepill@A/U1").unwrap();
+    assert_eq!(
+        sys.map.subject(Subject::Part(BoardId(0), u1)),
+        Subject::Part(BoardId(1), PartId(1))
+    );
+    assert_eq!(flat.sheet_path(flat.part(u1).sheet), "/bluepill@A/");
+    assert_eq!(sys.design.links.len(), 1);
+}
+
+#[test]
+fn maps_pair_pins() {
+    let host = board("host", &[("J1", ["A", "B"])]);
+    let module = board("m", &[("P1", ["X", "Y"])]);
+    let run = |map: LinkMap| {
+        net_names(
+            &flatten(&Design {
+                boards: vec![host.clone(), module.clone()],
+                links: vec![link((0, 0), (1, 0), map)],
+            })
+            .design,
+        )
+    };
+    assert_eq!(run(LinkMap::ByNumber), ["A = m/X", "B = m/Y"]);
+    assert_eq!(run(LinkMap::Reversed), ["A = m/Y", "B = m/X"]);
+    assert_eq!(
+        run(LinkMap::Table(vec![("2".into(), "1".into())])),
+        ["A", "B = m/X", "m/Y"]
+    );
+}
+
+#[test]
+fn a_link_can_short_two_host_nets() {
+    // The module ties its header's two pins together: the system has a short the host alone does not
+    let host = board("host", &[("J1", ["/A", "/B"])]);
+    let module = board("fixture", &[("P1", ["/X", "/X"])]);
+    let sys = flatten(&Design {
+        boards: vec![host, module],
+        links: vec![link((0, 0), (1, 0), LinkMap::ByNumber)],
+    });
+    assert_eq!(net_names(&sys.design), ["/A = /B = fixture/X"]);
+}
+
+#[test]
+fn unnamed_nets_take_the_given_name() {
+    let host = board("host", &[("J1", ["Net-(J1-Pad1)", ""])]);
+    let module = board("m", &[("P1", ["/SDA", "/SCL"])]);
+    let sys = flatten(&Design {
+        boards: vec![host, module],
+        links: vec![link((0, 0), (1, 0), LinkMap::ByNumber)],
+    });
+    assert_eq!(net_names(&sys.design), ["m/SCL", "m/SDA"]);
+    let flat = &sys.design.boards[0];
+    let scl = flat.net_by_name("m/SCL").unwrap();
+    assert_eq!(
+        flat.net(scl).pins.len(),
+        2,
+        "the host pin on no net joins its partner's"
+    );
+}

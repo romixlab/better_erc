@@ -199,6 +199,7 @@ pub fn write(design: &Design) -> String {
             );
             match &l.map {
                 LinkMap::ByNumber => line.push_str(" by-number"),
+                LinkMap::Reversed => line.push_str(" reversed"),
                 LinkMap::Table(t) => {
                     line.push_str(" table");
                     for (a, b) in t {
@@ -2285,6 +2286,7 @@ fn read_link(design: &Design, toks: &[Tok]) -> R<BoardLink> {
     let b = end(&mut c)?;
     let map = match c.next()? {
         "by-number" => LinkMap::ByNumber,
+        "reversed" => LinkMap::Reversed,
         "table" => {
             let mut t = Vec::new();
             while c.peek().is_some_and(|t| t.quoted || t.text != "@") {

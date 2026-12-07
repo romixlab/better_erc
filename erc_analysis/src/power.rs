@@ -694,6 +694,7 @@ pub fn voltage_token(t: &str, strict: bool) -> Option<(f64, bool)> {
 /// A name KiCad gives a net nobody named: `Net-(R1-Pad2)`, `unconnected-(J3-Shield-Pad6)`. Its words are a part's
 /// and a pin's, never a rail's or a ground's.
 pub fn is_auto_name(full: &str) -> bool {
+    let full = erc_model::system::primary_name(full);
     let leaf = full.rsplit('/').next().unwrap_or(full);
     leaf.starts_with("Net-(") || leaf.starts_with("unconnected-(")
 }
@@ -714,6 +715,8 @@ pub fn read_name(full: &str, strict: bool) -> NetName {
     if is_auto_name(full) {
         return NetName::default();
     }
+    // A joined net of linked boards reads as its first member (NET-13)
+    let full = erc_model::system::primary_name(full);
     let base = full.rsplit('/').next().unwrap_or(full).to_uppercase();
     // `~{...}` overbars are not part of the word
     let base = base.replace("~{", "").replace('}', "");
