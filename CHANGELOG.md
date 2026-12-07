@@ -21,6 +21,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `[links.NAME]` places a board on a fixture's needles by position; each needle joins the pad under it (NET-13).
 - TEST-8 to TEST-11: needle on no pad, near a pad's edge, sharing a pad, on a pad without a net (NET-13).
 - Reports end with a needle table per position link: needle, pad, both nets, margin, state (NET-13).
+- docs/part-internals.md explains position links: keys, placement, what the needle checks report (NET-13).
 - Test schematics of two and three linked boards: pull-ups across the header, a short only the system has (NET-13).
 - Part internals: an `Internals` symbol field or `[parts.REF]` gives connector and module pins their roles (CFG-11).
 - `[internals.NAME]` in the project file: a pinout of your own (CFG-11).

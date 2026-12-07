@@ -131,6 +131,38 @@ map = { "1" = "4", "2" = "3", "3" = "2", "4" = "1" }
 
 A table pairs only the pins it names; the other pins of both connectors stay unconnected.
 
+### Place a board on a fixture's needles
+
+A test fixture's needles join the board under test by position, not through a connector. A position link under `[links.NAME]` places the board on the breakout that carries the needles. better_erc reads both boards' `.kicad_pcb` files, finds the board pad under each needle and joins the two nets like a mated pin pair:
+
+```toml
+[internals.b153b]
+project = "../../b153_portwright/source/b153b"
+
+[links.head]
+breakout = "fixture_breakout"   # the board with the needles
+board = "b153b"                 # the board the needles press on
+at = [120.0, 80.0]              # where the board's origin lands on the breakout, mm
+rotation = 180                  # degrees, counter-clockwise as KiCad shows it
+side = "bottom"                 # the board's side that faces the needles
+tolerance_mm = 0.3              # how far a needle may land from its drawn position
+```
+
+| Key | Means | Default |
+|---|---|---|
+| `breakout` | The board with the needles: the host's own name or a linked board's instance name | required |
+| `board` | The board the needles press on: a linked board's instance or `[internals]` name, or the host's name. An `[internals]` entry no part names is placed by this link alone. | required |
+| `at` | Where the board's origin lands in the breakout's coordinates, `[x, y]` in mm | `[0, 0]` |
+| `rotation` | The board's turn on the breakout, degrees | `0` |
+| `side` | `"bottom"` for a board lying component side up on the needles, `"top"` for one turned over | `"bottom"` |
+| `origin` | `"page"`: both files' own origin. `"aux"`: each file's auxiliary axis origin, the one drill and placement files use | `"page"` |
+| `tolerance_mm` | The needles' position tolerance | `0.3` |
+| `needles` | Designator patterns of the needle footprints on the breakout, `*` for any run of characters | `["TP*"]` |
+
+Each pad of a needle footprint is one needle. The board is mirrored left to right when it shows the needles the side its own drawing hides, then turned and moved. A needle lands on a pad when it lies inside the pad's copper on the side facing it. Only pads with copper on that side count, and a hole without copper counts as a pad without a net.
+
+The checks `TEST-8` to `TEST-11` report a needle that lands on no pad, one within the tolerance of its pad's edge or of another pad, two needles on one pad, and a needle on a pad without a net. The report ends with a table of every needle: its net, the pad it lands on with that pad's net, how far inside the pad's edge it lands, and what became of it.
+
 ## Built-in internals
 
 Each built-in cites the vendor document or standard its pinout was checked against in its file, `erc_checks/internals/NAME.toml`, and names its headers by the designators of the vendor's own schematic. A file whose first line says `UNVERIFIED` (`pc-fan-2pin`: no standard defines it) or `HEADERS UNVERIFIED` (`teensy-40`, `feather`: the vendor names no header parts) says why.
