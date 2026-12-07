@@ -20,6 +20,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `[parts.REF] map`: a link's pins pair by number, reversed, or by a table (NET-13).
 - `[parts.REF] mate = "usb-c"` or `"unkeyed"`: electrical checks also run with the plug flipped or turned round (NET-13).
 - `[parts.REF] cable`: a flat cable's type, contact sides and board sides give a link's pin order (CONN-14).
+- CONN-13 reports mated pins of linked boards whose supplies clash, in every orientation, and names a clash-free pairing.
+- CONN-14 reports a flat cable whose pin order puts a supply on the wrong pin of the far board.
+- Test schematics: a mirrored mezzanine header, an unkeyed fan header, a flipped Type-C plug, a same-side FFC (CONN-13, CONN-14).
 - Test schematics of two and three linked boards: pull-ups across the header, a short only the system has (NET-13).
 - Part internals: an `Internals` symbol field or `[parts.REF]` gives connector and module pins their roles (CFG-11).
 - `[internals.NAME]` in the project file: a pinout of your own (CFG-11).

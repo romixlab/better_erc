@@ -63,7 +63,7 @@ What the better_erc code does and what is planned. The checks themselves (what t
 - 📋 `NET-10` Follow a signal through resistors, translators, isolators, capacitors, FETs
 - 📋 `NET-11` I2C addresses from straps (needs `NET-7`)
 - 📋 `NET-12` MCU alternate functions from SVD or stm32-data (needed by `MUX-2`)
-- 🚧 `NET-13` Multi-board: boards linked through connectors, checked as one system, findings mapped back to their boards ([docs/part-internals.md](docs/part-internals.md)). Missing: mate families (`usb-c`, board-to-board pairs), position links for pogo needles, findings of other boards in KiCad · `erc_checks/src/link/`, `erc_model/src/system/`
+- 🚧 `NET-13` Multi-board: boards linked through connectors, checked as one system, findings mapped back to their boards ([docs/part-internals.md](docs/part-internals.md)). Mate families (`usb-c`, `unkeyed`) and flat cables (CONN-14) are in. Missing: position links for pogo needles, findings of other boards in KiCad · `erc_checks/src/link/`, `erc_model/src/system/`
 - 📋 `NET-14` Standard plug-in cards for multi-board (M.2 device, DP cable)
 - 💡 `NET-15` Select a piece of schematic and simulate it
 - ✅ `NET-16` KiCad files read by the crate's own s-expression reader, without lexpr · `erc_kicad::sexpr`
@@ -224,6 +224,8 @@ Checks are named by their catalogue ID. Only the checks with code are listed her
 - ✅ `CONN-4` Fitted connector with no ground pin · `conn/conn_4.rs`
 - ✅ `CONN-8` Micro HDMI wired with the type A pinout · `conn/conn_8.rs`
 - ✅ `CONN-10` Connector with too few grounds for its signals · `conn/conn_10.rs`
+- ✅ `CONN-13` Mated pins of linked boards whose supplies clash, every orientation · `conn/conn_13.rs`
+- ✅ `CONN-14` Flat cable pin order from cable type, contact and board sides · `conn/conn_14.rs`
 - ✅ `CONN-16` Connector shell or mounting pins floating · `conn/conn_16.rs`
 - ✅ `CONN-17` Look-alike connectors with clashing pinouts · `conn/conn_17.rs`
 - ✅ `HS-4` Differential pair with different parts on its two lines · `hs/hs_4.rs`

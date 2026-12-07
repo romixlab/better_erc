@@ -341,6 +341,13 @@ fn add_orientations(
                 for mut f in findings {
                     if seen.insert(key(id, &f)) {
                         f.message = format!("{} ({host}: {name})", f.message);
+                        let part = crate::finding::subject_ref(
+                            design.board(link.a.0),
+                            erc_model::Subject::Part(link.a.0, link.a.1),
+                        );
+                        if !f.subjects.iter().chain(&f.related).any(|s| *s == part) {
+                            f.related.push(part);
+                        }
                         slot.1.push(f);
                     }
                 }

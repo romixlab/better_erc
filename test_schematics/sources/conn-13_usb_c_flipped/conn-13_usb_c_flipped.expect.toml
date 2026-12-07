@@ -1,0 +1,61 @@
+# What better_erc finds on conn-13_usb_c_flipped.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board adapter"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board conn-13_usb_c_flipped"]
+
+[[finding]]
+check = "CONN-13"
+subjects = ["part J1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net VBUS = adapter/VBUS"]
+
+[[finding]]
+check = "IO-16"
+subjects = ["net /CC1 = adapter/CC", "part R1", "part adapter/R1"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board adapter"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board conn-13_usb_c_flipped"]
+
+[[finding]]
+check = "SHORT-1"
+subjects = ["net GND = VBUS = adapter/GND = adapter/VBUS", "part C1"]
+
+[[finding]]
+check = "SHORT-1"
+subjects = ["net GND = VBUS = adapter/GND = adapter/VBUS", "part adapter/C1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND = adapter/GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net VBUS = adapter/VBUS"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /USB_DM", "pin R4.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /USB_DP", "pin R3.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net adapter/TP_DM", "pin adapter/R3.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net adapter/TP_DP", "pin adapter/R2.2"]

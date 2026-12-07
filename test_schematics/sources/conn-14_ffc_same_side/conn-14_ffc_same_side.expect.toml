@@ -1,0 +1,65 @@
+# What better_erc finds on conn-14_ffc_same_side.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board camera"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board conn-14_ffc_same_side"]
+
+[[finding]]
+check = "CONN-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net camera/SCL_S", "net camera/SDA_S"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3 = camera/CLK"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /CLK = camera/+3V3"]
+
+[[finding]]
+check = "I2C-1"
+subjects = ["net camera/SCL_S", "net camera/SDA_S"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3 = camera/CLK"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /CLK = camera/+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND = camera/GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net camera/SCL_S"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net camera/SDA_S"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /MCLK", "pin R3.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net camera/CLK_S", "pin camera/R3.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net camera/SCL_S", "pin camera/R2.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net camera/SDA_S", "pin camera/R1.2"]

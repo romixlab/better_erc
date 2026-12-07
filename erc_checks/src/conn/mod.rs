@@ -3,11 +3,14 @@
 //! ([`erc_analysis::connector`])
 
 mod conn_10;
+mod conn_13;
+mod conn_14;
 mod conn_16;
 mod conn_17;
 mod conn_2;
 mod conn_4;
 mod conn_8;
+mod mated;
 
 use crate::Ctx;
 use crate::usb::connected;

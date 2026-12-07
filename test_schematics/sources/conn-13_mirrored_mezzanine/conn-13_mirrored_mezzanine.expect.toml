@@ -1,0 +1,89 @@
+# What better_erc finds on conn-13_mirrored_mezzanine.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R2", "part R3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board conn-13_mirrored_mezzanine"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board fan"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board mezz"]
+
+[[finding]]
+check = "CONN-13"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-13"
+subjects = ["part J2"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net mezz/SCL_S", "net mezz/SDA_S"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V"]
+
+[[finding]]
+check = "DEC-11"
+subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V", "part C1", "part fan/C1", "part mezz/C1"]
+
+[[finding]]
+check = "DEC-11"
+subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V", "part C2", "part fan/C1", "part mezz/C2"]
+
+[[finding]]
+check = "I2C-1"
+subjects = ["net mezz/SCL_S", "net mezz/SDA_S"]
+
+[[finding]]
+check = "IO-16"
+subjects = ["net /PWM = fan/PWM", "part R4", "part fan/R1"]
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/GND", "part R4", "part fan/R1"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board fan"]
+
+[[finding]]
+check = "SHORT-1"
+subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V", "part R3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND = mezz/+3V3 = mezz/+5V = mezz/INT = fan/GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net mezz/SCL_S"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net mezz/SDA_S"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net mezz/INT_S", "pin mezz/R3.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net mezz/SCL_S", "pin mezz/R2.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net mezz/SDA_S", "pin mezz/R1.2"]

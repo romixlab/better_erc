@@ -1,0 +1,6 @@
+[internals.adapter]
+schematic = "boards/adapter.kicad_sch"
+description = "Test adapter with a Type-C plug, only its A row wired"
+
+[parts.J1]
+mate = "usb-c"

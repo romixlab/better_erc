@@ -1,0 +1,6 @@
+[internals.camera]
+schematic = "boards/camera.kicad_sch"
+description = "Camera board on a 6-pin 1 mm FFC"
+
+[parts.J1]
+cable = { type = "same-side", contacts = ["top", "top"] }

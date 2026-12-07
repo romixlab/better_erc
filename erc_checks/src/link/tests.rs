@@ -117,3 +117,20 @@ fn nets_join_through_the_header_only() {
         "{names:?}"
     );
 }
+
+#[test]
+fn a_finding_only_the_flipped_plug_has_names_the_orientation() {
+    // The adapter wires only the plug's A row; the host has GND on B4, which meets the plug's VBUS when flipped
+    let case = "conn-13_usb_c_flipped";
+    let short_1 = *crate::meta::registered()
+        .iter()
+        .find(|c| c.meta().id == "SHORT-1")
+        .expect("SHORT-1 is registered");
+    let report = crate::testing::report_with(short_1, case, &with_project(case));
+    let messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+    assert!(!messages.is_empty(), "the flipped plug shorts VBUS to GND");
+    assert!(
+        messages.iter().all(|m| m.ends_with("(J1: plug flipped)")),
+        "{messages:?}"
+    );
+}

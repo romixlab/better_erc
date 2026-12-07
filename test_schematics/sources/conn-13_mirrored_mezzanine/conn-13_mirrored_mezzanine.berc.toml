@@ -1,0 +1,10 @@
+[internals.mezz]
+schematic = "boards/mezz.kicad_sch"
+description = "Mezzanine on a 2x4 board-to-board pair, its header drawn as seen from the base board"
+
+[internals.fan]
+schematic = "boards/fan.kicad_sch"
+description = "Fan on an unkeyed 3-pin header"
+
+[parts.J2]
+mate = "unkeyed"

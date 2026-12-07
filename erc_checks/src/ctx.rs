@@ -515,6 +515,17 @@ impl<'a> Ctx<'a> {
         self
     }
 
+    /// A context of another board of the design, with the same project settings and parts snapshot: what a check of
+    /// the links between boards reads the far board through (CONN-13). The base design, no variant.
+    pub(crate) fn on_board(&self, board_id: BoardId) -> Ctx<'a> {
+        Ctx::new(self.design, board_id, None, self.config).with_parts(self.parts)
+    }
+
+    /// The project settings of the run
+    pub(crate) fn config(&self) -> &'a Config {
+        self.config
+    }
+
     /// The parts snapshot beside the project (Need::PartsLock)
     pub fn parts(&self) -> Option<&'a PartsLock> {
         self.parts
