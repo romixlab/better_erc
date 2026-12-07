@@ -46,6 +46,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 10-100 nF to ground (1 µF where a power-up delay is wanted), within what the drivers can pull low
 ```
 
-CLK-7 also fires on the test schematics of other checks: `clk-5_internal_pull`, `clk-6_reset_buttons`, `dbg-17_swd_without_reset`, `i2c-10_non_equal_pull_ups`, `i2c-1_no_pull_ups`, `i2c-2_multiple_pull_ups`, `i2c-7_segments`, `i2c-9_non_standard_pull_ups`, `mem-10_ddr_reset_cke`, `name-1_inverted_signal_styles`, `wire-2_similar_names`.
+CLK-7 also fires on the test schematics of other checks: `clk-5_internal_pull`, `clk-6_reset_buttons`, `dbg-17_swd_without_reset`, `i2c-10_non_equal_pull_ups`, `i2c-1_no_pull_ups`, `i2c-1_pull_ups_on_linked_board`, `i2c-2_multiple_pull_ups`, `i2c-7_segments`, `i2c-9_non_standard_pull_ups`, `mem-10_ddr_reset_cke`, `name-1_inverted_signal_styles`, `short-5_fixture_short`, `wire-2_similar_names`.
 
 <!-- berc:generated-end -->

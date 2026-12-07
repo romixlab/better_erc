@@ -91,3 +91,29 @@ fn no_link_leaves_the_design_alone() {
     assert!(matches!(d, Cow::Borrowed(_)));
     assert!(notes.is_empty());
 }
+
+#[test]
+fn nets_join_through_the_header_only() {
+    let case = "i2c-1_pull_ups_on_linked_board";
+    let (design, opts) = (design(case), with_project(case));
+    let (linked, notes) = apply(&design, &opts.config);
+    assert!(notes.is_empty(), "{notes:?}");
+    let system = erc_model::system::flatten(&linked);
+    let names: Vec<&str> = system.design.boards[0]
+        .nets
+        .iter()
+        .map(|n| n.name.as_str())
+        .collect();
+    for joined in [
+        "/SDA = sensor/SDA",
+        "/SCL = sensor/SCL",
+        "+3V3 = sensor/+3V3",
+    ] {
+        assert!(names.contains(&joined), "{joined} in {names:?}");
+    }
+    // Both boards name a net INT; the header carries neither
+    assert!(
+        names.contains(&"/INT") && names.contains(&"sensor/INT"),
+        "{names:?}"
+    );
+}

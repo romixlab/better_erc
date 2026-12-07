@@ -30,6 +30,19 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only SHORT-5` reports on it.
 
+### `short-5_fixture_short`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-5_fixture_short](../../assets/schematics/short-5_fixture_short.svg#only-light){ width="2579" }
+![The test schematic short-5_fixture_short](../../assets/schematics/short-5_fixture_short-dark.svg#only-dark){ width="2579" }
+</div>
+
+```text
+  error      SHORT-5 #cq4   dut/U1.8 (VDD): supply pin on a ground, GND = dut/+3V3 = dut/GND = probe/GND
+                            net GND = dut/+3V3 = dut/GND = probe/GND, part dut/U1, pin dut/U1.8
+                            fix: rewire the pin; check the symbol's pin numbers against the datasheet pinout
+```
+
 ### `short-5_supply_pins_swapped`
 
 <div class="berc-sheet" markdown>

@@ -51,8 +51,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  error      RAIL-18 #n70   the outputs of J5 and U3 all drive /3V3_SENSOR: parallel regulators fight, the higher one takes the load
-                            net /3V3_SENSOR, part J5, part U3
+  error      RAIL-18 #vkj   the outputs of U3 and sensor-board/U1 all drive /3V3_SENSOR = sensor-board/+3V3: parallel regulators fight, the higher one takes the load
+                            net /3V3_SENSOR = sensor-board/+3V3, part U3, part sensor-board/U1
                             fix: one regulator for the current needed, a part made for paralleling with ballast, or ORing diodes when two sources are meant (PIN-12)
 ```
 

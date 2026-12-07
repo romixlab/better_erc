@@ -1,0 +1,10 @@
+[internals.dut]
+project = "dut"
+description = "Device under test with its own 3.3 V regulator"
+
+[internals.probe]
+schematic = "boards/probe.kicad_sch"
+description = "Debug probe, mounted face to face with the fixture"
+
+[parts.J2]
+map = "reversed"

@@ -16,6 +16,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `[internals.NAME] project` or `schematic` links another board to a header part, one board per instance (NET-13).
 - Linked boards: electrical checks run once on the boards joined, nets joined only through mated pins (NET-13).
 - `[parts.REF] map`: a link's pins pair by number, reversed, or by a table (NET-13).
+- Test schematics of two and three linked boards: pull-ups and supply across the header, a short only the system has (NET-13).
 - Part internals: an `Internals` symbol field or `[parts.REF]` gives connector and module pins their roles (CFG-11).
 - `[internals.NAME]` in the project file: a pinout of your own (CFG-11).
 - RAIL-18 sees an external regulator paralleled with a module's onboard regulator (CFG-11).

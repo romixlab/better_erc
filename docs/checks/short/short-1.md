@@ -52,6 +52,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: find the label that merged the two nets (WIRE-2, WIRE-12) and rename it
 ```
 
-SHORT-1 also fires on the test schematics of other checks: `draw-41_pin_lead`.
+SHORT-1 also fires on the test schematics of other checks: `draw-41_pin_lead`, `short-5_fixture_short`.
 
 <!-- berc:generated-end -->
