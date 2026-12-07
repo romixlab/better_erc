@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | planned | hard, depends on NET-13, VIEW-10 |
+| error | runs in better_erc | hard, depends on NET-13, VIEW-10 |
+
+**Data it needs:** graph, rails, multi-board.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +25,38 @@
 **References.** The connector pair's datasheets (pin 1 position on plug and receptacle); Wikipedia, FFC "Specifications" (type A/D cables for the FPC case, `CONN-14`).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-13` reports on it.
+
+### `conn-13_mirrored_mezzanine`
+
+<div class="berc-sheet" markdown>
+![The test schematic conn-13_mirrored_mezzanine](../../assets/schematics/conn-13_mirrored_mezzanine.svg#only-light){ width="811" }
+![The test schematic conn-13_mirrored_mezzanine](../../assets/schematics/conn-13_mirrored_mezzanine-dark.svg#only-dark){ width="811" }
+</div>
+
+```text
+  error      CONN-13 #gfa   J1 mates mezz:P1: pin 1 +3V3 meets mezz/GND on pin 1, pin 2 GND meets mezz/+3V3 on pin 2, pin 7 +5V meets mezz/GND on pin 7, pin 8 GND meets mezz/+5V on pin 8; with the rows swapped (pin 1 on pin 2) no pins clash
+                            part J1
+                            fix: define the pinout once, as a signal table for the interface, and draw both connectors from it, each as it faces the other
+  error      CONN-13 #6ry   J2 mates fan:P1: turned round: pin 1 +5V meets fan/GND on pin 3, pin 3 GND meets fan/+5V on pin 1
+                            part J2
+                            fix: define the pinout once, as a signal table for the interface, and draw both connectors from it, each as it faces the other
+```
+
+### `conn-13_usb_c_flipped`
+
+<div class="berc-sheet" markdown>
+![The test schematic conn-13_usb_c_flipped](../../assets/schematics/conn-13_usb_c_flipped.svg#only-light){ width="811" }
+![The test schematic conn-13_usb_c_flipped](../../assets/schematics/conn-13_usb_c_flipped-dark.svg#only-dark){ width="811" }
+</div>
+
+```text
+  error      CONN-13 #1gv   J1 mates adapter:P1: plug flipped: pin B4 GND meets adapter/VBUS on pin A4
+                            part J1
+                            fix: define the pinout once, as a signal table for the interface, and draw both connectors from it, each as it faces the other
+```
+
 <!-- berc:generated-end -->

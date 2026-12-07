@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="89.87mm" height="29.71mm" viewBox="3556 2023 8987 2971" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#D0D0D0;text-anchor:middle}.b{fill:none;stroke:#F24C44;stroke-width:25.4}.c{fill:none;stroke:#E8C452;stroke-width:15.24}.d{fill:#ECECEC;text-anchor:middle}.e{fill:#211414;stroke:none}.f{fill:#9A9A9A;text-anchor:middle}.g{fill:#ECECEC;text-anchor:end}</style>
+<defs>
+<g id="a">
+<g transform="scale(1.15 1)">
+<text x="0" y="-63" class="a">+3V3</text>
+</g>
+</g>
+<g id="b">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">1</text>
+</g>
+</g>
+<g id="c">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">2</text>
+</g>
+</g>
+<g id="d">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">3</text>
+</g>
+</g>
+<g id="e">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">4</text>
+</g>
+</g>
+<g id="f">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">5</text>
+</g>
+</g>
+<g id="g">
+<path class="c" d="M0 0v127"/>
+<g transform="scale(1.15 1)">
+<text x="0" y="-698" class="a">+3V3</text>
+</g>
+</g>
+</defs>
+<path class="e" d="M4699 2873h508v1524h-508z"/>
+<path class="c" d="M8890 2746v-127m0 635v127M7620 2746v-127m0 635v127m3810-635v-127m0 635v127M10160 2746v-127m0 635v127M4699 4270h-127m127 0h-127M11430 2746v-127m0 635v127M7620 2746v-127m1270 127v-127"/>
+<path class="b" d="M8788 2746h203v508h-203zm-1270 0h203v508h-203zm3810 0h203v508h-203zm-1270 0h203v508h-203zM4699 2873h508v1524h-508z"/>
+<use href="#a" x="8890" y="2619"/>
+<use href="#a" x="7620" y="2619"/>
+<use href="#a" x="11430" y="2619"/>
+<use href="#b" x="4699" y="3000"/>
+<use href="#c" x="4699" y="3254"/>
+<use href="#d" x="4699" y="3508"/>
+<use href="#e" x="4699" y="3762"/>
+<use href="#f" x="4699" y="4016"/>
+<use href="#b" x="4699" y="3000"/>
+<use href="#c" x="4699" y="3254"/>
+<use href="#d" x="4699" y="3508"/>
+<use href="#e" x="4699" y="3762"/>
+<use href="#f" x="4699" y="4016"/>
+<use href="#g" x="7620" y="3254"/>
+<use href="#g" x="8890" y="3254"/>
+<g transform="scale(1.15 1)">
+<text x="3635" y="3064" class="a">+3V3</text>
+<text x="8069" y="2937" class="d">R2</text>
+<text x="8110" y="3191" class="a">4k7</text>
+<text x="6964" y="2937" class="d">R1</text>
+<text x="7006" y="3191" class="a">4k7</text>
+<text x="9939" y="3699" class="a">GND</text>
+<text x="10277" y="2937" class="d">C1</text>
+<text x="10377" y="3191" class="a">100n</text>
+<text x="9173" y="2937" class="d">R3</text>
+<text x="9170" y="3191" class="a">33</text>
+<text x="4031" y="4234" class="f">6</text>
+<text x="4307" y="2810" class="d">J1</text>
+<text x="4307" y="4588" class="a">FFC_6P</text>
+<text x="3687" y="4080" class="a">GND</text>
+<text x="3687" y="3317" class="a">GND</text>
+<text x="8835" y="2648" class="d">CLK</text>
+<text x="8835" y="3410" class="d">MCLK</text>
+<text x="3976" y="3537" class="g">SDA</text>
+<text x="3976" y="3791" class="g">SCL</text>
+<text x="7730" y="3410" class="d">SCL</text>
+<text x="6626" y="3410" class="d">SDA</text>
+<text x="3976" y="4299" class="g">CLK</text>
+<text x="3635" y="3064" class="a">+3V3</text>
+<text x="3687" y="3317" class="a">GND</text>
+<text x="3687" y="4080" class="a">GND</text>
+<text x="4307" y="2810" class="d">J1</text>
+<text x="4307" y="4588" class="a">FFC_6P</text>
+<text x="4031" y="4234" class="f">6</text>
+<text x="9939" y="2556" class="a">+3V3</text>
+<text x="10277" y="2937" class="d">C1</text>
+<text x="10377" y="3191" class="a">100n</text>
+<text x="9939" y="3699" class="a">GND</text>
+<text x="6964" y="2937" class="d">R1</text>
+<text x="7006" y="3191" class="a">4k7</text>
+<text x="8069" y="2937" class="d">R2</text>
+<text x="8110" y="3191" class="a">4k7</text>
+</g>
+</svg>

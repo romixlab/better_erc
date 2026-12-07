@@ -1,0 +1,142 @@
+board conn-14_ffc_same_side
+label / local CLK at 45.72,42.7 net /CLK
+label / local CLK at 101.6,26.19 net /CLK
+label / local MCLK at 101.6,33.81 net /MCLK
+label / local SCL at 45.72,37.62 net /SCL
+label / local SCL at 88.9,33.81 net /SCL
+label / local SDA at 45.72,35.08 net /SDA
+label / local SDA at 76.2,33.81 net /SDA
+label / power +3V3 at 45.72,30 net +3V3
+label / power +3V3 at 76.2,26.19 net +3V3
+label / power +3V3 at 88.9,26.19 net +3V3
+label / power +3V3 at 114.3,26.19 net +3V3
+label / power GND at 45.72,32.54 net GND
+label / power GND at 45.72,40.16 net GND
+label / power GND at 114.3,33.81 net GND
+net +3V3 class = Default @ sch conn-14_ffc_same_side.kicad_sch note "effective net class"
+net +3V3 kind power
+net /CLK class = Default @ sch conn-14_ffc_same_side.kicad_sch note "effective net class"
+net /CLK kind named
+net /MCLK class = Default @ sch conn-14_ffc_same_side.kicad_sch note "effective net class"
+net /MCLK kind named
+net /SCL class = Default @ sch conn-14_ffc_same_side.kicad_sch note "effective net class"
+net /SCL kind named
+net /SDA class = Default @ sch conn-14_ffc_same_side.kicad_sch note "effective net class"
+net /SDA kind named
+net GND class = Default @ sch conn-14_ffc_same_side.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 100n @ sch conn-14_ffc_same_side.kicad_sch
+part C1 flag dnp = no @ sch conn-14_ffc_same_side.kicad_sch
+part C1 flag exclude_from_sim = no @ sch conn-14_ffc_same_side.kicad_sch
+part C1 flag in_bom = yes @ sch conn-14_ffc_same_side.kicad_sch
+part C1 flag on_board = yes @ sch conn-14_ffc_same_side.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 5d060000-0000-4000-8000-000000000024 line 151 at 114.3,30 rot 0
+part C1 value = text 100n @ sch conn-14_ffc_same_side.kicad_sch note "from the Value field"
+part J1 field Internals = camera:J1 @ sch conn-14_ffc_same_side.kicad_sch
+part J1 field Value = FFC_6P @ sch conn-14_ffc_same_side.kicad_sch
+part J1 flag dnp = no @ sch conn-14_ffc_same_side.kicad_sch
+part J1 flag exclude_from_sim = no @ sch conn-14_ffc_same_side.kicad_sch
+part J1 flag in_bom = yes @ sch conn-14_ffc_same_side.kicad_sch
+part J1 flag on_board = yes @ sch conn-14_ffc_same_side.kicad_sch
+part J1 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J1 unit 1 sheet / uuid 5d060000-0000-4000-8000-000000000007 line 72 at 50.8,30 rot 0
+part J1 value = text FFC_6P @ sch conn-14_ffc_same_side.kicad_sch note "from the Value field"
+part R1 field Value = 4k7 @ sch conn-14_ffc_same_side.kicad_sch
+part R1 flag dnp = no @ sch conn-14_ffc_same_side.kicad_sch
+part R1 flag exclude_from_sim = no @ sch conn-14_ffc_same_side.kicad_sch
+part R1 flag in_bom = yes @ sch conn-14_ffc_same_side.kicad_sch
+part R1 flag on_board = yes @ sch conn-14_ffc_same_side.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 5d060000-0000-4000-8000-000000000013 line 109 at 76.2,30 rot 0
+part R1 value = text 4k7 @ sch conn-14_ffc_same_side.kicad_sch note "from the Value field"
+part R2 field Value = 4k7 @ sch conn-14_ffc_same_side.kicad_sch
+part R2 flag dnp = no @ sch conn-14_ffc_same_side.kicad_sch
+part R2 flag exclude_from_sim = no @ sch conn-14_ffc_same_side.kicad_sch
+part R2 flag in_bom = yes @ sch conn-14_ffc_same_side.kicad_sch
+part R2 flag on_board = yes @ sch conn-14_ffc_same_side.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 5d060000-0000-4000-8000-000000000019 line 125 at 88.9,30 rot 0
+part R2 value = text 4k7 @ sch conn-14_ffc_same_side.kicad_sch note "from the Value field"
+part R3 field Value = 33 @ sch conn-14_ffc_same_side.kicad_sch
+part R3 flag dnp = no @ sch conn-14_ffc_same_side.kicad_sch
+part R3 flag exclude_from_sim = no @ sch conn-14_ffc_same_side.kicad_sch
+part R3 flag in_bom = yes @ sch conn-14_ffc_same_side.kicad_sch
+part R3 flag on_board = yes @ sch conn-14_ffc_same_side.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 5d060000-0000-4000-8000-00000000001f line 141 at 101.6,30 rot 0
+part R3 value = text 33 @ sch conn-14_ffc_same_side.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +3V3
+pin C1 1 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin J1 1 name 1 unit 1 net +3V3
+pin J1 1 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin J1 2 name 2 unit 1 net GND
+pin J1 2 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin J1 3 name 3 unit 1 net /SDA
+pin J1 3 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin J1 4 name 4 unit 1 net /SCL
+pin J1 4 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin J1 5 name 5 unit 1 net GND
+pin J1 5 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin J1 6 name 6 unit 1 net /CLK
+pin J1 6 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin R1 2 name "" unit 1 net /SDA
+pin R1 2 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin R2 2 name "" unit 1 net /SCL
+pin R2 2 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin R3 1 name "" unit 1 net /CLK
+pin R3 1 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+pin R3 2 name "" unit 1 net /MCLK
+pin R3 2 type = passive @ sch conn-14_ffc_same_side.kicad_sch
+sheet / name "" file conn-14_ffc_same_side.kicad_sch uuid /
+source file conn-14_ffc_same_side.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x06 description Connector
+symbol Connector_Generic:Conn_01x06 field Description Connector
+symbol Connector_Generic:Conn_01x06 field Reference J
+symbol Connector_Generic:Conn_01x06 field Value Conn_01x06
+symbol Connector_Generic:Conn_01x06 hash be7a44615064230b
+symbol Connector_Generic:Conn_01x06 pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 2 unit 1 body 1 name 2 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 3 unit 1 body 1 name 3 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 4 unit 1 body 1 name 4 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 5 unit 1 body 1 name 5 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 6 unit 1 body 1 name 6 type passive style line
+symbol Connector_Generic:Conn_01x06 units 1
+symbol Device:C description C
+symbol Device:C field Description C
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 9bbcacb329f12fca
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description R
+symbol Device:R field Description R
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 725e479fff8bcde8
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 7678ed385f0be95a
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash f3e06a9b53c8c420
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="101.36mm" height="68.17mm" viewBox="3556 2023 10136 6817" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#4A4A4A;text-anchor:middle}.b{fill:none;stroke:#C8141C;stroke-width:25.4}.c{fill:none;stroke:#966C00;stroke-width:15.24}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#FCF3F4;stroke:none}.f{fill:#6E6E6E;text-anchor:middle}.g{fill:#1A1A1A;text-anchor:end}</style>
+<defs>
+<g id="a">
+<g transform="scale(1.15 1)">
+<text x="0" y="-63" class="a">+3V3</text>
+</g>
+</g>
+<g id="b">
+<g transform="scale(1.15 1)">
+<text x="0" y="318" class="a">GND</text>
+</g>
+</g>
+<g id="c">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">1</text>
+</g>
+</g>
+<g id="d">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">2</text>
+</g>
+</g>
+<g id="e">
+<g transform="scale(1.15 1)">
+<text x="-289" y="64" class="a">GND</text>
+</g>
+</g>
+<g id="f">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">3</text>
+</g>
+</g>
+<g id="g">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">4</text>
+</g>
+</g>
+<g id="h">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">5</text>
+</g>
+</g>
+<g id="i">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">6</text>
+</g>
+</g>
+<g id="j">
+<path class="c" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="-55" y="-36" class="f">7</text>
+</g>
+</g>
+</defs>
+<g class="e">
+<path d="M4699 7493h508v762h-508z"/>
+<path d="M4699 2873h508v2032h-508z"/>
+</g>
+<path class="c" d="M10160 2746v-127m0 635v127m1270-635v-127m0 635v127m1270-635v-127m0 635v127M8890 2746v-127m0 635v127M7620 2746v-127m0 635v127M4699 8128h-127M4699 4778h-127M7620 7366v-127m0 635v127M4699 8128h-127M7620 7366v-127m0 635v127M4699 4778h-127M7620 2746v-127m0 635v127M8890 2746v-127m0 635v127m3810-635v-127m0 635v127M11430 2746v-127m0 635v127M10160 2746v-127m0 635v127"/>
+<path class="b" d="M10058 2746h203v508h-203zm1270 0h203v508h-203zm1270 0h203v508h-203zm-3810 0h203v508h-203zm-1270 0h203v508h-203zM4699 7493h508v762h-508zm0-4620h508v2032h-508zM7518 7366h203v508h-203z"/>
+<use href="#a" x="10160" y="2619"/>
+<use href="#a" x="11430" y="2619"/>
+<use href="#b" x="11430" y="3381"/>
+<use href="#b" x="12700" y="3381"/>
+<use href="#a" x="8890" y="2619"/>
+<use href="#a" x="7620" y="2619"/>
+<use href="#c" x="4699" y="7620"/>
+<use href="#d" x="4699" y="7874"/>
+<use href="#e" x="4572" y="4778"/>
+<use href="#e" x="4572" y="8128"/>
+<use href="#e" x="4572" y="4016"/>
+<use href="#c" x="4699" y="3000"/>
+<use href="#d" x="4699" y="3254"/>
+<use href="#f" x="4699" y="3508"/>
+<use href="#g" x="4699" y="3762"/>
+<use href="#h" x="4699" y="4016"/>
+<use href="#i" x="4699" y="4270"/>
+<use href="#j" x="4699" y="4524"/>
+<use href="#b" x="7620" y="8001"/>
+<use href="#c" x="4699" y="7620"/>
+<use href="#d" x="4699" y="7874"/>
+<use href="#c" x="4699" y="3000"/>
+<use href="#d" x="4699" y="3254"/>
+<use href="#f" x="4699" y="3508"/>
+<use href="#g" x="4699" y="3762"/>
+<use href="#h" x="4699" y="4016"/>
+<use href="#i" x="4699" y="4270"/>
+<use href="#j" x="4699" y="4524"/>
+<g transform="scale(1.15 1)">
+<text x="3635" y="3064" class="a">+3V3</text>
+<text x="9173" y="2937" class="d">R3</text>
+<text x="9215" y="3191" class="a">10k</text>
+<text x="10277" y="2937" class="d">C1</text>
+<text x="10377" y="3191" class="a">100n</text>
+<text x="11043" y="2556" class="a">+5V</text>
+<text x="11382" y="2937" class="d">C2</text>
+<text x="11430" y="3191" class="a">10u</text>
+<text x="8069" y="2937" class="d">R2</text>
+<text x="8110" y="3191" class="a">4k7</text>
+<text x="6964" y="2937" class="d">R1</text>
+<text x="7006" y="3191" class="a">4k7</text>
+<text x="4031" y="8092" class="f">3</text>
+<text x="4307" y="7430" class="d">J2</text>
+<text x="4307" y="8446" class="a">FAN</text>
+<text x="3687" y="7683" class="a">+5V</text>
+<text x="3687" y="4588" class="a">+5V</text>
+<text x="3687" y="3317" class="a">GND</text>
+<text x="4031" y="4742" class="f">8</text>
+<text x="4307" y="2810" class="d">J1</text>
+<text x="4307" y="5096" class="a">MEZZ</text>
+<text x="6964" y="7557" class="d">R4</text>
+<text x="6954" y="7811" class="a">1k</text>
+<text x="3976" y="4299" class="g">INT</text>
+<text x="3976" y="7903" class="g">PWM</text>
+<text x="8835" y="3410" class="d">INT</text>
+<text x="6626" y="7268" class="d">PWM</text>
+<text x="6626" y="3410" class="d">SDA</text>
+<text x="3976" y="3537" class="g">SDA</text>
+<text x="7730" y="3410" class="d">SCL</text>
+<text x="3976" y="3791" class="g">SCL</text>
+<text x="4307" y="7430" class="d">J2</text>
+<text x="4307" y="8446" class="a">FAN</text>
+<text x="4031" y="8092" class="f">3</text>
+<text x="3687" y="7683" class="a">+5V</text>
+<text x="3687" y="8192" class="a">GND</text>
+<text x="6964" y="7557" class="d">R4</text>
+<text x="6954" y="7811" class="a">1k</text>
+<text x="6626" y="8319" class="a">GND</text>
+<text x="4307" y="2810" class="d">J1</text>
+<text x="4307" y="5096" class="a">MEZZ</text>
+<text x="4031" y="4742" class="f">8</text>
+<text x="3687" y="4080" class="a">GND</text>
+<text x="3687" y="4588" class="a">+5V</text>
+<text x="3687" y="4842" class="a">GND</text>
+<text x="3687" y="3317" class="a">GND</text>
+<text x="3635" y="3064" class="a">+3V3</text>
+<text x="6626" y="2556" class="a">+3V3</text>
+<text x="7730" y="2556" class="a">+3V3</text>
+<text x="6964" y="2937" class="d">R1</text>
+<text x="7006" y="3191" class="a">4k7</text>
+<text x="8069" y="2937" class="d">R2</text>
+<text x="8110" y="3191" class="a">4k7</text>
+<text x="11382" y="2937" class="d">C2</text>
+<text x="11430" y="3191" class="a">10u</text>
+<text x="11043" y="2556" class="a">+5V</text>
+<text x="10277" y="2937" class="d">C1</text>
+<text x="10377" y="3191" class="a">100n</text>
+<text x="11043" y="3699" class="a">GND</text>
+<text x="9939" y="3699" class="a">GND</text>
+<text x="9939" y="2556" class="a">+3V3</text>
+<text x="8835" y="2556" class="a">+3V3</text>
+<text x="9173" y="2937" class="d">R3</text>
+<text x="9215" y="3191" class="a">10k</text>
+</g>
+</svg>

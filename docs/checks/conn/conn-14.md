@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | planned | hard, depends on NET-13, VIEW-10 |
+| error | runs in better_erc | hard, depends on NET-13, VIEW-10 |
+
+**Data it needs:** graph, rails, multi-board.
 
 <!-- berc:facts-end -->
 
@@ -23,4 +25,22 @@
 **References.** Wikipedia, FFC "Specifications" (type A / type D, type 1 / type 2); the connector datasheets (contact position).
 
 <!-- berc:generated (written by `just book`) -->
+
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-14` reports on it.
+
+### `conn-14_ffc_same_side`
+
+<div class="berc-sheet" markdown>
+![The test schematic conn-14_ffc_same_side](../../assets/schematics/conn-14_ffc_same_side.svg#only-light){ width="719" }
+![The test schematic conn-14_ffc_same_side](../../assets/schematics/conn-14_ffc_same_side-dark.svg#only-dark){ width="719" }
+</div>
+
+```text
+  error      CONN-14 #rz0   J1 to camera:J1 over a same-side cable, both top-contact on the top (assumed: no layout, no cable.sides): pin 1 meets pin 6: pin 1 +3V3 meets camera/CLK on pin 6, pin 6 /CLK meets camera/+3V3 on pin 1; in the other order no pins clash
+                            part J1
+                            fix: each of these turns the pin order: an opposite-side cable, the other contact side on one connector, one connector on the other side of its board; write the cable into both schematics and the BOM
+```
+
 <!-- berc:generated-end -->
