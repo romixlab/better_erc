@@ -1,0 +1,49 @@
+# What better_erc finds on test-8_pogo_needles.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-3"
+subjects = ["part J1"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /N1 = dut/+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /N2 = dut/GND"]
+
+[[finding]]
+check = "TEST-10"
+subjects = ["item dut J1.1", "pin TP3.1", "pin TP4.1"]
+
+[[finding]]
+check = "TEST-11"
+subjects = ["item dut H1", "pin TP5.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /N1 = dut/+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /N2 = dut/GND"]
+
+[[finding]]
+check = "TEST-8"
+subjects = ["pin TP6.1"]
+
+[[finding]]
+check = "TEST-9"
+subjects = ["item dut TP2.1", "pin TP2.1"]

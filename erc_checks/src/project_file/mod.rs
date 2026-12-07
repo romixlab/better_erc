@@ -33,6 +33,13 @@
 //! [report]
 //! units = "mil"
 //!
+//! [links.head]
+//! breakout = "fixture_breakout"
+//! board = "dut"
+//! at = [120.0, 80.0]
+//! rotation = 180
+//! side = "bottom"
+//!
 //! [[waiver]]
 //! fingerprint = "I2C-1:net /SDA|part R5"
 //! input_hash = "in1:0123456789abcdef"
@@ -43,6 +50,7 @@
 //! ```
 
 pub mod derating;
+mod links;
 pub mod nets;
 pub mod waiver;
 
@@ -266,6 +274,7 @@ impl ProjectFile {
                 "waiver" => waivers = read_waivers(&mut r, v)?,
                 "parts" => parts = read_parts(&mut r, v, &mut config)?,
                 "internals" => read_internals(&mut r, v, &mut config)?,
+                "links" => links::read(&mut r, v, &mut config)?,
                 "report" => read_report(&mut r, v, &mut config)?,
                 _ => r.unknown(key),
             }

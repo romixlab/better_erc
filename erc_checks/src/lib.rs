@@ -23,6 +23,7 @@ pub mod finding;
 pub mod internals;
 pub mod link;
 pub mod meta;
+pub mod needles;
 #[cfg(feature = "import")]
 pub mod project;
 pub mod project_file;

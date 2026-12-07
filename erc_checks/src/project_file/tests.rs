@@ -329,3 +329,72 @@ map = "by-number"
         "b.berc.toml: parts.J1.map: by-number, reversed or a table of pins, not \"crossed\""
     );
 }
+
+#[test]
+fn position_links() {
+    use crate::needles::{Origin, PositionDef};
+    use erc_model::layout::Side;
+    let f = ProjectFile::parse(
+        "b.berc.toml",
+        r#"
+[links.head]
+breakout = "fixture_breakout"
+board = "b153b"
+at = [120.0, 80]
+rotation = 180
+side = "top"
+tolerance_mm = 0.2
+origin = "aux"
+needles = ["TP*", "P?"]
+
+[links.side]
+breakout = "b"
+board = "dut"
+"#,
+    )
+    .expect("parses");
+    assert_eq!(
+        f.config.positions["head"],
+        PositionDef {
+            breakout: "fixture_breakout".into(),
+            board: "b153b".into(),
+            at_mm: (120.0, 80.0),
+            rotation_deg: 180.0,
+            side: Side::Front,
+            tolerance_mm: 0.2,
+            origin: Origin::Aux,
+            needles: vec!["TP*".into(), "P?".into()],
+        }
+    );
+    let side = &f.config.positions["side"];
+    assert_eq!(
+        (
+            side.at_mm,
+            side.side,
+            side.tolerance_mm,
+            side.needles.as_slice()
+        ),
+        ((0.0, 0.0), Side::Back, 0.3, ["TP*".to_owned()].as_slice())
+    );
+    assert!(f.config.sets("links"));
+}
+
+#[test]
+fn position_link_mistakes() {
+    assert_eq!(
+        err("[links.head]\nboard = \"dut\""),
+        "b.berc.toml: links.head: breakout is missing"
+    );
+    assert_eq!(
+        err("[links.head]\nbreakout = \"b\"\nboard = \"d\"\nside = \"left\""),
+        "b.berc.toml: links.head.side: top or bottom, not \"left\""
+    );
+    assert_eq!(
+        err("[links.head]\nbreakout = \"b\"\nboard = \"d\"\nat = [1]"),
+        "b.berc.toml: links.head.at: [x, y] in mm, not an array"
+    );
+    assert_eq!(
+        err("[links.head]\nbreakout = \"b\"\nboard = \"d\"\ntolerance_mm = 20"),
+        "b.berc.toml: links.head.tolerance_mm: 0 to 10 mm, not 20"
+    );
+}

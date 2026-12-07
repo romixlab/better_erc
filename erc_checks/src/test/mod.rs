@@ -1,10 +1,15 @@
 //! `TEST` - testability: unconnected pins, test points per net, rails and bring-up buses without test points,
 //! on the probe access of [`erc_analysis::access`]
 
+mod needle;
 mod test_1;
+mod test_10;
+mod test_11;
 mod test_2;
 mod test_4;
 mod test_5;
+mod test_8;
+mod test_9;
 
 use crate::Ctx;
 use erc_model::{PartClass, PartId};
