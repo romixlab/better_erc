@@ -1,0 +1,178 @@
+board test-8_pogo_needles
+fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical value HEAD side front at 120,40 rot 0 mount through_hole
+fp J1 text F.Fab HEAD at 120,42 size 1
+fp J1 text F.SilkS J1 at 120,38 size 1
+fp TP1 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 100,50 rot 0 mount smd
+fp TP1 text F.Fab NEEDLE at 100,52 size 1
+fp TP1 text F.SilkS TP1 at 100,48 size 1
+fp TP2 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 94.4,50 rot 0 mount smd
+fp TP2 text F.Fab NEEDLE at 94.4,52 size 1
+fp TP2 text F.SilkS TP2 at 94.4,48 size 1
+fp TP3 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 90,50 rot 0 mount smd
+fp TP3 text F.Fab NEEDLE at 90,52 size 1
+fp TP3 text F.SilkS TP3 at 90,48 size 1
+fp TP4 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 89,50 rot 0 mount smd
+fp TP4 text F.Fab NEEDLE at 89,52 size 1
+fp TP4 text F.SilkS TP4 at 89,48 size 1
+fp TP5 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 85,50 rot 0 mount smd
+fp TP5 text F.Fab NEEDLE at 85,52 size 1
+fp TP5 text F.SilkS TP5 at 85,48 size 1
+fp TP6 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 80,50 rot 0 mount smd
+fp TP6 text F.Fab NEEDLE at 80,52 size 1
+fp TP6 text F.SilkS TP6 at 80,48 size 1
+label / local N1 at 35.56,45.72 net /N1
+label / local N1 at 55.88,50.8 net /N1
+label / local N2 at 35.56,48.26 net /N2
+label / local N2 at 68.58,50.8 net /N2
+label / local N3 at 35.56,50.8 net /N3
+label / local N3 at 81.28,50.8 net /N3
+label / local N4 at 35.56,53.34 net /N4
+label / local N4 at 93.98,50.8 net /N4
+label / local N5 at 35.56,55.88 net /N5
+label / local N5 at 106.68,50.8 net /N5
+label / local N6 at 35.56,58.42 net /N6
+label / local N6 at 119.38,50.8 net /N6
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 36 B.SilkS user
+layer 37 F.SilkS user
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file test-8_pogo_needles.kicad_pcb thickness 1.6
+net /N1 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"
+net /N1 kind named
+net /N2 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"
+net /N2 kind named
+net /N3 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"
+net /N3 kind named
+net /N4 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"
+net /N4 kind named
+net /N5 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"
+net /N5 kind named
+net /N6 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"
+net /N6 kind named
+pad J1 1 kind thru_hole shape rect at 120,40 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /N1
+pad J1 2 kind thru_hole shape oval at 120,42.54 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /N2
+pad J1 3 kind thru_hole shape oval at 120,45.08 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /N3
+pad J1 4 kind thru_hole shape oval at 120,47.62 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /N4
+pad J1 5 kind thru_hole shape oval at 120,50.16 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /N5
+pad J1 6 kind thru_hole shape oval at 120,52.7 rot 0 size 1.7,1.7 drill 1,1 layers *.Cu,*.Mask net /N6
+pad TP1 1 kind smd shape circle at 100,50 rot 0 size 0.8,0.8 layers F.Cu,F.Mask net /N1
+pad TP2 1 kind smd shape circle at 94.4,50 rot 0 size 0.8,0.8 layers F.Cu,F.Mask net /N2
+pad TP3 1 kind smd shape circle at 90,50 rot 0 size 0.8,0.8 layers F.Cu,F.Mask net /N3
+pad TP4 1 kind smd shape circle at 89,50 rot 0 size 0.8,0.8 layers F.Cu,F.Mask net /N4
+pad TP5 1 kind smd shape circle at 85,50 rot 0 size 0.8,0.8 layers F.Cu,F.Mask net /N5
+pad TP6 1 kind smd shape circle at 80,50 rot 0 size 0.8,0.8 layers F.Cu,F.Mask net /N6
+part J1 field Value = HEAD @ sch test-8_pogo_needles.kicad_sch
+part J1 flag dnp = no @ sch test-8_pogo_needles.kicad_sch
+part J1 flag exclude_from_sim = no @ sch test-8_pogo_needles.kicad_sch
+part J1 flag in_bom = yes @ sch test-8_pogo_needles.kicad_sch
+part J1 flag on_board = yes @ sch test-8_pogo_needles.kicad_sch
+part J1 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J1 unit 1 sheet / uuid be8a0000-0000-4000-8000-000000000002 line 35 at 40.64,50.8 rot 0
+part J1 value = text HEAD @ sch test-8_pogo_needles.kicad_sch note "from the Value field"
+part TP1 field Value = NEEDLE @ sch test-8_pogo_needles.kicad_sch
+part TP1 flag dnp = no @ sch test-8_pogo_needles.kicad_sch
+part TP1 flag exclude_from_sim = no @ sch test-8_pogo_needles.kicad_sch
+part TP1 flag in_bom = yes @ sch test-8_pogo_needles.kicad_sch
+part TP1 flag on_board = yes @ sch test-8_pogo_needles.kicad_sch
+part TP1 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP1 unit 1 sheet / uuid be8a0000-0000-4000-8000-00000000000f line 53 at 55.88,50.8 rot 0
+part TP1 value = text NEEDLE @ sch test-8_pogo_needles.kicad_sch note "from the Value field"
+part TP2 field Value = NEEDLE @ sch test-8_pogo_needles.kicad_sch
+part TP2 flag dnp = no @ sch test-8_pogo_needles.kicad_sch
+part TP2 flag exclude_from_sim = no @ sch test-8_pogo_needles.kicad_sch
+part TP2 flag in_bom = yes @ sch test-8_pogo_needles.kicad_sch
+part TP2 flag on_board = yes @ sch test-8_pogo_needles.kicad_sch
+part TP2 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP2 unit 1 sheet / uuid be8a0000-0000-4000-8000-000000000012 line 61 at 68.58,50.8 rot 0
+part TP2 value = text NEEDLE @ sch test-8_pogo_needles.kicad_sch note "from the Value field"
+part TP3 field Value = NEEDLE @ sch test-8_pogo_needles.kicad_sch
+part TP3 flag dnp = no @ sch test-8_pogo_needles.kicad_sch
+part TP3 flag exclude_from_sim = no @ sch test-8_pogo_needles.kicad_sch
+part TP3 flag in_bom = yes @ sch test-8_pogo_needles.kicad_sch
+part TP3 flag on_board = yes @ sch test-8_pogo_needles.kicad_sch
+part TP3 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP3 unit 1 sheet / uuid be8a0000-0000-4000-8000-000000000015 line 69 at 81.28,50.8 rot 0
+part TP3 value = text NEEDLE @ sch test-8_pogo_needles.kicad_sch note "from the Value field"
+part TP4 field Value = NEEDLE @ sch test-8_pogo_needles.kicad_sch
+part TP4 flag dnp = no @ sch test-8_pogo_needles.kicad_sch
+part TP4 flag exclude_from_sim = no @ sch test-8_pogo_needles.kicad_sch
+part TP4 flag in_bom = yes @ sch test-8_pogo_needles.kicad_sch
+part TP4 flag on_board = yes @ sch test-8_pogo_needles.kicad_sch
+part TP4 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP4 unit 1 sheet / uuid be8a0000-0000-4000-8000-000000000018 line 77 at 93.98,50.8 rot 0
+part TP4 value = text NEEDLE @ sch test-8_pogo_needles.kicad_sch note "from the Value field"
+part TP5 field Value = NEEDLE @ sch test-8_pogo_needles.kicad_sch
+part TP5 flag dnp = no @ sch test-8_pogo_needles.kicad_sch
+part TP5 flag exclude_from_sim = no @ sch test-8_pogo_needles.kicad_sch
+part TP5 flag in_bom = yes @ sch test-8_pogo_needles.kicad_sch
+part TP5 flag on_board = yes @ sch test-8_pogo_needles.kicad_sch
+part TP5 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP5 unit 1 sheet / uuid be8a0000-0000-4000-8000-00000000001b line 85 at 106.68,50.8 rot 0
+part TP5 value = text NEEDLE @ sch test-8_pogo_needles.kicad_sch note "from the Value field"
+part TP6 field Value = NEEDLE @ sch test-8_pogo_needles.kicad_sch
+part TP6 flag dnp = no @ sch test-8_pogo_needles.kicad_sch
+part TP6 flag exclude_from_sim = no @ sch test-8_pogo_needles.kicad_sch
+part TP6 flag in_bom = yes @ sch test-8_pogo_needles.kicad_sch
+part TP6 flag on_board = yes @ sch test-8_pogo_needles.kicad_sch
+part TP6 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP6 unit 1 sheet / uuid be8a0000-0000-4000-8000-00000000001e line 93 at 119.38,50.8 rot 0
+part TP6 value = text NEEDLE @ sch test-8_pogo_needles.kicad_sch note "from the Value field"
+pcbnet /N1
+pcbnet /N2
+pcbnet /N3
+pcbnet /N4
+pcbnet /N5
+pcbnet /N6
+pin J1 1 name Pin_1 unit 1 net /N1
+pin J1 1 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /N2
+pin J1 2 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /N3
+pin J1 3 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /N4
+pin J1 4 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin J1 5 name Pin_5 unit 1 net /N5
+pin J1 5 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin J1 6 name Pin_6 unit 1 net /N6
+pin J1 6 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin TP1 1 name 1 unit 1 net /N1
+pin TP1 1 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin TP2 1 name 1 unit 1 net /N2
+pin TP2 1 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin TP3 1 name 1 unit 1 net /N3
+pin TP3 1 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin TP4 1 name 1 unit 1 net /N4
+pin TP4 1 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin TP5 1 name 1 unit 1 net /N5
+pin TP5 1 type = passive @ sch test-8_pogo_needles.kicad_sch
+pin TP6 1 name 1 unit 1 net /N6
+pin TP6 1 type = passive @ sch test-8_pogo_needles.kicad_sch
+sheet / name "" file test-8_pogo_needles.kicad_sch uuid /
+source file test-8_pogo_needles.kicad_pcb
+source file test-8_pogo_needles.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:TestPoint description "test point"
+symbol Connector:TestPoint field Description "test point"
+symbol Connector:TestPoint field Reference TP
+symbol Connector:TestPoint field Value TestPoint
+symbol Connector:TestPoint hash b146d3fac2f57a57
+symbol Connector:TestPoint pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:TestPoint units 1
+symbol Connector_Generic:Conn_01x06 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x06 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x06 field Reference J
+symbol Connector_Generic:Conn_01x06 field Value Conn_01x06
+symbol Connector_Generic:Conn_01x06 hash e5323475e54e6673
+symbol Connector_Generic:Conn_01x06 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x06 units 1

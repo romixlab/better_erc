@@ -23,5 +23,9 @@ References used throughout:
 | [`TEST-5` Bring-up bus (UART, I2C, SPI, SWD) without test points](test-5.md) | suggestion | runs |
 | [`TEST-6` Clock, reset or enable net without a test point](test-6.md) | suggestion | planned |
 | [`TEST-7` Test points too small or too close for the probe or fixture they are meant for (layout)](test-7.md) | suggestion | planned |
+| [`TEST-8` Fixture needle lands on no pad of the board it presses on (position link)](test-8.md) | error | runs |
+| [`TEST-9` Fixture needle within its tolerance of the pad's edge or of another pad](test-9.md) | warning | runs |
+| [`TEST-10` Two fixture needles on one pad](test-10.md) | warning | runs |
+| [`TEST-11` Fixture needle on a pad or hole without a net](test-11.md) | warning | runs |
 
 <!-- berc:checks-end -->

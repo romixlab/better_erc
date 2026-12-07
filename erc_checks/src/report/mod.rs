@@ -3,6 +3,7 @@
 
 pub mod markdown;
 mod merge;
+mod needles;
 pub mod sarif;
 
 pub use merge::MERGE_SHOWN;
@@ -42,6 +43,9 @@ pub struct Report {
     /// The project file's waivers and what each met ([`crate::project_file::waiver::apply`])
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub waivers: Vec<WaiverOutcome>,
+    /// Where each needle of the position links landed (NET-13)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub needles: Vec<crate::needles::NeedleTable>,
 }
 
 /// What changed against a baseline report: each finding is marked new or unchanged, and the baseline's findings
@@ -287,6 +291,11 @@ impl Report {
             for n in not_run {
                 writeln!(out, "  {:<8} needs {}: {}", n.check, n.need, n.hint).unwrap();
             }
+        }
+        for t in &self.needles {
+            let h = needles::heading(t);
+            writeln!(out, "\n{}{h}{}", st.bold.render(), st.bold.render_reset()).unwrap();
+            needles::text(&mut out, t);
         }
         if !self.notes.is_empty() {
             writeln!(out, "\n{}Notes{}", st.bold.render(), st.bold.render_reset()).unwrap();

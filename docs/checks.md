@@ -620,6 +620,10 @@ Read it from left to right:
 - <a id="test-5"></a>💡 `TEST-5` Bring-up bus (UART, I2C, SPI, SWD) without test points · impl: easy (`NET-4` (`NET-12` for pins named by port only)) · [📖](checks/test/test-5.md) <!-- 21 Oct 2026 -->
 - <a id="test-6"></a>💡 `TEST-6` Clock, reset or enable net without a test point · impl: mid (`NET-7`) · [📖](checks/test/test-6.md) <!-- 21 Oct 2026 -->
 - <a id="test-7"></a>💡 `TEST-7` Test points too small or too close for the probe or fixture they are meant for (layout) · impl: hard (a layout import (none yet), `CFG-2`) · [📖](checks/test/test-7.md) <!-- 21 Oct 2026 -->
+- <a id="test-8"></a>🛑 `TEST-8` Fixture needle lands on no pad of the board it presses on (position link) · impl: mid (`NET-13`, layout) · [📖](checks/test/test-8.md) <!-- 7 Dec 2026; B153B fixture -->
+- <a id="test-9"></a>⚠️ `TEST-9` Fixture needle within its tolerance of the pad's edge or of another pad · impl: mid (`NET-13`, layout) · [📖](checks/test/test-9.md) <!-- 7 Dec 2026; B153B fixture -->
+- <a id="test-10"></a>⚠️ `TEST-10` Two fixture needles on one pad · impl: mid (`NET-13`, layout) · [📖](checks/test/test-10.md) <!-- 7 Dec 2026; B153B fixture -->
+- <a id="test-11"></a>⚠️ `TEST-11` Fixture needle on a pad or hole without a net · impl: mid (`NET-13`, layout) · [📖](checks/test/test-11.md) <!-- 7 Dec 2026; B153B fixture -->
 
 ## Documentation and data
 

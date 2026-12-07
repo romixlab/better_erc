@@ -627,6 +627,10 @@ nav = [
             { "TEST-5 Bring-up bus (UART, I2C, SPI, SWD) without test points" = "checks/test/test-5.md" },
             { "TEST-6 Clock, reset or enable net without a test point" = "checks/test/test-6.md" },
             { "TEST-7 Test points too small or too close for the probe or fixture they are meant for (layout)" = "checks/test/test-7.md" },
+            { "TEST-8 Fixture needle lands on no pad of the board it presses on (position link)" = "checks/test/test-8.md" },
+            { "TEST-9 Fixture needle within its tolerance of the pad's edge or of another pad" = "checks/test/test-9.md" },
+            { "TEST-10 Two fixture needles on one pad" = "checks/test/test-10.md" },
+            { "TEST-11 Fixture needle on a pad or hole without a net" = "checks/test/test-11.md" },
         ] },
         { "BOM hygiene" = [
             "checks/bom/index.md",

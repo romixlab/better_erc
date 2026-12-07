@@ -62,6 +62,9 @@ pub struct Config {
     /// Boards the project links to its parts, by entry name (NET-13)
     #[serde(default)]
     pub linked: BTreeMap<String, crate::link::LinkedDef>,
+    /// Boards placed on a breakout's needles by position, by link name (NET-13)
+    #[serde(default)]
+    pub positions: BTreeMap<String, crate::needles::PositionDef>,
 }
 
 /// The largest file a path setting may name
@@ -73,6 +76,7 @@ impl Config {
     pub fn sets(&self, key: &str) -> bool {
         match key.split_once('.') {
             None if key == "nets" => !self.nets.is_empty(),
+            None if key == "links" => !self.positions.is_empty(),
             None => false,
             Some(("nets", rest)) => {
                 let (name, fact) = match rest.rsplit_once('.') {
@@ -122,6 +126,8 @@ impl Config {
             .extend(other.parts.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.linked
             .extend(other.linked.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.positions
+            .extend(other.positions.iter().map(|(k, v)| (k.clone(), v.clone())));
     }
 
     /// Sets a threshold by its key: a setting of `CHECK-ID.param`, or a shared one by its own name. A key no
@@ -504,6 +510,11 @@ impl<'a> Ctx<'a> {
         }
     }
 
+    /// The run's settings: the project file over the defaults
+    pub fn config(&self) -> &'a Config {
+        self.config
+    }
+
     /// The units messages write positions and lengths in (CFG-10)
     pub fn units(&self) -> Units {
         self.config.units.unwrap_or_default()
@@ -519,11 +530,6 @@ impl<'a> Ctx<'a> {
     /// the links between boards reads the far board through (CONN-13). The base design, no variant.
     pub(crate) fn on_board(&self, board_id: BoardId) -> Ctx<'a> {
         Ctx::new(self.design, board_id, None, self.config).with_parts(self.parts)
-    }
-
-    /// The project settings of the run
-    pub(crate) fn config(&self) -> &'a Config {
-        self.config
     }
 
     /// The parts snapshot beside the project (Need::PartsLock)

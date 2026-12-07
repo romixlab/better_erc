@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98.62mm" height="24.58mm" viewBox="3059 3911 9862 2458" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#C8141C;stroke-width:15.24}.b{fill:none;stroke:#966C00;stroke-width:15.24}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}.e{fill:#FCF3F4;stroke:none}.f{fill:none;stroke:#C8141C;stroke-width:25.4}.g{fill:#6E6E6E;text-anchor:middle}</style>
+<path class="e" d="M3937 4445h254v1524h-254z"/>
+<g class="a">
+<circle cx="11938" cy="4750" r="76"/>
+<circle cx="10668" cy="4750" r="76"/>
+<circle cx="9398" cy="4750" r="76"/>
+<circle cx="8128" cy="4750" r="76"/>
+<circle cx="5588" cy="4750" r="76"/>
+<circle cx="6858" cy="4750" r="76"/>
+</g>
+<path class="b" d="M11938 4826v254M3937 4572h-381m381 254h-381m381 254h-381m381 254h-381m381 254h-381m381 254h-381M10668 4826v254M9398 4826v254M8128 4826v254M5588 4826v254M6858 4826v254"/>
+<path class="f" d="M3937 4445h254v1524h-254z"/>
+<g transform="scale(1.15 1)">
+<text x="10602" y="4636" class="c">TP6</text>
+<text x="10602" y="4444" class="d">NEEDLE</text>
+<text x="3258" y="4536" class="g">1</text>
+<text x="3258" y="4790" class="g">2</text>
+<text x="3258" y="5044" class="g">3</text>
+<text x="3258" y="5298" class="g">4</text>
+<text x="3258" y="5552" class="g">5</text>
+<text x="3258" y="5806" class="g">6</text>
+<text x="3755" y="4636" class="c">J1</text>
+<text x="3755" y="4444" class="d">HEAD</text>
+<text x="9497" y="4636" class="c">TP5</text>
+<text x="9497" y="4444" class="d">NEEDLE</text>
+<text x="8393" y="4636" class="c">TP4</text>
+<text x="8393" y="4444" class="d">NEEDLE</text>
+<text x="7289" y="4636" class="c">TP3</text>
+<text x="7289" y="4444" class="d">NEEDLE</text>
+<text x="5080" y="4636" class="c">TP1</text>
+<text x="5080" y="4444" class="d">NEEDLE</text>
+<text x="6184" y="4636" class="c">TP2</text>
+<text x="6184" y="4444" class="d">NEEDLE</text>
+<text x="8172" y="5109" class="c">N4</text>
+<text x="9277" y="5109" class="c">N5</text>
+<text x="10381" y="5109" class="c">N6</text>
+<text x="7068" y="5109" class="c">N3</text>
+<text x="5963" y="5109" class="c">N2</text>
+<text x="3092" y="5109" class="c">N3</text>
+<text x="3092" y="4601" class="c">N1</text>
+<text x="4859" y="5109" class="c">N1</text>
+<text x="3092" y="4855" class="c">N2</text>
+<text x="3092" y="5871" class="c">N6</text>
+<text x="3092" y="5617" class="c">N5</text>
+<text x="3092" y="5363" class="c">N4</text>
+</g>
+</svg>

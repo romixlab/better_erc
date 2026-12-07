@@ -85,6 +85,11 @@ impl Report {
                 }
             });
         }
+        for t in &self.needles {
+            details(&mut out, &cell(&super::needles::heading(t)), |o| {
+                super::needles::markdown(o, t, cell);
+            });
+        }
         if !self.notes.is_empty() {
             details(&mut out, &format!("Notes ({})", self.notes.len()), |o| {
                 for n in &self.notes {

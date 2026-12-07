@@ -1,0 +1,11 @@
+[internals.dut]
+project = "dut"
+description = "Board under test, lying component side up on the needles"
+
+[links.head]
+breakout = "test-8_pogo_needles"
+board = "dut"
+at = [200.0, 150.0]
+rotation = 180
+side = "bottom"
+tolerance_mm = 0.3

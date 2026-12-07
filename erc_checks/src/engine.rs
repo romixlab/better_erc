@@ -94,7 +94,8 @@ pub fn run_with(
     let start = Instant::now();
     let selected = select(checks, opts)?;
     let (linked, link_notes) = crate::link::apply(design, &opts.config);
-    let (design, internals_notes) = crate::internals::apply(&linked, &opts.config);
+    let (placed, needle_notes) = crate::needles::apply(&linked, &opts.config);
+    let (design, internals_notes) = crate::internals::apply(&placed, &opts.config);
     let design = &*design;
     let variants: Vec<Option<erc_model::VariantId>> = design
         .boards
@@ -129,7 +130,11 @@ pub fn run_with(
             message,
         }
     };
-    let mut notes: Vec<Note> = link_notes.into_iter().map(note("link")).collect();
+    let mut notes: Vec<Note> = link_notes
+        .into_iter()
+        .chain(needle_notes)
+        .map(note("link"))
+        .collect();
     notes.extend(internals_notes.into_iter().map(note("internals")));
     let checks_start = Instant::now();
     run_boards(
@@ -239,6 +244,7 @@ pub fn run_with(
         },
         baseline: None,
         waivers: Vec::new(),
+        needles: crate::needles::tables(design, &opts.config),
     })
 }
 

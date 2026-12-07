@@ -360,6 +360,7 @@ fn messages_name_only_their_subjects() {
         // Linked boards (NET-13): a finding of the system names items of the flattened board
         let opts = case.options().unwrap_or_else(|e| panic!("{name}: {e}"));
         let (linked, _) = erc_checks::link::apply(&imported.design, &opts.config);
+        let (linked, _) = erc_checks::needles::apply(&linked, &opts.config);
         let system = (!linked.links.is_empty()).then(|| erc_model::system::flatten(&linked));
         for f in report.findings.iter().chain(&report.candidates) {
             let board = linked
