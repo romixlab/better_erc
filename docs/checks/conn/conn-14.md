@@ -18,7 +18,7 @@
 
 **Example.** A camera board joined to a main board by a 15-pin 1 mm FFC, both connectors top-contact, both boards face up: with a type A cable the camera's 3.3 V on pin 1 lands on the main board's pin 15. Ordering a type D cable instead, or a bottom-contact connector on one side, puts pin 1 on pin 1.
 
-**How to check.** For an FPC/FFC link between two netlists (`NET-13`): the contact side of each connector (part data), the cable type and the side each board is mounted (project, `CFG-2`); derive the pin mapping and compare nets per pin as in `CONN-13`.
+**How to check.** For an FPC/FFC link between two netlists (`NET-13`): the contact side of each connector (part data), the cable type and the side each board is mounted (project, `CFG-2`); derive the pin mapping and compare nets per pin as in `CONN-13`. better_erc takes the cable from `[parts.REF] cable` on the host connector (type and both contact sides) and each connector's board side from the layout or `cable.sides`, derives the pin order and reports the mated pins whose roles clash in it. See [Part internals](../../part-internals.md#flat-cables).
 
 **Fix.** Pick the cable type with the connectors, write it into both schematics and the BOM (the cable has an MPN too), and draw the link once with both ends.
 

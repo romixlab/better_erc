@@ -142,7 +142,7 @@ lock = "data/parts.lock.toml"
 
 ## Pin roles of connectors and modules
 
-A part's symbol field `Internals` names the connector pinout or the module it is; `[parts.REF]` sets pin roles by reference, and `[internals.NAME]` defines a pinout of your own. [Part internals](part-internals.md) describes them.
+A part's symbol field `Internals` names the connector pinout or the module it is; `[parts.REF]` sets pin roles by reference, and `[internals.NAME]` defines a pinout of your own. For a connector linked to another board, `[parts.REF]` also says how the pins pair: `map`, `mate` for a connector that mates more than one way, or `cable` for a flat cable. [Part internals](part-internals.md) describes them.
 
 ```toml
 [parts.J5]

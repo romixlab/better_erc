@@ -131,6 +131,46 @@ map = { "1" = "4", "2" = "3", "3" = "2", "4" = "1" }
 
 A table pairs only the pins it names; the other pins of both connectors stay unconnected.
 
+### Connectors that mate more than one way
+
+Some connectors fit their partner in more than one orientation. A USB Type-C plug goes in either way up, and a pin header without a key goes onto its socket either way round. Name the connector family with `mate` on the host part, instead of `map`, and better_erc checks the boards in every orientation:
+
+| `mate` | Orientations | Pins pair |
+|---|---|---|
+| `"usb-c"` | plug upright, plug flipped | contact A5 with A5; flipped, A5 with B5 and B5 with A5 |
+| `"unkeyed"` | as numbered, turned round | pin n with pin n; turned round, pin n with pin N+1-n |
+
+```toml
+[parts.J1]
+internals = "adapter:P1"
+mate = "usb-c"
+```
+
+The electrical checks run on the joined boards as drawn, and then once more for each other orientation of each such link. A finding that only an other orientation has ends with the connector and the orientation, such as `(J1: plug flipped)`. A Type-C adapter that wires only the plug's A row, for example, can short the host's VBUS to ground only when it is flipped.
+
+### Flat cables
+
+A flat cable (an FFC or an FPC) between two connectors sets the pin order by its own build. Its contacts lie on the same face at both ends (Molex type A, Würth type 1) or on opposite faces (type D, type 2). With two top-contact connectors on the top of their boards and a same-side cable, pin 1 meets pin N. Each of these facts turned the other way turns the order once more: an opposite-side cable, a bottom-contact connector at one end, or one connector on the bottom of its board.
+
+Describe the cable with `cable` on the host part, instead of `map`. `type` is `"same-side"` or `"opposite-side"`, and `contacts` gives the contact side of the host connector and then of the linked one:
+
+```toml
+[parts.J1]
+internals = "camera:J1"
+cable = { type = "same-side", contacts = ["top", "top"] }
+```
+
+The side of its board each connector sits on comes from the board's layout when better_erc reads one. Without a layout, give it as `sides = ["top", "bottom"]` in the same table; when neither says, both connectors count as on the top. The cable is assumed to run flat between the two connectors with their openings facing each other.
+
+### Checks on the link itself
+
+Two checks read the mated pins before the link joins them, each pin on its own board:
+
+- `CONN-13` reports a link where a supply meets ground, a supply of another voltage, or a signal on the other board, in every orientation of a `mate` family. When another pairing has no such clash (the pin order reversed, the two rows of a two-row connector swapped, its columns reversed), the finding names it: a pinout drawn as seen from the wrong side shows this way.
+- `CONN-14` does the same for a link over a flat cable, and names the cable type and connector sides the pin order rests on.
+
+A signal on ground is not a clash, because a detect or strap pin does that on purpose. A net that only passes between connectors, such as a fixture's wire from one link to another, carries whatever its far ends carry, so it is not judged on its own.
+
 ## Built-in internals
 
 Each built-in cites the vendor document or standard its pinout was checked against in its file, `erc_checks/internals/NAME.toml`, and names its headers by the designators of the vendor's own schematic. A file whose first line says `UNVERIFIED` (`pc-fan-2pin`: no standard defines it) or `HEADERS UNVERIFIED` (`teensy-40`, `feather`: the vendor names no header parts) says why.

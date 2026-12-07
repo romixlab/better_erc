@@ -18,7 +18,7 @@
 
 **Example.** A mezzanine on a Hirose DF40-class plug and receptacle, the plug on the bottom of the top board: the designer copied the receptacle's pin table from the base board onto the plug's symbol, so rows A and B are swapped through the mated pair and 3.3 V meets a ground pin.
 
-**How to check.** Join the netlists through the mating pair (`NET-13`) using the connector family's mating map (pin n to pin n for most B2B pairs, with the side each part sits on from the PnP file) and compare net names or net classes per mated pin.
+**How to check.** Join the netlists through the mating pair (`NET-13`) using the connector family's mating map (pin n to pin n for most B2B pairs, with the side each part sits on from the PnP file) and compare net names or net classes per mated pin. better_erc does this for each link between linked boards: it reads each mated pin on its own board and reports a supply that meets ground, a supply of another voltage, or a signal. A connector named with `mate` (`usb-c`, `unkeyed`) is checked in every orientation it fits in. When the pin order reversed, the rows swapped or the columns reversed would have no clash, the finding says so. A signal on ground is not reported: detect and strap pins do that on purpose. See [Part internals](../../part-internals.md#checks-on-the-link-itself).
 
 **Fix.** Define the pinout once, as a signal table for the interface, and generate both symbols from it; check the mated pair in a drawing with both parts in their real orientation.
 
