@@ -108,6 +108,8 @@ better_erc joins the boards into one board for the electrical checks. Two rules 
 
 Electrical checks, such as the rail, decoupling, I2C and short checks, run once on the joined boards. Drawing, library, BOM and naming checks run on each board on its own, because each board has its own sheets and its own BOM. Each finding names the board it belongs to, or the host board when its items lie on several boards.
 
+A linked board's sheets belong to another project, so an editor of the host project cannot mark them. A finding that names items of a linked board also points at the host part the board is linked through: the connector whose `Internals` names it, or the needle part for a board placed on needles (below). The KiCad fork puts the finding's marker on that part, and its message names the linked board's items as `sensor/U1`. With several connectors or needles, the finding points at those on its nets, else at the first.
+
 The two connectors of a link are a join between boards, not an edge of the system. Power and protection checks do not treat their pins as places where power or signals enter: the supply of the sensor board comes from the host's regulator, not from its header.
 
 ### Pair the pins
