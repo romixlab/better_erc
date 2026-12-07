@@ -329,3 +329,63 @@ map = "by-number"
         "b.berc.toml: parts.J1.map: by-number, reversed or a table of pins, not \"crossed\""
     );
 }
+
+#[test]
+fn mates_and_cables() {
+    use crate::link::cable::{Cable, CableKind};
+    use erc_model::layout::Side;
+    use erc_model::{LinkMap, Mate};
+    let f = ProjectFile::parse(
+        "b.berc.toml",
+        r#"
+[parts.J1]
+mate = "usb-c"
+
+[parts.J2]
+cable = { type = "same-side", contacts = ["top", "bottom"] }
+
+[parts.J3]
+cable = { type = "opposite-side", contacts = ["top", "top"], sides = ["top", "bottom"] }
+"#,
+    )
+    .unwrap();
+    assert_eq!(f.config.parts["J1"].map, Some(LinkMap::Mate(Mate::UsbC)));
+    assert_eq!(
+        f.config.parts["J2"].cable,
+        Some(Cable {
+            kind: CableKind::SameSide,
+            contacts: [Side::Front, Side::Back],
+            sides: None
+        })
+    );
+    assert_eq!(
+        f.config.parts["J3"].cable.as_ref().and_then(|c| c.sides),
+        Some([Side::Front, Side::Back])
+    );
+    assert_eq!(
+        err("[parts.J1]\nmate = \"usb-a\"\n"),
+        "b.berc.toml: parts.J1.mate: usb-c or unkeyed, not \"usb-a\""
+    );
+    assert_eq!(
+        err("[parts.J1]\nmap = \"reversed\"\nmate = \"usb-c\"\n"),
+        "b.berc.toml: parts.J1.mate: map or mate, not both"
+    );
+    assert_eq!(
+        err("[parts.J1]\ncable = { type = \"type-a\", contacts = [\"top\", \"top\"] }\n"),
+        "b.berc.toml: parts.J1.cable.type: same-side or opposite-side, not \"type-a\""
+    );
+    assert_eq!(
+        err("[parts.J1]\ncable = { type = \"same-side\" }\n"),
+        "b.berc.toml: parts.J1.cable: contacts: the contact side of this connector and of the linked one, [\"top\", \"bottom\"]"
+    );
+    assert_eq!(
+        err("[parts.J1]\ncable = { type = \"same-side\", contacts = [\"top\"] }\n"),
+        "b.berc.toml: parts.J1.cable.contacts: two sides, this connector's and the linked one's: [\"top\", \"bottom\"]"
+    );
+    assert_eq!(
+        err(
+            "[parts.J1]\nmap = \"reversed\"\ncable = { type = \"same-side\", contacts = [\"top\", \"top\"] }\n"
+        ),
+        "b.berc.toml: parts.J1.cable: a cable gives the pin order: no map or mate beside it"
+    );
+}

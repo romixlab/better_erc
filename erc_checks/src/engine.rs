@@ -11,7 +11,7 @@ use crate::short_id;
 use erc_model::{BoardId, Design, Imported, NoteKind};
 use erc_parts::PartsLock;
 use rayon::prelude::*;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::sync::Arc;
 use std::time::Instant;
@@ -77,6 +77,7 @@ pub fn run_imported(imported: &Imported, opts: &RunOptions) -> Result<Report, Ru
 }
 
 /// The outcome of one check over all boards
+#[derive(Default)]
 struct Outcome {
     ran: bool,
     findings: Vec<Finding>,
@@ -259,7 +260,7 @@ fn run_boards(
             .iter()
             .copied()
             .filter(|c| match system {
-                Some(_) => on_each_board(c.meta()),
+                Some(_) => on_each_board(c.meta()) || (bi == 0 && on_links(c.meta())),
                 None => c.meta().scope == Scope::Board || bi == 0,
             })
             .collect();
@@ -272,19 +273,79 @@ fn run_boards(
         let here: Vec<&'static dyn Check> = selected
             .iter()
             .copied()
-            .filter(|c| !on_each_board(c.meta()))
+            .filter(|c| !on_each_board(c.meta()) && !on_links(c.meta()))
             .collect();
-        let flat = &sys.design.boards[0];
-        let variant = opts.variant.as_ref().and_then(|v| flat.variant_by_name(v));
-        let cx = Ctx::new(&sys.design, BoardId(0), variant, &opts.config)
-            .with_parts(opts.parts.as_deref());
-        let mut found = pass(&cx, &here, &flat.name, outcomes, notes);
-        for (_, findings, _) in &mut found {
-            for f in findings {
-                map_back(f, sys, design);
+        let mut found = flat_pass(&here, sys, design, opts, outcomes, notes);
+        add_orientations(&here, design, opts, &mut found);
+        add(outcomes, found);
+    }
+}
+
+/// Runs `checks` on the flattened system and maps their findings back to the boards' items
+fn flat_pass(
+    checks: &[&'static dyn Check],
+    sys: &erc_model::system::System,
+    design: &Design,
+    opts: &RunOptions,
+    outcomes: &mut BTreeMap<&'static str, Outcome>,
+    notes: &mut Vec<Note>,
+) -> Found {
+    let flat = &sys.design.boards[0];
+    let variant = opts.variant.as_ref().and_then(|v| flat.variant_by_name(v));
+    let cx =
+        Ctx::new(&sys.design, BoardId(0), variant, &opts.config).with_parts(opts.parts.as_deref());
+    let mut found = pass(&cx, checks, &flat.name, outcomes, notes);
+    for (_, findings, _) in &mut found {
+        for f in findings {
+            map_back(f, sys, design);
+        }
+    }
+    found
+}
+
+/// The findings of the flattened system with each link that mates more than one way (a Type-C plug, an unkeyed
+/// header) turned to its other orientations, one link at a time, added to `found` where the system as drawn does
+/// not have them; their message names the orientation
+fn add_orientations(
+    checks: &[&'static dyn Check],
+    design: &Design,
+    opts: &RunOptions,
+    found: &mut Found,
+) {
+    let key = |id: &str, f: &Finding| {
+        let subjects: Vec<_> = f.subjects.iter().map(|s| s.subject).collect();
+        (id.to_owned(), subjects)
+    };
+    let mut seen: BTreeSet<(String, Vec<erc_model::Subject>)> = found
+        .iter()
+        .flat_map(|(id, fs, _)| fs.iter().map(move |f| key(id, f)))
+        .collect();
+    for (li, link) in design.links.iter().enumerate() {
+        for o in 1..link.orientations() {
+            let mut orientations = vec![0; design.links.len()];
+            orientations[li] = o;
+            let sys = erc_model::system::flatten_oriented(design, &orientations);
+            // Coverage, not-run reasons and notes are those of the system as drawn
+            let mut scratch = checks
+                .iter()
+                .map(|c| (c.meta().id, Outcome::default()))
+                .collect();
+            let turned = flat_pass(checks, &sys, design, opts, &mut scratch, &mut Vec::new());
+            let host = &design.board(link.a.0).part(link.a.1).designator;
+            let name = link.orientation_name(o).unwrap_or_default();
+            for (id, findings, micros) in turned {
+                let Some(slot) = found.iter_mut().find(|(i, _, _)| *i == id) else {
+                    continue;
+                };
+                slot.2 += micros;
+                for mut f in findings {
+                    if seen.insert(key(id, &f)) {
+                        f.message = format!("{} ({host}: {name})", f.message);
+                        slot.1.push(f);
+                    }
+                }
             }
         }
-        add(outcomes, found);
     }
 }
 
@@ -388,6 +449,12 @@ fn on_each_board(meta: &crate::meta::CheckMeta) -> bool {
                 Need::Drawing | Need::Geometry | Need::Layout | Need::ColourTheme
             )
         })
+}
+
+/// Whether a check reads the links between boards themselves, and so runs once on the boards as linked, never on
+/// the boards joined into one, where a link's two sides are one net (CONN-13, CONN-14)
+fn on_links(meta: &crate::meta::CheckMeta) -> bool {
+    meta.scope == Scope::System && meta.needs.contains(&Need::MultiBoard)
 }
 
 /// A finding on the flattened system pointed back at the boards' own items; it is reported under the board all its

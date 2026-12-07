@@ -18,6 +18,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `[internals.NAME] project` or `schematic` links another board to a header part, one board per instance (NET-13).
 - Linked boards: electrical checks run once on the boards joined, nets joined only through mated pins (NET-13).
 - `[parts.REF] map`: a link's pins pair by number, reversed, or by a table (NET-13).
+- `[parts.REF] mate = "usb-c"` or `"unkeyed"`: electrical checks also run with the plug flipped or turned round (NET-13).
+- `[parts.REF] cable`: a flat cable's type, contact sides and board sides give a link's pin order (CONN-14).
 - Test schematics of two and three linked boards: pull-ups across the header, a short only the system has (NET-13).
 - Part internals: an `Internals` symbol field or `[parts.REF]` gives connector and module pins their roles (CFG-11).
 - `[internals.NAME]` in the project file: a pinout of your own (CFG-11).

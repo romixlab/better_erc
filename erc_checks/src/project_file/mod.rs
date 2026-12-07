@@ -474,6 +474,86 @@ fn read_map(r: &mut Reader, path: &str, v: &Value) -> Result<erc_model::LinkMap,
     }
 }
 
+/// `[parts.REF] mate`: a connector family that mates more than one way round (NET-13)
+fn read_mate(
+    r: &mut Reader,
+    path: &str,
+    v: &Value,
+) -> Result<erc_model::LinkMap, ProjectFileError> {
+    use erc_model::Mate;
+    let name = r.string(path, v)?;
+    match Mate::from_name(name) {
+        Some(m) => Ok(erc_model::LinkMap::Mate(m)),
+        None => {
+            let names: Vec<&str> = Mate::ALL.iter().map(|m| m.name()).collect();
+            Err(r.err(path, format!("{}, not {name:?}", names.join(" or "))))
+        }
+    }
+}
+
+/// `[parts.REF] cable`: `{ type = "same-side", contacts = ["top", "bottom"], sides = [...] }` (CONN-14)
+fn read_cable(
+    r: &mut Reader,
+    path: &str,
+    v: &Value,
+) -> Result<crate::link::cable::Cable, ProjectFileError> {
+    use crate::link::cable::{Cable, CableKind};
+    let mut kind = None;
+    let mut contacts = None;
+    let mut sides = None;
+    for (key, v) in r.table(path, v)? {
+        let p = format!("{path}.{key}");
+        match key.as_str() {
+            "type" => {
+                let name = r.string(&p, v)?;
+                kind = Some(CableKind::from_name(name).ok_or_else(|| {
+                    r.err(&p, format!("same-side or opposite-side, not {name:?}"))
+                })?);
+            }
+            "contacts" => contacts = Some(read_sides(r, &p, v)?),
+            "sides" => sides = Some(read_sides(r, &p, v)?),
+            _ => r.unknown(&p),
+        }
+    }
+    match (kind, contacts) {
+        (Some(kind), Some(contacts)) => Ok(Cable {
+            kind,
+            contacts,
+            sides,
+        }),
+        (None, _) => Err(r.err(path, "type: same-side or opposite-side")),
+        (_, None) => Err(r.err(
+            path,
+            "contacts: the contact side of this connector and of the linked one, [\"top\", \"bottom\"]",
+        )),
+    }
+}
+
+/// Two sides, the host connector's first: `["top", "bottom"]`
+fn read_sides(
+    r: &mut Reader,
+    path: &str,
+    v: &Value,
+) -> Result<[erc_model::layout::Side; 2], ProjectFileError> {
+    use erc_model::layout::Side;
+    let two = || {
+        r.err(
+            path,
+            "two sides, this connector's and the linked one's: [\"top\", \"bottom\"]",
+        )
+    };
+    let items = v.as_array().ok_or_else(two)?;
+    let [a, b] = items.as_slice() else {
+        return Err(two());
+    };
+    let side = |v: &Value| match v.as_str() {
+        Some("top") => Ok(Side::Front),
+        Some("bottom") => Ok(Side::Back),
+        _ => Err(r.err(path, format!("top or bottom, not {v}"))),
+    };
+    Ok([side(a)?, side(b)?])
+}
+
 /// `[parts.REF]`: a part's internals and own pin roles (CFG-11)
 fn read_part(
     r: &mut Reader,
@@ -493,7 +573,17 @@ fn read_part(
             }
             "value" => s.value = Some(r.string(&p, v)?.to_owned()),
             "footprint" => s.footprint = Some(r.string(&p, v)?.to_owned()),
-            "map" => s.map = Some(read_map(r, &p, v)?),
+            "map" | "mate" => {
+                if s.map.is_some() {
+                    return Err(r.err(&p, "map or mate, not both"));
+                }
+                s.map = Some(if key == "map" {
+                    read_map(r, &p, v)?
+                } else {
+                    read_mate(r, &p, v)?
+                });
+            }
+            "cable" => s.cable = Some(read_cable(r, &p, v)?),
             "pins" => {
                 for (n, v) in r.table(&p, v)? {
                     let pin = crate::internals::def::read_pin(&format!("{p}.{}", toml_key(n)), v)
@@ -503,6 +593,12 @@ fn read_part(
             }
             _ => r.unknown(&p),
         }
+    }
+    if s.cable.is_some() && s.map.is_some() {
+        return Err(r.err(
+            &format!("{path}.cable"),
+            "a cable gives the pin order: no map or mate beside it",
+        ));
     }
     Ok(s)
 }

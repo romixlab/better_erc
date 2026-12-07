@@ -157,8 +157,8 @@ fn offsets(design: &Design) -> (Vec<Offsets>, Offsets) {
     (offsets, at)
 }
 
-/// The nets joined through the links' pins
-fn join(design: &Design, offsets: &[Offsets], total: Offsets) -> Joined {
+/// The nets joined through the links' pins, each link mated in its orientation of `orientations`
+fn join(design: &Design, orientations: &[usize], offsets: &[Offsets], total: Offsets) -> Joined {
     let pin_of = |b: BoardId, p: PinId| offsets[b.index()].pins + p.index();
     let mut sets = Sets((0..total.nets).collect());
     let mut pin_net: Vec<Option<usize>> = Vec::with_capacity(total.pins);
@@ -169,8 +169,8 @@ fn join(design: &Design, offsets: &[Offsets], total: Offsets) -> Joined {
         members.extend((0..b.nets.len()).map(|n| (BoardId::from_index(bi), NetId::from_index(n))));
     }
     let mut adopt: Vec<(usize, usize)> = Vec::new();
-    for link in &design.links {
-        for (pa, pb) in link.pairs(design) {
+    for (link, &orientation) in design.links.iter().zip(orientations) {
+        for (pa, pb) in link.pairs_in(design, orientation) {
             let (fa, fb) = (pin_of(link.a.0, pa), pin_of(link.b.0, pb));
             match (pin_net[fa], pin_net[fb]) {
                 (Some(na), Some(nb)) => sets.union(na, nb),
@@ -393,10 +393,24 @@ impl Builder<'_> {
     }
 }
 
-/// The boards of `design` as one board, with the links' pins joined
+/// The boards of `design` as one board, with the links' pins joined as drawn
 pub fn flatten(design: &Design) -> System {
+    flatten_oriented(design, &vec![0; design.links.len()])
+}
+
+/// [`flatten`] with each link mated in its orientation of `orientations` ([`BoardLink::pairs_in`]), one per link
+///
+/// # Panics
+///
+/// When `orientations` does not hold one orientation per link, or one is not an orientation of its link.
+pub fn flatten_oriented(design: &Design, orientations: &[usize]) -> System {
+    assert_eq!(
+        orientations.len(),
+        design.links.len(),
+        "one orientation per link"
+    );
     let (offsets, total) = offsets(design);
-    let mut joined = join(design, &offsets, total);
+    let mut joined = join(design, orientations, &offsets, total);
     let host = design.boards.first();
     let flat = Board {
         name: host.map(|b| b.name.clone()).unwrap_or_default(),

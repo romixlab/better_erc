@@ -20,6 +20,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 use std::sync::Arc;
 
+pub mod cable;
 #[cfg(test)]
 mod tests;
 
@@ -157,12 +158,12 @@ pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<S
             out.boards.push(b);
             BoardId::from_index(out.boards.len() - 1)
         });
-        let designator = &host.part(f.part).designator;
-        let map = config
-            .parts
-            .get(designator)
-            .and_then(|s| s.map.clone())
-            .unwrap_or(LinkMap::ByNumber);
+        let settings = config.parts.get(&host.part(f.part).designator);
+        let map = match settings.map(|s| (&s.map, &s.cable)) {
+            Some((Some(map), _)) => map.clone(),
+            Some((None, Some(cable))) => cable.map(host, f.part, board, header),
+            _ => LinkMap::ByNumber,
+        };
         out.links.push(BoardLink {
             a: (BoardId(0), f.part),
             b: (id, header),

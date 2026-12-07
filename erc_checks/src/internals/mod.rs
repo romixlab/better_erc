@@ -95,9 +95,12 @@ pub struct PartSettings {
     /// The Footprint the part had when these were written; a part with another one is reported
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub footprint: Option<String>,
-    /// How the part's pins pair with a linked board's header (NET-13); `None`: by number
+    /// How the part's pins pair with a linked board's header (NET-13); `None`: by number, or as the cable gives
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub map: Option<erc_model::LinkMap>,
+    /// The flat cable to a linked board's header, which gives the pin order (CONN-14)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cable: Option<crate::link::cable::Cable>,
 }
 
 /// The internals a part names and where the name came from (`project file parts.J5.internals`, `J5 field

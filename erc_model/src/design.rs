@@ -142,12 +142,93 @@ pub enum LinkMap {
     Table(Vec<(String, String)>),
     /// Pin n to pin N+1-n, N the host part's highest pin number: an FFC with contacts on the same side at both ends
     Reversed,
+    /// A connector family that mates in more than one orientation, each pairing the pins its own way
+    Mate(Mate),
+}
+
+/// A connector family whose plug fits its receptacle more than one way round (NET-13)
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Mate {
+    /// USB Type-C: contact An meets An, or with the plug flipped, Bn
+    UsbC,
+    /// A header and a socket without a key: pin n meets pin n, or turned round, pin N+1-n
+    Unkeyed,
+}
+
+impl Mate {
+    pub const ALL: [Mate; 2] = [Mate::UsbC, Mate::Unkeyed];
+
+    /// The name in the project file and the dump (`usb-c`)
+    pub fn name(self) -> &'static str {
+        match self {
+            Mate::UsbC => "usb-c",
+            Mate::Unkeyed => "unkeyed",
+        }
+    }
+
+    /// The family a [`Mate::name`] names
+    pub fn from_name(name: &str) -> Option<Mate> {
+        Self::ALL.into_iter().find(|m| m.name() == name)
+    }
+
+    /// The orientations it mates in, the first as the schematics draw it, each as a message names it
+    pub fn orientations(self) -> &'static [&'static str] {
+        match self {
+            Mate::UsbC => &["plug upright", "plug flipped"],
+            Mate::Unkeyed => &["as numbered", "turned round"],
+        }
+    }
+}
+
+/// A Type-C contact's partner in the flipped plug: `A5` and `B5` swap rows, a shield or other pin stays
+fn usb_c_flipped(number: &str) -> String {
+    let swapped = match number.as_bytes().first() {
+        Some(b'A') => 'B',
+        Some(b'B') => 'A',
+        _ => return number.to_owned(),
+    };
+    match number.get(1..) {
+        Some(n) if !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()) => {
+            format!("{swapped}{n}")
+        }
+        _ => number.to_owned(),
+    }
 }
 
 impl BoardLink {
-    /// The pins the link joins, each pair as (the host's pin, the header's pin). Pins that repeat a number
-    /// (connector `MP` pins) pair in their order on the part.
+    /// The orientations its connectors mate in: two for a [`Mate`] family, one otherwise
+    pub fn orientations(&self) -> usize {
+        match &self.map {
+            LinkMap::Mate(m) => m.orientations().len(),
+            _ => 1,
+        }
+    }
+
+    /// The name of an orientation for a message (`plug flipped`); `None` for a link that mates one way only
+    pub fn orientation_name(&self, orientation: usize) -> Option<&'static str> {
+        match &self.map {
+            LinkMap::Mate(m) => m.orientations().get(orientation).copied(),
+            _ => None,
+        }
+    }
+
+    /// The pins the link joins as drawn, its first orientation: [`BoardLink::pairs_in`]
     pub fn pairs(&self, design: &Design) -> Vec<(PinId, PinId)> {
+        self.pairs_in(design, 0)
+    }
+
+    /// The pins the link joins in one of its [`orientations`](Self::orientations), each pair as (the host's pin,
+    /// the header's pin). Pins that repeat a number (connector `MP` pins) pair in their order on the part.
+    ///
+    /// # Panics
+    ///
+    /// When `orientation` is not below [`BoardLink::orientations`].
+    pub fn pairs_in(&self, design: &Design, orientation: usize) -> Vec<(PinId, PinId)> {
+        assert!(
+            orientation < self.orientations(),
+            "orientation {orientation} of a link with {}",
+            self.orientations()
+        );
         let (ba, pa) = self.a;
         let (bb, pb) = self.b;
         let (a, b) = (design.board(ba), design.board(bb));
@@ -163,22 +244,31 @@ impl BoardLink {
             .collect();
         numbers.sort_unstable();
         numbers.dedup();
-        match &self.map {
-            LinkMap::ByNumber => numbers.iter().for_each(|n| zip(n, n, &mut out)),
-            LinkMap::Table(pairs) => pairs.iter().for_each(|(na, nb)| zip(na, nb, &mut out)),
-            LinkMap::Reversed => {
-                let count = numbers
-                    .iter()
-                    .filter_map(|n| n.parse::<u32>().ok())
-                    .max()
-                    .unwrap_or(0);
-                for n in &numbers {
-                    if let Ok(k) = n.parse::<u32>()
-                        && (1..=count).contains(&k)
-                    {
-                        zip(n, &(count + 1 - k).to_string(), &mut out);
-                    }
+        let reversed = |out: &mut Vec<(PinId, PinId)>| {
+            let count = numbers
+                .iter()
+                .filter_map(|n| n.parse::<u32>().ok())
+                .max()
+                .unwrap_or(0);
+            for n in &numbers {
+                if let Ok(k) = n.parse::<u32>()
+                    && (1..=count).contains(&k)
+                {
+                    zip(n, &(count + 1 - k).to_string(), out);
                 }
+            }
+        };
+        match (&self.map, orientation) {
+            (LinkMap::ByNumber | LinkMap::Mate(Mate::Unkeyed | Mate::UsbC), 0) => {
+                numbers.iter().for_each(|n| zip(n, n, &mut out));
+            }
+            (LinkMap::Table(pairs), _) => pairs.iter().for_each(|(na, nb)| zip(na, nb, &mut out)),
+            (LinkMap::Reversed | LinkMap::Mate(Mate::Unkeyed), _) => reversed(&mut out),
+            (LinkMap::Mate(Mate::UsbC), _) => numbers
+                .iter()
+                .for_each(|n| zip(n, &usb_c_flipped(n), &mut out)),
+            (LinkMap::ByNumber, _) => {
+                unreachable!("a by-number link mates one way, asserted above")
             }
         }
         out

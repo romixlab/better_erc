@@ -1,5 +1,5 @@
 use super::*;
-use crate::design::{LinkMap, Part, PartFlags, PinInst, Sheet};
+use crate::design::{LinkMap, Mate, Part, PartFlags, PinInst, Sheet};
 use crate::fact::{Facts, Provenance};
 
 /// A board of two-pin parts, each pin on the net named beside it (`""` for no net)
@@ -168,6 +168,60 @@ fn maps_pair_pins() {
         run(LinkMap::Table(vec![("2".into(), "1".into())])),
         ["A", "B = m/X", "m/Y"]
     );
+}
+
+#[test]
+fn mate_families_pair_pins_per_orientation() {
+    let renumber = |mut b: Board, numbers: [&str; 2]| {
+        for (p, n) in b.pins.iter_mut().zip(numbers) {
+            p.number = n.into();
+        }
+        b
+    };
+    let run = |map: LinkMap, host: &Board, module: &Board, orientation: usize| {
+        net_names(
+            &flatten_oriented(
+                &Design {
+                    boards: vec![host.clone(), module.clone()],
+                    links: vec![link((0, 0), (1, 0), map)],
+                },
+                &[orientation],
+            )
+            .design,
+        )
+    };
+    let host = renumber(board("host", &[("J1", ["/CC1", "/CC2"])]), ["A5", "B5"]);
+    let plug = renumber(board("plug", &[("P1", ["/CC", ""])]), ["A5", "B5"]);
+    let usb_c = LinkMap::Mate(Mate::UsbC);
+    assert_eq!(
+        run(usb_c.clone(), &host, &plug, 0),
+        ["/CC1 = plug/CC", "/CC2"]
+    );
+    assert_eq!(
+        run(usb_c.clone(), &host, &plug, 1),
+        ["/CC1", "/CC2 = plug/CC"]
+    );
+    assert_eq!(
+        flatten(&Design {
+            boards: vec![host.clone(), plug.clone()],
+            links: vec![link((0, 0), (1, 0), usb_c)],
+        })
+        .design
+        .boards[0]
+            .nets
+            .len(),
+        2,
+        "flatten mates as drawn"
+    );
+
+    let host = board("host", &[("J1", ["A", "B"])]);
+    let module = board("m", &[("P1", ["X", "Y"])]);
+    let unkeyed = LinkMap::Mate(Mate::Unkeyed);
+    assert_eq!(
+        run(unkeyed.clone(), &host, &module, 0),
+        ["A = m/X", "B = m/Y"]
+    );
+    assert_eq!(run(unkeyed, &host, &module, 1), ["A = m/Y", "B = m/X"]);
 }
 
 #[test]
