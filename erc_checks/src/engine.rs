@@ -131,41 +131,14 @@ pub fn run_with(
     let mut notes: Vec<Note> = link_notes.into_iter().map(note("link")).collect();
     notes.extend(internals_notes.into_iter().map(note("internals")));
     let checks_start = Instant::now();
-    // Boards joined through connectors: the electrical checks run once on the system as one board (NET-13)
-    let system = (!design.links.is_empty()).then(|| erc_model::system::flatten(design));
-    for (bi, board) in design.boards.iter().enumerate() {
-        // A system check runs once, on the first board's context
-        let here: Vec<&'static dyn Check> = selected
-            .iter()
-            .copied()
-            .filter(|c| match system {
-                Some(_) => on_each_board(c.meta()),
-                None => c.meta().scope == Scope::Board || bi == 0,
-            })
-            .collect();
-        let cx = Ctx::new(design, BoardId::from_index(bi), variants[bi], &opts.config)
-            .with_parts(opts.parts.as_deref());
-        let found = pass(&cx, &here, &board.name, &mut outcomes, &mut notes);
-        add(&mut outcomes, found);
-    }
-    if let Some(sys) = &system {
-        let here: Vec<&'static dyn Check> = selected
-            .iter()
-            .copied()
-            .filter(|c| !on_each_board(c.meta()))
-            .collect();
-        let flat = &sys.design.boards[0];
-        let variant = opts.variant.as_ref().and_then(|v| flat.variant_by_name(v));
-        let cx = Ctx::new(&sys.design, BoardId(0), variant, &opts.config)
-            .with_parts(opts.parts.as_deref());
-        let mut found = pass(&cx, &here, &flat.name, &mut outcomes, &mut notes);
-        for (_, findings, _) in &mut found {
-            for f in findings {
-                map_back(f, sys, design);
-            }
-        }
-        add(&mut outcomes, found);
-    }
+    run_boards(
+        &selected,
+        design,
+        &variants,
+        opts,
+        &mut outcomes,
+        &mut notes,
+    );
     let checks_micros = checks_start.elapsed().as_micros() as u64;
 
     let mut all: Vec<Finding> = Vec::new();
@@ -230,21 +203,7 @@ pub fn run_with(
 
     let count = |s: Severity| findings.iter().filter(|f| f.severity == s).count();
     let summary = Summary {
-        boards: design
-            .boards
-            .iter()
-            .map(|b| BoardSummary {
-                name: b.name.clone(),
-                tool: b.source.tool.clone(),
-                sheets: b.sheets.len(),
-                parts: (0..b.parts.len())
-                    .filter(|i| b.is_component(erc_model::PartId::from_index(*i)))
-                    .count(),
-                nets: b.nets.len(),
-                variants: b.variants.iter().map(|v| v.name.clone()).collect(),
-                layout: b.layout.is_some(),
-            })
-            .collect(),
+        boards: design.boards.iter().map(board_summary).collect(),
         variant: opts.variant.clone(),
         errors: count(Severity::Error),
         warnings: count(Severity::Warning),
@@ -280,6 +239,68 @@ pub fn run_with(
         baseline: None,
         waivers: Vec::new(),
     })
+}
+
+/// Runs `selected` on each board of `design`; with boards joined through connectors, the electrical checks run
+/// once on the system as one board and their findings map back to the boards' items (NET-13)
+fn run_boards(
+    selected: &[&'static dyn Check],
+    design: &Design,
+    variants: &[Option<erc_model::VariantId>],
+    opts: &RunOptions,
+    outcomes: &mut BTreeMap<&'static str, Outcome>,
+    notes: &mut Vec<Note>,
+) {
+    // Boards joined through connectors: the electrical checks run once on the system as one board (NET-13)
+    let system = (!design.links.is_empty()).then(|| erc_model::system::flatten(design));
+    for (bi, board) in design.boards.iter().enumerate() {
+        // A system check runs once, on the first board's context
+        let here: Vec<&'static dyn Check> = selected
+            .iter()
+            .copied()
+            .filter(|c| match system {
+                Some(_) => on_each_board(c.meta()),
+                None => c.meta().scope == Scope::Board || bi == 0,
+            })
+            .collect();
+        let cx = Ctx::new(design, BoardId::from_index(bi), variants[bi], &opts.config)
+            .with_parts(opts.parts.as_deref());
+        let found = pass(&cx, &here, &board.name, outcomes, notes);
+        add(outcomes, found);
+    }
+    if let Some(sys) = &system {
+        let here: Vec<&'static dyn Check> = selected
+            .iter()
+            .copied()
+            .filter(|c| !on_each_board(c.meta()))
+            .collect();
+        let flat = &sys.design.boards[0];
+        let variant = opts.variant.as_ref().and_then(|v| flat.variant_by_name(v));
+        let cx = Ctx::new(&sys.design, BoardId(0), variant, &opts.config)
+            .with_parts(opts.parts.as_deref());
+        let mut found = pass(&cx, &here, &flat.name, outcomes, notes);
+        for (_, findings, _) in &mut found {
+            for f in findings {
+                map_back(f, sys, design);
+            }
+        }
+        add(outcomes, found);
+    }
+}
+
+/// What the report says about one board
+fn board_summary(b: &erc_model::Board) -> BoardSummary {
+    BoardSummary {
+        name: b.name.clone(),
+        tool: b.source.tool.clone(),
+        sheets: b.sheets.len(),
+        parts: (0..b.parts.len())
+            .filter(|i| b.is_component(erc_model::PartId::from_index(*i)))
+            .count(),
+        nets: b.nets.len(),
+        variants: b.variants.iter().map(|v| v.name.clone()).collect(),
+        layout: b.layout.is_some(),
+    }
 }
 
 /// What one check found on one board, and how long it took

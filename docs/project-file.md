@@ -25,7 +25,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | `[drawing]`, `[grounds]` | settings shared by several checks and tools |
 | `[report]` | the units messages are written in |
 | `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](part-internals.md) |
-| `[internals]` | connector pinouts and modules of your own, see [Part internals](part-internals.md) |
+| `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](part-internals.md) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](waivers.md) |
 
 The sections below take them one at a time.

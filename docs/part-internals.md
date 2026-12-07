@@ -82,6 +82,55 @@ J1 = { pins = ["1", "2", "3", "4", "5", "6"] }
 
 A part then names it like a built-in: `Internals = sensor-board:J1`. A name a built-in already has is refused.
 
+## Link a board of your own
+
+When the module or the second board is your own design, its schematic already says everything a pinout would. Instead of describing its pins by role, link the board: better_erc reads its schematic and checks the boards together as one system. A pull-up on the sensor board then counts for the bus on the main board, a rail the main board feeds through the header has its source, and a wire that shorts two boards' rails shows as a short.
+
+A linked board is an entry under `[internals.NAME]` with a path instead of pins. `project` names a directory holding a KiCad project, and `schematic` names one schematic file. Both paths are relative to the project directory and may lead out of it, as `../sensor` does:
+
+```toml
+[internals.sensor]
+project = "../sensor"
+description = "Sensor board with its own 3.3 V regulator"
+
+[internals.probe]
+schematic = "boards/probe.kicad_sch"
+```
+
+The board you check is the host board. Its header part names the linked board and the header part on that board that it mates with: `Internals = sensor:J1` says that this connector mates with connector `J1` of the sensor board. The header part is required, because a link pairs the pins of two connectors. Each link makes its own copy of the linked board, so two connectors that both name `sensor` need an instance name each: `sensor@A:J1` and `sensor@B:J1`.
+
+### How the checks see linked boards
+
+better_erc joins the boards into one board for the electrical checks. Two rules keep the boards apart where they should be:
+
+- Nets join only through mated pins. A net named `INT` on the host and a net named `INT` on the sensor board stay two nets unless a pin of the header carries them.
+- Parts and nets of a linked board carry its name: part `sensor/U1`, net `sensor/+3V3`. A joined net lists the names of all its parts, host first: `+3V3 = sensor/+3V3`.
+
+Electrical checks, such as the rail, decoupling, I2C and short checks, run once on the joined boards. Drawing, library, BOM and naming checks run on each board on its own, because each board has its own sheets and its own BOM. Each finding names the board it belongs to, or the host board when its items lie on several boards.
+
+The two connectors of a link are a join between boards, not an edge of the system. Power and protection checks do not treat their pins as places where power or signals enter: the supply of the sensor board comes from the host's regulator, not from its header.
+
+### Pair the pins
+
+By default, pin 1 of the host connector mates with pin 1 of the linked connector, pin 2 with pin 2, and so on. When the boards meet in another order, set `map` on the host part under `[parts.REF]`:
+
+| `map` | Pins pair | Use it for |
+|---|---|---|
+| `"by-number"` | 1 with 1, 2 with 2 (the default) | a plug and its receptacle, a pin header in a socket |
+| `"reversed"` | 1 with N, 2 with N-1, N the host connector's highest pin number | two boards mounted face to face, a cable that reverses the pin order |
+| a table | each host pin with the linked pin you name | any other order |
+
+```toml
+[parts.J2]
+internals = "probe:J1"
+map = "reversed"
+
+[parts.J3]
+map = { "1" = "4", "2" = "3", "3" = "2", "4" = "1" }
+```
+
+A table pairs only the pins it names; the other pins of both connectors stay unconnected.
+
 ## Built-in internals
 
 Each built-in cites the vendor document or standard its pinout was checked against in its file, `erc_checks/internals/NAME.toml`, and names its headers by the designators of the vendor's own schematic. A file whose first line says `UNVERIFIED` (`pc-fan-2pin`: no standard defines it) or `HEADERS UNVERIFIED` (`teensy-40`, `feather`: the vendor names no header parts) says why.
