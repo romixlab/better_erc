@@ -23,19 +23,19 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`ETH-1` Magnetics centre taps terminated for the wrong PHY type (current-mode PHYs want the taps tied to the supply, voltage-mode PHYs want separate taps to ground through capacitors; DP83848C §7.2, KSZ9031 §12), or only two of the four taps terminated on a gigabit design copied from 10/100](eth-1.md) | error | planned |
-| [`ETH-2` RGMII delay: neither the PHY's internal delay strap nor the MAC provides the 2 ns skew, or both do](eth-2.md) | warning | planned |
-| [`ETH-3` MDIO without a pull-up (1.5k-10k)](eth-3.md) | error | runs |
-| [`ETH-4` PHY address straps unset, two PHYs on one MDIO bus with the same address, or address 0 on a PHY that treats it as broadcast](eth-4.md) | warning | planned |
-| [`ETH-5` Unused pairs and centre taps without Bob Smith termination (75 Ω to a 1 nF 2 kV capacitor to chassis), or with it returned to signal ground, on the PHY side, or through a cap below 2 kV](eth-5.md) | suggestion | planned |
-| [`ETH-6` RMII REF_CLK direction wrong: both or neither side sources the 50 MHz](eth-6.md) | error | planned |
-| [`ETH-7` PHY LED pins that double as configuration straps: the LED and its pull set a mode at reset](eth-7.md) | error | planned |
-| [`ETH-8` MDI pair polarity or pair order against the jack's pinout (Auto-MDIX saves pair swaps, not always polarity)](eth-8.md) | warning | planned |
-| [`ETH-9` PHY crystal tolerance above ±50 ppm](eth-9.md) | warning | planned |
-| [`ETH-10` PoE powered device without isolation of the PD side, or without the classification resistor](eth-10.md) | error | planned |
-| [`ETH-11` RGMII / RMII lines without the series resistors the PHY's reference design uses](eth-11.md) | suggestion | planned |
-| [`ETH-12` PHY reset released before its clock is stable, or with no pull at all](eth-12.md) | warning | planned |
-| [`ETH-13` Magnetics not rated for the design: isolation under 1500 Vac, or not PoE-rated where PoE current biases the core](eth-13.md) | warning | planned |
-| [`ETH-14` PHY multi-level strap divider computed without the pin's internal pull (9k-40k, ±25 %), with 5 % resistors, or with a capacitor straight on the strap](eth-14.md) | warning | planned |
+| [`ETH-1` Magnetics centre taps terminated for the wrong PHY type (current-mode PHYs want the taps tied to the supply, voltage-mode PHYs want separate taps to ground through capacitors; DP83848C §7.2, KSZ9031 §12), or only two of the four taps terminated on a gigabit design copied from 10/100](eth-1.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-2` RGMII delay: neither the PHY's internal delay strap nor the MAC provides the 2 ns skew, or both do](eth-2.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-3` MDIO without a pull-up (1.5k-10k)](eth-3.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`ETH-4` PHY address straps unset, two PHYs on one MDIO bus with the same address, or address 0 on a PHY that treats it as broadcast](eth-4.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-5` Unused pairs and centre taps without Bob Smith termination (75 Ω to a 1 nF 2 kV capacitor to chassis), or with it returned to signal ground, on the PHY side, or through a cap below 2 kV](eth-5.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-6` RMII REF_CLK direction wrong: both or neither side sources the 50 MHz](eth-6.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-7` PHY LED pins that double as configuration straps: the LED and its pull set a mode at reset](eth-7.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-8` MDI pair polarity or pair order against the jack's pinout (Auto-MDIX saves pair swaps, not always polarity)](eth-8.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-9` PHY crystal tolerance above ±50 ppm](eth-9.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-10` PoE powered device without isolation of the PD side, or without the classification resistor](eth-10.md) | error | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-11` RGMII / RMII lines without the series resistors the PHY's reference design uses](eth-11.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-12` PHY reset released before its clock is stable, or with no pull at all](eth-12.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-13` Magnetics not rated for the design: isolation under 1500 Vac, or not PoE-rated where PoE current biases the core](eth-13.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`ETH-14` PHY multi-level strap divider computed without the pin's internal pull (9k-40k, ±25 %), with 5 % resistors, or with a capacitor straight on the strap](eth-14.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
 
 <!-- berc:checks-end -->

@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | mid, depends on CFG-5, CFG-6, NET-23 |
+| warning | <span class="berc-dot berc-planned">○</span> planned | mid, depends on CFG-5, CFG-6, NET-23 |
 
 <!-- berc:facts-end -->
 

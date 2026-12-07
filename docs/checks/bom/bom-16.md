@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | planned | mid, depends on `NET-7`, `RPT-6`, MPN decoding |
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | mid, depends on `NET-7`, `RPT-6`, MPN decoding |
 
 <!-- berc:facts-end -->
 

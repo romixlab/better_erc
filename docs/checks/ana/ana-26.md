@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | runs in better_erc | mid, depends on NET-5, NET-10, CFG-2 |
+| error | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-5, NET-10, CFG-2 |
+
+**Missing:** the part's absolute maximum from part data (no fact key yet), NET-10 beyond one resistor.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages.
 

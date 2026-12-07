@@ -63,59 +63,59 @@ These checks read the drawing, not the netlist: positions, angles, fields, text,
 
 | Check | Severity | Status |
 |---|---|---|
-| [`DRAW-1` Ground symbol not pointing down (rotated or mirrored)](draw-1.md) | suggestion | planned |
-| [`DRAW-2` Positive supply symbol not pointing up (negative rails pointing down are right)](draw-2.md) | suggestion | planned |
-| [`DRAW-3` Symbol pin, wire end, label anchor or sheet pin off the 1.27 mm connection grid ≈ WIRE-3](draw-3.md) | warning | planned |
-| [`DRAW-4` Wire end or pin on the middle of another wire without a junction: drawn as a T, not connected ≈ WIRE-15](draw-4.md) | warning | planned |
-| [`DRAW-5` Diagonal wire segment](draw-5.md) | suggestion | planned |
-| [`DRAW-6` Wire drawn on top of another wire, or of zero length (left over after a drag)](draw-6.md) | suggestion | planned |
-| [`DRAW-7` Wire running through a symbol body, a field or a label](draw-7.md) | suggestion | runs |
-| [`DRAW-8` Reference or value reading vertically: the fields of a rotated part turned with it instead of being placed horizontally](draw-8.md) | suggestion | planned |
-| [`DRAW-9` Text overlapping other text, a symbol body or a wire (fields, labels, notes)](draw-9.md) | suggestion | runs |
-| [`DRAW-10` Labels stacked next to each other but not aligned (anchors a grid step or two apart)](draw-10.md) | suggestion | planned |
-| [`DRAW-11` Net label written vertically where a horizontal wire stub would carry it](draw-11.md) | suggestion | planned |
-| [`DRAW-12` Symbol placed so its inputs face right and its outputs left (pin types as drawn, after rotation and mirror), against the sheet's left-to-right flow](draw-12.md) | info | planned |
-| [`DRAW-13` Hierarchical sheet symbol with input pins on its right side or output pins on its left](draw-13.md) | suggestion | planned |
-| [`DRAW-14` Connector drawn in the middle of the circuit instead of at the sheet's edge, with its protection beside it](draw-14.md) | suggestion | planned |
-| [`DRAW-15` Decoupling capacitor drawn far from the power pin it serves, or on another sheet ≈ LAY-17](draw-15.md) | suggestion | planned |
-| [`DRAW-16` Drawing fills too little of the sheet (paper too big for it) or runs into the frame or the title block](draw-16.md) | suggestion | planned |
-| [`DRAW-17` Drawing not centred on the sheet](draw-17.md) | suggestion | planned |
-| [`DRAW-18` Sheet too dense to read at its paper size: split it](draw-18.md) | suggestion | planned |
-| [`DRAW-19` Title block without a title, revision or date, or with a text variable that does not resolve](draw-19.md) | suggestion | planned |
-| [`DRAW-20` Sheets of one project with different revisions in their title blocks](draw-20.md) | warning | planned |
-| [`DRAW-21` Sheets of one project on mixed paper sizes, or a sheet larger than A3](draw-21.md) | suggestion | planned |
-| [`DRAW-22` Reference designator hidden on a placed part (power symbols, logos and mounting holes aside)](draw-22.md) | suggestion | planned |
-| [`DRAW-23` Value or a field says DNP, NF or DNF while the part's DNP attribute is not set: the sheet, the BOM and the placement files disagree ≈ BOM-13](draw-23.md) | warning | planned |
-| [`DRAW-24` Text smaller than 1.27 mm (fields, labels, pin names, notes): unreadable on a print of the sheet's paper size](draw-24.md) | suggestion | planned |
-| [`DRAW-25` Hierarchical sheet without a meaningful name (`Sheet1`, `Untitled`), or two sheets with the same title](draw-25.md) | suggestion | planned |
-| [`DRAW-26` Sheet with calculated parts (feedback divider, current-set resistor, filter, timing) and no note that gives the calculation or the reason](draw-26.md) | suggestion | planned |
-| [`DRAW-27` Colour set by hand on wires, labels or text: it carries meaning a black and white print loses](draw-27.md) | suggestion | planned |
-| [`DRAW-28` Label not lying on its wire: text hanging off the stub's end, or justified against its side (left of a block left-justified, right of it right-justified)](draw-28.md) | suggestion | runs |
-| [`DRAW-29` Pin joined directly to another pin, with no wire between them](draw-29.md) | suggestion | runs |
-| [`DRAW-30` Several power or ground symbols of one rail on one pin group of a part (adjacent pins on one side), instead of the pins wired together to one symbol](draw-30.md) | suggestion | runs |
-| [`DRAW-31` Section of a sheet without a heading naming its function](draw-31.md) | suggestion | planned |
-| [`DRAW-32` Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout, Cost, Ref) by its box colour or its prefix](draw-32.md) | suggestion | runs |
-| [`DRAW-33` Note laid out as a table in plain text (aligned columns, one `name: value` per line)](draw-33.md) | suggestion | planned |
-| [`DRAW-34` Items closer than their clearance margins (symbol bodies, power symbols, fields, labels, note boxes) ≈ DRAW-9](draw-34.md) | suggestion | runs |
-| [`DRAW-35` Capacitor between a rail and ground drawn horizontal](draw-35.md) | suggestion | runs |
-| [`DRAW-36` Near-miss alignment: label anchors, power symbols, tie verticals or part edges on one side of a part or within a window, off a shared column or row by more than zero and less than the snap distance ≈ DRAW-10](draw-36.md) | suggestion | runs |
-| [`DRAW-37` Note box that names a part or block and has no leader to it](draw-37.md) | suggestion | planned |
-| [`DRAW-38` Leader line crossing a wire, a part, a label or text](draw-38.md) | suggestion | planned |
-| [`DRAW-39` Group of related nets (one stem with indices, or one prefix) each labelled in three or more places, with no bus: a bus would say they travel together](draw-39.md) | suggestion | planned |
-| [`DRAW-40` Power or tie wiring much longer than its Manhattan minimum, where a cheaper drawing (a straight drop, a second symbol, a crossing) exists by the routing cost](draw-40.md) | suggestion | runs |
-| [`DRAW-41` Wire bending right at a pin or power symbol: its first or last segment shorter than one major grid step, or across the pin's axis](draw-41.md) | suggestion | runs |
-| [`DRAW-42` Touching items too close in colour (a wire and its pin, power symbol or label) on the light or the dark theme](draw-42.md) | suggestion | runs |
-| [`DRAW-43` Sentence in a note, heading or table cell starting with a lower-case letter](draw-43.md) | suggestion | runs |
-| [`DRAW-44` Two sections of a sheet closer than the section gap](draw-44.md) | suggestion | runs |
-| [`DRAW-45` Section headings just off a shared row or column ≈ DRAW-36](draw-45.md) | suggestion | runs |
-| [`DRAW-46` Leader into a small part off its centre, not diagonal, or clipped by the outline](draw-46.md) | suggestion | runs |
-| [`DRAW-47` Run-on note text: long sentences or chains of `;`, `:`, `(`](draw-47.md) | suggestion | runs |
-| [`DRAW-48` Functional block (parts sharing a `Block` field) with no note on its sheet: nothing says what it does or why](draw-48.md) | suggestion | runs |
-| [`DRAW-49` Placeholder left in a note, a text or a field (`x V .. y V`, `TBD`, `???`, an empty `Max current:`) ≈ BOM-5](draw-49.md) | warning | runs |
-| [`DRAW-50` Note reference (`See N12`) to a note the board's notes file does not have](draw-50.md) | warning | runs |
-| [`DRAW-51` Block name that contradicts its parts: a DC-DC or buck with a linear regulator and no inductor, an LDO with an inductor](draw-51.md) | info | runs |
-| [`DRAW-52` Label island: a part, or a few parts wired only to each other, joined to its sheet by labels alone](draw-52.md) | suggestion | runs |
-| [`DRAW-53` Sheet whose parts reach their nets by labels more than by wires](draw-53.md) | suggestion | runs |
-| [`DRAW-54` Part placed far from every other part of its signal nets](draw-54.md) | suggestion | runs |
+| [`DRAW-1` Ground symbol not pointing down (rotated or mirrored)](draw-1.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-2` Positive supply symbol not pointing up (negative rails pointing down are right)](draw-2.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-3` Symbol pin, wire end, label anchor or sheet pin off the 1.27 mm connection grid ≈ WIRE-3](draw-3.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-4` Wire end or pin on the middle of another wire without a junction: drawn as a T, not connected ≈ WIRE-15](draw-4.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-5` Diagonal wire segment](draw-5.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-6` Wire drawn on top of another wire, or of zero length (left over after a drag)](draw-6.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-7` Wire running through a symbol body, a field or a label](draw-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-8` Reference or value reading vertically: the fields of a rotated part turned with it instead of being placed horizontally](draw-8.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-9` Text overlapping other text, a symbol body or a wire (fields, labels, notes)](draw-9.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-10` Labels stacked next to each other but not aligned (anchors a grid step or two apart)](draw-10.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-11` Net label written vertically where a horizontal wire stub would carry it](draw-11.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-12` Symbol placed so its inputs face right and its outputs left (pin types as drawn, after rotation and mirror), against the sheet's left-to-right flow](draw-12.md) | info | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-13` Hierarchical sheet symbol with input pins on its right side or output pins on its left](draw-13.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-14` Connector drawn in the middle of the circuit instead of at the sheet's edge, with its protection beside it](draw-14.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-15` Decoupling capacitor drawn far from the power pin it serves, or on another sheet ≈ LAY-17](draw-15.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-16` Drawing fills too little of the sheet (paper too big for it) or runs into the frame or the title block](draw-16.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-17` Drawing not centred on the sheet](draw-17.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-18` Sheet too dense to read at its paper size: split it](draw-18.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-19` Title block without a title, revision or date, or with a text variable that does not resolve](draw-19.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-20` Sheets of one project with different revisions in their title blocks](draw-20.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-21` Sheets of one project on mixed paper sizes, or a sheet larger than A3](draw-21.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-22` Reference designator hidden on a placed part (power symbols, logos and mounting holes aside)](draw-22.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-23` Value or a field says DNP, NF or DNF while the part's DNP attribute is not set: the sheet, the BOM and the placement files disagree ≈ BOM-13](draw-23.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-24` Text smaller than 1.27 mm (fields, labels, pin names, notes): unreadable on a print of the sheet's paper size](draw-24.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-25` Hierarchical sheet without a meaningful name (`Sheet1`, `Untitled`), or two sheets with the same title](draw-25.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-26` Sheet with calculated parts (feedback divider, current-set resistor, filter, timing) and no note that gives the calculation or the reason](draw-26.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-27` Colour set by hand on wires, labels or text: it carries meaning a black and white print loses](draw-27.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-28` Label not lying on its wire: text hanging off the stub's end, or justified against its side (left of a block left-justified, right of it right-justified)](draw-28.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-29` Pin joined directly to another pin, with no wire between them](draw-29.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-30` Several power or ground symbols of one rail on one pin group of a part (adjacent pins on one side), instead of the pins wired together to one symbol](draw-30.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-31` Section of a sheet without a heading naming its function](draw-31.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-32` Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout, Cost, Ref) by its box colour or its prefix](draw-32.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-33` Note laid out as a table in plain text (aligned columns, one `name: value` per line)](draw-33.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-34` Items closer than their clearance margins (symbol bodies, power symbols, fields, labels, note boxes) ≈ DRAW-9](draw-34.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-35` Capacitor between a rail and ground drawn horizontal](draw-35.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-36` Near-miss alignment: label anchors, power symbols, tie verticals or part edges on one side of a part or within a window, off a shared column or row by more than zero and less than the snap distance ≈ DRAW-10](draw-36.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-37` Note box that names a part or block and has no leader to it](draw-37.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-38` Leader line crossing a wire, a part, a label or text](draw-38.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-39` Group of related nets (one stem with indices, or one prefix) each labelled in three or more places, with no bus: a bus would say they travel together](draw-39.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DRAW-40` Power or tie wiring much longer than its Manhattan minimum, where a cheaper drawing (a straight drop, a second symbol, a crossing) exists by the routing cost](draw-40.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-41` Wire bending right at a pin or power symbol: its first or last segment shorter than one major grid step, or across the pin's axis](draw-41.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-42` Touching items too close in colour (a wire and its pin, power symbol or label) on the light or the dark theme](draw-42.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-43` Sentence in a note, heading or table cell starting with a lower-case letter](draw-43.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-44` Two sections of a sheet closer than the section gap](draw-44.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-45` Section headings just off a shared row or column ≈ DRAW-36](draw-45.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-46` Leader into a small part off its centre, not diagonal, or clipped by the outline](draw-46.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-47` Run-on note text: long sentences or chains of `;`, `:`, `(`](draw-47.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-48` Functional block (parts sharing a `Block` field) with no note on its sheet: nothing says what it does or why](draw-48.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-49` Placeholder left in a note, a text or a field (`x V .. y V`, `TBD`, `???`, an empty `Max current:`) ≈ BOM-5](draw-49.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-50` Note reference (`See N12`) to a note the board's notes file does not have](draw-50.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-51` Block name that contradicts its parts: a DC-DC or buck with a linear regulator and no inductor, an LDO with an inductor](draw-51.md) | info | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-52` Label island: a part, or a few parts wired only to each other, joined to its sheet by labels alone](draw-52.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-53` Sheet whose parts reach their nets by labels more than by wires](draw-53.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-54` Part placed far from every other part of its signal nets](draw-54.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

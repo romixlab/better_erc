@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | mid, depends on NET-26, CFG-2 |
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-26, CFG-2 |
 
 **Data it needs:** drawing geometry, project file: drawing.notes.
 

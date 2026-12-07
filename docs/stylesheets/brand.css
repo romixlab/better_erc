@@ -95,3 +95,53 @@
 .highlight code[data-md-copying] :is(.gp, .go) {
   display: none;
 }
+
+/* A check's status in the catalogue (erc_book's status.rs): the index line's bullet and the dots of the counts,
+   drawn here so they look the same in every font. The shape tells the status apart without the colour: filled
+   done, half in progress, hollow planned. The dots' glyphs stay in the text for search and plain Markdown. */
+.md-typeset {
+  --berc-done: #15803d;
+  --berc-in-progress: #ca8a04;
+  --berc-planned: #b91c1c;
+}
+[data-md-color-scheme="slate"] .md-typeset {
+  --berc-done: #4ade80;
+  --berc-in-progress: #facc15;
+  --berc-planned: #f87171;
+}
+.md-typeset li:has(> a:is(.berc-done, .berc-in-progress, .berc-planned)) {
+  list-style: none;
+}
+.md-typeset li > a:is(.berc-done, .berc-in-progress, .berc-planned)::before,
+.md-typeset .berc-dot {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 0.12rem solid var(--berc-status);
+  border-radius: 50%;
+  vertical-align: -0.05rem;
+  font-size: 0;
+}
+.md-typeset li > a:is(.berc-done, .berc-in-progress, .berc-planned)::before {
+  content: "";
+  margin-left: -1.1rem;
+  margin-right: 0.4rem;
+}
+.md-typeset .berc-done {
+  --berc-status: var(--berc-done);
+}
+.md-typeset .berc-in-progress {
+  --berc-status: var(--berc-in-progress);
+}
+.md-typeset .berc-planned {
+  --berc-status: var(--berc-planned);
+}
+.md-typeset li > a.berc-done::before,
+.md-typeset .berc-dot.berc-done {
+  background: var(--berc-status);
+}
+.md-typeset li > a.berc-in-progress::before,
+.md-typeset .berc-dot.berc-in-progress {
+  background: linear-gradient(90deg, var(--berc-status) 50%, transparent 50%);
+}

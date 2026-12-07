@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | mid, depends on `NET-13`, layout |
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on `NET-13`, layout |
 
 **Data it needs:** layout, project file: links.
 

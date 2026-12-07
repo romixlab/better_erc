@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | planned | mid, depends on a part lifecycle source (no FEATURES id yet |
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | mid, depends on a part lifecycle source (no FEATURES id yet |
 
 <!-- berc:facts-end -->
 

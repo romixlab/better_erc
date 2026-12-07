@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | easy |
+| warning | <span class="berc-dot berc-done">●</span> done | easy |
 
 **Data it needs:** graph.
 

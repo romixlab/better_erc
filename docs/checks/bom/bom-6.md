@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | runs in better_erc | easy, depends on IMP-6 |
+| error | <span class="berc-dot berc-done">●</span> done | easy, depends on IMP-6 |
 
 **Data it needs:** graph, values. **Folds in:** [`BOM-5`](bom-5.md).
 

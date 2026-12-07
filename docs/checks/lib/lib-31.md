@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | easy, depends on TOOL-3 |
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on TOOL-3 |
 
 **Data it needs:** graph, layout. **Folds in:** [`BOM-3`](../bom/bom-3.md).
 

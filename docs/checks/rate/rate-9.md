@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | mid, depends on NET-5, CFG-2, CFG-9 |
+| warning | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, CFG-2, CFG-9 |
 
 **Data it needs:** graph, part classes, parts snapshot.
 

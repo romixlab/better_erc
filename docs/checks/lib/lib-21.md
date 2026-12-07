@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | easy, depends on TOOL-10, CFG-2 |
+| warning | <span class="berc-dot berc-planned">○</span> planned | easy, depends on TOOL-10, CFG-2 |
 
 <!-- berc:facts-end -->
 

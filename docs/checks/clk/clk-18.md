@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | easy, depends on IMP-1, NET-12 |
+| suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on IMP-1, NET-12 |
 
 **Data it needs:** graph, part classes, rails.
 

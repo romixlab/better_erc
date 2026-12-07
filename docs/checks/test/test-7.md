@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | planned | hard, depends on a layout import (none yet), `CFG-2` |
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | hard, depends on a layout import (none yet), `CFG-2` |
 
 <!-- berc:facts-end -->
 

@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | planned | judgement, depends on `NET-12` (candidates: ADC pins with a fixed divider, strap pins |
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on `NET-12` (candidates: ADC pins with a fixed divider, strap pins |
 
 <!-- berc:facts-end -->
 

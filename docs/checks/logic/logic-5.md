@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | planned | judgement, depends on NET-8, NET-10, NET-12 |
+| error | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on NET-8, NET-10, NET-12 |
 
 <!-- berc:facts-end -->
 

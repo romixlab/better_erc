@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | runs in better_erc | easy, depends on netlist (NET-7 for pins whose type the symbol gets wrong |
+| error | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist (NET-7 for pins whose type the symbol gets wrong |
 
 **Data it needs:** graph, fitted parts.
 

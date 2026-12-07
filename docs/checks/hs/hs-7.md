@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | runs in better_erc | easy, depends on netlist |
+| error | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist |
+
+**Missing:** chokes and analog switches in the path (`NET-10`), parts with a swap feature (`CFG-5`).
 
 **Data it needs:** graph, part classes, rails.
 

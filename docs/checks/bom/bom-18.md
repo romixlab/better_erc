@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | planned | judgement, depends on part data (typical application circuits; no FEATURES id yet |
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on part data (typical application circuits; no FEATURES id yet |
 
 <!-- berc:facts-end -->
 

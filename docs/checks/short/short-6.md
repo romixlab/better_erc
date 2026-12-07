@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | runs in better_erc | easy, depends on netlist (NET-7 to tell configurable pins |
+| error | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist (NET-7 to tell configurable pins |
+
+**Missing:** inputs of parts with configurable IO (`NET-7`).
 
 **Data it needs:** graph, part classes, rails.
 

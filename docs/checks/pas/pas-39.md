@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | hard, depends on NET-24, CFG-2, RPT-3 |
+| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on NET-24, CFG-2, RPT-3 |
 
 <!-- berc:facts-end -->
 

@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | hard, depends on CFG-2, CFG-5, CFG-7, RPT-3, RPT-26 |
+| warning | <span class="berc-dot berc-planned">○</span> planned | hard, depends on CFG-2, CFG-5, CFG-7, RPT-3, RPT-26 |
 
 <!-- berc:facts-end -->
 

@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | easy, depends on netlist |
+| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist |
+
+**Missing:** the project setting for later revisions (`CFG-2`).
 
 **Data it needs:** graph.
 

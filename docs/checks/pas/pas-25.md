@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | mid, depends on NET-23, NET-24, RPT-11 |
+| warning | <span class="berc-dot berc-planned">○</span> planned | mid, depends on NET-23, NET-24, RPT-11 |
 
 <!-- berc:facts-end -->
 

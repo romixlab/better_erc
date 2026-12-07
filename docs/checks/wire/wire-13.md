@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | easy, depends on netlist (NET-10 to look through series resistors |
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist (NET-10 to look through series resistors |
 
 **Data it needs:** graph, part classes.
 

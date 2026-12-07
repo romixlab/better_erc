@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | planned | mid, depends on NET-5, NET-12, IMP-9 |
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | mid, depends on NET-5, NET-12, IMP-9 |
 
 <!-- berc:facts-end -->
 

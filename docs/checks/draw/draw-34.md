@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | hard, depends on NET-26 |
+| suggestion | <span class="berc-dot berc-done">●</span> done | hard, depends on NET-26 |
 
 **Data it needs:** drawing geometry. **Folds in:** [`DRAW-9`](draw-9.md).
 

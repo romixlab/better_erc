@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | planned | mid, depends on `NET-5` (sources, missing today), MPN decoding for fixed regulators |
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | mid, depends on `NET-5` (sources, missing today), MPN decoding for fixed regulators |
 
 <!-- berc:facts-end -->
 

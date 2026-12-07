@@ -2,16 +2,19 @@
 //! `index.md`, and the checks' part of the nav in `zensical.toml`. The pages themselves are written by hand; only
 //! the text between their `<!-- berc:NAME -->` and `<!-- berc:NAME-end -->` lines comes from here. The pictures
 //! of the test schematics in `docs/assets/schematics` come from `just netlists`. Every test schematic is run once
-//! through the checks, as the spec test runs it, so each page shows what better_erc reports today.
+//! through the checks, as the spec test runs it, so each page shows what better_erc reports today. In the
+//! catalogue, `docs/checks.md`, it writes each check's status on its index line and the status section's counts.
 //!
 //! Usage: `erc_book DOCS [--check]`. `--check` writes nothing and fails when a file would change.
 
 mod page;
+mod status;
 
 use erc_cases::{Case, cases, sources};
-use erc_checks::catalogue::{Entry, catalogue};
+use erc_checks::catalogue::{Catalogue, Entry, catalogue};
 use erc_checks::{Finding, Report};
-use std::collections::BTreeMap;
+use status::Sources;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 
@@ -44,8 +47,21 @@ fn run() -> Result<(), String> {
     let docs = docs.ok_or(USAGE)?;
     let runs = run_cases()?;
     let pictures = docs.join("assets/schematics");
+    let root = docs.parent().unwrap_or(Path::new("."));
     let cat = catalogue();
+    let sources = Sources {
+        registered: erc_checks::meta::registered()
+            .iter()
+            .map(|c| c.meta().id.to_owned())
+            .collect(),
+        tested: tested(&runs),
+        partial: status::partial(&read(&root.join("FEATURES.md"))?, cat),
+    };
     let mut files = BTreeMap::new();
+    let path = docs.join("checks.md");
+    let marked = status::mark_lines(&read(&path)?, &sources);
+    let section = status::section(&Catalogue::parse(&marked), &sources);
+    files.insert(path.clone(), fill(&path, &marked, "status", &section)?);
     for entry in &cat.entries {
         let path = docs
             .join("checks")
@@ -53,7 +69,7 @@ fn run() -> Result<(), String> {
             .join(format!("{}.md", entry.anchor));
         let text = read(&path)?;
         let shown = shown(&pictures, entry, &runs);
-        let text = fill(&path, &text, "facts", &page::facts(entry))?;
+        let text = fill(&path, &text, "facts", &page::facts(entry, &sources))?;
         let text = fill(&path, &text, "generated", &page::generated(entry, &shown))?;
         files.insert(path, text);
     }
@@ -62,13 +78,10 @@ fn run() -> Result<(), String> {
             .join("checks")
             .join(c.id.to_lowercase())
             .join("index.md");
-        let text = fill(&path, &read(&path)?, "checks", &page::index(c))?;
+        let text = fill(&path, &read(&path)?, "checks", &page::index(c, &sources))?;
         files.insert(path, text);
     }
-    let config = docs
-        .parent()
-        .unwrap_or(Path::new("."))
-        .join("zensical.toml");
+    let config = root.join("zensical.toml");
     files.insert(config.clone(), nav(&config)?);
     let changed: Vec<(&PathBuf, &String)> = files
         .iter()
@@ -121,6 +134,21 @@ fn run_cases() -> Result<Vec<(Case, Report)>, String> {
 
 fn findings(report: &Report) -> impl Iterator<Item = &Finding> {
     report.findings.iter().chain(&report.candidates)
+}
+
+/// The checks a test schematic covers: the one it is named for, and those that fire on it
+fn tested(runs: &[(Case, Report)]) -> BTreeSet<String> {
+    let mut ids = BTreeSet::new();
+    for (case, report) in runs {
+        ids.insert(case.id());
+        let draw = case.name.starts_with("draw-");
+        ids.extend(
+            findings(report)
+                .filter(|f| draw || !f.check.starts_with("DRAW-"))
+                .map(|f| f.check.clone()),
+        );
+    }
+    ids
 }
 
 /// The test schematics a check fires on; DRAW findings count on the `draw-*` schematics only, as in the spec test

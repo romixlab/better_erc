@@ -300,6 +300,7 @@ Checks are named by their catalogue ID. Only the checks with code are listed her
 - ✅ `DIAG-5` The catalogue and its check pages embedded in the library, held to the registered checks by a test · `erc_checks/src/catalogue.rs`
 - ✅ `DIAG-6` Test schematics with `.expect.toml` files as the spec, run by one test · `test_schematics/cases/tests/schematics.rs`
 - 📋 `DIAG-7` Level checks `LVL-2`, `LVL-3` and `LVL-10` from the signal-level database (`NET-27`)
+- ✅ `DIAG-8` Catalogue status: each check done, in progress or planned, counted per tier against its release goal · `erc_book/src/status.rs`
 
 ## Configuration and waivers (`CFG`)
 

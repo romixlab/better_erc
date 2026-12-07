@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | runs in better_erc | easy, depends on NET-5, IMP-6 |
+| error | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on NET-5, IMP-6 |
+
+**Missing:** the package's power rating (part data, `CFG-5`).
 
 **Data it needs:** graph, part classes, values, rails.
 

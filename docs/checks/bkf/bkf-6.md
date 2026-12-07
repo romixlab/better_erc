@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | judgement, depends on CFG-5 |
+| warning | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on CFG-5 |
 
 <!-- berc:facts-end -->
 

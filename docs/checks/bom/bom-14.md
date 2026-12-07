@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | easy, depends on netlist |
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist |
 
 **Data it needs:** graph, fitted parts, part classes.
 

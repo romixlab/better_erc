@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | easy, depends on `NET-5` |
+| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on `NET-5` |
+
+**Missing:** rails a negative regulator feeds (`NET-5`).
 
 **Data it needs:** graph, rails.
 

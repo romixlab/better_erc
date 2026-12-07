@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | easy, depends on netlist |
+| suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist |
 
 **Data it needs:** graph.
 

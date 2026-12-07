@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | easy, depends on netlist (`NET-7` for pins whose names carry no marker |
+| suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist (`NET-7` for pins whose names carry no marker |
 
 **Data it needs:** graph.
 

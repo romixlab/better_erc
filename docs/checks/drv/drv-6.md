@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | runs in better_erc | easy, depends on netlist (FET pin names, channel type from the symbol |
+| error | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist (FET pin names, channel type from the symbol |
 
 **Data it needs:** graph, part classes, rails.
 

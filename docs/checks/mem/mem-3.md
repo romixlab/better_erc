@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | easy, depends on netlist, NET-5 |
+| warning | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist, NET-5 |
+
+**Missing:** MCU pins the project marks as pulled (`CFG-2`).
 
 **Data it needs:** graph, part classes, values, rails.
 

@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | planned | judgement, depends on netlist (candidates: debug headers, bypass 0 Ω, test LEDs |
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on netlist (candidates: debug headers, bypass 0 Ω, test LEDs |
 
 <!-- berc:facts-end -->
 

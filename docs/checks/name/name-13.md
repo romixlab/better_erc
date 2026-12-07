@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | mid, depends on `NET-5` |
+| suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on `NET-5` |
 
 **Data it needs:** graph, rails.
 

@@ -18,18 +18,18 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`NAME-1` Inconsistent naming of inverted signals: suggest one notation](name-1.md) | suggestion | runs |
-| [`NAME-2` Inconsistent naming of differential pairs: suggest one notation](name-2.md) | suggestion | runs |
-| [`NAME-3` Power net names without voltage when it's clearly fixed (DC-DC or LDO output, USB 2, Type-C with 5k1)](name-3.md) | suggestion | planned |
-| [`NAME-4` UART: suggest `X_TX_Y_RX` style names](name-4.md) | suggestion | runs |
-| [`NAME-5` Gaps in designator series on rev A or standalone ≈ NAME-6](name-5.md) | suggestion | runs |
-| [`NAME-6` Suggest per page designators; highlight missing ones](name-6.md) | suggestion | runs |
-| [`NAME-7` No nets found in strict mode: suggest `+xVy` power names and non-strict mode](name-7.md) | suggestion | runs |
-| [`NAME-8` Fixed-voltage name on a net that is not fixed: a header `+5V` that is the receptacle VBUS, 5 to 20 V after PD ≈ RAIL-3](name-8.md) | warning | planned |
-| [`NAME-9` IO numbering out of order against the part's pins (IO4 on GPIO17 while IO5 is on GPIO16)](name-9.md) | suggestion | runs |
-| [`NAME-10` Active-low signal without a marker in its name (`_N`, `#`, `~`): reviewers and LOGIC-8 cannot see the polarity](name-10.md) | suggestion | runs |
-| [`NAME-11` Negative rail named without its sign (`5V_NEG` vs `-5V`), or with a sign the tool does not parse](name-11.md) | suggestion | runs |
-| [`NAME-12` Unannotated or duplicate reference designators](name-12.md) | error | runs |
-| [`NAME-13` Power net name not in the `+<voltage>_<source or group>` form (`+3V3_LDO`, `+1V8_REF`) where the board has more than one rail of that voltage ≈ NAME-3](name-13.md) | suggestion | runs |
+| [`NAME-1` Inconsistent naming of inverted signals: suggest one notation](name-1.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-2` Inconsistent naming of differential pairs: suggest one notation](name-2.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-3` Power net names without voltage when it's clearly fixed (DC-DC or LDO output, USB 2, Type-C with 5k1)](name-3.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`NAME-4` UART: suggest `X_TX_Y_RX` style names](name-4.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`NAME-5` Gaps in designator series on rev A or standalone ≈ NAME-6](name-5.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`NAME-6` Suggest per page designators; highlight missing ones](name-6.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-7` No nets found in strict mode: suggest `+xVy` power names and non-strict mode](name-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-8` Fixed-voltage name on a net that is not fixed: a header `+5V` that is the receptacle VBUS, 5 to 20 V after PD ≈ RAIL-3](name-8.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`NAME-9` IO numbering out of order against the part's pins (IO4 on GPIO17 while IO5 is on GPIO16)](name-9.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-10` Active-low signal without a marker in its name (`_N`, `#`, `~`): reviewers and LOGIC-8 cannot see the polarity](name-10.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-11` Negative rail named without its sign (`5V_NEG` vs `-5V`), or with a sign the tool does not parse](name-11.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`NAME-12` Unannotated or duplicate reference designators](name-12.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-13` Power net name not in the `+<voltage>_<source or group>` form (`+3V3_LDO`, `+1V8_REF`) where the board has more than one rail of that voltage ≈ NAME-3](name-13.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | mid, depends on NET-5, VIEW-11 |
+| warning | <span class="berc-dot berc-planned">○</span> planned | mid, depends on NET-5, VIEW-11 |
 
 <!-- berc:facts-end -->
 

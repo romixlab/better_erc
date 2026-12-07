@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | easy, depends on netlist (CFG-2 for loads behind connectors |
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist (CFG-2 for loads behind connectors |
 
 **Data it needs:** graph, part classes, rails.
 

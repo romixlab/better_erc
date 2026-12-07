@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | easy, depends on `NET-4` (`NET-12` for pins named by port only |
+| suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on `NET-4` (`NET-12` for pins named by port only |
 
 **Data it needs:** graph, part classes.
 

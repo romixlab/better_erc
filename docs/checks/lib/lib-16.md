@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | planned | mid, depends on TOOL-3, IMP-1 |
+| error | <span class="berc-dot berc-planned">○</span> planned | mid, depends on TOOL-3, IMP-1 |
 
 <!-- berc:facts-end -->
 

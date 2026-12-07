@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | mid, depends on `IMP-1` (variant data from the schematic), `IMP-8` |
+| warning | <span class="berc-dot berc-planned">○</span> planned | mid, depends on `IMP-1` (variant data from the schematic), `IMP-8` |
 
 <!-- berc:facts-end -->
 

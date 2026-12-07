@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | runs in better_erc | hard, depends on NET-13, VIEW-10 |
+| error | <span class="berc-dot berc-done">●</span> done | hard, depends on NET-13, VIEW-10 |
 
 **Data it needs:** graph, rails, multi-board.
 

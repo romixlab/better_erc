@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | easy, depends on NET-5 |
+| suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on NET-5 |
 
 **Data it needs:** graph, part classes, values, rails.
 

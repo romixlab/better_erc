@@ -4,7 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | easy, depends on netlist (`NET-12` for pins named by port only |
+| suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | easy, depends on netlist (`NET-12` for pins named by port only |
+
+**Missing:** pins named by their port only (`NET-12`).
 
 **Data it needs:** graph.
 

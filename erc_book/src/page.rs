@@ -2,6 +2,7 @@
 //! between its `<!-- berc:NAME -->` and `<!-- berc:NAME-end -->` lines this module writes the facts under the
 //! title, the settings and test schematics at the end, and on a category's `index.md` the list of its checks.
 
+use crate::status::{Sources, Status};
 use erc_checks::catalogue::{Category, Entry, catalogue};
 use erc_checks::meta::{COLOUR, PATHS, Param, TEXT};
 use erc_checks::{Finding, meta};
@@ -33,14 +34,12 @@ pub fn fill(page: &str, name: &str, body: &str) -> Option<String> {
     Some(format!("{}{body}{}", &page[..start], &page[end..]))
 }
 
-/// What the catalogue says: severity, status, implementation, and from the check's code its data and overlaps
-pub fn facts(entry: &Entry) -> String {
+/// What the catalogue says: severity, status, implementation, what an unfinished check lacks, and from the
+/// check's code its data and overlaps
+pub fn facts(entry: &Entry, sources: &Sources) -> String {
     let check = meta::check(&entry.id);
-    let status = if check.is_some() {
-        "runs in better_erc"
-    } else {
-        "planned"
-    };
+    let s = sources.status(&entry.id);
+    let status = format!("{} {}", s.dot(), s.name());
     let depends = if entry.depends.is_empty() {
         String::new()
     } else {
@@ -54,6 +53,10 @@ pub fn facts(entry: &Entry) -> String {
         entry.tier.name()
     )
     .unwrap();
+    if let Some(missing) = sources.missing(&entry.id) {
+        let missing = missing.trim_end_matches('.');
+        write!(out, "\n**Missing:** {missing}.\n").unwrap();
+    }
     if let Some(c) = check {
         let m = c.meta();
         let needs: Vec<String> = m.needs.iter().map(|n| n.name()).collect();
@@ -197,18 +200,15 @@ fn picture_width_px(mm: f64) -> u32 {
 }
 
 /// A category's checks, linked, with severity and status
-pub fn index(category: &Category) -> String {
+pub fn index(category: &Category, sources: &Sources) -> String {
     let mut out = String::from("| Check | Severity | Status |\n|---|---|---|\n");
     for e in catalogue()
         .entries
         .iter()
         .filter(|e| e.category == category.id)
     {
-        let status = if meta::check(&e.id).is_some() {
-            "runs"
-        } else {
-            "planned"
-        };
+        let s: Status = sources.status(&e.id);
+        let status = format!("{} {}", s.dot(), s.name());
         writeln!(
             out,
             "| [`{}` {}]({}.md) | {} | {status} |",

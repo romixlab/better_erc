@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | planned | judgement, depends on netlist (candidates: no FRAM/EEPROM, no backup supply |
+| suggestion | <span class="berc-dot berc-planned">○</span> planned | judgement, depends on netlist (candidates: no FRAM/EEPROM, no backup supply |
 
 <!-- berc:facts-end -->
 

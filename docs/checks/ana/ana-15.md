@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | mid, depends on RPT-11, CFG-2 |
+| warning | <span class="berc-dot berc-planned">○</span> planned | mid, depends on RPT-11, CFG-2 |
 
 <!-- berc:facts-end -->
 

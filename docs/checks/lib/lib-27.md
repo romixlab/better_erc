@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | planned | easy, depends on IMP-21 |
+| warning | <span class="berc-dot berc-planned">○</span> planned | easy, depends on IMP-21 |
 
 <!-- berc:facts-end -->
 

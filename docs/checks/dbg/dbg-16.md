@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| suggestion | runs in better_erc | easy, depends on netlist (`NET-10` for LEDs driven through a transistor |
+| suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist (`NET-10` for LEDs driven through a transistor |
 
 **Data it needs:** graph, part classes. **Folds in:** [`DBG-3`](dbg-3.md).
 

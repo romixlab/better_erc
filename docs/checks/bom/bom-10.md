@@ -4,7 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | runs in better_erc | easy, depends on IMP-6 |
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on IMP-6 |
 
 **Data it needs:** graph, part classes, values.
 
