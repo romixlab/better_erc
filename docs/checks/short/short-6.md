@@ -59,6 +59,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: tie through 1-10 kΩ, or leave it open and set it to analog or output-low in firmware (LEAK-3)
 ```
 
-SHORT-6 also fires on the test schematics of other checks: `dbg-7_internal_pull`.
+SHORT-6 also fires on the test schematics of other checks: `dbg-7_internal_pull`, `usb-20_dead_battery`.
 
 <!-- berc:generated-end -->

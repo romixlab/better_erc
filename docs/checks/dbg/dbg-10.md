@@ -53,6 +53,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a 0 Ω (or ferrite, or solder jumper) at the start of each block's branch
 ```
 
-DBG-10 also fires on the test schematics of other checks: `clk-18_clock_fan_out`, `eth-3_mdio_pull_up`, `logic-3_fan_out`, `logic-8_polarity`, `mem-8_ddr_zq`, `mux-1_swapped_signals`, `rail-18_parallel_regulators`.
+DBG-10 also fires on the test schematics of other checks: `clk-18_clock_fan_out`, `eth-3_mdio_pull_up`, `logic-3_fan_out`, `logic-8_polarity`, `mem-8_ddr_zq`, `mux-1_swapped_signals`, `rail-18_parallel_regulators`, `usb-20_dead_battery`.
 
 <!-- berc:generated-end -->

@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- USB-20 reports STM32 UCPD dead-battery pins left open, crossed, or strapped against the Type-C port role (USB-20).
 - `[internals.NAME] project` or `schematic` links another board to a header part, one board per instance (NET-13).
 - Linked boards: electrical checks run once on the boards joined, nets joined only through mated pins (NET-13).
 - `[parts.REF] map`: a link's pins pair by number, reversed, or by a table (NET-13).

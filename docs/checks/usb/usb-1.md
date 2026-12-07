@@ -61,4 +61,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: one 5.1 kΩ to GND per CC pin, or a PD controller or port protector with dead-battery Rd
 ```
 
+USB-1 also fires on the test schematics of other checks: `usb-20_dead_battery`.
+
 <!-- berc:generated-end -->

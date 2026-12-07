@@ -455,6 +455,7 @@ nav = [
             { "USB-17 Micro-B / Mini-B ID pin left floating on a port meant to be OTG, or wired on a device-only port" = "checks/usb/usb-17.md" },
             { "USB-18 CC or SBU protection that clamps inside the normal range (CC sees up to 5.5 V in operation, must clamp before a 20 V VBUS short) or adds more capacitance than cReceiver allows ≈ USB-2" = "checks/usb/usb-18.md" },
             { "USB-19 Type-C receptacle variant (6, 12, 16 or 24 pin) without the pins the design needs: SBU or TX/RX for an alternate mode, SuperSpeed pairs for USB 3" = "checks/usb/usb-19.md" },
+            { "USB-20 STM32 UCPD dead-battery pins (DBCC) wired against the port role: open, on another net, strapped low on a sink port or tied to CC on a source-only port ≈ USB-1, USB-8" = "checks/usb/usb-20.md" },
         ] },
         { "Connector protection and pinout" = [
             "checks/conn/index.md",

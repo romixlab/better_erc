@@ -9,6 +9,11 @@ References used throughout:
 - **Micro-USB** · USB-IF, *Micro-USB Cables and Connectors Specification*, Rev. 1.01 (April 2007), in the same USB 2.0 zip.
 - **AN4879** · ST, *Introduction to USB hardware and PCB guidelines using STM32 MCUs*, Rev 12 (June 2026), fetched through a headless browser (st.com refuses plain HTTP clients). [st.com/resource/en/application_note/an4879](https://www.st.com/resource/en/application_note/an4879-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.pdf)
 - **AN5225** · ST, *Introduction to USB Type-C® Power Delivery for STM32 MCUs and MPUs*, Rev 7 (June 2023). [st.com/resource/en/application_note/an5225](https://www.st.com/resource/en/application_note/an5225-usb-typec-power-delivery-using-stm32-mcus-and-mpus-stmicroelectronics.pdf)
+- **RM0444** · ST, *STM32G0x1 reference manual*, Rev 6 (December 2024), in the document library. Dead-battery support §7.3.16, UCPD §38.
+- **RM0440** · ST, *STM32G4 Series reference manual*, Rev 9 (March 2025), in the document library. UCPD §46.
+- **RM0438** · ST, *STM32L552xx and STM32L562xx reference manual*, Rev 8 (June 2025), in the document library. UCPD §51.
+- **RM0456** · ST, *STM32U5 Series reference manual*, Rev 7 (March 2026), in the document library. UCPD §74.
+- **RM0481** · ST, *STM32H523/533xx, STM32H543/553xx, STM32H562xx and STM32H563/573xx reference manual*, Rev 6 (November 2026), in the document library. UCPD §62.
 - **TPD6S300A** · TI, *TPD6S300A USB Type-C™ Port Protector: Short-to-VBUS Overvoltage and IEC ESD Protection*, SLVSEL8 (June 2018). [ti.com/lit/ds/symlink/tpd6s300a.pdf](https://www.ti.com/lit/ds/symlink/tpd6s300a.pdf)
 - **USB251xB** · Microchip, *USB251xB/xBi USB 2.0 Hi-Speed Hub Controller*, DS00001692C (2015). [ww1.microchip.com/downloads/en/DeviceDoc/00001692C.pdf](https://ww1.microchip.com/downloads/en/DeviceDoc/00001692C.pdf)
 - **Wikipedia, USB-C** · a readable overview of CC roles, receptacles, Debug Accessory Mode and the pin usage per mode. [en.wikipedia.org/wiki/USB-C](https://en.wikipedia.org/wiki/USB-C)
@@ -40,5 +45,6 @@ References used throughout:
 | [`USB-17` Micro-B / Mini-B ID pin left floating on a port meant to be OTG, or wired on a device-only port](usb-17.md) | suggestion | planned |
 | [`USB-18` CC or SBU protection that clamps inside the normal range (CC sees up to 5.5 V in operation, must clamp before a 20 V VBUS short) or adds more capacitance than cReceiver allows ≈ USB-2](usb-18.md) | warning | planned |
 | [`USB-19` Type-C receptacle variant (6, 12, 16 or 24 pin) without the pins the design needs: SBU or TX/RX for an alternate mode, SuperSpeed pairs for USB 3](usb-19.md) | warning | planned |
+| [`USB-20` STM32 UCPD dead-battery pins (DBCC) wired against the port role: open, on another net, strapped low on a sink port or tied to CC on a source-only port ≈ USB-1, USB-8](usb-20.md) | error | runs |
 
 <!-- berc:checks-end -->

@@ -218,6 +218,7 @@ Checks are named by their catalogue ID. Only the checks with code are listed her
 - ✅ `USB-10` Type-C plug with pull-downs on both CC and VCONN · `usb/usb_10.rs`
 - ✅ `USB-11` Type-C data rows not joined: works in one orientation only · `usb/usb_11.rs`
 - ✅ `USB-16` Type-C VBUS or GND contacts unconnected or split · `usb/usb_16.rs`
+- ✅ `USB-20` STM32 UCPD dead-battery pins wired against the port role · `usb/usb_20.rs`
 - ✅ `CONN-2` Connector pin straight on a logic pin with nothing in series · `conn/conn_2.rs`
 - ✅ `CONN-4` Fitted connector with no ground pin · `conn/conn_4.rs`
 - ✅ `CONN-8` Micro HDMI wired with the type A pinout · `conn/conn_8.rs`

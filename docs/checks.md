@@ -451,6 +451,7 @@ Read it from left to right:
 - <a id="usb-17"></a>💡 `USB-17` Micro-B / Mini-B ID pin left floating on a port meant to be OTG, or wired on a device-only port · impl: mid (CFG-2, NET-12) · [📖](checks/usb/usb-17.md) <!-- 21 Oct 2026 -->
 - <a id="usb-18"></a>⚠️ `USB-18` CC or SBU protection that clamps inside the normal range (CC sees up to 5.5 V in operation, must clamp before a 20 V VBUS short) or adds more capacitance than cReceiver allows ≈ USB-2 · impl: mid (NET-7, IMP-6) · [📖](checks/usb/usb-18.md) <!-- 21 Oct 2026 -->
 - <a id="usb-19"></a>⚠️ `USB-19` Type-C receptacle variant (6, 12, 16 or 24 pin) without the pins the design needs: SBU or TX/RX for an alternate mode, SuperSpeed pairs for USB 3 · impl: mid (CFG-2, NET-7) · [📖](checks/usb/usb-19.md) <!-- 21 Oct 2026 -->
+- <a id="usb-20"></a>🛑 `USB-20` STM32 UCPD dead-battery pins (DBCC) wired against the port role: open, on another net, strapped low on a sink port or tied to CC on a source-only port ≈ USB-1, USB-8 · impl: mid (NET-5, NET-12) · [📖](checks/usb/usb-20.md) <!-- 7 Dec 2026; B153B -->
 
 ### 🔗 CONN - Connector protection and pinout
 - <a id="conn-1"></a>⚠️ `CONN-1` No protection on lines going to connectors · impl: mid (CFG-2, NET-2) · [📖](checks/conn/conn-1.md) <!-- CHK-58 -->
