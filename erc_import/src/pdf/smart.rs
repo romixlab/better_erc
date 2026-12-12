@@ -1055,7 +1055,7 @@ impl LabelWords {
 /// left corner)
 fn page_point(mb: &[f64; 4], x: f64, y: f64) -> Pt {
     let mm = 25.4 / 72.0;
-    Pt::from_mm((x - mb[0]) * mm, (mb[3] - y) * mm)
+    pt_mm((x - mb[0]) * mm, (mb[3] - y) * mm)
 }
 
 #[cfg(test)]

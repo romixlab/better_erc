@@ -829,11 +829,11 @@ mod tests {
     #[test]
     fn frame_rotates_counter_clockwise() {
         let f = Frame {
-            at: Pt::from_mm(10.0, 10.0),
+            at: pt_mm(10.0, 10.0),
             rot: 90.0,
         };
-        assert_eq!(f.map(Pt::from_mm(1.0, 0.0)), Pt::from_mm(10.0, 9.0));
-        assert_eq!(f.map(Pt::from_mm(0.0, 1.0)), Pt::from_mm(11.0, 10.0));
+        assert_eq!(f.map(pt_mm(1.0, 0.0)), pt_mm(10.0, 9.0));
+        assert_eq!(f.map(pt_mm(0.0, 1.0)), pt_mm(11.0, 10.0));
     }
 
     #[test]
@@ -852,13 +852,13 @@ mod tests {
         assert!(notes.is_empty(), "{notes:?}");
         let fp = &lay.footprints[0];
         assert_eq!((fp.reference.as_str(), fp.side), ("R1", Side::Back));
-        assert_eq!(fp.texts[0].at, Pt::from_mm(8.5, 20.0));
+        assert_eq!(fp.texts[0].at, pt_mm(8.5, 20.0));
         assert!(fp.texts[0].mirrored && fp.texts[1].hidden);
         assert_eq!(
             fp.graphics[0].geom,
-            Geom::Rect(Pt::from_mm(9.5, 19.0), Pt::from_mm(10.5, 21.0))
+            Geom::Rect(pt_mm(9.5, 19.0), pt_mm(10.5, 21.0))
         );
-        assert_eq!(lay.pads[0].at, Pt::from_mm(10.0, 20.8));
+        assert_eq!(lay.pads[0].at, pt_mm(10.0, 20.8));
         assert_eq!(lay.pads[0].net_name.as_deref(), Some("GND"));
         assert_eq!(lay.pads[1].net_name.as_deref(), Some("VCC"));
         assert_eq!(lay.tracks[0].net_name.as_deref(), Some("GND"));

@@ -2,7 +2,7 @@
 //! pins and labels that touch joined into [`Tie`]s. The geometry names things and links nothing, so this is where
 //! a sheet's file meets its [`SheetId`] and a wire learns what it is joined to.
 
-use erc_model::geometry::{Dir, DrawnPin, DrawnSymbol, Rect, Segment, Shape, SheetGeometry};
+use erc_model::geometry::{Dir, DrawnPin, DrawnSymbol, DrawnWire, Rect, Shape, SheetGeometry};
 use erc_model::{Board, Pt, SheetId};
 use std::collections::BTreeMap;
 
@@ -274,11 +274,11 @@ impl<'a> Scene<'a> {
         let beyond = |p: Pt, q: Pt| (q.x - p.x) * dx + (q.y - p.y) * dy;
         let mut end = from;
         loop {
-            let along = self
-                .geometry
-                .wires
-                .iter()
-                .filter(|w| !w.is_empty() && w.contains(end) && (w.a.x == w.b.x) == (dx == 0));
+            let along = self.geometry.wires.iter().filter(|w| {
+                !w.segment().is_empty()
+                    && w.segment().contains(end)
+                    && (w.a.x == w.b.x) == (dx == 0)
+            });
             let next = along
                 .flat_map(|w| [w.a, w.b])
                 .filter(|q| beyond(end, *q) > 0)
@@ -292,11 +292,11 @@ impl<'a> Scene<'a> {
 
     /// Whether a wire leaves `p` across `dir`: where a straight run ending there bends or branches
     pub fn bends_at(&self, p: Pt, dir: Dir) -> bool {
-        let across = |w: &Segment| (w.a.x == w.b.x) == dir.is_horizontal();
+        let across = |w: &DrawnWire| (w.a.x == w.b.x) == dir.is_horizontal();
         let wires = self.geometry.wires.iter();
         wires
-            .filter(|w| !w.is_empty())
-            .any(|w| w.contains(p) && across(w))
+            .filter(|w| !w.segment().is_empty())
+            .any(|w| w.segment().contains(p) && across(w))
     }
 
     /// Whether the two items are in one group of the sheet
@@ -493,19 +493,21 @@ fn ties(g: &SheetGeometry) -> TieMaps {
         }
     }
     for j in &g.junctions {
-        let on: Vec<usize> = (0..wires).filter(|w| g.wires[*w].contains(*j)).collect();
+        let on: Vec<usize> = (0..wires)
+            .filter(|w| g.wires[*w].segment().contains(*j))
+            .collect();
         for pair in on.windows(2) {
             joined.join(pair[0], pair[1]);
         }
     }
     for (i, w) in g.wires.iter().enumerate() {
         for (k, p) in pins.iter().enumerate() {
-            if w.contains(at_pin(p)) {
+            if w.segment().contains(at_pin(p)) {
                 joined.join(i, wires + k);
             }
         }
         for (k, l) in g.labels.iter().enumerate() {
-            if w.contains(l.at) {
+            if w.segment().contains(l.at) {
                 joined.join(i, labels + k);
             }
         }

@@ -44,14 +44,17 @@ impl Check for Draw28 {
             for (l, item) in g.labels.iter().zip(items) {
                 if l.kind != LabelKind::Local
                     || !l.runs.is_horizontal()
-                    || g.buses.iter().any(|b| b.contains(l.at))
+                    || g.buses.iter().any(|b| b.segment().contains(l.at))
                 {
                     continue;
                 }
                 let end = scene.run_end(l.at, l.runs);
                 let stub = (end.x - l.at.x).abs();
                 let text = l.text.bbox.width();
-                let on_wire = g.wires.iter().any(|w| !w.is_empty() && w.contains(l.at));
+                let on_wire = g
+                    .wires
+                    .iter()
+                    .any(|w| !w.segment().is_empty() && w.segment().contains(l.at));
                 let what = if stub >= text + extra {
                     continue;
                 } else if stub > 0 {

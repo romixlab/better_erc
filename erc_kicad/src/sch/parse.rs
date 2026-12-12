@@ -4,6 +4,7 @@
 
 use crate::notes::Notes;
 use crate::sexpr::{Lines, Sexp};
+use erc_model::layout::pt_mm;
 use erc_model::{EcadPinType, PinAlternate, PowerScope, Pt};
 use std::collections::HashMap;
 
@@ -164,7 +165,7 @@ pub struct SheetPin {
 
 fn pt(item: Option<&Sexp>) -> Option<Pt> {
     let at = item?;
-    Some(Pt::from_mm(at.num(0)?, at.num(1)?))
+    Some(pt_mm(at.num(0)?, at.num(1)?))
 }
 
 fn yes_no(item: &Sexp, head: &str) -> Option<bool> {
@@ -177,7 +178,7 @@ fn line(item: &Sexp) -> Option<(Pt, Pt)> {
     let pts: Vec<Pt> = item
         .child("pts")?
         .children("xy")
-        .filter_map(|xy| Some(Pt::from_mm(xy.num(0)?, xy.num(1)?)))
+        .filter_map(|xy| Some(pt_mm(xy.num(0)?, xy.num(1)?)))
         .collect();
     match pts.as_slice() {
         [a, b] => Some((*a, *b)),
@@ -470,7 +471,7 @@ fn symbol(s: &Sexp, notes: &mut Notes) -> SchSymbol {
         ..SchSymbol::default()
     };
     if let Some(at) = s.child("at") {
-        sym.at = Pt::from_mm(at.num(0).unwrap_or(0.0), at.num(1).unwrap_or(0.0));
+        sym.at = pt_mm(at.num(0).unwrap_or(0.0), at.num(1).unwrap_or(0.0));
         sym.rotation = at.num(2).unwrap_or(0.0).round() as i32;
     }
     sym.mirror = s.value("mirror").and_then(|m| m.chars().next());

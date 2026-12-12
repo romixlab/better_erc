@@ -1,6 +1,6 @@
 use super::*;
 use crate::testing::{design, with_project};
-use erc_model::layout::{FootprintId, PadDetails};
+use erc_model::layout::{FootprintId, PadDetails, pt_mm};
 
 const CASE: &str = "test-8_pogo_needles";
 
@@ -30,7 +30,7 @@ fn pad(shape: &str, at: Pt, rotation: f64, size: Pt) -> Pad {
 }
 
 fn mm(x: f64, y: f64) -> Pt {
-    Pt::from_mm(x, y)
+    pt_mm(x, y)
 }
 
 #[test]

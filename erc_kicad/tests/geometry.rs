@@ -3,7 +3,7 @@
 //! Skipped with a message when kicad-cli is not installed.
 
 use erc_model::geometry::{Dir, Rect, SheetGeometry};
-use erc_model::{DirFiles, ImportOptions, Pt};
+use erc_model::{DirFiles, ImportOptions, pt_mm};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -46,7 +46,7 @@ fn inks(svg: &str) -> Vec<Ink> {
                     .as_chunks::<2>()
                     .0
                     .iter()
-                    .map(|c| Pt::from_mm(c[0], c[1])),
+                    .map(|c| pt_mm(c[0], c[1])),
             );
         }
         if let Some(bbox) = Rect::around(points) {

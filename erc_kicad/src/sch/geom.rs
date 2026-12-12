@@ -5,10 +5,11 @@
 use super::SymRes;
 use super::connect::Transform;
 use super::font;
-use super::outline::Fonts;
+use super::outline::{Fonts, TextFont};
 use crate::sexpr::{Lines, Sexp};
+use draw_check::Style;
 use erc_model::geometry::*;
-use erc_model::layout::mm_to_nm;
+use erc_model::layout::{mm_to_nm, pt_mm};
 use erc_model::{EcadPinType, LabelKind, Pt};
 use std::collections::HashMap;
 
@@ -125,6 +126,15 @@ struct Effects {
     hidden: bool,
 }
 
+impl Effects {
+    fn style(&self) -> Style {
+        Style {
+            bold: self.bold,
+            italic: self.italic,
+        }
+    }
+}
+
 impl Default for Effects {
     fn default() -> Effects {
         Effects {
@@ -141,7 +151,7 @@ impl Default for Effects {
 }
 
 fn point(xy: &Sexp) -> Option<Pt> {
-    Some(Pt::from_mm(xy.num(0)?, xy.num(1)?))
+    Some(pt_mm(xy.num(0)?, xy.num(1)?))
 }
 
 fn lib_point(xy: &Sexp) -> Option<(i64, i64)> {
@@ -239,14 +249,12 @@ fn text_box(
     e: &Effects,
     align: (HAlign, VAlign),
 ) -> Rect {
-    let size = e.size;
-    let lines = text.split('\n').count().max(1) as f64;
-    let width = text
-        .split('\n')
-        .map(|l| fonts.line_width(l, size.1 as f64, e.face.as_deref(), (e.bold, e.italic)))
-        .fold(0.0, f64::max) as i64;
-    let height = (size.0 as f64 * (1.0 + (lines - 1.0) * font::LINE_PITCH)) as i64;
-    text_rect(at, vertical, (width, height), align.0, align.1)
+    let face = TextFont {
+        fonts,
+        family: e.face.as_deref(),
+    };
+    let extent = draw_check::extent(text, e.size, e.style(), &face);
+    text_rect(at, vertical, extent, align.0, align.1)
 }
 
 /// A text as drawn from its unescaped text with markup: its box measured with the markup, its text without
@@ -261,7 +269,6 @@ fn make_text(fonts: &Fonts, markup: String, at: Pt, vertical: bool, e: &Effects)
         italic: e.italic,
         halign: e.halign,
         valign: e.valign,
-        colour: e.colour,
         bbox,
     }
 }
@@ -529,14 +536,14 @@ fn raw_symbol(s: &Sexp, lines: &Lines) -> RawSymbol {
     }
 }
 
-fn segment(item: &Sexp, lines: &Lines) -> Option<Segment> {
+fn segment(item: &Sexp, lines: &Lines) -> Option<DrawnWire> {
     let pts: Vec<Pt> = item
         .child("pts")?
         .children("xy")
         .filter_map(point)
         .collect();
     match pts.as_slice() {
-        [a, b] => Some(Segment {
+        [a, b] => Some(DrawnWire {
             a: *a,
             b: *b,
             stroke: stroke(item),
@@ -627,6 +634,7 @@ fn label(fonts: &Fonts, item: &Sexp, head: &str, lines: &Lines) -> Option<DrawnL
         at,
         shape,
         text,
+        text_colour: body.colour,
         bbox,
         runs,
         uuid: item.value("uuid").unwrap_or("").to_string(),
@@ -643,7 +651,7 @@ fn free_text_lift(fonts: &Fonts, e: &Effects) -> i64 {
         VAlign::Center => TEXT_LIFT_RATIO / 2.0,
         VAlign::Bottom => TEXT_LIFT_RATIO,
     };
-    let line = fonts.line_height(size, e.face.as_deref(), (e.bold, e.italic));
+    let line = fonts.line_height(size, e.face.as_deref(), e.style());
     let outline = line.map_or(0.0, |h| ((h - size) * OUTLINE_LIFT_RATIO).round());
     (size * place) as i64 + outline as i64
 }
@@ -669,6 +677,7 @@ fn free_text(fonts: &Fonts, item: &Sexp, lines: &Lines) -> Option<DrawnText> {
     );
     Some(DrawnText {
         text,
+        text_colour: e.colour,
         uuid: item.value("uuid").unwrap_or("").to_string(),
         line: lines.line_of(item),
     })
@@ -709,6 +718,7 @@ fn text_box_item(fonts: &Fonts, item: &Sexp, lines: &Lines) -> Option<DrawnTextB
         stroke: stroke(item),
         fill: fill(item),
         text: boxed_text(fonts, item, rect),
+        text_colour: effects(item).colour,
         uuid: item.value("uuid").unwrap_or("").to_string(),
         line: lines.line_of(item),
     })
@@ -786,6 +796,7 @@ fn sheet_symbol(fonts: &Fonts, item: &Sexp) -> Option<DrawnSheet> {
                     is_vertical(a.num(2).unwrap_or(0.0).round() as i32),
                     &e,
                 ),
+                text_colour: e.colour,
                 hidden: e.hidden,
             });
         }
@@ -817,6 +828,7 @@ fn sheet_symbol(fonts: &Fonts, item: &Sexp) -> Option<DrawnSheet> {
                     ..e
                 },
             ),
+            text_colour: e.colour,
             name,
             shape: p.arg(1).unwrap_or("").to_string(),
             at: pos,
@@ -1002,6 +1014,7 @@ fn place_field(
     DrawnField {
         name: f.name.clone(),
         text: make_text(fonts, text, f.at, vertical, &e),
+        text_colour: e.colour,
         hidden: f.hidden,
     }
 }

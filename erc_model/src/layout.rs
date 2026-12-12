@@ -7,33 +7,20 @@ use crate::design::{Field, NetId, PartId};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
-/// A point in nanometres (schematic and board coordinates, y down)
-#[derive(
-    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize,
-)]
-pub struct Pt {
-    pub x: i64,
-    pub y: i64,
+pub use draw_check::Pt;
+
+/// A point from millimetres as KiCad files write them, rounded to the nanometre
+pub fn pt_mm(x: f64, y: f64) -> Pt {
+    Pt::new(mm_to_nm(x), mm_to_nm(y))
 }
 
-impl Pt {
-    pub const fn new(x: i64, y: i64) -> Pt {
-        Pt { x, y }
-    }
+/// A point in nanometres that prints as `10.16,-2.54` in millimetres
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MmPt(pub Pt);
 
-    /// From millimetres as KiCad files write them, rounded to the nanometre
-    pub fn from_mm(x: f64, y: f64) -> Pt {
-        Pt {
-            x: mm_to_nm(x),
-            y: mm_to_nm(y),
-        }
-    }
-}
-
-impl fmt::Display for Pt {
-    /// `10.16,-2.54` in millimetres
+impl fmt::Display for MmPt {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{},{}", Nm(self.x), Nm(self.y))
+        write!(f, "{},{}", Nm(self.0.x), Nm(self.0.y))
     }
 }
 
@@ -451,6 +438,6 @@ mod tests {
         }
         assert_eq!(Nm::parse("1.0000001"), None);
         assert_eq!(Nm::parse("x"), None);
-        assert_eq!(Pt::from_mm(10.16, -2.54).to_string(), "10.16,-2.54");
+        assert_eq!(MmPt(pt_mm(10.16, -2.54)).to_string(), "10.16,-2.54");
     }
 }

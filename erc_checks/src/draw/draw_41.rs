@@ -38,7 +38,10 @@ impl Check for Draw41 {
                 let Some(item) = scene.pin_item(r) else {
                     continue;
                 };
-                let on_pin = g.wires.iter().any(|w| !w.is_empty() && w.contains(p.at));
+                let on_pin = g
+                    .wires
+                    .iter()
+                    .any(|w| !w.segment().is_empty() && w.segment().contains(p.at));
                 let end = scene.run_end(p.at, p.outward);
                 let run = (end.x - p.at.x).abs() + (end.y - p.at.y).abs();
                 let what = if !on_pin || (run == 0 && test_point(cx, &g.symbols[r.symbol])) {

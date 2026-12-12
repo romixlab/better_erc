@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- New crate `draw_check`: drawing geometry and text boxes from font metrics, for other tools to share (TOOL-21).
 - The catalogue marks each check done, in progress or planned and counts them per tier against release goals (DIAG-8).
 - ANA-26 reports an analog switch or mux channel beyond the switch's supply; analog switches get a part class.
 - USB-20 reports STM32 UCPD dead-battery pins left open, crossed, or strapped against the Type-C port role (USB-20).

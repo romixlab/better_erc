@@ -253,7 +253,7 @@ pub fn to_placement_frame(layout: &Layout, opts: &PlaceOptions) -> (Layout, Excl
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::layout::FootprintAttrs;
+    use crate::layout::{FootprintAttrs, pt_mm};
 
     fn fp(reference: &str, x: f64, rot: f64, side: Side, value: &str, lib: &str) -> Footprint {
         Footprint {
@@ -263,7 +263,7 @@ mod tests {
             lib_id: lib.into(),
             value: value.into(),
             side,
-            at: Pt::from_mm(x, 1.0),
+            at: pt_mm(x, 1.0),
             rotation: rot,
             attrs: FootprintAttrs::default(),
             fields: Vec::new(),
@@ -322,7 +322,7 @@ mod tests {
             fp("TP1", 130.0, 0.0, Side::Front, "", ""),
         ]);
         board.file = "b.kicad_pcb".into();
-        board.footprints[0].at = Pt::from_mm(110.0, 100.0);
+        board.footprints[0].at = pt_mm(110.0, 100.0);
         board.footprints[1].attrs.exclude_from_pos_files = true;
         board
             .setup
@@ -331,13 +331,13 @@ mod tests {
         let (page, ex) = to_placement_frame(&board, &page_opts);
         assert_eq!(page.footprints.len(), 1, "TP1 is not in position files");
         assert_eq!(ex.pos_files, 1);
-        assert_eq!(page.footprints[0].at, Pt::from_mm(110.0, -100.0));
+        assert_eq!(page.footprints[0].at, pt_mm(110.0, -100.0));
         let aux_opts = PlaceOptions {
             origin: Origin::Aux,
             ..PlaceOptions::default()
         };
         let aux = to_placement_frame(&board, &aux_opts).0;
-        assert_eq!(aux.footprints[0].at, Pt::from_mm(10.0, -50.0));
+        assert_eq!(aux.footprints[0].at, pt_mm(10.0, -50.0));
         assert_eq!(aux.footprints[0].rotation, 90.0);
     }
 

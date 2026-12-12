@@ -44,6 +44,6 @@ pub use import::{
     NoteKind, Source,
 };
 pub use internals::{Internals, Join, PinRole, Pull, RoleKind};
-pub use layout::{Layout, Nm, Pt};
+pub use layout::{Layout, MmPt, Nm, Pt, pt_mm};
 pub use value::{ESeries, Quantity, Reading, Unit, Value, ValueWarning, Written};
 pub use view::View;

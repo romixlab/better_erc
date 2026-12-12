@@ -4,6 +4,7 @@
 //! summed in its units. Checked against `kicad-cli sch export svg` (`tests/fonts.rs`).
 
 use super::font;
+use draw_check::{FontMetrics, Newstroke, Style};
 use erc_model::ImportOptions;
 use read_fonts::TableProvider;
 use std::cell::RefCell;
@@ -206,28 +207,22 @@ impl Fonts {
 
     /// The height of a line in the outline face a text is drawn in (`face` the text's own family, `None` for the
     /// default font), at `size`, from its ascender to its descender; `None` in the stroke font
-    pub fn line_height(&self, size: f64, face: Option<&str>, style: (bool, bool)) -> Option<f64> {
+    pub fn line_height(&self, size: f64, face: Option<&str>, style: Style) -> Option<f64> {
         let family = match face {
             Some(f) => outline(Some(f)),
             None => self.default.as_deref(),
         }?;
         let key = FaceKey {
             family: family.to_owned(),
-            bold: style.0,
-            italic: style.1,
+            bold: style.bold,
+            italic: style.italic,
         };
         self.face(key).map(|f| f.line_box * size)
     }
 
     /// The width of one line with its markup, in the units of `size` (the font's width), drawn in `face` (the
     /// text's own family, `None` for the default font) and the style
-    pub fn line_width(
-        &self,
-        line: &str,
-        size: f64,
-        face: Option<&str>,
-        style: (bool, bool),
-    ) -> f64 {
+    pub fn line_width(&self, line: &str, size: f64, face: Option<&str>, style: Style) -> f64 {
         let family = match face {
             Some(f) => outline(Some(f)),
             None => self.default.as_deref(),
@@ -237,8 +232,8 @@ impl Fonts {
         };
         let key = FaceKey {
             family: family.to_owned(),
-            bold: style.0,
-            italic: style.1,
+            bold: style.bold,
+            italic: style.italic,
         };
         let Some(f) = self.face(key) else {
             return font::line_width(line, size);
@@ -258,6 +253,23 @@ impl Fonts {
     }
 }
 
+/// The font a text is drawn in, as [`FontMetrics`]: its own family (`None` for the default font) among the fonts,
+/// widths measured with KiCad's markup. Lines are as far apart as in the stroke font, whatever the face.
+pub struct TextFont<'a> {
+    pub fonts: &'a Fonts,
+    pub family: Option<&'a str>,
+}
+
+impl FontMetrics for TextFont<'_> {
+    fn line_width(&self, line: &str, size: f64, style: Style) -> f64 {
+        self.fonts.line_width(line, size, self.family, style)
+    }
+
+    fn line_pitch(&self) -> f64 {
+        Newstroke::LINE_PITCH
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -272,7 +284,7 @@ mod tests {
         let f = Fonts::with(Some("KiCad Font"), &[]);
         assert!(f.default.is_none());
         assert_eq!(
-            f.line_width("connect", 1.27, None, (false, false)),
+            f.line_width("connect", 1.27, None, Style::default()),
             font::line_width("connect", 1.27)
         );
         assert!(Fonts::with(Some(" "), &[]).default.is_none());
@@ -282,9 +294,9 @@ mod tests {
     fn plex_widths_as_kicad_draws_them() {
         let f = fixture_fonts(Some("ibm plex sans"));
         // textLength of kicad-cli's SVG with IBM Plex Sans as the default font
-        let w = f.line_width("User switch", 3.0, None, (false, false));
+        let w = f.line_width("User switch", 3.0, None, Style::default());
         assert!((w - 21.9525).abs() < 2e-3, "{w}");
-        let w = f.line_width("SBU2_GPIO_OD", 1.27, None, (false, false));
+        let w = f.line_width("SBU2_GPIO_OD", 1.27, None, Style::default());
         assert!((w - 12.7760).abs() < 2e-3, "{w}");
         assert!(f.missing().is_empty());
     }
@@ -294,11 +306,11 @@ mod tests {
         let f = fixture_fonts(Some("IBM Plex Sans"));
         // hhea 1025 and -275 of 1000 units at 358.25 pixels (face size 1433/64 pt): 368 and 99 whole pixels, by 1.4
         let h = f
-            .line_height(1.0, None, (false, false))
+            .line_height(1.0, None, Style::default())
             .expect("Plex is an outline face");
         assert!((h - 467.0 / 358.25 * 1.4).abs() < 1e-9, "{h}");
         assert!(
-            f.line_height(1.0, Some("KiCad Font"), (false, false))
+            f.line_height(1.0, Some("KiCad Font"), Style::default())
                 .is_none()
         );
     }
@@ -306,21 +318,29 @@ mod tests {
     #[test]
     fn script_is_smaller() {
         let f = fixture_fonts(Some("IBM Plex Sans"));
-        let plain = f.line_width("a1", 1.27, None, (false, false));
-        let sub = f.line_width("a_{1}", 1.27, None, (false, false));
+        let plain = f.line_width("a1", 1.27, None, Style::default());
+        let sub = f.line_width("a_{1}", 1.27, None, Style::default());
         assert!(sub < plain, "{sub} {plain}");
         assert_eq!(
-            f.line_width("~{RST}", 1.27, None, (false, false)),
-            f.line_width("RST", 1.27, None, (false, false))
+            f.line_width("~{RST}", 1.27, None, Style::default()),
+            f.line_width("RST", 1.27, None, Style::default())
         );
     }
 
     #[test]
     fn unknown_family_is_the_stroke_font_and_noted() {
         let f = fixture_fonts(None);
-        let w = f.line_width("connect", 1.27, Some("No Such Family"), (false, false));
+        let w = f.line_width("connect", 1.27, Some("No Such Family"), Style::default());
         assert_eq!(w, font::line_width("connect", 1.27));
-        f.line_width("again", 1.27, Some("No Such Family"), (true, false));
+        f.line_width(
+            "again",
+            1.27,
+            Some("No Such Family"),
+            Style {
+                bold: true,
+                italic: false,
+            },
+        );
         assert_eq!(f.missing(), ["No Such Family"]);
     }
 }

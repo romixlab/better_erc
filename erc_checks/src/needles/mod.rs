@@ -13,7 +13,7 @@ mod tests;
 
 use crate::ctx::Config;
 use erc_model::footprint::rotate;
-use erc_model::layout::{Layout, Pad, PadId, Pt, Side};
+use erc_model::layout::{Layout, Pad, PadId, Pt, Side, pt_mm};
 use erc_model::{Board, BoardId, BoardLink, Design, LinkMap, PartId, Provenance};
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
@@ -438,7 +438,7 @@ impl Placement {
             Origin::Aux => aux_origin(l).ok_or_else(|| format!("the {which} sets no aux origin")),
         };
         let (bo, ob) = (origin(breakout, "breakout")?, origin(board, "board")?);
-        let at = Pt::from_mm(def.at_mm.0, def.at_mm.1);
+        let at = pt_mm(def.at_mm.0, def.at_mm.1);
         Ok(Placement {
             board_origin: ob,
             at: Pt::new(bo.x + at.x, bo.y + at.y),
@@ -463,7 +463,7 @@ fn aux_origin(l: &Layout) -> Option<Pt> {
     let (_, v) = l.setup.iter().find(|(k, _)| k == "aux_axis_origin")?;
     let mut it = v.split_whitespace().map(str::parse::<f64>);
     match (it.next(), it.next()) {
-        (Some(Ok(x)), Some(Ok(y))) => Some(Pt::from_mm(x, y)),
+        (Some(Ok(x)), Some(Ok(y))) => Some(pt_mm(x, y)),
         _ => None,
     }
 }

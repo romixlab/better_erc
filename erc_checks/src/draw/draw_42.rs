@@ -108,7 +108,7 @@ fn touches<'s>(board: &Board, scene: &'s Scene, tie: &Tie, theme: &Theme) -> Vec
             } else {
                 ("pin", theme.pin)
             };
-            if let (true, Some(other)) = (w.contains(at), other) {
+            if let (true, Some(other)) = (w.segment().contains(at), other) {
                 let item = scene.pin_item(*p);
                 out.push(Touch {
                     what,
@@ -122,9 +122,9 @@ fn touches<'s>(board: &Board, scene: &'s Scene, tie: &Tie, theme: &Theme) -> Vec
         for l in tie.labels.iter().map(|i| &g.labels[*i]) {
             // KiCad draws a label in the colour of its net class too: nothing on the sheet but a hand-set colour
             // would part them, and `DRAW-27` advises against that
-            let by_class = l.text.colour.is_none() && w.stroke.colour.is_none() && class.is_some();
-            let other = l.text.colour.or(class).or(theme.label(l.kind));
-            if let (true, false, Some(other)) = (w.contains(l.at), by_class, other) {
+            let by_class = l.text_colour.is_none() && w.stroke.colour.is_none() && class.is_some();
+            let other = l.text_colour.or(class).or(theme.label(l.kind));
+            if let (true, false, Some(other)) = (w.segment().contains(l.at), by_class, other) {
                 out.push(Touch {
                     what: "label",
                     wire,

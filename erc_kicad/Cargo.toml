@@ -9,6 +9,7 @@ license.workspace = true
 include.workspace = true
 
 [dependencies]
+draw_check = { path = "../draw_check" }
 erc_model = { path = "../erc_model" }
 # Finds a font family's file among the system's fonts, as KiCad's fontconfig does (pure Rust: fontconfig's own files are parsed, the C library is not used)
 fontdb = { version = "0.24", default-features = false, features = ["fontconfig", "memmap"] }

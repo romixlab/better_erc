@@ -159,7 +159,7 @@ fn sample() -> Design {
                 uuid: format!("u{i}"),
                 line: Some(10 + i as u32),
                 at: Some(Placement {
-                    at: Pt::from_mm(10.16, 20.32),
+                    at: pt_mm(10.16, 20.32),
                     rotation: 90.0,
                     mirror: Some('x'),
                 }),
@@ -202,7 +202,7 @@ fn sample() -> Design {
         kind: LabelKind::Hierarchical,
         text: "VIN".into(),
         sheet: SheetId(1),
-        at: Some(Pt::from_mm(1.0, 2.0)),
+        at: Some(pt_mm(1.0, 2.0)),
         shape: Some("input".into()),
         child: None,
         fields: vec![],
@@ -213,7 +213,7 @@ fn sample() -> Design {
         kind: LabelKind::SheetPin,
         text: "VIN".into(),
         sheet: SheetId(0),
-        at: Some(Pt::from_mm(3.0, 4.0)),
+        at: Some(pt_mm(3.0, 4.0)),
         shape: Some("input".into()),
         child: Some(SheetId(1)),
         fields: vec![],
@@ -224,7 +224,7 @@ fn sample() -> Design {
         kind: LabelKind::Directive,
         text: "Netclass=Power".into(),
         sheet: SheetId(0),
-        at: Some(Pt::from_mm(3.0, 5.0)),
+        at: Some(pt_mm(3.0, 5.0)),
         shape: None,
         child: None,
         fields: vec![("Netclass".into(), "Power".into())],
@@ -233,7 +233,7 @@ fn sample() -> Design {
     });
     b.no_connects.push(NoConnect {
         sheet: SheetId(1),
-        at: Pt::from_mm(5.0, 5.0),
+        at: pt_mm(5.0, 5.0),
         pin: Some(PinId(1)),
     });
     let mut lay = Layout {
@@ -263,7 +263,7 @@ fn sample() -> Design {
         lib_id: "R:R_0603".into(),
         value: "10k".into(),
         side: Side::Back,
-        at: Pt::from_mm(100.0, 50.0),
+        at: pt_mm(100.0, 50.0),
         rotation: 180.0,
         attrs: FootprintAttrs {
             mount: Some("smd".into()),
@@ -283,7 +283,7 @@ fn sample() -> Design {
         graphics: vec![
             Shape {
                 layer: "B.CrtYd".into(),
-                geom: Geom::Rect(Pt::from_mm(99.0, 49.0), Pt::from_mm(101.0, 51.0)),
+                geom: Geom::Rect(pt_mm(99.0, 49.0), pt_mm(101.0, 51.0)),
                 width: 50_000,
                 filled: false,
             },
@@ -301,7 +301,7 @@ fn sample() -> Design {
         texts: vec![BoardText {
             layer: "B.SilkS".into(),
             text: "R1".into(),
-            at: Pt::from_mm(100.0, 48.0),
+            at: pt_mm(100.0, 48.0),
             size: 1_000_000,
             hidden: false,
             mirrored: true,
@@ -324,9 +324,9 @@ fn sample() -> Design {
             number: n.into(),
             kind: "smd".into(),
             shape: "roundrect".into(),
-            at: Pt::from_mm(99.2, 50.0),
+            at: pt_mm(99.2, 50.0),
             rotation: 180.0,
-            size: Pt::from_mm(0.8, 0.95),
+            size: pt_mm(0.8, 0.95),
             drill: None,
             layers: vec!["B.Cu".into(), "B.Paste".into(), "B.Mask".into()],
             net_name: Some(net.into()),
@@ -349,14 +349,14 @@ fn sample() -> Design {
     }
     lay.tracks.push(Track {
         layer: "F.Cu".into(),
-        start: Pt::from_mm(1.0, 1.0),
+        start: pt_mm(1.0, 1.0),
         mid: None,
-        end: Pt::from_mm(2.0, 1.0),
+        end: pt_mm(2.0, 1.0),
         width: 250_000,
         net_name: Some("GND".into()),
     });
     lay.vias.push(Via {
-        at: Pt::from_mm(2.0, 1.0),
+        at: pt_mm(2.0, 1.0),
         size: 600_000,
         drill: 300_000,
         layers: vec!["F.Cu".into(), "B.Cu".into()],
@@ -380,7 +380,7 @@ fn sample() -> Design {
     lay.graphics.push(Shape {
         layer: "Edge.Cuts".into(),
         geom: Geom::Circle {
-            center: Pt::from_mm(50.0, 50.0),
+            center: pt_mm(50.0, 50.0),
             radius: 40_000_000,
         },
         width: 50_000,

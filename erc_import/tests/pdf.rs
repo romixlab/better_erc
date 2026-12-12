@@ -155,7 +155,7 @@ fn synthetic_smart_pdf() {
     };
     assert_eq!(
         label("VIN", LabelKind::Local),
-        [Some(Pt::from_mm(
+        [Some(pt_mm(
             150.0 * 25.4 / 72.0,
             (595.0 - 375.0) * 25.4 / 72.0
         ))]

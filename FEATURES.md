@@ -11,6 +11,7 @@ What the better_erc code does and what is planned. The checks themselves (what t
 
 ## Crates
 
+- `draw_check`: drawing geometry and layout checks, no better_erc types, for other tools to share (MIT OR Apache-2.0)
 - `erc_model`: the board model: parts, pins, nets, sheets, layout, facts with provenance, the importer trait, the canonical dump ([docs/model.md](docs/model.md))
 - `erc_kicad`: KiCad 8, 9 and 10 files: s-expression reader, schematic hierarchy and connectivity, project, board, netlist
 - `erc_analysis`: analyses over the board model: part classes, values, graph queries, power structure, I2C buses, packages
@@ -420,6 +421,7 @@ Footprint review paths are relative to `better_erc_app/src/tabs/footprint_review
 - ✅ `TOOL-12` `berc fp model`: each footprint's 3D models read, placed and measured against it (`LIB-22` to `LIB-28`) · `better_erc/src/fp/model.rs`
 - ✅ `TOOL-13` `berc place-fields`: symbol fields moved to clear overlaps, the fix of `DRAW-9` and `DRAW-34` ([docs/place-fields.md](docs/place-fields.md)) · `erc_checks/src/draw/place.rs`
 - ✅ `TOOL-19` `berc fix datasheet-links`: the fix of `LIB-30` · `better_erc/src/datasheet.rs`
+- 🚧 `TOOL-21` Crate `draw_check`: points, boxes, shapes, texts boxed through `FontMetrics` (newstroke). Missing: the pair sweep, near-miss and line-up the `DRAW` checks run on · `draw_check/src/lib.rs`
 - 🚧 `TOOL-20` better_erc inside KiCad: a cxx bridge `berc::check` on the editor's unsaved sheets, shown as ERC markers by a KiCad fork · `better_erc_cxx/src/lib.rs`
 
 ## Code generation (`GEN`)

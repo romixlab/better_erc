@@ -464,7 +464,7 @@ fn board_lines(b: &Board) -> Vec<String> {
                 line += &format!(" line {n}");
             }
             if let Some(pl) = &u.at {
-                line += &format!(" at {} rot {}", pl.at, pl.rotation);
+                line += &format!(" at {} rot {}", MmPt(pl.at), pl.rotation);
                 if let Some(m) = pl.mirror {
                     line += &format!(" mirror {m}");
                 }
@@ -562,7 +562,7 @@ fn label_line_keys(b: &Board, l: &Label, net_keys: &[String]) -> String {
         tok(&l.text),
     );
     if let Some(at) = l.at {
-        line += &format!(" at {at}");
+        line += &format!(" at {}", MmPt(at));
     }
     if let Some(s) = &l.shape {
         line += &format!(" shape {}", tok(s));
@@ -607,7 +607,7 @@ fn nc_line_keys(b: &Board, n: &NoConnect, pin_keys: &[String]) -> String {
 }
 
 fn nc_line_with(b: &Board, n: &NoConnect, pin: Option<String>) -> String {
-    let mut line = format!("nc {} at {}", tok(&b.sheet_path(n.sheet)), n.at);
+    let mut line = format!("nc {} at {}", tok(&b.sheet_path(n.sheet)), MmPt(n.at));
     if let Some(p) = pin {
         line += &format!(" pin {p}");
     }
@@ -621,24 +621,26 @@ pub fn shape_tokens(s: &Shape) -> Vec<String> {
         t.push("filled".into());
     }
     match &s.geom {
-        Geom::Line(a, b) => t.extend(["line".into(), a.to_string(), b.to_string()]),
-        Geom::Rect(a, b) => t.extend(["rect".into(), a.to_string(), b.to_string()]),
-        Geom::Circle { center, radius } => {
-            t.extend(["circle".into(), center.to_string(), Nm(*radius).to_string()])
-        }
+        Geom::Line(a, b) => t.extend(["line".into(), MmPt(*a).to_string(), MmPt(*b).to_string()]),
+        Geom::Rect(a, b) => t.extend(["rect".into(), MmPt(*a).to_string(), MmPt(*b).to_string()]),
+        Geom::Circle { center, radius } => t.extend([
+            "circle".into(),
+            MmPt(*center).to_string(),
+            Nm(*radius).to_string(),
+        ]),
         Geom::Arc { start, mid, end } => t.extend([
             "arc".into(),
-            start.to_string(),
-            mid.to_string(),
-            end.to_string(),
+            MmPt(*start).to_string(),
+            MmPt(*mid).to_string(),
+            MmPt(*end).to_string(),
         ]),
         Geom::Poly(pts) => {
             t.push("poly".into());
-            t.extend(pts.iter().map(Pt::to_string));
+            t.extend(pts.iter().map(|p| MmPt(*p).to_string()));
         }
         Geom::Bezier(pts) => {
             t.push("bezier".into());
-            t.extend(pts.iter().map(Pt::to_string));
+            t.extend(pts.iter().map(|p| MmPt(*p).to_string()));
         }
     }
     t
@@ -650,7 +652,7 @@ pub fn text_tokens(t: &BoardText) -> Vec<String> {
         tok(&t.layer),
         tok(&t.text),
         "at".into(),
-        t.at.to_string(),
+        MmPt(t.at).to_string(),
         "size".into(),
         Nm(t.size).to_string(),
     ];
@@ -665,11 +667,15 @@ pub fn text_tokens(t: &BoardText) -> Vec<String> {
 
 /// Tokens of a track
 pub fn track_tokens(t: &Track) -> Vec<String> {
-    let mut v = vec![tok(&t.layer), t.start.to_string()];
+    let mut v = vec![tok(&t.layer), MmPt(t.start).to_string()];
     if let Some(m) = t.mid {
-        v.extend(["mid".into(), m.to_string()]);
+        v.extend(["mid".into(), MmPt(m).to_string()]);
     }
-    v.extend([t.end.to_string(), "width".into(), Nm(t.width).to_string()]);
+    v.extend([
+        MmPt(t.end).to_string(),
+        "width".into(),
+        Nm(t.width).to_string(),
+    ]);
     if let Some(n) = &t.net_name {
         v.extend(["net".into(), tok(n)]);
     }
@@ -680,7 +686,7 @@ pub fn track_tokens(t: &Track) -> Vec<String> {
 pub fn via_tokens(t: &Via) -> Vec<String> {
     let mut v = vec![
         "at".into(),
-        t.at.to_string(),
+        MmPt(t.at).to_string(),
         "size".into(),
         Nm(t.size).to_string(),
         "drill".into(),
@@ -730,7 +736,7 @@ pub fn zone_tokens(z: &Zone) -> Vec<String> {
         v.extend(["keepout".into(), tok(k), tok(x)]);
     }
     v.push("outline".into());
-    v.extend(z.outline.iter().map(Pt::to_string));
+    v.extend(z.outline.iter().map(|p| MmPt(*p).to_string()));
     v
 }
 
@@ -779,7 +785,7 @@ fn pad_details_tokens(d: &PadDetails) -> String {
     }
     for (key, v) in [("delta", d.rect_delta), ("drill-offset", d.drill_offset)] {
         if let Some(v) = v {
-            line += &format!(" {key} {v}");
+            line += &format!(" {key} {}", MmPt(v));
         }
     }
     for (key, v) in [
@@ -850,7 +856,7 @@ fn layout_lines(lay: &Layout, keys: &Keys, out: &mut Vec<String>) {
             "fp {k} lib {} value {} side {side} at {} rot {}",
             tok(&f.lib_id),
             tok(&f.value),
-            f.at,
+            MmPt(f.at),
             f.rotation
         );
         if let Some(p) = &f.schematic_path {
@@ -922,12 +928,12 @@ fn layout_lines(lay: &Layout, keys: &Keys, out: &mut Vec<String>) {
             "pad {k} kind {} shape {} at {} rot {} size {}",
             tok(&p.kind),
             tok(&p.shape),
-            p.at,
+            MmPt(p.at),
             p.rotation,
-            p.size
+            MmPt(p.size)
         );
         if let Some(d) = p.drill {
-            line += &format!(" drill {d}");
+            line += &format!(" drill {}", MmPt(d));
         }
         line += &format!(" layers {}", layers(&p.layers));
         if let Some(n) = &p.net_name {

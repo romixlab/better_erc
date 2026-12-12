@@ -202,17 +202,18 @@ fn pad_head(p: &Pad) -> String {
         }
     }
     let mut line = format!(
-        "pad {} {} {} at {} rot {rot} size {size}",
+        "pad {} {} {} at {} rot {rot} size {}",
         tok(&p.number),
         tok(&p.kind),
         tok(&p.shape),
-        qp(p.at),
+        MmPt(qp(p.at)),
+        MmPt(size),
     );
     if let Some(d) = drill {
-        line += &format!(" drill {d}");
+        line += &format!(" drill {}", MmPt(d));
     }
     if let Some(o) = offset {
-        line += &format!(" drill-offset {o}");
+        line += &format!(" drill-offset {}", MmPt(o));
     }
     line += &format!(" layers {}", layer_set(&p.layers));
     if let Some(prop) = &p.property {
@@ -259,7 +260,7 @@ fn pad_tail(p: &Pad) -> String {
         }
     }
     if let Some(delta) = d.rect_delta.map(qp).filter(|x| *x != Pt::default()) {
-        line += &format!(" delta {delta}");
+        line += &format!(" delta {}", MmPt(delta));
     }
     if p.shape == "custom" {
         for (k, v) in [
@@ -588,31 +589,19 @@ mod tests {
     fn sample() -> LocalFootprint {
         footprint(
             vec![
-                pad(
-                    "1",
-                    "roundrect",
-                    Pt::from_mm(-0.8, 0.0),
-                    0.0,
-                    Pt::from_mm(0.8, 0.95),
-                ),
-                pad(
-                    "2",
-                    "roundrect",
-                    Pt::from_mm(0.8, 0.0),
-                    0.0,
-                    Pt::from_mm(0.8, 0.95),
-                ),
+                pad("1", "roundrect", pt_mm(-0.8, 0.0), 0.0, pt_mm(0.8, 0.95)),
+                pad("2", "roundrect", pt_mm(0.8, 0.0), 0.0, pt_mm(0.8, 0.95)),
             ],
             vec![
                 Shape {
                     layer: "F.CrtYd".into(),
-                    geom: Geom::Rect(Pt::from_mm(-1.5, -0.7), Pt::from_mm(1.5, 0.7)),
+                    geom: Geom::Rect(pt_mm(-1.5, -0.7), pt_mm(1.5, 0.7)),
                     width: 50_000,
                     filled: false,
                 },
                 Shape {
                     layer: "F.SilkS".into(),
-                    geom: Geom::Line(Pt::from_mm(-0.2, -0.6), Pt::from_mm(0.2, -0.6)),
+                    geom: Geom::Line(pt_mm(-0.2, -0.6), pt_mm(0.2, -0.6)),
                     width: 120_000,
                     filled: false,
                 },
@@ -730,53 +719,29 @@ mod tests {
     #[test]
     fn same_pad_drawn_another_way() {
         let a = footprint(
-            vec![pad("1", "rect", Pt::default(), 90.0, Pt::from_mm(1.0, 2.0))],
+            vec![pad("1", "rect", Pt::default(), 90.0, pt_mm(1.0, 2.0))],
             vec![],
         );
         let b = footprint(
-            vec![pad(
-                "1",
-                "rect",
-                Pt::default(),
-                180.0,
-                Pt::from_mm(2.0, 1.0),
-            )],
+            vec![pad("1", "rect", Pt::default(), 180.0, pt_mm(2.0, 1.0))],
             vec![],
         );
         assert_eq!(hash(&a), hash(&b));
         let c = footprint(
-            vec![pad(
-                "1",
-                "circle",
-                Pt::default(),
-                37.0,
-                Pt::from_mm(1.0, 1.0),
-            )],
+            vec![pad("1", "circle", Pt::default(), 37.0, pt_mm(1.0, 1.0))],
             vec![],
         );
         let d = footprint(
-            vec![pad(
-                "1",
-                "circle",
-                Pt::default(),
-                0.0,
-                Pt::from_mm(1.0, 1.0),
-            )],
+            vec![pad("1", "circle", Pt::default(), 0.0, pt_mm(1.0, 1.0))],
             vec![],
         );
         assert_eq!(hash(&c), hash(&d));
         // A trapezoid is not symmetric
         let mut e = footprint(
-            vec![pad(
-                "1",
-                "trapezoid",
-                Pt::default(),
-                0.0,
-                Pt::from_mm(1.0, 1.0),
-            )],
+            vec![pad("1", "trapezoid", Pt::default(), 0.0, pt_mm(1.0, 1.0))],
             vec![],
         );
-        e.pads[0].details.rect_delta = Some(Pt::from_mm(0.0, 0.2));
+        e.pads[0].details.rect_delta = Some(pt_mm(0.0, 0.2));
         let mut f = e.clone();
         f.pads[0].rotation = 180.0;
         assert_ne!(hash(&e), hash(&f));
@@ -797,15 +762,9 @@ mod tests {
     #[test]
     fn package_vias_are_covered() {
         let mut f = sample();
-        let mut via = pad(
-            "1",
-            "circle",
-            Pt::from_mm(0.0, 0.0),
-            0.0,
-            Pt::from_mm(0.6, 0.6),
-        );
+        let mut via = pad("1", "circle", pt_mm(0.0, 0.0), 0.0, pt_mm(0.6, 0.6));
         via.kind = "thru_hole".into();
-        via.drill = Some(Pt::from_mm(0.3, 0.3));
+        via.drill = Some(pt_mm(0.3, 0.3));
         via.layers = vec!["*.Cu".into()];
         via.property = Some("pad_prop_heatsink".into());
         f.pads.push(via);
@@ -822,11 +781,8 @@ mod tests {
         type Change = Box<dyn Fn(&mut Pad)>;
         let changes: Vec<(&str, Change)> = vec![
             ("moved", Box::new(|p| p.at.x += 100_000)),
-            (
-                "drill",
-                Box::new(|p| p.drill = Some(Pt::from_mm(0.25, 0.25))),
-            ),
-            ("ring", Box::new(|p| p.size = Pt::from_mm(0.5, 0.5))),
+            ("drill", Box::new(|p| p.drill = Some(pt_mm(0.25, 0.25)))),
+            ("ring", Box::new(|p| p.size = pt_mm(0.5, 0.5))),
             ("tented", Box::new(|p| p.layers.push("F.Mask".into()))),
         ];
         for (what, change) in changes {
@@ -875,7 +831,7 @@ mod tests {
                 "paste on pads 1 2: library none, board -0.05",
             ]
         );
-        board.pads[1].at = Pt::from_mm(0.9, 0.0);
+        board.pads[1].at = pt_mm(0.9, 0.0);
         let d = differences(&lib, &board);
         assert_eq!((d.only_was.len(), d.only_now.len()), (1, 1), "{d:?}");
         assert_eq!(

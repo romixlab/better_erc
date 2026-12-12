@@ -645,7 +645,7 @@ fn routed_wires(scene: &Scene, tie: &Tie) -> Vec<usize> {
             let on: Vec<usize> = wires
                 .iter()
                 .copied()
-                .filter(|w| g.wires[*w].contains(at))
+                .filter(|w| g.wires[*w].segment().contains(at))
                 .collect();
             let [only] = on[..] else { break };
             let w = &g.wires[only];

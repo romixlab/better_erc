@@ -2,7 +2,7 @@
 //! (`board_kicad9.kicad_pcb`, `board_kicad10.kicad_pcb`, read alone): golden dumps (`BLESS=1` rewrites them), no
 //! import notes, the same geometry and nets from all three formats, and the board linked to the schematic.
 
-use erc_model::{Design, DirFiles, ImportOptions, Layout, MemFiles, NoteKind, dump};
+use erc_model::{Design, DirFiles, ImportOptions, Layout, MemFiles, MmPt, NoteKind, dump};
 use std::path::Path;
 
 fn fixtures() -> std::path::PathBuf {
@@ -37,7 +37,13 @@ fn geometry(lay: &Layout) -> String {
         out += &format!("{}\n", dump::shape_tokens(s).join(" "));
     }
     for f in &lay.footprints {
-        out += &format!("fp {} {} {} {:?}\n", f.reference, f.at, f.rotation, f.side);
+        out += &format!(
+            "fp {} {} {} {:?}\n",
+            f.reference,
+            MmPt(f.at),
+            f.rotation,
+            f.side
+        );
         for s in &f.graphics {
             out += &format!("  {}\n", dump::shape_tokens(s).join(" "));
         }
@@ -47,7 +53,7 @@ fn geometry(lay: &Layout) -> String {
             "pad {} {} {} {:?} {:?}\n",
             lay.footprint(p.footprint).reference,
             p.number,
-            p.at,
+            MmPt(p.at),
             p.drill,
             p.net_name
         );

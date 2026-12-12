@@ -45,10 +45,10 @@ fn library_footprint_reads_every_pad_detail() {
     let pad = |n: &str| f.pads.iter().find(|p| p.number == n).unwrap();
     let p1 = pad("1");
     assert_eq!((p1.shape.as_str(), p1.rotation), ("oval", 30.0));
-    assert_eq!(p1.drill, Some(Pt::from_mm(0.8, 1.4)));
-    assert_eq!(p1.details.drill_offset, Some(Pt::from_mm(0.0, 0.2)));
+    assert_eq!(p1.drill, Some(pt_mm(0.8, 1.4)));
+    assert_eq!(p1.details.drill_offset, Some(pt_mm(0.0, 0.2)));
     assert_eq!(p1.details.thermal_bridge_angle, Some(45.0));
-    assert_eq!(pad("2").details.rect_delta, Some(Pt::from_mm(0.0, 0.3)));
+    assert_eq!(pad("2").details.rect_delta, Some(pt_mm(0.0, 0.3)));
     let p3 = &pad("3").details;
     assert_eq!(
         (p3.chamfer_ratio, p3.roundrect_rratio),
@@ -64,7 +64,7 @@ fn library_footprint_reads_every_pad_detail() {
     assert_eq!(fp.zones.len(), 1);
     let z = &fp.zones[0];
     assert_eq!(z.layers, ["F.Cu"]);
-    assert_eq!(z.outline[3], Pt::from_mm(1.4, 1.2));
+    assert_eq!(z.outline[3], pt_mm(1.4, 1.2));
     assert!(z.keepout.contains(&("tracks".into(), "not_allowed".into())));
     let layers: Vec<&str> = fp.graphics.iter().map(|g| g.layer.as_str()).collect();
     assert_eq!(
@@ -213,7 +213,7 @@ fn board_copies_equal_their_library_file() {
             "{} {} at {} rotation {} on the {:?}",
             f.reference,
             f.lib_id,
-            f.at,
+            erc_model::MmPt(f.at),
             f.rotation,
             f.side
         );

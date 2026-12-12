@@ -1,0 +1,16 @@
+[package]
+name = "draw_check"
+description = "Drawing geometry and layout checks: points, boxes, shapes, text boxes from font metrics, overlap sweeps, near-miss alignment"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+
+[features]
+# Serialize and Deserialize on the geometry types
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1.0", default-features = false, features = ["derive", "std"], optional = true }
