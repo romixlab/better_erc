@@ -152,6 +152,15 @@ impl Segment {
         d1.signum() * d2.signum() < 0 && d3.signum() * d4.signum() < 0
     }
 
+    /// Whether the two meet: cross, or one ends on the other
+    pub fn touches(self, o: Segment) -> bool {
+        self.crosses(o)
+            || self.contains(o.a)
+            || self.contains(o.b)
+            || o.contains(self.a)
+            || o.contains(self.b)
+    }
+
     /// The straight distance from `p` to the segment
     pub fn distance_to(self, p: Pt) -> f64 {
         let (a, b) = (self.a, self.b);
@@ -213,6 +222,8 @@ mod tests {
         let s = |a: (i64, i64), b: (i64, i64)| Segment::new(Pt::new(a.0, a.1), Pt::new(b.0, b.1));
         assert!(s((0, 0), (10, 10)).crosses(s((0, 10), (10, 0))));
         assert!(!s((0, 0), (10, 0)).crosses(s((10, 0), (10, 10))));
+        assert!(s((0, 0), (10, 0)).touches(s((10, 0), (10, 10))));
+        assert!(!s((0, 0), (10, 0)).touches(s((11, 0), (11, 10))));
         assert!(s((0, 0), (10, 0)).contains(Pt::new(10, 0)));
         assert!(!s((0, 0), (10, 0)).contains(Pt::new(11, 0)));
         assert_eq!(s((0, 0), (0, 10)).distance(s((3, 0), (3, 10))), 3.0);

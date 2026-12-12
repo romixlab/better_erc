@@ -1,5 +1,4 @@
-//! The sections of a sheet: each heading with its parameter box and the parts nearest below and right of it, and
-//! lines of things that should sit on one row or column
+//! The sections of a sheet: each heading with its parameter box and the parts nearest below and right of it
 
 use super::{HEADING_SIZE, SECTION_REACH, nm};
 use crate::Ctx;
@@ -73,44 +72,6 @@ pub(super) fn sections<'s>(cx: &Ctx, meta: &CheckMeta, scene: &'s Scene) -> Vec<
             out[i].rect = out[i].rect.union(item.rect);
             out[i].items.push(item);
         }
-    }
-    out
-}
-
-/// A row or column with the things that fall just off it
-pub(super) struct Line<'s> {
-    /// Where the line is
-    pub at: i64,
-    pub off: Vec<(i64, &'s Item)>,
-}
-
-/// The lines in a set of positions: values closer than `snap`, chained, form one group, whose line is the value most
-/// of them share, on a tie the lowest with `low_wins`, else the highest. A group all on one line has no finding.
-pub(super) fn line_up<'s>(members: &[(i64, &'s Item)], snap: i64, low_wins: bool) -> Vec<Line<'s>> {
-    let mut sorted = members.to_vec();
-    sorted.sort_by_key(|(v, _)| *v);
-    let mut groups: Vec<Vec<(i64, &Item)>> = Vec::new();
-    for m in sorted {
-        match groups.last_mut() {
-            Some(g) if m.0 - g[g.len() - 1].0 < snap => g.push(m),
-            _ => groups.push(vec![m]),
-        }
-    }
-    let mut out = Vec::new();
-    for group in groups {
-        let mut count: BTreeMap<i64, usize> = BTreeMap::new();
-        for (v, _) in &group {
-            *count.entry(*v).or_default() += 1;
-        }
-        if count.len() < 2 {
-            continue;
-        }
-        let most = *count.values().max().unwrap_or(&0);
-        let tied = count.iter().filter(|(_, c)| **c == most).map(|(v, _)| *v);
-        let at = if low_wins { tied.min() } else { tied.max() };
-        let Some(at) = at else { continue };
-        let off = group.into_iter().filter(|(v, _)| *v != at).collect();
-        out.push(Line { at, off });
     }
     out
 }

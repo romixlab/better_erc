@@ -1,9 +1,10 @@
 //! `DRAW-45` Section headings just off a shared row or column
 
-use super::section::{line_up, sections};
+use super::section::sections;
 use super::{HEADING_SIZE, SECTION_REACH, location, nm, sheet_subject};
 use crate::meta::*;
 use crate::{Ctx, Finding};
+use draw_check::line_up;
 
 use erc_model::Pt;
 

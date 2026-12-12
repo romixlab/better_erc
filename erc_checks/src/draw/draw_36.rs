@@ -2,12 +2,13 @@
 //! or within a window, off a shared column or row by more than zero and less than the snap distance, when one of
 //! them can move onto the other's line and leave a drawing that works
 
-use super::section::{Line, Section, line_up, sections};
+use super::section::{Section, sections};
 use super::{
     ALIGN_REACH, ALIGN_SNAP, ALIGN_WINDOW, HEADING_SIZE, SECTION_REACH, location, nm, sheet_subject,
 };
 use crate::meta::*;
 use crate::{Ctx, Finding};
+use draw_check::{Axis, Line, Mark, Miss, Segment, line_up};
 use erc_analysis::power::{NameRole, read_name};
 use erc_analysis::scene::{Item, ItemKind as K, Scene};
 use erc_model::geometry::{Dir, Rect};
@@ -40,64 +41,6 @@ fn item_key(item: &Item) -> ItemKey<'_> {
     (&item.name, &item.uuid)
 }
 
-/// An axis things line up on
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-enum Axis {
-    /// A column: x is compared
-    X,
-    /// A row: y is compared
-    Y,
-}
-
-impl Axis {
-    fn of(self, p: Pt) -> i64 {
-        match self {
-            Axis::X => p.x,
-            Axis::Y => p.y,
-        }
-    }
-
-    fn name(self) -> &'static str {
-        match self {
-            Axis::X => "x",
-            Axis::Y => "y",
-        }
-    }
-
-    /// What a shared line is called
-    fn line(self) -> &'static str {
-        match self {
-            Axis::X => "column",
-            Axis::Y => "row",
-        }
-    }
-
-    /// `p` moved across the line by `d`: along x for a column, along y for a row
-    fn shifted(self, p: Pt, d: i64) -> Pt {
-        match self {
-            Axis::X => Pt::new(p.x + d, p.y),
-            Axis::Y => Pt::new(p.x, p.y + d),
-        }
-    }
-
-    /// Whether a wire runs the way a move across the line goes: horizontal for a column, vertical for a row
-    fn runs_across(self, w: Seg) -> bool {
-        w.0 != w.1
-            && match self {
-                Axis::X => w.0.y == w.1.y,
-                Axis::Y => w.0.x == w.1.x,
-            }
-    }
-
-    /// How far apart the boxes are across the axis: negative when they run alongside each other
-    fn apart(self, a: Rect, b: Rect) -> i64 {
-        match self {
-            Axis::X => (a.min.y - b.max.y).max(b.min.y - a.max.y),
-            Axis::Y => (a.min.x - b.max.x).max(b.min.x - a.max.x),
-        }
-    }
-}
-
 /// What may line up with what: labels with labels, power symbols with power symbols, tie wires with tie wires,
 /// parts with parts
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -115,7 +58,7 @@ struct Liner<'s> {
     class: Class,
     /// Where the lines come from: an anchor has one, a body its two edges, its centre and its pins, compared like
     /// with like
-    lines: Vec<(u8, Pt)>,
+    lines: Vec<Mark>,
 }
 
 /// The kind of line a pin of a part gives. Parts of different sizes with pins on one line are lined up, so a shared
@@ -169,28 +112,17 @@ fn liners<'s>(scene: &'s Scene, axis: Axis) -> Vec<Liner<'s>> {
     out
 }
 
-/// The smallest non-zero offset between two liners' lines, when no pair of their lines agrees exactly
-fn miss(axis: Axis, a: &Liner, b: &Liner, snap: i64) -> Option<(i64, i64, i64)> {
+/// The smallest non-zero offset between two liners' lines, when no pair of their lines agrees exactly: centres
+/// always count, pins never, edges and anchors unless two parts differ in size across the axis
+fn miss(axis: Axis, a: &Liner, b: &Liner, snap: i64) -> Option<Miss> {
     let span = |l: &Liner| match axis {
         Axis::X => l.item.rect.width(),
         Axis::Y => l.item.rect.height(),
     };
     let like = a.class != Class::Part || span(a) == span(b);
-    let mut best = None;
-    for (ka, pa) in &a.lines {
-        for (_, pb) in b.lines.iter().filter(|(kb, _)| kb == ka) {
-            let (va, vb) = (axis.of(*pa), axis.of(*pb));
-            let off = (va - vb).abs();
-            if off == 0 {
-                return None;
-            }
-            let counts = *ka == CENTRE_LINE || (*ka != PIN_LINE && like);
-            if counts && off < snap && best.is_none_or(|(o, _, _)| off < o) {
-                best = Some((off, va, vb));
-            }
-        }
-    }
-    best
+    axis.miss(&a.lines, &b.lines, snap, |k| {
+        k == CENTRE_LINE || (k != PIN_LINE && like)
+    })
 }
 
 /// One side of a miss: the liner, where it is on the axis, and whether it can move onto the other's line
@@ -265,29 +197,6 @@ fn would_join(scene: &Scene, axis: Axis, a: &Liner, b: &Liner) -> bool {
     sa.0 <= sb.1 && sb.0 <= sa.1
 }
 
-/// A straight piece of wire by its ends
-type Seg = (Pt, Pt);
-
-/// Whether `p` lies on `s`, ends included
-fn on(s: Seg, p: Pt) -> bool {
-    let (a, b) = s;
-    let cross =
-        (b.x - a.x) as i128 * (p.y - a.y) as i128 - (b.y - a.y) as i128 * (p.x - a.x) as i128;
-    cross == 0 && Rect::of(a, b).contains(p)
-}
-
-/// Whether two pieces of wire touch or cross, ends included
-fn touch(p: Seg, q: Seg) -> bool {
-    let side = |a: Pt, b: Pt, c: Pt| {
-        let v =
-            (b.x - a.x) as i128 * (c.y - a.y) as i128 - (b.y - a.y) as i128 * (c.x - a.x) as i128;
-        v.signum()
-    };
-    let (s1, s2) = (side(p.0, p.1, q.0), side(p.0, p.1, q.1));
-    let (s3, s4) = (side(q.0, q.1, p.0), side(q.0, q.1, p.1));
-    (s1 * s2 < 0 && s3 * s4 < 0) || on(p, q.0) || on(p, q.1) || on(q, p.0) || on(q, p.1)
-}
-
 /// Whether a liner moved across its line by `d` leaves a drawing that works. A wire takes the wires joined at its
 /// ends along, stretched or shortened; a label or a power symbol slides along its wire or stretches it. The move
 /// fails when it would bend a wire at a label or power symbol, drag a wire off a part's pin or a sheet pin (that
@@ -306,8 +215,8 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
         Class::Wire => g.wires.iter().position(|w| w.uuid == l.item.uuid),
         _ => None,
     };
-    let seg = |i: &usize| (g.wires[*i].a, g.wires[*i].b);
-    let rest: Vec<Seg> = tie
+    let seg = |i: &usize| g.wires[*i].segment();
+    let rest: Vec<Segment> = tie
         .wires
         .iter()
         .filter(|i| Some(**i) != moving)
@@ -328,22 +237,22 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
                 .any(|(r, pin)| pin.at == p && !g.symbols[r.symbol].power);
             part_pin || g.sheets.iter().flat_map(|s| &s.pins).any(|sp| sp.at == p)
         };
-        if fixed(w.0) || fixed(w.1) {
+        if fixed(w.a) || fixed(w.b) {
             return false;
         }
-        pieces.push((axis.shifted(w.0, d), axis.shifted(w.1, d)));
-        for e in [w.0, w.1] {
+        pieces.push(Segment::new(axis.shifted(w.a, d), axis.shifted(w.b, d)));
+        for e in [w.a, w.b] {
             let to = axis.shifted(e, d);
-            let joined = rest.iter().any(|s| on(*s, e));
-            let covered = rest.iter().any(|s| on(*s, e) && on(*s, to));
+            let joined = rest.iter().any(|s| s.contains(e));
+            let covered = rest.iter().any(|s| s.contains(e) && s.contains(to));
             let stub = joined && !covered;
             if stub {
-                pieces.push((e, to));
+                pieces.push(Segment::new(e, to));
             }
             ends.push((to, 1 + usize::from(stub) + pins_at(e)));
         }
         let labels = tie.labels.iter().map(|i| &g.labels[*i]);
-        for lb in labels.filter(|lb| on(w, lb.at)) {
+        for lb in labels.filter(|lb| w.contains(lb.at)) {
             let mut items = scene.items.iter();
             let item = items.find(|it| it.kind == K::Label && it.uuid == lb.uuid);
             carried.extend(item.map(|it| shift(it.rect)));
@@ -351,12 +260,12 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
     } else {
         let p = l.lines[0].1;
         let to = axis.shifted(p, d);
-        if !rest.iter().any(|s| axis.runs_across(*s) && on(*s, p)) {
+        if !rest.iter().any(|s| axis.runs_across(*s) && s.contains(p)) {
             return false;
         }
-        let covered = rest.iter().any(|s| on(*s, p) && on(*s, to));
+        let covered = rest.iter().any(|s| s.contains(p) && s.contains(to));
         if !covered {
-            pieces.push((p, to));
+            pieces.push(Segment::new(p, to));
         }
         let pin = usize::from(l.class == Class::Power);
         ends.push((to, pin + usize::from(!covered)));
@@ -366,10 +275,10 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
         let wires: usize = rest
             .iter()
             .map(|s| {
-                if p == s.0 || p == s.1 {
+                if p == s.a || p == s.b {
                     1
                 } else {
-                    2 * usize::from(on(*s, p))
+                    2 * usize::from(s.contains(p))
                 }
             })
             .sum();
@@ -379,28 +288,25 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
     }
     let own_wire = |i: usize| tie.wires.contains(&i);
     // Another tie's pin anywhere on it, its own pin anywhere but at an end, or wire over a pin's stub
-    let over_pin = |piece: Seg| {
+    let over_pin = |piece: Segment| {
         let mut pins = scene.pins();
         pins.any(|(r, pin)| {
             let (sx, sy) = pin.outward.step();
             let back = |k: i64| Pt::new(pin.at.x - sx * k, pin.at.y - sy * k);
-            let end = pin.at == piece.0 || pin.at == piece.1;
-            let point = on(piece, pin.at) && (!end || !tie.pins.contains(&r));
-            point || (pin.length > 1 && touch(piece, (back(1), back(pin.length))))
+            let end = pin.at == piece.a || pin.at == piece.b;
+            let point = piece.contains(pin.at) && (!end || !tie.pins.contains(&r));
+            point || (pin.length > 1 && piece.touches(Segment::new(back(1), back(pin.length))))
         })
     };
-    let other_label = |piece: Seg| {
+    let other_label = |piece: Segment| {
         let mut labels = g.labels.iter().enumerate();
-        labels.any(|(i, lb)| !tie.labels.contains(&i) && on(piece, lb.at))
+        labels.any(|(i, lb)| !tie.labels.contains(&i) && piece.contains(lb.at))
     };
     let own = l.item.tie.expect("a tie, looked up above");
     let clear = pieces.into_iter().all(|piece| {
         let mut wires = g.wires.iter().enumerate();
-        let crosses = wires.any(|(i, w)| !own_wire(i) && touch(piece, (w.a, w.b)));
-        !crosses
-            && !over_pin(piece)
-            && !other_label(piece)
-            && !blocked(scene, own, Rect::of(piece.0, piece.1))
+        let crosses = wires.any(|(i, w)| !own_wire(i) && piece.touches(w.segment()));
+        !crosses && !over_pin(piece) && !other_label(piece) && !blocked(scene, own, piece.bbox())
     });
     clear && carried.into_iter().all(|r| !blocked(scene, own, r))
 }
@@ -527,7 +433,7 @@ fn ladder_finding(
     scene: &Scene,
     section: &Section,
     ladder: &Ladder,
-    line: &Line,
+    line: &Line<&Item>,
 ) -> Finding {
     let sheet = sheet_subject(cx, scene);
     let n = ladder.axis.name();
@@ -801,7 +707,7 @@ impl Check for Draw36 {
                         if apart > window && !same_side {
                             continue;
                         }
-                        let Some((off, va, vb)) = miss(axis, a, b, snap) else {
+                        let Some(Miss { off, a: va, b: vb }) = miss(axis, a, b, snap) else {
                             continue;
                         };
                         if a.class != Class::Part && would_join(scene, axis, a, b) {

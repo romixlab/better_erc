@@ -18,6 +18,7 @@ import = ["dep:erc_import", "erc_model/fs"]
 erc_import = { path = "../erc_import", optional = true }
 anstyle = "1"
 erc_analysis = { path = "../erc_analysis" }
+draw_check = { path = "../draw_check" }
 erc_model = { path = "../erc_model" }
 erc_parts = { path = "../erc_parts" }
 inventory = "0.3"

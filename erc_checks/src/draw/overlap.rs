@@ -6,10 +6,10 @@ use super::{
 };
 use crate::meta::CheckMeta;
 use crate::{Ctx, Finding};
+use draw_check::{overlap_area, shortfall, sweep};
 use erc_analysis::scene::{Item, ItemKind as K, Scene};
-use erc_model::geometry::{Rect, Shape};
+use erc_model::geometry::Shape;
 use std::borrow::Cow;
-use std::collections::BTreeMap;
 
 /// Whether a pair can never be a finding: two wires, two pins, two things of one symbol as the library drew them,
 /// a wire on the thing it connects to (a part's pin, a sheet's pin; not the body of a one-pin symbol, whose wire
@@ -134,30 +134,24 @@ fn pairs<'s>(
     scene: &'s Scene<'_>,
     mut hit: impl FnMut(&Item, &Item) -> Option<i64>,
 ) -> Vec<(&'s Item, &'s Item, i64)> {
-    let mut found: BTreeMap<(usize, usize), (&Item, &Item, i64)> = BTreeMap::new();
-    let key = |i: usize, item: &Item| {
-        if item.kind == K::Wire {
-            // Past every item index, one key per tie
-            scene.items.len() + item.tie.unwrap_or(0)
+    let items = &scene.items;
+    let group = |i: usize| {
+        if items[i].kind == K::Wire {
+            // Past every item index, one group per tie
+            items.len() + items[i].tie.unwrap_or(0)
         } else {
             i
         }
     };
-    for (i, a) in scene.items.iter().enumerate() {
-        for (j, b) in scene.items.iter().enumerate().skip(i + 1) {
-            if exempt(scene, a, b) {
-                continue;
-            }
-            let Some(score) = hit(a, b) else { continue };
-            let k = (key(i, a), key(j, b));
-            let k = (k.0.min(k.1), k.0.max(k.1));
-            let e = found.entry(k).or_insert((a, b, score));
-            if score > e.2 {
-                *e = (a, b, score);
-            }
-        }
-    }
-    found.into_values().collect()
+    let hits = sweep(
+        items.len(),
+        group,
+        |a, b| exempt(scene, &items[a], &items[b]),
+        |a, b| hit(&items[a], &items[b]),
+    );
+    hits.into_iter()
+        .map(|h| (&items[h.a], &items[h.b], h.score))
+        .collect()
 }
 
 /// `DRAW-7`: a wire through a body, a power symbol or a pin stub it is not on. `DRAW-9`: every other bare overlap
@@ -167,7 +161,7 @@ pub(super) fn bare<'s>(scene: &'s Scene, wire_through: bool) -> Vec<(&'s Item, &
 
 /// What of `a` counts against `b`: a text box wholly around `b`, or against a wire, only its text (the border marks
 /// what the note covers), a body its drawn shapes, anything else its box; `None` when nothing does
-fn outline<'a>(a: &'a Item, b: &Item) -> Option<Cow<'a, [Shape]>> {
+fn outline<'a>(a: &'a Item, b: &Item) -> Option<Outline<'a>> {
     if a.kind == K::TextBox && (a.rect.encloses(b.rect) || b.kind.is_wire()) {
         return a.text.map(|t| Cow::Owned(vec![Shape::Box(t)]));
     }
@@ -178,23 +172,16 @@ fn outline<'a>(a: &'a Item, b: &Item) -> Option<Cow<'a, [Shape]>> {
     }
 }
 
-/// How far apart the two items are, as [`Shape::separation`] measures it, when it is under `limit`: negative when
-/// they share area. The boxes go first: they are never farther apart than what is drawn in them.
-fn separation(a: &Item, b: &Item, limit: i64) -> Option<i64> {
+/// What of an item counts against another, as [`outline`] gives it
+type Outline<'a> = Cow<'a, [Shape]>;
+
+/// The outlines of two items whose boxes are closer than `limit`: their boxes are never closer than what is drawn
+/// in them
+fn outlines<'a>(a: &'a Item, b: &'a Item, limit: i64) -> Option<(Outline<'a>, Outline<'a>)> {
     if a.rect.separation(b.rect) >= limit {
         return None;
     }
-    let (sa, sb) = (outline(a, b)?, outline(b, a)?);
-    let mut best = i64::MAX;
-    for x in sa.iter() {
-        let bx = x.bbox();
-        for y in sb.iter() {
-            if bx.separation(y.bbox()) < best.min(limit) {
-                best = best.min(x.separation(y));
-            }
-        }
-    }
-    (best < limit).then_some(best)
+    Some((outline(a, b)?, outline(b, a)?))
 }
 
 /// The shared area of a pair that is not exempt, for `DRAW-7` when `wire_through`, else for `DRAW-9`
@@ -204,10 +191,8 @@ pub(super) fn bare_hit(a: &Item, b: &Item, wire_through: bool) -> Option<i64> {
     if by_wire != wire_through || in_free_room(a, b) {
         return None;
     }
-    separation(a, b, 0)?;
-    let reach = |x: &Item, y: &Item| outline(x, y)?.iter().map(Shape::bbox).reduce(Rect::union);
-    let shared = reach(a, b)?.intersection(reach(b, a)?);
-    Some(shared.map_or(1, |i| i.width().max(1) * i.height().max(1)))
+    let (sa, sb) = outlines(a, b, 0)?;
+    overlap_area(&sa, &sb)
 }
 
 /// How much room two parts need between them (`drawing.clearance.spacing`)
@@ -292,8 +277,8 @@ pub(super) fn close_hit(scene: &Scene, m: Margins, a: &Item, b: &Item) -> Option
     }
     let (ma, mb) = m.between(a, b);
     let (a, b) = (room_of(a, b)?, room_of(b, a)?);
-    let apart = separation(&a, &b, ma + mb)?;
-    (apart >= 0).then_some(ma + mb - apart)
+    let (sa, sb) = outlines(&a, &b, ma + mb)?;
+    shortfall(&sa, &sb, (ma, mb))
 }
 
 /// A label beside a wire of its own net: it names that wire, closeness says nothing wrong
