@@ -2,9 +2,9 @@
 
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_analysis::feed::LinkKind;
+use erc_analysis::graph::{net_parts, part_nets};
 use erc_analysis::power::{GroundKind, NameRole, PowerSignal, read_name};
-use erc_model::{NetId, NetKind, PartId};
+use erc_model::{NetId, NetKind, PartClass, PartId};
 
 pub struct Wire14;
 
@@ -86,15 +86,14 @@ pub(crate) fn inverted_output(cx: &Ctx, part: PartId) -> Option<NetId> {
     cx.power_tree().of_part(part).find_map(|c| {
         let net = c.output?;
         let node = c.switch_node?;
-        let to_ground = cx
-            .feeds()
-            .links_at(node)
-            .filter(|l| l.kind == LinkKind::Inductor)
-            .filter_map(|l| l.other(node))
+        // The supply graph has no links to ground
+        let to_ground = net_parts(cx.board(), &[node])
+            .into_iter()
+            .filter(|p| cx.fitted(*p) && cx.classes().get(*p) == PartClass::Inductor)
+            .flat_map(|p| part_nets(cx.board(), p))
             .any(|far| far != net && power.is_ground(far));
-        let inverts = to_ground
-            && c.power_input != Some(net)
-            && power.volts(net).is_none_or(|v| v <= 0.0);
+        let inverts =
+            to_ground && c.power_input != Some(net) && power.volts(net).is_none_or(|v| v <= 0.0);
         inverts.then_some(net)
     })
 }

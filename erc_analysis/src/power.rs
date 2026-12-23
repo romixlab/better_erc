@@ -578,10 +578,10 @@ impl Power {
                 | PartClass::Fuse { .. }
                 | PartClass::NetTie => from_rail.then_some("a part that passes a rail on"),
                 // An array has other resistors, whose rails say nothing about this net
-                PartClass::Resistor => (from_rail
-                    && far.len() == 1
-                    && value.is_some_and(|ohms| ohms <= MAX_FEED_OHMS))
-                .then_some("a part that passes a rail on"),
+                PartClass::Resistor => {
+                    (from_rail && far.len() == 1 && value.is_some_and(|ohms| ohms <= MAX_FEED_OHMS))
+                        .then_some("a part that passes a rail on")
+                }
                 PartClass::Jumper | PartClass::Switch { .. } => {
                     (from_rail && far.len() <= 2 && feeds_out(board, classes, net))
                         .then_some("a part that passes a rail on")

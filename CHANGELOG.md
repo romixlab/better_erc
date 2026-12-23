@@ -74,6 +74,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `CLK-1`: A 32 kHz crystal does not count as the clock of USB or CAN.
 - `CONN-3`: `D+` and `D-` are read as the bus lines of RS-485 transceivers.
 - `NET-13`: Parts of linked boards are classed by their own designator, not by the board's name.
+- `NET-13`: Checks over a board link no longer count the mated connector as a part on the net.
+- `NET-13`: Differential pairs are found on nets joined over a board link.
 - `IO-1`: Antennas are no longer reported as floating inputs.
 - `BOOT-6`: On linked boards a mated connector alone is no way out for the bootloader.
 - `WIRE-14`: The ground pin of an inverting buck on its negative output is not reported.

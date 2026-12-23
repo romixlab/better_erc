@@ -24,7 +24,16 @@ static META: CheckMeta = CheckMeta {
 const NAMES_MAX: usize = 6;
 
 /// Values that say a part is not fitted, as its DNP flag does
-const NOT_FITTED: [&str; 8] = ["DNP", "DNF", "DNM", "DNI", "NF", "NP", "NOPOP", "NOT FITTED"];
+const NOT_FITTED: [&str; 8] = [
+    "DNP",
+    "DNF",
+    "DNM",
+    "DNI",
+    "NF",
+    "NP",
+    "NOPOP",
+    "NOT FITTED",
+];
 
 /// What disagrees, one finding each
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
