@@ -17,6 +17,12 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `HS-8`: Protection parts on one line are added up and compared with the limit together.
 - `ETH-14`: A strap that the PHY needs, such as RX_CTRL of the DP83867, without a resistor is reported.
 - `USB-13`: A pin behind several resistors in series from VBUS is judged.
+- `RAIL-3`: Reports linked boards that name one joined net for different voltages.
+
+### Changed
+
+- `NET-5`: A name such as `DATA_5V` makes a rail only when something on the net is a supply.
+- `NET-13`: A joined rail takes its voltage from the first linked board that names one; the inspector shows which.
 
 ### Fixed
 

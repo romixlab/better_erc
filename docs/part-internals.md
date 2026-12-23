@@ -171,7 +171,7 @@ Two checks read the mated pins before the link joins them, each pin on its own b
 - `CONN-13` reports a link where a supply meets ground, a supply of another voltage, or a signal on the other board, in every orientation of a `mate` family. When another pairing has no such clash (the pin order reversed, the two rows of a two-row connector swapped, its columns reversed), the finding names it: a pinout drawn as seen from the wrong side shows this way.
 - `CONN-14` does the same for a link over a flat cable, and names the cable type and connector sides the pin order rests on.
 
-A signal on ground is not a clash, because a detect or strap pin does that on purpose. A net that only passes between connectors, such as a fixture's wire from one link to another, carries whatever its far ends carry, so it is not judged on its own.
+A signal on ground is not a clash, because a detect or strap pin does that on purpose. A net that only passes between connectors, such as a fixture's wire from one link to another, carries whatever its far ends carry, so it is not judged on its own. When its far ends name it for different voltages, `RAIL-3` reports it.
 
 ### Place a board on a fixture's needles
 
