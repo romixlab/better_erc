@@ -1,8 +1,12 @@
 //! The I2C bus recogniser (the first piece of NET-4), ported from `erc_core`'s `i2c.rs` onto the board model.
 //!
-//! - A bus is a pair of nets named alike with `SCL` and `SDA` in the same place (`/SCL1_3V3` and `/SDA1_3V3` make
-//!   bus `/I2C1_3V3`). A net joined over a link pairs by any of its names. Pin roles will replace the names as the
-//!   source (NET-7).
+//! - A bus is a pair of nets named alike with `SCL` and `SDA` in the same place, in any case (`/SCL1_3V3` and
+//!   `/SDA1_3V3` make bus `/I2C1_3V3`), or with a clock and a data word beside `I2C` (`/I2C1_CLK` and `/I2C1_DAT`). A
+//!   net joined over a link pairs by any of its names (`by_name`).
+//! - Two nets that no name pairs are a bus when a part has its SCL pin on one and its SDA pin on the other
+//!   (`by_pins`). Such a bus is named after both nets, `/CLOCK+/DATA`.
+//! - A pair whose names or pins leave it open whether it is I2C (SMBus names, pins that serve SPI too) is no bus. A
+//!   note names it with the reason.
 //! - Its pull-up is a pair of resistors, one from each line, meeting on one net (the rail). Further resistors
 //!   from a line to that rail are redundant pull-ups.
 //! - The other parts on the lines are devices (ICs), connectors, test points, translators (a translator IC, bus
@@ -23,10 +27,13 @@ use crate::graph::{
     net_chains, net_degree, net_parts, part_nets, part_nets_except_pins, parts_connected,
 };
 use crate::power::{NameRole, read_name};
-use erc_model::system::JOIN;
+use erc_model::part_data::McuPins;
 use erc_model::{Board, NetId, NetKind, PartId, View};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
+
+mod by_name;
+mod by_pins;
 
 /// Index of a bus in [`I2cBuses::buses`]
 pub type BusIdx = usize;
@@ -34,7 +41,8 @@ pub type BusIdx = usize;
 /// One I2C bus: a pair of SCL and SDA nets
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct I2cBus {
-    /// `/I2C1_3V3` from `/SCL1_3V3`, or `<bus>_to_<part>` for a bus found behind a tie
+    /// `/I2C1_3V3` from `/SCL1_3V3`, `<bus>_to_<part>` for a bus found behind a tie, or `<SCL net>+<SDA net>` for a
+    /// bus found by the pins on it
     pub name: String,
     pub scl: NetId,
     pub sda: NetId,
@@ -104,7 +112,8 @@ pub struct I2cBuses {
     pub direct_segments: Vec<BTreeSet<BusIdx>>,
     /// Buses joined by ties or translators: one logical bus each
     pub same_bus_segments: Vec<BTreeSet<BusIdx>>,
-    /// What the recogniser could not place (DIAG-1): a part on a bus whose role is not known
+    /// What the recogniser could not place (DIAG-1): a part on a bus whose role is not known, and a pair of nets that
+    /// may be a bus, with what leaves it open
     pub notes: Vec<String>,
 }
 
@@ -116,10 +125,17 @@ impl I2cBuses {
 
     /// Finds the I2C buses of `view`: the parts its variant fits
     pub fn on(view: View, classes: &PartClasses) -> I2cBuses {
+        I2cBuses::with_mcu(view, classes, &McuPins::default())
+    }
+
+    /// Finds the I2C buses of `view` with what the vendor's data says of its MCU pins, which tells I2C from SPI where
+    /// a part's pins serve both
+    pub fn with_mcu(view: View, classes: &PartClasses, mcu: &McuPins) -> I2cBuses {
         Recogniser {
             board: view.board,
             view,
             classes,
+            mcu,
         }
         .run()
     }
@@ -162,19 +178,37 @@ impl I2cBuses {
     }
 }
 
+/// The two lines of a bus, as positions in the list of nets or pins they were found in, and the bus's name
+#[derive(Debug, PartialEq)]
+struct Lines {
+    name: String,
+    scl: usize,
+    sda: usize,
+}
+
 struct Recogniser<'a> {
     board: &'a Board,
     view: View<'a>,
     classes: &'a PartClasses,
+    mcu: &'a McuPins,
 }
 
 impl Recogniser<'_> {
     fn run(&self) -> I2cBuses {
-        let mut buses = self.find_buses();
+        let nets: Vec<&str> = self.board.nets.iter().map(|n| n.name.as_str()).collect();
+        let named = by_name::pairs(&nets);
+        let mut buses = self.buses_of(named.sure);
         self.find_interconnects(&mut buses);
+        // After the ties, so that the unnamed nets behind a tie keep the name of its bus
+        let pinned = by_pins::pairs(self, &buses, named.unsure);
+        if !pinned.sure.is_empty() {
+            buses.extend(self.buses_of(pinned.sure));
+            self.find_interconnects(&mut buses);
+        }
         self.find_translators(&mut buses);
         let mut out = I2cBuses {
             buses,
+            notes: pinned.not_judged,
             ..I2cBuses::default()
         };
         self.collect_segments(&mut out);
@@ -235,14 +269,14 @@ impl Recogniser<'_> {
             .and_then(|p| p.net)
     }
 
-    /// A bus for every pair of nets named alike with `SCL` and `SDA`
-    fn find_buses(&self) -> Vec<I2cBus> {
-        let nets: Vec<&str> = self.board.nets.iter().map(|n| n.name.as_str()).collect();
-        let bus = |l: Lines| {
-            let [scl, sda] = [l.scl, l.sda].map(NetId::from_index);
-            self.bus(l.name, scl, sda)
-        };
-        lines_by_name(&nets).into_iter().map(bus).collect()
+    fn buses_of(&self, pairs: Vec<Lines>) -> Vec<I2cBus> {
+        pairs
+            .into_iter()
+            .map(|l| {
+                let [scl, sda] = [l.scl, l.sda].map(NetId::from_index);
+                self.bus(l.name, scl, sda)
+            })
+            .collect()
     }
 
     /// A bus on two nets with its pull-ups and parts
@@ -506,71 +540,6 @@ pub fn rail_goes_nowhere(board: &Board, classes: &PartClasses, pu: &PullUp) -> b
     }
 }
 
-/// The two nets of a bus, as positions in the list of nets, and the bus's name
-#[derive(Debug, PartialEq)]
-struct Lines {
-    name: String,
-    scl: usize,
-    sda: usize,
-}
-
-/// The pairs of nets named alike with `SCL` and `SDA`, in the order of their SCL nets.
-///
-/// A net joined over a link has a name of each board (`/SCL = sensor/SCL`), and any of them can make the pair: the
-/// first that does names the bus. Each net is in one pair at most. Where two SCL nets match one SDA net (lines crossed
-/// at a connector), the SCL net that matches by its earlier name has it, and the other pairs by a later name or is no
-/// bus.
-fn lines_by_name(nets: &[&str]) -> Vec<Lines> {
-    let mut by_name: BTreeMap<&str, (usize, usize)> = BTreeMap::new();
-    for (net, name) in nets.iter().enumerate() {
-        for (rank, member) in name.split(JOIN).enumerate() {
-            by_name.entry(member).or_insert((net, rank));
-        }
-    }
-    // Sorted by how early in its net's name each half is: the best match first
-    let mut matches: BTreeMap<(usize, usize, usize), Lines> = BTreeMap::new();
-    for (scl, name) in nets.iter().enumerate() {
-        for (rank, member) in name.split(JOIN).enumerate() {
-            let Some((prefix, suffix)) = member.split_once("SCL") else {
-                continue;
-            };
-            let Some((sda, sda_rank)) = by_name.get(format!("{prefix}SDA{suffix}").as_str()) else {
-                continue;
-            };
-            // SCL and SDA shorted over a link are no bus
-            if *sda == scl {
-                continue;
-            }
-            let name = collapse_underscores(&format!("{prefix}I2C{suffix}"));
-            let lines = Lines {
-                name,
-                scl,
-                sda: *sda,
-            };
-            matches.insert((rank, *sda_rank, scl), lines);
-        }
-    }
-    let mut taken = BTreeSet::new();
-    let mut pairs: BTreeMap<usize, Lines> = BTreeMap::new();
-    for lines in matches.into_values() {
-        if !taken.contains(&lines.scl) && !taken.contains(&lines.sda) {
-            taken.extend([lines.scl, lines.sda]);
-            pairs.insert(lines.scl, lines);
-        }
-    }
-    pairs.into_values().collect()
-}
-
-fn collapse_underscores(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for c in s.chars() {
-        if !(c == '_' && out.ends_with('_')) {
-            out.push(c);
-        }
-    }
-    out
-}
-
 pub(crate) struct UnionFind(Vec<usize>);
 
 impl UnionFind {
@@ -606,72 +575,6 @@ impl UnionFind {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn names() {
-        assert_eq!(collapse_underscores("/I2C1__3V3"), "/I2C1_3V3");
-        assert_eq!(collapse_underscores("/_I2C_"), "/_I2C_");
-    }
-
-    /// The pairs among `nets` as `bus: SCL net + SDA net`
-    fn paired(nets: &[&str]) -> Vec<String> {
-        let shown = |l: Lines| format!("{}: {} + {}", l.name, nets[l.scl], nets[l.sda]);
-        lines_by_name(nets).into_iter().map(shown).collect()
-    }
-
-    #[test]
-    fn lines_of_one_board() {
-        assert_eq!(
-            paired(&["/SDA1", "/SCL2", "/SCL1", "/SDA2", "/SCL_ALONE", "GND"]),
-            ["/I2C2: /SCL2 + /SDA2", "/I2C1: /SCL1 + /SDA1"]
-        );
-    }
-
-    #[test]
-    fn lines_joined_over_a_link() {
-        let both = ["/SCL = sensor/SCL", "/SDA = sensor/SDA"];
-        assert_eq!(
-            paired(&both),
-            ["/I2C: /SCL = sensor/SCL + /SDA = sensor/SDA"]
-        );
-        // The host names one of the two otherwise, or neither
-        for nets in [
-            ["/SCL = sensor/SCL", "/DATA = sensor/SDA"],
-            ["/CLOCK = sensor/SCL", "/SDA = sensor/SDA"],
-            ["/CLOCK = sensor/SCL", "/DATA = sensor/SDA"],
-        ] {
-            assert_eq!(
-                paired(&nets),
-                [format!("sensor/I2C: {} + {}", nets[0], nets[1])]
-            );
-        }
-        // The module says nothing of I2C
-        assert_eq!(
-            paired(&["/SCL = sensor/IO1", "/SDA"]),
-            ["/I2C: /SCL = sensor/IO1 + /SDA"]
-        );
-        assert!(paired(&["/SCL = sensor/IO1", "/IO2 = sensor/SDA"]).is_empty());
-        assert!(paired(&["/SCL = /SDA = sensor/SCL"]).is_empty());
-    }
-
-    #[test]
-    fn two_clocks_for_one_data_line() {
-        // SDA goes to the wrong bus of the host: each host bus keeps its own data line
-        assert_eq!(
-            paired(&["/SCL1 = sensor/SCL", "/SCL2", "/SDA1", "/SDA2 = sensor/SDA"]),
-            [
-                "/I2C1: /SCL1 = sensor/SCL + /SDA1",
-                "/I2C2: /SCL2 + /SDA2 = sensor/SDA"
-            ]
-        );
-        // Without a data line of its own the first clock is no bus, in either order of the nets
-        for nets in [
-            ["/SCL1 = sensor/SCL", "/SCL2", "/SDA2 = sensor/SDA"],
-            ["/SDA2 = sensor/SDA", "/SCL2", "/SCL1 = sensor/SCL"],
-        ] {
-            assert_eq!(paired(&nets), ["/I2C2: /SCL2 + /SDA2 = sensor/SDA"]);
-        }
-    }
 
     #[test]
     fn union_find() {

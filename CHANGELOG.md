@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `CONN-21`: Linked boards whose mated pins join two different signals, or a signal and ground, are reported.
 - `VIEW-10`: The Boards view marks mated pins that join two different signals, or a signal and ground, in amber.
 - `NET-13`: `SystemMap::members` lists every board's net behind a joined net.
+- `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pin names.
 
 ### Changed
 
@@ -38,6 +39,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `VIEW-42`: The page of MCU pins and the checks read ROM bootloader pins from one module.
 - `TOOL-6`: Opening a project in the app analyses its boards once instead of twice.
 - `TOOL-6`: Files picked together, such as an Altium schematic and its board, are not imported again while unchanged.
+- `I2C-8`, `I2C-21`: The capacitance behind a pass-transistor translator counts.
+- `I2C-13`: Raised lows are followed through the channels of a multiplexer.
 
 ### Fixed
 
@@ -49,6 +52,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `LIB-3`: MOSFET pins named S1, G1, D1 of a dual part are accepted.
 - `NET-28`: Pins `D+` and `D-` of an RS-485 transceiver are read as its bus lines, not as USB.
 - `NET-10`: Parallel elements of a resistor array or dual MOSFET count each, a four-terminal shunt once.
+- `I2C-8`: No pull-up is suggested that a device cannot pull low.
 
 ## [0.20.1] - 2026-12-23
 
