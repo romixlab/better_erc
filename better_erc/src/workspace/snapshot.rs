@@ -20,6 +20,7 @@ use erc_analysis::power_tree::PowerTree;
 use erc_analysis::value::Values;
 use erc_calc::ProjectFacts;
 use erc_checks::engine::{self, Analysed};
+use erc_checks::mated::Carried;
 use erc_checks::project_file::edit::{Edit, EditError, Seen};
 use erc_checks::project_file::{self, ProjectFile};
 use erc_checks::{CheckError, CheckRun, Config, Ctx, Project, RunOptions};
@@ -54,8 +55,8 @@ pub struct Snapshot {
     pub run: Result<Arc<CheckRun>, Arc<CheckError>>,
     /// What is analysed as one circuit: the linked boards together, else each board
     pub circuits: Vec<Circuit>,
-    /// With links, each board analysed by itself: what a connector pin carries before it is plugged in
-    pub(super) alone: Vec<Alone>,
+    /// What the pins of linked connectors carry on their own board; a pin that is not in it: not known
+    pub(super) carried: BTreeMap<(BoardId, PinId), Carried>,
     pub(super) names: Names,
     /// What the project file says; `None` without one
     pub project_file: Option<Arc<ProjectFile>>,
@@ -112,13 +113,6 @@ pub struct Analyses {
     pub i2c_devices: Vec<I2cDevice>,
 }
 
-/// A linked board analysed without the others
-#[derive(Clone, Debug)]
-pub(super) struct Alone {
-    pub classes: PartClasses,
-    pub power: Power,
-}
-
 impl Snapshot {
     /// Checks and analyses an opened project; the generation is set when it is published
     pub(super) fn of(name: &ProjectName, project: Project, spec: &OpenSpec) -> Snapshot {
@@ -135,7 +129,7 @@ impl Snapshot {
             names: Names::new(&kept.design),
             own_boards,
             circuits: kept.circuits,
-            alone: kept.alone,
+            carried: kept.carried,
             design: kept.design,
             run: run.map(Arc::new).map_err(Arc::new),
             dir: project.dir,
@@ -475,25 +469,29 @@ fn without_run(project: &Project, run: &RunOptions) -> Kept {
 struct Kept {
     design: Arc<Design>,
     circuits: Vec<Circuit>,
-    alone: Vec<Alone>,
+    carried: BTreeMap<(BoardId, PinId), Carried>,
 }
 
 impl Kept {
     fn of(analysed: &Analysed) -> Self {
         let design = Arc::new(analysed.design.clone());
-        let alone = |cx: &Ctx| Alone {
-            classes: cx.classes().clone(),
-            power: cx.power().clone(),
-        };
         Self {
             circuits: circuits(analysed, &design),
-            alone: match analysed.system {
-                Some(_) => analysed.boards.iter().map(alone).collect(),
-                None => Vec::new(),
-            },
+            carried: carried(analysed),
             design,
         }
     }
+}
+
+/// What the pins of the connectors at both ends of each link carry before they are plugged in
+fn carried(analysed: &Analysed) -> BTreeMap<(BoardId, PinId), Carried> {
+    let ends = analysed.design.links.iter().flat_map(|l| [l.a, l.b]);
+    let pins = ends.flat_map(|(board, part)| {
+        let cx = &analysed.boards[board.index()];
+        let pins = cx.board().part(part).pins.iter();
+        pins.filter_map(move |pin| Some(((board, *pin), Carried::of(cx, *pin)?)))
+    });
+    pins.collect()
 }
 
 /// The linked boards as one circuit, or each board as one; `design` is the analysed one

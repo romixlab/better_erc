@@ -1,6 +1,7 @@
 //! The workspace: linked projects and one alone, reloads that never show half a change, item references, queries.
 
 use better_erc::checks::Severity;
+use better_erc::checks::mated::Meeting;
 use better_erc::model::layout::PadId;
 use better_erc::model::{BoardId, LabelId, NetId, PartId, PinId, SheetId, Subject};
 use better_erc::workspace::query::{FindingRow, NetDetail, PowerGraph, Supply, SwitchOff, arrange};
@@ -356,7 +357,7 @@ fn queries_over_linked_boards() {
         plugged
             .rows
             .iter()
-            .all(|r| r.host.number == r.far.number && !r.clash)
+            .all(|r| r.host.number == r.far.number && r.meeting == Meeting::Fits)
     );
     assert!(plugged.unpaired.is_empty());
 
@@ -372,6 +373,48 @@ fn queries_over_linked_boards() {
     let some: usize = about.iter().map(|g| g.findings.len()).sum();
     assert!(0 < some && some < all, "{some} of {all}");
     assert!(system.not_checked().is_empty());
+}
+
+/// How the pins of `host` meet those of the other board: the pin's number with how it goes, but those that fit
+fn wrong(design: &str, host: &str) -> Vec<(String, Meeting)> {
+    let (workspace, _events) = unwatched();
+    let name = workspace.open(OpenSpec::new(fixture(design)));
+    loaded(&workspace, &name);
+    let links = workspace.select(&Scope::System(name)).links();
+    let link = links.iter().find(|l| l.host.part.name == host).unwrap();
+    let rows = link.orientations[0].rows.iter();
+    rows.filter(|r| r.meeting != Meeting::Fits)
+        .map(|r| (r.host.number.clone(), r.meeting))
+        .collect()
+}
+
+#[test]
+fn the_rows_of_a_link_say_what_its_checks_do() {
+    let (supply, signals) = (Meeting::Supply, Meeting::Signals);
+    let of = |rows: &[(&str, Meeting)]| -> Vec<(String, Meeting)> {
+        rows.iter().map(|(n, m)| ((*n).to_owned(), *m)).collect()
+    };
+    let mezzanine = [
+        ("1", supply),
+        ("2", supply),
+        ("3", signals),
+        ("4", signals),
+        ("5", signals),
+        ("6", signals),
+        ("7", supply),
+        ("8", supply),
+    ];
+    assert_eq!(wrong("conn-13_mirrored_mezzanine", "J1"), of(&mezzanine));
+    let swapped = [
+        ("3", signals),
+        ("4", signals),
+        ("5", signals),
+        ("6", signals),
+    ];
+    assert_eq!(wrong("conn-21_swapped_signals", "J1"), of(&swapped));
+    // A detect pin on ground
+    let panel = wrong("conn-21_swapped_signals", "J2");
+    assert!(panel.is_empty(), "{panel:?}");
 }
 
 /// The boards and what they are together show also when the checks could not run

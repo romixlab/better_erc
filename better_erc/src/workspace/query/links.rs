@@ -3,13 +3,14 @@
 use super::{Named, Selected, Selection, stated};
 use crate::lookup::NetPower;
 use crate::workspace::ItemRef;
-use erc_analysis::graph::net_degree;
+use erc_analysis::names::Interface;
+use erc_checks::mated::{Carried, MatedPair, Meeting, Role, meetings};
 use erc_model::{BoardId, BoardLink, LinkMap, PinId, Subject, natural_cmp};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
-/// Rails whose voltages differ by more than this share of the higher one are different supplies, as CONN-13 has it
-const VOLTAGE_TOLERANCE: f64 = 0.05;
+/// The check that judges the lines of a UART by the pins on them
+const UART_CHECK: &str = "SER-1";
 
 /// Two connectors plugged into each other
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -50,8 +51,8 @@ pub struct LinkOrientation {
 pub struct LinkRow {
     pub host: LinkPin,
     pub far: LinkPin,
-    /// Whether what they carry cannot both be right: a supply on ground, on a signal or on another voltage
-    pub clash: bool,
+    /// How what they carry goes together, as the checks of a link have it
+    pub meeting: Meeting,
 }
 
 /// A connector pin and what it carries on its own board
@@ -137,15 +138,26 @@ impl Selected {
             .iter()
             .flat_map(|(a, b)| [(host, *a), (far, *b)])
             .collect();
+        let carried: Vec<MatedPair<'_>> = pairs
+            .iter()
+            .map(|(a, b)| (self.carried(host, *a), self.carried(far, *b)))
+            .collect();
         let mut rows: Vec<LinkRow> = pairs
-            .into_iter()
-            .map(|(a, b)| {
-                let (host, far) = (self.link_pin(host, a), self.link_pin(far, b));
-                LinkRow {
-                    clash: clashes(host.carries, far.carries),
-                    host,
-                    far,
-                }
+            .iter()
+            .zip(meetings(&carried))
+            .zip(&carried)
+            .map(|(((a, b), meeting), carried)| LinkRow {
+                host: self.link_pin(host, *a),
+                far: self.link_pin(far, *b),
+                meeting: match meeting {
+                    // The checks see a link as it is drawn, not as it can be turned
+                    Meeting::Fits
+                        if orientation == 0 && self.is_uart_clash((host, *a), carried) =>
+                    {
+                        Meeting::Signals
+                    }
+                    other => other,
+                },
             })
             .collect();
         rows.sort_by(|a, b| natural_cmp(&a.host.number, &b.host.number));
@@ -174,67 +186,39 @@ impl Selected {
             net: pin
                 .net
                 .map(|n| self.named(Subject::Net(board, n), &b.net(n).name)),
-            carries: self.carries(board, id),
+            carries: self.carried(board, id).map(|c| net_power(c.role())),
         }
     }
 
-    /// What a pin carries on its board alone. A net that only passes between connectors carries what its far ends do.
-    fn carries(&self, board: BoardId, id: PinId) -> Option<NetPower> {
-        let b = self.snapshot.design.board(board);
-        let alone = self.snapshot.alone.get(board.index())?;
-        let pin = b.pin(id);
-        let net = pin
-            .net
-            .filter(|n| !pin.no_connect && net_degree(b, *n) >= 2)?;
-        if alone.power.is_ground(net) {
-            return Some(NetPower::Ground);
-        }
-        if alone.power.is_rail(net) {
-            let volts = alone.power.volts(net);
-            return Some(NetPower::Rail { volts });
-        }
-        let mut parts = b.net(net).pins.iter().map(|p| b.pin(*p).part);
-        let ends = parts.any(|p| b.is_component(p) && !alone.classes.get(p).is_connector());
-        ends.then_some(NetPower::Signal)
+    /// What a pin carries on its own board. A net that only passes between connectors carries what its far ends do.
+    fn carried(&self, board: BoardId, id: PinId) -> Option<&Carried> {
+        self.snapshot.carried.get(&(board, id))
     }
-}
 
-/// Whether two pins that meet carry what cannot both be right. A signal on ground can: a strap or a detect pin.
-fn clashes(a: Option<NetPower>, b: Option<NetPower>) -> bool {
-    let (Some(a), Some(b)) = (a, b) else {
-        return false;
-    };
-    match (a, b) {
-        (NetPower::Rail { volts: Some(a) }, NetPower::Rail { volts: Some(b) }) => {
-            (a - b).abs() > VOLTAGE_TOLERANCE * a.abs().max(b.abs())
-        }
-        (NetPower::Rail { .. }, NetPower::Rail { .. }) => false,
-        (NetPower::Rail { .. }, _) | (_, NetPower::Rail { .. }) => true,
-        _ => false,
+    /// Whether both nets state the same line of a UART (TX on TX) and the check of UART lines says the joined net is
+    /// wrong: names do not tell from whose side they are given
+    fn is_uart_clash(&self, (board, pin): (BoardId, PinId), pair: &MatedPair<'_>) -> bool {
+        let signal = |c: Option<&Carried>| c.and_then(Carried::signal);
+        let Some(line) = signal(pair.0).filter(|s| s.interface() == Interface::Uart) else {
+            return false;
+        };
+        let (Ok(run), Some(net)) = (
+            &self.snapshot.run,
+            self.snapshot.design.board(board).pin(pin).net,
+        ) else {
+            return false;
+        };
+        let item = Subject::Net(board, net);
+        let mut findings = run.report.findings.iter();
+        signal(pair.1) == Some(line)
+            && findings.any(|f| f.check == UART_CHECK && self.is_about(f, item))
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn what_clashes() {
-        let rail = |volts| Some(NetPower::Rail { volts });
-        let ground = Some(NetPower::Ground);
-        let signal = Some(NetPower::Signal);
-        let cases = [
-            (rail(Some(3.3)), ground, true),
-            (rail(None), signal, true),
-            (rail(Some(3.3)), rail(Some(5.0)), true),
-            (rail(Some(3.3)), rail(Some(3.2)), false),
-            (rail(Some(3.3)), rail(None), false),
-            (ground, signal, false),
-            (rail(Some(3.3)), None, false),
-        ];
-        for (a, b, clash) in cases {
-            assert_eq!(clashes(a, b), clash, "{a:?} {b:?}");
-            assert_eq!(clashes(b, a), clash, "{b:?} {a:?}");
-        }
+fn net_power(role: Role) -> NetPower {
+    match role {
+        Role::Ground => NetPower::Ground,
+        Role::Rail(volts) => NetPower::Rail { volts },
+        Role::Signal => NetPower::Signal,
     }
 }
