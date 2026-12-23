@@ -20,4 +20,4 @@ Contacts that meet are the wire between the boards (`Board::mated`): `graph::net
 `net_pins_with_mated` has them for the listings and the trace.
 
 A test splits every test schematic into two linked boards. The findings only the whole board has are in
-`linked_split.toml` beside it, each with its cause. Missing: the cause of USB-8's on `usb-20`.
+`linked_split.toml` beside it, each with its cause. None of them is a gap.
