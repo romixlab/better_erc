@@ -603,6 +603,22 @@ doc = "DS5678 p. 1"
 | `led` | The pad numbers of the LED's anode and cathode |
 | `transistor` | The pad numbers of the collector and the emitter of a phototransistor output. Leave it out for an output of another kind |
 
+## Direction pins of level translators
+
+Each `[[part.direction]]` table says which direction pins set a group of channels of a level translator. `LVL-12` reads it where a part has fewer direction pins than channels.
+
+```toml
+[[part.direction]]
+channels = ["A1", "A2", "A3", "A4"]
+pins = ["DIR1"]
+doc = "DS1234 table 7-1 p. 20"
+```
+
+| Key | Meaning |
+|---|---|
+| `channels` | The names of the channels' pins on side A |
+| `pins` | The names of the direction pins. The channels go from A to B while an odd number of them is high |
+
 ## Required parts
 
 Each `[[part.required]]` table describes a part that the datasheet requires at a pin.

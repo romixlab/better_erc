@@ -11,9 +11,21 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `LVL-12`: Direction pins that several channels share are read, from the part database.
+- `HS-8`: Protection parts on one line are added up and compared with the limit together.
+- `ETH-14`: A strap that the PHY needs, such as RX_CTRL of the DP83867, without a resistor is reported.
+- `USB-13`: A pin behind several resistors in series from VBUS is judged.
+
 ### Fixed
 
 - `IMP-13`: Sheets in files outside the project's folder (`../shared/usb.kicad_sch`) are read.
+- `SER-9`, `SER-11`: RS-485 parts with pins named `D+` and `D-` are read.
+- `SER-20`: A connector whose mark says RS485 is not taken for RS-232.
+- `USB-6`: A Power Delivery source alone on its supply needs 10 µF, not 120 µF.
+- `USB-1`: A CC line that runs on to another connector is not reported.
+- `LIB-3`: MOSFET pins named S1, G1, D1 of a dual part are accepted.
 
 ## [0.20.1] - 2026-12-23
 
