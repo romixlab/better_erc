@@ -58,6 +58,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- `WIRE-14`: The ground pins of an inverting buck on its negative output are no longer reported.
 - `IMP-13`: Sheets in files outside the project's folder (`../shared/usb.kicad_sch`) are read.
 - `SER-9`, `SER-11`: RS-485 parts with pins named `D+` and `D-` are read.
 - `SER-20`: A connector whose mark says RS485 is not taken for RS-232.
