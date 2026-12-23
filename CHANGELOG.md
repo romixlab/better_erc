@@ -32,11 +32,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `RATE-5`: The heat of two low-side MOSFETs in one package is added up.
 - `LIB-10`: An exposed pad on the ground of the other isolated side is reported.
 - `CONN-1`: Lines are followed through series diodes, and D-sub connectors are known.
-- `CONN-6`, `CONN-11`: The return current of every supply on a connector is added up.
+- `CONN-6`, `CONN-11`: The return currents of a connector's supplies are added up; redundant supplies count once.
 - `RF-1`, `RF-2`: The antenna path goes on through a coaxial switch connector in line with it.
 - `RF-5`: Amplifier enables named PWDN, SHDN and VENABLE are read.
 - `LIB-18`: Makers' package names such as `S-PX2QFN-14` and `PG-TDSON-8` are read.
-- `DRAW-23`: DNI, NOPOP and `not fitted` are read as not fitted.
+- `DRAW-23`, `BOM-13`: DNI, NOPOP and `not fitted` are read as not fitted.
 - `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pin names.
 
 ### Changed
