@@ -30,6 +30,22 @@ subjects = ["part R1"]
 
 [[finding]]
 check = "BOM-14"
+subjects = ["part R10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R13"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part R3"]
 
 [[finding]]
@@ -81,6 +97,14 @@ check = "BOM-14"
 subjects = ["part U18"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U19"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J2"]
 
@@ -117,6 +141,14 @@ check = "DBG-4"
 subjects = ["net +5V_E"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net +5V_F"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_G"]
+
+[[finding]]
 check = "DEC-1"
 subjects = ["net +12V"]
 
@@ -139,6 +171,14 @@ subjects = ["net +5V_D"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net +5V_E"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V_F"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V_G"]
 
 [[finding]]
 check = "IO-11"
@@ -194,6 +234,14 @@ subjects = ["part R1"]
 
 [[finding]]
 check = "RATE-3"
+subjects = ["part R10"]
+
+[[finding]]
+check = "RATE-3"
+subjects = ["part R11"]
+
+[[finding]]
+check = "RATE-3"
 subjects = ["part R2"]
 
 [[finding]]
@@ -231,6 +279,14 @@ subjects = ["net +5V_D"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net +5V_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_F"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_G"]
 
 [[finding]]
 check = "TEST-4"

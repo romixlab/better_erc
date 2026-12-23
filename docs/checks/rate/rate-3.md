@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Each fitted resistor below `max_shunt` with two pins, the current that the project file states for its path, and its rated power: the lowest among its MPNs in the parts snapshot, else the `Power` field or the default for the board. A shunt in series with a supply carries the current stated for the rail behind it. A shunt from a load to ground carries its share of the current stated for the net on the load's side, divided among all the shunts on that net. The rated power has to be at least `derating.resistor_p` times I²R. The check is quiet without a stated current or a rating, and for parallel shunts in series with a supply. It also skips a resistor with a `Pworking` field, which [`RATE-2`](rate-2.md) checks.
+**Looks at.** Each fitted resistor below `max_shunt` with two pins, the current that the project file states for its path, and its rated power: the lowest among its MPNs in the parts snapshot, else the `Power` field or the default for the board. A shunt in series with a supply carries the current stated for the rail behind it; shunts in parallel between the same two nets divide it by their conductance. A shunt from a load to ground carries its share of the current stated for the net on the load's side, divided among all the shunts on that net. The rated power has to be at least `derating.resistor_p` times I²R. The check is quiet without a stated current or a rating, and when a shunt in series with a supply has another path around it, such as a part of 0 Ω. It also skips a resistor with a `Pworking` field, which [`RATE-2`](rate-2.md) checks.
 
 **What it catches.** A current-sense shunt whose I²R at the maximum current (including fault current up to the limit or fuse) exceeds its rating.
 

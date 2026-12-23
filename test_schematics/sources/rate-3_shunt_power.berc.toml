@@ -10,3 +10,7 @@ current = "3 A"
 current = "8 A"
 [nets."+5V_E"]
 current = "8 A"
+[nets."+5V_F"]
+current = "20 A"
+[nets."+5V_G"]
+current = "20 A"
