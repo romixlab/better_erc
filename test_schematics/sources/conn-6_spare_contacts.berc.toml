@@ -10,6 +10,18 @@ current = "800 mA"
 [nets."+12V_D"]
 current = "1.5 A"
 
+[nets."+12V_E"]
+current = "500 mA"
+
+[nets."+12V_F"]
+current = "400 mA"
+
+[nets."+12V_G"]
+current = "500 mA"
+
+[nets."+12V_H"]
+current = "400 mA"
+
 [connectors.J1]
 contact_current = "1 A"
 
@@ -20,4 +32,10 @@ contact_current = "1 A"
 contact_current = "1 A"
 
 [connectors.J4]
+contact_current = "1 A"
+
+[connectors.J5]
+contact_current = "1 A"
+
+[connectors.J6]
 contact_current = "1 A"

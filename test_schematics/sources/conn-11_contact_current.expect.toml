@@ -13,6 +13,10 @@ check = "CONN-11"
 subjects = ["net /MOT_A", "part J3"]
 
 [[finding]]
+check = "CONN-11"
+subjects = ["net GND", "part J6"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J3"]
 
@@ -27,6 +31,22 @@ subjects = ["net +12V_B"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +12V_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_E"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_F"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_G"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_H"]
 
 [[finding]]
 check = "DBG-4"
@@ -46,6 +66,22 @@ subjects = ["net /OUT_4"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net /OUT_43"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /OUT_44"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /OUT_45"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /OUT_46"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net /OUT_5"]
 
 [[finding]]
@@ -59,6 +95,22 @@ subjects = ["net +12V_B"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net +12V_C"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V_E"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V_F"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V_G"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V_H"]
 
 [[finding]]
 check = "DEC-1"
@@ -85,6 +137,22 @@ check = "PIN-1"
 subjects = ["net +12V_C", "pin J5.1"]
 
 [[finding]]
+check = "PIN-1"
+subjects = ["net +12V_E", "pin J6.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V_F", "pin J6.2"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V_G", "pin J7.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V_H", "pin J7.2"]
+
+[[finding]]
 check = "PIN-3"
 subjects = ["net +5V_D", "pin J4.1"]
 
@@ -101,6 +169,22 @@ check = "PIN-4"
 subjects = ["net +12V_C", "pin J5.1"]
 
 [[finding]]
+check = "PIN-4"
+subjects = ["net +12V_E", "pin J6.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V_F", "pin J6.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V_G", "pin J7.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V_H", "pin J7.2"]
+
+[[finding]]
 check = "PIN-5"
 subjects = ["net +12V_A", "pin J1.1"]
 
@@ -113,6 +197,22 @@ check = "PIN-5"
 subjects = ["net +12V_C", "pin J5.1"]
 
 [[finding]]
+check = "PIN-5"
+subjects = ["net +12V_E", "pin J6.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V_F", "pin J6.2"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V_G", "pin J7.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V_H", "pin J7.2"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3"]
 
@@ -123,6 +223,22 @@ subjects = ["part U2", "pin U2.3"]
 [[finding]]
 check = "TEST-1"
 subjects = ["part U42", "pin U42.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U43", "pin U43.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U44", "pin U44.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U45", "pin U45.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U46", "pin U46.3"]
 
 [[finding]]
 check = "TEST-1"
@@ -142,6 +258,22 @@ subjects = ["net +12V_C"]
 
 [[finding]]
 check = "TEST-4"
+subjects = ["net +12V_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_F"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_G"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_H"]
+
+[[finding]]
+check = "TEST-4"
 subjects = ["net +5V_D"]
 
 [[finding]]
@@ -155,6 +287,22 @@ subjects = ["net /OUT_2"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net /OUT_4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_43"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_44"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_45"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_46"]
 
 [[finding]]
 check = "TEST-4"
@@ -175,6 +323,22 @@ subjects = ["net /OUT_2", "pin U2.3"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /OUT_4", "pin U42.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_43", "pin U43.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_44", "pin U44.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_45", "pin U45.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_46", "pin U46.3"]
 
 [[finding]]
 check = "WIRE-1"

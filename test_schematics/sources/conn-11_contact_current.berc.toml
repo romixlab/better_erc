@@ -16,6 +16,18 @@ current = "1.5 A"
 [nets."/MOT_B"]
 current = "500 mA"
 
+[nets."+12V_E"]
+current = "600 mA"
+
+[nets."+12V_F"]
+current = "600 mA"
+
+[nets."+12V_G"]
+current = "600 mA"
+
+[nets."+12V_H"]
+current = "600 mA"
+
 [connectors.J1]
 contact_current = "1 A"
 
@@ -26,4 +38,10 @@ contact_current = "1.5 A"
 contact_current = "1 A"
 
 [connectors.J4]
+contact_current = "1 A"
+
+[connectors.J6]
+contact_current = "1 A"
+
+[connectors.J7]
 contact_current = "1 A"
