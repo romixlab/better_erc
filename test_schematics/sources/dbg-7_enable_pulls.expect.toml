@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board dbg-7_enable_pulls"]
 
 [[finding]]
+check = "BOM-16"
+subjects = ["part R4", "part R5", "part R6", "part R7"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U5"]
 
@@ -33,6 +37,14 @@ check = "DBG-4"
 subjects = ["net +5V"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net -12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net -15V"]
+
+[[finding]]
 check = "DBG-7"
 subjects = ["net +5V", "pin U1.4"]
 
@@ -53,6 +65,22 @@ check = "DEC-1"
 subjects = ["net +5V"]
 
 [[finding]]
+check = "DEC-1"
+subjects = ["net -12V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net -15V"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW6", "part U6"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW7", "part U7"]
+
+[[finding]]
 check = "IO-3"
 subjects = ["net /EN_U3", "pin U3.4"]
 
@@ -71,6 +99,10 @@ subjects = ["net +5V", "pin J1.2"]
 [[finding]]
 check = "PIN-5"
 subjects = ["net +5V", "pin J1.2"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +5V", "part J1", "part U6", "part U7"]
 
 [[finding]]
 check = "TEST-1"
@@ -111,6 +143,14 @@ subjects = ["net +3V3"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net -12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net -15V"]
 
 [[finding]]
 check = "TEST-4"
