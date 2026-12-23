@@ -14,17 +14,17 @@
 
 **Looks at.** The strap pins of Ethernet PHYs that the part data gives voltage windows for, their pull-up and pull-down resistors with the tolerances, the pin's internal pull with its spread, and capacitors on the pin.
 
-**What it catches.** A divider on a multi-level strap pin computed without the pin's internal pull, built with 5 % resistors, or with a capacitor straight on the strap.
+**What it catches.** A divider on a multi-level strap pin computed without the pin's internal pull, built with 5 % resistors, or with a capacitor straight on the strap. A strap pin without any resistor, when the PHY has no mode for the level its internal pull gives.
 
 **Why it matters.** Multi-level straps (DP83867: four levels per pin) read a voltage window, and the windows are narrow. The pin has an internal pull of its own (DP83867: 9 kΩ ±25 % to ground) in parallel with the external low-side resistor; a divider computed without it lands between two windows, and with ±25 % on the internal part the level moves across the boundary from board to board. A capacitor on the strap delays the voltage past the moment it is latched.
 
 **Example.** DP83867 strap aimed at mode 3 (0.225-0.284 × VDDIO) with 10 kΩ / 3.3 kΩ, which alone gives 0.248. With the internal 9 kΩ in parallel the low side is 2.41 kΩ and the ratio 0.195: just above mode 2's 0.191 limit and below mode 3. With the internal pull at its −25 % end it reads mode 2, at +25 % it reads nothing defined. TI's table gives 5.76 kΩ / 2.49 kΩ for mode 3.
 
-**How to check.** Compute the share of the supply at the pin with the internal pull and every resistor at the ends of their tolerance; the whole range must lie inside one window. The tolerance of a resistor comes from its `Tolerance` field, its value or the parts snapshot; a resistor that states none counts as exact. A pin with an LED, with a pull behind another part or with a pull to another rail than its supply is not judged. A capacitor above `max_capacitor`, 100 pF, from the pin to ground or a rail is a finding of its own. A pin may have fewer levels than the PHY: on the DP83867, RX_CTRL takes modes 3 and 4 only, CRS modes 1 and 2, LED_0 and GPIO_0 modes 1 and 3. A divider for a mode that the pin does not have is a finding too. The 100 pF of `max_capacitor` is a chosen value, not a figure of a standard.
+**How to check.** Compute the share of the supply at the pin with the internal pull and every resistor at the ends of their tolerance; the whole range must lie inside one window. The tolerance of a resistor comes from its `Tolerance` field, its value or the parts snapshot; a resistor that states none counts as exact. A pin with an LED, with a pull behind another part or with a pull to another rail than its supply is not judged. A capacitor above `max_capacitor`, 100 pF, from the pin to ground or a rail is a finding of its own. A pin may have fewer levels than the PHY: on the DP83867, RX_CTRL takes modes 3 and 4 only, CRS modes 1 and 2, LED_0 and GPIO_0 modes 1 and 3. A divider for a mode that the pin does not have is a finding too. So is a pin with no resistor against its internal pull, when the level of that pull alone is in none of the pin's windows: RX_CTRL of the DP83867 needs a strap to mode 3 or 4. Such a pin is not judged when a connector, a switch, an LED or a push-pull output on its line may hold it. The 100 pF of `max_capacitor` is a chosen value, not a figure of a standard.
 
 **Fix.** Use the datasheet's recommended pairs with 1 % resistors, no capacitor on strap pins.
 
-**References.** DP83867 §7.5.1, Table 7-5 (4-level strap ratios, 9 kΩ ±25 % internal pull-down, 1 % resistors), Table 7-6 (modes of each strap pin), §6.6-6.7 (strap latch-in timing).
+**References.** DP83867 §7.5.1, Table 7-5 (4-level strap ratios, 9 kΩ ±25 % internal pull-down, 1 % resistors), Table 7-6 p. 43 (modes of each strap pin) and its note 1 p. 44 (RX_CTRL must be strapped to mode 3 or 4), §6.6-6.7 (strap latch-in timing).
 
 <!-- berc:generated (written by `just book`) -->
 

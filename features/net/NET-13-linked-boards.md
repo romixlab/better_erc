@@ -11,5 +11,6 @@ related: [CONN-14]
 ---
 
 Mate families (`usb-c`, `unkeyed`), flat cables (CONN-14) and position links for pogo needles are in. Findings on a
-linked board point at the host part linking it, where KiCad marks them.
+linked board point at the host part linking it, where KiCad marks them. A joined rail takes its voltage from the first
+member that names one, the host's first; RAIL-3 reports members that name different ones.
 The joined system lists every board's net behind each of its nets (`SystemMap::members`).

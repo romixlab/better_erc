@@ -1,0 +1,79 @@
+# What the analyses find on net-5_voltage_behind_a_word.kicad_sch (erc_analysis/tests/analyses.rs; BLESS=1 rewrites it)
+
+ground_groups = ["GND"]
+switching_nodes = ["/LX"]
+labels = [
+    "/ local `BULK_5V`: sheet /, net /BULK_5V",
+    "/ local `BULK_5V`: sheet /, net /BULK_5V",
+    "/ local `DATA_5V`: sheet /, net /DATA_5V",
+    "/ local `DATA_5V`: sheet /, net /DATA_5V",
+    "/ local `FAN_5V`: sheet /, net /FAN_5V",
+    "/ local `FAN_5V`: sheet /, net /FAN_5V",
+    "/ local `FUSED_5V`: sheet /, net /FUSED_5V",
+    "/ local `FUSED_5V`: sheet /, net /FUSED_5V",
+    "/ local `HDR_5V`: sheet /, net /HDR_5V",
+    "/ local `LOGIC_5V`: sheet /, net /LOGIC_5V",
+    "/ local `LX`: sheet /, net /LX",
+    "/ local `LX`: sheet /, net /LX",
+    "/ local `MOD_3V3`: sheet /, net /MOD_3V3",
+    "/ local `MOD_3V3`: sheet /, net /MOD_3V3",
+    "/ local `PULLED_5V`: sheet /, net /PULLED_5V",
+    "/ local `PULLED_5V`: sheet /, net /PULLED_5V",
+    "/ local `SPARE_5V`: sheet /, net /SPARE_5V",
+    "/ local `SPARE_5V`: sheet /, net /SPARE_5V",
+    "/ local `SPARE_5V`: sheet /, net /SPARE_5V",
+    "/ local `SW_5V`: sheet /, net /SW_5V",
+    "/ local `SW_5V`: sheet /, net /SW_5V",
+    "/ local `UART_TX_3V3`: sheet /, net /UART_TX_3V3",
+    "/ local `UART_TX_3V3`: sheet /, net /UART_TX_3V3",
+    "/ power `+5V`: global, net +5V",
+    "/ power `+5V`: global, net +5V",
+    "/ power `+5V`: global, net +5V",
+    "/ power `+5V`: global, net +5V",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+]
+
+[classes]
+C1 = "capacitor (derived class from the library symbol)"
+C2 = "capacitor (derived class from the library symbol)"
+F1 = "fuse (derived class from the library symbol)"
+FB1 = "ferrite bead (derived class from the library symbol)"
+J1 = "header connector (derived class from the library symbol)"
+J2 = "header connector (derived class from the library symbol)"
+J3 = "connector (derived class from the library symbol)"
+L1 = "inductor (derived class from the library symbol)"
+R1 = "resistor (derived class from the library symbol)"
+U1 = "MCU (derived class from the library symbol)"
+U2 = "IC (assumed class from the designator prefix)"
+U3 = "buck regulator (derived class from the library symbol)"
+
+[values]
+C1 = "22u = 22 µF E3"
+C2 = "100n = 100 nF E3"
+F1 = "1A = 1 A"
+FB1 = "600R = 600 Ω"
+J1 = "IO (text)"
+J2 = "LOADS (text)"
+J3 = "MODULE (text)"
+L1 = "4u7 = 4.7 µH E3"
+R1 = "10k = 10 kΩ E3"
+U1 = "MCU (text)"
+U2 = "Sensor (text)"
+U3 = "Buck (text)"
+
+[rails]
+"+5V" = "5 V (derived voltage from the net name), Supply, by Name PowerSymbol PowerPin"
+"/BULK_5V" = "5 V (derived voltage from the net name), Supply, by Name"
+"/FAN_5V" = "5 V (derived voltage from the net name), Supply, by Name"
+"/FUSED_5V" = "5 V (derived voltage from the net name), Supply, by Name"
+"/HDR_5V" = "5 V (derived voltage from the net name), Supply, by Name"
+"/LOGIC_5V" = "5 V (derived voltage from the net name), Supply, by Name PowerPin"
+"/MOD_3V3" = "3.3 V (derived voltage from the net name), Supply, by Name"
+
+[grounds]
+GND = "Signal, by Name PowerSymbol GroundPin"

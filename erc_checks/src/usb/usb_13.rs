@@ -6,7 +6,7 @@ use super::vbus_nets;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
-use erc_analysis::conduction::{Element, Limits, Mode, Path};
+use erc_analysis::conduction::{Edge, Element, Limits, Mode, Path};
 use erc_analysis::divider::Divider;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
@@ -84,7 +84,7 @@ fn taps(cx: &Ctx, own: &BTreeSet<NetId>, vbus: f64) -> Vec<Tap> {
             }
             if !clamped(cx, path.end)
                 && let Some(tap) =
-                    divided(cx, own, path.end, vbus).or_else(|| series(cx, &path, vbus))
+                    divided(cx, own, path.end, vbus).or_else(|| series(cx, *start, &path, vbus))
             {
                 out.push(tap);
             }
@@ -105,24 +105,31 @@ fn divided(cx: &Ctx, own: &BTreeSet<NetId>, net: NetId, vbus: f64) -> Option<Tap
     })
 }
 
-/// The far end of one resistor from VBUS, with no other path for a direct current on it
-fn series(cx: &Ctx, path: &Path, vbus: f64) -> Option<Tap> {
+/// The far end of one resistor or several in series from VBUS at `start`, with no other path for a direct current on
+/// it or between them
+fn series(cx: &Ctx, start: NetId, path: &Path, vbus: f64) -> Option<Tap> {
     let graph = cx.conduction();
-    let [only] = path.edges.as_slice() else {
-        return None;
-    };
-    let edge = &graph.edges[*only];
-    let Element::Resistor(Some(ohms)) = edge.element else {
-        return None;
-    };
-    let alone = graph
-        .edges_at(path.end)
-        .all(|e| e.part == edge.part || matches!(e.element, Element::Capacitor(_)));
-    alone.then(|| Tap {
-        net: path.end,
+    let chain: Vec<&Edge> = path.edges.iter().map(|i| &graph.edges[*i]).collect();
+    let mut net = start;
+    let mut ohms = 0.0;
+    for edge in &chain {
+        let Element::Resistor(Some(value)) = edge.element else {
+            return None;
+        };
+        ohms += value;
+        net = edge.far(net);
+        let alone = graph
+            .edges_at(net)
+            .all(|e| chain.contains(&e) || matches!(e.element, Element::Capacitor(_)));
+        if !alone {
+            return None;
+        }
+    }
+    Some(Tap {
+        net,
         volts: vbus,
         ohms,
-        resistors: vec![edge.part],
+        resistors: chain.iter().map(|e| e.part).collect(),
         divided: false,
     })
 }
@@ -271,7 +278,7 @@ impl Check for Usb13 {
         &META
     }
 
-    /// The IC pins on each USB connector's VBUS, on a divider from it or behind one resistor, against their absolute
+    /// The IC pins on each USB connector's VBUS, on a divider from it or behind resistors in series, against their absolute
     /// maximum at the highest VBUS the port can see. Supply pins, regulators and load switches are left out (the
     /// `RATE` checks judge them), and so is a pin without a rating in the part database.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
@@ -317,13 +324,15 @@ mod tests {
     #[test]
     fn sense_pins_above_rating() {
         // U1 directly on a 20 V VBUS, U2 behind a divider made for 5 V, U3 (5 V VBUS, on a supply of its own) while
-        // it is off; U4 (a divider for 20 V), U5 (5 V within the rating), U6 (held by a Zener) and U7 (10 kΩ in
-        // front) quiet
+        // it is off; U8 as
+        // U3 behind 1 kΩ + 1 kΩ; U4 (a divider for 20 V), U5 (5 V within the rating), U6 (held by a Zener) and U7 (10 kΩ in
+        // front) and U9 (4.7 kΩ + 4.7 kΩ) quiet
         let found = crate::testing::fingerprints(&super::Usb13, "usb-13_vbus_sense");
         assert_eq!(
             found,
             [
                 "USB-13:net /SENSE_2|pin U2.2",
+                "USB-13:net /SENSE_8|pin U8.14",
                 "USB-13:net /VBUS_1|pin U1.2",
                 "USB-13:net /VBUS_3|pin U3.14"
             ],

@@ -1,0 +1,21 @@
+# What better_erc finds on rail-3_linked_boards_at_odds.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board fan"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pump"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rail-3_linked_boards_at_odds"]
+
+[[finding]]
+check = "CONN-13"
+subjects = ["part J2"]
+
+[[finding]]
+check = "RAIL-3"
+subjects = ["net /W1 = fan/+5V = pump/+12V"]

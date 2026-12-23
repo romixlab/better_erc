@@ -3,7 +3,7 @@
 
 use crate::Ctx;
 use erc_analysis::conduction::Element;
-use erc_analysis::interface::{can_line, termination_pins};
+use erc_analysis::interface::{can_line, rs485_sign, termination_pins};
 use erc_analysis::names::{self, Function, Half};
 use erc_model::class::TransceiverKind;
 use erc_model::{NetId, PartClass, PartId, PinId};
@@ -33,22 +33,42 @@ pub(super) fn can_transceivers(cx: &Ctx) -> Vec<PartId> {
         .collect()
 }
 
-/// The fitted ICs with both lines of an RS-485 receiver or half-duplex bus, `A` and `B`. A part whose class does
-/// not say RS-485 needs a driver enable and a receiver enable beside them; LVDS transceivers have the same pins.
-pub(super) fn rs485_transceivers(cx: &Ctx) -> Vec<PartId> {
-    let has = |part: PartId, name: &str| !pins_named(cx, part, name).is_empty();
-    cx.view()
-        .fitted_components()
-        .filter(|p| cx.classes().get(*p).is_ic())
-        .filter(|p| has(*p, "A") && has(*p, "B"))
-        .filter(|p| match cx.classes().get(*p) {
-            PartClass::Transceiver { kind: Some(kind) } => kind == TransceiverKind::Rs485,
-            _ => has(*p, "DE") && has(*p, "RE") && !says_lvds(cx, *p),
-        })
+/// The pin of an RS-485 bus line: `A` and `B`, or `D+` and `D-` on a part without them
+fn rs485_pins(cx: &Ctx, part: PartId, half: Half) -> Vec<PinId> {
+    let letter = match half {
+        Half::Pos => "A",
+        Half::Neg => "B",
+    };
+    let lettered = pins_named(cx, part, letter);
+    if !lettered.is_empty() {
+        return lettered;
+    }
+    let b = cx.board();
+    let pins = b.part(part).pins.iter().copied();
+    pins.filter(|p| rs485_sign(&b.pin(*p).name) == Some(half))
         .collect()
 }
 
-fn says_lvds(cx: &Ctx, part: PartId) -> bool {
+/// The fitted ICs with both lines of an RS-485 receiver or half-duplex bus, `A` and `B` or `D+` and `D-`. A part whose
+/// class does not say RS-485 needs a driver enable and a receiver enable beside them; LVDS transceivers have the same
+/// pins. One that says USB has its USB port on `D+` and `D-`.
+pub(super) fn rs485_transceivers(cx: &Ctx) -> Vec<PartId> {
+    let has = |part: PartId, name: &str| !pins_named(cx, part, name).is_empty();
+    let line = |part: PartId, half: Half| !rs485_pins(cx, part, half).is_empty();
+    cx.view()
+        .fitted_components()
+        .filter(|p| cx.classes().get(*p).is_ic())
+        .filter(|p| line(*p, Half::Pos) && line(*p, Half::Neg))
+        .filter(|p| match cx.classes().get(*p) {
+            PartClass::Transceiver { kind: Some(kind) } => kind == TransceiverKind::Rs485,
+            _ => has(*p, "DE") && has(*p, "RE") && !says(cx, *p, "lvd"),
+        })
+        .filter(|p| has(*p, "A") && has(*p, "B") || !says(cx, *p, "usb"))
+        .collect()
+}
+
+/// Whether the symbol, value or description of a part contains `word`, lower case
+fn says(cx: &Ctx, part: PartId, word: &str) -> bool {
     let b = cx.board();
     let p = b.part(part);
     let symbol = p.symbol.map(|s| &b.symbols[s.index()]);
@@ -60,7 +80,7 @@ fn says_lvds(cx: &Ctx, part: PartId) -> bool {
         p.field("Description").unwrap_or(""),
     ]
     .iter()
-    .any(|text| text.to_lowercase().contains("lvd"))
+    .any(|text| text.to_lowercase().contains(word))
 }
 
 fn can_pin(cx: &Ctx, part: PartId, half: Half) -> Option<PinId> {
@@ -75,13 +95,13 @@ pub(super) fn can_lines(cx: &Ctx, part: PartId) -> Option<[NetId; 2]> {
     Some([net(Half::Pos)?, net(Half::Neg)?])
 }
 
-/// The nets of a transceiver's A and B pins
+/// The nets of a transceiver's bus pins, `A` or `D+` first
 pub(super) fn rs485_lines(cx: &Ctx, part: PartId) -> Option<[NetId; 2]> {
-    let net = |name: &str| {
-        let mut pins = pins_named(cx, part, name).into_iter();
+    let net = |half: Half| {
+        let mut pins = rs485_pins(cx, part, half).into_iter();
         pins.find_map(|p| cx.board().pin(p).net)
     };
-    Some([net("A")?, net("B")?])
+    Some([net(Half::Pos)?, net(Half::Neg)?])
 }
 
 /// Whether a transceiver has a pin that switches a termination inside it

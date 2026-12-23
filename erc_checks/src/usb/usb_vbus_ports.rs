@@ -1,5 +1,6 @@
 //! What the VBUS and CC checks ask of a USB port: whether it is a device port, how high its VBUS can go, which IC
-//! pins terminate its CC lines, and what holds a net below a limit. Shared by `USB-2`, `USB-5`, `USB-7` and `USB-13`.
+//! pins terminate its CC lines, and what holds a net below a limit. Shared by `USB-2`, `USB-5`, `USB-6`, `USB-7` and
+//! `USB-13`.
 
 use super::usb_vbus::cc_pulls;
 use super::{cc_path, connected, pin, port_role, vbus_nets};
@@ -145,6 +146,19 @@ fn negotiates_pd(cx: &Ctx, controller: &CcController) -> bool {
     })
 }
 
+/// The parts on the CC lines of a Type-C connector that negotiate USB Power Delivery; empty for any other connector
+pub(crate) fn pd_controllers(cx: &Ctx, connector: PartId) -> BTreeSet<PartId> {
+    if usb_kind(cx, connector) != Some(ConnectorKind::UsbC) {
+        return BTreeSet::new();
+    }
+    cc_lines(cx, connector)
+        .into_iter()
+        .flat_map(|(_, net)| cc_controllers(cx, &cc_path(cx, net)))
+        .filter(|c| negotiates_pd(cx, c))
+        .map(|c| c.part)
+        .collect()
+}
+
 /// The highest voltage a port's VBUS can take
 #[derive(Clone, Debug)]
 pub(crate) struct PortVbus {
@@ -176,16 +190,7 @@ pub(crate) fn port_vbus(cx: &Ctx, connector: PartId, meta: &'static CheckMeta) -
     {
         return stated;
     }
-    let controllers: BTreeSet<PartId> = if usb_kind(cx, connector) == Some(ConnectorKind::UsbC) {
-        cc_lines(cx, connector)
-            .into_iter()
-            .flat_map(|(_, net)| cc_controllers(cx, &cc_path(cx, net)))
-            .filter(|c| negotiates_pd(cx, c))
-            .map(|c| c.part)
-            .collect()
-    } else {
-        BTreeSet::new()
-    };
+    let controllers = pd_controllers(cx, connector);
     if controllers.is_empty() {
         return PortVbus {
             volts: plain,

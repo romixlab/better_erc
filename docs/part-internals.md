@@ -172,7 +172,7 @@ Three checks read the mated pins before the link joins them, each pin on its own
 - `CONN-14` does the same for a link over a flat cable, and names the cable type and connector sides the pin order rests on.
 - `CONN-21` reports a link whose supplies meet rightly and whose signals do not: two nets named after different signals of one interface (SDA and SCL), or a signal on ground while the other connector has it on another pin.
 
-Any other signal on ground is not reported, because a detect or strap pin does that on purpose. A net that only passes between connectors, such as a fixture's wire from one link to another, carries whatever its far ends carry, so it is not judged on its own.
+Any other signal on ground is not reported, because a detect or strap pin does that on purpose. A net that only passes between connectors, such as a fixture's wire from one link to another, carries whatever its far ends carry, so it is not judged on its own. When its far ends name it for different voltages, `RAIL-3` reports it.
 
 ### Place a board on a fixture's needles
 
