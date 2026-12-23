@@ -1,7 +1,7 @@
 //! The output voltage a fixed regulator's part number states: written out (`AMS1117-3.3`, `AP2112K-3.3TRG1`,
 //! `LM2596S-5.0`), or in the digits of a family whose numbering is known (`TLV70233`, `LD1117S33`, `MCP1700-3302E`,
-//! `SPX3819M5-L-3-3`, `XC6206P332MR`, `LM7805`). A number that states none, an adjustable part and a text that states two voltages read
-//! as nothing.
+//! `SPX3819M5-L-3-3`, `XC6206P332MR`, `LM7805`). A number that states none, an adjustable part and a text that states
+//! two voltages read as nothing.
 
 use crate::power::voltage_token;
 
