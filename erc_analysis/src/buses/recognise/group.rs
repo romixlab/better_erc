@@ -356,7 +356,7 @@ fn role(
             _ => MemberRole::Unknown,
         };
     }
-    if class.is_connector() || class == PartClass::Mated {
+    if class.is_connector() {
         return MemberRole::Connector;
     }
     if class == PartClass::TestPoint {

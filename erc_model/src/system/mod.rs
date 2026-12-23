@@ -12,7 +12,7 @@ use crate::design::{
     Subject, SymbolId, VariantId,
 };
 use crate::internals::{Internals, Join};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// What separates the names of a joined net's members
 pub const JOIN: &str = " = ";
@@ -144,6 +144,8 @@ struct Joined {
     nets: Vec<Net>,
     /// The members of each joined net, the one that names it first
     members: Vec<Vec<(BoardId, NetId)>>,
+    /// The contacts the links join, both of each pair
+    mated: BTreeSet<PinId>,
 }
 
 /// Each board's offsets, and the sizes of the flattened arenas
@@ -174,9 +176,11 @@ fn join(design: &Design, orientations: &[usize], offsets: &[Offsets], total: Off
         members.extend((0..b.nets.len()).map(|n| (BoardId::from_index(bi), NetId::from_index(n))));
     }
     let mut adopt: Vec<(usize, usize)> = Vec::new();
+    let mut mated = BTreeSet::new();
     for (link, &orientation) in design.links.iter().zip(orientations) {
         for (pa, pb) in link.pairs_in(design, orientation) {
             let (fa, fb) = (pin_of(link.a.0, pa), pin_of(link.b.0, pb));
+            mated.extend([fa, fb].map(PinId::from_index));
             match (pin_net[fa], pin_net[fb]) {
                 (Some(na), Some(nb)) => sets.union(na, nb),
                 (None, Some(_)) => adopt.push((fa, fb)),
@@ -197,6 +201,7 @@ fn join(design: &Design, orientations: &[usize], offsets: &[Offsets], total: Off
         flat_net: vec![0; total.nets],
         nets: Vec::with_capacity(groups.len()),
         members: Vec::with_capacity(groups.len()),
+        mated,
     };
     for group in groups.values() {
         for &i in group {
@@ -424,6 +429,7 @@ pub fn flatten_oriented(design: &Design, orientations: &[usize]) -> System {
         source: host.map(|b| b.source.clone()).unwrap_or_default(),
         settings: host.map(|b| b.settings.clone()).unwrap_or_default(),
         nets: std::mem::take(&mut joined.nets),
+        mated: std::mem::take(&mut joined.mated),
         ..Board::default()
     };
     let map = SystemMap {

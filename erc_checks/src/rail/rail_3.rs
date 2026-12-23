@@ -167,10 +167,7 @@ fn is_host_signal(cx: &Ctx, net: NetId, on_host: &[&str]) -> bool {
     let mut parts = net_pins(b, net)
         .map(|p| b.pin(p))
         .filter(|p| b.is_component(p.part) && !b.part(p.part).designator.contains('/'))
-        .filter(|p| {
-            let class = cx.classes().get(p.part);
-            !class.is_connector() && class != PartClass::Mated
-        })
+        .filter(|p| !cx.classes().get(p.part).is_connector())
         .peekable();
     let is_power_pin = |p: &erc_model::PinInst| {
         matches!(

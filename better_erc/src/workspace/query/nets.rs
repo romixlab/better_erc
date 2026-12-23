@@ -3,7 +3,7 @@
 use super::{Named, On, Selection, Supply, stated};
 use crate::lookup::NetPower;
 use crate::workspace::ItemRef;
-use erc_analysis::graph::net_pins;
+use erc_analysis::graph::net_pins_with_mated;
 use erc_model::{EcadPinType, NetId, NetKind, PinId, Subject, natural_cmp};
 use serde::{Deserialize, Serialize};
 
@@ -70,7 +70,7 @@ impl Selection {
         };
         let on = selected.on(selected.snapshot.circuit(board)?);
         let net = on.circuit.net(board, net)?;
-        let mut pins: Vec<NetPin> = net_pins(on.circuit.on(), net)
+        let mut pins: Vec<NetPin> = net_pins_with_mated(on.circuit.on(), net)
             .map(|p| on.net_pin(p))
             .collect();
         pins.sort_by(|a, b| {
@@ -103,7 +103,7 @@ impl On<'_> {
             power: self.power(id),
             volts_from: voltage.map(|source| source.kind().to_owned()),
             supply: self.supply(id),
-            pins: net_pins(board, id).count(),
+            pins: net_pins_with_mated(board, id).count(),
         }
     }
 

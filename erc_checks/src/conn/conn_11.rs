@@ -265,9 +265,12 @@ fn brings_in(cx: &Ctx, part: PartId, net: NetId) -> bool {
 
 /// Whether one part besides the connector takes or gives the net's current, so that all of it goes through both.
 /// Capacitors, test points, clamps and resistors too large to feed anything do not count; another connector may
-/// share the current.
+/// share the current. A mated connector passes it on to the other board, whose parts are on the same net.
 fn only_two_ends(cx: &Ctx, part: PartId, net: NetId) -> bool {
     let b = cx.board();
+    if cx.classes().get(part) == PartClass::Mated {
+        return false;
+    }
     let ends: BTreeSet<PartId> = net_pins(b, net)
         .map(|p| b.pin(p).part)
         .filter(|p| *p != part && cx.fitted(*p) && !bystander(cx, *p, net))
