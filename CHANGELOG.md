@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `CONN-21`: Linked boards whose mated pins join two different signals, or a signal and ground, are reported.
 - `VIEW-10`: The Boards view marks mated pins that join two different signals, or a signal and ground, in amber.
 - `NET-13`: `SystemMap::members` lists every board's net behind a joined net.
+- `DBG-5`: Outputs named `OCP` are fault outputs; the pin key `fault_output` in the part data adds or removes one.
 - `RATE-3`: Parallel shunts in series with a supply are judged.
 - `RATE-22`: Zeners in series are judged.
 - `RATE-5`: The heat of two low-side MOSFETs in one package is added up.

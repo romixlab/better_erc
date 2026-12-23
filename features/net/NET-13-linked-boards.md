@@ -1,7 +1,7 @@
 ---
 id: NET-13
 title: Linked boards
-status: wip
+status: done
 summary: "Multi-board: boards linked through connectors, checked as one system, findings mapped back to their boards ([docs/part-internals.md](docs/part-internals.md))."
 code:
   - erc_checks/src/link
