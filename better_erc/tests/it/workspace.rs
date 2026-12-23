@@ -374,6 +374,24 @@ fn queries_over_linked_boards() {
     assert!(system.not_checked().is_empty());
 }
 
+/// The boards and what they are together show also when the checks could not run
+#[test]
+fn a_run_that_does_not_start_leaves_the_circuits() {
+    let (workspace, _events) = unwatched();
+    let mut spec = OpenSpec::new(fixture(HOST));
+    spec.check.run.variant = Some("none".to_owned());
+    let name = workspace.open(spec);
+    let snapshot = loaded(&workspace, &name);
+    let error = snapshot.run.as_ref().unwrap_err();
+    assert!(error.to_string().contains("none"), "{error}");
+    assert_eq!(snapshot.design.boards.len(), 2);
+    let [circuit] = snapshot.circuits.as_slice() else {
+        panic!("{} circuits", snapshot.circuits.len());
+    };
+    assert_eq!(circuit.variant, None);
+    assert!(!circuit.states().is_empty());
+}
+
 /// The rows of a list as the reports show them: each once, a consequence under its cause or, without it, alone
 #[test]
 fn findings_are_arranged_by_cause_and_message() {

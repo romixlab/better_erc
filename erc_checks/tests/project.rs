@@ -248,3 +248,36 @@ fn a_design_opens_from_the_files_beside_it() {
     assert!(error.to_string().contains(".kicad_pro"), "{error}");
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+#[test]
+fn a_check_gives_the_analyses_of_its_run() {
+    let project = Project::open(&sources().join("i2c-1_pull_ups_on_linked_board")).unwrap();
+    let (run, (boards, joined)) = project
+        .check_with(&i2c(), |analysed| {
+            let boards = analysed.boards.iter().map(|cx| cx.board().name.clone());
+            let (map, cx) = analysed.system.as_ref().unwrap();
+            let nets = (0..cx.board().nets.len()).map(erc_model::NetId::from_index);
+            // +3V3, ground and the bus run over both boards
+            let joined = nets.filter(|n| map.members(*n).len() > 1).count();
+            (boards.collect::<Vec<_>>(), joined)
+        })
+        .unwrap();
+    assert_eq!(boards, ["i2c-1_pull_ups_on_linked_board", "sensor"]);
+    assert_eq!(joined, 4);
+    let checked: Vec<&str> = run
+        .report
+        .summary
+        .boards
+        .iter()
+        .map(|b| b.name.as_str())
+        .collect();
+    assert_eq!(checked, boards);
+
+    // Without a run: the same boards, whatever keeps the checks from starting
+    let mut unknown = i2c();
+    unknown.run.variant = Some("none".to_owned());
+    assert!(project.check_with(&unknown, |_| ()).is_err());
+    let design = &project.imported.design;
+    let count = erc_checks::engine::analyse(design, &unknown.run, |a| a.boards.len());
+    assert_eq!(count, 1, "the link is a setting of the project file");
+}

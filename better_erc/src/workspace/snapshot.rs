@@ -19,9 +19,10 @@ use erc_analysis::power_states::{PowerState, PowerStates};
 use erc_analysis::power_tree::PowerTree;
 use erc_analysis::value::Values;
 use erc_calc::ProjectFacts;
+use erc_checks::engine::{self, Analysed};
 use erc_checks::project_file::edit::{Edit, EditError, Seen};
 use erc_checks::project_file::{self, ProjectFile};
-use erc_checks::{CheckError, CheckRun, Config, Ctx, Project};
+use erc_checks::{CheckError, CheckRun, Config, Ctx, Project, RunOptions};
 use erc_model::part_data::McuPins;
 use erc_model::system::SystemMap;
 use erc_model::{Board, BoardId, Design, NetId, PartId, PinId, Subject, Time, VariantId, View};
@@ -121,36 +122,21 @@ pub(super) struct Alone {
 impl Snapshot {
     /// Checks and analyses an opened project; the generation is set when it is published
     pub(super) fn of(name: &ProjectName, project: Project, spec: &OpenSpec) -> Snapshot {
-        let mut config = project.config(&spec.check.run.config);
-        // The same steps a run takes, so that both see one design
-        let run = config
-            .read_paths(&project.dir)
-            .map_err(CheckError::Setting)
-            .and_then(|()| project.check(&spec.check));
-        let variant = spec.check.run.variant.as_deref();
-        let lock = spec
-            .check
-            .run
-            .parts
-            .clone()
-            .or_else(|| project.parts.clone());
-        let own_boards = project.imported.design.boards.len();
-        let design = applied(&project.imported.design, &config);
-        let circuits = circuits(&design, variant, &config, lock.as_deref());
-        let alone = if design.links.is_empty() {
-            Vec::new()
-        } else {
-            alone(&design, variant, &config, lock.as_deref())
+        let (run, kept) = match project.check_with(&spec.check, Kept::of) {
+            Ok((run, kept)) => (Ok(run), kept),
+            // Boards and circuits show without a run too
+            Err(error) => (Err(error), without_run(&project, &spec.check.run)),
         };
+        let own_boards = project.imported.design.boards.len();
         let reviews = Reviews::load(&project.dir.join(review::file_name(&project.main)), name);
         Snapshot {
             project: name.clone(),
             generation: 0,
-            names: Names::new(&design),
+            names: Names::new(&kept.design),
             own_boards,
-            circuits,
-            alone,
-            design,
+            circuits: kept.circuits,
+            alone: kept.alone,
+            design: kept.design,
             run: run.map(Arc::new).map_err(Arc::new),
             dir: project.dir,
             main: project.main,
@@ -307,12 +293,7 @@ impl Snapshot {
 }
 
 impl Circuit {
-    fn new(
-        design: Arc<Design>,
-        board: BoardId,
-        map: Option<Arc<SystemMap>>,
-        cx: &Ctx,
-    ) -> Circuit {
+    fn new(design: Arc<Design>, board: BoardId, map: Option<Arc<SystemMap>>, cx: &Ctx) -> Circuit {
         let b = design.board(board);
         let back = |s: Subject| map.as_ref().map_or(s, |m| m.subject(s));
         let mut out = Circuit {
@@ -466,55 +447,63 @@ pub(crate) fn circuits_of(
     variant: Option<&str>,
     config: &Config,
 ) -> Vec<Circuit> {
-    let design = applied(&project.imported.design, config);
-    circuits(&design, variant, config, project.parts.as_deref())
-}
-
-/// The design with its linked boards, needles and internals, as the engine checks it
-fn applied(design: &Design, config: &Config) -> Arc<Design> {
-    let (linked, _) = erc_checks::link::apply(design, config);
-    let (placed, _) = erc_checks::needles::apply(&linked, config);
-    let (whole, _) = erc_checks::internals::apply(&placed, config);
-    Arc::new(whole.into_owned())
-}
-
-/// A design with its links as one circuit, or each board as one
-fn circuits(
-    design: &Arc<Design>,
-    variant: Option<&str>,
-    config: &Config,
-    lock: Option<&PartsLock>,
-) -> Vec<Circuit> {
-    let circuit = |of: &Arc<Design>, board: BoardId, map| {
-        let variant = variant.and_then(|v| of.board(board).variant_by_name(v));
-        let cx = Ctx::new(of, board, variant, config).with_parts(lock);
-        Circuit::new(of.clone(), board, map, &cx)
+    let opts = RunOptions {
+        variant: variant.map(str::to_owned),
+        config: config.clone(),
+        parts: project.parts.clone(),
+        ..RunOptions::default()
     };
-    if design.links.is_empty() {
-        let boards = (0..design.boards.len()).map(BoardId::from_index);
-        boards.map(|b| circuit(design, b, None)).collect()
-    } else {
-        let system = erc_model::system::flatten(design);
-        let flat = Arc::new(system.design);
-        vec![circuit(&flat, BoardId(0), Some(Arc::new(system.map)))]
+    engine::analyse(&project.imported.design, &opts, |analysed| {
+        circuits(analysed, &Arc::new(analysed.design.clone()))
+    })
+}
+
+/// The analyses of a project whose checks could not run, with the settings that `run` would have had
+fn without_run(project: &Project, run: &RunOptions) -> Kept {
+    let mut config = project.config(&run.config);
+    // Why a file does not read is what the failed run says
+    config.read_paths(&project.dir).ok();
+    let opts = RunOptions {
+        config,
+        parts: run.parts.clone().or_else(|| project.parts.clone()),
+        ..run.clone()
+    };
+    engine::analyse(&project.imported.design, &opts, Kept::of)
+}
+
+/// What a snapshot keeps of the analyses of its check run
+struct Kept {
+    design: Arc<Design>,
+    circuits: Vec<Circuit>,
+    alone: Vec<Alone>,
+}
+
+impl Kept {
+    fn of(analysed: &Analysed) -> Self {
+        let design = Arc::new(analysed.design.clone());
+        let alone = |cx: &Ctx| Alone {
+            classes: cx.classes().clone(),
+            power: cx.power().clone(),
+        };
+        Self {
+            circuits: circuits(analysed, &design),
+            alone: match analysed.system {
+                Some(_) => analysed.boards.iter().map(alone).collect(),
+                None => Vec::new(),
+            },
+            design,
+        }
     }
 }
 
-fn alone(
-    design: &Design,
-    variant: Option<&str>,
-    config: &Config,
-    lock: Option<&PartsLock>,
-) -> Vec<Alone> {
-    let boards = design.boards.iter().enumerate();
-    boards
-        .map(|(i, b)| {
-            let variant = variant.and_then(|v| b.variant_by_name(v));
-            let cx = Ctx::new(design, BoardId::from_index(i), variant, config).with_parts(lock);
-            Alone {
-                classes: cx.classes().clone(),
-                power: cx.power().clone(),
-            }
-        })
+/// The linked boards as one circuit, or each board as one; `design` is the analysed one
+fn circuits(analysed: &Analysed, design: &Arc<Design>) -> Vec<Circuit> {
+    if let Some((map, cx)) = &analysed.system {
+        let flat = Arc::new(cx.design.clone());
+        let map = Arc::new((*map).clone());
+        return vec![Circuit::new(flat, cx.board_id, Some(map), cx)];
+    }
+    let each = analysed.boards.iter();
+    each.map(|cx| Circuit::new(design.clone(), cx.board_id, None, cx))
         .collect()
 }

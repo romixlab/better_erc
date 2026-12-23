@@ -3,7 +3,7 @@
 //! as data ([`Verdict`]). Nothing here prints; every failure is a [`CheckError`].
 
 use crate::ctx::{Availability, Config, Ctx};
-use crate::engine::{RunError, RunOptions, run_imported};
+use crate::engine::{Analysed, RunError, RunOptions, run_analysed};
 use crate::finding::{BaselineState, Finding};
 use crate::kicad_libraries::KicadLibraries;
 use crate::meta::{Need, Severity};
@@ -663,7 +663,24 @@ impl Project {
     /// Runs the checks with the project file's settings under the caller's and the files the path settings name
     /// read from the project directory, compares with the baseline, applies the project file's waivers and decides
     /// the verdict
+    ///
+    /// # Errors
+    ///
+    /// A file that a setting names does not read, or the engine has no such variant or check.
     pub fn check(&self, opts: &CheckOptions) -> Result<CheckRun, CheckError> {
+        self.check_with(opts, |_| ()).map(|(run, ())| run)
+    }
+
+    /// [`Project::check`], with what `keep` takes of the analyses of its run
+    ///
+    /// # Errors
+    ///
+    /// Those of [`Project::check`]; `keep` is not called then.
+    pub fn check_with<T>(
+        &self,
+        opts: &CheckOptions,
+        keep: impl FnOnce(&Analysed) -> T,
+    ) -> Result<(CheckRun, T), CheckError> {
         let mut run = RunOptions {
             config: self.config(&opts.run.config),
             parts: opts.run.parts.clone().or_else(|| self.parts.clone()),
@@ -675,7 +692,7 @@ impl Project {
         run.config
             .read_paths(&self.dir)
             .map_err(CheckError::Setting)?;
-        let mut report = run_imported(&self.imported, &run)?;
+        let (mut report, kept) = run_analysed(&self.imported, &run, keep)?;
         if let Some(b) = &opts.baseline {
             report.compare(b);
         }
@@ -710,13 +727,14 @@ impl Project {
             }
         }
         let verdict = verdict(&report, opts.fail_on, unavailable);
-        Ok(CheckRun {
+        let run = CheckRun {
             dir: self.dir.clone(),
             main: self.main.clone(),
             importer: self.importer.to_string(),
             report,
             verdict,
-        })
+        };
+        Ok((run, kept))
     }
 }
 
