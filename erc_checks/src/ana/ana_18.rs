@@ -8,7 +8,8 @@ use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
-use erc_model::{NetId, PartClass, PartId, PinId};
+use erc_analysis::value::format_si;
+use erc_model::{NetId, PartClass, PartId, PinId, Unit};
 use std::collections::BTreeSet;
 
 pub struct Ana18;
@@ -29,13 +30,22 @@ static META: CheckMeta = CheckMeta {
         Need::Project("connectors.cable_length"),
     ],
     overlaps: &[],
-    params: &[Param {
-        name: "cable_min",
-        default: 1.0,
-        unit: "m",
-        doc: "the cable length from which it picks up noise worth a filter",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: "cable_min",
+            default: 1.0,
+            unit: "m",
+            doc: "the cable length from which it picks up noise worth a filter",
+            choices: &[],
+        },
+        Param {
+            name: "capacitor_min",
+            default: 100e-12,
+            unit: "F",
+            doc: "the smallest capacitor that counts as a filter",
+            choices: &[],
+        },
+    ],
 };
 
 /// What a contact's signal reaches through series parts and op-amps
@@ -51,7 +61,7 @@ impl Check for Ana18 {
     }
 
     /// The connectors that the project gives a long cable: their contacts that reach an ADC input through series
-    /// parts and op-amps, with no capacitor on any net of the way
+    /// parts and op-amps, with no capacitor large enough for a filter on any net of the way
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let least = cx.param(&META, "cable_min");
@@ -76,13 +86,18 @@ impl Check for Ana18 {
             let mut inputs: BTreeSet<PinId> = BTreeSet::new();
             let mut nets = BTreeSet::new();
             let mut amps = BTreeSet::new();
+            let mut small = BTreeSet::new();
             for net in contacts {
                 let reached = reached(cx, net);
-                let read = unfiltered_inputs(cx, &reached);
+                let Some(capacitors) = small_capacitors(cx, &reached) else {
+                    continue;
+                };
+                let read = inputs_on(cx, &reached);
                 if !read.is_empty() {
                     inputs.extend(read);
                     nets.insert(net);
                     amps.extend(reached.amps);
+                    small.extend(capacitors);
                 }
             }
             if inputs.is_empty() {
@@ -94,14 +109,22 @@ impl Check for Ana18 {
             } else {
                 format!(" through {}", designators(cx, amps.iter().copied()))
             };
+            let lacks = if small.is_empty() {
+                "no capacitor on the way".to_owned()
+            } else {
+                format!(
+                    "only {} on the way, too small for a filter",
+                    designators(cx, small.iter().copied())
+                )
+            };
             out.push(
                 cx.finding(&META)
                     .part(part)
                     .pins(pins.iter().copied())
                     .related_nets(nets)
-                    .related_parts(amps.iter().copied())
+                    .related_parts(amps.iter().chain(&small).copied())
                     .message(format!(
-                        "the signal of {name} reaches {}{through} with no capacitor on the way: the noise that {metres} m of cable picks up above half the sample rate folds into the reading",
+                        "the signal of {name} reaches {}{through} with {lacks}: the noise that {metres} m of cable picks up above half the sample rate folds into the reading",
                         pin_list(cx, &pins)
                     ))
                     .fact(
@@ -114,6 +137,11 @@ impl Check for Ana18 {
                         "long cable",
                         format!("{least} m"),
                         cx.param_source(&META, "cable_min"),
+                    )
+                    .fact(
+                        "smallest filter capacitor",
+                        format_si(cx.param(&META, "capacitor_min"), Unit::Farad),
+                        cx.param_source(&META, "capacitor_min"),
                     )
                     .fix("an RC in front of the ADC with its corner below half the sample rate")
                     .candidate()
@@ -154,16 +182,27 @@ fn reached(cx: &Ctx, contact: NetId) -> Reached {
     found
 }
 
-/// The ADC inputs on the nets, none when a capacitor on any of them may be the filter
-fn unfiltered_inputs(cx: &Ctx, reached: &Reached) -> BTreeSet<PinId> {
-    let filtered = reached.nets.iter().any(|net| {
-        cx.conduction()
-            .edges_at(*net)
-            .any(|e| matches!(e.element, Element::Capacitor(_)))
-    });
-    if filtered {
-        return BTreeSet::new();
+/// The capacitors on the nets, all too small for a filter; `None` when one of them may be the filter, as one without
+/// a value may
+fn small_capacitors(cx: &Ctx, reached: &Reached) -> Option<BTreeSet<PartId>> {
+    let least = cx.param(&META, "capacitor_min");
+    let mut small = BTreeSet::new();
+    for net in &reached.nets {
+        for edge in cx.conduction().edges_at(*net) {
+            match edge.element {
+                Element::Capacitor(Some(farads)) if farads < least => {
+                    small.insert(edge.part);
+                }
+                Element::Capacitor(_) => return None,
+                _ => {}
+            }
+        }
     }
+    Some(small)
+}
+
+/// The ADC inputs on the nets
+fn inputs_on(cx: &Ctx, reached: &Reached) -> BTreeSet<PinId> {
     let b = cx.board();
     reached
         .nets
@@ -185,9 +224,16 @@ inventory::submit!(Registered(&Ana18));
 mod tests {
     #[test]
     fn unfiltered_cables() {
-        // J1 with 3 m of cable: AIN0 of U1 directly and AIN1 through a follower. Right or not judged: J2 (an RC on
-        // each line), J3 (no cable stated), J4 (0.2 m)
+        // J1 with 3 m of cable: AIN0 of U1 directly and AIN1 through a follower; J6 with 3 m and only 10 pF.
+        // Right or not judged: J2 (an RC on each line), J3 (no cable stated), J4 (0.2 m), J7 (an RC with 10 nF)
         let found = crate::testing::fingerprints(&super::Ana18, "ana-18_cable_filters");
-        assert_eq!(found, ["ANA-18:part J1|pin U1.1|pin U1.2"], "{found:?}");
+        assert_eq!(
+            found,
+            [
+                "ANA-18:part J1|pin U1.1|pin U1.2",
+                "ANA-18:part J6|pin U3.1"
+            ],
+            "{found:?}"
+        );
     }
 }
