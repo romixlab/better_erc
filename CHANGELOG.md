@@ -47,6 +47,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `DRV-4`: An ideal-diode controller has 10 ms to charge its gates (`ideal_diode_turn_on_max`).
 - `ANA-18`: A capacitor below 100 pF (`capacitor_min`) no longer counts as a filter.
 - `VIEW-42`: The page of MCU pins and the checks read ROM bootloader pins from one module.
+- `CONN-13`, `CONN-14`: Messages write a linked board's connector as `pump/J1`, like everywhere else.
 - `TOOL-6`: Opening a project in the app analyses its boards once instead of twice.
 - `TOOL-6`: Files picked together, such as an Altium schematic and its board, are not imported again while unchanged.
 - `I2C-8`, `I2C-21`: The capacitance behind a pass-transistor translator counts.
