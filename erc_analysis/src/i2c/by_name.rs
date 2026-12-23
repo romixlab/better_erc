@@ -22,6 +22,8 @@ pub(super) enum Doubt {
     Sheet,
     /// They are named for SMBus (`/SMB_CLK`)
     SmBus,
+    /// Nobody named them: KiCad made the names from a pin's (`Net-(U1-SCL)`)
+    Pin,
 }
 
 /// What the name of a clock line says, from the strongest statement to the weakest
@@ -53,13 +55,18 @@ pub(super) fn words(name: &str) -> impl Iterator<Item = String> + '_ {
 }
 
 /// `I2C1_CLK`, `IIC_CLK`, `I2CCLK`, `TWI_CLK`
-fn says_i2c(name: &str) -> bool {
+pub(super) fn says_i2c(name: &str) -> bool {
     words(name).any(|w| w.starts_with("I2C") || w.starts_with("IIC") || w == "TWI")
 }
 
 /// `SMB_CLK`, `SMBCLK`, `SMBUS_DAT`
 fn says_smbus(name: &str) -> bool {
     words(name).any(|w| w.starts_with("SMB"))
+}
+
+/// `/Sensors/Net-(U1-SCL)`: a name made from a pin's
+pub(super) fn made_from_pin(name: &str) -> bool {
+    name.rsplit('/').any(|part| part.starts_with("Net-("))
 }
 
 /// What a clock word in `name` says by the words beside it; `None` when nothing in the name is about I2C
@@ -90,13 +97,18 @@ fn partners(name: &str) -> Vec<Partner> {
     // ASCII only, so that positions in it are positions in `name`
     let upper = name.to_ascii_uppercase();
     let mut out = Vec::new();
+    let pin = made_from_pin(name);
     // `bus` stands in the bus's name where the clock word stood
     let mut add = |at: usize, clock: &str, data: &str, bus: &str, style: Style| {
         let (prefix, rest) = name.split_at(at);
         let (word, suffix) = rest.split_at(clock.len());
         let bus = collapse_underscores(&format!("{prefix}{bus}{suffix}"));
         out.push(Partner {
-            style,
+            style: if pin {
+                Style::Unsure(Doubt::Pin)
+            } else {
+                style
+            },
             data: format!("{prefix}{}{suffix}", in_case_of(word, data)),
             bus: bus.trim_end_matches(['_', '-', '.', '/']).to_owned(),
         });
@@ -264,6 +276,8 @@ mod tests {
             (["/SMBCLK", "/SMBDAT"], Doubt::SmBus),
             (["/SMB_CLK", "/SMB_DATA"], Doubt::SmBus),
             (["/I2C/CLK", "/I2C/DAT"], Doubt::Sheet),
+            (["Net-(U1-SCL)", "Net-(U1-SDA)"], Doubt::Pin),
+            (["/A/Net-(U1-SCL)", "/A/Net-(U1-SDA)"], Doubt::Pin),
         ] {
             let found = pairs(&nets);
             assert!(found.sure.is_empty(), "{found:?}");

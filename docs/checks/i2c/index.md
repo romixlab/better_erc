@@ -16,9 +16,9 @@ References used throughout:
 
 A pair of nets is an I2C bus when one of these says so, the first that does:
 
-1. **Their names.** `SCL` and `SDA` in the same place and in any case (`/SCL1_3V3` with `/SDA1_3V3`, `/scl` with `/sda`), or `CLK` and `DAT` or `DATA` in a name that says `I2C` (`/I2C1_CLK` with `/I2C1_DAT`). `CLK` alone is never enough: SPI, SWD and SD cards have one too.
+1. **Their names.** `SCL` and `SDA` in the same place and in any case (`/SCL1_3V3` with `/SDA1_3V3`, `/scl` with `/sda`), or `CLK` and `DAT` or `DATA` in a name that says `I2C` (`/I2C1_CLK` with `/I2C1_DAT`). `CLK` alone is never enough: SPI, SWD and SD cards have one too. A name that KiCad makes from a pin (`Net-(U1-SCL)`) does not count: the pins decide.
 2. **The parts between them and a known bus.** The nets behind series resistors of a bus belong to it.
-3. **The pins on them.** A part has its `SCL` pin on one net and its `SDA` pin on the other, by the pin's name or the function chosen on it, and the nets go on to another part. When the part's pins serve SPI as well (`SCL/SCLK` with `SDA/SDI`), the MCU decides: its pins have to be SCL and SDA of one peripheral by the vendor's data, and the clock's pin no SPI clock.
+3. **The pins on them.** A part has its `SCL` pin on one net and its `SDA` pin on the other, by the pin's name or the function chosen on it, and the nets go on to another part. When the part's pins serve SPI as well (`SCL/SCLK` with `SDA/SDI`, or a chip select on a signal beside them), the MCU decides: its pins have to be SCL and SDA of one peripheral by the vendor's data, and the clock's pin no SPI clock.
 
 A pair that is still open is not judged. The report's notes name it with the reason: pins that serve I2C and SPI, an SPI clock pin on the same net, or names for SMBus only. Naming the nets `SCL` and `SDA` settles it.
 
