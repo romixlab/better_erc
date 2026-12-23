@@ -3,6 +3,7 @@
 //! (`PA5`, `GPIO17`, `P0.12`), UART TX and RX pins, and the normalised form under which two names mean one net.
 //! Names are read without their sheet path (`/MCU/~{RESET}` is `~{RESET}`).
 
+use erc_model::system::JOIN;
 use serde::{Deserialize, Serialize};
 
 mod signals;
@@ -270,41 +271,47 @@ pub struct Pair {
     pub base: String,
 }
 
+/// Reads the half of every member of a net name (a net joined over a link lists its boards' names), with the sheet
+/// path of the member
+fn member_halves(
+    name: &str,
+    read: impl Fn(&str) -> Option<DiffHalf>,
+) -> impl Iterator<Item = (&str, DiffHalf)> {
+    name.split(JOIN).filter_map(move |member| {
+        let dir = member.rsplit_once('/').map_or("", |(dir, _)| dir);
+        Some((dir, read(member)?))
+    })
+}
+
 /// The differential pairs among `names` (net names with their sheet paths: halves pair only on the same path and
 /// base), in every style, glued `XP`/`XN` included; and the halves left without a partner (in the styles that say
-/// so on their own, without `_N`, which is as likely an active-low marker)
+/// so on their own, without `_N`, which is as likely an active-low marker). Joined nets pair when their names on one
+/// of the boards do.
 pub fn pair_halves(names: &[&str]) -> (Vec<Pair>, Vec<(usize, DiffHalf)>) {
-    let dir = |n: &str| n.rsplit_once('/').map_or("", |(d, _)| d).to_string();
-    let read: Vec<Option<DiffHalf>> = names.iter().map(|n| diff_half(n)).collect();
     let mut pairs = Vec::new();
     let mut paired = vec![false; names.len()];
-    for glued in [false, true] {
+    let styles: [fn(&str) -> Option<DiffHalf>; 2] = [diff_half, glued_half];
+    let [stated, glued] = styles.map(|read| -> Vec<Vec<(&str, DiffHalf)>> {
+        let halves = names.iter().map(|n| member_halves(n, read).collect());
+        halves.collect()
+    });
+    for read in [&stated, &glued] {
         for i in 0..names.len() {
             if paired[i] {
                 continue;
             }
-            let Some(h) = (if glued {
-                glued_half(names[i])
-            } else {
-                read[i].clone()
-            }) else {
-                continue;
-            };
-            if h.half != Half::Pos {
-                continue;
-            }
-            let same_dir = |j: usize| dir(names[j]) == dir(names[i]);
-            let partner = (0..names.len()).find(|j| {
-                !paired[*j]
-                    && same_dir(*j)
-                    && (if glued {
-                        glued_half(names[*j])
-                    } else {
-                        read[*j].clone()
-                    })
-                    .is_some_and(|o| o.half == Half::Neg && o.style == h.style && o.base == h.base)
+            let mut positive = read[i].iter().filter(|(_, h)| h.half == Half::Pos);
+            let found = positive.find_map(|(dir, h)| {
+                let is_partner = |(other_dir, o): &(&str, DiffHalf)| {
+                    other_dir == dir
+                        && o.half == Half::Neg
+                        && o.style == h.style
+                        && o.base == h.base
+                };
+                let mut others = (0..names.len()).filter(|j| *j != i && !paired[*j]);
+                Some((others.find(|j| read[*j].iter().any(is_partner))?, h))
             });
-            if let Some(j) = partner {
+            if let Some((j, h)) = found {
                 paired[i] = true;
                 paired[j] = true;
                 pairs.push(Pair {
@@ -316,11 +323,11 @@ pub fn pair_halves(names: &[&str]) -> (Vec<Pair>, Vec<(usize, DiffHalf)>) {
             }
         }
     }
-    let lone = read
+    let lone = stated
         .into_iter()
         .enumerate()
         .filter(|(i, _)| !paired[*i])
-        .filter_map(|(i, h)| Some((i, h?)))
+        .filter_map(|(i, halves)| Some((i, halves.into_iter().next()?.1)))
         .filter(|(_, h)| h.style != PairStyle::UnderscorePN || h.half == Half::Pos)
         .collect();
     (pairs, lone)
@@ -602,6 +609,37 @@ mod tests {
             ["D+", "/C/D-"],
             "different sheets; RESET_N is no half"
         );
+    }
+
+    #[test]
+    fn pairs_among_joined_names() {
+        let paired = |names: &[&str]| -> Vec<(usize, usize, String)> {
+            let (pairs, _) = pair_halves(names);
+            pairs.into_iter().map(|p| (p.pos, p.neg, p.base)).collect()
+        };
+        let same_names = [
+            "/USB_DP = second-half/USB_DP",
+            "/USB_DM = second-half/USB_DM",
+        ];
+        assert_eq!(paired(&same_names), [(0, 1, "USB".to_owned())]);
+        let one_board_names_them = ["/PA12 = hub/UP/ETH_P", "/PA11 = hub/UP/ETH_N"];
+        assert_eq!(paired(&one_board_names_them), [(0, 1, "ETH".to_owned())]);
+        let the_host_names_them = ["/MCU/ETH_P = hub/IO1", "/MCU/ETH_N = hub/IO2"];
+        assert_eq!(paired(&the_host_names_them), [(0, 1, "ETH".to_owned())]);
+        let one_line_joined = ["/CLK_P = hub/CLK_P", "/CLK_N"];
+        assert_eq!(paired(&one_line_joined), [(0, 1, "CLK".to_owned())]);
+        let glued = ["/TX0P = hub/TX0P", "/TX0N = hub/TX0N"];
+        assert_eq!(paired(&glued), [(0, 1, "TX0".to_owned())]);
+    }
+
+    #[test]
+    fn halves_on_different_boards_are_no_pair() {
+        let names = ["/A = one/CLK_P", "/B = two/CLK_N"];
+        assert!(pair_halves(&names).0.is_empty());
+        let swapped_on_one_net = ["/CLK_P = hub/CLK_N"];
+        let (pairs, lone) = pair_halves(&swapped_on_one_net);
+        assert!(pairs.is_empty(), "a net is no pair with itself");
+        assert_eq!(lone.len(), 1);
     }
 
     #[test]
