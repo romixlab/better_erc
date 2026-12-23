@@ -7,6 +7,7 @@
 use crate::Ctx;
 use crate::meta::Param;
 use crate::package_pins::from_entry;
+use erc_analysis::class::designator_prefix;
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{PinUse, named_pins};
@@ -79,6 +80,9 @@ const ON_THE_WAY: &[&str] = &[
     "attenuator",
     "limiter",
 ];
+
+/// Words of a coaxial connector whose switch joins its two signals
+const SWITCHED: &[&str] = &["switch", "switched", "test"];
 
 const FRONT_ENDS: &[&str] = &[
     "rf switch",
@@ -450,12 +454,9 @@ pub(crate) fn is_antenna(cx: &Ctx, part: PartId) -> bool {
         .lib_id
         .split_once(':')
         .map_or(&*p.lib_id, |(_, name)| name);
-    let prefix = p
-        .designator
-        .trim_end_matches(|c: char| !c.is_ascii_alphabetic());
     let text = text(cx, part);
     symbol.to_lowercase().starts_with("antenna")
-        || matches!(prefix, "AE" | "ANT")
+        || matches!(designator_prefix(&p.designator), "AE" | "ANT")
         || p.pins.len() <= 4
             && !beside
             && says(&text, &["antenna"])
@@ -476,14 +477,15 @@ fn coax_nets(cx: &Ctx, part: PartId) -> BTreeSet<NetId> {
 }
 
 /// Whether a part is a coaxial connector at the end of a path: one with two signals is in line ([`is_inline`])
+/// or holds two connectors, and which signal belongs to which path is not known
 fn is_coax(cx: &Ctx, part: PartId) -> bool {
     coax_nets(cx, part).len() == 1
 }
 
-/// Whether a part is a fitted coaxial connector with two signals: a test connector whose switch joins them until a
-/// plug is in
+/// Whether a part is a fitted coaxial connector with two signals and a text that says that a switch joins them until a
+/// plug is in: a test connector. A dual connector keeps them apart.
 pub(super) fn is_inline(cx: &Ctx, part: PartId) -> bool {
-    cx.fitted(part) && coax_nets(cx, part).len() == 2
+    cx.fitted(part) && coax_nets(cx, part).len() == 2 && says(&text(cx, part), SWITCHED)
 }
 
 /// The nets of a part that are neither rails nor grounds and join another part
