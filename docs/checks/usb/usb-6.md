@@ -12,17 +12,17 @@
 
 **Looks at.** USB Type-A receptacles and Type-C ports that supply VBUS and carry USB data, the switch or regulator that feeds them, and the capacitors to ground on VBUS.
 
-**What it catches.** Host or hub downstream-facing ports that share one supply and have less than 120 µF on VBUS together, behind the power switch of a Type-A port or on either side of the switch of a Type-C port.
+**What it catches.** Host or hub downstream-facing ports that share one supply and have less than 120 µF on VBUS together, behind the power switch of a Type-A port or on either side of the switch of a Type-C port. For a USB Power Delivery source alone on its supply the limit is 10 µF.
 
 **Why it matters.** The 120 µF is the other half of the inrush budget of `USB-5`: when a device with its allowed 10 µF is attached, the charge comes from the host's bulk and the droop stays under 330 mV. With only a few µF the port voltage collapses on every attach, the devices already on that supply brown out, and the port switch may read the attach as a short and latch off.
 
 **Example.** A carrier board whose downstream Type-A port is fed from the 5 V rail through a TPS2051-class switch with 10 µF after it: plugging in a USB stick with 10 µF dips VBUS by more than a volt, and the hub on the same rail drops its other devices.
 
-**How to check.** A Type-A receptacle is a host port when a regulator, load switch, barrel jack or battery feeds its VBUS. A Type-C connector is one when on-board power reaches its VBUS, no resistor pulls CC to ground, and either a pull-up (Rp) sits on CC or a load switch only drives VBUS. A port without a wired D+ or D− is a power outlet and is left out. Add up the nominal values of the fitted capacitors to ground on VBUS and on the nets joined to it through fuses, ferrites, inductors, jumpers, net ties and resistors up to 100 Ω; for a Type-C port also those in front of its switch. Ports fed from the same net count as one group. Compare the sum with 120 µF. A group with a capacitor whose value does not read is left out. ESR and DC-bias derating are not judged.
+**How to check.** A Type-A receptacle is a host port when a regulator, load switch, barrel jack or battery feeds its VBUS. A Type-C connector is one when on-board power reaches its VBUS, no resistor pulls CC to ground, and either a pull-up (Rp) sits on CC or a load switch only drives VBUS. A port without a wired D+ or D− is a power outlet and is left out. Add up the nominal values of the fitted capacitors to ground on VBUS and on the nets joined to it through fuses, ferrites, inductors, jumpers, net ties and resistors up to 100 Ω; for a Type-C port also those in front of its switch. Ports fed from the same net count as one group. Compare the sum with 120 µF. A Type-C port with a Power Delivery controller on CC (a UCPD, or a part whose symbol or description says so) that shares its supply with no other USB port needs 10 µF (`pd_bulk_min`): USB PD asks for cSrcBulk there, and for cSrcBulkShared, 120 µF, where several ports share a supply. A Type-C source without Power Delivery is held to the 120 µF. A group with a capacitor whose value does not read is left out. ESR and DC-bias derating are not judged.
 
 **Fix.** 120 µF of low-ESR bulk (polymer, or ceramics with derating counted, `RPT-1`) close to the connectors. Type-C sources follow AN5225's values for the connector side, with the bulk behind the switch.
 
-**References.** USB 2.0 §7.2.4.1 (CHPB no less than 120 µF per hub); AN5225 §14.3.2 (source mode capacitors).
+**References.** USB 2.0 §7.2.4.1 (CHPB no less than 120 µF per hub); AN5225 §14.3.2 (source mode capacitors); USB PD R3.2 V1.1 §7.1.2 p. 312 (source bulk capacitance, dedicated or shared), p. 428 (cSrcBulk 10 µF, cSrcBulkShared 120 µF).
 
 <!-- berc:generated (written by `just book`) -->
 

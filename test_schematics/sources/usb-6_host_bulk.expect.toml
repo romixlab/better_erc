@@ -13,6 +13,22 @@ check = "BOM-14"
 subjects = ["board usb-6_host_bulk"]
 
 [[finding]]
+check = "CONN-2"
+subjects = ["net /CC1_8", "pin J8.A5", "pin U81.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /CC1_9", "pin J9.A5", "pin U91.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /CC2_8", "pin J8.B5", "pin U81.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /CC2_9", "pin J9.B5", "pin U91.4"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net /3V3_6"]
 
@@ -35,6 +51,14 @@ subjects = ["net /5V_5"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net /5V_7"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /5V_8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /5V_9"]
 
 [[finding]]
 check = "DBG-4"
@@ -65,6 +89,14 @@ check = "DBG-4"
 subjects = ["net /VBUS_7"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_9"]
+
+[[finding]]
 check = "DBG-7"
 subjects = ["net /5V_1", "pin U1.3"]
 
@@ -89,6 +121,14 @@ check = "DBG-7"
 subjects = ["net /5V_7", "pin U7.3"]
 
 [[finding]]
+check = "DBG-7"
+subjects = ["net /5V_8", "pin U8.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /5V_9", "pin U9.3"]
+
+[[finding]]
 check = "DEC-1"
 subjects = ["net /5V_2"]
 
@@ -109,6 +149,14 @@ check = "DEC-7"
 subjects = ["net /5V_7", "part U7"]
 
 [[finding]]
+check = "DEC-7"
+subjects = ["net /5V_8", "part U8"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /5V_9", "part U9"]
+
+[[finding]]
 check = "NAME-13"
 subjects = ["net /5V_1"]
 
@@ -127,6 +175,14 @@ subjects = ["net /5V_5"]
 [[finding]]
 check = "NAME-13"
 subjects = ["net /5V_7"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net /5V_8"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net /5V_9"]
 
 [[finding]]
 check = "NAME-3"
@@ -177,6 +233,16 @@ subjects = ["net /5V_7"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "RAIL-5"
+subjects = ["net /5V_8"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /5V_9"]
+also = ["RAIL-1"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U6", "pin U6.3"]
 
@@ -203,6 +269,14 @@ subjects = ["net /5V_5"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net /5V_7"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /5V_8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /5V_9"]
 
 [[finding]]
 check = "TEST-4"
@@ -234,6 +308,14 @@ subjects = ["net /VBUS_7"]
 
 [[finding]]
 check = "TEST-4"
+subjects = ["net /VBUS_8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_9"]
+
+[[finding]]
+check = "TEST-4"
 subjects = ["net GND"]
 
 [[finding]]
@@ -247,6 +329,10 @@ subjects = ["net /VBUS_2", "net /VBUS_3", "part J2", "part J3"]
 [[finding]]
 check = "USB-6"
 subjects = ["net /VBUS_7", "part J7"]
+
+[[finding]]
+check = "USB-6"
+subjects = ["net /VBUS_9", "part J9"]
 
 [[finding]]
 check = "WIRE-1"
@@ -282,6 +368,14 @@ subjects = ["net /HDM_7", "pin R79.2"]
 
 [[finding]]
 check = "WIRE-1"
+subjects = ["net /HDM_8", "pin R89.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /HDM_9", "pin R99.2"]
+
+[[finding]]
+check = "WIRE-1"
 subjects = ["net /HDP_1", "pin R18.2"]
 
 [[finding]]
@@ -309,6 +403,14 @@ check = "WIRE-1"
 subjects = ["net /HDP_7", "pin R78.2"]
 
 [[finding]]
+check = "WIRE-1"
+subjects = ["net /HDP_8", "pin R88.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /HDP_9", "pin R98.2"]
+
+[[finding]]
 check = "WIRE-8"
 subjects = ["part J5", "pin J5.A8", "pin J5.B8"]
 
@@ -319,3 +421,11 @@ subjects = ["part J6", "pin J6.A8", "pin J6.B8"]
 [[finding]]
 check = "WIRE-8"
 subjects = ["part J7", "pin J7.A8", "pin J7.B8"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part J8", "pin J8.A8", "pin J8.B8"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part J9", "pin J9.A8", "pin J9.B8"]
