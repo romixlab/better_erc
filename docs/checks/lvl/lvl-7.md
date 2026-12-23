@@ -18,7 +18,7 @@
 
 **Example.** A translator symbol with VCCA on `+1V8` and VCCB on `+3V3` whose signal pins are named `IO1` to `IO4`: `LVL-1` and `LVL-2` cannot tell which side each is on.
 
-**How to check.** Count distinct rails (`NET-5`) on the power pins of each part; with more than one and a signal pin whose supply is not known, report it, and report the level checks on its pins as not run (`DIAG-2`). The supply of a pin is known from the part data, or from its name on a part with VCCA and VCCB: `A1` follows VCCA and `B1` follows VCCB. Direction and enable pins are not asked.
+**How to check.** Count distinct rails (`NET-5`) on the power pins of each part; with more than one and a signal pin whose supply is not known, report it, and report the level checks on its pins as not run (`DIAG-2`). The supply of a pin is known from the part data, or from its name on a part with VCCA and VCCB: `A1` follows VCCA and `B1` follows VCCB. Direction and enable pins are not asked. A part with an isolation barrier (an isolator, an isolated transceiver or gate driver) has a supply for each side by design, so it is reported only with more rails than sides: with VCC and VIO on its logic side next to the supply of its bus side. The sides are counted by its grounds, at least two.
 
 **Fix.** Add bank data to the library part (a pin property, a units-per-bank symbol, or a pin file via `IMP-10`).
 

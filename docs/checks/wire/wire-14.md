@@ -18,7 +18,7 @@
 
 **Example.** A boost converter symbol drawn for the SOT-23-6 variant used on the SOT-563 footprint: the "GND" pin lands on the SW net in the netlist and the part shorts its own switch node at power-up. The legitimate case: an LM358 run from ±12 V, whose pin 4 is named GND in the datasheet and is wired to `-12V`.
 
-**How to check.** Ground-like pin names against the grounds of the power structure (`NET-5`).
+**How to check.** Ground-like pin names against the grounds of the power structure (`NET-5`). A buck converter wired as an inverting one has its ground pins on the negative output and its inductor from the switching node to ground. That is correct, so the check does not report those pins.
 
 **Fix.** Correct the symbol or the wiring; declare isolated grounds as grounds in the project; waive negative supplies.
 

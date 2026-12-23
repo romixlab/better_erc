@@ -207,7 +207,7 @@ mod tests {
     fn gates_near_the_threshold() {
         // SW1 leaves Q1 0.39 V through 10k against 75k, the divider R3 and R4 leaves Q2 0.89 V before the MCU
         // drives it. Right: Q3 (470k in place of 75k), Q4 (SW3 straight to ground), Q5 (pulled down), Q6 (a fixed
-        // divider that nothing switches). SW4 leaves Q7, with a shunt in its source, 0.76 V; SW5 pulls the gate of Q8
+        // divider that nothing switches). SW4 leaves Q7, with a shunt in its source, 0.70 V; SW5 pulls the gate of Q8
         // to ground
         let found = crate::testing::fingerprints(&super::Drv21, "drv-21_gate_near_threshold");
         assert_eq!(

@@ -85,13 +85,51 @@ pub(super) fn low_end(cx: &Ctx, meta: &CheckMeta, input: NetId) -> Option<LowEnd
     lowest_behind_diodes(cx, meta, input)
 }
 
-/// The low end of the lowest rail in front of the diodes that conduct into `net`
+/// The low end of the lowest rail in front of the diodes that conduct into `net`. The rail a regulator makes from
+/// that net is no feed of it: its diode only discharges the output when the input falls.
 fn lowest_behind_diodes(cx: &Ctx, meta: &CheckMeta, net: NetId) -> Option<LowEnd> {
     cx.feeds()
         .links_at(net)
         .filter(|l| l.kind == LinkKind::Diode && l.forward == Some(net))
+        .filter(|l| !made_from(cx, if l.a == net { l.b } else { l.a }, net))
         .filter_map(|l| behind_diode(cx, meta, net, l))
         .min_by(|a, b| a.volts.total_cmp(&b.volts))
+}
+
+/// The nets on one rail with `net`: over ferrites, inductors, fuses, jumpers and small resistors
+fn joined(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
+    let joins = |l: &Link| match l.kind {
+        LinkKind::Diode | LinkKind::Transistor | LinkKind::Switch => false,
+        LinkKind::Resistor => l.ohms.is_none_or(|r| r <= MAX_FEED_OHMS),
+        _ => true,
+    };
+    cx.feeds().region([net], &joins).into_keys().collect()
+}
+
+/// Whether regulators or load switches make `rail` from `input`, over other rails too. The rail of a charger is not
+/// counted: its battery has power of its own.
+fn made_from(cx: &Ctx, rail: NetId, input: NetId) -> bool {
+    let inputs = joined(cx, input);
+    let mut seen = joined(cx, rail);
+    let mut open: Vec<NetId> = seen.iter().copied().collect();
+    while let Some(net) = open.pop() {
+        let makers = cx
+            .power_tree()
+            .converters
+            .iter()
+            .filter(|c| c.output == Some(net) && c.kind != ConverterKind::Charger);
+        for from in makers.filter_map(|c| c.power_input) {
+            if inputs.contains(&from) {
+                return true;
+            }
+            for next in joined(cx, from) {
+                if seen.insert(next) {
+                    open.push(next);
+                }
+            }
+        }
+    }
+    false
 }
 
 /// The low end behind the diodes of an input whose voltage only names state. `None` when anything but diodes may
@@ -99,12 +137,7 @@ fn lowest_behind_diodes(cx: &Ctx, meta: &CheckMeta, net: NetId) -> Option<LowEnd
 /// at the voltage in the name.
 fn behind_diodes_of_named(cx: &Ctx, meta: &CheckMeta, input: NetId) -> Option<LowEnd> {
     let (feeds, tree) = (cx.feeds(), cx.power_tree());
-    let joins = |l: &Link| match l.kind {
-        LinkKind::Diode | LinkKind::Transistor | LinkKind::Switch => false,
-        LinkKind::Resistor => l.ohms.is_none_or(|r| r <= MAX_FEED_OHMS),
-        _ => true,
-    };
-    let joined: Vec<NetId> = feeds.region([input], &joins).into_keys().collect();
+    let joined = joined(cx, input);
     let by_name = |net: NetId| {
         tree.voltage(net)
             .is_none_or(|f| matches!(f.value.1, VoltageBy::Name | VoltageBy::Passed(_)))

@@ -9,4 +9,5 @@ code:
 
 The lowest VBUS is 4.75 V for USB Type-C (`usb_c_vbus_min`) and 4.40 V for older or unknown connectors (`usb_vbus_min`).
 
-A net named for a voltage that only diodes feed counts as the rail in front less the forward voltage.
+A net named for a voltage that only diodes feed counts as the rail in front less the forward voltage. A diode from a rail made
+from that net is no feed of it.

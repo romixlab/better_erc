@@ -45,14 +45,6 @@ check = "GND-4"
 subjects = ["net GND", "part U3"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +5V_ISO", "part U1"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +5V_ISO", "part U3"]
-
-[[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J2.1"]
 

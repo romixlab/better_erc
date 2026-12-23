@@ -187,7 +187,8 @@ mod tests {
     }
 
     /// U2 on a Micro-B port, U3 on a +5V that a diode feeds from the Type-C port. Right: U1 on that port with 1.45 V
-    /// of headroom, U4 on the same +5V with less dropout, and U5 on a +5V_E that J3 feeds as well
+    /// of headroom, U4 on the same +5V with less dropout, where D3 from its own output is no feed of the +5V, and U5
+    /// on a +5V_E that J3 may feed as well
     #[test]
     fn usb_minimum_by_the_connector() {
         let found = crate::testing::fingerprints(&super::Rail9, "rail-9_usb_ports");

@@ -180,11 +180,3 @@ subjects = ["part J3", "pin J3.6"]
 [[finding]]
 check = "USB-4"
 subjects = ["part J4", "pin J4.6"]
-
-[[finding]]
-check = "WIRE-8"
-subjects = ["part D13", "pin D13.3", "pin D13.4"]
-
-[[finding]]
-check = "WIRE-8"
-subjects = ["part J7", "pin J7.13", "pin J7.14", "pin J7.15", "pin J7.16", "pin J7.19"]

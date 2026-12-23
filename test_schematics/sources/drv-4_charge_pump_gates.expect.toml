@@ -1,10 +1,6 @@
 # What better_erc finds on drv-4_charge_pump_gates.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
-check = "BKF-4"
-subjects = ["net +12V_H", "net +12V_J", "part Q19", "part Q20"]
-
-[[finding]]
 check = "BOM-1"
 subjects = ["part R5", "part R6"]
 
@@ -143,10 +139,6 @@ subjects = ["net +12V_G", "pin J8.1"]
 [[finding]]
 check = "PIN-4"
 subjects = ["net +12V_H", "pin J9.1"]
-
-[[finding]]
-check = "PIN-4"
-subjects = ["net +12V_J", "pin J10.1"]
 
 [[finding]]
 check = "TEST-4"

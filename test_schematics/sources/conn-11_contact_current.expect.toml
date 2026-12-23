@@ -50,6 +50,14 @@ subjects = ["net +12V_H"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net +12V_I"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_J"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net +5V_D"]
 
 [[finding]]
@@ -82,7 +90,15 @@ subjects = ["net /OUT_46"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net /OUT_47"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net /OUT_5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN_47"]
 
 [[finding]]
 check = "DEC-1"
@@ -153,6 +169,14 @@ check = "PIN-1"
 subjects = ["net +12V_H", "pin J7.2"]
 
 [[finding]]
+check = "PIN-1"
+subjects = ["net +12V_I", "pin J8.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V_J", "pin J8.2"]
+
+[[finding]]
 check = "PIN-3"
 subjects = ["net +5V_D", "pin J4.1"]
 
@@ -183,6 +207,14 @@ subjects = ["net +12V_G", "pin J7.1"]
 [[finding]]
 check = "PIN-4"
 subjects = ["net +12V_H", "pin J7.2"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V_I", "pin J8.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V_J", "pin J8.2"]
 
 [[finding]]
 check = "PIN-5"
@@ -242,6 +274,10 @@ subjects = ["part U46", "pin U46.3"]
 
 [[finding]]
 check = "TEST-1"
+subjects = ["part U47", "pin U47.3"]
+
+[[finding]]
+check = "TEST-1"
 subjects = ["part U5", "pin U5.3"]
 
 [[finding]]
@@ -271,6 +307,14 @@ subjects = ["net +12V_G"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net +12V_H"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_I"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_J"]
 
 [[finding]]
 check = "TEST-4"
@@ -306,7 +350,15 @@ subjects = ["net /OUT_46"]
 
 [[finding]]
 check = "TEST-4"
+subjects = ["net /OUT_47"]
+
+[[finding]]
+check = "TEST-4"
 subjects = ["net /OUT_5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN_47"]
 
 [[finding]]
 check = "TEST-4"
@@ -339,6 +391,10 @@ subjects = ["net /OUT_45", "pin U45.3"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /OUT_46", "pin U46.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_47", "pin U47.3"]
 
 [[finding]]
 check = "WIRE-1"

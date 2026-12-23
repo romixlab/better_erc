@@ -77,26 +77,26 @@ impl Check for Conn14 {
             if other.clashes.is_empty() && other.agreeing > 0 {
                 message.push_str("; in the other order no pins clash");
             }
-            out.push(
-                cx.finding(&META)
-                    .part(link.a.1)
-                    .message(message)
-                    .fix(format!(
-                        "each of these turns the pin order: {}, the other contact side on one connector, one connector on the other side of its board; write the cable into both schematics and the BOM",
-                        match cable.other_kind() {
-                            CableKind::SameSide => "a same-side cable",
-                            CableKind::OppositeSide => "an opposite-side cable",
-                        }
-                    ))
-                    .build(),
-            );
+            let finding = cx
+                .finding(&META)
+                .part(link.a.1)
+                .message(message)
+                .fix(format!(
+                    "each of these turns the pin order: {}, the other contact side on one connector, one connector on the other side of its board; write the cable into both schematics and the BOM",
+                    match cable.other_kind() {
+                        CableKind::SameSide => "a same-side cable",
+                        CableKind::OppositeSide => "an opposite-side cable",
+                    }
+                ))
+                .build();
+            out.push(boards.relate_far(finding, link));
         }
         out
     }
 }
 
 /// The contact and board sides of both connectors as a message lists them: `both top-contact on the top (assumed: no
-/// layout, no cable.sides)`, `J4 top-contact on the top, camera:J1 bottom-contact on the bottom (layout)`
+/// layout, no cable.sides)`, `J4 top-contact on the top, camera/J1 bottom-contact on the bottom (layout)`
 fn facts(order: &Order, contacts: [Side; 2], names: [&str; 2]) -> String {
     let source = |s: SideSource| match s {
         SideSource::ProjectFile => "",
@@ -134,7 +134,7 @@ mod tests {
         let report = report_with(&super::Conn14, case, &with_project(case));
         assert_eq!(
             report.findings[0].message,
-            "J1 to camera:J1 over a same-side cable, both top-contact on the top (assumed: no layout, no cable.sides): pin 1 meets pin 6: pin 1 +3V3 meets camera/CLK on pin 6, pin 6 /CLK meets camera/+3V3 on pin 1; in the other order no pins clash"
+            "J1 to camera/J1 over a same-side cable, both top-contact on the top (assumed: no layout, no cable.sides): pin 1 meets pin 6: pin 1 +3V3 meets camera/CLK on pin 6, pin 6 /CLK meets camera/+3V3 on pin 1; in the other order no pins clash"
         );
     }
 

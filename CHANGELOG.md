@@ -32,11 +32,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `RATE-5`: The heat of two low-side MOSFETs in one package is added up.
 - `LIB-10`: An exposed pad on the ground of the other isolated side is reported.
 - `CONN-1`: Lines are followed through series diodes, and D-sub connectors are known.
-- `CONN-6`, `CONN-11`: The return current of every supply on a connector is added up.
+- `CONN-6`, `CONN-11`: The return currents of a connector's supplies are added up; redundant supplies count once.
 - `RF-1`, `RF-2`: The antenna path goes on through a coaxial switch connector in line with it.
 - `RF-5`: Amplifier enables named PWDN, SHDN and VENABLE are read.
 - `LIB-18`: Makers' package names such as `S-PX2QFN-14` and `PG-TDSON-8` are read.
-- `DRAW-23`: DNI, NOPOP and `not fitted` are read as not fitted.
+- `DRAW-23`, `BOM-13`: DNI, NOPOP and `not fitted` are read as not fitted.
 - `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pin names.
 
 ### Changed
@@ -47,6 +47,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `DRV-4`: An ideal-diode controller has 10 ms to charge its gates (`ideal_diode_turn_on_max`).
 - `ANA-18`: A capacitor below 100 pF (`capacitor_min`) no longer counts as a filter.
 - `VIEW-42`: The page of MCU pins and the checks read ROM bootloader pins from one module.
+- `CONN-13`, `CONN-14`: Messages write a linked board's connector as `pump/J1`, like everywhere else.
 - `TOOL-6`: Opening a project in the app analyses its boards once instead of twice.
 - `TOOL-6`: Files picked together, such as an Altium schematic and its board, are not imported again while unchanged.
 - `I2C-8`, `I2C-21`: The capacitance behind a pass-transistor translator counts.
@@ -58,6 +59,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
+- `WIRE-14`: The ground pins of an inverting buck on its negative output are no longer reported.
 - `IMP-13`: Sheets in files outside the project's folder (`../shared/usb.kicad_sch`) are read.
 - `SER-9`, `SER-11`: RS-485 parts with pins named `D+` and `D-` are read.
 - `SER-20`: A connector whose mark says RS485 is not taken for RS-232.
@@ -71,6 +73,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `CLK-1`: A 32 kHz crystal does not count as the clock of USB or CAN.
 - `CONN-3`: `D+` and `D-` are read as the bus lines of RS-485 transceivers.
 - `NET-13`: Parts of linked boards are classed by their own designator, not by the board's name.
+- `WIRE-14`: The ground pin of an inverting buck on its negative output is not reported.
+- `LVL-7`: Isolators and isolated transceivers with one supply per side are no longer reported.
 - `IO-1`: Inputs driven through a resistor array, four-terminal shunt, thermistor or fuse no longer count as floating.
 - `IO-6`, `IO-10`: A connector behind a shunt's sense pin or an array element is found.
 

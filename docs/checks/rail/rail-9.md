@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The lowest input voltage of each linear regulator, its output voltage, and the dropout in the [part data](../../part-database.md) at the load current. The lowest input is the low end of the range in the project file, of the computed output of the regulator in front, or the voltage in the name; behind a diode, its forward voltage is taken off. A voltage that only the net's name states does not hold where nothing but diodes feeds the net: a `+5V` behind a diode from VBUS is at VBUS less the forward voltage. A VBUS net without a voltage counts as `usb_c_vbus_min` when only Type-C connectors feed it, and as `usb_vbus_min` otherwise.
+**Looks at.** The lowest input voltage of each linear regulator, its output voltage, and the dropout in the [part data](../../part-database.md) at the load current. The lowest input is the low end of the range in the project file, of the computed output of the regulator in front, or the voltage in the name; behind a diode, its forward voltage is taken off. A voltage that only the net's name states does not hold where nothing but diodes feeds the net: a `+5V` behind a diode from VBUS is at VBUS less the forward voltage. A diode from the regulator's own output back to its input is no feed. A VBUS net without a voltage counts as `usb_c_vbus_min` when only Type-C connectors feed it, and as `usb_vbus_min` otherwise.
 
 **What it catches.** An LDO whose minimum input voltage minus its output is less than its dropout at the load current. A datasheet gives the dropout at one current, usually the rated one, and the finding names it. When the project file states a smaller `current` for the output net, the dropout is scaled down in proportion to it.
 

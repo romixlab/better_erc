@@ -26,7 +26,7 @@
 - a load switch whose part data says that it does not block reverse current.
 - a MOSFET between two rails with its body diode towards the rail that is off.
 
-A power-path MOSFET is judged on its own. It is a P-channel MOSFET between a battery or another power input ([`PIN-12`](../pin/pin-12.md)) and the load, and an external supply on its gate (straight or through one resistor) turns it off. Its body diode must lead from the battery to the load. When it leads from the rail of the external supply to the battery, it carries current with the MOSFET off, and that is a finding. A MOSFET that logic switches is in [`DRV-11`](../drv/drv-11.md), and one between two rails of known voltage with more than a diode drop across it in [`SHORT-9`](../short/short-9.md).
+A power-path MOSFET is judged on its own. It is a P-channel MOSFET between a battery or another power input ([`PIN-12`](../pin/pin-12.md)) and the load, and an external supply on its gate (straight or through one resistor) turns it off. Its body diode must lead from the battery to the load. When it leads from the rail of the external supply to the battery, it carries current with the MOSFET off, and that is the only finding on this MOSFET. A MOSFET that logic switches is in [`DRV-11`](../drv/drv-11.md), and one between two rails of known voltage with more than a diode drop across it in [`SHORT-9`](../short/short-9.md).
 
 A boost or a four-switch buck-boost converter has a body diode the other way round at its output and is not reported. Nothing is reported either when only the part itself and capacitors are on the rail in front.
 

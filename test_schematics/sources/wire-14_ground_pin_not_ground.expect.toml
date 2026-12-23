@@ -6,7 +6,7 @@ subjects = ["board wire-14_ground_pin_not_ground"]
 
 [[finding]]
 check = "BOM-16"
-subjects = ["part R1", "part R2", "part R3", "part R4"]
+subjects = ["part R1", "part R2", "part R3", "part R4", "part R6", "part R7"]
 
 [[finding]]
 check = "DBG-4"
@@ -17,12 +17,24 @@ check = "DBG-4"
 subjects = ["net +5V"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net -12V"]
+
+[[finding]]
 check = "DEC-1"
 subjects = ["net +5V"]
 
 [[finding]]
+check = "DEC-1"
+subjects = ["net -12V"]
+
+[[finding]]
 check = "DRV-7"
 subjects = ["net /SW2", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW3", "part U3"]
 
 [[finding]]
 check = "GND-7"
@@ -43,6 +55,10 @@ subjects = ["net +12V"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net -12V"]
 
 [[finding]]
 check = "TEST-4"
