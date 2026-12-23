@@ -86,6 +86,7 @@ mod wire;
 pub use catalogue::{
     CheckInfo, CheckState, Explanation, ListedCheck, RunState, explain, list, list_for,
 };
+pub use conn::mated;
 pub use ctx::{Availability, Config, Ctx};
 pub use draw::{arrange, place};
 pub use engine::{RunError, RunOptions, run, run_imported, run_with};

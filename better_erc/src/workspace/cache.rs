@@ -1,7 +1,8 @@
 //! [`BoardCache`]: imports kept by what shapes them, so a board opened alone and linked to another project is
 //! imported once.
 
-use super::inputs::{Hash, Inputs, hash, hash_names};
+use super::OpenSpec;
+use super::inputs::{Hash, Inputs, hash, hash_names, plain};
 use erc_checks::{BoardSource, ImportRequest};
 use erc_model::{Files, ImportError, Imported};
 use std::cell::RefCell;
@@ -44,6 +45,16 @@ impl Reads {
         }
         if let Some(hash) = self.listing {
             inputs.listing(dir, hash);
+        }
+    }
+
+    /// The reads of files that were picked one by one. A name that is none of theirs has no place on disk, and what
+    /// is beside them does not count.
+    fn note_picked(&self, picked: &BTreeMap<String, PathBuf>, inputs: &mut Inputs) {
+        for (name, hash) in &self.files {
+            if let Some(path) = picked.get(name) {
+                inputs.file(path, *hash);
+            }
         }
     }
 }
@@ -229,13 +240,39 @@ impl Drop for Claim<'_> {
 #[derive(Debug)]
 pub(super) struct CachedOpen {
     cache: Arc<BoardCache>,
+    /// The design whose files were picked one by one
+    picked: Option<Picked>,
     inputs: Mutex<Inputs>,
 }
 
+/// Files picked one by one, from anywhere
+#[derive(Debug)]
+struct Picked {
+    main: PathBuf,
+    /// The main file and the others by the names the import knows them by
+    files: BTreeMap<String, PathBuf>,
+}
+
+impl Picked {
+    fn of(spec: &OpenSpec) -> Option<Picked> {
+        if spec.others.is_empty() {
+            return None;
+        }
+        let name = |p: &PathBuf| Some((p.file_name()?.to_str()?.to_owned(), p.clone()));
+        let files = std::iter::once(&spec.path).chain(&spec.others);
+        Some(Picked {
+            main: plain(&spec.path),
+            files: files.filter_map(name).collect(),
+        })
+    }
+}
+
 impl CachedOpen {
-    pub(super) fn new(cache: Arc<BoardCache>) -> CachedOpen {
+    /// For the open of `spec`
+    pub(super) fn new(cache: Arc<BoardCache>, spec: &OpenSpec) -> CachedOpen {
         CachedOpen {
             cache,
+            picked: Picked::of(spec),
             inputs: Mutex::default(),
         }
     }
@@ -253,7 +290,11 @@ impl BoardSource for CachedOpen {
     fn import(&self, request: &ImportRequest) -> Result<Arc<Imported>, ImportError> {
         let (imported, reads) = self.cache.get(request);
         let mut met = Inputs::default();
-        reads.note(request.dir, &mut met);
+        let main = plain(&request.dir.join(request.main));
+        match self.picked.as_ref().filter(|p| p.main == main) {
+            Some(picked) => reads.note_picked(&picked.files, &mut met),
+            None => reads.note(request.dir, &mut met),
+        }
         self.inputs
             .lock()
             .expect("nothing panics while the inputs are locked")

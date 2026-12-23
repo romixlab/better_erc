@@ -11,6 +11,8 @@ use ve_app::Layout;
 
 /// A header drawn mirrored and one without a key
 const TWO_LINKS: &str = "conn-13_mirrored_mezzanine";
+/// SDA on SCL and an interrupt on ground, with the supplies right
+const SWAPPED: &str = "conn-21_swapped_signals";
 const USB_C: &str = "conn-13_usb_c_flipped";
 
 fn boards_view() -> Layout {
@@ -59,6 +61,19 @@ fn linked_boards_show_with_the_pins_that_clash() {
     let mut h = boards(TWO_LINKS);
     h.get_by_label("3 boards, 2 links");
     h.snapshot("boards");
+}
+
+#[test]
+fn signals_that_meet_wrongly_are_marked_beside_clashes() {
+    let mut h = boards(TWO_LINKS);
+    h.get_by_label("4 pins clash, 4 mismatch");
+    // A link without a clash
+    let mut h = boards(SWAPPED);
+    h.get_by_label("4 pins mismatch");
+    h.get_by_label("/SDA meets /SCL: the two signals do not belong together");
+    h.get_by_label("/INT meets GND: the signal has another pin on the other board");
+    open_link(&mut h, "panel", &format!("{SWAPPED} J2 – panel P1"));
+    h.get_by_label("no clash");
 }
 
 #[test]

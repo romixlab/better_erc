@@ -133,7 +133,7 @@ pub struct OpenSpec {
     pub others: Vec<PathBuf>,
     /// The name it had in an earlier session; `None`: the file's or directory's
     pub name: Option<ProjectName>,
-    /// Settings of the open; the workspace gives the imports itself. Not used with `others`.
+    /// Settings of the open; the workspace gives the imports itself
     pub open: OpenOptions,
     /// Settings of the check run; its variant is the one analysed
     pub check: CheckOptions,

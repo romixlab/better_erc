@@ -542,6 +542,7 @@ Of the 650 checks in the catalogue, better_erc runs 630. By status: 410 done, 22
 - <a id="conn-18" class="berc-done"></a>💡 `CONN-18` Power and ground on adjacent pins where a tilted insertion shorts them; prefer a signal or a gap between · impl: mid (VIEW-11, NET-5) · [📖](checks/conn/conn-18.md) <!-- 21 Oct 2026 -->
 - <a id="conn-19" class="berc-done"></a>⚠️ `CONN-19` High voltage and logic on adjacent pins of one connector: creepage and a wrong-pin fault reach the logic · impl: mid (NET-5, VIEW-11) · [📖](checks/conn/conn-19.md) <!-- 21 Oct 2026 -->
 - <a id="conn-20" class="berc-in-progress"></a>⚠️ `CONN-20` Exposed metal a user can touch (connector shells, button frames, card housings, pot shafts) with no ESD path to chassis or ground · impl: judgement (CFG-2) · [📖](checks/conn/conn-20.md) <!-- 21 Oct 2026 -->
+- <a id="conn-21" class="berc-done"></a>⚠️ `CONN-21` Mating pair joins two different signals: SDA on SCL, D+ on D-, or a signal on ground beside its own pin · impl: mid (NET-13) · [📖](checks/conn/conn-21.md) <!-- 23 Dec 2026 -->
 
 ## Analog, ratings and errata
 

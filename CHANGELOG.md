@@ -24,6 +24,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `DRV-1`, `DRV-10`, `DRV-20`, `DRV-21`: Judge a MOSFET with a current-sense resistor in its source.
 - `NET-13`: A test compares each test schematic with itself split over two linked boards.
 - `DRAW-58`: A finding carries the nets that its message names.
+- `CONN-21`: Linked boards whose mated pins join two different signals, or a signal and ground, are reported.
+- `VIEW-10`: The Boards view marks mated pins that join two different signals, or a signal and ground, in amber.
+- `NET-13`: `SystemMap::members` lists every board's net behind a joined net.
 
 ### Changed
 
@@ -33,6 +36,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `DRV-4`: An ideal-diode controller has 10 ms to charge its gates (`ideal_diode_turn_on_max`).
 - `ANA-18`: A capacitor below 100 pF (`capacitor_min`) no longer counts as a filter.
 - `VIEW-42`: The page of MCU pins and the checks read ROM bootloader pins from one module.
+- `TOOL-6`: Opening a project in the app analyses its boards once instead of twice.
+- `TOOL-6`: Files picked together, such as an Altium schematic and its board, are not imported again while unchanged.
 
 ### Fixed
 

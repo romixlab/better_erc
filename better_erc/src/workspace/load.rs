@@ -35,7 +35,7 @@ pub(super) fn load(
     let mut tries = 1;
     loop {
         let mut inputs = planned(spec);
-        let source = Arc::new(CachedOpen::new(cache.clone()));
+        let source = Arc::new(CachedOpen::new(cache.clone(), spec));
         let result = catch_unwind(AssertUnwindSafe(|| {
             open(spec, name, source.clone(), progress)
         }))
@@ -62,13 +62,12 @@ fn open(
     source: Arc<CachedOpen>,
     progress: &mut dyn FnMut(Stage),
 ) -> Result<Snapshot, LoadError> {
+    let mut options = spec.open.clone();
+    options.boards = Some(source);
     let project = if spec.others.is_empty() {
-        let mut options = spec.open.clone();
-        options.boards = Some(source);
         Project::open_with(&spec.path, &options, progress)?
     } else {
-        progress(Stage::Importing(spec.path.display().to_string()));
-        Project::open_files(&spec.path, &spec.others)?
+        Project::open_files(&spec.path, &spec.others, &options, progress)?
     };
     progress(Stage::Checking);
     Ok(Snapshot::of(name, project, spec))
