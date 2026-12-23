@@ -9,4 +9,4 @@ code:
   - erc_checks/src/i2c/i2c_capacitance.rs
 ---
 
-Capacitance and pull-ups behind pass-transistor translators count.
+Capacitance and pull-ups behind pass-transistor translators count, also in the pull-up the fix names.
