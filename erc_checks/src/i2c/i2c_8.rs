@@ -121,7 +121,7 @@ enum Least {
     Ohms(f64),
     /// The pull-ups on the other side of the pass transistors take all the current a device can sink
     NoCurrentLeft,
-    /// A rail whose voltage is not known
+    /// The voltage of a rail, or what is behind the pass transistors, is not known
     Unknown,
 }
 
@@ -165,13 +165,30 @@ impl Check for I2c8 {
     }
 }
 
+/// Whether nothing on a segment pulls its lines up
+fn without_pull_ups(cx: &Ctx, segment: &BTreeSet<BusIdx>) -> bool {
+    cx.i2c().pull_ups(segment).is_empty()
+        && pull_ups(cx, segment, |b| b.scl, |pu| pu.scl).is_empty()
+        && pull_ups(cx, segment, |b| b.sda, |pu| pu.sda).is_empty()
+}
+
 /// The findings on the segments of a network, or the one on all of them together
 fn on_network(cx: &Ctx, network: &Network, mode: &Mode) -> Vec<Finding> {
-    let sides: Vec<Pulled> = network
-        .sides
-        .iter()
-        .filter_map(|s| Pulled::of(cx, s.segment.clone(), s.capacitance.clone()))
-        .collect();
+    let mut sides = Vec::new();
+    // The capacitance of the sides without pull-ups on SCL and SDA: the others' have to charge it too
+    let mut bare = [0.0; 2];
+    // A side with pull-ups that do not read
+    let mut unread = false;
+    for s in &network.sides {
+        match Pulled::of(cx, s.segment.clone(), s.capacitance.clone()) {
+            Some(pulled) => sides.push(pulled),
+            None if without_pull_ups(cx, s.segment) => {
+                bare[0] += s.capacitance.scl.total();
+                bare[1] += s.capacitance.sda.total();
+            }
+            None => unread = true,
+        }
+    }
     let alone: Vec<Finding> = sides
         .iter()
         .enumerate()
@@ -183,8 +200,12 @@ fn on_network(cx: &Ctx, network: &Network, mode: &Mode) -> Vec<Finding> {
                 .filter(|(other, _)| *other != at)
                 .map(|(_, o)| o)
                 .collect();
-            let least = Least::of(cx, side, &others, mode);
-            finding(cx, side, &BTreeSet::new(), &least, mode)
+            let least = if unread {
+                Least::Unknown
+            } else {
+                Least::of(cx, side, &others, mode)
+            };
+            finding(cx, side, &BTreeSet::new(), bare, &least, mode)
         })
         .collect();
     if !alone.is_empty() || network.sides.len() < 2 {
@@ -196,7 +217,7 @@ fn on_network(cx: &Ctx, network: &Network, mode: &Mode) -> Vec<Finding> {
         .filter(|all| !all.slow(mode).is_empty())
         .map(|all| {
             let least = Least::of(cx, &all, &[], mode);
-            finding(cx, &all, &network.through, &least, mode)
+            finding(cx, &all, &network.through, [0.0; 2], &least, mode)
         })
         .into_iter()
         .collect()
@@ -204,11 +225,13 @@ fn on_network(cx: &Ctx, network: &Network, mode: &Mode) -> Vec<Finding> {
 
 /// The finding on the slow lines of `pulled`. Its subjects are the pulled-up buses and the slow lines' pull-ups:
 /// `I2C-9`'s on the same pull-ups, which then folds into this one. `through` are the pass transistors when it is on
-/// all segments they join.
+/// all segments they join. `bare` is the capacitance on SCL and SDA of the segments without pull-ups that they join to
+/// `pulled` when it is slow alone: the fix has to count it.
 fn finding(
     cx: &Ctx,
     pulled: &Pulled,
     through: &BTreeSet<PartId>,
+    bare: [f64; 2],
     least: &Least,
     mode: &Mode,
 ) -> Finding {
@@ -266,10 +289,22 @@ fn finding(
                 assumed(),
             );
     }
+    let most = bare[0].max(bare[1]);
+    if most > 0.0 {
+        f = f.fact(
+            "capacitance without pull-ups behind the pass transistors",
+            picofarads(most),
+            assumed(),
+        );
+    }
     // The line with the most capacitance sets the pull-up both lines should have
-    let farads = slow
+    let farads = pulled
+        .lines
         .iter()
-        .map(|l| l.capacitance.total())
+        .zip(bare)
+        .map(|(l, bare)| (l.ohms, l.capacitance.total() + bare))
+        .filter(|(ohms, farads)| RISE_PER_RC * ohms * farads > mode.rise_max)
+        .map(|(_, farads)| farads)
         .fold(0.0, f64::max);
     f.fact(
         BUS_SPEED.name,
@@ -299,7 +334,7 @@ fn advice(most: f64, least: &Least, mode: &Mode) -> String {
             "{OTHERWISE}. No stronger pull-up will do: those behind the pass transistors already take the {sink} a device sinks (UM10204, 7.1)"
         ),
         Least::Unknown => format!(
-            "pull-ups of at most {at_most} per line in parallel, {OTHERWISE}. How low they may go is not known without the voltage of their rail: a device sinks {sink} (UM10204, 7.1)"
+            "pull-ups of at most {at_most} per line in parallel, {OTHERWISE}. How low they may go is not known without the rail voltage and the value of every pull-up, also behind pass transistors: a device sinks {sink} (UM10204, 7.1)"
         ),
     }
 }
@@ -369,10 +404,11 @@ mod tests {
         // The project file sets 400k. /I2C1: 10 kΩ and 5 pins (50 pF), 424 ns. /I2C2: 2.2 kΩ and 5 pins, 93 ns.
         // /I2C3: 10 kΩ and 2 pins, 169 ns. /I2C4: 22 kΩ and 2 pins, 373 ns. /I2C5: 10 kΩ and 50 pF with /I2C6 behind
         // Q1 and Q2, which has no pull-ups, 424 ns. /I2C7 and /I2C8 on Q3 and Q4 have 10 kΩ each, 254 and 169 ns.
-        // /I2C9: 2.2 kΩ and 380 pF, 708 ns
+        // /I2C9: 2.2 kΩ and 380 pF, 708 ns. /I2C10: 10 kΩ and 40 pF, 339 ns, with 20 pF on /I2C11 behind Q5 and Q6
         assert_eq!(
             fingerprints(&super::I2c8, CASE),
             [
+                "I2C-8:net /SCL10|net /SDA10|part R17|part R18",
                 "I2C-8:net /SCL1|net /SDA1|part R1|part R2",
                 "I2C-8:net /SCL4|net /SDA4|part R7|part R8",
                 "I2C-8:net /SCL5|net /SDA5|part R10|part R9",
@@ -383,7 +419,7 @@ mod tests {
         for f in &report.findings {
             assert_eq!(f.confidence, Confidence::Estimate, "{}", f.message);
         }
-        let message = &report.findings[0].message;
+        let message = on("/I2C1:").message;
         assert!(
             message.contains("SCL rises in 424 ns at 50 pF") && message.contains("300 ns allowed"),
             "{message}"
@@ -401,10 +437,23 @@ mod tests {
         );
     }
 
+    /// The pull-ups of /I2C10 are slow without /I2C11, and charge it too: 60 pF need 5901 Ω, 40 pF alone 8851 Ω
+    #[test]
+    fn the_fix_counts_a_side_without_pull_ups() {
+        let found = on("/I2C10");
+        assert!(
+            found.message.contains("339 ns at 40 pF"),
+            "{}",
+            found.message
+        );
+        let fix = found.fix.expect("the finding has a fix");
+        assert!(fix.contains("to 5.901 kΩ"), "{fix}");
+    }
+
     #[test]
     fn no_pull_up_that_a_device_cannot_pull_low() {
         // 3.3 V: 2.9 V over 3 mA is 967 Ω. /I2C1 needs at most 7081 Ω, /I2C9 at most 931 Ω
-        let fix = on("/I2C1").fix.expect("the finding has a fix");
+        let fix = on("/I2C1:").fix.expect("the finding has a fix");
         assert!(fix.starts_with("pull-ups of 967 Ω to 7.081 kΩ"), "{fix}");
         let fix = on("/I2C9").fix.expect("the finding has a fix");
         assert!(
