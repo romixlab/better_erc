@@ -744,6 +744,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/ti/sn74ahct1g126.toml"),
     ),
     (
+        "ti/sn74axc8t245.toml",
+        include_str!("../../parts/ti/sn74axc8t245.toml"),
+    ),
+    (
         "ti/sn74lvc125a.toml",
         include_str!("../../parts/ti/sn74lvc125a.toml"),
     ),
