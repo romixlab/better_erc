@@ -1,10 +1,11 @@
 //! Mated pins of linked boards (NET-13): what each side of a link carries, and the pairs that meet wrongly
 //! (CONN-13, CONN-14, CONN-21). Each side is read on its own board, before the link joins the two nets into one.
 
-use crate::Ctx;
+use crate::finding::SubjectRef;
 use crate::usb::connected;
+use crate::{Ctx, Finding};
 use erc_analysis::names::{self, Interface};
-use erc_model::{BoardId, BoardLink, LinkMap, NetKind, PinId};
+use erc_model::{BoardId, BoardLink, LinkMap, NetKind, PinId, Subject};
 use serde::{Deserialize, Serialize};
 
 /// Pairs a message lists before it counts the rest
@@ -209,15 +210,20 @@ impl<'a> Boards<'a> {
         erc_model::system::net_name(&board.name, b.index() == 0, name)
     }
 
-    /// A link's end as a message names it: the host's part (`J1`), the linked board's (`sensor:J1`)
+    /// A link's end as the flattened system names it: the host's part (`J1`), the linked board's (`sensor/J1`)
     pub(crate) fn end(&self, (b, p): (BoardId, erc_model::PartId)) -> String {
         let board = self.cx(b).board();
-        let d = &board.part(p).designator;
-        if b.index() == 0 {
-            d.clone()
-        } else {
-            format!("{}:{d}", board.name)
-        }
+        erc_model::system::designator(&board.name, b.index() == 0, &board.part(p).designator)
+    }
+
+    /// Adds the linked board's connector to the related subjects of a finding on the host's connector of `link`
+    pub(crate) fn relate_far(&self, mut finding: Finding, link: &BoardLink) -> Finding {
+        finding.related.push(SubjectRef {
+            subject: Subject::Part(link.b.0, link.b.1),
+            kind: "part".to_owned(),
+            name: self.end(link.b),
+        });
+        finding
     }
 }
 

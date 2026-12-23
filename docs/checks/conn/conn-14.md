@@ -38,7 +38,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  error      CONN-14 #rz0   J1 to camera:J1 over a same-side cable, both top-contact on the top (assumed: no layout, no cable.sides): pin 1 meets pin 6: pin 1 +3V3 meets camera/CLK on pin 6, pin 6 /CLK meets camera/+3V3 on pin 1; in the other order no pins clash
+  error      CONN-14 #rz0   J1 to camera/J1 over a same-side cable, both top-contact on the top (assumed: no layout, no cable.sides): pin 1 meets pin 6: pin 1 +3V3 meets camera/CLK on pin 6, pin 6 /CLK meets camera/+3V3 on pin 1; in the other order no pins clash
                             part J1
                             fix: each of these turns the pin order: an opposite-side cable, the other contact side on one connector, one connector on the other side of its board; write the cable into both schematics and the BOM
 ```
