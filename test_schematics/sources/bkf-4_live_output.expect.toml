@@ -157,10 +157,6 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part R1", "part R20"]
-
-[[finding]]
-check = "NAME-5"
 subjects = ["part U5", "part U9"]
 
 [[finding]]

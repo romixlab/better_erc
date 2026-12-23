@@ -1,10 +1,6 @@
 # What better_erc finds on drv-21_gate_near_threshold.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
-check = "BOM-1"
-subjects = ["part R15", "part R4", "part R9"]
-
-[[finding]]
 check = "BOM-14"
 subjects = ["board drv-21_gate_near_threshold"]
 
