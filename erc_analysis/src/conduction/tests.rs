@@ -181,7 +181,13 @@ fn resistor_arrays() {
         ["Resistor 1>2", "Resistor 1>3"]
     );
     let none: [&str; 0] = [];
-    assert_eq!(of(class, "Device:R_Shunt", &["1", "2", "3", "4"]), none);
+    for symbol in ["Device:R_Shunt", "Device:R_Shunt_US"] {
+        assert_eq!(
+            of(class, symbol, &["I1", "S1", "S2", "I2"]),
+            ["Resistor 1>4", "Short 1>2", "Short 4>3"],
+            "{symbol}"
+        );
+    }
     assert_eq!(
         of(
             class,
@@ -191,6 +197,85 @@ fn resistor_arrays() {
         none,
         "a divider network's elements are not told by its pin names"
     );
+}
+
+/// The edges of one part whose pins are on these nets
+fn on_nets(class: PartClass, lib: &str, pins: &[PinRow]) -> Vec<String> {
+    let mut sketch = Sketch::default();
+    sketch.part(class, lib, "X", pins);
+    let (graph, _) = sketch.graph();
+    edges(&sketch.board, &graph)
+}
+
+#[test]
+fn equal_channels_side_by_side_are_an_edge_each() {
+    let pack = [
+        ("R1.1", 1, "/A"),
+        ("R2.1", 1, "/A"),
+        ("R2.2", 1, "/B"),
+        ("R1.2", 1, "/B"),
+    ];
+    assert_eq!(
+        on_nets(PartClass::Resistor, "Device:R_Pack02", &pack),
+        ["Resistor 1>4", "Resistor 2>3"]
+    );
+    let bussed = [
+        ("common", 1, "/A"),
+        ("R1", 1, "/B"),
+        ("R2", 1, "/B"),
+        ("R3", 1, "/C"),
+    ];
+    assert_eq!(
+        on_nets(PartClass::Resistor, "Device:R_Network03", &bussed),
+        ["Resistor 1>2", "Resistor 1>3", "Resistor 1>4"]
+    );
+    let dual = [
+        ("S1", 1, "/B"),
+        ("G1", 1, "/EN"),
+        ("S2", 1, "/B"),
+        ("G2", 1, "/EN"),
+        ("D2", 1, "/A"),
+        ("D1", 1, "/A"),
+    ];
+    let found = on_nets(N, "Device:Q_Dual_NMOS_S1G1S2G2D2D1", &dual);
+    let count = |element: &str| found.iter().filter(|e| e.starts_with(element)).count();
+    assert_eq!(
+        (count("Transistor"), count("BodyDiode")),
+        (2, 2),
+        "{found:?}"
+    );
+}
+
+#[test]
+fn a_terminal_on_several_pins_is_one_channel() {
+    let fet = [
+        ("S", 1, "/B"),
+        ("S", 1, "/B"),
+        ("S", 1, "/B"),
+        ("G", 1, "/EN"),
+        ("D", 1, "/A"),
+        ("D", 1, "/A"),
+    ];
+    let found = on_nets(N, "Transistor_FET:Q", &fet);
+    assert_eq!(found.len(), 2, "a channel and its body diode: {found:?}");
+}
+
+/// One of the throws on a common pin conducts at a time, so two on one net are one way
+#[test]
+fn throws_of_one_contact_on_one_net_are_one_edge() {
+    let spdt = [("COM", 1, "/A"), ("NO", 1, "/B"), ("NC", 1, "/B")];
+    let found = on_nets(PartClass::AnalogSwitch, "Analog_Switch:Single", &spdt);
+    assert_eq!(found.len(), 1, "{found:?}");
+    let twice = [
+        ("COM1", 1, "/A"),
+        ("NO1", 1, "/B"),
+        ("NC1", 1, "/C"),
+        ("COM2", 1, "/A"),
+        ("NO2", 1, "/B"),
+        ("NC2", 1, "/C"),
+    ];
+    let found = on_nets(PartClass::AnalogSwitch, "Analog_Switch:Dual", &twice);
+    assert_eq!(found.len(), 4, "{found:?}");
 }
 
 #[test]

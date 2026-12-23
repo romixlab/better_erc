@@ -2,8 +2,9 @@
 //! of fitted parts the edges; an IC's logic is not an edge.
 //!
 //! A part of several channels (a resistor array, a dual MOSFET, a mux, a translator) gets an edge per channel, its
-//! pins paired by their names, their units, the library symbol or its drawing. A part whose channels none of these
-//! pairs has no edges. Relays, load switches, potentiometers and port protectors have none either.
+//! pins paired by their names, their units, the library symbol or its drawing. Channels side by side between the same
+//! nets are an edge each. A part whose channels none of these pairs has no edges. Relays, load switches,
+//! potentiometers and port protectors have none either.
 
 mod contacts;
 mod passives;
@@ -14,7 +15,7 @@ use crate::class::PartClasses;
 use crate::pins::Pins;
 use crate::power::Power;
 use crate::value::Values;
-use erc_model::{NetId, PartClass, PartId, PinId, View};
+use erc_model::{Board, NetId, PartClass, PartId, PinId, View};
 use reader::{Channel, Reader};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -149,6 +150,17 @@ impl Default for Limits {
     }
 }
 
+/// KiCad's symbols of a resistor with a sense terminal beside each end, without the library
+const FOUR_TERMINAL_SYMBOLS: [&str; 2] = ["R_Shunt", "R_Shunt_US"];
+
+/// Whether a part's symbol is KiCad's resistor with four terminals. Its edges are the resistor between the current
+/// pins 1 and 4, and a short from each of them to its sense pin (2 and 3).
+pub fn has_sense_terminals(board: &Board, part: PartId) -> bool {
+    let part = board.part(part);
+    let symbol = part.lib_id.split_once(':').map_or(&*part.lib_id, |s| s.1);
+    FOUR_TERMINAL_SYMBOLS.contains(&symbol) && part.pins.len() == 4
+}
+
 /// The conduction graph of a board as one variant mounts it
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Conduction {
@@ -193,7 +205,9 @@ impl Conduction {
     }
 
     /// Adds a channel between two pins; one with an end on no net, or both ends on one net, is no edge. Neither is
-    /// one beside a short of the same part, nor a second like one it has.
+    /// one beside a short of the same part, nor a second throw between the same nets on one common pin: one of them
+    /// conducts at a time. Other equal channels of a part (the elements of an array, the halves of a dual MOSFET) are
+    /// edges side by side.
     fn add(&mut self, view: View, part: PartId, (element, pin_a, pin_b): Channel) {
         let b = view.board;
         let (Some(net_a), Some(net_b)) = (b.pin(pin_a).net, b.pin(pin_b).net) else {
@@ -205,8 +219,10 @@ impl Conduction {
         let mut own = self.edges.iter().rev().take_while(|e| e.part == part);
         let repeated = own.any(|e| {
             let same = (e.a, e.b) == (net_a, net_b);
+            let shares_pin = e.pins.0 == pin_a || e.pins.1 == pin_b;
             (e.element == Element::Short && (same || (e.a, e.b) == (net_b, net_a)))
-                || (e.element == element && same)
+                || (e.element == element && e.pins == (pin_a, pin_b))
+                || (e.element == element && same && element.is_throw() && shares_pin)
         });
         if repeated {
             return;
