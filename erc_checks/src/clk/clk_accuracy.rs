@@ -353,6 +353,10 @@ fn demands(cx: &Ctx, part: PartId) -> Vec<Demand> {
 fn is_antenna(name: &str) -> bool {
     name.split('/').any(|function| {
         let letters = letters(function);
+        // `ANTI_TAMP` guards the case of a secure MCU
+        if letters.starts_with("antitamp") {
+            return false;
+        }
         letters == "rf"
             || ["ant", "lnain", "rfio", "rfin", "rfout", "rfip", "rfop"]
                 .iter()
@@ -452,10 +456,10 @@ mod tests {
 
     #[test]
     fn antenna_pins() {
-        for name in ["ANT", "ANT1", "LNA_IN", "RF", "RFI_P", "RFIO"] {
+        for name in ["ANT", "ANT1", "ANT_IN", "LNA_IN", "RF", "RFI_P", "RFIO"] {
             assert!(is_antenna(name), "{name}");
         }
-        for name in ["RFU", "RFB", "PA1", "REFCLK"] {
+        for name in ["RFU", "RFB", "PA1", "REFCLK", "ANTI_TAMP", "ANTITAMP1"] {
             assert!(!is_antenna(name), "{name}");
         }
     }
