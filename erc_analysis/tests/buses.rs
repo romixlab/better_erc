@@ -207,6 +207,9 @@ fn an_rs485_bus_ends_in_one_resistor_or_in_several() {
             "U13 has a termination inside, switched by its pins TERM_TX and TERM_RX",
         ),
         ("RS14", "R141 120.0"),
+        // The bus pins of these two are `D+` and `D-`
+        ("RS15", "missing"),
+        ("RS16", "R161 120.0"),
     ]);
     let board = board("ser-9_rs485_termination");
     assert_eq!(terminations(&board, InterfaceKind::Rs485), expected);
@@ -577,6 +580,39 @@ fn rs485_named_with_plus_and_minus_goes_on_to_its_connector() {
     );
     assert!(members(&board, bus).contains(&"J1 Connector".to_owned()));
     assert_eq!(termination(&board, bus), "R3 120.0");
+}
+
+#[test]
+fn a_part_that_says_usb_has_no_rs485_on_its_plus_and_minus() {
+    let nets = |value: &str| {
+        let pins = [
+            ("RO", "/RX"),
+            ("~{RE}", "/DIR"),
+            ("DE", "/DIR"),
+            ("DI", "/TX"),
+            ("D+", "/BUS_1"),
+            ("D-", "/BUS_2"),
+        ];
+        let header = [("Pin_1", "/BUS_1"), ("Pin_2", "/BUS_2")];
+        let board = built(&[
+            ("U1", MAX3485, value, &pins),
+            ("J1", HEADER, "Bus", &header),
+        ]);
+        let found = found(&board);
+        let count = |kind| of_kind(&found, kind).len();
+        (count(InterfaceKind::Rs485), count(InterfaceKind::Usb))
+    };
+    assert_eq!(nets("MAX3485"), (1, 0));
+    assert_eq!(nets("USB to RS-485"), (0, 1));
+    // A hub and a protection array have no enables of a driver and a receiver
+    let usb = [("D+", "/BUS_1"), ("D-", "/BUS_2")];
+    let header = [("Pin_1", "/BUS_1"), ("Pin_2", "/BUS_2")];
+    for symbol in ["Interface_USB:USB2514B", "Power_Protection:USBLC6-2SC6"] {
+        let parts: [(&str, &str, &str, PinNets<'_>); 2] =
+            [("U1", symbol, "Part", &usb), ("J1", HEADER, "Bus", &header)];
+        let found = found(&built(&parts));
+        assert_eq!(of_kind(&found, InterfaceKind::Rs485).len(), 0, "{symbol}");
+    }
 }
 
 /// A MAX3491 whose driver and receiver are on these nets, with one resistor

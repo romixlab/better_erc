@@ -6,8 +6,8 @@ use super::words::{
 };
 use crate::buses::InterfaceKind;
 use crate::class::PartClasses;
-use crate::interface::{SdPin, can_line, sd_pins};
-use crate::names::active_low;
+use crate::interface::{SdPin, can_line, rs485_sign, sd_pins};
+use crate::names::{Half, active_low};
 use erc_model::class::{MemoryKind, TransceiverKind};
 use erc_model::{PartClass, PartId, View};
 
@@ -17,7 +17,10 @@ pub(super) enum Use {
     /// A card socket or an eMMC, where `CMD` and `D0` mean nothing else
     Card,
     CanTransceiver,
-    Rs485Transceiver,
+    /// `signs` when its bus lines are `D+` and `D-`, not `A` and `B`
+    Rs485Transceiver {
+        signs: bool,
+    },
     Rs232Transceiver,
     LinTransceiver,
     EthernetPhy,
@@ -52,7 +55,7 @@ impl Use {
         matches!(
             self,
             Use::CanTransceiver
-                | Use::Rs485Transceiver
+                | Use::Rs485Transceiver { .. }
                 | Use::Rs232Transceiver
                 | Use::LinTransceiver
                 | Use::EthernetPhy
@@ -111,9 +114,13 @@ pub(super) fn uses(view: View<'_>, classes: &PartClasses, part: PartId) -> Vec<U
         _ => None,
     };
     let is_can = has(Use::CanTransceiver, "CAN_H") && has(Use::CanTransceiver, "CAN_L");
-    let line = |signal: &str| has(Use::Rs485Transceiver, signal);
-    let is_rs485 = line("A")
-        && line("B")
+    let has_lines = |use_: Use| has(use_, "A") && has(use_, "B");
+    let signs = !has_lines(Use::Rs485Transceiver { signs: false });
+    let rs485 = Use::Rs485Transceiver { signs };
+    let line = |signal: &str| has(rs485, signal);
+    // One that says USB has its USB port on `D+` and `D-`
+    let is_rs485 = has_lines(rs485)
+        && !(signs && says(view, part, &["usb"]))
         && match kind {
             Some(kind) => kind == TransceiverKind::Rs485,
             None => line("DE") && line("RE") && !says(view, part, &["lvd"]),
@@ -139,7 +146,7 @@ pub(super) fn uses(view: View<'_>, classes: &PartClasses, part: PartId) -> Vec<U
             Use::CanTransceiver,
             is_can || kind == Some(TransceiverKind::Can),
         ),
-        (Use::Rs485Transceiver, is_rs485),
+        (rs485, is_rs485),
         (Use::Rs232Transceiver, kind == Some(TransceiverKind::Rs232)),
         (Use::LinTransceiver, kind == Some(TransceiverKind::Lin)),
         (
@@ -155,7 +162,7 @@ pub(super) fn uses(view: View<'_>, classes: &PartClasses, part: PartId) -> Vec<U
         (spi, !is_dram && is_spi_device(spi, &names)),
         (
             Use::UsbPort,
-            has(Use::UsbPort, "D+") && has(Use::UsbPort, "D-"),
+            !(is_rs485 && signs) && has(Use::UsbPort, "D+") && has(Use::UsbPort, "D-"),
         ),
         (Use::Protection, is_protection(view, part, &names)),
     ];
@@ -227,7 +234,11 @@ fn function(use_: Use, name: &str) -> Option<Word> {
     match use_ {
         Use::Card => None,
         Use::CanTransceiver => can(name, &words),
-        Use::Rs485Transceiver => rs485(&words),
+        Use::Rs485Transceiver { signs } => match rs485_sign(name).filter(|_| signs) {
+            Some(Half::Pos) => Some(Word::of(InterfaceKind::Rs485, "A")),
+            Some(Half::Neg) => Some(Word::of(InterfaceKind::Rs485, "B")),
+            None => rs485(&words),
+        },
         Use::Rs232Transceiver => rs232(&words),
         Use::LinTransceiver => lin(&words),
         Use::EthernetPhy => {
@@ -401,12 +412,17 @@ mod tests {
     #[test]
     fn pins_mean_what_the_part_makes_of_them() {
         const SPI: Use = Use::SpiDevice { ce: false };
+        const RS485: Use = Use::Rs485Transceiver { signs: false };
+        const SIGNED: Use = Use::Rs485Transceiver { signs: true };
         use InterfaceKind::{Can, Ddr, I2s, Lin, OneWire, Rmii, Rs485, Spi, Uart};
         for (use_, name, kind, signal) in [
             (Use::CanTransceiver, "D", Can, "TX"),
             (Use::CanTransceiver, "CANH", Can, "CAN_H"),
-            (Use::Rs485Transceiver, "A/Y", Rs485, "A"),
-            (Use::Rs485Transceiver, "~{RE}", Uart, "RE"),
+            (RS485, "A/Y", Rs485, "A"),
+            (RS485, "~{RE}", Uart, "RE"),
+            (SIGNED, "D+", Rs485, "A"),
+            (SIGNED, "D-", Rs485, "B"),
+            (SIGNED, "D", Uart, "TX"),
             (Use::Rs232Transceiver, "R2OUT", Uart, "RX"),
             (Use::LinTransceiver, "LIN", Lin, "LIN"),
             (Use::LinTransceiver, "TXD", Uart, "TX"),
@@ -426,6 +442,7 @@ mod tests {
             let word = read_as(use_, name).map(|w| (w.kind, w.signal));
             assert_eq!(word, Some((kind, signal.to_owned())), "{name}");
         }
+        assert_eq!(read_as(RS485, "D+"), None);
         assert_eq!(read_as(Use::Dram, "ZQ"), None);
         assert_eq!(read_as(Use::Audio { sck: false }, "SCK"), None);
         assert_eq!(read_as(Use::Audio { sck: false }, "~{SD_MODE}"), None);

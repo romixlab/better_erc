@@ -3,7 +3,7 @@
 
 use crate::Ctx;
 use erc_analysis::conduction::Element;
-use erc_analysis::interface::{can_line, termination_pins};
+use erc_analysis::interface::{can_line, rs485_sign, termination_pins};
 use erc_analysis::names::{self, Function, Half};
 use erc_model::class::TransceiverKind;
 use erc_model::{NetId, PartClass, PartId, PinId};
@@ -35,9 +35,9 @@ pub(super) fn can_transceivers(cx: &Ctx) -> Vec<PartId> {
 
 /// The pin of an RS-485 bus line: `A` and `B`, or `D+` and `D-` on a part without them
 fn rs485_pins(cx: &Ctx, part: PartId, half: Half) -> Vec<PinId> {
-    let (letter, sign) = match half {
-        Half::Pos => ("A", "D+"),
-        Half::Neg => ("B", "D-"),
+    let letter = match half {
+        Half::Pos => "A",
+        Half::Neg => "B",
     };
     let lettered = pins_named(cx, part, letter);
     if !lettered.is_empty() {
@@ -45,7 +45,7 @@ fn rs485_pins(cx: &Ctx, part: PartId, half: Half) -> Vec<PinId> {
     }
     let b = cx.board();
     let pins = b.part(part).pins.iter().copied();
-    pins.filter(|p| b.pin(*p).name.trim().eq_ignore_ascii_case(sign))
+    pins.filter(|p| rs485_sign(&b.pin(*p).name) == Some(half))
         .collect()
 }
 
