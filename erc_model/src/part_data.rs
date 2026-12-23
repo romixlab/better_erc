@@ -265,6 +265,10 @@ pub struct PinData {
     /// `false` when the datasheet rules the pin out as a current source, such as for an LED
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub current_source: Option<bool>,
+    /// `true` for an output that tells of a fault of the part, whatever its name; `false` for a pin whose name only
+    /// reads like one
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fault_output: Option<bool>,
     /// The raised low that an I2C bus buffer drives on the pin, typically, to tell it from a low of another part: it
     /// takes no level as high as this for a low of its bus
     #[serde(default, skip_serializing_if = "Option::is_none")]
