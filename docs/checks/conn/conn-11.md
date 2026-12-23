@@ -20,7 +20,7 @@
 
 **How to check.** The stated current of a net, divided by the number of the connector's contacts on it, is compared with the contact rating as written. Shell and mounting pins do not count as contacts.
 
-The check uses a current only if all of it goes through the connector. Either the connector is the only source of the rail, or one other part is on the net besides capacitors, test points, clamps and large resistors. A rail that also feeds parts on the board, or that goes to a second connector, is not judged. The currents of all supplies that the connector brings in also come back through its ground contacts, when it has one ground net: they are added up. A negative supply's current goes the other way in the ground, so positive and negative supplies are summed apart and the larger sum counts.
+The check uses a current only if all of it goes through the connector. Either the connector is the only source of the rail, or one other part is on the net besides capacitors, test points, clamps and large resistors. A rail that also feeds parts on the board, or that goes to a second connector, is not judged. The currents of all supplies that the connector brings in also come back through its ground contacts, when it has one ground net: they are added up. A negative supply's current goes the other way in the ground, so positive and negative supplies are summed apart and the larger sum counts. Of supplies that meet behind diodes, transistors or switches, one feeds the load at a time: only the one with the largest current counts.
 
 A connector without a rating and a net without a current are not judged. The rating is not derated: state the value that holds for the number of loaded contacts and the ambient temperature.
 

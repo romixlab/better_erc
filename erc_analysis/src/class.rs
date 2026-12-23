@@ -660,22 +660,46 @@ fn connector_kind(t: &Text) -> Option<ConnectorKind> {
     )
 }
 
-/// The contact counts of the D-sub shells, standard and high density
-const D_SUB_CONTACTS: &[&str] = &[
-    "9", "15", "25", "26", "37", "44", "50", "62", "78", "100", "104",
+/// The contact counts of each D-sub shell by its letter, standard and high density; a DE-9 is often called DB-9
+const D_SUB_SHELLS: &[(char, &[&str])] = &[
+    ('a', &["15", "26"]),
+    ('b', &["9", "15", "25", "44"]),
+    ('c', &["37", "62"]),
+    ('d', &["50", "78"]),
+    ('e', &["9", "15"]),
 ];
 
-/// Whether a word is a D-sub by its shell letter and contact count: `de9_plug`, `db25`, `da15_receptacle`; `db9` is
-/// what most people call a DE-9
+/// Whether a word is a D-sub by its shell and contact count: `de9_plug`, `db-25`, `da15s`, `dsub9`. A rating such as
+/// `dc50v` is none.
 fn names_d_sub(t: &Text) -> bool {
-    t.0.split(|c: char| !c.is_ascii_alphanumeric())
-        .filter_map(|word| word.strip_prefix('d'))
-        .filter_map(|rest| rest.strip_prefix(|c: char| ('a'..='e').contains(&c)))
-        .any(|rest| {
-            let end = rest
-                .find(|c: char| !c.is_ascii_digit())
-                .unwrap_or(rest.len());
-            D_SUB_CONTACTS.contains(&&rest[..end])
+    let s = t.0.as_str();
+    s.char_indices()
+        .filter(|(at, c)| *c == 'd' && !s[..*at].ends_with(|c: char| c.is_ascii_alphanumeric()))
+        .any(|(at, _)| is_d_sub(&s[at + 1..]))
+}
+
+/// Whether the text after a `d` goes on as the name of a D-sub: the shell and its count, with at most a letter for the
+/// gender behind them, or `sub` and a number
+fn is_d_sub(rest: &str) -> bool {
+    fn ends(after: &str) -> bool {
+        !after.starts_with(|c: char| c.is_ascii_alphanumeric())
+    }
+    fn undashed(s: &str) -> &str {
+        s.strip_prefix('-').unwrap_or(s)
+    }
+    let numbered = undashed(rest)
+        .strip_prefix("sub")
+        .is_some_and(|r| undashed(r).starts_with(|c: char| c.is_ascii_digit()));
+    numbered
+        || D_SUB_SHELLS.iter().any(|(shell, counts)| {
+            rest.strip_prefix(*shell).is_some_and(|r| {
+                counts
+                    .iter()
+                    .filter_map(|count| undashed(r).strip_prefix(*count))
+                    .any(|after| {
+                        ends(after) || after.strip_prefix(['p', 's', 'm', 'f']).is_some_and(ends)
+                    })
+            })
         })
 }
 
@@ -901,22 +925,25 @@ fn logic_family(t: &Text) -> Option<LogicFamily> {
     None
 }
 
-/// The designator prefix (letters before the number): the last resort. A linked board's part has the board's name in
-/// front (`sensor/U1`), which is left out; a virtual part (`#PWR01`) has no class.
+/// The letters of a designator before its number. A linked board's part has the board's name in front (`sensor/U1`),
+/// which is left out.
+pub fn designator_prefix(designator: &str) -> &str {
+    let own = designator
+        .rsplit_once('/')
+        .map_or(designator, |(_board, own)| own);
+    let end = own
+        .find(|c: char| !c.is_ascii_alphabetic())
+        .unwrap_or(own.len());
+    &own[..end]
+}
+
+/// The class by the designator prefix: the last resort. A virtual part (`#PWR01`) has none.
 fn by_prefix(designator: &str) -> PartClass {
     use PartClass as P;
     if designator.starts_with('#') {
         return P::Unknown;
     }
-    let own = designator
-        .rsplit_once('/')
-        .map_or(designator, |(_board, own)| own);
-    let prefix: String = own
-        .chars()
-        .take_while(|c| c.is_ascii_alphabetic())
-        .collect::<String>()
-        .to_ascii_uppercase();
-    match prefix.as_str() {
+    match designator_prefix(designator).to_ascii_uppercase().as_str() {
         "R" | "RN" => P::Resistor,
         "TH" => P::Thermistor { kind: None },
         "C" => P::Capacitor { polarized: false },
@@ -1164,6 +1191,13 @@ mod tests {
         assert_eq!(lib("Connector:DB25_Receptacle_MountingHoles", ""), d_sub);
         assert_eq!(desc("9-pin D-SUB connector, plug (male)"), d_sub);
         assert_ne!(lib("Connector:DB90_Module", ""), d_sub);
+        for name in ["DB-9", "DE-9", "DB-25", "DA15S", "DSUB9", "D-SUB9"] {
+            assert_eq!(desc(&format!("{name} female connector")), d_sub, "{name}");
+        }
+        for rating in ["DC50V", "DC15V", "DC-37V", "DC100V"] {
+            let text = format!("Wire-to-board connector, 2 pins, {rating} 2A");
+            assert_ne!(desc(&text), d_sub, "{rating}");
+        }
         assert_eq!(lib("Connector:TestPoint", ""), Some(P::TestPoint));
         assert_eq!(
             lib("Device:D_Zener", ""),
@@ -1350,5 +1384,7 @@ mod tests {
         assert_eq!(by_prefix("sensor/U1"), P::Ic, "a linked board's part");
         assert_eq!(by_prefix("r2@A/TP3"), P::TestPoint);
         assert_eq!(by_prefix("#sensor/U1"), P::Unknown);
+        assert_eq!(designator_prefix("rf/AE1"), "AE");
+        assert_eq!(designator_prefix("AE?"), "AE");
     }
 }
