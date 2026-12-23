@@ -1,5 +1,6 @@
 //! `LVL-7` Several power rails on a part and no banks defined
 
+use crate::gnd::isolation::{circuit_grounds, has_barrier};
 use crate::meta::*;
 use crate::rail::ground_named;
 use crate::{Ctx, Finding};
@@ -74,14 +75,22 @@ fn banks_known(cx: &Ctx, part: PartId) -> bool {
         .all(|p| known(*p))
 }
 
+/// Whether a part's `rails` are the supplies of the sides of its isolation barrier, one each: an isolator, an isolated
+/// transceiver or an isolated gate driver has them by design. `grounds` counts the circuit grounds it is on: a dual
+/// gate driver has three, and a part with its barrier bridged has one, yet two sides. More rails than sides put two
+/// supplies on one side, and nothing says which of them its signals follow.
+fn one_per_side(rails: usize, grounds: usize) -> bool {
+    rails <= grounds.max(2)
+}
+
 impl Check for Lvl7 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
     /// A fitted part (not a regulator or load switch, whose rails are input and output) with power-input pins on
-    /// two or more rails, unless its banks are known ([`banks_known`]): the level checks cannot tell which supply
-    /// its signal pins follow.
+    /// two or more rails, unless its banks are known ([`banks_known`]) or the rails are those of the sides of an
+    /// isolation barrier ([`one_per_side`]): the level checks cannot tell which supply its signal pins follow.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -102,6 +111,10 @@ impl Check for Lvl7 {
                 })
                 .collect();
             if rails.len() < 2 || banks_known(cx, part) {
+                continue;
+            }
+            let grounds = circuit_grounds(cx, &b.part(part).pins).len();
+            if one_per_side(rails.len(), grounds) && has_barrier(cx, part) {
                 continue;
             }
             let names: Vec<&str> = rails.iter().map(|n| b.net(*n).name.as_str()).collect();
@@ -127,10 +140,54 @@ inventory::submit!(Registered(&Lvl7));
 
 #[cfg(test)]
 mod tests {
+    use super::{Lvl7, one_per_side};
+    use crate::testing::fingerprints;
+
     #[test]
     fn parts_on_several_rails() {
         // U2 is a translator with VCCA, VCCB, A1 and B1: its pin names define its banks
-        let found = crate::testing::fingerprints(&super::Lvl7, "lvl-7_several_rails");
+        let found = fingerprints(&Lvl7, "lvl-7_several_rails");
         assert_eq!(found, ["LVL-7:net +3V3|net +3V3_A|part U1"], "{found:?}");
+    }
+
+    #[test]
+    fn isolators_have_a_supply_per_side() {
+        // I2C isolators, some with both grounds on one net, and digital isolators
+        for case in [
+            "dec-2_too_little_on_a_rail",
+            "gnd-1_split_grounds",
+            "gnd-2_isolated_converters",
+            "gnd-4_net_across_barrier",
+            "gnd-5_parts_across_barrier",
+            "gnd-6_barrier_ratings",
+            "lvl-14_channel_directions",
+        ] {
+            let found = fingerprints(&Lvl7, case);
+            assert!(found.is_empty(), "{case}: {found:?}");
+        }
+    }
+
+    #[test]
+    fn isolated_transceivers_have_a_supply_per_side() {
+        // U5, U6 and U7 are isolated. U1 and U2 have VCC and VIO on one ground
+        let found = fingerprints(&Lvl7, "ser-23_bus_ground");
+        assert_eq!(
+            found,
+            [
+                "LVL-7:net +3V3|net +5V|part U1",
+                "LVL-7:net +3V3|net +5V|part U2"
+            ]
+        );
+    }
+
+    #[test]
+    fn rails_and_sides() {
+        assert!(one_per_side(2, 2));
+        // Both sides on one ground
+        assert!(one_per_side(2, 1));
+        // A dual gate driver: input side and two outputs
+        assert!(one_per_side(3, 3));
+        // VCC and VIO on the logic side, and the bus side's supply
+        assert!(!one_per_side(3, 2));
     }
 }

@@ -134,18 +134,6 @@ check = "LVL-7"
 subjects = ["net +3V3", "net +5V", "part U2"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +5V_ISO1", "part U5"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +5V_ISO2", "part U6"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +5V_ISO3", "part U7"]
-
-[[finding]]
 check = "NAME-10"
 subjects = ["net /RS3_DE", "pin U3.2"]
 

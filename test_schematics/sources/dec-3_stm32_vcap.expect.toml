@@ -194,10 +194,6 @@ check = "DEC-3"
 subjects = ["pin U3.73"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +3V3_ISO", "part U11"]
-
-[[finding]]
 check = "NAME-13"
 subjects = ["net +3V3"]
 
