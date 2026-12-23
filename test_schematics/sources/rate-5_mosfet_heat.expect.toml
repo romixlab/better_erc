@@ -26,6 +26,22 @@ subjects = ["part Q8"]
 
 [[finding]]
 check = "BOM-14"
+subjects = ["part R10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R13"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part R3"]
 
 [[finding]]
@@ -43,6 +59,14 @@ subjects = ["part R6"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part R7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R9"]
 
 [[finding]]
 check = "BOM-14"
@@ -141,6 +165,18 @@ check = "LIB-1"
 subjects = ["part U1"]
 
 [[finding]]
+check = "LIB-3"
+subjects = ["part Q10"]
+
+[[finding]]
+check = "LIB-3"
+subjects = ["part Q11"]
+
+[[finding]]
+check = "LIB-3"
+subjects = ["part Q9"]
+
+[[finding]]
 check = "NAME-13"
 subjects = ["net +5V"]
 
@@ -159,7 +195,17 @@ confidence = "estimate"
 
 [[finding]]
 check = "RATE-5"
+subjects = ["net /GATE3", "net /GATE4", "part Q9"]
+confidence = "estimate"
+
+[[finding]]
+check = "RATE-5"
 subjects = ["net /GATE3", "part Q3"]
+confidence = "estimate"
+
+[[finding]]
+check = "RATE-5"
+subjects = ["net /GATE5", "part Q11"]
 confidence = "estimate"
 
 [[finding]]

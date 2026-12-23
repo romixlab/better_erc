@@ -2,11 +2,11 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C1", "part C3", "part C6"]
+subjects = ["part C1", "part C13", "part C14", "part C3", "part C6"]
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C1", "part C8", "part C9"]
+subjects = ["part C1", "part C13", "part C14", "part C8", "part C9"]
 
 [[finding]]
 check = "BOM-1"
@@ -30,6 +30,10 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net +3V3_ISO"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net +5V"]
 
 [[finding]]
@@ -50,6 +54,10 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DEC-1"
+subjects = ["net +3V3_ISO"]
+
+[[finding]]
+check = "DEC-1"
 subjects = ["net +5V"]
 
 [[finding]]
@@ -59,6 +67,11 @@ subjects = ["net VBAT"]
 [[finding]]
 check = "DEC-5"
 subjects = ["part C12", "pin U10.6"]
+
+[[finding]]
+check = "DEC-5"
+subjects = ["part C13", "pin U11.18"]
+also = ["GND-5"]
 
 [[finding]]
 check = "DEC-5"
@@ -88,6 +101,10 @@ also = ["RAIL-1"]
 
 [[finding]]
 check = "RAIL-5"
+subjects = ["net +3V3_ISO"]
+
+[[finding]]
+check = "RAIL-5"
 subjects = ["net +5V"]
 also = ["RAIL-1"]
 
@@ -106,11 +123,19 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "TEST-4"
+subjects = ["net +3V3_ISO"]
+
+[[finding]]
+check = "TEST-4"
 subjects = ["net +5V"]
 
 [[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND_ISO"]
 
 [[finding]]
 check = "TEST-4"

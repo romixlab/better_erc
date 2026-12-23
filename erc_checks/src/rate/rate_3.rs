@@ -3,12 +3,13 @@
 use super::rate_3_rating::RatedPower;
 use crate::ana::shunts;
 use crate::component::{SAME_REL, field};
-use crate::losses::{Stated, about, net_current, series_current};
+use crate::losses::{Stated, about, net_current, parallel_current};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::value::format_si;
 use erc_model::{NetId, PartId, Unit};
+use std::collections::BTreeSet;
 
 pub struct Rate3;
 
@@ -48,19 +49,43 @@ impl Check for Rate3 {
     /// Each fitted resistor below `max_shunt` with a stated current through it and a power rating: rated power at
     /// least `derating.resistor_p` times I²R. A part with a `Pworking` field is `RATE-2`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        shunts(cx, cx.param(&META, "max_shunt"))
-            .into_iter()
-            .filter(|(part, ..)| field(cx, *part, "Pworking").is_none())
-            .filter_map(|(part, a, b)| judge(cx, part, a, b))
+        let all = shunts(cx, cx.param(&META, "max_shunt"));
+        all.iter()
+            .filter(|shunt| field(cx, shunt.0, "Pworking").is_none())
+            .filter_map(|shunt| judge(cx, *shunt, &all))
             .collect()
     }
 }
 
+/// A shunt with its two nets
+type Shunt = (PartId, NetId, NetId);
+
+/// The stated current of a supply through a shunt, and through those in parallel with it, and the share of it that
+/// this part carries
+fn supply_current(cx: &Ctx, shunt: Shunt, all: &[Shunt]) -> Option<(Stated, f64)> {
+    let (part, a, b) = shunt;
+    let siemens = |p: PartId| cx.values().get(p).value.map(f64::recip);
+    let parallel: BTreeSet<PartId> = all
+        .iter()
+        .filter(|(_, x, y)| (*x, *y) == (a, b) || (*x, *y) == (b, a))
+        .map(|(p, ..)| *p)
+        .collect();
+    let together: f64 = parallel.iter().map(|p| siemens(*p)).sum::<Option<f64>>()?;
+    let own = siemens(part)?;
+    let share = if parallel.len() > 1 {
+        own / together
+    } else {
+        1.0
+    };
+    Some((parallel_current(cx, &parallel)?.stated, share))
+}
+
 /// The stated current through a shunt and the share of it that this part carries
-fn current(cx: &Ctx, part: PartId, a: NetId, b: NetId) -> Option<(Stated, f64)> {
+fn current(cx: &Ctx, shunt: Shunt, all: &[Shunt]) -> Option<(Stated, f64)> {
+    let (part, a, b) = shunt;
     let power = cx.power();
     let load = match (power.is_ground(a), power.is_ground(b)) {
-        (false, false) => return Some((series_current(cx, part)?.stated, 1.0)),
+        (false, false) => return supply_current(cx, shunt, all),
         (true, false) => b,
         (false, true) => a,
         (true, true) => return None,
@@ -90,10 +115,11 @@ fn current(cx: &Ctx, part: PartId, a: NetId, b: NetId) -> Option<(Stated, f64)> 
     (own > 0.0).then_some((net_current(cx, load)?, own / siemens))
 }
 
-fn judge(cx: &Ctx, part: PartId, a: NetId, b: NetId) -> Option<Finding> {
+fn judge(cx: &Ctx, shunt: Shunt, all: &[Shunt]) -> Option<Finding> {
+    let part = shunt.0;
     let rated = RatedPower::of(cx, part)?;
     let ohms = cx.values().get(part).value?;
-    let (stated, share) = current(cx, part, a, b)?;
+    let (stated, share) = current(cx, shunt, all)?;
     let amperes = stated.amperes * share;
     let watts = amperes * amperes * ohms;
     let factor = cx
@@ -147,8 +173,9 @@ mod tests {
     #[test]
     fn shunts_above_their_rating() {
         // R1 10 mΩ at 8 A: 0.64 W on 0.5 W by its Power field; R2 50 mΩ at 3 A in a ground return: 0.45 W on 0.5 W by
-        // its MPN, below the margin; R3 and R4 share 8 A in a ground return, 0.16 W each on 0.25 W. Right or not
-        // judged: R5 (10 mΩ at 3 A on 1 W), R6 (no stated current), R7 (no rating), R8 (Pworking, RATE-2's)
+        // its MPN, below the margin; R3 and R4 share 8 A in a ground return, 0.16 W each on 0.25 W; R10 and R11 share
+        // 20 A of a supply, 1 W each on 1 W. Right or not judged: R5 (10 mΩ at 3 A on 1 W), R6 (no stated current),
+        // R7 (no rating), R8 (Pworking, RATE-2's), R12 and R13 (R10's circuit on 3 W)
         let name = "rate-3_shunt_power";
         let mut opts = with_lock(name);
         opts.config = with_project(name).config;
@@ -157,6 +184,8 @@ mod tests {
             found,
             [
                 "RATE-3:part R1",
+                "RATE-3:part R10",
+                "RATE-3:part R11",
                 "RATE-3:part R2",
                 "RATE-3:part R3",
                 "RATE-3:part R4"

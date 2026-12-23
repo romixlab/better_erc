@@ -23,7 +23,7 @@ static META: CheckMeta = CheckMeta {
         Need::Conduction,
         Need::PartDb,
     ],
-    overlaps: &[],
+    overlaps: &["GND-5"],
     params: &[Param {
         name: "value_share_min",
         default: 0.8,
@@ -42,7 +42,8 @@ impl Check for Dec3 {
     }
 
     /// Each net with VCAP pins of an MCU: wired to its VDD, without a capacitor to ground, or with less than the
-    /// typical value. A net that another regulator supplies needs only the datasheet's minimum.
+    /// typical value. A capacitor to the ground of the other isolated side does not count. A net that another
+    /// regulator supplies needs only the datasheet's minimum.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let share = cx.param(&META, "value_share_min");
         cases(cx, Owner::CoreSupply)
@@ -90,13 +91,15 @@ mod tests {
     fn vcap_capacitors() {
         // U2 has 100 nF at one of its two pins, U3 nothing at one, U4's are on VDD, U8's too through 0 Ω, U7 has
         // 100 nF at VCAP_2. Right: U1, and U5 with 100 nF at each pin, as U6 supplies its core, U9 the same through
-        // 0 Ω
+        // 0 Ω. Behind the isolator U11, U10 has the capacitor C11 of one pin on GND, the other side; C10 on GND_ISO is
+        // right
         let found = crate::testing::fingerprints(&super::Dec3, "dec-3_stm32_vcap");
         assert_eq!(
             found,
             [
                 "DEC-3:net +3V3|pin U4.48|pin U4.73",
                 "DEC-3:net +3V3|pin U8.48|pin U8.73",
+                "DEC-3:part C11|pin U10.73",
                 "DEC-3:part C4|pin U2.73",
                 "DEC-3:part C9|pin U7.73",
                 "DEC-3:pin U3.73",

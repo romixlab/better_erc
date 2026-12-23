@@ -20,7 +20,7 @@
 
 **Example.** STM32F407 in LQFP100 with VCAP1 and VCAP2 each on 100 nF: the core regulator is unstable. AN4488 asks for 2 × 2.2 µF, ESR below 2 Ω (or one 4.7 µF below 1 Ω where only VCAP1 exists); with BYPASS_REG tied high the VCAP pins instead take the external core supply with 100 nF each.
 
-**How to check.** Each net with a VCAP pin must carry the capacitance of the MCU's entry to ground. VCAP pins joined to one net are judged together. More capacitance than the typical value is not reported.
+**How to check.** Each net with a VCAP pin must carry the capacitance of the MCU's entry to ground. A capacitor to the ground on the other side of an isolation barrier does not count; where the net has no other, the finding names it and takes in that of `GND-5` on the same capacitor. VCAP pins joined to one net are judged together. More capacitance than the typical value is not reported.
 
 **Fix.** The datasheet value, X5R/X7R ceramic, next to the pin.
 

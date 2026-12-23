@@ -91,7 +91,7 @@ fn judge(cx: &Ctx, led: &Edge) -> Option<(f64, Finding)> {
         siemens,
         same_way: false,
         ..
-    } = beside(cx, led)?
+    } = beside(cx, &[led])?
     else {
         return None;
     };

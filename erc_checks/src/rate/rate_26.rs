@@ -1,6 +1,6 @@
 //! `RATE-26` Electrolytic capacitor lifetime at the board's temperature below the product's life
 
-use super::rate_25::{Overload, Power, bank, overloads};
+use super::rate_25::{Inputs, Overload, Power, bank, overloads};
 use crate::losses::{about, assumed, hottest_ambient};
 use crate::meta::*;
 use crate::pas::paspower_circuit::{OutputCaps, order_code};
@@ -33,7 +33,7 @@ static META: CheckMeta = CheckMeta {
             name: "ripple_rise",
             default: 5.0,
             unit: "K",
-            doc: "how much hotter its rated ripple current makes the core of a wet electrolytic (Nichicon CAT.8101C section 2-9-5)",
+            doc: "how much hotter its rated ripple current makes the core of a wet electrolytic (Nichicon CAT.8101C section 2-9-5) or a hybrid one (5 K to 20 K by the series, Nippon Chemi-Con CAT. No. E1001A, lifetime of hybrid capacitors, p. 1, table 3)",
             choices: &[],
         },
         Param {
@@ -63,12 +63,14 @@ struct Rated {
 
 impl Rated {
     /// The life at another core temperature, h: twice for each 10 K less in a wet capacitor, ten times for each 20 K
-    /// in one with a conductive polymer (Würth SN008a, equations 1 and 2). `None` for another technology.
+    /// in one with a conductive polymer (Würth SN008a, equations 1 and 2). A hybrid one is as a wet one (Nippon
+    /// Chemi-Con CAT. No. E1001A, lifetime of hybrid capacitors, p. 1, equation 1 for cases of 8 mm and more); its
+    /// credit for a rated life with ripple is left out, which makes the life shorter. `None` for another technology.
     fn at(self, celsius: f64) -> Option<f64> {
         let cooler = self.celsius - celsius;
         let factor = match self.technology {
-            Technology::AlWet => 2f64.powf(cooler / 10.0),
-            Technology::AlPolymer | Technology::AlHybrid => 10f64.powf(cooler / 20.0),
+            Technology::AlWet | Technology::AlHybrid => 2f64.powf(cooler / 10.0),
+            Technology::AlPolymer => 10f64.powf(cooler / 20.0),
             _ => return None,
         };
         Some(self.hours * factor)
@@ -76,11 +78,12 @@ impl Rated {
 
     /// Whether the maker's formula adds the heat of the ripple current; for a conductive polymer it does not
     fn counts_ripple(self) -> bool {
-        self.technology == Technology::AlWet
+        matches!(self.technology, Technology::AlWet | Technology::AlHybrid)
     }
 }
 
-/// The ripple current of each capacitor of a converter whose load the project states, by its label
+/// The ripple current of each capacitor of a converter whose load the project states, by its label, at the usual input
+/// voltage: a life adds up over years, not at the worst moment
 fn ripples(cx: &Ctx) -> BTreeMap<String, Overload> {
     let mut out: BTreeMap<String, Overload> = BTreeMap::new();
     for power in cx
@@ -89,7 +92,7 @@ fn ripples(cx: &Ctx) -> BTreeMap<String, Overload> {
         .iter()
         .filter_map(|c| Power::of(cx, c))
     {
-        for side in power.sides() {
+        for side in power.sides(Inputs::Usual) {
             let Some(caps) = OutputCaps::of(cx, side.net, 0.0) else {
                 continue;
             };
@@ -263,8 +266,8 @@ impl Check for Rate26 {
         &META
     }
 
-    /// Each fitted aluminium electrolytic with a known rated life: that life at the hottest ambient, for a wet one
-    /// with the heat of its ripple current where `RATE-25` can tell it, against the life of the product
+    /// Each fitted aluminium electrolytic with a known rated life: that life at the hottest ambient, for a wet or
+    /// hybrid one with the heat of its ripple current where `RATE-25` can tell it, against the life of the product
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let (Some((ambient, source)), Some(years)) =
             (hottest_ambient(cx), cx.config().intent.life_years)
@@ -307,9 +310,14 @@ mod tests {
     #[test]
     fn lives_below_the_products() {
         // 10 years at 45 °C. C1: 1000 h at 105 °C are 7.3 years. C3: 2000 h at 105 °C, 14.6 years without its ripple
-        // current, which is twice the rated one. Right: C2 (5000 h), C4 (polymer, 1000 h), C5 (ceramic)
+        // current, which is twice the rated one. C6: a hybrid one in the same place, 2000 h at 105 °C. Right: C2
+        // (5000 h), C4 (polymer, 1000 h), C5 (ceramic), C7 (C6's part at the output, with 0.2 times its rated ripple)
         let found = fingerprints_with(&Rate26, SCH, &options());
-        assert_eq!(found, ["RATE-26:part C1", "RATE-26:part C3"], "{found:?}");
+        assert_eq!(
+            found,
+            ["RATE-26:part C1", "RATE-26:part C3", "RATE-26:part C6"],
+            "{found:?}"
+        );
     }
 
     #[test]
@@ -332,6 +340,7 @@ mod tests {
         assert_eq!(life(Technology::AlWet, 75.0), Some(16000.0));
         assert_eq!(life(Technology::AlWet, 115.0), Some(1000.0));
         assert_eq!(life(Technology::AlPolymer, 65.0), Some(200_000.0));
+        assert_eq!(life(Technology::AlHybrid, 65.0), Some(32000.0));
         assert_eq!(life(Technology::Film, 65.0), None);
     }
 }

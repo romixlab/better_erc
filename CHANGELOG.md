@@ -27,6 +27,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `CONN-21`: Linked boards whose mated pins join two different signals, or a signal and ground, are reported.
 - `VIEW-10`: The Boards view marks mated pins that join two different signals, or a signal and ground, in amber.
 - `NET-13`: `SystemMap::members` lists every board's net behind a joined net.
+- `RATE-3`: Parallel shunts in series with a supply are judged.
+- `RATE-22`: Zeners in series are judged.
+- `RATE-5`: The heat of two low-side MOSFETs in one package is added up.
+- `LIB-10`: An exposed pad on the ground of the other isolated side is reported.
 - `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pin names.
 
 ### Changed
@@ -41,6 +45,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `TOOL-6`: Files picked together, such as an Altium schematic and its board, are not imported again while unchanged.
 - `I2C-8`, `I2C-21`: The capacitance behind a pass-transistor translator counts.
 - `I2C-13`: Raised lows are followed through the channels of a multiplexer.
+- `RATE-26`: The ripple heat of hybrid capacitors counts; they age like wet electrolytics.
+- `PAS-12`, `RATE-27`, `RATE-30`: The full swing of an inverting buck is used.
+- `RATE-25`: The ripple current is taken at the worst input voltage of the range.
+- `DEC-2`, `DEC-3`, `DEC-5`: A capacitor to the ground of the other isolated side no longer counts.
 
 ### Fixed
 

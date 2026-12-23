@@ -24,7 +24,7 @@
 
 - **Inrush**: a resistor up to 1 kΩ between two rails, with a transistor or switch beside it that shorts it later. The side that a connector, battery or regulator feeds charges the capacitors of the other side.
 - **Discharge**: a resistor from a rail to ground in series with a transistor or switch, with nothing else on the net between the two.
-- **Snubber**: a resistor in series with a capacitor at the switching node of a converter whose frequency is known. It takes `C × V² × f` on average, and its rated power must be `derating.resistor_p` times that.
+- **Snubber**: a resistor in series with a capacitor at the switching node of a converter whose frequency is known. It takes `C × V² × f` on average, where `V` is the full swing of the node: the input plus the output of an inverting converter. Its rated power must be `derating.resistor_p` times that.
 
 A resistor whose data gives no curve is not judged. Gate resistors, and resistors on a connector line that take a surge, are not covered: for the latter, `PAS-19` looks at the technology.
 

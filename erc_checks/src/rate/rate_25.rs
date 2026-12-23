@@ -8,7 +8,7 @@ use crate::rail::rail_22::Coil;
 use crate::rail::rail_switching::Frequency;
 use crate::{Ctx, Finding};
 use erc_analysis::calc::ripple::{Stage, Topology, Wave};
-use erc_analysis::power_tree::{Converter, ConverterKind};
+use erc_analysis::power_tree::{Converter, ConverterKind, Span};
 use erc_analysis::value::format_si;
 use erc_model::passive::PassiveParam;
 use erc_model::{NetId, PartId, Provenance, Unit};
@@ -50,7 +50,8 @@ impl Check for Rate25 {
 
     /// The capacitors at the input and at the output of each step-down or step-up converter whose load the project
     /// states: the RMS current that each order code carries, as the capacitors in parallel share it, against its rated
-    /// ripple current. One finding for the input and one for the output.
+    /// ripple current, at the worst input voltage of the stated range. One finding for the input and one for the
+    /// output.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         cx.power_tree()
             .converters
@@ -58,7 +59,7 @@ impl Check for Rate25 {
             .filter_map(|c| Some((c, Power::of(cx, c)?)))
             .flat_map(|(c, power)| {
                 power
-                    .sides()
+                    .sides(Inputs::Worst)
                     .into_iter()
                     .filter_map(|side| judge(cx, c, &power, &side))
                     .collect::<Vec<_>>()
@@ -76,7 +77,25 @@ pub(super) struct Power {
     ripple: f64,
     load: Load,
     input: Volts,
+    /// The range of the input voltage
+    range: Span,
     output: Volts,
+}
+
+/// The input voltages that a converter is judged at
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Inputs {
+    /// The nominal one of a step-down converter, the lowest one of a step-up converter
+    Usual,
+    /// The one inside the stated range that gives a side its highest current
+    Worst,
+}
+
+/// A converter at one input voltage, with the ripple of its inductor current from peak to peak, A
+#[derive(Clone, Copy)]
+struct Point {
+    stage: Stage,
+    ripple: f64,
 }
 
 struct Volts {
@@ -117,6 +136,7 @@ impl Power {
                 volts,
                 source: from.source.clone(),
             },
+            range: from.value.0,
             output: Volts {
                 net: output,
                 volts: made.value.0.nominal,
@@ -125,21 +145,65 @@ impl Power {
         })
     }
 
-    pub fn sides(&self) -> [Side; 2] {
-        [
-            Side {
-                what: "input",
-                net: self.input.net,
-                amperes: self.stage.input_rms(self.ripple),
-                wave: self.stage.input_wave(),
-            },
-            Side {
-                what: "output",
-                net: self.output.net,
-                amperes: self.stage.output_rms(self.ripple),
-                wave: self.stage.output_wave(),
-            },
-        ]
+    /// The working points to judge, the usual one last. The current of a side is highest at an end of the input range
+    /// or at a duty cycle of one half: the pulses at the input of a step-down converter and the inductor ripple of a
+    /// step-up one peak there. A voltage at which the inductor current stops within each period is left out.
+    fn points(&self, inputs: Inputs) -> Vec<Point> {
+        let usual = Point {
+            stage: self.stage,
+            ripple: self.ripple,
+        };
+        if inputs == Inputs::Usual {
+            return vec![usual];
+        }
+        let Stage {
+            topology,
+            output,
+            load,
+            ..
+        } = self.stage;
+        let half = match topology {
+            Topology::Buck => 2.0 * output,
+            Topology::Boost => output / 2.0,
+        };
+        let Span { min, max, .. } = self.range;
+        [min, max, half]
+            .into_iter()
+            .filter(|volts| (min..=max).contains(volts))
+            .filter_map(|volts| {
+                let stage = Stage::of(topology, volts, output, load)?;
+                let ripple = stage.inductor_ripple(self.frequency.hertz, self.coil.henries)?;
+                stage
+                    .is_continuous(ripple)
+                    .then_some(Point { stage, ripple })
+            })
+            .chain([usual])
+            .collect()
+    }
+
+    pub fn sides(&self, inputs: Inputs) -> Vec<Side> {
+        let points = self.points(inputs);
+        let worst = |rms: fn(&Stage, f64) -> f64| {
+            points
+                .iter()
+                .map(|p| (p.stage, rms(&p.stage, p.ripple)))
+                .max_by(|a, b| a.1.total_cmp(&b.1))
+        };
+        let input = worst(Stage::input_rms).map(|(stage, amperes)| Side {
+            what: "input",
+            net: self.input.net,
+            stage,
+            amperes,
+            wave: stage.input_wave(),
+        });
+        let output = worst(Stage::output_rms).map(|(stage, amperes)| Side {
+            what: "output",
+            net: self.output.net,
+            stage,
+            amperes,
+            wave: stage.output_wave(),
+        });
+        input.into_iter().chain(output).collect()
     }
 }
 
@@ -147,6 +211,8 @@ impl Power {
 pub(super) struct Side {
     what: &'static str,
     pub net: NetId,
+    /// The working point that gives it this current
+    stage: Stage,
     /// The RMS current in all its capacitors together
     amperes: f64,
     wave: Wave,
@@ -236,7 +302,7 @@ pub(super) fn overloads(
                 1.0
             } else {
                 let ohms = esr?.value().number()?;
-                side.wave.share(power.stage.duty(), |harmonic| {
+                side.wave.share(side.stage.duty(), |harmonic| {
                     let omega = omega * harmonic;
                     let [g, b] = admittance(own.farads, ohms, omega);
                     let (all_g, all_b) = others
@@ -285,13 +351,24 @@ fn judge(cx: &Ctx, c: &Converter, power: &Power, side: &Side) -> Option<Finding>
             )
         })
         .collect();
+    let volts = side.stage.input;
+    let ranged = power.range.min < power.range.max;
+    let at = if ranged {
+        format!(
+            " at {} of {}",
+            about(volts, Unit::Volt),
+            b.net(power.input.net).name
+        )
+    } else {
+        String::new()
+    };
     let mut f = cx
         .finding(&META)
         .parts(over.iter().map(|o| o.part))
         .related_parts([c.part, power.coil.part])
         .related_parts(bank.iter().map(|c| c.part))
         .message(format!(
-            "ripple current at the {} of {converter} with {}: {}",
+            "ripple current at the {} of {converter} with {}{at}: {}",
             side.what,
             power.load.describe(cx),
             each.join("; ")
@@ -303,16 +380,21 @@ fn judge(cx: &Ctx, c: &Converter, power: &Power, side: &Side) -> Option<Finding>
         )
         .input("inductance", power.coil.henries)
         .input("load_max", cx.param(&META, "load_max"));
-    for v in [&power.input, &power.output] {
+    for (v, volts) in [(&power.input, volts), (&power.output, power.output.volts)] {
         let rail = &b.net(v.net).name;
+        let text = if ranged && v.net == power.input.net {
+            format!(
+                "{} to {}",
+                format_si(power.range.min, Unit::Volt),
+                format_si(power.range.max, Unit::Volt)
+            )
+        } else {
+            format_si(volts, Unit::Volt)
+        };
         f = f
             .related_nets([v.net])
-            .fact(
-                format!("{rail} voltage"),
-                format_si(v.volts, Unit::Volt),
-                v.source.clone(),
-            )
-            .input(format!("net {rail}"), v.volts);
+            .fact(format!("{rail} voltage"), text, v.source.clone())
+            .input(format!("net {rail}"), volts);
     }
     for cap in &bank {
         let name = &b.part(cap.part).designator;
@@ -346,10 +428,15 @@ mod tests {
     #[test]
     fn ripple_currents() {
         // C1 takes all the 1.23 A that 2.5 A make at the input, on a rating of 300 mA; C12 at the output takes the
-        // 1.19 A of a 4.7 µH inductor on 600 mA. Right or not judged: C2 (1.8 A), C11 (33 µH), C3 (ceramics beside
-        // it), C4 (no stated current), C5 (no rating known)
+        // 1.19 A of a 4.7 µH inductor on 600 mA; C6 takes 1.25 A at 10 V, inside its input range of 8 V to 26 V, on
+        // 1.1 A, but only 1.02 A at the nominal 24 V. Right or not judged: C2 (1.8 A), C11 (33 µH), C3 (ceramics
+        // beside it), C4 (no stated current), C5 (no rating known), C7 (C6's circuit from 20 V to 26 V, 1.09 A)
         let found = fingerprints(&Rate25, "rate-25_ripple_current");
-        assert_eq!(found, ["RATE-25:part C1", "RATE-25:part C12"], "{found:?}");
+        assert_eq!(
+            found,
+            ["RATE-25:part C1", "RATE-25:part C12", "RATE-25:part C6"],
+            "{found:?}"
+        );
     }
 
     #[test]

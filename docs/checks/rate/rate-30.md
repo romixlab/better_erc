@@ -20,7 +20,7 @@
 
 **Example.** A 10 nF metallised polyester capacitor for 250 V in series with 10 Ω at a node that switches 48 V. The capacitor sees at least 300 V/µs. Its data sheet allows 35 V/µs at 250 V, which is 182 V/µs at 48 V.
 
-**How to check.** The check takes the node to swing by its highest rail in `edge`, 100 ns by default, which is slow for a hard-switched MOSFET. A series resistor makes the capacitor follow with the time constant R × C, so its steepest slope is `V / edge × (1 − e^(−edge / RC))`. The rated dV/dt holds at the rated voltage. At a lower one the capacitor stands more, in proportion to `Urated / V`. Each order code whose limit is below the slope is reported. The length of the edge is an assumption, so a finding is an estimate until the project sets `edge`.
+**How to check.** The check takes the node to swing from ground, or from a rail below it as in an inverting converter, to its highest rail in `edge`, 100 ns by default, which is slow for a hard-switched MOSFET. A series resistor makes the capacitor follow with the time constant R × C, so its steepest slope is `V / edge × (1 − e^(−edge / RC))`. The rated dV/dt holds at the rated voltage. At a lower one the capacitor stands more, in proportion to `Urated / V`. Each order code whose limit is below the slope is reported. The length of the edge is an assumption, so a finding is an estimate until the project sets `edge`.
 
 The check says nothing about a capacitor without a stated `dv_dt` in the part data, or at a node whose rails have no known voltage. Resonant tanks and pulse discharge circuits are not covered.
 

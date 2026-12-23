@@ -435,7 +435,6 @@ fn judge_damper(cx: &Ctx, damper: &Damper) -> Option<Finding> {
     }
     let converter = &b.part(damper.converter.part).designator;
     let capacitor = &b.part(damper.capacitor).designator;
-    let rail = &b.net(damper.swing.rail).name;
     let rated: Vec<String> = weak
         .iter()
         .map(|w| {
@@ -450,26 +449,31 @@ fn judge_damper(cx: &Ctx, damper: &Damper) -> Option<Finding> {
         .finding(&META)
         .part(damper.resistor)
         .related_parts([damper.capacitor, damper.converter.part])
-        .related_nets([damper.swing.rail])
+        .related_nets(damper.swing.nets())
         .message(format!(
-            "{name} takes the charge of {capacitor} twice in each period of {converter}, about {} at the {} of {rail}: {}, less than {factor} times that",
+            "{name} takes the charge of {capacitor} twice in each period of {converter}, about {} at the {} {}: {}, less than {factor} times that",
             about(watts, Unit::Watt),
             format_si(damper.swing.volts, Unit::Volt),
+            damper.swing.rails(cx),
             rated.join("; "),
         ))
-        .fact(
-            format!("{rail} voltage"),
-            format_si(damper.swing.volts, Unit::Volt),
-            damper.swing.source.clone(),
-        )
         .fact(
             format!("derating.{DERATING}"),
             factor,
             cx.derating().source(DERATING),
         )
-        .input(format!("net {rail}"), damper.swing.volts)
         .input("capacitance", damper.farads)
         .input(format!("derating.{DERATING}"), factor);
+    for level in &damper.swing.levels {
+        let rail = &b.net(level.net).name;
+        f = f
+            .fact(
+                format!("{rail} voltage"),
+                format_si(level.volts, Unit::Volt),
+                level.source.clone(),
+            )
+            .input(format!("net {rail}"), level.volts);
+    }
     for w in weak {
         f = f
             .fact(
@@ -498,12 +502,18 @@ mod tests {
     #[test]
     fn pulses() {
         // R1 charges 470 µF to 48 V in a 0603; R3 empties 1000 µF from 12 V in an 0805; R5 takes 86 mW in a 0603
-        // rated for 100 mW. Right: R2 (2512, 22 µF at 48 V), R4 (1 kΩ in a 1206), R6 (R5's circuit in a 1206), R7
-        // (R1's circuit without an order code)
+        // rated for 100 mW, and so does R8 at an inverting converter from 12 V to -12 V. Right: R2 (2512, 22 µF at
+        // 48 V), R4 (1 kΩ in a 1206), R6 (R5's circuit in a 1206), R7 (R1's circuit without an order code), R9 (beside
+        // R8 in a 1206)
         let found = fingerprints(&Rate27, "rate-27_resistor_pulses");
         assert_eq!(
             found,
-            ["RATE-27:part R1", "RATE-27:part R3", "RATE-27:part R5"],
+            [
+                "RATE-27:part R1",
+                "RATE-27:part R3",
+                "RATE-27:part R5",
+                "RATE-27:part R8"
+            ],
             "{found:?}"
         );
     }

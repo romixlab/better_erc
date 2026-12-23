@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The capacitor's role (snubber), what each of its order codes is made of, and the highest rail that the damped node switches.
+**Looks at.** The capacitor's role (snubber), what each of its order codes is made of, and the rails that the damped node switches between.
 
 **What it catches.** X7R and other class 2 ceramics or PET (polyester) film capacitors in RC snubbers across switches and diodes, resonant capacitors of LLC and other resonant converters, class-D output filters, and capacitive droppers on mains.
 
@@ -20,7 +20,7 @@
 
 **Example.** A 1 nF X7R snubber across a flyback's primary switch: it runs hot and its capacitance falls with the 400 V ringing, so the snubber damps less than designed.
 
-**How to check.** For the capacitors in the role `Snubber`, the check takes the highest rail around the switching node: the input and output of its converter, the rail on the other side of the snubber, or the one behind an inductor. From `swing` on (30 V by default) it reports class 2 and 3 ceramics and polyester film. The losses grow with the square of the voltage, so an X7R snubber on a 12 V converter is not reported. A node whose rails have no known voltage is not judged. The dV/dt and ripple ratings themselves are `RATE-30` and `RATE-25`.
+**How to check.** For the capacitors in the role `Snubber`, the check takes the rails around the switching node: the input and output of its converter, the rail on the other side of the snubber, or the one behind an inductor. The node swings from ground to the highest of them. Where one is below ground, as at an inverting buck, it swings from there: from −12 V to +24 V is 36 V. From `swing` on (30 V by default) it reports class 2 and 3 ceramics and polyester film. The losses grow with the square of the voltage, so an X7R snubber on a 12 V converter is not reported. A node whose rails have no known voltage is not judged. The dV/dt and ripple ratings themselves are `RATE-30` and `RATE-25`.
 
 Resonant capacitors, class-D output filters and capacitive droppers are not recognized.
 

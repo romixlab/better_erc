@@ -57,12 +57,12 @@ impl Check for Rate24 {
 /// The LED's reverse voltage over its rating with the finding on it, when it is above
 fn judge(cx: &Ctx, led: &Edge) -> Option<(f64, Finding)> {
     let limit = rating(cx, led.part, "reverse_voltage_max")?;
-    let across = beside(cx, led)?;
+    let across = beside(cx, &[led])?;
     if across.other_way {
         return None;
     }
-    let high = behind(cx, led, led.b, Toward::High, Channels::Open)?;
-    let low = behind(cx, led, led.a, Toward::Low, Channels::Open)?;
+    let high = behind(cx, &[led], led.b, Toward::High, Channels::Open)?;
+    let low = behind(cx, &[led], led.a, Toward::Low, Channels::Open)?;
     // One rail at both ends is at one voltage at a time
     let one_rail = high
         .rails

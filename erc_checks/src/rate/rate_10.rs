@@ -64,12 +64,12 @@ fn judge(cx: &Ctx, led: &Edge) -> Option<(f64, Finding)> {
         siemens,
         same_way: false,
         ..
-    } = beside(cx, led)?
+    } = beside(cx, &[led])?
     else {
         return None;
     };
-    let high = behind(cx, led, led.a, Toward::High, Channels::Conducting)?;
-    let low = behind(cx, led, led.b, Toward::Low, Channels::Conducting)?;
+    let high = behind(cx, &[led], led.a, Toward::High, Channels::Conducting)?;
+    let low = behind(cx, &[led], led.b, Toward::Low, Channels::Conducting)?;
     let ohms = high.ohms + low.ohms;
     // Without a resistor nothing here says what limits the current (DRV-17)
     if ohms <= 0.0 {

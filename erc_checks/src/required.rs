@@ -5,6 +5,7 @@
 use crate::Ctx;
 use crate::component::SAME_REL;
 use crate::finding::{Finding, FindingBuilder};
+use crate::gnd::isolation::{Isolation, circuit_grounds, has_barrier};
 use crate::meta::CheckMeta;
 use crate::text::{and_list, designators, pin_list};
 use erc_analysis::conduction::{Element, Limits, Mode};
@@ -13,7 +14,7 @@ use erc_analysis::graph::{net_degree, net_pins};
 use erc_analysis::pins::{PinUse, named_pins};
 use erc_analysis::value::format_si;
 use erc_model::part_data::{Figure, PartEntry, Required, RequiredKind, RequiredTo};
-use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
+use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Subject, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The check a requirement belongs to
@@ -55,6 +56,8 @@ pub(crate) struct Fitted {
     pub parts: Vec<PartId>,
     /// Their value together; `None` when one does not read
     pub value: Option<f64>,
+    /// The parts that do not count, as they lead to the ground of the other isolated side, each with that ground
+    pub across: Vec<(PartId, NetId)>,
 }
 
 /// What the board has for a case
@@ -281,6 +284,7 @@ impl Goal {
         })
     }
 
+    /// Whether `net` is such a place, on whichever side of an isolation barrier
     fn is(&self, cx: &Ctx, net: NetId) -> bool {
         match self {
             Goal::Ground => cx.power().is_ground(net),
@@ -288,6 +292,23 @@ impl Goal {
             Goal::Pins(nets) => nets.contains(&net),
         }
     }
+
+    /// Whether a part that leads to `net` meets the case: a ground is one of the side the case is on
+    fn met(&self, cx: &Ctx, case: &Case, net: NetId) -> bool {
+        self.is(cx, net) && !(matches!(self, Goal::Ground) && across(cx, case, net))
+    }
+}
+
+/// Whether an isolation barrier keeps `ground` apart from the side of the case: the grounds of its part, or, for a
+/// part with a barrier inside, the side its pins are on
+fn across(cx: &Ctx, case: &Case, ground: NetId) -> bool {
+    let grounds = circuit_grounds(cx, &cx.board().part(case.part).pins);
+    let barrier = has_barrier(cx, case.part);
+    if grounds.is_empty() || !barrier && grounds.contains(&ground) {
+        return false;
+    }
+    let side = if barrier { &case.nets } else { &grounds };
+    Isolation::of(cx).across(side, ground)
 }
 
 /// Looks for the part a case asks for. At a bootstrap, soft-start, compensation or timing pin a resistor or a ferrite
@@ -320,10 +341,13 @@ pub(crate) fn find(cx: &Ctx, case: &Case) -> Found {
                 continue;
             }
             let ends = joined(cx, [far], through && capacitor);
-            if ends.iter().any(|n| goal.is(cx, *n)) {
+            if ends.iter().any(|n| goal.met(cx, case, *n)) {
                 fitted.insert(edge.part, value);
-            } else if !elsewhere.contains(&(edge.part, far)) {
-                elsewhere.push((edge.part, far));
+                continue;
+            }
+            let end = ends.into_iter().find(|n| goal.is(cx, *n)).unwrap_or(far);
+            if !elsewhere.contains(&(edge.part, end)) {
+                elsewhere.push((edge.part, end));
             }
         }
     }
@@ -331,9 +355,10 @@ pub(crate) fn find(cx: &Ctx, case: &Case) -> Found {
         return Found::Fitted(Fitted {
             value: together(cx, &fitted, capacitor),
             parts: fitted.into_keys().collect(),
+            across: case.to_other_ground(cx, &elsewhere),
         });
     }
-    if !capacitor && let Some(series) = in_series(cx, &own, &goal) {
+    if !capacitor && let Some(series) = in_series(cx, case, &own, &goal) {
         return Found::Fitted(series);
     }
     if unclear(cx, case, &near) {
@@ -365,7 +390,7 @@ fn together(cx: &Ctx, parts: &BTreeMap<PartId, Option<f64>>, capacitors: bool) -
 
 /// Resistors in series from a net to the goal (two resistors trimmed to one value). Their sum is known only when
 /// nothing else is on the nets between them.
-fn in_series(cx: &Ctx, own: &BTreeSet<NetId>, goal: &Goal) -> Option<Fitted> {
+fn in_series(cx: &Ctx, case: &Case, own: &BTreeSet<NetId>, goal: &Goal) -> Option<Fitted> {
     let graph = cx.conduction();
     for net in own {
         for path in graph.reach(cx.power(), *net, Mode::Dc, Limits::default()) {
@@ -373,7 +398,7 @@ fn in_series(cx: &Ctx, own: &BTreeSet<NetId>, goal: &Goal) -> Option<Fitted> {
             let resistors = edges
                 .iter()
                 .all(|e| matches!(e.element, Element::Resistor(_) | Element::Short));
-            if !goal.is(cx, path.end) || !resistors {
+            if !resistors || !goal.met(cx, case, path.end) {
                 continue;
             }
             let mut at = *net;
@@ -385,6 +410,7 @@ fn in_series(cx: &Ctx, own: &BTreeSet<NetId>, goal: &Goal) -> Option<Fitted> {
             return Some(Fitted {
                 parts: graph.parts(&path).collect(),
                 value: path.ohms.filter(|_| alone),
+                across: Vec::new(),
             });
         }
     }
@@ -441,7 +467,39 @@ fn goal_name(to: &RequiredTo) -> &str {
     }
 }
 
+/// `; C9 goes to GND_ISO, across the isolation barrier, and does not count`; empty without such parts
+pub(crate) fn across_text(cx: &Ctx, across: &[(PartId, NetId)]) -> String {
+    if across.is_empty() {
+        return String::new();
+    }
+    let b = cx.board();
+    let grounds: BTreeSet<&str> = across
+        .iter()
+        .map(|(_, net)| b.net(*net).name.as_str())
+        .collect();
+    let (go, count) = if across.len() == 1 {
+        ("goes", "does")
+    } else {
+        ("go", "do")
+    };
+    format!(
+        "; {} {go} to {}, across the isolation barrier, and {count} not count",
+        designators(cx, across.iter().map(|(part, _)| *part)),
+        and_list(&grounds.into_iter().collect::<Vec<_>>())
+    )
+}
+
 impl Case<'_> {
+    /// The parts of `elsewhere` that lead to a ground although the case asks for one: that of the other isolated side
+    fn to_other_ground(&self, cx: &Ctx, elsewhere: &[(PartId, NetId)]) -> Vec<(PartId, NetId)> {
+        let ground = self.required.to == RequiredTo::Ground;
+        elsewhere
+            .iter()
+            .copied()
+            .filter(|(_, net)| ground && cx.power().is_ground(*net))
+            .collect()
+    }
+
     /// `U1.24 (RBIAS)`
     pub fn pin_text(&self, cx: &Ctx) -> String {
         pin_list(cx, &self.pins)
@@ -538,10 +596,14 @@ impl Case<'_> {
             Found::Fitted(fitted) => {
                 let value = fitted.value.filter(|v| !accepted.takes(*v))?;
                 let shown = format_si(value, unit(self.required.kind));
-                self.with_fitted(cx, f, fitted).message(format!(
-                    "{} at {pin}: {shown}; the datasheet asks for {asked}",
-                    designators(cx, fitted.parts.iter().copied())
-                ))
+                self.with_fitted(cx, f, fitted)
+                    .related_parts(fitted.across.iter().map(|(part, _)| *part))
+                    .related_nets(fitted.across.iter().map(|(_, net)| *net))
+                    .message(format!(
+                        "{} at {pin}: {shown}; the datasheet asks for {asked}{}",
+                        designators(cx, fitted.parts.iter().copied()),
+                        across_text(cx, &fitted.across)
+                    ))
             }
             Found::Tied(net) => f.net(*net).message(format!(
                 "{pin} is wired to {}; the datasheet asks for {asked}",
@@ -561,12 +623,27 @@ impl Case<'_> {
                         format!("{} to {}", b.part(*part).designator, b.net(*net).name)
                     })
                     .collect();
+                let across = self.to_other_ground(cx, elsewhere);
+                let goal = if across.is_empty() {
+                    goal_name(&self.required.to)
+                } else {
+                    "the ground on its own side of the isolation barrier"
+                };
+                let mut f = f;
+                for (part, ground) in across {
+                    for net in &self.nets {
+                        f = f.covers([
+                            Subject::Part(cx.board_id, part),
+                            Subject::Net(cx.board_id, *net),
+                            Subject::Net(cx.board_id, ground),
+                        ]);
+                    }
+                }
                 f.parts(elsewhere.iter().map(|(part, _)| *part))
                     .related_nets(elsewhere.iter().map(|(_, net)| *net))
                     .message(format!(
-                        "{pin} has {} and no {what} to {}; the datasheet asks for {asked}",
-                        and_list(&wrong),
-                        goal_name(&self.required.to)
+                        "{pin} has {} and no {what} to {goal}; the datasheet asks for {asked}",
+                        and_list(&wrong)
                     ))
             }
         };

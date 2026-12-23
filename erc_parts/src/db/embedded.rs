@@ -55,6 +55,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/aos/ao3401a.toml"),
     ),
     (
+        "aos/ao4800.toml",
+        include_str!("../../parts/aos/ao4800.toml"),
+    ),
+    (
         "aos/aoz1375di.toml",
         include_str!("../../parts/aos/aoz1375di.toml"),
     ),

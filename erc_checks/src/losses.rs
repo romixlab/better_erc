@@ -89,9 +89,14 @@ fn carries(cx: &Ctx, l: &Link) -> bool {
 
 /// The nets joined to `net` by anything but a diode, not through the part `without`
 pub(crate) fn rail_of(cx: &Ctx, net: NetId, without: Option<PartId>) -> BTreeSet<NetId> {
+    rail_beside(cx, net, &without.into_iter().collect())
+}
+
+/// [`rail_of`] without several parts
+fn rail_beside(cx: &Ctx, net: NetId, without: &BTreeSet<PartId>) -> BTreeSet<NetId> {
     cx.feeds()
         .region([net], &|l: &Link| {
-            Some(l.part) != without && l.kind != LinkKind::Diode && carries(cx, l)
+            !without.contains(&l.part) && l.kind != LinkKind::Diode && carries(cx, l)
         })
         .into_keys()
         .collect()
@@ -114,7 +119,7 @@ struct Fed {
 }
 
 impl Fed {
-    fn of(cx: &Ctx, rail: &BTreeSet<NetId>, without: PartId) -> Fed {
+    fn of(cx: &Ctx, rail: &BTreeSet<NetId>, without: &BTreeSet<PartId>) -> Fed {
         let mut fed = Fed::default();
         for net in rail {
             fed.made |= cx.power_tree().made_by(*net).is_some();
@@ -130,7 +135,11 @@ impl Fed {
             fed.diode |= cx
                 .feeds()
                 .links_at(*net)
-                .any(|l| l.part != without && l.forward == Some(*net) && !rail.contains(&l.a));
+                .any(|l| {
+                    !without.contains(&l.part)
+                        && l.forward == Some(*net)
+                        && !rail.contains(&l.a)
+                });
         }
         fed
     }
@@ -149,15 +158,26 @@ impl Fed {
 /// The current through a two-terminal part in series with a supply. `None` when the project states none, when the
 /// direction is not clear, and when some of the stated current may take another way.
 pub(crate) fn series_current(cx: &Ctx, part: PartId) -> Option<SeriesCurrent> {
-    let mut links = cx.feeds().links.iter().filter(|l| l.part == part);
-    let (Some(link), None) = (links.next(), links.next()) else {
-        return None;
+    parallel_current(cx, &BTreeSet::from([part]))
+}
+
+/// The current through two-terminal parts in parallel, all of them together, as [`series_current`] has it for one.
+/// `None` when they are not all between the same two nets, too.
+pub(crate) fn parallel_current(cx: &Ctx, parts: &BTreeSet<PartId>) -> Option<SeriesCurrent> {
+    let single = |part: &PartId| {
+        let mut links = cx.feeds().links.iter().filter(|l| l.part == *part);
+        let (Some(link), None) = (links.next(), links.next()) else {
+            return None;
+        };
+        let channels = cx.conduction().edges.iter().filter(|e| e.part == *part);
+        (channels.count() == 1).then_some(link)
     };
-    let channels = cx.conduction().edges.iter().filter(|e| e.part == part);
-    if channels.count() != 1 {
-        return None;
-    }
-    current_through(cx, link)
+    let links: Vec<&Link> = parts.iter().map(single).collect::<Option<_>>()?;
+    let first = *links.first()?;
+    links
+        .iter()
+        .all(|l| BTreeSet::from([l.a, l.b]) == BTreeSet::from([first.a, first.b]))
+        .then(|| current_through(cx, first, parts))?
 }
 
 /// The current through a transistor that switches a supply, as [`series_current`] has it for a two-terminal part.
@@ -175,18 +195,18 @@ pub(crate) fn switched_current(cx: &Ctx, part: PartId) -> Option<SeriesCurrent> 
     if link.kind != LinkKind::Transistor || transistors.count() != 1 {
         return None;
     }
-    current_through(cx, link)
+    current_through(cx, link, &BTreeSet::from([part]))
 }
 
-/// The stated current through a link that is the only way between its two rails
-fn current_through(cx: &Ctx, link: &Link) -> Option<SeriesCurrent> {
-    let part = link.part;
+/// The stated current through a link that is, with the others of `parts` in parallel, the only way between its two
+/// rails
+fn current_through(cx: &Ctx, link: &Link, parts: &BTreeSet<PartId>) -> Option<SeriesCurrent> {
     if !carries(cx, link) {
         return None;
     }
     let around = cx
         .feeds()
-        .region([link.a], &|l: &Link| l.part != part && carries(cx, l));
+        .region([link.a], &|l: &Link| !parts.contains(&l.part) && carries(cx, l));
     if around.contains_key(&link.b) {
         return None;
     }
@@ -194,12 +214,12 @@ fn current_through(cx: &Ctx, link: &Link) -> Option<SeriesCurrent> {
     ends.into_iter()
         .filter(|(from, _)| link.other(*from).is_some())
         .find_map(|(from, to)| {
-            let (supply, load) = (rail_of(cx, from, Some(part)), rail_of(cx, to, Some(part)));
-            if !Fed::of(cx, &supply, part).feeds(&Fed::of(cx, &load, part), link.kind) {
+            let (supply, load) = (rail_beside(cx, from, parts), rail_beside(cx, to, parts));
+            if !Fed::of(cx, &supply, parts).feeds(&Fed::of(cx, &load, parts), link.kind) {
                 return None;
             }
             let taken = Stated::largest(cx, &load);
-            let given = Stated::largest(cx, &supply).filter(|_| only_way_out(cx, &supply, part));
+            let given = Stated::largest(cx, &supply).filter(|_| only_way_out(cx, &supply, parts));
             let stated = taken
                 .into_iter()
                 .chain(given)
@@ -208,14 +228,14 @@ fn current_through(cx: &Ctx, link: &Link) -> Option<SeriesCurrent> {
         })
 }
 
-/// Whether all current of a rail leaves through `part`: one supply is on it, and besides that nothing that takes
+/// Whether all current of a rail leaves through `parts`: one supply is on it, and besides that nothing that takes
 /// more than a measuring divider does
-fn only_way_out(cx: &Ctx, rail: &BTreeSet<NetId>, part: PartId) -> bool {
+fn only_way_out(cx: &Ctx, rail: &BTreeSet<NetId>, parts: &BTreeSet<PartId>) -> bool {
     let mut supplies = BTreeSet::new();
     rail.iter().all(|net| {
         net_pins(cx.board(), *net).all(|pin| {
             let other = cx.board().pin(pin).part;
-            if other == part || !cx.fitted(other) || takes_nothing(cx, rail, *net, other) {
+            if parts.contains(&other) || !cx.fitted(other) || takes_nothing(cx, rail, *net, other) {
                 return true;
             }
             let supply = supplies_rail(cx, *net, pin, other);

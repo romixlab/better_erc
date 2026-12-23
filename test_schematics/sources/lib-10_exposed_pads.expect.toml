@@ -14,7 +14,15 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net +3V3_ISO"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_ISO"]
 
 [[finding]]
 check = "DBG-5"
@@ -42,7 +50,15 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DEC-1"
+subjects = ["net +3V3_ISO"]
+
+[[finding]]
+check = "DEC-1"
 subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V_ISO"]
 
 [[finding]]
 check = "IO-1"
@@ -174,6 +190,10 @@ subjects = ["net GND", "part U5", "pin U5.29"]
 
 [[finding]]
 check = "LIB-10"
+subjects = ["net GND", "part U8", "pin U8.17"]
+
+[[finding]]
+check = "LIB-10"
 subjects = ["part U1", "pin U1.17"]
 also = ["WIRE-8"]
 
@@ -203,7 +223,15 @@ subjects = ["net +3V3", "pin J2.1"]
 
 [[finding]]
 check = "PIN-4"
+subjects = ["net +3V3_ISO", "pin J4.1"]
+
+[[finding]]
+check = "PIN-4"
 subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V_ISO", "pin J3.1"]
 
 [[finding]]
 check = "TEST-1"
@@ -231,11 +259,23 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "TEST-4"
+subjects = ["net +3V3_ISO"]
+
+[[finding]]
+check = "TEST-4"
 subjects = ["net +5V"]
 
 [[finding]]
 check = "TEST-4"
+subjects = ["net +5V_ISO"]
+
+[[finding]]
+check = "TEST-4"
 subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND_ISO"]
 
 [[finding]]
 check = "WIRE-1"
