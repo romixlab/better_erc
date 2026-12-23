@@ -7,7 +7,7 @@ use crate::rate::rate_11_supply::{database, part_number};
 use crate::usb::behind_protector;
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::graph::{net_pins, part_nets};
-use erc_analysis::interface::can_line;
+use erc_analysis::interface::{can_line, rs485_sign};
 use erc_analysis::value::format_si;
 use erc_model::class::{DiodeKind, TransceiverKind};
 use erc_model::part_data::Figure;
@@ -297,6 +297,18 @@ impl Bus {
     }
 }
 
+/// Whether a pin of an RS-485 transceiver is a bus line by its name. `D+` and `D-` are only on a part that has no
+/// other names for the bus and no USB port.
+fn is_rs485_line(name: &str, other_lines: bool, usb: bool) -> bool {
+    is_lettered_line(name) || rs485_sign(name).is_some() && !other_lines && !usb
+}
+
+/// `A`, `B`, `Y` and `Z`, with a number of the channel or none
+fn is_lettered_line(name: &str) -> bool {
+    let letters: String = name.chars().filter(char::is_ascii_alphabetic).collect();
+    matches!(letters.to_ascii_uppercase().as_str(), "A" | "B" | "Y" | "Z")
+}
+
 /// The bus whose line a transceiver's pin drives or receives: CAN by the pin's name, RS-485 and RS-232 by the class
 /// of the part and the pin's name
 pub(crate) fn bus_of(cx: &Ctx, pin: PinId) -> Option<Bus> {
@@ -317,7 +329,12 @@ pub(crate) fn bus_of(cx: &Ctx, pin: PinId) -> Option<Bus> {
     match class {
         PartClass::Transceiver {
             kind: Some(TransceiverKind::Rs485),
-        } => matches!(letters.as_str(), "A" | "B" | "Y" | "Z").then_some(Bus::Rs485),
+        } => {
+            let b = cx.board();
+            let pins = &b.part(p.part).pins;
+            let lettered = pins.iter().any(|q| is_lettered_line(&b.pin(*q).name));
+            is_rs485_line(&p.name, lettered, says(cx, p.part, &["usb"])).then_some(Bus::Rs485)
+        }
         PartClass::Transceiver {
             kind: Some(TransceiverKind::Rs232),
         } => matches!(
@@ -360,6 +377,20 @@ pub(crate) fn goes_below(cx: &Ctx, line: &BTreeMap<NetId, f64>) -> Option<Below>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rs485_lines_by_name() {
+        for name in ["A", "B", "Y", "Z", "A1", "D+", "D-"] {
+            assert!(is_rs485_line(name, false, false), "{name}");
+        }
+        for name in ["D", "DE", "DI", "R", "RO", "GND"] {
+            assert!(!is_rs485_line(name, false, false), "{name}");
+        }
+        // The USB side of a bridge
+        assert!(is_rs485_line("A", true, true));
+        assert!(!is_rs485_line("D+", true, false));
+        assert!(!is_rs485_line("D-", false, true));
+    }
 
     #[test]
     fn ways_by_number() {
