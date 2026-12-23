@@ -21,7 +21,7 @@ use std::collections::{BTreeMap, BTreeSet};
 const PPM: f64 = 1e6;
 
 /// The lowest frequency of a main clock, Hz: below it is a 32 kHz crystal, which no interface runs from
-const MAIN_CLOCK_MIN: f64 = 1e6;
+pub(super) const MAIN_CLOCK_MIN: f64 = 1e6;
 
 /// Most parts between an oscillator and the pin it feeds: series resistors, a coupling capacitor
 const CLOCK_PARTS_MAX: usize = 3;

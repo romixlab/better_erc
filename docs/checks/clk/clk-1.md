@@ -20,7 +20,7 @@
 
 **How to check.** better_erc (`erc_checks/src/clk/clk_1.rs`) takes the MCUs whose USB data pins reach a connector or a USB IC, or whose CAN pins reach a transceiver (`NET-12`). The part database (`CFG-5`) says how far the best internal clock may be off for each interface, `clock_error_usb` and `clock_error_can`. An error above `usb_tolerance` or `can_tolerance` needs a clock source: a fitted crystal or oscillator, a connector, another MCU or a clock output on one of the part's clock inputs, directly or through a series resistor or capacitor. Without one, the MCU is a finding.
 
-An MCU without these figures is not judged, since it may trim its internal clock by the USB frames. A 32 kHz crystal counts as a clock source, because some parts trim an internal clock by it. USB through an external ULPI PHY is not judged: the PHY brings the clock.
+An MCU without these figures is not judged, since it may trim its internal clock by the USB frames. A crystal or oscillator that states a frequency below 1 MHz is no clock source: a 32 kHz crystal runs the real-time clock. One that states no frequency counts as a source. USB through an external ULPI PHY is not judged: the PHY brings the clock.
 
 The default of `usb_tolerance` is the full-speed limit of USB 2.0. That of `can_tolerance`, 0.5 %, is a chosen value: what CAN tolerates follows from the bit rate and the bit timing.
 
