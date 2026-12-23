@@ -1,6 +1,6 @@
 //! `RATE-26` Electrolytic capacitor lifetime at the board's temperature below the product's life
 
-use super::rate_25::{Overload, Power, bank, overloads};
+use super::rate_25::{Inputs, Overload, Power, bank, overloads};
 use crate::losses::{about, assumed, hottest_ambient};
 use crate::meta::*;
 use crate::pas::paspower_circuit::{OutputCaps, order_code};
@@ -82,7 +82,8 @@ impl Rated {
     }
 }
 
-/// The ripple current of each capacitor of a converter whose load the project states, by its label
+/// The ripple current of each capacitor of a converter whose load the project states, by its label, at the usual input
+/// voltage: a life adds up over years, not at the worst moment
 fn ripples(cx: &Ctx) -> BTreeMap<String, Overload> {
     let mut out: BTreeMap<String, Overload> = BTreeMap::new();
     for power in cx
@@ -91,7 +92,7 @@ fn ripples(cx: &Ctx) -> BTreeMap<String, Overload> {
         .iter()
         .filter_map(|c| Power::of(cx, c))
     {
-        for side in power.sides() {
+        for side in power.sides(Inputs::Usual) {
             let Some(caps) = OutputCaps::of(cx, side.net, 0.0) else {
                 continue;
             };
