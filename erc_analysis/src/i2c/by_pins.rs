@@ -1,8 +1,9 @@
 //! The I2C buses that no net name states, by the pins on the nets: a part with its SCL pin on one net and its SDA pin
 //! on another.
 //!
-//! - The function chosen on a symbol's pin says what the pin is, else its name. A programmable part's pin with a list
-//!   of functions (`PB6/I2C1_SCL`) can be I2C and says nothing.
+//! - The function chosen on a symbol's pin says what the pin is, else its name. An MCU's pin with a list of functions
+//!   (`PB6/I2C1_SCL`) can be I2C and makes no bus: that takes another part's pins or the names of the nets. Two such
+//!   pins on nets with a resistor or a tie each get a note.
 //! - The pins of a part that serves SPI too (`SCL/SCLK` with `SDA/SDI`, or a chip select beside them) make a bus only
 //!   when an MCU's pins on the nets can be SCL and SDA of one peripheral and the clock's can be no SPI clock.
 //! - Nets named for SPI are no I2C bus. The name of their sheet does not count.
@@ -34,6 +35,8 @@ enum Role {
     /// I2C or SPI, as the part is set up
     WithSpi,
     SmBus,
+    /// An MCU's pins that can be SCL and SDA among other functions
+    Possible,
 }
 
 /// Clock net and data net
@@ -137,8 +140,30 @@ impl Recogniser<'_> {
     }
 
     /// The pairs of nets on the clock and data pins of one part. Its pins pair by name as nets do, each function of a
-    /// pin as one of its names.
+    /// pin as one of its names. The pins that only list what they can be pair among themselves.
     fn part_claims(&self, part: PartId) -> Vec<(Pair, Role)> {
+        let mut out = self.stated_claims(part);
+        let (mut nets, mut names) = (Vec::new(), Vec::new());
+        for id in &self.board.part(part).pins {
+            let pin = self.board.pin(*id);
+            if let (Some(net), None) = (pin.net, self.stated(pin)) {
+                nets.push(net);
+                names.push(pin.name.replace('/', JOIN));
+            }
+        }
+        let names: Vec<&str> = names.iter().map(String::as_str).collect();
+        out.extend(
+            by_name::pairs(&names)
+                .sure
+                .into_iter()
+                .map(|l| ((nets[l.scl], nets[l.sda]), Role::Possible))
+                .filter(|((scl, sda), _)| scl != sda),
+        );
+        out
+    }
+
+    /// The pairs of nets on the pins of a part whose names or chosen functions say clock and data
+    fn stated_claims(&self, part: PartId) -> Vec<(Pair, Role)> {
         let (mut nets, mut names) = (Vec::new(), Vec::new());
         for id in &self.board.part(part).pins {
             let pin = self.board.pin(*id);
@@ -202,12 +227,16 @@ impl Recogniser<'_> {
         selects == 1 && !current_sense
     }
 
-    /// What the symbol says a pin is: the function chosen on it, else its name. A programmable part's list of
-    /// functions says only what the pin can be.
+    /// What the symbol says a pin is: the function chosen on it, else its name. A list of functions, on a
+    /// programmable part or behind the name of a port (`PB6/I2C1_SCL`), says only what the pin can be: `None`.
     fn stated<'p>(&self, pin: &'p PinInst) -> Option<&'p str> {
         match &pin.alt {
             Some(alt) => Some(alt),
-            None if pin.name.contains('/') && self.classes.get(pin.part).is_programmable() => None,
+            None if pin.name.contains('/')
+                && (self.classes.get(pin.part).is_programmable() || names_a_port(&pin.name)) =>
+            {
+                None
+            }
             None => Some(&pin.name),
         }
     }
@@ -216,10 +245,14 @@ impl Recogniser<'_> {
         if self.named_for_spi(pair) {
             return Verdict::NoBus;
         }
-        let claimants: BTreeSet<PartId> = by.values().flatten().copied().collect();
-        // A name made from a pin that says nothing itself: one of an MCU's many functions
-        if claimants.is_empty() && doubt == Some(Doubt::Pin) {
-            return Verdict::NoBus;
+        let claimants: BTreeSet<PartId> = by
+            .iter()
+            .filter(|(role, _)| **role != Role::Possible)
+            .flat_map(|(_, parts)| parts.iter().copied())
+            .collect();
+        // No name but one made from a pin, and no part that says more than what its pins can be
+        if claimants.is_empty() && matches!(doubt, None | Some(Doubt::Pin)) {
+            return self.possible(pair, by);
         }
         if claimants.len() == 1 && !self.leads_on(pair, &claimants) {
             return Verdict::NoBus;
@@ -254,6 +287,23 @@ impl Recogniser<'_> {
             (None, Some(Doubt::Sheet)) => "only their sheet is named for I2C".to_owned(),
             (None, _) => "they are named for SMBus".to_owned(),
         })
+    }
+
+    /// The verdict on a pair that only an MCU's lists of functions speak for: worth a note where each net has a
+    /// resistor or a tie, as a line of a bus has. Without one they are any two pins of the MCU.
+    fn possible(&self, pair: Pair, by: &Claims) -> Verdict {
+        let tied = |net: NetId| {
+            net_parts(self.board, &[net])
+                .into_iter()
+                .any(|p| self.is_tie(p))
+        };
+        match by.get(&Role::Possible) {
+            Some(parts) if tied(pair.0) && tied(pair.1) => Verdict::Open(format!(
+                "the pins of {} on them can be SCL and SDA among other functions, and no other part or name says what they are",
+                self.designators(parts)
+            )),
+            _ => Verdict::NoBus,
+        }
     }
 
     /// The verdict on a pair with a net that a bus already has: a part with its pins crossed, or on two buses
@@ -350,6 +400,17 @@ impl Recogniser<'_> {
             .collect();
         all.join(", ")
     }
+}
+
+/// `PB6/I2C1_SCL`, `P0.26/SDA`: a word of the name is an MCU's port
+fn names_a_port(name: &str) -> bool {
+    name.split(|c: char| !c.is_ascii_alphanumeric())
+        .filter_map(|word| word.strip_prefix('P'))
+        .map(|port| {
+            port.strip_prefix(|c: char| c.is_ascii_uppercase())
+                .unwrap_or(port)
+        })
+        .any(|number| !number.is_empty() && number.bytes().all(|b| b.is_ascii_digit()))
 }
 
 /// The I2C peripherals of which an MCU's pin can be `signal`
@@ -520,6 +581,54 @@ mod tests {
 
         let named = parts("/SPI1_CLK", "/SPI1_DAT");
         assert_eq!(found(&named, &McuPins::default()), (vec![], vec![]));
+    }
+
+    /// Pins named for their port and all their functions make no bus on their own, whatever class the part has; a
+    /// device on the nets does
+    #[test]
+    fn pins_with_a_port_name() {
+        const PINS: &[(&str, &str)] = &[("PB6/I2C1_SCL", "/LED_A"), ("PB7/I2C1_SDA", "/LED_B")];
+        for lib in [MCU, CHIP] {
+            let alone = on(&[
+                ("U1", lib, PINS),
+                ("J1", CHIP, &[("1", "/LED_A"), ("2", "/LED_B")]),
+            ]);
+            assert_eq!(alone, (vec![], vec![]), "{lib}");
+            let (buses, notes) = on(&[
+                ("U1", lib, PINS),
+                ("R1", "Device:R", &[("~", "/LED_A"), ("~", "+3V3")]),
+                ("R2", "Device:R", &[("~", "/LED_B"), ("~", "+1V8")]),
+            ]);
+            assert!(buses.is_empty(), "{lib} {buses:?}");
+            assert!(
+                notes.len() == 1 && notes[0].contains("among other functions"),
+                "{notes:?}"
+            );
+            let (buses, notes) = on(&[
+                ("U1", lib, PINS),
+                ("U2", CHIP, &[("SCL", "/LED_A"), ("SDA", "/LED_B")]),
+            ]);
+            assert_eq!((buses.len(), notes.len()), (1, 0), "{lib} {notes:?}");
+        }
+        assert!(super::names_a_port("P0.26/SDA") && super::names_a_port("PA10/SCL"));
+        assert!(!super::names_a_port("SCL/SPC") && !super::names_a_port("SDA/SDP"));
+    }
+
+    /// The pull-ups behind two net ties count for the bus of a device before them, also with two parts behind them
+    #[test]
+    fn pull_ups_behind_net_ties() {
+        let b = board(&[
+            ("U2", CHIP, &[("SCL", "/A"), ("SDA", "/B")]),
+            ("NT1", "Device:NetTie_2", &[("1", "/A"), ("2", "/C")]),
+            ("NT2", "Device:NetTie_2", &[("1", "/B"), ("2", "/D")]),
+            ("R1", "Device:R", &[("~", "/C"), ("~", "+3V3")]),
+            ("R2", "Device:R", &[("~", "/D"), ("~", "+3V3")]),
+            ("U1", MCU, &[("PB6/I2C1_SCL", "/C"), ("PB7/I2C1_SDA", "/D")]),
+            ("U3", CHIP, &[("X", "/C"), ("Y", "/D")]),
+        ]);
+        let i2c = I2cBuses::with_mcu(b.view(None), &PartClasses::of(&b), &McuPins::default());
+        assert_eq!(i2c.direct_segments.len(), 1, "{:?}", i2c.buses);
+        assert!(i2c.buses.iter().any(|bus| bus.pull_up.is_some()));
     }
 
     #[test]
