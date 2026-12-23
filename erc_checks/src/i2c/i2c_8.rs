@@ -10,10 +10,10 @@ use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::part_on_net;
-use erc_analysis::i2c::{BusIdx, I2cBus, PullUp, rail_goes_nowhere};
+use erc_analysis::i2c::{BusIdx, BusLine, PullUp, rail_goes_nowhere};
 use erc_analysis::i2c_capacitance::{LineCapacitance, SegmentCapacitance};
 use erc_analysis::value::format_si;
-use erc_model::{NetId, PartId, Unit};
+use erc_model::{PartId, Unit};
 use std::collections::BTreeSet;
 
 pub struct I2c8;
@@ -72,8 +72,7 @@ impl Pulled {
         if pairs.is_empty() || pairs.iter().any(|(_, pu)| dead(pu)) {
             return None;
         }
-        let scl = pull_ups(cx, &buses, |b| b.scl, |pu| pu.scl);
-        let sda = pull_ups(cx, &buses, |b| b.sda, |pu| pu.sda);
+        let [scl, sda] = pull_ups(cx, &buses);
         Some(Self {
             lines: [
                 LineRise {
@@ -167,9 +166,7 @@ impl Check for I2c8 {
 
 /// Whether nothing on a segment pulls its lines up
 fn without_pull_ups(cx: &Ctx, segment: &BTreeSet<BusIdx>) -> bool {
-    cx.i2c().pull_ups(segment).is_empty()
-        && pull_ups(cx, segment, |b| b.scl, |pu| pu.scl).is_empty()
-        && pull_ups(cx, segment, |b| b.sda, |pu| pu.sda).is_empty()
+    cx.i2c().pull_ups(segment).is_empty() && pull_ups(cx, segment).iter().all(BTreeSet::is_empty)
 }
 
 /// The findings on the segments of a network, or the one on all of them together
@@ -339,29 +336,27 @@ fn advice(most: f64, least: &Least, mode: &Mode) -> String {
     }
 }
 
-/// The pull-ups of one line of a segment: its buses' pairs, their redundant pull-ups, and any other resistor from the
-/// line to a rail or to an output that switches it
-fn pull_ups(
-    cx: &Ctx,
-    segment: &BTreeSet<BusIdx>,
-    line: impl Fn(&I2cBus) -> NetId,
-    of_pair: impl Fn(&PullUp) -> PartId,
-) -> BTreeSet<PartId> {
-    let mut out = BTreeSet::new();
-    for i in segment {
-        let bus = &cx.i2c().buses[*i];
-        let net = line(bus);
-        out.extend(bus.pull_up.as_ref().map(&of_pair));
-        out.extend(
-            bus.redundant_pull_ups
-                .iter()
-                .copied()
-                .filter(|r| part_on_net(cx.board(), *r, net)),
-        );
-        let pulls = net_pulls(cx, net);
-        out.extend(pulls.up.iter().chain(&pulls.switched).map(|p| p.part));
-    }
-    out
+/// The pull-ups of the SCL and the SDA line of a segment: its buses' pairs, their redundant pull-ups, and any other
+/// resistor from the line to a rail or to an output that switches it
+fn pull_ups(cx: &Ctx, segment: &BTreeSet<BusIdx>) -> [BTreeSet<PartId>; 2] {
+    let i2c = cx.i2c();
+    [0, 1].map(|line| {
+        let mut out = BTreeSet::new();
+        for i in segment {
+            let BusLine { net, pull_up } = i2c.lines(*i)[line];
+            out.extend(pull_up);
+            out.extend(
+                i2c.buses[*i]
+                    .redundant_pull_ups
+                    .iter()
+                    .copied()
+                    .filter(|r| part_on_net(cx.board(), *r, net)),
+            );
+            let pulls = net_pulls(cx, net);
+            out.extend(pulls.up.iter().chain(&pulls.switched).map(|p| p.part));
+        }
+        out
+    })
 }
 
 /// Resistors in parallel; `None` when one's value does not read

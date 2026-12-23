@@ -124,9 +124,10 @@ impl CapacitanceInputs<'_> {
             cable: if has_connector { assumed.cable } else { 0.0 },
             ..assumed
         };
+        let [scl, sda] = self.i2c.segment_nets(segment);
         SegmentCapacitance {
-            scl: self.line(&buses.iter().map(|b| b.scl).collect(), assumed),
-            sda: self.line(&buses.iter().map(|b| b.sda).collect(), assumed),
+            scl: self.line(&scl, assumed),
+            sda: self.line(&sda, assumed),
         }
     }
 

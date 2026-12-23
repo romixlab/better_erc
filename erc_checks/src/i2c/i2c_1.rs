@@ -75,8 +75,10 @@ fn shown(cx: &Ctx, line: &str, pulls: &BTreeMap<PartId, NetId>) -> String {
 /// two lines to different nets
 fn finding(cx: &Ctx, segment: &BTreeSet<BusIdx>) -> Finding {
     let buses = &cx.i2c().buses;
-    let scl = pull_ups(cx, &segment.iter().map(|i| buses[*i].scl).collect());
-    let sda = pull_ups(cx, &segment.iter().map(|i| buses[*i].sda).collect());
+    let [scl, sda] = cx
+        .i2c()
+        .segment_nets(segment)
+        .map(|line| pull_ups(cx, &line));
     let what = match (scl.is_empty(), sda.is_empty()) {
         (true, true) => "no pull-ups on SCL and SDA".to_owned(),
         (false, true) => format!("no pull-up on SDA, only {}", shown(cx, "SCL", &scl)),
