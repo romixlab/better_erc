@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, CFG-2 |
 
-**Missing:** DisplayPort and SATA lanes, limits by HDMI or USB 3 generation, USB ports of unstated speed.
+**Missing:** DisplayPort and SATA lanes, limits by HDMI or USB 3 generation, USB ports of unstated speed. Several protection parts on one line count together when none is over the limit alone.
 
 **Data it needs:** graph, part classes, rails, signal following, part data.
 
@@ -45,9 +45,9 @@ Set them in the project file under `[checks."HS-8"]`, or for one run with `--set
 | `HS-8.max_hops` | 4 parts | how many parts in series (resistors, chokes, switches, capacitors) a line may pass between its two ends |
 | `HS-8.series_max` | 100 ohm | the largest resistance between a USB transceiver and a protection part on its line |
 | `HS-8.high_speed_rate` | 480000000 bit/s | the bit rate from which a USB 2.0 port is judged |
-| `HS-8.usb2_max` | 0.000000000004 F | the highest capacitance a protection part may add to a line of a USB 2.0 high-speed port |
-| `HS-8.hdmi_max` | 0.0000000000012 F | the highest capacitance a protection part may add to a TMDS line of HDMI |
-| `HS-8.lane_max` | 0.0000000000005 F | the highest capacitance a protection part may add to a line of a USB 3 or PCIe lane |
+| `HS-8.usb2_max` | 0.000000000004 F | the highest capacitance that protection parts may add to a line of a USB 2.0 high-speed port |
+| `HS-8.hdmi_max` | 0.0000000000012 F | the highest capacitance that protection parts may add to a TMDS line of HDMI |
+| `HS-8.lane_max` | 0.0000000000005 F | the highest capacitance that protection parts may add to a line of a USB 3 or PCIe lane |
 
 ## Test schematics
 
@@ -56,8 +56,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `hs-8_line_capacitance`
 
 <div class="berc-sheet" markdown>
-![The test schematic hs-8_line_capacitance](../../assets/schematics/hs-8_line_capacitance.svg#only-light){ width="1825" }
-![The test schematic hs-8_line_capacitance](../../assets/schematics/hs-8_line_capacitance-dark.svg#only-dark){ width="1825" }
+![The test schematic hs-8_line_capacitance](../../assets/schematics/hs-8_line_capacitance.svg#only-light){ width="3502" }
+![The test schematic hs-8_line_capacitance](../../assets/schematics/hs-8_line_capacitance-dark.svg#only-dark){ width="3502" }
 </div>
 
 ```text
@@ -89,6 +89,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             USB 3 limit = 0.5 pF (derived HS-8 default)
                             fix: take a protection part that its datasheet rates for USB 3, and place it at the connector
                             input in1:66b66de704a4d99b
+  warning    HS-8 #a3j      D12 and D13 (TPD4E1U06): 1.6 pF together on each protected line of the HDMI link at J7, over the 1.2 pF that such a line takes
+                            net /G_D0_N, net /G_D0_P, part D12, part D13
+                            related: part J7
+                            TPD4E1U06 line capacitance = 0.8 pF (datasheet SLVSBQ9E table 5.6 p. 5, line to ground at 1 MHz)
+                            HDMI limit = 1.2 pF (derived HS-8 default)
+                            fix: keep one protection part on each line, the one at the connector
+                            input in1:aa51278bcb928d4f
 ```
 
 <!-- berc:generated-end -->

@@ -44,11 +44,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-25_low_input`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-25_low_input](../../assets/schematics/rail-25_low_input.svg#only-light){ width="2138" }
-![The test schematic rail-25_low_input](../../assets/schematics/rail-25_low_input-dark.svg#only-dark){ width="2138" }
+![The test schematic rail-25_low_input](../../assets/schematics/rail-25_low_input.svg#only-light){ width="2454" }
+![The test schematic rail-25_low_input](../../assets/schematics/rail-25_low_input-dark.svg#only-dark){ width="2454" }
 </div>
 
 ```text
+  warning    RAIL-25 #ky5   U6 needs at least 4.5 V at its input but runs from VBUS through D4, which leaves 3.93 V (estimate)
+                            net +5V_U, part U6
+                            related: net VBUS, part D4
+                            VBUS lowest voltage = 4.4 V (assumed RAIL-25.usb_vbus_min)
+                            D4 drop = 470 mV (assumed forward voltage at the current of CUS15S40 section 5 p. 2, 1.5 A, 25 °C)
+                            U6 minimum input = 4.5 V (datasheet DS44123 p. 4)
+                            fix: a regulator with a lower minimum input, a buck-boost, or less drop in front of it
+                            input in1:d3383104ff4d0068
   warning    RAIL-25 #crd   U1 needs at least 4.5 V at its input but runs from VBAT, which goes down to 3 V
                             net VBAT, part U1
                             VBAT lowest voltage = 3 V (project rail-25_low_input.berc.toml nets.VBAT.voltage)

@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7, CFG-5 |
 
-**Data it needs:** graph, rails, pin roles, part data, signal following. **Folds in:** [`WIRE-8`](../wire/wire-8.md).
+**Data it needs:** graph, part classes, rails, pin roles, part data, signal following. **Folds in:** [`WIRE-8`](../wire/wire-8.md).
 
 <!-- berc:facts-end -->
 
@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-10_exposed_pads`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-10_exposed_pads](../../assets/schematics/lib-10_exposed_pads.svg#only-light){ width="2747" }
-![The test schematic lib-10_exposed_pads](../../assets/schematics/lib-10_exposed_pads-dark.svg#only-dark){ width="2747" }
+![The test schematic lib-10_exposed_pads](../../assets/schematics/lib-10_exposed_pads.svg#only-light){ width="2764" }
+![The test schematic lib-10_exposed_pads](../../assets/schematics/lib-10_exposed_pads-dark.svg#only-dark){ width="2764" }
 </div>
 
 ```text
@@ -46,6 +46,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net GND, part U5, pin U5.29
                             exposed pad = left open (SNAS521H p. 5) (partdb builtin:ti/lmp90080.toml LMP9007x/LMP90080)
                             fix: take the pad off the net and put a no-connect flag on it
+  error      LIB-10 #j09    U8.17 (PPAD) is on GND; the datasheet requires the exposed pad on ground, and the part's other ground pins are on GND_ISO, across the isolation barrier
+                            net GND, part U8, pin U8.17
+                            related: net GND_ISO
+                            exposed pad = tied to ground (SLVSAR1E p. 3) (partdb builtin:ti/drv8833.toml DRV8833)
+                            fix: connect the pad to the ground of the part's other ground pins
   error      LIB-10 #1rt    U1.17 (PPAD) is not connected; the datasheet requires the exposed pad on ground (also WIRE-8)
                             part U1, pin U1.17
                             exposed pad = tied to ground (SLVSAR1E p. 3) (partdb builtin:ti/drv8833.toml DRV8833)

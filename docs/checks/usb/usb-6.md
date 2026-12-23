@@ -33,6 +33,7 @@ Set them in the project file under `[checks."USB-6"]`, or for one run with `--se
 | Setting | Default | Meaning |
 |---|---|---|
 | `USB-6.bulk_min` | 0.00012 F | the least capacitance on VBUS of the host ports that share one supply |
+| `USB-6.pd_bulk_min` | 0.00001 F | the least capacitance on VBUS of a USB Power Delivery source port that shares its supply with no other port |
 
 ## Test schematics
 
@@ -41,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `usb-6_host_bulk`
 
 <div class="berc-sheet" markdown>
-![The test schematic usb-6_host_bulk](../../assets/schematics/usb-6_host_bulk.svg#only-light){ width="1627" }
-![The test schematic usb-6_host_bulk](../../assets/schematics/usb-6_host_bulk-dark.svg#only-dark){ width="1627" }
+![The test schematic usb-6_host_bulk](../../assets/schematics/usb-6_host_bulk.svg#only-light){ width="4518" }
+![The test schematic usb-6_host_bulk](../../assets/schematics/usb-6_host_bulk-dark.svg#only-dark){ width="4518" }
 </div>
 
 ```text
@@ -66,6 +67,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             C71 = 10 µF (sch usb-6_host_bulk.kicad_sch)
                             bulk_min = 120 µF (derived USB-6 default)
                             fix: 120 µF or more of low-ESR bulk on VBUS close to the connectors; for a Type-C port, in front of its VBUS switch
+  warning    USB-6 #z2f     USB host port J9 has only 5.7 µF (C9 and C91) on VBUS, less than 10 µF: a device's own 10 µF charges from it at attach and VBUS droops
+                            net /VBUS_9, part J9
+                            related: part C9, part C91, part U91
+                            C9 = 1 µF (sch usb-6_host_bulk.kicad_sch)
+                            C91 = 4.7 µF (sch usb-6_host_bulk.kicad_sch)
+                            pd_bulk_min = 10 µF (derived USB-6 default)
+                            fix: 10 µF or more on the supply of the port, in front of its VBUS switch
 ```
 
 <!-- berc:generated-end -->

@@ -53,8 +53,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lvl-10_high_output_levels`
 
 <div class="berc-sheet" markdown>
-![The test schematic lvl-10_high_output_levels](../../assets/schematics/lvl-10_high_output_levels.svg#only-light){ width="2980" }
-![The test schematic lvl-10_high_output_levels](../../assets/schematics/lvl-10_high_output_levels-dark.svg#only-dark){ width="2980" }
+![The test schematic lvl-10_high_output_levels](../../assets/schematics/lvl-10_high_output_levels.svg#only-light){ width="3065" }
+![The test schematic lvl-10_high_output_levels](../../assets/schematics/lvl-10_high_output_levels-dark.svg#only-dark){ width="3065" }
 </div>
 
 ```text

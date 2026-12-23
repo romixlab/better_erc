@@ -63,6 +63,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             internal clock error for CAN = 2.5 % (datasheet DocID13587 table 24 p. 56, factory-calibrated HSI, -40 to 105 °C)
                             fix: a crystal or an oscillator on the MCU's clock input
                             input in1:720c3edae01e5b0f
+  error      CLK-1 #q5q     U7 has no crystal or clock source: USB at U7.33 PA12 needs 0.25 % and the internal clock is off by up to 2.5 %
+                            part U7
+                            related: pin U7.33
+                            internal clock error for USB = 2.5 % (datasheet DocID13587 table 24 p. 56, factory-calibrated HSI, -40 to 105 °C)
+                            fix: a crystal or an oscillator on the MCU's clock input
+                            input in1:54ebb4fe182dc084
 ```
 
 <!-- berc:generated-end -->

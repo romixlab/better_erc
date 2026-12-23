@@ -43,8 +43,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `usb-13_vbus_sense`
 
 <div class="berc-sheet" markdown>
-![The test schematic usb-13_vbus_sense](../../assets/schematics/usb-13_vbus_sense.svg#only-light){ width="2112" }
-![The test schematic usb-13_vbus_sense](../../assets/schematics/usb-13_vbus_sense-dark.svg#only-dark){ width="2112" }
+![The test schematic usb-13_vbus_sense](../../assets/schematics/usb-13_vbus_sense.svg#only-light){ width="4486" }
+![The test schematic usb-13_vbus_sense](../../assets/schematics/usb-13_vbus_sense-dark.svg#only-dark){ width="4486" }
 </div>
 
 ```text
@@ -58,6 +58,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             R22 = 82 kΩ (sch usb-13_vbus_sense.kicad_sch)
                             fix: a divider sized for the highest VBUS, large enough to limit the current into an unpowered part, or a sense input rated for VBUS
                             input in1:15bc43108878957c
+  error      USB-13 #d1b    VBUS of USB connector J8 reaches U8.14 (SER) through R81 and R82 with no divider: 5.5 V at a VBUS of 5.5 V, above the absolute maximum of 500 mV while the part has no supply
+                            net /SENSE_8, pin U8.14
+                            related: net /VBUS_8, part J8, part R81, part R82
+                            highest VBUS = 5.5 V (derived USB-13 default)
+                            U8.14 absolute maximum = 500 mV (SCLSA24 tables 5.1 and 5.3 p. 4, levels from 1.8 V up, unused inputs p. 16) (partdb builtin:ti/sn74ac595.toml SN74AC595)
+                            R81 = 1 kΩ (sch usb-13_vbus_sense.kicad_sch)
+                            R82 = 1 kΩ (sch usb-13_vbus_sense.kicad_sch)
+                            off_current_max = 1 mA (derived USB-13 default)
+                            fix: a divider sized for the highest VBUS, large enough to limit the current into an unpowered part, or a sense input rated for VBUS
+                            input in1:456ec7fb27d6ad8b
   error      USB-13 #pgt    VBUS of USB connector J1 reaches U1.2 (VBUS) directly: 20 V at a VBUS of 20 V, above the absolute maximum of 6 V
                             net /VBUS_1, pin U1.2
                             related: part J1

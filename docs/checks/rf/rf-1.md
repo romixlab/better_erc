@@ -63,6 +63,10 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part AE8, pin U10.3
                             RF port = U10.3 (RF) (derived RF port by the pin's name on a radio)
                             fix: the matching network of the vendor's reference design next to the pin, with footprints to tune it
+  warning    RF-1 #cs3      U12.4 (RF_IO) of the radio chip goes straight to AE9: no footprint of a matching network is between them
+                            part AE9, pin U12.4
+                            RF port = U12.4 (RF_IO) (derived RF port by the pin's name on a radio)
+                            fix: the matching network of the vendor's reference design next to the pin, with footprints to tune it
   warning    RF-1 #asp      U2.4 (RF_IO) of the radio chip goes straight to J2: no footprint of a matching network is between them
                             part J2, pin U2.4
                             RF port = U2.4 (RF_IO) (derived RF port by the pin's name on a radio)

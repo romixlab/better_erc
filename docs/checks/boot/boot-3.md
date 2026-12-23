@@ -49,8 +49,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `boot-3_wrong_boot_level`
 
 <div class="berc-sheet" markdown>
-![The test schematic boot-3_wrong_boot_level](../../assets/schematics/boot-3_wrong_boot_level.svg#only-light){ width="2076" }
-![The test schematic boot-3_wrong_boot_level](../../assets/schematics/boot-3_wrong_boot_level-dark.svg#only-dark){ width="2076" }
+![The test schematic boot-3_wrong_boot_level](../../assets/schematics/boot-3_wrong_boot_level.svg#only-light){ width="2898" }
+![The test schematic boot-3_wrong_boot_level](../../assets/schematics/boot-3_wrong_boot_level-dark.svg#only-dark){ width="2898" }
 </div>
 
 ```text

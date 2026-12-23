@@ -44,8 +44,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `boot-10_fpga_configuration_pins`
 
 <div class="berc-sheet" markdown>
-![The test schematic boot-10_fpga_configuration_pins](../../assets/schematics/boot-10_fpga_configuration_pins.svg#only-light){ width="2613" }
-![The test schematic boot-10_fpga_configuration_pins](../../assets/schematics/boot-10_fpga_configuration_pins-dark.svg#only-dark){ width="2613" }
+![The test schematic boot-10_fpga_configuration_pins](../../assets/schematics/boot-10_fpga_configuration_pins.svg#only-light){ width="2667" }
+![The test schematic boot-10_fpga_configuration_pins](../../assets/schematics/boot-10_fpga_configuration_pins-dark.svg#only-dark){ width="2667" }
 </div>
 
 ```text

@@ -55,6 +55,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `wire-5_stacked_pin`
 
+<div class="berc-sheet" markdown>
+![The test schematic wire-5_stacked_pin](../../assets/schematics/wire-5_stacked_pin.svg#only-light){ width="644" }
+![The test schematic wire-5_stacked_pin](../../assets/schematics/wire-5_stacked_pin-dark.svg#only-dark){ width="644" }
+</div>
+
 ```text
   error      WIRE-5 #k3r    the label `VIO` at U1.1 (PA3) and U1.2 (PA3) has the name of a power symbol: the signal is on the rail VIO
                             net VIO, pin U1.1, pin U1.2, label VIO

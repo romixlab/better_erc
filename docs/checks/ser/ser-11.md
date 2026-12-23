@@ -41,11 +41,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ser-11_rs485_enable_pulls`
 
 <div class="berc-sheet" markdown>
-![The test schematic ser-11_rs485_enable_pulls](../../assets/schematics/ser-11_rs485_enable_pulls.svg#only-light){ width="3786" }
-![The test schematic ser-11_rs485_enable_pulls](../../assets/schematics/ser-11_rs485_enable_pulls-dark.svg#only-dark){ width="3786" }
+![The test schematic ser-11_rs485_enable_pulls](../../assets/schematics/ser-11_rs485_enable_pulls.svg#only-light){ width="3935" }
+![The test schematic ser-11_rs485_enable_pulls](../../assets/schematics/ser-11_rs485_enable_pulls-dark.svg#only-dark){ width="3935" }
 </div>
 
 ```text
+  error      SER-11 #1hz    RS-485 U12.3 (DE) on /DE12 is set by U14.3 (PA0) only, without a pull-down: the driver may turn on and hold the bus while the controller is in reset (estimate)
+                            net /DE12, part U12
+                            related: pin U12.3, pin U14.3
+                            U14.3 (PA0) in reset = an input without a pull (assumed a controller's pin floats from reset until firmware sets it)
+                            fix: 1-10 kΩ from /DE12 to the ground of U12, so it receives until firmware takes over
   error      SER-11 #2p8    RS-485 U1.2 (~{RE}) and U1.3 (DE) on /DE1 is set by U10.3 (PA0) only, without a pull-down: the driver may turn on and hold the bus while the controller is in reset (estimate)
                             net /DE1, part U1
                             related: pin U1.2, pin U1.3, pin U10.3

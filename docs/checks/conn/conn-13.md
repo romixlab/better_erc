@@ -40,9 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      CONN-13 #gfa   J1 mates mezz/P1: pin 1 +3V3 meets mezz/GND on pin 1, pin 2 GND meets mezz/+3V3 on pin 2, pin 7 +5V meets mezz/GND on pin 7, pin 8 GND meets mezz/+5V on pin 8; with the rows swapped (pin 1 on pin 2) no pins clash
                             part J1
+                            related: part mezz/P1
                             fix: define the pinout once, as a signal table for the interface, and draw both connectors from it, each as it faces the other
   error      CONN-13 #6ry   J2 mates fan/P1: turned round: pin 1 +5V meets fan/GND on pin 3, pin 3 GND meets fan/+5V on pin 1
                             part J2
+                            related: part fan/P1
                             fix: define the pinout once, as a signal table for the interface, and draw both connectors from it, each as it faces the other
 ```
 
@@ -56,7 +58,10 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   error      CONN-13 #1gv   J1 mates adapter/P1: plug flipped: pin B4 GND meets adapter/VBUS on pin A4
                             part J1
+                            related: part adapter/P1
                             fix: define the pinout once, as a signal table for the interface, and draw both connectors from it, each as it faces the other
 ```
+
+CONN-13 also fires on the test schematics of other checks: `rail-3_linked_boards_at_odds`.
 
 <!-- berc:generated-end -->

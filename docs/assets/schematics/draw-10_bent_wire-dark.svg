@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="81.46mm" height="81.67mm" viewBox="7220 4426 8146 8167" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#F24C44;stroke-width:15.24}.b{fill:#D0D0D0;text-anchor:middle}.c{fill:#211414;stroke:none}.d{fill:none;stroke:#F24C44;stroke-width:25.4}.e{fill:none;stroke:#E8C452;stroke-width:15.24}.f{fill:#ECECEC}.g{fill:#9A9A9A;text-anchor:middle}.h{fill:#ECECEC;text-anchor:middle}.i{fill:none;stroke:#9A9A9A;stroke-width:15.24}.j{fill:#9A9A9A}</style>
+<defs>
+<g id="a">
+<path class="e" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">Pin_1</text>
+<text x="-110" y="-36" class="g">1</text>
+</g>
+</g>
+<g id="b">
+<path class="e" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">Pin_2</text>
+<text x="-110" y="-36" class="g">2</text>
+</g>
+</g>
+<g id="c">
+<path class="e" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">Pin_3</text>
+<text x="-110" y="-36" class="g">3</text>
+</g>
+</g>
+<g id="d">
+<path class="e" d="M0 0v254"/>
+<g transform="scale(1.15 1)">
+<text x="439" y="445" class="b">GND</text>
+</g>
+</g>
+</defs>
+<g class="c">
+<path d="M9652 9906h1016v1270h-1016z"/>
+<path d="M9652 4826h1016v1270h-1016z"/>
+</g>
+<path class="a" d="M13894 11557l76 127 76-127M7798 8255l76 127 76-127"/>
+<path class="e" d="M9652 10922h-254M7874 7366v-254m0 762v254m6096 2540v-254m0 762v254M9652 5842h-254M7874 7366v-254m6096 3556v-254"/>
+<path class="d" d="M9652 9906h1016v1270h-1016zM7772 7366h203v508h-203zm6096 3302h203v508h-203zM9652 4826h1016v1270h-1016z"/>
+<path class="i" d="M9398 10922h-1524m-254-508h1778M7620 10160h1778m-1778 508h1778M7620 5334h1778M7620 5080h1778M7874 5842v1270M9398 5842h-1524M7620 5588h1778"/>
+<use href="#a" x="9652" y="10160"/>
+<use href="#b" x="9652" y="10414"/>
+<use href="#c" x="9652" y="10668"/>
+<use href="#a" x="9652" y="5080"/>
+<use href="#b" x="9652" y="5334"/>
+<use href="#c" x="9652" y="5588"/>
+<use href="#d" x="7874" y="7874"/>
+<use href="#d" x="13970" y="11176"/>
+<g transform="scale(1.15 1)">
+<text x="12587" y="11621" class="b">GND</text>
+<text x="8437" y="10986" class="f">Pin_4</text>
+<text x="8283" y="10886" class="g">4</text>
+<text x="9200" y="10097" class="h">J2</text>
+<text x="9357" y="10351" class="b">CABLE</text>
+<text x="7225" y="7557" class="h">R1</text>
+<text x="7267" y="7811" class="b">10k</text>
+<text x="7286" y="8319" class="b">GND</text>
+<text x="12526" y="10859" class="h">R2</text>
+<text x="12568" y="11113" class="b">10k</text>
+<text x="8437" y="5906" class="f">Pin_4</text>
+<text x="8283" y="5806" class="g">4</text>
+<text x="9200" y="5017" class="h">J1</text>
+<text x="9377" y="5271" class="b">BOARD</text>
+<text x="6626" y="10633" class="f">C</text>
+<text x="6626" y="10379" class="f">B</text>
+<text x="6847" y="5807" class="f">BEND</text>
+<text x="6626" y="10125" class="f">A</text>
+<text x="6626" y="5553" class="f">C</text>
+<text x="6626" y="5299" class="f">B</text>
+<text x="6847" y="10887" class="f">FREE</text>
+<text x="6626" y="5045" class="f">A</text>
+<text x="12148" y="10379" class="f">FREE</text>
+<text x="6626" y="8865" textLength="6407" lengthAdjust="spacingAndGlyphs" class="j">BEND sits at the corner of its wire, which never reaches the column: quiet</text>
+<text x="6626" y="12167" textLength="4666" lengthAdjust="spacingAndGlyphs" class="j">The wire of FREE has an open end to draw on: finding</text>
+<text x="7225" y="7557" class="h">R1</text>
+<text x="7267" y="7811" class="b">10k</text>
+<text x="12526" y="10859" class="h">R2</text>
+<text x="12568" y="11113" class="b">10k</text>
+</g>
+</svg>

@@ -41,11 +41,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lvl-12_direction_pins`
 
 <div class="berc-sheet" markdown>
-![The test schematic lvl-12_direction_pins](../../assets/schematics/lvl-12_direction_pins.svg#only-light){ width="2158" }
-![The test schematic lvl-12_direction_pins](../../assets/schematics/lvl-12_direction_pins-dark.svg#only-dark){ width="2158" }
+![The test schematic lvl-12_direction_pins](../../assets/schematics/lvl-12_direction_pins.svg#only-light){ width="2244" }
+![The test schematic lvl-12_direction_pins](../../assets/schematics/lvl-12_direction_pins-dark.svg#only-dark){ width="2244" }
 </div>
 
 ```text
+  error      LVL-12 #vbb    direction pin U15.2 (DIR1) is tied to +3V3 and U15.11 (DIR2) is tied to +3V3, which drives B to A against the signal: output U15.7 (A5) meets the driver U16.3 (PA9) (TX by its net's name)
+                            net /AX5_TX, pin U15.2, pin U15.11
+                            related: net +3V3, pin U15.7, pin U16.3
+                            direction = B to A (datasheet SCES875C table 7-1 p. 20)
+                            U16.3 (PA9) = drives (derived the function in the net's name, one the vendor's pin data gives the pin)
+                            fix: the direction pin at the other level, or the two sides swapped
   error      LVL-12 #tc5    direction pin U5.5 (DIR) is held at +3V3 through R1, which drives A to B against the signal: output U5.4 (B) meets the driver U10.3 (TXD); input U5.3 (A) has no driver, only the input U1.4 (PA10) (RX by its net's name) (estimate)
                             net /GNSS_TXD, net /USART1_RX, pin U5.5
                             related: net +3V3, part R1, pin U1.4, pin U5.3, pin U5.4, pin U10.3

@@ -54,6 +54,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             direction of D11 = one way (derived described as unidirectional)
                             direction of D12 = one way (derived described as unidirectional)
                             fix: a bidirectional protector with a standoff voltage above the range of the signal on both sides
+  error      CONN-3 #be1    D13 (SMF12A) conducts from a diode drop below ground, on a line of the RS-485 bus of U6, which goes below ground: the clamp cuts that half of the signal off on /BUS6_A
+                            part D13, part U6
+                            related: net /BUS6_A, pin U6.6
+                            direction of D13 = one way (derived described as unidirectional)
+                            fix: a bidirectional protector with a standoff voltage above the range of the signal on both sides
   error      CONN-3 #qwr    D1 and D2 (SMF24A) conduct from a diode drop below ground, each on a line of the CAN bus of U1, which goes below ground: the clamp cuts that half of the signal off on /CAN1_H and /CAN1_L
                             part D1, part D2, part U1
                             related: net /CAN1_H, net /CAN1_L, pin U1.7

@@ -66,6 +66,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             +48V voltage = 48.0 V (derived voltage from the net name)
                             fix: a C0G (NP0) ceramic of the voltage rating, or a polypropylene film capacitor
                             input in1:a20f06f0498b72d6
+  warning    PAS-12 #57b    C5 (X7R ceramic) is a snubber capacitor at a node that switches the 36 V from -12V to +24V or more: the losses of such a dielectric heat it, and its capacitance falls with the voltage
+                            part C5
+                            related: net +24V, net -12V
+                            C5 = X7R ceramic (sch pas-12_snubbers.kicad_sch)
+                            -12V voltage = -12.0 V (derived voltage from the net name)
+                            +24V voltage = 24.0 V (derived voltage from the net name)
+                            fix: a C0G (NP0) ceramic of the voltage rating, or a polypropylene film capacitor
+                            input in1:e44b6a93257cf528
 ```
 
 PAS-12 also fires on the test schematics of other checks: `rate-30_film_slew`.

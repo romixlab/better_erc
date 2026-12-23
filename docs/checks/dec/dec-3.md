@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7 |
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data. **Folds in:** [`GND-5`](../gnd/gnd-5.md).
 
 <!-- berc:facts-end -->
 
@@ -55,6 +55,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:de24f09834199063
   error      DEC-3 #d6t     U8.48 (VCAP) and U8.73 (VCAP) is wired to +3V3, the MCU's VDD: VCAP is the output of its core regulator
                             net +3V3, pin U8.48, pin U8.73
+                            required at VCAP = a capacitor of 2.2 µF to ground (DS12110 table 114 p. 211, 100 nF where the regulator is bypassed) (partdb builtin:st/stm32h743.toml STM32H743)
+                            fix: the datasheet's capacitor from each VCAP pin to ground, an X5R or X7R ceramic next to the pin
+                            input in1:de24f09834199063
+  error      DEC-3 #yhj     U10.73 (VCAP) has C11 to GND and no capacitor to the ground on its own side of the isolation barrier; the datasheet asks for a capacitor of 2.2 µF to ground (also GND-5)
+                            part C11, pin U10.73
+                            related: net GND
                             required at VCAP = a capacitor of 2.2 µF to ground (DS12110 table 114 p. 211, 100 nF where the regulator is bypassed) (partdb builtin:st/stm32h743.toml STM32H743)
                             fix: the datasheet's capacitor from each VCAP pin to ground, an X5R or X7R ceramic next to the pin
                             input in1:de24f09834199063

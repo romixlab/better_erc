@@ -48,8 +48,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-28_ntc_self_heating`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-28_ntc_self_heating](../../assets/schematics/pas-28_ntc_self_heating.svg#only-light){ width="2132" }
-![The test schematic pas-28_ntc_self_heating](../../assets/schematics/pas-28_ntc_self_heating-dark.svg#only-dark){ width="2132" }
+![The test schematic pas-28_ntc_self_heating](../../assets/schematics/pas-28_ntc_self_heating.svg#only-light){ width="2554" }
+![The test schematic pas-28_ntc_self_heating](../../assets/schematics/pas-28_ntc_self_heating-dark.svg#only-dark){ width="2554" }
 </div>
 
 ```text

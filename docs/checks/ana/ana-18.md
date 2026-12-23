@@ -37,6 +37,7 @@ Set them in the project file under `[checks."ANA-18"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `ANA-18.cable_min` | 1 m | the cable length from which it picks up noise worth a filter |
+| `ANA-18.capacitor_min` | 0.0000000001 F | the smallest capacitor that counts as a filter |
 
 ## Test schematics
 
@@ -55,6 +56,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: net /SENSOR_A, net /SENSOR_B, part U2
                             J1 cable length = 3 m (project ana-18_cable_filters.berc.toml connectors.J1.cable_length)
                             long cable = 1 m (derived ANA-18 default)
+                            smallest filter capacitor = 100 pF (derived ANA-18 default)
+                            fix: an RC in front of the ADC with its corner below half the sample rate
+                            input in1:de07300df5e8470f
+  suggestion ANA-18 #z9b    the signal of J6 reaches U3.1 (AIN0) with only C5 on the way, too small for a filter: the noise that 3 m of cable picks up above half the sample rate folds into the reading
+                            part J6, pin U3.1
+                            related: net /SENSOR_F, part C5
+                            J6 cable length = 3 m (project ana-18_cable_filters.berc.toml connectors.J6.cable_length)
+                            long cable = 1 m (derived ANA-18 default)
+                            smallest filter capacitor = 100 pF (derived ANA-18 default)
                             fix: an RC in front of the ADC with its corner below half the sample rate
                             input in1:de07300df5e8470f
 ```

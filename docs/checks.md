@@ -48,15 +48,15 @@ The catalogue lists the checks better_erc plans, not only the ones it has, so th
 
 <!-- berc:status (written by `just book` from the check registry, the test schematics and features/) -->
 
-Of the 650 checks in the catalogue, better_erc runs 630. By status: 410 done, 220 in progress and 20 planned.
+Of the 651 checks in the catalogue, better_erc runs 631. By status: 411 done, 220 in progress and 20 planned.
 
 | Tier | Goal | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|---|
 | `easy` | v0.5 | 144 | 11 | 1 | 156 | 92 % |
-| `mid` | v0.6 | 252 | 139 | 3 | 394 | 63 % |
+| `mid` | v0.6 | 253 | 139 | 3 | 395 | 64 % |
 | `hard` | v0.7 | 13 | 57 | 7 | 77 | 16 % |
 | `judgement` | v0.7 | 1 | 13 | 9 | 23 | 4 % |
-| all | | 410 | 220 | 20 | 650 | 63 % |
+| all | | 411 | 220 | 20 | 651 | 63 % |
 
 | Category | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|
@@ -84,7 +84,7 @@ Of the 650 checks in the catalogue, better_erc runs 630. By status: 410 done, 22
 | [HS - High speed](checks/hs/index.md) | 5 | 11 | 0 | 16 | 31 % |
 | [RF - RF](checks/rf/index.md) | 4 | 5 | 0 | 9 | 44 % |
 | [USB - USB and Type-C](checks/usb/index.md) | 16 | 4 | 0 | 20 | 80 % |
-| [CONN - Connector protection and pinout](checks/conn/index.md) | 16 | 4 | 0 | 20 | 80 % |
+| [CONN - Connector protection and pinout](checks/conn/index.md) | 17 | 4 | 0 | 21 | 80 % |
 | [ANA - Analog and sensing](checks/ana/index.md) | 16 | 8 | 2 | 26 | 61 % |
 | [RATE - Ratings and derating](checks/rate/index.md) | 15 | 16 | 0 | 31 | 48 % |
 | [PAS - Passive selection: technology vs where it sits](checks/pas/index.md) | 2 | 36 | 3 | 41 | 4 % |

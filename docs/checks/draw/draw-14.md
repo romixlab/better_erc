@@ -62,6 +62,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `draw-14_two_connectors`
 
+<div class="berc-sheet" markdown>
+![The test schematic draw-14_two_connectors](../../assets/schematics/draw-14_two_connectors.svg#only-light){ width="1296" }
+![The test schematic draw-14_two_connectors](../../assets/schematics/draw-14_two_connectors-dark.svg#only-dark){ width="1296" }
+</div>
+
 ```text
   suggestion DRAW-14 #cav   R2 stands behind J3, on its right, and is wired to it: the connector is in the middle of its circuit
                             sheet /, part J3, item J3 body

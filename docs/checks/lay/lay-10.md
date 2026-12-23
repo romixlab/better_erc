@@ -42,8 +42,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lay-10_large_pad_paste`
 
 <div class="berc-sheet" markdown>
-![The test schematic lay-10_large_pad_paste](../../assets/schematics/lay-10_large_pad_paste.svg#only-light){ width="1781" }
-![The test schematic lay-10_large_pad_paste](../../assets/schematics/lay-10_large_pad_paste-dark.svg#only-dark){ width="1781" }
+![The test schematic lay-10_large_pad_paste](../../assets/schematics/lay-10_large_pad_paste.svg#only-light){ width="1802" }
+![The test schematic lay-10_large_pad_paste](../../assets/schematics/lay-10_large_pad_paste-dark.svg#only-dark){ width="1802" }
 </div>
 
 ```text

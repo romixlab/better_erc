@@ -43,8 +43,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dec-2_too_little_on_a_rail`
 
 <div class="berc-sheet" markdown>
-![The test schematic dec-2_too_little_on_a_rail](../../assets/schematics/dec-2_too_little_on_a_rail.svg#only-light){ width="1834" }
-![The test schematic dec-2_too_little_on_a_rail](../../assets/schematics/dec-2_too_little_on_a_rail-dark.svg#only-dark){ width="1834" }
+![The test schematic dec-2_too_little_on_a_rail](../../assets/schematics/dec-2_too_little_on_a_rail.svg#only-light){ width="1847" }
+![The test schematic dec-2_too_little_on_a_rail](../../assets/schematics/dec-2_too_little_on_a_rail-dark.svg#only-dark){ width="1847" }
 </div>
 
 ```text
@@ -55,6 +55,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             required at U1.16 (VDD) and U1.32 (VDD) = 4.7 µF (DS12288 figure 16 p. 81, one of 4.7 µF beside 100 nF at each pin) (partdb builtin:st/stm32g474.toml STM32G474)
                             fix: the capacitors the datasheet draws at its supply pins, the large one on the rail and 100 nF at each pin
                             input in1:1b4dfbbab44bb09b
+  suggestion DEC-2 #6nx     +3V3_ISO has 300 nF to ground (C15, C16 and C20): the datasheet asks for 4.7 µF at U9.16 (VDD) and U9.32 (VDD); C14 goes to GND, across the isolation barrier, and does not count
+                            net +3V3_ISO
+                            related: net GND, part C14, part C15, part C16, part C20, part U9, pin U9.16, pin U9.32
+                            capacitance = 300 nF (derived the capacitors from the rail to ground taken together)
+                            required at U9.16 (VDD) and U9.32 (VDD) = 4.7 µF (DS12288 figure 16 p. 81, one of 4.7 µF beside 100 nF at each pin) (partdb builtin:st/stm32g474.toml STM32G474)
+                            fix: the capacitors the datasheet draws at its supply pins, the large one on the rail and 100 nF at each pin
+                            input in1:3b50971ad599c85f
   suggestion DEC-2 #nk4     +5V_B has 1 µF to ground (C9): the datasheets ask for at least 1 µF at U4.1 (IN) and at least 1 µF at U5.1 (IN)
                             net +5V_B
                             related: part C9, part U4, part U5, pin U4.1, pin U5.1

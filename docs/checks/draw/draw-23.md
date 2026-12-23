@@ -40,6 +40,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
+  warning    DRAW-23 #j04   C1: Assembly says `not fitted`, but the DNP attribute is not set
+                            part C1
+                            C1.Assembly = not fitted (sch draw-23_dnp_text.kicad_sch)
+                            fix: set the DNP attribute and keep the part's real value, or remove the text if it is fitted
+  warning    DRAW-23 #35p   R1: Config says `NOPOP`, but the DNP attribute is not set
+                            part R1
+                            R1.Config = NOPOP (sch draw-23_dnp_text.kicad_sch)
+                            fix: set the DNP attribute and keep the part's real value, or remove the text if it is fitted
   warning    DRAW-23 #5r6   R2: Value says `DNP`, but the DNP attribute is not set
                             part R2
                             R2.Value = DNP (sch draw-23_dnp_text.kicad_sch)
@@ -48,9 +56,9 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part R3
                             R3.Value = 10k DNP (sch draw-23_dnp_text.kicad_sch)
                             fix: set the DNP attribute and keep the part's real value, or remove the text if it is fitted
-  warning    DRAW-23 #82r   R5: Config says `DNF`, but the DNP attribute is not set
+  warning    DRAW-23 #82r   R5: Config says `DNI`, but the DNP attribute is not set
                             part R5
-                            R5.Config = DNF (sch draw-23_dnp_text.kicad_sch)
+                            R5.Config = DNI (sch draw-23_dnp_text.kicad_sch)
                             fix: set the DNP attribute and keep the part's real value, or remove the text if it is fitted
   warning    DRAW-23 #8rd   R6: Value says `NF`, but the DNP attribute is not set
                             part R6

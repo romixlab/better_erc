@@ -47,8 +47,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-8_output_capacitors`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-8_output_capacitors](../../assets/schematics/rail-8_output_capacitors.svg#only-light){ width="2790" }
-![The test schematic rail-8_output_capacitors](../../assets/schematics/rail-8_output_capacitors-dark.svg#only-dark){ width="2790" }
+![The test schematic rail-8_output_capacitors](../../assets/schematics/rail-8_output_capacitors.svg#only-light){ width="2848" }
+![The test schematic rail-8_output_capacitors](../../assets/schematics/rail-8_output_capacitors-dark.svg#only-dark){ width="2848" }
 </div>
 
 ```text

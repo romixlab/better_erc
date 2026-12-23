@@ -57,6 +57,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: part C5, part L3, pin U6.4
                             RF source = U6.4 (RF_IO) (derived RF pin by its name on a radio or an RF front-end part)
                             fix: a shunt, a series and a shunt footprint next to the feed point, the series one fitted with 0 Ω or a DC-block capacitor until the board is measured
+  warning    RF-2 #cdh      U10.3 (ANT) goes straight to AE6: no footprints to match the antenna on this board
+                            part AE6
+                            related: pin U10.3
+                            RF source = U10.3 (ANT) (derived RF pin by its name on a radio or an RF front-end part)
+                            fix: a shunt, a series and a shunt footprint next to the feed point, the series one fitted with 0 Ω or a DC-block capacitor until the board is measured
   warning    RF-2 #3pt      between U2.3 (ANT) and J2 there is only C1: too few footprints to match the antenna on this board
                             part J2
                             related: part C1, pin U2.3

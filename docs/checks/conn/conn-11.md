@@ -55,6 +55,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             /MOT_A current = 1.5 A (project conn-11_contact_current.berc.toml nets."/MOT_A".current)
                             fix: more contacts in parallel, a connector with higher-rated contacts, or a power connector of its own
                             input in1:db2a31afa65e0df5
+  warning    CONN-11 #5mk   J6 is rated 1 A per contact: GND puts 1.2 A on its one contact
+                            net GND, part J6
+                            related: net +12V_E, net +12V_F
+                            J6 contact rating = 1 A (project conn-11_contact_current.berc.toml connectors.J6.contact_current)
+                            GND current = 1.2 A (derived the current of +12V_E and +12V_F comes back through the connector's ground)
+                            fix: more contacts in parallel, a connector with higher-rated contacts, or a power connector of its own
+                            input in1:626a638f1c35efec
 ```
 
 CONN-11 also fires on the test schematics of other checks: `conn-6_spare_contacts`.

@@ -35,8 +35,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-5_silent_flags`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-5_silent_flags](../../assets/schematics/dbg-5_silent_flags.svg#only-light){ width="2643" }
-![The test schematic dbg-5_silent_flags](../../assets/schematics/dbg-5_silent_flags-dark.svg#only-dark){ width="2643" }
+![The test schematic dbg-5_silent_flags](../../assets/schematics/dbg-5_silent_flags.svg#only-light){ width="2845" }
+![The test schematic dbg-5_silent_flags](../../assets/schematics/dbg-5_silent_flags-dark.svg#only-dark){ width="2845" }
 </div>
 
 ```text
@@ -52,12 +52,21 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part U22, pin U22.5
                             U22.5 = fault output (derived pin name `nFLTB` on a load switch)
                             fix: a GPIO; without a free one, an LED with its resistor from the rail, or at least a test point with a pull-up
+  suggestion DBG-5 #9a3     U23.5 (~{OCP}) reaches no GPIO, LED, connector or test point: when U23 trips, nothing on the board shows it
+                            part U23, pin U23.5
+                            U23.5 = fault output (sch dbg-5_silent_flags.kicad_sch)
+                            fix: a GPIO; without a free one, an LED with its resistor from the rail, or at least a test point with a pull-up
+  suggestion DBG-5 #8y4     U26.5 (~{OC}) reaches no GPIO, LED, connector or test point: when U26 trips, nothing on the board shows it
+                            part U26, pin U26.5
+                            U26.5 = fault output (derived pin name `~{OC}` on a load switch)
+                            fix: a GPIO; without a free one, an LED with its resistor from the rail, or at least a test point with a pull-up
   suggestion DBG-5 #bac     U2.4 (~{FLT}) reaches no GPIO, LED, connector or test point: when U2 trips, nothing on the board shows it
                             part U2, pin U2.4
                             U2.4 = fault output (derived pin name `~{FLT}` on a load switch)
                             fix: a GPIO; without a free one, an LED with its resistor from the rail, or at least a test point with a pull-up
   suggestion DBG-5 #rty     U8.4 (~{CHG}) and U8.5 (~{PGOOD}) reach no GPIO, LED, connector or test point: when U8 stops charging, nothing on the board shows it
                             part U8, pin U8.4, pin U8.5
+                            U8.4 = status output (sch dbg-5_silent_flags.kicad_sch)
                             U8.5 = status output (derived pin name `~{PGOOD}` on a regulator)
                             fix: a GPIO; without a free one, an LED with its resistor from the rail, or at least a test point with a pull-up
 ```

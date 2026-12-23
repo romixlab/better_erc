@@ -47,11 +47,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ser-9_rs485_termination`
 
 <div class="berc-sheet" markdown>
-![The test schematic ser-9_rs485_termination](../../assets/schematics/ser-9_rs485_termination.svg#only-light){ width="3942" }
-![The test schematic ser-9_rs485_termination](../../assets/schematics/ser-9_rs485_termination-dark.svg#only-dark){ width="3942" }
+![The test schematic ser-9_rs485_termination](../../assets/schematics/ser-9_rs485_termination.svg#only-light){ width="4742" }
+![The test schematic ser-9_rs485_termination](../../assets/schematics/ser-9_rs485_termination-dark.svg#only-dark){ width="4742" }
 </div>
 
 ```text
+  error      SER-9 #bsh     RS-485 bus of U15 on J15: this board ends the bus, but no termination joins its lines
+                            part J15, part U15
+                            related: net /RS15_N, net /RS15_P
+                            J15 ends the bus = true (project ser-9_rs485_termination.berc.toml connectors.J15.bus_end)
+                            fix: 120 Ω from A to B at the connector, behind a switch, a mechanical relay or a solder jumper if the board can sit anywhere on the bus
   error      SER-9 #1ts     RS-485 bus of U1 on J1: this board ends the bus, but no termination joins its lines
                             part J1, part U1
                             related: net /RS1_A, net /RS1_B

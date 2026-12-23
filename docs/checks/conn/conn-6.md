@@ -45,8 +45,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `conn-6_spare_contacts`
 
 <div class="berc-sheet" markdown>
-![The test schematic conn-6_spare_contacts](../../assets/schematics/conn-6_spare_contacts.svg#only-light){ width="1839" }
-![The test schematic conn-6_spare_contacts](../../assets/schematics/conn-6_spare_contacts-dark.svg#only-dark){ width="1839" }
+![The test schematic conn-6_spare_contacts](../../assets/schematics/conn-6_spare_contacts.svg#only-light){ width="1846" }
+![The test schematic conn-6_spare_contacts](../../assets/schematics/conn-6_spare_contacts-dark.svg#only-dark){ width="1846" }
 </div>
 
 ```text
@@ -58,6 +58,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             GND current = 800 mA (derived the current of +12V_A comes back through the connector's ground)
                             fix: connect the spare contacts to the supply and ground nets that carry the most current
                             input in1:170a0d9aba593c21
+  suggestion CONN-6 #xrm    J5 has 1 spare contact while GND puts 900 mA on one contact, close to the rating of 1 A
+                            net GND, part J5
+                            related: net +12V_E, net +12V_F
+                            J5 contact rating = 1 A (project conn-6_spare_contacts.berc.toml connectors.J5.contact_current)
+                            max_share = 0.7 (derived CONN-6 default)
+                            GND current = 900 mA (derived the current of +12V_E and +12V_F comes back through the connector's ground)
+                            fix: connect the spare contacts to the supply and ground nets that carry the most current
+                            input in1:6955c870e439a9a9
 ```
 
 <!-- berc:generated-end -->

@@ -43,8 +43,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `eth-14_strap_dividers`
 
 <div class="berc-sheet" markdown>
-![The test schematic eth-14_strap_dividers](../../assets/schematics/eth-14_strap_dividers.svg#only-light){ width="2548" }
-![The test schematic eth-14_strap_dividers](../../assets/schematics/eth-14_strap_dividers-dark.svg#only-dark){ width="2548" }
+![The test schematic eth-14_strap_dividers](../../assets/schematics/eth-14_strap_dividers.svg#only-light){ width="2747" }
+![The test schematic eth-14_strap_dividers](../../assets/schematics/eth-14_strap_dividers-dark.svg#only-dark){ width="2747" }
 </div>
 
 ```text
@@ -86,6 +86,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             R9 tolerance = 5 % (sch eth-14_strap_dividers.kicad_sch)
                             fix: the resistor pair that the datasheet's strap table gives for the mode wanted, with 1 % tolerance
                             input in1:fa469ac3c3eccd08
+  warning    ETH-14 #3af    strap U3.38 (RX_CTRL) has no pull-up resistor: the internal pull alone gives a level that is in no window of the strap
+                            pin U3.38
+                            strap windows = 0.225 to 0.284, 0.694 to 0.888 (datasheet SNLS484J table 7-5 p. 42, table 7-6 p. 43 and note 1: modes 3 and 4 only)
+                            internal pull = down (datasheet SNLS484J section 7.5.1 p. 42)
+                            fix: the resistors that the datasheet's strap table gives for the mode wanted
 ```
 
 <!-- berc:generated-end -->

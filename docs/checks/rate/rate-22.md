@@ -56,6 +56,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             power rating = 500 mW (MM5Z2V4T1D maximum ratings p. 1, at 25 °C with a 1 cm² pad) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
                             fix: a larger series resistor, or a zener in a package with a higher power rating
                             input in1:f786e59d71c7f9f4
+  warning    RATE-22 #zpy   D8 (MM5Z5V1T1G) in series with D7 takes about 138 mA from +24V through R10 and dissipates 745 mW, above its power rating of 500 mW; D7 (MM5Z5V1T1G) in series with D8 takes about 138 mA from +24V through R10 and dissipates 745 mW, above its power rating of 500 mW
+                            part D7, part D8
+                            related: net +24V, part R10
+                            +24V voltage = 24 V (derived voltage from the net name)
+                            D8 zener voltage = 5.4 V (MM5Z2V4T1D electrical characteristics p. 3) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
+                            D8 power rating = 500 mW (MM5Z2V4T1D maximum ratings p. 1, at 25 °C with a 1 cm² pad) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
+                            D7 zener voltage = 5.4 V (MM5Z2V4T1D electrical characteristics p. 3) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
+                            D7 power rating = 500 mW (MM5Z2V4T1D maximum ratings p. 1, at 25 °C with a 1 cm² pad) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
+                            fix: a larger series resistor, or a zener in a package with a higher power rating
+                            input in1:f93469ae36e9de04
 ```
 
 <!-- berc:generated-end -->

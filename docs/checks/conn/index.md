@@ -46,5 +46,6 @@ References used throughout:
 | [`CONN-18` Power and ground on adjacent pins where a tilted insertion shorts them; prefer a signal or a gap between](conn-18.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`CONN-19` High voltage and logic on adjacent pins of one connector: creepage and a wrong-pin fault reach the logic](conn-19.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`CONN-20` Exposed metal a user can touch (connector shells, button frames, card housings, pot shafts) with no ESD path to chassis or ground](conn-20.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`CONN-21` Mating pair joins two different signals: SDA on SCL, D+ on D-, or a signal on ground beside its own pin](conn-21.md) | warning | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

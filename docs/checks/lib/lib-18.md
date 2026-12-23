@@ -39,8 +39,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-18_mirrored_footprint`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-18_mirrored_footprint](../../assets/schematics/lib-18_mirrored_footprint.svg#only-light){ width="1361" }
-![The test schematic lib-18_mirrored_footprint](../../assets/schematics/lib-18_mirrored_footprint-dark.svg#only-dark){ width="1361" }
+![The test schematic lib-18_mirrored_footprint](../../assets/schematics/lib-18_mirrored_footprint.svg#only-light){ width="1764" }
+![The test schematic lib-18_mirrored_footprint](../../assets/schematics/lib-18_mirrored_footprint-dark.svg#only-dark){ width="1764" }
 </div>
 
 ```text
@@ -64,6 +64,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             pad order = mirrored (pcb lib-18_mirrored_footprint.kicad_pcb)
                             fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
                             input in1:a7c6dbe38f962771
+  error      LIB-18 #rq8    Fixture:Texas_S-PX2QFN-8_FromBelow (U6) is the mirror image of its package: pads 1 to 8 go clockwise seen from the top, and the leads of this package counter-clockwise
+                            part U6
+                            pad order = mirrored (pcb lib-18_mirrored_footprint.kicad_pcb)
+                            fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
+                            input in1:cdc68b9739077b89
 ```
 
 <!-- berc:generated-end -->

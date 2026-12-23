@@ -38,6 +38,38 @@ Set them in the project file under `[checks."RAIL-3"]`, or for one run with `--s
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RAIL-3` reports on it.
 
+### `rail-3_linked_board_names_voltage`
+
+<div class="berc-sheet" markdown>
+![The test schematic rail-3_linked_board_names_voltage](../../assets/schematics/rail-3_linked_board_names_voltage.svg#only-light){ width="1385" }
+![The test schematic rail-3_linked_board_names_voltage](../../assets/schematics/rail-3_linked_board_names_voltage-dark.svg#only-dark){ width="1385" }
+</div>
+
+```text
+  warning    RAIL-3 #1zg    /VALVE = valve/+12V is named for 12 V but U1 (AMS1117-5.0) makes 5 V
+                            net /VALVE = valve/+12V, part U1
+                            U1 output = 5 V (sch rail-3_linked_board_names_voltage.kicad_sch)
+                            /VALVE = valve/+12V voltage by name = 12 V (derived voltage from the net name: valve/+12V)
+                            fix: the part for the voltage in the name, or a net name with the voltage the part makes
+                            input in1:0db4583e81591388
+```
+
+### `rail-3_linked_boards_at_odds`
+
+<div class="berc-sheet" markdown>
+![The test schematic rail-3_linked_boards_at_odds](../../assets/schematics/rail-3_linked_boards_at_odds.svg#only-light){ width="977" }
+![The test schematic rail-3_linked_boards_at_odds](../../assets/schematics/rail-3_linked_boards_at_odds-dark.svg#only-dark){ width="977" }
+</div>
+
+```text
+  warning    RAIL-3 #34b    one net joins rails named for different voltages: fan/+5V for 5 V and pump/+12V for 12 V; berc goes by fan/+5V
+                            net /W1 = fan/+5V = pump/+12V
+                            fan/+5V voltage by name = 5 V (derived voltage from the net name)
+                            pump/+12V voltage by name = 12 V (derived voltage from the net name)
+                            fix: separate nets on the host for the two supplies, or the same voltage in both names
+                            input in1:dc4b1f3422d26511
+```
+
 ### `rail-3_wrong_voltage_names`
 
 <div class="berc-sheet" markdown>
@@ -61,6 +93,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             +1V8_LDO voltage by name = 1.8 V (derived voltage from the net name)
                             fix: the part for the voltage in the name, or a net name with the voltage the part makes
                             input in1:a82e04a2cd89d94d
+  warning    RAIL-3 #tck    +1V8_N is named for 1.8 V but U10 (AP7361C-33E-13) makes 3.3 V
+                            net +1V8_N, part U10
+                            U10 output = 3.3 V (sch rail-3_wrong_voltage_names.kicad_sch)
+                            +1V8_N voltage by name = 1.8 V (derived voltage from the net name)
+                            fix: the part for the voltage in the name, or a net name with the voltage the part makes
+                            input in1:e56437790d732299
   warning    RAIL-3 #8hz    +2V5 is named for 2.5 V but U3 (AMS1117-3.3) makes 3.3 V
                             net +2V5, part U3
                             U3 output = 3.3 V (sch rail-3_wrong_voltage_names.kicad_sch)
@@ -81,6 +119,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:31fa666d89dea929
 ```
 
-RAIL-3 also fires on the test schematics of other checks: `rail-2_divider_output`, `rail-4_fixed_output`, `rate-11_supply_range`.
+RAIL-3 also fires on the test schematics of other checks: `dbg-7_enable_pulls`, `rail-2_divider_output`, `rail-4_fixed_output`, `rate-11_supply_range`.
 
 <!-- berc:generated-end -->

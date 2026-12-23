@@ -47,8 +47,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-19_resistor_ahead_of_clamp`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-19_resistor_ahead_of_clamp](../../assets/schematics/pas-19_resistor_ahead_of_clamp.svg#only-light){ width="2252" }
-![The test schematic pas-19_resistor_ahead_of_clamp](../../assets/schematics/pas-19_resistor_ahead_of_clamp-dark.svg#only-dark){ width="2252" }
+![The test schematic pas-19_resistor_ahead_of_clamp](../../assets/schematics/pas-19_resistor_ahead_of_clamp.svg#only-light){ width="3226" }
+![The test schematic pas-19_resistor_ahead_of_clamp](../../assets/schematics/pas-19_resistor_ahead_of_clamp-dark.svg#only-dark){ width="3226" }
 </div>
 
 ```text

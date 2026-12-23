@@ -1,16 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="345.44mm" height="253.45mm" viewBox="3534 3434 34544 25345" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
-<style>.a{fill:#D0D0D0;text-anchor:middle}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:none;stroke:#E8C452;stroke-width:15.24}.e{fill:#ECECEC;text-anchor:middle}.f{fill:#ECECEC;text-anchor:end}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="345.44mm" height="329.65mm" viewBox="3534 3434 34544 32965" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#D0D0D0;text-anchor:middle}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:none;stroke:#E8C452;stroke-width:15.24}.e{fill:#ECECEC;text-anchor:end}.f{fill:#ECECEC;text-anchor:middle}</style>
 <defs>
 <g id="a">
-<g transform="scale(1.15 1)">
-<text x="0" y="64" class="a">+48V_BF</text>
-</g>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">+48V_BF</text>
-<text x="0" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="b">
 <g transform="scale(1.15 1)">
 <text x="0" y="64" class="a">GND</text>
 </g>
@@ -19,13 +10,7 @@
 <text x="0" y="-36" class="c">1</text>
 </g>
 </g>
-<g id="c">
-<path class="d" d="M0 0v-127"/>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="55" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="d">
+<g id="b">
 <g transform="scale(1.15 1)">
 <text x="0" y="64" class="a">+48V_EF</text>
 </g>
@@ -34,71 +19,14 @@
 <text x="0" y="-36" class="c">1</text>
 </g>
 </g>
-<g id="e">
+<g id="c">
 <path class="d" d="M0 0v-127"/>
 <g transform="rotate(-90) scale(1.15 1)">
-<text x="-44" y="63" class="f">Pin_1</text>
+<text x="-44" y="63" class="e">Pin_1</text>
 <text x="55" y="-36" class="c">1</text>
 </g>
 </g>
-<g id="f">
-<g transform="scale(1.15 1)">
-<text x="0" y="64" class="a">+5V_B</text>
-</g>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">+5V_B</text>
-<text x="0" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="g">
-<g transform="scale(1.15 1)">
-<text x="0" y="64" class="a">+48V_AF</text>
-</g>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">+48V_AF</text>
-<text x="0" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="h">
-<path class="d" d="M0 0h-254"/>
-<g transform="scale(1.15 1)">
-<text x="44" y="64" class="b">VDD</text>
-<text x="-110" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="i">
-<g transform="scale(1.15 1)">
-<text x="0" y="64" class="a">+12V_C</text>
-</g>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">+12V_C</text>
-<text x="0" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="j">
-<g transform="scale(1.15 1)">
-<text x="0" y="64" class="a">+48V_E</text>
-</g>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">+48V_E</text>
-<text x="0" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="k">
-<path class="d" d="M0 0h-254"/>
-<g transform="scale(1.15 1)">
-<text x="44" y="64" class="b">G</text>
-<text x="-110" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="l">
-<path class="d" d="M0 0h-254"/>
-<g transform="scale(1.15 1)">
-<text x="44" y="64" class="b">S</text>
-<text x="-110" y="-36" class="c">2</text>
-</g>
-</g>
-<g id="m">
+<g id="d">
 <g transform="scale(1.15 1)">
 <text x="0" y="64" class="a">+12V_D</text>
 </g>
@@ -107,7 +35,57 @@
 <text x="0" y="-36" class="c">1</text>
 </g>
 </g>
-<g id="n">
+<g id="e">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VDD</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="f">
+<path class="d" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="g">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" textLength="459" lengthAdjust="spacingAndGlyphs" class="a">-12V</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" textLength="459" lengthAdjust="spacingAndGlyphs" class="b">-12V</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="h">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VIN</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="i">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">GND</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="j">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">EN</text>
+<text x="-110" y="-36" class="c">3</text>
+</g>
+</g>
+<g id="k">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">SW</text>
+<text x="-110" y="-36" class="c">4</text>
+</g>
+</g>
+<g id="l">
 <g transform="scale(1.15 1)">
 <text x="0" y="64" class="a">+24V</text>
 </g>
@@ -116,35 +94,39 @@
 <text x="0" y="-36" class="c">1</text>
 </g>
 </g>
-<g id="o">
+<g id="m">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+48V_E</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+48V_E</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="n">
 <path class="d" d="M0 0h-254"/>
 <g transform="scale(1.15 1)">
-<text x="44" y="64" class="b">VIN</text>
+<text x="44" y="64" class="b">G</text>
 <text x="-110" y="-36" class="c">1</text>
 </g>
 </g>
-<g id="p">
+<g id="o">
 <path class="d" d="M0 0h-254"/>
 <g transform="scale(1.15 1)">
-<text x="44" y="64" class="b">GND</text>
+<text x="44" y="64" class="b">S</text>
 <text x="-110" y="-36" class="c">2</text>
 </g>
 </g>
+<g id="p">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+12V_C</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+12V_C</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
 <g id="q">
-<path class="d" d="M0 0h-254"/>
-<g transform="scale(1.15 1)">
-<text x="44" y="64" class="b">EN</text>
-<text x="-110" y="-36" class="c">3</text>
-</g>
-</g>
-<g id="r">
-<path class="d" d="M0 0h-254"/>
-<g transform="scale(1.15 1)">
-<text x="44" y="64" class="b">SW</text>
-<text x="-110" y="-36" class="c">4</text>
-</g>
-</g>
-<g id="s">
 <g transform="scale(1.15 1)">
 <text x="0" y="64" class="a">+5V_A</text>
 </g>
@@ -153,16 +135,7 @@
 <text x="0" y="-36" class="c">1</text>
 </g>
 </g>
-<g id="t">
-<g transform="scale(1.15 1)">
-<text x="0" y="64" class="a">+48V_B</text>
-</g>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">+48V_B</text>
-<text x="0" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="u">
+<g id="r">
 <g transform="scale(1.15 1)">
 <text x="0" y="64" class="a">+48V_A</text>
 </g>
@@ -171,7 +144,86 @@
 <text x="0" y="-36" class="c">1</text>
 </g>
 </g>
+<g id="s">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+48V_B</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+48V_B</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="t">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+48V_BF</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+48V_BF</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="u">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+5V_B</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+5V_B</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
 <g id="v">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+48V_AF</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+48V_AF</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="w">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="63" class="b">SW</text>
+<text x="-110" y="-36" class="c">4</text>
+</g>
+</g>
+<g id="x">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+12V_F</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+12V_F</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="y">
+<path class="d" d="M0 0v127"/>
+<g transform="scale(1.15 1)">
+<text x="0" y="191" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-56" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="z">
+<path class="d" d="M0 0v127"/>
+<g transform="scale(1.15 1)">
+<text x="0" y="-571" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-56" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="aa">
+<path class="d" d="M0 0v127"/>
+<g transform="scale(1.15 1)">
+<text x="0" y="-571" class="a">+5V_A</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-56" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="ab">
 <g transform="scale(1.15 1)">
 <text x="0" y="3874" class="a">GND</text>
 </g>
@@ -180,52 +232,16 @@
 <text x="0" y="-36" class="c">1</text>
 </g>
 </g>
-<g id="w">
-<path class="d" d="M0 0h-254"/>
-<g transform="scale(1.15 1)">
-<text x="44" y="64" class="b">GND</text>
-<text x="-110" y="-36" class="c">2</text>
-<text x="-221" y="64" class="a">GND</text>
-</g>
-</g>
-<g id="x">
-<g transform="scale(1.15 1)">
-<text x="-4638" y="-317" class="a">GND</text>
-</g>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">GND</text>
-<text x="0" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="y">
-<g transform="scale(1.15 1)">
-<text x="-3976" y="64" class="a">GND</text>
-</g>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">GND</text>
-<text x="0" y="-36" class="c">1</text>
-</g>
-</g>
-<g id="z">
+<g id="ac">
 <path class="d" d="M0 0v127"/>
 <g transform="scale(1.15 1)">
-<text x="3976" y="191" class="a">GND</text>
-</g>
-<g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">Pin_2</text>
-<text x="-56" y="-36" class="c">2</text>
-</g>
-</g>
-<g id="aa">
-<path class="d" d="M0 0v127"/>
-<g transform="scale(1.15 1)">
-<text x="0" y="-4381" class="a">+48V_E</text>
+<text x="0" y="4001" class="a">GND</text>
 </g>
 <g transform="rotate(-90) scale(1.15 1)">
 <text x="-56" y="-36" class="c">2</text>
 </g>
 </g>
-<g id="ab">
+<g id="ad">
 <path class="d" d="M0 0v127"/>
 <g transform="scale(1.15 1)">
 <text x="0" y="191" class="a">GND</text>
@@ -235,820 +251,980 @@
 <text x="-56" y="-36" class="c">2</text>
 </g>
 </g>
-<g id="ac">
+<g id="ae">
+<g transform="scale(1.15 1)">
+<text x="0" y="826" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+12V_C</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="af">
 <g transform="scale(1.15 1)">
 <text x="0" y="318" class="a">GND</text>
 </g>
 <g transform="rotate(-90) scale(1.15 1)">
-<text x="44" y="64" class="b">GND</text>
+<text x="44" y="64" class="b">+24V</text>
 <text x="0" y="-36" class="c">1</text>
 </g>
 </g>
-</defs>
-<path class="d" d="M23368 9144v127m0-3937v127m4572-127v127m-508 3429h-254m762 11684v127M9652 12954v127M4572 12954h-254m32766 7620v127M14224 12954v127m0 3683v127M37084 12954v127m0 11303v127M4572 16764h-254M22860 12700h-254m5334 11684v127M22860 21082h-254m762-4318v127m4572-127v127m-5080 8001h-254M37084 9144v127m0-3937v127M32004 5080h-254m762 15494v127m0-7747v127m0-3937v127m-4572 3683v127m-9652 3429h-254m762 4064v127m-5080-381h-254m-3810 254v127M5080 20574v127m0-15367v127M9144 27940h-254m254-3810h-254m5334 4064v127m0-3937v127M5080 28194v127M32512 24384v127M5080 24384v127M9652 5334v127m9144 18923v127M14224 9144v127M18796 5334v127M13716 5334h-254M32512 16764v127M9652 16764v127m9144 11303v127M9144 9144h-254m27686 7620h-254M18796 9144v127m0 3683v127M5080 9144v127M18796 24384v127m0 3683v127M5080 28194v127m0-3937v127m4064-381h-254m9398-7620h-254m762 4064v127m-5080-381h-254m-3810 254v127M5080 20574v127m0-15367v127m0 3683v127m13716 3683v127m0-3937v127M9144 9144h-254M9652 5334v127m4572 3683v127M18796 5334v127M13716 5334h-254M9652 16764v127m0-3937v127M4572 12954h-254m9906 0v127m0 3683v127M4572 16764h-254M22860 12700h-254m762-3556v127M27940 5334v127m9144 3683v127M22860 21082h-254m5334-4318v127m-5080 8001h-254m5334-508v127m0-3937v127m9144 3683v127m0-3937v127M32512 16764v127m4064-127h-254m-3810 7620v127m0-3937v127"/>
-<use href="#a" x="27178" y="8636"/>
-<use href="#b" x="23368" y="9271"/>
-<use href="#c" x="23368" y="8636"/>
-<use href="#b" x="22606" y="12700"/>
-<use href="#d" x="22606" y="12446"/>
-<use href="#b" x="23368" y="5461"/>
-<use href="#e" x="23368" y="4826"/>
-<use href="#f" x="27940" y="24511"/>
-<use href="#b" x="27940" y="5461"/>
-<use href="#a" x="23368" y="8509"/>
-<use href="#c" x="27940" y="4826"/>
-<use href="#g" x="27940" y="4699"/>
-<use href="#h" x="27432" y="8636"/>
-<use href="#b" x="27178" y="8890"/>
-<use href="#d" x="37084" y="9271"/>
-<use href="#i" x="37084" y="12319"/>
-<use href="#c" x="27940" y="20066"/>
-<use href="#b" x="14224" y="13081"/>
-<use href="#c" x="9652" y="12446"/>
-<use href="#j" x="4318" y="12700"/>
-<use href="#k" x="4572" y="12446"/>
-<use href="#l" x="4572" y="12700"/>
-<use href="#b" x="37084" y="24511"/>
-<use href="#d" x="4318" y="12954"/>
-<use href="#c" x="37084" y="20066"/>
-<use href="#e" x="14224" y="12446"/>
-<use href="#e" x="14224" y="16256"/>
-<use href="#c" x="37084" y="12446"/>
-<use href="#b" x="14224" y="16891"/>
-<use href="#b" x="9652" y="16891"/>
-<use href="#c" x="37084" y="23876"/>
-<use href="#b" x="4318" y="16510"/>
-<use href="#b" x="37084" y="20701"/>
-<use href="#k" x="4572" y="16256"/>
-<use href="#l" x="4572" y="16510"/>
-<use href="#h" x="22860" y="12446"/>
-<use href="#m" x="27940" y="16129"/>
-<use href="#c" x="27940" y="23876"/>
-<use href="#b" x="22606" y="20320"/>
-<use href="#b" x="22606" y="20574"/>
-<use href="#n" x="22606" y="20066"/>
-<use href="#o" x="22860" y="20066"/>
-<use href="#p" x="22860" y="20320"/>
-<use href="#q" x="22860" y="20574"/>
-<use href="#r" x="22860" y="20828"/>
-<use href="#b" x="27940" y="16891"/>
-<use href="#e" x="23368" y="16256"/>
-<use href="#b" x="23368" y="16891"/>
-<use href="#b" x="27940" y="13081"/>
-<use href="#c" x="27940" y="16256"/>
-<use href="#m" x="23368" y="16129"/>
-<use href="#n" x="22606" y="23876"/>
-<use href="#b" x="22606" y="24130"/>
-<use href="#s" x="27940" y="20701"/>
-<use href="#b" x="22606" y="24384"/>
-<use href="#o" x="22860" y="23876"/>
-<use href="#p" x="22860" y="24130"/>
-<use href="#q" x="22860" y="24384"/>
-<use href="#r" x="22860" y="24638"/>
-<use href="#i" x="32512" y="12319"/>
-<use href="#j" x="37084" y="8509"/>
-<use href="#c" x="37084" y="8636"/>
-<use href="#e" x="37084" y="4826"/>
-<use href="#b" x="37084" y="5461"/>
-<use href="#h" x="32004" y="4826"/>
-<use href="#b" x="31750" y="5080"/>
-<use href="#t" x="37084" y="4699"/>
-<use href="#g" x="31750" y="4826"/>
-<use href="#c" x="32512" y="20066"/>
-<use href="#c" x="32512" y="12446"/>
-<use href="#j" x="32512" y="8509"/>
-<use href="#e" x="32512" y="8636"/>
-<use href="#b" x="32512" y="9271"/>
-<use href="#i" x="27940" y="12319"/>
-<use href="#e" x="27940" y="12446"/>
-<use href="#b" x="32512" y="13081"/>
-<use href="#m" x="13462" y="20066"/>
-<use href="#b" x="18034" y="16510"/>
-<use href="#n" x="18796" y="19939"/>
-<use href="#h" x="18288" y="16256"/>
-<use href="#i" x="18034" y="16256"/>
-<use href="#e" x="18796" y="20066"/>
-<use href="#h" x="13716" y="20066"/>
-<use href="#b" x="18796" y="20701"/>
-<use href="#b" x="13462" y="20320"/>
-<use href="#b" x="8890" y="27940"/>
-<use href="#s" x="5080" y="23749"/>
-<use href="#b" x="9652" y="20701"/>
-<use href="#e" x="9652" y="20066"/>
-<use href="#b" x="5080" y="20701"/>
-<use href="#c" x="5080" y="20066"/>
-<use href="#a" x="5080" y="9271"/>
-<use href="#t" x="5080" y="8509"/>
-<use href="#e" x="5080" y="4826"/>
-<use href="#h" x="9144" y="27686"/>
-<use href="#h" x="9144" y="23876"/>
-<use href="#b" x="8890" y="24130"/>
-<use href="#s" x="8890" y="23876"/>
-<use href="#f" x="8890" y="27686"/>
-<use href="#c" x="14224" y="27686"/>
-<use href="#c" x="14224" y="23876"/>
-<use href="#c" x="5080" y="27686"/>
-<use href="#s" x="32512" y="19939"/>
-<use href="#f" x="32512" y="23749"/>
-<use href="#c" x="32512" y="23876"/>
-<use href="#c" x="5080" y="23876"/>
-<use href="#b" x="5080" y="28321"/>
-<use href="#b" x="5080" y="24511"/>
-<use href="#f" x="5080" y="27559"/>
-<use href="#u" x="18796" y="4699"/>
-<use href="#c" x="9652" y="4826"/>
-<use href="#u" x="13462" y="5080"/>
-<use href="#g" x="13462" y="5334"/>
-<use href="#t" x="14224" y="8509"/>
-<use href="#b" x="36322" y="16510"/>
-<use href="#c" x="18796" y="23876"/>
-<use href="#c" x="14224" y="8636"/>
-<use href="#m" x="32512" y="16129"/>
-<use href="#a" x="8890" y="9144"/>
-<use href="#b" x="18796" y="28321"/>
-<use href="#c" x="18796" y="4826"/>
-<use href="#k" x="13716" y="4826"/>
-<use href="#l" x="13716" y="5080"/>
-<use href="#j" x="9652" y="12319"/>
-<use href="#b" x="18796" y="24511"/>
-<use href="#c" x="32512" y="16256"/>
-<use href="#c" x="9652" y="16256"/>
-<use href="#c" x="18796" y="27686"/>
-<use href="#t" x="8890" y="8890"/>
-<use href="#u" x="9652" y="4699"/>
-<use href="#k" x="9144" y="8636"/>
-<use href="#l" x="9144" y="8890"/>
-<use href="#g" x="9652" y="5461"/>
-<use href="#k" x="36576" y="16256"/>
-<use href="#l" x="36576" y="16510"/>
-<use href="#b" x="18796" y="13081"/>
-<use href="#e" x="18796" y="8636"/>
-<use href="#c" x="18796" y="12446"/>
-<use href="#d" x="18796" y="12319"/>
-<use href="#b" x="18796" y="9271"/>
-<use href="#c" x="5080" y="8636"/>
-<use href="#b" x="5080" y="5461"/>
-<use href="#v" x="18796" y="24511"/>
-<use href="#c" x="18796" y="23876"/>
-<use href="#c" x="18796" y="27686"/>
-<use href="#c" x="5080" y="27686"/>
-<use href="#c" x="5080" y="23876"/>
-<use href="#v" x="5080" y="24511"/>
-<use href="#h" x="9144" y="23876"/>
-<use href="#h" x="9144" y="27686"/>
-<use href="#w" x="9144" y="27940"/>
-<use href="#h" x="18288" y="16256"/>
-<use href="#e" x="18796" y="20066"/>
-<use href="#h" x="13716" y="20066"/>
-<use href="#x" x="18796" y="20701"/>
-<use href="#e" x="9652" y="20066"/>
-<use href="#c" x="5080" y="20066"/>
-<use href="#e" x="5080" y="4826"/>
-<use href="#c" x="5080" y="8636"/>
-<use href="#c" x="18796" y="12446"/>
-<use href="#e" x="18796" y="8636"/>
-<use href="#k" x="9144" y="8636"/>
-<use href="#l" x="9144" y="8890"/>
-<use href="#c" x="9652" y="4826"/>
-<use href="#c" x="14224" y="8636"/>
-<use href="#c" x="18796" y="4826"/>
-<use href="#k" x="13716" y="4826"/>
-<use href="#l" x="13716" y="5080"/>
-<use href="#c" x="9652" y="16256"/>
-<use href="#c" x="9652" y="12446"/>
-<use href="#k" x="4572" y="12446"/>
-<use href="#l" x="4572" y="12700"/>
-<use href="#e" x="14224" y="12446"/>
-<use href="#e" x="14224" y="16256"/>
-<use href="#v" x="14224" y="13081"/>
-<use href="#y" x="14224" y="16891"/>
-<use href="#x" x="9652" y="16891"/>
-<use href="#k" x="4572" y="16256"/>
-<use href="#l" x="4572" y="16510"/>
-<use href="#h" x="22860" y="12446"/>
-<use href="#c" x="23368" y="8636"/>
-<use href="#e" x="23368" y="4826"/>
-<use href="#z" x="23368" y="5334"/>
-<use href="#c" x="27940" y="4826"/>
-<use href="#h" x="27432" y="8636"/>
-<use href="#w" x="27432" y="8890"/>
-<use href="#c" x="37084" y="12446"/>
-<use href="#aa" x="37084" y="12954"/>
-<use href="#c" x="37084" y="8636"/>
-<use href="#e" x="37084" y="4826"/>
-<use href="#ab" x="37084" y="5334"/>
-<use href="#h" x="32004" y="4826"/>
-<use href="#w" x="32004" y="5080"/>
-<use href="#c" x="32512" y="12446"/>
-<use href="#aa" x="32512" y="12954"/>
-<use href="#e" x="32512" y="8636"/>
-<use href="#ab" x="32512" y="9144"/>
-<use href="#e" x="27940" y="12446"/>
-<use href="#z" x="27940" y="12954"/>
-<use href="#y" x="32512" y="13081"/>
-<use href="#ac" x="22606" y="20320"/>
-<use href="#o" x="22860" y="20066"/>
-<use href="#p" x="22860" y="20320"/>
-<use href="#q" x="22860" y="20574"/>
-<use href="#r" x="22860" y="20828"/>
-<use href="#e" x="23368" y="16256"/>
-<use href="#ab" x="23368" y="16764"/>
-<use href="#c" x="27940" y="16256"/>
-<use href="#ac" x="22606" y="24130"/>
-<use href="#o" x="22860" y="23876"/>
-<use href="#p" x="22860" y="24130"/>
-<use href="#q" x="22860" y="24384"/>
-<use href="#r" x="22860" y="24638"/>
-<use href="#c" x="27940" y="23876"/>
-<use href="#c" x="27940" y="20066"/>
-<use href="#c" x="37084" y="23876"/>
-<use href="#c" x="37084" y="20066"/>
-<use href="#c" x="32512" y="16256"/>
-<use href="#k" x="36576" y="16256"/>
-<use href="#l" x="36576" y="16510"/>
-<use href="#c" x="32512" y="23876"/>
-<use href="#c" x="32512" y="20066"/>
+<g id="ag">
+<path class="d" d="M0 0v127"/>
 <g transform="scale(1.15 1)">
-<text x="20503" y="8854" class="e">C2</text>
-<text x="20597" y="9054" class="a">22uF</text>
-<text x="20542" y="5044" class="e">J11</text>
-<text x="20510" y="5244" class="a">ON</text>
-<text x="24478" y="5044" class="e">C1</text>
-<text x="24625" y="5244" class="a">470uF</text>
-<text x="23898" y="8954" class="b">GND</text>
-<text x="23743" y="8854" class="c">2</text>
-<text x="24534" y="8854" class="e">U12</text>
-<text x="24576" y="9054" class="a">LOAD</text>
-<text x="24468" y="20284" class="e">L5</text>
-<text x="24583" y="20484" class="a">33uH</text>
-<text x="8629" y="12664" class="e">R17</text>
-<text x="8670" y="12864" class="a">100k</text>
-<text x="4020" y="13018" class="b">D</text>
-<text x="3865" y="12918" class="c">3</text>
-<text x="4603" y="12664" class="e">Q7</text>
-<text x="4721" y="12864" class="a">PMOS</text>
-<text x="32483" y="20284" class="e">R52</text>
-<text x="32471" y="20484" class="a">10k</text>
-<text x="12590" y="12664" class="e">J17</text>
-<text x="12559" y="12864" class="a">ON</text>
-<text x="12590" y="16474" class="e">J13</text>
-<text x="12596" y="16674" class="a">OFF</text>
-<text x="32430" y="12664" class="e">R3</text>
-<text x="32535" y="12864" class="a">100R</text>
-<text x="32483" y="24094" class="e">R62</text>
-<text x="32471" y="24294" class="a">10k</text>
-<text x="4020" y="16828" class="b">D</text>
-<text x="3865" y="16728" class="c">3</text>
-<text x="4603" y="16474" class="e">Q3</text>
-<text x="4723" y="16674" class="a">NMOS</text>
+<text x="0" y="-3619" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-56" y="-36" class="c">2</text>
+</g>
+</g>
+</defs>
+<path class="d" d="M23368 16764v127m-508-4191h-254m762 19304v127m4572-127v127m0-11557v127m0-3937v127m-5080 4191h-254m9906-4318v127M14224 16764v127m0-3937v127M4572 12954h-254M18796 24384v127M36576 16764h-254M18796 20574v127m-508-4191h-254m762-3556v127M32512 9144v127M18796 5334v127m18288 7493v127m0-3937v127m0-3937v127M18796 9144v127m13716 3683v127M23368 9144v127m4064-381h-254m762 4064v127m0 11303v127m9144-127v127m0-3937v127m-4572 3683v127m0-3937v127m-9652 4191h-254M32004 5080h-254m-3810 254v127M23368 5334v127M9144 32512h-254m762 3302v127M5080 35814v127M9144 27940h-254m762-7366v127m-508 3429h-254M5080 32004v127m0-3937v127m13716 7493v127M14224 24384v127m0 3683v127m4572-127v127m0 3683v127m-4572-127v127m0 3683v127M5080 24384v127m0-3937v127M9652 12954v127M4572 16764h-254M5080 5334v127m0 3683v127M9144 9144h-254M13716 5334h-254m-3810 0v127m4064 14859h-254M9652 16764v127M14224 9144v127M9144 27940h-254m254 4572h-254M9652 20574v127m-508 3429h-254M5080 32004v127M9144 9144h-254m5334 0v127M9652 16764v127m0-3937v127M4572 16764h-254M5080 5334v127m0 3683v127M13716 5334h-254m-3810 0v127m4064 14859h-254m762-3556v127M4572 12954h-254m13970 3556h-254m5334 254v127m-508-4191h-254m762 19304v127M27940 20574v127m0-3937v127m-5080 4191h-254m9906-4318v127m4064-127h-254m-3810 7620v127m-9652 381h-254m5334-508v127M32004 5080h-254M18796 9144v127m0-3937v127m18288 7493v127m0-7747v127M32512 9144v127M23368 9144v127m4064-381h-254m762 4064v127"/>
+<use href="#a" x="27940" y="31369"/>
+<use href="#b" x="18796" y="12319"/>
+<use href="#a" x="18034" y="16510"/>
+<use href="#c" x="23368" y="16256"/>
+<use href="#a" x="22606" y="12700"/>
+<use href="#d" x="23368" y="16129"/>
+<use href="#b" x="22606" y="12446"/>
+<use href="#e" x="22860" y="12446"/>
+<use href="#a" x="23368" y="16891"/>
+<use href="#f" x="23368" y="31496"/>
+<use href="#g" x="23368" y="32131"/>
+<use href="#f" x="27940" y="31496"/>
+<use href="#a" x="18796" y="13081"/>
+<use href="#g" x="27940" y="32131"/>
+<use href="#f" x="27940" y="20066"/>
+<use href="#f" x="27940" y="16256"/>
+<use href="#h" x="22860" y="20066"/>
+<use href="#i" x="22860" y="20320"/>
+<use href="#j" x="22860" y="20574"/>
+<use href="#k" x="22860" y="20828"/>
+<use href="#a" x="22606" y="24384"/>
+<use href="#l" x="22606" y="23876"/>
+<use href="#a" x="22606" y="24130"/>
+<use href="#f" x="32512" y="16256"/>
+<use href="#d" x="32512" y="16129"/>
+<use href="#a" x="36322" y="16510"/>
+<use href="#d" x="27940" y="16129"/>
+<use href="#a" x="13462" y="20320"/>
+<use href="#c" x="14224" y="16256"/>
+<use href="#c" x="14224" y="12446"/>
+<use href="#a" x="14224" y="13081"/>
+<use href="#m" x="4318" y="12700"/>
+<use href="#n" x="4572" y="12446"/>
+<use href="#o" x="4572" y="12700"/>
+<use href="#b" x="4318" y="12954"/>
+<use href="#f" x="18796" y="23876"/>
+<use href="#p" x="27940" y="12319"/>
+<use href="#a" x="27940" y="13081"/>
+<use href="#n" x="36576" y="16256"/>
+<use href="#o" x="36576" y="16510"/>
+<use href="#q" x="27940" y="20701"/>
+<use href="#l" x="22606" y="20066"/>
+<use href="#a" x="22606" y="20320"/>
+<use href="#l" x="18796" y="19939"/>
+<use href="#c" x="18796" y="20066"/>
+<use href="#a" x="18796" y="20701"/>
+<use href="#a" x="22606" y="20574"/>
+<use href="#p" x="18034" y="16256"/>
+<use href="#e" x="18288" y="16256"/>
+<use href="#f" x="18796" y="12446"/>
+<use href="#c" x="32512" y="8636"/>
+<use href="#f" x="18796" y="4826"/>
+<use href="#r" x="18796" y="4699"/>
+<use href="#a" x="18796" y="9271"/>
+<use href="#b" x="37084" y="9271"/>
+<use href="#p" x="37084" y="12319"/>
+<use href="#f" x="37084" y="12446"/>
+<use href="#f" x="37084" y="8636"/>
+<use href="#a" x="37084" y="5461"/>
+<use href="#s" x="37084" y="4699"/>
+<use href="#c" x="37084" y="4826"/>
+<use href="#m" x="37084" y="8509"/>
+<use href="#c" x="18796" y="8636"/>
+<use href="#p" x="32512" y="12319"/>
+<use href="#a" x="32512" y="13081"/>
+<use href="#f" x="32512" y="12446"/>
+<use href="#a" x="32512" y="9271"/>
+<use href="#m" x="32512" y="8509"/>
+<use href="#f" x="23368" y="8636"/>
+<use href="#e" x="27432" y="8636"/>
+<use href="#c" x="27940" y="12446"/>
+<use href="#t" x="27178" y="8636"/>
+<use href="#a" x="27178" y="8890"/>
+<use href="#f" x="27940" y="23876"/>
+<use href="#f" x="37084" y="23876"/>
+<use href="#a" x="37084" y="20701"/>
+<use href="#f" x="37084" y="20066"/>
+<use href="#a" x="37084" y="24511"/>
+<use href="#f" x="32512" y="23876"/>
+<use href="#f" x="32512" y="20066"/>
+<use href="#q" x="32512" y="19939"/>
+<use href="#u" x="32512" y="23749"/>
+<use href="#h" x="22860" y="23876"/>
+<use href="#i" x="22860" y="24130"/>
+<use href="#j" x="22860" y="24384"/>
+<use href="#k" x="22860" y="24638"/>
+<use href="#u" x="27940" y="24511"/>
+<use href="#a" x="27940" y="16891"/>
+<use href="#v" x="27940" y="4699"/>
+<use href="#v" x="31750" y="4826"/>
+<use href="#a" x="31750" y="5080"/>
+<use href="#e" x="32004" y="4826"/>
+<use href="#f" x="27940" y="4826"/>
+<use href="#a" x="27940" y="5461"/>
+<use href="#c" x="23368" y="4826"/>
+<use href="#a" x="23368" y="5461"/>
+<use href="#a" x="23368" y="9271"/>
+<use href="#t" x="23368" y="8509"/>
+<use href="#q" x="8890" y="23876"/>
+<use href="#a" x="8890" y="27940"/>
+<use href="#g" x="8890" y="32004"/>
+<use href="#h" x="9144" y="31496"/>
+<use href="#i" x="9144" y="31750"/>
+<use href="#j" x="9144" y="32004"/>
+<use href="#w" x="9144" y="32258"/>
+<use href="#x" x="8890" y="31496"/>
+<use href="#g" x="8890" y="31750"/>
+<use href="#f" x="9652" y="35306"/>
+<use href="#f" x="5080" y="35306"/>
+<use href="#a" x="9652" y="35941"/>
+<use href="#a" x="9652" y="20701"/>
+<use href="#e" x="9144" y="27686"/>
+<use href="#a" x="14224" y="16891"/>
+<use href="#c" x="9652" y="20066"/>
+<use href="#e" x="9144" y="23876"/>
+<use href="#u" x="5080" y="27559"/>
+<use href="#a" x="5080" y="28321"/>
+<use href="#x" x="5080" y="31369"/>
+<use href="#c" x="5080" y="31496"/>
+<use href="#f" x="5080" y="27686"/>
+<use href="#a" x="5080" y="32131"/>
+<use href="#f" x="18796" y="35306"/>
+<use href="#f" x="14224" y="23876"/>
+<use href="#a" x="18796" y="24511"/>
+<use href="#f" x="14224" y="27686"/>
+<use href="#f" x="18796" y="27686"/>
+<use href="#a" x="18796" y="28321"/>
+<use href="#f" x="18796" y="31496"/>
+<use href="#a" x="18796" y="31369"/>
+<use href="#f" x="14224" y="31496"/>
+<use href="#a" x="14224" y="32131"/>
+<use href="#a" x="8890" y="24130"/>
+<use href="#f" x="14224" y="35306"/>
+<use href="#a" x="18796" y="35941"/>
+<use href="#f" x="5080" y="23876"/>
+<use href="#q" x="5080" y="23749"/>
+<use href="#f" x="5080" y="20066"/>
+<use href="#a" x="5080" y="20701"/>
+<use href="#a" x="5080" y="24511"/>
+<use href="#u" x="8890" y="27686"/>
+<use href="#r" x="13462" y="5080"/>
+<use href="#f" x="9652" y="12446"/>
+<use href="#a" x="4318" y="16510"/>
+<use href="#n" x="4572" y="16256"/>
+<use href="#o" x="4572" y="16510"/>
+<use href="#s" x="5080" y="8509"/>
+<use href="#c" x="5080" y="4826"/>
+<use href="#r" x="5080" y="4699"/>
+<use href="#t" x="5080" y="9271"/>
+<use href="#a" x="5080" y="5461"/>
+<use href="#f" x="5080" y="8636"/>
+<use href="#n" x="9144" y="8636"/>
+<use href="#o" x="9144" y="8890"/>
+<use href="#r" x="9652" y="4699"/>
+<use href="#v" x="13462" y="5334"/>
+<use href="#n" x="13716" y="4826"/>
+<use href="#o" x="13716" y="5080"/>
+<use href="#f" x="9652" y="4826"/>
+<use href="#v" x="9652" y="5461"/>
+<use href="#e" x="13716" y="20066"/>
+<use href="#d" x="13462" y="20066"/>
+<use href="#a" x="9652" y="16891"/>
+<use href="#f" x="9652" y="16256"/>
+<use href="#f" x="14224" y="8636"/>
+<use href="#s" x="8890" y="8890"/>
+<use href="#s" x="14224" y="8509"/>
+<use href="#t" x="8890" y="9144"/>
+<use href="#f" x="18796" y="23876"/>
+<use href="#y" x="18796" y="24384"/>
+<use href="#f" x="18796" y="27686"/>
+<use href="#y" x="18796" y="28194"/>
+<use href="#f" x="18796" y="31496"/>
+<use href="#z" x="18796" y="32004"/>
+<use href="#f" x="14224" y="31496"/>
+<use href="#y" x="14224" y="32004"/>
+<use href="#f" x="18796" y="35306"/>
+<use href="#y" x="18796" y="35814"/>
+<use href="#f" x="5080" y="23876"/>
+<use href="#aa" x="5080" y="24384"/>
+<use href="#f" x="5080" y="20066"/>
+<use href="#y" x="5080" y="20574"/>
+<use href="#ab" x="5080" y="20701"/>
+<use href="#e" x="9144" y="27686"/>
+<use href="#h" x="9144" y="31496"/>
+<use href="#i" x="9144" y="31750"/>
+<use href="#j" x="9144" y="32004"/>
+<use href="#w" x="9144" y="32258"/>
+<use href="#f" x="9652" y="35306"/>
+<use href="#y" x="9652" y="35814"/>
+<use href="#c" x="9652" y="20066"/>
+<use href="#e" x="9144" y="23876"/>
+<use href="#c" x="5080" y="31496"/>
+<use href="#f" x="5080" y="27686"/>
+<use href="#ac" x="5080" y="28194"/>
+<use href="#n" x="9144" y="8636"/>
+<use href="#o" x="9144" y="8890"/>
+<use href="#f" x="14224" y="8636"/>
+<use href="#f" x="9652" y="16256"/>
+<use href="#f" x="9652" y="12446"/>
+<use href="#n" x="4572" y="16256"/>
+<use href="#o" x="4572" y="16510"/>
+<use href="#c" x="5080" y="4826"/>
+<use href="#f" x="5080" y="8636"/>
+<use href="#n" x="13716" y="4826"/>
+<use href="#o" x="13716" y="5080"/>
+<use href="#f" x="9652" y="4826"/>
+<use href="#e" x="13716" y="20066"/>
+<use href="#c" x="14224" y="16256"/>
+<use href="#c" x="14224" y="12446"/>
+<use href="#ad" x="14224" y="12954"/>
+<use href="#n" x="4572" y="12446"/>
+<use href="#o" x="4572" y="12700"/>
+<use href="#ae" x="27940" y="12319"/>
+<use href="#af" x="22606" y="20066"/>
+<use href="#c" x="18796" y="20066"/>
+<use href="#ad" x="18796" y="20574"/>
+<use href="#e" x="18288" y="16256"/>
+<use href="#f" x="18796" y="12446"/>
+<use href="#y" x="18796" y="12954"/>
+<use href="#c" x="23368" y="16256"/>
+<use href="#e" x="22860" y="12446"/>
+<use href="#f" x="23368" y="31496"/>
+<use href="#f" x="27940" y="31496"/>
+<use href="#z" x="27940" y="32004"/>
+<use href="#f" x="27940" y="20066"/>
+<use href="#f" x="27940" y="16256"/>
+<use href="#h" x="22860" y="20066"/>
+<use href="#i" x="22860" y="20320"/>
+<use href="#j" x="22860" y="20574"/>
+<use href="#k" x="22860" y="20828"/>
+<use href="#af" x="22606" y="23876"/>
+<use href="#f" x="32512" y="16256"/>
+<use href="#n" x="36576" y="16256"/>
+<use href="#o" x="36576" y="16510"/>
+<use href="#f" x="37084" y="23876"/>
+<use href="#ag" x="37084" y="24384"/>
+<use href="#f" x="37084" y="20066"/>
+<use href="#ac" x="37084" y="20574"/>
+<use href="#f" x="32512" y="23876"/>
+<use href="#f" x="32512" y="20066"/>
+<use href="#aa" x="32512" y="20574"/>
+<use href="#h" x="22860" y="23876"/>
+<use href="#i" x="22860" y="24130"/>
+<use href="#j" x="22860" y="24384"/>
+<use href="#k" x="22860" y="24638"/>
+<use href="#f" x="27940" y="23876"/>
+<use href="#e" x="32004" y="4826"/>
+<use href="#f" x="27940" y="4826"/>
+<use href="#y" x="27940" y="5334"/>
+<use href="#c" x="23368" y="4826"/>
+<use href="#ad" x="23368" y="5334"/>
+<use href="#ab" x="23368" y="5461"/>
+<use href="#c" x="18796" y="8636"/>
+<use href="#f" x="18796" y="4826"/>
+<use href="#f" x="37084" y="12446"/>
+<use href="#f" x="37084" y="8636"/>
+<use href="#ag" x="37084" y="9144"/>
+<use href="#c" x="37084" y="4826"/>
+<use href="#c" x="32512" y="8636"/>
+<use href="#ae" x="32512" y="12319"/>
+<use href="#f" x="32512" y="12446"/>
+<use href="#ag" x="32512" y="12954"/>
+<use href="#f" x="23368" y="8636"/>
+<use href="#e" x="27432" y="8636"/>
+<use href="#c" x="27940" y="12446"/>
+<g transform="scale(1.15 1)">
+<text x="20490" y="16474" class="f">J4</text>
+<text x="20569" y="16674" class="a">PWR</text>
 <text x="19923" y="12764" class="b">GND</text>
 <text x="19768" y="12664" class="c">2</text>
-<text x="20558" y="12664" class="e">U17</text>
+<text x="20558" y="12664" class="f">U17</text>
 <text x="20600" y="12864" class="a">LOAD</text>
-<text x="24468" y="24094" class="e">L6</text>
-<text x="24583" y="24294" class="a">33uH</text>
+<text x="20711" y="31714" class="f">R82</text>
+<text x="20700" y="31914" class="a">10k</text>
+<text x="24687" y="31714" class="f">C89</text>
+<text x="24729" y="31914" class="a">47uF</text>
+<text x="24468" y="20284" class="f">L5</text>
+<text x="24583" y="20484" class="a">33uH</text>
+<text x="24478" y="16474" class="f">C4</text>
+<text x="24678" y="16674" class="a">1000uF</text>
 <text x="19923" y="21146" class="b">FB</text>
 <text x="19768" y="21046" class="c">5</text>
-<text x="20505" y="20284" class="e">U5</text>
+<text x="20505" y="20284" class="f">U5</text>
 <text x="20978" y="20484" textLength="1185" lengthAdjust="spacingAndGlyphs" class="a">LM2596S-ADJ</text>
-<text x="20490" y="16474" class="e">J4</text>
-<text x="20569" y="16674" class="a">PWR</text>
-<text x="24478" y="16474" class="e">C4</text>
-<text x="24678" y="16674" class="a">1000uF</text>
-<text x="19923" y="24956" class="b">FB</text>
-<text x="19768" y="24856" class="c">5</text>
-<text x="20505" y="24094" class="e">U6</text>
-<text x="20978" y="24294" textLength="1185" lengthAdjust="spacingAndGlyphs" class="a">LM2596S-ADJ</text>
-<text x="32430" y="8854" class="e">R7</text>
-<text x="32535" y="9054" class="a">100R</text>
-<text x="32417" y="5044" class="e">J2</text>
-<text x="32496" y="5244" class="a">PWR</text>
-<text x="27874" y="5144" class="b">GND</text>
-<text x="27719" y="5044" class="c">2</text>
-<text x="28510" y="5044" class="e">U11</text>
-<text x="28551" y="5244" class="a">LOAD</text>
-<text x="28507" y="20284" class="e">R51</text>
-<text x="28575" y="20484" class="a">30.9k</text>
-<text x="28454" y="12664" class="e">C3</text>
-<text x="28654" y="12864" class="a">1000uF</text>
-<text x="28441" y="8854" class="e">J7</text>
-<text x="28520" y="9054" class="a">PWR</text>
-<text x="24465" y="12664" class="e">J3</text>
-<text x="24544" y="12864" class="a">PWR</text>
-<text x="15947" y="16574" class="b">GND</text>
-<text x="15792" y="16474" class="c">2</text>
-<text x="16583" y="16474" class="e">U13</text>
-<text x="16624" y="16674" class="a">LOAD</text>
-<text x="16514" y="20284" class="e">J5</text>
-<text x="16593" y="20484" class="a">PWR</text>
-<text x="11971" y="20384" class="b">GND</text>
-<text x="11817" y="20284" class="c">2</text>
-<text x="12607" y="20284" class="e">U14</text>
-<text x="12649" y="20484" class="a">LOAD</text>
-<text x="8615" y="20284" class="e">J14</text>
-<text x="8621" y="20484" class="a">OFF</text>
-<text x="4653" y="20284" class="e">R14</text>
-<text x="4695" y="20484" class="a">100k</text>
-<text x="4587" y="5044" class="e">J1</text>
-<text x="4666" y="5244" class="a">PWR</text>
-<text x="7996" y="28004" class="b">GND</text>
-<text x="7841" y="27904" class="c">2</text>
-<text x="8631" y="27904" class="e">U16</text>
-<text x="8673" y="28104" class="a">LOAD</text>
-<text x="7996" y="24194" class="b">GND</text>
-<text x="7841" y="24094" class="c">2</text>
-<text x="8631" y="24094" class="e">U15</text>
-<text x="8673" y="24294" class="a">LOAD</text>
-<text x="12551" y="27904" class="e">R6</text>
-<text x="12604" y="28104" class="a">10R</text>
-<text x="12551" y="24094" class="e">R5</text>
-<text x="12604" y="24294" class="a">10R</text>
-<text x="4653" y="27904" class="e">C69</text>
-<text x="4695" y="28104" class="a">47uF</text>
-<text x="28507" y="24094" class="e">R61</text>
-<text x="28575" y="24294" class="a">30.9k</text>
-<text x="4653" y="24094" class="e">C59</text>
-<text x="4695" y="24294" class="a">47uF</text>
-<text x="8576" y="5044" class="e">R1</text>
-<text x="8681" y="5244" class="a">100R</text>
-<text x="16527" y="24094" class="e">C5</text>
-<text x="16569" y="24294" class="a">1nF</text>
-<text x="12604" y="8854" class="e">R12</text>
-<text x="12646" y="9054" class="a">100k</text>
-<text x="16580" y="5044" class="e">R11</text>
-<text x="16622" y="5244" class="a">100k</text>
-<text x="11971" y="5398" class="b">D</text>
-<text x="11817" y="5298" class="c">3</text>
-<text x="12554" y="5044" class="e">Q1</text>
-<text x="12672" y="5244" class="a">PMOS</text>
-<text x="28454" y="16474" class="e">R4</text>
+<text x="28454" y="16474" class="f">R4</text>
 <text x="28443" y="16674" class="a">1k</text>
-<text x="8629" y="16474" class="e">R13</text>
-<text x="8670" y="16674" class="a">100k</text>
-<text x="16527" y="27904" class="e">C6</text>
-<text x="16569" y="28104" class="a">1nF</text>
-<text x="7996" y="9208" class="b">D</text>
-<text x="7841" y="9108" class="c">3</text>
-<text x="8578" y="8854" class="e">Q2</text>
-<text x="8697" y="9054" class="a">PMOS</text>
+<text x="12590" y="16474" class="f">J13</text>
+<text x="12596" y="16674" class="a">OFF</text>
+<text x="12590" y="12664" class="f">J17</text>
+<text x="12559" y="12864" class="a">ON</text>
+<text x="4020" y="13018" class="b">D</text>
+<text x="3865" y="12918" class="c">3</text>
+<text x="4603" y="12664" class="f">Q7</text>
+<text x="4721" y="12864" class="a">PMOS</text>
+<text x="16527" y="24094" class="f">C5</text>
+<text x="16569" y="24294" class="a">1nF</text>
 <text x="31850" y="16828" class="b">D</text>
 <text x="31695" y="16728" class="c">3</text>
-<text x="32432" y="16474" class="e">Q4</text>
+<text x="32432" y="16474" class="f">Q4</text>
 <text x="32553" y="16674" class="a">NMOS</text>
-<text x="16566" y="8854" class="e">J12</text>
-<text x="16535" y="9054" class="a">ON</text>
-<text x="16527" y="12664" class="e">C7</text>
+<text x="16514" y="20284" class="f">J5</text>
+<text x="16593" y="20484" class="a">PWR</text>
+<text x="15947" y="16574" class="b">GND</text>
+<text x="15792" y="16474" class="c">2</text>
+<text x="16583" y="16474" class="f">U13</text>
+<text x="16624" y="16674" class="a">LOAD</text>
+<text x="16527" y="12664" class="f">C7</text>
 <text x="16674" y="12864" class="a">470uF</text>
-<text x="4600" y="8854" class="e">R2</text>
-<text x="4705" y="9054" class="a">470R</text>
-<text x="4417" y="4763" class="a">+48V_A</text>
-<text x="3755" y="16793" class="e">DIS3</text>
-<text x="24296" y="19968" class="e">SW5</text>
-<text x="28271" y="20730" class="e">FBK5</text>
-<text x="24296" y="23778" class="e">SW6</text>
-<text x="28271" y="24540" class="e">FBK6</text>
-<text x="32247" y="19968" class="e">FBK5</text>
-<text x="32247" y="23778" class="e">FBK6</text>
-<text x="28271" y="16920" class="e">DIS4</text>
-<text x="31584" y="16285" class="e">GATE4</text>
-<text x="31584" y="16793" class="e">DIS4</text>
-<text x="3755" y="12475" class="e">GATE7</text>
-<text x="16344" y="23778" class="e">SNUB5</text>
-<text x="12369" y="24540" class="e">SNUB5</text>
-<text x="12369" y="23778" class="e">SW5</text>
-<text x="12369" y="28350" class="e">SNUB6</text>
-<text x="12369" y="27588" class="e">SW6</text>
-<text x="16344" y="8538" class="e">GATE2</text>
-<text x="7730" y="8665" class="e">GATE2</text>
-<text x="12369" y="9300" class="e">GATE2</text>
-<text x="11706" y="4855" class="e">GATE1</text>
-<text x="16344" y="5490" class="e">GATE1</text>
-<text x="8393" y="16158" class="e">GATE3</text>
-<text x="8393" y="13110" class="e">GATE7</text>
-<text x="19657" y="24667" class="e">SW6</text>
-<text x="3755" y="16285" class="e">GATE3</text>
-<text x="12369" y="12348" class="e">GATE7</text>
-<text x="12369" y="16158" class="e">GATE3</text>
-<text x="16344" y="27588" class="e">SNUB6</text>
-<text x="4417" y="19968" class="e">GATE4</text>
-<text x="8393" y="19968" class="e">GATE4</text>
-<text x="20320" y="4728" class="e">GATE1</text>
-<text x="32247" y="13110" class="e">DIS3</text>
-<text x="19657" y="21111" class="e">FBK5</text>
-<text x="19657" y="20857" class="e">SW5</text>
-<text x="19657" y="24921" class="e">FBK6</text>
-<text x="16344" y="24575" class="a">GND</text>
-<text x="16527" y="24094" class="e">C5</text>
-<text x="16569" y="24294" class="a">1nF</text>
-<text x="16527" y="27904" class="e">C6</text>
-<text x="16569" y="28104" class="a">1nF</text>
-<text x="4653" y="27904" class="e">C69</text>
+<text x="28441" y="8854" class="f">J7</text>
+<text x="28520" y="9054" class="a">PWR</text>
+<text x="16580" y="5044" class="f">R11</text>
+<text x="16622" y="5244" class="a">100k</text>
+<text x="32430" y="12664" class="f">R3</text>
+<text x="32535" y="12864" class="a">100R</text>
+<text x="32430" y="8854" class="f">R7</text>
+<text x="32535" y="9054" class="a">100R</text>
+<text x="32417" y="5044" class="f">J2</text>
+<text x="32496" y="5244" class="a">PWR</text>
+<text x="16566" y="8854" class="f">J12</text>
+<text x="16535" y="9054" class="a">ON</text>
+<text x="28454" y="12664" class="f">C3</text>
+<text x="28654" y="12864" class="a">1000uF</text>
+<text x="20503" y="8854" class="f">C2</text>
+<text x="20597" y="9054" class="a">22uF</text>
+<text x="23898" y="8954" class="b">GND</text>
+<text x="23743" y="8854" class="c">2</text>
+<text x="24534" y="8854" class="f">U12</text>
+<text x="24576" y="9054" class="a">LOAD</text>
+<text x="24465" y="12664" class="f">J3</text>
+<text x="24544" y="12864" class="a">PWR</text>
+<text x="24468" y="24094" class="f">L6</text>
+<text x="24583" y="24294" class="a">33uH</text>
+<text x="32483" y="24094" class="f">R62</text>
+<text x="32471" y="24294" class="a">10k</text>
+<text x="32483" y="20284" class="f">R52</text>
+<text x="32471" y="20484" class="a">10k</text>
+<text x="28507" y="24094" class="f">R61</text>
+<text x="28575" y="24294" class="a">30.9k</text>
+<text x="28507" y="20284" class="f">R51</text>
+<text x="28575" y="20484" class="a">30.9k</text>
+<text x="19923" y="24956" class="b">FB</text>
+<text x="19768" y="24856" class="c">5</text>
+<text x="20505" y="24094" class="f">U6</text>
+<text x="20978" y="24294" textLength="1185" lengthAdjust="spacingAndGlyphs" class="a">LM2596S-ADJ</text>
+<text x="27874" y="5144" class="b">GND</text>
+<text x="27719" y="5044" class="c">2</text>
+<text x="28510" y="5044" class="f">U11</text>
+<text x="28551" y="5244" class="a">LOAD</text>
+<text x="24478" y="5044" class="f">C1</text>
+<text x="24625" y="5244" class="a">470uF</text>
+<text x="20542" y="5044" class="f">J11</text>
+<text x="20510" y="5244" class="a">ON</text>
+<text x="7996" y="32576" class="b">FB</text>
+<text x="7841" y="32476" class="c">5</text>
+<text x="8734" y="31714" class="f">U8</text>
+<text x="9207" y="31914" textLength="1185" lengthAdjust="spacingAndGlyphs" class="a">LM2596S-ADJ</text>
+<text x="8731" y="35524" class="f">C8</text>
+<text x="8773" y="35724" class="a">1nF</text>
+<text x="4756" y="35524" class="f">R8</text>
+<text x="4809" y="35724" class="a">10R</text>
+<text x="7996" y="28004" class="b">GND</text>
+<text x="7841" y="27904" class="c">2</text>
+<text x="8631" y="27904" class="f">U16</text>
+<text x="8673" y="28104" class="a">LOAD</text>
+<text x="8615" y="20284" class="f">J14</text>
+<text x="8621" y="20484" class="a">OFF</text>
+<text x="7996" y="24194" class="b">GND</text>
+<text x="7841" y="24094" class="c">2</text>
+<text x="8631" y="24094" class="f">U15</text>
+<text x="8673" y="24294" class="a">LOAD</text>
+<text x="4743" y="31714" class="f">J8</text>
+<text x="4822" y="31914" class="a">PWR</text>
+<text x="4653" y="27904" class="f">C69</text>
 <text x="4695" y="28104" class="a">47uF</text>
-<text x="4653" y="24094" class="e">C59</text>
+<text x="16683" y="35524" class="f">C9</text>
+<text x="16724" y="35724" class="a">1nF</text>
+<text x="12551" y="24094" class="f">R5</text>
+<text x="12604" y="24294" class="a">10R</text>
+<text x="12551" y="27904" class="f">R6</text>
+<text x="12604" y="28104" class="a">10R</text>
+<text x="16527" y="27904" class="f">C6</text>
+<text x="16569" y="28104" class="a">1nF</text>
+<text x="16736" y="31714" class="f">R81</text>
+<text x="16803" y="31914" class="a">88.7k</text>
+<text x="12697" y="31714" class="f">L8</text>
+<text x="12812" y="31914" class="a">33uH</text>
+<text x="12707" y="35524" class="f">R9</text>
+<text x="12760" y="35724" class="a">10R</text>
+<text x="4653" y="24094" class="f">C59</text>
 <text x="4695" y="24294" class="a">47uF</text>
-<text x="4417" y="27623" class="a">+5V_B</text>
-<text x="4417" y="24575" class="a">GND</text>
+<text x="4653" y="20284" class="f">R14</text>
+<text x="4695" y="20484" class="a">100k</text>
+<text x="8629" y="12664" class="f">R17</text>
+<text x="8670" y="12864" class="a">100k</text>
+<text x="4020" y="16828" class="b">D</text>
+<text x="3865" y="16728" class="c">3</text>
+<text x="4603" y="16474" class="f">Q3</text>
+<text x="4723" y="16674" class="a">NMOS</text>
+<text x="4587" y="5044" class="f">J1</text>
+<text x="4666" y="5244" class="a">PWR</text>
+<text x="4600" y="8854" class="f">R2</text>
+<text x="4705" y="9054" class="a">470R</text>
+<text x="7996" y="9208" class="b">D</text>
+<text x="7841" y="9108" class="c">3</text>
+<text x="8578" y="8854" class="f">Q2</text>
+<text x="8697" y="9054" class="a">PMOS</text>
+<text x="11971" y="5398" class="b">D</text>
+<text x="11817" y="5298" class="c">3</text>
+<text x="12554" y="5044" class="f">Q1</text>
+<text x="12672" y="5244" class="a">PMOS</text>
+<text x="8576" y="5044" class="f">R1</text>
+<text x="8681" y="5244" class="a">100R</text>
+<text x="11971" y="20384" class="b">GND</text>
+<text x="11817" y="20284" class="c">2</text>
+<text x="12607" y="20284" class="f">U14</text>
+<text x="12649" y="20484" class="a">LOAD</text>
+<text x="8629" y="16474" class="f">R13</text>
+<text x="8670" y="16674" class="a">100k</text>
+<text x="12604" y="8854" class="f">R12</text>
+<text x="12646" y="9054" class="a">100k</text>
+<text x="8393" y="12383" class="a">+48V_E</text>
+<text x="19657" y="24921" class="f">FBK6</text>
+<text x="12369" y="12348" class="f">GATE7</text>
+<text x="16344" y="8538" class="f">GATE2</text>
+<text x="11706" y="4855" class="f">GATE1</text>
+<text x="32247" y="13110" class="f">DIS3</text>
+<text x="12369" y="35208" class="f">SW8</text>
+<text x="12369" y="35970" class="f">SNUB9</text>
+<text x="7730" y="8665" class="f">GATE2</text>
+<text x="12369" y="31398" class="f">SW8</text>
+<text x="19657" y="21111" class="f">FBK5</text>
+<text x="3755" y="12475" class="f">GATE7</text>
+<text x="8393" y="19968" class="f">GATE4</text>
+<text x="12369" y="16158" class="f">GATE3</text>
+<text x="16344" y="27588" class="f">SNUB6</text>
+<text x="16344" y="32160" class="f">FBK8</text>
+<text x="24296" y="19968" class="f">SW5</text>
+<text x="12369" y="28350" class="f">SNUB6</text>
+<text x="12369" y="27588" class="f">SW6</text>
+<text x="12369" y="24540" class="f">SNUB5</text>
+<text x="12369" y="23778" class="f">SW5</text>
+<text x="19657" y="20857" class="f">SW5</text>
+<text x="16344" y="23778" class="f">SNUB5</text>
+<text x="4417" y="19968" class="f">GATE4</text>
+<text x="8393" y="13110" class="f">GATE7</text>
+<text x="32247" y="23778" class="f">FBK6</text>
+<text x="4417" y="35208" class="f">SW8</text>
+<text x="4417" y="35970" class="f">SNUB8</text>
+<text x="28271" y="20730" class="f">FBK5</text>
+<text x="7730" y="32287" class="f">SW8</text>
+<text x="32247" y="19968" class="f">FBK5</text>
+<text x="8393" y="35208" class="f">SNUB8</text>
+<text x="3755" y="16285" class="f">GATE3</text>
+<text x="28271" y="24540" class="f">FBK6</text>
+<text x="7730" y="32541" class="f">FBK8</text>
+<text x="16344" y="5490" class="f">GATE1</text>
+<text x="24296" y="23778" class="f">SW6</text>
+<text x="3755" y="16793" class="f">DIS3</text>
+<text x="8393" y="16158" class="f">GATE3</text>
+<text x="28271" y="16920" class="f">DIS4</text>
+<text x="31584" y="16793" class="f">DIS4</text>
+<text x="31584" y="16285" class="f">GATE4</text>
+<text x="12369" y="9300" class="f">GATE2</text>
+<text x="19657" y="24667" class="f">SW6</text>
+<text x="20320" y="4728" class="f">GATE1</text>
+<text x="20320" y="31398" class="f">FBK8</text>
+<text x="16344" y="35208" class="f">SNUB9</text>
+<text x="16527" y="24094" class="f">C5</text>
+<text x="16569" y="24294" class="a">1nF</text>
+<text x="16527" y="27904" class="f">C6</text>
+<text x="16569" y="28104" class="a">1nF</text>
+<text x="16736" y="31714" class="f">R81</text>
+<text x="16803" y="31914" class="a">88.7k</text>
+<text x="12697" y="31714" class="f">L8</text>
+<text x="12812" y="31914" class="a">33uH</text>
+<text x="16683" y="35524" class="f">C9</text>
+<text x="16724" y="35724" class="a">1nF</text>
+<text x="4653" y="24094" class="f">C59</text>
+<text x="4695" y="24294" class="a">47uF</text>
+<text x="4653" y="20284" class="f">R14</text>
+<text x="4695" y="20484" class="a">100k</text>
 <text x="7730" y="27750" class="a">+5V_B</text>
+<text x="8631" y="27904" class="f">U16</text>
+<text x="8673" y="28104" class="a">LOAD</text>
+<text x="7996" y="28004" class="b">GND</text>
+<text x="7841" y="27904" class="c">2</text>
+<text x="7730" y="28004" class="a">GND</text>
+<text x="7730" y="32068" textLength="459" lengthAdjust="spacingAndGlyphs" class="a">-12V</text>
+<text x="8734" y="31714" class="f">U8</text>
+<text x="9207" y="31914" textLength="1185" lengthAdjust="spacingAndGlyphs" class="a">LM2596S-ADJ</text>
+<text x="7996" y="32576" class="b">FB</text>
+<text x="7841" y="32476" class="c">5</text>
+<text x="7730" y="31560" class="a">+12V_F</text>
+<text x="7730" y="31814" textLength="459" lengthAdjust="spacingAndGlyphs" class="a">-12V</text>
+<text x="8731" y="35524" class="f">C8</text>
+<text x="8773" y="35724" class="a">1nF</text>
+<text x="8393" y="20765" class="a">GND</text>
 <text x="7730" y="23940" class="a">+5V_A</text>
 <text x="7730" y="24194" class="a">GND</text>
-<text x="8631" y="24094" class="e">U15</text>
+<text x="8615" y="20284" class="f">J14</text>
+<text x="8621" y="20484" class="a">OFF</text>
+<text x="8631" y="24094" class="f">U15</text>
 <text x="8673" y="24294" class="a">LOAD</text>
 <text x="7996" y="24194" class="b">GND</text>
 <text x="7841" y="24094" class="c">2</text>
-<text x="8631" y="27904" class="e">U16</text>
-<text x="8673" y="28104" class="a">LOAD</text>
-<text x="15682" y="16574" class="a">GND</text>
-<text x="16344" y="20003" class="a">+24V</text>
-<text x="16583" y="16474" class="e">U13</text>
-<text x="16624" y="16674" class="a">LOAD</text>
-<text x="15947" y="16574" class="b">GND</text>
-<text x="15792" y="16474" class="c">2</text>
-<text x="15682" y="16320" class="a">+12V_C</text>
-<text x="16514" y="20284" class="e">J5</text>
-<text x="16593" y="20484" class="a">PWR</text>
-<text x="12607" y="20284" class="e">U14</text>
-<text x="12649" y="20484" class="a">LOAD</text>
-<text x="11971" y="20384" class="b">GND</text>
-<text x="11817" y="20284" class="c">2</text>
-<text x="16344" y="20765" class="a">GND</text>
-<text x="11706" y="20130" class="a">+12V_D</text>
-<text x="4417" y="23813" class="a">+5V_A</text>
-<text x="8393" y="20765" class="a">GND</text>
-<text x="8615" y="20284" class="e">J14</text>
-<text x="8621" y="20484" class="a">OFF</text>
-<text x="4417" y="20765" class="a">GND</text>
-<text x="4653" y="20284" class="e">R14</text>
-<text x="4695" y="20484" class="a">100k</text>
-<text x="4417" y="9335" class="a">+48V_BF</text>
-<text x="4417" y="8573" class="a">+48V_B</text>
-<text x="4587" y="5044" class="e">J1</text>
-<text x="4666" y="5244" class="a">PWR</text>
-<text x="4417" y="4763" class="a">+48V_A</text>
-<text x="4417" y="5525" class="a">GND</text>
-<text x="4600" y="8854" class="e">R2</text>
-<text x="4705" y="9054" class="a">470R</text>
-<text x="16344" y="9335" class="a">GND</text>
-<text x="16344" y="12383" class="a">+48V_EF</text>
-<text x="16527" y="12664" class="e">C7</text>
-<text x="16674" y="12864" class="a">470uF</text>
-<text x="16566" y="8854" class="e">J12</text>
-<text x="16535" y="9054" class="a">ON</text>
-<text x="16344" y="13145" class="a">GND</text>
-<text x="8393" y="5525" class="a">+48V_AF</text>
-<text x="8578" y="8854" class="e">Q2</text>
+<text x="4417" y="27623" class="a">+5V_B</text>
+<text x="4417" y="28385" class="a">GND</text>
+<text x="4417" y="31433" class="a">+12V_F</text>
+<text x="4743" y="31714" class="f">J8</text>
+<text x="4822" y="31914" class="a">PWR</text>
+<text x="4653" y="27904" class="f">C69</text>
+<text x="4695" y="28104" class="a">47uF</text>
+<text x="8578" y="8854" class="f">Q2</text>
 <text x="8697" y="9054" class="a">PMOS</text>
 <text x="7996" y="9208" class="b">D</text>
 <text x="7841" y="9108" class="c">3</text>
-<text x="8393" y="4763" class="a">+48V_A</text>
 <text x="7730" y="8954" class="a">+48V_B</text>
-<text x="7730" y="9208" class="a">+48V_BF</text>
-<text x="8576" y="5044" class="e">R1</text>
-<text x="8681" y="5244" class="a">100R</text>
-<text x="11706" y="5144" class="a">+48V_A</text>
-<text x="11706" y="5398" class="a">+48V_AF</text>
-<text x="12369" y="8573" class="a">+48V_B</text>
-<text x="12604" y="8854" class="e">R12</text>
+<text x="12604" y="8854" class="f">R12</text>
 <text x="12646" y="9054" class="a">100k</text>
-<text x="16344" y="4763" class="a">+48V_A</text>
-<text x="16580" y="5044" class="e">R11</text>
-<text x="16622" y="5244" class="a">100k</text>
-<text x="12554" y="5044" class="e">Q1</text>
+<text x="12369" y="8573" class="a">+48V_B</text>
+<text x="7730" y="9208" class="a">+48V_BF</text>
+<text x="8393" y="12383" class="a">+48V_E</text>
+<text x="8629" y="16474" class="f">R13</text>
+<text x="8670" y="16674" class="a">100k</text>
+<text x="8629" y="12664" class="f">R17</text>
+<text x="8670" y="12864" class="a">100k</text>
+<text x="3755" y="16574" class="a">GND</text>
+<text x="4603" y="16474" class="f">Q3</text>
+<text x="4723" y="16674" class="a">NMOS</text>
+<text x="4020" y="16828" class="b">D</text>
+<text x="3865" y="16728" class="c">3</text>
+<text x="4417" y="8573" class="a">+48V_B</text>
+<text x="4587" y="5044" class="f">J1</text>
+<text x="4666" y="5244" class="a">PWR</text>
+<text x="4417" y="4763" class="a">+48V_A</text>
+<text x="4417" y="9335" class="a">+48V_BF</text>
+<text x="4417" y="5525" class="a">GND</text>
+<text x="4600" y="8854" class="f">R2</text>
+<text x="4705" y="9054" class="a">470R</text>
+<text x="11706" y="5144" class="a">+48V_A</text>
+<text x="8393" y="4763" class="a">+48V_A</text>
+<text x="11706" y="5398" class="a">+48V_AF</text>
+<text x="12554" y="5044" class="f">Q1</text>
 <text x="12672" y="5244" class="a">PMOS</text>
 <text x="11971" y="5398" class="b">D</text>
 <text x="11817" y="5298" class="c">3</text>
-<text x="8393" y="12383" class="a">+48V_E</text>
-<text x="8629" y="16474" class="e">R13</text>
-<text x="8670" y="16674" class="a">100k</text>
-<text x="8629" y="12664" class="e">R17</text>
-<text x="8670" y="12864" class="a">100k</text>
+<text x="8576" y="5044" class="f">R1</text>
+<text x="8681" y="5244" class="a">100R</text>
+<text x="8393" y="5525" class="a">+48V_AF</text>
+<text x="12607" y="20284" class="f">U14</text>
+<text x="12649" y="20484" class="a">LOAD</text>
+<text x="11971" y="20384" class="b">GND</text>
+<text x="11817" y="20284" class="c">2</text>
+<text x="11706" y="20130" class="a">+12V_D</text>
+<text x="8393" y="16955" class="a">GND</text>
+<text x="12369" y="16955" class="a">GND</text>
+<text x="11706" y="20384" class="a">GND</text>
+<text x="12590" y="16474" class="f">J13</text>
+<text x="12596" y="16674" class="a">OFF</text>
+<text x="12590" y="12664" class="f">J17</text>
+<text x="12559" y="12864" class="a">ON</text>
 <text x="3755" y="12764" class="a">+48V_E</text>
-<text x="4603" y="12664" class="e">Q7</text>
+<text x="4603" y="12664" class="f">Q7</text>
 <text x="4721" y="12864" class="a">PMOS</text>
 <text x="4020" y="13018" class="b">D</text>
 <text x="3865" y="12918" class="c">3</text>
 <text x="3755" y="13018" class="a">+48V_EF</text>
-<text x="12590" y="12664" class="e">J17</text>
-<text x="12559" y="12864" class="a">ON</text>
-<text x="12590" y="16474" class="e">J13</text>
-<text x="12596" y="16674" class="a">OFF</text>
-<text x="12369" y="13145" class="a">GND</text>
-<text x="4603" y="16474" class="e">Q3</text>
-<text x="4723" y="16674" class="a">NMOS</text>
-<text x="4020" y="16828" class="b">D</text>
-<text x="3865" y="16728" class="c">3</text>
-<text x="20558" y="12664" class="e">U17</text>
+<text x="24296" y="16955" class="a">GND</text>
+<text x="24296" y="12383" class="a">+12V_C</text>
+<text x="24296" y="16193" class="a">+12V_D</text>
+<text x="24296" y="20765" class="a">+5V_A</text>
+<text x="19657" y="20130" class="a">+24V</text>
+<text x="16344" y="20003" class="a">+24V</text>
+<text x="16514" y="20284" class="f">J5</text>
+<text x="16593" y="20484" class="a">PWR</text>
+<text x="19657" y="20638" class="a">GND</text>
+<text x="15682" y="16320" class="a">+12V_C</text>
+<text x="16583" y="16474" class="f">U13</text>
+<text x="16624" y="16674" class="a">LOAD</text>
+<text x="15947" y="16574" class="b">GND</text>
+<text x="15792" y="16474" class="c">2</text>
+<text x="16527" y="12664" class="f">C7</text>
+<text x="16674" y="12864" class="a">470uF</text>
+<text x="16344" y="12383" class="a">+48V_EF</text>
+<text x="15682" y="16574" class="a">GND</text>
+<text x="20490" y="16474" class="f">J4</text>
+<text x="20569" y="16674" class="a">PWR</text>
+<text x="19657" y="12764" class="a">GND</text>
+<text x="20320" y="16193" class="a">+12V_D</text>
+<text x="19657" y="12510" class="a">+48V_EF</text>
+<text x="20558" y="12664" class="f">U17</text>
 <text x="20600" y="12864" class="a">LOAD</text>
 <text x="19923" y="12764" class="b">GND</text>
 <text x="19768" y="12664" class="c">2</text>
-<text x="20320" y="8573" class="a">+48V_BF</text>
-<text x="20320" y="9335" class="a">GND</text>
-<text x="20503" y="8854" class="e">C2</text>
-<text x="20597" y="9054" class="a">22uF</text>
-<text x="19657" y="12764" class="a">GND</text>
-<text x="19657" y="12510" class="a">+48V_EF</text>
-<text x="20320" y="5525" class="a">GND</text>
-<text x="20542" y="5044" class="e">J11</text>
-<text x="20510" y="5244" class="a">ON</text>
-<text x="23633" y="8700" class="a">+48V_BF</text>
-<text x="24478" y="5044" class="e">C1</text>
-<text x="24625" y="5244" class="a">470uF</text>
-<text x="24296" y="4763" class="a">+48V_AF</text>
-<text x="24534" y="8854" class="e">U12</text>
-<text x="24576" y="9054" class="a">LOAD</text>
-<text x="32247" y="9335" class="a">+48V_EF</text>
-<text x="32247" y="12383" class="a">+12V_C</text>
-<text x="32430" y="12664" class="e">R3</text>
-<text x="32535" y="12864" class="a">100R</text>
-<text x="32430" y="8854" class="e">R7</text>
-<text x="32535" y="9054" class="a">100R</text>
-<text x="32417" y="5044" class="e">J2</text>
-<text x="32496" y="5244" class="a">PWR</text>
-<text x="28510" y="5044" class="e">U11</text>
-<text x="28551" y="5244" class="a">LOAD</text>
-<text x="32247" y="4763" class="a">+48V_B</text>
-<text x="27609" y="4890" class="a">+48V_AF</text>
-<text x="28271" y="12383" class="a">+12V_C</text>
-<text x="28454" y="12664" class="e">C3</text>
-<text x="28654" y="12864" class="a">1000uF</text>
-<text x="28441" y="8854" class="e">J7</text>
-<text x="28520" y="9054" class="a">PWR</text>
-<text x="24296" y="12383" class="a">+12V_C</text>
-<text x="24465" y="12664" class="e">J3</text>
-<text x="24544" y="12864" class="a">PWR</text>
-<text x="19657" y="20384" class="a">GND</text>
-<text x="19657" y="20130" class="a">+24V</text>
-<text x="20505" y="20284" class="e">U5</text>
+<text x="20320" y="16955" class="a">GND</text>
+<text x="20711" y="31714" class="f">R82</text>
+<text x="20700" y="31914" class="a">10k</text>
+<text x="20320" y="32195" textLength="459" lengthAdjust="spacingAndGlyphs" class="a">-12V</text>
+<text x="24687" y="31714" class="f">C89</text>
+<text x="24729" y="31914" class="a">47uF</text>
+<text x="24296" y="32195" textLength="459" lengthAdjust="spacingAndGlyphs" class="a">-12V</text>
+<text x="24468" y="20284" class="f">L5</text>
+<text x="24583" y="20484" class="a">33uH</text>
+<text x="24478" y="16474" class="f">C4</text>
+<text x="24678" y="16674" class="a">1000uF</text>
+<text x="20505" y="20284" class="f">U5</text>
 <text x="20978" y="20484" textLength="1185" lengthAdjust="spacingAndGlyphs" class="a">LM2596S-ADJ</text>
 <text x="19923" y="21146" class="b">FB</text>
 <text x="19768" y="21046" class="c">5</text>
-<text x="24296" y="16955" class="a">GND</text>
-<text x="20490" y="16474" class="e">J4</text>
-<text x="20569" y="16674" class="a">PWR</text>
-<text x="24296" y="16193" class="a">+12V_D</text>
-<text x="24478" y="16474" class="e">C4</text>
-<text x="24678" y="16674" class="a">1000uF</text>
-<text x="20320" y="16193" class="a">+12V_D</text>
+<text x="19657" y="24448" class="a">GND</text>
 <text x="19657" y="23940" class="a">+24V</text>
-<text x="19657" y="24194" class="a">GND</text>
-<text x="20505" y="24094" class="e">U6</text>
-<text x="20978" y="24294" textLength="1185" lengthAdjust="spacingAndGlyphs" class="a">LM2596S-ADJ</text>
-<text x="19923" y="24956" class="b">FB</text>
-<text x="19768" y="24856" class="c">5</text>
-<text x="24296" y="20765" class="a">+5V_A</text>
-<text x="24468" y="24094" class="e">L6</text>
-<text x="24583" y="24294" class="a">33uH</text>
-<text x="24468" y="20284" class="e">L5</text>
-<text x="24583" y="20484" class="a">33uH</text>
-<text x="24296" y="24575" class="a">+5V_B</text>
-<text x="32247" y="20765" class="a">GND</text>
-<text x="32483" y="24094" class="e">R62</text>
-<text x="32471" y="24294" class="a">10k</text>
-<text x="32483" y="20284" class="e">R52</text>
-<text x="32471" y="20484" class="a">10k</text>
-<text x="32247" y="24575" class="a">GND</text>
-<text x="28454" y="16474" class="e">R4</text>
+<text x="28454" y="16474" class="f">R4</text>
 <text x="28443" y="16674" class="a">1k</text>
 <text x="28271" y="16193" class="a">+12V_D</text>
 <text x="31584" y="16574" class="a">GND</text>
-<text x="32432" y="16474" class="e">Q4</text>
+<text x="32432" y="16474" class="f">Q4</text>
 <text x="32553" y="16674" class="a">NMOS</text>
 <text x="31850" y="16828" class="b">D</text>
 <text x="31695" y="16728" class="c">3</text>
-<text x="28271" y="20003" class="a">+5V_A</text>
-<text x="28271" y="23813" class="a">+5V_B</text>
-<text x="28507" y="24094" class="e">R61</text>
+<text x="32483" y="24094" class="f">R62</text>
+<text x="32471" y="24294" class="a">10k</text>
+<text x="32483" y="20284" class="f">R52</text>
+<text x="32471" y="20484" class="a">10k</text>
+<text x="28507" y="24094" class="f">R61</text>
 <text x="28575" y="24294" class="a">30.9k</text>
-<text x="28507" y="20284" class="e">R51</text>
+<text x="28507" y="20284" class="f">R51</text>
 <text x="28575" y="20484" class="a">30.9k</text>
+<text x="28271" y="23813" class="a">+5V_B</text>
+<text x="20505" y="24094" class="f">U6</text>
+<text x="20978" y="24294" textLength="1185" lengthAdjust="spacingAndGlyphs" class="a">LM2596S-ADJ</text>
+<text x="19923" y="24956" class="b">FB</text>
+<text x="19768" y="24856" class="c">5</text>
+<text x="24296" y="24575" class="a">+5V_B</text>
+<text x="24468" y="24094" class="f">L6</text>
+<text x="24583" y="24294" class="a">33uH</text>
+<text x="24296" y="4763" class="a">+48V_AF</text>
+<text x="27609" y="4890" class="a">+48V_AF</text>
+<text x="27609" y="5144" class="a">GND</text>
+<text x="28510" y="5044" class="f">U11</text>
+<text x="28551" y="5244" class="a">LOAD</text>
+<text x="27874" y="5144" class="b">GND</text>
+<text x="27719" y="5044" class="c">2</text>
+<text x="24478" y="5044" class="f">C1</text>
+<text x="24625" y="5244" class="a">470uF</text>
+<text x="20542" y="5044" class="f">J11</text>
+<text x="20510" y="5244" class="a">ON</text>
+<text x="20320" y="8573" class="a">+48V_BF</text>
+<text x="16566" y="8854" class="f">J12</text>
+<text x="16535" y="9054" class="a">ON</text>
+<text x="16580" y="5044" class="f">R11</text>
+<text x="16622" y="5244" class="a">100k</text>
+<text x="16344" y="4763" class="a">+48V_A</text>
+<text x="16344" y="9335" class="a">GND</text>
+<text x="32247" y="9335" class="a">+48V_EF</text>
+<text x="32247" y="12383" class="a">+12V_C</text>
+<text x="32430" y="12664" class="f">R3</text>
+<text x="32535" y="12864" class="a">100R</text>
+<text x="32430" y="8854" class="f">R7</text>
+<text x="32535" y="9054" class="a">100R</text>
+<text x="32247" y="4763" class="a">+48V_B</text>
+<text x="32417" y="5044" class="f">J2</text>
+<text x="32496" y="5244" class="a">PWR</text>
+<text x="32247" y="8573" class="a">+48V_E</text>
+<text x="28441" y="8854" class="f">J7</text>
+<text x="28520" y="9054" class="a">PWR</text>
+<text x="28271" y="12383" class="a">+12V_C</text>
+<text x="28454" y="12664" class="f">C3</text>
+<text x="28654" y="12864" class="a">1000uF</text>
+<text x="28271" y="8573" class="a">+48V_E</text>
+<text x="20503" y="8854" class="f">C2</text>
+<text x="20597" y="9054" class="a">22uF</text>
+<text x="24534" y="8854" class="f">U12</text>
+<text x="24576" y="9054" class="a">LOAD</text>
+<text x="23898" y="8954" class="b">GND</text>
+<text x="23743" y="8854" class="c">2</text>
+<text x="24465" y="12664" class="f">J3</text>
+<text x="24544" y="12864" class="a">PWR</text>
+<text x="23633" y="8700" class="a">+48V_BF</text>
+<text x="23633" y="8954" class="a">GND</text>
 </g>
 <g transform="rotate(-90) scale(1.15 1)">
-<text x="-8007" y="23332" class="c">2</text>
-<text x="-4594" y="23432" class="b">Pin_2</text>
-<text x="-4694" y="23332" class="c">2</text>
-<text x="-4694" y="27904" class="c">2</text>
-<text x="-17946" y="27904" class="c">2</text>
-<text x="-11320" y="9616" class="c">2</text>
-<text x="-17946" y="37048" class="c">2</text>
-<text x="-11220" y="14288" class="b">Pin_2</text>
-<text x="-11320" y="14188" class="c">2</text>
-<text x="-14533" y="14288" class="b">Pin_2</text>
-<text x="-14633" y="14188" class="c">2</text>
-<text x="-11320" y="37048" class="c">2</text>
-<text x="-21259" y="37048" class="c">2</text>
-<text x="-21259" y="27904" class="c">2</text>
 <text x="-14533" y="23432" class="b">Pin_2</text>
 <text x="-14633" y="23332" class="c">2</text>
+<text x="-27885" y="23332" class="c">2</text>
+<text x="-27885" y="27904" class="c">2</text>
+<text x="-17946" y="27904" class="c">2</text>
 <text x="-14633" y="27904" class="c">2</text>
+<text x="-14633" y="32476" class="c">2</text>
+<text x="-14533" y="14288" class="b">Pin_2</text>
+<text x="-14633" y="14188" class="c">2</text>
+<text x="-11220" y="14288" class="b">Pin_2</text>
+<text x="-11320" y="14188" class="c">2</text>
+<text x="-21259" y="18760" class="c">2</text>
+<text x="-17846" y="18860" class="b">Pin_2</text>
+<text x="-17946" y="18760" class="c">2</text>
+<text x="-11320" y="18760" class="c">2</text>
+<text x="-7907" y="32576" class="b">Pin_2</text>
+<text x="-8007" y="32476" class="c">2</text>
+<text x="-4694" y="18760" class="c">2</text>
+<text x="-11320" y="37048" class="c">2</text>
 <text x="-8007" y="37048" class="c">2</text>
 <text x="-4594" y="37148" class="b">Pin_2</text>
 <text x="-4694" y="37048" class="c">2</text>
-<text x="-17946" y="32476" class="c">2</text>
-<text x="-11320" y="32476" class="c">2</text>
-<text x="-7907" y="32576" class="b">Pin_2</text>
-<text x="-8007" y="32476" class="c">2</text>
-<text x="-11220" y="28004" class="b">Pin_2</text>
-<text x="-11320" y="27904" class="c">2</text>
-<text x="-17846" y="18860" class="b">Pin_2</text>
-<text x="-17946" y="18760" class="c">2</text>
-<text x="-17846" y="9716" class="b">Pin_2</text>
-<text x="-17946" y="9616" class="c">2</text>
-<text x="-17946" y="5044" class="c">2</text>
-<text x="-4594" y="5144" class="b">Pin_2</text>
-<text x="-4694" y="5044" class="c">2</text>
-<text x="-24572" y="14188" class="c">2</text>
-<text x="-21259" y="14188" class="c">2</text>
-<text x="-24572" y="5044" class="c">2</text>
-<text x="-21259" y="32476" class="c">2</text>
-<text x="-21259" y="5044" class="c">2</text>
-<text x="-4694" y="9616" class="c">2</text>
-<text x="-21259" y="18760" class="c">2</text>
-<text x="-8007" y="14188" class="c">2</text>
-<text x="-4694" y="18760" class="c">2</text>
-<text x="-14633" y="32476" class="c">2</text>
-<text x="-14633" y="9616" class="c">2</text>
-<text x="-24572" y="18760" class="c">2</text>
 <text x="-7907" y="18860" class="b">Pin_2</text>
 <text x="-8007" y="18760" class="c">2</text>
-<text x="-11320" y="18760" class="c">2</text>
+<text x="-11320" y="32476" class="c">2</text>
+<text x="-8007" y="23332" class="c">2</text>
+<text x="-11220" y="28004" class="b">Pin_2</text>
+<text x="-11320" y="27904" class="c">2</text>
+<text x="-21259" y="27904" class="c">2</text>
+<text x="-21259" y="37048" class="c">2</text>
+<text x="-17946" y="37048" class="c">2</text>
+<text x="-21259" y="32476" class="c">2</text>
+<text x="-17946" y="32476" class="c">2</text>
+<text x="-4694" y="27904" class="c">2</text>
+<text x="-4594" y="23432" class="b">Pin_2</text>
+<text x="-4694" y="23332" class="c">2</text>
+<text x="-31198" y="9616" class="c">2</text>
+<text x="-31198" y="5044" class="c">2</text>
+<text x="-17846" y="9716" class="b">Pin_2</text>
+<text x="-17946" y="9616" class="c">2</text>
+<text x="-27785" y="5144" class="b">Pin_2</text>
+<text x="-27885" y="5044" class="c">2</text>
+<text x="-24572" y="5044" class="c">2</text>
+<text x="-31198" y="18760" class="c">2</text>
+<text x="-21259" y="14188" class="c">2</text>
+<text x="-24572" y="14188" class="c">2</text>
+<text x="-24572" y="18760" class="c">2</text>
+<text x="-27885" y="18760" class="c">2</text>
+<text x="-27885" y="14188" class="c">2</text>
+<text x="-31198" y="14188" class="c">2</text>
+<text x="-21259" y="5044" class="c">2</text>
+<text x="-17946" y="5044" class="c">2</text>
+<text x="-11320" y="9616" class="c">2</text>
+<text x="-4594" y="5144" class="b">Pin_2</text>
+<text x="-4694" y="5044" class="c">2</text>
 <text x="-8007" y="5044" class="c">2</text>
-<text x="-4042" y="5144" class="b">+48V_A</text>
-<text x="-4086" y="5044" class="c">1</text>
+<text x="-4694" y="9616" class="c">2</text>
+<text x="-14633" y="9616" class="c">2</text>
+<text x="-8007" y="14188" class="c">2</text>
+<text x="-10668" y="9716" class="b">+48V_E</text>
+<text x="-10712" y="9616" class="c">1</text>
+<text x="-21270" y="18860" class="b">GND</text>
+<text x="-21314" y="18760" class="c">1</text>
 <text x="-24583" y="18860" class="b">GND</text>
 <text x="-24627" y="18760" class="c">1</text>
-<text x="-21259" y="18760" class="c">2</text>
-<text x="-24572" y="18760" class="c">2</text>
-<text x="-24572" y="5044" class="c">2</text>
-<text x="-21259" y="5044" class="c">2</text>
-<text x="-23920" y="5144" class="b">+5V_B</text>
-<text x="-23964" y="5044" class="c">1</text>
-<text x="-24583" y="5144" class="b">GND</text>
-<text x="-24627" y="5044" class="c">1</text>
+<text x="-27233" y="18860" class="b">GND</text>
+<text x="-27277" y="18760" class="c">1</text>
+<text x="-27896" y="14288" class="b">GND</text>
+<text x="-27940" y="14188" class="c">1</text>
+<text x="-31209" y="18860" class="b">GND</text>
+<text x="-31253" y="18760" class="c">1</text>
+<text x="-20607" y="5144" class="b">+5V_A</text>
+<text x="-20651" y="5044" class="c">1</text>
+<text x="-21270" y="5144" class="b">GND</text>
+<text x="-21314" y="5044" class="c">1</text>
 <text x="-24030" y="8954" class="b">+5V_B</text>
 <text x="-24075" y="8854" class="c">1</text>
+<text x="-24251" y="8954" class="b">GND</text>
+<text x="-24296" y="8854" class="c">1</text>
+<text x="-27785" y="8954" textLength="459" lengthAdjust="spacingAndGlyphs" class="b">-12V</text>
+<text x="-27830" y="8854" class="c">1</text>
+<text x="-27343" y="8954" class="b">+12V_F</text>
+<text x="-27388" y="8854" class="c">1</text>
+<text x="-27564" y="8954" textLength="459" lengthAdjust="spacingAndGlyphs" class="b">-12V</text>
+<text x="-27609" y="8854" class="c">1</text>
+<text x="-31209" y="9716" class="b">GND</text>
+<text x="-31253" y="9616" class="c">1</text>
+<text x="-17957" y="9716" class="b">GND</text>
+<text x="-18001" y="9616" class="c">1</text>
 <text x="-20717" y="8954" class="b">+5V_A</text>
 <text x="-20762" y="8854" class="c">1</text>
 <text x="-20938" y="8954" class="b">GND</text>
 <text x="-20983" y="8854" class="c">1</text>
-<text x="-24251" y="8954" class="b">GND</text>
-<text x="-24296" y="8854" class="c">1</text>
-<text x="-14312" y="18098" class="b">GND</text>
-<text x="-14357" y="17998" class="c">1</text>
-<text x="-17294" y="18860" class="b">+24V</text>
-<text x="-17338" y="18760" class="c">1</text>
-<text x="-14091" y="18098" class="b">+12V_C</text>
-<text x="-14136" y="17998" class="c">1</text>
-<text x="-17846" y="18860" class="b">Pin_2</text>
-<text x="-17946" y="18760" class="c">2</text>
-<text x="-17625" y="13526" class="b">GND</text>
-<text x="-17670" y="13426" class="c">1</text>
-<text x="-17404" y="13526" class="b">+12V_D</text>
-<text x="-17449" y="13426" class="c">1</text>
-<text x="-20607" y="5144" class="b">+5V_A</text>
-<text x="-20651" y="5044" class="c">1</text>
-<text x="-17957" y="9716" class="b">GND</text>
-<text x="-18001" y="9616" class="c">1</text>
 <text x="-17846" y="9716" class="b">Pin_2</text>
 <text x="-17946" y="9616" class="c">2</text>
-<text x="-17957" y="5144" class="b">GND</text>
-<text x="-18001" y="5044" class="c">1</text>
-<text x="-17946" y="5044" class="c">2</text>
-<text x="-8017" y="5144" class="b">+48V_BF</text>
-<text x="-8062" y="5044" class="c">1</text>
+<text x="-23920" y="5144" class="b">+5V_B</text>
+<text x="-23964" y="5044" class="c">1</text>
+<text x="-24583" y="5144" class="b">GND</text>
+<text x="-24627" y="5044" class="c">1</text>
+<text x="-27233" y="5144" class="b">+12V_F</text>
+<text x="-27277" y="5044" class="c">1</text>
+<text x="-27785" y="5144" class="b">Pin_2</text>
+<text x="-27885" y="5044" class="c">2</text>
+<text x="-27896" y="5144" class="b">GND</text>
+<text x="-27940" y="5044" class="c">1</text>
+<text x="-7686" y="8954" class="b">+48V_B</text>
+<text x="-7730" y="8854" class="c">1</text>
+<text x="-8007" y="14188" class="c">2</text>
+<text x="-7355" y="14288" class="b">+48V_B</text>
+<text x="-7399" y="14188" class="c">1</text>
+<text x="-7907" y="8954" class="b">+48V_BF</text>
+<text x="-7951" y="8854" class="c">1</text>
+<text x="-10668" y="9716" class="b">+48V_E</text>
+<text x="-10712" y="9616" class="c">1</text>
+<text x="-14633" y="9616" class="c">2</text>
+<text x="-11320" y="9616" class="c">2</text>
+<text x="-14312" y="4382" class="b">GND</text>
+<text x="-14357" y="4282" class="c">1</text>
 <text x="-7355" y="5144" class="b">+48V_B</text>
 <text x="-7399" y="5044" class="c">1</text>
 <text x="-4594" y="5144" class="b">Pin_2</text>
 <text x="-4694" y="5044" class="c">2</text>
 <text x="-4042" y="5144" class="b">+48V_A</text>
 <text x="-4086" y="5044" class="c">1</text>
+<text x="-8017" y="5144" class="b">+48V_BF</text>
+<text x="-8062" y="5044" class="c">1</text>
 <text x="-4704" y="5144" class="b">GND</text>
 <text x="-4749" y="5044" class="c">1</text>
 <text x="-8007" y="5044" class="c">2</text>
-<text x="-8017" y="18860" class="b">GND</text>
-<text x="-8062" y="18760" class="c">1</text>
-<text x="-10668" y="18860" class="b">+48V_EF</text>
-<text x="-10712" y="18760" class="c">1</text>
-<text x="-11320" y="18760" class="c">2</text>
-<text x="-7907" y="18860" class="b">Pin_2</text>
-<text x="-8007" y="18760" class="c">2</text>
-<text x="-11330" y="18860" class="b">GND</text>
-<text x="-11375" y="18760" class="c">1</text>
-<text x="-4704" y="9716" class="b">+48V_AF</text>
-<text x="-4749" y="9616" class="c">1</text>
-<text x="-4042" y="9716" class="b">+48V_A</text>
-<text x="-4086" y="9616" class="c">1</text>
-<text x="-7686" y="8954" class="b">+48V_B</text>
-<text x="-7730" y="8854" class="c">1</text>
-<text x="-7907" y="8954" class="b">+48V_BF</text>
-<text x="-7951" y="8854" class="c">1</text>
-<text x="-4694" y="9616" class="c">2</text>
 <text x="-4373" y="13526" class="b">+48V_A</text>
 <text x="-4417" y="13426" class="c">1</text>
+<text x="-4042" y="9716" class="b">+48V_A</text>
+<text x="-4086" y="9616" class="c">1</text>
 <text x="-4594" y="13526" class="b">+48V_AF</text>
 <text x="-4638" y="13426" class="c">1</text>
-<text x="-7355" y="14288" class="b">+48V_B</text>
-<text x="-7399" y="14188" class="c">1</text>
-<text x="-8007" y="14188" class="c">2</text>
-<text x="-4042" y="18860" class="b">+48V_A</text>
-<text x="-4086" y="18760" class="c">1</text>
-<text x="-4694" y="18760" class="c">2</text>
-<text x="-10668" y="9716" class="b">+48V_E</text>
-<text x="-10712" y="9616" class="c">1</text>
-<text x="-14633" y="9616" class="c">2</text>
-<text x="-11320" y="9616" class="c">2</text>
+<text x="-4694" y="9616" class="c">2</text>
+<text x="-4704" y="9716" class="b">+48V_AF</text>
+<text x="-4749" y="9616" class="c">1</text>
+<text x="-17404" y="13526" class="b">+12V_D</text>
+<text x="-17449" y="13426" class="c">1</text>
+<text x="-14643" y="9716" class="b">GND</text>
+<text x="-14688" y="9616" class="c">1</text>
+<text x="-14643" y="14288" class="b">GND</text>
+<text x="-14688" y="14188" class="c">1</text>
+<text x="-17625" y="13526" class="b">GND</text>
+<text x="-17670" y="13426" class="c">1</text>
+<text x="-14533" y="14288" class="b">Pin_2</text>
+<text x="-14633" y="14188" class="c">2</text>
+<text x="-11330" y="14288" class="b">GND</text>
+<text x="-11375" y="14188" class="c">1</text>
 <text x="-10999" y="4382" class="b">+48V_E</text>
 <text x="-11043" y="4282" class="c">1</text>
 <text x="-11220" y="4382" class="b">+48V_EF</text>
 <text x="-11264" y="4282" class="c">1</text>
-<text x="-11220" y="14288" class="b">Pin_2</text>
-<text x="-11320" y="14188" class="c">2</text>
-<text x="-14533" y="14288" class="b">Pin_2</text>
-<text x="-14633" y="14188" class="c">2</text>
-<text x="-14312" y="4382" class="b">GND</text>
-<text x="-14357" y="4282" class="c">1</text>
-<text x="-7355" y="23432" class="b">+48V_BF</text>
-<text x="-7399" y="23332" class="c">1</text>
-<text x="-8017" y="23432" class="b">GND</text>
-<text x="-8062" y="23332" class="c">1</text>
-<text x="-8007" y="23332" class="c">2</text>
-<text x="-10999" y="22670" class="b">GND</text>
-<text x="-11043" y="22570" class="c">1</text>
-<text x="-10778" y="22670" class="b">+48V_EF</text>
-<text x="-10823" y="22570" class="c">1</text>
-<text x="-4704" y="23432" class="b">GND</text>
-<text x="-4749" y="23332" class="c">1</text>
-<text x="-4704" y="28004" class="b">GND</text>
-<text x="-4749" y="27904" class="c">1</text>
-<text x="-7465" y="27242" class="b">+48V_BF</text>
-<text x="-7510" y="27142" class="c">1</text>
-<text x="-4694" y="27904" class="c">2</text>
-<text x="-4042" y="28004" class="b">+48V_AF</text>
-<text x="-4086" y="27904" class="c">1</text>
-<text x="-7686" y="27242" class="b">GND</text>
-<text x="-7730" y="27142" class="c">1</text>
-<text x="-8017" y="37148" class="b">+48V_EF</text>
-<text x="-8062" y="37048" class="c">1</text>
-<text x="-10668" y="37148" class="b">+12V_C</text>
-<text x="-10712" y="37048" class="c">1</text>
-<text x="-7355" y="37148" class="b">+48V_E</text>
-<text x="-7399" y="37048" class="c">1</text>
-<text x="-8007" y="37048" class="c">2</text>
-<text x="-4704" y="37148" class="b">GND</text>
-<text x="-4749" y="37048" class="c">1</text>
-<text x="-4373" y="31814" class="b">GND</text>
-<text x="-4417" y="31714" class="c">1</text>
-<text x="-4042" y="37148" class="b">+48V_B</text>
-<text x="-4086" y="37048" class="c">1</text>
-<text x="-4152" y="31814" class="b">+48V_AF</text>
-<text x="-4197" y="31714" class="c">1</text>
-<text x="-10668" y="32576" class="b">+12V_C</text>
-<text x="-10712" y="32476" class="c">1</text>
-<text x="-7355" y="32576" class="b">+48V_E</text>
-<text x="-7399" y="32476" class="c">1</text>
-<text x="-8017" y="32576" class="b">GND</text>
-<text x="-8062" y="32476" class="c">1</text>
-<text x="-10668" y="28004" class="b">+12V_C</text>
-<text x="-10712" y="27904" class="c">1</text>
-<text x="-11330" y="28004" class="b">GND</text>
-<text x="-11375" y="27904" class="c">1</text>
-<text x="-17846" y="22670" class="b">GND</text>
-<text x="-17890" y="22570" class="c">1</text>
-<text x="-17404" y="22670" class="b">+24V</text>
-<text x="-17449" y="22570" class="c">1</text>
 <text x="-14643" y="28004" class="b">GND</text>
 <text x="-14688" y="27904" class="c">1</text>
-<text x="-14643" y="23432" class="b">GND</text>
-<text x="-14688" y="23332" class="c">1</text>
+<text x="-11330" y="28004" class="b">GND</text>
+<text x="-11375" y="27904" class="c">1</text>
 <text x="-13981" y="28004" class="b">+12V_D</text>
 <text x="-14025" y="27904" class="c">1</text>
-<text x="-14633" y="27904" class="c">2</text>
-<text x="-13981" y="23432" class="b">+12V_D</text>
-<text x="-14025" y="23332" class="c">1</text>
-<text x="-20717" y="22670" class="b">+24V</text>
-<text x="-20762" y="22570" class="c">1</text>
-<text x="-21159" y="22670" class="b">GND</text>
-<text x="-21203" y="22570" class="c">1</text>
 <text x="-17957" y="28004" class="b">+5V_A</text>
 <text x="-18001" y="27904" class="c">1</text>
-<text x="-21259" y="27904" class="c">2</text>
+<text x="-17625" y="22670" class="b">GND</text>
+<text x="-17670" y="22570" class="c">1</text>
+<text x="-17294" y="18860" class="b">+24V</text>
+<text x="-17338" y="18760" class="c">1</text>
+<text x="-17957" y="18860" class="b">GND</text>
+<text x="-18001" y="18760" class="c">1</text>
+<text x="-17846" y="22670" class="b">GND</text>
+<text x="-17890" y="22570" class="c">1</text>
+<text x="-14091" y="18098" class="b">+12V_C</text>
+<text x="-14136" y="17998" class="c">1</text>
+<text x="-11330" y="18860" class="b">GND</text>
+<text x="-11375" y="18760" class="c">1</text>
+<text x="-10668" y="18860" class="b">+48V_EF</text>
+<text x="-10712" y="18760" class="c">1</text>
+<text x="-14312" y="18098" class="b">GND</text>
+<text x="-14357" y="17998" class="c">1</text>
+<text x="-14533" y="23432" class="b">Pin_2</text>
+<text x="-14633" y="23332" class="c">2</text>
+<text x="-10999" y="22670" class="b">GND</text>
+<text x="-11043" y="22570" class="c">1</text>
+<text x="-13981" y="23432" class="b">+12V_D</text>
+<text x="-14025" y="23332" class="c">1</text>
+<text x="-10778" y="22670" class="b">+48V_EF</text>
+<text x="-10823" y="22570" class="c">1</text>
+<text x="-14643" y="23432" class="b">GND</text>
+<text x="-14688" y="23332" class="c">1</text>
+<text x="-27885" y="23332" class="c">2</text>
+<text x="-27896" y="23432" textLength="459" lengthAdjust="spacingAndGlyphs" class="b">-12V</text>
+<text x="-27940" y="23332" class="c">1</text>
+<text x="-27233" y="28004" class="b">GND</text>
+<text x="-27277" y="27904" class="c">1</text>
+<text x="-27896" y="28004" textLength="459" lengthAdjust="spacingAndGlyphs" class="b">-12V</text>
+<text x="-27940" y="27904" class="c">1</text>
 <text x="-17946" y="27904" class="c">2</text>
-<text x="-21270" y="28004" class="b">+5V_B</text>
-<text x="-21314" y="27904" class="c">1</text>
-<text x="-17957" y="37148" class="b">GND</text>
-<text x="-18001" y="37048" class="c">1</text>
-<text x="-21259" y="37048" class="c">2</text>
-<text x="-17946" y="37048" class="c">2</text>
-<text x="-21270" y="37148" class="b">GND</text>
-<text x="-21314" y="37048" class="c">1</text>
+<text x="-14633" y="27904" class="c">2</text>
+<text x="-21159" y="22670" class="b">GND</text>
+<text x="-21203" y="22570" class="c">1</text>
+<text x="-20938" y="22670" class="b">GND</text>
+<text x="-20983" y="22570" class="c">1</text>
 <text x="-14633" y="32476" class="c">2</text>
 <text x="-13981" y="32576" class="b">+12V_D</text>
 <text x="-14025" y="32476" class="c">1</text>
 <text x="-14312" y="36386" class="b">GND</text>
 <text x="-14357" y="36286" class="c">1</text>
+<text x="-17957" y="37148" class="b">GND</text>
+<text x="-18001" y="37048" class="c">1</text>
+<text x="-21270" y="37148" class="b">GND</text>
+<text x="-21314" y="37048" class="c">1</text>
+<text x="-21259" y="32476" class="c">2</text>
 <text x="-17294" y="32576" class="b">+5V_A</text>
 <text x="-17338" y="32476" class="c">1</text>
 <text x="-20607" y="32576" class="b">+5V_B</text>
 <text x="-20651" y="32476" class="c">1</text>
-<text x="-21259" y="32476" class="c">2</text>
-<text x="-17946" y="32476" class="c">2</text>
+<text x="-21270" y="28004" class="b">+5V_B</text>
+<text x="-21314" y="27904" class="c">1</text>
+<text x="-21259" y="27904" class="c">2</text>
+<text x="-4042" y="28004" class="b">+48V_AF</text>
+<text x="-4086" y="27904" class="c">1</text>
+<text x="-4152" y="31814" class="b">+48V_AF</text>
+<text x="-4197" y="31714" class="c">1</text>
+<text x="-4373" y="31814" class="b">GND</text>
+<text x="-4417" y="31714" class="c">1</text>
+<text x="-4704" y="28004" class="b">GND</text>
+<text x="-4749" y="27904" class="c">1</text>
+<text x="-8017" y="23432" class="b">GND</text>
+<text x="-8062" y="23332" class="c">1</text>
+<text x="-7355" y="23432" class="b">+48V_BF</text>
+<text x="-7399" y="23332" class="c">1</text>
+<text x="-7907" y="18860" class="b">Pin_2</text>
+<text x="-8007" y="18760" class="c">2</text>
+<text x="-4694" y="18760" class="c">2</text>
+<text x="-4042" y="18860" class="b">+48V_A</text>
+<text x="-4086" y="18760" class="c">1</text>
+<text x="-8017" y="18860" class="b">GND</text>
+<text x="-8062" y="18760" class="c">1</text>
+<text x="-8017" y="37148" class="b">+48V_EF</text>
+<text x="-8062" y="37048" class="c">1</text>
+<text x="-10668" y="37148" class="b">+12V_C</text>
+<text x="-10712" y="37048" class="c">1</text>
+<text x="-11320" y="37048" class="c">2</text>
+<text x="-4704" y="37148" class="b">GND</text>
+<text x="-4749" y="37048" class="c">1</text>
+<text x="-4042" y="37148" class="b">+48V_B</text>
+<text x="-4086" y="37048" class="c">1</text>
+<text x="-4594" y="37148" class="b">Pin_2</text>
+<text x="-4694" y="37048" class="c">2</text>
+<text x="-7355" y="37148" class="b">+48V_E</text>
+<text x="-7399" y="37048" class="c">1</text>
+<text x="-7907" y="32576" class="b">Pin_2</text>
+<text x="-8007" y="32476" class="c">2</text>
+<text x="-11330" y="32576" class="b">GND</text>
+<text x="-11375" y="32476" class="c">1</text>
+<text x="-8017" y="32576" class="b">GND</text>
+<text x="-8062" y="32476" class="c">1</text>
+<text x="-7355" y="32576" class="b">+48V_E</text>
+<text x="-7399" y="32476" class="c">1</text>
+<text x="-8007" y="23332" class="c">2</text>
+<text x="-11220" y="28004" class="b">Pin_2</text>
+<text x="-11320" y="27904" class="c">2</text>
+<text x="-7465" y="27242" class="b">+48V_BF</text>
+<text x="-7510" y="27142" class="c">1</text>
+<text x="-7686" y="27242" class="b">GND</text>
+<text x="-7730" y="27142" class="c">1</text>
 </g>
 </svg>

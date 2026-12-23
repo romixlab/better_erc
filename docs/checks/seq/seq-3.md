@@ -41,8 +41,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `seq-3_card_supply`
 
 <div class="berc-sheet" markdown>
-![The test schematic seq-3_card_supply](../../assets/schematics/seq-3_card_supply.svg#only-light){ width="2954" }
-![The test schematic seq-3_card_supply](../../assets/schematics/seq-3_card_supply-dark.svg#only-dark){ width="2954" }
+![The test schematic seq-3_card_supply](../../assets/schematics/seq-3_card_supply.svg#only-light){ width="4239" }
+![The test schematic seq-3_card_supply](../../assets/schematics/seq-3_card_supply-dark.svg#only-dark){ width="4239" }
 </div>
 
 ```text

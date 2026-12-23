@@ -48,7 +48,7 @@ Set them in the project file under `[checks."RATE-26"]`, or for one run with `--
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `RATE-26.ripple_rise` | 5 K | how much hotter its rated ripple current makes the core of a wet electrolytic (Nichicon CAT.8101C section 2-9-5) |
+| `RATE-26.ripple_rise` | 5 K | how much hotter its rated ripple current makes the core of a wet electrolytic (Nichicon CAT.8101C section 2-9-5) or a hybrid one (5 K to 20 K by the series, Nippon Chemi-Con CAT. No. E1001A, lifetime of hybrid capacitors, p. 1, table 3) |
 | `RATE-26.hours_per_year` | 8766 h | how long the product is on in a year; the default is all the time |
 | `RATE-26.max_years` | 15 years | the longest life that the makers let the formula give, whatever the temperature (Vishay 90017) |
 
@@ -57,6 +57,11 @@ Set them in the project file under `[checks."RATE-26"]`, or for one run with `--
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RATE-26` reports on it.
 
 ### `rate-26_electrolytic_life`
+
+<div class="berc-sheet" markdown>
+![The test schematic rate-26_electrolytic_life](../../assets/schematics/rate-26_electrolytic_life.svg#only-light){ width="2039" }
+![The test schematic rate-26_electrolytic_life](../../assets/schematics/rate-26_electrolytic_life-dark.svg#only-dark){ width="2039" }
+</div>
 
 ```text
   warning    RATE-26 #5e9   C1 UWT1E101MCL1GS lasts about 7.3 years at a core temperature of 45 °C (1000 h at 105 °C), less than the 10 years of the product (estimate)
@@ -77,6 +82,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             C3 EEEFK1E331P rated ripple current = 600 mA, and it carries about 1.24 A (partdb builtin:panasonic/eee-fk.toml EEE-FK F 600 mA (2) ripple_current)
                             fix: a series with a longer life or a higher temperature, a polymer or ceramic capacitor, or a cooler place and less ripple current
                             input in1:c9fa7b4daeaf06e7
+  warning    RATE-26 #nv5   C6 HYBRID-33U-25V lasts about 7.6 years at a core temperature of 54 °C (2000 h at 105 °C), less than the 10 years of the product (estimate)
+                            part C6
+                            product life = 10 years (project rate-26_electrolytic_life.berc.toml intent.life_years)
+                            ambient = 45 °C (project rate-26_electrolytic_life.berc.toml intent.ambient)
+                            hours_per_year = 8766 h (assumed RATE-26.hours_per_year)
+                            ripple_rise = 5 K (assumed RATE-26.ripple_rise)
+                            C6 HYBRID-33U-25V rated life = 2000 h at 105 °C (partdb parts.lock.toml HYBRID-33U-25V lifetime (manual))
+                            C6 HYBRID-33U-25V rated ripple current = 900 mA, and it carries about 1.24 A (partdb parts.lock.toml HYBRID-33U-25V ripple_current (manual))
+                            fix: a series with a longer life or a higher temperature, a polymer or ceramic capacitor, or a cooler place and less ripple current
+                            input in1:2200e62af7566a90
 ```
 
 <!-- berc:generated-end -->

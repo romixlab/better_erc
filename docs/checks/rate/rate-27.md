@@ -71,12 +71,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RATE-27 #z7r   R5 takes the charge of C5 twice in each period of U5, about 86.4 mW at the 24 V of +24V: R5 CRCW060310R0FKEA is rated for 100 mW, less than 2 times that
                             part R5
                             related: net +24V, part C5, part U5
-                            +24V voltage = 24 V (derived voltage from the net name)
                             derating.resistor_p = 2 (derived default derating.resistor_p)
+                            +24V voltage = 24 V (derived voltage from the net name)
                             R5 CRCW060310R0FKEA power rating = 100 mW (datasheet Vishay D/CRCW e3 Standard Thick Film Chip Resistors (Document Number 20035, revision 14-Apr-2026), p. 1-2, standard operation mode)
                             U5 switching frequency = 150 kHz (datasheet SNVS124G table 7.9 p. 7)
                             fix: a resistor with a higher power rating, or a smaller snubber capacitor
                             input in1:775bc815e17ce5e7
+  warning    RATE-27 #y29   R8 takes the charge of C8 twice in each period of U8, about 91 mW at the 24.634 V from -12V to +12V_F: R8 CRCW060310R0FKEA is rated for 100 mW, less than 2 times that
+                            part R8
+                            related: net +12V_F, net -12V, part C8, part U8
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            -12V voltage = -12.634 V (derived the reference of U8 (partdb builtin:ti/lm2596.toml LM2596) through its divider R82, R81)
+                            +12V_F voltage = 12 V (derived voltage from the net name)
+                            R8 CRCW060310R0FKEA power rating = 100 mW (datasheet Vishay D/CRCW e3 Standard Thick Film Chip Resistors (Document Number 20035, revision 14-Apr-2026), p. 1-2, standard operation mode)
+                            U8 switching frequency = 150 kHz (datasheet SNVS124G table 7.9 p. 7)
+                            fix: a resistor with a higher power rating, or a smaller snubber capacitor
+                            input in1:a091bfaf532a9052
 ```
 
 <!-- berc:generated-end -->

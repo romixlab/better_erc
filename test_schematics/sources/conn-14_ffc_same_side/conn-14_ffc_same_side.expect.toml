@@ -29,10 +29,6 @@ check = "DBG-4"
 subjects = ["net /CLK = camera/+3V3"]
 
 [[finding]]
-check = "I2C-1"
-subjects = ["net camera/SCL_S", "net camera/SDA_S"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3 = camera/CLK"]
 

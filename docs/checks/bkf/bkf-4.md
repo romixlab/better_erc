@@ -66,4 +66,24 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:c6d9c7ec6017ae39
 ```
 
+### `bkf-4_swapped_input`
+
+<div class="berc-sheet" markdown>
+![The test schematic bkf-4_swapped_input](../../assets/schematics/bkf-4_swapped_input.svg#only-light){ width="1860" }
+![The test schematic bkf-4_swapped_input](../../assets/schematics/bkf-4_swapped_input-dark.svg#only-dark){ width="1860" }
+</div>
+
+```text
+  error      BKF-4 #bjh     J1 (+5V_J) turns Q2 off, but still drives current from +VSYS_P into BT1 (+VBAT_P) through its body diode: source and drain are swapped
+                            net +VBAT_P, net +VSYS_P, part Q2
+                            related: net +5V_J, part BT1, part J1
+                            path = the body diode of Q2 (derived the direction of the MOSFET)
+                            fix: swap source and drain: the drain to the battery or input, the source to the load
+  error      BKF-4 #bfd     J1 (+5V_J) turns Q1 off, but still drives current from +VSYS_B into J2 (+VIN_B) through its body diode: source and drain are swapped
+                            net +VIN_B, net +VSYS_B, part Q1
+                            related: net +5V_J, part J1, part J2
+                            path = the body diode of Q1 (derived the direction of the MOSFET)
+                            fix: swap source and drain: the drain to the battery or input, the source to the load
+```
+
 <!-- berc:generated-end -->

@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-3_mosfet_pin_names`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-3_mosfet_pin_names](../../assets/schematics/lib-3_mosfet_pin_names.svg#only-light){ width="661" }
-![The test schematic lib-3_mosfet_pin_names](../../assets/schematics/lib-3_mosfet_pin_names-dark.svg#only-dark){ width="661" }
+![The test schematic lib-3_mosfet_pin_names](../../assets/schematics/lib-3_mosfet_pin_names.svg#only-light){ width="1449" }
+![The test schematic lib-3_mosfet_pin_names](../../assets/schematics/lib-3_mosfet_pin_names-dark.svg#only-dark){ width="1449" }
 </div>
 
 ```text
@@ -42,8 +42,10 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part Q1
                             class = MOSFET (derived class from the symbol's description and keywords)
                             fix: use a symbol with named pins in the package's order, or name them in the library
+  warning    LIB-3 #0mq     MOSFET Q4 (Fixture:NMOS_Dual_Unnamed): pins not named G, D and S (1 S1, 2 G1, 3 3, 4 S2, 5 G2, 6 D1)
+                            part Q4
+                            class = MOSFET (derived class from the symbol's description and keywords)
+                            fix: use a symbol with named pins in the package's order, or name them in the library
 ```
-
-LIB-3 also fires on the test schematics of other checks: `lvl-15_mosfet_on_fast_lines`.
 
 <!-- berc:generated-end -->

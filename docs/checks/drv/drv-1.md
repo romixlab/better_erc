@@ -64,6 +64,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q5 VGS(th) max = 1.3 V (AO3401A p. 2) (partdb builtin:aos/ao3401a.toml AO3401A)
                             fix: a logic-level MOSFET specified at this drive, or a higher gate voltage
                             input in1:3a7d5fab833d8722
+  error      DRV-1 #h1e     Q8 gets 3.3 V between gate and source from resistors, and its threshold is up to 4 V: it may not turn on
+                            net /GATE8, part Q8
+                            related: net /LOAD8, net /SHUNT8
+                            Q8 type = N-channel MOSFET (derived class from the library symbol)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            Q8 VGS(th) max = 4 V (PSMN4R8 p. 5) (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
+                            fix: a logic-level MOSFET specified at this drive, or a higher gate voltage
+                            input in1:172721f3ed5e9b93
 ```
 
 DRV-1 also fires on the test schematics of other checks: `drv-20_on_resistance`, `drv-21_gate_near_threshold`.

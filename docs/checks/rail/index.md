@@ -42,7 +42,7 @@ References used throughout:
 | [`RAIL-13` Boost converter output not isolated when disabled: the input reaches the output through the inductor and diode, so "off" is Vin](rail-13.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RAIL-14` PGOOD / PG open-drain output without a pull-up, or pulled to a rail that is not up when it is read](rail-14.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RAIL-15` Enable pin tied or driven above its maximum (EN rated 6 V tied to a 12 V Vin), or driven from a rail below its high threshold](rail-15.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`RAIL-16` Soft-start, compensation or timing pins (SS, COMP, RT, CT) without the parts the datasheet requires](rail-16.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`RAIL-16` Soft-start, compensation or timing pins (SS, COMP, RT, CT) without the parts the datasheet requires ≈ GND-5](rail-16.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`RAIL-17` Regulator configuration pins (MODE, SYNC, FREQ, FPWM, VSEL) floating where the datasheet says tie them](rail-17.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`RAIL-18` Two regulator outputs tied together without a part that allows it (parallel LDOs fight, one sinks)](rail-18.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`RAIL-19` Analog supply (VDDA, AVDD, VREF+) fed straight from the digital rail without a filter](rail-19.md) | suggestion | <span class="berc-dot berc-done">●</span> done |

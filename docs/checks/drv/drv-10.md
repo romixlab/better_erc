@@ -54,6 +54,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q7 VGS(max) = 20 V (PSMN4R8 p. 2) (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
                             fix: a zener from gate to source with a resistor in the gate drive, a divider in the gate drive, or a MOSFET with a higher gate rating
                             input in1:b79c7d7254c2fd48
+  error      DRV-10 #nx2    Q8 sees up to 24 V between gate and /SHUNT8 (gate set by resistors), above its rating of ±20 V
+                            net /GATE8, part Q8
+                            related: net /LOAD8, net /SHUNT8
+                            Q8 type = N-channel MOSFET (derived class from the library symbol)
+                            +24V voltage = 24 V (derived voltage from the net name)
+                            Q8 VGS(max) = 20 V (PSMN4R8 p. 2) (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
+                            fix: a zener from gate to source with a resistor in the gate drive, a divider in the gate drive, or a MOSFET with a higher gate rating
+                            input in1:a3bd282219d4918e
 ```
 
 DRV-10 also fires on the test schematics of other checks: `pin-17_reverse_switch_gates`.

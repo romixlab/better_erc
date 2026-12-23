@@ -49,8 +49,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-23_high_voltage_divider`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-23_high_voltage_divider](../../assets/schematics/pas-23_high_voltage_divider.svg#only-light){ width="1932" }
-![The test schematic pas-23_high_voltage_divider](../../assets/schematics/pas-23_high_voltage_divider-dark.svg#only-dark){ width="1932" }
+![The test schematic pas-23_high_voltage_divider](../../assets/schematics/pas-23_high_voltage_divider.svg#only-light){ width="2583" }
+![The test schematic pas-23_high_voltage_divider](../../assets/schematics/pas-23_high_voltage_divider-dark.svg#only-dark){ width="2583" }
 </div>
 
 ```text

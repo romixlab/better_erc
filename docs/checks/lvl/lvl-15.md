@@ -43,8 +43,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lvl-15_mosfet_on_fast_lines`
 
 <div class="berc-sheet" markdown>
-![The test schematic lvl-15_mosfet_on_fast_lines](../../assets/schematics/lvl-15_mosfet_on_fast_lines.svg#only-light){ width="2330" }
-![The test schematic lvl-15_mosfet_on_fast_lines](../../assets/schematics/lvl-15_mosfet_on_fast_lines-dark.svg#only-dark){ width="2330" }
+![The test schematic lvl-15_mosfet_on_fast_lines](../../assets/schematics/lvl-15_mosfet_on_fast_lines.svg#only-light){ width="2356" }
+![The test schematic lvl-15_mosfet_on_fast_lines](../../assets/schematics/lvl-15_mosfet_on_fast_lines-dark.svg#only-dark){ width="2356" }
 </div>
 
 ```text

@@ -72,6 +72,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q2 VGS(th) max = 1.3 V (AO3401A p. 2) (partdb builtin:aos/ao3401a.toml AO3401A)
                             fix: resistor values that leave the gate at its source, or well past the threshold, in every state
                             input in1:3f9d91014056c908
+  warning    DRV-21 #hta    Q7 is neither off nor on with SW4 closed: its gate rests 701.575 mV from its source, and its threshold is 600 mV to 1.1 V
+                            net /GATE7, part Q7
+                            related: net /LOAD7, net /SHUNT7, part R11, part R15, part SW4
+                            Q7 type = N-channel MOSFET (derived class from the library symbol)
+                            R11 = 100 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
+                            R15 = 27 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            Q7 VGS(th) min = 600 mV (SSM3K16FV p. 2) (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
+                            Q7 VGS(th) max = 1.1 V (SSM3K16FV p. 2) (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
+                            fix: resistor values that leave the gate at its source, or well past the threshold, in every state
+                            input in1:36c5eb3f57da2fd6
 ```
 
 <!-- berc:generated-end -->

@@ -65,6 +65,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q4 lowest VGS of RDS(on) = 4.5 V (SLMT330V3CP p. 2) (partdb builtin:slkor/slmt330v3cp.toml SLMT330V3CP)
                             fix: a MOSFET with RDS(on) specified at this drive, or a higher gate voltage
                             input in1:94011f524e9a5454
+  warning    DRV-20 #twx    Q6 switches /COIL6 with 3.3 V between gate and source from resistors, but its RDS(on) is specified from 10 V up
+                            net /GATE6, part Q6
+                            related: net /COIL6, net /SHUNT6
+                            Q6 type = N-channel MOSFET (derived class from the library symbol)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            Q6 lowest VGS of RDS(on) = 10 V (DS30206 p. 2) (partdb builtin:diodes/bss138w.toml BSS138W)
+                            fix: a MOSFET with RDS(on) specified at this drive, or a higher gate voltage
+                            input in1:0ce0114b2b4e75c8
 ```
 
 <!-- berc:generated-end -->

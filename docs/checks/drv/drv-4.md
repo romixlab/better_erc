@@ -37,6 +37,7 @@ Set them in the project file under `[checks."DRV-4"]`, or for one run with `--se
 | Setting | Default | Meaning |
 |---|---|---|
 | `DRV-4.turn_on_max` | 0.001 s | the longest time that the driver's current may take to charge all of its gates |
+| `DRV-4.ideal_diode_turn_on_max` | 0.01 s | the same time for an ideal-diode controller, whose load current flows in the body diodes meanwhile |
 | `DRV-4.load_share_max` | 0.5 | the largest share of the driver's lowest current that the resistors at the gates may take |
 | `DRV-4.gate_resistor_max` | 1000 ohm | the largest resistor between the driver and a gate that counts as a gate resistor |
 
@@ -47,18 +48,30 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `drv-4_charge_pump_gates`
 
 <div class="berc-sheet" markdown>
-![The test schematic drv-4_charge_pump_gates](../../assets/schematics/drv-4_charge_pump_gates.svg#only-light){ width="2571" }
-![The test schematic drv-4_charge_pump_gates](../../assets/schematics/drv-4_charge_pump_gates-dark.svg#only-dark){ width="2571" }
+![The test schematic drv-4_charge_pump_gates](../../assets/schematics/drv-4_charge_pump_gates.svg#only-light){ width="2678" }
+![The test schematic drv-4_charge_pump_gates](../../assets/schematics/drv-4_charge_pump_gates-dark.svg#only-dark){ width="2678" }
 </div>
 
 ```text
-  warning    DRV-4 #m84     U1.5 (GATE) gives 32 µA to the gates of Q1 and Q2: it takes 3 ms to charge their 96 nC
-                            part Q1, part Q2, pin U1.5
-                            U1 gate current = 32 µA (datasheet SNVS629F table 6.6 p. 5, at 12 V to 75 V)
-                            Q1 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
-                            Q2 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
+  warning    DRV-4 #dww     U7.5 (GATE) gives 32 µA to the gates of Q12, Q13, Q14, Q15, Q16, Q17 and Q18: it takes 10.5 ms to charge their 336 nC
+                            part Q12, part Q13, part Q14, part Q15, part Q16, part Q17, part Q18, pin U7.5
+                            U7 gate current = 32 µA (datasheet SNVS629F table 6.6 p. 5, at 12 V to 75 V)
+                            Q12 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
+                            Q13 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
+                            Q14 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
+                            Q15 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
+                            Q16 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
+                            Q17 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
+                            Q18 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
                             fix: a driver with a stronger charge pump, fewer MOSFETs with a lower gate charge, or larger resistors at the gates
-                            input in1:b654491919391499
+                            input in1:847a64c368eb13d7
+  warning    DRV-4 #exs     U8.5 (GATE) gives 32 µA to the gates of Q19 and Q20: it takes 3 ms to charge their 96 nC
+                            part Q19, part Q20, pin U8.5
+                            U8 gate current = 32 µA (datasheet SNVS629F table 6.6 p. 5, at 12 V to 75 V)
+                            Q19 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
+                            Q20 gate charge = 48 nC (datasheet IRLZ44N p. 2, at 5 V)
+                            fix: a driver with a stronger charge pump, fewer MOSFETs with a lower gate charge, or larger resistors at the gates
+                            input in1:f4a64a59f1a52093
   warning    DRV-4 #pd9     U2.5 (GATE) gives 32 µA to the gates of Q3 and Q4: R3 and R4 take 240 µA at full gate voltage, of 20 µA that the driver gives at least
                             part Q3, part Q4, pin U2.5
                             related: part R3, part R4

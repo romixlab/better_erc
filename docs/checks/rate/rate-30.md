@@ -53,8 +53,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RATE-30 #spq   C1 damps a node that switches the 48 V of +48V and sees at least 303 V/µs through R1 of 10 Ω: C1 MKS4F021002B stands 182 V/µs at that voltage (estimate) (also PAS-12)
                             part C1
                             related: net +48V, part R1
-                            +48V voltage = 48 V (derived voltage from the net name)
                             switching edge = 100 ns (assumed RATE-30.edge)
+                            +48V voltage = 48 V (derived voltage from the net name)
                             C1 MKS4F021002B rated dV/dt = 35 V/µs (partdb builtin:wima/mks4.toml MKS4F0 10 nF to 22 nF dv_dt)
                             C1 MKS4F021002B rated voltage = 250 V (partdb builtin:wima/mks4.toml MKS4F0 10 nF to 22 nF rated_voltage)
                             fix: a pulse-rated polypropylene film or a C0G (NP0) ceramic capacitor, or more resistance in series

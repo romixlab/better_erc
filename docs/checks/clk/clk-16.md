@@ -45,8 +45,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `clk-16_rtc_without_crystal`
 
 <div class="berc-sheet" markdown>
-![The test schematic clk-16_rtc_without_crystal](../../assets/schematics/clk-16_rtc_without_crystal.svg#only-light){ width="1287" }
-![The test schematic clk-16_rtc_without_crystal](../../assets/schematics/clk-16_rtc_without_crystal-dark.svg#only-dark){ width="1287" }
+![The test schematic clk-16_rtc_without_crystal](../../assets/schematics/clk-16_rtc_without_crystal.svg#only-light){ width="1876" }
+![The test schematic clk-16_rtc_without_crystal](../../assets/schematics/clk-16_rtc_without_crystal-dark.svg#only-dark){ width="1876" }
 </div>
 
 ```text

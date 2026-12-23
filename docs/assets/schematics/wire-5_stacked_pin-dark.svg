@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80.48mm" height="68.96mm" viewBox="4578 4172 8048 6896" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#F24C44;stroke-width:15.24}.b{fill:#D0D0D0;text-anchor:middle}.c{fill:none;stroke:#F24C44;stroke-width:25.4}.d{fill:none;stroke:#E8C452;stroke-width:15.24}.e{fill:#ECECEC;text-anchor:middle}.f{fill:#211414;stroke:none}.g{fill:#ECECEC}.h{fill:#9A9A9A;text-anchor:middle}.i{fill:#ECECEC;text-anchor:end}.j{fill:none;stroke:#9A9A9A;stroke-width:15.24}</style>
+<defs>
+<g id="a">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="g">VDD</text>
+<text x="-110" y="-36" class="h">3</text>
+</g>
+</g>
+<g id="b">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="g">GND</text>
+<text x="-110" y="-36" class="h">4</text>
+</g>
+</g>
+<g id="c">
+<path class="d" d="M0 0h254"/>
+<g transform="scale(1.15 1)">
+<text x="-44" y="64" class="i">PA3</text>
+<text x="110" y="-220" class="h">1</text>
+<text x="110" y="-55" class="h">2</text>
+</g>
+</g>
+</defs>
+<path class="f" d="M9652 9906h1016v762h-1016z"/>
+<path class="a" d="M9322 10033l76-127 76 127m-152 508 76 127 76-127M5004 4445l76-127 76 127M5004 5715l76 127 76-127"/>
+<path class="d" d="M5080 4826v-254m0 762v254m0-762v-254m0 762v254"/>
+<path class="c" d="M4978 4826h203v508h-203zM9652 9906h1016v762h-1016z"/>
+<path class="j" d="M10681 9792h-21l-21 125 21 125h21m228-250h21l21 125-21 125h-21m13 118h1016M10681 9792h-21l-21 125 21 125h21m228-250h21l21 125-21 125h-21"/>
+<use href="#a" x="9652" y="10160"/>
+<use href="#b" x="9652" y="10414"/>
+<use href="#c" x="10668" y="10160"/>
+<use href="#a" x="9652" y="10160"/>
+<use href="#b" x="9652" y="10414"/>
+<use href="#c" x="10668" y="10160"/>
+<g transform="scale(1.15 1)">
+<text x="8663" y="10351" class="b">+3V3</text>
+<text x="8611" y="10605" class="b">GND</text>
+<text x="4819" y="4763" class="b">VIO</text>
+<text x="4796" y="5017" class="e">R1</text>
+<text x="4837" y="5271" class="b">10k</text>
+<text x="9216" y="10097" class="e">U1</text>
+<text x="9581" y="10351" class="b">STM32G071</text>
+<text x="4857" y="5779" class="b">GND</text>
+<text x="10381" y="10125" class="g">VIO</text>
+<text x="8663" y="10351" class="b">+3V3</text>
+<text x="8611" y="10605" class="b">GND</text>
+<text x="4819" y="4763" class="b">VIO</text>
+<text x="4796" y="5017" class="e">R1</text>
+<text x="4837" y="5271" class="b">10k</text>
+<text x="9216" y="10097" class="e">U1</text>
+<text x="9581" y="10351" class="b">STM32G071</text>
+<text x="4857" y="5779" class="b">GND</text>
+</g>
+</svg>

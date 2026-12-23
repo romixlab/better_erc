@@ -31,4 +31,22 @@ A UART's TX on TX is not judged by name, because a name does not tell from whose
 
 <!-- berc:generated (written by `just book`) -->
 
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-21` reports on it.
+
+### `conn-21_swapped_signals`
+
+<div class="berc-sheet" markdown>
+![The test schematic conn-21_swapped_signals](../../assets/schematics/conn-21_swapped_signals.svg#only-light){ width="814" }
+![The test schematic conn-21_swapped_signals](../../assets/schematics/conn-21_swapped_signals-dark.svg#only-dark){ width="814" }
+</div>
+
+```text
+  warning    CONN-21 #nfy   J1 mates mezz/P1: pin 3 /SDA meets mezz/SCL on pin 3, pin 4 /SCL meets mezz/SDA on pin 4, pin 5 GND meets mezz/INT on pin 5, pin 6 /INT meets mezz/GND on pin 6
+                            part J1
+                            related: part mezz/P1
+                            fix: give each signal the same pin on both connectors, from one signal table for the interface
+```
+
 <!-- berc:generated-end -->

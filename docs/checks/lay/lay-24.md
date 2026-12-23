@@ -43,6 +43,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lay-24_no_stackup`
 
+<div class="berc-sheet" markdown>
+![The test schematic lay-24_no_stackup](../../assets/schematics/lay-24_no_stackup.svg#only-light){ width="558" }
+![The test schematic lay-24_no_stackup](../../assets/schematics/lay-24_no_stackup-dark.svg#only-dark){ width="558" }
+</div>
+
 ```text
   suggestion LAY-24 #t2z    the board has lines of a stated impedance, and its board file lacks a stackup with the thickness of each dielectric and a text with the 50 Ω of /RF: the manufacturer builds its own stack and does not tune the widths
                             board lay-24_no_stackup

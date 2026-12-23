@@ -47,8 +47,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rate-25_ripple_current`
 
 <div class="berc-sheet" markdown>
-![The test schematic rate-25_ripple_current](../../assets/schematics/rate-25_ripple_current.svg#only-light){ width="2698" }
-![The test schematic rate-25_ripple_current](../../assets/schematics/rate-25_ripple_current-dark.svg#only-dark){ width="2698" }
+![The test schematic rate-25_ripple_current](../../assets/schematics/rate-25_ripple_current.svg#only-light){ width="2713" }
+![The test schematic rate-25_ripple_current](../../assets/schematics/rate-25_ripple_current-dark.svg#only-dark){ width="2713" }
 </div>
 
 ```text
@@ -74,6 +74,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             +5V_B current = 2.5 A (project rate-25_ripple_current.berc.toml nets."+5V_B".current)
                             fix: a capacitor with a higher rated ripple current, more of them in parallel, or ceramic capacitors beside it
                             input in1:b56534becd901d15
+  warning    RATE-25 #s67   ripple current at the input of U6 with 2.5 A of +5V_F at 10.1 V of +24V_F: C6 EEVFK1V681Q carries about 1.25 A RMS and is rated for 1.1 A
+                            part C6
+                            related: net +5V_F, net +24V_F, part L6, part U6
+                            L6 inductance = 33 µH (sch rate-25_ripple_current.kicad_sch)
+                            +24V_F voltage = 8 V to 26 V (project rate-25_ripple_current.berc.toml nets."+24V_F".voltage)
+                            +5V_F voltage = 5.031 V (derived the reference of U6 (partdb builtin:ti/lm2596.toml LM2596) through its divider R53, R54)
+                            C6 EEVFK1V681Q rated ripple current = 1.1 A (partdb builtin:panasonic/eee-fk.toml EEE-FK H13 1100 mA (2) ripple_current)
+                            U6 switching frequency = 150 kHz (datasheet SNVS124G table 7.9 p. 7)
+                            +5V_F current = 2.5 A (project rate-25_ripple_current.berc.toml nets."+5V_F".current)
+                            fix: a capacitor with a higher rated ripple current, more of them in parallel, or ceramic capacitors beside it
+                            input in1:8307c14382dcf1af
 ```
 
 RATE-25 also fires on the test schematics of other checks: `rate-26_electrolytic_life`.
