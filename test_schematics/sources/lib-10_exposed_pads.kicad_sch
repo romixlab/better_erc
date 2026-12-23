@@ -843,7 +843,6 @@
 		(property "Value" "ISO1540_Test" (at 203.2 148.32 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "" (at 200.66 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 200.66 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Mpn1" "ISO1540DR" (at 200.66 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "5a100000-0000-4000-8000-000000001061"))
 		(pin "2" (uuid "5a100000-0000-4000-8000-000000001062"))
 		(pin "3" (uuid "5a100000-0000-4000-8000-000000001063"))

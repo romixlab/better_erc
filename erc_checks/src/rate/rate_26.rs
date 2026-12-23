@@ -65,7 +65,8 @@ impl Rated {
     /// The life at another core temperature, h: twice for each 10 K less in a wet capacitor, ten times for each 20 K
     /// in one with a conductive polymer (Würth SN008a, equations 1 and 2). A hybrid one is as a wet one (Nippon
     /// Chemi-Con CAT. No. E1001A, lifetime of hybrid capacitors, p. 1, equation 1 for cases of 8 mm and more); its
-    /// credit for a rated life with ripple is left out, which makes the life shorter. `None` for another technology.
+    /// credit for a rated life with ripple is left out, which makes the life shorter where `ripple_rise` is the
+    /// series' own. `None` for another technology.
     fn at(self, celsius: f64) -> Option<f64> {
         let cooler = self.celsius - celsius;
         let factor = match self.technology {

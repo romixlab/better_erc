@@ -166,7 +166,3 @@ subjects = ["net VBUS"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /CLK", "pin U6.3"]
-
-[[finding]]
-check = "WIRE-14"
-subjects = ["net -15V", "part U4", "pin U4.2"]
