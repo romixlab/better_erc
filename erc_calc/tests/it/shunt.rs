@@ -498,7 +498,9 @@ fn a_shunt_with_four_terminals() {
         assert_eq!(entry.title, "R1 with U1", "{symbol}");
         close(found(&entry, "Shunt voltage"), [50e-3; 3]);
         close(found(&entry, "Output at the current"), [1.0; 3]);
-        let table = entry.table("Resistors").expect("the table of the resistors");
+        let table = entry
+            .table("Resistors")
+            .expect("the table of the resistors");
         assert_eq!(table.rows.len(), 1, "{symbol} counts once");
     }
 }

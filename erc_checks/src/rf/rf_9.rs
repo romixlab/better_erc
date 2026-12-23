@@ -1,6 +1,8 @@
 //! `RF-9` Radio with nothing on its RF port
 
-use super::rf_ports::{Build, PARTS_MAX, Radio, SERIES_MAX, Walk, is_antenna, is_inline, is_wired, radios};
+use super::rf_ports::{
+    Build, PARTS_MAX, Radio, SERIES_MAX, Walk, is_antenna, is_inline, is_wired, radios,
+};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};

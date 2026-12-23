@@ -77,7 +77,11 @@ impl Check for Rf5 {
             }
             if !loose.is_empty() {
                 let drivers: Vec<PinId> = drivers.into_iter().collect();
-                let drive = if drivers.len() == 1 { "drives" } else { "drive" };
+                let drive = if drivers.len() == 1 {
+                    "drives"
+                } else {
+                    "drive"
+                };
                 let what = format!(
                     "{}: only {} {drive} it and nothing pulls it, so the path, gain or mode of {name} is undefined {}",
                     pin_list(cx, &loose),

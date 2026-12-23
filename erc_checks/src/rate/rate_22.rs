@@ -216,7 +216,11 @@ fn judge(cx: &Ctx, string: &[&Edge]) -> Option<(PartId, f64, Finding)> {
         .map(|h| h.watts / h.limit.value)
         .max_by(f64::total_cmp)?;
     let first = hot.first()?.span.part;
-    Some((first, share, finding(cx, string, &source, (&high, &low), hot)))
+    Some((
+        first,
+        share,
+        finding(cx, string, &source, (&high, &low), hot),
+    ))
 }
 
 fn finding(

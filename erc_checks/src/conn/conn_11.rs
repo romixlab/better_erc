@@ -170,10 +170,7 @@ pub(super) fn loads(cx: &Ctx, part: PartId) -> Vec<Load> {
     }
     if let ([(ground, contacts)], Some((supplies, amperes))) = (&grounds[..], returned(cx, brought))
     {
-        let names: Vec<&str> = supplies
-            .iter()
-            .map(|s| b.net(*s).name.as_str())
-            .collect();
+        let names: Vec<&str> = supplies.iter().map(|s| b.net(*s).name.as_str()).collect();
         out.push(Load {
             net: *ground,
             amperes,

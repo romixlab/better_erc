@@ -72,11 +72,7 @@ fn makers_leads(word: &str) -> Option<u32> {
     }
     let count = parts.next()?;
     // The letter is the form of the leads
-    count
-        .strip_prefix(['N', 'G'])
-        .unwrap_or(count)
-        .parse()
-        .ok()
+    count.strip_prefix(['N', 'G']).unwrap_or(count).parse().ok()
 }
 
 /// The smallest turn from one lead to the next that has a direction, radians

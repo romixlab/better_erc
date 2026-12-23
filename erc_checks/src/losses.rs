@@ -132,14 +132,9 @@ impl Fed {
                     | SourceKind::Battery => fed.made = true,
                 }
             }
-            fed.diode |= cx
-                .feeds()
-                .links_at(*net)
-                .any(|l| {
-                    !without.contains(&l.part)
-                        && l.forward == Some(*net)
-                        && !rail.contains(&l.a)
-                });
+            fed.diode |= cx.feeds().links_at(*net).any(|l| {
+                !without.contains(&l.part) && l.forward == Some(*net) && !rail.contains(&l.a)
+            });
         }
         fed
     }
@@ -204,9 +199,9 @@ fn current_through(cx: &Ctx, link: &Link, parts: &BTreeSet<PartId>) -> Option<Se
     if !carries(cx, link) {
         return None;
     }
-    let around = cx
-        .feeds()
-        .region([link.a], &|l: &Link| !parts.contains(&l.part) && carries(cx, l));
+    let around = cx.feeds().region([link.a], &|l: &Link| {
+        !parts.contains(&l.part) && carries(cx, l)
+    });
     if around.contains_key(&link.b) {
         return None;
     }

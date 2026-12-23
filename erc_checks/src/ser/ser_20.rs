@@ -310,7 +310,12 @@ mod tests {
         ] {
             assert!(port(text) == Some(Port::De9), "{text}");
         }
-        for text in ["RS-232", "DE9 RS232", "Conn_01x03 EIA-232", "DE9 RS232 RS485"] {
+        for text in [
+            "RS-232",
+            "DE9 RS232",
+            "Conn_01x03 EIA-232",
+            "DE9 RS232 RS485",
+        ] {
             assert!(port(text) == Some(Port::Named), "{text}");
         }
         for text in [

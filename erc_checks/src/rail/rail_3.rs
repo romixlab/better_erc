@@ -462,7 +462,9 @@ mod tests {
         let messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
         assert_eq!(
             messages,
-            ["one net joins rails named for different voltages: fan/+5V for 5 V and pump/+12V for 12 V; berc goes by fan/+5V"]
+            [
+                "one net joins rails named for different voltages: fan/+5V for 5 V and pump/+12V for 12 V; berc goes by fan/+5V"
+            ]
         );
     }
 

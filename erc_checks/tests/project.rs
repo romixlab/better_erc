@@ -158,7 +158,7 @@ fn open_files_from_two_directories() {
     let main = "netlist_altium_edif.edf".to_owned();
     assert_eq!(
         *listing.0.lock().unwrap(),
-        [main.clone()],
+        std::slice::from_ref(&main),
         "the source gives the import"
     );
     assert_eq!(stages, [erc_checks::Stage::Importing(main)]);

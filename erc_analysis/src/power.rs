@@ -1294,7 +1294,15 @@ mod tests {
         let level = |n| read_name(n, false).level;
         assert_eq!(level("UART_TX_3V3"), Some(3.3));
         assert_eq!(level("SCL1_1V8"), Some(1.8));
-        for n in ["EN_5V", "PG_3V3", "24V_EN", "TX_EN_3V3", "5V_TX", "TX", "+5V"] {
+        for n in [
+            "EN_5V",
+            "PG_3V3",
+            "24V_EN",
+            "TX_EN_3V3",
+            "5V_TX",
+            "TX",
+            "+5V",
+        ] {
             assert_eq!(level(n), None, "{n}");
         }
     }
@@ -1305,7 +1313,11 @@ mod tests {
         let vin = read("/VIN = sub/+12V");
         assert_eq!(vin.role, NameRole::Rail(RailKind::Supply));
         assert_eq!(vin.voltage, Some(12.0));
-        assert_eq!(name_voltage("+5V = sub/+12V", false), Some(5.0), "the first");
+        assert_eq!(
+            name_voltage("+5V = sub/+12V", false),
+            Some(5.0),
+            "the first"
+        );
         assert_eq!(name_voltage("/VEE = sub/5V0_NEG", false), Some(-5.0));
         assert_eq!(
             read("/P1 = sub/GND").role,

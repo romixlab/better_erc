@@ -173,7 +173,11 @@ fn half(whole: &Board, second: &[bool], side: bool) -> Half {
     let net_id = |n: NetId| new_net[n.index()].map(NetId::from_index);
 
     let mut board = Board {
-        name: if side { SECOND.into() } else { whole.name.clone() },
+        name: if side {
+            SECOND.into()
+        } else {
+            whole.name.clone()
+        },
         source: whole.source.clone(),
         sheets: whole.sheets.clone(),
         symbols: whole.symbols.clone(),
@@ -294,9 +298,13 @@ fn halves(whole: &Board, split: Split, config: &Config) -> Option<([Half; 2], De
 
 /// The project's facts with each net that is only on the second board under its name in the system
 fn rename_nets(config: &mut Config, halves: &[Half; 2]) {
-    let [first, second] = halves
-        .each_ref()
-        .map(|h| h.board.nets.iter().map(|n| n.name.as_str()).collect::<BTreeSet<_>>());
+    let [first, second] = halves.each_ref().map(|h| {
+        h.board
+            .nets
+            .iter()
+            .map(|n| n.name.as_str())
+            .collect::<BTreeSet<_>>()
+    });
     let renamed = |name: String| {
         if second.contains(name.as_str()) && !first.contains(name.as_str()) {
             net_name(SECOND, false, &name)
@@ -332,7 +340,11 @@ fn whole_subject(halves: &[Half; 2], subject: Subject) -> Option<Subject> {
 
 fn key(finding: &Finding, whole: impl Fn(Subject) -> Option<Subject>) -> Key {
     let subjects = finding.subjects.iter().filter_map(|s| {
-        let name = if s.kind == "item" { s.name.as_str() } else { "" };
+        let name = if s.kind == "item" {
+            s.name.as_str()
+        } else {
+            ""
+        };
         Some((whole(s.subject)?, name.to_owned()))
     });
     (finding.check.clone(), subjects.collect())
@@ -435,7 +447,8 @@ fn compare(split: Split) {
     }
     for (i, a) in allowed.iter().enumerate() {
         if a.reason.trim().is_empty() {
-            writeln!(out, "{}: allowed without a reason", a.check).expect("a String takes any text");
+            writeln!(out, "{}: allowed without a reason", a.check)
+                .expect("a String takes any text");
         }
         // An entry for both splits may be needed by the other one only
         if a.split.is_some() && !used.contains(&i) {

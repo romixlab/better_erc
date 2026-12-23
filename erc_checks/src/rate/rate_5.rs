@@ -2,10 +2,10 @@
 
 use super::rate_11_supply::part_number;
 use crate::drv::drv_gate::{GateDrive, SAME_VOLTS, gate_drives};
+use crate::finding::FindingBuilder;
 use crate::losses::{
     Stated, about, assumed, datasheet, hottest_ambient, net_current, switched_current,
 };
-use crate::finding::FindingBuilder;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Edge, Element};
@@ -166,7 +166,10 @@ impl<'a> Channel<'a> {
                 format_si(self.ohms, Unit::Ohm),
                 datasheet(self.figure),
             )
-            .input(format!("{who}.vgs_on {gate}"), about(self.drive, Unit::Volt))
+            .input(
+                format!("{who}.vgs_on {gate}"),
+                about(self.drive, Unit::Volt),
+            )
             .input(format!("rds_on {gate}"), self.ohms);
         self.current.state(cx, f)
     }
