@@ -18,11 +18,18 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `ETH-14`: A strap that the PHY needs, such as RX_CTRL of the DP83867, without a resistor is reported.
 - `USB-13`: A pin behind several resistors in series from VBUS is judged.
 - `RAIL-3`: Reports linked boards that name one joined net for different voltages.
+- `RAIL-3`: Reads the output voltage of TPS7A02, MCP1825, AP7361C, LP2985, SPX3819 and OKI-78SR part numbers.
+- `BKF-4`: Reports a power-path MOSFET with source and drain swapped.
+- `PIN-12`: `trickle_charge = true` on a net states a battery charged through a diode on purpose.
+- `DRV-1`, `DRV-10`, `DRV-20`, `DRV-21`: Judge a MOSFET with a current-sense resistor in its source.
 
 ### Changed
 
 - `NET-5`: A name such as `DATA_5V` makes a rail only when something on the net is a supply.
 - `NET-13`: A joined rail takes its voltage from the first linked board that names one; the inspector shows which.
+- `RAIL-9`, `RAIL-25`: A `+5V` net that only a diode feeds from VBUS counts as VBUS less the diode's drop.
+- `DRV-4`: An ideal-diode controller has 10 ms to charge its gates (`ideal_diode_turn_on_max`).
+- `ANA-18`: A capacitor below 100 pF (`capacitor_min`) no longer counts as a filter.
 
 ### Fixed
 

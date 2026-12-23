@@ -20,9 +20,9 @@
 
 **Example.** A motor current sampled at 1 kHz from a shunt amplifier while the bridge switches at 20 kHz: the reading wobbles at a few hertz from the beat of the PWM against the sampling clock. An RC at 300 Hz in front of the ADC, or sampling synchronised to the PWM, removes it.
 
-**How to check.** From each contact of a connector whose stated cable is at least `cable_min` (1 m), follow series resistors, inductors and ferrites and pass op-amps from input to output. Report the ADC inputs reached when no net of the way has a capacitor. An MCU pin counts when the schematic says that it is an analog input, or when an op-amp drives it. Other noisy sources (a motor, a sensor with RF pickup) and the corner frequency of a filter that is there are not judged.
+**How to check.** From each contact of a connector whose stated cable is at least `cable_min` (1 m), follow series resistors, inductors and ferrites and pass op-amps from input to output. Report the ADC inputs reached when no net of the way has a capacitor of at least `capacitor_min` (100 pF): a few picofarads against electrostatic discharge filter nothing at these frequencies. A capacitor without a readable value counts as a filter. An MCU pin counts when the schematic says that it is an analog input, or when an op-amp drives it. Other noisy sources (a motor, a sensor with RF pickup) and the corner frequency of a filter that is there are not judged.
 
-The default of `cable_min` is a chosen value, not a datasheet figure.
+The defaults of `cable_min` and `capacitor_min` are chosen values, not datasheet figures.
 
 **Fix.** An RC (or an active filter) with its corner below half the sample rate, sized for the attenuation needed at the noise frequency; synchronise sampling to known switching where possible.
 

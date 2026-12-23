@@ -1,7 +1,7 @@
 //! The output voltage a fixed regulator's part number states: written out (`AMS1117-3.3`, `AP2112K-3.3TRG1`,
 //! `LM2596S-5.0`), or in the digits of a family whose numbering is known (`TLV70233`, `LD1117S33`, `MCP1700-3302E`,
-//! `XC6206P332MR`, `LM7805`). A number that states none, an adjustable part and a text that states two voltages read
-//! as nothing.
+//! `SPX3819M5-L-3-3`, `XC6206P332MR`, `LM7805`). A number that states none, an adjustable part and a text that states
+//! two voltages read as nothing.
 
 use crate::power::voltage_token;
 
@@ -26,6 +26,7 @@ const TENTHS: &[&str] = &[
     "TLV767",     // TI SLVSE84
     "TPS736",     // TI SBVS038
     "TPS782",     // TI SBVS115
+    "TPS7A02",    // TI SBVS277C table 9-1 p. 29
     "TPS793",     // TI SLVS348
     "TPS795",     // TI SLVS350
     "TLV1117LV",  // TI SBVS160
@@ -47,6 +48,16 @@ const TENTHS_NEXT: &[&str] = &[
     "MCP1700", // Microchip DS20001826
     "MCP1702", // Microchip DS22008
     "MCP1703", // Microchip DS22049, MCP1703A DS20005122
+    "MCP1825", // Microchip DS22056B p. 35, MCP1825S too
+];
+
+/// Part numbers whose next word starts with the output in tenths of a volt, with the letters that may follow it: the
+/// package or the temperature range. Without them `AP7361C 10V` would read as 1.0 V.
+const TENTHS_WORD: &[(&str, &[char])] = &[
+    ("TLV1117", &['C', 'I']),                // TI SLVS561
+    ("AP7361C", &['D', 'E', 'F', 'S', 'Y']), // Diodes DS37274 Rev. 5-2 p. 13
+    ("LP2985", &['D']),                      // TI SLVS522S p. 30
+    ("LP2985A", &['D']),                     // TI SLVS522S p. 30
 ];
 
 /// Part numbers of the 78xx family up to the two digits that are the output in volts
@@ -85,9 +96,7 @@ pub fn fixed_output(text: &str) -> Option<f64> {
     if words.iter().any(|w| w.starts_with("ADJ")) {
         return None;
     }
-    if let ["R", code, ..] = words[..]
-        && let Some(volts) = recom(code)
-    {
+    if let Some(volts) = spread(&words) {
         return Some(volts);
     }
     let mut found = Vec::new();
@@ -96,7 +105,7 @@ pub fn fixed_output(text: &str) -> Option<f64> {
         found.extend(written(word, i == 0));
     }
     let first = *found.first()?;
-    // `OKI-78SR-5/1.5-W36-C`: the current follows the output
+    // `5/1.5`: the current follows the output
     let current = text.split_once('/').is_some_and(|(before, _)| {
         before
             .rsplit(SEPARATORS)
@@ -147,11 +156,10 @@ fn family(word: &str, next: Option<&str>) -> Option<f64> {
     if TENTHS_NEXT.iter().any(|p| word.starts_with(p)) {
         return tenths(next?.get(..4)?.strip_suffix("02")?);
     }
-    // TI SLVS561: `TLV1117-33CDCYR`, the output, then `C` or `I` for the temperature range
-    if word == "TLV1117" {
+    if let Some((_, letters)) = TENTHS_WORD.iter().find(|(part, _)| *part == word) {
         let next = next?;
-        let range = next.trim_start_matches(|c: char| c.is_ascii_digit());
-        return (range.is_empty() || range.starts_with(['C', 'I']))
+        let after = next.trim_start_matches(|c: char| c.is_ascii_digit());
+        return (after.is_empty() || after.starts_with(*letters))
             .then(|| tenths(next))
             .flatten();
     }
@@ -168,6 +176,22 @@ fn family(word: &str, next: Option<&str>) -> Option<f64> {
         return SERIES_78_VOLTS.contains(&volts).then(|| f64::from(volts));
     }
     code_after(TENTHS).and_then(from_tenths)
+}
+
+/// The output of a part number whose separators split it off, or that states its current as well
+fn spread(words: &[&str]) -> Option<f64> {
+    match *words {
+        ["R", code, ..] => recom(code),
+        // Murata MDC_OKI-78SR-W36.C05 p. 2: `OKI-78SR-3.3/1.5-W36-C`, the output, then the current
+        ["OKI", "78SR", volts, ..] => volts.parse().ok(),
+        // MaxLinear SPX3819 Rev. 2.0.5 p. 4: `SPX3819M5-L-3-3/TR`; the adjustable part ends at `L`
+        [part, "L", volts, tenths, ..]
+            if part.starts_with("SPX3819") && volts.len() == 1 && tenths.len() == 1 =>
+        {
+            format!("{volts}.{tenths}").parse().ok()
+        }
+        _ => None,
+    }
 }
 
 /// The output in the second word of a RECOM converter in the 78xx outline: `78E5.0` of `R-78E5.0-0.5`, whose last
@@ -214,6 +238,20 @@ mod tests {
             ("HT7550-1", 5.0),
             ("MCP1700T-3302E/TT", 3.3),
             ("MCP1703-5002E", 5.0),
+            ("MCP1825S-3302E/DB", 3.3),
+            ("MCP1825T-0802E/DC", 0.8),
+            ("TPS7A0233PDBVR", 3.3),
+            ("TPS7A0218PDQNR", 1.8),
+            ("AP7361C-33E-13", 3.3),
+            ("AP7361C-10SPR-13", 1.0),
+            ("LP2985-33DBVR", 3.3),
+            ("LP2985A-50DBVT", 5.0),
+            ("LP2985AIM5-3.3/NOPB", 3.3),
+            ("SPX3819M5-L-3-3/TR", 3.3),
+            ("SPX3819S-L-5-0/TR", 5.0),
+            ("OKI-78SR-5/1.5-W36-C", 5.0),
+            ("OKI-78SR-3.3/1.5-W36H-C", 3.3),
+            ("OKI-78SR-12/1.0-W36-C", 12.0),
             ("XC6206P332MR", 3.3),
             ("XC6206P301MR", 3.0),
             ("LM7805CT", 5.0),
@@ -257,7 +295,15 @@ mod tests {
             "LMR33630-2.1MHZ",
             "LDO 2.5-5.5V",
             "TPS78001",
-            "OKI-78SR-5/1.5-W36-C",
+            "OKI-78SR",
+            "TPS7A02125PDQNR",
+            "MCP1825S-ADJE/DB",
+            "AP7361C-FGE-7",
+            "AP7361C-E-13",
+            "AP7361C 10V",
+            "LP2985-10V",
+            "SPX3819M5-L/TR",
+            "SPX3819M5-L",
         ] {
             assert_eq!(fixed_output(text), None, "{text}");
         }

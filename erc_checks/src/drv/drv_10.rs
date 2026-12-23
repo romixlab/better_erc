@@ -33,8 +33,9 @@ impl Check for Drv10 {
         &META
     }
 
-    /// Each MOSFET with its source on a rail or ground: the largest gate-source voltage of any known state, with
-    /// the rails at their highest and a gate zener counted, against the rating in the part data
+    /// Each MOSFET with its source on a rail or ground, straight or behind a shunt: the largest gate-source
+    /// voltage of any known state, with the rails at their highest and a gate zener counted, against the rating in the
+    /// part data
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         gate_drives(cx)
             .iter()
@@ -74,11 +75,16 @@ mod tests {
     #[test]
     fn gates_beyond_their_rating() {
         // Q1 a ±20 V PMOS on 24 V with its gate pulled to ground; Q7 an NMOS with its gate pulled to 24 V. Right: Q3
-        // (a divider halves it), Q5 (a 12 V zener), Q2, Q4 and Q6, which pull the gates down
+        // (a divider halves it), Q5 (a 12 V zener), Q2, Q4 and Q6, which pull the gates down.
+        // Q8 has its gate pulled to 24 V and a shunt in its source, Q9 (right) its gate pulled to 3.3 V
         let found = crate::testing::fingerprints(&super::Drv10, "drv-10_gate_rating");
         assert_eq!(
             found,
-            ["DRV-10:net /GATE1|part Q1", "DRV-10:net /GATE7|part Q7"],
+            [
+                "DRV-10:net /GATE1|part Q1",
+                "DRV-10:net /GATE7|part Q7",
+                "DRV-10:net /GATE8|part Q8"
+            ],
             "{found:?}"
         );
     }

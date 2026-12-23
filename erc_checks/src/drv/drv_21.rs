@@ -47,9 +47,9 @@ impl Check for Drv21 {
         &META
     }
 
-    /// Each MOSFET with its source on a rail or ground whose gate is switched: the gate-source voltage that resistors
-    /// alone leave it, with its buttons, switches and transistors open and with each of them closed, against the
-    /// range of its threshold
+    /// Each MOSFET with its source on a rail or ground, straight or behind a shunt, whose gate is switched: the
+    /// gate-source voltage that resistors alone leave it, with its buttons, switches and transistors open and with each
+    /// of them closed, against the range of its threshold
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let drives = gate_drives(cx);
         let mut seen = BTreeSet::new();
@@ -83,7 +83,7 @@ struct Held<'c> {
 fn judge(cx: &Ctx, fet: &Fet) -> Option<Finding> {
     let rated = rated(cx, fet.part, "vgs_th")?;
     let (min, max) = (rated.figure.min?, rated.figure.max?);
-    let source = volts(cx, fet.source)?.max;
+    let source = volts(cx, fet.base)?.max;
     let open = Network::around(cx, fet.gate, None, |_| false)?;
     let controls = controls(cx, fet, &open);
     if controls.is_empty() && !driven(cx, &open) {
@@ -182,7 +182,7 @@ fn finding(cx: &Ctx, fet: &Fet, held: &Held, rated: &Rated, (min, max): (f64, f6
         }
     }
     let mut rails = held.network.power_nets(cx);
-    rails.insert(fet.source);
+    rails.insert(fet.base);
     for rail in rails {
         if let Some(v) = cx.power_tree().voltage(rail) {
             f = f.fact(
@@ -207,11 +207,16 @@ mod tests {
     fn gates_near_the_threshold() {
         // SW1 leaves Q1 0.39 V through 10k against 75k, the divider R3 and R4 leaves Q2 0.89 V before the MCU
         // drives it. Right: Q3 (470k in place of 75k), Q4 (SW3 straight to ground), Q5 (pulled down), Q6 (a fixed
-        // divider that nothing switches)
+        // divider that nothing switches). SW4 leaves Q7, with a shunt in its source, 0.76 V; SW5 pulls the gate of Q8
+        // to ground
         let found = crate::testing::fingerprints(&super::Drv21, "drv-21_gate_near_threshold");
         assert_eq!(
             found,
-            ["DRV-21:net /GATE1|part Q1", "DRV-21:net /GATE2|part Q2"],
+            [
+                "DRV-21:net /GATE1|part Q1",
+                "DRV-21:net /GATE2|part Q2",
+                "DRV-21:net /GATE7|part Q7"
+            ],
             "{found:?}"
         );
     }

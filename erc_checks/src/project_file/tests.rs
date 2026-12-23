@@ -719,6 +719,18 @@ fn sleep_levels_and_impedances() {
 }
 
 #[test]
+fn trickle_charges() {
+    let c = config("[nets.\"+VBAT\"]\ntrickle_charge = true\n[nets.VIN]\ncurrent = 1\n");
+    assert_eq!(c.nets["+VBAT"].trickle_charge, Some(true));
+    assert_eq!(c.nets["VIN"].trickle_charge, None);
+    assert!(c.sets("nets.trickle_charge") && !c.sets("nets.VIN.trickle_charge"));
+    assert_eq!(
+        err("[nets.X]\ntrickle_charge = \"yes\"\n"),
+        "b.berc.toml: nets.X.trickle_charge: true or false, not a string"
+    );
+}
+
+#[test]
 fn rgmii_delays() {
     let c = config(
         "[parts.U1]\nrgmii_delay = \"phy\"\n[parts.U2]\nrgmii_delay = { tx = \"mac\", rx = \"trace\" }\n[parts.U3]\nvalue = \"X\"\n",

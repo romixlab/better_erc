@@ -30,12 +30,22 @@ pub struct NetFacts {
     /// The impedance the trace must have, ohms: of one line, or of the pair for a line of a differential pair
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub impedance: Option<f64>,
+    /// Whether another supply charges the battery on this net on purpose, with no charger
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trickle_charge: Option<bool>,
 }
 
 impl NetFacts {
     /// The keys of a `[nets."NAME"]` table
-    pub const KEYS: &'static [&'static str] =
-        &["voltage", "current", "kind", "speed", "sleep", "impedance"];
+    pub const KEYS: &'static [&'static str] = &[
+        "voltage",
+        "current",
+        "kind",
+        "speed",
+        "sleep",
+        "impedance",
+        "trickle_charge",
+    ];
 
     /// Whether the project states the fact `key`, one of [`NetFacts::KEYS`]
     pub fn sets(&self, key: &str) -> bool {
@@ -46,6 +56,7 @@ impl NetFacts {
             "speed" => self.speed.is_some(),
             "sleep" => self.sleep.is_some(),
             "impedance" => self.impedance.is_some(),
+            "trickle_charge" => self.trickle_charge.is_some(),
             _ => false,
         }
     }
@@ -58,6 +69,7 @@ impl NetFacts {
         self.speed = other.speed.or(self.speed);
         self.sleep = other.sleep.or(self.sleep);
         self.impedance = other.impedance.or(self.impedance);
+        self.trickle_charge = other.trickle_charge.or(self.trickle_charge);
     }
 }
 

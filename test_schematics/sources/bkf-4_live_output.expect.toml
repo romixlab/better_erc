@@ -10,6 +10,10 @@ check = "BKF-4"
 subjects = ["net +3V3_IN", "net +3V3_SW", "part Q1"]
 
 [[finding]]
+check = "BKF-4"
+subjects = ["net +VBAT_P", "net +VSYS_P", "part Q2"]
+
+[[finding]]
 check = "BOM-14"
 subjects = ["board bkf-4_live_output"]
 
@@ -35,6 +39,14 @@ subjects = ["net +3V3_IN"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net +3V3_P"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_Q"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net +3V3_SW"]
 
 [[finding]]
@@ -52,6 +64,26 @@ subjects = ["net +5V_AUX"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_J"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VBAT_P"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VBAT_Q"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VSYS_P"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VSYS_Q"]
 
 [[finding]]
 check = "DBG-7"
@@ -80,6 +112,14 @@ subjects = ["net +3V3_IN"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net +3V3_SW"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VSYS_P"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VSYS_Q"]
 
 [[finding]]
 check = "DRV-7"
@@ -116,6 +156,10 @@ check = "PIN-1"
 subjects = ["net +12V", "pin J1.1"]
 
 [[finding]]
+check = "PIN-1"
+subjects = ["net +VBAT_P", "pin BT1.1"]
+
+[[finding]]
 check = "PIN-4"
 subjects = ["net +12V", "pin J1.1"]
 
@@ -128,8 +172,24 @@ check = "PIN-4"
 subjects = ["net +3V3_IN", "pin J3.1"]
 
 [[finding]]
+check = "PIN-4"
+subjects = ["net +5V_J", "pin J5.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VBAT_P", "pin BT1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VBAT_Q", "pin BT2.1"]
+
+[[finding]]
 check = "PIN-5"
 subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V_J", "pin J5.1"]
 
 [[finding]]
 check = "PIN-6"
@@ -152,6 +212,14 @@ check = "TEST-1"
 subjects = ["part U2", "pin U2.5"]
 
 [[finding]]
+check = "TEST-1"
+subjects = ["part U4", "pin U4.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U5", "pin U5.3"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 
@@ -166,6 +234,14 @@ subjects = ["net +3V3_AUX"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net +3V3_IN"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_P"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_Q"]
 
 [[finding]]
 check = "TEST-4"
@@ -186,6 +262,26 @@ subjects = ["net +5V_AUX"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net +5V_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_J"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VBAT_P"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VBAT_Q"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VSYS_P"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VSYS_Q"]
 
 [[finding]]
 check = "TEST-4"

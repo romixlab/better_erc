@@ -18,7 +18,7 @@
 
 **Example.** A PMOS (±20 V gate) on a 24 V input with its gate pulled to ground by an NPN: VGS = −24 V. In the safe form, a PMOS that switches a VBUS of up to 20 V (after USB PD) has its gate clamped by a 5V6 zener, so VGS stays within rating whatever VBUS is.
 
-**How to check.** For each FET, the extreme gate and source voltages from the rails and drive levels (`NET-5`, `NET-7`) against VGS(max) from the part data. A zener between gate and source limits the voltage to its own. The check reports nothing for a gate level that is not known, when the source is on no rail or ground with a known voltage, or when the part database has no figure for the transistor. A P-channel MOSFET whose gate only resistors hold is left to `PIN-17`.
+**How to check.** For each FET, the extreme gate and source voltages from the rails and drive levels (`NET-5`, `NET-7`) against VGS(max) from the part data. A zener between gate and source limits the voltage to its own. A source behind a current-sense resistor of up to 1 Ω (a chosen value) counts as on the rail or ground at the far end; the drop across the resistor is not known and only lowers the gate-source voltage. The check reports nothing for a gate level that is not known, when the source is on no rail or ground with a known voltage, or when the part database has no figure for the transistor. A P-channel MOSFET whose gate only resistors hold is left to `PIN-17`.
 
 **Fix.** A zener (and a resistor) from gate to source, a divider in the gate drive, or a FET with a higher gate rating.
 
