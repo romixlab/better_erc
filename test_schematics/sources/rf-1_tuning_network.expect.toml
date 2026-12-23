@@ -38,16 +38,7 @@ subjects = ["net /RF_H", "net /RF_L", "part AE7", "part J4", "part U13", "part U
 
 [[finding]]
 check = "IO-1"
-subjects = ["net /FEED_L", "pin AE10.1"]
-
-[[finding]]
-check = "IO-1"
 subjects = ["net /RX_G", "pin U8.5"]
-
-[[finding]]
-check = "IO-10"
-subjects = ["net /FEED_K", "pin AE9.1"]
-also = ["IO-6"]
 
 [[finding]]
 check = "NAME-10"

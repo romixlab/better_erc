@@ -21,6 +21,7 @@ mod io_9;
 pub(crate) mod io_levels;
 
 use crate::Ctx;
+use crate::rf::rf_ports::is_antenna;
 use erc_analysis::access::{access_pins, series_neighbours};
 use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
@@ -173,12 +174,15 @@ pub(crate) fn outside_pins(cx: &Ctx, net: NetId) -> Vec<PinId> {
 /// The input pins (pin type `input`) of fitted parts on nets nothing drives, by net; a pin with a no-connect flag
 /// is left out (the designer says so on purpose), and so are pins the part itself drives through what is fitted
 /// there: a regulator's bootstrap pin with a capacitor, and a soft-start, compensation, setting or internal
-/// supply pin with a capacitor or resistor
+/// supply pin with a capacitor or resistor. An antenna is no input, though KiCad types its pin as one.
 pub(crate) fn undriven_inputs(cx: &Ctx) -> BTreeMap<NetId, Vec<PinId>> {
     let b = cx.board();
     let driven = driven_nets(cx);
     let mut out: BTreeMap<NetId, Vec<PinId>> = BTreeMap::new();
     for part in cx.view().fitted_components() {
+        if is_antenna(cx, part) {
+            continue;
+        }
         for pin in &b.part(part).pins {
             let p = b.pin(*pin);
             if p.etype.get() != Some(&EcadPinType::Input) || p.no_connect {
