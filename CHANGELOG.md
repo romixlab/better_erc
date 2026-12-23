@@ -37,7 +37,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `RF-5`: Amplifier enables named PWDN, SHDN and VENABLE are read.
 - `LIB-18`: Makers' package names such as `S-PX2QFN-14` and `PG-TDSON-8` are read.
 - `DRAW-23`, `BOM-13`: DNI, NOPOP and `not fitted` are read as not fitted.
-- `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pin names.
+- `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pins that state SCL and SDA.
 
 ### Changed
 
