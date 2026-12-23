@@ -13,9 +13,17 @@ use std::collections::BTreeMap;
 const FIX: &str =
     "swap source and drain: the drain to the battery or input, the source to the load";
 
+/// A MOSFET with source and drain swapped
+pub(super) struct Reversed {
+    pub part: PartId,
+    /// The anode and the cathode net of its body diode
+    pub nets: (NetId, NetId),
+    pub finding: Finding,
+}
+
 /// The P-channel MOSFETs that an external supply turns off, with their body diodes from the rail of that supply to
 /// another power input. Two rails of known voltage that the diode shorts are `SHORT-9`'s.
-pub(super) fn reversed(cx: &Ctx, meta: &'static CheckMeta) -> Vec<Finding> {
+pub(super) fn reversed(cx: &Ctx, meta: &'static CheckMeta) -> Vec<Reversed> {
     let supplies: Vec<Supply> = power_inputs(cx)
         .into_iter()
         .filter(|input| input.kind != InputKind::Other)
@@ -45,7 +53,11 @@ pub(super) fn reversed(cx: &Ctx, meta: &'static CheckMeta) -> Vec<Finding> {
                 ))
             });
         if let Some((from, to)) = pair {
-            out.push(finding(cx, meta, diode, &from.input, &to.input));
+            out.push(Reversed {
+                part: diode.part,
+                nets: (diode.a, diode.b),
+                finding: finding(cx, meta, diode, &from.input, &to.input),
+            });
         }
     }
     out
