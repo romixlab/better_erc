@@ -4,7 +4,9 @@ use super::arrange::{self, SheetPlan};
 use super::sheet_subject;
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use std::collections::BTreeMap;
+use erc_analysis::scene::Scene;
+use erc_model::{NetId, PinId};
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Draw58;
 
@@ -68,15 +70,17 @@ impl Check for Draw58 {
                 continue;
             }
             let sheet = sheet_subject(cx, scene);
-            let (text, shown) = changes(plan);
+            let shown = changes(plan);
+            let (nets, pins) = named(cx, scene, plan, &shown.nets);
             out.push(
                 cx.finding(&META)
                     .subject(sheet)
-                    .related_parts(super::draw_39::named_parts(cx, plan, &shown))
+                    .related_parts(super::draw_39::named_parts(cx, plan, &shown.blocks))
+                    .related_nets(nets)
+                    .related_pins(pins)
                     .message(format!(
                         "{} joins by label between blocks; placed as proposed, {after} are left: {}",
-                        plan.joins,
-                        text
+                        plan.joins, shown.text
                     ))
                     .fix(format!(
                         "place the blocks side by side as `berc arrange {}` proposes and wire them",
@@ -91,43 +95,106 @@ impl Check for Draw58 {
     }
 }
 
-/// The block sets with the most nets the proposal wires, `U1001 and U1002 (MUX_S0, MUX_S1, MUX_OUT)`, and the
-/// blocks they name
-fn changes(plan: &SheetPlan) -> (String, Vec<usize>) {
-    let mut by_blocks: BTreeMap<&[usize], Vec<&str>> = BTreeMap::new();
+/// What the finding says of the nets the proposal wires
+struct Changes {
+    /// The block sets with the most of them: `U1001 and U1002 (MUX_S0, MUX_S1, MUX_OUT)`
+    text: String,
+    /// The blocks the text names, sorted, each once
+    blocks: Vec<usize>,
+    /// The nets the text names, by index into the plan's
+    nets: BTreeSet<usize>,
+}
+
+fn changes(plan: &SheetPlan) -> Changes {
+    let mut by_blocks: BTreeMap<&[usize], Vec<usize>> = BTreeMap::new();
     for d in &plan.proposal.nets {
         let n = &plan.nets[d.net];
         if d.joins < n.joins {
-            by_blocks
-                .entry(&n.blocks)
-                .or_default()
-                .push(n.name.as_str());
+            by_blocks.entry(&n.blocks).or_default().push(d.net);
         }
     }
-    let mut ranked: Vec<(String, &[usize], Vec<&str>)> = by_blocks
+    let mut ranked: Vec<(String, &[usize], Vec<usize>)> = by_blocks
         .into_iter()
         .map(|(blocks, nets)| (super::draw_39::places(plan, blocks, false), blocks, nets))
         .collect();
     ranked.sort_by(|a, b| b.2.len().cmp(&a.2.len()).then_with(|| a.0.cmp(&b.0)));
+    let more = ranked.len().saturating_sub(CHANGES_SHOWN);
+    ranked.truncate(CHANGES_SHOWN);
     let shown: Vec<String> = ranked
         .iter()
-        .take(CHANGES_SHOWN)
-        .map(|(at, _, nets)| format!("{at} ({})", nets.join(", ")))
+        .map(|(at, _, nets)| {
+            let names: Vec<&str> = nets.iter().map(|n| plan.nets[*n].name.as_str()).collect();
+            format!("{at} ({})", names.join(", "))
+        })
         .collect();
-    let mut blocks: Vec<usize> = ranked
-        .iter()
-        .take(CHANGES_SHOWN)
-        .flat_map(|r| r.1.iter().copied())
-        .collect();
-    blocks.sort_unstable();
-    blocks.dedup();
-    let more = ranked.len().saturating_sub(CHANGES_SHOWN);
     let tail = if more > 0 {
         format!(", and {more} more")
     } else {
         String::new()
     };
-    (format!("{}{tail}", shown.join("; ")), blocks)
+    let blocks: BTreeSet<usize> = ranked.iter().flat_map(|r| r.1.iter().copied()).collect();
+    Changes {
+        text: format!("{}{tail}", shown.join("; ")),
+        blocks: blocks.into_iter().collect(),
+        nets: ranked.iter().flat_map(|r| r.2.iter().copied()).collect(),
+    }
+}
+
+/// What the names of these nets of the sheet are on the board: the net of a label, else the pin (`U1.3`) that a net
+/// without one goes by
+fn named(
+    cx: &Ctx,
+    scene: &Scene,
+    plan: &SheetPlan,
+    nets: &BTreeSet<usize>,
+) -> (BTreeSet<NetId>, Vec<PinId>) {
+    let b = cx.board();
+    let of_label = |label: usize| {
+        let drawn = &scene.geometry.labels[label];
+        let mut labels = b.labels.iter();
+        labels
+            .find(|l| {
+                Some(l.sheet) == scene.sheet && l.kind == drawn.kind && l.at == Some(drawn.at)
+            })?
+            .net
+    };
+    let of_pin = |name: &str| {
+        let (part, number) = name.rsplit_once('.')?;
+        b.pins_by_number(b.part_by_designator(part)?, number).next()
+    };
+    let (labelled, bare): (Vec<_>, Vec<_>) = nets
+        .iter()
+        .map(|n| &plan.nets[*n])
+        .partition(|n| n.label.is_some());
+    (
+        labelled.iter().filter_map(|n| of_label(n.label?)).collect(),
+        bare.iter().filter_map(|n| of_pin(&n.name)).collect(),
+    )
 }
 
 inventory::submit!(Registered(&Draw58));
+
+#[cfg(test)]
+mod tests {
+    use crate::testing::report_with;
+
+    #[test]
+    fn the_nets_it_names_are_related() {
+        let case = "draw-58_labels_between_blocks";
+        let report = report_with(&super::Draw58, case, &crate::RunOptions::default());
+        let [f] = &report.findings[..] else {
+            panic!("one sheet, one finding: {:?}", report.findings);
+        };
+        let nets: Vec<&str> = f
+            .related
+            .iter()
+            .filter(|s| s.kind == "net")
+            .map(|s| s.name.trim_start_matches('/'))
+            .collect();
+        for net in ["RX", "TX", "EN", "FAULT"] {
+            assert!(f.message.contains(net), "{}", f.message);
+            assert!(nets.contains(&net), "{net} is not among {nets:?}");
+        }
+        assert_eq!(nets.len(), 4, "{nets:?}");
+    }
+}
