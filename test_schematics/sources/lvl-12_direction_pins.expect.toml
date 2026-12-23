@@ -38,7 +38,7 @@ subjects = ["net /GNSS_TXD", "pin U10.3", "pin U5.4"]
 
 [[finding]]
 check = "DBG-3"
-subjects = ["part U1", "part U12"]
+subjects = ["part U1", "part U12", "part U16", "part U18"]
 
 [[finding]]
 check = "DBG-4"
@@ -79,6 +79,10 @@ subjects = ["net unconnected-(U9-DIR-Pad5)", "pin U9.5"]
 [[finding]]
 check = "IO-14"
 subjects = ["net unconnected-(U2-DIR-Pad5)", "pin U2.5"]
+
+[[finding]]
+check = "LVL-12"
+subjects = ["net /AX5_TX", "pin U15.11", "pin U15.2"]
 
 [[finding]]
 check = "LVL-12"
@@ -164,4 +168,14 @@ also = ["TEST-1"]
 [[finding]]
 check = "WIRE-8"
 subjects = ["part U14", "pin U14.10", "pin U14.11", "pin U14.12", "pin U14.13", "pin U14.4", "pin U14.5", "pin U14.6", "pin U14.7"]
+also = ["TEST-1"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U15", "pin U15.10", "pin U15.14", "pin U15.15", "pin U15.16", "pin U15.18", "pin U15.19", "pin U15.20", "pin U15.21", "pin U15.3", "pin U15.4", "pin U15.5", "pin U15.6", "pin U15.8", "pin U15.9"]
+also = ["TEST-1"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U17", "pin U17.10", "pin U17.14", "pin U17.15", "pin U17.16", "pin U17.17", "pin U17.19", "pin U17.20", "pin U17.21", "pin U17.3", "pin U17.4", "pin U17.5", "pin U17.7", "pin U17.8", "pin U17.9"]
 also = ["TEST-1"]
