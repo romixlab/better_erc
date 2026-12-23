@@ -1,8 +1,69 @@
-# Findings of a whole test schematic that its two linked halves rightly do not have
-# (test_schematics/cases/tests/linked_split.rs, NET-13). Each entry:
-#
-# [[allowed]]
-# check = "I2C-3"
-# split = "small"            # small | large; both when left out
-# cases = ["i2c-3_name"]     # every case when left out
-# reason = "One sentence, by the check's page."
+# Findings of a whole test schematic that its two linked halves do not have
+# (test_schematics/cases/tests/linked_split.rs, NET-13). A cause is `right`, or a `gap`: a fault that is still to be
+# fixed, with the file it is in. Each `lost` entry gives how many findings of a check each schematic loses, with the
+# parts of up to two pins on the second board (`small`) or with half of the others there (`large`). Both a finding
+# more and a finding less fail the test.
+
+[causes]
+part-order = { right = "The same fault is reported on another part, or on the nets at the other end of the link: the check goes by the order of the parts, and the parts of the second board come last." }
+stacked-pins = { right = "Two pins drawn at one point are one open pin only where the drawing says so, and the joined system has none. TEST-1 leaves them out; WIRE-8 reports them, it reads each board with its own drawing." }
+
+[[lost]]
+check = "DEC-7"
+cause = "part-order"
+[lost.small]
+dec-7_caps_per_sheet = 1
+[lost.large]
+conn-8_micro_hdmi_pinout = 1
+dec-2_too_little_on_a_rail = 1
+drv-5_inverter_gate_resistor = 1
+eth-3_mdio_pull_up = 1
+eth-8_pair_order = 2
+gnd-1_split_grounds = 1
+hs-16_clock_outputs = 1
+hs-3_buffered_clock = 3
+hs-7_usb_dp_dm_swapped = 1
+i2c-21_bus_capacitance = 1
+i2c-4_pull_up_to_signal = 1
+i2c-8_weak_pull_ups = 1
+mem-10_ddr_reset_cke = 1
+mem-2_byte_lanes = 3
+mem-3_clk_and_detect_pulls = 1
+mem-8_ddr_zq = 1
+mem-9_vref_vtt = 2
+pas-32_stray_fields = 1
+pas-6_timing_capacitors = 1
+ser-11_rs485_enable_pulls = 1
+ser-12_swapped_bus_lines = 2
+ser-13_can_termination_place = 2
+ser-14_can_split_termination = 2
+ser-15_can_mode_pins = 2
+ser-16_can_fd_data_rate = 1
+ser-23_bus_ground = 1
+ser-25_termination_without_power = 2
+ser-3_can_termination_switch = 2
+ser-4_lvds_termination = 1
+ser-8_flow_control_not_crossed = 1
+short-6_logic_driven_names = 1
+test-1_unconnected_pins = 1
+test-4_bootstrap_nodes = 1
+
+[[lost]]
+check = "HS-2"
+cause = "part-order"
+[lost.large]
+hs-2_exchanged_lanes = 1
+
+[[lost]]
+check = "HS-12"
+cause = "part-order"
+[lost.large]
+hs-12_lane_directions = 1
+
+[[lost]]
+check = "TEST-1"
+cause = "stacked-pins"
+[lost.small]
+wire-8_open_pins = 1
+[lost.large]
+wire-8_open_pins = 1

@@ -174,6 +174,13 @@ nc / at 195.58,294.64 pin D10 5
 nc / at 195.58,350.52 pin D11 3
 nc / at 195.58,353.06 pin D11 4
 nc / at 195.58,355.6 pin D11 5
+nc / at 358.14,71.12 pin J7 13
+nc / at 358.14,73.66 pin J7 14
+nc / at 383.54,66.04 pin J7 15
+nc / at 383.54,68.58 pin J7 16
+nc / at 383.54,71.12 pin J7 19
+nc / at 449.58,109.22 pin D13 3
+nc / at 449.58,111.76 pin D13 4
 net +3V3 class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
 net +3V3 kind power
 net +5V class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
@@ -648,9 +655,9 @@ pin D13 1 name D1+ unit 1 net /G_D0_P
 pin D13 1 type = passive @ sch hs-8_line_capacitance.kicad_sch
 pin D13 2 name GND unit 1 net GND
 pin D13 2 type = passive @ sch hs-8_line_capacitance.kicad_sch
-pin D13 3 name D2+ unit 1 net unconnected-(D13-D2+-Pad3)
+pin D13 3 name D2+ unit 1 nc net unconnected-(D13-D2+-Pad3)
 pin D13 3 type = passive @ sch hs-8_line_capacitance.kicad_sch
-pin D13 4 name D2- unit 1 net unconnected-(D13-D2--Pad4)
+pin D13 4 name D2- unit 1 nc net unconnected-(D13-D2--Pad4)
 pin D13 4 type = passive @ sch hs-8_line_capacitance.kicad_sch
 pin D13 5 name NC unit 1 nc net unconnected-(D13-NC-Pad5)
 pin D13 5 type = no_connect @ sch hs-8_line_capacitance.kicad_sch
@@ -818,19 +825,19 @@ pin J7 11 name CKS unit 1 net GND
 pin J7 11 type = power_in @ sch hs-8_line_capacitance.kicad_sch
 pin J7 12 name CK- unit 1 net /G_CK_N
 pin J7 12 type = passive @ sch hs-8_line_capacitance.kicad_sch
-pin J7 13 name CEC unit 1 net unconnected-(J7-CEC-Pad13)
+pin J7 13 name CEC unit 1 nc net unconnected-(J7-CEC-Pad13)
 pin J7 13 type = passive @ sch hs-8_line_capacitance.kicad_sch
-pin J7 14 name UTILITY unit 1 net unconnected-(J7-UTILITY-Pad14)
+pin J7 14 name UTILITY unit 1 nc net unconnected-(J7-UTILITY-Pad14)
 pin J7 14 type = passive @ sch hs-8_line_capacitance.kicad_sch
-pin J7 15 name SCL unit 1 net unconnected-(J7-SCL-Pad15)
+pin J7 15 name SCL unit 1 nc net unconnected-(J7-SCL-Pad15)
 pin J7 15 type = passive @ sch hs-8_line_capacitance.kicad_sch
-pin J7 16 name SDA unit 1 net unconnected-(J7-SDA-Pad16)
+pin J7 16 name SDA unit 1 nc net unconnected-(J7-SDA-Pad16)
 pin J7 16 type = passive @ sch hs-8_line_capacitance.kicad_sch
 pin J7 17 name GND unit 1 net GND
 pin J7 17 type = power_in @ sch hs-8_line_capacitance.kicad_sch
 pin J7 18 name +5V unit 1 net +5V
 pin J7 18 type = power_in @ sch hs-8_line_capacitance.kicad_sch
-pin J7 19 name HPD unit 1 net unconnected-(J7-HPD-Pad19)
+pin J7 19 name HPD unit 1 nc net unconnected-(J7-HPD-Pad19)
 pin J7 19 type = passive @ sch hs-8_line_capacitance.kicad_sch
 pin J7 SH name SH unit 1 net GND
 pin J7 SH type = passive @ sch hs-8_line_capacitance.kicad_sch

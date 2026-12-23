@@ -35,6 +35,7 @@ label / power +3V3_ISO at 101.6,331.47 net +3V3_ISO
 label / power +3V3_ISO at 152.4,331.47 net +3V3_ISO
 label / power +3V3_ISO at 157.48,302.26 net +3V3_ISO
 label / power +3V3_ISO at 203.2,331.47 net +3V3_ISO
+label / power +3V3_ISO at 254,331.47 net +3V3_ISO
 label / power +3V3_ISO2 at 43.18,368.3 net +3V3_ISO2
 label / power +3V3_ISO2 at 43.18,370.84 net +3V3_ISO2
 label / power +3V3_ISO2 at 101.6,295.91 net +3V3_ISO2
@@ -93,6 +94,7 @@ label / power GND_ISO at 152.4,374.65 net GND_ISO
 label / power GND_ISO at 157.48,304.8 net GND_ISO
 label / power GND_ISO at 203.2,339.09 net GND_ISO
 label / power GND_ISO at 203.2,374.65 net GND_ISO
+label / power GND_ISO at 254,339.09 net GND_ISO
 nc / at 58.42,157.48 pin U3 4
 nc / at 58.42,193.04 pin U4 4
 nc / at 109.22,193.04 pin U5 4
@@ -294,6 +296,14 @@ part C19 flag on_board = yes @ sch dec-2_too_little_on_a_rail.kicad_sch
 part C19 lib Device:C sheet / symbol Device:C
 part C19 unit 1 sheet / uuid dec20001-0000-4000-8000-000000001060 line 1204 at 203.2,370.84 rot 0
 part C19 value = text 100n @ sch dec-2_too_little_on_a_rail.kicad_sch note "from the Value field"
+part C20 field Value = 100n @ sch dec-2_too_little_on_a_rail.kicad_sch
+part C20 flag dnp = no @ sch dec-2_too_little_on_a_rail.kicad_sch
+part C20 flag exclude_from_sim = no @ sch dec-2_too_little_on_a_rail.kicad_sch
+part C20 flag in_bom = yes @ sch dec-2_too_little_on_a_rail.kicad_sch
+part C20 flag on_board = yes @ sch dec-2_too_little_on_a_rail.kicad_sch
+part C20 lib Device:C sheet / symbol Device:C
+part C20 unit 1 sheet / uuid dec20001-0000-4000-8000-000000001067 line 1226 at 254,335.28 rot 0
+part C20 value = text 100n @ sch dec-2_too_little_on_a_rail.kicad_sch note "from the Value field"
 part J1 field Value = Supply @ sch dec-2_too_little_on_a_rail.kicad_sch
 part J1 flag dnp = no @ sch dec-2_too_little_on_a_rail.kicad_sch
 part J1 flag exclude_from_sim = no @ sch dec-2_too_little_on_a_rail.kicad_sch
@@ -509,6 +519,10 @@ pin C19 1 name "" unit 1 net +3V3_ISO2
 pin C19 1 type = passive @ sch dec-2_too_little_on_a_rail.kicad_sch
 pin C19 2 name "" unit 1 net GND_ISO
 pin C19 2 type = passive @ sch dec-2_too_little_on_a_rail.kicad_sch
+pin C20 1 name "" unit 1 net +3V3_ISO
+pin C20 1 type = passive @ sch dec-2_too_little_on_a_rail.kicad_sch
+pin C20 2 name "" unit 1 net GND_ISO
+pin C20 2 type = passive @ sch dec-2_too_little_on_a_rail.kicad_sch
 pin J1 1 name Pin_1 unit 1 net +5V_A
 pin J1 1 type = passive @ sch dec-2_too_little_on_a_rail.kicad_sch
 pin J1 2 name Pin_2 unit 1 net GND

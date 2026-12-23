@@ -76,12 +76,18 @@ fn silent(cx: &Ctx, part: PartId, flags: &[PinId]) -> Finding {
     flags
         .iter()
         .fold(f, |f, p| {
-            let source = cx.pins().get(*p).and_then(|m| m.what.as_ref());
+            let model = cx.pins().get(*p);
+            let source = model.and_then(|m| {
+                let stated = m.fault_output.as_ref().map(|f| &f.source);
+                stated
+                    .or_else(|| m.what.as_ref().map(|f| &f.source))
+                    .or_else(|| m.drive.as_ref().map(|f| &f.source))
+            });
             match source {
-                Some(what) => f.fact(
+                Some(source) => f.fact(
                     cx.board().pin_name(*p),
                     format!("{them} output"),
-                    what.source.clone(),
+                    source.clone(),
                 ),
                 None => f,
             }
@@ -111,9 +117,17 @@ fn is_charger(cx: &Ctx, part: PartId) -> bool {
 /// The words that name a fault output
 const FAULTS: &[&str] = &["FAULT", "FLT", "FLG", "FLAG", "OC", "ERR", "ERROR"];
 
-/// Whether a pin tells of a fault, or of a charger's state: by its name, where the pin model does not say it is
-/// something else
+/// The word that names a fault output on an output only: an input or a passive pin of this name takes the overcurrent
+/// threshold, often from a resistor to ground
+const OVERCURRENT: &[&str] = &["OCP"];
+
+/// Whether a pin tells of a fault, or of a charger's state: as the part data says, else by its name, where the pin
+/// model does not say it is something else
 fn is_flag(cx: &Ctx, pin: PinId) -> bool {
+    let stated = cx.pins().get(pin).and_then(|p| p.fault_output.as_ref());
+    if let Some(fact) = stated {
+        return fact.value;
+    }
     let p = cx.board().pin(pin);
     let what = cx.pins().what(pin);
     let drive = cx.pins().drive(pin);
@@ -132,8 +146,7 @@ fn is_flag(cx: &Ctx, pin: PinId) -> bool {
             matches!(
                 drive,
                 Some(Drive::OpenDrain | Drive::OpenSource | Drive::PushPull)
-            ) && is_charger(cx, p.part)
-                && named(&["CHG", "STAT"])
+            ) && (named(OVERCURRENT) || is_charger(cx, p.part) && named(&["CHG", "STAT"]))
         }
         _ => false,
     }
@@ -200,6 +213,15 @@ inventory::submit!(Registered(&Dbg5));
 
 #[cfg(test)]
 mod tests {
+    use crate::testing::{fingerprints, fingerprints_with, with_project};
+
+    #[test]
+    fn overcurrent_words() {
+        for name in ["OCP", "~{OCP}", "OCP_N", "OCP#", "nOCP", "OCP1"] {
+            assert_eq!(super::words_of(name).first().unwrap(), "OCP", "{name}");
+        }
+    }
+
     #[test]
     fn flag_words() {
         for name in [
@@ -217,13 +239,44 @@ mod tests {
 
     #[test]
     fn silent_flags() {
-        let found = crate::testing::fingerprints(&super::Dbg5, "dbg-5_silent_flags");
+        // Quiet: U24 (a resistor on OCP sets its limit), U25 (DIAG, and no data on the part)
+        let found = fingerprints(&super::Dbg5, "dbg-5_silent_flags");
         assert_eq!(
             found,
             [
                 "DBG-5:part U1|pin U1.4",
                 "DBG-5:part U20|pin U20.5",
                 "DBG-5:part U22|pin U22.5",
+                "DBG-5:part U23|pin U23.5",
+                "DBG-5:part U26|pin U26.5",
+                "DBG-5:part U2|pin U2.4",
+                "DBG-5:part U8|pin U8.4|pin U8.5",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn flags_by_the_part_data() {
+        let mut opts = with_project("dbg-5_silent_flags");
+        let data = "[docs]\nX = \"Example\"\n\
+                    [[part]]\nname = \"EX510\"\nmatch = [\"EX510*\"]\n\
+                    [[part.pin]]\nnames = [\"DIAG\"]\nfault_output = true\ndoc = \"X p. 1\"\n\
+                    [[part]]\nname = \"EX511\"\nmatch = [\"EX511*\"]\n\
+                    [[part.pin]]\nnames = [\"OC\"]\nfault_output = false\ndoc = \"X p. 2\"\n";
+        opts.config
+            .part_files
+            .insert("ex510.toml".to_owned(), data.to_owned());
+        // The data makes DIAG of U25 a fault output and takes OC of U26 out
+        let found = fingerprints_with(&super::Dbg5, "dbg-5_silent_flags", &opts);
+        assert_eq!(
+            found,
+            [
+                "DBG-5:part U1|pin U1.4",
+                "DBG-5:part U20|pin U20.5",
+                "DBG-5:part U22|pin U22.5",
+                "DBG-5:part U23|pin U23.5",
+                "DBG-5:part U25|pin U25.5",
                 "DBG-5:part U2|pin U2.4",
                 "DBG-5:part U8|pin U8.4|pin U8.5",
             ],

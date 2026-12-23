@@ -5,7 +5,7 @@ use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::package::Package;
 use erc_analysis::value::format_si;
-use erc_model::{ESeries, PartId, Unit, natural_cmp};
+use erc_model::{ESeries, PartClass, PartId, Unit, natural_cmp};
 use std::collections::BTreeMap;
 
 pub struct Bom1;
@@ -21,10 +21,13 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
-/// What one part must be to stand in for another besides its value: the case size (or footprint), the ratings
-/// and the dielectric its fields state, each `None` when nothing states it. Values are compared only between parts of one kind.
+/// What one part must be to stand in for another besides its value: polarized or not, and the case size (or
+/// footprint), the ratings and the dielectric its fields state, each `None` when nothing states it. Values are
+/// compared only between parts of one kind.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct Kind {
+    /// An electrolytic, tantalum, polymer or hybrid capacitor, which no ceramic one replaces
+    polarized: bool,
     case: Option<String>,
     power: Option<String>,
     voltage: Option<String>,
@@ -59,6 +62,10 @@ impl Kind {
             .or(pv.tolerance)
             .map(|t| format!("{t:.4e}"));
         Kind {
+            polarized: matches!(
+                cx.classes().get(p),
+                PartClass::Capacitor { polarized: true }
+            ),
             case: field("Package")
                 .map(|s| case_code(&s.text))
                 .or_else(|| Package::of(cx.board(), p).map(|k| k.short().to_owned())),
@@ -84,10 +91,10 @@ impl Check for Bom1 {
         &META
     }
 
-    /// The distinct values of the fitted resistors and of the fitted capacitors of one [`Kind`] (case size and
-    /// ratings); two values one step apart in the smallest series that has both (33 Ω and 39 Ω in E12, 4.7 kΩ and
-    /// 5.1 kΩ in E24, 1 µF and 2.2 µF in E3) are a finding, with the parts of both. Parts of another case size or
-    /// rating could not share one part, so they are never paired.
+    /// The distinct values of the fitted resistors and of the fitted capacitors of one [`Kind`] (polarized or not,
+    /// case size and ratings); two values one step apart in the smallest series that has both (33 Ω and 39 Ω in E12,
+    /// 4.7 kΩ and 5.1 kΩ in E24, 1 µF and 2.2 µF in E3) are a finding, with the parts of both. Parts of another kind
+    /// could not share one part, so they are never paired.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -174,7 +181,7 @@ mod tests {
     fn only_parts_of_one_kind() {
         // R1 1k 0402 63mW, R2 1k2 0805 500mW: other case. R3 2k2 and R4 2k7, both 0402: other power. R5 10k with a
         // Package field and R6 12k by footprint, both 0402 63mW: paired. R7 33R 1 %, R8 39R 5 %: other tolerance.
-        // C1 1u 6.3V, C2 2u2 25V: other voltage.
+        // C1 1u 6.3V, C2 2u2 25V: other voltage. C3 2u2 6.3V is polarized, C1 is not.
         assert_eq!(
             crate::testing::fingerprints(&super::Bom1, "bom-1_different_parts"),
             ["BOM-1:part R1|part R3", "BOM-1:part R5|part R6"]

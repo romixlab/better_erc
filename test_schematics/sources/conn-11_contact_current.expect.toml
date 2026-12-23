@@ -133,6 +133,10 @@ check = "DEC-1"
 subjects = ["net +5V_D"]
 
 [[finding]]
+check = "DEC-1"
+subjects = ["net /VIN_47"]
+
+[[finding]]
 check = "NAME-5"
 subjects = ["part U3", "part U41", "part U5"]
 
@@ -167,14 +171,6 @@ subjects = ["net +12V_G", "pin J7.1"]
 [[finding]]
 check = "PIN-1"
 subjects = ["net +12V_H", "pin J7.2"]
-
-[[finding]]
-check = "PIN-1"
-subjects = ["net +12V_I", "pin J8.1"]
-
-[[finding]]
-check = "PIN-1"
-subjects = ["net +12V_J", "pin J8.2"]
 
 [[finding]]
 check = "PIN-3"

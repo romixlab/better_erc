@@ -29,6 +29,10 @@ check = "DEC-1"
 subjects = ["net +VSYS"]
 
 [[finding]]
+check = "PIN-1"
+subjects = ["net +VIN_B", "pin J2.1"]
+
+[[finding]]
 check = "PIN-4"
 subjects = ["net +5V_J", "pin J1.1"]
 

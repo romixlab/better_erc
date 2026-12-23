@@ -374,14 +374,14 @@ part R14 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
 part R14 lib Device:R sheet / symbol Device:R
 part R14 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000227 line 645 at 195.58,218.44 rot 0
 part R14 value = text 10m @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
-part R15 field Value = 30k @ sch drv-21_gate_near_threshold.kicad_sch
+part R15 field Value = 27k @ sch drv-21_gate_near_threshold.kicad_sch
 part R15 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
 part R15 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
 part R15 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
 part R15 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
 part R15 lib Device:R sheet / symbol Device:R
 part R15 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000239 line 677 at 292.1,182.88 rot 0
-part R15 value = text 30k @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part R15 value = text 27k @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
 part SW1 field Value = SW_Push @ sch drv-21_gate_near_threshold.kicad_sch
 part SW1 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
 part SW1 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch

@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `CONN-21`: Linked boards whose mated pins join two different signals, or a signal and ground, are reported.
 - `VIEW-10`: The Boards view marks mated pins that join two different signals, or a signal and ground, in amber.
 - `NET-13`: `SystemMap::members` lists every board's net behind a joined net.
+- `DBG-5`: Outputs named `OCP` are fault outputs; the pin key `fault_output` in the part data adds or removes one.
 - `RATE-3`: Parallel shunts in series with a supply are judged.
 - `RATE-22`: Zeners in series are judged.
 - `RATE-5`: The heat of two low-side MOSFETs in one package is added up.
@@ -37,7 +38,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `RF-5`: Amplifier enables named PWDN, SHDN and VENABLE are read.
 - `LIB-18`: Makers' package names such as `S-PX2QFN-14` and `PG-TDSON-8` are read.
 - `DRAW-23`, `BOM-13`: DNI, NOPOP and `not fitted` are read as not fitted.
-- `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pin names.
+- `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pins that state SCL and SDA.
 
 ### Changed
 
@@ -59,7 +60,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Fixed
 
-- `WIRE-14`: The ground pins of an inverting buck on its negative output are no longer reported.
+- `BOM-1`: A polarized capacitor and a non-polarized one are no longer paired.
+- `DBG-7`: EN of an inverting buck on its own ground, the negative output, is no longer reported.
 - `IMP-13`: Sheets in files outside the project's folder (`../shared/usb.kicad_sch`) are read.
 - `SER-9`, `SER-11`: RS-485 parts with pins named `D+` and `D-` are read.
 - `SER-20`: A connector whose mark says RS485 is not taken for RS-232.
@@ -73,6 +75,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `CLK-1`: A 32 kHz crystal does not count as the clock of USB or CAN.
 - `CONN-3`: `D+` and `D-` are read as the bus lines of RS-485 transceivers.
 - `NET-13`: Parts of linked boards are classed by their own designator, not by the board's name.
+- `NET-13`: Checks over a board link no longer count the mated connector as a part on the net.
+- `NET-13`: Differential pairs are found on nets joined over a board link.
+- `IO-1`: Antennas are no longer reported as floating inputs.
+- `BOOT-6`: On linked boards a mated connector alone is no way out for the bootloader.
 - `WIRE-14`: The ground pin of an inverting buck on its negative output is not reported.
 - `LVL-7`: Isolators and isolated transceivers with one supply per side are no longer reported.
 - `IO-1`: Inputs driven through a resistor array, four-terminal shunt, thermistor or fuse no longer count as floating.

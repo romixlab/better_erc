@@ -119,7 +119,7 @@ fn line(cx: &Ctx, clock: PartId, pin: PinId) -> Option<Line> {
         let parts = net_pins(b, net).map(|p| b.pin(p).part);
         line.ends.extend(parts.filter(|part| {
             let class = cx.classes().get(*part);
-            let ends = class.is_ic() || class.is_connector() || class == PartClass::Mated;
+            let ends = class.is_ic() || class.is_connector();
             *part != clock && cx.fitted(*part) && ends
         }));
         for edge in cx.conduction().edges_at(net) {
@@ -158,7 +158,7 @@ fn joins_lines(cx: &Ctx, clock: PartId, start: NetId, far: NetId) -> bool {
 fn is_wrong(cx: &Ctx, standard: ClockStandard, line: &Line) -> bool {
     let ends_elsewhere = line.ends.iter().any(|part| {
         let class = cx.classes().get(*part);
-        class.is_connector() || matches!(class, PartClass::Fpga | PartClass::Mated)
+        class.is_connector() || class == PartClass::Fpga
     });
     match standard {
         ClockStandard::Hcsl => {

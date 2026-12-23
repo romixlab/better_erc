@@ -6,24 +6,50 @@ label / local EN_U3 at 202.38,30 net /EN_U3
 label / local EN_U4 at 247.38,30 net /EN_U4
 label / local EN_U4 at 300,33.81 net /EN_U4
 label / local EN_U4 at 345,26.19 net /EN_U4
+label / local EN_U7 at 22.38,182.54 net /EN_U7
+label / local EN_U7 at 210,183.81 net /EN_U7
+label / local EN_U7 at 255,176.19 net /EN_U7
+label / local FB6 at 22.38,137.62 net /FB6
+label / local FB6 at 120,133.81 net /FB6
+label / local FB6 at 165,126.19 net /FB6
+label / local FB7 at 22.38,187.62 net /FB7
+label / local FB7 at 120,183.81 net /FB7
+label / local FB7 at 165,176.19 net /FB7
+label / local SW6 at 22.38,135.08 net /SW6
+label / local SW6 at 75,126.19 net /SW6
+label / local SW7 at 22.38,185.08 net /SW7
+label / local SW7 at 75,176.19 net /SW7
 label / power +1V2 at 202.38,27.46 net +1V2
 label / power +1V8 at 67.38,27.46 net +1V8
 label / power +2V5 at 112.38,27.46 net +2V5
 label / power +2V8 at 247.38,27.46 net +2V8
 label / power +3V3 at 22.38,72.38 net +3V3
 label / power +3V3 at 24.92,22.38 net +3V3
+label / power +5V at 22.38,127.46 net +5V
+label / power +5V at 22.38,177.46 net +5V
 label / power +5V at 24.92,24.92 net +5V
 label / power +5V at 67.38,22.38 net +5V
 label / power +5V at 67.38,30 net +5V
 label / power +5V at 112.38,22.38 net +5V
 label / power +5V at 165,26.19 net +5V
 label / power +5V at 202.38,22.38 net +5V
+label / power +5V at 210,176.19 net +5V
 label / power +5V at 247.38,22.38 net +5V
 label / power +5V at 300,26.19 net +5V
+label / power -12V at 22.38,130 net -12V
+label / power -12V at 22.38,132.54 net -12V
+label / power -12V at 165,133.81 net -12V
+label / power -15V at 22.38,180 net -15V
+label / power -15V at 165,183.81 net -15V
+label / power -15V at 255,183.81 net -15V
 label / power GND at 22.38,74.92 net GND
 label / power GND at 24.92,27.46 net GND
 label / power GND at 67.38,24.92 net GND
+label / power GND at 75,133.81 net GND
+label / power GND at 75,183.81 net GND
 label / power GND at 112.38,24.92 net GND
+label / power GND at 120,126.19 net GND
+label / power GND at 120,176.19 net GND
 label / power GND at 202.38,24.92 net GND
 label / power GND at 247.38,24.92 net GND
 label / power GND at 345,33.81 net GND
@@ -39,12 +65,26 @@ net +3V3 class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net 
 net +3V3 kind power
 net +5V class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
 net +5V kind power
+net -12V class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
+net -12V kind power
+net -15V class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
+net -15V kind power
 net /EN_U2 class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
 net /EN_U2 kind named
 net /EN_U3 class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
 net /EN_U3 kind named
 net /EN_U4 class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
 net /EN_U4 kind named
+net /EN_U7 class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
+net /EN_U7 kind named
+net /FB6 class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
+net /FB6 kind named
+net /FB7 class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
+net /FB7 kind named
+net /SW6 class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
+net /SW6 kind named
+net /SW7 class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
+net /SW7 kind named
 net GND class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
 net GND kind power
 net unconnected-(U5-PA1-Pad4) class = Default @ sch dbg-7_enable_pulls.kicad_sch note "effective net class"
@@ -55,15 +95,31 @@ part J1 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
 part J1 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
 part J1 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
 part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
-part J1 unit 1 sheet / uuid db900007-0000-4000-8000-000000000001 line 125 at 30,30 rot 0
+part J1 unit 1 sheet / uuid db900007-0000-4000-8000-000000000001 line 170 at 30,30 rot 0
 part J1 value = text PWR @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part L1 field Value = 4u7 @ sch dbg-7_enable_pulls.kicad_sch
+part L1 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part L1 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part L1 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part L1 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part L1 lib Device:L sheet / symbol Device:L
+part L1 unit 1 sheet / uuid db900007-0000-4000-8000-00000000100e line 441 at 75,130 rot 0
+part L1 value = text 4u7 @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part L2 field Value = 4u7 @ sch dbg-7_enable_pulls.kicad_sch
+part L2 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part L2 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part L2 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part L2 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid db900007-0000-4000-8000-00000000102d line 517 at 75,180 rot 0
+part L2 value = text 4u7 @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
 part R1 field Value = 10k @ sch dbg-7_enable_pulls.kicad_sch
 part R1 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
 part R1 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
 part R1 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
 part R1 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
 part R1 lib Device:R sheet / symbol Device:R
-part R1 unit 1 sheet / uuid db900007-0000-4000-8000-000000000036 line 225 at 165,30 rot 0
+part R1 unit 1 sheet / uuid db900007-0000-4000-8000-000000000036 line 270 at 165,30 rot 0
 part R1 value = text 10k @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
 part R2 field Value = 10k @ sch dbg-7_enable_pulls.kicad_sch
 part R2 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
@@ -71,7 +127,7 @@ part R2 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
 part R2 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
 part R2 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid db900007-0000-4000-8000-000000000066 line 305 at 300,30 rot 0
+part R2 unit 1 sheet / uuid db900007-0000-4000-8000-000000000066 line 350 at 300,30 rot 0
 part R2 value = text 10k @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
 part R3 field Value = 10k @ sch dbg-7_enable_pulls.kicad_sch
 part R3 flag dnp = yes @ sch dbg-7_enable_pulls.kicad_sch
@@ -79,15 +135,63 @@ part R3 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
 part R3 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
 part R3 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid db900007-0000-4000-8000-000000000072 line 321 at 345,30 rot 0
+part R3 unit 1 sheet / uuid db900007-0000-4000-8000-000000000072 line 366 at 345,30 rot 0
 part R3 value = text 10k @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part R4 field Value = 100k @ sch dbg-7_enable_pulls.kicad_sch
+part R4 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part R4 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part R4 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R4 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid db900007-0000-4000-8000-000000001014 line 457 at 120,130 rot 0
+part R4 value = text 100k @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part R5 field Value = 10k @ sch dbg-7_enable_pulls.kicad_sch
+part R5 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part R5 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part R5 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R5 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid db900007-0000-4000-8000-00000000101a line 473 at 165,130 rot 0
+part R5 value = text 10k @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part R6 field Value = 100k @ sch dbg-7_enable_pulls.kicad_sch
+part R6 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part R6 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part R6 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R6 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid db900007-0000-4000-8000-000000001033 line 533 at 120,180 rot 0
+part R6 value = text 100k @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part R7 field Value = 10k @ sch dbg-7_enable_pulls.kicad_sch
+part R7 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part R7 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part R7 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R7 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid db900007-0000-4000-8000-000000001039 line 549 at 165,180 rot 0
+part R7 value = text 10k @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part R8 field Value = 10k @ sch dbg-7_enable_pulls.kicad_sch
+part R8 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part R8 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part R8 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R8 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid db900007-0000-4000-8000-00000000103f line 565 at 210,180 rot 0
+part R8 value = text 10k @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part R9 field Value = 10k @ sch dbg-7_enable_pulls.kicad_sch
+part R9 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part R9 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part R9 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R9 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid db900007-0000-4000-8000-000000001045 line 581 at 255,180 rot 0
+part R9 value = text 10k @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
 part U1 field Value = LDO_EN @ sch dbg-7_enable_pulls.kicad_sch
 part U1 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
 part U1 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
 part U1 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U1 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U1 lib Regulator_Linear:LDO_EN sheet / symbol Regulator_Linear:LDO_EN
-part U1 unit 1 sheet / uuid db900007-0000-4000-8000-000000000011 line 155 at 75,30 rot 0
+part U1 unit 1 sheet / uuid db900007-0000-4000-8000-000000000011 line 200 at 75,30 rot 0
 part U1 value = text LDO_EN @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
 part U2 field Value = LDO_EN @ sch dbg-7_enable_pulls.kicad_sch
 part U2 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
@@ -95,7 +199,7 @@ part U2 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
 part U2 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U2 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U2 lib Regulator_Linear:LDO_EN sheet / symbol Regulator_Linear:LDO_EN
-part U2 unit 1 sheet / uuid db900007-0000-4000-8000-000000000024 line 193 at 120,30 rot 0
+part U2 unit 1 sheet / uuid db900007-0000-4000-8000-000000000024 line 238 at 120,30 rot 0
 part U2 value = text LDO_EN @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
 part U3 field Value = LDO_EN @ sch dbg-7_enable_pulls.kicad_sch
 part U3 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
@@ -103,7 +207,7 @@ part U3 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
 part U3 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U3 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U3 lib Regulator_Linear:LDO_EN sheet / symbol Regulator_Linear:LDO_EN
-part U3 unit 1 sheet / uuid db900007-0000-4000-8000-000000000042 line 241 at 210,30 rot 0
+part U3 unit 1 sheet / uuid db900007-0000-4000-8000-000000000042 line 286 at 210,30 rot 0
 part U3 value = text LDO_EN @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
 part U4 field Value = LDO_EN @ sch dbg-7_enable_pulls.kicad_sch
 part U4 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
@@ -111,7 +215,7 @@ part U4 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
 part U4 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U4 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U4 lib Regulator_Linear:LDO_EN sheet / symbol Regulator_Linear:LDO_EN
-part U4 unit 1 sheet / uuid db900007-0000-4000-8000-000000000054 line 273 at 255,30 rot 0
+part U4 unit 1 sheet / uuid db900007-0000-4000-8000-000000000054 line 318 at 255,30 rot 0
 part U4 value = text LDO_EN @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
 part U5 field Value = MCU_IO @ sch dbg-7_enable_pulls.kicad_sch
 part U5 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
@@ -119,14 +223,38 @@ part U5 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
 part U5 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U5 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
 part U5 lib MCU_Fixture:MCU_IO sheet / symbol MCU_Fixture:MCU_IO
-part U5 unit 1 sheet / uuid db900007-0000-4000-8000-000000000078 line 337 at 30,80 rot 0
+part U5 unit 1 sheet / uuid db900007-0000-4000-8000-000000000078 line 382 at 30,80 rot 0
 part U5 value = text MCU_IO @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part U6 field Value = BUCK @ sch dbg-7_enable_pulls.kicad_sch
+part U6 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part U6 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part U6 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part U6 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part U6 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U6 unit 1 sheet / uuid db900007-0000-4000-8000-000000001000 line 407 at 30,130 rot 0
+part U6 value = text BUCK @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
+part U7 field Value = BUCK @ sch dbg-7_enable_pulls.kicad_sch
+part U7 flag dnp = no @ sch dbg-7_enable_pulls.kicad_sch
+part U7 flag exclude_from_sim = no @ sch dbg-7_enable_pulls.kicad_sch
+part U7 flag in_bom = yes @ sch dbg-7_enable_pulls.kicad_sch
+part U7 flag on_board = yes @ sch dbg-7_enable_pulls.kicad_sch
+part U7 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U7 unit 1 sheet / uuid db900007-0000-4000-8000-000000001020 line 489 at 30,180 rot 0
+part U7 value = text BUCK @ sch dbg-7_enable_pulls.kicad_sch note "from the Value field"
 pin J1 1 name Pin_1 unit 1 net +3V3
 pin J1 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
 pin J1 2 name Pin_2 unit 1 net +5V
 pin J1 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
 pin J1 3 name Pin_3 unit 1 net GND
 pin J1 3 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin L1 1 name "" unit 1 net /SW6
+pin L1 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin L1 2 name "" unit 1 net GND
+pin L1 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin L2 1 name "" unit 1 net /SW7
+pin L2 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin L2 2 name "" unit 1 net GND
+pin L2 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
 pin R1 1 name "" unit 1 net +5V
 pin R1 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
 pin R1 2 name "" unit 1 net /EN_U2
@@ -139,6 +267,30 @@ pin R3 1 name "" unit 1 net /EN_U4
 pin R3 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
 pin R3 2 name "" unit 1 net GND
 pin R3 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R4 1 name "" unit 1 net GND
+pin R4 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R4 2 name "" unit 1 net /FB6
+pin R4 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R5 1 name "" unit 1 net /FB6
+pin R5 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R5 2 name "" unit 1 net -12V
+pin R5 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R6 1 name "" unit 1 net GND
+pin R6 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R6 2 name "" unit 1 net /FB7
+pin R6 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R7 1 name "" unit 1 net /FB7
+pin R7 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R7 2 name "" unit 1 net -15V
+pin R7 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R8 1 name "" unit 1 net +5V
+pin R8 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R8 2 name "" unit 1 net /EN_U7
+pin R8 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R9 1 name "" unit 1 net /EN_U7
+pin R9 1 type = passive @ sch dbg-7_enable_pulls.kicad_sch
+pin R9 2 name "" unit 1 net -15V
+pin R9 2 type = passive @ sch dbg-7_enable_pulls.kicad_sch
 pin U1 1 name VI unit 1 net +5V
 pin U1 1 type = power_in @ sch dbg-7_enable_pulls.kicad_sch
 pin U1 2 name GND unit 1 net GND
@@ -179,6 +331,26 @@ pin U5 3 name PA0 unit 1 net /EN_U3
 pin U5 3 type = bidirectional @ sch dbg-7_enable_pulls.kicad_sch
 pin U5 4 name PA1 unit 1 net unconnected-(U5-PA1-Pad4)
 pin U5 4 type = bidirectional @ sch dbg-7_enable_pulls.kicad_sch
+pin U6 1 name VIN unit 1 net +5V
+pin U6 1 type = power_in @ sch dbg-7_enable_pulls.kicad_sch
+pin U6 2 name GND unit 1 net -12V
+pin U6 2 type = power_in @ sch dbg-7_enable_pulls.kicad_sch
+pin U6 3 name EN unit 1 net -12V
+pin U6 3 type = input @ sch dbg-7_enable_pulls.kicad_sch
+pin U6 4 name SW unit 1 net /SW6
+pin U6 4 type = output @ sch dbg-7_enable_pulls.kicad_sch
+pin U6 5 name FB unit 1 net /FB6
+pin U6 5 type = input @ sch dbg-7_enable_pulls.kicad_sch
+pin U7 1 name VIN unit 1 net +5V
+pin U7 1 type = power_in @ sch dbg-7_enable_pulls.kicad_sch
+pin U7 2 name GND unit 1 net -15V
+pin U7 2 type = power_in @ sch dbg-7_enable_pulls.kicad_sch
+pin U7 3 name EN unit 1 net /EN_U7
+pin U7 3 type = input @ sch dbg-7_enable_pulls.kicad_sch
+pin U7 4 name SW unit 1 net /SW7
+pin U7 4 type = output @ sch dbg-7_enable_pulls.kicad_sch
+pin U7 5 name FB unit 1 net /FB7
+pin U7 5 type = input @ sch dbg-7_enable_pulls.kicad_sch
 sheet / name "" file dbg-7_enable_pulls.kicad_sch uuid /
 source file dbg-7_enable_pulls.kicad_sch
 source tool kicad
@@ -192,6 +364,14 @@ symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive 
 symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
 symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
 symbol Connector_Generic:Conn_01x03 units 1
+symbol Device:L description Inductor
+symbol Device:L field Description Inductor
+symbol Device:L field Reference L
+symbol Device:L field Value L
+symbol Device:L hash c56a8cbe187fa0ce
+symbol Device:L pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:L pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:L units 1
 symbol Device:R description Resistor
 symbol Device:R field Description Resistor
 symbol Device:R field Reference R
@@ -220,6 +400,17 @@ symbol Regulator_Linear:LDO_EN pin 2 unit 1 body 1 name GND type power_in style 
 symbol Regulator_Linear:LDO_EN pin 3 unit 1 body 1 name VO type power_out style line
 symbol Regulator_Linear:LDO_EN pin 4 unit 1 body 1 name EN type input style line
 symbol Regulator_Linear:LDO_EN units 1
+symbol Regulator_Switching:Buck_EN_Test description "Step-down converter with enable, test symbol"
+symbol Regulator_Switching:Buck_EN_Test field Description "Step-down converter with enable, test symbol"
+symbol Regulator_Switching:Buck_EN_Test field Reference U
+symbol Regulator_Switching:Buck_EN_Test field Value Buck_EN_Test
+symbol Regulator_Switching:Buck_EN_Test hash e03b22496c0f582a
+symbol Regulator_Switching:Buck_EN_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_EN_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_EN_Test pin 3 unit 1 body 1 name EN type input style line
+symbol Regulator_Switching:Buck_EN_Test pin 4 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_EN_Test pin 5 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_EN_Test units 1
 symbol power:+1V2 description "Power symbol +1V2"
 symbol power:+1V2 field Description "Power symbol +1V2"
 symbol power:+1V2 field Reference "#PWR"
@@ -262,6 +453,20 @@ symbol power:+5V field Value +5V
 symbol power:+5V hash 544a98283458acaa
 symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
 symbol power:+5V units 1 power global
+symbol power:-12V description "Power symbol -12V"
+symbol power:-12V field Description "Power symbol -12V"
+symbol power:-12V field Reference "#PWR"
+symbol power:-12V field Value -12V
+symbol power:-12V hash 60c5268167b3f816
+symbol power:-12V pin 1 unit 1 body 1 name -12V type power_in style line
+symbol power:-12V units 1 power global
+symbol power:-15V description "Power symbol -15V"
+symbol power:-15V field Description "Power symbol -15V"
+symbol power:-15V field Reference "#PWR"
+symbol power:-15V field Value -15V
+symbol power:-15V hash 2aee239e3a31605f
+symbol power:-15V pin 1 unit 1 body 1 name -15V type power_in style line
+symbol power:-15V units 1 power global
 symbol power:GND description "Power symbol GND"
 symbol power:GND field Description "Power symbol GND"
 symbol power:GND field Reference "#PWR"

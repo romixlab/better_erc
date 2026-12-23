@@ -56,6 +56,9 @@ pub fn from_data(pin: &mut Pin, entry: &PartEntry, data: &PinData) {
     pin.current_source = data
         .current_source
         .map(|allowed| Fact::new(allowed, source()).with_note(data.doc.clone()));
+    pin.fault_output = data
+        .fault_output
+        .map(|fault| Fact::new(fault, source()).with_note(data.doc.clone()));
     if pin.pull.is_none() {
         pin.pull = data.pull.clone().map(|pull| {
             let doc = pull.doc.clone();

@@ -184,6 +184,8 @@ pub struct Pin {
     pub current_max: Option<Fact<f64>>,
     /// Whether it may supply a load such as an LED, where the datasheet says so
     pub current_source: Option<Fact<bool>>,
+    /// Whether it tells of a fault of the part, where the part data says so
+    pub fault_output: Option<Fact<bool>>,
 }
 
 impl Pin {

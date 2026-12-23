@@ -10,9 +10,11 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Fault outputs of ICs (`FAULT`, `FLT`, `FLG`, `OC`, `ERR`, by the pin model and the name) and the status outputs of battery chargers (`CHG`, `STAT`, `PG`), with everything on their nets and behind resistors and jumpers on them. ICs on an I2C or SPI bus are left out: a controller can read their state there.
+**Looks at.** Fault outputs of ICs (`FAULT`, `FLT`, `FLG`, `OC`, `ERR`, by the pin model and the name, and `OCP` on an open-drain or push-pull output) and the status outputs of battery chargers (`CHG`, `STAT`, `PG`), with everything on their nets and behind resistors and jumpers on them. ICs on an I2C or SPI bus are left out: a controller can read their state there.
 
-**What it catches.** A part whose fault or status outputs are all left open, or go to nothing but a pull-up. The power-good output of a regulator is not reported: its rail shows the same. An interrupt or alert output is not a fault flag.
+**What it catches.** A part whose fault or status outputs are all left open, or go to nothing but a pull-up. The power-good output of a regulator is not reported: its rail shows the same. An interrupt or alert output is not a fault flag, and neither is an `OCP` pin that is an input or takes a resistor that sets the current limit.
+
+A name such as `DIAG` has several meanings and is not read as a fault output. The key `fault_output` of a pin in the [part data](../../part-database.md) decides instead of the name: `true` makes any pin a fault output, `false` takes one out. A project can set it in its own part files.
 
 **Why it matters.** A load switch that trips, a charger that stops on a timer fault, a regulator that never reaches power-good: the part knows and says so on a pin, and nobody listens. Without a GPIO or an LED the failure looks like "the board does nothing" and is found with a scope after an hour.
 

@@ -283,7 +283,6 @@ part U10 flag on_board = yes @ sch dec-3_stm32_vcap.kicad_sch
 part U10 lib MCU_ST_STM32H7:STM32H743V_Test sheet / symbol MCU_ST_STM32H7:STM32H743V_Test
 part U10 unit 1 sheet / uuid 7d03b001-0000-4000-8000-000000001000 line 483 at 60.96,243.84 rot 0
 part U10 value = text STM32H743VIT6 @ sch dec-3_stm32_vcap.kicad_sch note "from the Value field"
-part U11 field Mpn1 = ISO1540DR @ sch dec-3_stm32_vcap.kicad_sch
 part U11 field Value = ISO1540_Test @ sch dec-3_stm32_vcap.kicad_sch
 part U11 flag dnp = no @ sch dec-3_stm32_vcap.kicad_sch
 part U11 flag exclude_from_sim = no @ sch dec-3_stm32_vcap.kicad_sch
