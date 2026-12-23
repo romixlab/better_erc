@@ -31,8 +31,9 @@ impl Check for Pin12 {
     }
 
     /// Each pair of a battery, barrel jack, terminal block or USB port that bring power in: joined with no diode,
-    /// transistor, switch or jumper between them, or a battery that another one charges through a diode. A USB port
-    /// joined directly is `BKF-11`'s, two regulator outputs are `RAIL-18`'s.
+    /// transistor, switch or jumper between them, or a battery that another one charges through a diode when the
+    /// project does not state it as a trickle charge. A USB port joined directly is `BKF-11`'s, two
+    /// regulator outputs are `RAIL-18`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let sources: Vec<PowerInput> = power_inputs(cx)
             .into_iter()
@@ -83,8 +84,8 @@ fn joined(cx: &Ctx, a: &PowerInput, b: &PowerInput) -> Option<Finding> {
             );
             (message, path)
         }
-        (Some(path), None) if b.kind == InputKind::Battery => (charged(cx, a, b, &path), path),
-        (None, Some(path)) if a.kind == InputKind::Battery => (charged(cx, b, a, &path), path),
+        (Some(path), None) if charges(cx, b) => (charged(cx, a, b, &path), path),
+        (None, Some(path)) if charges(cx, a) => (charged(cx, b, a, &path), path),
         _ => return None,
     };
     Some(
@@ -96,6 +97,14 @@ fn joined(cx: &Ctx, a: &PowerInput, b: &PowerInput) -> Option<Finding> {
             .fix("a Schottky diode in series with each source, an ideal-diode controller or a power multiplexer; a charger with a power path for a battery beside an external supply")
             .build(),
     )
+}
+
+/// Whether current into `input` charges a battery that the project does not state as trickle-charged
+fn charges(cx: &Ctx, input: &PowerInput) -> bool {
+    let stated = cx
+        .project_net(input.port.net)
+        .and_then(|facts| facts.trickle_charge);
+    input.kind == InputKind::Battery && stated != Some(true)
 }
 
 /// The message on a battery that another source drives current into
@@ -118,7 +127,8 @@ mod tests {
     #[test]
     fn sources_without_oring() {
         // J1 and J2 on one net, J3 and BT1 joined over a fuse, J4 (USB) into BT2 through a diode. Right: J5 and BT3
-        // with a diode each, J6 and J7 (one terminal block passes the other's supply on)
+        // with a diode each, J6 and J7 (one terminal block passes the other's supply on), BT4 (charged from J4 through
+        // a diode and a resistor, which the project file states as a trickle charge)
         let found = crate::testing::fingerprints(&super::Pin12, "pin-12_joined_sources");
         assert_eq!(
             found,
