@@ -27,7 +27,7 @@ use erc_model::system::SystemMap;
 use erc_model::{Board, BoardId, Design, NetId, PartId, PinId, Subject, Time, VariantId, View};
 use erc_parts::PartsLock;
 use erc_parts::db::{BoardParts, ProjectParts};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -312,7 +312,6 @@ impl Circuit {
         board: BoardId,
         map: Option<Arc<SystemMap>>,
         cx: &Ctx,
-        boards: &Design,
     ) -> Circuit {
         let b = design.board(board);
         let back = |s: Subject| map.as_ref().map_or(s, |m| m.subject(s));
@@ -335,25 +334,14 @@ impl Circuit {
         }
         for (i, net) in b.nets.iter().enumerate() {
             let id = NetId::from_index(i);
-            let mut members = Vec::new();
-            if let Subject::Net(on, first) = back(Subject::Net(board, id)) {
-                members.push((on, first));
-            }
-            // The map names one member of a joined net; its pins lead to the others
-            let mut others = BTreeSet::new();
             for pin in &net.pins {
-                let Subject::Pin(on, was) = back(Subject::Pin(board, *pin)) else {
-                    continue;
-                };
-                out.pins.insert((on, was), *pin);
-                if let Some(net) = boards.board(on).pin(was).net {
-                    others.insert((on, net));
+                if let Subject::Pin(on, was) = back(Subject::Pin(board, *pin)) {
+                    out.pins.insert((on, was), *pin);
                 }
             }
-            if let Some(first) = members.first() {
-                others.remove(first);
-            }
-            members.extend(others);
+            let members = map
+                .as_ref()
+                .map_or_else(|| vec![(board, id)], |m| m.members(id).to_vec());
             out.nets.extend(members.iter().map(|m| (*m, id)));
             out.members.push(members);
         }
@@ -500,7 +488,7 @@ fn circuits(
     let circuit = |of: &Arc<Design>, board: BoardId, map| {
         let variant = variant.and_then(|v| of.board(board).variant_by_name(v));
         let cx = Ctx::new(of, board, variant, config).with_parts(lock);
-        Circuit::new(of.clone(), board, map, &cx, design)
+        Circuit::new(of.clone(), board, map, &cx)
     };
     if design.links.is_empty() {
         let boards = (0..design.boards.len()).map(BoardId::from_index);

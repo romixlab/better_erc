@@ -140,6 +140,13 @@ fn joins_only_through_linked_pins() {
         Subject::Net(BoardId(0), NetId(0)),
         "a joined net maps to its host member"
     );
+    assert_eq!(
+        sys.map.members(rail),
+        [(BoardId(0), NetId(0)), (BoardId(1), NetId(0))]
+    );
+    let own = flat.net_by_name("bluepill@A/VBUS").unwrap();
+    let was = design.boards[1].net_by_name("VBUS").unwrap();
+    assert_eq!(sys.map.members(own), [(BoardId(1), was)]);
     let u1 = flat.part_by_designator("bluepill@A/U1").unwrap();
     assert_eq!(
         sys.map.subject(Subject::Part(BoardId(0), u1)),
