@@ -144,6 +144,8 @@ pub enum ConnectorKind {
     Hdmi,
     MicroHdmi,
     Rj45,
+    /// D-subminiature (DE-9, DB-25)
+    DSub,
     Barrel,
     TerminalBlock,
     /// SD or microSD card socket
@@ -319,6 +321,7 @@ impl PartClass {
                 ConnectorKind::Hdmi => "HDMI",
                 ConnectorKind::MicroHdmi => "micro-HDMI",
                 ConnectorKind::Rj45 => "RJ45",
+                ConnectorKind::DSub => "D-sub",
                 ConnectorKind::Barrel => "barrel",
                 ConnectorKind::TerminalBlock => "terminal block",
                 ConnectorKind::Card => "card",

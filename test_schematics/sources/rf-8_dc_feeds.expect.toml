@@ -38,14 +38,6 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "IO-1"
-subjects = ["net /FEED_A", "pin AE1.1"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /FEED_G", "pin AE3.1"]
-
-[[finding]]
-check = "IO-1"
 subjects = ["net /PORT_G", "pin U6.2"]
 
 [[finding]]

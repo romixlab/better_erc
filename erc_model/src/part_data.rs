@@ -265,6 +265,10 @@ pub struct PinData {
     /// `false` when the datasheet rules the pin out as a current source, such as for an LED
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub current_source: Option<bool>,
+    /// `true` for an output that tells of a fault of the part, whatever its name; `false` for a pin whose name only
+    /// reads like one
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fault_output: Option<bool>,
     /// The raised low that an I2C bus buffer drives on the pin, typically, to tell it from a low of another part: it
     /// takes no level as high as this for a low of its bus
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -769,6 +773,18 @@ pub struct OptoChannel {
     pub doc: String,
 }
 
+/// Channels of a level translator that share their direction
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ChannelDirection {
+    /// The pins of the channels on side A, by name
+    pub channels: Vec<String>,
+    /// The direction pins that set it, by name. The channels go from A to B while an odd number of them is high, so a
+    /// single one drives A to B when it is high.
+    pub pins: Vec<String>,
+    pub doc: String,
+}
+
 /// What a 1-Wire device takes from the data line when the line is its only supply
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1118,6 +1134,9 @@ pub struct PartData {
     pub coils: Vec<CoilData>,
     #[serde(default, rename = "optocoupler", skip_serializing_if = "Vec::is_empty")]
     pub optocouplers: Vec<OptoChannel>,
+    /// Which direction pins set which channels of a level translator
+    #[serde(default, rename = "direction", skip_serializing_if = "Vec::is_empty")]
+    pub directions: Vec<ChannelDirection>,
     /// Peripherals of an MCU that cannot run at the same time
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub exclusive: Vec<Exclusive>,

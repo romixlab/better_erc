@@ -44,8 +44,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-11_feedback_sense_point`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-11_feedback_sense_point](../../assets/schematics/rail-11_feedback_sense_point.svg#only-light){ width="2788" }
-![The test schematic rail-11_feedback_sense_point](../../assets/schematics/rail-11_feedback_sense_point-dark.svg#only-dark){ width="2788" }
+![The test schematic rail-11_feedback_sense_point](../../assets/schematics/rail-11_feedback_sense_point.svg#only-light){ width="4076" }
+![The test schematic rail-11_feedback_sense_point](../../assets/schematics/rail-11_feedback_sense_point-dark.svg#only-dark){ width="4076" }
 </div>
 
 ```text

@@ -48,6 +48,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pas-39_thermal_ageing`
 
+<div class="berc-sheet" markdown>
+![The test schematic pas-39_thermal_ageing](../../assets/schematics/pas-39_thermal_ageing.svg#only-light){ width="2033" }
+![The test schematic pas-39_thermal_ageing](../../assets/schematics/pas-39_thermal_ageing-dark.svg#only-dark){ width="2033" }
+</div>
+
 ```text
   warning    PAS-39 #1qw    the core of L1 SRP7050TA-100M gets to about 110 °C at 70 °C ambient, over 100 °C: iron powder with an organic binder ages at that temperature, and in 10 years its core loss rises for good
                             part L1

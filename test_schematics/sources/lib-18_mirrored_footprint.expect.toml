@@ -33,6 +33,14 @@ check = "DBG-4"
 subjects = ["net unconnected-(U5-VDD-Pad1)"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net unconnected-(U6-VDD-Pad1)"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net unconnected-(U7-VDD-Pad1)"]
+
+[[finding]]
 check = "DEC-1"
 subjects = ["net unconnected-(U1-VDD-Pad1)"]
 
@@ -51,6 +59,14 @@ subjects = ["net unconnected-(U4-VDD-PadA1)"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net unconnected-(U5-VDD-Pad1)"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net unconnected-(U6-VDD-Pad1)"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net unconnected-(U7-VDD-Pad1)"]
 
 [[finding]]
 check = "IO-1"
@@ -85,6 +101,10 @@ check = "LIB-18"
 subjects = ["part U5"]
 
 [[finding]]
+check = "LIB-18"
+subjects = ["part U6"]
+
+[[finding]]
 check = "LIB-28"
 subjects = ["part J1"]
 
@@ -117,6 +137,14 @@ check = "LIB-28"
 subjects = ["part U5"]
 
 [[finding]]
+check = "LIB-28"
+subjects = ["part U6"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U7"]
+
+[[finding]]
 check = "LIB-9"
 subjects = ["part U1"]
 
@@ -135,6 +163,14 @@ subjects = ["part U4"]
 [[finding]]
 check = "LIB-9"
 subjects = ["part U5"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part U6"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part U7"]
 
 [[finding]]
 check = "NAME-7"
@@ -161,6 +197,14 @@ check = "RAIL-1"
 subjects = ["net unconnected-(U5-VDD-Pad1)", "part U5"]
 
 [[finding]]
+check = "RAIL-1"
+subjects = ["net unconnected-(U6-VDD-Pad1)", "part U6"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net unconnected-(U7-VDD-Pad1)", "part U7"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net unconnected-(U1-VDD-Pad1)"]
 
@@ -179,6 +223,14 @@ subjects = ["net unconnected-(U4-VDD-PadA1)"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net unconnected-(U5-VDD-Pad1)"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net unconnected-(U6-VDD-Pad1)"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net unconnected-(U7-VDD-Pad1)"]
 
 [[finding]]
 check = "WIRE-8"

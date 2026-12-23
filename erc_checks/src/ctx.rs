@@ -888,7 +888,7 @@ impl<'a> Ctx<'a> {
     /// The I2C buses of the parts fitted in the variant checked (Need::Graph, Need::PartClasses)
     pub fn i2c(&self) -> &I2cBuses {
         self.i2c
-            .get_or_init(|| I2cBuses::on(self.view(), self.classes()))
+            .get_or_init(|| I2cBuses::with_mcu(self.view(), self.classes(), self.mcu_pins()))
     }
 
     /// The interfaces besides I2C of the parts fitted in the variant checked (Need::Graph, Need::PartClasses)

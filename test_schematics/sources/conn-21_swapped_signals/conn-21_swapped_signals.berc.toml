@@ -1,0 +1,7 @@
+[internals.mezz]
+schematic = "boards/mezz.kicad_sch"
+description = "Mezzanine on a 2x4 board-to-board pair, with SDA and SCL swapped and INT on the wrong side of its ground"
+
+[internals.panel]
+schematic = "boards/panel.kicad_sch"
+description = "Panel on a 3-pin header, which grounds the pin that tells it is there"

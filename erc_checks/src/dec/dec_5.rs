@@ -22,7 +22,7 @@ static META: CheckMeta = CheckMeta {
         Need::Conduction,
         Need::PartDb,
     ],
-    overlaps: &[],
+    overlaps: &["GND-5"],
     params: &[Param {
         name: "value_share_min",
         default: 0.5,
@@ -39,7 +39,8 @@ impl Check for Dec5 {
 
     /// Each pin the part data asks a capacitor at that no other check owns ([`Owner`]): none there, too little for
     /// the typical value or the minimum, or more than the maximum. A pin supplied from outside is part of that rail:
-    /// it needs only the minimum, and a rail without any capacitor is `DEC-1`'s.
+    /// it needs only the minimum, and a rail without any capacitor is `DEC-1`'s. A capacitor to the ground of the
+    /// other isolated side does not count.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let share = cx.param(&META, "value_share_min");
         cases(cx, Owner::Filter)
@@ -77,12 +78,14 @@ mod tests {
     #[test]
     fn filter_capacitors() {
         // U2 has none at CAP, U3 10 nF, U6 100 nF at VDDCR, U8's charge pump capacitor goes to ground instead of BAT,
-        // U10 100 µF at VOUT. Right: U1, U4 (CAP tied to a 1.8 V DVDD), U5, U7 and U9
+        // U10 100 µF at VOUT, and U11's capacitor C13 goes to GND, the other side of the isolator U13. Right: U12 with
+        // C14 on GND_ISO, U1, U4 (CAP tied to a 1.8 V DVDD), U5, U7 and U9
         let found = crate::testing::fingerprints(&super::Dec5, "dec-5_filter_capacitors");
         assert_eq!(
             found,
             [
                 "DEC-5:part C12|pin U10.6",
+                "DEC-5:part C13|pin U11.18",
                 "DEC-5:part C2|pin U3.18",
                 "DEC-5:part C6|pin U6.6",
                 "DEC-5:part C9|pin U8.46",

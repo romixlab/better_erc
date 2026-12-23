@@ -8,7 +8,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::access::series_neighbours;
 use erc_analysis::analog::is_analog_input;
 use erc_analysis::connector::{TypeCPin, type_c_pins};
-use erc_analysis::graph::net_pins;
+use erc_analysis::graph::{net_pins, net_pins_with_mated};
 use erc_analysis::pull::{Pull, Pulls};
 use erc_analysis::value::format_si;
 use erc_model::{NetId, PartClass, PartId, Unit};
@@ -213,13 +213,16 @@ fn thermistor_divider(cx: &Ctx, p: &Pulls) -> bool {
 fn cc_of_two_boards(cx: &Ctx, net: NetId, p: &Pulls) -> bool {
     let b = cx.board();
     let line = cc_path(cx, net);
-    let mated_cc = line.iter().flat_map(|n| net_pins(b, *n)).any(|pin| {
-        let part = b.pin(pin).part;
-        cx.classes().get(part) == PartClass::Mated
-            && [TypeCPin::Cc1, TypeCPin::Cc2]
-                .iter()
-                .any(|cc| type_c_pins(b, part, *cc).contains(&pin))
-    });
+    let mated_cc = line
+        .iter()
+        .flat_map(|n| net_pins_with_mated(b, *n))
+        .any(|pin| {
+            let part = b.pin(pin).part;
+            cx.classes().get(part) == PartClass::Mated
+                && [TypeCPin::Cc1, TypeCPin::Cc2]
+                    .iter()
+                    .any(|cc| type_c_pins(b, part, *cc).contains(&pin))
+        });
     // A linked board's parts carry its name in front (`adapter/R1`)
     let boards = |pulls: &[Pull]| -> BTreeSet<Option<&str>> {
         pulls

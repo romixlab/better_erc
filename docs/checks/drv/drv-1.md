@@ -18,7 +18,7 @@
 
 **Example.** An IRF540N (VGS(th) 2-4 V) switching a 12 V fan directly from a 3.3 V MCU pin: it works on one board and not on the next. An AO3400 class part, specified at 2.5 V, does the same job from 3.3 V.
 
-**How to check.** For each FET, the high level of the gate net (the driving pin's VOH, `NET-7`, or the rail the gate is pulled to, `NET-5`) against VGS(th) max from the part data. The drive has to be at least `threshold_margin` (0.2 V) above it. A transistor that clears this limit goes on to `DRV-20`, which checks RDS(on), so each transistor gets one finding. The check reports nothing when something on the gate net has a level that is not known, such as a connector or an analog output, when the source is on no rail or ground with a known voltage, or when the part database has no figure for the transistor. A P-channel MOSFET whose gate only resistors hold is left to `PIN-17`.
+**How to check.** For each FET, the high level of the gate net (the driving pin's VOH, `NET-7`, or the rail the gate is pulled to, `NET-5`) against VGS(th) max from the part data. The drive has to be at least `threshold_margin` (0.2 V) above it. A transistor that clears this limit goes on to `DRV-20`, which checks RDS(on), so each transistor gets one finding. A source behind a current-sense resistor of up to 1 Ω (a chosen value) counts as on the rail or ground at the far end; the drop across the resistor is not known and only lowers the gate-source voltage. The check reports nothing when something on the gate net has a level that is not known, such as a connector or an analog output, when the source is on no rail or ground with a known voltage, or when the part database has no figure for the transistor. A P-channel MOSFET whose gate only resistors hold is left to `PIN-17`.
 
 The default of `threshold_margin` is a chosen value, not a datasheet figure.
 
@@ -64,6 +64,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q5 VGS(th) max = 1.3 V (AO3401A p. 2) (partdb builtin:aos/ao3401a.toml AO3401A)
                             fix: a logic-level MOSFET specified at this drive, or a higher gate voltage
                             input in1:3a7d5fab833d8722
+  error      DRV-1 #h1e     Q8 gets 3.3 V between gate and source from resistors, and its threshold is up to 4 V: it may not turn on
+                            net /GATE8, part Q8
+                            related: net /LOAD8, net /SHUNT8
+                            Q8 type = N-channel MOSFET (derived class from the library symbol)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            Q8 VGS(th) max = 4 V (PSMN4R8 p. 5) (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
+                            fix: a logic-level MOSFET specified at this drive, or a higher gate voltage
+                            input in1:172721f3ed5e9b93
 ```
 
 DRV-1 also fires on the test schematics of other checks: `drv-20_on_resistance`, `drv-21_gate_near_threshold`.

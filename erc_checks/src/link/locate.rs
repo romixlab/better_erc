@@ -30,8 +30,8 @@ pub(crate) fn add_host_locations<'f>(
     }
 }
 
-/// The host locations of one finding: for each linked board it names, the host parts with a pin on a host net
-/// it names, else the first host part that links the board
+/// The host locations of one finding: for each linked board it names, the host parts that are its subjects, else
+/// those with a pin on a host net it names, else the first host part that links the board
 fn add(design: &Design, via: &[BTreeSet<PartId>], f: &mut Finding) {
     let host = design.board(HOST);
     let named: Vec<Subject> = f
@@ -62,17 +62,27 @@ fn add(design: &Design, via: &[BTreeSet<PartId>], f: &mut Finding) {
             .iter()
             .any(|pin| host.pin(*pin).net.is_some_and(|n| nets.contains(&n)))
     };
+    let subjects: BTreeSet<PartId> = f
+        .subjects
+        .iter()
+        .filter_map(|s| match s.subject {
+            Subject::Part(b, p) if b == HOST => Some(p),
+            _ => None,
+        })
+        .collect();
     let mut added = false;
     for b in boards {
         let Some(parts) = via.get(b.index()) else {
             continue;
         };
         let mut chosen: Vec<PartId> = parts
-            .iter()
+            .intersection(&subjects)
             .copied()
-            .filter(on_nets)
             .take(HOST_PARTS_MAX)
             .collect();
+        if chosen.is_empty() {
+            chosen.extend(parts.iter().copied().filter(on_nets).take(HOST_PARTS_MAX));
+        }
         if chosen.is_empty() {
             chosen.extend(parts.first());
         }

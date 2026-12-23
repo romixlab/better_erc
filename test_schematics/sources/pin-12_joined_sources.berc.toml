@@ -1,0 +1,2 @@
+[nets."+VBAT_F"]
+trickle_charge = true

@@ -1,10 +1,9 @@
 //! `IO-10` Input driven only from a connector: floats when nothing is plugged in
 
-use super::undriven_inputs;
+use super::{outside_pins, undriven_inputs};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
-use erc_analysis::access::reach;
 
 pub struct Io10;
 
@@ -14,7 +13,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Conduction,
+    ],
     overlaps: &["IO-6"],
     params: &[],
 };
@@ -24,15 +28,14 @@ impl Check for Io10 {
         &META
     }
 
-    /// An IO-1 net (inputs nothing on the board drives) with a connector pin on it or one series part away: its
-    /// only driver is off the board
+    /// An IO-1 net (inputs nothing on the board drives) with a connector pin on it or one series element away
+    /// ([`outside_pins`]): its only driver is off the board
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
         for (net, pins) in undriven_inputs(cx) {
-            let connectors: Vec<_> = reach(cx.view(), cx.classes(), cx.power(), net)
+            let connectors: Vec<_> = outside_pins(cx, net)
                 .into_iter()
-                .map(|r| r.pin)
                 .filter(|p| cx.classes().get(b.pin(*p).part).is_connector())
                 .collect();
             if connectors.is_empty() {
@@ -68,6 +71,21 @@ mod tests {
             [
                 "IO-10:net /EXT_IN|pin U1.5",
                 "IO-10:net /REMOTE_EN|pin U1.3"
+            ],
+            "{found:?}"
+        );
+    }
+
+    /// The connector is on the current pins of a shunt, the inputs on its sense pins
+    #[test]
+    fn connector_behind_sense_terminals() {
+        let found = crate::testing::fingerprints(&super::Io10, "pas-25_shunt_technology");
+        let kelvin: Vec<&String> = found.iter().filter(|f| f.contains("/KELVIN5")).collect();
+        assert_eq!(
+            kelvin,
+            [
+                "IO-10:net /KELVIN5_N|pin U5.2",
+                "IO-10:net /KELVIN5_P|pin U5.1"
             ],
             "{found:?}"
         );

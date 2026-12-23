@@ -91,6 +91,16 @@ label / local RS14_A at 110.8,384.81 net /RS14_A
 label / local RS14_B at 43.18,396.24 net /RS14_B
 label / local RS14_B at 76.18,383.54 net /RS14_B
 label / local RS14_B at 110.8,392.43 net /RS14_B
+label / local RS15_N at 513.08,76.2 net /RS15_N
+label / local RS15_N at 556.26,63.5 net /RS15_N
+label / local RS15_P at 513.08,73.66 net /RS15_P
+label / local RS15_P at 556.26,60.96 net /RS15_P
+label / local RS16_N at 513.08,147.32 net /RS16_N
+label / local RS16_N at 543.56,146.05 net /RS16_N
+label / local RS16_N at 556.26,134.62 net /RS16_N
+label / local RS16_P at 513.08,144.78 net /RS16_P
+label / local RS16_P at 543.56,133.35 net /RS16_P
+label / local RS16_P at 556.26,132.08 net /RS16_P
 label / local RX1 at 81.28,30.48 net /RX1
 label / local RX2 at 182.88,30.48 net /RX2
 label / local RX3 at 335.28,30.48 net /RX3
@@ -104,6 +114,8 @@ label / local RX11 at 309.88,259.08 net /RX11
 label / local RX12 at 43.18,320.04 net /RX12
 label / local RX13 at 309.88,320.04 net /RX13
 label / local RX14 at 43.18,381 net /RX14
+label / local RX15 at 513.08,60.96 net /RX15
+label / local RX16 at 513.08,132.08 net /RX16
 label / local TERM13 at 309.88,335.28 net /TERM13
 label / local TX1 at 81.28,38.1 net /TX1
 label / local TX2 at 182.88,38.1 net /TX2
@@ -118,6 +130,8 @@ label / local TX11 at 309.88,266.7 net /TX11
 label / local TX12 at 43.18,327.66 net /TX12
 label / local TX13 at 309.88,327.66 net /TX13
 label / local TX14 at 43.18,388.62 net /TX14
+label / local TX15 at 513.08,68.58 net /TX15
+label / local TX16 at 513.08,139.7 net /TX16
 label / power +3V3 at 22.86,208.28 net +3V3
 label / power +3V3 at 30.48,99.06 net +3V3
 label / power +3V3 at 30.48,149.86 net +3V3
@@ -134,6 +148,8 @@ label / power +3V3 at 309.88,353.06 net +3V3
 label / power +3V3 at 335.28,48.26 net +3V3
 label / power +3V3 at 335.28,149.86 net +3V3
 label / power +3V3 at 386.08,99.06 net +3V3
+label / power +3V3 at 495.3,78.74 net +3V3
+label / power +3V3 at 495.3,149.86 net +3V3
 label / power +5V at 233.68,132.08 net +5V
 label / power GND at 17.78,198.12 net GND
 label / power GND at 22.86,195.58 net GND
@@ -197,6 +213,14 @@ label / power GND at 386.08,86.36 net GND
 label / power GND at 386.08,91.44 net GND
 label / power GND at 386.08,137.16 net GND
 label / power GND at 436.88,86.36 net GND
+label / power GND at 500.38,71.12 net GND
+label / power GND at 500.38,142.24 net GND
+label / power GND at 505.46,66.04 net GND
+label / power GND at 505.46,137.16 net GND
+label / power GND at 510.54,63.5 net GND
+label / power GND at 510.54,134.62 net GND
+label / power GND at 553.72,66.04 net GND
+label / power GND at 553.72,137.16 net GND
 nc / at 233.68,142.24 pin K7 5
 nc / at 309.88,330.2 pin U13 5
 nc / at 309.88,340.36 pin U13 9
@@ -275,6 +299,14 @@ net /RS14_A class = Default @ sch ser-9_rs485_termination.kicad_sch note "effect
 net /RS14_A kind named
 net /RS14_B class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
 net /RS14_B kind named
+net /RS15_N class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
+net /RS15_N kind named
+net /RS15_P class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
+net /RS15_P kind named
+net /RS16_N class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
+net /RS16_N kind named
+net /RS16_P class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
+net /RS16_P kind named
 net /RX1 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
 net /RX1 kind named
 net /RX2 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
@@ -301,6 +333,10 @@ net /RX13 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effectiv
 net /RX13 kind named
 net /RX14 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
 net /RX14 kind named
+net /RX15 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
+net /RX15 kind named
+net /RX16 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
+net /RX16 kind named
 net /TERM13 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
 net /TERM13 kind named
 net /TX1 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
@@ -329,6 +365,10 @@ net /TX13 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effectiv
 net /TX13 kind named
 net /TX14 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
 net /TX14 kind named
+net /TX15 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
+net /TX15 kind named
+net /TX16 class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
+net /TX16 kind named
 net GND class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
 net GND kind power
 net unconnected-(K7-Pad5) class = Default @ sch ser-9_rs485_termination.kicad_sch note "effective net class"
@@ -345,7 +385,7 @@ part C4 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part C4 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part C4 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part C4 lib Device:C sheet / symbol Device:C
-part C4 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000159 line 484 at 342.9,88.9 rot 0
+part C4 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000159 line 501 at 342.9,88.9 rot 0
 part C4 value = text 4n7 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part C90 field Value = 100n @ sch ser-9_rs485_termination.kicad_sch
 part C90 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -353,7 +393,7 @@ part C90 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part C90 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part C90 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part C90 lib Device:C sheet / symbol Device:C
-part C90 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000001 line 136 at 38.1,38.1 rot 0
+part C90 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000001 line 153 at 38.1,38.1 rot 0
 part C90 value = text 100n @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J1 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
 part J1 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -361,7 +401,7 @@ part J1 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J1 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J1 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J1 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J1 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000029 line 204 at 139.7,38.1 rot 0
+part J1 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000029 line 221 at 139.7,38.1 rot 0
 part J1 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J2 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
 part J2 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -369,7 +409,7 @@ part J2 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J2 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J2 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J2 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J2 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000058 line 268 at 241.3,38.1 rot 0
+part J2 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000058 line 285 at 241.3,38.1 rot 0
 part J2 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J3 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
 part J3 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -377,7 +417,7 @@ part J3 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J3 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J3 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J3 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J3 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000092 line 342 at 393.7,38.1 rot 0
+part J3 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000092 line 359 at 393.7,38.1 rot 0
 part J3 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J4 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
 part J4 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -385,7 +425,7 @@ part J4 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J4 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J4 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J4 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J4 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000131 line 426 at 88.9,88.9 rot 0
+part J4 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000131 line 443 at 88.9,88.9 rot 0
 part J4 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J5 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
 part J5 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -393,7 +433,7 @@ part J5 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J5 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J5 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J5 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J5 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000186 line 546 at 444.5,88.9 rot 0
+part J5 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000186 line 563 at 444.5,88.9 rot 0
 part J5 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J6 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
 part J6 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -401,7 +441,7 @@ part J6 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J6 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J6 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J6 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J6 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000220 line 620 at 88.9,139.7 rot 0
+part J6 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000220 line 637 at 88.9,139.7 rot 0
 part J6 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J7 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
 part J7 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -409,7 +449,7 @@ part J7 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J7 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J7 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J7 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J7 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000249 line 684 at 190.5,139.7 rot 0
+part J7 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000249 line 701 at 190.5,139.7 rot 0
 part J7 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J8 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
 part J8 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -417,7 +457,7 @@ part J8 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J8 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J8 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J8 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J8 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000296 line 786 at 393.7,139.7 rot 0
+part J8 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000296 line 803 at 393.7,139.7 rot 0
 part J8 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J9 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
 part J9 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -425,7 +465,7 @@ part J9 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J9 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J9 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J9 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J9 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000335 line 865 at 57.15,198.12 rot 0
+part J9 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000335 line 882 at 57.15,198.12 rot 0
 part J9 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J10 field Description = "Generic screw terminal, single row" @ sch ser-9_rs485_termination.kicad_sch
 part J10 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
@@ -434,7 +474,7 @@ part J10 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J10 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J10 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J10 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J10 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000017 line 967 at 83.8,266.7 rot 0
+part J10 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000017 line 984 at 83.8,266.7 rot 0
 part J10 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J11 field Description = "Generic screw terminal, single row" @ sch ser-9_rs485_termination.kicad_sch
 part J11 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
@@ -443,7 +483,7 @@ part J11 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J11 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J11 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J11 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J11 unit 1 sheet / uuid 5e090001-0000-4000-8000-00000000003a line 1058 at 350.5,266.7 rot 0
+part J11 unit 1 sheet / uuid 5e090001-0000-4000-8000-00000000003a line 1075 at 350.5,266.7 rot 0
 part J11 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J12 field Description = "Generic screw terminal, single row" @ sch ser-9_rs485_termination.kicad_sch
 part J12 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
@@ -452,7 +492,7 @@ part J12 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J12 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J12 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J12 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J12 unit 1 sheet / uuid 5e090001-0000-4000-8000-00000000005d line 1149 at 83.8,327.66 rot 0
+part J12 unit 1 sheet / uuid 5e090001-0000-4000-8000-00000000005d line 1166 at 83.8,327.66 rot 0
 part J12 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J13 field Description = "Generic screw terminal, single row" @ sch ser-9_rs485_termination.kicad_sch
 part J13 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
@@ -461,7 +501,7 @@ part J13 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J13 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J13 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J13 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J13 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000096 line 1290 at 350.5,327.66 rot 0
+part J13 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000096 line 1307 at 350.5,327.66 rot 0
 part J13 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part J14 field Description = "Generic screw terminal, single row" @ sch ser-9_rs485_termination.kicad_sch
 part J14 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
@@ -470,15 +510,31 @@ part J14 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part J14 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part J14 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part J14 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
-part J14 unit 1 sheet / uuid 5e090002-0000-4000-8000-000000000017 line 1369 at 83.8,388.62 rot 0
+part J14 unit 1 sheet / uuid 5e090002-0000-4000-8000-000000000017 line 1386 at 83.8,388.62 rot 0
 part J14 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
+part J15 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
+part J15 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
+part J15 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
+part J15 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
+part J15 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
+part J15 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
+part J15 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000390 line 1475 at 566.42,68.58 rot 0
+part J15 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
+part J16 field Value = Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch
+part J16 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
+part J16 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
+part J16 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
+part J16 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
+part J16 lib Connector:Screw_Terminal_01x03 sheet / symbol Connector:Screw_Terminal_01x03
+part J16 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000431 line 1551 at 566.42,139.7 rot 0
+part J16 value = text Screw_Terminal_01x03 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part JP3 field Value = TERM @ sch ser-9_rs485_termination.kicad_sch
 part JP3 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
 part JP3 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part JP3 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part JP3 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part JP3 lib Jumper:SolderJumper_2_Open sheet / symbol Jumper:SolderJumper_2_Open
-part JP3 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000105 line 370 at 495.3,38.1 rot 0
+part JP3 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000105 line 387 at 495.3,38.1 rot 0
 part JP3 value = text TERM @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part JP12 field Description = "Solder jumper, 2-pole, open" @ sch ser-9_rs485_termination.kicad_sch
 part JP12 field Value = SolderJumper_2_Open @ sch ser-9_rs485_termination.kicad_sch
@@ -487,7 +543,7 @@ part JP12 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part JP12 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part JP12 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part JP12 lib Jumper:SolderJumper_2_Open sheet / symbol Jumper:SolderJumper_2_Open
-part JP12 unit 1 sheet / uuid 5e090001-0000-4000-8000-00000000006a line 1183 at 135.8,327.66 rot 0
+part JP12 unit 1 sheet / uuid 5e090001-0000-4000-8000-00000000006a line 1200 at 135.8,327.66 rot 0
 part JP12 value = text SolderJumper_2_Open @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part K7 field Value = G5V-1 @ sch ser-9_rs485_termination.kicad_sch
 part K7 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -495,7 +551,7 @@ part K7 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part K7 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part K7 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part K7 lib Relay:G5V-1 sheet / symbol Relay:G5V-1
-part K7 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000257 line 702 at 241.3,139.7 rot 0
+part K7 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000257 line 719 at 241.3,139.7 rot 0
 part K7 value = text G5V-1 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R2 field Value = 120 @ sch ser-9_rs485_termination.kicad_sch
 part R2 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -503,7 +559,7 @@ part R2 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R2 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R2 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000066 line 286 at 292.1,38.1 rot 0
+part R2 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000066 line 303 at 292.1,38.1 rot 0
 part R2 value = text 120 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R3 field Value = 120 @ sch ser-9_rs485_termination.kicad_sch
 part R3 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -511,7 +567,7 @@ part R3 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R3 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R3 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000100 line 360 at 444.5,38.1 rot 0
+part R3 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000100 line 377 at 444.5,38.1 rot 0
 part R3 value = text 120 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R5 field Value = 120 @ sch ser-9_rs485_termination.kicad_sch
 part R5 flag dnp = yes @ sch ser-9_rs485_termination.kicad_sch
@@ -519,7 +575,7 @@ part R5 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R5 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R5 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R5 lib Device:R sheet / symbol Device:R
-part R5 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000194 line 564 at 495.3,88.9 rot 0
+part R5 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000194 line 581 at 495.3,88.9 rot 0
 part R5 value = text 120 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R7 field Value = 120 @ sch ser-9_rs485_termination.kicad_sch
 part R7 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -527,7 +583,7 @@ part R7 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R7 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R7 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R7 lib Device:R sheet / symbol Device:R
-part R7 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000270 line 730 at 292.1,139.7 rot 0
+part R7 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000270 line 747 at 292.1,139.7 rot 0
 part R7 value = text 120 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R41 field Value = 10 @ sch ser-9_rs485_termination.kicad_sch
 part R41 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -535,7 +591,7 @@ part R41 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R41 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R41 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R41 lib Device:R sheet / symbol Device:R
-part R41 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000139 line 444 at 139.7,88.9 rot 0
+part R41 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000139 line 461 at 139.7,88.9 rot 0
 part R41 value = text 10 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R42 field Value = 10 @ sch ser-9_rs485_termination.kicad_sch
 part R42 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -543,7 +599,7 @@ part R42 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R42 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R42 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R42 lib Device:R sheet / symbol Device:R
-part R42 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000144 line 454 at 190.5,88.9 rot 0
+part R42 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000144 line 471 at 190.5,88.9 rot 0
 part R42 value = text 10 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R43 field Value = 60.4 @ sch ser-9_rs485_termination.kicad_sch
 part R43 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -551,7 +607,7 @@ part R43 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R43 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R43 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R43 lib Device:R sheet / symbol Device:R
-part R43 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000149 line 464 at 241.3,88.9 rot 0
+part R43 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000149 line 481 at 241.3,88.9 rot 0
 part R43 value = text 60.4 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R44 field Value = 60.4 @ sch ser-9_rs485_termination.kicad_sch
 part R44 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -559,7 +615,7 @@ part R44 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R44 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R44 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R44 lib Device:R sheet / symbol Device:R
-part R44 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000154 line 474 at 292.1,88.9 rot 0
+part R44 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000154 line 491 at 292.1,88.9 rot 0
 part R44 value = text 60.4 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R91 field Value = 240 @ sch ser-9_rs485_termination.kicad_sch
 part R91 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -567,7 +623,7 @@ part R91 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R91 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R91 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R91 lib Device:R sheet / symbol Device:R
-part R91 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000346 line 886 at 73.66,195.58 rot 0
+part R91 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000346 line 903 at 73.66,195.58 rot 0
 part R91 value = text 240 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R92 field Value = 240 @ sch ser-9_rs485_termination.kicad_sch
 part R92 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -575,7 +631,7 @@ part R92 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R92 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R92 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R92 lib Device:R sheet / symbol Device:R
-part R92 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000353 line 898 at 90.17,195.58 rot 0
+part R92 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000353 line 915 at 90.17,195.58 rot 0
 part R92 value = text 240 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R101 field Description = Resistor @ sch ser-9_rs485_termination.kicad_sch
 part R101 field Value = 120 @ sch ser-9_rs485_termination.kicad_sch
@@ -584,7 +640,7 @@ part R101 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R101 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R101 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R101 lib Device:R sheet / symbol Device:R
-part R101 unit 1 sheet / uuid 5e090001-0000-4000-8000-00000000001f line 989 at 110.8,266.7 rot 0
+part R101 unit 1 sheet / uuid 5e090001-0000-4000-8000-00000000001f line 1006 at 110.8,266.7 rot 0
 part R101 value = text 120 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R111 field Description = Resistor @ sch ser-9_rs485_termination.kicad_sch
 part R111 field Value = 60 @ sch ser-9_rs485_termination.kicad_sch
@@ -593,7 +649,7 @@ part R111 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R111 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R111 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R111 lib Device:R sheet / symbol Device:R
-part R111 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000042 line 1080 at 377.5,266.7 rot 0
+part R111 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000042 line 1097 at 377.5,266.7 rot 0
 part R111 value = text 60 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R121 field Description = Resistor @ sch ser-9_rs485_termination.kicad_sch
 part R121 field Value = 120 @ sch ser-9_rs485_termination.kicad_sch
@@ -602,7 +658,7 @@ part R121 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R121 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R121 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R121 lib Device:R sheet / symbol Device:R
-part R121 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000065 line 1171 at 110.8,327.66 rot 0
+part R121 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000065 line 1188 at 110.8,327.66 rot 0
 part R121 value = text 120 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part R141 field Description = Resistor @ sch ser-9_rs485_termination.kicad_sch
 part R141 field Value = 120 @ sch ser-9_rs485_termination.kicad_sch
@@ -611,15 +667,23 @@ part R141 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part R141 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part R141 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part R141 lib Device:R sheet / symbol Device:R
-part R141 unit 1 sheet / uuid 5e090002-0000-4000-8000-00000000001f line 1391 at 110.8,388.62 rot 0
+part R141 unit 1 sheet / uuid 5e090002-0000-4000-8000-00000000001f line 1408 at 110.8,388.62 rot 0
 part R141 value = text 120 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
+part R161 field Value = 120 @ sch ser-9_rs485_termination.kicad_sch
+part R161 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
+part R161 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
+part R161 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
+part R161 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
+part R161 lib Device:R sheet / symbol Device:R
+part R161 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000442 line 1572 at 543.56,139.7 rot 0
+part R161 value = text 120 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U1 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
 part U1 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
 part U1 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U1 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U1 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U1 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U1 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000008 line 158 at 88.9,38.1 rot 0
+part U1 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000008 line 175 at 88.9,38.1 rot 0
 part U1 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U2 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
 part U2 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -627,7 +691,7 @@ part U2 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U2 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U2 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U2 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U2 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000037 line 222 at 190.5,38.1 rot 0
+part U2 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000037 line 239 at 190.5,38.1 rot 0
 part U2 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U3 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
 part U3 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -635,7 +699,7 @@ part U3 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U3 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U3 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U3 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U3 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000071 line 296 at 342.9,38.1 rot 0
+part U3 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000071 line 313 at 342.9,38.1 rot 0
 part U3 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U4 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
 part U4 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -643,7 +707,7 @@ part U4 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U4 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U4 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U4 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U4 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000110 line 380 at 38.1,88.9 rot 0
+part U4 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000110 line 397 at 38.1,88.9 rot 0
 part U4 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U5 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
 part U5 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -651,7 +715,7 @@ part U5 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U5 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U5 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U5 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U5 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000165 line 500 at 393.7,88.9 rot 0
+part U5 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000165 line 517 at 393.7,88.9 rot 0
 part U5 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U6 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
 part U6 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -659,7 +723,7 @@ part U6 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U6 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U6 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U6 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U6 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000199 line 574 at 38.1,139.7 rot 0
+part U6 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000199 line 591 at 38.1,139.7 rot 0
 part U6 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U7 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
 part U7 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -667,7 +731,7 @@ part U7 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U7 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U7 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U7 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U7 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000228 line 638 at 139.7,139.7 rot 0
+part U7 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000228 line 655 at 139.7,139.7 rot 0
 part U7 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U8 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
 part U8 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -675,7 +739,7 @@ part U8 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U8 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U8 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U8 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U8 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000275 line 740 at 342.9,139.7 rot 0
+part U8 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000275 line 757 at 342.9,139.7 rot 0
 part U8 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U9 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
 part U9 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
@@ -683,7 +747,7 @@ part U9 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U9 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U9 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U9 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U9 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000305 line 805 at 40.64,198.12 rot 0
+part U9 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000305 line 822 at 40.64,198.12 rot 0
 part U9 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U10 field Description = "RS-485 transceiver, half duplex, 50 Mbps, SOIC-8" @ sch ser-9_rs485_termination.kicad_sch
 part U10 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
@@ -692,7 +756,7 @@ part U10 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U10 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U10 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U10 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U10 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000002 line 911 at 50.8,266.7 rot 0
+part U10 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000002 line 928 at 50.8,266.7 rot 0
 part U10 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U11 field Description = "RS-485 transceiver, half duplex, 50 Mbps, SOIC-8" @ sch ser-9_rs485_termination.kicad_sch
 part U11 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
@@ -701,7 +765,7 @@ part U11 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U11 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U11 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U11 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U11 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000025 line 1002 at 317.5,266.7 rot 0
+part U11 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000025 line 1019 at 317.5,266.7 rot 0
 part U11 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U12 field Description = "RS-485 transceiver, half duplex, 50 Mbps, SOIC-8" @ sch ser-9_rs485_termination.kicad_sch
 part U12 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
@@ -710,7 +774,7 @@ part U12 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U12 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U12 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U12 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U12 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000048 line 1093 at 50.8,327.66 rot 0
+part U12 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000048 line 1110 at 50.8,327.66 rot 0
 part U12 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U13 field Description = "RS-485 transceiver with switchable 120 Ω termination" @ sch ser-9_rs485_termination.kicad_sch
 part U13 field Value = THVD1424 @ sch ser-9_rs485_termination.kicad_sch
@@ -719,7 +783,7 @@ part U13 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U13 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U13 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U13 lib Interface_UART:THVD1424 sheet / symbol Interface_UART:THVD1424
-part U13 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000070 line 1196 at 317.5,327.66 rot 0
+part U13 unit 1 sheet / uuid 5e090001-0000-4000-8000-000000000070 line 1213 at 317.5,327.66 rot 0
 part U13 value = text THVD1424 @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 part U14 field Description = "RS-485 transceiver, half duplex, 50 Mbps, SOIC-8" @ sch ser-9_rs485_termination.kicad_sch
 part U14 field Value = THVD1450D @ sch ser-9_rs485_termination.kicad_sch
@@ -728,8 +792,24 @@ part U14 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
 part U14 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
 part U14 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
 part U14 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U14 unit 1 sheet / uuid 5e090002-0000-4000-8000-000000000002 line 1313 at 50.8,388.62 rot 0
+part U14 unit 1 sheet / uuid 5e090002-0000-4000-8000-000000000002 line 1330 at 50.8,388.62 rot 0
 part U14 value = text THVD1450D @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
+part U15 field Value = RS485_DPDM @ sch ser-9_rs485_termination.kicad_sch
+part U15 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
+part U15 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
+part U15 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
+part U15 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
+part U15 lib Interface_UART:RS485_DPDM sheet / symbol Interface_UART:RS485_DPDM
+part U15 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000361 line 1421 at 523.24,68.58 rot 0
+part U15 value = text RS485_DPDM @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
+part U16 field Value = RS485_DPDM @ sch ser-9_rs485_termination.kicad_sch
+part U16 flag dnp = no @ sch ser-9_rs485_termination.kicad_sch
+part U16 flag exclude_from_sim = no @ sch ser-9_rs485_termination.kicad_sch
+part U16 flag in_bom = yes @ sch ser-9_rs485_termination.kicad_sch
+part U16 flag on_board = yes @ sch ser-9_rs485_termination.kicad_sch
+part U16 lib Interface_UART:RS485_DPDM sheet / symbol Interface_UART:RS485_DPDM
+part U16 unit 1 sheet / uuid 5e900000-0000-4000-8000-000000000402 line 1497 at 523.24,139.7 rot 0
+part U16 value = text RS485_DPDM @ sch ser-9_rs485_termination.kicad_sch note "from the Value field"
 pin C4 1 name "" unit 1 net /RS4_MID
 pin C4 1 type = passive @ sch ser-9_rs485_termination.kicad_sch
 pin C4 2 name "" unit 1 net GND
@@ -822,6 +902,18 @@ pin J14 2 name Pin_2 unit 1 net /RS14_B
 pin J14 2 type = passive @ sch ser-9_rs485_termination.kicad_sch
 pin J14 3 name Pin_3 unit 1 net GND
 pin J14 3 type = passive @ sch ser-9_rs485_termination.kicad_sch
+pin J15 1 name Pin_1 unit 1 net /RS15_P
+pin J15 1 type = passive @ sch ser-9_rs485_termination.kicad_sch
+pin J15 2 name Pin_2 unit 1 net /RS15_N
+pin J15 2 type = passive @ sch ser-9_rs485_termination.kicad_sch
+pin J15 3 name Pin_3 unit 1 net GND
+pin J15 3 type = passive @ sch ser-9_rs485_termination.kicad_sch
+pin J16 1 name Pin_1 unit 1 net /RS16_P
+pin J16 1 type = passive @ sch ser-9_rs485_termination.kicad_sch
+pin J16 2 name Pin_2 unit 1 net /RS16_N
+pin J16 2 type = passive @ sch ser-9_rs485_termination.kicad_sch
+pin J16 3 name Pin_3 unit 1 net GND
+pin J16 3 type = passive @ sch ser-9_rs485_termination.kicad_sch
 pin JP3 1 name A unit 1 net /RS3_T
 pin JP3 1 type = passive @ sch ser-9_rs485_termination.kicad_sch
 pin JP3 2 name B unit 1 net /RS3_B
@@ -896,6 +988,10 @@ pin R141 1 name "" unit 1 net /RS14_A
 pin R141 1 type = passive @ sch ser-9_rs485_termination.kicad_sch
 pin R141 2 name "" unit 1 net /RS14_B
 pin R141 2 type = passive @ sch ser-9_rs485_termination.kicad_sch
+pin R161 1 name "" unit 1 net /RS16_P
+pin R161 1 type = passive @ sch ser-9_rs485_termination.kicad_sch
+pin R161 2 name "" unit 1 net /RS16_N
+pin R161 2 type = passive @ sch ser-9_rs485_termination.kicad_sch
 pin U1 1 name R unit 1 net /RX1
 pin U1 1 type = output @ sch ser-9_rs485_termination.kicad_sch
 pin U1 2 name ~{RE} unit 1 net GND
@@ -1134,6 +1230,38 @@ pin U14 7 name B unit 1 net /RS14_B
 pin U14 7 type = bidirectional @ sch ser-9_rs485_termination.kicad_sch
 pin U14 8 name VCC unit 1 net +3V3
 pin U14 8 type = power_in @ sch ser-9_rs485_termination.kicad_sch
+pin U15 1 name R unit 1 net /RX15
+pin U15 1 type = output @ sch ser-9_rs485_termination.kicad_sch
+pin U15 2 name ~{RE} unit 1 net GND
+pin U15 2 type = input @ sch ser-9_rs485_termination.kicad_sch
+pin U15 3 name DE unit 1 net GND
+pin U15 3 type = input @ sch ser-9_rs485_termination.kicad_sch
+pin U15 4 name D unit 1 net /TX15
+pin U15 4 type = input @ sch ser-9_rs485_termination.kicad_sch
+pin U15 5 name GND unit 1 net GND
+pin U15 5 type = power_in @ sch ser-9_rs485_termination.kicad_sch
+pin U15 6 name D+ unit 1 net /RS15_P
+pin U15 6 type = bidirectional @ sch ser-9_rs485_termination.kicad_sch
+pin U15 7 name D- unit 1 net /RS15_N
+pin U15 7 type = bidirectional @ sch ser-9_rs485_termination.kicad_sch
+pin U15 8 name VCC unit 1 net +3V3
+pin U15 8 type = power_in @ sch ser-9_rs485_termination.kicad_sch
+pin U16 1 name R unit 1 net /RX16
+pin U16 1 type = output @ sch ser-9_rs485_termination.kicad_sch
+pin U16 2 name ~{RE} unit 1 net GND
+pin U16 2 type = input @ sch ser-9_rs485_termination.kicad_sch
+pin U16 3 name DE unit 1 net GND
+pin U16 3 type = input @ sch ser-9_rs485_termination.kicad_sch
+pin U16 4 name D unit 1 net /TX16
+pin U16 4 type = input @ sch ser-9_rs485_termination.kicad_sch
+pin U16 5 name GND unit 1 net GND
+pin U16 5 type = power_in @ sch ser-9_rs485_termination.kicad_sch
+pin U16 6 name D+ unit 1 net /RS16_P
+pin U16 6 type = bidirectional @ sch ser-9_rs485_termination.kicad_sch
+pin U16 7 name D- unit 1 net /RS16_N
+pin U16 7 type = bidirectional @ sch ser-9_rs485_termination.kicad_sch
+pin U16 8 name VCC unit 1 net +3V3
+pin U16 8 type = power_in @ sch ser-9_rs485_termination.kicad_sch
 sheet / name "" file ser-9_rs485_termination.kicad_sch uuid /
 source file ser-9_rs485_termination.kicad_sch
 source tool kicad
@@ -1163,6 +1291,20 @@ symbol Device:R hash 8d4237cb2cb756ad
 symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
 symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
 symbol Device:R units 1
+symbol Interface_UART:RS485_DPDM description "RS-485 transceiver, half duplex, bus pins D+ and D-"
+symbol Interface_UART:RS485_DPDM field Description "RS-485 transceiver, half duplex, bus pins D+ and D-"
+symbol Interface_UART:RS485_DPDM field Reference U
+symbol Interface_UART:RS485_DPDM field Value RS485_DPDM
+symbol Interface_UART:RS485_DPDM hash a04a818b2883d9fc
+symbol Interface_UART:RS485_DPDM pin 1 unit 1 body 1 name R type output style line
+symbol Interface_UART:RS485_DPDM pin 2 unit 1 body 1 name ~{RE} type input style line
+symbol Interface_UART:RS485_DPDM pin 3 unit 1 body 1 name DE type input style line
+symbol Interface_UART:RS485_DPDM pin 4 unit 1 body 1 name D type input style line
+symbol Interface_UART:RS485_DPDM pin 5 unit 1 body 1 name GND type power_in style line
+symbol Interface_UART:RS485_DPDM pin 6 unit 1 body 1 name D+ type bidirectional style line
+symbol Interface_UART:RS485_DPDM pin 7 unit 1 body 1 name D- type bidirectional style line
+symbol Interface_UART:RS485_DPDM pin 8 unit 1 body 1 name VCC type power_in style line
+symbol Interface_UART:RS485_DPDM units 1
 symbol Interface_UART:THVD1424 description "RS-485 transceiver with switchable 120 Ω termination"
 symbol Interface_UART:THVD1424 field Description "RS-485 transceiver with switchable 120 Ω termination"
 symbol Interface_UART:THVD1424 field Reference U

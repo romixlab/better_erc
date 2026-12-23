@@ -9,12 +9,24 @@ check = "LIB-3"
 subjects = ["part Q1"]
 
 [[finding]]
+check = "LIB-3"
+subjects = ["part Q4"]
+
+[[finding]]
 check = "WIRE-8"
 subjects = ["part Q1", "pin Q1.1", "pin Q1.2", "pin Q1.3"]
 
 [[finding]]
 check = "WIRE-8"
 subjects = ["part Q2", "pin Q2.1", "pin Q2.2", "pin Q2.3"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part Q3", "pin Q3.1", "pin Q3.2", "pin Q3.3", "pin Q3.4", "pin Q3.5", "pin Q3.6"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part Q4", "pin Q4.1", "pin Q4.2", "pin Q4.3", "pin Q4.4", "pin Q4.5", "pin Q4.6"]
 
 [[finding]]
 check = "WIRE-8"

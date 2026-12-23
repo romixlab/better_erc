@@ -18,7 +18,7 @@
 
 **Example.** An SMF12A (unidirectional, 12 V) on each line of an RS-485 port: fine on the bench with both nodes on one supply, but a remote node with a 3 V ground offset pulls the A line below −0.7 V on every low bit; the diode conducts, the differential signal collapses and the bus sees framing errors. The bidirectional SMF12CA, or a two-channel RS-485 or CAN ESD part (TI ESD2CAN24-Q1, ±24 V), is the right part.
 
-**How to check.** Take the direction of a protector from its description, its anode and cathode pins, and the `A` or `CA` at the end of its part number. If these disagree, the part is not judged. A line is bipolar if it reaches a bus pin of a CAN, RS-485 or RS-232 transceiver over at most 1 kΩ (`series_max`), or if `voltage` under `[nets]` in the project file runs from below to above 0 V. Each transceiver with one-way protectors gives one finding. Audio lines, op-amp outputs and AC sense lines count only if the project file states their range. `series_max` is a chosen value.
+**How to check.** Take the direction of a protector from its description, its anode and cathode pins, and the `A` or `CA` at the end of its part number. If these disagree, the part is not judged. A line is bipolar if it reaches a bus pin of a CAN, RS-485 (`A`, `B`, `Y`, `Z`, or `D+` and `D-`) or RS-232 transceiver over at most 1 kΩ (`series_max`), or if `voltage` under `[nets]` in the project file runs from below to above 0 V. Each transceiver with one-way protectors gives one finding. Audio lines, op-amp outputs and AC sense lines count only if the project file states their range. `series_max` is a chosen value.
 
 **Fix.** A bidirectional part with a working voltage above the signal's range in both directions (SSZB130 §2.1: "must not exceed the working voltage ... in either the negative or positive direction").
 
@@ -53,6 +53,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             direction of D10 = one way (derived described as unidirectional)
                             direction of D11 = one way (derived described as unidirectional)
                             direction of D12 = one way (derived described as unidirectional)
+                            fix: a bidirectional protector with a standoff voltage above the range of the signal on both sides
+  error      CONN-3 #be1    D13 (SMF12A) conducts from a diode drop below ground, on a line of the RS-485 bus of U6, which goes below ground: the clamp cuts that half of the signal off on /BUS6_A
+                            part D13, part U6
+                            related: net /BUS6_A, pin U6.6
+                            direction of D13 = one way (derived described as unidirectional)
                             fix: a bidirectional protector with a standoff voltage above the range of the signal on both sides
   error      CONN-3 #qwr    D1 and D2 (SMF24A) conduct from a diode drop below ground, each on a line of the CAN bus of U1, which goes below ground: the clamp cuts that half of the signal off on /CAN1_H and /CAN1_L
                             part D1, part D2, part U1

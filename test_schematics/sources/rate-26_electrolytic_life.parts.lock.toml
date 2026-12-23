@@ -1,7 +1,7 @@
-# The parts snapshot of rate-26_electrolytic_life.kicad_sch: C4 is a polymer capacitor
+# The parts snapshot of rate-26_electrolytic_life.kicad_sch: C4 is a polymer capacitor, C6 and C7 are hybrid ones
 version = 1
 source = "file parts.toml"
-keys = ["capacitance", "case_eia", "core", "dielectric", "inductance", "irms", "irms_rise", "lifetime", "power", "rated_voltage", "resistance", "technology", "temperature_max", "thermal_ageing", "tolerance"]
+keys = ["capacitance", "case_eia", "core", "dielectric", "inductance", "irms", "irms_rise", "lifetime", "power", "rated_voltage", "resistance", "ripple_current", "technology", "temperature_max", "thermal_ageing", "tolerance"]
 unknown_keys = []
 
 [[part]]
@@ -12,4 +12,15 @@ facts = [
     { key = "technology", text = "al_polymer", source = "manual", rank = 100, at = "2026-12-23T00:00:00Z" },
     { key = "lifetime", value = 1000, unit = "h", source = "manual", rank = 100, at = "2026-12-23T00:00:00Z" },
     { key = "temperature_max", value = 105, unit = "°C", source = "manual", rank = 100, at = "2026-12-23T00:00:00Z" },
+]
+
+[[part]]
+mpn = "HYBRID-33U-25V"
+match = "found"
+missing = []
+facts = [
+    { key = "technology", text = "al_hybrid", source = "manual", rank = 100, at = "2026-12-23T00:00:00Z" },
+    { key = "lifetime", value = 2000, unit = "h", source = "manual", rank = 100, at = "2026-12-23T00:00:00Z" },
+    { key = "temperature_max", value = 105, unit = "°C", source = "manual", rank = 100, at = "2026-12-23T00:00:00Z" },
+    { key = "ripple_current", value = 0.9, unit = "A", source = "manual", rank = 100, at = "2026-12-23T00:00:00Z" },
 ]

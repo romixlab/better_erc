@@ -20,7 +20,7 @@
 
 **How to check.** better_erc (`erc_checks/src/clk/clk_1.rs`) takes the MCUs whose USB data pins reach a connector or a USB IC, or whose CAN pins reach a transceiver (`NET-12`). The part database (`CFG-5`) says how far the best internal clock may be off for each interface, `clock_error_usb` and `clock_error_can`. An error above `usb_tolerance` or `can_tolerance` needs a clock source: a fitted crystal or oscillator, a connector, another MCU or a clock output on one of the part's clock inputs, directly or through a series resistor or capacitor. Without one, the MCU is a finding.
 
-An MCU without these figures is not judged, since it may trim its internal clock by the USB frames. A 32 kHz crystal counts as a clock source, because some parts trim an internal clock by it. USB through an external ULPI PHY is not judged: the PHY brings the clock.
+An MCU without these figures is not judged, since it may trim its internal clock by the USB frames. A crystal or oscillator that states a frequency below 1 MHz is no clock source: a 32 kHz crystal runs the real-time clock. One that states no frequency counts as a source. USB through an external ULPI PHY is not judged: the PHY brings the clock.
 
 The default of `usb_tolerance` is the full-speed limit of USB 2.0. That of `can_tolerance`, 0.5 %, is a chosen value: what CAN tolerates follows from the bit rate and the bit timing.
 
@@ -63,6 +63,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             internal clock error for CAN = 2.5 % (datasheet DocID13587 table 24 p. 56, factory-calibrated HSI, -40 to 105 °C)
                             fix: a crystal or an oscillator on the MCU's clock input
                             input in1:720c3edae01e5b0f
+  error      CLK-1 #q5q     U7 has no crystal or clock source: USB at U7.33 PA12 needs 0.25 % and the internal clock is off by up to 2.5 %
+                            part U7
+                            related: pin U7.33
+                            internal clock error for USB = 2.5 % (datasheet DocID13587 table 24 p. 56, factory-calibrated HSI, -40 to 105 °C)
+                            fix: a crystal or an oscillator on the MCU's clock input
+                            input in1:54ebb4fe182dc084
 ```
 
 <!-- berc:generated-end -->

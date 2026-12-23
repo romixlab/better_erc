@@ -87,6 +87,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:155658f11b556f69
 ```
 
-NAME-8 also fires on the test schematics of other checks: `pin-12_joined_sources`, `pin-8_tvs_standoff`.
+NAME-8 also fires on the test schematics of other checks: `pin-12_joined_sources`, `pin-8_tvs_standoff`, `rate-25_ripple_current`.
 
 <!-- berc:generated-end -->

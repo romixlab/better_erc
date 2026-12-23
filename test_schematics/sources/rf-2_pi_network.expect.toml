@@ -39,6 +39,10 @@ subjects = ["part AE3"]
 
 [[finding]]
 check = "RF-2"
+subjects = ["part AE6"]
+
+[[finding]]
+check = "RF-2"
 subjects = ["part J2"]
 
 [[finding]]

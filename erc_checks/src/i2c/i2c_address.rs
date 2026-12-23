@@ -1,5 +1,6 @@
 //! What `I2C-5`, `I2C-15` and `I2C-16` share: the addressed parts by the buses they answer on
-//! ([`erc_analysis::i2c_address`]), those that answer at the same address, and how findings write an address
+//! ([`erc_analysis::i2c_address`]), those that answer at the same address, and how findings write an address. `I2C-13`
+//! and `I2C-15` share the segments behind a multiplexer's channels.
 
 use super::lines;
 use crate::Ctx;
@@ -24,6 +25,27 @@ pub(super) fn inputs<'a>(cx: &'a Ctx) -> AddressInputs<'a> {
         data: &cx.part_data().entries,
         i2c: cx.i2c(),
     }
+}
+
+/// The direct segment with the bus whose lines are `lines`, by its position in
+/// [`I2cBuses::direct_segments`](erc_analysis::i2c::I2cBuses::direct_segments)
+pub(super) fn segment_of(cx: &Ctx, lines: [NetId; 2]) -> Option<usize> {
+    let i2c = cx.i2c();
+    let bus = i2c.buses.iter().position(|b| super::lines(b) == lines)?;
+    i2c.direct_segments.iter().position(|s| s.contains(&bus))
+}
+
+/// The direct segments behind the channels of the multiplexer `part`, by the part database; none for any other part
+pub(super) fn channel_segments(cx: &Ctx, part: PartId) -> BTreeSet<usize> {
+    let inputs = inputs(cx);
+    let data = cx.part_data().get(part);
+    data.and_then(|entry| entry.data.i2c.as_ref()?.channels.as_ref())
+        .into_iter()
+        .flat_map(|channels| &channels.pins)
+        .filter_map(|[scl, sda]| {
+            segment_of(cx, [inputs.net_of(part, scl)?, inputs.net_of(part, sda)?])
+        })
+        .collect()
 }
 
 /// The addressed parts and the sets of buses that are one to every address

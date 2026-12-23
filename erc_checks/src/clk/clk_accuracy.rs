@@ -21,7 +21,7 @@ use std::collections::{BTreeMap, BTreeSet};
 const PPM: f64 = 1e6;
 
 /// The lowest frequency of a main clock, Hz: below it is a 32 kHz crystal, which no interface runs from
-const MAIN_CLOCK_MIN: f64 = 1e6;
+pub(super) const MAIN_CLOCK_MIN: f64 = 1e6;
 
 /// Most parts between an oscillator and the pin it feeds: series resistors, a coupling capacitor
 const CLOCK_PARTS_MAX: usize = 3;
@@ -353,6 +353,10 @@ fn demands(cx: &Ctx, part: PartId) -> Vec<Demand> {
 fn is_antenna(name: &str) -> bool {
     name.split('/').any(|function| {
         let letters = letters(function);
+        // `ANTI_TAMP` guards the case of a secure MCU
+        if letters.starts_with("antitamp") {
+            return false;
+        }
         letters == "rf"
             || ["ant", "lnain", "rfio", "rfin", "rfout", "rfip", "rfop"]
                 .iter()
@@ -452,10 +456,10 @@ mod tests {
 
     #[test]
     fn antenna_pins() {
-        for name in ["ANT", "ANT1", "LNA_IN", "RF", "RFI_P", "RFIO"] {
+        for name in ["ANT", "ANT1", "ANT_IN", "LNA_IN", "RF", "RFI_P", "RFIO"] {
             assert!(is_antenna(name), "{name}");
         }
-        for name in ["RFU", "RFB", "PA1", "REFCLK"] {
+        for name in ["RFU", "RFB", "PA1", "REFCLK", "ANTI_TAMP", "ANTITAMP1"] {
             assert!(!is_antenna(name), "{name}");
         }
     }

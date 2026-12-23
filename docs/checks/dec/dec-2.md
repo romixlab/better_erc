@@ -20,7 +20,7 @@
 
 **How to check.** Needs a per-part rule (pin group → capacitors and values) in the library; sum the capacitors on the rail and compare with what its parts ask for together.
 
-better_erc (`erc_checks/src/dec/dec_2.rs`) adds up the capacitors from a rail to ground and the capacitance that the datasheets of the parts on it ask for at their supply inputs, and reports a rail that has less: a minimum counts as it is, a typical value to one half (`value_share_min`, a chosen value). One finding for a rail, with every part and its datasheet. A rail with no capacitor at all is reported by `DEC-1`, a capacitor whose value does not read leaves the rail unjudged, and pins other than supply inputs belong to `DEC-3` and `DEC-5`. How many capacitors there are for the pins is counted by `DEC-7`.
+better_erc (`erc_checks/src/dec/dec_2.rs`) adds up the capacitors from a rail to ground and the capacitance that the datasheets of the parts on it ask for at their supply inputs, and reports a rail that has less: a minimum counts as it is, a typical value to one half (`value_share_min`, a chosen value). One finding for a rail, with every part and its datasheet. A rail with no capacitor at all is reported by `DEC-1`, a capacitor whose value does not read leaves the rail unjudged, and pins other than supply inputs belong to `DEC-3` and `DEC-5`. On a board with an isolator, a capacitor to the ground of the other side does not count for the parts on this side, and the finding names it; where a rail has no other capacitor, `GND-5` reports the one across the barrier. How many capacitors there are for the pins is counted by `DEC-7`.
 
 **Fix.** Match the datasheet; where it is silent, 100 nF per pin plus 1-10 µF per rail is the usual default.
 
@@ -43,8 +43,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dec-2_too_little_on_a_rail`
 
 <div class="berc-sheet" markdown>
-![The test schematic dec-2_too_little_on_a_rail](../../assets/schematics/dec-2_too_little_on_a_rail.svg#only-light){ width="1834" }
-![The test schematic dec-2_too_little_on_a_rail](../../assets/schematics/dec-2_too_little_on_a_rail-dark.svg#only-dark){ width="1834" }
+![The test schematic dec-2_too_little_on_a_rail](../../assets/schematics/dec-2_too_little_on_a_rail.svg#only-light){ width="1847" }
+![The test schematic dec-2_too_little_on_a_rail](../../assets/schematics/dec-2_too_little_on_a_rail-dark.svg#only-dark){ width="1847" }
 </div>
 
 ```text
@@ -55,6 +55,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             required at U1.16 (VDD) and U1.32 (VDD) = 4.7 µF (DS12288 figure 16 p. 81, one of 4.7 µF beside 100 nF at each pin) (partdb builtin:st/stm32g474.toml STM32G474)
                             fix: the capacitors the datasheet draws at its supply pins, the large one on the rail and 100 nF at each pin
                             input in1:1b4dfbbab44bb09b
+  suggestion DEC-2 #6nx     +3V3_ISO has 300 nF to ground (C15, C16 and C20): the datasheet asks for 4.7 µF at U9.16 (VDD) and U9.32 (VDD); C14 goes to GND, across the isolation barrier, and does not count
+                            net +3V3_ISO
+                            related: net GND, part C14, part C15, part C16, part C20, part U9, pin U9.16, pin U9.32
+                            capacitance = 300 nF (derived the capacitors from the rail to ground taken together)
+                            required at U9.16 (VDD) and U9.32 (VDD) = 4.7 µF (DS12288 figure 16 p. 81, one of 4.7 µF beside 100 nF at each pin) (partdb builtin:st/stm32g474.toml STM32G474)
+                            fix: the capacitors the datasheet draws at its supply pins, the large one on the rail and 100 nF at each pin
+                            input in1:3b50971ad599c85f
   suggestion DEC-2 #nk4     +5V_B has 1 µF to ground (C9): the datasheets ask for at least 1 µF at U4.1 (IN) and at least 1 µF at U5.1 (IN)
                             net +5V_B
                             related: part C9, part U4, part U5, pin U4.1, pin U5.1

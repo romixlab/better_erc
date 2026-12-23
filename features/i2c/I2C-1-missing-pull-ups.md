@@ -6,3 +6,5 @@ summary: No pull-ups on a direct bus segment.
 code:
   - erc_checks/src/i2c/i2c_1.rs
 ---
+
+Pull-ups switched line by line from one rail count, and those behind a tie that crosses SCL and SDA.

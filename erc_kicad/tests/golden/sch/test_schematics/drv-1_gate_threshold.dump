@@ -15,6 +15,10 @@ label / local GATE6 at 43.18,45.72 net /GATE6
 label / local GATE6 at 284.48,68.58 net /GATE6
 label / local GATE7 at 50.8,107.95 net /GATE7
 label / local GATE7 at 91.44,104.14 net /GATE7
+label / local GATE8 at 50.8,151.13 net /GATE8
+label / local GATE8 at 91.44,139.7 net /GATE8
+label / local GATE9 at 50.8,186.69 net /GATE9
+label / local GATE9 at 91.44,175.26 net /GATE9
 label / local LOAD1 at 91.44,38.1 net /LOAD1
 label / local LOAD1 at 147.32,36.83 net /LOAD1
 label / local LOAD2 at 187.96,38.1 net /LOAD2
@@ -25,9 +29,19 @@ label / local LOAD5 at 236.22,73.66 net /LOAD5
 label / local LOAD5 at 340.36,72.39 net /LOAD5
 label / local LOAD7 at 91.44,109.22 net /LOAD7
 label / local LOAD7 at 147.32,107.95 net /LOAD7
+label / local LOAD8 at 91.44,144.78 net /LOAD8
+label / local LOAD8 at 195.58,143.51 net /LOAD8
+label / local LOAD9 at 91.44,180.34 net /LOAD9
+label / local LOAD9 at 195.58,179.07 net /LOAD9
 label / local PULL5 at 195.58,80.01 net /PULL5
 label / local PULL5 at 284.48,73.66 net /PULL5
+label / local SHUNT8 at 91.44,142.24 net /SHUNT8
+label / local SHUNT8 at 147.32,143.51 net /SHUNT8
+label / local SHUNT9 at 91.44,177.8 net /SHUNT9
+label / local SHUNT9 at 147.32,179.07 net /SHUNT9
 label / power +3V3 at 43.18,33.02 net +3V3
+label / power +3V3 at 50.8,143.51 net +3V3
+label / power +3V3 at 50.8,179.07 net +3V3
 label / power +5V at 147.32,72.39 net +5V
 label / power +5V at 236.22,71.12 net +5V
 label / power +12V at 292.1,36.83 net +12V
@@ -39,7 +53,11 @@ label / power GND at 91.44,106.68 net GND
 label / power GND at 99.06,80.01 net GND
 label / power GND at 147.32,44.45 net GND
 label / power GND at 147.32,115.57 net GND
+label / power GND at 147.32,151.13 net GND
+label / power GND at 147.32,186.69 net GND
 label / power GND at 187.96,35.56 net GND
+label / power GND at 195.58,151.13 net GND
+label / power GND at 195.58,186.69 net GND
 label / power GND at 243.84,44.45 net GND
 label / power GND at 284.48,71.12 net GND
 label / power GND at 332.74,35.56 net GND
@@ -65,6 +83,10 @@ net /GATE6 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective 
 net /GATE6 kind named
 net /GATE7 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
 net /GATE7 kind named
+net /GATE8 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
+net /GATE8 kind named
+net /GATE9 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
+net /GATE9 kind named
 net /LOAD1 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
 net /LOAD1 kind named
 net /LOAD2 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
@@ -75,8 +97,16 @@ net /LOAD5 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective 
 net /LOAD5 kind named
 net /LOAD7 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
 net /LOAD7 kind named
+net /LOAD8 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
+net /LOAD8 kind named
+net /LOAD9 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
+net /LOAD9 kind named
 net /PULL5 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
 net /PULL5 kind named
+net /SHUNT8 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
+net /SHUNT8 kind named
+net /SHUNT9 class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
+net /SHUNT9 kind named
 net GND class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
 net GND kind power
 net unconnected-(U1-PA4-Pad7) class = Default @ sch drv-1_gate_threshold.kicad_sch note "effective net class"
@@ -129,6 +159,22 @@ part J6 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
 part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
 part J6 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000121 line 388 at 147.32,111.76 rot 0
 part J6 value = text LOAD @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
+part J7 field Value = LOAD @ sch drv-1_gate_threshold.kicad_sch
+part J7 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
+part J7 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
+part J7 flag in_bom = yes @ sch drv-1_gate_threshold.kicad_sch
+part J7 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
+part J7 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J7 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000146 line 448 at 195.58,147.32 rot 0
+part J7 value = text LOAD @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
+part J8 field Value = LOAD @ sch drv-1_gate_threshold.kicad_sch
+part J8 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
+part J8 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
+part J8 flag in_bom = yes @ sch drv-1_gate_threshold.kicad_sch
+part J8 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
+part J8 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J8 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000171 line 508 at 195.58,182.88 rot 0
+part J8 value = text LOAD @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
 part Q1 field Value = PSMN4R8-100BSE @ sch drv-1_gate_threshold.kicad_sch
 part Q1 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
 part Q1 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
@@ -185,6 +231,22 @@ part Q7 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
 part Q7 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
 part Q7 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000113 line 370 at 99.06,111.76 rot 0
 part Q7 value = text PSMN4R8-100BSE @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
+part Q8 field Value = PSMN4R8-100BSE @ sch drv-1_gate_threshold.kicad_sch
+part Q8 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
+part Q8 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
+part Q8 flag in_bom = yes @ sch drv-1_gate_threshold.kicad_sch
+part Q8 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
+part Q8 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q8 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000133 line 420 at 99.06,147.32 rot 0
+part Q8 value = text PSMN4R8-100BSE @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
+part Q9 field Value = SSM3K16FV @ sch drv-1_gate_threshold.kicad_sch
+part Q9 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
+part Q9 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
+part Q9 flag in_bom = yes @ sch drv-1_gate_threshold.kicad_sch
+part Q9 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
+part Q9 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q9 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000158 line 480 at 99.06,182.88 rot 0
+part Q9 value = text SSM3K16FV @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
 part R1 field Value = 10k @ sch drv-1_gate_threshold.kicad_sch
 part R1 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
 part R1 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
@@ -209,6 +271,38 @@ part R3 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
 part R3 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000080 line 292 at 195.58,76.2 rot 0
 part R3 value = text 47k @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch drv-1_gate_threshold.kicad_sch
+part R4 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
+part R4 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
+part R4 flag in_bom = yes @ sch drv-1_gate_threshold.kicad_sch
+part R4 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000127 line 404 at 50.8,147.32 rot 0
+part R4 value = text 10k @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
+part R5 field Value = 10m @ sch drv-1_gate_threshold.kicad_sch
+part R5 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
+part R5 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
+part R5 flag in_bom = yes @ sch drv-1_gate_threshold.kicad_sch
+part R5 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000140 line 432 at 147.32,147.32 rot 0
+part R5 value = text 10m @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
+part R6 field Value = 10k @ sch drv-1_gate_threshold.kicad_sch
+part R6 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
+part R6 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
+part R6 flag in_bom = yes @ sch drv-1_gate_threshold.kicad_sch
+part R6 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000152 line 464 at 50.8,182.88 rot 0
+part R6 value = text 10k @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
+part R7 field Value = 10m @ sch drv-1_gate_threshold.kicad_sch
+part R7 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
+part R7 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
+part R7 flag in_bom = yes @ sch drv-1_gate_threshold.kicad_sch
+part R7 flag on_board = yes @ sch drv-1_gate_threshold.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid d0010001-0000-4000-8000-000000000165 line 492 at 147.32,182.88 rot 0
+part R7 value = text 10m @ sch drv-1_gate_threshold.kicad_sch note "from the Value field"
 part U1 field Value = STM32 @ sch drv-1_gate_threshold.kicad_sch
 part U1 flag dnp = no @ sch drv-1_gate_threshold.kicad_sch
 part U1 flag exclude_from_sim = no @ sch drv-1_gate_threshold.kicad_sch
@@ -241,6 +335,14 @@ pin J6 1 name Pin_1 unit 1 net /LOAD7
 pin J6 1 type = passive @ sch drv-1_gate_threshold.kicad_sch
 pin J6 2 name Pin_2 unit 1 net GND
 pin J6 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin J7 1 name Pin_1 unit 1 net /LOAD8
+pin J7 1 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin J7 2 name Pin_2 unit 1 net GND
+pin J7 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin J8 1 name Pin_1 unit 1 net /LOAD9
+pin J8 1 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin J8 2 name Pin_2 unit 1 net GND
+pin J8 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
 pin Q1 1 name G unit 1 net /GATE1
 pin Q1 1 type = input @ sch drv-1_gate_threshold.kicad_sch
 pin Q1 2 name S unit 1 net GND
@@ -283,6 +385,18 @@ pin Q7 2 name S unit 1 net GND
 pin Q7 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
 pin Q7 3 name D unit 1 net /LOAD7
 pin Q7 3 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin Q8 1 name G unit 1 net /GATE8
+pin Q8 1 type = input @ sch drv-1_gate_threshold.kicad_sch
+pin Q8 2 name S unit 1 net /SHUNT8
+pin Q8 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin Q8 3 name D unit 1 net /LOAD8
+pin Q8 3 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin Q9 1 name G unit 1 net /GATE9
+pin Q9 1 type = input @ sch drv-1_gate_threshold.kicad_sch
+pin Q9 2 name S unit 1 net /SHUNT9
+pin Q9 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin Q9 3 name D unit 1 net /LOAD9
+pin Q9 3 type = passive @ sch drv-1_gate_threshold.kicad_sch
 pin R1 1 name "" unit 1 net +12V
 pin R1 1 type = passive @ sch drv-1_gate_threshold.kicad_sch
 pin R1 2 name "" unit 1 net /GATE3
@@ -295,6 +409,22 @@ pin R3 1 name "" unit 1 net /GATE5
 pin R3 1 type = passive @ sch drv-1_gate_threshold.kicad_sch
 pin R3 2 name "" unit 1 net /PULL5
 pin R3 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin R4 2 name "" unit 1 net /GATE8
+pin R4 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin R5 1 name "" unit 1 net /SHUNT8
+pin R5 1 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin R5 2 name "" unit 1 net GND
+pin R5 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin R6 1 name "" unit 1 net +3V3
+pin R6 1 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin R6 2 name "" unit 1 net /GATE9
+pin R6 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin R7 1 name "" unit 1 net /SHUNT9
+pin R7 1 type = passive @ sch drv-1_gate_threshold.kicad_sch
+pin R7 2 name "" unit 1 net GND
+pin R7 2 type = passive @ sch drv-1_gate_threshold.kicad_sch
 pin U1 1 name VDD unit 1 net +3V3
 pin U1 1 type = power_in @ sch drv-1_gate_threshold.kicad_sch
 pin U1 2 name VSS unit 1 net GND

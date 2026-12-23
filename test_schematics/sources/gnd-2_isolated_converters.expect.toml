@@ -82,10 +82,6 @@ check = "LIB-15"
 subjects = ["part U7"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net +5V", "net /VDD_E", "part U5"]
-
-[[finding]]
 check = "NAME-5"
 subjects = ["part C4", "part C9"]
 

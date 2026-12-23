@@ -1,6 +1,6 @@
 //! The isolation domains of a board: which grounds its isolators, isolated transceivers and converters,
-//! optocouplers and transformers keep apart, and the side of the barrier each net is on. `GND-1`, `GND-4` and
-//! `GND-5` share it.
+//! optocouplers and transformers keep apart, and the side of the barrier each net is on. `GND-1`, `GND-4`,
+//! `GND-5`, `LIB-10` and the checks on the parts a datasheet requires share it.
 //!
 //! A barrier part whose two grounds are named for its sides (`GND1` and `GND2`, `GND` and `GND_ISO`) keeps them apart
 //! whatever else joins them. An optocoupler, photorelay, transformer or isolated gate driver may also sit inside one
@@ -181,6 +181,16 @@ impl Isolation {
         a != b && self.islands.contains_key(&a) && self.islands.get(&a) == self.islands.get(&b)
     }
 
+    /// Whether `ground` is on the other side of a barrier from `nets`: kept apart from the domain of each of them
+    /// that has one. `false` when none has.
+    pub fn across(&self, nets: &BTreeSet<NetId>, ground: NetId) -> bool {
+        let Some(other) = self.domain(ground) else {
+            return false;
+        };
+        let mut own = nets.iter().filter_map(|n| self.domain(*n)).peekable();
+        own.peek().is_some() && own.all(|d| self.apart(d, other))
+    }
+
     /// The nets that parts of two isolated domains are on, with who votes for which
     pub fn crossing(&self) -> impl Iterator<Item = (NetId, [(NetId, &BTreeSet<PartId>); 2])> {
         self.votes.iter().flat_map(move |(net, votes)| {
@@ -348,6 +358,11 @@ fn joints(cx: &Ctx, barriers: &BTreeMap<PartId, Barrier>) -> Vec<(PartId, BTreeS
     ties
 }
 
+/// Whether a part has an isolation barrier inside
+pub(crate) fn has_barrier(cx: &Ctx, part: PartId) -> bool {
+    barrier(cx, part).is_some()
+}
+
 /// The barrier inside a part, by its class and the words of its symbol
 fn barrier(cx: &Ctx, part: PartId) -> Option<Barrier> {
     let class = cx.classes().get(part);
@@ -461,7 +476,7 @@ fn signals(cx: &Ctx, rows: &BTreeMap<PinId, usize>, row: usize) -> BTreeSet<NetI
 }
 
 /// The circuit grounds that pins are on
-fn circuit_grounds(cx: &Ctx, pins: &[PinId]) -> BTreeSet<NetId> {
+pub(crate) fn circuit_grounds(cx: &Ctx, pins: &[PinId]) -> BTreeSet<NetId> {
     pins.iter()
         .filter_map(|p| cx.board().pin(*p).net)
         .filter(|n| is_circuit_ground(cx, *n))

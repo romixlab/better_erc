@@ -53,6 +53,28 @@ const FIXED_LEADS: &[(&str, u32)] = &[
     ("SOT-963", 6),
 ];
 
+/// What stands before the family in the package names that some makers use: the outline of JESD30
+/// (`S-PVQFN-N14`, `R-PDSO-G8`) and Infineon's `PG-TDSON-8`
+const MAKERS_PREFIXES: &[&str] = &["S-", "R-", "PG-"];
+
+/// Endings of the families in such names whose leads go around counter-clockwise
+const MAKERS_FAMILIES: &[&str] = &["QFN", "DFN", "SON", "DSO", "QFP"];
+
+/// The leads that a maker's own package name states; a number after them is a variant (`PG-DSO-8-27`)
+fn makers_leads(word: &str) -> Option<u32> {
+    let name = MAKERS_PREFIXES
+        .iter()
+        .find_map(|prefix| word.strip_prefix(prefix))?;
+    let mut parts = name.split('-');
+    let family = parts.next()?;
+    if !MAKERS_FAMILIES.iter().any(|f| family.ends_with(f)) {
+        return None;
+    }
+    let count = parts.next()?;
+    // The letter is the form of the leads
+    count.strip_prefix(['N', 'G']).unwrap_or(count).parse().ok()
+}
+
 /// The smallest turn from one lead to the next that has a direction, radians
 const TURN_MIN: f64 = 1e-6;
 
@@ -76,6 +98,7 @@ impl Numbering {
         }
         let leads = PackagePins::of_footprint(name)
             .map(|p| p.leads)
+            .or_else(|| name.split('_').find_map(makers_leads))
             .filter(|n| *n >= LEADS_MIN);
         if let Some(leads) = leads {
             return Some(Numbering::Around(leads));
@@ -275,6 +298,21 @@ mod tests {
                 Some(Numbering::Around(16)),
             ),
             ("Package_TO_SOT_SMD:SOT-563", Some(Numbering::Around(6))),
+            (
+                "Package_DFN_QFN:Texas_S-PX2QFN-14",
+                Some(Numbering::Around(14)),
+            ),
+            (
+                "Package_TO_SOT_SMD:Texas_R-PDSO-N6_DRL-6",
+                Some(Numbering::Around(6)),
+            ),
+            (
+                "Vendor:Infineon_PG-TDSON-8_6.15x5.15mm",
+                Some(Numbering::Around(8)),
+            ),
+            ("Vendor:Infineon_PG-DSO-8-27", Some(Numbering::Around(8))),
+            ("Vendor:Texas_S-PBGA-N64", Some(Numbering::Grid)),
+            ("Vendor:Infineon_PG-TO252-3", None),
             ("Package_TO_SOT_SMD:SOT-143R", None),
             ("Package_SO:TSOP-I-32_18.4x8mm_P0.5mm_Reverse", None),
             ("Package_DFN_QFN:DFN-3_1x1mm_P0.65mm", None),
@@ -305,7 +343,8 @@ mod tests {
     }
 
     // U1: SOIC-8 drawn from below. Q1: the same mistake on a SOT-23. U3: a BGA with its columns from right to left.
-    // U5: an LFCSP, which is no ball grid. Right: U2 (SOIC-8), Q2 (SOT-23 on the back of the board), U4 (BGA), J1 (a header numbered clockwise).
+    // U5: an LFCSP, which is no ball grid. U6: a maker's package name. Right: U2 (SOIC-8), Q2 (SOT-23 on the back of
+    // the board), U4 (BGA), U7 (a maker's package name), J1 (a header numbered clockwise).
     #[test]
     fn mirrored_footprints() {
         let found = crate::testing::fingerprints(&Lib18, "lib-18_mirrored_footprint");
@@ -315,7 +354,8 @@ mod tests {
                 "LIB-18:part Q1",
                 "LIB-18:part U1",
                 "LIB-18:part U3",
-                "LIB-18:part U5"
+                "LIB-18:part U5",
+                "LIB-18:part U6"
             ],
             "{found:?}"
         );

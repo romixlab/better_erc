@@ -6,6 +6,11 @@ subjects = ["part J1", "pin U1.1", "pin U1.2"]
 confidence = "candidate"
 
 [[finding]]
+check = "ANA-18"
+subjects = ["part J6", "pin U3.1"]
+confidence = "candidate"
+
+[[finding]]
 check = "BOM-14"
 subjects = ["board ana-18_cable_filters"]
 
@@ -18,6 +23,10 @@ check = "CONN-1"
 subjects = ["part J4"]
 
 [[finding]]
+check = "CONN-1"
+subjects = ["part J6"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 
@@ -28,6 +37,11 @@ subjects = ["net /REF_2V5"]
 [[finding]]
 check = "IO-10"
 subjects = ["net /CS", "pin U1.12"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /CS_2", "pin U3.12"]
 also = ["IO-6"]
 
 [[finding]]
@@ -52,12 +66,22 @@ also = ["IO-6"]
 
 [[finding]]
 check = "IO-10"
-subjects = ["net /MOSI", "pin U1.10"]
+subjects = ["net /IN_5", "pin U3.1"]
 also = ["IO-6"]
 
 [[finding]]
 check = "IO-10"
-subjects = ["net /SCK", "pin U1.9"]
+subjects = ["net /IN_6", "pin U3.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /MOSI", "pin U1.10", "pin U3.10"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /SCK", "pin U1.9", "pin U3.9"]
 also = ["IO-6"]
 
 [[finding]]
@@ -70,8 +94,17 @@ check = "LOGIC-8"
 subjects = ["net /CS", "part U1"]
 
 [[finding]]
+check = "LOGIC-8"
+subjects = ["net /CS_2", "part U3"]
+
+[[finding]]
 check = "NAME-10"
 subjects = ["net /CS", "pin U1.12"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /CS_2", "pin U3.12"]
 cause = "LOGIC-8"
 
 [[finding]]

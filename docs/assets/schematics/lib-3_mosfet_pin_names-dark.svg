@@ -1,41 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="82.59mm" height="15.62mm" viewBox="3219 7219 8259 1562" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
-<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#9A9A9A;text-anchor:middle}.c{fill:#ECECEC;text-anchor:middle}.d{fill:#D0D0D0;text-anchor:middle}.e{fill:#ECECEC}.f{fill:#ECECEC;text-anchor:end}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="181.10mm" height="32.72mm" viewBox="3219 5568 18110 3272" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:#ECECEC;text-anchor:middle}.e{fill:#D0D0D0;text-anchor:middle}.f{fill:#ECECEC;text-anchor:end}.g{fill:#9A9A9A;font-size:254px}</style>
 <defs>
 <g id="a">
 <path class="a" d="M0 0h-127"/>
 <g transform="scale(1.15 1)">
-<text x="-55" y="-36" class="b">1</text>
+<text x="-55" y="-36" class="c">1</text>
 </g>
 </g>
 <g id="b">
 <path class="a" d="M0 0v127"/>
 <g transform="rotate(-90) scale(1.15 1)">
-<text x="-56" y="-36" class="b">2</text>
+<text x="-56" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="c">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">S1</text>
+<text x="-55" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="d">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">G1</text>
+<text x="-55" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="e">
+<path class="a" d="M0 0h127"/>
+<g transform="scale(1.15 1)">
+<text x="-44" y="64" class="f">S2</text>
+<text x="56" y="-36" class="c">4</text>
+</g>
+</g>
+<g id="f">
+<path class="a" d="M0 0h127"/>
+<g transform="scale(1.15 1)">
+<text x="-44" y="64" class="f">G2</text>
+<text x="56" y="-36" class="c">5</text>
 </g>
 </g>
 </defs>
-<path class="a" d="M4000 7746v-127m2746 381h-127m381 254v127m0-635v-127m3000 127v-127m254 381h127"/>
-<use href="#a" x="3746" y="8000"/>
-<use href="#b" x="4000" y="8254"/>
+<path class="a" d="M6746 8000h-127m381 254v127m0-635v-127m3000 127v-127m254 381h127m2954 382h-127m1397-508h127M4000 7746v-127m13399 763h-127m1397-508h127"/>
 <use href="#a" x="9746" y="8000"/>
 <use href="#b" x="10000" y="8254"/>
+<use href="#c" x="13335" y="7874"/>
+<use href="#d" x="13335" y="8128"/>
+<use href="#e" x="14605" y="8382"/>
+<use href="#f" x="14605" y="8128"/>
+<use href="#a" x="3746" y="8000"/>
+<use href="#b" x="4000" y="8254"/>
+<use href="#c" x="17399" y="7874"/>
+<use href="#d" x="17399" y="8128"/>
+<use href="#e" x="18669" y="8382"/>
+<use href="#f" x="18669" y="8128"/>
 <g transform="scale(1.15 1)">
-<text x="3663" y="7964" class="c">Q1</text>
-<text x="3784" y="8164" class="d">NMOS</text>
-<text x="5910" y="8064" class="e">G</text>
-<text x="5811" y="7964" class="b">1</text>
-<text x="6272" y="7964" class="c">Q2</text>
-<text x="6598" y="8164" textLength="890" lengthAdjust="spacingAndGlyphs" class="d">NMOS_GSD</text>
-<text x="8972" y="7964" class="b">4</text>
-<text x="8881" y="7964" class="c">U1</text>
-<text x="9210" y="8164" textLength="896" lengthAdjust="spacingAndGlyphs" class="d">Photorelay</text>
+<text x="5910" y="8064" class="b">G</text>
+<text x="5811" y="7964" class="c">1</text>
+<text x="6272" y="7964" class="d">Q2</text>
+<text x="6598" y="8164" textLength="890" lengthAdjust="spacingAndGlyphs" class="e">NMOS_GSD</text>
+<text x="8972" y="7964" class="c">4</text>
+<text x="8881" y="7964" class="d">U1</text>
+<text x="9210" y="8164" textLength="896" lengthAdjust="spacingAndGlyphs" class="e">Photorelay</text>
+<text x="11640" y="8446" class="b">D2</text>
+<text x="11541" y="8346" class="c">3</text>
+<text x="12656" y="7938" class="f">D1</text>
+<text x="12756" y="7838" class="c">6</text>
+<text x="11716" y="7303" class="d">Q3</text>
+<text x="12063" y="7557" class="e">NMOS_Dual</text>
+<text x="3663" y="7964" class="d">Q1</text>
+<text x="3784" y="8164" class="e">NMOS</text>
+<text x="15174" y="8446" class="b">3</text>
+<text x="15075" y="8346" class="c">3</text>
+<text x="16190" y="7938" class="f">D1</text>
+<text x="16290" y="7838" class="c">6</text>
+<text x="15250" y="7303" class="d">Q4</text>
+<text x="16017" y="7557" class="e">NMOS_Dual_Unnamed</text>
+<text x="14798" y="6674" textLength="3430" lengthAdjust="spacingAndGlyphs" class="g">Wrong: drain 2 is named 3</text>
+<text x="10602" y="6166" textLength="4905" lengthAdjust="spacingAndGlyphs" class="g">Right: the names give both transistors</text>
 </g>
 <g transform="rotate(-90) scale(1.15 1)">
-<text x="-6681" y="3964" class="b">3</text>
-<text x="-7133" y="7064" class="e">S</text>
-<text x="-7233" y="6964" class="b">2</text>
+<text x="-7133" y="7064" class="b">S</text>
+<text x="-7233" y="6964" class="c">2</text>
 <text x="-6780" y="7063" class="f">D</text>
-<text x="-6681" y="6964" class="b">3</text>
-<text x="-6681" y="9964" class="b">3</text>
+<text x="-6681" y="6964" class="c">3</text>
+<text x="-6681" y="9964" class="c">3</text>
+<text x="-6681" y="3964" class="c">3</text>
 </g>
 </svg>

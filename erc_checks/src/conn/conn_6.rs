@@ -103,7 +103,7 @@ fn judge(cx: &Ctx, part: PartId, rated: f64) -> Option<Finding> {
         .finding(&META)
         .part(part)
         .nets(high.iter().map(|l| l.net))
-        .related_nets(high.iter().filter_map(|l| l.supply))
+        .related_nets(high.iter().flat_map(|l| l.supplies.iter().copied()))
         .message(format!(
             "{reference} has {spare} spare contact{} while {}, close to the rating of {}",
             if spare == 1 { "" } else { "s" },
@@ -143,8 +143,16 @@ mod tests {
     #[test]
     fn spare_contacts_beside_loaded_ones() {
         // J1 800 mA in and back over one contact each at 1 A, with two contacts open. Right or not judged: J2 without
-        // a spare contact, J3 with two contacts for each, J4 above its rating (CONN-11)
+        // a spare contact, J3 with two contacts for each, J4 above its rating (CONN-11). J5 brings in 500 mA and
+        // 400 mA that come back over one ground contact; J6 has two for them
         let found = crate::testing::fingerprints(&super::Conn6, "conn-6_spare_contacts");
-        assert_eq!(found, ["CONN-6:net +12V_A|net GND|part J1"], "{found:?}");
+        assert_eq!(
+            found,
+            [
+                "CONN-6:net +12V_A|net GND|part J1",
+                "CONN-6:net GND|part J5"
+            ],
+            "{found:?}"
+        );
     }
 }

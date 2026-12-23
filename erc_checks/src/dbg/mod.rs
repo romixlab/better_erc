@@ -137,11 +137,14 @@ pub(crate) fn led_ends(cx: &Ctx, led: PartId) -> Vec<BTreeSet<NetId>> {
 /// The I2C and SPI buses: (kind, name, line nets)
 pub(crate) fn buses(cx: &Ctx) -> Vec<(&'static str, String, Vec<NetId>)> {
     let b = cx.board();
-    let mut out: Vec<(&'static str, String, Vec<NetId>)> = cx
-        .i2c()
-        .buses
-        .iter()
-        .map(|bus| ("I2C", bus.name.clone(), vec![bus.scl, bus.sda]))
+    let i2c = cx.i2c();
+    let mut out: Vec<(&'static str, String, Vec<NetId>)> = i2c
+        .physical(cx.classes())
+        .into_iter()
+        .map(|i| {
+            let bus = &i2c.buses[i];
+            ("I2C", bus.name.clone(), vec![bus.scl, bus.sda])
+        })
         .collect();
     // SPI: every net with an SCK pin is a clock; the bus is it and the data and select nets of the parts on it
     let mut clocks: BTreeSet<NetId> = BTreeSet::new();

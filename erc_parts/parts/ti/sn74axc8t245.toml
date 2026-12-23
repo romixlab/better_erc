@@ -1,0 +1,38 @@
+[docs]
+SCES875C = "Texas Instruments SN74AXC8T245, SCES875C, January 2024"
+
+[[part]]
+name = "SN74AXC8T245"
+match = ["SN74AXC8T245*"]
+
+[[part.pin]]
+names = ["VCCA", "VCCB"]
+abs_max = { volts = 4.2 }
+operating_max = { volts = 3.6 }
+doc = "SCES875C table 5.1 p. 4, table 5.3 p. 5"
+
+[[part.pin]]
+names = ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"]
+abs_max = { volts = 4.2 }
+operating_max = { volts = 3.6 }
+when_open = "allowed"
+fail_safe = true
+doc = "SCES875C table 5.1 p. 4, table 5.3 p. 5, sections 7.3.3 and 7.3.4 p. 20"
+
+[[part.pin]]
+names = ["DIR1", "DIR2", "OE"]
+supply = "VCCA"
+abs_max = { volts = 4.2 }
+operating_max = { volts = 3.6 }
+when_open = "forbidden"
+doc = "SCES875C table 5.1 p. 4, table 5.3 p. 5, section 7.4 p. 20"
+
+[[part.direction]]
+channels = ["A1", "A2", "A3", "A4"]
+pins = ["DIR1"]
+doc = "SCES875C table 7-1 p. 20"
+
+[[part.direction]]
+channels = ["A5", "A6", "A7", "A8"]
+pins = ["DIR1", "DIR2"]
+doc = "SCES875C table 7-1 p. 20"

@@ -20,7 +20,7 @@
 
 **Example.** A step-down converter makes 5 V at 2.5 A from 12 V. Its input capacitors carry 1.2 A RMS together. A lone 100 µF electrolytic of 8 mm diameter, rated for 300 mA, gets four times what it may carry. With 20 µF of ceramic beside it, its share falls to about 220 mA.
 
-**How to check.** State the load as `current` of the output net under `[nets]` in the project file. The check computes the RMS current of the capacitors for a converter without losses, at the nominal input voltage. Where the input has a range that takes in twice the output voltage, a step-down converter's input current is highest there, up to half the load current: compare that by hand. The input of a step-down converter and the output of a step-up converter carry pulses of the load current; the other side carries the ripple of the inductor. Capacitors in parallel share the current by their impedance, harmonic by harmonic. A neighbour whose ESR is not stated counts as having none, and the capacitors behind a ferrite bead count too, so that the share of the judged capacitor is never too high.
+**How to check.** State the load as `current` of the output net under `[nets]` in the project file. The check computes the RMS current of the capacitors for a converter without losses. Where the project file states a range for the input rail, as `voltage` under `[nets]` with `min` and `max`, each side is judged at the voltage of that range that gives it the highest current; without a range, at the one known voltage. The input capacitors of a step-down converter carry the most at twice the output voltage, about half the load current, or at the end of the range closest to it. Its output capacitors carry the most at the highest input voltage, those of a step-up converter at the lowest. The input of a step-down converter and the output of a step-up converter carry pulses of the load current; the other side carries the ripple of the inductor. Capacitors in parallel share the current by their impedance, harmonic by harmonic. A neighbour whose ESR is not stated counts as having none, and the capacitors behind a ferrite bead count too, so that the share of the judged capacitor is never too high.
 
 The share of each order code is compared with its `ripple_current` in the part data. `load_max` is the largest part of the rating to use, 1 by default, which is the rating itself. A lower value, such as 0.8, gives a wet electrolytic a longer life. One finding covers the input of a converter, and one its output.
 
@@ -47,8 +47,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rate-25_ripple_current`
 
 <div class="berc-sheet" markdown>
-![The test schematic rate-25_ripple_current](../../assets/schematics/rate-25_ripple_current.svg#only-light){ width="2698" }
-![The test schematic rate-25_ripple_current](../../assets/schematics/rate-25_ripple_current-dark.svg#only-dark){ width="2698" }
+![The test schematic rate-25_ripple_current](../../assets/schematics/rate-25_ripple_current.svg#only-light){ width="2713" }
+![The test schematic rate-25_ripple_current](../../assets/schematics/rate-25_ripple_current-dark.svg#only-dark){ width="2713" }
 </div>
 
 ```text
@@ -74,6 +74,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             +5V_B current = 2.5 A (project rate-25_ripple_current.berc.toml nets."+5V_B".current)
                             fix: a capacitor with a higher rated ripple current, more of them in parallel, or ceramic capacitors beside it
                             input in1:b56534becd901d15
+  warning    RATE-25 #s67   ripple current at the input of U6 with 2.5 A of +5V_F at 10.1 V of +24V_F: C6 EEVFK1V681Q carries about 1.25 A RMS and is rated for 1.1 A
+                            part C6
+                            related: net +5V_F, net +24V_F, part L6, part U6
+                            L6 inductance = 33 µH (sch rate-25_ripple_current.kicad_sch)
+                            +24V_F voltage = 8 V to 26 V (project rate-25_ripple_current.berc.toml nets."+24V_F".voltage)
+                            +5V_F voltage = 5.031 V (derived the reference of U6 (partdb builtin:ti/lm2596.toml LM2596) through its divider R53, R54)
+                            C6 EEVFK1V681Q rated ripple current = 1.1 A (partdb builtin:panasonic/eee-fk.toml EEE-FK H13 1100 mA (2) ripple_current)
+                            U6 switching frequency = 150 kHz (datasheet SNVS124G table 7.9 p. 7)
+                            +5V_F current = 2.5 A (project rate-25_ripple_current.berc.toml nets."+5V_F".current)
+                            fix: a capacitor with a higher rated ripple current, more of them in parallel, or ceramic capacitors beside it
+                            input in1:8307c14382dcf1af
 ```
 
 RATE-25 also fires on the test schematics of other checks: `rate-26_electrolytic_life`.

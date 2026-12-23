@@ -33,6 +33,10 @@ check = "DRV-1"
 subjects = ["net /GATE5", "part Q5"]
 
 [[finding]]
+check = "DRV-1"
+subjects = ["net /GATE8", "part Q8"]
+
+[[finding]]
 check = "IO-10"
 subjects = ["net /GATE7", "pin Q7.1"]
 also = ["IO-6"]
@@ -62,12 +66,17 @@ check = "IO-11"
 subjects = ["net /GATE7", "part Q7"]
 
 [[finding]]
-check = "RAIL-1"
-subjects = ["net +3V3", "part U1"]
+check = "IO-11"
+subjects = ["net /GATE8", "part Q8"]
 
 [[finding]]
-check = "TEST-1"
-subjects = ["part U1", "pin U1.1"]
+check = "IO-11"
+subjects = ["net /GATE9", "part Q9"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
 
 [[finding]]
 check = "TEST-4"

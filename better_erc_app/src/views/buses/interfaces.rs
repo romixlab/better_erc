@@ -7,7 +7,7 @@
 
 use super::query::Here;
 use better_erc::analysis::buses::InterfaceKind;
-use better_erc::analysis::graph::net_pins;
+use better_erc::analysis::graph::net_pins_with_mated;
 use better_erc::analysis::interface::{SdPin, is_high_speed_lane, is_mdio, is_mipi_lane, sd_pins};
 use better_erc::analysis::names::{Interface, Signal, base, name_signals};
 use better_erc::analysis::pin_name::functions;
@@ -139,7 +139,7 @@ impl<'a> Reader<'a> {
             return None;
         }
         let name = primary_name(&n.name);
-        let pins: Vec<(PartId, Told)> = net_pins(board, net)
+        let pins: Vec<(PartId, Told)> = net_pins_with_mated(board, net)
             .filter_map(|p| Some((board.pin(p).part, self.pin(p)?)))
             .collect();
         let named = match n.kind {
@@ -227,7 +227,7 @@ impl<'a> Reader<'a> {
         let mut added: Vec<Found> = Vec::new();
         for i in 0..found.len() {
             let net = found[i].net;
-            for part in net_pins(board, net).map(|p| board.pin(p).part) {
+            for part in net_pins_with_mated(board, net).map(|p| board.pin(p).part) {
                 let [a, b] = board.part(part).pins[..] else {
                     continue;
                 };
@@ -242,7 +242,7 @@ impl<'a> Reader<'a> {
                     if found[other].told.kind == found[i].told.kind {
                         found[i].ties.insert(Tie::Net(far));
                     }
-                } else if net_pins(board, far).any(|p| self.is_end(board.pin(p).part)) {
+                } else if net_pins_with_mated(board, far).any(|p| self.is_end(board.pin(p).part)) {
                     added.push(Found {
                         net: far,
                         told: found[i].told.clone(),
@@ -271,7 +271,7 @@ impl<'a> Reader<'a> {
         let mut parts: BTreeSet<PartId> = BTreeSet::new();
         let mut lines: Vec<Line> = Vec::new();
         for f in group {
-            let ends: Vec<PinId> = net_pins(board, f.net)
+            let ends: Vec<PinId> = net_pins_with_mated(board, f.net)
                 .filter(|p| self.is_end(board.pin(*p).part))
                 .collect();
             parts.extend(ends.iter().map(|p| board.pin(*p).part));

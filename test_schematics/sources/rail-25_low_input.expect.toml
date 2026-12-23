@@ -6,7 +6,7 @@ subjects = ["board rail-25_low_input"]
 
 [[finding]]
 check = "BOM-16"
-subjects = ["part R1", "part R10", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
+subjects = ["part R1", "part R10", "part R11", "part R12", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
 
 [[finding]]
 check = "DBG-4"
@@ -34,7 +34,15 @@ subjects = ["net +3V3_D"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net +3V3_E"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_U"]
 
 [[finding]]
 check = "DBG-4"
@@ -55,6 +63,10 @@ subjects = ["net VIN_SYS"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net +12V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V_U"]
 
 [[finding]]
 check = "DEC-1"
@@ -87,6 +99,14 @@ subjects = ["net /SW4", "part U4"]
 [[finding]]
 check = "DRV-7"
 subjects = ["net /SW5", "part U5"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW6", "part U6"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +5V"]
 
 [[finding]]
 check = "PIN-1"
@@ -149,8 +169,17 @@ check = "PIN-6"
 subjects = ["net VBUS", "part J2", "part U2"]
 
 [[finding]]
+check = "PIN-6"
+subjects = ["net VBUS", "part J2", "part U6"]
+
+[[finding]]
 check = "RAIL-22"
 subjects = ["part L4"]
+
+[[finding]]
+check = "RAIL-25"
+subjects = ["net +5V_U", "part U6"]
+confidence = "estimate"
 
 [[finding]]
 check = "RAIL-25"
@@ -187,7 +216,15 @@ subjects = ["net +3V3_D"]
 
 [[finding]]
 check = "TEST-4"
+subjects = ["net +3V3_E"]
+
+[[finding]]
+check = "TEST-4"
 subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_U"]
 
 [[finding]]
 check = "TEST-4"

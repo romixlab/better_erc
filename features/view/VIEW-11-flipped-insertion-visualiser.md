@@ -11,6 +11,6 @@ related:
 ---
 
 Part of the Boards view, for a link with a `mate` family: a choice of the ways to plug it, each with its number of
-clashes. A USB-C plug is drawn from the front, turned as chosen.
+clashes and mismatches. A USB-C plug is drawn from the front, turned as chosen.
 
 Missing: a picture of connectors other than USB-C; both ways side by side.

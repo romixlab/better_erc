@@ -9,7 +9,8 @@ use erc_analysis::connector::TypeCPin;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pull::pulls;
 use erc_analysis::value::format_si;
-use erc_model::{PinId, Unit};
+use erc_model::{NetId, PartId, PinId, Unit};
+use std::collections::BTreeSet;
 
 pub struct Usb1;
 
@@ -58,13 +59,24 @@ fn named_cc(name: &str) -> bool {
     })
 }
 
+/// Whether a CC line runs on to a pin of another fitted connector: a pass-through or breakout, whose Rd belongs to
+/// the other side
+fn runs_on(cx: &Ctx, receptacle: PartId, line: &BTreeSet<NetId>) -> bool {
+    let b = cx.board();
+    line.iter().flat_map(|n| net_pins(b, *n)).any(|p| {
+        let part = b.pin(p).part;
+        part != receptacle && cx.fitted(part) && cx.classes().get(part).is_connector()
+    })
+}
+
 impl Check for Usb1 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
     /// Each CC pin of a Type-C receptacle: a resistor of `rd` (within `tolerance`) to a ground, or a CC pin of an
-    /// IC on its line, must be there. A CC pin with a pull-up to a rail is a source's Rp (`USB-8` judges roles).
+    /// IC on its line, must be there. A CC pin with a pull-up to a rail is a source's Rp (`USB-8` judges roles), and one
+    /// without a resistor whose line runs on to another connector is not judged.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let rd = cx.param(&META, "rd");
@@ -105,6 +117,9 @@ impl Check for Usb1 {
                             .iter()
                             .any(|(_, v)| v.is_none_or(|v| v >= min && v <= max))
                         {
+                            continue;
+                        }
+                        if values.is_empty() && runs_on(cx, part, &line) {
                             continue;
                         }
                         if values.is_empty() {
@@ -164,7 +179,7 @@ mod tests {
     #[test]
     fn cc_without_rd() {
         // Right among the others: J5 with a UCPD, on CC2 behind 100 Ω, and J6 with a TCPP01. J7 has a
-        // protector without an Rd and nothing behind it
+        // protector without an Rd and nothing behind it. J8 passes its CC lines on to J9 and a header: quiet
         let found = crate::testing::fingerprints(&super::Usb1, "usb-1_no_rd");
         assert_eq!(
             found,

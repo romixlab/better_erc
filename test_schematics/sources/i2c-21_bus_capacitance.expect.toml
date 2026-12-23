@@ -1,6 +1,10 @@
 # What better_erc finds on i2c-21_bus_capacitance.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
+check = "BKF-3"
+subjects = ["net +1V8", "net +3V3"]
+
+[[finding]]
 check = "BOM-14"
 subjects = ["board i2c-21_bus_capacitance"]
 
@@ -33,12 +37,36 @@ check = "DBG-18"
 subjects = ["net /SCL2", "net /SDA2"]
 
 [[finding]]
+check = "DBG-18"
+subjects = ["net /SCL5", "net /SDA5"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL6", "net /SDA6"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL7", "net /SDA7"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL8", "net /SDA8"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8"]
 
 [[finding]]
 check = "DEC-7"
@@ -71,8 +99,17 @@ subjects = ["net /SCL3", "net /SDA3"]
 confidence = "estimate"
 
 [[finding]]
+check = "I2C-21"
+subjects = ["net /SCL5", "net /SCL6", "net /SDA5", "net /SDA6"]
+confidence = "estimate"
+
+[[finding]]
 check = "NAME-5"
 subjects = ["part J2", "part J9"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V8", "pin J10.1"]
 
 [[finding]]
 check = "PIN-4"
@@ -85,6 +122,10 @@ subjects = ["net +3V3", "pin J2.1"]
 [[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J9.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
 
 [[finding]]
 check = "TEST-4"
@@ -106,6 +147,26 @@ cause = "DBG-18"
 
 [[finding]]
 check = "TEST-5"
+subjects = ["net /SCL5"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL6"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL7"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL8"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
 subjects = ["net /SDA1"]
 cause = "DBG-18"
 
@@ -115,6 +176,21 @@ subjects = ["net /SDA2"]
 cause = "DBG-18"
 
 [[finding]]
-check = "WIRE-8"
-subjects = ["part U2", "pin U2.5", "pin U2.6", "pin U2.7", "pin U2.8"]
-also = ["TEST-1"]
+check = "TEST-5"
+subjects = ["net /SDA5"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA6"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA7"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA8"]
+cause = "DBG-18"

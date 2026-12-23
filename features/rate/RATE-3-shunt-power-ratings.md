@@ -7,4 +7,4 @@ code:
   - erc_checks/src/rate/rate_3.rs
 ---
 
-Missing: fault current through a fuse or limiter, parallel high-side shunts, temperature derating.
+Missing: fault current through a fuse or limiter, temperature derating.

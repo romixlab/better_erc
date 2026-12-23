@@ -18,7 +18,7 @@
 
 **Example.** A boost converter symbol drawn for the SOT-23-6 variant used on the SOT-563 footprint: the "GND" pin lands on the SW net in the netlist and the part shorts its own switch node at power-up. The legitimate case: an LM358 run from ±12 V, whose pin 4 is named GND in the datasheet and is wired to `-12V`.
 
-**How to check.** Ground-like pin names against the grounds of the power structure (`NET-5`).
+**How to check.** Ground-like pin names against the grounds of the power structure (`NET-5`). A buck converter wired as an inverting one has its ground pins on the negative output and its inductor from the switching node to ground. That is correct, so the check does not report those pins.
 
 **Fix.** Correct the symbol or the wiring; declare isolated grounds as grounds in the project; waive negative supplies.
 
@@ -43,6 +43,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: correct the symbol or the wiring; declare an isolated ground as a ground; waive a real negative supply
 ```
 
-WIRE-14 also fires on the test schematics of other checks: `ana-26_switch_supply`, `bat-1_bare_cells`, `bat-6_low_lockout`, `conn-8_micro_hdmi_pinout`, `dec-7_regulator_caps`, `drv-13_switched_ground`, `eth-10_powered_device`, `gnd-3_split_ground_joints`, `lib-19_hidden_pins`, `lvl-8_shifted_ground`, `rail-7_feedback_dividers`, `rate-12_regulator_input`, `short-5_supply_pins_swapped`, `wire-8_open_pins`.
+WIRE-14 also fires on the test schematics of other checks: `ana-26_switch_supply`, `bat-1_bare_cells`, `bat-6_low_lockout`, `conn-8_micro_hdmi_pinout`, `dec-7_regulator_caps`, `drv-13_switched_ground`, `eth-10_powered_device`, `gnd-3_split_ground_joints`, `lib-19_hidden_pins`, `short-5_supply_pins_swapped`, `wire-8_open_pins`.
 
 <!-- berc:generated-end -->

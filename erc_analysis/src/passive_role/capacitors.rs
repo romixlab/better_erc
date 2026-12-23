@@ -7,15 +7,13 @@ use crate::analog::{AmpPin, amp_pin};
 use crate::conduction::{Edge, Element};
 use crate::feed::{LinkKind, SourceKind};
 use crate::pins::PinUse;
-use crate::power::GroundKind;
+use crate::power::{BULK_FARADS_MIN, GroundKind};
 use crate::power_tree::{Converter, ConverterKind};
 use erc_model::{NetId, PartClass, PinId};
 use std::collections::BTreeSet;
 
 /// The least capacitance that counts as a converter's input or output capacitor where a larger one is there too, F
 const CONVERTER_FARADS_MIN: f64 = 1e-6;
-/// The least capacitance of a bulk capacitor that is not polarized, F
-const BULK_FARADS_MIN: f64 = 4.7e-6;
 /// The least capacitance of a capacitor that keeps a supply up by itself (a double-layer capacitor), F
 const BACKUP_FARADS_MIN: f64 = 10e-3;
 

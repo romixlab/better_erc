@@ -14,6 +14,12 @@ label / local FBK4 at 370.84,168.91 net /FBK4
 label / local FBK5 at 50.8,237.49 net /FBK5
 label / local FBK5 at 271.78,210.82 net /FBK5
 label / local FBK5 at 370.84,207.01 net /FBK5
+label / local FBK6 at 50.8,275.59 net /FBK6
+label / local FBK6 at 271.78,248.92 net /FBK6
+label / local FBK6 at 370.84,245.11 net /FBK6
+label / local FBK7 at 50.8,313.69 net /FBK7
+label / local FBK7 at 271.78,287.02 net /FBK7
+label / local FBK7 at 370.84,283.21 net /FBK7
 label / local SW1 at 180.34,55.88 net /SW1
 label / local SW1 at 233.68,46.99 net /SW1
 label / local SW2 at 180.34,93.98 net /SW2
@@ -24,6 +30,10 @@ label / local SW4 at 271.78,170.18 net /SW4
 label / local SW4 at 325.12,161.29 net /SW4
 label / local SW5 at 271.78,208.28 net /SW5
 label / local SW5 at 325.12,199.39 net /SW5
+label / local SW6 at 271.78,246.38 net /SW6
+label / local SW6 at 325.12,237.49 net /SW6
+label / local SW7 at 271.78,284.48 net /SW7
+label / local SW7 at 325.12,275.59 net /SW7
 label / power +5V_A at 142.24,46.99 net +5V_A
 label / power +5V_A at 233.68,54.61 net +5V_A
 label / power +5V_A at 279.4,46.99 net +5V_A
@@ -44,6 +54,14 @@ label / power +5V_E at 88.9,238.76 net +5V_E
 label / power +5V_E at 233.68,199.39 net +5V_E
 label / power +5V_E at 325.12,207.01 net +5V_E
 label / power +5V_E at 370.84,199.39 net +5V_E
+label / power +5V_F at 88.9,276.86 net +5V_F
+label / power +5V_F at 233.68,237.49 net +5V_F
+label / power +5V_F at 325.12,245.11 net +5V_F
+label / power +5V_F at 370.84,237.49 net +5V_F
+label / power +5V_G at 88.9,314.96 net +5V_G
+label / power +5V_G at 233.68,275.59 net +5V_G
+label / power +5V_G at 325.12,283.21 net +5V_G
+label / power +5V_G at 370.84,275.59 net +5V_G
 label / power +12V_A at 50.8,46.99 net +12V_A
 label / power +12V_A at 96.52,46.99 net +12V_A
 label / power +12V_A at 180.34,48.26 net +12V_A
@@ -61,15 +79,25 @@ label / power +12V_D at 271.78,162.56 net +12V_D
 label / power +12V_E at 142.24,199.39 net +12V_E
 label / power +12V_E at 187.96,199.39 net +12V_E
 label / power +12V_E at 271.78,200.66 net +12V_E
+label / power +24V_F at 142.24,237.49 net +24V_F
+label / power +24V_F at 187.96,237.49 net +24V_F
+label / power +24V_F at 271.78,238.76 net +24V_F
+label / power +24V_G at 142.24,275.59 net +24V_G
+label / power +24V_G at 187.96,275.59 net +24V_G
+label / power +24V_G at 271.78,276.86 net +24V_G
 label / power GND at 50.8,54.61 net GND
 label / power GND at 50.8,92.71 net GND
 label / power GND at 50.8,130.81 net GND
 label / power GND at 50.8,168.91 net GND
 label / power GND at 50.8,207.01 net GND
 label / power GND at 50.8,245.11 net GND
+label / power GND at 50.8,283.21 net GND
+label / power GND at 50.8,321.31 net GND
 label / power GND at 88.9,165.1 net GND
 label / power GND at 88.9,203.2 net GND
 label / power GND at 88.9,241.3 net GND
+label / power GND at 88.9,279.4 net GND
+label / power GND at 88.9,317.5 net GND
 label / power GND at 96.52,54.61 net GND
 label / power GND at 96.52,92.71 net GND
 label / power GND at 96.52,130.81 net GND
@@ -78,6 +106,8 @@ label / power GND at 142.24,92.71 net GND
 label / power GND at 142.24,130.81 net GND
 label / power GND at 142.24,168.91 net GND
 label / power GND at 142.24,207.01 net GND
+label / power GND at 142.24,245.11 net GND
+label / power GND at 142.24,283.21 net GND
 label / power GND at 180.34,50.8 net GND
 label / power GND at 180.34,53.34 net GND
 label / power GND at 180.34,88.9 net GND
@@ -85,15 +115,23 @@ label / power GND at 180.34,91.44 net GND
 label / power GND at 187.96,130.81 net GND
 label / power GND at 187.96,168.91 net GND
 label / power GND at 187.96,207.01 net GND
+label / power GND at 187.96,245.11 net GND
+label / power GND at 187.96,283.21 net GND
 label / power GND at 233.68,130.81 net GND
 label / power GND at 233.68,168.91 net GND
 label / power GND at 233.68,207.01 net GND
+label / power GND at 233.68,245.11 net GND
+label / power GND at 233.68,283.21 net GND
 label / power GND at 271.78,127 net GND
 label / power GND at 271.78,129.54 net GND
 label / power GND at 271.78,165.1 net GND
 label / power GND at 271.78,167.64 net GND
 label / power GND at 271.78,203.2 net GND
 label / power GND at 271.78,205.74 net GND
+label / power GND at 271.78,241.3 net GND
+label / power GND at 271.78,243.84 net GND
+label / power GND at 271.78,279.4 net GND
+label / power GND at 271.78,281.94 net GND
 label / power GND at 325.12,54.61 net GND
 label / power GND at 325.12,92.71 net GND
 label / power GND at 363.22,50.8 net GND
@@ -108,6 +146,10 @@ net +5V_D class = Default @ sch rate-25_ripple_current.kicad_sch note "effective
 net +5V_D kind power
 net +5V_E class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
 net +5V_E kind power
+net +5V_F class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
+net +5V_F kind power
+net +5V_G class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
+net +5V_G kind power
 net +12V_A class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
 net +12V_A kind power
 net +12V_B class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
@@ -118,6 +160,10 @@ net +12V_D class = Default @ sch rate-25_ripple_current.kicad_sch note "effectiv
 net +12V_D kind power
 net +12V_E class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
 net +12V_E kind power
+net +24V_F class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
+net +24V_F kind power
+net +24V_G class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
+net +24V_G kind power
 net /FBK1 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
 net /FBK1 kind named
 net /FBK2 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
@@ -128,6 +174,10 @@ net /FBK4 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective
 net /FBK4 kind named
 net /FBK5 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
 net /FBK5 kind named
+net /FBK6 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
+net /FBK6 kind named
+net /FBK7 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
+net /FBK7 kind named
 net /SW1 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
 net /SW1 kind named
 net /SW2 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
@@ -138,6 +188,10 @@ net /SW4 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective 
 net /SW4 kind named
 net /SW5 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
 net /SW5 kind named
+net /SW6 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
+net /SW6 kind named
+net /SW7 class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
+net /SW7 kind named
 net GND class = Default @ sch rate-25_ripple_current.kicad_sch note "effective net class"
 net GND kind power
 part C1 field Mpn1 = EEEFK1E101P @ sch rate-25_ripple_current.kicad_sch
@@ -147,7 +201,7 @@ part C1 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C1 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C1 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C1 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C1 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000008 line 218 at 96.52,50.8 rot 0
+part C1 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000008 line 258 at 96.52,50.8 rot 0
 part C1 value = qty 0.0001 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C2 field Mpn1 = EEVFK1E152M @ sch rate-25_ripple_current.kicad_sch
 part C2 field Value = 1500uF @ sch rate-25_ripple_current.kicad_sch
@@ -156,7 +210,7 @@ part C2 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C2 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C2 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C2 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C2 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000068 line 390 at 96.52,88.9 rot 0
+part C2 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000068 line 430 at 96.52,88.9 rot 0
 part C2 value = qty 0.0015 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C3 field Mpn1 = EEEFK1E101P @ sch rate-25_ripple_current.kicad_sch
 part C3 field Value = 100uF @ sch rate-25_ripple_current.kicad_sch
@@ -165,7 +219,7 @@ part C3 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C3 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C3 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C3 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C3 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000128 line 562 at 96.52,127 rot 0
+part C3 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000128 line 602 at 96.52,127 rot 0
 part C3 value = qty 0.0001 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C4 field Mpn1 = EEEFK1E101P @ sch rate-25_ripple_current.kicad_sch
 part C4 field Value = 100uF @ sch rate-25_ripple_current.kicad_sch
@@ -174,7 +228,7 @@ part C4 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C4 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C4 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C4 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C4 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000202 line 778 at 187.96,165.1 rot 0
+part C4 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000202 line 818 at 187.96,165.1 rot 0
 part C4 value = qty 0.0001 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C5 field Value = 100uF @ sch rate-25_ripple_current.kicad_sch
 part C5 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -182,8 +236,26 @@ part C5 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C5 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C5 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C5 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C5 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000262 line 950 at 187.96,203.2 rot 0
+part C5 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000262 line 990 at 187.96,203.2 rot 0
 part C5 value = qty 0.0001 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part C6 field Mpn1 = EEVFK1V681Q @ sch rate-25_ripple_current.kicad_sch
+part C6 field Value = 680uF @ sch rate-25_ripple_current.kicad_sch
+part C6 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part C6 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part C6 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part C6 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part C6 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C6 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001007 line 1161 at 187.96,241.3 rot 0
+part C6 value = qty 0.00068 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part C7 field Mpn1 = EEVFK1V681Q @ sch rate-25_ripple_current.kicad_sch
+part C7 field Value = 680uF @ sch rate-25_ripple_current.kicad_sch
+part C7 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part C7 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part C7 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part C7 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part C7 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C7 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001043 line 1333 at 187.96,279.4 rot 0
+part C7 value = qty 0.00068 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C11 field Mpn1 = EEEFK1E331P @ sch rate-25_ripple_current.kicad_sch
 part C11 field Value = 330uF @ sch rate-25_ripple_current.kicad_sch
 part C11 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -191,7 +263,7 @@ part C11 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C11 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C11 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C11 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C11 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000015 line 241 at 142.24,50.8 rot 0
+part C11 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000015 line 281 at 142.24,50.8 rot 0
 part C11 value = qty 0.00033 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C12 field Mpn1 = EEEFK1E331P @ sch rate-25_ripple_current.kicad_sch
 part C12 field Value = 330uF @ sch rate-25_ripple_current.kicad_sch
@@ -200,7 +272,7 @@ part C12 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C12 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C12 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C12 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C12 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000075 line 413 at 142.24,88.9 rot 0
+part C12 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000075 line 453 at 142.24,88.9 rot 0
 part C12 value = qty 0.00033 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C13 field Mpn1 = EEEFK1E331P @ sch rate-25_ripple_current.kicad_sch
 part C13 field Value = 330uF @ sch rate-25_ripple_current.kicad_sch
@@ -209,7 +281,7 @@ part C13 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C13 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C13 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C13 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C13 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000149 line 629 at 233.68,127 rot 0
+part C13 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000149 line 669 at 233.68,127 rot 0
 part C13 value = qty 0.00033 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C14 field Mpn1 = EEEFK1E331P @ sch rate-25_ripple_current.kicad_sch
 part C14 field Value = 330uF @ sch rate-25_ripple_current.kicad_sch
@@ -218,7 +290,7 @@ part C14 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C14 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C14 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C14 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C14 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000209 line 801 at 233.68,165.1 rot 0
+part C14 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000209 line 841 at 233.68,165.1 rot 0
 part C14 value = qty 0.00033 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C15 field Mpn1 = EEEFK1E331P @ sch rate-25_ripple_current.kicad_sch
 part C15 field Value = 330uF @ sch rate-25_ripple_current.kicad_sch
@@ -227,15 +299,33 @@ part C15 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C15 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C15 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C15 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C15 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000269 line 972 at 233.68,203.2 rot 0
+part C15 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000269 line 1012 at 233.68,203.2 rot 0
 part C15 value = qty 0.00033 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part C16 field Mpn1 = EEEFK1E331P @ sch rate-25_ripple_current.kicad_sch
+part C16 field Value = 330uF @ sch rate-25_ripple_current.kicad_sch
+part C16 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part C16 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part C16 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part C16 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part C16 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C16 unit 1 sheet / uuid 725a0000-0000-4000-8000-00000000100e line 1184 at 233.68,241.3 rot 0
+part C16 value = qty 0.00033 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part C17 field Mpn1 = EEEFK1E331P @ sch rate-25_ripple_current.kicad_sch
+part C17 field Value = 330uF @ sch rate-25_ripple_current.kicad_sch
+part C17 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part C17 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part C17 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part C17 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part C17 lib Device:C_Polarized sheet / symbol Device:C_Polarized
+part C17 unit 1 sheet / uuid 725a0000-0000-4000-8000-00000000104a line 1356 at 233.68,279.4 rot 0
+part C17 value = qty 0.00033 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C31 field Value = 10uF @ sch rate-25_ripple_current.kicad_sch
 part C31 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
 part C31 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C31 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C31 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C31 lib Device:C sheet / symbol Device:C
-part C31 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000135 line 585 at 142.24,127 rot 0
+part C31 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000135 line 625 at 142.24,127 rot 0
 part C31 value = qty 0.00001 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part C32 field Value = 10uF @ sch rate-25_ripple_current.kicad_sch
 part C32 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -243,7 +333,7 @@ part C32 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part C32 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part C32 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part C32 lib Device:C sheet / symbol Device:C
-part C32 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000142 line 607 at 187.96,127 rot 0
+part C32 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000142 line 647 at 187.96,127 rot 0
 part C32 value = qty 0.00001 F @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part J1 field Value = PWR @ sch rate-25_ripple_current.kicad_sch
 part J1 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -251,7 +341,7 @@ part J1 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part J1 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part J1 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J1 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000001 line 196 at 50.8,50.8 rot 0
+part J1 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000001 line 236 at 50.8,50.8 rot 0
 part J1 value = text PWR @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part J2 field Value = PWR @ sch rate-25_ripple_current.kicad_sch
 part J2 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -259,7 +349,7 @@ part J2 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part J2 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part J2 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J2 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000061 line 368 at 50.8,88.9 rot 0
+part J2 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000061 line 408 at 50.8,88.9 rot 0
 part J2 value = text PWR @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part J3 field Value = PWR @ sch rate-25_ripple_current.kicad_sch
 part J3 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -267,7 +357,7 @@ part J3 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part J3 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part J3 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J3 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000121 line 540 at 50.8,127 rot 0
+part J3 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000121 line 580 at 50.8,127 rot 0
 part J3 value = text PWR @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part J4 field Value = PWR @ sch rate-25_ripple_current.kicad_sch
 part J4 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -275,7 +365,7 @@ part J4 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part J4 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part J4 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J4 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000195 line 756 at 142.24,165.1 rot 0
+part J4 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000195 line 796 at 142.24,165.1 rot 0
 part J4 value = text PWR @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part J5 field Value = PWR @ sch rate-25_ripple_current.kicad_sch
 part J5 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -283,15 +373,31 @@ part J5 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part J5 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part J5 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J5 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000255 line 928 at 142.24,203.2 rot 0
+part J5 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000255 line 968 at 142.24,203.2 rot 0
 part J5 value = text PWR @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part J6 field Value = PWR @ sch rate-25_ripple_current.kicad_sch
+part J6 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part J6 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part J6 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part J6 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J6 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001000 line 1139 at 142.24,241.3 rot 0
+part J6 value = text PWR @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part J7 field Value = PWR @ sch rate-25_ripple_current.kicad_sch
+part J7 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part J7 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part J7 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part J7 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part J7 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J7 unit 1 sheet / uuid 725a0000-0000-4000-8000-00000000103c line 1311 at 142.24,279.4 rot 0
+part J7 value = text PWR @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part L1 field Value = 33uH @ sch rate-25_ripple_current.kicad_sch
 part L1 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
 part L1 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part L1 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part L1 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part L1 lib Device:L sheet / symbol Device:L
-part L1 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000036 line 298 at 233.68,50.8 rot 0
+part L1 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000036 line 338 at 233.68,50.8 rot 0
 part L1 value = qty 0.000033 H @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part L2 field Value = 4.7uH @ sch rate-25_ripple_current.kicad_sch
 part L2 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -299,7 +405,7 @@ part L2 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part L2 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part L2 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part L2 lib Device:L sheet / symbol Device:L
-part L2 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000096 line 470 at 233.68,88.9 rot 0
+part L2 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000096 line 510 at 233.68,88.9 rot 0
 part L2 value = qty 0.0000047 H @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part L3 field Value = 33uH @ sch rate-25_ripple_current.kicad_sch
 part L3 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -307,7 +413,7 @@ part L3 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part L3 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part L3 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part L3 lib Device:L sheet / symbol Device:L
-part L3 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000170 line 686 at 325.12,127 rot 0
+part L3 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000170 line 726 at 325.12,127 rot 0
 part L3 value = qty 0.000033 H @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part L4 field Value = 33uH @ sch rate-25_ripple_current.kicad_sch
 part L4 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -315,7 +421,7 @@ part L4 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part L4 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part L4 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part L4 lib Device:L sheet / symbol Device:L
-part L4 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000230 line 858 at 325.12,165.1 rot 0
+part L4 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000230 line 898 at 325.12,165.1 rot 0
 part L4 value = qty 0.000033 H @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part L5 field Value = 33uH @ sch rate-25_ripple_current.kicad_sch
 part L5 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -323,15 +429,31 @@ part L5 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part L5 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part L5 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part L5 lib Device:L sheet / symbol Device:L
-part L5 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000290 line 1029 at 325.12,203.2 rot 0
+part L5 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000290 line 1069 at 325.12,203.2 rot 0
 part L5 value = qty 0.000033 H @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part L6 field Value = 33uH @ sch rate-25_ripple_current.kicad_sch
+part L6 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part L6 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part L6 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part L6 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part L6 lib Device:L sheet / symbol Device:L
+part L6 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001023 line 1241 at 325.12,241.3 rot 0
+part L6 value = qty 0.000033 H @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part L7 field Value = 33uH @ sch rate-25_ripple_current.kicad_sch
+part L7 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part L7 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part L7 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part L7 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part L7 lib Device:L sheet / symbol Device:L
+part L7 unit 1 sheet / uuid 725a0000-0000-4000-8000-00000000105f line 1413 at 325.12,279.4 rot 0
+part L7 value = qty 0.000033 H @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R11 field Value = 30.9k @ sch rate-25_ripple_current.kicad_sch
 part R11 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
 part R11 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R11 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R11 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R11 lib Device:R sheet / symbol Device:R
-part R11 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000042 line 314 at 279.4,50.8 rot 0
+part R11 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000042 line 354 at 279.4,50.8 rot 0
 part R11 value = text 30.9k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R12 field Value = 10k @ sch rate-25_ripple_current.kicad_sch
 part R12 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -339,7 +461,7 @@ part R12 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R12 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R12 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R12 lib Device:R sheet / symbol Device:R
-part R12 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000048 line 330 at 325.12,50.8 rot 0
+part R12 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000048 line 370 at 325.12,50.8 rot 0
 part R12 value = text 10k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R21 field Value = 30.9k @ sch rate-25_ripple_current.kicad_sch
 part R21 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -347,7 +469,7 @@ part R21 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R21 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R21 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R21 lib Device:R sheet / symbol Device:R
-part R21 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000102 line 486 at 279.4,88.9 rot 0
+part R21 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000102 line 526 at 279.4,88.9 rot 0
 part R21 value = text 30.9k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R22 field Value = 10k @ sch rate-25_ripple_current.kicad_sch
 part R22 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -355,7 +477,7 @@ part R22 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R22 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R22 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R22 lib Device:R sheet / symbol Device:R
-part R22 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000108 line 502 at 325.12,88.9 rot 0
+part R22 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000108 line 542 at 325.12,88.9 rot 0
 part R22 value = text 10k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R31 field Value = 30.9k @ sch rate-25_ripple_current.kicad_sch
 part R31 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -363,7 +485,7 @@ part R31 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R31 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R31 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R31 lib Device:R sheet / symbol Device:R
-part R31 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000176 line 702 at 370.84,127 rot 0
+part R31 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000176 line 742 at 370.84,127 rot 0
 part R31 value = text 30.9k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R32 field Value = 10k @ sch rate-25_ripple_current.kicad_sch
 part R32 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -371,7 +493,7 @@ part R32 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R32 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R32 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R32 lib Device:R sheet / symbol Device:R
-part R32 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000182 line 718 at 50.8,165.1 rot 0
+part R32 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000182 line 758 at 50.8,165.1 rot 0
 part R32 value = text 10k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R41 field Value = 30.9k @ sch rate-25_ripple_current.kicad_sch
 part R41 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -379,7 +501,7 @@ part R41 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R41 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R41 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R41 lib Device:R sheet / symbol Device:R
-part R41 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000236 line 874 at 370.84,165.1 rot 0
+part R41 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000236 line 914 at 370.84,165.1 rot 0
 part R41 value = text 30.9k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R42 field Value = 10k @ sch rate-25_ripple_current.kicad_sch
 part R42 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -387,7 +509,7 @@ part R42 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R42 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R42 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R42 lib Device:R sheet / symbol Device:R
-part R42 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000242 line 890 at 50.8,203.2 rot 0
+part R42 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000242 line 930 at 50.8,203.2 rot 0
 part R42 value = text 10k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R51 field Value = 30.9k @ sch rate-25_ripple_current.kicad_sch
 part R51 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -395,7 +517,7 @@ part R51 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R51 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R51 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R51 lib Device:R sheet / symbol Device:R
-part R51 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000296 line 1045 at 370.84,203.2 rot 0
+part R51 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000296 line 1085 at 370.84,203.2 rot 0
 part R51 value = text 30.9k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part R52 field Value = 10k @ sch rate-25_ripple_current.kicad_sch
 part R52 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -403,15 +525,47 @@ part R52 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part R52 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part R52 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part R52 lib Device:R sheet / symbol Device:R
-part R52 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000302 line 1061 at 50.8,241.3 rot 0
+part R52 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000302 line 1101 at 50.8,241.3 rot 0
 part R52 value = text 10k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part R53 field Value = 30.9k @ sch rate-25_ripple_current.kicad_sch
+part R53 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part R53 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part R53 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part R53 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part R53 lib Device:R sheet / symbol Device:R
+part R53 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001029 line 1257 at 370.84,241.3 rot 0
+part R53 value = text 30.9k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part R54 field Value = 10k @ sch rate-25_ripple_current.kicad_sch
+part R54 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part R54 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part R54 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part R54 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part R54 lib Device:R sheet / symbol Device:R
+part R54 unit 1 sheet / uuid 725a0000-0000-4000-8000-00000000102f line 1273 at 50.8,279.4 rot 0
+part R54 value = text 10k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part R55 field Value = 30.9k @ sch rate-25_ripple_current.kicad_sch
+part R55 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part R55 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part R55 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part R55 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part R55 lib Device:R sheet / symbol Device:R
+part R55 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001065 line 1429 at 370.84,279.4 rot 0
+part R55 value = text 30.9k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part R56 field Value = 10k @ sch rate-25_ripple_current.kicad_sch
+part R56 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part R56 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part R56 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part R56 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part R56 lib Device:R sheet / symbol Device:R
+part R56 unit 1 sheet / uuid 725a0000-0000-4000-8000-00000000106b line 1445 at 50.8,317.5 rot 0
+part R56 value = text 10k @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U1 field Value = LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch
 part U1 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
 part U1 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U1 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U1 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U1 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
-part U1 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000022 line 264 at 187.96,50.8 rot 0
+part U1 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000022 line 304 at 187.96,50.8 rot 0
 part U1 value = text LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U2 field Value = LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch
 part U2 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -419,7 +573,7 @@ part U2 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U2 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U2 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U2 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
-part U2 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000082 line 436 at 187.96,88.9 rot 0
+part U2 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000082 line 476 at 187.96,88.9 rot 0
 part U2 value = text LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U3 field Value = LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch
 part U3 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -427,7 +581,7 @@ part U3 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U3 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U3 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U3 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
-part U3 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000156 line 652 at 279.4,127 rot 0
+part U3 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000156 line 692 at 279.4,127 rot 0
 part U3 value = text LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U4 field Value = LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch
 part U4 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -435,7 +589,7 @@ part U4 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U4 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U4 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U4 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
-part U4 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000216 line 824 at 279.4,165.1 rot 0
+part U4 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000216 line 864 at 279.4,165.1 rot 0
 part U4 value = text LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U5 field Value = LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch
 part U5 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -443,15 +597,31 @@ part U5 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U5 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U5 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U5 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
-part U5 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000276 line 995 at 279.4,203.2 rot 0
+part U5 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000276 line 1035 at 279.4,203.2 rot 0
 part U5 value = text LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part U6 field Value = LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch
+part U6 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part U6 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part U6 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part U6 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part U6 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U6 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001015 line 1207 at 279.4,241.3 rot 0
+part U6 value = text LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part U7 field Value = LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch
+part U7 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part U7 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part U7 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part U7 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part U7 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U7 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001051 line 1379 at 279.4,279.4 rot 0
+part U7 value = text LM2596S-ADJ @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U11 field Value = LOAD @ sch rate-25_ripple_current.kicad_sch
 part U11 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
 part U11 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U11 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U11 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U11 lib Test:Load sheet / symbol Test:Load
-part U11 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000054 line 346 at 370.84,50.8 rot 0
+part U11 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000054 line 386 at 370.84,50.8 rot 0
 part U11 value = text LOAD @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U12 field Value = LOAD @ sch rate-25_ripple_current.kicad_sch
 part U12 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -459,7 +629,7 @@ part U12 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U12 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U12 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U12 lib Test:Load sheet / symbol Test:Load
-part U12 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000114 line 518 at 370.84,88.9 rot 0
+part U12 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000114 line 558 at 370.84,88.9 rot 0
 part U12 value = text LOAD @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U13 field Value = LOAD @ sch rate-25_ripple_current.kicad_sch
 part U13 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -467,7 +637,7 @@ part U13 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U13 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U13 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U13 lib Test:Load sheet / symbol Test:Load
-part U13 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000188 line 734 at 96.52,165.1 rot 0
+part U13 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000188 line 774 at 96.52,165.1 rot 0
 part U13 value = text LOAD @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U14 field Value = LOAD @ sch rate-25_ripple_current.kicad_sch
 part U14 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -475,7 +645,7 @@ part U14 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U14 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U14 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U14 lib Test:Load sheet / symbol Test:Load
-part U14 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000248 line 906 at 96.52,203.2 rot 0
+part U14 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000248 line 946 at 96.52,203.2 rot 0
 part U14 value = text LOAD @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 part U15 field Value = LOAD @ sch rate-25_ripple_current.kicad_sch
 part U15 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
@@ -483,8 +653,24 @@ part U15 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
 part U15 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
 part U15 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
 part U15 lib Test:Load sheet / symbol Test:Load
-part U15 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000308 line 1077 at 96.52,241.3 rot 0
+part U15 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000000308 line 1117 at 96.52,241.3 rot 0
 part U15 value = text LOAD @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part U16 field Value = LOAD @ sch rate-25_ripple_current.kicad_sch
+part U16 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part U16 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part U16 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part U16 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part U16 lib Test:Load sheet / symbol Test:Load
+part U16 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001035 line 1289 at 96.52,279.4 rot 0
+part U16 value = text LOAD @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
+part U17 field Value = LOAD @ sch rate-25_ripple_current.kicad_sch
+part U17 flag dnp = no @ sch rate-25_ripple_current.kicad_sch
+part U17 flag exclude_from_sim = no @ sch rate-25_ripple_current.kicad_sch
+part U17 flag in_bom = yes @ sch rate-25_ripple_current.kicad_sch
+part U17 flag on_board = yes @ sch rate-25_ripple_current.kicad_sch
+part U17 lib Test:Load sheet / symbol Test:Load
+part U17 unit 1 sheet / uuid 725a0000-0000-4000-8000-000000001071 line 1461 at 96.52,317.5 rot 0
+part U17 value = text LOAD @ sch rate-25_ripple_current.kicad_sch note "from the Value field"
 pin C1 1 name "" unit 1 net +12V_A
 pin C1 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin C1 2 name "" unit 1 net GND
@@ -505,6 +691,14 @@ pin C5 1 name "" unit 1 net +12V_E
 pin C5 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin C5 2 name "" unit 1 net GND
 pin C5 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin C6 1 name "" unit 1 net +24V_F
+pin C6 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin C7 1 name "" unit 1 net +24V_G
+pin C7 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin C11 1 name "" unit 1 net +5V_A
 pin C11 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin C11 2 name "" unit 1 net GND
@@ -525,6 +719,14 @@ pin C15 1 name "" unit 1 net +5V_E
 pin C15 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin C15 2 name "" unit 1 net GND
 pin C15 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin C16 1 name "" unit 1 net +5V_F
+pin C16 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin C16 2 name "" unit 1 net GND
+pin C16 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin C17 1 name "" unit 1 net +5V_G
+pin C17 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin C17 2 name "" unit 1 net GND
+pin C17 2 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin C31 1 name "" unit 1 net +12V_C
 pin C31 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin C31 2 name "" unit 1 net GND
@@ -553,6 +755,14 @@ pin J5 1 name Pin_1 unit 1 net +12V_E
 pin J5 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin J5 2 name Pin_2 unit 1 net GND
 pin J5 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin J6 1 name Pin_1 unit 1 net +24V_F
+pin J6 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin J6 2 name Pin_2 unit 1 net GND
+pin J6 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin J7 1 name Pin_1 unit 1 net +24V_G
+pin J7 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin J7 2 name Pin_2 unit 1 net GND
+pin J7 2 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin L1 1 name "" unit 1 net /SW1
 pin L1 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin L1 2 name "" unit 1 net +5V_A
@@ -573,6 +783,14 @@ pin L5 1 name "" unit 1 net /SW5
 pin L5 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin L5 2 name "" unit 1 net +5V_E
 pin L5 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin L6 1 name "" unit 1 net /SW6
+pin L6 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin L6 2 name "" unit 1 net +5V_F
+pin L6 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin L7 1 name "" unit 1 net /SW7
+pin L7 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin L7 2 name "" unit 1 net +5V_G
+pin L7 2 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin R11 1 name "" unit 1 net +5V_A
 pin R11 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin R11 2 name "" unit 1 net /FBK1
@@ -613,6 +831,22 @@ pin R52 1 name "" unit 1 net /FBK5
 pin R52 1 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin R52 2 name "" unit 1 net GND
 pin R52 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin R53 1 name "" unit 1 net +5V_F
+pin R53 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin R53 2 name "" unit 1 net /FBK6
+pin R53 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin R54 1 name "" unit 1 net /FBK6
+pin R54 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin R54 2 name "" unit 1 net GND
+pin R54 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin R55 1 name "" unit 1 net +5V_G
+pin R55 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin R55 2 name "" unit 1 net /FBK7
+pin R55 2 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin R56 1 name "" unit 1 net /FBK7
+pin R56 1 type = passive @ sch rate-25_ripple_current.kicad_sch
+pin R56 2 name "" unit 1 net GND
+pin R56 2 type = passive @ sch rate-25_ripple_current.kicad_sch
 pin U1 1 name VIN unit 1 net +12V_A
 pin U1 1 type = power_in @ sch rate-25_ripple_current.kicad_sch
 pin U1 2 name GND unit 1 net GND
@@ -663,6 +897,26 @@ pin U5 4 name SW unit 1 net /SW5
 pin U5 4 type = output @ sch rate-25_ripple_current.kicad_sch
 pin U5 5 name FB unit 1 net /FBK5
 pin U5 5 type = input @ sch rate-25_ripple_current.kicad_sch
+pin U6 1 name VIN unit 1 net +24V_F
+pin U6 1 type = power_in @ sch rate-25_ripple_current.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch rate-25_ripple_current.kicad_sch
+pin U6 3 name EN unit 1 net GND
+pin U6 3 type = input @ sch rate-25_ripple_current.kicad_sch
+pin U6 4 name SW unit 1 net /SW6
+pin U6 4 type = output @ sch rate-25_ripple_current.kicad_sch
+pin U6 5 name FB unit 1 net /FBK6
+pin U6 5 type = input @ sch rate-25_ripple_current.kicad_sch
+pin U7 1 name VIN unit 1 net +24V_G
+pin U7 1 type = power_in @ sch rate-25_ripple_current.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch rate-25_ripple_current.kicad_sch
+pin U7 3 name EN unit 1 net GND
+pin U7 3 type = input @ sch rate-25_ripple_current.kicad_sch
+pin U7 4 name SW unit 1 net /SW7
+pin U7 4 type = output @ sch rate-25_ripple_current.kicad_sch
+pin U7 5 name FB unit 1 net /FBK7
+pin U7 5 type = input @ sch rate-25_ripple_current.kicad_sch
 pin U11 1 name VDD unit 1 net +5V_A
 pin U11 1 type = power_in @ sch rate-25_ripple_current.kicad_sch
 pin U11 2 name GND unit 1 net GND
@@ -683,6 +937,14 @@ pin U15 1 name VDD unit 1 net +5V_E
 pin U15 1 type = power_in @ sch rate-25_ripple_current.kicad_sch
 pin U15 2 name GND unit 1 net GND
 pin U15 2 type = power_in @ sch rate-25_ripple_current.kicad_sch
+pin U16 1 name VDD unit 1 net +5V_F
+pin U16 1 type = power_in @ sch rate-25_ripple_current.kicad_sch
+pin U16 2 name GND unit 1 net GND
+pin U16 2 type = power_in @ sch rate-25_ripple_current.kicad_sch
+pin U17 1 name VDD unit 1 net +5V_G
+pin U17 1 type = power_in @ sch rate-25_ripple_current.kicad_sch
+pin U17 2 name GND unit 1 net GND
+pin U17 2 type = power_in @ sch rate-25_ripple_current.kicad_sch
 sheet / name "" file rate-25_ripple_current.kicad_sch uuid /
 source file rate-25_ripple_current.kicad_sch
 source tool kicad
@@ -781,6 +1043,20 @@ symbol power:+5V_E field Value +5V_E
 symbol power:+5V_E hash 2b7783668ef3c16e
 symbol power:+5V_E pin 1 unit 1 body 1 name +5V_E type power_in style line
 symbol power:+5V_E units 1 power global
+symbol power:+5V_F description "Power symbol +5V_F"
+symbol power:+5V_F field Description "Power symbol +5V_F"
+symbol power:+5V_F field Reference "#PWR"
+symbol power:+5V_F field Value +5V_F
+symbol power:+5V_F hash 48cc45243d6f77a5
+symbol power:+5V_F pin 1 unit 1 body 1 name +5V_F type power_in style line
+symbol power:+5V_F units 1 power global
+symbol power:+5V_G description "Power symbol +5V_G"
+symbol power:+5V_G field Description "Power symbol +5V_G"
+symbol power:+5V_G field Reference "#PWR"
+symbol power:+5V_G field Value +5V_G
+symbol power:+5V_G hash 7d36320b5910d5d8
+symbol power:+5V_G pin 1 unit 1 body 1 name +5V_G type power_in style line
+symbol power:+5V_G units 1 power global
 symbol power:+12V_A description "Power symbol +12V_A"
 symbol power:+12V_A field Description "Power symbol +12V_A"
 symbol power:+12V_A field Reference "#PWR"
@@ -816,6 +1092,20 @@ symbol power:+12V_E field Value +12V_E
 symbol power:+12V_E hash f4f015f2cdd1fd04
 symbol power:+12V_E pin 1 unit 1 body 1 name +12V_E type power_in style line
 symbol power:+12V_E units 1 power global
+symbol power:+24V_F description "Power symbol +24V_F"
+symbol power:+24V_F field Description "Power symbol +24V_F"
+symbol power:+24V_F field Reference "#PWR"
+symbol power:+24V_F field Value +24V_F
+symbol power:+24V_F hash c288994b5470f586
+symbol power:+24V_F pin 1 unit 1 body 1 name +24V_F type power_in style line
+symbol power:+24V_F units 1 power global
+symbol power:+24V_G description "Power symbol +24V_G"
+symbol power:+24V_G field Description "Power symbol +24V_G"
+symbol power:+24V_G field Reference "#PWR"
+symbol power:+24V_G field Value +24V_G
+symbol power:+24V_G hash 75f36ed38529caef
+symbol power:+24V_G pin 1 unit 1 body 1 name +24V_G type power_in style line
+symbol power:+24V_G units 1 power global
 symbol power:GND description "Power symbol GND"
 symbol power:GND field Description "Power symbol GND"
 symbol power:GND field Reference "#PWR"

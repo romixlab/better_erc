@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7 |
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data. **Folds in:** [`GND-5`](../gnd/gnd-5.md).
 
 <!-- berc:facts-end -->
 
@@ -20,7 +20,7 @@
 
 **Example.** The USB3315 asks for 2.2 µF at VDD3.3, the output of its own regulator. With 1 µF there, a value that looks like any other supply bypass, the regulator works below half the capacitance it was specified with.
 
-**How to check.** For each capacitor the part data requires, the sum of the fitted capacitors on the pin's net, compared with the entry. Half of a typical value is a chosen limit: a datasheet that gives no minimum rarely says how much less still works. Supply inputs are left to `DEC-1`, `DEC-2` and `DEC-8`, reference pins to `RAIL-20`, regulator outputs to `RAIL-8` and `RAIL-21`. A pin that a rail supplies from outside needs only the datasheet's minimum, and a rail with no capacitor at all is `DEC-1`'s.
+**How to check.** For each capacitor the part data requires, the sum of the fitted capacitors on the pin's net, compared with the entry. A capacitor to the ground on the other side of an isolation barrier does not count; where the pin has no other, the finding names it and takes in that of `GND-5` on the same capacitor. Half of a typical value is a chosen limit: a datasheet that gives no minimum rarely says how much less still works. Supply inputs are left to `DEC-1`, `DEC-2` and `DEC-8`, reference pins to `RAIL-20`, regulator outputs to `RAIL-8` and `RAIL-21`. A pin that a rail supplies from outside needs only the datasheet's minimum, and a rail with no capacitor at all is `DEC-1`'s.
 
 **Fix.** Fit what the datasheet specifies for the exact MPN; where vendor documents disagree, pick one, note it on the schematic and keep it the same in every variant.
 
@@ -54,6 +54,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             C12 = 100 µF (sch dec-5_filter_capacitors.kicad_sch)
                             fix: the capacitor the datasheet gives for this pin, next to it
                             input in1:e56cef19cb924409
+  error      DEC-5 #2zc     U11.18 (CAP) has C13 to GND and no capacitor to the ground on its own side of the isolation barrier; the datasheet asks for a capacitor of 220 nF to ground (also GND-5)
+                            part C13, pin U11.18
+                            related: net GND
+                            required at CAP = a capacitor of 220 nF to ground (SBAS890D section 10.1 p. 90, 100 nF where CAP is tied to a DVDD of 2 V or less) (partdb builtin:ti/ads131m04.toml ADS131M04)
+                            fix: the capacitor the datasheet gives for this pin, next to it
+                            input in1:3d74924ecbda4f3e
   error      DEC-5 #70e     C2 at U3.18 (CAP): 10 nF; the datasheet asks for a capacitor of 220 nF to ground
                             part C2, pin U3.18
                             required at CAP = a capacitor of 220 nF to ground (SBAS890D section 10.1 p. 90, 100 nF where CAP is tied to a DVDD of 2 V or less) (partdb builtin:ti/ads131m04.toml ADS131M04)

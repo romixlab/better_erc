@@ -7,6 +7,14 @@ label / local OUT_C at 144.78,88.9 net /OUT_C
 label / local OUT_C at 177.8,87.63 net /OUT_C
 label / local OUT_D at 205.74,88.9 net /OUT_D
 label / local OUT_D at 238.76,87.63 net /OUT_D
+label / local OUT_E at 22.86,200.66 net /OUT_E
+label / local OUT_E at 55.88,199.39 net /OUT_E
+label / local OUT_F at 83.82,200.66 net /OUT_F
+label / local OUT_F at 116.84,199.39 net /OUT_F
+label / local OUT_G at 144.78,200.66 net /OUT_G
+label / local OUT_G at 177.8,199.39 net /OUT_G
+label / local OUT_H at 205.74,200.66 net /OUT_H
+label / local OUT_H at 238.76,199.39 net /OUT_H
 label / power +12V_A at 22.86,33.02 net +12V_A
 label / power +12V_A at 22.86,83.82 net +12V_A
 label / power +12V_B at 83.82,33.02 net +12V_B
@@ -16,23 +24,45 @@ label / power +12V_C at 144.78,35.56 net +12V_C
 label / power +12V_C at 144.78,83.82 net +12V_C
 label / power +12V_D at 205.74,33.02 net +12V_D
 label / power +12V_D at 205.74,83.82 net +12V_D
+label / power +12V_E at 22.86,144.78 net +12V_E
+label / power +12V_E at 22.86,195.58 net +12V_E
+label / power +12V_F at 22.86,147.32 net +12V_F
+label / power +12V_F at 83.82,195.58 net +12V_F
+label / power +12V_G at 144.78,144.78 net +12V_G
+label / power +12V_G at 144.78,195.58 net +12V_G
+label / power +12V_H at 144.78,147.32 net +12V_H
+label / power +12V_H at 205.74,195.58 net +12V_H
 label / power GND at 22.86,35.56 net GND
 label / power GND at 22.86,86.36 net GND
+label / power GND at 22.86,149.86 net GND
+label / power GND at 22.86,198.12 net GND
 label / power GND at 55.88,95.25 net GND
+label / power GND at 55.88,207.01 net GND
 label / power GND at 83.82,35.56 net GND
 label / power GND at 83.82,86.36 net GND
+label / power GND at 83.82,198.12 net GND
 label / power GND at 116.84,95.25 net GND
+label / power GND at 116.84,207.01 net GND
 label / power GND at 144.78,38.1 net GND
 label / power GND at 144.78,40.64 net GND
 label / power GND at 144.78,86.36 net GND
+label / power GND at 144.78,149.86 net GND
+label / power GND at 144.78,152.4 net GND
+label / power GND at 144.78,198.12 net GND
 label / power GND at 177.8,95.25 net GND
+label / power GND at 177.8,207.01 net GND
 label / power GND at 205.74,35.56 net GND
 label / power GND at 205.74,86.36 net GND
+label / power GND at 205.74,198.12 net GND
 label / power GND at 238.76,95.25 net GND
+label / power GND at 238.76,207.01 net GND
 nc / at 22.86,38.1 pin J1 3
 nc / at 22.86,40.64 pin J1 4
+nc / at 22.86,152.4 pin J5 4
 nc / at 144.78,43.18 pin J3 5
 nc / at 144.78,45.72 pin J3 6
+nc / at 144.78,154.94 pin J6 5
+nc / at 144.78,157.48 pin J6 6
 nc / at 205.74,38.1 pin J4 3
 nc / at 205.74,40.64 pin J4 4
 net +12V_A class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
@@ -43,6 +73,14 @@ net +12V_C class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective
 net +12V_C kind power
 net +12V_D class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
 net +12V_D kind power
+net +12V_E class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net +12V_E kind power
+net +12V_F class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net +12V_F kind power
+net +12V_G class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net +12V_G kind power
+net +12V_H class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net +12V_H kind power
 net /OUT_A class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
 net /OUT_A kind named
 net /OUT_B class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
@@ -51,6 +89,14 @@ net /OUT_C class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective
 net /OUT_C kind named
 net /OUT_D class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
 net /OUT_D kind named
+net /OUT_E class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net /OUT_E kind named
+net /OUT_F class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net /OUT_F kind named
+net /OUT_G class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net /OUT_G kind named
+net /OUT_H class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net /OUT_H kind named
 net GND class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
 net GND kind power
 net unconnected-(J1-Pin_3-Pad3) class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
@@ -65,13 +111,19 @@ net unconnected-(J4-Pin_3-Pad3) class = Default @ sch conn-6_spare_contacts.kica
 net unconnected-(J4-Pin_3-Pad3) kind unconnected
 net unconnected-(J4-Pin_4-Pad4) class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
 net unconnected-(J4-Pin_4-Pad4) kind unconnected
+net unconnected-(J5-Pin_4-Pad4) class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net unconnected-(J5-Pin_4-Pad4) kind unconnected
+net unconnected-(J6-Pin_5-Pad5) class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net unconnected-(J6-Pin_5-Pad5) kind unconnected
+net unconnected-(J6-Pin_6-Pad6) class = Default @ sch conn-6_spare_contacts.kicad_sch note "effective net class"
+net unconnected-(J6-Pin_6-Pad6) kind unconnected
 part C1 field Value = 1u @ sch conn-6_spare_contacts.kicad_sch
 part C1 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
 part C1 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part C1 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part C1 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part C1 lib Device:C sheet / symbol Device:C
-part C1 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000021 line 180 at 55.88,91.44 rot 0
+part C1 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000021 line 220 at 55.88,91.44 rot 0
 part C1 value = text 1u @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part C2 field Value = 1u @ sch conn-6_spare_contacts.kicad_sch
 part C2 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
@@ -79,7 +131,7 @@ part C2 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part C2 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part C2 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part C2 lib Device:C sheet / symbol Device:C
-part C2 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000043 line 242 at 116.84,91.44 rot 0
+part C2 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000043 line 282 at 116.84,91.44 rot 0
 part C2 value = text 1u @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part C3 field Value = 1u @ sch conn-6_spare_contacts.kicad_sch
 part C3 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
@@ -87,7 +139,7 @@ part C3 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part C3 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part C3 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part C3 lib Device:C sheet / symbol Device:C
-part C3 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000075 line 324 at 177.8,91.44 rot 0
+part C3 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000075 line 364 at 177.8,91.44 rot 0
 part C3 value = text 1u @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part C4 field Value = 1u @ sch conn-6_spare_contacts.kicad_sch
 part C4 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
@@ -95,8 +147,40 @@ part C4 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part C4 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part C4 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part C4 lib Device:C sheet / symbol Device:C
-part C4 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000101 line 390 at 238.76,91.44 rot 0
+part C4 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000101 line 430 at 238.76,91.44 rot 0
 part C4 value = text 1u @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part C5 field Value = 1u @ sch conn-6_spare_contacts.kicad_sch
+part C5 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part C5 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part C5 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part C5 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000145 line 544 at 55.88,203.2 rot 0
+part C5 value = text 1u @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part C6 field Value = 1u @ sch conn-6_spare_contacts.kicad_sch
+part C6 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part C6 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part C6 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part C6 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000160 line 584 at 116.84,203.2 rot 0
+part C6 value = text 1u @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part C7 field Value = 1u @ sch conn-6_spare_contacts.kicad_sch
+part C7 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part C7 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part C7 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part C7 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000175 line 624 at 177.8,203.2 rot 0
+part C7 value = text 1u @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part C8 field Value = 1u @ sch conn-6_spare_contacts.kicad_sch
+part C8 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part C8 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part C8 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part C8 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000190 line 664 at 238.76,203.2 rot 0
+part C8 value = text 1u @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part J1 field Footprint = Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical @ sch conn-6_spare_contacts.kicad_sch
 part J1 field Value = "Two spare contacts" @ sch conn-6_spare_contacts.kicad_sch
 part J1 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
@@ -104,7 +188,7 @@ part J1 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part J1 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part J1 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part J1 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
-part J1 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000001 line 130 at 30.48,40.64 rot 0
+part J1 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000001 line 170 at 30.48,40.64 rot 0
 part J1 value = text "Two spare contacts" @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part J2 field Footprint = Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical @ sch conn-6_spare_contacts.kicad_sch
 part J2 field Value = "No spare contact" @ sch conn-6_spare_contacts.kicad_sch
@@ -113,7 +197,7 @@ part J2 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part J2 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part J2 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J2 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000027 line 196 at 91.44,40.64 rot 0
+part J2 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000027 line 236 at 91.44,40.64 rot 0
 part J2 value = text "No spare contact" @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part J3 field Footprint = Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical @ sch conn-6_spare_contacts.kicad_sch
 part J3 field Value = "Two contacts each" @ sch conn-6_spare_contacts.kicad_sch
@@ -122,7 +206,7 @@ part J3 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part J3 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part J3 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part J3 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
-part J3 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000049 line 258 at 152.4,40.64 rot 0
+part J3 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000049 line 298 at 152.4,40.64 rot 0
 part J3 value = text "Two contacts each" @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part J4 field Footprint = Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical @ sch conn-6_spare_contacts.kicad_sch
 part J4 field Value = "Above the rating" @ sch conn-6_spare_contacts.kicad_sch
@@ -131,15 +215,33 @@ part J4 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part J4 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part J4 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part J4 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
-part J4 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000081 line 340 at 213.36,40.64 rot 0
+part J4 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000081 line 380 at 213.36,40.64 rot 0
 part J4 value = text "Above the rating" @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part J5 field Footprint = Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical @ sch conn-6_spare_contacts.kicad_sch
+part J5 field Value = "Two supplies, one return" @ sch conn-6_spare_contacts.kicad_sch
+part J5 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part J5 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part J5 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part J5 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part J5 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J5 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000107 line 446 at 30.48,152.4 rot 0
+part J5 value = text "Two supplies, one return" @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part J6 field Footprint = Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical @ sch conn-6_spare_contacts.kicad_sch
+part J6 field Value = "Two supplies, two returns" @ sch conn-6_spare_contacts.kicad_sch
+part J6 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part J6 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part J6 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part J6 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part J6 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J6 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000119 line 478 at 152.4,152.4 rot 0
+part J6 value = text "Two supplies, two returns" @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part U1 field Value = LDO_Test @ sch conn-6_spare_contacts.kicad_sch
 part U1 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
 part U1 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part U1 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part U1 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U1 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000012 line 156 at 30.48,91.44 rot 0
+part U1 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000012 line 196 at 30.48,91.44 rot 0
 part U1 value = text LDO_Test @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part U2 field Value = LDO_Test @ sch conn-6_spare_contacts.kicad_sch
 part U2 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
@@ -147,7 +249,7 @@ part U2 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part U2 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part U2 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part U2 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U2 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000034 line 218 at 91.44,91.44 rot 0
+part U2 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000034 line 258 at 91.44,91.44 rot 0
 part U2 value = text LDO_Test @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part U3 field Value = LDO_Test @ sch conn-6_spare_contacts.kicad_sch
 part U3 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
@@ -155,7 +257,7 @@ part U3 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part U3 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part U3 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part U3 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U3 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000066 line 300 at 152.4,91.44 rot 0
+part U3 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000066 line 340 at 152.4,91.44 rot 0
 part U3 value = text LDO_Test @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 part U4 field Value = LDO_Test @ sch conn-6_spare_contacts.kicad_sch
 part U4 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
@@ -163,8 +265,40 @@ part U4 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
 part U4 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
 part U4 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
 part U4 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U4 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000092 line 366 at 213.36,91.44 rot 0
+part U4 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000092 line 406 at 213.36,91.44 rot 0
 part U4 value = text LDO_Test @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part U5 field Value = LDO_Test @ sch conn-6_spare_contacts.kicad_sch
+part U5 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part U5 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part U5 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part U5 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part U5 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U5 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000136 line 520 at 30.48,203.2 rot 0
+part U5 value = text LDO_Test @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part U6 field Value = LDO_Test @ sch conn-6_spare_contacts.kicad_sch
+part U6 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part U6 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part U6 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part U6 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part U6 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U6 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000151 line 560 at 91.44,203.2 rot 0
+part U6 value = text LDO_Test @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part U7 field Value = LDO_Test @ sch conn-6_spare_contacts.kicad_sch
+part U7 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part U7 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part U7 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part U7 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part U7 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U7 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000166 line 600 at 152.4,203.2 rot 0
+part U7 value = text LDO_Test @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
+part U8 field Value = LDO_Test @ sch conn-6_spare_contacts.kicad_sch
+part U8 flag dnp = no @ sch conn-6_spare_contacts.kicad_sch
+part U8 flag exclude_from_sim = no @ sch conn-6_spare_contacts.kicad_sch
+part U8 flag in_bom = yes @ sch conn-6_spare_contacts.kicad_sch
+part U8 flag on_board = yes @ sch conn-6_spare_contacts.kicad_sch
+part U8 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U8 unit 1 sheet / uuid c0a00006-0000-4000-8000-000000000181 line 640 at 213.36,203.2 rot 0
+part U8 value = text LDO_Test @ sch conn-6_spare_contacts.kicad_sch note "from the Value field"
 pin C1 1 name "" unit 1 net /OUT_A
 pin C1 1 type = passive @ sch conn-6_spare_contacts.kicad_sch
 pin C1 2 name "" unit 1 net GND
@@ -181,6 +315,22 @@ pin C4 1 name "" unit 1 net /OUT_D
 pin C4 1 type = passive @ sch conn-6_spare_contacts.kicad_sch
 pin C4 2 name "" unit 1 net GND
 pin C4 2 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin C5 1 name "" unit 1 net /OUT_E
+pin C5 1 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin C6 1 name "" unit 1 net /OUT_F
+pin C6 1 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin C7 1 name "" unit 1 net /OUT_G
+pin C7 1 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin C8 1 name "" unit 1 net /OUT_H
+pin C8 1 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin C8 2 name "" unit 1 net GND
+pin C8 2 type = passive @ sch conn-6_spare_contacts.kicad_sch
 pin J1 1 name Pin_1 unit 1 net +12V_A
 pin J1 1 type = passive @ sch conn-6_spare_contacts.kicad_sch
 pin J1 2 name Pin_2 unit 1 net GND
@@ -213,6 +363,26 @@ pin J4 3 name Pin_3 unit 1 nc net unconnected-(J4-Pin_3-Pad3)
 pin J4 3 type = passive @ sch conn-6_spare_contacts.kicad_sch
 pin J4 4 name Pin_4 unit 1 nc net unconnected-(J4-Pin_4-Pad4)
 pin J4 4 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J5 1 name Pin_1 unit 1 net +12V_E
+pin J5 1 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J5 2 name Pin_2 unit 1 net +12V_F
+pin J5 2 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J5 3 name Pin_3 unit 1 net GND
+pin J5 3 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J5 4 name Pin_4 unit 1 nc net unconnected-(J5-Pin_4-Pad4)
+pin J5 4 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J6 1 name Pin_1 unit 1 net +12V_G
+pin J6 1 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J6 2 name Pin_2 unit 1 net +12V_H
+pin J6 2 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J6 3 name Pin_3 unit 1 net GND
+pin J6 3 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J6 4 name Pin_4 unit 1 net GND
+pin J6 4 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J6 5 name Pin_5 unit 1 nc net unconnected-(J6-Pin_5-Pad5)
+pin J6 5 type = passive @ sch conn-6_spare_contacts.kicad_sch
+pin J6 6 name Pin_6 unit 1 nc net unconnected-(J6-Pin_6-Pad6)
+pin J6 6 type = passive @ sch conn-6_spare_contacts.kicad_sch
 pin U1 1 name VIN unit 1 net +12V_A
 pin U1 1 type = power_in @ sch conn-6_spare_contacts.kicad_sch
 pin U1 2 name GND unit 1 net GND
@@ -237,6 +407,30 @@ pin U4 2 name GND unit 1 net GND
 pin U4 2 type = power_in @ sch conn-6_spare_contacts.kicad_sch
 pin U4 3 name VOUT unit 1 net /OUT_D
 pin U4 3 type = power_out @ sch conn-6_spare_contacts.kicad_sch
+pin U5 1 name VIN unit 1 net +12V_E
+pin U5 1 type = power_in @ sch conn-6_spare_contacts.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch conn-6_spare_contacts.kicad_sch
+pin U5 3 name VOUT unit 1 net /OUT_E
+pin U5 3 type = power_out @ sch conn-6_spare_contacts.kicad_sch
+pin U6 1 name VIN unit 1 net +12V_F
+pin U6 1 type = power_in @ sch conn-6_spare_contacts.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch conn-6_spare_contacts.kicad_sch
+pin U6 3 name VOUT unit 1 net /OUT_F
+pin U6 3 type = power_out @ sch conn-6_spare_contacts.kicad_sch
+pin U7 1 name VIN unit 1 net +12V_G
+pin U7 1 type = power_in @ sch conn-6_spare_contacts.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch conn-6_spare_contacts.kicad_sch
+pin U7 3 name VOUT unit 1 net /OUT_G
+pin U7 3 type = power_out @ sch conn-6_spare_contacts.kicad_sch
+pin U8 1 name VIN unit 1 net +12V_H
+pin U8 1 type = power_in @ sch conn-6_spare_contacts.kicad_sch
+pin U8 2 name GND unit 1 net GND
+pin U8 2 type = power_in @ sch conn-6_spare_contacts.kicad_sch
+pin U8 3 name VOUT unit 1 net /OUT_H
+pin U8 3 type = power_out @ sch conn-6_spare_contacts.kicad_sch
 sheet / name "" file conn-6_spare_contacts.kicad_sch uuid /
 source file conn-6_spare_contacts.kicad_sch
 source tool kicad
@@ -316,6 +510,34 @@ symbol power:+12V_D field Value +12V_D
 symbol power:+12V_D hash 731ddbd16ac2918d
 symbol power:+12V_D pin 1 unit 1 body 1 name +12V_D type power_in style line
 symbol power:+12V_D units 1 power global
+symbol power:+12V_E description "Power symbol +12V_E"
+symbol power:+12V_E field Description "Power symbol +12V_E"
+symbol power:+12V_E field Reference "#PWR"
+symbol power:+12V_E field Value +12V_E
+symbol power:+12V_E hash f4f015f2cdd1fd04
+symbol power:+12V_E pin 1 unit 1 body 1 name +12V_E type power_in style line
+symbol power:+12V_E units 1 power global
+symbol power:+12V_F description "Power symbol +12V_F"
+symbol power:+12V_F field Description "Power symbol +12V_F"
+symbol power:+12V_F field Reference "#PWR"
+symbol power:+12V_F field Value +12V_F
+symbol power:+12V_F hash 07187011dee3231f
+symbol power:+12V_F pin 1 unit 1 body 1 name +12V_F type power_in style line
+symbol power:+12V_F units 1 power global
+symbol power:+12V_G description "Power symbol +12V_G"
+symbol power:+12V_G field Description "Power symbol +12V_G"
+symbol power:+12V_G field Reference "#PWR"
+symbol power:+12V_G field Value +12V_G
+symbol power:+12V_G hash 3079995041cd4db6
+symbol power:+12V_G pin 1 unit 1 body 1 name +12V_G type power_in style line
+symbol power:+12V_G units 1 power global
+symbol power:+12V_H description "Power symbol +12V_H"
+symbol power:+12V_H field Description "Power symbol +12V_H"
+symbol power:+12V_H field Reference "#PWR"
+symbol power:+12V_H field Value +12V_H
+symbol power:+12V_H hash 193134e142dc84f1
+symbol power:+12V_H pin 1 unit 1 body 1 name +12V_H type power_in style line
+symbol power:+12V_H units 1 power global
 symbol power:GND description "Power symbol GND"
 symbol power:GND field Description "Power symbol GND"
 symbol power:GND field Reference "#PWR"

@@ -5,6 +5,9 @@ label / local FB1 at 193.04,26.67 net /FB1
 label / local FB2 at 30.48,72.39 net /FB2
 label / local FB2 at 223.52,38.1 net /FB2
 label / local FB2 at 355.6,34.29 net /FB2
+label / local FB3 at 22.86,121.92 net /FB3
+label / local FB3 at 111.76,125.73 net /FB3
+label / local FB3 at 152.4,118.11 net /FB3
 label / local SHIELD at 60.96,81.28 net /SHIELD
 label / local SHIELD at 111.76,72.39 net /SHIELD
 label / local SHIELD at 152.4,72.39 net /SHIELD
@@ -15,7 +18,10 @@ label / local SW at 111.76,34.29 net /SW
 label / local SW2 at 223.52,30.48 net /SW2
 label / local SW2 at 274.32,34.29 net /SW2
 label / local SW2 at 314.96,34.29 net /SW2
+label / local SW3 at 22.86,119.38 net /SW3
+label / local SW3 at 71.12,118.11 net /SW3
 label / power +5V at 20.32,35.56 net +5V
+label / power +5V at 22.86,114.3 net +5V
 label / power +5V at 60.96,76.2 net +5V
 label / power +5V at 71.12,26.67 net +5V
 label / power +5V at 223.52,35.56 net +5V
@@ -24,9 +30,13 @@ label / power +12V at 111.76,26.67 net +12V
 label / power +12V at 152.4,26.67 net +12V
 label / power +12V at 314.96,26.67 net +12V
 label / power +12V at 355.6,26.67 net +12V
+label / power -12V at 22.86,116.84 net -12V
+label / power -12V at 152.4,125.73 net -12V
 label / power GND at 30.48,80.01 net GND
 label / power GND at 60.96,78.74 net GND
+label / power GND at 71.12,125.73 net GND
 label / power GND at 111.76,80.01 net GND
+label / power GND at 111.76,118.11 net GND
 label / power GND at 152.4,80.01 net GND
 label / power GND at 193.04,34.29 net GND
 label / power GND at 223.52,33.02 net GND
@@ -34,16 +44,22 @@ net +5V class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effe
 net +5V kind power
 net +12V class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
 net +12V kind power
+net -12V class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
+net -12V kind power
 net /FB1 class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
 net /FB1 kind named
 net /FB2 class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
 net /FB2 kind named
+net /FB3 class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
+net /FB3 kind named
 net /SHIELD class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
 net /SHIELD kind named
 net /SW class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
 net /SW kind named
 net /SW2 class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
 net /SW2 kind named
+net /SW3 class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
+net /SW3 kind named
 net GND class = Default @ sch wire-14_ground_pin_not_ground.kicad_sch note "effective net class"
 net GND kind power
 part C1 field Value = 4n7 @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -52,7 +68,7 @@ part C1 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part C1 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part C1 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part C1 lib Device:C sheet / symbol Device:C
-part C1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000055 line 319 at 152.4,76.2 rot 0
+part C1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000055 line 342 at 152.4,76.2 rot 0
 part C1 value = text 4n7 @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part D1 field Value = SS14 @ sch wire-14_ground_pin_not_ground.kicad_sch
 part D1 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -60,7 +76,7 @@ part D1 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part D1 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part D1 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part D1 lib Device:D sheet / symbol Device:D
-part D1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000011 line 141 at 111.76,30.48 rot 0
+part D1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000011 line 164 at 111.76,30.48 rot 0
 part D1 value = text SS14 @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part D2 field Value = SS14 @ sch wire-14_ground_pin_not_ground.kicad_sch
 part D2 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -68,7 +84,7 @@ part D2 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part D2 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part D2 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part D2 lib Device:D sheet / symbol Device:D
-part D2 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000034 line 231 at 314.96,30.48 rot 0
+part D2 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000034 line 254 at 314.96,30.48 rot 0
 part D2 value = text SS14 @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part J1 field Value = USB_C @ sch wire-14_ground_pin_not_ground.kicad_sch
 part J1 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -76,7 +92,7 @@ part J1 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part J1 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part J1 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part J1 lib Connector:USB_C_Receptacle sheet / symbol Connector:USB_C_Receptacle
-part J1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000046 line 279 at 71.12,76.2 rot 0
+part J1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000046 line 302 at 71.12,76.2 rot 0
 part J1 value = text USB_C @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part L1 field Value = 4u7 @ sch wire-14_ground_pin_not_ground.kicad_sch
 part L1 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -84,7 +100,7 @@ part L1 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part L1 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part L1 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part L1 lib Device:L sheet / symbol Device:L
-part L1 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000000b line 125 at 71.12,30.48 rot 0
+part L1 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000000b line 148 at 71.12,30.48 rot 0
 part L1 value = text 4u7 @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part L2 field Value = 4u7 @ sch wire-14_ground_pin_not_ground.kicad_sch
 part L2 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -92,15 +108,23 @@ part L2 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part L2 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part L2 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part L2 lib Device:L sheet / symbol Device:L
-part L2 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000002e line 215 at 274.32,30.48 rot 0
+part L2 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000002e line 238 at 274.32,30.48 rot 0
 part L2 value = text 4u7 @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
+part L3 field Value = 4u7 @ sch wire-14_ground_pin_not_ground.kicad_sch
+part L3 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
+part L3 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
+part L3 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
+part L3 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
+part L3 lib Device:L sheet / symbol Device:L
+part L3 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000100b line 384 at 71.12,121.92 rot 0
+part L3 value = text 4u7 @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part R1 field Value = 100k @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R1 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R1 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R1 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R1 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R1 lib Device:R sheet / symbol Device:R
-part R1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000017 line 157 at 152.4,30.48 rot 0
+part R1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000017 line 180 at 152.4,30.48 rot 0
 part R1 value = text 100k @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part R2 field Value = 10k @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R2 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -108,7 +132,7 @@ part R2 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R2 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R2 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000001d line 173 at 193.04,30.48 rot 0
+part R2 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000001d line 196 at 193.04,30.48 rot 0
 part R2 value = text 10k @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part R3 field Value = 100k @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R3 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -116,7 +140,7 @@ part R3 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R3 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R3 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000003a line 247 at 355.6,30.48 rot 0
+part R3 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000003a line 270 at 355.6,30.48 rot 0
 part R3 value = text 100k @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part R4 field Value = 10k @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R4 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -124,7 +148,7 @@ part R4 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R4 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R4 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R4 lib Device:R sheet / symbol Device:R
-part R4 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000040 line 263 at 30.48,76.2 rot 0
+part R4 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000040 line 286 at 30.48,76.2 rot 0
 part R4 value = text 10k @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part R5 field Value = 1M @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R5 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -132,15 +156,31 @@ part R5 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R5 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R5 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part R5 lib Device:R sheet / symbol Device:R
-part R5 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000004f line 303 at 111.76,76.2 rot 0
+part R5 unit 1 sheet / uuid 31e01400-0000-4000-8000-00000000004f line 326 at 111.76,76.2 rot 0
 part R5 value = text 1M @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
+part R6 field Value = 100k @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R6 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R6 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R6 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R6 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000001011 line 400 at 111.76,121.92 rot 0
+part R6 value = text 100k @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
+part R7 field Value = 10k @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R7 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R7 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R7 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R7 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000001017 line 416 at 152.4,121.92 rot 0
+part R7 value = text 10k @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part U1 field Value = BOOST @ sch wire-14_ground_pin_not_ground.kicad_sch
 part U1 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part U1 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part U1 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part U1 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part U1 lib Fixture:BOOST sheet / symbol Fixture:BOOST
-part U1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000001 line 105 at 30.48,30.48 rot 0
+part U1 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000001 line 128 at 30.48,30.48 rot 0
 part U1 value = text BOOST @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 part U2 field Value = BOOST @ sch wire-14_ground_pin_not_ground.kicad_sch
 part U2 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
@@ -148,8 +188,16 @@ part U2 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
 part U2 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part U2 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
 part U2 lib Fixture:BOOST sheet / symbol Fixture:BOOST
-part U2 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000023 line 189 at 233.68,30.48 rot 0
+part U2 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000000023 line 212 at 233.68,30.48 rot 0
 part U2 value = text BOOST @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
+part U3 field Value = BUCK @ sch wire-14_ground_pin_not_ground.kicad_sch
+part U3 flag dnp = no @ sch wire-14_ground_pin_not_ground.kicad_sch
+part U3 flag exclude_from_sim = no @ sch wire-14_ground_pin_not_ground.kicad_sch
+part U3 flag in_bom = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
+part U3 flag on_board = yes @ sch wire-14_ground_pin_not_ground.kicad_sch
+part U3 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U3 unit 1 sheet / uuid 31e01400-0000-4000-8000-000000001000 line 358 at 30.48,121.92 rot 0
+part U3 value = text BUCK @ sch wire-14_ground_pin_not_ground.kicad_sch note "from the Value field"
 pin C1 1 name "" unit 1 net /SHIELD
 pin C1 1 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
 pin C1 2 name "" unit 1 net GND
@@ -176,6 +224,10 @@ pin L2 1 name "" unit 1 net +5V
 pin L2 1 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
 pin L2 2 name "" unit 1 net /SW2
 pin L2 2 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin L3 1 name "" unit 1 net /SW3
+pin L3 1 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin L3 2 name "" unit 1 net GND
+pin L3 2 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
 pin R1 1 name "" unit 1 net +12V
 pin R1 1 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
 pin R1 2 name "" unit 1 net /FB1
@@ -196,6 +248,14 @@ pin R5 1 name "" unit 1 net /SHIELD
 pin R5 1 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
 pin R5 2 name "" unit 1 net GND
 pin R5 2 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin R6 1 name "" unit 1 net GND
+pin R6 1 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin R6 2 name "" unit 1 net /FB3
+pin R6 2 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin R7 1 name "" unit 1 net /FB3
+pin R7 1 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin R7 2 name "" unit 1 net -12V
+pin R7 2 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
 pin U1 1 name SW unit 1 net /SW
 pin U1 1 type = passive @ sch wire-14_ground_pin_not_ground.kicad_sch
 pin U1 2 name GND unit 1 net /SW
@@ -212,6 +272,14 @@ pin U2 3 name VIN unit 1 net +5V
 pin U2 3 type = power_in @ sch wire-14_ground_pin_not_ground.kicad_sch
 pin U2 4 name FB unit 1 net /FB2
 pin U2 4 type = input @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin U3 1 name VIN unit 1 net +5V
+pin U3 1 type = power_in @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin U3 2 name GND unit 1 net -12V
+pin U3 2 type = power_in @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin U3 3 name SW unit 1 net /SW3
+pin U3 3 type = output @ sch wire-14_ground_pin_not_ground.kicad_sch
+pin U3 4 name FB unit 1 net /FB3
+pin U3 4 type = input @ sch wire-14_ground_pin_not_ground.kicad_sch
 sheet / name "" file wire-14_ground_pin_not_ground.kicad_sch uuid /
 source file wire-14_ground_pin_not_ground.kicad_sch
 source tool kicad
@@ -267,6 +335,16 @@ symbol Fixture:BOOST pin 2 unit 1 body 1 name GND type power_in style line
 symbol Fixture:BOOST pin 3 unit 1 body 1 name VIN type power_in style line
 symbol Fixture:BOOST pin 4 unit 1 body 1 name FB type input style line
 symbol Fixture:BOOST units 1
+symbol Regulator_Switching:Buck_Test description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Description "Step-down converter, test symbol"
+symbol Regulator_Switching:Buck_Test field Reference U
+symbol Regulator_Switching:Buck_Test field Value Buck_Test
+symbol Regulator_Switching:Buck_Test hash e0830c8fde0937fe
+symbol Regulator_Switching:Buck_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Test pin 3 unit 1 body 1 name SW type output style line
+symbol Regulator_Switching:Buck_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Test units 1
 symbol power:+5V description "Power symbol +5V"
 symbol power:+5V field Description "Power symbol +5V"
 symbol power:+5V field Reference "#PWR"
@@ -281,6 +359,13 @@ symbol power:+12V field Value +12V
 symbol power:+12V hash d7b0720d7961ef78
 symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
 symbol power:+12V units 1 power global
+symbol power:-12V description "Power symbol -12V"
+symbol power:-12V field Description "Power symbol -12V"
+symbol power:-12V field Reference "#PWR"
+symbol power:-12V field Value -12V
+symbol power:-12V hash 60c5268167b3f816
+symbol power:-12V pin 1 unit 1 body 1 name -12V type power_in style line
+symbol power:-12V units 1 power global
 symbol power:GND description "Power symbol GND"
 symbol power:GND field Description "Power symbol GND"
 symbol power:GND field Reference "#PWR"

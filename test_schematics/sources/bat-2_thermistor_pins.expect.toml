@@ -117,10 +117,6 @@ check = "DEC-1"
 subjects = ["net +5V"]
 
 [[finding]]
-check = "IO-1"
-subjects = ["net /TS6", "pin U6.5"]
-
-[[finding]]
 check = "IO-10"
 subjects = ["net /TS7", "pin U7.5"]
 also = ["IO-6"]

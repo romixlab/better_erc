@@ -49,6 +49,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `leak-6_pulls_in_sleep`
 
+<div class="berc-sheet" markdown>
+![The test schematic leak-6_pulls_in_sleep](../../assets/schematics/leak-6_pulls_in_sleep.svg#only-light){ width="2018" }
+![The test schematic leak-6_pulls_in_sleep](../../assets/schematics/leak-6_pulls_in_sleep-dark.svg#only-dark){ width="2018" }
+</div>
+
 ```text
   suggestion LEAK-6 #vnk    /EN_B is held high in sleep, and the pull-down R5 (10 kΩ) carries 330 µA all that time
                             net /EN_B, part R5

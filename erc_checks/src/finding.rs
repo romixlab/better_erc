@@ -404,7 +404,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
     }
 
     /// A fact the finding rests on; an assumed or reconstructed one ([`Provenance::is_estimate`]) makes the finding
-    /// an estimate
+    /// an estimate. The same fact twice is one.
     pub fn fact(
         mut self,
         name: impl Into<String>,
@@ -414,11 +414,14 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
         if source.is_estimate() {
             self.estimate = true;
         }
-        self.facts.push(FindingFact {
+        let fact = FindingFact {
             name: name.into(),
             value: value.to_string(),
             source,
-        });
+        };
+        if !self.facts.contains(&fact) {
+            self.facts.push(fact);
+        }
         self
     }
 

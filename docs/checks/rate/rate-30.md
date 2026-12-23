@@ -20,7 +20,7 @@
 
 **Example.** A 10 nF metallised polyester capacitor for 250 V in series with 10 Ω at a node that switches 48 V. The capacitor sees at least 300 V/µs. Its data sheet allows 35 V/µs at 250 V, which is 182 V/µs at 48 V.
 
-**How to check.** The check takes the node to swing by its highest rail in `edge`, 100 ns by default, which is slow for a hard-switched MOSFET. A series resistor makes the capacitor follow with the time constant R × C, so its steepest slope is `V / edge × (1 − e^(−edge / RC))`. The rated dV/dt holds at the rated voltage. At a lower one the capacitor stands more, in proportion to `Urated / V`. Each order code whose limit is below the slope is reported. The length of the edge is an assumption, so a finding is an estimate until the project sets `edge`.
+**How to check.** The check takes the node to swing from ground, or from a rail below it as in an inverting converter, to its highest rail in `edge`, 100 ns by default, which is slow for a hard-switched MOSFET. A series resistor makes the capacitor follow with the time constant R × C, so its steepest slope is `V / edge × (1 − e^(−edge / RC))`. The rated dV/dt holds at the rated voltage. At a lower one the capacitor stands more, in proportion to `Urated / V`. Each order code whose limit is below the slope is reported. The length of the edge is an assumption, so a finding is an estimate until the project sets `edge`.
 
 The check says nothing about a capacitor without a stated `dv_dt` in the part data, or at a node whose rails have no known voltage. Resonant tanks and pulse discharge circuits are not covered.
 
@@ -53,8 +53,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RATE-30 #spq   C1 damps a node that switches the 48 V of +48V and sees at least 303 V/µs through R1 of 10 Ω: C1 MKS4F021002B stands 182 V/µs at that voltage (estimate) (also PAS-12)
                             part C1
                             related: net +48V, part R1
-                            +48V voltage = 48 V (derived voltage from the net name)
                             switching edge = 100 ns (assumed RATE-30.edge)
+                            +48V voltage = 48 V (derived voltage from the net name)
                             C1 MKS4F021002B rated dV/dt = 35 V/µs (partdb builtin:wima/mks4.toml MKS4F0 10 nF to 22 nF dv_dt)
                             C1 MKS4F021002B rated voltage = 250 V (partdb builtin:wima/mks4.toml MKS4F0 10 nF to 22 nF rated_voltage)
                             fix: a pulse-rated polypropylene film or a C0G (NP0) ceramic capacitor, or more resistance in series

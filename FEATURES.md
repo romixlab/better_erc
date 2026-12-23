@@ -49,7 +49,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [NET-10 Signal following](features/net/NET-10-signal-following.md): Follows a signal through resistors, capacitors, FETs, diodes, switches, translators, isolators and connectors.
 - 📋 [NET-11 I2C addresses from straps](features/net/NET-11-i2c-addresses-from-straps.md): I2C addresses from straps (needs `NET-7`).
 - 🚧 [NET-12 MCU alternate functions](features/net/NET-12-mcu-alternate-functions.md): MCU alternate functions of STM32 and RP2350 pins, from stm32-data and the RP2350 datasheet.
-- 🚧 [NET-13 Linked boards](features/net/NET-13-linked-boards.md): Multi-board: boards linked through connectors, checked as one system, findings mapped back to their boards ([docs/part-internals.md](docs/part-internals.md)).
+- ✅ [NET-13 Linked boards](features/net/NET-13-linked-boards.md): Multi-board: boards linked through connectors, checked as one system, findings mapped back to their boards ([docs/part-internals.md](docs/part-internals.md)).
 - 📋 [NET-14 Plug-in cards](features/net/NET-14-plug-in-cards.md): Standard plug-in cards for multi-board (M.2 device, DP cable).
 - 💡 [NET-15 Schematic simulation](features/net/NET-15-schematic-simulation.md): Select a piece of schematic and simulate it.
 - ✅ [NET-16 S-expression reader](features/net/NET-16-s-expression-reader.md): KiCad files read by the crate's own s-expression reader, without lexpr.
@@ -416,7 +416,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [I2C-10 Unequal pull-ups](features/i2c/I2C-10-unequal-pull-ups.md): SCL and SDA pull-ups differ.
 - ✅ [I2C-11 Back-powered I2C device](features/i2c/I2C-11-back-powered-i2c-device.md): I2C device that loses its supply while the bus is on, without fail-safe inputs.
 - 🚧 [I2C-12 SMBus device on an I2C bus](features/i2c/I2C-12-smbus-device-on-an-i2c.md): SMBus device on an I2C bus.
-- ✅ [I2C-13 Static-offset buffers in series or facing a low-VIL device](features/i2c/I2C-13-static-offset-buffers-in-series.md): Static-offset bus buffers in series or facing a device with a low VIL.
+- ✅ [I2C-13 Static-offset buffers in series or facing a low-VIL device](features/i2c/I2C-13-static-offset-buffers-in-series.md): Static-offset bus buffers in series or facing a device with a low VIL, also through a multiplexer's channel.
 - ✅ [I2C-14 Push-pull auto-direction shifter on I2C](features/i2c/I2C-14-push-pull-auto-direction-shifter.md): Push-pull auto-direction shifter on I2C.
 - ✅ [I2C-15 Mux channels that can join colliding devices](features/i2c/I2C-15-mux-channels-that-can-join.md): Mux channels that can join colliding devices, or too much capacitance.
 - ✅ [I2C-16 Device at a reserved address](features/i2c/I2C-16-device-at-a-reserved-address.md): Device at a reserved address.
@@ -474,7 +474,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [ETH-11 RGMII / RMII lines without series resistors](features/eth/ETH-11-rgmii-rmii-lines-without-series.md): RGMII, RMII and MII lines without the series resistors the PHY's datasheet asks for.
 - 🚧 [ETH-12 PHY reset released before its clock is stable](features/eth/ETH-12-phy-reset-released-before-its.md): PHY reset released before its clock is stable.
 - 🚧 [ETH-13 Magnetics not rated for the design](features/eth/ETH-13-magnetics-not-rated-for-the.md): Magnetics not rated for the design.
-- 🚧 [ETH-14 PHY multi-level strap divider computed wrongly](features/eth/ETH-14-phy-multi-level-strap-divider.md): Multi-level strap dividers that leave their window, and capacitors on multi-level straps.
+- 🚧 [ETH-14 PHY multi-level strap divider computed wrongly](features/eth/ETH-14-phy-multi-level-strap-divider.md): Multi-level strap dividers that leave their window, needed straps without a resistor, and capacitors on multi-level straps.
 
 ## Checks: Memory (DDR, eMMC, SD, flash) (`MEM`)
 
@@ -517,7 +517,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [USB-3 Exposed SBU with a pull-down stronger than zSBUTermination](features/usb/USB-3-exposed-sbu-with-a-pull.md): Exposed SBU with a pull-down stronger than zSBUTermination.
 - ✅ [USB-4 Shell bonding](features/usb/USB-4-shell-bonding.md): USB shell unconnected or badly bonded.
 - ✅ [USB-5 USB device with more than 10 µF on VBUS](features/usb/USB-5-usb-device-with-more-than.md): USB device with more than 10 µF on VBUS.
-- ✅ [USB-6 USB host port with less than 120 µF bulk on VBUS](features/usb/USB-6-usb-host-port-with-less.md): USB host port with little bulk capacitance on VBUS.
+- ✅ [USB-6 USB host port with less than 120 µF bulk on VBUS](features/usb/USB-6-usb-host-port-with-less.md): USB host port with little bulk capacitance on VBUS; 10 µF is enough for a lone Power Delivery source.
 - ✅ [USB-7 More than one Rd or Rp on a CC line](features/usb/USB-7-more-than-one-rd-or.md): More than one Rd or Rp on a CC line.
 - 🚧 [USB-8 CC resistors against the port role](features/usb/USB-8-cc-resistors-against-the-port.md): CC resistors against the port's role.
 - ✅ [USB-9 CC pins tied together](features/usb/USB-9-cc-pins-tied-together.md): Type-C CC1 and CC2 tied together.
@@ -555,6 +555,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [CONN-18 Power and ground on adjacent pins](features/conn/CONN-18-power-and-ground-on-adjacent.md): Power and ground on adjacent pins.
 - ✅ [CONN-19 High voltage and logic on adjacent pins](features/conn/CONN-19-high-voltage-and-logic-on.md): High voltage and logic on adjacent pins of one connector.
 - 🚧 [CONN-20 Exposed metal with no ESD path](features/conn/CONN-20-exposed-metal-with-no-esd.md): Exposed metal of a button, an encoder or a potentiometer with no path for a discharge.
+- ✅ [CONN-21 Swapped mated signals](features/conn/CONN-21-swapped-mated-signals.md): Mated pins of linked boards that join two different signals of one interface, or a signal and ground beside its own pin.
 
 ## Checks: Analog and sensing (`ANA`)
 
@@ -757,7 +758,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 
 - 🚧 [LIB-1 Pin names differ from the same part elsewhere](features/lib/LIB-1-pin-names-differ-from-the.md): Symbol pin names differ from the same part elsewhere in the database.
 - 🚧 [LIB-2 Connector pinout against its standard](features/lib/LIB-2-connector-pinout-against-its-standard.md): Connector pinout against its standard.
-- ✅ [LIB-3 MOSFET pin names](features/lib/LIB-3-mosfet-pin-names.md): MOSFET pins not named G, D, S.
+- ✅ [LIB-3 MOSFET pin names](features/lib/LIB-3-mosfet-pin-names.md): MOSFET pins not named G, D, S, in a package of several with the transistor's number.
 - ✅ [LIB-4 Wrong pin electrical type](features/lib/LIB-4-wrong-pin-electrical-type.md): Wrong pin electrical type.
 - ✅ [LIB-5 Pins missing or duplicated against the package](features/lib/LIB-5-pins-missing-or-duplicated-against.md): Pins missing or duplicated against the package.
 - ✅ [LIB-6 Package against footprint](features/lib/LIB-6-package-against-footprint.md): `Package` field and MPN case against the footprint's chip case.

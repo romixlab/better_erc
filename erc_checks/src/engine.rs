@@ -10,9 +10,11 @@ use crate::libraries::Libraries;
 use crate::meta::{Check, Need, Scope, Severity, registered};
 use crate::report::{BoardSummary, CheckStatus, Note, Report, Status, Summary, Timing};
 use crate::short_id;
+use erc_model::system::{System, SystemMap};
 use erc_model::{BoardId, Design, Imported, NoteKind};
 use erc_parts::PartsLock;
 use rayon::prelude::*;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::sync::Arc;
@@ -53,6 +55,83 @@ impl fmt::Display for RunError {
 
 impl std::error::Error for RunError {}
 
+/// The analyses of a design: the ones its checks read, each done once, and the others on first use
+pub struct Analysed<'d> {
+    /// The design as the checks see it: with its linked boards, needles and internals
+    pub design: &'d Design,
+    /// Each board by itself, in the design's order
+    pub boards: Vec<Ctx<'d>>,
+    /// The linked boards as one, with the way back to them; `None` without links
+    pub system: Option<(&'d SystemMap, Ctx<'d>)>,
+}
+
+impl<'d> Analysed<'d> {
+    /// `system` is `design` flattened; the first `own_boards` are the design's, the others linked to it
+    fn new(
+        design: &'d Design,
+        system: Option<&'d System>,
+        own_boards: usize,
+        opts: &'d RunOptions,
+    ) -> Self {
+        let boards = design.boards.iter().enumerate().map(|(bi, board)| {
+            let variant = opts.variant.as_ref().and_then(|v| board.variant_by_name(v));
+            Ctx::new(design, BoardId::from_index(bi), variant, &opts.config)
+                .with_parts(opts.parts.as_deref())
+                // A linked board has a project directory, and libraries, of its own
+                .with_libraries(opts.libraries.as_deref().filter(|_| bi < own_boards))
+        });
+        Self {
+            design,
+            boards: boards.collect(),
+            system: system.map(|sys| (&sys.map, system_context(sys, opts))),
+        }
+    }
+}
+
+/// The context of the linked boards as one
+fn system_context<'d>(sys: &'d System, opts: &'d RunOptions) -> Ctx<'d> {
+    let flat = &sys.design.boards[0];
+    let variant = opts.variant.as_ref().and_then(|v| flat.variant_by_name(v));
+    Ctx::new(&sys.design, BoardId(0), variant, &opts.config).with_parts(opts.parts.as_deref())
+}
+
+/// Boards joined through connectors: the electrical checks run once on the system as one board (NET-13)
+fn joined(design: &Design) -> Option<System> {
+    (!design.links.is_empty()).then(|| erc_model::system::flatten(design))
+}
+
+/// The design as the checks see it, with what its links, needles and internals leave to say
+fn applied<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<Note>) {
+    let mut notes = Vec::new();
+    let mut note = |kind: &str, messages: Vec<String>| {
+        notes.extend(messages.into_iter().map(|message| Note {
+            kind: kind.to_owned(),
+            at: String::new(),
+            message,
+        }));
+    };
+    let (design, messages) = then(Cow::Borrowed(design), |d| crate::link::apply(d, config));
+    note("link", messages);
+    let (design, messages) = then(design, |d| crate::needles::apply(d, config));
+    note("link", messages);
+    let (design, messages) = then(design, |d| crate::internals::apply(d, config));
+    note("internals", messages);
+    (design, notes)
+}
+
+/// The design after `step`, which borrows a design it leaves alone, with the step's messages
+fn then<'d>(
+    design: Cow<'d, Design>,
+    step: impl for<'a> FnOnce(&'a Design) -> (Cow<'a, Design>, Vec<String>),
+) -> (Cow<'d, Design>, Vec<String>) {
+    let (after, messages) = step(&design);
+    let changed = match after {
+        Cow::Owned(changed) => Some(changed),
+        Cow::Borrowed(_) => None,
+    };
+    (changed.map_or(design, Cow::Owned), messages)
+}
+
 /// Runs every registered check on `design`
 pub fn run(design: &Design, opts: &RunOptions) -> Result<Report, RunError> {
     run_with(&registered(), design, opts)
@@ -60,7 +139,20 @@ pub fn run(design: &Design, opts: &RunOptions) -> Result<Report, RunError> {
 
 /// Runs every registered check on an import, with the import's notes in the report
 pub fn run_imported(imported: &Imported, opts: &RunOptions) -> Result<Report, RunError> {
-    let mut report = run(&imported.design, opts)?;
+    run_analysed(imported, opts, |_| ()).map(|(report, ())| report)
+}
+
+/// [`run_imported`], with what `keep` takes of the run's analyses, for a caller that shows them beside the findings
+///
+/// # Errors
+///
+/// The run could not start; `keep` is not called then ([`analyse`] gives the analyses without a run).
+pub fn run_analysed<T>(
+    imported: &Imported,
+    opts: &RunOptions,
+    keep: impl FnOnce(&Analysed) -> T,
+) -> Result<(Report, T), RunError> {
+    let (mut report, kept) = run_keeping(&registered(), &imported.design, opts, keep)?;
     let notes = imported.notes.iter().map(|n| Note {
         kind: "import".into(),
         at: format!("{}: {}", n.file, n.at),
@@ -77,7 +169,15 @@ pub fn run_imported(imported: &Imported, opts: &RunOptions) -> Result<Report, Ru
         ),
     });
     report.notes.splice(0..0, notes);
-    Ok(report)
+    Ok((report, kept))
+}
+
+/// What `keep` takes of the analyses of a design no check runs on; a variant that no board has is the base design
+pub fn analyse<T>(design: &Design, opts: &RunOptions, keep: impl FnOnce(&Analysed) -> T) -> T {
+    let (applied, _) = applied(design, &opts.config);
+    let system = joined(&applied);
+    let analysed = Analysed::new(&applied, system.as_ref(), design.boards.len(), opts);
+    keep(&analysed)
 }
 
 /// The outcome of one check over all boards
@@ -95,21 +195,24 @@ pub fn run_with(
     design: &Design,
     opts: &RunOptions,
 ) -> Result<Report, RunError> {
+    run_keeping(checks, design, opts, |_| ()).map(|(report, ())| report)
+}
+
+/// Runs `checks` on `design` and lets `keep` take what it wants of the analyses
+fn run_keeping<T>(
+    checks: &[&'static dyn Check],
+    design: &Design,
+    opts: &RunOptions,
+    keep: impl FnOnce(&Analysed) -> T,
+) -> Result<(Report, T), RunError> {
     let start = Instant::now();
     let selected = select(checks, opts)?;
     // Boards linked to the design come after its own
     let own_boards = design.boards.len();
-    let (linked, link_notes) = crate::link::apply(design, &opts.config);
-    let (placed, needle_notes) = crate::needles::apply(&linked, &opts.config);
-    let (design, internals_notes) = crate::internals::apply(&placed, &opts.config);
+    let (design, mut notes) = applied(design, &opts.config);
     let design = &*design;
-    let variants: Vec<Option<erc_model::VariantId>> = design
-        .boards
-        .iter()
-        .map(|b| opts.variant.as_ref().and_then(|v| b.variant_by_name(v)))
-        .collect();
     if let Some(v) = &opts.variant
-        && variants.iter().all(Option::is_none)
+        && design.boards.iter().all(|b| b.variant_by_name(v).is_none())
     {
         return Err(RunError::UnknownVariant(v.clone()));
     }
@@ -128,26 +231,13 @@ pub fn run_with(
             )
         })
         .collect();
-    let note = |kind: &str| {
-        let kind = kind.to_owned();
-        move |message| Note {
-            kind: kind.clone(),
-            at: String::new(),
-            message,
-        }
-    };
-    let mut notes: Vec<Note> = link_notes
-        .into_iter()
-        .chain(needle_notes)
-        .map(note("link"))
-        .collect();
-    notes.extend(internals_notes.into_iter().map(note("internals")));
     let checks_start = Instant::now();
+    let system = joined(design);
+    let analysed = Analysed::new(design, system.as_ref(), own_boards, opts);
     run_boards(
         &selected,
-        design,
-        own_boards,
-        &variants,
+        &analysed,
+        system.as_ref(),
         opts,
         &mut outcomes,
         &mut notes,
@@ -251,7 +341,7 @@ pub fn run_with(
     };
     settle(&mut report);
     report.timing.total_micros = start.elapsed().as_micros() as u64;
-    Ok(report)
+    Ok((report, keep(&analysed)))
 }
 
 /// Folds the findings under their causes, orders them and counts them; again after waivers changed what is a cause
@@ -275,21 +365,18 @@ pub(crate) fn settle(report: &mut Report) {
     s.folded = folded.filter(|f| !f.waived()).count();
 }
 
-/// Runs `selected` on each board of `design`; with boards joined through connectors, the electrical checks run
-/// once on the system as one board and their findings map back to the boards' items (NET-13). The first `own_boards`
-/// are the design's, the others linked to it
+/// Runs `selected` on each board; with boards joined through connectors, the electrical checks run once on `system`,
+/// the boards as one, and their findings map back to the boards' items (NET-13)
 fn run_boards(
     selected: &[&'static dyn Check],
-    design: &Design,
-    own_boards: usize,
-    variants: &[Option<erc_model::VariantId>],
+    analysed: &Analysed,
+    system: Option<&System>,
     opts: &RunOptions,
     outcomes: &mut BTreeMap<&'static str, Outcome>,
     notes: &mut Vec<Note>,
 ) {
-    // Boards joined through connectors: the electrical checks run once on the system as one board (NET-13)
-    let system = (!design.links.is_empty()).then(|| erc_model::system::flatten(design));
-    for (bi, board) in design.boards.iter().enumerate() {
+    let design = analysed.design;
+    for (bi, cx) in analysed.boards.iter().enumerate() {
         // A system check runs once, on the first board's context
         let here: Vec<&'static dyn Check> = selected
             .iter()
@@ -299,39 +386,31 @@ fn run_boards(
                 None => c.meta().scope == Scope::Board || bi == 0,
             })
             .collect();
-        let cx = Ctx::new(design, BoardId::from_index(bi), variants[bi], &opts.config)
-            .with_parts(opts.parts.as_deref())
-            // A linked board has a project directory, and libraries, of its own
-            .with_libraries(opts.libraries.as_deref().filter(|_| bi < own_boards));
-        let found = pass(&cx, &here, &board.name, outcomes, notes);
+        let found = pass(cx, &here, &cx.board().name, outcomes, notes);
         add(outcomes, found);
     }
-    if let Some(sys) = &system {
+    if let (Some(sys), Some((_, cx))) = (system, &analysed.system) {
         let here: Vec<&'static dyn Check> = selected
             .iter()
             .copied()
             .filter(|c| !on_each_board(c.meta()) && !on_links(c.meta()))
             .collect();
-        let mut found = flat_pass(&here, sys, design, opts, outcomes, notes);
+        let mut found = flat_pass(&here, sys, cx, design, outcomes, notes);
         add_orientations(&here, design, opts, &mut found);
         add(outcomes, found);
     }
 }
 
-/// Runs `checks` on the flattened system and maps their findings back to the boards' items
+/// Runs `checks` on the flattened system in its context and maps their findings back to the boards' items
 fn flat_pass(
     checks: &[&'static dyn Check],
-    sys: &erc_model::system::System,
+    sys: &System,
+    cx: &Ctx,
     design: &Design,
-    opts: &RunOptions,
     outcomes: &mut BTreeMap<&'static str, Outcome>,
     notes: &mut Vec<Note>,
 ) -> Found {
-    let flat = &sys.design.boards[0];
-    let variant = opts.variant.as_ref().and_then(|v| flat.variant_by_name(v));
-    let cx =
-        Ctx::new(&sys.design, BoardId(0), variant, &opts.config).with_parts(opts.parts.as_deref());
-    let mut found = pass(&cx, checks, &flat.name, outcomes, notes);
+    let mut found = pass(cx, checks, &cx.board().name, outcomes, notes);
     for (_, findings, _) in &mut found {
         for f in findings {
             map_back(f, sys, design);
@@ -367,7 +446,8 @@ fn add_orientations(
                 .iter()
                 .map(|c| (c.meta().id, Outcome::default()))
                 .collect();
-            let turned = flat_pass(checks, &sys, design, opts, &mut scratch, &mut Vec::new());
+            let cx = system_context(&sys, opts);
+            let turned = flat_pass(checks, &sys, &cx, design, &mut scratch, &mut Vec::new());
             let host = &design.board(link.a.0).part(link.a.1).designator;
             let name = link.orientation_name(o).unwrap_or_default();
             for (id, findings, micros) in turned {
@@ -516,7 +596,7 @@ fn on_links(meta: &crate::meta::CheckMeta) -> bool {
 
 /// A finding on the flattened system pointed back at the boards' own items; it is reported under the board all its
 /// subjects are on, else under the host
-fn map_back(f: &mut Finding, sys: &erc_model::system::System, design: &Design) {
+fn map_back(f: &mut Finding, sys: &System, design: &Design) {
     let covered = f.covers.iter_mut().flatten();
     for s in f.subjects.iter_mut().chain(&mut f.related).chain(covered) {
         s.subject = sys.map.subject(s.subject);

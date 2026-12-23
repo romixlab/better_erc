@@ -31,8 +31,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-23_spare_gpios`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-23_spare_gpios](../../assets/schematics/dbg-23_spare_gpios.svg#only-light){ width="2557" }
-![The test schematic dbg-23_spare_gpios](../../assets/schematics/dbg-23_spare_gpios-dark.svg#only-dark){ width="2557" }
+![The test schematic dbg-23_spare_gpios](../../assets/schematics/dbg-23_spare_gpios.svg#only-light){ width="2583" }
+![The test schematic dbg-23_spare_gpios](../../assets/schematics/dbg-23_spare_gpios-dark.svg#only-dark){ width="2583" }
 </div>
 
 ```text

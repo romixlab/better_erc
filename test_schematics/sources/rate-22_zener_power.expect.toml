@@ -2,11 +2,11 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part R1", "part R4", "part R7", "part R8", "part R9"]
+subjects = ["part R1", "part R10", "part R4", "part R7", "part R8", "part R9"]
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part R1", "part R6", "part R7", "part R8", "part R9"]
+subjects = ["part R1", "part R10", "part R6", "part R7", "part R8", "part R9"]
 
 [[finding]]
 check = "BOM-1"
@@ -31,6 +31,14 @@ subjects = ["part Q2"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R11"]
 
 [[finding]]
 check = "BOM-14"
@@ -116,6 +124,10 @@ subjects = ["part D1"]
 [[finding]]
 check = "RATE-22"
 subjects = ["part D4"]
+
+[[finding]]
+check = "RATE-22"
+subjects = ["part D7", "part D8"]
 
 [[finding]]
 check = "SHORT-4"

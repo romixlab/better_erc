@@ -21,7 +21,7 @@ static META: CheckMeta = CheckMeta {
         Need::Conduction,
         Need::PartDb,
     ],
-    overlaps: &[],
+    overlaps: &["GND-5"],
     params: &[],
 };
 

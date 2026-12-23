@@ -8,6 +8,10 @@ label / local CL3 at 292.1,46.99 net /CL3
 label / local CL3 at 342.9,46.99 net /CL3
 label / local CL5 at 38.1,148.59 net /CL5
 label / local CL5 at 342.9,105.41 net /CL5
+label / local CL7 at 292.1,156.21 net /CL7
+label / local CL7 at 342.9,148.59 net /CL7
+label / local CL9 at 88.9,207.01 net /CL9
+label / local CL9 at 139.7,199.39 net /CL9
 label / local GATE4 at 38.1,105.41 net /GATE4
 label / local GATE4 at 88.9,97.79 net /GATE4
 label / local GATE4 at 139.7,105.41 net /GATE4
@@ -19,6 +23,10 @@ label / local IO6_EXT at 88.9,148.59 net /IO6_EXT
 label / local IO6_EXT at 190.5,148.59 net /IO6_EXT
 label / local LOAD4 at 233.68,99.06 net /LOAD4
 label / local LOAD4 at 292.1,97.79 net /LOAD4
+label / local MID7 at 38.1,199.39 net /MID7
+label / local MID7 at 342.9,156.21 net /MID7
+label / local MID9 at 139.7,207.01 net /MID9
+label / local MID9 at 190.5,199.39 net /MID9
 label / local ON4 at 182.88,93.98 net /ON4
 label / local ON4 at 233.68,152.4 net /ON4
 label / local SW4 at 88.9,105.41 net /SW4
@@ -27,16 +35,20 @@ label / power +5V at 233.68,147.32 net +5V
 label / power +12V at 139.7,46.99 net +12V
 label / power +24V at 38.1,46.99 net +24V
 label / power +24V at 38.1,97.79 net +24V
+label / power +24V at 88.9,199.39 net +24V
 label / power +24V at 139.7,97.79 net +24V
 label / power +24V at 233.68,96.52 net +24V
 label / power +24V at 241.3,46.99 net +24V
+label / power +24V at 292.1,148.59 net +24V
 label / power +24V at 342.9,97.79 net +24V
 label / power GND at 38.1,156.21 net GND
+label / power GND at 38.1,207.01 net GND
 label / power GND at 88.9,54.61 net GND
 label / power GND at 139.7,156.21 net GND
 label / power GND at 182.88,96.52 net GND
 label / power GND at 190.5,54.61 net GND
 label / power GND at 190.5,156.21 net GND
+label / power GND at 190.5,207.01 net GND
 label / power GND at 233.68,149.86 net GND
 label / power GND at 292.1,54.61 net GND
 label / power GND at 292.1,105.41 net GND
@@ -57,6 +69,10 @@ net /CL3 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net
 net /CL3 kind named
 net /CL5 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
 net /CL5 kind named
+net /CL7 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
+net /CL7 kind named
+net /CL9 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
+net /CL9 kind named
 net /GATE4 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
 net /GATE4 kind named
 net /IO6 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
@@ -65,6 +81,10 @@ net /IO6_EXT class = Default @ sch rate-22_zener_power.kicad_sch note "effective
 net /IO6_EXT kind named
 net /LOAD4 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
 net /LOAD4 kind named
+net /MID7 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
+net /MID7 kind named
+net /MID9 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
+net /MID9 kind named
 net /ON4 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
 net /ON4 kind named
 net /SW4 class = Default @ sch rate-22_zener_power.kicad_sch note "effective net class"
@@ -128,6 +148,42 @@ part D6 flag on_board = yes @ sch rate-22_zener_power.kicad_sch
 part D6 lib Device:D_Zener sheet / symbol Device:D_Zener
 part D6 unit 1 sheet / uuid a4220001-0000-4000-8000-000000000099 line 370 at 139.7,152.4 rot 0
 part D6 value = text MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch note "from the Value field"
+part D7 field Mpn1 = MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch
+part D7 field Value = MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch
+part D7 flag dnp = no @ sch rate-22_zener_power.kicad_sch
+part D7 flag exclude_from_sim = no @ sch rate-22_zener_power.kicad_sch
+part D7 flag in_bom = yes @ sch rate-22_zener_power.kicad_sch
+part D7 flag on_board = yes @ sch rate-22_zener_power.kicad_sch
+part D7 lib Device:D_Zener sheet / symbol Device:D_Zener
+part D7 unit 1 sheet / uuid a4220001-0000-4000-8000-000000001006 line 449 at 342.9,152.4 rot 0
+part D7 value = text MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch note "from the Value field"
+part D8 field Mpn1 = MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch
+part D8 field Value = MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch
+part D8 flag dnp = no @ sch rate-22_zener_power.kicad_sch
+part D8 flag exclude_from_sim = no @ sch rate-22_zener_power.kicad_sch
+part D8 flag in_bom = yes @ sch rate-22_zener_power.kicad_sch
+part D8 flag on_board = yes @ sch rate-22_zener_power.kicad_sch
+part D8 lib Device:D_Zener sheet / symbol Device:D_Zener
+part D8 unit 1 sheet / uuid a4220001-0000-4000-8000-00000000100b line 460 at 38.1,203.2 rot 0
+part D8 value = text MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch note "from the Value field"
+part D9 field Mpn1 = MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch
+part D9 field Value = MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch
+part D9 flag dnp = no @ sch rate-22_zener_power.kicad_sch
+part D9 flag exclude_from_sim = no @ sch rate-22_zener_power.kicad_sch
+part D9 flag in_bom = yes @ sch rate-22_zener_power.kicad_sch
+part D9 flag on_board = yes @ sch rate-22_zener_power.kicad_sch
+part D9 lib Device:D_Zener sheet / symbol Device:D_Zener
+part D9 unit 1 sheet / uuid a4220001-0000-4000-8000-000000001017 line 493 at 139.7,203.2 rot 0
+part D9 value = text MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch note "from the Value field"
+part D10 field Mpn1 = MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch
+part D10 field Value = MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch
+part D10 flag dnp = no @ sch rate-22_zener_power.kicad_sch
+part D10 flag exclude_from_sim = no @ sch rate-22_zener_power.kicad_sch
+part D10 flag in_bom = yes @ sch rate-22_zener_power.kicad_sch
+part D10 flag on_board = yes @ sch rate-22_zener_power.kicad_sch
+part D10 lib Device:D_Zener sheet / symbol Device:D_Zener
+part D10 unit 1 sheet / uuid a4220001-0000-4000-8000-00000000101c line 504 at 190.5,203.2 rot 0
+part D10 value = text MM5Z5V1T1G @ sch rate-22_zener_power.kicad_sch note "from the Value field"
 part J1 field Value = Conn_01x02 @ sch rate-22_zener_power.kicad_sch
 part J1 flag dnp = no @ sch rate-22_zener_power.kicad_sch
 part J1 flag exclude_from_sim = no @ sch rate-22_zener_power.kicad_sch
@@ -224,6 +280,22 @@ part R9 flag on_board = yes @ sch rate-22_zener_power.kicad_sch
 part R9 lib Device:R sheet / symbol Device:R
 part R9 unit 1 sheet / uuid a4220001-0000-4000-8000-000000000076 line 312 at 292.1,101.6 rot 0
 part R9 value = text 100 @ sch rate-22_zener_power.kicad_sch note "from the Value field"
+part R10 field Value = 100 @ sch rate-22_zener_power.kicad_sch
+part R10 flag dnp = no @ sch rate-22_zener_power.kicad_sch
+part R10 flag exclude_from_sim = no @ sch rate-22_zener_power.kicad_sch
+part R10 flag in_bom = yes @ sch rate-22_zener_power.kicad_sch
+part R10 flag on_board = yes @ sch rate-22_zener_power.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid a4220001-0000-4000-8000-000000001000 line 433 at 292.1,152.4 rot 0
+part R10 value = text 100 @ sch rate-22_zener_power.kicad_sch note "from the Value field"
+part R11 field Value = 1k @ sch rate-22_zener_power.kicad_sch
+part R11 flag dnp = no @ sch rate-22_zener_power.kicad_sch
+part R11 flag exclude_from_sim = no @ sch rate-22_zener_power.kicad_sch
+part R11 flag in_bom = yes @ sch rate-22_zener_power.kicad_sch
+part R11 flag on_board = yes @ sch rate-22_zener_power.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid a4220001-0000-4000-8000-000000001011 line 477 at 88.9,203.2 rot 0
+part R11 value = text 1k @ sch rate-22_zener_power.kicad_sch note "from the Value field"
 part U1 field Value = MCU_Generic @ sch rate-22_zener_power.kicad_sch
 part U1 flag dnp = no @ sch rate-22_zener_power.kicad_sch
 part U1 flag exclude_from_sim = no @ sch rate-22_zener_power.kicad_sch
@@ -256,6 +328,22 @@ pin D6 1 name K unit 1 net /IO6
 pin D6 1 type = passive @ sch rate-22_zener_power.kicad_sch
 pin D6 2 name A unit 1 net GND
 pin D6 2 type = passive @ sch rate-22_zener_power.kicad_sch
+pin D7 1 name K unit 1 net /CL7
+pin D7 1 type = passive @ sch rate-22_zener_power.kicad_sch
+pin D7 2 name A unit 1 net /MID7
+pin D7 2 type = passive @ sch rate-22_zener_power.kicad_sch
+pin D8 1 name K unit 1 net /MID7
+pin D8 1 type = passive @ sch rate-22_zener_power.kicad_sch
+pin D8 2 name A unit 1 net GND
+pin D8 2 type = passive @ sch rate-22_zener_power.kicad_sch
+pin D9 1 name K unit 1 net /CL9
+pin D9 1 type = passive @ sch rate-22_zener_power.kicad_sch
+pin D9 2 name A unit 1 net /MID9
+pin D9 2 type = passive @ sch rate-22_zener_power.kicad_sch
+pin D10 1 name K unit 1 net /MID9
+pin D10 1 type = passive @ sch rate-22_zener_power.kicad_sch
+pin D10 2 name A unit 1 net GND
+pin D10 2 type = passive @ sch rate-22_zener_power.kicad_sch
 pin J1 1 name Pin_1 unit 1 net /IO6_EXT
 pin J1 1 type = passive @ sch rate-22_zener_power.kicad_sch
 pin J1 2 name Pin_2 unit 1 net GND
@@ -308,6 +396,14 @@ pin R9 1 name "" unit 1 net /LOAD4
 pin R9 1 type = passive @ sch rate-22_zener_power.kicad_sch
 pin R9 2 name "" unit 1 net GND
 pin R9 2 type = passive @ sch rate-22_zener_power.kicad_sch
+pin R10 1 name "" unit 1 net +24V
+pin R10 1 type = passive @ sch rate-22_zener_power.kicad_sch
+pin R10 2 name "" unit 1 net /CL7
+pin R10 2 type = passive @ sch rate-22_zener_power.kicad_sch
+pin R11 1 name "" unit 1 net +24V
+pin R11 1 type = passive @ sch rate-22_zener_power.kicad_sch
+pin R11 2 name "" unit 1 net /CL9
+pin R11 2 type = passive @ sch rate-22_zener_power.kicad_sch
 pin U1 1 name VDD unit 1 net +5V
 pin U1 1 type = power_in @ sch rate-22_zener_power.kicad_sch
 pin U1 2 name VSS unit 1 net GND

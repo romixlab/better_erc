@@ -109,13 +109,19 @@ inventory::submit!(Registered(&Rf2));
 mod tests {
     #[test]
     fn feeds_without_a_pi_network() {
-        // AE1 straight from a module, J2 behind a capacitor alone, AE3 behind an inductor and one shunt. Right or not
-        // judged: AE2 (0 Ω and two empty shunts), J3 (a GNSS receiver's cable), J4 (T network), AE4 (nothing at all
-        // on a chip's path: RF-1), AE5 (π whose shunts are traps of two parts), D1 (a diode for antenna lines)
+        // AE1 straight from a module, J2 behind a capacitor alone, AE3 behind an inductor and one shunt, AE6 behind
+        // only a test connector in line. Right or not judged: AE2 (0 Ω and two empty shunts), J3 (a GNSS receiver's
+        // cable), J4 (T network), AE4 (nothing at all on a chip's path: RF-1), AE5 (π whose shunts are traps of two
+        // parts), AE7 (π behind a test connector), D1 (a diode for antenna lines)
         let found = crate::testing::fingerprints(&super::Rf2, "rf-2_pi_network");
         assert_eq!(
             found,
-            ["RF-2:part AE1", "RF-2:part AE3", "RF-2:part J2"],
+            [
+                "RF-2:part AE1",
+                "RF-2:part AE3",
+                "RF-2:part AE6",
+                "RF-2:part J2"
+            ],
             "{found:?}"
         );
     }

@@ -150,7 +150,7 @@ fn judge(cx: &Ctx, capacitor: &Edge) -> Option<Finding> {
     let Element::Capacitor(Some(farads)) = capacitor.element else {
         return None;
     };
-    let swing = swing(cx, capacitor).filter(|s| s.volts > 0.0)?;
+    let swing = swing(cx, capacitor)?;
     let damping = damping(cx, capacitor)?;
     let nanoseconds = cx.param(&META, "edge");
     let constant = damping.ohms * farads;
@@ -161,7 +161,6 @@ fn judge(cx: &Ctx, capacitor: &Edge) -> Option<Finding> {
     }
     let b = cx.board();
     let name = &b.part(capacitor.part).designator;
-    let rail = &b.net(swing.rail).name;
     let behind = match damping.part {
         Some(resistor) => format!(
             " through {} of {}",
@@ -177,19 +176,15 @@ fn judge(cx: &Ctx, capacitor: &Edge) -> Option<Finding> {
     let mut f = cx
         .finding(&META)
         .part(capacitor.part)
-        .related_nets([swing.rail])
+        .related_nets(swing.nets())
         .related_parts(damping.part)
         .message(format!(
-            "{name} damps a node that switches the {} of {rail} and sees at least {}{behind}: {}",
+            "{name} damps a node that switches the {} {} and sees at least {}{behind}: {}",
             format_si(swing.volts, Unit::Volt),
+            swing.rails(cx),
             per_us(slope),
             stands.join("; ")
         ))
-        .fact(
-            format!("{rail} voltage"),
-            format_si(swing.volts, Unit::Volt),
-            swing.source.clone(),
-        )
         .fact(
             "switching edge",
             format!("{nanoseconds} ns"),
@@ -198,6 +193,13 @@ fn judge(cx: &Ctx, capacitor: &Edge) -> Option<Finding> {
         .input("swing", swing.volts)
         .input("edge", nanoseconds)
         .input("time constant", constant);
+    for level in &swing.levels {
+        f = f.fact(
+            format!("{} voltage", b.net(level.net).name),
+            format_si(level.volts, Unit::Volt),
+            level.source.clone(),
+        );
+    }
     for s in steep {
         f = f
             .fact(

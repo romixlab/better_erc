@@ -18,7 +18,7 @@
 
 **Example.** A 2450AT18A100 chip antenna fed straight from a 50 Ω trace. Johanson's own evaluation board needs a 1.0 pF / 2.7 nH / 3.9 nH network to match it, and the datasheet notes that the values and topology on a client's PCB will be different. TI says the same for its inverted-F PCB antenna: add a π network close to the feed point.
 
-**How to check.** From each antenna and coaxial connector, follow the signal back to an RF pin and look for a shunt part, a series part and another shunt part, or a series, a shunt and a series part (capacitors, inductors, 0 Ω; shunts may be unfitted; a capacitor and an inductor in series to ground, a harmonic trap, are one shunt). Report the antenna when no path has either. Not reported: a radio chip with no matching part at all (`RF-1`), a receive-only radio on a cable, because an active antenna drives the line itself, and a connector with two signals, which is a test connector in line. A feed that comes from a filter, a balun or a test connector in line is not judged.
+**How to check.** From each antenna and coaxial connector, follow the signal back to an RF pin and look for a shunt part, a series part and another shunt part, or a series, a shunt and a series part (capacitors, inductors, 0 Ω; shunts may be unfitted; a capacitor and an inductor in series to ground, a harmonic trap, are one shunt). Report the antenna when no path has either. Not reported: a radio chip with no matching part at all (`RF-1`), a receive-only radio on a cable, because an active antenna drives the line itself. A coaxial connector with two signals is no feed. The path goes on through it only when its description names a switch or a test. A feed that comes from a filter or a balun is not judged.
 
 **Fix.** Three footprints right at the feed point: shunt, series, shunt. Fit the series one with 0 Ω or a DC-block capacitor and leave the shunts DNP until the board is measured.
 
@@ -56,6 +56,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part AE3
                             related: part C5, part L3, pin U6.4
                             RF source = U6.4 (RF_IO) (derived RF pin by its name on a radio or an RF front-end part)
+                            fix: a shunt, a series and a shunt footprint next to the feed point, the series one fitted with 0 Ω or a DC-block capacitor until the board is measured
+  warning    RF-2 #cdh      U10.3 (ANT) goes straight to AE6: no footprints to match the antenna on this board
+                            part AE6
+                            related: pin U10.3
+                            RF source = U10.3 (ANT) (derived RF pin by its name on a radio or an RF front-end part)
                             fix: a shunt, a series and a shunt footprint next to the feed point, the series one fitted with 0 Ω or a DC-block capacitor until the board is measured
   warning    RF-2 #3pt      between U2.3 (ANT) and J2 there is only C1: too few footprints to match the antenna on this board
                             part J2

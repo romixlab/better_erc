@@ -10,6 +10,16 @@ current = "2 A"
 current = "4 A"
 [nets."/DRAIN7"]
 current = "4 A"
+[nets."/DRAIN8"]
+current = "3 A"
+[nets."/DRAIN9"]
+current = "3 A"
+[nets."/DRAIN10"]
+current = "3 A"
+[nets."/DRAIN11"]
+current = "1.5 A"
+[nets."/DRAIN12"]
+current = "4 A"
 
 [intent]
 ambient = { min = -20, max = 60 }

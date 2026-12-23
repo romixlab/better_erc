@@ -1,8 +1,6 @@
-//! What the ROM bootloader does with each pin, from the part data.
-//!
-//! `erc_checks` matches the names of the part data to pins the same way for `BOOT-6` and `IO-9`, but keeps it to
-//! itself.
+//! What the table says of each pin's part in the ROM bootloader, from the part data.
 
+use better_erc::analysis::controller::RomPorts;
 use better_erc::model::part_data::PartEntry;
 use better_erc::model::{Board, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
@@ -26,46 +24,27 @@ pub(super) fn rom_uses(board: &Board, part: PartId, entry: &PartEntry) -> Option
     if interfaces.is_empty() {
         return None;
     }
-    let named: BTreeMap<&str, Vec<PinId>> = interfaces
-        .iter()
-        .flat_map(|i| &i.pins)
-        .map(|name| (name.as_str(), pins_named(board, part, name)))
-        .collect();
-    let found: BTreeMap<&str, PinId> = named
-        .keys()
-        .filter_map(|name| Some((*name, only_pin(&named, name)?)))
-        .collect();
-    let is_shared = |name: &str, pin: PinId| found.iter().any(|(n, p)| *n != name && *p == pin);
+    let ports = RomPorts::of(board, part, interfaces);
     let mut uses: BTreeMap<PinId, (Vec<String>, BTreeSet<&str>)> = BTreeMap::new();
-    let mut unsure: BTreeMap<PinId, String> = BTreeMap::new();
-    for interface in interfaces {
-        let pins: Option<Vec<(&String, PinId)>> = interface
-            .pins
-            .iter()
-            .map(|name| {
-                let pin = *found.get(name.as_str())?;
-                (!is_shared(name, pin)).then_some((name, pin))
-            })
-            .collect();
-        let Some(pins) = pins else {
-            let why = format!(
-                "The bootloader uses {} on {}, and not each of them is a pin of its own in the symbol",
-                interface.name,
-                interface.pins.join(", ")
-            );
-            let there = interface.pins.iter().filter_map(|n| found.get(n.as_str()));
-            unsure.extend(there.map(|pin| (*pin, why.clone())));
-            continue;
-        };
-        for (name, pin) in pins {
-            let does = match interface.drives_high.contains(name) {
+    for port in &ports.matched {
+        for (name, pin) in port.data.pins.iter().zip(&port.pins) {
+            let does = match port.data.drives_high.contains(name) {
                 true => "drives high",
                 false => "listens",
             };
-            let (texts, docs) = uses.entry(pin).or_default();
-            texts.push(format!("{}, {does}", interface.name));
-            docs.insert(&interface.doc);
+            let (texts, docs) = uses.entry(*pin).or_default();
+            texts.push(format!("{}, {does}", port.data.name));
+            docs.insert(&port.data.doc);
         }
+    }
+    let mut unsure: BTreeMap<PinId, String> = BTreeMap::new();
+    for port in &ports.unmatched {
+        let why = format!(
+            "The bootloader uses {} on {}, and not each of them is a pin of its own in the symbol",
+            port.data.name,
+            port.data.pins.join(", ")
+        );
+        unsure.extend(port.pins.iter().map(|pin| (*pin, why.clone())));
     }
     let pins = uses.into_iter().map(|(pin, (mut texts, docs))| {
         texts.dedup();
@@ -78,55 +57,4 @@ pub(super) fn rom_uses(board: &Board, part: PartId, entry: &PartEntry) -> Option
         rest: "Not among the pins the part data lists; it leaves out the chip select of an SPI"
             .to_owned(),
     })
-}
-
-/// The pins with `name` among the words of theirs: `PA9/UCPD1_DBCC1` and `PA11 [PA9]` for `PA9`
-fn pins_named(board: &Board, part: PartId, name: &str) -> Vec<PinId> {
-    let has_name = |pin: &PinId| {
-        board
-            .pin(*pin)
-            .name
-            .split(|c: char| !c.is_ascii_alphanumeric())
-            .any(|word| word.eq_ignore_ascii_case(name))
-    };
-    board
-        .part(part)
-        .pins
-        .iter()
-        .copied()
-        .filter(has_name)
-        .collect()
-}
-
-/// The one pin of a name. Where a pin that can be remapped names two GPIOs, it is that of the name with no other pin.
-fn only_pin(named: &BTreeMap<&str, Vec<PinId>>, name: &str) -> Option<PinId> {
-    let pins = named.get(name)?;
-    if let [pin] = pins[..] {
-        return Some(pin);
-    }
-    let taken: BTreeSet<PinId> = named
-        .iter()
-        .filter(|(other, _)| **other != name)
-        .filter_map(|(_, pins)| match pins[..] {
-            [pin] => Some(pin),
-            _ => None,
-        })
-        .collect();
-    let mut left = pins.iter().copied().filter(|p| !taken.contains(p));
-    let pin = left.next()?;
-    left.next().is_none().then_some(pin)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_remapped_pin_belongs_to_the_name_without_another() {
-        let (a, b) = (PinId(1), PinId(2));
-        let named = BTreeMap::from([("PA9", vec![a, b]), ("PA11", vec![b]), ("PC4", vec![])]);
-        assert_eq!(only_pin(&named, "PA9"), Some(a));
-        assert_eq!(only_pin(&named, "PA11"), Some(b));
-        assert_eq!(only_pin(&named, "PC4"), None);
-    }
 }

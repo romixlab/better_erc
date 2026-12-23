@@ -356,7 +356,7 @@ The resistance between two nets is what an ohmmeter shows between them on a boar
 
 The switches on the lowest way count as on, and so do the MOSFETs that turn on together with them. All others count as off. A note names those that are on. The on-resistance of a MOSFET comes from its part file, for 25 °C and the gate voltage in the note. Where the datasheet gives no lowest value, the low end is 0 Ω; the same holds for the winding of an inductor or a bead. A table lists the parts with their share of the resistance.
 
-A part without a stated resistance makes the figure unknown, unless its value hardly changes the result. Diodes, Zener diodes and bipolar transistors have no fixed resistance: notes name them, and the figures leave them out. The contacts of mated connectors and the copper of the board are not counted. Relays, load switches and potentiometers are not followed. Elements of one resistor array or dual MOSFET in parallel make the figure unknown.
+A part without a stated resistance makes the figure unknown, unless its value hardly changes the result. Diodes, Zener diodes and bipolar transistors have no fixed resistance: notes name them, and the figures leave them out. The contacts of mated connectors and the copper of the board are not counted. Relays, load switches and potentiometers are not followed. Elements of one resistor array or dual MOSFET in parallel each count.
 
 The inputs `from` and `to` name the two nets, and both are needed. The input `contact` sets the resistance of a closed switch or jumper. Without it, 50 mΩ is assumed, from 0 Ω to 100 mΩ.
 

@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The lowest input voltage of each linear regulator, its output voltage, and the dropout in the [part data](../../part-database.md) at the load current. The lowest input is the low end of the range in the project file, of the computed output of the regulator in front, or the voltage in the name; behind a diode, its forward voltage is taken off. A VBUS net without a voltage counts as `usb_c_vbus_min` when only Type-C connectors feed it, and as `usb_vbus_min` otherwise.
+**Looks at.** The lowest input voltage of each linear regulator, its output voltage, and the dropout in the [part data](../../part-database.md) at the load current. The lowest input is the low end of the range in the project file, of the computed output of the regulator in front, or the voltage in the name; behind a diode, its forward voltage is taken off. A voltage that only the net's name states does not hold where nothing but diodes feeds the net: a `+5V` behind a diode from VBUS is at VBUS less the forward voltage. A diode from the regulator's own output back to its input is no feed. A VBUS net without a voltage counts as `usb_c_vbus_min` when only Type-C connectors feed it, and as `usb_vbus_min` otherwise.
 
 **What it catches.** An LDO whose minimum input voltage minus its output is less than its dropout at the load current. A datasheet gives the dropout at one current, usually the rated one, and the finding names it. When the project file states a smaller `current` for the output net, the dropout is scaled down in proportion to it.
 
@@ -81,8 +81,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-9_usb_ports`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-9_usb_ports](../../assets/schematics/rail-9_usb_ports.svg#only-light){ width="1047" }
-![The test schematic rail-9_usb_ports](../../assets/schematics/rail-9_usb_ports-dark.svg#only-dark){ width="1047" }
+![The test schematic rail-9_usb_ports](../../assets/schematics/rail-9_usb_ports.svg#only-light){ width="2597" }
+![The test schematic rail-9_usb_ports](../../assets/schematics/rail-9_usb_ports-dark.svg#only-dark){ width="2597" }
 </div>
 
 ```text
@@ -94,6 +94,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U2 load = 1 A (assumed full load, no smaller current stated for +3V3_B)
                             fix: a higher input rail, a regulator with less dropout, a lower output voltage, or a buck-boost
                             input in1:a47db7f7ae73844d
+  error      RAIL-9 #2js    U3 makes 3.3 V from /VBUS_C through D1, which leaves 4.28 V: that leaves 980 mV for its dropout of 1.2 V at 1 A (estimate)
+                            net +3V3_C, net +5V, part U3
+                            related: net /VBUS_C, part D1
+                            /VBUS_C lowest voltage = 4.75 V (assumed RAIL-9.usb_c_vbus_min)
+                            D1 drop = 470 mV (assumed forward voltage at the current of CUS15S40 section 5 p. 2, 1.5 A, 25 °C)
+                            +3V3_C voltage = 3.3 V (sch rail-9_usb_ports.kicad_sch)
+                            U3 dropout at 1 A = 1.2 V (datasheet NCP1117-D p. 1, at 800 mA)
+                            U3 load = 1 A (assumed full load, no smaller current stated for +3V3_C)
+                            fix: a higher input rail, a regulator with less dropout, a lower output voltage, or a buck-boost
+                            input in1:16767e01785b234d
 ```
 
 <!-- berc:generated-end -->

@@ -48,8 +48,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-17_stiff_capacitors`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-17_stiff_capacitors](../../assets/schematics/pas-17_stiff_capacitors.svg#only-light){ width="2306" }
-![The test schematic pas-17_stiff_capacitors](../../assets/schematics/pas-17_stiff_capacitors-dark.svg#only-dark){ width="2306" }
+![The test schematic pas-17_stiff_capacitors](../../assets/schematics/pas-17_stiff_capacitors.svg#only-light){ width="2548" }
+![The test schematic pas-17_stiff_capacitors](../../assets/schematics/pas-17_stiff_capacitors-dark.svg#only-dark){ width="2548" }
 </div>
 
 ```text

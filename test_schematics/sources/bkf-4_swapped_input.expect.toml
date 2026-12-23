@@ -1,0 +1,161 @@
+# What better_erc finds on bkf-4_swapped_input.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BAT-1"
+subjects = ["part BT1"]
+
+[[finding]]
+check = "BAT-1"
+subjects = ["part BT2"]
+
+[[finding]]
+check = "BKF-4"
+subjects = ["net +VBAT_P", "net +VSYS_P", "part Q2"]
+
+[[finding]]
+check = "BKF-4"
+subjects = ["net +VIN_B", "net +VSYS_B", "part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board bkf-4_swapped_input"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_P"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_Q"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_J"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VBAT_P"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VBAT_Q"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VIN_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VSYS_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VSYS_P"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VSYS_Q"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VSYS_B"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VSYS_P"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VSYS_Q"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +VBAT_P", "pin BT1.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +VIN_B", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V_J", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VBAT_P", "pin BT1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VBAT_Q", "pin BT2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VIN_B", "pin J2.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V_J", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +VIN_B", "pin J2.1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U3", "pin U3.3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_P"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_Q"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_J"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VBAT_P"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VBAT_Q"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VIN_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VSYS_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VSYS_P"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VSYS_Q"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

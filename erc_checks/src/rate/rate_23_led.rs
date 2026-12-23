@@ -25,7 +25,7 @@ pub(super) fn end(cx: &Ctx, led: &Edge, net: NetId, toward: Toward) -> Option<En
     let nets = drive_nets(cx, net, led.far(net));
     match pins_on(cx, led.part, &nets)?[..] {
         [] => {
-            let behind = behind(cx, led, net, toward, Channels::Conducting)?;
+            let behind = behind(cx, &[led], net, toward, Channels::Conducting)?;
             Some(End {
                 volts: behind.volts,
                 ohms: behind.ohms,

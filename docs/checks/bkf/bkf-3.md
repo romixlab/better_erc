@@ -58,6 +58,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:588303abcf8d96b0
 ```
 
-BKF-3 also fires on the test schematics of other checks: `lvl-15_mosfet_on_fast_lines`.
+BKF-3 also fires on the test schematics of other checks: `i2c-21_bus_capacitance`, `lvl-15_mosfet_on_fast_lines`.
 
 <!-- berc:generated-end -->

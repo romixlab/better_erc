@@ -19,7 +19,10 @@ static META: CheckMeta = CheckMeta {
 };
 
 /// The words for a part left off, case ignored; `NF` is apart, as it also reads as nanofarad
-const WORDS: [&str; 3] = ["DNP", "DNF", "DNM"];
+const WORDS: [&str; 5] = ["DNP", "DNF", "DNM", "DNI", "NOPOP"];
+
+/// The same in two words
+const NOT_FITTED: [&str; 2] = ["not", "fitted"];
 
 /// What a field named after one of [`WORDS`] says when it means yes
 const YES: [&str; 5] = ["1", "x", "y", "yes", "true"];
@@ -28,19 +31,37 @@ fn one_of(words: &[&str], text: &str) -> bool {
     words.iter().any(|w| text.eq_ignore_ascii_case(w))
 }
 
+/// Whether two words of a text that follow each other are [`NOT_FITTED`]
+fn says_not_fitted(words: &[&str]) -> bool {
+    words.windows(2).any(|pair| {
+        pair.iter()
+            .zip(NOT_FITTED)
+            .all(|(word, wanted)| word.eq_ignore_ascii_case(wanted))
+    })
+}
+
+/// Whether a whole text is one of [`WORDS`] or [`NOT_FITTED`]
+fn is_mark(text: &str) -> bool {
+    let words: Vec<&str> = text.split_whitespace().collect();
+    one_of(&WORDS, text) || words.len() == 2 && says_not_fitted(&words)
+}
+
 /// Whether a field marks its part as left off: its whole text is the word, a Value has it as a word of its own
 /// (`10k DNP`), or the field is named by it and says yes. A sentence that mentions DNP in another field is a remark.
 fn says_dnp(name: &str, text: &str) -> bool {
     let text = text.trim();
-    if one_of(&WORDS, text) || text == "NF" {
+    if is_mark(text) || text == "NF" {
         return true;
     }
     if name == "Value" {
         // `${DNP}` is KiCad's text variable: it shows the attribute itself
-        text.split(|c: char| !c.is_alphanumeric() && !"${}".contains(c))
-            .any(|w| one_of(&WORDS, w))
+        let words: Vec<&str> = text
+            .split(|c: char| !c.is_alphanumeric() && !"${}".contains(c))
+            .filter(|w| !w.is_empty())
+            .collect();
+        words.iter().any(|w| one_of(&WORDS, w)) || says_not_fitted(&words)
     } else {
-        one_of(&WORDS, name.trim()) && one_of(&YES, text)
+        is_mark(name.trim()) && one_of(&YES, text)
     }
 }
 
@@ -121,6 +142,11 @@ mod tests {
             ("Value", "NF"),
             ("Config", "DNF"),
             ("DNP", "yes"),
+            ("Value", "DNI"),
+            ("Value", "10k NOPOP"),
+            ("Value", "10k (not fitted)"),
+            ("Assembly", "Not Fitted"),
+            ("NOPOP", "1"),
         ] {
             assert!(says_dnp(name, text), "{name} {text}");
         }
@@ -136,6 +162,9 @@ mod tests {
             ("Note", "DNP on revision B"),
             ("DNP", "no"),
             ("NF", "1"),
+            ("Value", "DNI1200"),
+            ("Value", "fitted"),
+            ("Note", "not fitted on revision B"),
         ] {
             assert!(!says_dnp(name, text), "{name} {text}");
         }
@@ -143,10 +172,13 @@ mod tests {
 
     #[test]
     fn fires_on_its_sheet() {
-        // R4 has the attribute, C1 is 100 nF, R7's note is a remark and R9's DNP field says no
+        // R4 has the attribute, R7's note is a remark and R9's DNP field says no. R1 says NOPOP, R5 DNI and C1 not
+        // fitted, each in a field of its own.
         assert_eq!(
             crate::testing::fingerprints(&super::Draw23, "draw-23_dnp_text"),
             [
+                "DRAW-23:part C1",
+                "DRAW-23:part R1",
                 "DRAW-23:part R2",
                 "DRAW-23:part R3",
                 "DRAW-23:part R5",

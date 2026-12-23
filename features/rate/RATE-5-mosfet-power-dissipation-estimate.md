@@ -7,4 +7,4 @@ code:
   - erc_checks/src/rate/rate_5.rs
 ---
 
-Missing: switching losses, dual FETs, parallel FETs to ground, gates with an unknown state.
+Missing: switching losses, high-side switches in packages with two FETs, parallel FETs to ground, gates with an unknown state.

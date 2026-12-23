@@ -8,3 +8,5 @@ code:
 ---
 
 Missing: DisplayPort and SATA lanes, limits by HDMI or USB 3 generation, USB ports of unstated speed.
+
+Several protection parts on one line count together when none is over the limit alone.

@@ -57,7 +57,7 @@ pub fn out_of_reach(
             | K::Fpc
             | K::Coax),
         ) => Some(OutOfReach::Kind(k)),
-        Some(K::Barrel | K::TerminalBlock | K::Header) | None => pitch_mm
+        Some(K::Barrel | K::TerminalBlock | K::DSub | K::Header) | None => pitch_mm
             .filter(|p| *p < pitch_mm_min)
             .map(OutOfReach::Pitch),
     }

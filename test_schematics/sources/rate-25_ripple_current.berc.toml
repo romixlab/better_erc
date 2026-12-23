@@ -6,3 +6,11 @@ current = "2.5 A"
 current = "2.5 A"
 [nets."+5V_E"]
 current = "2.5 A"
+[nets."+5V_F"]
+current = "2.5 A"
+[nets."+5V_G"]
+current = "2.5 A"
+[nets."+24V_F"]
+voltage = { nominal = 24, min = 8, max = 26 }
+[nets."+24V_G"]
+voltage = { nominal = 24, min = 20, max = 26 }

@@ -75,8 +75,10 @@ fn shown(cx: &Ctx, line: &str, pulls: &BTreeMap<PartId, NetId>) -> String {
 /// two lines to different nets
 fn finding(cx: &Ctx, segment: &BTreeSet<BusIdx>) -> Finding {
     let buses = &cx.i2c().buses;
-    let scl = pull_ups(cx, &segment.iter().map(|i| buses[*i].scl).collect());
-    let sda = pull_ups(cx, &segment.iter().map(|i| buses[*i].sda).collect());
+    let [scl, sda] = cx
+        .i2c()
+        .segment_nets(segment)
+        .map(|line| pull_ups(cx, &line));
     let what = match (scl.is_empty(), sda.is_empty()) {
         (true, true) => "no pull-ups on SCL and SDA".to_owned(),
         (false, true) => format!("no pull-up on SDA, only {}", shown(cx, "SCL", &scl)),
@@ -123,6 +125,45 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::I2c1, "i2c-1_no_pull_ups"),
             ["I2C-1:net /SCL1|net /SDA1"]
+        );
+    }
+
+    /// Each way to recognise a bus: `scl` in lower case, `I2C2_CLK`, the pins of U5, and the pins of U9 with the MCU's
+    /// data. The bus with pull-ups, the SPI lines and the pairs that stay open are quiet.
+    #[test]
+    fn buses_by_other_names() {
+        let report = crate::testing::report_with(
+            &super::I2c1,
+            "i2c-1_bus_names",
+            &crate::RunOptions::default(),
+        );
+        let mut found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names())
+            .collect();
+        found.sort_unstable();
+        assert_eq!(
+            found,
+            [
+                "I2C-1:net /GYRO_C|net /GYRO_D",
+                "I2C-1:net /I2C2_CLK|net /I2C2_DAT",
+                "I2C-1:net /THERMO_C|net /THERMO_D",
+                "I2C-1:net /scl|net /sda",
+            ]
+        );
+        let not_judged: Vec<&str> = report
+            .notes
+            .iter()
+            .map(|n| n.message.as_str())
+            .filter(|m| m.contains("not judged as an I2C bus"))
+            .collect();
+        assert_eq!(
+            not_judged,
+            [
+                "Nets /MOTION_C and /MOTION_D are not judged as an I2C bus: U8 can use its pins on them for I2C or SPI",
+                "Nets /SMB_CLK and /SMB_DAT are not judged as an I2C bus: the pins of U10 on them are named for SMBus",
+            ]
         );
     }
 

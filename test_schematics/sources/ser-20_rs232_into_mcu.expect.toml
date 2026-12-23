@@ -10,7 +10,15 @@ subjects = ["part J3"]
 
 [[finding]]
 check = "CONN-1"
+subjects = ["part J4"]
+
+[[finding]]
+check = "CONN-1"
 subjects = ["part J5"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J7"]
 
 [[finding]]
 check = "CONN-2"
@@ -30,6 +38,14 @@ subjects = ["net /PORT5_B", "pin J5.2", "pin U1.48"]
 
 [[finding]]
 check = "CONN-2"
+subjects = ["net /PORT7_A", "pin J7.3", "pin U3.13"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /PORT7_B", "pin J7.2", "pin U3.14"]
+
+[[finding]]
+check = "CONN-2"
 subjects = ["net /SENSE4_A", "pin J4.3", "pin U1.15"]
 
 [[finding]]
@@ -38,7 +54,7 @@ subjects = ["net /SENSE4_B", "pin J4.2", "pin U1.17"]
 
 [[finding]]
 check = "DBG-3"
-subjects = ["part U1"]
+subjects = ["part U1", "part U3"]
 
 [[finding]]
 check = "DBG-4"
@@ -52,6 +68,10 @@ cause = "RAIL-5"
 [[finding]]
 check = "DEC-7"
 subjects = ["net +3V3", "part U2"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3", "part U3"]
 
 [[finding]]
 check = "IO-10"

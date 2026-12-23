@@ -119,11 +119,41 @@ inventory::submit!(Registered(&Boot6));
 
 #[cfg(test)]
 mod tests {
+    use super::*;
+    use erc_model::{BoardId, BoardLink, Fact, Facts, LinkMap};
+
     #[test]
     fn bootloaders_behind_parts_that_wait() {
         // U1 behind a hub held in reset, U2 behind a USB switch with its outputs off. Right: U3 behind a hub that
         // runs by itself, U4 behind a waiting hub but with a UART on a header, U5 straight on a connector
         let found = crate::testing::fingerprints(&super::Boot6, "boot-6_blocked_bootloader");
         assert_eq!(found, ["BOOT-6:part U1", "BOOT-6:part U2"], "{found:?}");
+    }
+
+    #[test]
+    fn a_header_mated_to_nothing_is_no_way_out() {
+        // U4's UART header J5 plugs into a second board that has only the header fitted
+        let source = || Provenance::Manual { who: "test".into() };
+        let mut design = crate::testing::design("boot-6_blocked_bootloader");
+        let mut far = design.boards[0].clone();
+        let header = far.part_by_designator("J5").unwrap();
+        far.name = "far".into();
+        for (i, part) in far.parts.iter_mut().enumerate() {
+            if PartId::from_index(i) != header {
+                part.flags.dnp = Facts::one(Fact::new(true, source()));
+            }
+        }
+        design.boards.push(far);
+        design.links.push(BoardLink {
+            a: (BoardId(0), header),
+            b: (BoardId(1), header),
+            map: LinkMap::ByNumber,
+            source: source(),
+        });
+        let checks: [&'static dyn Check; 1] = [&Boot6];
+        let report = crate::run_with(&checks, &design, &crate::RunOptions::default()).unwrap();
+        let subjects = report.findings.iter().flat_map(|f| &f.subjects);
+        let mcus: Vec<&str> = subjects.map(|s| s.name.as_str()).collect();
+        assert_eq!(mcus, ["U1", "U2", "U4"]);
     }
 }

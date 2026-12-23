@@ -7,6 +7,7 @@ use crate::fact::{Fact, Facts, Provenance};
 use crate::layout::Layout;
 use crate::value::Value;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeSet;
 use std::fmt;
 
 macro_rules! id {
@@ -314,6 +315,10 @@ pub struct Board {
     /// What sits behind the pins of connectors and modules (CFG-11); filled before a run, never by an importer
     #[serde(default, skip_serializing_if = "crate::internals::Internals::is_empty")]
     pub internals: crate::internals::Internals,
+    /// The contacts of a flattened system that meet a contact of another board (NET-13): with the one it meets, a
+    /// contact is the wire between the boards. Empty on a board by itself.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub mated: BTreeSet<PinId>,
 }
 
 /// A sheet instance in the hierarchy

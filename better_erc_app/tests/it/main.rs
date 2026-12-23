@@ -9,6 +9,7 @@ mod draw;
 mod findings;
 mod icons;
 mod inspector;
+mod joined_voltage;
 mod launcher;
 mod mcu;
 mod nets;

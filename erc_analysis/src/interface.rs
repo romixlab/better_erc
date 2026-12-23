@@ -45,6 +45,16 @@ pub fn can_line(name: &str) -> Option<Half> {
     })
 }
 
+/// The bus line that a sign marks on a pin of an RS-485 transceiver: `D+` is the line others call `A`, `D-` is `B`.
+/// Read on such parts only; on others the same names are USB's.
+pub fn rs485_sign(name: &str) -> Option<Half> {
+    match name.trim() {
+        "D+" | "d+" => Some(Half::Pos),
+        "D-" | "d-" => Some(Half::Neg),
+        _ => None,
+    }
+}
+
 /// The pins of a CAN or RS-485 transceiver that switch a termination inside it (`TE`, `TERM`, `TERM_EN`, `TERM_RX`,
 /// `TERM_TX`), in pin order
 pub fn termination_pins(board: &Board, transceiver: PartId) -> Vec<PinId> {
@@ -232,6 +242,15 @@ mod tests {
         assert_eq!(can_line("CANH"), Some(Half::Pos));
         assert_eq!(can_line("CAN_L"), Some(Half::Neg));
         assert_eq!(can_line("CAN1_RX"), None);
+    }
+
+    #[test]
+    fn rs485_signs() {
+        assert_eq!(rs485_sign("D+"), Some(Half::Pos));
+        assert_eq!(rs485_sign(" d-"), Some(Half::Neg));
+        for n in ["D", "A", "DP", "USB_D+", "D1+"] {
+            assert_eq!(rs485_sign(n), None, "{n}");
+        }
     }
 
     #[test]

@@ -346,3 +346,36 @@ fn placements_alone_are_not_a_design_without_parts() {
     let expected = RevisionError::NoParts(placed.display().to_string());
     assert_eq!(refused, Err(expected));
 }
+
+/// The sheet is in the repository beside the design's directory: a commit has its own state of it
+#[test]
+fn a_sheet_outside_the_design_folder_is_read_from_the_commit() {
+    let root = dir("sheet-outside");
+    let (hw, shared) = (root.join("hw"), root.join("shared"));
+    std::fs::create_dir(&hw).unwrap();
+    std::fs::create_dir(&shared).unwrap();
+    let main = hw.join("board.kicad_sch");
+    std::fs::write(&main, SHEET_OUTSIDE).unwrap();
+    let sheet = shared.join("rail.kicad_sch");
+    let text = schematic("rail-1_unpowered_pins");
+    std::fs::write(&sheet, &text).unwrap();
+    git(&root, &["init", "--quiet"]);
+    git(&root, &["add", "."]);
+    git(&root, &["commit", "--quiet", "-m", "first"]);
+    let changed = ("\"100n\" (at 99.75 51.75 0)", "\"330n\" (at 99.75 51.75 0)");
+    std::fs::write(&sheet, edited(&text, &[changed])).unwrap();
+
+    let diff = against(&main, &Revision::Git("HEAD".to_owned())).unwrap();
+    assert_eq!(diff.parts.len(), 1, "{:?}", diff.parts);
+    assert!(diff.nets.is_empty(), "{:?}", diff.nets);
+}
+
+/// A root sheet with one sheet from the directory beside its own
+const SHEET_OUTSIDE: &str = r#"(kicad_sch
+    (version 20250114) (generator "eeschema") (generator_version "9.0")
+    (uuid "11111111-1111-4111-8111-111111111111") (paper "A4") (lib_symbols)
+    (sheet (at 50 50) (size 20 20)
+        (uuid "22222222-2222-4222-8222-222222222222")
+        (property "Sheetname" "Rail" (at 50 49 0))
+        (property "Sheetfile" "../shared/rail.kicad_sch" (at 50 71 0)))
+)"#;

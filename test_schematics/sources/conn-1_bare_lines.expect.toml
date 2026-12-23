@@ -10,6 +10,14 @@ subjects = ["part J1"]
 
 [[finding]]
 check = "CONN-1"
+subjects = ["part J11"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J13"]
+
+[[finding]]
+check = "CONN-1"
 subjects = ["part J2"]
 
 [[finding]]
@@ -37,6 +45,14 @@ check = "CONN-2"
 subjects = ["net /STEER_IN", "pin J8.1", "pin U4.3"]
 
 [[finding]]
+check = "CONN-2"
+subjects = ["net /SUB_BARE", "pin J11.4", "pin U7.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /SUB_HELD", "pin J12.4", "pin U7.4"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 
@@ -50,7 +66,7 @@ subjects = ["net /CAN_TX", "pin U2.3", "pin U3.1"]
 
 [[finding]]
 check = "DBG-3"
-subjects = ["part U1", "part U2", "part U4", "part U5", "part U6"]
+subjects = ["part U1", "part U2", "part U4", "part U5", "part U6", "part U7"]
 
 [[finding]]
 check = "DBG-4"

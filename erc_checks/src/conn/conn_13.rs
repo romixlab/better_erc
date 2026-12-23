@@ -75,13 +75,13 @@ impl Check for Conn13 {
                 ),
                 None => one_table.to_owned(),
             };
-            out.push(
-                cx.finding(&META)
-                    .part(link.a.1)
-                    .message(message)
-                    .fix(fix)
-                    .build(),
-            );
+            let finding = cx
+                .finding(&META)
+                .part(link.a.1)
+                .message(message)
+                .fix(fix)
+                .build();
+            out.push(boards.relate_far(finding, link));
         }
         out
     }
@@ -107,7 +107,7 @@ mod tests {
         );
         assert!(
             messages[1]
-                .starts_with("J2 mates fan:P1: turned round: pin 1 +5V meets fan/GND on pin 3"),
+                .starts_with("J2 mates fan/P1: turned round: pin 1 +5V meets fan/GND on pin 3"),
             "{messages:?}"
         );
     }
@@ -119,8 +119,26 @@ mod tests {
         let messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
         assert_eq!(
             messages,
-            ["J1 mates adapter:P1: plug flipped: pin B4 GND meets adapter/VBUS on pin A4"]
+            ["J1 mates adapter/P1: plug flipped: pin B4 GND meets adapter/VBUS on pin A4"]
         );
+    }
+
+    /// The host has a J1 of its own: the message and the related subject name the linked board's by its board
+    #[test]
+    fn the_linked_connector_is_named_by_its_board() {
+        let case = "rail-3_linked_boards_at_odds";
+        let report = report_with(&super::Conn13, case, &with_project(case));
+        let [finding] = &report.findings[..] else {
+            panic!("{:?}", report.findings);
+        };
+        assert!(
+            finding.message.starts_with("J2 mates pump/J1: "),
+            "{}",
+            finding.message
+        );
+        assert_eq!(finding.fingerprint, "CONN-13:part J2");
+        let related: Vec<String> = finding.related.iter().map(|s| s.to_string()).collect();
+        assert_eq!(related, ["part pump/J1"]);
     }
 
     #[test]

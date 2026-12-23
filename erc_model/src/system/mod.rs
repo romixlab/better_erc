@@ -12,7 +12,7 @@ use crate::design::{
     Subject, SymbolId, VariantId,
 };
 use crate::internals::{Internals, Join};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// What separates the names of a joined net's members
 pub const JOIN: &str = " = ";
@@ -35,8 +35,8 @@ pub struct System {
 pub struct SystemMap {
     parts: Vec<(BoardId, PartId)>,
     pins: Vec<(BoardId, PinId)>,
-    /// A joined net's member that names it
-    nets: Vec<(BoardId, NetId)>,
+    /// The boards' nets each net joins, the one that names it first
+    nets: Vec<Vec<(BoardId, NetId)>>,
     sheets: Vec<(BoardId, SheetId)>,
     labels: Vec<(BoardId, LabelId)>,
 }
@@ -56,7 +56,7 @@ impl SystemMap {
                 Subject::Pin(b, p)
             }
             Subject::Net(_, n) => {
-                let (b, n) = self.nets[n.index()];
+                let (b, n) = self.nets[n.index()][0];
                 Subject::Net(b, n)
             }
             Subject::Sheet(_, s) => {
@@ -69,6 +69,11 @@ impl SystemMap {
             }
             Subject::Pad(_, p) => Subject::Pad(BoardId(0), p),
         }
+    }
+
+    /// The boards' nets that a net of the flattened board joins: the one that names it, then the others by board
+    pub fn members(&self, net: NetId) -> &[(BoardId, NetId)] {
+        &self.nets[net.index()]
     }
 }
 
@@ -137,8 +142,10 @@ struct Joined {
     /// The joined net each net went into
     flat_net: Vec<usize>,
     nets: Vec<Net>,
-    /// The member that names each joined net
-    primary: Vec<(BoardId, NetId)>,
+    /// The members of each joined net, the one that names it first
+    members: Vec<Vec<(BoardId, NetId)>>,
+    /// The contacts the links join, both of each pair
+    mated: BTreeSet<PinId>,
 }
 
 /// Each board's offsets, and the sizes of the flattened arenas
@@ -169,9 +176,11 @@ fn join(design: &Design, orientations: &[usize], offsets: &[Offsets], total: Off
         members.extend((0..b.nets.len()).map(|n| (BoardId::from_index(bi), NetId::from_index(n))));
     }
     let mut adopt: Vec<(usize, usize)> = Vec::new();
+    let mut mated = BTreeSet::new();
     for (link, &orientation) in design.links.iter().zip(orientations) {
         for (pa, pb) in link.pairs_in(design, orientation) {
             let (fa, fb) = (pin_of(link.a.0, pa), pin_of(link.b.0, pb));
+            mated.extend([fa, fb].map(PinId::from_index));
             match (pin_net[fa], pin_net[fb]) {
                 (Some(na), Some(nb)) => sets.union(na, nb),
                 (None, Some(_)) => adopt.push((fa, fb)),
@@ -191,7 +200,8 @@ fn join(design: &Design, orientations: &[usize], offsets: &[Offsets], total: Off
         pin_net,
         flat_net: vec![0; total.nets],
         nets: Vec::with_capacity(groups.len()),
-        primary: Vec::with_capacity(groups.len()),
+        members: Vec::with_capacity(groups.len()),
+        mated,
     };
     for group in groups.values() {
         for &i in group {
@@ -199,18 +209,20 @@ fn join(design: &Design, orientations: &[usize], offsets: &[Offsets], total: Off
         }
         let (net, primary) = merged(design, offsets, &members, group);
         joined.nets.push(net);
-        joined.primary.push(primary);
+        let others = group.iter().filter(|&&i| i != primary);
+        let ordered = std::iter::once(&primary).chain(others);
+        joined.members.push(ordered.map(|&i| members[i]).collect());
     }
     joined
 }
 
-/// One net of the members `group` (flattened net indices), and the member that names it
+/// One net of the members `group` (flattened net indices), and the index of the member that names it
 fn merged(
     design: &Design,
     offsets: &[Offsets],
     members: &[(BoardId, NetId)],
     group: &[usize],
-) -> (Net, (BoardId, NetId)) {
+) -> (Net, usize) {
     let net = |i: usize| -> (&Board, &Net, bool) {
         let (b, n) = members[i];
         let board = design.board(b);
@@ -281,7 +293,7 @@ fn merged(
         pins: Vec::new(),
         labels,
     };
-    (net, members[primary])
+    (net, primary)
 }
 
 /// The flattened board as it is built: the board, its internals and the way back
@@ -417,10 +429,11 @@ pub fn flatten_oriented(design: &Design, orientations: &[usize]) -> System {
         source: host.map(|b| b.source.clone()).unwrap_or_default(),
         settings: host.map(|b| b.settings.clone()).unwrap_or_default(),
         nets: std::mem::take(&mut joined.nets),
+        mated: std::mem::take(&mut joined.mated),
         ..Board::default()
     };
     let map = SystemMap {
-        nets: std::mem::take(&mut joined.primary),
+        nets: std::mem::take(&mut joined.members),
         ..SystemMap::default()
     };
     let mut builder = Builder {

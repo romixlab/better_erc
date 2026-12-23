@@ -4,6 +4,7 @@ title: MCU pins view
 status: wip
 summary: "MCU pins view: each controller's pins with function, levels before firmware, pulls and far ends, conflicts first."
 code:
+  - erc_analysis/src/controller.rs
   - better_erc_app/src/views/mcu/mod.rs
   - better_erc_app/src/views/mcu/query.rs
   - better_erc_app/src/views/mcu/circuit.rs

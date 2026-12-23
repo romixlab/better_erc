@@ -6,10 +6,11 @@ use super::pin_merge;
 use super::{Bound, FIGURES, PartFileError};
 use erc_model::PartClass;
 use erc_model::part_data::{
-    Behaviour, BiasCurve, CardDetect, ClockOutputs, CoilData, ConfigPins, CurrentLimit, Erratum,
-    ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver, I2cData, Magnetics,
-    OneWire, OptoChannel, PartData, PinData, PoweredDevice, PulsePower, RadioData, Required,
-    RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow, SupplyOrder, UsbHub,
+    Behaviour, BiasCurve, CardDetect, ChannelDirection, ClockOutputs, CoilData, ConfigPins,
+    CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver,
+    I2cData, Magnetics, OneWire, OptoChannel, PartData, PinData, PoweredDevice, PulsePower,
+    RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow,
+    SupplyOrder, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -73,6 +74,8 @@ struct PartTable {
     coils: Vec<CoilData>,
     #[serde(default, rename = "optocoupler")]
     optocouplers: Vec<OptoChannel>,
+    #[serde(default, rename = "direction")]
+    directions: Vec<ChannelDirection>,
     #[serde(default)]
     exclusive: Vec<Exclusive>,
     #[serde(default)]
@@ -352,6 +355,12 @@ impl Problems<'_> {
             }
             self.doc(&key, &channel.doc);
         }
+        for (i, direction) in part.directions.iter().enumerate() {
+            let key = format!("direction[{i}]");
+            self.names(&format!("{key}.channels"), &direction.channels);
+            self.names(&format!("{key}.pins"), &direction.pins);
+            self.doc(&key, &direction.doc);
+        }
         let variants = part
             .variants
             .into_iter()
@@ -405,6 +414,7 @@ impl Problems<'_> {
                 one_wire: part.one_wire,
                 coils: part.coils,
                 optocouplers: part.optocouplers,
+                directions: part.directions,
             },
             variants,
         }

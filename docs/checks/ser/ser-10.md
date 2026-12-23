@@ -43,8 +43,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ser-10_rs485_idle_bias`
 
 <div class="berc-sheet" markdown>
-![The test schematic ser-10_rs485_idle_bias](../../assets/schematics/ser-10_rs485_idle_bias.svg#only-light){ width="3838" }
-![The test schematic ser-10_rs485_idle_bias](../../assets/schematics/ser-10_rs485_idle_bias-dark.svg#only-dark){ width="3838" }
+![The test schematic ser-10_rs485_idle_bias](../../assets/schematics/ser-10_rs485_idle_bias.svg#only-light){ width="3933" }
+![The test schematic ser-10_rs485_idle_bias](../../assets/schematics/ser-10_rs485_idle_bias-dark.svg#only-dark){ width="3933" }
 </div>
 
 ```text

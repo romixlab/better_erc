@@ -3,7 +3,8 @@
 use super::query::{Direction, FarEnd, Function, Group, OutsidePull, PinNet, PinRow, Told};
 use super::rom::{NOT_USED, RomUse, rom_uses};
 use better_erc::Config;
-use better_erc::analysis::conduction::{Conduction, Limits, Mode};
+use better_erc::analysis::conduction::Conduction;
+use better_erc::analysis::controller::far_ends;
 use better_erc::analysis::graph::net_pins;
 use better_erc::analysis::names::{base, interface_signals, normalised, uart_pin, uart_words};
 use better_erc::analysis::pins::{Drive, Pin, PinUse, Pins};
@@ -255,36 +256,9 @@ impl<'s> Wiring<'s> {
 
     /// What the signal of `pin` ends at: ICs, connectors, LEDs, transistors, switches, over the parts that pass it
     fn far_ends(&self, pin: PinId, net: NetId) -> Vec<End> {
-        let power = &self.circuit.analyses.power;
-        let paths = self
-            .conduction
-            .reach(power, net, Mode::Logic, Limits::default());
-        let mut ways: Vec<(NetId, Vec<PartId>)> = vec![(net, Vec::new())];
-        for path in &paths {
-            if !power.is_power_net(path.end) {
-                ways.push((path.end, self.conduction.parts(path).collect()));
-            }
-        }
-        let mut found: Vec<(PinId, &[PartId])> = Vec::new();
-        for (net, over) in &ways {
-            for far in net_pins(self.board(), *net) {
-                let part = self.board().pin(far).part;
-                let is_end = far != pin
-                    && self.view().fitted(part)
-                    && ends_a_signal(self.class(part))
-                    && !over.contains(&part);
-                if is_end && !found.iter().any(|(p, _)| *p == far) {
-                    found.push((far, over));
-                }
-            }
-        }
-        // A buffer on the way is what the signal goes through, not where it ends
-        let passed: BTreeSet<PartId> = found.iter().flat_map(|(_, o)| o.iter().copied()).collect();
-        found.retain(|(far, _)| !passed.contains(&self.board().pin(*far).part));
-        let mut ends: Vec<End> = found
-            .into_iter()
-            .map(|(far, over)| self.end(far, over))
-            .collect();
+        let (classes, power) = (&self.circuit.analyses.classes, &self.circuit.analyses.power);
+        let found = far_ends(self.view(), classes, power, &self.conduction, (pin, net));
+        let mut ends: Vec<End> = found.iter().map(|f| self.end(f.pin, &f.over)).collect();
         ends.sort_by(|a, b| {
             let hops = a.shown.through.len().cmp(&b.shown.through.len());
             hops.then_with(|| natural_cmp(&a.shown.pin.name, &b.shown.pin.name))
@@ -472,25 +446,6 @@ impl End {
             (_, Drive::Tristate | Drive::Bidirectional) => None,
         }
     }
-}
-
-/// Parts a signal ends at. Resistors, capacitors and what else only shapes it are on its way.
-fn ends_a_signal(class: PartClass) -> bool {
-    class.is_ic()
-        || class.is_connector()
-        || class.is_led()
-        || class.is_switch()
-        || class.is_transistor()
-        || matches!(
-            class,
-            PartClass::Crystal
-                | PartClass::Relay
-                | PartClass::SolidStateRelay
-                | PartClass::Motor
-                | PartClass::Solenoid
-                | PartClass::TestPoint
-                | PartClass::Unknown
-        )
 }
 
 /// Supplies, grounds and pins the maker tells to leave alone

@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The A and B lines of each RS-485 transceiver (for a full-duplex part, the receiver pair), followed through chokes, fuses, ties and series resistors up to 47 Ω; what joins them; the place on the bus the project states for a connector on both lines (`connectors.REF.bus_end`).
+**Looks at.** The A and B lines of each RS-485 transceiver (for a full-duplex part, the receiver pair; on a part without these names, `D+` and `D-`), followed through chokes, fuses, ties and series resistors up to 47 Ω; what joins them; the place on the bus the project states for a connector on both lines (`connectors.REF.bus_end`).
 
 **What it catches.** A board that the project states as a bus end, with nothing from 100 to 130 Ω between A and B. One resistor, two halves with or without a centre capacitor, and a termination behind a jumper, switch, relay, header or transistor all count, and so does a transceiver with a termination pin of its own. A resistor that is not fitted does not count; the message names it.
 
@@ -22,7 +22,7 @@ Two suggestions follow the rule of CAN (`SER-13`), on a bus that leaves the boar
 
 **Example.** A Modbus RTU sensor board with a THVD1450 at 115 200 baud on 300 m of cable, the last device on the line, with no termination footprint: the installer adds a resistor in the terminal block, or the link runs with errors on hot days.
 
-**How to check.** Find the RS-485 transceivers by their pins (`A` and `B`, with `DE` and `RE` where the description does not say RS-485) and search the ways from A to B. A bus whose connectors do not state `bus_end` gets a note, and a suggestion when its termination is fixed. `bus_end = true` with a fixed 120 Ω is right, and with `bus_end = false` it is a warning. A termination behind a switch, a relay or a jumper and one inside the transceiver fit any place. Resistors in parallel count together: two of 240 Ω are one termination. Its limits (`min_termination` 100 Ω, `max_termination` 130 Ω) and the 47 Ω of `max_series` are chosen values around the 120 Ω of the cable.
+**How to check.** Find the RS-485 transceivers by their pins (`A` and `B`, or `D+` and `D-`, with `DE` and `RE` where the description does not say RS-485) and search the ways from A to B. A bus whose connectors do not state `bus_end` gets a note, and a suggestion when its termination is fixed. `bus_end = true` with a fixed 120 Ω is right, and with `bus_end = false` it is a warning. A termination behind a switch, a relay or a jumper and one inside the transceiver fit any place. Resistors in parallel count together: two of 240 Ω are one termination. Its limits (`min_termination` 100 Ω, `max_termination` 130 Ω) and the 47 Ω of `max_series` are chosen values around the 120 Ω of the cable.
 
 **Fix.** On a bus that leaves the board: 120 Ω from A to B behind a switch, a mechanical relay or a solder jumper, so the node fits any place. A fixed 120 Ω is right only on a board that is always at an end: state it with `bus_end = true`. A MOSFET, an analog switch or a photorelay is no good switch here (`SER-3`). Size the resistor for a driver short (RS-485 drivers deliver up to ~250 mA into a short).
 
@@ -47,11 +47,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ser-9_rs485_termination`
 
 <div class="berc-sheet" markdown>
-![The test schematic ser-9_rs485_termination](../../assets/schematics/ser-9_rs485_termination.svg#only-light){ width="3942" }
-![The test schematic ser-9_rs485_termination](../../assets/schematics/ser-9_rs485_termination-dark.svg#only-dark){ width="3942" }
+![The test schematic ser-9_rs485_termination](../../assets/schematics/ser-9_rs485_termination.svg#only-light){ width="4742" }
+![The test schematic ser-9_rs485_termination](../../assets/schematics/ser-9_rs485_termination-dark.svg#only-dark){ width="4742" }
 </div>
 
 ```text
+  error      SER-9 #bsh     RS-485 bus of U15 on J15: this board ends the bus, but no termination joins its lines
+                            part J15, part U15
+                            related: net /RS15_N, net /RS15_P
+                            J15 ends the bus = true (project ser-9_rs485_termination.berc.toml connectors.J15.bus_end)
+                            fix: 120 Ω from A to B at the connector, behind a switch, a mechanical relay or a solder jumper if the board can sit anywhere on the bus
   error      SER-9 #1ts     RS-485 bus of U1 on J1: this board ends the bus, but no termination joins its lines
                             part J1, part U1
                             related: net /RS1_A, net /RS1_B

@@ -66,8 +66,8 @@ pub(super) struct Load {
     pub amperes: f64,
     pub contacts: usize,
     pub source: Provenance,
-    /// The supply whose return a ground carries
-    pub supply: Option<NetId>,
+    /// The supplies whose return a ground carries
+    pub supplies: Vec<NetId>,
 }
 
 impl Load {
@@ -103,7 +103,7 @@ fn judge(cx: &Ctx, part: PartId, rated: f64) -> Option<Finding> {
         .finding(&META)
         .part(part)
         .nets(over.iter().map(|l| l.net))
-        .related_nets(over.iter().filter_map(|l| l.supply))
+        .related_nets(over.iter().flat_map(|l| l.supplies.iter().copied()))
         .message(format!(
             "{reference} is rated {} per contact: {}",
             amperes(rated),
@@ -145,7 +145,7 @@ pub(super) fn loads(cx: &Ctx, part: PartId) -> Vec<Load> {
         .into_iter()
         .partition(|(n, _)| cx.power().is_ground(*n));
     let mut out = Vec::new();
-    let mut returned: Option<(NetId, f64)> = None;
+    let mut brought: Vec<(NetId, f64)> = Vec::new();
     for (net, contacts) in nets {
         let Some(amperes) = cx.project_net(net).and_then(|facts| facts.current) else {
             continue;
@@ -154,8 +154,8 @@ pub(super) fn loads(cx: &Ctx, part: PartId) -> Vec<Load> {
         if !brought_in && !only_two_ends(cx, part, net) {
             continue;
         }
-        if brought_in && returned.is_none_or(|(_, highest)| highest < amperes) {
-            returned = Some((net, amperes));
+        if brought_in {
+            brought.push((net, amperes));
         }
         out.push(Load {
             net,
@@ -165,10 +165,12 @@ pub(super) fn loads(cx: &Ctx, part: PartId) -> Vec<Load> {
                 file: cx.config().file.clone().unwrap_or_default(),
                 key: format!("nets.{}.current", toml_key(&b.net(net).name)),
             },
-            supply: None,
+            supplies: Vec::new(),
         });
     }
-    if let ([(ground, contacts)], Some((supply, amperes))) = (&grounds[..], returned) {
+    if let ([(ground, contacts)], Some((supplies, amperes))) = (&grounds[..], returned(cx, brought))
+    {
+        let names: Vec<&str> = supplies.iter().map(|s| b.net(*s).name.as_str()).collect();
         out.push(Load {
             net: *ground,
             amperes,
@@ -176,13 +178,76 @@ pub(super) fn loads(cx: &Ctx, part: PartId) -> Vec<Load> {
             source: Provenance::Derived {
                 rule: format!(
                     "the current of {} comes back through the connector's ground",
-                    b.net(supply).name
+                    and_list(&names)
                 ),
             },
-            supply: Some(supply),
+            supplies,
         });
     }
     out
+}
+
+/// Whether a link passes the current of a supply on
+fn passes(link: &Link) -> bool {
+    link.kind != LinkKind::Resistor || link.ohms.is_some_and(|o| o <= MAX_FEED_OHMS)
+}
+
+/// Whether a link joins two supplies into one, so that both carry current at once
+fn joins(link: &Link) -> bool {
+    passes(link)
+        && !matches!(
+            link.kind,
+            LinkKind::Diode | LinkKind::Transistor | LinkKind::Switch
+        )
+}
+
+fn total(supplies: &[(NetId, f64)]) -> f64 {
+    supplies.iter().map(|(_, amperes)| amperes).sum()
+}
+
+/// The supplies without those that stand in for another: of supplies that meet behind diodes, transistors or
+/// switches, one feeds the load at a time, and the one with the largest current counts
+fn at_once(cx: &Ctx, mut supplies: Vec<(NetId, f64)>) -> Vec<(NetId, f64)> {
+    let mut out = Vec::new();
+    while let Some((first, _)) = supplies.first().copied() {
+        let met = cx.feeds().region([first], &passes);
+        let (mut meeting, apart): (Vec<_>, Vec<_>) =
+            supplies.into_iter().partition(|(n, _)| met.contains_key(n));
+        supplies = apart;
+        let mut largest: Vec<(NetId, f64)> = Vec::new();
+        while let Some((one, _)) = meeting.first().copied() {
+            let joined = cx.feeds().region([one], &joins);
+            let (together, others): (Vec<_>, Vec<_>) = meeting
+                .into_iter()
+                .partition(|(n, _)| joined.contains_key(n));
+            meeting = others;
+            if largest.is_empty() || total(&together) > total(&largest) {
+                largest = together;
+            }
+        }
+        out.extend(largest);
+    }
+    out
+}
+
+/// The supplies whose currents add up in the ground a connector brings them in with, and the sum. The current of a
+/// negative supply goes the other way in that ground, so the larger of the two sums counts: the loads of the other
+/// polarity may be off.
+fn returned(cx: &Ctx, brought: Vec<(NetId, f64)>) -> Option<(Vec<NetId>, f64)> {
+    let (negative, positive): (Vec<_>, Vec<_>) = brought.into_iter().partition(|(net, _)| {
+        cx.power_tree()
+            .voltage(*net)
+            .is_some_and(|volts| volts.value.0.nominal < 0.0)
+    });
+    [negative, positive]
+        .into_iter()
+        .filter(|supplies| !supplies.is_empty())
+        .map(|supplies| {
+            let supplies = at_once(cx, supplies);
+            let amperes = total(&supplies);
+            (supplies.into_iter().map(|(net, _)| net).collect(), amperes)
+        })
+        .max_by(|(_, a): &(Vec<NetId>, f64), (_, b)| a.total_cmp(b))
 }
 
 /// Whether the net is a rail that the connector alone brings power onto: no other source on it, or behind a part that
@@ -191,10 +256,8 @@ fn brings_in(cx: &Ctx, part: PartId, net: NetId) -> bool {
     if !cx.power().is_rail(net) || cx.power_tree().made_by(net).is_some() {
         return false;
     }
-    let pass =
-        |l: &Link| l.kind != LinkKind::Resistor || l.ohms.is_some_and(|o| o <= MAX_FEED_OHMS);
     cx.feeds()
-        .region([net], &pass)
+        .region([net], &passes)
         .into_keys()
         .flat_map(|n| cx.feeds().sources_on(n))
         .all(|s| s.part == part)
@@ -202,9 +265,12 @@ fn brings_in(cx: &Ctx, part: PartId, net: NetId) -> bool {
 
 /// Whether one part besides the connector takes or gives the net's current, so that all of it goes through both.
 /// Capacitors, test points, clamps and resistors too large to feed anything do not count; another connector may
-/// share the current.
+/// share the current. A mated connector passes it on to the other board, whose parts are on the same net.
 fn only_two_ends(cx: &Ctx, part: PartId, net: NetId) -> bool {
     let b = cx.board();
+    if cx.classes().get(part) == PartClass::Mated {
+        return false;
+    }
     let ends: BTreeSet<PartId> = net_pins(b, net)
         .map(|p| b.pin(p).part)
         .filter(|p| *p != part && cx.fitted(*p) && !bystander(cx, *p, net))
@@ -239,14 +305,17 @@ inventory::submit!(Registered(&Conn11));
 mod tests {
     #[test]
     fn contacts_above_their_rating() {
-        // J1 2 A in and back over one contact each at 1 A; J3 1.5 A from a motor driver over one contact. Right or not
-        // judged: J2 (2 A over two contacts each), J4 (the regulator's 2 A also feed U4), J5 (no rating)
+        // J1 2 A in and back over one contact each at 1 A; J3 1.5 A from a motor driver over one contact; J6 two
+        // supplies of 600 mA that come back over one ground contact. Right or not judged: J2 (2 A over two contacts
+        // each), J4 (the regulator's 2 A also feed U4), J5 (no rating), J7 (as J6, with two ground contacts),
+        // J8 (as J6, with the two supplies behind diodes into one regulator)
         let found = crate::testing::fingerprints(&super::Conn11, "conn-11_contact_current");
         assert_eq!(
             found,
             [
                 "CONN-11:net +12V_A|net GND|part J1",
-                "CONN-11:net /MOT_A|part J3"
+                "CONN-11:net /MOT_A|part J3",
+                "CONN-11:net GND|part J6",
             ],
             "{found:?}"
         );

@@ -23,6 +23,10 @@ cause = "WIRE-1"
 
 [[finding]]
 check = "IO-1"
+subjects = ["net /IN_ARRAY_DEAD", "pin U3.6"]
+
+[[finding]]
+check = "IO-1"
 subjects = ["net /IN_CAP_ONLY", "pin U2.3"]
 
 [[finding]]
@@ -49,6 +53,10 @@ subjects = ["net +3V3"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /ARRAY_END", "pin RN1.4"]
 
 [[finding]]
 check = "WIRE-1"

@@ -20,9 +20,9 @@
 
 **Example.** A motor current sampled at 1 kHz from a shunt amplifier while the bridge switches at 20 kHz: the reading wobbles at a few hertz from the beat of the PWM against the sampling clock. An RC at 300 Hz in front of the ADC, or sampling synchronised to the PWM, removes it.
 
-**How to check.** From each contact of a connector whose stated cable is at least `cable_min` (1 m), follow series resistors, inductors and ferrites and pass op-amps from input to output. Report the ADC inputs reached when no net of the way has a capacitor. An MCU pin counts when the schematic says that it is an analog input, or when an op-amp drives it. Other noisy sources (a motor, a sensor with RF pickup) and the corner frequency of a filter that is there are not judged.
+**How to check.** From each contact of a connector whose stated cable is at least `cable_min` (1 m), follow series resistors, inductors and ferrites and pass op-amps from input to output. Report the ADC inputs reached when no net of the way has a capacitor of at least `capacitor_min` (100 pF): a few picofarads against electrostatic discharge filter nothing at these frequencies. A capacitor without a readable value counts as a filter. An MCU pin counts when the schematic says that it is an analog input, or when an op-amp drives it. Other noisy sources (a motor, a sensor with RF pickup) and the corner frequency of a filter that is there are not judged.
 
-The default of `cable_min` is a chosen value, not a datasheet figure.
+The defaults of `cable_min` and `capacitor_min` are chosen values, not datasheet figures.
 
 **Fix.** An RC (or an active filter) with its corner below half the sample rate, sized for the attenuation needed at the noise frequency; synchronise sampling to known switching where possible.
 
@@ -37,6 +37,7 @@ Set them in the project file under `[checks."ANA-18"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `ANA-18.cable_min` | 1 m | the cable length from which it picks up noise worth a filter |
+| `ANA-18.capacitor_min` | 0.0000000001 F | the smallest capacitor that counts as a filter |
 
 ## Test schematics
 
@@ -55,6 +56,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: net /SENSOR_A, net /SENSOR_B, part U2
                             J1 cable length = 3 m (project ana-18_cable_filters.berc.toml connectors.J1.cable_length)
                             long cable = 1 m (derived ANA-18 default)
+                            smallest filter capacitor = 100 pF (derived ANA-18 default)
+                            fix: an RC in front of the ADC with its corner below half the sample rate
+                            input in1:de07300df5e8470f
+  suggestion ANA-18 #z9b    the signal of J6 reaches U3.1 (AIN0) with only C5 on the way, too small for a filter: the noise that 3 m of cable picks up above half the sample rate folds into the reading
+                            part J6, pin U3.1
+                            related: net /SENSOR_F, part C5
+                            J6 cable length = 3 m (project ana-18_cable_filters.berc.toml connectors.J6.cable_length)
+                            long cable = 1 m (derived ANA-18 default)
+                            smallest filter capacitor = 100 pF (derived ANA-18 default)
                             fix: an RC in front of the ADC with its corner below half the sample rate
                             input in1:de07300df5e8470f
 ```

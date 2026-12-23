@@ -51,7 +51,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```text
   suggestion DRAW-58 #b5v   4 joins by label between blocks; placed as proposed, 0 are left: U1 and J1 (RX, TX); U1 and J2 (EN, FAULT)
                             sheet /
-                            related: part J1, part J2, part U1
+                            related: net /EN, net /FAULT, net /RX, net /TX, part J1, part J2, part U1
                             fix: place the blocks side by side as `berc arrange draw-58_labels_between_blocks.kicad_sch` proposes and wire them
                             input in1:440026c1b117ec2b
 ```

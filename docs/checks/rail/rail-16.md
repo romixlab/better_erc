@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7 |
 
-**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data. **Folds in:** [`GND-5`](../gnd/gnd-5.md).
 
 <!-- berc:facts-end -->
 
