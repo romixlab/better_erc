@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The DE and ~RE pins of RS-485 transceivers, the pulls on their nets and inside the transceiver, what else drives the net, and the reset state of the controller's pin where the part data give it.
+**Looks at.** The DE and ~RE pins of RS-485 transceivers (bus pins `A` and `B`, or `D+` and `D-`), the pulls on their nets and inside the transceiver, what else drives the net, and the reset state of the controller's pin where the part data give it.
 
 **What it catches.** A DE or ~RE net that only an MCU, SoC or FPGA pin sets, with no resistor to ground or one that is too weak, or with a pull-up instead. A net with only ~RE on it is a warning: the receiver goes deaf, but the bus stays free. A pull-down on the board or in the transceiver counts when it is `max_inner_pull` or stronger, and so does one of no stated strength. The default of 100 kΩ is a chosen value: ten times the 10 kΩ that the THVD1450 datasheet recommends at most.
 

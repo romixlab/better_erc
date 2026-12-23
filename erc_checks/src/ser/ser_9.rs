@@ -51,7 +51,7 @@ impl Check for Ser9 {
         &META
     }
 
-    /// The A and B lines of each RS-485 transceiver, over chokes, fuses and small series resistors to a connector the
+    /// The A and B (or D+ and D-) lines of each RS-485 transceiver, over chokes, fuses and small series resistors to a connector the
     /// project states as a bus end, with no termination between them: neither a resistor or two halves, nor one behind
     /// a switch, jumper, relay, header or transistor, nor one inside the transceiver. A fixed one on
     /// a node the project states in the middle is a warning. On a bus that leaves the board
@@ -106,7 +106,8 @@ mod tests {
     #[test]
     fn bus_ends() {
         // Right: J9 has two 240 Ω in parallel, J12 a termination behind a jumper, U13 one inside. Wrong: J14 has 120 Ω in the middle. Suggestions: 120 Ω on
-        // J10 and 60 Ω on J11, whose place is not stated
+        // J10 and 60 Ω on J11, whose place is not stated. U15 and U16 name their lines D+ and D-: J15 has no termination,
+        // J16 has 120 Ω
         let found = crate::testing::fingerprints(&super::Ser9, "ser-9_rs485_termination");
         assert_eq!(
             found,
@@ -114,6 +115,7 @@ mod tests {
                 "SER-9:part J10|part R101|part U10",
                 "SER-9:part J11|part R111|part U11",
                 "SER-9:part J14|part R141|part U14",
+                "SER-9:part J15|part U15",
                 "SER-9:part J1|part U1",
                 "SER-9:part J5|part U5",
             ],

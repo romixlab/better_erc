@@ -61,8 +61,8 @@ impl Check for Ser20 {
 
     /// The connectors that say RS-232, and the 9-pin D-subs whose pins 2 and 3 go to pins of one MCU that can be the TX
     /// and RX of one UART: contacts wired to the MCU directly or over resistors, ferrites, fuses and ties. A series
-    /// resistor large enough to protect the pin, one with a clamp diode behind it, and a connector that says TTL or
-    /// CMOS are left alone.
+    /// resistor large enough to protect the pin, one with a clamp diode behind it, and a connector that says TTL, CMOS or
+    /// RS-485 are left alone.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -113,12 +113,12 @@ fn words(cx: &Ctx, part: PartId) -> Vec<String> {
     .collect()
 }
 
-/// What kind of RS-232 port a connector's words make it; none for one that states logic levels
+/// What kind of RS-232 port a connector's words make it; none for one that states logic levels or RS-485
 fn port(cx: &Ctx, connector: PartId) -> Option<Port> {
     port_of(&words(cx, connector))
 }
 
-/// Whether a connector is a 9-pin D-sub that does not say RS-232
+/// Whether a connector is a 9-pin D-sub that says neither RS-232 nor RS-485
 pub(super) fn is_de9(cx: &Ctx, connector: PartId) -> bool {
     port(cx, connector) == Some(Port::De9)
 }
@@ -146,6 +146,11 @@ fn port_of(words: &[String]) -> Option<Port> {
         || ["RS", "EIA", "TIA"].iter().any(|p| has(&[*p, "232"]));
     if named {
         return Some(Port::Named);
+    }
+    let rs485 = ["RS485", "EIA485", "TIA485"].iter().any(|p| starts(p))
+        || ["RS", "EIA", "TIA"].iter().any(|p| has(&[*p, "485"]));
+    if rs485 {
+        return None;
     }
     let de9 = ["DE9", "DB9", "DSUB9", "SUBD9"].iter().any(|p| starts(p))
         || has(&["DE", "9"])
@@ -278,7 +283,7 @@ mod tests {
     #[test]
     fn ports_without_a_transceiver() {
         // J1 is a DE-9 behind 1 kΩ, J3 a terminal block marked RS-232. Right: J2 behind a transceiver, J4 a DE-9 with
-        // no UART, J5 marked TTL, J6 behind 22 kΩ
+        // no UART, J5 marked TTL, J6 behind 22 kΩ, J7 a DE-9 marked RS485
         let found = crate::testing::fingerprints(&Ser20, "ser-20_rs232_into_mcu");
         assert_eq!(
             found,
@@ -305,10 +310,17 @@ mod tests {
         ] {
             assert!(port(text) == Some(Port::De9), "{text}");
         }
-        for text in ["RS-232", "DE9 RS232", "Conn_01x03 EIA-232"] {
+        for text in ["RS-232", "DE9 RS232", "Conn_01x03 EIA-232", "DE9 RS232 RS485"] {
             assert!(port(text) == Some(Port::Named), "{text}");
         }
-        for text in ["Conn_01x09", "RS232 TTL", "DB90", "RS-485"] {
+        for text in [
+            "Conn_01x09",
+            "RS232 TTL",
+            "DB90",
+            "RS-485",
+            "DE9 RS485",
+            "DB9 RS-485 socket",
+        ] {
             assert!(port(text).is_none(), "{text}");
         }
     }

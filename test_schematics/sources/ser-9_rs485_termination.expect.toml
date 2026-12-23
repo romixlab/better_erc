@@ -47,6 +47,10 @@ subjects = ["net +3V3", "part U14"]
 
 [[finding]]
 check = "DEC-7"
+subjects = ["net +3V3", "part U16"]
+
+[[finding]]
+check = "DEC-7"
 subjects = ["net +3V3", "part U2"]
 
 [[finding]]
@@ -114,6 +118,16 @@ cause = "WIRE-1"
 [[finding]]
 check = "IO-1"
 subjects = ["net /TX14", "pin U14.4"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /TX15", "pin U15.4"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /TX16", "pin U16.4"]
 cause = "WIRE-1"
 
 [[finding]]
@@ -190,6 +204,10 @@ subjects = ["part J14", "part R141", "part U14"]
 
 [[finding]]
 check = "SER-9"
+subjects = ["part J15", "part U15"]
+
+[[finding]]
+check = "SER-9"
 subjects = ["part J5", "part U5"]
 
 [[finding]]
@@ -215,6 +233,14 @@ subjects = ["part U13", "pin U13.1", "pin U13.4", "pin U13.7"]
 [[finding]]
 check = "TEST-1"
 subjects = ["part U14", "pin U14.1", "pin U14.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U15", "pin U15.1", "pin U15.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U16", "pin U16.1", "pin U16.4"]
 
 [[finding]]
 check = "TEST-1"
@@ -290,6 +316,14 @@ subjects = ["net /RX14", "pin U14.1"]
 
 [[finding]]
 check = "WIRE-1"
+subjects = ["net /RX15", "pin U15.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /RX16", "pin U16.1"]
+
+[[finding]]
+check = "WIRE-1"
 subjects = ["net /RX2", "pin U2.1"]
 
 [[finding]]
@@ -343,6 +377,14 @@ subjects = ["net /TX13", "pin U13.4"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /TX14", "pin U14.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /TX15", "pin U15.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /TX16", "pin U16.4"]
 
 [[finding]]
 check = "WIRE-1"

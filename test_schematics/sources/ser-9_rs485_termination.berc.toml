@@ -24,3 +24,9 @@ bus_end = true
 
 [connectors.J14]
 bus_end = false
+
+[connectors.J15]
+bus_end = true
+
+[connectors.J16]
+bus_end = true
