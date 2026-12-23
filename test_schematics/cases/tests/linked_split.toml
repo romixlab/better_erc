@@ -5,8 +5,8 @@
 # more and a finding less fail the test.
 
 [causes]
-untraced = { gap = "erc_checks/src/usb/usb_8.rs: quiet for a reason not found by reading." }
 part-order = { right = "The same fault is reported on another part, or on the nets at the other end of the link: the check goes by the order of the parts, and the parts of the second board come last." }
+stacked-pins = { right = "Two pins drawn at one point are one open pin only where the drawing says so, and the joined system has none. TEST-1 leaves them out; WIRE-8 reports them, it reads each board with its own drawing." }
 
 [[lost]]
 check = "DEC-7"
@@ -61,9 +61,9 @@ cause = "part-order"
 hs-12_lane_directions = 1
 
 [[lost]]
-check = "USB-8"
-cause = "untraced"
+check = "TEST-1"
+cause = "stacked-pins"
 [lost.small]
-usb-20_dead_battery = 1
+wire-8_open_pins = 1
 [lost.large]
-usb-20_dead_battery = 1
+wire-8_open_pins = 1
