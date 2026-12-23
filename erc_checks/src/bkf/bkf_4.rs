@@ -1,6 +1,6 @@
 //! `BKF-4` Backfeed through MOSFETs in DC-DC converters
 
-use super::bkf_4_power_path::reversed;
+use super::bkf_4_power_path::{Reversed, reversed};
 use super::bkf_4_reverse::{backfed, finding, stated};
 use crate::meta::*;
 use crate::text::designators;
@@ -41,16 +41,18 @@ impl Check for Bkf4 {
 
     /// Three kinds of path from a rail that is on into one that is off, with something on the latter: the inductor and
     /// high-side switch of a buck converter, a load switch that passes current back by its part data, and the body
-    /// diode of a MOSFET between two rails. Then the power-path MOSFETs with source and drain swapped.
+    /// diode of a MOSFET between two rails. Then the power-path MOSFETs with source and drain swapped, which
+    /// the third kind leaves out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let converters = cx.power_tree().converters.iter();
         let mut out: Vec<Finding> = converters.filter_map(|c| through(cx, c)).collect();
+        let swapped = reversed(cx, &META);
         out.extend(
-            switches(cx)
+            switches(cx, &swapped)
                 .iter()
                 .filter_map(|((on, off), parts)| through_switch(cx, *off, *on, parts)),
         );
-        out.extend(reversed(cx, &META));
+        out.extend(swapped.into_iter().map(|r| r.finding));
         out
     }
 }
@@ -88,13 +90,16 @@ fn through(cx: &Ctx, c: &Converter) -> Option<Finding> {
     ))
 }
 
-/// The MOSFETs between two rails, by the anode and the cathode net of their body diodes
-fn switches(cx: &Ctx) -> BTreeMap<(NetId, NetId), BTreeSet<PartId>> {
+/// The MOSFETs between two rails, by the anode and the cathode net of their body diodes, without the `swapped` ones
+fn switches(cx: &Ctx, swapped: &[Reversed]) -> BTreeMap<(NetId, NetId), BTreeSet<PartId>> {
     let mut out: BTreeMap<(NetId, NetId), BTreeSet<PartId>> = BTreeMap::new();
     for edge in &cx.conduction().edges {
         if edge.element == Element::BodyDiode
             && cx.power().is_rail(edge.a)
             && cx.power().is_rail(edge.b)
+            && !swapped
+                .iter()
+                .any(|r| r.part == edge.part && r.nets == (edge.a, edge.b))
         {
             out.entry((edge.a, edge.b)).or_default().insert(edge.part);
         }
@@ -134,6 +139,21 @@ mod tests {
                 "BKF-4:net +VBAT_P|net +VSYS_P|part Q2",
             ],
             "{found:?}"
+        );
+    }
+
+    #[test]
+    fn a_swapped_mosfet_is_reported_once() {
+        // J2 may be absent while J1 holds +VSYS up: a live output as well, but the fix is to swap source and drain
+        let report = crate::testing::report_with(
+            &super::Bkf4,
+            "bkf-4_swapped_input",
+            &crate::RunOptions::default(),
+        );
+        let messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        assert!(
+            matches!(messages[..], [m] if m.contains("source and drain are swapped")),
+            "{messages:?}"
         );
     }
 }
