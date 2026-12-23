@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Fixed
+
+- `IMP-13`: Sheets in files outside the project's folder (`../shared/usb.kicad_sch`) are read.
+
 ## [0.20.1] - 2026-12-23
 
 ### Fixed
