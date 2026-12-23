@@ -1,11 +1,14 @@
 //! Checks that go quiet over a link between boards (NET-13). Each test schematic is split into two boards whose
-//! cut nets meet in a pair of connectors, every check runs on both forms, and a finding that only the whole board
-//! has fails the test unless `linked_split.toml` allows it with a reason. Findings that only the halves have do not
-//! count: the added connectors bring their own. Checks that the engine runs on each board alone are left out, a
-//! half has no drawing and no layout.
+//! cut nets meet in a pair of connectors, and the checks run on both forms. The findings that only the whole board
+//! has must be the ones `linked_split.toml` lists with their cause: one more fails the test, and so does one less.
+//! Findings that only the halves have do not count: the added connectors bring their own. Checks that the engine
+//! runs on each board alone are left out, a half has no drawing and no layout.
+//!
+//! Each check runs on the schematics named after it. With [`FULL`] set every check runs on every schematic, which
+//! takes minutes.
 
 use erc_cases::{Case, cases, sources};
-use erc_checks::{CheckMeta, Config, Finding, Need, Report, registered, run};
+use erc_checks::{Check, CheckMeta, Config, Finding, Need, Report, registered, run_with};
 use erc_model::system::net_name;
 use erc_model::{
     Board, BoardId, BoardLink, Design, EcadPinType, Fact, Facts, Field, LabelId, LinkMap, Net,
@@ -14,6 +17,10 @@ use erc_model::{
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+/// The environment variable that has every check run on every schematic
+const FULL: &str = "BERC_LINKED_FULL";
 
 /// The second board's name, and with it the prefix of its names in the system
 const SECOND: &str = "second-half";
@@ -22,8 +29,7 @@ const SECOND: &str = "second-half";
 const CONNECTOR: &str = "J9001";
 
 /// Which parts go to the second board
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "lowercase")]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Split {
     /// The parts with one or two pins: pull-ups, capacitors and series parts away from the chips they serve
     Small,
@@ -31,24 +37,43 @@ enum Split {
     Large,
 }
 
+/// `linked_split.toml`
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct AllowedFile {
-    #[serde(default)]
-    allowed: Vec<Allowed>,
+struct KnownFile {
+    causes: BTreeMap<String, Cause>,
+    lost: Vec<Known>,
 }
 
-/// A check whose findings the halves may lack
+/// Why findings are lost
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Cause {
+    /// The linked boards rightly have another finding
+    Right(String),
+    /// A fault in the code it names
+    Gap(String),
+}
+
+/// The findings of one check that the halves lack
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Allowed {
+struct Known {
     check: String,
-    /// `None`: both splits
-    split: Option<Split>,
-    /// Empty: every case
+    /// A key of `causes`
+    cause: String,
+    /// How many each schematic loses
     #[serde(default)]
-    cases: Vec<String>,
-    reason: String,
+    small: BTreeMap<String, usize>,
+    #[serde(default)]
+    large: BTreeMap<String, usize>,
+}
+
+/// One schematic to split, with the checks to run and those of them to compare
+struct Job {
+    case: Case,
+    checks: Vec<&'static dyn Check>,
+    compared: BTreeSet<&'static str>,
 }
 
 /// One half, and the whole board's item behind each of its own; the added connector and its pins come last and
@@ -61,8 +86,8 @@ struct Half {
     labels: Vec<LabelId>,
 }
 
-/// A finding without its board: the check and the whole board's subjects, a drawn item with its name
-type Key = (String, BTreeSet<(Subject, String)>);
+/// The whole board's subjects of a finding, a drawn item with its name
+type Subjects = BTreeSet<(Subject, String)>;
 
 /// Whether the engine runs the check on each board alone, by its category, its id or the drawing data it needs
 fn on_each_board(meta: &CheckMeta) -> bool {
@@ -338,16 +363,33 @@ fn whole_subject(halves: &[Half; 2], subject: Subject) -> Option<Subject> {
     })
 }
 
-fn key(finding: &Finding, whole: impl Fn(Subject) -> Option<Subject>) -> Key {
+/// The subjects of a finding by the whole board's items; those of the added connectors are left out
+fn subjects(finding: &Finding, whole: impl Fn(Subject) -> Option<Subject>) -> Subjects {
+    let prefix = format!("{SECOND}/");
     let subjects = finding.subjects.iter().filter_map(|s| {
         let name = if s.kind == "item" {
-            s.name.as_str()
+            s.name.strip_prefix(&prefix).unwrap_or(&s.name)
         } else {
             ""
         };
         Some((whole(s.subject)?, name.to_owned()))
     });
-    (finding.check.clone(), subjects.collect())
+    subjects.collect()
+}
+
+/// The findings of `report` as (check, subjects), once more for each overlapping check folded into one
+fn told(
+    report: &Report,
+    whole: impl Fn(Subject) -> Option<Subject>,
+) -> BTreeMap<String, Vec<Subjects>> {
+    let mut out: BTreeMap<String, Vec<Subjects>> = BTreeMap::new();
+    for f in findings(report) {
+        let subjects = subjects(f, &whole);
+        for check in std::iter::once(&f.check).chain(&f.also) {
+            out.entry(check.clone()).or_default().push(subjects.clone());
+        }
+    }
+    out
 }
 
 fn findings(report: &Report) -> impl Iterator<Item = &Finding> {
@@ -370,8 +412,10 @@ fn instead(split: &Report, check: &str) -> String {
     }
 }
 
-/// The findings only the whole board has, each with its check; `None` when the case cannot be split
-fn lost(case: &Case, split: Split, alone: &BTreeSet<&str>) -> Option<Vec<(String, String)>> {
+/// The findings only the whole board has, each with its check; `None` when the case cannot be split. A finding of the
+/// halves with more subjects says it too: a half without a drawing lists the pins of two findings in one.
+fn lost(job: &Job, split: Split) -> Option<Vec<(String, String)>> {
+    let case = &job.case;
     let name = &case.name;
     let imported = case.import().unwrap_or_else(|e| panic!("{name}: {e}"));
     let mut opts = case.options().unwrap_or_else(|e| panic!("{name}: {e}"));
@@ -383,16 +427,20 @@ fn lost(case: &Case, split: Split, alone: &BTreeSet<&str>) -> Option<Vec<(String
         return None;
     }
     let (halves, design) = halves(whole, split, &opts.config)?;
-    let single = run(&imported.design, &opts).unwrap_or_else(|e| panic!("{name}: {e}"));
+    let single =
+        run_with(&job.checks, &imported.design, &opts).unwrap_or_else(|e| panic!("{name}: {e}"));
     rename_nets(&mut opts.config, &halves);
-    let linked = run(&design, &opts).unwrap_or_else(|e| panic!("{name}, split: {e}"));
-    let kept: BTreeSet<Key> = findings(&linked)
-        .map(|f| key(f, |s| whole_subject(&halves, s)))
-        .collect();
-    let gone: BTreeMap<Key, &Finding> = findings(&single)
-        .filter(|f| !alone.contains(f.check.as_str()))
-        .map(|f| (key(f, Some), f))
-        .filter(|(k, _)| !kept.contains(k))
+    let linked =
+        run_with(&job.checks, &design, &opts).unwrap_or_else(|e| panic!("{name}, split: {e}"));
+    let told = told(&linked, |s| whole_subject(&halves, s));
+    let kept = |check: &str, subjects: &Subjects| {
+        told.get(check)
+            .is_some_and(|of| of.iter().any(|t| subjects.is_subset(t)))
+    };
+    let gone: BTreeMap<(&str, Subjects), &Finding> = findings(&single)
+        .filter(|f| job.compared.contains(f.check.as_str()))
+        .map(|f| ((f.check.as_str(), subjects(f, Some)), f))
+        .filter(|((check, subjects), _)| !kept(check, subjects))
         .collect();
     let line = |f: &Finding| {
         let subjects = f.subject_names().join(", ");
@@ -402,63 +450,137 @@ fn lost(case: &Case, split: Split, alone: &BTreeSet<&str>) -> Option<Vec<(String
     Some(gone.values().map(|f| (f.check.clone(), line(f))).collect())
 }
 
-fn compare(split: Split) {
-    let file: AllowedFile =
+/// The schematics with the checks to run on them: with `full` all, else the check a schematic is named after with
+/// those that may fold its findings into theirs
+fn jobs(full: bool) -> Vec<Job> {
+    let mut checks = registered();
+    checks.retain(|c| !on_each_board(c.meta()));
+    let cases = cases(&sources()).expect("the test schematics are listed");
+    let job = |case: Case| {
+        let id = case.id();
+        let checks: Vec<&'static dyn Check> = checks
+            .iter()
+            .copied()
+            .filter(|c| full || c.meta().id == id || c.meta().overlaps.contains(&id.as_str()))
+            .collect();
+        let compared: BTreeSet<&'static str> = checks
+            .iter()
+            .map(|c| c.meta().id)
+            .filter(|c| full || *c == id)
+            .collect();
+        (!compared.is_empty()).then_some(Job {
+            case,
+            checks,
+            compared,
+        })
+    };
+    cases.into_iter().filter_map(job).collect()
+}
+
+/// [`lost`] of each job, in their order, on every core
+fn all_lost(jobs: &[Job], split: Split) -> Vec<Option<Vec<(String, String)>>> {
+    let next = AtomicUsize::new(0);
+    let work = || {
+        let mut done = Vec::new();
+        loop {
+            let i = next.fetch_add(1, Ordering::Relaxed);
+            let Some(job) = jobs.get(i) else {
+                return done;
+            };
+            done.push((i, lost(job, split)));
+        }
+    };
+    let threads = std::thread::available_parallelism().map_or(1, usize::from);
+    let mut out: Vec<_> = std::thread::scope(|scope| {
+        let workers: Vec<_> = (0..threads).map(|_| scope.spawn(work)).collect();
+        workers
+            .into_iter()
+            .flat_map(|w| match w.join() {
+                Ok(done) => done,
+                Err(panic) => std::panic::resume_unwind(panic),
+            })
+            .collect()
+    });
+    out.sort_by_key(|(i, _)| *i);
+    out.into_iter().map(|(_, lost)| lost).collect()
+}
+
+/// How many findings each check is known to lose on each schematic
+fn known(split: Split) -> BTreeMap<(String, String), usize> {
+    let file: KnownFile =
         toml::from_str(include_str!("linked_split.toml")).expect("linked_split.toml parses");
-    let allowed: Vec<&Allowed> = file
-        .allowed
-        .iter()
-        .filter(|a| a.split.is_none_or(|s| s == split))
-        .collect();
-    let checks = registered();
-    let alone: BTreeSet<&str> = checks
-        .iter()
-        .map(|c| c.meta())
-        .filter(|m| on_each_board(m))
-        .map(|m| m.id)
-        .collect();
-    let mut by_check: BTreeMap<String, Vec<String>> = BTreeMap::new();
-    let mut used = BTreeSet::new();
-    let mut compared = 0;
-    for case in cases(&sources()).expect("the test schematics are listed") {
-        let Some(lost) = lost(&case, split, &alone) else {
-            continue;
+    for (name, cause) in &file.causes {
+        let (Cause::Right(why) | Cause::Gap(why)) = cause;
+        assert!(!why.trim().is_empty(), "cause {name} has no text");
+    }
+    let mut out = BTreeMap::new();
+    for Known {
+        check,
+        cause,
+        small,
+        large,
+    } in file.lost
+    {
+        assert!(
+            file.causes.contains_key(&cause),
+            "{check}: no cause {cause}"
+        );
+        let counts = match split {
+            Split::Small => small,
+            Split::Large => large,
         };
-        compared += 1;
-        for (check, line) in lost {
-            let entry = allowed.iter().position(|a| {
-                a.check == check && (a.cases.is_empty() || a.cases.contains(&case.name))
-            });
-            match entry {
-                Some(i) => {
-                    used.insert(i);
-                }
-                None => by_check.entry(check).or_default().push(line),
-            }
+        for (case, count) in counts {
+            let before = out.insert((check.clone(), case.clone()), count);
+            assert!(before.is_none(), "{check} on {case} is listed twice");
         }
     }
+    out
+}
+
+fn compare(split: Split) {
+    let full = std::env::var_os(FULL).is_some();
+    let known = known(split);
+    let jobs = jobs(full);
+    let lost = all_lost(&jobs, split);
+    let compared = lost.iter().flatten().count();
     assert!(compared > 0, "no test schematic could be split");
+    let mut found: BTreeMap<(String, String), Vec<String>> = BTreeMap::new();
+    for (job, lost) in jobs.iter().zip(lost) {
+        for (check, line) in lost.into_iter().flatten() {
+            let key = (check, job.case.name.clone());
+            found.entry(key).or_default().push(line);
+        }
+    }
     let mut out = String::new();
-    for (check, lines) in &by_check {
-        writeln!(out, "{check} ({})", lines.len()).expect("a String takes any text");
+    for ((check, case), lines) in &found {
+        let expected = known.get(&(check.clone(), case.clone())).copied();
+        if expected == Some(lines.len()) {
+            continue;
+        }
+        let expected = expected.unwrap_or(0);
+        writeln!(
+            out,
+            "{check} on {case}: {} lost, {expected} known",
+            lines.len()
+        )
+        .expect("a String takes any text");
         for line in lines {
             writeln!(out, "  {line}").expect("a String takes any text");
         }
     }
-    for (i, a) in allowed.iter().enumerate() {
-        if a.reason.trim().is_empty() {
-            writeln!(out, "{}: allowed without a reason", a.check)
-                .expect("a String takes any text");
-        }
-        // An entry for both splits may be needed by the other one only
-        if a.split.is_some() && !used.contains(&i) {
-            writeln!(out, "{}: allowed, but nothing is lost", a.check)
+    for ((check, case), expected) in &known {
+        let ran = full
+            || jobs
+                .iter()
+                .any(|j| j.case.name == *case && j.compared.contains(check.as_str()));
+        if ran && !found.contains_key(&(check.clone(), case.clone())) {
+            writeln!(out, "{check} on {case}: none lost, {expected} known")
                 .expect("a String takes any text");
         }
     }
     assert!(
         out.is_empty(),
-        "{split:?}: of {compared} schematics split, findings only the whole board has:\n{out}"
+        "{split:?}: of {compared} schematics split, findings only the whole board has, against linked_split.toml:\n{out}"
     );
 }
 
