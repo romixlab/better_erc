@@ -1,8 +1,8 @@
 //! `I2C-8` Pull-up too weak for the bus speed
 
 use super::i2c_capacitance::{
-    BUS_SPEED, CABLE_CAPACITANCE, Mode, PIN_CAPACITANCE, TRACE_CAPACITANCE, assumed, breakdown,
-    estimate, mode, picofarads,
+    BUS_SPEED, CABLE_CAPACITANCE, LOW_MAX, Mode, Network, PIN_CAPACITANCE, TRACE_CAPACITANCE,
+    assumed, breakdown, mode, networks, picofarads,
 };
 use super::{lines, names, ohms, shown};
 use crate::io::net_pulls;
@@ -11,7 +11,7 @@ use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::part_on_net;
 use erc_analysis::i2c::{BusIdx, I2cBus, PullUp, rail_goes_nowhere};
-use erc_analysis::i2c_capacitance::LineCapacitance;
+use erc_analysis::i2c_capacitance::{LineCapacitance, SegmentCapacitance};
 use erc_analysis::value::format_si;
 use erc_model::{NetId, PartId, Unit};
 use std::collections::BTreeSet;
@@ -37,7 +37,7 @@ static META: CheckMeta = CheckMeta {
 /// The 30 % to 70 % rise time of an RC edge in units of RC: ln(0.7 / 0.3)
 const RISE_PER_RC: f64 = 0.8473;
 
-/// A line of a segment with what decides its rise time
+/// A line with what decides its rise time
 struct LineRise {
     name: &'static str,
     /// Every pull-up on the line
@@ -53,66 +53,167 @@ impl LineRise {
     }
 }
 
+/// The pull-ups of a direct segment, or of every segment that pass transistors join, against its capacitance
+struct Pulled {
+    buses: BTreeSet<BusIdx>,
+    pairs: Vec<(BusIdx, PullUp)>,
+    /// SCL and SDA
+    lines: [LineRise; 2],
+}
+
+impl Pulled {
+    /// `None` without a pull-up pair, with a pair that goes nowhere or to a ground, and with a pull-up whose value
+    /// does not read: other checks' findings
+    fn of(cx: &Ctx, buses: BTreeSet<BusIdx>, capacitance: SegmentCapacitance) -> Option<Self> {
+        let pairs = cx.i2c().pull_ups(&buses);
+        let dead = |pu: &PullUp| {
+            cx.power().is_ground(pu.rail) || rail_goes_nowhere(cx.board(), cx.classes(), pu)
+        };
+        if pairs.is_empty() || pairs.iter().any(|(_, pu)| dead(pu)) {
+            return None;
+        }
+        let scl = pull_ups(cx, &buses, |b| b.scl, |pu| pu.scl);
+        let sda = pull_ups(cx, &buses, |b| b.sda, |pu| pu.sda);
+        Some(Self {
+            lines: [
+                LineRise {
+                    name: "SCL",
+                    ohms: parallel(cx, &scl)?,
+                    pull_ups: scl,
+                    capacitance: capacitance.scl,
+                },
+                LineRise {
+                    name: "SDA",
+                    ohms: parallel(cx, &sda)?,
+                    pull_ups: sda,
+                    capacitance: capacitance.sda,
+                },
+            ],
+            buses,
+            pairs,
+        })
+    }
+
+    /// The lines that rise too slowly for `mode`
+    fn slow(&self, mode: &Mode) -> Vec<&LineRise> {
+        self.lines
+            .iter()
+            .filter(|l| l.rise_time() > mode.rise_max)
+            .collect()
+    }
+
+    /// The voltage of the highest rail the pairs pull to; `None` when one is not known
+    fn volts(&self, cx: &Ctx) -> Option<f64> {
+        self.pairs
+            .iter()
+            .map(|(_, pu)| cx.power_tree().volts(pu.rail))
+            .try_fold(0.0, |most: f64, v| Some(most.max(v?)))
+    }
+
+    /// The current in amperes that a device sinks for these pull-ups when it holds the line `line` low
+    fn current(&self, cx: &Ctx, line: usize) -> Option<f64> {
+        Some((self.volts(cx)? - LOW_MAX).max(0.0) / self.lines[line].ohms)
+    }
+}
+
+/// The least resistance of a line's pull-ups in parallel that every device still pulls low
+enum Least {
+    Ohms(f64),
+    /// The pull-ups on the other side of the pass transistors take all the current a device can sink
+    NoCurrentLeft,
+    /// A rail whose voltage is not known
+    Unknown,
+}
+
+impl Least {
+    /// For the pull-ups of `pulled` in `mode`, with the pull-ups `others` behind pass transistors, whose current the
+    /// same device sinks
+    fn of(cx: &Ctx, pulled: &Pulled, others: &[&Pulled], mode: &Mode) -> Self {
+        let taken = |line: usize| {
+            others
+                .iter()
+                .map(|o| o.current(cx, line))
+                .sum::<Option<f64>>()
+        };
+        let (Some(volts), Some(scl), Some(sda)) = (pulled.volts(cx), taken(0), taken(1)) else {
+            return Self::Unknown;
+        };
+        let left = mode.sink - scl.max(sda);
+        if left > 0.0 {
+            Self::Ohms((volts - LOW_MAX).max(0.0) / left)
+        } else {
+            Self::NoCurrentLeft
+        }
+    }
+}
+
 impl Check for I2c8 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
     /// Direct segments (buses joined by ties) with a line that all its pull-ups in parallel raise too slowly for
-    /// `i2c.bus_speed`. A segment without a pull-up pair, with a pair that goes nowhere or to a ground, or with a
-    /// pull-up whose value does not read is another check's.
+    /// `i2c.bus_speed`. Pass transistors join the segments on their sides while a line is low, so where no segment is
+    /// slow alone, all their pull-ups are held against all their capacitance. That finds a side without pull-ups,
+    /// whose capacitance the other side's have to charge.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let i2c = cx.i2c();
         let mode = mode(cx, &META);
-        let mut out = Vec::new();
-        for segment in &i2c.direct_segments {
-            let pairs = i2c.pull_ups(segment);
-            if pairs.is_empty()
-                || pairs.iter().any(|(_, pu)| {
-                    cx.power().is_ground(pu.rail) || rail_goes_nowhere(cx.board(), cx.classes(), pu)
-                })
-            {
-                continue;
-            }
-            let c = estimate(cx, &META, segment);
-            let scl = pull_ups(cx, segment, |b| b.scl, |pu| pu.scl);
-            let sda = pull_ups(cx, segment, |b| b.sda, |pu| pu.sda);
-            let (Some(scl_ohms), Some(sda_ohms)) = (parallel(cx, &scl), parallel(cx, &sda)) else {
-                continue;
-            };
-            let mut slow = vec![
-                LineRise {
-                    name: "SCL",
-                    pull_ups: scl,
-                    ohms: scl_ohms,
-                    capacitance: c.scl,
-                },
-                LineRise {
-                    name: "SDA",
-                    pull_ups: sda,
-                    ohms: sda_ohms,
-                    capacitance: c.sda,
-                },
-            ];
-            slow.retain(|l| l.rise_time() > mode.rise_max);
-            if !slow.is_empty() {
-                out.push(finding(cx, segment, &pairs, &slow, &mode));
-            }
-        }
-        out
+        networks(cx, &META)
+            .iter()
+            .flat_map(|n| on_network(cx, n, &mode))
+            .collect()
     }
 }
 
-/// The finding on the slow lines of a segment. Its subjects are the pulled-up buses and the slow lines' pull-ups:
-/// `I2C-9`'s on the same pull-ups, which then folds into this one.
+/// The findings on the segments of a network, or the one on all of them together
+fn on_network(cx: &Ctx, network: &Network, mode: &Mode) -> Vec<Finding> {
+    let sides: Vec<Pulled> = network
+        .sides
+        .iter()
+        .filter_map(|s| Pulled::of(cx, s.segment.clone(), s.capacitance.clone()))
+        .collect();
+    let alone: Vec<Finding> = sides
+        .iter()
+        .enumerate()
+        .filter(|(_, side)| !side.slow(mode).is_empty())
+        .map(|(at, side)| {
+            let others: Vec<&Pulled> = sides
+                .iter()
+                .enumerate()
+                .filter(|(other, _)| *other != at)
+                .map(|(_, o)| o)
+                .collect();
+            let least = Least::of(cx, side, &others, mode);
+            finding(cx, side, &BTreeSet::new(), &least, mode)
+        })
+        .collect();
+    if !alone.is_empty() || network.sides.len() < 2 {
+        return alone;
+    }
+    network
+        .capacitance()
+        .and_then(|c| Pulled::of(cx, network.buses(), c))
+        .filter(|all| !all.slow(mode).is_empty())
+        .map(|all| {
+            let least = Least::of(cx, &all, &[], mode);
+            finding(cx, &all, &network.through, &least, mode)
+        })
+        .into_iter()
+        .collect()
+}
+
+/// The finding on the slow lines of `pulled`. Its subjects are the pulled-up buses and the slow lines' pull-ups:
+/// `I2C-9`'s on the same pull-ups, which then folds into this one. `through` are the pass transistors when it is on
+/// all segments they join.
 fn finding(
     cx: &Ctx,
-    segment: &BTreeSet<BusIdx>,
-    pairs: &[(BusIdx, PullUp)],
-    slow: &[LineRise],
+    pulled: &Pulled,
+    through: &BTreeSet<PartId>,
+    least: &Least,
     mode: &Mode,
 ) -> Finding {
     let i2c = cx.i2c();
+    let slow = pulled.slow(mode);
     let resistors: BTreeSet<PartId> = slow
         .iter()
         .flat_map(|l| l.pull_ups.iter().copied())
@@ -128,14 +229,23 @@ fn finding(
             )
         })
         .collect();
+    let joined = if through.is_empty() {
+        String::new()
+    } else {
+        format!(
+            ", joined while a line is low by the pass transistors of {}",
+            designators(cx, through.iter().copied())
+        )
+    };
     let mut f = cx
         .finding(&META)
-        .nets(pairs.iter().flat_map(|(i, _)| lines(&i2c.buses[*i])))
+        .nets(pulled.pairs.iter().flat_map(|(i, _)| lines(&i2c.buses[*i])))
         .parts(resistors.iter().copied())
-        .related_nets(segment.iter().flat_map(|i| lines(&i2c.buses[*i])))
+        .related_nets(pulled.buses.iter().flat_map(|i| lines(&i2c.buses[*i])))
+        .related_parts(through.iter().copied())
         .message(format!(
-            "I2C bus {}: pull-ups {} too weak for {}: an estimated {}, {} allowed",
-            names(cx, segment),
+            "I2C bus {}{joined}: pull-ups {} too weak for {}: an estimated {}, {} allowed",
+            names(cx, &pulled.buses),
             designators(cx, resistors.iter().copied()),
             mode.speed,
             edges.join(" and "),
@@ -147,7 +257,7 @@ fn finding(
             f = f.fact(&cx.board().part(*r).designator, shown(&v), src.clone());
         }
     }
-    for l in slow {
+    for l in &slow {
         f = f
             .related_parts(l.capacitance.capacitors.iter().copied())
             .fact(
@@ -157,7 +267,7 @@ fn finding(
             );
     }
     // The line with the most capacitance sets the pull-up both lines should have
-    let most = slow
+    let farads = slow
         .iter()
         .map(|l| l.capacitance.total())
         .fold(0.0, f64::max);
@@ -166,11 +276,32 @@ fn finding(
         mode.speed,
         cx.param_source(&META, BUS_SPEED.name),
     )
-    .fix(format!(
-        "pull-ups of at most {} per line, a slower bus, or a buffer that splits the capacitance (TI SLVA689)",
-        format_si((mode.rise_max / (RISE_PER_RC * most)).floor(), Unit::Ohm)
-    ))
+    .fix(advice(mode.rise_max / (RISE_PER_RC * farads), least, mode))
     .build()
+}
+
+/// What to change when a line needs at most `most` ohms: never a pull-up below the least one that every device still
+/// pulls low
+fn advice(most: f64, least: &Least, mode: &Mode) -> String {
+    const OTHERWISE: &str = "a slower bus, or a buffer that splits the capacitance (TI SLVA689)";
+    let sink = format_si(mode.sink, Unit::Ampere);
+    let at_most = format_si(most.floor(), Unit::Ohm);
+    match least {
+        Least::Ohms(least) if least.ceil() <= most.floor() => format!(
+            "pull-ups of {} to {at_most} per line in parallel, {OTHERWISE}",
+            format_si(least.ceil(), Unit::Ohm)
+        ),
+        Least::Ohms(least) => format!(
+            "{OTHERWISE}. No pull-up will do: the edge needs at most {at_most} per line, and a device that sinks {sink} pulls no less than {} low (UM10204, 7.1)",
+            format_si(least.ceil(), Unit::Ohm)
+        ),
+        Least::NoCurrentLeft => format!(
+            "{OTHERWISE}. No stronger pull-up will do: those behind the pass transistors already take the {sink} a device sinks (UM10204, 7.1)"
+        ),
+        Least::Unknown => format!(
+            "pull-ups of at most {at_most} per line in parallel, {OTHERWISE}. How low they may go is not known without the voltage of their rail: a device sinks {sink} (UM10204, 7.1)"
+        ),
+    }
 }
 
 /// The pull-ups of one line of a segment: its buses' pairs, their redundant pull-ups, and any other resistor from the
@@ -216,20 +347,36 @@ inventory::submit!(Registered(&I2c8));
 
 #[cfg(test)]
 mod tests {
+    use super::{Least, Mode, advice};
     use crate::testing::{fingerprints, fingerprints_with, report_with, with_project};
-    use crate::{Confidence, RunOptions};
+    use crate::{Confidence, Finding, RunOptions};
 
     const CASE: &str = "i2c-8_weak_pull_ups";
+
+    /// The finding on the bus `name` and whatever is joined to it
+    fn on(name: &str) -> Finding {
+        let report = report_with(&super::I2c8, CASE, &with_project(CASE));
+        let start = format!("I2C bus {name}");
+        report
+            .findings
+            .into_iter()
+            .find(|f| f.message.starts_with(&start))
+            .expect("a finding on the bus")
+    }
 
     #[test]
     fn too_weak_at_400_khz() {
         // The project file sets 400k. /I2C1: 10 kΩ and 5 pins (50 pF), 424 ns. /I2C2: 2.2 kΩ and 5 pins, 93 ns.
-        // /I2C3: 10 kΩ and 2 pins, 169 ns. /I2C4: 22 kΩ and 2 pins, 373 ns
+        // /I2C3: 10 kΩ and 2 pins, 169 ns. /I2C4: 22 kΩ and 2 pins, 373 ns. /I2C5: 10 kΩ and 50 pF with /I2C6 behind
+        // Q1 and Q2, which has no pull-ups, 424 ns. /I2C7 and /I2C8 on Q3 and Q4 have 10 kΩ each, 254 and 169 ns.
+        // /I2C9: 2.2 kΩ and 380 pF, 708 ns
         assert_eq!(
             fingerprints(&super::I2c8, CASE),
             [
                 "I2C-8:net /SCL1|net /SDA1|part R1|part R2",
-                "I2C-8:net /SCL4|net /SDA4|part R7|part R8"
+                "I2C-8:net /SCL4|net /SDA4|part R7|part R8",
+                "I2C-8:net /SCL5|net /SDA5|part R10|part R9",
+                "I2C-8:net /SCL9|net /SDA9|part R15|part R16"
             ]
         );
         let report = report_with(&super::I2c8, CASE, &with_project(CASE));
@@ -241,6 +388,46 @@ mod tests {
             message.contains("SCL rises in 424 ns at 50 pF") && message.contains("300 ns allowed"),
             "{message}"
         );
+    }
+
+    #[test]
+    fn capacitance_behind_pass_transistors() {
+        let found = on("/I2C5");
+        assert!(
+            found.message.contains("pass transistors of Q1 and Q2")
+                && found.message.contains("SCL rises in 424 ns at 50 pF"),
+            "{}",
+            found.message
+        );
+    }
+
+    #[test]
+    fn no_pull_up_that_a_device_cannot_pull_low() {
+        // 3.3 V: 2.9 V over 3 mA is 967 Ω. /I2C1 needs at most 7081 Ω, /I2C9 at most 931 Ω
+        let fix = on("/I2C1").fix.expect("the finding has a fix");
+        assert!(fix.starts_with("pull-ups of 967 Ω to 7.081 kΩ"), "{fix}");
+        let fix = on("/I2C9").fix.expect("the finding has a fix");
+        assert!(
+            fix.starts_with("a slower bus") && fix.contains("at most 931 Ω"),
+            "{fix}"
+        );
+    }
+
+    #[test]
+    fn the_least_pull_up_needs_the_rail_voltage() {
+        let mode = Mode {
+            speed: "400 kHz",
+            rise_max: 300e-9,
+            capacitance_max: 400e-12,
+            sink: 3e-3,
+        };
+        let text = advice(1000.0, &Least::Unknown, &mode);
+        assert!(
+            text.contains("at most 1 kΩ") && text.contains("not known"),
+            "{text}"
+        );
+        let text = advice(1000.0, &Least::NoCurrentLeft, &mode);
+        assert!(!text.contains("at most"), "{text}");
     }
 
     #[test]

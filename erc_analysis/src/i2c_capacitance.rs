@@ -4,14 +4,16 @@
 //! Counted on each line of a direct segment (the nets joined by ties, [`I2cBuses::direct_segments`]): the pins of the
 //! fitted ICs and transistors at an assumed capacitance each, the fitted capacitors from the line to a ground at their
 //! value, the routed length of the line when the board file was read, and an assumed cable when the segment reaches a
-//! connector. Boards and modules behind a connector, protection diodes and vias are not counted, so the estimate tends
+//! connector. A pass transistor per line (a BSS138 pair, a PCA9306) joins the segments on its two sides while the
+//! line is low, so their capacitance adds up: [`CapacitanceInputs::pass_networks`] says which. Boards and modules behind a connector, protection diodes and vias are not counted, so the estimate tends
 //! low.
 
-use crate::class::PartClasses;
+use crate::class::{PartClass, PartClasses};
 use crate::graph::{net_pins, part_nets};
-use crate::i2c::{BusIdx, I2cBus, I2cBuses, Node};
+use crate::i2c::{BusIdx, I2cBus, I2cBuses, Node, UnionFind};
 use crate::power::Power;
 use crate::value::Values;
+use erc_model::class::TranslatorClass;
 use erc_model::layout::{Pt, Track};
 use erc_model::{Board, NetId, PartId, Unit, View};
 use std::collections::BTreeSet;
@@ -51,6 +53,22 @@ impl LineCapacitance {
     pub fn total(&self) -> f64 {
         self.pins + self.lumped + self.trace + self.cable
     }
+
+    /// This line and the line `other` of another segment, joined
+    fn joined(mut self, other: Self) -> Self {
+        self.pin_count += other.pin_count;
+        self.pins += other.pins;
+        self.capacitors.extend(other.capacitors);
+        self.lumped += other.lumped;
+        // Both or neither: the board file was read or it was not
+        self.trace_length = self
+            .trace_length
+            .zip(other.trace_length)
+            .map(|(a, b)| a + b);
+        self.trace += other.trace;
+        self.cable += other.cable;
+        self
+    }
 }
 
 /// The estimated capacitance of both lines of a direct segment
@@ -58,6 +76,26 @@ impl LineCapacitance {
 pub struct SegmentCapacitance {
     pub scl: LineCapacitance,
     pub sda: LineCapacitance,
+}
+
+impl SegmentCapacitance {
+    /// Both lines of this segment and of `other`, joined line by line
+    #[must_use]
+    pub fn joined(self, other: Self) -> Self {
+        Self {
+            scl: self.scl.joined(other.scl),
+            sda: self.sda.joined(other.sda),
+        }
+    }
+}
+
+/// Direct segments that pass transistors join
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PassNetwork {
+    /// The segments, by their positions in [`I2cBuses::direct_segments`]
+    pub segments: BTreeSet<usize>,
+    /// The transistors and the translator ICs between them, empty for a segment on its own
+    pub through: BTreeSet<PartId>,
 }
 
 /// What the estimate reads of a board
@@ -89,6 +127,57 @@ impl CapacitanceInputs<'_> {
         SegmentCapacitance {
             scl: self.line(&buses.iter().map(|b| b.scl).collect(), assumed),
             sda: self.line(&buses.iter().map(|b| b.sda).collect(), assumed),
+        }
+    }
+
+    /// Every direct segment, together with the segments that a discrete translator or a pass-transistor translator IC
+    /// joins it to, in order of their first segment. A buffer, an isolator and a translator whose class is not known
+    /// keep their sides apart.
+    pub fn pass_networks(&self) -> Vec<PassNetwork> {
+        let segments = &self.i2c.direct_segments;
+        let position = |bus: BusIdx| segments.iter().position(|s| s.contains(&bus));
+        let mut sets = UnionFind::new(segments.len());
+        let mut through: Vec<(usize, [PartId; 2])> = Vec::new();
+        for (at, segment) in segments.iter().enumerate() {
+            for node in segment.iter().flat_map(|i| &self.i2c.buses[*i].nodes) {
+                let Some((parts, other)) = self.passes(node) else {
+                    continue;
+                };
+                if let Some(other) = position(other).filter(|o| *o != at) {
+                    sets.join(at, other);
+                    through.push((at, parts));
+                }
+            }
+        }
+        sets.sets()
+            .into_iter()
+            .map(|segments| PassNetwork {
+                through: through
+                    .iter()
+                    .filter(|(at, _)| segments.contains(at))
+                    .flat_map(|(_, parts)| *parts)
+                    .collect(),
+                segments,
+            })
+            .collect()
+    }
+
+    /// The pass transistors (or the IC that holds them, twice) of a node, with a bus on their other side
+    fn passes(&self, node: &Node) -> Option<([PartId; 2], BusIdx)> {
+        match *node {
+            Node::DiscreteTranslator {
+                scl_fet,
+                sda_fet,
+                other_side,
+                ..
+            } => Some(([scl_fet, sda_fet], other_side)),
+            Node::Translator { part, other_side } => {
+                let pass = PartClass::Translator {
+                    class: Some(TranslatorClass::PassFet),
+                };
+                (self.classes.get(part) == pass).then_some(([part; 2], other_side))
+            }
+            _ => None,
         }
     }
 
@@ -347,5 +436,63 @@ mod tests {
             },
         ));
         assert_eq!(estimate(&b).scl.pin_count, 1);
+    }
+
+    /// Two segments with a BSS138 pair between them, and a third on its own
+    #[test]
+    fn a_pass_transistor_joins_its_sides() {
+        let mut b = board(&[
+            ("U1", "Fixture:Chip", "MASTER", &["/SCL", "/SDA"]),
+            (
+                "Q1",
+                "Transistor_FET:BSS138",
+                "BSS138",
+                &["+3V3", "/SCL", "/SCL_5V"],
+            ),
+            (
+                "Q2",
+                "Transistor_FET:BSS138",
+                "BSS138",
+                &["+3V3", "/SDA", "/SDA_5V"],
+            ),
+            ("U2", "Fixture:Chip", "SENSOR", &["/SCL_5V", "/SDA_5V"]),
+            ("C1", "Device:C", "100p", &["/SCL_5V", "GND"]),
+            ("U3", "Fixture:Chip", "SENSOR", &["/SCL_AUX", "/SDA_AUX"]),
+        ]);
+        for q in [1, 2] {
+            for (pin, name) in b.parts[q].pins.clone().into_iter().zip(["G", "S", "D"]) {
+                b.pins[pin.index()].name = name.into();
+            }
+        }
+        let view = b.view(None);
+        let classes = PartClasses::of(&b);
+        let values = Values::of(view, &classes);
+        let power = Power::of(view, &classes, &values);
+        let i2c = I2cBuses::on(view, &classes);
+        let inputs = CapacitanceInputs {
+            view,
+            classes: &classes,
+            values: &values,
+            power: &power,
+            i2c: &i2c,
+        };
+        let networks = inputs.pass_networks();
+        let sizes: Vec<(usize, usize)> = networks
+            .iter()
+            .map(|n| (n.segments.len(), n.through.len()))
+            .collect();
+        assert_eq!(sizes, [(2, 2), (1, 0)], "{networks:?}");
+        let joined = networks[0]
+            .segments
+            .iter()
+            .map(|i| inputs.segment(&i2c.direct_segments[*i], ASSUMED))
+            .reduce(SegmentCapacitance::joined)
+            .unwrap();
+        assert_eq!(
+            joined.scl.pin_count, 4,
+            "a transistor has a pin on each side"
+        );
+        assert_eq!(picofarads(&joined.scl), 140.0);
+        assert_eq!(picofarads(&joined.sda), 40.0);
     }
 }
