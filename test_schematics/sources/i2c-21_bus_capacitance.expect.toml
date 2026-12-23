@@ -54,7 +54,15 @@ subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8"]
 
 [[finding]]
 check = "DEC-7"
@@ -77,14 +85,6 @@ check = "DEC-7"
 subjects = ["net +3V3", "part U6"]
 
 [[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U7"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U8"]
-
-[[finding]]
 check = "I2C-21"
 subjects = ["net /SCL1", "net /SDA1"]
 confidence = "estimate"
@@ -100,16 +100,12 @@ subjects = ["net /SCL5", "net /SCL6", "net /SDA5", "net /SDA6"]
 confidence = "estimate"
 
 [[finding]]
-check = "LVL-4"
-subjects = ["net +3V3", "part Q1", "part Q2"]
-
-[[finding]]
-check = "LVL-4"
-subjects = ["net +3V3", "part Q3", "part Q4"]
-
-[[finding]]
 check = "NAME-5"
 subjects = ["part J2", "part J9"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +1V8", "pin J10.1"]
 
 [[finding]]
 check = "PIN-4"
@@ -122,6 +118,10 @@ subjects = ["net +3V3", "pin J2.1"]
 [[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J9.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
 
 [[finding]]
 check = "TEST-4"
