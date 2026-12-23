@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Changed
+
+- The agent skills cover `berc net`, `berc part`, `berc calc`, `berc arrange` and `berc usage`, and the develop skill names `better_erc_review`, `proto/` and the nextest test run.
+
 ## [0.20.1] - 2026-12-23
 
 ### Fixed
