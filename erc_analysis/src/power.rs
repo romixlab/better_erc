@@ -17,8 +17,8 @@
 //!    net a name alone makes a rail is a signal when logic outputs drive it and no power pin takes from it (`SW_5V`
 //!    from a GPIO), and a net on a regulator's bootstrap pin (`CBOOT`, `BST`) is never a rail. What backs a name
 //!    like `DATA_5V`: a power symbol, a supply pin, a converter output, a bulk capacitor to ground, or a part that
-//!    passes a rail on (a fuse, a ferrite, a high-side transistor). Without any of it the voltage stays as the
-//!    level of the signal ([`Power::levels`]).
+//!    passes a rail on (a fuse, a ferrite, a shunt, a high-side transistor, or a jumper or switch to a connector).
+//!    Without any of it the voltage stays as the level of the signal ([`Power::levels`]).
 //! 3. **The project** ([`NetSource`], the better_erc project file, CFG-2): a declared rail, ground or signal, and
 //!    a voltage, ranked above everything the schematic implies.
 //!
@@ -31,6 +31,7 @@
 //! what GND-3 and GND-7 judge.
 
 use crate::class::PartClasses;
+use crate::feed::MAX_FEED_OHMS;
 use crate::graph::{net_pins, part_chains, part_nets};
 use crate::value::Values;
 use erc_model::class::{BjtPolarity, Channel, RegulatorKind};
@@ -256,6 +257,15 @@ impl<'b> Drawn<'b> {
     }
 }
 
+/// An end of a high-side transistor's switch
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum SwitchEnd {
+    /// The source of a MOSFET, the emitter of a BJT
+    Source,
+    /// The drain of a MOSFET, the collector of a BJT
+    Drain,
+}
+
 /// What the schematic makes of a net
 enum Reading {
     Signal,
@@ -380,17 +390,57 @@ fn is_supply_pin(pin: &PinInst, class: PartClass) -> bool {
     })
 }
 
-/// The pin names of the two ends of a high-side transistor's switch, which passes a rail on; none for other parts
-fn switch_ends(class: PartClass) -> &'static [&'static str] {
-    match class {
-        PartClass::Mosfet {
-            channel: Some(Channel::P),
-        } => &["D", "S", "DRAIN", "SOURCE"],
-        PartClass::Bjt {
-            polarity: Some(BjtPolarity::Pnp),
-        } => &["C", "E", "COLLECTOR", "EMITTER"],
-        _ => &[],
-    }
+/// Which end of a high-side transistor's switch a pin is by its name, and the number of its channel (`S1` of a dual
+/// MOSFET, none for `S`); `None` for other pins and parts. The switch passes a rail on.
+fn switch_end(class: PartClass, name: &str) -> Option<(SwitchEnd, String)> {
+    let name = name.to_uppercase();
+    let stem = name.trim_end_matches(|c: char| c.is_ascii_digit());
+    let end = match (class, stem) {
+        (
+            PartClass::Mosfet {
+                channel: Some(Channel::P),
+            },
+            "S" | "SOURCE",
+        )
+        | (
+            PartClass::Bjt {
+                polarity: Some(BjtPolarity::Pnp),
+            },
+            "E" | "EMITTER",
+        ) => SwitchEnd::Source,
+        (
+            PartClass::Mosfet {
+                channel: Some(Channel::P),
+            },
+            "D" | "DRAIN",
+        )
+        | (
+            PartClass::Bjt {
+                polarity: Some(BjtPolarity::Pnp),
+            },
+            "C" | "COLLECTOR",
+        ) => SwitchEnd::Drain,
+        _ => return None,
+    };
+    Some((end, name[stem.len()..].to_owned()))
+}
+
+/// Whether two pins are the two ends of one channel; a pin without a number is common to all channels
+fn is_channel(class: PartClass, a: &str, b: &str) -> bool {
+    switch_end(class, a)
+        .zip(switch_end(class, b))
+        .is_some_and(|((end_a, a), (end_b, b))| {
+            end_a != end_b && (a == b || a.is_empty() || b.is_empty())
+        })
+}
+
+/// Whether a net leads to a connector and to no IC: behind a jumper or switch from a rail it feeds a load, while one
+/// on an IC's pin sets a level
+fn feeds_out(board: &Board, classes: &PartClasses, net: NetId) -> bool {
+    let on = |is: fn(PartClass) -> bool| {
+        net_pins(board, net).any(|p| is(classes.get(board.pin(p).part)))
+    };
+    on(PartClass::is_connector) && !on(PartClass::is_ic) && !on(PartClass::is_programmable)
 }
 
 impl Power {
@@ -527,8 +577,14 @@ impl Power {
                 | PartClass::FerriteBead
                 | PartClass::Fuse { .. }
                 | PartClass::NetTie => from_rail.then_some("a part that passes a rail on"),
-                PartClass::Resistor => {
-                    (from_rail && value == Some(0.0)).then_some("a part that passes a rail on")
+                // An array has other resistors, whose rails say nothing about this net
+                PartClass::Resistor => (from_rail
+                    && far.len() == 1
+                    && value.is_some_and(|ohms| ohms <= MAX_FEED_OHMS))
+                .then_some("a part that passes a rail on"),
+                PartClass::Jumper | PartClass::Switch { .. } => {
+                    (from_rail && far.len() <= 2 && feeds_out(board, classes, net))
+                        .then_some("a part that passes a rail on")
                 }
                 PartClass::Diode { .. } => (from_rail
                     && !class.is_led()
@@ -536,17 +592,15 @@ impl Power {
                     && matches!(pin.name.as_str(), "K" | "C" | "CATHODE"))
                 .then_some("a diode from a rail"),
                 _ => {
-                    let ends = switch_ends(class);
-                    let is_end = |p: &PinInst| ends.contains(&p.name.to_uppercase().as_str());
                     let from_rail = board
                         .part(pin.part)
                         .pins
                         .iter()
                         .map(|p| board.pin(*p))
-                        .filter(|p| is_end(p))
+                        .filter(|p| is_channel(class, &pin.name, &p.name))
                         .filter_map(|p| p.net)
                         .any(|n| n != net && self.is_rail(n));
-                    (is_end(pin) && from_rail).then_some("a switch from a rail")
+                    from_rail.then_some("a switch from a rail")
                 }
             }
         })
@@ -1371,19 +1425,47 @@ mod tests {
             names(power.rails.keys().collect()),
             [
                 "+5V",
+                "/AUX_5V",
                 "/BULK_5V",
                 "/FAN_5V",
                 "/FUSED_5V",
                 "/HDR_5V",
+                "/LAMP_5V",
                 "/LOGIC_5V",
-                "/MOD_3V3"
+                "/MOD_3V3",
+                "/MOTOR_5V"
             ]
         );
-        // `SW_5V` states no level
+        // `SW_5V` states no level. The second channel of Q1 has no rail, and JP2 sets a level for U4
         assert_eq!(
             names(power.levels.keys().collect()),
-            ["/DATA_5V", "/PULLED_5V", "/SPARE_5V", "/UART_TX_3V3"]
+            [
+                "/DATA_5V",
+                "/HEATER_5V",
+                "/PULLED_5V",
+                "/SPARE_5V",
+                "/STRAP_5V",
+                "/UART_TX_3V3",
+                "/VALVE_5V"
+            ]
         );
+    }
+
+    #[test]
+    fn ends_of_one_channel() {
+        let p = PartClass::Mosfet {
+            channel: Some(Channel::P),
+        };
+        for (a, b) in [("D", "S"), ("S1", "D1"), ("D2", "S"), ("Drain", "Source")] {
+            assert!(is_channel(p, a, b), "{a} {b}");
+        }
+        for (a, b) in [("D1", "S2"), ("D1", "D2"), ("D", "G"), ("S", "S")] {
+            assert!(!is_channel(p, a, b), "{a} {b}");
+        }
+        let n = PartClass::Mosfet {
+            channel: Some(Channel::N),
+        };
+        assert!(!is_channel(n, "D", "S"));
     }
 
     #[test]
