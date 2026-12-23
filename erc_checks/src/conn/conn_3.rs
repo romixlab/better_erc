@@ -144,12 +144,13 @@ mod tests {
     fn one_way_on_a_bus() {
         // D1 and D2 on CAN, D3 on an RS-485 line behind 10 Ω, D4 on a line the project file gives ±10 V. Quiet: D5
         // and D6 (bidirectional, on CAN), D7 (on a logic line). D9 to D12 are on RS-232 lines, two of them on pins
-        // named TX1OUT and RX1IN.
+        // named TX1OUT and RX1IN. D13 is on the D+ pin of an RS-485 transceiver, D14 on its D- pin (bidirectional).
         let found = crate::testing::fingerprints(&super::Conn3, "conn-3_one_way_on_bus");
         assert_eq!(
             found,
             [
                 "CONN-3:part D10|part D11|part D12|part D9|part U5",
+                "CONN-3:part D13|part U6",
                 "CONN-3:part D1|part D2|part U1",
                 "CONN-3:part D3|part U2",
                 "CONN-3:part D4",

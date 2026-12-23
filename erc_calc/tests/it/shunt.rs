@@ -498,7 +498,48 @@ fn a_shunt_with_four_terminals() {
         assert_eq!(entry.title, "R1 with U1", "{symbol}");
         close(found(&entry, "Shunt voltage"), [50e-3; 3]);
         close(found(&entry, "Output at the current"), [1.0; 3]);
+        let table = entry
+            .table("Resistors")
+            .expect("the table of the resistors");
+        assert_eq!(table.rows.len(), 1, "{symbol} counts once");
     }
+}
+
+/// Without a reader too: the terminals of its own say that it is a shunt
+#[test]
+fn an_unread_shunt_with_four_terminals_is_one_entry() {
+    let pins = [
+        Pin::passive("1", "I1", "+12V"),
+        Pin::passive("2", "S1", "/S+"),
+        Pin::passive("3", "S2", "/S-"),
+        Pin::passive("4", "I2", "/LOAD"),
+    ];
+    let bench = Bench::new()
+        .part("R1", "Device:R_Shunt", "10m", &pins)
+        .field("R1", "Tolerance", "0%")
+        .current("/LOAD", 5.0);
+    let entry = entry(load(bench, "/LOAD", "GND"));
+    assert_eq!(entry.title, "R1");
+    close(found(&entry, "Resistance"), [10e-3; 3]);
+}
+
+/// Both elements of an array between the same nets carry the current
+#[test]
+fn a_shunt_of_two_elements_of_one_array() {
+    let pins = [
+        Pin::passive("1", "R1.1", "+12V"),
+        Pin::passive("2", "R2.1", "+12V"),
+        Pin::passive("3", "R2.2", "/LOAD"),
+        Pin::passive("4", "R1.2", "/LOAD"),
+    ];
+    let bench = Bench::new()
+        .part("RN1", "Device:R_Pack02", "20m", &pins)
+        .field("RN1", "Tolerance", "0%")
+        .current("/LOAD", 5.0);
+    let bench = ina(bench, "U1", "INA181A1", ["+12V", "/LOAD", "GND", "/OUT"]);
+    let entry = entry(load(bench, "/LOAD", "GND"));
+    assert_eq!(entry.title, "RN1 with U1");
+    close(found(&entry, "Resistance"), [10e-3; 3]);
 }
 
 #[test]

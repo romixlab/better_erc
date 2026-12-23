@@ -2,7 +2,7 @@
 
 use crate::component::SAME_REL;
 use crate::meta::*;
-use crate::required::{Case, Found, Owner, cases, find, joined, least};
+use crate::required::{Case, Found, Owner, across_text, cases, find, joined, least};
 use crate::text::{and_list, designators};
 use crate::{Ctx, Finding};
 use erc_analysis::value::format_si;
@@ -44,6 +44,8 @@ struct Rail<'c> {
     capacitors: BTreeSet<PartId>,
     /// What the rail has, farads
     farads: f64,
+    /// The capacitors to the ground of the other isolated side, which do not count, each with that ground
+    across: Vec<(PartId, NetId)>,
 }
 
 impl Check for Dec2 {
@@ -53,7 +55,8 @@ impl Check for Dec2 {
 
     /// Each rail whose capacitors to ground, taken together, are less than what the datasheets of the parts it feeds
     /// ask for at their supply inputs, taken together. A rail without any capacitor is `DEC-1`'s, and one with a
-    /// capacitor whose value does not read is not judged.
+    /// capacitor whose value does not read is not judged. A capacitor to the ground of the other isolated side does
+    /// not count; a rail that has no other is `GND-5`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         rails(cx)
             .values()
@@ -84,6 +87,7 @@ fn rails<'c>(cx: &'c Ctx<'_>) -> BTreeMap<BTreeSet<NetId>, Rail<'c>> {
             least: 0.0,
             capacitors: fitted.parts.iter().copied().collect(),
             farads,
+            across: fitted.across,
         });
         rail.least += needed;
         rail.cases.push(case);
@@ -114,11 +118,14 @@ fn finding(cx: &Ctx, rail: &Rail) -> Finding {
         .finding(&META)
         .nets(nets.iter().copied())
         .related_parts(rail.capacitors.iter().copied())
+        .related_parts(rail.across.iter().map(|(part, _)| *part))
+        .related_nets(rail.across.iter().map(|(_, net)| *net))
         .message(format!(
-            "{} has {has} to ground ({}): {datasheets} {ask} for {}",
+            "{} has {has} to ground ({}): {datasheets} {ask} for {}{}",
             and_list(&names),
             designators(cx, capacitors),
             and_list(&asked),
+            across_text(cx, &rail.across),
         ))
         .fact(
             "capacitance",
@@ -158,9 +165,14 @@ mod tests {
     #[test]
     fn rails_with_too_little() {
         // +3V3 has 400 nF for the 4.7 µF of the microcontroller U1; +5V_B has 1 µF for two regulators that ask for
-        // 1 µF each. Right: +3V3_A (4.7 µF for U2), +5V_A (1 µF for U3), +3V3_B (no capacitor: DEC-1), +3V3_C (a
-        // capacitor without a value), +3V3_D (a part without data)
+        // 1 µF each; +3V3_ISO has its 4.7 µF C14 on GND, the other side of the isolator U11 from its microcontroller
+        // U9. Right: +3V3_ISO2 (the same with C17 on GND_ISO), +3V3_A (4.7 µF for U2), +5V_A (1 µF for U3), +3V3_B
+        // (no capacitor: DEC-1), +3V3_C (a capacitor without a value), +3V3_D (a part without data)
         let found = crate::testing::fingerprints(&super::Dec2, "dec-2_too_little_on_a_rail");
-        assert_eq!(found, ["DEC-2:net +3V3", "DEC-2:net +5V_B"], "{found:?}");
+        assert_eq!(
+            found,
+            ["DEC-2:net +3V3", "DEC-2:net +3V3_ISO", "DEC-2:net +5V_B"],
+            "{found:?}"
+        );
     }
 }

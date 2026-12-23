@@ -52,8 +52,8 @@ impl Check for Drv1 {
         &META
     }
 
-    /// Each MOSFET with its source on a rail or ground: the largest gate-source voltage its drivers, pulls and
-    /// dividers give it, against the highest threshold in the part data
+    /// Each MOSFET with its source on a rail or ground, straight or behind a shunt: the largest gate-source
+    /// voltage its drivers, pulls and dividers give it, against the highest threshold in the part data
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         gate_drives(cx)
             .iter()
@@ -88,11 +88,16 @@ mod tests {
     #[test]
     fn drive_below_the_threshold() {
         // Q1 a 4 V threshold on a 3.3 V pin; Q5 a PMOS whose divider leaves it 0.88 V. Right: Q2 (logic level), Q3
-        // (its gate pulled to 12 V, Q4 pulls it down), Q4, Q6 (drives Q5), Q7 (its gate on a connector)
+        // (its gate pulled to 12 V, Q4 pulls it down), Q4, Q6 (drives Q5), Q7 (its gate on a connector).
+        // Q8 is Q1 again with a shunt in its source, Q9 (right) a logic-level one with a shunt
         let found = crate::testing::fingerprints(&super::Drv1, "drv-1_gate_threshold");
         assert_eq!(
             found,
-            ["DRV-1:net /GATE1|part Q1", "DRV-1:net /GATE5|part Q5"],
+            [
+                "DRV-1:net /GATE1|part Q1",
+                "DRV-1:net /GATE5|part Q5",
+                "DRV-1:net /GATE8|part Q8"
+            ],
             "{found:?}"
         );
     }

@@ -18,7 +18,7 @@
 
 **Example.** An ESP32-C3 chip-down design routes LNA_IN over a 50 Ω trace straight to a 2450AT18A100 chip antenna. Espressif asks for a CLC network close to the chip (C11 1.2-1.8 pF, L2 2.0-3.0 nH, C12 in 0201) tuned until S11 sits near the chip's conjugate point 35+j0 and S21 is below −35 dB at the second and third harmonics (4.8 and 7.2 GHz). Without it there is nothing to tune and nothing that suppresses the harmonics.
 
-**How to check.** From each RF pin of a radio chip, follow the RF signal through capacitors, inductors, ferrites and resistors up to `series_max`. Report an antenna or coaxial connector reached with no capacitor, inductor or 0 Ω in series and no such footprint to ground. A path with a few of these parts is `RF-2`'s. A path that ends at a balun, filter, switch or front-end part is not judged, and neither is a radio that is a module or whose symbol does not say which it is. `RF1` next to `RF0` or `RF2` on a microcontroller is a port pin. The defaults of `series_max` and `parts_max`, here and in the other RF checks, are chosen values.
+**How to check.** From each RF pin of a radio chip, follow the RF signal through capacitors, inductors, ferrites and resistors up to `series_max`. Report an antenna or coaxial connector reached with no capacitor, inductor or 0 Ω in series and no such footprint to ground. A coaxial connector with two signals whose description names a switch or a test is a test connector in line: its switch passes the signal on while no plug is in, so the path goes on behind it. Any other one with two signals, such as a dual connector, ends the path and is not judged. A path with a few of these parts is `RF-2`'s. A path that ends at a balun, filter, switch or front-end part is not judged, and neither is a radio that is a module or whose symbol does not say which it is. `RF1` next to `RF0` or `RF2` on a microcontroller is a port pin. The defaults of `series_max` and `parts_max`, here and in the other RF checks, are chosen values.
 
 **Fix.** Copy the vendor's matching topology with its footprints next to the pin, even if some start as 0 Ω or DNP, and tune it on the real board with a network analyser.
 
@@ -62,6 +62,10 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RF-1 #qbv      U10.3 (RF) of the radio chip goes straight to AE8: no footprint of a matching network is between them
                             part AE8, pin U10.3
                             RF port = U10.3 (RF) (derived RF port by the pin's name on a radio)
+                            fix: the matching network of the vendor's reference design next to the pin, with footprints to tune it
+  warning    RF-1 #cs3      U12.4 (RF_IO) of the radio chip goes straight to AE9: no footprint of a matching network is between them
+                            part AE9, pin U12.4
+                            RF port = U12.4 (RF_IO) (derived RF port by the pin's name on a radio)
                             fix: the matching network of the vendor's reference design next to the pin, with footprints to tune it
   warning    RF-1 #asp      U2.4 (RF_IO) of the radio chip goes straight to J2: no footprint of a matching network is between them
                             part J2, pin U2.4

@@ -6,13 +6,13 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on CFG-2, CFG-5 |
 
-**Missing:** fault current through a fuse or limiter, parallel high-side shunts, temperature derating.
+**Missing:** fault current through a fuse or limiter, temperature derating.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, project file: nets.current.
 
 <!-- berc:facts-end -->
 
-**Looks at.** Each fitted resistor below `max_shunt` with two pins, the current that the project file states for its path, and its rated power: the lowest among its MPNs in the parts snapshot, else the `Power` field or the default for the board. A shunt in series with a supply carries the current stated for the rail behind it. A shunt from a load to ground carries its share of the current stated for the net on the load's side, divided among all the shunts on that net. The rated power has to be at least `derating.resistor_p` times I²R. The check is quiet without a stated current or a rating, and for parallel shunts in series with a supply. It also skips a resistor with a `Pworking` field, which [`RATE-2`](rate-2.md) checks.
+**Looks at.** Each fitted resistor below `max_shunt` with two pins, the current that the project file states for its path, and its rated power: the lowest among its MPNs in the parts snapshot, else the `Power` field or the default for the board. A shunt in series with a supply carries the current stated for the rail behind it; shunts in parallel between the same two nets divide it by their conductance. A shunt from a load to ground carries its share of the current stated for the net on the load's side, divided among all the shunts on that net. The rated power has to be at least `derating.resistor_p` times I²R. The check is quiet without a stated current or a rating, and when a shunt in series with a supply has another path around it, such as a part of 0 Ω. It also skips a resistor with a `Pworking` field, which [`RATE-2`](rate-2.md) checks.
 
 **What it catches.** A current-sense shunt whose I²R at the maximum current (including fault current up to the limit or fuse) exceeds its rating.
 
@@ -58,6 +58,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             derating.resistor_p = 2 (derived default derating.resistor_p)
                             fix: a shunt with a higher power rating, or a lower resistance with more amplifier gain
                             input in1:1fc6e7084e76c9ae
+  warning    RATE-3 #45t    shunt R10 (10 mΩ) carries 10 A of the 20 A of +5V_F and dissipates 1 W, and a margin of 2× does not fit the 1 W it is rated for
+                            part R10
+                            related: net +5V_F
+                            +5V_F current = 20 A (project rate-3_shunt_power.berc.toml nets."+5V_F".current)
+                            R10 rated power (Power) = 1 W (sch rate-3_shunt_power.kicad_sch)
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            fix: a shunt with a higher power rating, or a lower resistance with more amplifier gain
+                            input in1:cb1a92d5eeb64471
+  warning    RATE-3 #6b1    shunt R11 (10 mΩ) carries 10 A of the 20 A of +5V_F and dissipates 1 W, and a margin of 2× does not fit the 1 W it is rated for
+                            part R11
+                            related: net +5V_F
+                            +5V_F current = 20 A (project rate-3_shunt_power.berc.toml nets."+5V_F".current)
+                            R11 rated power (Power) = 1 W (sch rate-3_shunt_power.kicad_sch)
+                            derating.resistor_p = 2 (derived default derating.resistor_p)
+                            fix: a shunt with a higher power rating, or a lower resistance with more amplifier gain
+                            input in1:ae39bc738096e2a3
   warning    RATE-3 #f9v    shunt R2 (50 mΩ) carries the 3 A of /LOAD2_S and dissipates 450 mW, and a margin of 2× does not fit the 500 mW it is rated for
                             part R2
                             related: net /LOAD2_S

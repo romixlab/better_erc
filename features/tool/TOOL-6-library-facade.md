@@ -10,7 +10,9 @@ code:
 ---
 
 `workspace::Workspace` is a session with several open projects: each has a whole `Snapshot` (boards, links, check run,
-analyses), loaded on worker threads and again when its files change. `Selection` answers the views with plain data:
+analyses), loaded on worker threads and again when its files change. The analyses are those of the check run
+(`Project::check_with`), so a load does each once. A design is imported
+once while its files stay as they are, also one whose files were picked one by one (an Altium pair). `Selection` answers the views with plain data:
 findings, nets, parts, link pin tables, the power graph per state and I2C buses. `ItemRef` names an item as text.
 
 Missing: writes to the project file (waivers, answers), schematic drawing queries. Fonts and footprint libraries

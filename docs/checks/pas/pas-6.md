@@ -55,8 +55,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-6_timing_capacitors`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-6_timing_capacitors](../../assets/schematics/pas-6_timing_capacitors.svg#only-light){ width="2546" }
-![The test schematic pas-6_timing_capacitors](../../assets/schematics/pas-6_timing_capacitors-dark.svg#only-dark){ width="2546" }
+![The test schematic pas-6_timing_capacitors](../../assets/schematics/pas-6_timing_capacitors.svg#only-light){ width="2581" }
+![The test schematic pas-6_timing_capacitors](../../assets/schematics/pas-6_timing_capacitors-dark.svg#only-dark){ width="2581" }
 </div>
 
 ```text

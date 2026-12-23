@@ -53,10 +53,6 @@ check = "IO-11"
 subjects = ["net /LOAD_ON", "part Q7"]
 
 [[finding]]
-check = "LIB-3"
-subjects = ["part Q8"]
-
-[[finding]]
 check = "LVL-15"
 subjects = ["net /DUAL_CLK_5V", "part Q8"]
 confidence = "estimate"

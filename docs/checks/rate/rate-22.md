@@ -18,9 +18,9 @@
 
 **Example.** An IO line goes through 255 Ω to a 5.6 V zener at the MCU side, with a 12 V TVS at the connector. If the line is held at 12 V, the zener carries (12 − 5.6) / 255 ≈ 25 mA and dissipates about 0.14 W, continuously: within a typical 200 mW SOD-323 zener's rating at room temperature but with little margin when the board is warm, and several lines faulted at once put their heat into one corner of the board.
 
-**How to check.** The zener takes the current that the resistors let through at the highest voltage of the rail, with no load beside it: (Vmax − Vz) / R. A second resistor to ground is counted as a divider, and a transistor in the path is taken as switched on. Of the zener voltages that the tolerance allows, the one with the highest power counts. The power must not exceed the rating.
+**How to check.** The zener takes the current that the resistors let through at the highest voltage of the rail, with no load beside it: (Vmax − Vz) / R. A second resistor to ground is counted as a divider, and a transistor in the path is taken as switched on. Of the zener voltages that the tolerance allows, the one with the highest power counts. The power must not exceed the rating. Zeners in series, with nothing but capacitors between them, carry one current: each is compared with its own rating, with the others at their lowest voltage, and one finding covers the string.
 
-For a clamp on an input, the schematic does not show the highest voltage that the other side can apply. State it as the `voltage` of the connector's net in the project file, and the check uses it. The check says nothing about a zener without a voltage and a power rating in the part database, about two zeners in series, or behind a net of unknown voltage. The rating is the one at 25 °C, so a hot board needs more margin.
+For a clamp on an input, the schematic does not show the highest voltage that the other side can apply. State it as the `voltage` of the connector's net in the project file, and the check uses it. The check says nothing about a zener without a voltage and a power rating in the part database, about a string of zeners with something else connected between them, or behind a net of unknown voltage. The rating is the one at 25 °C, so a hot board needs more margin.
 
 **Fix.** A larger series resistor, a zener in a bigger package, or a clamp to a rail through a Schottky where the rail can absorb the current.
 
@@ -56,6 +56,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             power rating = 500 mW (MM5Z2V4T1D maximum ratings p. 1, at 25 °C with a 1 cm² pad) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
                             fix: a larger series resistor, or a zener in a package with a higher power rating
                             input in1:f786e59d71c7f9f4
+  warning    RATE-22 #zpy   D8 (MM5Z5V1T1G) in series with D7 takes about 138 mA from +24V through R10 and dissipates 745 mW, above its power rating of 500 mW; D7 (MM5Z5V1T1G) in series with D8 takes about 138 mA from +24V through R10 and dissipates 745 mW, above its power rating of 500 mW
+                            part D7, part D8
+                            related: net +24V, part R10
+                            +24V voltage = 24 V (derived voltage from the net name)
+                            D8 zener voltage = 5.4 V (MM5Z2V4T1D electrical characteristics p. 3) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
+                            D8 power rating = 500 mW (MM5Z2V4T1D maximum ratings p. 1, at 25 °C with a 1 cm² pad) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
+                            D7 zener voltage = 5.4 V (MM5Z2V4T1D electrical characteristics p. 3) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
+                            D7 power rating = 500 mW (MM5Z2V4T1D maximum ratings p. 1, at 25 °C with a 1 cm² pad) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
+                            fix: a larger series resistor, or a zener in a package with a higher power rating
+                            input in1:f93469ae36e9de04
 ```
 
 <!-- berc:generated-end -->

@@ -296,11 +296,12 @@ fn to_host(cx: &Ctx, pin: PinId) -> Vec<NetId> {
 }
 
 /// Whether a host may be at the part: a connector, a test point, another controller, or a transceiver that works. A
-/// transceiver in standby until its controller wakes it is no end, nor a mistake (`SER-15`).
+/// transceiver in standby until its controller wakes it is no end, nor a mistake (`SER-15`). Nor is a mated connector: what
+/// the other board has behind it is on the same net.
 fn is_end(cx: &Ctx, part: PartId, mcu: PartId) -> bool {
     let class = cx.classes().get(part);
     match class {
-        PartClass::TestPoint | PartClass::Mated => true,
+        PartClass::TestPoint => true,
         PartClass::Transceiver { .. } => causes(cx, part, mcu).is_empty(),
         _ => class.is_connector() || class.is_programmable(),
     }

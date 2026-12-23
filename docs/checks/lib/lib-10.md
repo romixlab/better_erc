@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-7, CFG-5 |
 
-**Data it needs:** graph, rails, pin roles, part data, signal following. **Folds in:** [`WIRE-8`](../wire/wire-8.md).
+**Data it needs:** graph, part classes, rails, pin roles, part data, signal following. **Folds in:** [`WIRE-8`](../wire/wire-8.md).
 
 <!-- berc:facts-end -->
 
@@ -18,7 +18,7 @@
 
 **Example.** The TPS62130 (3 A buck in a 16-pin VQFN) requires the exposed thermal pad to be connected to AGND, PGND and the ground plane, and to be soldered for heat and mechanical strength. A symbol without pin 17 leaves the pad floating on the board: the converter switches its 3 A with no proper ground return and runs hot. The other way round: the TMP117 precision temperature sensor asks not to solder its thermal pad at all on a rigid board, and if it is soldered, to leave it floating or on ground, never on another net.
 
-**How to check.** The part data states a tie (ground, a supply, or another pin) or that the pad must stay open; without either the check is quiet. The pad is the pin with the datasheet's name for it, a pin named like an exposed pad (`EP`, `PAD`), or the one numbered above the count in the footprint's name. A pad that must be tied and is open or on another net is a finding; 0 Ω links and net ties count as connected. A pad that must stay open and is on a net is one too. An open pad with a no-connect flag is `WIRE-9`, a symbol without a pin for the pad `LIB-5`, a pad named as a ground on another net `WIRE-14`.
+**How to check.** The part data states a tie (ground, a supply, or another pin) or that the pad must stay open; without either the check is quiet. The pad is the pin with the datasheet's name for it, a pin named like an exposed pad (`EP`, `PAD`), or the one numbered above the count in the footprint's name. A pad that must be tied and is open or on another net is a finding; 0 Ω links and net ties count as connected. A pad that must be on ground is a finding too when an isolation barrier keeps its ground apart from the one of the part's other ground pins; where only an optocoupler or a transformer separates the two, a pad named as a ground joins them and is not reported. The pad of a part with the barrier inside may be on either ground. A pad that must stay open and is on a net is one too. An open pad with a no-connect flag is `WIRE-9`, a symbol without a pin for the pad `LIB-5`, a pad named as a ground on another net `WIRE-14`.
 
 **Fix.** Give the symbol a pin for the pad (KLC S3.7 numbers it one above the pin count) and connect it as the datasheet says; add thermal vias where the datasheet asks (KLC F4.4).
 
@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-10_exposed_pads`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-10_exposed_pads](../../assets/schematics/lib-10_exposed_pads.svg#only-light){ width="2747" }
-![The test schematic lib-10_exposed_pads](../../assets/schematics/lib-10_exposed_pads-dark.svg#only-dark){ width="2747" }
+![The test schematic lib-10_exposed_pads](../../assets/schematics/lib-10_exposed_pads.svg#only-light){ width="2764" }
+![The test schematic lib-10_exposed_pads](../../assets/schematics/lib-10_exposed_pads-dark.svg#only-dark){ width="2764" }
 </div>
 
 ```text
@@ -46,6 +46,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net GND, part U5, pin U5.29
                             exposed pad = left open (SNAS521H p. 5) (partdb builtin:ti/lmp90080.toml LMP9007x/LMP90080)
                             fix: take the pad off the net and put a no-connect flag on it
+  error      LIB-10 #j09    U8.17 (PPAD) is on GND; the datasheet requires the exposed pad on ground, and the part's other ground pins are on GND_ISO, across the isolation barrier
+                            net GND, part U8, pin U8.17
+                            related: net GND_ISO
+                            exposed pad = tied to ground (SLVSAR1E p. 3) (partdb builtin:ti/drv8833.toml DRV8833)
+                            fix: connect the pad to the ground of the part's other ground pins
   error      LIB-10 #1rt    U1.17 (PPAD) is not connected; the datasheet requires the exposed pad on ground (also WIRE-8)
                             part U1, pin U1.17
                             exposed pad = tied to ground (SLVSAR1E p. 3) (partdb builtin:ti/drv8833.toml DRV8833)

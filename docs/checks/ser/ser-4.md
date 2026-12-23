@@ -44,8 +44,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `ser-4_lvds_termination`
 
 <div class="berc-sheet" markdown>
-![The test schematic ser-4_lvds_termination](../../assets/schematics/ser-4_lvds_termination.svg#only-light){ width="3869" }
-![The test schematic ser-4_lvds_termination](../../assets/schematics/ser-4_lvds_termination-dark.svg#only-dark){ width="3869" }
+![The test schematic ser-4_lvds_termination](../../assets/schematics/ser-4_lvds_termination.svg#only-light){ width="3989" }
+![The test schematic ser-4_lvds_termination](../../assets/schematics/ser-4_lvds_termination-dark.svg#only-dark){ width="3989" }
 </div>
 
 ```text

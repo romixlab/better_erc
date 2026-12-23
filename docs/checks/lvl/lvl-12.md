@@ -18,11 +18,11 @@
 
 **Example.** A board's IO channels use one SN74LVC1T45 each with DIR pulled down by 10 kΩ, so every channel starts as an input (the safe state). On four channels DIR comes from a 595 chain instead, whose outputs are undefined while its `~OE` floats low at power-up (`IO-12`): until the firmware loads the chain, those four channels may drive the user's connector.
 
-**How to check.** A direction pin needs a pull or a driver that is defined at reset. For a fixed one, the check takes high as A to B, as usual on these parts, and says so in the finding. A pin counts as a driver only when that is certain: a push-pull output of a part that is always enabled, or a controller's pin whose net name says `TX`, `RX`, `MOSI` or `MISO` and whose alternate functions in the vendor's pin data include that one and not the opposite. Signals are followed through series resistors up to `series_max`. Where both ends could be either, and on a translator that is not enabled all the time, nothing is reported. A part with fewer direction pins than channels and no bank digit in their names, such as the SN74AXC8T245 with `DIR1` and `DIR2`, is only checked for open direction pins.
+**How to check.** A direction pin needs a pull or a driver that is defined at reset. For a fixed one, the check takes high as A to B, as usual on these parts, and says so in the finding. A pin counts as a driver only when that is certain: a push-pull output of a part that is always enabled, or a controller's pin whose net name says `TX`, `RX`, `MOSI` or `MISO` and whose alternate functions in the vendor's pin data include that one and not the opposite. Signals are followed through series resistors up to `series_max`. Where both ends could be either, and on a translator that is not enabled all the time, nothing is reported. With fewer direction pins than channels and no bank digit in their names, the names do not tell which pin sets which channel. The [part data](../../part-database.md) do (`[[part.direction]]`): on the SN74AXC8T245, `DIR1` sets channels 1 to 4, and channels 5 to 8 go from A to B while `DIR1` and `DIR2` differ. Such a part without these data is only checked for open direction pins.
 
 **Fix.** A pull on DIR to the "input" direction (B → A towards the controller), driven by a pin that is valid at reset; tie DIR only when the direction never changes.
 
-**References.** SN74LVC2T45 (DIR referenced to VCCA, §8.1 "no floating I/Os when changing direction"); SCEA035A §2.
+**References.** SN74LVC2T45 (DIR referenced to VCCA, §8.1 "no floating I/Os when changing direction"); SCEA035A §2; SN74AXC8T245, SCES875C, table 7-1.
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -41,11 +41,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lvl-12_direction_pins`
 
 <div class="berc-sheet" markdown>
-![The test schematic lvl-12_direction_pins](../../assets/schematics/lvl-12_direction_pins.svg#only-light){ width="2158" }
-![The test schematic lvl-12_direction_pins](../../assets/schematics/lvl-12_direction_pins-dark.svg#only-dark){ width="2158" }
+![The test schematic lvl-12_direction_pins](../../assets/schematics/lvl-12_direction_pins.svg#only-light){ width="2244" }
+![The test schematic lvl-12_direction_pins](../../assets/schematics/lvl-12_direction_pins-dark.svg#only-dark){ width="2244" }
 </div>
 
 ```text
+  error      LVL-12 #vbb    direction pin U15.2 (DIR1) is tied to +3V3 and U15.11 (DIR2) is tied to +3V3, which drives B to A against the signal: output U15.7 (A5) meets the driver U16.3 (PA9) (TX by its net's name)
+                            net /AX5_TX, pin U15.2, pin U15.11
+                            related: net +3V3, pin U15.7, pin U16.3
+                            direction = B to A (datasheet SCES875C table 7-1 p. 20)
+                            U16.3 (PA9) = drives (derived the function in the net's name, one the vendor's pin data gives the pin)
+                            fix: the direction pin at the other level, or the two sides swapped
   error      LVL-12 #tc5    direction pin U5.5 (DIR) is held at +3V3 through R1, which drives A to B against the signal: output U5.4 (B) meets the driver U10.3 (TXD); input U5.3 (A) has no driver, only the input U1.4 (PA10) (RX by its net's name) (estimate)
                             net /GNSS_TXD, net /USART1_RX, pin U5.5
                             related: net +3V3, part R1, pin U1.4, pin U5.3, pin U5.4, pin U10.3

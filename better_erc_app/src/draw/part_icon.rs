@@ -201,7 +201,7 @@ fn connector(kind: Option<ConnectorKind>) -> &'static SvgIcon {
         Some(ConnectorKind::Fpc) => &CONNECTOR_FPC,
         Some(ConnectorKind::Coax) => &CONNECTOR_COAX,
         Some(ConnectorKind::Header) => &CONNECTOR_HEADER,
-        None => &CONNECTOR,
+        Some(ConnectorKind::DSub) | None => &CONNECTOR,
     }
 }
 

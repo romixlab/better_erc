@@ -20,7 +20,7 @@ test *flags:
 
 # nextest runs each test in a process of its own: GUI harnesses on parallel threads crash the Vulkan loader. It runs
 # no doctests, so cargo test does
-# Run every test in the workspace, then erc_parts and berc with the mx3 part source; the hw differential compares a sample of the boards (BERC_HW_FULL: all)
+# Run every test in the workspace, then erc_parts and berc with the mx3 part source; the hw differential compares a sample of the boards (BERC_HW_FULL: all), the linked-board split a sample of the schematics (BERC_LINKED_FULL: all)
 test-all:
     cargo nextest run --workspace --no-fail-fast
     cargo nextest run -p erc_parts -p berc --features erc_parts/mx3,berc/mx3 --no-fail-fast
@@ -30,7 +30,7 @@ test-all:
 
 # Run every test with the full hw differential, for CI and before landing
 test-full:
-    BERC_HW_FULL=1 cargo nextest run --workspace --no-fail-fast
+    BERC_HW_FULL=1 BERC_LINKED_FULL=1 cargo nextest run --workspace --no-fail-fast
     cargo nextest run -p erc_parts -p berc --features erc_parts/mx3,berc/mx3 --no-fail-fast
     cargo test --workspace --doc
 

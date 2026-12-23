@@ -90,7 +90,7 @@ These checks read the drawing, not the netlist: positions, angles, fields, text,
 | [`DRAW-20` Sheets of one project with different revisions in their title blocks](draw-20.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-21` Sheets of one project on mixed paper sizes, or a sheet larger than A3](draw-21.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-22` Reference designator hidden on a placed part (power symbols, logos and mounting holes aside)](draw-22.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DRAW-23` Value or a field says DNP, NF or DNF while the part's DNP attribute is not set: the sheet, the BOM and the placement files disagree ≈ BOM-13](draw-23.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`DRAW-23` Value or a field says DNP, NF, DNF, DNM, DNI, NOPOP or not fitted while the part's DNP attribute is not set: the sheet, the BOM and the placement files disagree ≈ BOM-13](draw-23.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-24` Text smaller than 1.27 mm (fields, labels, pin names, notes): unreadable on a print of the sheet's paper size](draw-24.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-25` Hierarchical sheet without a meaningful name (`Sheet1`, `Untitled`), or two sheets with the same title](draw-25.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DRAW-26` Sheet with calculated parts (feedback divider, current-set resistor, filter, timing) and no note that gives the calculation or the reason](draw-26.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |

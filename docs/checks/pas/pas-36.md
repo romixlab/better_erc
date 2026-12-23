@@ -48,8 +48,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-36_choke_for_a_slow_bus`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-36_choke_for_a_slow_bus](../../assets/schematics/pas-36_choke_for_a_slow_bus.svg#only-light){ width="1051" }
-![The test schematic pas-36_choke_for_a_slow_bus](../../assets/schematics/pas-36_choke_for_a_slow_bus-dark.svg#only-dark){ width="1051" }
+![The test schematic pas-36_choke_for_a_slow_bus](../../assets/schematics/pas-36_choke_for_a_slow_bus.svg#only-light){ width="1199" }
+![The test schematic pas-36_choke_for_a_slow_bus](../../assets/schematics/pas-36_choke_for_a_slow_bus-dark.svg#only-dark){ width="1199" }
 </div>
 
 ```text

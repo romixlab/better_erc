@@ -19,6 +19,7 @@ and high-speed lanes. I2C has an analysis of its own.
 
 - A net is a line by its name, by a pin on it, by what the part is (`D` of a CAN transceiver), or by what the vendor data
   says of a controller's port at reset (`PA13`). Each line keeps what told it.
+- `D+` and `D-` of an RS-485 transceiver are its bus lines; a part that says USB keeps them for USB.
 - A name that tells of something beside a line, such as its LED, enable or pull-up, makes none, nor does a line of I2C.
 - Lines go on through series resistors, ferrites, chokes, fuses, closed jumpers and arrays of protection diodes.
 - UART signals are named from the controller's side, also where the net is named from the device's.

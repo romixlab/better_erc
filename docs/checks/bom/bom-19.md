@@ -44,8 +44,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bom-19_odd_one_out`
 
 <div class="berc-sheet" markdown>
-![The test schematic bom-19_odd_one_out](../../assets/schematics/bom-19_odd_one_out.svg#only-light){ width="1507" }
-![The test schematic bom-19_odd_one_out](../../assets/schematics/bom-19_odd_one_out-dark.svg#only-dark){ width="1507" }
+![The test schematic bom-19_odd_one_out](../../assets/schematics/bom-19_odd_one_out.svg#only-light){ width="2719" }
+![The test schematic bom-19_odd_one_out](../../assets/schematics/bom-19_odd_one_out-dark.svg#only-dark){ width="2719" }
 </div>
 
 ```text

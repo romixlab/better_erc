@@ -6,3 +6,9 @@ cable_length = "3 m"
 
 [connectors.J4]
 cable_length = "20 cm"
+
+[connectors.J6]
+cable_length = "3 m"
+
+[connectors.J7]
+cable_length = "3 m"

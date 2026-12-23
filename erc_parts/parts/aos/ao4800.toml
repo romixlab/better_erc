@@ -1,0 +1,19 @@
+[docs]
+AO4800 = "Alpha & Omega Semiconductor AO4800, Rev. 6.1, August 2023"
+
+[[part]]
+name = "AO4800"
+match = ["AO4800*"]
+
+[part.figures]
+gate_charge = { typ = 6e-9, max = 7e-9, doc = "AO4800 p. 2, at 4.5 V" }
+vds_max = { max = 30.0, doc = "AO4800 p. 1" }
+vgs_max = { max = 12.0, doc = "AO4800 p. 1" }
+vgs_th = { min = 0.7, typ = 1.1, max = 1.5, doc = "AO4800 p. 2" }
+rds_on_vgs = { min = 2.5, doc = "AO4800 p. 2" }
+rds_on = { max = 0.05, doc = "AO4800 p. 2, at 2.5 V" }
+rds_on_4v5 = { max = 0.032, doc = "AO4800 p. 2" }
+rds_on_10v = { max = 0.027, doc = "AO4800 p. 2" }
+theta_ja = { max = 90.0, doc = "AO4800 p. 1, SOIC-8, steady state, 1 in² of 2 oz copper" }
+junction_max = { max = 150.0, doc = "AO4800 p. 1" }
+switch_current_max = { max = 6.9, doc = "AO4800 p. 1" }

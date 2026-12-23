@@ -17,6 +17,7 @@ mod conn_18_rows;
 mod conn_19;
 mod conn_2;
 mod conn_20;
+mod conn_21;
 mod conn_3;
 mod conn_4;
 mod conn_5;
@@ -24,7 +25,7 @@ mod conn_6;
 mod conn_7;
 mod conn_8;
 mod conn_9;
-mod mated;
+pub mod mated;
 pub(crate) mod protect;
 
 use crate::Ctx;

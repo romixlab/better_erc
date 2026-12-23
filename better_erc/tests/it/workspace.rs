@@ -1,6 +1,7 @@
 //! The workspace: linked projects and one alone, reloads that never show half a change, item references, queries.
 
 use better_erc::checks::Severity;
+use better_erc::checks::mated::Meeting;
 use better_erc::model::layout::PadId;
 use better_erc::model::{BoardId, LabelId, NetId, PartId, PinId, SheetId, Subject};
 use better_erc::workspace::query::{FindingRow, NetDetail, PowerGraph, Supply, SwitchOff, arrange};
@@ -84,6 +85,38 @@ fn net_names(snapshot: &Snapshot) -> Vec<String> {
     boards
         .flat_map(|b| b.nets.iter().map(|n| format!("{}{}", b.name, n.name)))
         .collect()
+}
+
+/// An Altium pair whose files are in two directories: read once while neither changes
+#[test]
+fn a_pair_of_picked_files_is_kept() {
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("workspace-picked");
+    let from = Path::new(env!("CARGO_MANIFEST_DIR")).join("../erc_import/tests/fixtures");
+    let edif = dir.join("edif/netlist_altium_edif.edf");
+    let wirelist = dir.join("wirelist/netlist_altium_wirelist.net");
+    for file in [&edif, &wirelist] {
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::copy(from.join(file.file_name().unwrap()), file).unwrap();
+    }
+    let (workspace, _events) = unwatched();
+    let pair = workspace.open(OpenSpec {
+        others: vec![wirelist.clone()],
+        ..OpenSpec::new(&edif)
+    });
+    let first = loaded(&workspace, &pair);
+    assert_eq!(workspace.imports(), 1);
+
+    assert!(workspace.reload(&pair));
+    let again = loaded(&workspace, &pair);
+    assert!(again.generation > first.generation);
+    assert_eq!(workspace.imports(), 1, "neither file changed");
+
+    let mut text = std::fs::read(&wirelist).unwrap();
+    text.push(b'\n');
+    std::fs::write(&wirelist, text).unwrap();
+    workspace.files_changed(&[wirelist]);
+    loaded(&workspace, &pair);
+    assert_eq!(workspace.imports(), 2, "the picked file counts where it is");
 }
 
 #[test]
@@ -324,7 +357,7 @@ fn queries_over_linked_boards() {
         plugged
             .rows
             .iter()
-            .all(|r| r.host.number == r.far.number && !r.clash)
+            .all(|r| r.host.number == r.far.number && r.meeting == Meeting::Fits)
     );
     assert!(plugged.unpaired.is_empty());
 
@@ -340,6 +373,66 @@ fn queries_over_linked_boards() {
     let some: usize = about.iter().map(|g| g.findings.len()).sum();
     assert!(0 < some && some < all, "{some} of {all}");
     assert!(system.not_checked().is_empty());
+}
+
+/// How the pins of `host` meet those of the other board: the pin's number with how it goes, but those that fit
+fn wrong(design: &str, host: &str) -> Vec<(String, Meeting)> {
+    let (workspace, _events) = unwatched();
+    let name = workspace.open(OpenSpec::new(fixture(design)));
+    loaded(&workspace, &name);
+    let links = workspace.select(&Scope::System(name)).links();
+    let link = links.iter().find(|l| l.host.part.name == host).unwrap();
+    let rows = link.orientations[0].rows.iter();
+    rows.filter(|r| r.meeting != Meeting::Fits)
+        .map(|r| (r.host.number.clone(), r.meeting))
+        .collect()
+}
+
+#[test]
+fn the_rows_of_a_link_say_what_its_checks_do() {
+    let (supply, signals) = (Meeting::Supply, Meeting::Signals);
+    let of = |rows: &[(&str, Meeting)]| -> Vec<(String, Meeting)> {
+        rows.iter().map(|(n, m)| ((*n).to_owned(), *m)).collect()
+    };
+    let mezzanine = [
+        ("1", supply),
+        ("2", supply),
+        ("3", signals),
+        ("4", signals),
+        ("5", signals),
+        ("6", signals),
+        ("7", supply),
+        ("8", supply),
+    ];
+    assert_eq!(wrong("conn-13_mirrored_mezzanine", "J1"), of(&mezzanine));
+    let swapped = [
+        ("3", signals),
+        ("4", signals),
+        ("5", signals),
+        ("6", signals),
+    ];
+    assert_eq!(wrong("conn-21_swapped_signals", "J1"), of(&swapped));
+    // A detect pin on ground
+    let panel = wrong("conn-21_swapped_signals", "J2");
+    assert!(panel.is_empty(), "{panel:?}");
+}
+
+/// The boards and what they are together show also when the checks could not run
+#[test]
+fn a_run_that_does_not_start_leaves_the_circuits() {
+    let (workspace, _events) = unwatched();
+    let mut spec = OpenSpec::new(fixture(HOST));
+    spec.check.run.variant = Some("none".to_owned());
+    let name = workspace.open(spec);
+    let snapshot = loaded(&workspace, &name);
+    let error = snapshot.run.as_ref().unwrap_err();
+    assert!(error.to_string().contains("none"), "{error}");
+    assert_eq!(snapshot.design.boards.len(), 2);
+    let [circuit] = snapshot.circuits.as_slice() else {
+        panic!("{} circuits", snapshot.circuits.len());
+    };
+    assert_eq!(circuit.variant, None);
+    assert!(!circuit.states().is_empty());
 }
 
 /// The rows of a list as the reports show them: each once, a consequence under its cause or, without it, alone

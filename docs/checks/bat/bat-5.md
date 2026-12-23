@@ -39,6 +39,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bat-5_battery_polarity`
 
+<div class="berc-sheet" markdown>
+![The test schematic bat-5_battery_polarity](../../assets/schematics/bat-5_battery_polarity.svg#only-light){ width="2081" }
+![The test schematic bat-5_battery_polarity](../../assets/schematics/bat-5_battery_polarity-dark.svg#only-dark){ width="2081" }
+</div>
+
 ```text
   suggestion BAT-5 #cdy     the packs for J1 have their positive pole on pin 1, and the board has that pin on GND and pin 2 on +BATT: a pack is connected in reverse
                             pin J1.1

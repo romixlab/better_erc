@@ -61,6 +61,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a pull-down of about 10 kΩ to start from the flash
 ```
 
-BOOT-1 also fires on the test schematics of other checks: `i2c-10_non_equal_pull_ups`, `i2c-1_no_pull_ups`, `i2c-2_multiple_pull_ups`, `i2c-7_segments`, `i2c-9_non_standard_pull_ups`, `lib-7_hidden_reset_function`, `mux-4_reset_pin_as_gpio`.
+BOOT-1 also fires on the test schematics of other checks: `i2c-10_non_equal_pull_ups`, `i2c-1_bus_names`, `i2c-1_no_pull_ups`, `i2c-2_multiple_pull_ups`, `i2c-7_segments`, `i2c-9_non_standard_pull_ups`, `lib-7_hidden_reset_function`, `mux-4_reset_pin_as_gpio`.
 
 <!-- berc:generated-end -->

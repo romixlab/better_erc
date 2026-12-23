@@ -20,7 +20,7 @@
 
 **Example.** A slide switch puts 75 kΩ to ground on a line with a 10 kΩ pull-up to 3.3 V. An MCU reads the line as high, 2.9 V. The gate of a P-channel MOSFET on the same line rests 0.39 V from its source, and VGS(th) of that MOSFET starts at 0.4 V. With 470 kΩ in place of 75 kΩ only 0.07 V remain.
 
-**How to check.** For each MOSFET with its source on a rail or ground, solve the resistor network from the gate to the rails, once for each switch position. A gate network with a diode, a connector or an output that always drives is not judged, nor is a fixed divider that nothing switches: that one is a bias on purpose. A gate whose drive is too low to turn the transistor on is `DRV-1`'s, and a P-channel MOSFET that no level turns off is `DRV-2`'s.
+**How to check.** For each MOSFET with its source on a rail or ground, solve the resistor network from the gate to the rails, once for each switch position. A source behind a current-sense resistor of up to 1 Ω (a chosen value) counts as on the rail or ground at the far end; the drop across the resistor is not known and only lowers the gate-source voltage. A gate network with a diode, a connector or an output that always drives is not judged, nor is a fixed divider that nothing switches: that one is a bias on purpose. A gate whose drive is too low to turn the transistor on is `DRV-1`'s, and a P-channel MOSFET that no level turns off is `DRV-2`'s.
 
 The default of `threshold_margin` is a chosen value, not a datasheet figure.
 
@@ -72,6 +72,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q2 VGS(th) max = 1.3 V (AO3401A p. 2) (partdb builtin:aos/ao3401a.toml AO3401A)
                             fix: resistor values that leave the gate at its source, or well past the threshold, in every state
                             input in1:3f9d91014056c908
+  warning    DRV-21 #hta    Q7 is neither off nor on with SW4 closed: its gate rests 701.575 mV from its source, and its threshold is 600 mV to 1.1 V
+                            net /GATE7, part Q7
+                            related: net /LOAD7, net /SHUNT7, part R11, part R15, part SW4
+                            Q7 type = N-channel MOSFET (derived class from the library symbol)
+                            R11 = 100 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
+                            R15 = 27 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
+                            +3V3 voltage = 3.3 V (derived voltage from the net name)
+                            Q7 VGS(th) min = 600 mV (SSM3K16FV p. 2) (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
+                            Q7 VGS(th) max = 1.1 V (SSM3K16FV p. 2) (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
+                            fix: resistor values that leave the gate at its source, or well past the threshold, in every state
+                            input in1:36c5eb3f57da2fd6
 ```
 
 <!-- berc:generated-end -->

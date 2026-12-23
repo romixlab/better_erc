@@ -20,7 +20,7 @@
 
 **Example.** A SOT-23 transistor is drawn from a pinout seen from below. Pads 1 and 2 change places, so base and emitter are swapped on the board.
 
-**How to check.** The leads of the common packages are numbered counter-clockwise when seen from the top. better_erc (`erc_checks/src/lib/lib_18.rs`) follows pads 1, 2, 3, and so on around the footprint, as the library draws it, and reports one that goes around clockwise. This covers QFN, DFN, SON, LFCSP, MLF, QFP, SOIC, SOP, SSO, SOJ, DIP, and LCC packages, and SOT-23, SC-59, SC-70, SC-74, SOT-323, and SOT-416 to SOT-963 packages with three to six leads. A footprint whose name says `Reverse` or `Clockwise` states the other order and is left out. A DFN with three pads is left out, because makers number those in different ways.
+**How to check.** The leads of the common packages are numbered counter-clockwise when seen from the top. better_erc (`erc_checks/src/lib/lib_18.rs`) follows pads 1, 2, 3, and so on around the footprint, as the library draws it, and reports one that goes around clockwise. This covers QFN, DFN, SON, LFCSP, MLF, QFP, SOIC, SOP, SSO, SOJ, DIP, and LCC packages, and SOT-23, SC-59, SC-70, SC-74, SOT-323, and SOT-416 to SOT-963 packages with three to six leads. Names with a maker's prefix are read too: `Texas_S-PX2QFN-14`, `Texas_R-PDSO-N6`, `Infineon_PG-TDSON-8`. A footprint whose name says `Reverse` or `Clockwise` states the other order and is left out. A DFN with three pads is left out, because makers number those in different ways.
 
 Ball and land grids (names with `BGA`, `CSP`, `WLP` or `LGA`) have letters for rows and numbers for columns. With row A at the top, the numbers go from left to right. A grid where every ball has them the other way around is reported.
 
@@ -39,8 +39,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-18_mirrored_footprint`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-18_mirrored_footprint](../../assets/schematics/lib-18_mirrored_footprint.svg#only-light){ width="1361" }
-![The test schematic lib-18_mirrored_footprint](../../assets/schematics/lib-18_mirrored_footprint-dark.svg#only-dark){ width="1361" }
+![The test schematic lib-18_mirrored_footprint](../../assets/schematics/lib-18_mirrored_footprint.svg#only-light){ width="1764" }
+![The test schematic lib-18_mirrored_footprint](../../assets/schematics/lib-18_mirrored_footprint-dark.svg#only-dark){ width="1764" }
 </div>
 
 ```text
@@ -64,6 +64,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             pad order = mirrored (pcb lib-18_mirrored_footprint.kicad_pcb)
                             fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
                             input in1:a7c6dbe38f962771
+  error      LIB-18 #rq8    Fixture:Texas_S-PX2QFN-8_FromBelow (U6) is the mirror image of its package: pads 1 to 8 go clockwise seen from the top, and the leads of this package counter-clockwise
+                            part U6
+                            pad order = mirrored (pcb lib-18_mirrored_footprint.kicad_pcb)
+                            fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
+                            input in1:cdc68b9739077b89
 ```
 
 <!-- berc:generated-end -->

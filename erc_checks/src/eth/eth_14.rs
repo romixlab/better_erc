@@ -1,17 +1,20 @@
-//! `ETH-14` Multi-level strap dividers that leave their window, and capacitors on multi-level straps
+//! `ETH-14` Multi-level strap dividers that leave their window, straps that need a divider and have none, and
+//! capacitors on multi-level straps
 
-use super::eth_straps::{StrapPin, datasheet, leds, phys};
+use super::eth_straps::{StrapPin, datasheet, driven, leds, phys};
 use crate::component::{candidates, field};
+use crate::mem::line_nets;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
+use erc_analysis::graph::net_pins;
 use erc_analysis::pins::named_pins;
 use erc_analysis::pull::pulls;
 use erc_analysis::value::format_si;
-use erc_model::part_data::{Figure, PullSide};
-use erc_model::{NetId, PartId, PinId, Provenance, Unit};
+use erc_model::part_data::{Figure, PullSide, StrapWindow};
+use erc_model::{NetId, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
 pub struct Eth14;
@@ -46,16 +49,21 @@ impl Check for Eth14 {
     }
 
     /// The strap pins of Ethernet PHYs that the part database gives voltage windows for: a divider whose voltage,
-    /// with the internal pull and every stated tolerance, is not inside one window, and a capacitor on the pin
+    /// with the internal pull and every stated tolerance, is not inside one window, a pin without a resistor against
+    /// its internal pull when no window takes the level that pull gives, and a capacitor on the pin
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for phy in &phys(cx) {
             for strap in phy.straps.iter().filter(|s| !s.strap.windows.is_empty()) {
                 let Some(net) = connected(cx, strap.pin) else {
+                    out.extend(unstrapped(cx, strap));
                     continue;
                 };
                 if cx.power().is_power_net(net) {
                     continue;
+                }
+                if !may_be_strapped(cx, strap, net) {
+                    out.extend(unstrapped(cx, strap));
                 }
                 out.extend(divider(cx, strap, net));
                 out.extend(capacitor(cx, strap, net));
@@ -143,6 +151,92 @@ pub(super) fn supply(cx: &Ctx, strap: &StrapPin) -> Option<NetId> {
     }
 }
 
+/// Whether anything on the pin's line may hold it against its internal pull: any path to a rail or a ground but a
+/// capacitor and a resistor on the internal pull's own side, a push-pull output, or a part on the line other than
+/// an IC, a resistor, a capacitor, a series part and a test point, such as a connector or a switch
+fn may_be_strapped(cx: &Ctx, strap: &StrapPin, net: NetId) -> bool {
+    let Some(pull) = &strap.data.pull else {
+        return true;
+    };
+    let b = cx.board();
+    let own_side = |far: NetId| match pull.side {
+        PullSide::Up => cx.power().is_rail(far),
+        PullSide::Down => cx.power().is_ground(far),
+    };
+    let held = |line: NetId| {
+        cx.conduction()
+            .edges_at(line)
+            .filter(|e| !cx.classes().get(e.part).is_ic())
+            .any(|e| {
+                let far = e.far(line);
+                let harmless = match e.element {
+                    Element::Capacitor(_) => true,
+                    Element::Resistor(_) => own_side(far),
+                    _ => false,
+                };
+                cx.power().is_power_net(far) && !harmless
+            })
+    };
+    let other_part = |line: NetId| {
+        net_pins(b, line).any(|p| {
+            let part = b.pin(p).part;
+            let class = cx.classes().get(part);
+            cx.fitted(part)
+                && !(class.is_ic()
+                    || class.is_resistor()
+                    || class.is_capacitor()
+                    || class.is_dc_tie()
+                    || class == PartClass::TestPoint)
+        })
+    };
+    driven(cx, strap.pin, net)
+        || line_nets(cx, net)
+            .into_iter()
+            .any(|line| held(line) || other_part(line))
+}
+
+/// The finding on a strap pin that only its internal pull holds, when no window of the strap takes that level
+fn unstrapped(cx: &Ctx, strap: &StrapPin) -> Option<Finding> {
+    let pull = strap.data.pull.as_ref()?;
+    let (level, need) = match pull.side {
+        PullSide::Up => (1.0, "pull-down"),
+        PullSide::Down => (0.0, "pull-up"),
+    };
+    let windows = &strap.strap.windows;
+    if windows.iter().any(|w| (w.min..=w.max).contains(&level)) {
+        return None;
+    }
+    Some(
+        cx.finding(&META)
+            .pin(strap.pin)
+            .message(format!(
+                "strap {} has no {need} resistor: the internal pull alone gives a level that is in no window of the strap",
+                pin_list(cx, &[strap.pin])
+            ))
+            .fact(
+                "strap windows",
+                window_list(windows),
+                datasheet(&strap.data.doc),
+            )
+            .fact(
+                "internal pull",
+                if level > 0.0 { "up" } else { "down" },
+                datasheet(&pull.doc),
+            )
+            .fix("the resistors that the datasheet's strap table gives for the mode wanted")
+            .build(),
+    )
+}
+
+/// The windows of a strap, for a fact
+fn window_list(windows: &[StrapWindow]) -> String {
+    windows
+        .iter()
+        .map(|w| format!("{} to {}", w.min, w.max))
+        .collect::<Vec<String>>()
+        .join(", ")
+}
+
 /// The finding on a pull-up, with or without a pull-down, that puts the pin outside every window or lets it leave
 /// the one it is meant for. A pin with an LED, a pull behind a series part or a pull to another rail is not judged.
 fn divider(cx: &Ctx, strap: &StrapPin, net: NetId) -> Option<Finding> {
@@ -215,11 +309,7 @@ fn divider(cx: &Ctx, strap: &StrapPin, net: NetId) -> Option<Finding> {
         ))
         .fact(
             "strap windows",
-            windows
-                .iter()
-                .map(|w| format!("{} to {}", w.min, w.max))
-                .collect::<Vec<String>>()
-                .join(", "),
+            window_list(windows),
             datasheet(&strap.data.doc),
         )
         .fact(
@@ -311,7 +401,7 @@ mod tests {
     #[test]
     fn strap_dividers() {
         // Right: the datasheet's pairs on U1.33, U1.35 and U1.38, 10 pF on U1.35; U2.33 open. U4.38
-        // has the pair of mode 2, which that pin does not have
+        // has the pair of mode 2, which that pin does not have, and U3.38 has no resistor at all
         let found = crate::testing::fingerprints(&super::Eth14, "eth-14_strap_dividers");
         assert_eq!(
             found,
@@ -320,6 +410,7 @@ mod tests {
                 "ETH-14:part R12|part R13|pin U4.38",
                 "ETH-14:part R6|part R7|pin U2.35",
                 "ETH-14:part R8|part R9|pin U3.35",
+                "ETH-14:pin U3.38",
             ],
             "{found:?}"
         );

@@ -49,6 +49,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `test-3_harness_pins`
 
+<div class="berc-sheet" markdown>
+![The test schematic test-3_harness_pins](../../assets/schematics/test-3_harness_pins.svg#only-light){ width="2023" }
+![The test schematic test-3_harness_pins](../../assets/schematics/test-3_harness_pins-dark.svg#only-dark){ width="2023" }
+</div>
+
 ```text
   suggestion TEST-3 #g76    the firmware can neither drive nor read J1.5 (Pin_5) and J1.6 (Pin_6): a loopback plug on J1 does not test them
                             pin J1.5, pin J1.6

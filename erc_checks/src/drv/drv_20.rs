@@ -52,9 +52,9 @@ impl Check for Drv20 {
         &META
     }
 
-    /// Each MOSFET that switches a load, with its source on a rail or ground: the largest gate-source voltage its
-    /// drivers give it, against the lowest one its on-resistance is specified at. One whose drive does not clear the
-    /// threshold is `DRV-1`'s.
+    /// Each MOSFET that switches a load, with its source on a rail or ground, straight or behind a shunt: the
+    /// largest gate-source voltage its drivers give it, against the lowest one its on-resistance is specified at. One
+    /// whose drive does not clear the threshold is `DRV-1`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let tolerance = cx.param(&META, "drive_tolerance");
         gate_drives(cx)
@@ -133,11 +133,16 @@ mod tests {
     #[test]
     fn on_resistance_not_specified() {
         // Q1 a relay on a MOSFET specified at 10 V, driven with 3.3 V; Q4 a 4.5 V PMOS that switches 3.3 V. Right: Q2
-        // (specified at 1.5 V), Q3 (the part of Q1, on a 10 kΩ pull-up), Q5 (does not reach its threshold: DRV-1)
+        // (specified at 1.5 V), Q3 (the part of Q1, on a 10 kΩ pull-up), Q5 (does not reach its threshold: DRV-1).
+        // Q6 is Q1 again with a shunt in its source, Q7 (right) the part of Q2 with a shunt
         let found = crate::testing::fingerprints(&super::Drv20, "drv-20_on_resistance");
         assert_eq!(
             found,
-            ["DRV-20:net /GATE1|part Q1", "DRV-20:net /GATE4|part Q4"],
+            [
+                "DRV-20:net /GATE1|part Q1",
+                "DRV-20:net /GATE4|part Q4",
+                "DRV-20:net /GATE6|part Q6"
+            ],
             "{found:?}"
         );
     }

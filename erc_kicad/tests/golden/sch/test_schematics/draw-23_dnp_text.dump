@@ -5,14 +5,16 @@ net /LADDER class = Default @ sch draw-23_dnp_text.kicad_sch note "effective net
 net /LADDER kind named
 net GND class = Default @ sch draw-23_dnp_text.kicad_sch note "effective net class"
 net GND kind power
+part C1 field Assembly = "not fitted" @ sch draw-23_dnp_text.kicad_sch
 part C1 field Value = "100 NF" @ sch draw-23_dnp_text.kicad_sch
 part C1 flag dnp = no @ sch draw-23_dnp_text.kicad_sch
 part C1 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
 part C1 flag in_bom = yes @ sch draw-23_dnp_text.kicad_sch
 part C1 flag on_board = yes @ sch draw-23_dnp_text.kicad_sch
 part C1 lib Device:C sheet / symbol Device:C
-part C1 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000090 line 182 at 218.44,50.8 rot 0
+part C1 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000090 line 184 at 218.44,50.8 rot 0
 part C1 value = text "100 NF" @ sch draw-23_dnp_text.kicad_sch note "from the Value field"
+part R1 field Config = NOPOP @ sch draw-23_dnp_text.kicad_sch
 part R1 field Value = 10k @ sch draw-23_dnp_text.kicad_sch
 part R1 flag dnp = no @ sch draw-23_dnp_text.kicad_sch
 part R1 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
@@ -27,7 +29,7 @@ part R2 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
 part R2 flag in_bom = yes @ sch draw-23_dnp_text.kicad_sch
 part R2 flag on_board = yes @ sch draw-23_dnp_text.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000066 line 106 at 55.88,50.8 rot 0
+part R2 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000066 line 107 at 55.88,50.8 rot 0
 part R2 value = text DNP @ sch draw-23_dnp_text.kicad_sch note "from the Value field"
 part R3 field Value = "10k DNP" @ sch draw-23_dnp_text.kicad_sch
 part R3 flag dnp = no @ sch draw-23_dnp_text.kicad_sch
@@ -35,24 +37,25 @@ part R3 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
 part R3 flag in_bom = yes @ sch draw-23_dnp_text.kicad_sch
 part R3 flag on_board = yes @ sch draw-23_dnp_text.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000069 line 115 at 76.2,50.8 rot 0
+part R3 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000069 line 116 at 76.2,50.8 rot 0
 part R3 value = text "10k DNP" @ sch draw-23_dnp_text.kicad_sch note "from the Value field"
+part R4 field Config = NOPOP @ sch draw-23_dnp_text.kicad_sch
 part R4 field Value = DNP @ sch draw-23_dnp_text.kicad_sch
 part R4 flag dnp = yes @ sch draw-23_dnp_text.kicad_sch
 part R4 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
 part R4 flag in_bom = yes @ sch draw-23_dnp_text.kicad_sch
 part R4 flag on_board = yes @ sch draw-23_dnp_text.kicad_sch
 part R4 lib Device:R sheet / symbol Device:R
-part R4 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000072 line 124 at 96.52,50.8 rot 0
+part R4 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000072 line 125 at 96.52,50.8 rot 0
 part R4 value = text DNP @ sch draw-23_dnp_text.kicad_sch note "from the Value field"
-part R5 field Config = DNF @ sch draw-23_dnp_text.kicad_sch
+part R5 field Config = DNI @ sch draw-23_dnp_text.kicad_sch
 part R5 field Value = 10k @ sch draw-23_dnp_text.kicad_sch
 part R5 flag dnp = no @ sch draw-23_dnp_text.kicad_sch
 part R5 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
 part R5 flag in_bom = yes @ sch draw-23_dnp_text.kicad_sch
 part R5 flag on_board = yes @ sch draw-23_dnp_text.kicad_sch
 part R5 lib Device:R sheet / symbol Device:R
-part R5 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000075 line 133 at 116.84,50.8 rot 0
+part R5 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000075 line 135 at 116.84,50.8 rot 0
 part R5 value = text 10k @ sch draw-23_dnp_text.kicad_sch note "from the Value field"
 part R6 field Value = NF @ sch draw-23_dnp_text.kicad_sch
 part R6 flag dnp = no @ sch draw-23_dnp_text.kicad_sch
@@ -60,7 +63,7 @@ part R6 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
 part R6 flag in_bom = yes @ sch draw-23_dnp_text.kicad_sch
 part R6 flag on_board = yes @ sch draw-23_dnp_text.kicad_sch
 part R6 lib Device:R sheet / symbol Device:R
-part R6 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000078 line 143 at 137.16,50.8 rot 0
+part R6 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000078 line 145 at 137.16,50.8 rot 0
 part R6 value = text NF @ sch draw-23_dnp_text.kicad_sch note "from the Value field"
 part R7 field Note = "DNP on rev B" @ sch draw-23_dnp_text.kicad_sch
 part R7 field Value = 10k @ sch draw-23_dnp_text.kicad_sch
@@ -69,7 +72,7 @@ part R7 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
 part R7 flag in_bom = yes @ sch draw-23_dnp_text.kicad_sch
 part R7 flag on_board = yes @ sch draw-23_dnp_text.kicad_sch
 part R7 lib Device:R sheet / symbol Device:R
-part R7 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000081 line 152 at 157.48,50.8 rot 0
+part R7 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000081 line 154 at 157.48,50.8 rot 0
 part R7 value = text 10k @ sch draw-23_dnp_text.kicad_sch note "from the Value field"
 part R8 field DNP = yes @ sch draw-23_dnp_text.kicad_sch
 part R8 field Value = 10k @ sch draw-23_dnp_text.kicad_sch
@@ -78,7 +81,7 @@ part R8 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
 part R8 flag in_bom = yes @ sch draw-23_dnp_text.kicad_sch
 part R8 flag on_board = yes @ sch draw-23_dnp_text.kicad_sch
 part R8 lib Device:R sheet / symbol Device:R
-part R8 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000084 line 162 at 177.8,50.8 rot 0
+part R8 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000084 line 164 at 177.8,50.8 rot 0
 part R8 value = text 10k @ sch draw-23_dnp_text.kicad_sch note "from the Value field"
 part R9 field DNP = no @ sch draw-23_dnp_text.kicad_sch
 part R9 field Value = 10k @ sch draw-23_dnp_text.kicad_sch
@@ -87,7 +90,7 @@ part R9 flag exclude_from_sim = no @ sch draw-23_dnp_text.kicad_sch
 part R9 flag in_bom = yes @ sch draw-23_dnp_text.kicad_sch
 part R9 flag on_board = yes @ sch draw-23_dnp_text.kicad_sch
 part R9 lib Device:R sheet / symbol Device:R
-part R9 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000087 line 172 at 198.12,50.8 rot 0
+part R9 unit 1 sheet / uuid d2300000-0000-4000-8000-000000000087 line 174 at 198.12,50.8 rot 0
 part R9 value = text 10k @ sch draw-23_dnp_text.kicad_sch note "from the Value field"
 pin C1 1 name "" unit 1 net /LADDER
 pin C1 1 type = passive @ sch draw-23_dnp_text.kicad_sch

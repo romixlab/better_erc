@@ -196,23 +196,28 @@ pub(crate) fn hash(s: &Sexp) -> String {
     format!("{h:016x}")
 }
 
-/// `a/b/../c.kicad_sch` relative to the directory of `base`
+/// `rel` from the directory of `base`, both `/` separated: `a/b/../c.kicad_sch` is `a/c.kicad_sch`. A path that leaves
+/// the project directory keeps the `..` it starts with, an absolute one its `/`.
 fn join(base: &str, rel: &str) -> String {
     let rel = rel.replace('\\', "/");
-    let mut parts: Vec<&str> = match base.rfind('/') {
-        Some(i) if !rel.starts_with('/') => base[..i].split('/').collect(),
-        _ => Vec::new(),
+    let path = match base.rfind('/') {
+        Some(i) if !rel.starts_with('/') => format!("{}/{rel}", &base[..i]),
+        _ => rel,
     };
-    for p in rel.split('/') {
+    let root = if path.starts_with('/') { "/" } else { "" };
+    let mut parts: Vec<&str> = Vec::new();
+    for p in path.split('/') {
         match p {
             "" | "." => {}
-            ".." => {
+            ".." if parts.last().is_some_and(|last| *last != "..") => {
                 parts.pop();
             }
+            // Nothing is above the root
+            ".." if !root.is_empty() => {}
             p => parts.push(p),
         }
     }
-    parts.join("/")
+    format!("{root}{}", parts.join("/"))
 }
 
 /// The KiCad major version that writes a schematic format version
@@ -232,6 +237,8 @@ struct Loader<'a> {
     sch: Vec<SchFile>,
     geom: Vec<geom::RawSheet>,
     names: Vec<String>,
+    /// The text of each file: a sheet can name a file in more than one way (`../board/main.kicad_sch`)
+    texts: Vec<String>,
     index: HashMap<String, usize>,
     notes: Vec<ImportNote>,
     fonts: outline::Fonts,
@@ -270,6 +277,7 @@ impl Loader<'_> {
         self.geom
             .push(geom::read(&self.fonts, root, &sexpr::Lines::of(&text)));
         self.names.push(path.to_string());
+        self.texts.push(text);
         self.index.insert(path.to_string(), self.sch.len() - 1);
         Ok(self.sch.len() - 1)
     }
@@ -288,6 +296,7 @@ pub fn read(
         sch: Vec::new(),
         geom: Vec::new(),
         names: Vec::new(),
+        texts: Vec::new(),
         index: HashMap::new(),
         notes: Vec::new(),
         fonts: outline::Fonts::new(opts),
@@ -321,16 +330,9 @@ pub fn read(
                 continue;
             }
             let path = join(&ld.names[parent.file], &sh.file);
+            let above = || std::iter::successors(Some(next), |&i| insts[i].parent);
             // A sheet that contains itself, directly or further down, would never end
-            let mut cur = Some(next);
-            let mut cycle = false;
-            while let Some(c) = cur {
-                if ld.names[insts[c].file] == path {
-                    cycle = true;
-                }
-                cur = insts[c].parent;
-            }
-            if cycle || parent.depth >= 64 {
+            if parent.depth >= 64 || above().any(|i| ld.names[insts[i].file] == path) {
                 notes.invalid(&at, "the sheet contains itself; not read again");
                 continue;
             }
@@ -341,6 +343,10 @@ pub fn read(
                     continue;
                 }
             };
+            if above().any(|i| ld.texts[insts[i].file] == ld.texts[file]) {
+                notes.invalid(&at, "the sheet contains itself; not read again");
+                continue;
+            }
             let page = sh
                 .instances
                 .iter()
@@ -912,6 +918,17 @@ mod tests {
         assert_eq!(join("a/b.kicad_sch", "c.kicad_sch"), "a/c.kicad_sch");
         assert_eq!(join("b.kicad_sch", "sub/../c.kicad_sch"), "c.kicad_sch");
         assert_eq!(join("a/b.kicad_sch", "../c.kicad_sch"), "c.kicad_sch");
+        assert_eq!(join("b.kicad_sch", "../s/c.kicad_sch"), "../s/c.kicad_sch");
+        assert_eq!(join("../s/c.kicad_sch", "d.kicad_sch"), "../s/d.kicad_sch");
+        assert_eq!(
+            join("../s/c.kicad_sch", "../../d.kicad_sch"),
+            "../../d.kicad_sch"
+        );
+        assert_eq!(join("a/b.kicad_sch", "/lib/../c.kicad_sch"), "/c.kicad_sch");
+        assert_eq!(
+            join("/lib/c.kicad_sch", "../../d.kicad_sch"),
+            "/d.kicad_sch"
+        );
         assert_eq!(stacked_numbers("[1,3-5]"), vec!["1", "3", "4", "5"]);
         assert_eq!(stacked_numbers("A1"), vec!["A1"]);
         assert_eq!(escape_netname("A/B\n"), "A{slash}B");

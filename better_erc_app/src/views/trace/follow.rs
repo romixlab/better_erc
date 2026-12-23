@@ -7,7 +7,7 @@ use super::query::{
 };
 use better_erc::analysis::conduction::{Edge, Element};
 use better_erc::analysis::divider::Divider;
-use better_erc::analysis::graph::net_pins;
+use better_erc::analysis::graph::{net_pins, net_pins_with_mated};
 use better_erc::analysis::pins::Drive;
 use better_erc::analysis::pull::pulls;
 use better_erc::analysis::supply::part_rails;
@@ -251,7 +251,7 @@ impl<'a> Walk<'a> {
             .collect();
         let b = self.circuit.on();
         let mut mated: BTreeMap<(PartId, PartId), (Vec<PinId>, Vec<PinId>)> = BTreeMap::new();
-        for near in net_pins(b, net).filter(|p| self.board_of(*p) == board) {
+        for near in net_pins_with_mated(b, net).filter(|p| self.board_of(*p) == board) {
             for far in self.mates.get(&near).into_iter().flatten() {
                 if b.pin(*far).net == Some(net) && !self.passed.contains(&(near, *far)) {
                     let pair = (b.pin(near).part, b.pin(*far).part);

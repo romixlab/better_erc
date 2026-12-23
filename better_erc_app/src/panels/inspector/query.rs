@@ -3,6 +3,7 @@
 use super::source::Source;
 use crate::item_findings::ItemFindings;
 use crate::session::Query;
+use better_erc::analysis::power::{name_voltage, named_voltages};
 use better_erc::analysis::power_tree::{Span, VoltageBy};
 use better_erc::checks::project_file::nets::NetVoltage;
 use better_erc::model::{NetId, Subject};
@@ -288,17 +289,17 @@ impl Place<'_> {
         self.selected.snapshot.item(self.circuit.origin(subject))
     }
 
-    /// Every voltage stated for a net of the circuit, the one berc goes by first
+    /// Every voltage stated for a net of the circuit, the one berc goes by first; for a signal the level its name states
     fn statements(&self, net: NetId) -> Vec<Statement> {
         let Some(facts) = self.circuit.analyses.power_tree.voltages.get(&net) else {
-            return Vec::new();
+            return self.level(net).into_iter().collect();
         };
         let used = facts.resolve();
         let mut out: Vec<Statement> = facts
             .iter()
             .map(|fact| {
                 let (span, by) = fact.value;
-                let (by, item) = self.by(by);
+                let (by, item) = self.by(net, by);
                 Statement {
                     span,
                     by,
@@ -316,7 +317,43 @@ impl Place<'_> {
         self.statements(net).into_iter().find(|s| s.is_used)
     }
 
-    fn by(&self, by: VoltageBy) -> (&'static str, Option<Named>) {
+    /// The level that a signal's name states (`DATA_5V`)
+    fn level(&self, net: NetId) -> Option<Statement> {
+        let fact = self.circuit.analyses.power.levels.get(&net)?;
+        Some(Statement {
+            span: Span {
+                min: fact.value,
+                nominal: fact.value,
+                max: fact.value,
+            },
+            by: "the net's name, as the level of the signal",
+            item: None,
+            source: Source::of(fact),
+            is_used: true,
+        })
+    }
+
+    /// The net of a board whose name gives a joined net its voltage; `None` for a net of one board
+    fn naming_member(&self, net: NetId) -> Option<Named> {
+        let members = self.circuit.members(net);
+        if members.len() < 2 {
+            return None;
+        }
+        let name = &self.circuit.on().net(net).name;
+        let (given, volts) = *named_voltages(name, false).first()?;
+        let (board, own) = members.iter().find(|(board, own)| {
+            let own = &self.selected.snapshot.design.board(*board).net(*own).name;
+            name_voltage(own, false) == Some(volts) && given.ends_with(own.trim_start_matches('/'))
+        })?;
+        let item = self.selected.snapshot.item(Subject::Net(*board, *own))?;
+        Some(Named {
+            item,
+            name: given.to_owned(),
+        })
+    }
+
+    /// What states the voltage of `net`, and the item it is read from
+    fn by(&self, net: NetId, by: VoltageBy) -> (&'static str, Option<Named>) {
         let board = self.circuit.on();
         let part = |id| {
             let item = self.item(Subject::Part(self.circuit.board, id))?;
@@ -325,7 +362,7 @@ impl Place<'_> {
         };
         match by {
             VoltageBy::Project => ("the project file", None),
-            VoltageBy::Name => ("the net's name", None),
+            VoltageBy::Name => ("the net's name", self.naming_member(net)),
             VoltageBy::FixedOutput(id) => ("the output of", part(id)),
             VoltageBy::Divider(id) => ("the feedback divider of", part(id)),
             VoltageBy::Passed(net) => {

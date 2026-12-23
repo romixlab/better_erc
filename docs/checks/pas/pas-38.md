@@ -37,8 +37,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-38_dcr_sensing`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-38_dcr_sensing](../../assets/schematics/pas-38_dcr_sensing.svg#only-light){ width="2831" }
-![The test schematic pas-38_dcr_sensing](../../assets/schematics/pas-38_dcr_sensing-dark.svg#only-dark){ width="2831" }
+![The test schematic pas-38_dcr_sensing](../../assets/schematics/pas-38_dcr_sensing.svg#only-light){ width="2862" }
+![The test schematic pas-38_dcr_sensing](../../assets/schematics/pas-38_dcr_sensing-dark.svg#only-dark){ width="2862" }
 </div>
 
 ```text

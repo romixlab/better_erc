@@ -13,16 +13,8 @@ check = "BOM-3"
 subjects = ["part J1"]
 
 [[finding]]
-check = "CONN-4"
-subjects = ["part J1"]
-
-[[finding]]
 check = "DBG-4"
 subjects = ["net /N1 = dut/+3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /N2 = dut/GND"]
 
 [[finding]]
 check = "LAY-23"

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162.06mm" height="99.45mm" viewBox="7728 2902 16206 9945" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#F24C44;stroke-width:25.4}.b{fill:none;stroke:#E8C452;stroke-width:15.24}.c{fill:#ECECEC;text-anchor:middle}.d{fill:#D0D0D0;text-anchor:middle}.e{fill:#211414;stroke:none}.f{fill:#ECECEC}.g{fill:#9A9A9A;text-anchor:middle}.h{fill:none;stroke:#F24C44;stroke-width:15.24}.i{fill:none;stroke:#9A9A9A;stroke-width:15.24}.j{fill:#9A9A9A}</style>
+<defs>
+<g id="a">
+<path class="b" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">Pin_1</text>
+<text x="-110" y="-36" class="g">1</text>
+</g>
+</g>
+<g id="b">
+<path class="b" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">Pin_2</text>
+<text x="-110" y="-36" class="g">2</text>
+</g>
+</g>
+<g id="c">
+<path class="b" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">Pin_3</text>
+<text x="-110" y="-36" class="g">3</text>
+</g>
+</g>
+<g id="d">
+<path class="b" d="M0 0v254"/>
+<g transform="scale(1.15 1)">
+<text x="439" y="445" class="d">GND</text>
+</g>
+</g>
+</defs>
+<g class="e">
+<path d="M9652 9906h1016v1270h-1016z"/>
+<path d="M19304 9906h1016v1270h-1016z"/>
+<path d="M9652 4826h1016v1270h-1016z"/>
+</g>
+<path class="a" d="M22758 9906h203v508h-203zm-8890 0h203v508h-203zm-4216 0h1016v1270h-1016zm9652 0h1016v1270h-1016zM9652 4826h1016v1270h-1016z"/>
+<path class="b" d="M22860 9906v-254m0 762v254M13970 9906v-254m0 762v254m-4318 254h-254m9906 0h-254M9652 5842h-254m4572 4064v-254m8890 254v-254"/>
+<path class="h" d="M13894 10795l76 127 76-127m8738 0 76 127 76-127"/>
+<path class="i" d="M8636 3302h5334m5080 6858h-1016M22860 8382v1270M18034 8382h4826m-4826 1778v-1778M9398 10160h-1270v-5080m508 254v-2032m762 2032h-762M13970 3302v6350M8128 5080h1270m9591 5527 122 122m0-122-122 122M9337 5527l122 122m0-122-122 122m0 132 122 122m0-122-122 122m9652 4958 122 122m0-122-122 122m0-630 122 122m0-122-122 122m-9652 386 122 122m0-122-122 122m0-376 122 122m0-122-122 122m0-376 122 122m0-122-122 122"/>
+<use href="#a" x="9652" y="10160"/>
+<use href="#b" x="9652" y="10414"/>
+<use href="#c" x="9652" y="10668"/>
+<use href="#a" x="19304" y="10160"/>
+<use href="#b" x="19304" y="10414"/>
+<use href="#c" x="19304" y="10668"/>
+<use href="#a" x="9652" y="5080"/>
+<use href="#b" x="9652" y="5334"/>
+<use href="#c" x="9652" y="5588"/>
+<use href="#d" x="13970" y="10414"/>
+<use href="#d" x="22860" y="10414"/>
+<g transform="scale(1.15 1)">
+<text x="20257" y="10097" class="c">R2</text>
+<text x="20298" y="10351" class="d">10k</text>
+<text x="12526" y="10097" class="c">R1</text>
+<text x="12577" y="10351" class="d">120</text>
+<text x="8437" y="10986" class="f">Pin_4</text>
+<text x="8283" y="10886" class="g">4</text>
+<text x="9200" y="10097" class="c">J1</text>
+<text x="9421" y="10351" class="d">HEADER</text>
+<text x="12587" y="10859" class="d">GND</text>
+<text x="16830" y="10986" class="f">Pin_4</text>
+<text x="16676" y="10886" class="g">4</text>
+<text x="17593" y="10097" class="c">J3</text>
+<text x="17824" y="10351" class="d">SENSOR</text>
+<text x="20317" y="10859" class="d">GND</text>
+<text x="8437" y="5906" class="f">Pin_4</text>
+<text x="8283" y="5806" class="g">4</text>
+<text x="9200" y="5017" class="c">J2</text>
+<text x="9271" y="5271" class="d">BUS</text>
+<text x="7068" y="12421" textLength="5156" lengthAdjust="spacingAndGlyphs" class="j">Resistor of J2 behind J1, joined to it only through J2: quiet</text>
+<text x="15682" y="12421" textLength="2816" lengthAdjust="spacingAndGlyphs" class="j">Resistor of J3 behind J3: finding</text>
+<text x="12526" y="10097" class="c">R1</text>
+<text x="12577" y="10351" class="d">120</text>
+<text x="20257" y="10097" class="c">R2</text>
+<text x="20298" y="10351" class="d">10k</text>
+</g>
+</svg>

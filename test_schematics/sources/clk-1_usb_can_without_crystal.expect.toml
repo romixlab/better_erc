@@ -13,6 +13,10 @@ check = "CLK-1"
 subjects = ["part U3"]
 
 [[finding]]
+check = "CLK-1"
+subjects = ["part U7"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net /+3V3"]
 
@@ -34,7 +38,7 @@ subjects = ["net /CAN4_TX", "pin U14.1", "pin U4.46"]
 
 [[finding]]
 check = "DBG-3"
-subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8"]
 
 [[finding]]
 check = "DBG-4"
@@ -69,6 +73,14 @@ check = "LEAK-3"
 subjects = ["part U5"]
 
 [[finding]]
+check = "LEAK-3"
+subjects = ["part U7"]
+
+[[finding]]
+check = "LEAK-3"
+subjects = ["part U8"]
+
+[[finding]]
 check = "NAME-2"
 subjects = ["net /CAN3_H", "net /CAN3_L", "net /CAN4_H", "net /CAN4_L"]
 
@@ -78,7 +90,7 @@ subjects = ["part J2", "part J6"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part U13", "part U6"]
+subjects = ["part U13", "part U8"]
 
 [[finding]]
 check = "RAIL-5"

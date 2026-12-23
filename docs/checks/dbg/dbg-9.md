@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `dbg-9_switch_bypass`
 
 <div class="berc-sheet" markdown>
-![The test schematic dbg-9_switch_bypass](../../assets/schematics/dbg-9_switch_bypass.svg#only-light){ width="2666" }
-![The test schematic dbg-9_switch_bypass](../../assets/schematics/dbg-9_switch_bypass-dark.svg#only-dark){ width="2666" }
+![The test schematic dbg-9_switch_bypass](../../assets/schematics/dbg-9_switch_bypass.svg#only-light){ width="2871" }
+![The test schematic dbg-9_switch_bypass](../../assets/schematics/dbg-9_switch_bypass-dark.svg#only-dark){ width="2871" }
 </div>
 
 ```text

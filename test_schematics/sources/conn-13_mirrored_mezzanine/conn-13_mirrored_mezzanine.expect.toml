@@ -45,10 +45,6 @@ check = "DEC-11"
 subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V", "part C2", "part fan/C1", "part mezz/C2"]
 
 [[finding]]
-check = "I2C-1"
-subjects = ["net mezz/SCL_S", "net mezz/SDA_S"]
-
-[[finding]]
 check = "IO-16"
 subjects = ["net /PWM = fan/PWM", "part R4", "part fan/R1"]
 
@@ -64,6 +60,10 @@ subjects = ["board fan"]
 [[finding]]
 check = "SHORT-1"
 subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V", "part R3"]
+
+[[finding]]
+check = "SHORT-2"
+subjects = ["net GND = mezz/+3V3 = mezz/+5V = mezz/INT = fan/GND", "part R4", "part fan/R1"]
 
 [[finding]]
 check = "TEST-4"

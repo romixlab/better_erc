@@ -30,6 +30,10 @@ subjects = ["part C2", "pin C2.1", "pin C2.2"]
 
 [[finding]]
 check = "WIRE-8"
+subjects = ["part C3", "pin C3.1", "pin C3.2"]
+
+[[finding]]
+check = "WIRE-8"
 subjects = ["part R1", "pin R1.1", "pin R1.2"]
 
 [[finding]]

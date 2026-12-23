@@ -46,8 +46,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `bkf-11_vbus_on_rail`
 
 <div class="berc-sheet" markdown>
-![The test schematic bkf-11_vbus_on_rail](../../assets/schematics/bkf-11_vbus_on_rail.svg#only-light){ width="1517" }
-![The test schematic bkf-11_vbus_on_rail](../../assets/schematics/bkf-11_vbus_on_rail-dark.svg#only-dark){ width="1517" }
+![The test schematic bkf-11_vbus_on_rail](../../assets/schematics/bkf-11_vbus_on_rail.svg#only-light){ width="4193" }
+![The test schematic bkf-11_vbus_on_rail](../../assets/schematics/bkf-11_vbus_on_rail-dark.svg#only-dark){ width="4193" }
 </div>
 
 ```text

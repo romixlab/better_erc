@@ -1,19 +1,22 @@
-//! Mated pins of linked boards (NET-13): what each side of a link carries, and the pairs whose roles clash
-//! (CONN-13, CONN-14). Each side is read on its own board, before the link joins the two nets into one.
+//! Mated pins of linked boards (NET-13): what each side of a link carries, and the pairs that meet wrongly
+//! (CONN-13, CONN-14, CONN-21). Each side is read on its own board, before the link joins the two nets into one.
 
-use crate::Ctx;
+use crate::finding::SubjectRef;
 use crate::usb::connected;
-use erc_model::{BoardId, BoardLink, LinkMap, PinId};
+use crate::{Ctx, Finding};
+use erc_analysis::names::{self, Interface};
+use erc_model::{BoardId, BoardLink, LinkMap, NetKind, PinId, Subject};
+use serde::{Deserialize, Serialize};
 
-/// Clashing pairs a message lists before it counts the rest
+/// Pairs a message lists before it counts the rest
 const LISTED_MAX: usize = 6;
 
 /// Rails whose voltages differ by more than this share of the higher one are different supplies
 const VOLTAGE_TOLERANCE: f64 = 0.05;
 
-/// What a mated pin carries on its own board
+/// What a net is to a pin that mates
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub(crate) enum Role {
+pub enum Role {
     Ground,
     /// A rail, with its voltage where known
     Rail(Option<f64>),
@@ -45,6 +48,141 @@ impl Role {
     }
 }
 
+/// What a connector pin carries on its own board, before a link joins its net to another board's
+#[derive(Clone, Debug, PartialEq)]
+pub struct Carried {
+    role: Role,
+    /// The name a label gives a signal's net, normalised
+    name: Option<String>,
+    /// The one interface signal that name states
+    signal: Option<names::Signal>,
+}
+
+impl Carried {
+    /// What `pin` carries; `None` for a pin connected to nothing else on its board, or a net that only passes
+    /// between connectors (a fixture's wire from one link to another): it carries what the far ends do
+    pub fn of(cx: &Ctx, pin: PinId) -> Option<Self> {
+        let net = connected(cx, pin)?;
+        let power = cx.power();
+        let supply = |role| Self {
+            role,
+            name: None,
+            signal: None,
+        };
+        if power.is_ground(net) {
+            return Some(supply(Role::Ground));
+        }
+        if power.is_rail(net) {
+            return Some(supply(Role::Rail(power.volts(net))));
+        }
+        let board = cx.board();
+        let classes = cx.classes();
+        let of = board.net(net);
+        let through = of
+            .pins
+            .iter()
+            .map(|p| board.pin(*p).part)
+            .filter(|p| board.is_component(*p))
+            .all(|p| classes.get(p).is_connector());
+        if through {
+            return None;
+        }
+        Some(match of.kind {
+            NetKind::Named => Self::named(&of.name),
+            _ => supply(Role::Signal),
+        })
+    }
+
+    /// A signal on a net that a label names
+    fn named(net: &str) -> Self {
+        Self {
+            role: Role::Signal,
+            name: Some(names::normalised(net)),
+            signal: match names::name_signals(net).as_slice() {
+                [one] => Some(*one),
+                _ => None,
+            },
+        }
+    }
+
+    /// Whether it is a ground, a rail or a signal
+    pub fn role(&self) -> Role {
+        self.role
+    }
+
+    /// The interface signal its net's name states (`I2C1_SCL`: SCL); `None` when it states none or several
+    pub fn signal(&self) -> Option<names::Signal> {
+        self.signal
+    }
+
+    /// Whether both names state a signal of one interface, and not the same. A UART's TX meets RX rightly, and names
+    /// do not tell from whose side they are given: SER-1 judges those by their pins.
+    fn is_other_signal(&self, other: &Self) -> bool {
+        let (Some(a), Some(b)) = (self.signal, other.signal) else {
+            return false;
+        };
+        a.interface() == b.interface()
+            && a.interface() != Interface::Uart
+            && !a.fits(b)
+            && !b.fits(a)
+    }
+
+    /// Whether both are the same signal by their nets' names
+    fn is_same_signal(&self, other: &Self) -> bool {
+        (self.name.is_some() && self.name == other.name)
+            || (self.signal.is_some() && self.signal == other.signal)
+    }
+}
+
+/// How two pins that meet go together
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Meeting {
+    /// Nothing speaks against it
+    Fits,
+    /// Two different signals of one interface (SDA and SCL), or a signal on ground whose own pin on the other
+    /// connector is another one (CONN-21)
+    Signals,
+    /// A supply on ground, on a signal or on another voltage (CONN-13, CONN-14)
+    Supply,
+    /// What one of them carries is not known
+    Unknown,
+}
+
+/// The two pins of a pair, each with what it carries where that is known
+pub type MatedPair<'a> = (Option<&'a Carried>, Option<&'a Carried>);
+
+/// How the pins of each pair go together; `pairs` are all that meet in one way to plug two connectors
+pub fn meetings(pairs: &[MatedPair<'_>]) -> Vec<Meeting> {
+    let turned: Vec<MatedPair<'_>> = pairs.iter().map(|(a, b)| (*b, *a)).collect();
+    let judge = |(a, b): &MatedPair<'_>| {
+        let (Some(a), Some(b)) = (*a, *b) else {
+            return Meeting::Unknown;
+        };
+        if a.role.clashes(b.role) {
+            Meeting::Supply
+        } else if a.is_other_signal(b) || is_astray(a, b, pairs) || is_astray(b, a, &turned) {
+            Meeting::Signals
+        } else {
+            Meeting::Fits
+        }
+    };
+    pairs.iter().map(judge).collect()
+}
+
+/// Whether `signal`, on the first side of `pairs`, meets ground while the other side has that signal on another pin
+/// and no pin of it meets a signal. Without such a pin it may be a strap, a detect or an enable, right on ground.
+fn is_astray(signal: &Carried, other: &Carried, pairs: &[MatedPair<'_>]) -> bool {
+    let is_same = |c: &Carried| c.is_same_signal(signal);
+    let lands = |(own, far): &MatedPair<'_>| {
+        own.is_some_and(is_same) && far.is_some_and(|f| f.role == Role::Signal)
+    };
+    signal.role == Role::Signal
+        && other.role == Role::Ground
+        && pairs.iter().any(|(_, far)| far.is_some_and(is_same))
+        && !pairs.iter().any(lands)
+}
+
 /// Every board of a linked design, each through its own context
 pub(crate) struct Boards<'a> {
     cxs: Vec<Ctx<'a>>,
@@ -62,30 +200,6 @@ impl<'a> Boards<'a> {
         &self.cxs[b.index()]
     }
 
-    /// What a pin carries; `None` for a pin connected to nothing else on its board, or a net that only passes
-    /// between connectors (a fixture's wire from one link to another): it carries what the far ends do
-    fn role(&self, b: BoardId, pin: PinId) -> Option<Role> {
-        let cx = self.cx(b);
-        let net = connected(cx, pin)?;
-        let power = cx.power();
-        if power.is_ground(net) {
-            return Some(Role::Ground);
-        }
-        if power.is_rail(net) {
-            return Some(Role::Rail(power.volts(net)));
-        }
-        let board = cx.board();
-        let classes = cx.classes();
-        let through = board
-            .net(net)
-            .pins
-            .iter()
-            .map(|p| board.pin(*p).part)
-            .filter(|p| board.is_component(*p))
-            .all(|p| classes.get(p).is_connector());
-        (!through).then_some(Role::Signal)
-    }
-
     /// A pin's net as the flattened system names it (`+3V3`, `sensor/+3V3`)
     fn net_name(&self, b: BoardId, pin: PinId) -> String {
         let board = self.cx(b).board();
@@ -96,21 +210,26 @@ impl<'a> Boards<'a> {
         erc_model::system::net_name(&board.name, b.index() == 0, name)
     }
 
-    /// A link's end as a message names it: the host's part (`J1`), the linked board's (`sensor:J1`)
+    /// A link's end as the flattened system names it: the host's part (`J1`), the linked board's (`sensor/J1`)
     pub(crate) fn end(&self, (b, p): (BoardId, erc_model::PartId)) -> String {
         let board = self.cx(b).board();
-        let d = &board.part(p).designator;
-        if b.index() == 0 {
-            d.clone()
-        } else {
-            format!("{}:{d}", board.name)
-        }
+        erc_model::system::designator(&board.name, b.index() == 0, &board.part(p).designator)
+    }
+
+    /// Adds the linked board's connector to the related subjects of a finding on the host's connector of `link`
+    pub(crate) fn relate_far(&self, mut finding: Finding, link: &BoardLink) -> Finding {
+        finding.related.push(SubjectRef {
+            subject: Subject::Part(link.b.0, link.b.1),
+            kind: "part".to_owned(),
+            name: self.end(link.b),
+        });
+        finding
     }
 }
 
-/// A mated pair whose roles clash, the host's pin first
+/// Two mated pins, the host's first
 #[derive(Clone, Debug)]
-pub(crate) struct Clash {
+pub(crate) struct Pair {
     pub host: PinId,
     pub far: PinId,
 }
@@ -118,37 +237,53 @@ pub(crate) struct Clash {
 /// What the pins of a link meet in one pairing
 pub(crate) struct Mating {
     pub pairs: usize,
-    pub clashes: Vec<Clash>,
+    /// Those with a supply on what it must not meet
+    pub clashes: Vec<Pair>,
+    /// Those with a signal on another, or on ground beside its own pin
+    pub crossed: Vec<Pair>,
     /// Pairs on the same supply or ground on both sides
     pub agreeing: usize,
 }
 
-/// The pairs of `link` mated in `orientation`, with those whose roles clash
+/// The pairs of `link` mated in `orientation`, with those that meet wrongly
 pub(crate) fn mating(boards: &Boards, link: &BoardLink, orientation: usize) -> Mating {
     let design = boards.cxs[0].design;
     let pairs = link.pairs_in(design, orientation);
+    let carried: Vec<(Option<Carried>, Option<Carried>)> = pairs
+        .iter()
+        .map(|(a, b)| {
+            let host = Carried::of(boards.cx(link.a.0), *a);
+            (host, Carried::of(boards.cx(link.b.0), *b))
+        })
+        .collect();
+    let read: Vec<MatedPair<'_>> = carried
+        .iter()
+        .map(|(a, b)| (a.as_ref(), b.as_ref()))
+        .collect();
     let mut out = Mating {
         pairs: pairs.len(),
         clashes: Vec::new(),
+        crossed: Vec::new(),
         agreeing: 0,
     };
-    for (pa, pb) in pairs {
-        let (Some(ra), Some(rb)) = (boards.role(link.a.0, pa), boards.role(link.b.0, pb)) else {
-            continue;
-        };
-        if ra.clashes(rb) {
-            out.clashes.push(Clash { host: pa, far: pb });
-        } else if ra.agrees(rb) {
-            out.agreeing += 1;
+    for (((host, far), meeting), (a, b)) in pairs.into_iter().zip(meetings(&read)).zip(&read) {
+        match meeting {
+            Meeting::Supply => out.clashes.push(Pair { host, far }),
+            Meeting::Signals => out.crossed.push(Pair { host, far }),
+            Meeting::Fits => {
+                let agrees = a.zip(*b).is_some_and(|(a, b)| a.role.agrees(b.role));
+                out.agreeing += usize::from(agrees);
+            }
+            Meeting::Unknown => {}
         }
     }
     out
 }
 
-/// The clashing pairs as a message lists them: `pin 1 GND meets sensor/+3V3 on pin 4`
-pub(crate) fn describe(boards: &Boards, link: &BoardLink, clashes: &[Clash]) -> String {
+/// The pairs as a message lists them: `pin 1 GND meets sensor/+3V3 on pin 4`
+pub(crate) fn describe(boards: &Boards, link: &BoardLink, pairs: &[Pair]) -> String {
     let (a, b) = (boards.cx(link.a.0).board(), boards.cx(link.b.0).board());
-    let mut parts: Vec<String> = clashes
+    let mut parts: Vec<String> = pairs
         .iter()
         .take(LISTED_MAX)
         .map(|c| {
@@ -161,8 +296,8 @@ pub(crate) fn describe(boards: &Boards, link: &BoardLink, clashes: &[Clash]) -> 
             )
         })
         .collect();
-    if clashes.len() > LISTED_MAX {
-        parts.push(format!("{} more", clashes.len() - LISTED_MAX));
+    if pairs.len() > LISTED_MAX {
+        parts.push(format!("{} more", pairs.len() - LISTED_MAX));
     }
     parts.join(", ")
 }
@@ -226,7 +361,7 @@ pub(crate) fn alternatives(boards: &Boards, link: &BoardLink) -> Vec<Alternative
     out
 }
 
-/// The first alternative pairing under which no pins clash and some supply or ground meets its own kind
+/// The first alternative pairing under which no pins meet wrongly and some supply or ground meets its own kind
 pub(crate) fn better(boards: &Boards, link: &BoardLink) -> Option<Alternative> {
     alternatives(boards, link).into_iter().find(|alt| {
         let turned = BoardLink {
@@ -234,6 +369,84 @@ pub(crate) fn better(boards: &Boards, link: &BoardLink) -> Option<Alternative> {
             ..link.clone()
         };
         let m = mating(boards, &turned, 0);
-        m.clashes.is_empty() && m.agreeing > 0
+        m.clashes.is_empty() && m.crossed.is_empty() && m.agreeing > 0
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn supply(role: Role) -> Carried {
+        Carried {
+            role,
+            name: None,
+            signal: None,
+        }
+    }
+
+    fn judged(pairs: &[(&Carried, &Carried)]) -> Vec<Meeting> {
+        let pairs: Vec<MatedPair<'_>> = pairs.iter().map(|(a, b)| (Some(*a), Some(*b))).collect();
+        meetings(&pairs)
+    }
+
+    #[test]
+    fn supplies_that_clash() {
+        let rail = |volts| supply(Role::Rail(volts));
+        let ground = || supply(Role::Ground);
+        let signal = || supply(Role::Signal);
+        let cases = [
+            (rail(Some(3.3)), ground(), Meeting::Supply),
+            (rail(None), signal(), Meeting::Supply),
+            (rail(Some(3.3)), rail(Some(5.0)), Meeting::Supply),
+            (rail(Some(3.3)), rail(Some(3.2)), Meeting::Fits),
+            (rail(Some(3.3)), rail(None), Meeting::Fits),
+            (ground(), signal(), Meeting::Fits),
+        ];
+        for (a, b, meeting) in &cases {
+            assert_eq!(judged(&[(a, b)]), [*meeting], "{a:?} {b:?}");
+            assert_eq!(judged(&[(b, a)]), [*meeting], "{b:?} {a:?}");
+        }
+        assert_eq!(meetings(&[(Some(&ground()), None)]), [Meeting::Unknown]);
+    }
+
+    #[test]
+    fn signals_of_one_interface_that_differ() {
+        let cases = [
+            ("/SDA", "I2C1_SCL", Meeting::Signals),
+            ("USB_D+", "USB_D-", Meeting::Signals),
+            ("SPI_MOSI", "SPI_MISO", Meeting::Signals),
+            ("CAN_H", "CANL", Meeting::Signals),
+            ("/SDA", "SENSOR_SDA", Meeting::Fits),
+            // Data named from the part's own side
+            ("SPI_MOSI", "SDI", Meeting::Fits),
+            // Whose TX a name means is not known
+            ("TX", "TX", Meeting::Fits),
+            ("TX", "RX", Meeting::Fits),
+            // Pins with two uses, and names of no interface
+            ("SDA", "SPI_SCK", Meeting::Fits),
+            ("SDA_SCL", "SCL", Meeting::Fits),
+            ("INT", "RESET", Meeting::Fits),
+        ];
+        for (a, b, meeting) in cases {
+            let (a, b) = (Carried::named(a), Carried::named(b));
+            assert_eq!(judged(&[(&a, &b)]), [meeting], "{a:?} {b:?}");
+            assert_eq!(judged(&[(&b, &a)]), [meeting], "{b:?} {a:?}");
+        }
+    }
+
+    #[test]
+    fn a_signal_on_ground_beside_its_own_pin() {
+        let ground = supply(Role::Ground);
+        let (int, detect) = (Carried::named("/INT"), Carried::named("DETECT"));
+        let swapped = [(&ground, &int), (&int, &ground)];
+        assert_eq!(judged(&swapped), [Meeting::Signals; 2]);
+        // The other board has no such signal: a detect pin
+        assert_eq!(
+            judged(&[(&detect, &ground), (&int, &int)]),
+            [Meeting::Fits; 2]
+        );
+        // It has a second pin that is right
+        assert_eq!(judged(&[(&int, &ground), (&int, &int)]), [Meeting::Fits; 2]);
+    }
 }

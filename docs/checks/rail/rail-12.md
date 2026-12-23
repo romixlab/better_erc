@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The input range, output voltage and switching frequency of each step-down converter, and the minimum on-time and highest duty cycle in the [part data](../../part-database.md). The frequency is the part's own, or follows from the resistor at its timing pin. The input range comes from the project file, the regulator in front or the name of the net. A VBUS net without a voltage counts as `usb_c_vbus_min` at its lowest when only Type-C connectors feed it, and as `usb_vbus_min` otherwise.
+**Looks at.** The input range, output voltage and switching frequency of each step-down converter, and the minimum on-time and highest duty cycle in the [part data](../../part-database.md). The frequency is the part's own, or follows from the resistor at its timing pin. The input range comes from the project file, the regulator in front or the name of the net. A voltage that only the net's name states does not hold where nothing but diodes feeds the net: a `+5V` behind a diode from VBUS is at VBUS less the forward voltage. A VBUS net without a voltage counts as `usb_c_vbus_min` at its lowest when only Type-C connectors feed it, and as `usb_vbus_min` otherwise.
 
 **What it catches.** A buck converter whose on-time, D / fSW with D = Vout / Vin, is below the part's minimum at the highest input. Also one whose lowest input, times the highest duty cycle, is less than its output.
 

@@ -29,6 +29,10 @@ check = "ETH-14"
 subjects = ["part R8", "part R9", "pin U3.35"]
 
 [[finding]]
+check = "ETH-14"
+subjects = ["pin U3.38"]
+
+[[finding]]
 check = "IO-1"
 subjects = ["net unconnected-(U4-MDC-Pad16)", "pin U4.16"]
 

@@ -43,8 +43,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `usb-7_two_terminations`
 
 <div class="berc-sheet" markdown>
-![The test schematic usb-7_two_terminations](../../assets/schematics/usb-7_two_terminations.svg#only-light){ width="1604" }
-![The test schematic usb-7_two_terminations](../../assets/schematics/usb-7_two_terminations-dark.svg#only-dark){ width="1604" }
+![The test schematic usb-7_two_terminations](../../assets/schematics/usb-7_two_terminations.svg#only-light){ width="1750" }
+![The test schematic usb-7_two_terminations](../../assets/schematics/usb-7_two_terminations-dark.svg#only-dark){ width="1750" }
 </div>
 
 ```text

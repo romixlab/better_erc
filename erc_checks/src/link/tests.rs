@@ -1,6 +1,7 @@
 use super::*;
 use crate::internals::PartSettings;
-use crate::testing::{design, with_project};
+use crate::meta::Check;
+use crate::testing::{design, report_with, with_project};
 
 const CASE: &str = "rail-18_module_schematic";
 
@@ -135,14 +136,17 @@ fn a_finding_only_the_flipped_plug_has_names_the_orientation() {
     );
 }
 
+fn registered(id: &str) -> &'static dyn Check {
+    *crate::meta::registered()
+        .iter()
+        .find(|c| c.meta().id == id)
+        .expect("the check is registered")
+}
+
 /// The locations of the findings of `check` on the case reported under `board` (the host's name for one whose
 /// subjects span boards): what is there, its file and whether it has a position
 fn locations_on(check: &str, case: &str, board: &str) -> Vec<Vec<(String, String, bool)>> {
-    let check = *crate::meta::registered()
-        .iter()
-        .find(|c| c.meta().id == check)
-        .expect("the check is registered");
-    let report = crate::testing::report_with(check, case, &with_project(case));
+    let report = report_with(registered(check), case, &with_project(case));
     report
         .findings
         .iter()
@@ -188,4 +192,37 @@ fn a_finding_on_a_board_on_needles_shows_on_a_needle() {
         })
         .collect();
     assert_eq!(host, [["linked board dut through TP1"]]);
+}
+
+/// A board linked through J1 and J2: a finding on J2 shows on J2, not on the first connector of the board
+#[test]
+fn a_subject_that_links_the_board_gets_the_marker() {
+    let case = "conn-13_mirrored_mezzanine";
+    let (design, opts) = (design(case), with_project(case));
+    let mut linked = apply(&design, &opts.config).0.into_owned();
+    let of = |designator: &str| {
+        linked
+            .links
+            .iter()
+            .position(|l| linked.boards[0].part(l.a.1).designator == designator)
+            .expect("in the case")
+    };
+    let (first, second) = (of("J1"), of("J2"));
+    let mezz = linked.links[first].b;
+    linked.links[second].b = mezz;
+    let mut report = report_with(registered("CONN-13"), case, &opts);
+    for (designator, fingerprint) in [("J1", "CONN-13:part J1"), ("J2", "CONN-13:part J2")] {
+        let finding = report
+            .findings
+            .iter_mut()
+            .find(|f| f.fingerprint == fingerprint)
+            .expect("the case has both");
+        finding.locations.clear();
+        for s in &mut finding.related {
+            s.subject = erc_model::Subject::Part(mezz.0, mezz.1);
+        }
+        locate::add_host_locations(&linked, std::iter::once(&mut *finding));
+        let whats: Vec<&str> = finding.locations.iter().map(|l| l.what.as_str()).collect();
+        assert_eq!(whats, [format!("linked board mezz through {designator}")]);
+    }
 }

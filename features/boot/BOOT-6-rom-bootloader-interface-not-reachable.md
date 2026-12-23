@@ -7,4 +7,4 @@ code:
   - erc_checks/src/boot/boot_6.rs
 ---
 
-Missing: parts on the way without supply, a switch whose default is the wrong throw, paths over a second board, MCUs without `rom_interface` data.
+Missing: parts on the way without supply, a switch whose default is the wrong throw, MCUs without `rom_interface` data.

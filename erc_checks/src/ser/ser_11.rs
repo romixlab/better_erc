@@ -182,11 +182,13 @@ inventory::submit!(Registered(&Ser11));
 mod tests {
     #[test]
     fn enables_without_a_pull() {
-        // U7 has a pull-down of 1 MΩ; right: U8 with 100 kΩ
+        // U7 has a pull-down of 1 MΩ; right: U8 with 100 kΩ. U12 and U13 name their lines D+ and D-: no pull-down on
+        // U12, 10 kΩ on U13
         let found = crate::testing::fingerprints(&super::Ser11, "ser-11_rs485_enable_pulls");
         assert_eq!(
             found,
             [
+                "SER-11:net /DE12|part U12",
                 "SER-11:net /DE1|part U1",
                 "SER-11:net /DE3|part U3",
                 "SER-11:net /DE7|part U7",

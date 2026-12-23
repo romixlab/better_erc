@@ -7,6 +7,13 @@ label / local FEED_D at 129.54,140.97 net /FEED_D
 label / local FEED_D at 154.94,149.86 net /FEED_D
 label / local FEED_F at 115.57,209.55 net /FEED_F
 label / local FEED_F at 154.94,219.71 net /FEED_F
+label / local FEED_K at 106.68,406.4 net /FEED_K
+label / local FEED_K at 152.4,411.48 net /FEED_K
+label / local FEED_L at 203.2,461.01 net /FEED_L
+label / local FEED_L at 254,453.39 net /FEED_L
+label / local FEED_L at 304.8,462.28 net /FEED_L
+label / local FEED_Q at 106.68,508 net /FEED_Q
+label / local FEED_Q at 152.4,513.08 net /FEED_Q
 label / local RF_A at 49.53,34.29 net /RF_A
 label / local RF_A at 80.01,44.45 net /RF_A
 label / local RF_B at 49.53,69.85 net /RF_B
@@ -30,18 +37,30 @@ label / local RF_I at 43.18,353.06 net /RF_I
 label / local RF_I at 101.6,360.68 net /RF_I
 label / local RF_J at 162.56,350.52 net /RF_J
 label / local RF_J at 195.58,347.98 net /RF_J
+label / local RF_K at 60.96,401.32 net /RF_K
+label / local RF_K at 96.52,406.4 net /RF_K
+label / local RF_M at 60.96,452.12 net /RF_M
+label / local RF_M at 96.52,457.2 net /RF_M
+label / local RF_Q at 60.96,502.92 net /RF_Q
+label / local RF_Q at 96.52,508 net /RF_Q
 label / local RN_H at 195.58,304.8 net /RN_H
 label / local RN_H at 254,300.99 net /RN_H
 label / local RX_G at 43.18,307.34 net /RX_G
 label / local RX_G at 101.6,300.99 net /RX_G
 label / local SAW_J at 195.58,353.06 net /SAW_J
 label / local SAW_J at 254,351.79 net /SAW_J
+label / local SW_L at 106.68,457.2 net /SW_L
+label / local SW_L at 152.4,453.39 net /SW_L
+label / local SW_L at 203.2,453.39 net /SW_L
 label / power +3V3 at 29.21,34.29 net +3V3
 label / power +3V3 at 29.21,69.85 net +3V3
 label / power +3V3 at 29.21,105.41 net +3V3
 label / power +3V3 at 29.21,139.7 net +3V3
 label / power +3V3 at 29.21,175.26 net +3V3
 label / power +3V3 at 29.21,209.55 net +3V3
+label / power +3V3 at 40.64,401.32 net +3V3
+label / power +3V3 at 40.64,452.12 net +3V3
+label / power +3V3 at 40.64,502.92 net +3V3
 label / power +3V3 at 43.18,297.18 net +3V3
 label / power +3V3 at 43.18,347.98 net +3V3
 label / power +3V3 at 142.24,350.52 net +3V3
@@ -53,6 +72,9 @@ label / power GND at 29.21,107.95 net GND
 label / power GND at 29.21,142.24 net GND
 label / power GND at 29.21,177.8 net GND
 label / power GND at 29.21,212.09 net GND
+label / power GND at 40.64,403.86 net GND
+label / power GND at 40.64,454.66 net GND
+label / power GND at 40.64,505.46 net GND
 label / power GND at 43.18,299.72 net GND
 label / power GND at 43.18,350.52 net GND
 label / power GND at 80.01,80.01 net GND
@@ -60,19 +82,27 @@ label / power GND at 80.01,114.3 net GND
 label / power GND at 80.01,148.59 net GND
 label / power GND at 95.25,212.09 net GND
 label / power GND at 101.6,308.61 net GND
+label / power GND at 101.6,411.48 net GND
+label / power GND at 101.6,462.28 net GND
+label / power GND at 101.6,513.08 net GND
 label / power GND at 129.54,114.3 net GND
 label / power GND at 129.54,148.59 net GND
 label / power GND at 142.24,353.06 net GND
+label / power GND at 152.4,461.01 net GND
 label / power GND at 195.58,299.72 net GND
 label / power GND at 195.58,350.52 net GND
 label / power GND at 254,308.61 net GND
 label / power GND at 254,359.41 net GND
+label / power GND at 254,461.01 net GND
 label / power GND at 330.2,43.18 net GND
 nc / at 29.21,39.37 pin U1 3
 nc / at 29.21,74.93 pin U2 3
 nc / at 29.21,110.49 pin U3 3
 nc / at 29.21,144.78 pin U4 3
 nc / at 29.21,214.63 pin U6 3
+nc / at 40.64,406.4 pin U12 3
+nc / at 40.64,457.2 pin U13 3
+nc / at 40.64,508 pin U14 3
 nc / at 43.18,309.88 pin U8 6
 nc / at 43.18,312.42 pin U8 7
 nc / at 43.18,355.6 pin U10 4
@@ -81,6 +111,9 @@ nc / at 49.53,72.39 pin U2 5
 nc / at 49.53,107.95 pin U3 5
 nc / at 49.53,142.24 pin U4 5
 nc / at 49.53,212.09 pin U6 5
+nc / at 60.96,403.86 pin U12 5
+nc / at 60.96,454.66 pin U13 5
+nc / at 60.96,505.46 pin U14 5
 nc / at 142.24,355.6 pin U11 3
 nc / at 162.56,353.06 pin U11 5
 nc / at 195.58,307.34 pin U9 5
@@ -92,6 +125,12 @@ net /FEED_D class = Default @ sch rf-1_tuning_network.kicad_sch note "effective 
 net /FEED_D kind named
 net /FEED_F class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net /FEED_F kind named
+net /FEED_K class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net /FEED_K kind named
+net /FEED_L class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net /FEED_L kind named
+net /FEED_Q class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net /FEED_Q kind named
 net /RF_A class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net /RF_A kind named
 net /RF_B class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
@@ -112,12 +151,20 @@ net /RF_I class = Default @ sch rf-1_tuning_network.kicad_sch note "effective ne
 net /RF_I kind named
 net /RF_J class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net /RF_J kind named
+net /RF_K class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net /RF_K kind named
+net /RF_M class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net /RF_M kind named
+net /RF_Q class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net /RF_Q kind named
 net /RN_H class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net /RN_H kind named
 net /RX_G class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net /RX_G kind named
 net /SAW_J class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net /SAW_J kind named
+net /SW_L class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net /SW_L kind named
 net GND class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net GND kind power
 net unconnected-(U1-DIO2-Pad5) class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
@@ -152,13 +199,25 @@ net unconnected-(U11-DIO2-Pad5) class = Default @ sch rf-1_tuning_network.kicad_
 net unconnected-(U11-DIO2-Pad5) kind unconnected
 net unconnected-(U11-XTA-Pad3) class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net unconnected-(U11-XTA-Pad3) kind unconnected
+net unconnected-(U12-DIO2-Pad5) class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net unconnected-(U12-DIO2-Pad5) kind unconnected
+net unconnected-(U12-XTA-Pad3) class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net unconnected-(U12-XTA-Pad3) kind unconnected
+net unconnected-(U13-DIO2-Pad5) class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net unconnected-(U13-DIO2-Pad5) kind unconnected
+net unconnected-(U13-XTA-Pad3) class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net unconnected-(U13-XTA-Pad3) kind unconnected
+net unconnected-(U14-DIO2-Pad5) class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net unconnected-(U14-DIO2-Pad5) kind unconnected
+net unconnected-(U14-XTA-Pad3) class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net unconnected-(U14-XTA-Pad3) kind unconnected
 part AE1 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
 part AE1 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
 part AE1 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part AE1 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part AE1 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part AE1 lib Device:Antenna sheet / symbol Device:Antenna
-part AE1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000021 line 238 at 80.01,39.37 rot 0
+part AE1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000021 line 264 at 80.01,39.37 rot 0
 part AE1 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part AE2 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
 part AE2 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -166,7 +225,7 @@ part AE2 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part AE2 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part AE2 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part AE2 lib Device:Antenna sheet / symbol Device:Antenna
-part AE2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000073 line 360 at 154.94,110.49 rot 0
+part AE2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000073 line 386 at 154.94,110.49 rot 0
 part AE2 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part AE3 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
 part AE3 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -174,7 +233,7 @@ part AE3 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part AE3 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part AE3 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part AE3 lib Device:Antenna sheet / symbol Device:Antenna
-part AE3 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000106 line 438 at 154.94,144.78 rot 0
+part AE3 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000106 line 464 at 154.94,144.78 rot 0
 part AE3 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part AE4 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
 part AE4 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -182,7 +241,7 @@ part AE4 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part AE4 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part AE4 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part AE4 lib Device:Antenna sheet / symbol Device:Antenna
-part AE4 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000118 line 470 at 80.01,180.34 rot 0
+part AE4 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000118 line 496 at 80.01,180.34 rot 0
 part AE4 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part AE5 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
 part AE5 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -190,7 +249,7 @@ part AE5 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part AE5 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part AE5 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part AE5 lib Device:Antenna sheet / symbol Device:Antenna
-part AE5 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000142 line 524 at 154.94,214.63 rot 0
+part AE5 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000142 line 550 at 154.94,214.63 rot 0
 part AE5 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part AE6 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
 part AE6 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -198,7 +257,7 @@ part AE6 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part AE6 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part AE6 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part AE6 lib Device:Antenna sheet / symbol Device:Antenna
-part AE6 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000168 line 580 at 152.4,304.8 rot 0
+part AE6 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000168 line 606 at 152.4,304.8 rot 0
 part AE6 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part AE7 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
 part AE7 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -206,7 +265,7 @@ part AE7 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part AE7 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part AE7 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part AE7 lib Device:Antenna sheet / symbol Device:Antenna
-part AE7 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000190 line 632 at 304.8,304.8 rot 0
+part AE7 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000190 line 658 at 304.8,304.8 rot 0
 part AE7 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part AE8 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
 part AE8 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -214,15 +273,39 @@ part AE8 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part AE8 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part AE8 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part AE8 lib Device:Antenna sheet / symbol Device:Antenna
-part AE8 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000204 line 666 at 101.6,355.6 rot 0
+part AE8 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000204 line 692 at 101.6,355.6 rot 0
 part AE8 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part AE9 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
+part AE9 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part AE9 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part AE9 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part AE9 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part AE9 lib Device:Antenna sheet / symbol Device:Antenna
+part AE9 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000255 line 808 at 152.4,406.4 rot 0
+part AE9 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part AE10 field Value = Antenna @ sch rf-1_tuning_network.kicad_sch
+part AE10 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part AE10 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part AE10 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part AE10 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part AE10 lib Device:Antenna sheet / symbol Device:Antenna
+part AE10 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000296 line 904 at 304.8,457.2 rot 0
+part AE10 value = text Antenna @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part AE11 field Value = ANTENNA @ sch rf-1_tuning_network.kicad_sch
+part AE11 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part AE11 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part AE11 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part AE11 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part AE11 lib Device:Antenna sheet / symbol Device:Antenna
+part AE11 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000320 line 958 at 152.4,508 rot 0
+part AE11 value = text ANTENNA @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part C1 field Value = 1.5pF @ sch rf-1_tuning_network.kicad_sch
 part C1 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
 part C1 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part C1 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part C1 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part C1 lib Device:C sheet / symbol Device:C
-part C1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000056 line 318 at 80.01,110.49 rot 0
+part C1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000056 line 344 at 80.01,110.49 rot 0
 part C1 value = qty 0.0000000000015 F @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part C2 field Value = 1.5pF @ sch rf-1_tuning_network.kicad_sch
 part C2 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -230,7 +313,7 @@ part C2 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part C2 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part C2 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part C2 lib Device:C sheet / symbol Device:C
-part C2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000067 line 344 at 129.54,110.49 rot 0
+part C2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000067 line 370 at 129.54,110.49 rot 0
 part C2 value = qty 0.0000000000015 F @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part C3 field Value = DNP @ sch rf-1_tuning_network.kicad_sch
 part C3 flag dnp = yes @ sch rf-1_tuning_network.kicad_sch
@@ -238,7 +321,7 @@ part C3 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part C3 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part C3 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part C3 lib Device:C sheet / symbol Device:C
-part C3 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000089 line 396 at 80.01,144.78 rot 0
+part C3 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000089 line 422 at 80.01,144.78 rot 0
 part C3 value = text DNP @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part C4 field Value = DNP @ sch rf-1_tuning_network.kicad_sch
 part C4 flag dnp = yes @ sch rf-1_tuning_network.kicad_sch
@@ -246,7 +329,7 @@ part C4 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part C4 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part C4 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part C4 lib Device:C sheet / symbol Device:C
-part C4 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000100 line 422 at 129.54,144.78 rot 0
+part C4 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000100 line 448 at 129.54,144.78 rot 0
 part C4 value = text DNP @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part C5 field Value = 1p @ sch rf-1_tuning_network.kicad_sch
 part C5 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -254,7 +337,7 @@ part C5 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part C5 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part C5 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part C5 lib Device:C sheet / symbol Device:C
-part C5 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000162 line 564 at 101.6,304.8 rot 0
+part C5 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000162 line 590 at 101.6,304.8 rot 0
 part C5 value = text 1p @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part C6 field Value = 1p @ sch rf-1_tuning_network.kicad_sch
 part C6 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -262,15 +345,31 @@ part C6 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part C6 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part C6 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part C6 lib Device:C sheet / symbol Device:C
-part C6 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000184 line 616 at 254,304.8 rot 0
+part C6 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000184 line 642 at 254,304.8 rot 0
 part C6 value = text 1p @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part C7 field Value = 1p5 @ sch rf-1_tuning_network.kicad_sch
+part C7 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part C7 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part C7 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part C7 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000279 line 862 at 152.4,457.2 rot 0
+part C7 value = text 1p5 @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part C8 field Value = 1p5 @ sch rf-1_tuning_network.kicad_sch
+part C8 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part C8 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part C8 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part C8 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000290 line 888 at 254,457.2 rot 0
+part C8 value = text 1p5 @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part FL1 field Value = SAW_Filter @ sch rf-1_tuning_network.kicad_sch
 part FL1 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
 part FL1 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part FL1 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part FL1 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part FL1 lib RF_Fixture:SAW_Filter sheet / symbol RF_Fixture:SAW_Filter
-part FL1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000220 line 702 at 203.2,355.6 rot 0
+part FL1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000220 line 728 at 203.2,355.6 rot 0
 part FL1 value = text SAW_Filter @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part J1 field Value = "+3V3 in" @ sch rf-1_tuning_network.kicad_sch
 part J1 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -278,7 +377,7 @@ part J1 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part J1 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part J1 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000001 line 188 at 330.2,39.37 rot 0
+part J1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000001 line 214 at 330.2,39.37 rot 0
 part J1 value = qty 3.3 V @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part J2 field Value = Coaxial @ sch rf-1_tuning_network.kicad_sch
 part J2 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -286,23 +385,55 @@ part J2 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part J2 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part J2 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part J2 lib Connector:Conn_Coaxial sheet / symbol Connector:Conn_Coaxial
-part J2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000037 line 274 at 80.01,74.93 rot 0
+part J2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000037 line 300 at 80.01,74.93 rot 0
 part J2 value = text Coaxial @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part J3 field Value = SWITCH @ sch rf-1_tuning_network.kicad_sch
+part J3 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part J3 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part J3 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part J3 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part J3 lib Connector:Conn_Coaxial_Switch sheet / symbol Connector:Conn_Coaxial_Switch
+part J3 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000247 line 790 at 101.6,406.4 rot 0
+part J3 value = text SWITCH @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part J4 field Value = SWITCH @ sch rf-1_tuning_network.kicad_sch
+part J4 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part J4 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part J4 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part J4 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part J4 lib Connector:Conn_Coaxial_Switch sheet / symbol Connector:Conn_Coaxial_Switch
+part J4 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000271 line 844 at 101.6,457.2 rot 0
+part J4 value = text SWITCH @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part J5 field Value = DUAL @ sch rf-1_tuning_network.kicad_sch
+part J5 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part J5 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part J5 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part J5 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part J5 lib Connector:Conn_Coaxial_x2 sheet / symbol Connector:Conn_Coaxial_x2
+part J5 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000312 line 940 at 101.6,508 rot 0
+part J5 value = text DUAL @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part L1 field Value = 2.7nH @ sch rf-1_tuning_network.kicad_sch
 part L1 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
 part L1 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part L1 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part L1 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part L1 lib Device:L sheet / symbol Device:L
-part L1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000062 line 334 at 105.41,110.49 rot 0
+part L1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000062 line 360 at 105.41,110.49 rot 0
 part L1 value = qty 0.0000000027 H @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part L2 field Value = 2n7 @ sch rf-1_tuning_network.kicad_sch
+part L2 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part L2 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part L2 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part L2 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part L2 lib Device:L sheet / symbol Device:L
+part L2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000285 line 878 at 203.2,457.2 rot 0
+part L2 value = text 2n7 @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part R1 field Value = 0 @ sch rf-1_tuning_network.kicad_sch
 part R1 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
 part R1 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part R1 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part R1 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part R1 lib Device:R sheet / symbol Device:R
-part R1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000095 line 412 at 105.41,144.78 rot 0
+part R1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000095 line 438 at 105.41,144.78 rot 0
 part R1 value = text 0 @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part R2 field Value = 50 @ sch rf-1_tuning_network.kicad_sch
 part R2 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -310,7 +441,7 @@ part R2 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part R2 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part R2 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000228 line 720 at 254,355.6 rot 0
+part R2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000228 line 746 at 254,355.6 rot 0
 part R2 value = text 50 @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U1 field Value = Radio_Chip @ sch rf-1_tuning_network.kicad_sch
 part U1 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -318,7 +449,7 @@ part U1 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U1 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U1 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U1 lib RF_Fixture:Radio_Chip sheet / symbol RF_Fixture:Radio_Chip
-part U1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000008 line 210 at 39.37,39.37 rot 0
+part U1 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000008 line 236 at 39.37,39.37 rot 0
 part U1 value = text Radio_Chip @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U2 field Value = Radio_Chip @ sch rf-1_tuning_network.kicad_sch
 part U2 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -326,7 +457,7 @@ part U2 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U2 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U2 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U2 lib RF_Fixture:Radio_Chip sheet / symbol RF_Fixture:Radio_Chip
-part U2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000024 line 246 at 39.37,74.93 rot 0
+part U2 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000024 line 272 at 39.37,74.93 rot 0
 part U2 value = text Radio_Chip @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U3 field Value = Radio_Chip @ sch rf-1_tuning_network.kicad_sch
 part U3 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -334,7 +465,7 @@ part U3 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U3 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U3 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U3 lib RF_Fixture:Radio_Chip sheet / symbol RF_Fixture:Radio_Chip
-part U3 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000043 line 290 at 39.37,110.49 rot 0
+part U3 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000043 line 316 at 39.37,110.49 rot 0
 part U3 value = text Radio_Chip @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U4 field Value = Radio_Chip @ sch rf-1_tuning_network.kicad_sch
 part U4 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -342,7 +473,7 @@ part U4 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U4 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U4 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U4 lib RF_Fixture:Radio_Chip sheet / symbol RF_Fixture:Radio_Chip
-part U4 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000076 line 368 at 39.37,144.78 rot 0
+part U4 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000076 line 394 at 39.37,144.78 rot 0
 part U4 value = text Radio_Chip @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U5 field Value = Radio_Module @ sch rf-1_tuning_network.kicad_sch
 part U5 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -350,7 +481,7 @@ part U5 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U5 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U5 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U5 lib RF_Fixture:Radio_Module sheet / symbol RF_Fixture:Radio_Module
-part U5 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000109 line 446 at 39.37,180.34 rot 0
+part U5 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000109 line 472 at 39.37,180.34 rot 0
 part U5 value = text Radio_Module @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U6 field Value = Radio_Chip @ sch rf-1_tuning_network.kicad_sch
 part U6 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -358,7 +489,7 @@ part U6 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U6 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U6 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U6 lib RF_Fixture:Radio_Chip sheet / symbol RF_Fixture:Radio_Chip
-part U6 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000121 line 478 at 39.37,214.63 rot 0
+part U6 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000121 line 504 at 39.37,214.63 rot 0
 part U6 value = text Radio_Chip @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U7 field Value = Balun @ sch rf-1_tuning_network.kicad_sch
 part U7 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -366,7 +497,7 @@ part U7 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U7 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U7 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U7 lib RF_Fixture:Balun sheet / symbol RF_Fixture:Balun
-part U7 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000134 line 506 at 105.41,214.63 rot 0
+part U7 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000134 line 532 at 105.41,214.63 rot 0
 part U7 value = text Balun @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U8 field Value = Sub_GHz_Chip @ sch rf-1_tuning_network.kicad_sch
 part U8 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -374,7 +505,7 @@ part U8 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U8 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U8 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U8 lib RF_Fixture:Sub_GHz_Chip sheet / symbol RF_Fixture:Sub_GHz_Chip
-part U8 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000145 line 532 at 50.8,304.8 rot 0
+part U8 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000145 line 558 at 50.8,304.8 rot 0
 part U8 value = text Sub_GHz_Chip @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U9 field Value = MCU_Wireless @ sch rf-1_tuning_network.kicad_sch
 part U9 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -382,7 +513,7 @@ part U9 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U9 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U9 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U9 lib MCU_Fixture:MCU_Wireless sheet / symbol MCU_Fixture:MCU_Wireless
-part U9 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000171 line 588 at 203.2,304.8 rot 0
+part U9 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000171 line 614 at 203.2,304.8 rot 0
 part U9 value = text MCU_Wireless @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U10 field Value = MCU_RF @ sch rf-1_tuning_network.kicad_sch
 part U10 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -390,7 +521,7 @@ part U10 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U10 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U10 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U10 lib MCU_ST_Fixture:MCU_RF sheet / symbol MCU_ST_Fixture:MCU_RF
-part U10 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000193 line 640 at 50.8,355.6 rot 0
+part U10 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000193 line 666 at 50.8,355.6 rot 0
 part U10 value = text MCU_RF @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 part U11 field Value = Radio_Chip @ sch rf-1_tuning_network.kicad_sch
 part U11 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
@@ -398,8 +529,32 @@ part U11 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
 part U11 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
 part U11 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
 part U11 lib RF_Fixture:Radio_Chip sheet / symbol RF_Fixture:Radio_Chip
-part U11 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000207 line 674 at 152.4,355.6 rot 0
+part U11 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000207 line 700 at 152.4,355.6 rot 0
 part U11 value = text Radio_Chip @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part U12 field Value = Radio_Chip @ sch rf-1_tuning_network.kicad_sch
+part U12 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part U12 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part U12 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part U12 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part U12 lib RF_Fixture:Radio_Chip sheet / symbol RF_Fixture:Radio_Chip
+part U12 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000234 line 762 at 50.8,406.4 rot 0
+part U12 value = text Radio_Chip @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part U13 field Value = Radio_Chip @ sch rf-1_tuning_network.kicad_sch
+part U13 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part U13 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part U13 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part U13 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part U13 lib RF_Fixture:Radio_Chip sheet / symbol RF_Fixture:Radio_Chip
+part U13 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000258 line 816 at 50.8,457.2 rot 0
+part U13 value = text Radio_Chip @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
+part U14 field Value = SX1276 @ sch rf-1_tuning_network.kicad_sch
+part U14 flag dnp = no @ sch rf-1_tuning_network.kicad_sch
+part U14 flag exclude_from_sim = no @ sch rf-1_tuning_network.kicad_sch
+part U14 flag in_bom = yes @ sch rf-1_tuning_network.kicad_sch
+part U14 flag on_board = yes @ sch rf-1_tuning_network.kicad_sch
+part U14 lib RF_Fixture:Radio_Chip sheet / symbol RF_Fixture:Radio_Chip
+part U14 unit 1 sheet / uuid 4f100001-0000-4000-8000-000000000299 line 912 at 50.8,508 rot 0
+part U14 value = text SX1276 @ sch rf-1_tuning_network.kicad_sch note "from the Value field"
 pin AE1 1 name A unit 1 net /RF_A
 pin AE1 1 type = input @ sch rf-1_tuning_network.kicad_sch
 pin AE2 1 name A unit 1 net /FEED_C
@@ -416,6 +571,12 @@ pin AE7 1 name A unit 1 net /RF_H
 pin AE7 1 type = input @ sch rf-1_tuning_network.kicad_sch
 pin AE8 1 name A unit 1 net /RF_I
 pin AE8 1 type = input @ sch rf-1_tuning_network.kicad_sch
+pin AE9 1 name A unit 1 net /FEED_K
+pin AE9 1 type = input @ sch rf-1_tuning_network.kicad_sch
+pin AE10 1 name A unit 1 net /FEED_L
+pin AE10 1 type = input @ sch rf-1_tuning_network.kicad_sch
+pin AE11 1 name A unit 1 net /FEED_Q
+pin AE11 1 type = input @ sch rf-1_tuning_network.kicad_sch
 pin C1 1 name "" unit 1 net /RF_C
 pin C1 1 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin C1 2 name "" unit 1 net GND
@@ -440,6 +601,14 @@ pin C6 1 name "" unit 1 net /RN_H
 pin C6 1 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin C6 2 name "" unit 1 net GND
 pin C6 2 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin C7 1 name "" unit 1 net /SW_L
+pin C7 1 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin C8 1 name "" unit 1 net /FEED_L
+pin C8 1 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin C8 2 name "" unit 1 net GND
+pin C8 2 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin FL1 1 name IN unit 1 net /RF_J
 pin FL1 1 type = input @ sch rf-1_tuning_network.kicad_sch
 pin FL1 2 name GND unit 1 net GND
@@ -454,10 +623,32 @@ pin J2 1 name In unit 1 net /RF_B
 pin J2 1 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin J2 2 name Ext unit 1 net GND
 pin J2 2 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin J3 1 name In unit 1 net /RF_K
+pin J3 1 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin J3 2 name Out unit 1 net /FEED_K
+pin J3 2 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin J3 3 name Ext unit 1 net GND
+pin J3 3 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin J4 1 name In unit 1 net /RF_M
+pin J4 1 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin J4 2 name Out unit 1 net /SW_L
+pin J4 2 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin J4 3 name Ext unit 1 net GND
+pin J4 3 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin J5 1 name In1 unit 1 net /RF_Q
+pin J5 1 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin J5 2 name In2 unit 1 net /FEED_Q
+pin J5 2 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin J5 3 name Ext unit 1 net GND
+pin J5 3 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin L1 1 name "" unit 1 net /RF_C
 pin L1 1 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin L1 2 name "" unit 1 net /FEED_C
 pin L1 2 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin L2 1 name "" unit 1 net /SW_L
+pin L2 1 type = passive @ sch rf-1_tuning_network.kicad_sch
+pin L2 2 name "" unit 1 net /FEED_L
+pin L2 2 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin R1 1 name "" unit 1 net /RF_D
 pin R1 1 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin R1 2 name "" unit 1 net /FEED_D
@@ -570,6 +761,36 @@ pin U11 4 name RF_IO unit 1 net /RF_J
 pin U11 4 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
 pin U11 5 name DIO2 unit 1 nc net unconnected-(U11-DIO2-Pad5)
 pin U11 5 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
+pin U12 1 name VDD unit 1 net +3V3
+pin U12 1 type = power_in @ sch rf-1_tuning_network.kicad_sch
+pin U12 2 name GND unit 1 net GND
+pin U12 2 type = power_in @ sch rf-1_tuning_network.kicad_sch
+pin U12 3 name XTA unit 1 nc net unconnected-(U12-XTA-Pad3)
+pin U12 3 type = input @ sch rf-1_tuning_network.kicad_sch
+pin U12 4 name RF_IO unit 1 net /RF_K
+pin U12 4 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
+pin U12 5 name DIO2 unit 1 nc net unconnected-(U12-DIO2-Pad5)
+pin U12 5 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
+pin U13 1 name VDD unit 1 net +3V3
+pin U13 1 type = power_in @ sch rf-1_tuning_network.kicad_sch
+pin U13 2 name GND unit 1 net GND
+pin U13 2 type = power_in @ sch rf-1_tuning_network.kicad_sch
+pin U13 3 name XTA unit 1 nc net unconnected-(U13-XTA-Pad3)
+pin U13 3 type = input @ sch rf-1_tuning_network.kicad_sch
+pin U13 4 name RF_IO unit 1 net /RF_M
+pin U13 4 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
+pin U13 5 name DIO2 unit 1 nc net unconnected-(U13-DIO2-Pad5)
+pin U13 5 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
+pin U14 1 name VDD unit 1 net +3V3
+pin U14 1 type = power_in @ sch rf-1_tuning_network.kicad_sch
+pin U14 2 name GND unit 1 net GND
+pin U14 2 type = power_in @ sch rf-1_tuning_network.kicad_sch
+pin U14 3 name XTA unit 1 nc net unconnected-(U14-XTA-Pad3)
+pin U14 3 type = input @ sch rf-1_tuning_network.kicad_sch
+pin U14 4 name RF_IO unit 1 net /RF_Q
+pin U14 4 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
+pin U14 5 name DIO2 unit 1 nc net unconnected-(U14-DIO2-Pad5)
+pin U14 5 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
 sheet / name "" file rf-1_tuning_network.kicad_sch uuid /
 source file rf-1_tuning_network.kicad_sch
 source tool kicad
@@ -582,6 +803,24 @@ symbol Connector:Conn_Coaxial hash 9e8d494c50679ad9
 symbol Connector:Conn_Coaxial pin 1 unit 1 body 1 name In type passive style line
 symbol Connector:Conn_Coaxial pin 2 unit 1 body 1 name Ext type passive style line
 symbol Connector:Conn_Coaxial units 1
+symbol Connector:Conn_Coaxial_Switch description "Coaxial connector with switch, in line, test symbol"
+symbol Connector:Conn_Coaxial_Switch field Description "Coaxial connector with switch, in line, test symbol"
+symbol Connector:Conn_Coaxial_Switch field Reference J
+symbol Connector:Conn_Coaxial_Switch field Value Conn_Coaxial_Switch
+symbol Connector:Conn_Coaxial_Switch hash 38eac5b676d53a35
+symbol Connector:Conn_Coaxial_Switch pin 1 unit 1 body 1 name In type passive style line
+symbol Connector:Conn_Coaxial_Switch pin 2 unit 1 body 1 name Out type passive style line
+symbol Connector:Conn_Coaxial_Switch pin 3 unit 1 body 1 name Ext type passive style line
+symbol Connector:Conn_Coaxial_Switch units 1
+symbol Connector:Conn_Coaxial_x2 description "Dual coaxial connector (BNC, SMA)"
+symbol Connector:Conn_Coaxial_x2 field Description "Dual coaxial connector (BNC, SMA)"
+symbol Connector:Conn_Coaxial_x2 field Reference J
+symbol Connector:Conn_Coaxial_x2 field Value Conn_Coaxial_x2
+symbol Connector:Conn_Coaxial_x2 hash d41b07f55c0bf835
+symbol Connector:Conn_Coaxial_x2 pin 1 unit 1 body 1 name In1 type passive style line
+symbol Connector:Conn_Coaxial_x2 pin 2 unit 1 body 1 name In2 type passive style line
+symbol Connector:Conn_Coaxial_x2 pin 3 unit 1 body 1 name Ext type passive style line
+symbol Connector:Conn_Coaxial_x2 units 1
 symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
 symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
 symbol Connector_Generic:Conn_01x02 field Reference J

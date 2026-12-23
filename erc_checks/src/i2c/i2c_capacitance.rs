@@ -7,7 +7,7 @@ use erc_analysis::i2c::BusIdx;
 use erc_analysis::i2c_capacitance::{
     AssumedCapacitance, CapacitanceInputs, LineCapacitance, SegmentCapacitance,
 };
-use erc_model::Provenance;
+use erc_model::{PartId, Provenance};
 use std::collections::BTreeSet;
 
 pub(super) const BUS_SPEED: Param = Param {
@@ -42,27 +42,85 @@ pub(super) const CABLE_CAPACITANCE: Param = Param {
     choices: &[],
 };
 
-/// A bus mode of UM10204, table 11
+/// A bus mode of UM10204, tables 10 and 11
 pub(super) struct Mode {
     pub speed: &'static str,
     /// The longest rise time in seconds
     pub rise_max: f64,
     /// The most capacitance on a line in farads
     pub capacitance_max: f64,
+    /// The current in amperes that every device can sink at [`LOW_MAX`]
+    pub sink: f64,
 }
+
+/// The highest low level in volts that an output has at the sink current of its mode (UM10204, table 10)
+pub(super) const LOW_MAX: f64 = 0.4;
 
 /// The mode [`BUS_SPEED`] needs, which the check `meta` declares
 pub(super) fn mode(cx: &Ctx, meta: &CheckMeta) -> Mode {
-    let (speed, rise_max, capacitance_max) = match cx.choice(meta, BUS_SPEED.name) {
-        "1M" => ("1 MHz", 120e-9, 550e-12),
-        "400k" => ("400 kHz", 300e-9, 400e-12),
-        _ => ("100 kHz", 1000e-9, 400e-12),
+    let (speed, rise_max, capacitance_max, sink) = match cx.choice(meta, BUS_SPEED.name) {
+        "1M" => ("1 MHz", 120e-9, 550e-12, 20e-3),
+        "400k" => ("400 kHz", 300e-9, 400e-12, 3e-3),
+        _ => ("100 kHz", 1000e-9, 400e-12, 3e-3),
     };
     Mode {
         speed,
         rise_max,
         capacitance_max,
+        sink,
     }
+}
+
+/// A direct segment with the estimate of its lines
+pub(super) struct Side<'a> {
+    pub segment: &'a BTreeSet<BusIdx>,
+    pub capacitance: SegmentCapacitance,
+}
+
+/// The direct segments that pass transistors join, whose capacitance adds up while a line is low; most often one
+/// segment alone
+pub(super) struct Network<'a> {
+    pub sides: Vec<Side<'a>>,
+    /// The transistors or translator ICs between the sides
+    pub through: BTreeSet<PartId>,
+}
+
+impl Network<'_> {
+    /// The buses of all sides
+    pub fn buses(&self) -> BTreeSet<BusIdx> {
+        self.sides
+            .iter()
+            .flat_map(|s| s.segment.iter().copied())
+            .collect()
+    }
+
+    /// The lines of all sides together
+    pub fn capacitance(&self) -> Option<SegmentCapacitance> {
+        self.sides
+            .iter()
+            .map(|s| s.capacitance.clone())
+            .reduce(SegmentCapacitance::joined)
+    }
+}
+
+/// Every direct segment once, with the segments that pass transistors join to it
+pub(super) fn networks<'a>(cx: &'a Ctx, meta: &CheckMeta) -> Vec<Network<'a>> {
+    let segments = &cx.i2c().direct_segments;
+    inputs(cx)
+        .pass_networks()
+        .into_iter()
+        .map(|n| Network {
+            sides: n
+                .segments
+                .iter()
+                .map(|i| Side {
+                    segment: &segments[*i],
+                    capacitance: estimate(cx, meta, &segments[*i]),
+                })
+                .collect(),
+            through: n.through,
+        })
+        .collect()
 }
 
 /// Both lines of the direct segment `segment`, by the capacitance settings above, which the check `meta` declares
@@ -77,6 +135,10 @@ pub(super) fn estimate(
         trace: cx.param(meta, TRACE_CAPACITANCE.name) * 1e-10,
         cable: cx.param(meta, CABLE_CAPACITANCE.name) * 1e-12,
     };
+    inputs(cx).segment(segment, assumed)
+}
+
+fn inputs<'a>(cx: &'a Ctx) -> CapacitanceInputs<'a> {
     CapacitanceInputs {
         view: cx.view(),
         classes: cx.classes(),
@@ -84,7 +146,6 @@ pub(super) fn estimate(
         power: cx.power(),
         i2c: cx.i2c(),
     }
-    .segment(segment, assumed)
 }
 
 /// `135 pF`: whole picofarads, as an estimate deserves

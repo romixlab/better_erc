@@ -11,6 +11,30 @@ net unconnected-(Q2-G-Pad1) class = Default @ sch lib-3_mosfet_pin_names.kicad_s
 net unconnected-(Q2-G-Pad1) kind unconnected
 net unconnected-(Q2-S-Pad2) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
 net unconnected-(Q2-S-Pad2) kind unconnected
+net unconnected-(Q3-D1-Pad6) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q3-D1-Pad6) kind unconnected
+net unconnected-(Q3-D2-Pad3) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q3-D2-Pad3) kind unconnected
+net unconnected-(Q3-G1-Pad2) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q3-G1-Pad2) kind unconnected
+net unconnected-(Q3-G2-Pad5) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q3-G2-Pad5) kind unconnected
+net unconnected-(Q3-S1-Pad1) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q3-S1-Pad1) kind unconnected
+net unconnected-(Q3-S2-Pad4) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q3-S2-Pad4) kind unconnected
+net unconnected-(Q4-D1-Pad6) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q4-D1-Pad6) kind unconnected
+net unconnected-(Q4-G1-Pad2) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q4-G1-Pad2) kind unconnected
+net unconnected-(Q4-G2-Pad5) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q4-G2-Pad5) kind unconnected
+net unconnected-(Q4-Pad3) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q4-Pad3) kind unconnected
+net unconnected-(Q4-S1-Pad1) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q4-S1-Pad1) kind unconnected
+net unconnected-(Q4-S2-Pad4) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
+net unconnected-(Q4-S2-Pad4) kind unconnected
 net unconnected-(U1-Pad1) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
 net unconnected-(U1-Pad1) kind unconnected
 net unconnected-(U1-Pad2) class = Default @ sch lib-3_mosfet_pin_names.kicad_sch note "effective net class"
@@ -26,7 +50,7 @@ part Q1 flag exclude_from_sim = no @ sch lib-3_mosfet_pin_names.kicad_sch
 part Q1 flag in_bom = yes @ sch lib-3_mosfet_pin_names.kicad_sch
 part Q1 flag on_board = yes @ sch lib-3_mosfet_pin_names.kicad_sch
 part Q1 lib Fixture:NMOS sheet / symbol Fixture:NMOS
-part Q1 unit 1 sheet / uuid 00000000-0000-4000-8000-000000000025 line 43 at 40,80 rot 0
+part Q1 unit 1 sheet / uuid 00000000-0000-4000-8000-000000000025 line 73 at 40,80 rot 0
 part Q1 value = text NMOS @ sch lib-3_mosfet_pin_names.kicad_sch note "from the Value field"
 part Q2 field Description = "N-Channel MOSFET" @ sch lib-3_mosfet_pin_names.kicad_sch
 part Q2 field Value = NMOS_GSD @ sch lib-3_mosfet_pin_names.kicad_sch
@@ -35,8 +59,26 @@ part Q2 flag exclude_from_sim = no @ sch lib-3_mosfet_pin_names.kicad_sch
 part Q2 flag in_bom = yes @ sch lib-3_mosfet_pin_names.kicad_sch
 part Q2 flag on_board = yes @ sch lib-3_mosfet_pin_names.kicad_sch
 part Q2 lib Fixture:NMOS_GSD sheet / symbol Fixture:NMOS_GSD
-part Q2 unit 1 sheet / uuid 00000000-0000-4000-8000-000000000029 line 54 at 70,80 rot 0
+part Q2 unit 1 sheet / uuid 00000000-0000-4000-8000-000000000029 line 84 at 70,80 rot 0
 part Q2 value = text NMOS_GSD @ sch lib-3_mosfet_pin_names.kicad_sch note "from the Value field"
+part Q3 field Description = "Dual N-Channel MOSFET" @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q3 field Value = NMOS_Dual @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q3 flag dnp = no @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q3 flag in_bom = yes @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q3 flag on_board = yes @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q3 lib Fixture:NMOS_Dual sheet / symbol Fixture:NMOS_Dual
+part Q3 unit 1 sheet / uuid 5717e000-0000-4000-8000-000000000001 line 107 at 139.7,81.28 rot 0
+part Q3 value = text NMOS_Dual @ sch lib-3_mosfet_pin_names.kicad_sch note "from the Value field"
+part Q4 field Description = "Dual N-Channel MOSFET" @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q4 field Value = NMOS_Dual_Unnamed @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q4 flag dnp = no @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q4 flag in_bom = yes @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q4 flag on_board = yes @ sch lib-3_mosfet_pin_names.kicad_sch
+part Q4 lib Fixture:NMOS_Dual_Unnamed sheet / symbol Fixture:NMOS_Dual_Unnamed
+part Q4 unit 1 sheet / uuid 5717e000-0000-4000-8000-000000000008 line 120 at 180.34,81.28 rot 0
+part Q4 value = text NMOS_Dual_Unnamed @ sch lib-3_mosfet_pin_names.kicad_sch note "from the Value field"
 part U1 field Description = "Photorelay, MOSFET output, 60 V, 1 A" @ sch lib-3_mosfet_pin_names.kicad_sch
 part U1 field Value = Photorelay @ sch lib-3_mosfet_pin_names.kicad_sch
 part U1 flag dnp = no @ sch lib-3_mosfet_pin_names.kicad_sch
@@ -44,7 +86,7 @@ part U1 flag exclude_from_sim = no @ sch lib-3_mosfet_pin_names.kicad_sch
 part U1 flag in_bom = yes @ sch lib-3_mosfet_pin_names.kicad_sch
 part U1 flag on_board = yes @ sch lib-3_mosfet_pin_names.kicad_sch
 part U1 lib Fixture:Photorelay sheet / symbol Fixture:Photorelay
-part U1 unit 1 sheet / uuid 00000000-0000-4000-8000-000000000125 line 65 at 100,80 rot 0
+part U1 unit 1 sheet / uuid 00000000-0000-4000-8000-000000000125 line 95 at 100,80 rot 0
 part U1 value = text Photorelay @ sch lib-3_mosfet_pin_names.kicad_sch note "from the Value field"
 pin Q1 1 name "" unit 1 net unconnected-(Q1-Pad1)
 pin Q1 1 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
@@ -58,6 +100,30 @@ pin Q2 2 name S unit 1 net unconnected-(Q2-S-Pad2)
 pin Q2 2 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
 pin Q2 3 name D unit 1 net unconnected-(Q2-D-Pad3)
 pin Q2 3 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q3 1 name S1 unit 1 net unconnected-(Q3-S1-Pad1)
+pin Q3 1 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q3 2 name G1 unit 1 net unconnected-(Q3-G1-Pad2)
+pin Q3 2 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q3 3 name D2 unit 1 net unconnected-(Q3-D2-Pad3)
+pin Q3 3 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q3 4 name S2 unit 1 net unconnected-(Q3-S2-Pad4)
+pin Q3 4 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q3 5 name G2 unit 1 net unconnected-(Q3-G2-Pad5)
+pin Q3 5 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q3 6 name D1 unit 1 net unconnected-(Q3-D1-Pad6)
+pin Q3 6 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q4 1 name S1 unit 1 net unconnected-(Q4-S1-Pad1)
+pin Q4 1 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q4 2 name G1 unit 1 net unconnected-(Q4-G1-Pad2)
+pin Q4 2 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q4 3 name 3 unit 1 net unconnected-(Q4-Pad3)
+pin Q4 3 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q4 4 name S2 unit 1 net unconnected-(Q4-S2-Pad4)
+pin Q4 4 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q4 5 name G2 unit 1 net unconnected-(Q4-G2-Pad5)
+pin Q4 5 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
+pin Q4 6 name D1 unit 1 net unconnected-(Q4-D1-Pad6)
+pin Q4 6 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
 pin U1 1 name "" unit 1 net unconnected-(U1-Pad1)
 pin U1 1 type = passive @ sch lib-3_mosfet_pin_names.kicad_sch
 pin U1 2 name "" unit 1 net unconnected-(U1-Pad2)
@@ -79,6 +145,30 @@ symbol Fixture:NMOS pin 1 unit 1 body 1 name "" type passive style line
 symbol Fixture:NMOS pin 2 unit 1 body 1 name "" type passive style line
 symbol Fixture:NMOS pin 3 unit 1 body 1 name "" type passive style line
 symbol Fixture:NMOS units 1
+symbol Fixture:NMOS_Dual description "Dual N-Channel MOSFET"
+symbol Fixture:NMOS_Dual field Description "Dual N-Channel MOSFET"
+symbol Fixture:NMOS_Dual field Reference Q
+symbol Fixture:NMOS_Dual field Value NMOS_Dual
+symbol Fixture:NMOS_Dual hash 0485a3cb24b5ed9c
+symbol Fixture:NMOS_Dual pin 1 unit 1 body 1 name S1 type passive style line
+symbol Fixture:NMOS_Dual pin 2 unit 1 body 1 name G1 type passive style line
+symbol Fixture:NMOS_Dual pin 3 unit 1 body 1 name D2 type passive style line
+symbol Fixture:NMOS_Dual pin 4 unit 1 body 1 name S2 type passive style line
+symbol Fixture:NMOS_Dual pin 5 unit 1 body 1 name G2 type passive style line
+symbol Fixture:NMOS_Dual pin 6 unit 1 body 1 name D1 type passive style line
+symbol Fixture:NMOS_Dual units 1
+symbol Fixture:NMOS_Dual_Unnamed description "Dual N-Channel MOSFET"
+symbol Fixture:NMOS_Dual_Unnamed field Description "Dual N-Channel MOSFET"
+symbol Fixture:NMOS_Dual_Unnamed field Reference Q
+symbol Fixture:NMOS_Dual_Unnamed field Value NMOS_Dual_Unnamed
+symbol Fixture:NMOS_Dual_Unnamed hash bb95088a9d701070
+symbol Fixture:NMOS_Dual_Unnamed pin 1 unit 1 body 1 name S1 type passive style line
+symbol Fixture:NMOS_Dual_Unnamed pin 2 unit 1 body 1 name G1 type passive style line
+symbol Fixture:NMOS_Dual_Unnamed pin 3 unit 1 body 1 name 3 type passive style line
+symbol Fixture:NMOS_Dual_Unnamed pin 4 unit 1 body 1 name S2 type passive style line
+symbol Fixture:NMOS_Dual_Unnamed pin 5 unit 1 body 1 name G2 type passive style line
+symbol Fixture:NMOS_Dual_Unnamed pin 6 unit 1 body 1 name D1 type passive style line
+symbol Fixture:NMOS_Dual_Unnamed units 1
 symbol Fixture:NMOS_GSD description "N-Channel MOSFET"
 symbol Fixture:NMOS_GSD field Description "N-Channel MOSFET"
 symbol Fixture:NMOS_GSD field Reference Q

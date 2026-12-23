@@ -21,9 +21,9 @@ References used throughout:
 |---|---|---|
 | [`DEC-1` No decoupling capacitors on power nets](dec-1.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`DEC-2` Recommended decoupling values](dec-2.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DEC-3` STM32 VCAP pins need 2.2 µF ceramic caps](dec-3.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`DEC-3` STM32 VCAP pins need 2.2 µF ceramic caps ≈ GND-5](dec-3.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`DEC-4` Caution against ferrite beads without measurements](dec-4.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DEC-5` Datasheet-specified filter or bypass capacitors (PLL, CRFILT, VCORE, VCAP, VDDA filter) missing or at a different value than the datasheet gives](dec-5.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`DEC-5` Datasheet-specified filter or bypass capacitors (PLL, CRFILT, VCORE, VCAP, VDDA filter) missing or at a different value than the datasheet gives ≈ GND-5](dec-5.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`DEC-6` Bulk capacitance on a rail below what its regulator or load needs (sum per rail, derated)](dec-6.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`DEC-7` Fewer decoupling capacitors than power pins on a part that wants one per pin](dec-7.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`DEC-8` Decoupling only on the source side of a ferrite, filter or series resistor: nothing at the pin it serves](dec-8.md) | warning | <span class="berc-dot berc-done">●</span> done |

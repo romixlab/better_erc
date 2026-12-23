@@ -8,11 +8,15 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::pins::{Drive, PinUse};
 use erc_analysis::value::format_si;
+use erc_model::class::Channel;
 use erc_model::part_data::Figure;
 use erc_model::{NetId, NetKind, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
 pub struct Drv4;
+
+/// The names of the pin of an ideal-diode controller that senses the anode
+const ANODE_NAMES: &[&str] = &["IN", "VIN", "ANODE"];
 
 static META: CheckMeta = CheckMeta {
     id: "DRV-4",
@@ -36,6 +40,13 @@ static META: CheckMeta = CheckMeta {
             default: 1e-3,
             unit: "s",
             doc: "the longest time that the driver's current may take to charge all of its gates",
+            choices: &[],
+        },
+        Param {
+            name: "ideal_diode_turn_on_max",
+            default: 10e-3,
+            unit: "s",
+            doc: "the same time for an ideal-diode controller, whose load current flows in the body diodes meanwhile",
             choices: &[],
         },
         Param {
@@ -190,7 +201,12 @@ fn judge(cx: &Ctx, gates: &Gates, pump: &Known) -> Option<Finding> {
         .unwrap_or_default();
     let load: f64 = pulls.iter().map(|p| p.amps).sum();
     let seconds = charge / pump.value;
-    let slow = seconds > cx.param(&META, "turn_on_max");
+    let limit = if is_ideal_diode(cx, gates, pump.part) {
+        "ideal_diode_turn_on_max"
+    } else {
+        "turn_on_max"
+    };
+    let slow = seconds > cx.param(&META, limit);
     // The resistors take their current for good, so the weakest pump has to supply it
     let loaded = load > cx.param(&META, "load_share_max") * pump.least;
     (slow || loaded).then(|| {
@@ -198,6 +214,28 @@ fn judge(cx: &Ctx, gates: &Gates, pump: &Known) -> Option<Finding> {
         let loaded = drive.filter(|_| loaded).map(|d| (d, pulls.as_slice()));
         finding(cx, gates, pump, slow, loaded)
     })
+}
+
+/// Whether the controller has its input or supply on the sources of all its N-channel MOSFETs: their body diodes then
+/// carry the load current until the gates are up. A switch has its supply on the drains.
+fn is_ideal_diode(cx: &Ctx, gates: &Gates, controller: PartId) -> bool {
+    let b = cx.board();
+    let inputs: BTreeSet<NetId> = b
+        .part(controller)
+        .pins
+        .iter()
+        .filter(|pin| {
+            cx.pins().what(**pin) == Some(PinUse::Supply)
+                || ANODE_NAMES
+                    .iter()
+                    .any(|name| b.pin(**pin).name.eq_ignore_ascii_case(name))
+        })
+        .filter_map(|pin| b.pin(*pin).net)
+        .collect();
+    gates
+        .fets
+        .iter()
+        .all(|f| f.channel == Channel::N && inputs.contains(&f.source))
 }
 
 /// The resistors that pull the gates to their sources or to ground, with the current each takes at `drive` volts of
@@ -314,14 +352,15 @@ inventory::submit!(Registered(&Drv4));
 mod tests {
     #[test]
     fn gates_on_a_charge_pump() {
-        // U1 charges two large gates with 32 µA, U2 has 100 kΩ from each of two small gates to the source, U5
-        // a 1 MΩ that takes 12 µA of the 20 µA it gives at least. Right: U3 (one MOSFET), U4 (two small gates), U6
-        // (2.2 MΩ)
+        // U7 charges seven large gates with 32 µA in 10.5 ms, U8 two in 3 ms as a switch, not as an ideal diode. U2
+        // has 100 kΩ from each of two small gates to the source, U5 a 1 MΩ that takes 12 µA of the 20 µA it gives at
+        // least. Right: U1 (3 ms as an ideal diode), U3 (one MOSFET), U4 (two small gates), U6 (2.2 MΩ)
         let found = crate::testing::fingerprints(&super::Drv4, "drv-4_charge_pump_gates");
         assert_eq!(
             found,
             [
-                "DRV-4:part Q1|part Q2|pin U1.5",
+                "DRV-4:part Q12|part Q13|part Q14|part Q15|part Q16|part Q17|part Q18|pin U7.5",
+                "DRV-4:part Q19|part Q20|pin U8.5",
                 "DRV-4:part Q3|part Q4|pin U2.5",
                 "DRV-4:part Q8|part Q9|pin U5.5"
             ],

@@ -4,9 +4,9 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on IMP-1 |
+| warning | <span class="berc-dot berc-done">●</span> done | easy, depends on IMP-1, NET-10 |
 
-**Data it needs:** graph, part classes, rails. **Folds in:** [`IO-1`](io-1.md).
+**Data it needs:** graph, part classes, rails, signal following. **Folds in:** [`IO-1`](io-1.md).
 
 <!-- berc:facts-end -->
 
@@ -18,7 +18,7 @@
 
 **Example.** A header pin `EXT_TRIG` wired straight to an MCU input with only a 100 Ω series resistor: with no cable plugged, a finger near the header triggers acquisitions.
 
-**How to check.** `IO-1` nets that reach a connector, test point or switch part (`IMP-1` part classes).
+**How to check.** `IO-1` nets that reach a connector, test point or switch part (`IMP-1` part classes), directly or over one series resistor, ferrite, jumper or sense pin of a shunt (`NET-10`).
 
 **Fix.** A pull (10-100 kΩ) on the board side, and ESD protection if it leaves the enclosure.
 

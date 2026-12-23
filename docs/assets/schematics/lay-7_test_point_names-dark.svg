@@ -1,53 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="117.22mm" height="75.02mm" viewBox="1780 3843 11722 7502" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
-<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#ECECEC;text-anchor:middle}.c{fill:#D0D0D0;text-anchor:middle}.d{fill:#ECECEC;text-anchor:end}.e{fill:#9A9A9A;text-anchor:middle}.f{fill:none;stroke:#9A9A9A;stroke-width:15.24}</style>
-<path class="a" d="M2540 5207v-127m7620 127v-127M7620 5207v-127M5080 5207v-127m0 5207v-127m-2540 127v-127m5080 127v-127m2540 127v-127m2540 127v-127m0 635v127"/>
-<path class="f" d="M10160 10160h2540"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="117.22mm" height="120.82mm" viewBox="1780 3843 11722 12082" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#9A9A9A;text-anchor:middle}.c{fill:#ECECEC;text-anchor:middle}.d{fill:#D0D0D0;text-anchor:middle}.e{fill:#ECECEC;text-anchor:end}.f{fill:#ECECEC}.g{fill:none;stroke:#9A9A9A;stroke-width:15.24}</style>
+<path class="a" d="M12700 10287v-127m0 635v127M5080 10287v-127m-2540 127v-127m0 5207v-127m5080 127v-127m2540-4953v-127m-2540 127v-127m0-4953v-127M5080 5207v-127M2540 5207v-127m7620 127v-127"/>
+<path class="g" d="M7620 15240v254M2540 15240v254m7620-5334h2540"/>
 <g transform="scale(1.15 1)">
-<text x="2430" y="4382" class="b">TP1</text>
-<text x="2430" y="4636" class="c">TestPoint</text>
-<text x="9056" y="4382" class="b">TP4</text>
-<text x="9056" y="4636" class="c">TestPoint</text>
-<text x="6847" y="4382" class="b">TP3</text>
-<text x="6847" y="4636" class="c">TestPoint</text>
-<text x="4638" y="4382" class="b">TP2</text>
-<text x="4638" y="4636" class="c">TestPoint</text>
-<text x="4638" y="9462" class="b">TP6</text>
-<text x="4638" y="9716" class="c">TestPoint</text>
-<text x="2430" y="9462" class="b">TP5</text>
-<text x="2430" y="9716" class="c">TestPoint</text>
-<text x="6847" y="9462" class="b">TP7</text>
-<text x="6847" y="9716" class="c">TestPoint</text>
-<text x="9056" y="9462" class="b">TP8</text>
-<text x="9056" y="9716" class="c">TestPoint</text>
-<text x="11264" y="9843" class="b">R1</text>
-<text x="11264" y="10097" class="c">10k</text>
-<text x="4417" y="10189" class="b">+3V3</text>
-<text x="2209" y="5109" class="b">SWCLK</text>
-<text x="11043" y="10951" class="b">SWCLK</text>
-<text x="2209" y="10189" textLength="696" lengthAdjust="spacingAndGlyphs" class="b">UART_TX</text>
-<text x="6626" y="10189" class="b">BOOT0</text>
-<text x="4417" y="5109" class="b">SWDIO</text>
-<text x="6626" y="5109" class="b">NRST</text>
-<text x="8835" y="5109" class="b">VBUS</text>
+<text x="11264" y="9843" class="c">R1</text>
+<text x="11264" y="10097" class="d">10k</text>
+<text x="4638" y="9462" class="c">TP6</text>
+<text x="4638" y="9716" class="d">TestPoint</text>
+<text x="2430" y="9462" class="c">TP5</text>
+<text x="2430" y="9716" class="d">TestPoint</text>
+<text x="2810" y="15176" class="c">TP9</text>
+<text x="3039" y="15431" class="d">TestPoint</text>
+<text x="7280" y="15176" class="c">TP10</text>
+<text x="7457" y="15431" class="d">TestPoint</text>
+<text x="9056" y="9462" class="c">TP8</text>
+<text x="9056" y="9716" class="d">TestPoint</text>
+<text x="6847" y="9462" class="c">TP7</text>
+<text x="6847" y="9716" class="d">TestPoint</text>
+<text x="6847" y="4382" class="c">TP3</text>
+<text x="6847" y="4636" class="d">TestPoint</text>
+<text x="4638" y="4382" class="c">TP2</text>
+<text x="4638" y="4636" class="d">TestPoint</text>
+<text x="2430" y="4382" class="c">TP1</text>
+<text x="2430" y="4636" class="d">TestPoint</text>
+<text x="9056" y="4382" class="c">TP4</text>
+<text x="9056" y="4636" class="d">TestPoint</text>
+<text x="2209" y="15459" class="f">CTRL</text>
+<text x="4417" y="10189" class="c">+3V3</text>
+<text x="2209" y="10189" textLength="696" lengthAdjust="spacingAndGlyphs" class="c">UART_TX</text>
+<text x="8835" y="5109" class="c">VBUS</text>
+<text x="4417" y="5109" class="c">SWDIO</text>
+<text x="6626" y="15459" textLength="1049" lengthAdjust="spacingAndGlyphs" class="f">MOTOR_CTRL</text>
+<text x="2209" y="5109" class="c">SWCLK</text>
+<text x="6626" y="5109" class="c">NRST</text>
+<text x="11043" y="10951" class="c">SWCLK</text>
+<text x="6626" y="10189" class="c">BOOT0</text>
 </g>
 <g transform="rotate(-90) scale(1.15 1)">
-<text x="-4572" y="2603" class="d">1</text>
-<text x="-4473" y="2504" class="e">1</text>
-<text x="-4572" y="10223" class="d">1</text>
-<text x="-4473" y="10124" class="e">1</text>
-<text x="-4572" y="7683" class="d">1</text>
-<text x="-4473" y="7584" class="e">1</text>
-<text x="-4572" y="5143" class="d">1</text>
-<text x="-4473" y="5044" class="e">1</text>
-<text x="-8990" y="5143" class="d">1</text>
-<text x="-8890" y="5044" class="e">1</text>
-<text x="-8990" y="2603" class="d">1</text>
-<text x="-8890" y="2504" class="e">1</text>
-<text x="-8990" y="7683" class="d">1</text>
-<text x="-8890" y="7584" class="e">1</text>
-<text x="-8990" y="10223" class="d">1</text>
-<text x="-8890" y="10124" class="e">1</text>
-<text x="-8890" y="12664" class="e">1</text>
-<text x="-9443" y="12664" class="e">2</text>
+<text x="-8890" y="12664" class="b">1</text>
+<text x="-9443" y="12664" class="b">2</text>
+<text x="-8990" y="5143" class="e">1</text>
+<text x="-8890" y="5044" class="b">1</text>
+<text x="-8990" y="2603" class="e">1</text>
+<text x="-8890" y="2504" class="b">1</text>
+<text x="-13407" y="2603" class="e">1</text>
+<text x="-13308" y="2504" class="b">1</text>
+<text x="-13407" y="7683" class="e">1</text>
+<text x="-13308" y="7584" class="b">1</text>
+<text x="-8990" y="10223" class="e">1</text>
+<text x="-8890" y="10124" class="b">1</text>
+<text x="-8990" y="7683" class="e">1</text>
+<text x="-8890" y="7584" class="b">1</text>
+<text x="-4572" y="7683" class="e">1</text>
+<text x="-4473" y="7584" class="b">1</text>
+<text x="-4572" y="5143" class="e">1</text>
+<text x="-4473" y="5044" class="b">1</text>
+<text x="-4572" y="2603" class="e">1</text>
+<text x="-4473" y="2504" class="b">1</text>
+<text x="-4572" y="10223" class="e">1</text>
+<text x="-4473" y="10124" class="b">1</text>
 </g>
 </svg>

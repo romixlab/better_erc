@@ -23,3 +23,4 @@ mod wire_8;
 mod wire_9;
 
 pub(crate) use wire_8::undecided_pins;
+pub(crate) use wire_14::inverted_output;

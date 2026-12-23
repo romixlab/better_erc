@@ -33,8 +33,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lvl-13_output_enables`
 
 <div class="berc-sheet" markdown>
-![The test schematic lvl-13_output_enables](../../assets/schematics/lvl-13_output_enables.svg#only-light){ width="2118" }
-![The test schematic lvl-13_output_enables](../../assets/schematics/lvl-13_output_enables-dark.svg#only-dark){ width="2118" }
+![The test schematic lvl-13_output_enables](../../assets/schematics/lvl-13_output_enables.svg#only-light){ width="2221" }
+![The test schematic lvl-13_output_enables](../../assets/schematics/lvl-13_output_enables-dark.svg#only-dark){ width="2221" }
 </div>
 
 ```text

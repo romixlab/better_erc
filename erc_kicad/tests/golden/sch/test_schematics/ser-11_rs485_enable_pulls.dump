@@ -25,12 +25,25 @@ label / local DE7 at 63.5,187.96 net /DE7
 label / local DE8 at 30.48,187.96 net /DE8
 label / local DE8 at 57.15,181.61 net /DE8
 label / local DE8 at 63.5,190.5 net /DE8
+label / local DE12 at 132.08,137.16 net /DE12
+label / local DE12 at 177.8,137.16 net /DE12
+label / local DE13 at 246.38,137.16 net /DE13
+label / local DE13 at 273.05,133.35 net /DE13
+label / local DE13 at 292.1,137.16 net /DE13
 label / local DI7 at 30.48,139.7 net /DI7
 label / local DI8 at 30.48,190.5 net /DI8
+label / local DI12 at 132.08,139.7 net /DI12
+label / local DI13 at 246.38,139.7 net /DI13
+label / local N12 at 132.08,147.32 net /N12
+label / local N13 at 246.38,147.32 net /N13
+label / local P12 at 132.08,144.78 net /P12
+label / local P13 at 246.38,144.78 net /P13
 label / local RE5 at 284.48,33.02 net /RE5
 label / local RE5 at 386.08,43.18 net /RE5
 label / local RO7 at 30.48,132.08 net /RO7
 label / local RO8 at 30.48,182.88 net /RO8
+label / local RO12 at 132.08,132.08 net /RO12
+label / local RO13 at 246.38,132.08 net /RO13
 label / local RS1_A at 81.28,43.18 net /RS1_A
 label / local RS1_B at 81.28,45.72 net /RS1_B
 label / local RS2_A at 132.08,43.18 net /RS2_A
@@ -60,10 +73,14 @@ label / power +3V3 at 17.78,200.66 net +3V3
 label / power +3V3 at 38.1,34.29 net +3V3
 label / power +3V3 at 60.96,182.88 net +3V3
 label / power +3V3 at 81.28,48.26 net +3V3
+label / power +3V3 at 119.38,149.86 net +3V3
 label / power +3V3 at 132.08,48.26 net +3V3
+label / power +3V3 at 175.26,132.08 net +3V3
 label / power +3V3 at 182.88,48.26 net +3V3
 label / power +3V3 at 233.68,48.26 net +3V3
+label / power +3V3 at 233.68,149.86 net +3V3
 label / power +3V3 at 284.48,48.26 net +3V3
+label / power +3V3 at 289.56,132.08 net +3V3
 label / power +3V3 at 335.28,48.26 net +3V3
 label / power +3V3 at 386.08,30.48 net +3V3
 label / power +3V3 at 495.3,34.29 net +3V3
@@ -77,14 +94,21 @@ label / power GND at 57.15,143.51 net GND
 label / power GND at 57.15,194.31 net GND
 label / power GND at 81.28,40.64 net GND
 label / power GND at 88.9,92.71 net GND
+label / power GND at 124.46,142.24 net GND
+label / power GND at 129.54,134.62 net GND
 label / power GND at 132.08,40.64 net GND
+label / power GND at 170.18,134.62 net GND
 label / power GND at 182.88,33.02 net GND
 label / power GND at 182.88,40.64 net GND
 label / power GND at 233.68,33.02 net GND
 label / power GND at 233.68,35.56 net GND
 label / power GND at 233.68,40.64 net GND
+label / power GND at 238.76,142.24 net GND
+label / power GND at 243.84,134.62 net GND
+label / power GND at 273.05,146.05 net GND
 label / power GND at 284.48,35.56 net GND
 label / power GND at 284.48,40.64 net GND
+label / power GND at 284.48,134.62 net GND
 label / power GND at 335.28,40.64 net GND
 label / power GND at 386.08,33.02 net GND
 label / power GND at 444.5,41.91 net GND
@@ -112,16 +136,36 @@ net /DE7 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effecti
 net /DE7 kind named
 net /DE8 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
 net /DE8 kind named
+net /DE12 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /DE12 kind named
+net /DE13 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /DE13 kind named
 net /DI7 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
 net /DI7 kind named
 net /DI8 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
 net /DI8 kind named
+net /DI12 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /DI12 kind named
+net /DI13 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /DI13 kind named
+net /N12 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /N12 kind named
+net /N13 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /N13 kind named
+net /P12 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /P12 kind named
+net /P13 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /P13 kind named
 net /RE5 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
 net /RE5 kind named
 net /RO7 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
 net /RO7 kind named
 net /RO8 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
 net /RO8 kind named
+net /RO12 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /RO12 kind named
+net /RO13 class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net /RO13 kind named
 net /RS1_A class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
 net /RS1_A kind named
 net /RS1_B class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
@@ -178,13 +222,29 @@ net unconnected-(U11-PA3-Pad6) class = Default @ sch ser-11_rs485_enable_pulls.k
 net unconnected-(U11-PA3-Pad6) kind unconnected
 net unconnected-(U11-PA4-Pad7) class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
 net unconnected-(U11-PA4-Pad7) kind unconnected
+net unconnected-(U14-PA1-Pad4) class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net unconnected-(U14-PA1-Pad4) kind unconnected
+net unconnected-(U14-PA2-Pad5) class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net unconnected-(U14-PA2-Pad5) kind unconnected
+net unconnected-(U14-PA3-Pad6) class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net unconnected-(U14-PA3-Pad6) kind unconnected
+net unconnected-(U14-PA4-Pad7) class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net unconnected-(U14-PA4-Pad7) kind unconnected
+net unconnected-(U15-PA1-Pad4) class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net unconnected-(U15-PA1-Pad4) kind unconnected
+net unconnected-(U15-PA2-Pad5) class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net unconnected-(U15-PA2-Pad5) kind unconnected
+net unconnected-(U15-PA3-Pad6) class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net unconnected-(U15-PA3-Pad6) kind unconnected
+net unconnected-(U15-PA4-Pad7) class = Default @ sch ser-11_rs485_enable_pulls.kicad_sch note "effective net class"
+net unconnected-(U15-PA4-Pad7) kind unconnected
 part C90 field Value = 100n @ sch ser-11_rs485_enable_pulls.kicad_sch
 part C90 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part C90 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part C90 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part C90 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part C90 lib Device:C sheet / symbol Device:C
-part C90 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000001 line 81 at 38.1,38.1 rot 0
+part C90 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000001 line 98 at 38.1,38.1 rot 0
 part C90 value = text 100n @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part R2 field Value = 10k @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R2 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -192,7 +252,7 @@ part R2 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R2 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R2 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000143 line 363 at 444.5,38.1 rot 0
+part R2 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000143 line 380 at 444.5,38.1 rot 0
 part R2 value = text 10k @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part R3 field Value = 10k @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R3 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -200,7 +260,7 @@ part R3 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R3 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R3 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000149 line 379 at 495.3,38.1 rot 0
+part R3 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000149 line 396 at 495.3,38.1 rot 0
 part R3 value = text 10k @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part R6 field Value = 1k @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R6 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -208,7 +268,7 @@ part R6 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R6 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R6 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R6 lib Device:R sheet / symbol Device:R
-part R6 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000155 line 395 at 38.1,88.9 rot 0
+part R6 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000155 line 412 at 38.1,88.9 rot 0
 part R6 value = text 1k @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part R7 field Value = 10k @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R7 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -216,7 +276,7 @@ part R7 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R7 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R7 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R7 lib Device:R sheet / symbol Device:R
-part R7 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000160 line 405 at 88.9,88.9 rot 0
+part R7 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000160 line 422 at 88.9,88.9 rot 0
 part R7 value = text 10k @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part R70 field Value = 1M @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R70 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -224,7 +284,7 @@ part R70 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R70 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R70 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R70 lib Device:R sheet / symbol Device:R
-part R70 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000195 line 470 at 57.15,137.16 rot 0
+part R70 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000195 line 487 at 57.15,137.16 rot 0
 part R70 value = text 1M @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part R80 field Value = 100k @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R80 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -232,15 +292,23 @@ part R80 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R80 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R80 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part R80 lib Device:R sheet / symbol Device:R
-part R80 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000232 line 537 at 57.15,187.96 rot 0
+part R80 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000232 line 554 at 57.15,187.96 rot 0
 part R80 value = text 100k @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
+part R130 field Value = 10k @ sch ser-11_rs485_enable_pulls.kicad_sch
+part R130 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part R130 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part R130 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part R130 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part R130 lib Device:R sheet / symbol Device:R
+part R130 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000332 line 734 at 273.05,139.7 rot 0
+part R130 value = text 10k @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U1 field Value = THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U1 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U1 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U1 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U1 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U1 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U1 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000008 line 103 at 88.9,38.1 rot 0
+part U1 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000008 line 120 at 88.9,38.1 rot 0
 part U1 value = text THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U2 field Value = THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U2 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -248,7 +316,7 @@ part U2 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U2 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U2 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U2 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U2 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000027 line 137 at 139.7,38.1 rot 0
+part U2 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000027 line 154 at 139.7,38.1 rot 0
 part U2 value = text THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U3 field Value = THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U3 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -256,7 +324,7 @@ part U3 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U3 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U3 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U3 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U3 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000046 line 171 at 190.5,38.1 rot 0
+part U3 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000046 line 188 at 190.5,38.1 rot 0
 part U3 value = text THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U4 field Value = THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U4 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -264,7 +332,7 @@ part U4 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U4 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U4 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U4 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U4 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000066 line 211 at 241.3,38.1 rot 0
+part U4 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000066 line 228 at 241.3,38.1 rot 0
 part U4 value = text THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U5 field Value = THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U5 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -272,7 +340,7 @@ part U5 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U5 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U5 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U5 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U5 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000087 line 257 at 292.1,38.1 rot 0
+part U5 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000087 line 274 at 292.1,38.1 rot 0
 part U5 value = text THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U6 field Value = THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U6 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -280,7 +348,7 @@ part U6 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U6 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U6 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U6 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U6 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000107 line 297 at 342.9,38.1 rot 0
+part U6 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000107 line 314 at 342.9,38.1 rot 0
 part U6 value = text THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U7 field Value = THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U7 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -288,7 +356,7 @@ part U7 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U7 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U7 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U7 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U7 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000167 line 422 at 40.64,139.7 rot 0
+part U7 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000167 line 439 at 40.64,139.7 rot 0
 part U7 value = text THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U8 field Value = THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U8 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -296,7 +364,7 @@ part U8 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U8 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U8 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U8 lib Interface_UART:THVD1450D sheet / symbol Interface_UART:THVD1450D
-part U8 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000204 line 489 at 40.64,190.5 rot 0
+part U8 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000204 line 506 at 40.64,190.5 rot 0
 part U8 value = text THVD1450D @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U10 field Value = MCU @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U10 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -304,7 +372,7 @@ part U10 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U10 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U10 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U10 lib MCU_Fixture:MCU_IO sheet / symbol MCU_Fixture:MCU_IO
-part U10 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000126 line 331 at 393.7,38.1 rot 0
+part U10 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000126 line 348 at 393.7,38.1 rot 0
 part U10 value = text MCU @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 part U11 field Value = MCU @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U11 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
@@ -312,8 +380,40 @@ part U11 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U11 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U11 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
 part U11 lib MCU_Fixture:MCU_IO sheet / symbol MCU_Fixture:MCU_IO
-part U11 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000240 line 555 at 73.66,190.5 rot 0
+part U11 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000240 line 572 at 73.66,190.5 rot 0
 part U11 value = text MCU @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
+part U12 field Value = RS485_DPDM @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U12 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U12 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U12 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U12 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U12 lib Interface_UART:RS485_DPDM sheet / symbol Interface_UART:RS485_DPDM
+part U12 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000259 line 606 at 142.24,139.7 rot 0
+part U12 value = text RS485_DPDM @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
+part U13 field Value = RS485_DPDM @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U13 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U13 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U13 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U13 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U13 lib Interface_UART:RS485_DPDM sheet / symbol Interface_UART:RS485_DPDM
+part U13 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000304 line 686 at 256.54,139.7 rot 0
+part U13 value = text RS485_DPDM @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
+part U14 field Value = MCU @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U14 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U14 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U14 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U14 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U14 lib MCU_Fixture:MCU_IO sheet / symbol MCU_Fixture:MCU_IO
+part U14 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000287 line 654 at 187.96,139.7 rot 0
+part U14 value = text MCU @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
+part U15 field Value = MCU @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U15 flag dnp = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U15 flag exclude_from_sim = no @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U15 flag in_bom = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U15 flag on_board = yes @ sch ser-11_rs485_enable_pulls.kicad_sch
+part U15 lib MCU_Fixture:MCU_IO sheet / symbol MCU_Fixture:MCU_IO
+part U15 unit 1 sheet / uuid 5e110000-0000-4000-8000-000000000340 line 752 at 302.26,139.7 rot 0
+part U15 value = text MCU @ sch ser-11_rs485_enable_pulls.kicad_sch note "from the Value field"
 pin C90 1 name "" unit 1 net +3V3
 pin C90 1 type = passive @ sch ser-11_rs485_enable_pulls.kicad_sch
 pin C90 2 name "" unit 1 net GND
@@ -342,6 +442,10 @@ pin R80 1 name "" unit 1 net /DE8
 pin R80 1 type = passive @ sch ser-11_rs485_enable_pulls.kicad_sch
 pin R80 2 name "" unit 1 net GND
 pin R80 2 type = passive @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin R130 1 name "" unit 1 net /DE13
+pin R130 1 type = passive @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin R130 2 name "" unit 1 net GND
+pin R130 2 type = passive @ sch ser-11_rs485_enable_pulls.kicad_sch
 pin U1 1 name R unit 1 net /RX1
 pin U1 1 type = output @ sch ser-11_rs485_enable_pulls.kicad_sch
 pin U1 2 name ~{RE} unit 1 net /DE1
@@ -498,6 +602,66 @@ pin U11 6 name PA3 unit 1 net unconnected-(U11-PA3-Pad6)
 pin U11 6 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
 pin U11 7 name PA4 unit 1 net unconnected-(U11-PA4-Pad7)
 pin U11 7 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U12 1 name R unit 1 net /RO12
+pin U12 1 type = output @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U12 2 name ~{RE} unit 1 net GND
+pin U12 2 type = input @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U12 3 name DE unit 1 net /DE12
+pin U12 3 type = input @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U12 4 name D unit 1 net /DI12
+pin U12 4 type = input @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U12 5 name GND unit 1 net GND
+pin U12 5 type = power_in @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U12 6 name D+ unit 1 net /P12
+pin U12 6 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U12 7 name D- unit 1 net /N12
+pin U12 7 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U12 8 name VCC unit 1 net +3V3
+pin U12 8 type = power_in @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U13 1 name R unit 1 net /RO13
+pin U13 1 type = output @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U13 2 name ~{RE} unit 1 net GND
+pin U13 2 type = input @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U13 3 name DE unit 1 net /DE13
+pin U13 3 type = input @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U13 4 name D unit 1 net /DI13
+pin U13 4 type = input @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U13 5 name GND unit 1 net GND
+pin U13 5 type = power_in @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U13 6 name D+ unit 1 net /P13
+pin U13 6 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U13 7 name D- unit 1 net /N13
+pin U13 7 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U13 8 name VCC unit 1 net +3V3
+pin U13 8 type = power_in @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U14 1 name VDD unit 1 net +3V3
+pin U14 1 type = power_in @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U14 2 name GND unit 1 net GND
+pin U14 2 type = power_in @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U14 3 name PA0 unit 1 net /DE12
+pin U14 3 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U14 4 name PA1 unit 1 net unconnected-(U14-PA1-Pad4)
+pin U14 4 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U14 5 name PA2 unit 1 net unconnected-(U14-PA2-Pad5)
+pin U14 5 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U14 6 name PA3 unit 1 net unconnected-(U14-PA3-Pad6)
+pin U14 6 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U14 7 name PA4 unit 1 net unconnected-(U14-PA4-Pad7)
+pin U14 7 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U15 1 name VDD unit 1 net +3V3
+pin U15 1 type = power_in @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U15 2 name GND unit 1 net GND
+pin U15 2 type = power_in @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U15 3 name PA0 unit 1 net /DE13
+pin U15 3 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U15 4 name PA1 unit 1 net unconnected-(U15-PA1-Pad4)
+pin U15 4 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U15 5 name PA2 unit 1 net unconnected-(U15-PA2-Pad5)
+pin U15 5 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U15 6 name PA3 unit 1 net unconnected-(U15-PA3-Pad6)
+pin U15 6 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
+pin U15 7 name PA4 unit 1 net unconnected-(U15-PA4-Pad7)
+pin U15 7 type = bidirectional @ sch ser-11_rs485_enable_pulls.kicad_sch
 sheet / name "" file ser-11_rs485_enable_pulls.kicad_sch uuid /
 source file ser-11_rs485_enable_pulls.kicad_sch
 source tool kicad
@@ -518,6 +682,20 @@ symbol Device:R hash 8d4237cb2cb756ad
 symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
 symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
 symbol Device:R units 1
+symbol Interface_UART:RS485_DPDM description "RS-485 transceiver, half duplex, bus pins D+ and D-"
+symbol Interface_UART:RS485_DPDM field Description "RS-485 transceiver, half duplex, bus pins D+ and D-"
+symbol Interface_UART:RS485_DPDM field Reference U
+symbol Interface_UART:RS485_DPDM field Value RS485_DPDM
+symbol Interface_UART:RS485_DPDM hash a04a818b2883d9fc
+symbol Interface_UART:RS485_DPDM pin 1 unit 1 body 1 name R type output style line
+symbol Interface_UART:RS485_DPDM pin 2 unit 1 body 1 name ~{RE} type input style line
+symbol Interface_UART:RS485_DPDM pin 3 unit 1 body 1 name DE type input style line
+symbol Interface_UART:RS485_DPDM pin 4 unit 1 body 1 name D type input style line
+symbol Interface_UART:RS485_DPDM pin 5 unit 1 body 1 name GND type power_in style line
+symbol Interface_UART:RS485_DPDM pin 6 unit 1 body 1 name D+ type bidirectional style line
+symbol Interface_UART:RS485_DPDM pin 7 unit 1 body 1 name D- type bidirectional style line
+symbol Interface_UART:RS485_DPDM pin 8 unit 1 body 1 name VCC type power_in style line
+symbol Interface_UART:RS485_DPDM units 1
 symbol Interface_UART:THVD1450D description "RS-485 transceiver, half duplex, 50 Mbps, SOIC-8"
 symbol Interface_UART:THVD1450D field Description "RS-485 transceiver, half duplex, 50 Mbps, SOIC-8"
 symbol Interface_UART:THVD1450D field Reference U

@@ -2,7 +2,7 @@
 id: ETH-14
 title: PHY multi-level strap divider computed wrongly
 status: wip
-summary: Multi-level strap dividers that leave their window, and capacitors on multi-level straps.
+summary: Multi-level strap dividers that leave their window, needed straps without a resistor, and capacitors on multi-level straps.
 code:
   - erc_checks/src/eth/eth_14.rs
 ---

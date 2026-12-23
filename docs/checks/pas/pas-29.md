@@ -37,8 +37,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `pas-29_inrush_bypass`
 
 <div class="berc-sheet" markdown>
-![The test schematic pas-29_inrush_bypass](../../assets/schematics/pas-29_inrush_bypass.svg#only-light){ width="2837" }
-![The test schematic pas-29_inrush_bypass](../../assets/schematics/pas-29_inrush_bypass-dark.svg#only-dark){ width="2837" }
+![The test schematic pas-29_inrush_bypass](../../assets/schematics/pas-29_inrush_bypass.svg#only-light){ width="3687" }
+![The test schematic pas-29_inrush_bypass](../../assets/schematics/pas-29_inrush_bypass-dark.svg#only-dark){ width="3687" }
 </div>
 
 ```text

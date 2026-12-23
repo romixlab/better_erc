@@ -8,9 +8,12 @@ use erc_analysis::divider::{Divider, is_feedback_pin};
 use erc_analysis::feed::{Link, LinkKind, SourceKind};
 use erc_analysis::fixed_output::fixed_output;
 use erc_analysis::graph::net_pins;
-use erc_analysis::power::{ground_pin_word, name_voltage};
+use erc_analysis::power::{
+    NameRole, ground_pin_word, name_voltage, name_voltage_fact, named_voltages, read_name,
+};
 use erc_analysis::value::{format_si, value_text};
 use erc_model::class::RegulatorKind;
+use erc_model::system::JOIN;
 use erc_model::{EcadPinType, NetId, NetKind, PartClass, PartId, Provenance, Unit};
 use erc_parts::mpn::mpns;
 use std::collections::{BTreeMap, BTreeSet};
@@ -62,7 +65,7 @@ impl Check for Rail3 {
 
     /// The rails whose name carries a voltage, against what makes them: the regulators that reach the rail through
     /// parts without a DC drop, when every one of them states the same fixed output, else a resistor divider that
-    /// alone feeds the rail
+    /// alone feeds the rail. A rail of linked boards whose members name different voltages is reported for that alone.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let feeders = feeders(cx);
         let mut by_rail: BTreeMap<NetId, Vec<usize>> = BTreeMap::new();
@@ -81,6 +84,10 @@ impl Check for Rail3 {
             };
             // A rail the project declares as moving in a range has no one voltage (NAME-8)
             if rail.range.is_some() {
+                continue;
+            }
+            if let Some(finding) = at_odds(cx, *net) {
+                out.push(finding);
                 continue;
             }
             let Some(on_rail) = by_rail.get(net) else {
@@ -106,6 +113,69 @@ impl Check for Rail3 {
         );
         out
     }
+}
+
+/// The finding on a rail that joins linked boards which name it for different voltages, over nets of the host that name
+/// none (a harness or backplane net). Where the host's own net names one, it meets the other at a mated pin, which is
+/// CONN-13's, or CONN-14's over a flat cable.
+fn at_odds(cx: &Ctx, net: NetId) -> Option<Finding> {
+    let name = &cx.board().net(net).name;
+    let named = named_voltages(name, false);
+    // A linked board's net is `board/name`, the host's `/name` or a power symbol's name alone
+    let is_on_host = |member: &str| member.find('/').is_none_or(|at| at == 0);
+    let on_host: Vec<&str> = name.split(JOIN).filter(|m| is_on_host(m)).collect();
+    if named.iter().any(|(member, _)| on_host.contains(member)) || is_host_signal(cx, net, &on_host)
+    {
+        return None;
+    }
+    let (first, volts) = *named.first()?;
+    let tolerance = cx.param(&META, "voltage_tolerance");
+    let is_other = |v: f64| (v - volts).abs() > tolerance * volts.abs();
+    if !named.iter().any(|(_, v)| is_other(*v)) {
+        return None;
+    }
+    let items: Vec<String> = named
+        .iter()
+        .map(|(member, v)| format!("{member} for {}", format_si(*v, Unit::Volt)))
+        .collect();
+    let mut f = cx.finding(&META).net(net).message(format!(
+        "one net joins rails named for different voltages: {}; berc goes by {first}",
+        and_list(&items)
+    ));
+    for (member, v) in named {
+        f = f
+            .fact(
+                format!("{member} voltage by name"),
+                format_si(v, Unit::Volt),
+                Provenance::Derived {
+                    rule: "voltage from the net name".into(),
+                },
+            )
+            .input(format!("{member}.name"), v);
+    }
+    Some(
+        f.fix("separate nets on the host for the two supplies, or the same voltage in both names")
+            .build(),
+    )
+}
+
+/// Whether the host's share of a joined net is a signal by itself: parts other than connectors are on it, and neither
+/// its names `on_host` nor a power pin make it a rail. A supply on it is CONN-13's then.
+fn is_host_signal(cx: &Ctx, net: NetId, on_host: &[&str]) -> bool {
+    let b = cx.board();
+    let is_rail = |name: &&str| matches!(read_name(name, false).role, NameRole::Rail(_));
+    let mut parts = net_pins(b, net)
+        .map(|p| b.pin(p))
+        .filter(|p| b.is_component(p.part) && !b.part(p.part).designator.contains('/'))
+        .filter(|p| !cx.classes().get(p.part).is_connector())
+        .peekable();
+    let is_power_pin = |p: &erc_model::PinInst| {
+        matches!(
+            p.etype.get(),
+            Some(EcadPinType::PowerIn | EcadPinType::PowerOut)
+        )
+    };
+    parts.peek().is_some() && !on_host.iter().any(is_rail) && !parts.any(is_power_pin)
 }
 
 /// Whether a link passes a rail's voltage on as it is: a ferrite, inductor, fuse, net tie, 0 Ω resistor or a
@@ -268,8 +338,8 @@ fn regulated(
         ))
         .fact(format!("{who} output"), &made, output.source.clone())
         .input("output", output.volts);
-    for (net, volts) in nets {
-        f = name_fact(cx, f, *net, *volts);
+    for (net, _) in nets {
+        f = name_fact(cx, f, *net);
     }
     f.fix("the part for the voltage in the name, or a net name with the voltage the part makes")
         .build()
@@ -333,7 +403,7 @@ fn divided(cx: &Ctx, net: NetId, named: f64) -> Option<Finding> {
         )
         .input("output", volts);
     Some(
-        name_fact(cx, f, net, named)
+        name_fact(cx, f, net)
             .fix("resistors for the voltage in the name, or a net name with the voltage they make")
             .build(),
     )
@@ -361,35 +431,64 @@ fn name_fact<'c, 'a>(
     cx: &Ctx,
     f: crate::finding::FindingBuilder<'c, 'a>,
     net: NetId,
-    volts: f64,
 ) -> crate::finding::FindingBuilder<'c, 'a> {
     let name = &cx.board().net(net).name;
+    let Some(by_name) = name_voltage_fact(name, false) else {
+        return f;
+    };
     f.fact(
         format!("{name} voltage by name"),
-        format_si(volts, Unit::Volt),
-        Provenance::Derived {
-            rule: "voltage from the net name".into(),
-        },
+        format_si(by_name.value, Unit::Volt),
+        by_name.source,
     )
-    .input(format!("{name}.name"), volts)
+    .input(format!("{name}.name"), by_name.value)
 }
 
 inventory::submit!(Registered(&Rail3));
 
 #[cfg(test)]
 mod tests {
+    use crate::testing::{fingerprints, report_with, with_project};
+
+    #[test]
+    fn boards_that_name_one_net_for_two_voltages() {
+        // The harness joins fan/+5V with pump/+12V on /W1, and fan/+3V3 with pump/VDD_3V3 on /W2; +24V of the
+        // harness meets pump/+12V_AUX at a pin, which is CONN-13's
+        let case = "rail-3_linked_boards_at_odds";
+        let report = report_with(&super::Rail3, case, &with_project(case));
+        let messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        assert_eq!(
+            messages,
+            [
+                "one net joins rails named for different voltages: fan/+5V for 5 V and pump/+12V for 12 V; berc goes by fan/+5V"
+            ]
+        );
+    }
+
+    #[test]
+    fn a_linked_board_names_the_voltage() {
+        // The host calls the rails /VALVE and /LOGIC, the valve board +12V and +3V3; U1 makes 5 V, U2 3.3 V
+        let found = fingerprints(&super::Rail3, "rail-3_linked_board_names_voltage");
+        assert_eq!(
+            found,
+            ["RAIL-3:net /VALVE = valve/+12V|part U1"],
+            "{found:?}"
+        );
+    }
+
     #[test]
     fn wrong_voltages_in_names() {
         // U1 TLV70233 on +1V8_LDO and behind FB1; U3 AMS1117-3.3 on +2V5; U5 a fixed 5 V buck; R3, R4 halve +5V; U9 a
-        // 5 V module on +3V3_M.
+        // 5 V module on +3V3_M; U10 AP7361C-33E-13 on +1V8_N.
         // Right or not judged: U2, U4 (adjustable), U6 (its divider sets the output), U7 (the MPN over the Value),
-        // U8 (the same module on +5V0_M), R5 and R6
-        let found = crate::testing::fingerprints(&super::Rail3, "rail-3_wrong_voltage_names");
+        // U8 (the same module on +5V0_M), U11 SPX3819M5-L-1-8 on +1V8_P, R5 and R6
+        let found = fingerprints(&super::Rail3, "rail-3_wrong_voltage_names");
         assert_eq!(
             found,
             [
                 "RAIL-3:net +1V25_REF|part R3|part R4",
                 "RAIL-3:net +1V8_A|net +1V8_LDO|part U1",
+                "RAIL-3:net +1V8_N|part U10",
                 "RAIL-3:net +2V5|part U3",
                 "RAIL-3:net +3V3_BUCK|part U5",
                 "RAIL-3:net +3V3_M|part U9",

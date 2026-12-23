@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-10, NET-12, NET-13 |
 
-**Missing:** parts on the way without supply, a switch whose default is the wrong throw, paths over a second board, MCUs without `rom_interface` data.
+**Missing:** parts on the way without supply, a switch whose default is the wrong throw, MCUs without `rom_interface` data.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, part data. **Folds in:** [`LOGIC-5`](../logic/logic-5.md).
 
@@ -20,7 +20,7 @@
 
 **Example.** An STM32G0B1's USB goes through a USB2514B hub, strapped for SMBus configuration (USB251xB Table 5-1) and held in reset by a pull-down after every MCU reset. The ROM's USB DFU runs and never reaches the host. A ULPI PHY on the pins of the ROM's USB interface has the same shape: it must stay in reset for the built-in bootloader to work.
 
-**How to check.** From each bootloader interface, better_erc follows all lines together through series parts, switches, translators and USB hubs. A part on the way does not work if a pull holds its enable or reset at the off level and only pins of the same MCU can change that, or if its straps make it wait for a controller and the MCU is the only one on the bus. One interface that gets out is enough. An interface that reaches nothing is taken as not used, and so is a transceiver that is in standby until the firmware wakes it, which is the safe default (`SER-15`). Not covered: a part on the way whose supply is off, a switch whose default position is the wrong one, and the way over a second board.
+**How to check.** From each bootloader interface, better_erc follows all lines together through series parts, switches, translators and USB hubs. A part on the way does not work if a pull holds its enable or reset at the off level and only pins of the same MCU can change that, or if its straps make it wait for a controller and the MCU is the only one on the bus. One interface that gets out is enough. An interface that reaches nothing is taken as not used, and so is a transceiver that is in standby until the firmware wakes it, which is the safe default (`SER-15`). On linked boards the way goes on to the parts of the other board, and the mated connector itself is no way out. Not covered: a part on the way whose supply is off, and a switch whose default position is the wrong one.
 
 **Fix.** A path that works with the controller in reset: a default-on mux position, a strap that makes the hub work alone, or a separate connector for the ROM's interface.
 

@@ -129,8 +129,8 @@ impl Widget for BoardsView {
 
     fn frame_spec(&self) -> FrameSpec {
         FrameSpec {
-            about: "The boards that are plugged together, the pins that meet in each link, and which of them clash, \
-                    also when a plug is turned."
+            about: "The boards that are plugged together, the pins that meet in each link, and which of them clash or \
+                    mismatch, also when a plug is turned."
                 .into(),
             ..FrameSpec::default()
         }
@@ -201,14 +201,6 @@ impl BoardsView {
             self.way = 0;
         }
         self.open = link.parts().next().cloned();
-    }
-}
-
-/// `3 pins clash`
-fn pins_clash(n: usize) -> String {
-    match n {
-        1 => "1 pin clashes".to_owned(),
-        n => format!("{n} pins clash"),
     }
 }
 

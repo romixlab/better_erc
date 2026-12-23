@@ -140,6 +140,13 @@ fn joins_only_through_linked_pins() {
         Subject::Net(BoardId(0), NetId(0)),
         "a joined net maps to its host member"
     );
+    assert_eq!(
+        sys.map.members(rail),
+        [(BoardId(0), NetId(0)), (BoardId(1), NetId(0))]
+    );
+    let own = flat.net_by_name("bluepill@A/VBUS").unwrap();
+    let was = design.boards[1].net_by_name("VBUS").unwrap();
+    assert_eq!(sys.map.members(own), [(BoardId(1), was)]);
     let u1 = flat.part_by_designator("bluepill@A/U1").unwrap();
     assert_eq!(
         sys.map.subject(Subject::Part(BoardId(0), u1)),
@@ -168,6 +175,26 @@ fn maps_pair_pins() {
         run(LinkMap::Table(vec![("2".into(), "1".into())])),
         ["A", "B = m/X", "m/Y"]
     );
+}
+
+#[test]
+fn contacts_that_meet_are_mated() {
+    // Contact 2 of J1 meets contact 1 of P1; the other two meet nothing. P1's own has no net before the link
+    let host = board("host", &[("J1", ["A", "B"]), ("R1", ["B", "A"])]);
+    let module = board("m", &[("P1", ["", "Y"])]);
+    let design = Design {
+        boards: vec![host, module],
+        links: vec![link(
+            (0, 0),
+            (1, 0),
+            LinkMap::Table(vec![("2".into(), "1".into())]),
+        )],
+    };
+    assert!(design.boards.iter().all(|b| b.mated.is_empty()));
+    let sys = flatten(&design);
+    let flat = &sys.design.boards[0];
+    let mated: Vec<String> = flat.mated.iter().map(|p| flat.pin_name(*p)).collect();
+    assert_eq!(mated, ["J1.2", "m/P1.1"]);
 }
 
 #[test]

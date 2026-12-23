@@ -20,7 +20,7 @@
 
 **Example.** A 0.5 mm FPC to a display module, 0.5 A per contact in its datasheet: backlight supply 1 A on two pins, its ground on two pins, and four pins left NC. Doubling both to four pins puts each contact at 0.25 A.
 
-**How to check.** The current of each contact is found as in `CONN-11`: the stated current of a net whose whole current goes through the connector, divided by the number of its contacts, and the same for the ground it comes back through. The check reports a net above `max_share` (0.7, a chosen value) of the contact rating when the connector has at least one contact that is not connected. Shell and mounting pins do not count.
+**How to check.** The current of each contact is found as in `CONN-11`: the stated current of a net whose whole current goes through the connector, divided by the number of its contacts, and the same for the ground, which carries the sum of the supplies the connector brings in, redundant ones counted once. The check reports a net above `max_share` (0.7, a chosen value) of the contact rating when the connector has at least one contact that is not connected. Shell and mounting pins do not count.
 
 Above the rating itself `CONN-11` reports. Not judged: a connector without a stated rating, a net without a stated current, and a connector whose pins a standard or the part it mates with fixes.
 
@@ -45,8 +45,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `conn-6_spare_contacts`
 
 <div class="berc-sheet" markdown>
-![The test schematic conn-6_spare_contacts](../../assets/schematics/conn-6_spare_contacts.svg#only-light){ width="1839" }
-![The test schematic conn-6_spare_contacts](../../assets/schematics/conn-6_spare_contacts-dark.svg#only-dark){ width="1839" }
+![The test schematic conn-6_spare_contacts](../../assets/schematics/conn-6_spare_contacts.svg#only-light){ width="1846" }
+![The test schematic conn-6_spare_contacts](../../assets/schematics/conn-6_spare_contacts-dark.svg#only-dark){ width="1846" }
 </div>
 
 ```text
@@ -58,6 +58,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             GND current = 800 mA (derived the current of +12V_A comes back through the connector's ground)
                             fix: connect the spare contacts to the supply and ground nets that carry the most current
                             input in1:170a0d9aba593c21
+  suggestion CONN-6 #xrm    J5 has 1 spare contact while GND puts 900 mA on one contact, close to the rating of 1 A
+                            net GND, part J5
+                            related: net +12V_E, net +12V_F
+                            J5 contact rating = 1 A (project conn-6_spare_contacts.berc.toml connectors.J5.contact_current)
+                            max_share = 0.7 (derived CONN-6 default)
+                            GND current = 900 mA (derived the current of +12V_E and +12V_F comes back through the connector's ground)
+                            fix: connect the spare contacts to the supply and ground nets that carry the most current
+                            input in1:6955c870e439a9a9
 ```
 
 <!-- berc:generated-end -->

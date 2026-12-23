@@ -18,7 +18,7 @@
 
 **Example.** A PMOS (±20 V gate) on a 24 V input with its gate pulled to ground by an NPN: VGS = −24 V. In the safe form, a PMOS that switches a VBUS of up to 20 V (after USB PD) has its gate clamped by a 5V6 zener, so VGS stays within rating whatever VBUS is.
 
-**How to check.** For each FET, the extreme gate and source voltages from the rails and drive levels (`NET-5`, `NET-7`) against VGS(max) from the part data. A zener between gate and source limits the voltage to its own. The check reports nothing for a gate level that is not known, when the source is on no rail or ground with a known voltage, or when the part database has no figure for the transistor. A P-channel MOSFET whose gate only resistors hold is left to `PIN-17`.
+**How to check.** For each FET, the extreme gate and source voltages from the rails and drive levels (`NET-5`, `NET-7`) against VGS(max) from the part data. A zener between gate and source limits the voltage to its own. A source behind a current-sense resistor of up to 1 Ω (a chosen value) counts as on the rail or ground at the far end; the drop across the resistor is not known and only lowers the gate-source voltage. The check reports nothing for a gate level that is not known, when the source is on no rail or ground with a known voltage, or when the part database has no figure for the transistor. A P-channel MOSFET whose gate only resistors hold is left to `PIN-17`.
 
 **Fix.** A zener (and a resistor) from gate to source, a divider in the gate drive, or a FET with a higher gate rating.
 
@@ -54,6 +54,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Q7 VGS(max) = 20 V (PSMN4R8 p. 2) (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
                             fix: a zener from gate to source with a resistor in the gate drive, a divider in the gate drive, or a MOSFET with a higher gate rating
                             input in1:b79c7d7254c2fd48
+  error      DRV-10 #nx2    Q8 sees up to 24 V between gate and /SHUNT8 (gate set by resistors), above its rating of ±20 V
+                            net /GATE8, part Q8
+                            related: net /LOAD8, net /SHUNT8
+                            Q8 type = N-channel MOSFET (derived class from the library symbol)
+                            +24V voltage = 24 V (derived voltage from the net name)
+                            Q8 VGS(max) = 20 V (PSMN4R8 p. 2) (partdb builtin:nexperia/psmn4r8-100bse.toml PSMN4R8-100BSE)
+                            fix: a zener from gate to source with a resistor in the gate drive, a divider in the gate drive, or a MOSFET with a higher gate rating
+                            input in1:a3bd282219d4918e
 ```
 
 DRV-10 also fires on the test schematics of other checks: `pin-17_reverse_switch_gates`.

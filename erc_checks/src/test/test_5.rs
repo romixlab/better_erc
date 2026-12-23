@@ -31,8 +31,9 @@ impl Check for Test5 {
     /// SPI buses by pin names
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        // Each line with what it belongs to, and the net that names its bus (an SPI bus by its clock)
-        let mut lines: BTreeMap<NetId, (String, Option<NetId>)> = BTreeMap::new();
+        // Each line with what it belongs to, and the nets in its bus's name: an SPI bus is named by its clock, an I2C bus
+        // that only its pins show by both lines
+        let mut lines: BTreeMap<NetId, (String, Vec<NetId>)> = BTreeMap::new();
         for part in programmable(cx) {
             for (pin, f) in named_pins(cx, part) {
                 let kind = match f.function {
@@ -43,16 +44,22 @@ impl Check for Test5 {
                 if let Some(net) = b.pin(pin).net
                     && !cx.power().is_power_net(net)
                 {
-                    lines.entry(net).or_insert_with(|| (kind.into(), None));
+                    lines
+                        .entry(net)
+                        .or_insert_with(|| (kind.into(), Vec::new()));
                 }
             }
         }
         for (kind, name, nets) in buses(cx) {
-            let naming = nets.iter().copied().find(|n| b.net(*n).name == name);
+            let naming: Vec<NetId> = nets
+                .iter()
+                .copied()
+                .filter(|n| name.contains(b.net(*n).name.as_str()))
+                .collect();
             for net in nets {
                 lines
                     .entry(net)
-                    .or_insert_with(|| (format!("{kind} bus {name}"), naming));
+                    .or_insert_with(|| (format!("{kind} bus {name}"), naming.clone()));
             }
         }
         let mut out = Vec::new();

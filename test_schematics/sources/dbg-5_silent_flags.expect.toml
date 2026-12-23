@@ -58,6 +58,22 @@ subjects = ["net /OUT22"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net /OUT23"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /OUT24"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /OUT25"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /OUT26"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net /OUT3"]
 
 [[finding]]
@@ -94,6 +110,14 @@ subjects = ["part U22", "pin U22.5"]
 
 [[finding]]
 check = "DBG-5"
+subjects = ["part U23", "pin U23.5"]
+
+[[finding]]
+check = "DBG-5"
+subjects = ["part U26", "pin U26.5"]
+
+[[finding]]
+check = "DBG-5"
 subjects = ["part U8", "pin U8.4", "pin U8.5"]
 
 [[finding]]
@@ -119,6 +143,22 @@ subjects = ["net +5V", "pin U21.3"]
 [[finding]]
 check = "DBG-7"
 subjects = ["net +5V", "pin U22.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +5V", "pin U23.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +5V", "pin U24.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +5V", "pin U25.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +5V", "pin U26.3"]
 
 [[finding]]
 check = "DBG-7"
@@ -222,6 +262,14 @@ check = "NAME-10"
 subjects = ["net /OC21", "pin U21.5"]
 
 [[finding]]
+check = "NAME-10"
+subjects = ["net /OC26", "pin U26.5"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /OCP23", "pin U23.5"]
+
+[[finding]]
 check = "NAME-5"
 subjects = ["part R20", "part R6"]
 
@@ -265,6 +313,22 @@ subjects = ["part U21", "pin U21.4"]
 [[finding]]
 check = "TEST-1"
 subjects = ["part U22", "pin U22.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U23", "pin U23.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U24", "pin U24.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U25", "pin U25.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U26", "pin U26.4"]
 
 [[finding]]
 check = "TEST-1"
@@ -317,6 +381,22 @@ subjects = ["net /OUT21"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net /OUT22"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT23"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT24"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT25"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT26"]
 
 [[finding]]
 check = "TEST-4"
@@ -384,6 +464,22 @@ subjects = ["net /OUT22", "pin U22.4"]
 
 [[finding]]
 check = "WIRE-1"
+subjects = ["net /OUT23", "pin U23.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT24", "pin U24.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT25", "pin U25.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT26", "pin U26.4"]
+
+[[finding]]
+check = "WIRE-1"
 subjects = ["net /OUT3", "pin U3.5"]
 
 [[finding]]
@@ -404,6 +500,10 @@ subjects = ["net /OUT7", "pin U7.5"]
 
 [[finding]]
 check = "WIRE-13"
+subjects = ["net /DIAG25", "pin U25.5"]
+
+[[finding]]
+check = "WIRE-13"
 subjects = ["net /FLAG2", "pin U2.4"]
 
 [[finding]]
@@ -421,6 +521,14 @@ subjects = ["net /OC20", "pin U20.5"]
 [[finding]]
 check = "WIRE-13"
 subjects = ["net /OC21", "pin U21.5"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /OC26", "pin U26.5"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /OCP23", "pin U23.5"]
 
 [[finding]]
 check = "WIRE-8"

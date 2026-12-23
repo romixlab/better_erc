@@ -34,6 +34,40 @@ label / local SCL_5A at 182.88,91.44 net /SCL_5A
 label / local SCL_5A at 284.48,101.6 net /SCL_5A
 label / local SCL_5B at 132.08,96.52 net /SCL_5B
 label / local SCL_5B at 172.72,183.261 net /SCL_5B
+label / local SCL_6 at 33.02,228.6 net /SCL_6
+label / local SCL_6 at 83.82,218.44 net /SCL_6
+label / local SCL_6 at 116.84,270.51 net /SCL_6
+label / local SCL_6A at 33.02,223.52 net /SCL_6A
+label / local SCL_6A at 33.02,266.7 net /SCL_6A
+label / local SCL_6A at 91.44,270.51 net /SCL_6A
+label / local SCL_6C at 33.02,271.78 net /SCL_6C
+label / local SCL_6C at 134.62,223.52 net /SCL_6C
+label / local SCL_6C at 218.44,270.51 net /SCL_6C
+label / local SCL_6D at 33.02,276.86 net /SCL_6D
+label / local SCL_6D at 236.22,228.6 net /SCL_6D
+label / local SCL_6D at 243.84,270.51 net /SCL_6D
+label / local SCL_7A at 33.02,281.94 net /SCL_7A
+label / local SCL_7A at 269.24,270.51 net /SCL_7A
+label / local SCL_7A at 287.02,218.44 net /SCL_7A
+label / local SCL_7C at 33.02,287.02 net /SCL_7C
+label / local SCL_7C at 337.82,223.52 net /SCL_7C
+label / local SCL_7C at 345.44,270.51 net /SCL_7C
+label / local SCL_60 at 83.82,231.14 net /SCL_60
+label / local SCL_60 at 134.62,228.6 net /SCL_60
+label / local SCL_60 at 142.24,270.51 net /SCL_60
+label / local SCL_61 at 83.82,236.22 net /SCL_61
+label / local SCL_61 at 167.64,270.51 net /SCL_61
+label / local SCL_61 at 185.42,218.44 net /SCL_61
+label / local SCL_62 at 83.82,241.3 net /SCL_62
+label / local SCL_62 at 193.04,270.51 net /SCL_62
+label / local SCL_62 at 236.22,223.52 net /SCL_62
+label / local SCL_70 at 287.02,231.14 net /SCL_70
+label / local SCL_70 at 294.64,270.51 net /SCL_70
+label / local SCL_70 at 337.82,228.6 net /SCL_70
+label / local SCL_71 at 33.02,292.1 net /SCL_71
+label / local SCL_71 at 287.02,236.22 net /SCL_71
+label / local SCL_71 at 320.04,270.51 net /SCL_71
+label / local SCL_71 at 388.62,218.44 net /SCL_71
 label / local SDA_1 at 30.48,45.72 net /SDA_1
 label / local SDA_1 at 74.93,148.59 net /SDA_1
 label / local SDA_1 at 81.28,45.72 net /SDA_1
@@ -69,6 +103,40 @@ label / local SDA_5A at 182.88,93.98 net /SDA_5A
 label / local SDA_5A at 284.48,104.14 net /SDA_5A
 label / local SDA_5B at 132.08,99.06 net /SDA_5B
 label / local SDA_5B at 189.23,183.261 net /SDA_5B
+label / local SDA_6 at 33.02,231.14 net /SDA_6
+label / local SDA_6 at 83.82,220.98 net /SDA_6
+label / local SDA_6 at 116.84,300.99 net /SDA_6
+label / local SDA_6A at 33.02,226.06 net /SDA_6A
+label / local SDA_6A at 33.02,269.24 net /SDA_6A
+label / local SDA_6A at 91.44,300.99 net /SDA_6A
+label / local SDA_6C at 33.02,274.32 net /SDA_6C
+label / local SDA_6C at 134.62,226.06 net /SDA_6C
+label / local SDA_6C at 218.44,300.99 net /SDA_6C
+label / local SDA_6D at 33.02,279.4 net /SDA_6D
+label / local SDA_6D at 236.22,231.14 net /SDA_6D
+label / local SDA_6D at 243.84,300.99 net /SDA_6D
+label / local SDA_7A at 33.02,284.48 net /SDA_7A
+label / local SDA_7A at 269.24,300.99 net /SDA_7A
+label / local SDA_7A at 287.02,220.98 net /SDA_7A
+label / local SDA_7C at 33.02,289.56 net /SDA_7C
+label / local SDA_7C at 337.82,226.06 net /SDA_7C
+label / local SDA_7C at 345.44,300.99 net /SDA_7C
+label / local SDA_60 at 83.82,233.68 net /SDA_60
+label / local SDA_60 at 134.62,231.14 net /SDA_60
+label / local SDA_60 at 142.24,300.99 net /SDA_60
+label / local SDA_61 at 83.82,238.76 net /SDA_61
+label / local SDA_61 at 167.64,300.99 net /SDA_61
+label / local SDA_61 at 185.42,220.98 net /SDA_61
+label / local SDA_62 at 83.82,243.84 net /SDA_62
+label / local SDA_62 at 193.04,300.99 net /SDA_62
+label / local SDA_62 at 236.22,226.06 net /SDA_62
+label / local SDA_70 at 287.02,233.68 net /SDA_70
+label / local SDA_70 at 294.64,300.99 net /SDA_70
+label / local SDA_70 at 337.82,231.14 net /SDA_70
+label / local SDA_71 at 33.02,294.64 net /SDA_71
+label / local SDA_71 at 287.02,238.76 net /SDA_71
+label / local SDA_71 at 320.04,300.99 net /SDA_71
+label / local SDA_71 at 388.62,220.98 net /SDA_71
 label / power +3V3 at 20.32,135.89 net +3V3
 label / power +3V3 at 20.32,170.561 net +3V3
 label / power +3V3 at 22.86,30.48 net +3V3
@@ -77,6 +145,10 @@ label / power +3V3 at 27.94,27.94 net +3V3
 label / power +3V3 at 27.94,35.56 net +3V3
 label / power +3V3 at 27.94,81.28 net +3V3
 label / power +3V3 at 27.94,88.9 net +3V3
+label / power +3V3 at 33.02,213.36 net +3V3
+label / power +3V3 at 33.02,215.9 net +3V3
+label / power +3V3 at 33.02,220.98 net +3V3
+label / power +3V3 at 33.02,261.62 net +3V3
 label / power +3V3 at 36.83,135.89 net +3V3
 label / power +3V3 at 36.83,170.561 net +3V3
 label / power +3V3 at 58.42,135.89 net +3V3
@@ -87,10 +159,15 @@ label / power +3V3 at 74.93,170.561 net +3V3
 label / power +3V3 at 78.74,27.94 net +3V3
 label / power +3V3 at 78.74,35.56 net +3V3
 label / power +3V3 at 78.74,81.28 net +3V3
+label / power +3V3 at 83.82,213.36 net +3V3
+label / power +3V3 at 91.44,262.89 net +3V3
+label / power +3V3 at 91.44,293.37 net +3V3
 label / power +3V3 at 96.52,135.89 net +3V3
 label / power +3V3 at 96.52,170.561 net +3V3
 label / power +3V3 at 113.03,135.89 net +3V3
 label / power +3V3 at 113.03,170.561 net +3V3
+label / power +3V3 at 116.84,262.89 net +3V3
+label / power +3V3 at 116.84,293.37 net +3V3
 label / power +3V3 at 119.38,33.02 net +3V3
 label / power +3V3 at 124.46,83.82 net +3V3
 label / power +3V3 at 129.54,27.94 net +3V3
@@ -98,35 +175,82 @@ label / power +3V3 at 129.54,81.28 net +3V3
 label / power +3V3 at 129.54,88.9 net +3V3
 label / power +3V3 at 134.62,135.89 net +3V3
 label / power +3V3 at 134.62,170.561 net +3V3
+label / power +3V3 at 134.62,213.36 net +3V3
+label / power +3V3 at 134.62,215.9 net +3V3
+label / power +3V3 at 134.62,220.98 net +3V3
+label / power +3V3 at 142.24,262.89 net +3V3
+label / power +3V3 at 142.24,293.37 net +3V3
 label / power +3V3 at 151.13,135.89 net +3V3
 label / power +3V3 at 151.13,170.561 net +3V3
+label / power +3V3 at 167.64,262.89 net +3V3
+label / power +3V3 at 167.64,293.37 net +3V3
 label / power +3V3 at 172.72,135.89 net +3V3
 label / power +3V3 at 172.72,170.561 net +3V3
 label / power +3V3 at 175.26,83.82 net +3V3
 label / power +3V3 at 180.34,81.28 net +3V3
 label / power +3V3 at 180.34,88.9 net +3V3
+label / power +3V3 at 185.42,213.36 net +3V3
 label / power +3V3 at 189.23,135.89 net +3V3
 label / power +3V3 at 189.23,170.561 net +3V3
+label / power +3V3 at 193.04,262.89 net +3V3
+label / power +3V3 at 193.04,293.37 net +3V3
 label / power +3V3 at 210.82,135.89 net +3V3
+label / power +3V3 at 218.44,262.89 net +3V3
+label / power +3V3 at 218.44,293.37 net +3V3
 label / power +3V3 at 226.06,30.48 net +3V3
 label / power +3V3 at 226.06,83.82 net +3V3
 label / power +3V3 at 227.33,135.89 net +3V3
 label / power +3V3 at 231.14,27.94 net +3V3
 label / power +3V3 at 231.14,35.56 net +3V3
 label / power +3V3 at 231.14,81.28 net +3V3
+label / power +3V3 at 236.22,213.36 net +3V3
+label / power +3V3 at 236.22,215.9 net +3V3
+label / power +3V3 at 236.22,220.98 net +3V3
+label / power +3V3 at 243.84,262.89 net +3V3
+label / power +3V3 at 243.84,293.37 net +3V3
+label / power +3V3 at 269.24,262.89 net +3V3
+label / power +3V3 at 269.24,293.37 net +3V3
 label / power +3V3 at 281.94,81.28 net +3V3
+label / power +3V3 at 287.02,213.36 net +3V3
+label / power +3V3 at 294.64,262.89 net +3V3
+label / power +3V3 at 294.64,293.37 net +3V3
+label / power +3V3 at 320.04,262.89 net +3V3
+label / power +3V3 at 320.04,293.37 net +3V3
+label / power +3V3 at 337.82,213.36 net +3V3
+label / power +3V3 at 337.82,215.9 net +3V3
+label / power +3V3 at 337.82,220.98 net +3V3
+label / power +3V3 at 345.44,262.89 net +3V3
+label / power +3V3 at 345.44,293.37 net +3V3
+label / power +3V3 at 388.62,213.36 net +3V3
 label / power GND at 17.78,33.02 net GND
 label / power GND at 17.78,86.36 net GND
+label / power GND at 33.02,218.44 net GND
+label / power GND at 33.02,264.16 net GND
 label / power GND at 68.58,33.02 net GND
 label / power GND at 73.66,83.82 net GND
 label / power GND at 73.66,91.44 net GND
+label / power GND at 83.82,215.9 net GND
+label / power GND at 83.82,223.52 net GND
+label / power GND at 83.82,226.06 net GND
+label / power GND at 83.82,228.6 net GND
 label / power GND at 119.38,86.36 net GND
 label / power GND at 124.46,30.48 net GND
+label / power GND at 134.62,218.44 net GND
 label / power GND at 170.18,86.36 net GND
+label / power GND at 185.42,215.9 net GND
+label / power GND at 185.42,223.52 net GND
 label / power GND at 220.98,33.02 net GND
 label / power GND at 220.98,86.36 net GND
 label / power GND at 220.98,93.98 net GND
+label / power GND at 236.22,218.44 net GND
 label / power GND at 276.86,83.82 net GND
+label / power GND at 287.02,215.9 net GND
+label / power GND at 287.02,223.52 net GND
+label / power GND at 287.02,226.06 net GND
+label / power GND at 287.02,228.6 net GND
+label / power GND at 337.82,218.44 net GND
+label / power GND at 388.62,215.9 net GND
+label / power GND at 388.62,223.52 net GND
 net +3V3 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
 net +3V3 kind power
 net /SCL_1 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
@@ -153,6 +277,28 @@ net /SCL_5A class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "e
 net /SCL_5A kind named
 net /SCL_5B class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
 net /SCL_5B kind named
+net /SCL_6 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_6 kind named
+net /SCL_6A class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_6A kind named
+net /SCL_6C class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_6C kind named
+net /SCL_6D class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_6D kind named
+net /SCL_7A class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_7A kind named
+net /SCL_7C class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_7C kind named
+net /SCL_60 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_60 kind named
+net /SCL_61 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_61 kind named
+net /SCL_62 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_62 kind named
+net /SCL_70 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_70 kind named
+net /SCL_71 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SCL_71 kind named
 net /SDA_1 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
 net /SDA_1 kind named
 net /SDA_1A class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
@@ -177,15 +323,41 @@ net /SDA_5A class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "e
 net /SDA_5A kind named
 net /SDA_5B class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
 net /SDA_5B kind named
+net /SDA_6 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_6 kind named
+net /SDA_6A class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_6A kind named
+net /SDA_6C class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_6C kind named
+net /SDA_6D class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_6D kind named
+net /SDA_7A class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_7A kind named
+net /SDA_7C class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_7C kind named
+net /SDA_60 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_60 kind named
+net /SDA_61 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_61 kind named
+net /SDA_62 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_62 kind named
+net /SDA_70 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_70 kind named
+net /SDA_71 class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net /SDA_71 kind named
 net GND class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
 net GND kind power
+net unconnected-(U18-SC2-Pad9) class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net unconnected-(U18-SC2-Pad9) kind unconnected
+net unconnected-(U18-SD2-Pad8) class = Default @ sch i2c-13_static_offset_buffers.kicad_sch note "effective net class"
+net unconnected-(U18-SD2-Pad8) kind unconnected
 part R1 field Value = 0 @ sch i2c-13_static_offset_buffers.kicad_sch
 part R1 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R1 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R1 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R1 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R1 lib Device:R sheet / symbol Device:R
-part R1 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000086 line 282 at 193.04,35.56 rot 0
+part R1 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000086 line 305 at 193.04,35.56 rot 0
 part R1 value = text 0 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R2 field Value = 0 @ sch i2c-13_static_offset_buffers.kicad_sch
 part R2 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -193,7 +365,7 @@ part R2 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R2 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R2 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000093 line 294 at 209.55,35.56 rot 0
+part R2 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000093 line 317 at 209.55,35.56 rot 0
 part R2 value = text 0 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R3 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R3 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -201,7 +373,7 @@ part R3 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R3 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R3 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000305 line 671 at 20.32,142.24 rot 0
+part R3 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000305 line 694 at 20.32,142.24 rot 0
 part R3 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R4 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R4 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -209,7 +381,7 @@ part R4 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R4 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R4 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R4 lib Device:R sheet / symbol Device:R
-part R4 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000313 line 689 at 36.83,142.24 rot 0
+part R4 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000313 line 712 at 36.83,142.24 rot 0
 part R4 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R5 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R5 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -217,7 +389,7 @@ part R5 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R5 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R5 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R5 lib Device:R sheet / symbol Device:R
-part R5 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000321 line 707 at 58.42,142.24 rot 0
+part R5 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000321 line 730 at 58.42,142.24 rot 0
 part R5 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R6 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R6 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -225,7 +397,7 @@ part R6 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R6 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R6 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R6 lib Device:R sheet / symbol Device:R
-part R6 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000329 line 725 at 74.93,142.24 rot 0
+part R6 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000329 line 748 at 74.93,142.24 rot 0
 part R6 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R7 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R7 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -233,7 +405,7 @@ part R7 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R7 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R7 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R7 lib Device:R sheet / symbol Device:R
-part R7 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000337 line 743 at 96.52,142.24 rot 0
+part R7 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000337 line 766 at 96.52,142.24 rot 0
 part R7 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R8 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R8 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -241,7 +413,7 @@ part R8 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R8 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R8 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R8 lib Device:R sheet / symbol Device:R
-part R8 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000345 line 761 at 113.03,142.24 rot 0
+part R8 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000345 line 784 at 113.03,142.24 rot 0
 part R8 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R9 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R9 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -249,7 +421,7 @@ part R9 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R9 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R9 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R9 lib Device:R sheet / symbol Device:R
-part R9 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000353 line 779 at 134.62,142.24 rot 0
+part R9 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000353 line 802 at 134.62,142.24 rot 0
 part R9 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R10 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R10 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -257,7 +429,7 @@ part R10 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R10 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R10 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R10 lib Device:R sheet / symbol Device:R
-part R10 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000361 line 797 at 151.13,142.24 rot 0
+part R10 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000361 line 820 at 151.13,142.24 rot 0
 part R10 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R11 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R11 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -265,7 +437,7 @@ part R11 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R11 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R11 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R11 lib Device:R sheet / symbol Device:R
-part R11 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000369 line 815 at 172.72,142.24 rot 0
+part R11 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000369 line 838 at 172.72,142.24 rot 0
 part R11 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R12 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R12 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -273,7 +445,7 @@ part R12 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R12 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R12 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R12 lib Device:R sheet / symbol Device:R
-part R12 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000377 line 833 at 189.23,142.24 rot 0
+part R12 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000377 line 856 at 189.23,142.24 rot 0
 part R12 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R13 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R13 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -281,7 +453,7 @@ part R13 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R13 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R13 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R13 lib Device:R sheet / symbol Device:R
-part R13 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000385 line 851 at 210.82,142.24 rot 0
+part R13 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000385 line 874 at 210.82,142.24 rot 0
 part R13 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R14 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R14 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -289,7 +461,7 @@ part R14 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R14 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R14 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R14 lib Device:R sheet / symbol Device:R
-part R14 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000393 line 869 at 227.33,142.24 rot 0
+part R14 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000393 line 892 at 227.33,142.24 rot 0
 part R14 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R15 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R15 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -297,7 +469,7 @@ part R15 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R15 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R15 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R15 lib Device:R sheet / symbol Device:R
-part R15 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000401 line 887 at 20.32,176.911 rot 0
+part R15 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000401 line 910 at 20.32,176.911 rot 0
 part R15 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R16 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R16 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -305,7 +477,7 @@ part R16 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R16 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R16 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R16 lib Device:R sheet / symbol Device:R
-part R16 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000409 line 905 at 36.83,176.911 rot 0
+part R16 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000409 line 928 at 36.83,176.911 rot 0
 part R16 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R17 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R17 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -313,7 +485,7 @@ part R17 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R17 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R17 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R17 lib Device:R sheet / symbol Device:R
-part R17 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000417 line 923 at 58.42,176.911 rot 0
+part R17 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000417 line 946 at 58.42,176.911 rot 0
 part R17 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R18 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R18 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -321,7 +493,7 @@ part R18 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R18 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R18 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R18 lib Device:R sheet / symbol Device:R
-part R18 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000425 line 941 at 74.93,176.911 rot 0
+part R18 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000425 line 964 at 74.93,176.911 rot 0
 part R18 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R19 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R19 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -329,7 +501,7 @@ part R19 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R19 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R19 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R19 lib Device:R sheet / symbol Device:R
-part R19 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000433 line 959 at 96.52,176.911 rot 0
+part R19 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000433 line 982 at 96.52,176.911 rot 0
 part R19 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R20 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R20 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -337,7 +509,7 @@ part R20 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R20 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R20 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R20 lib Device:R sheet / symbol Device:R
-part R20 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000441 line 977 at 113.03,176.911 rot 0
+part R20 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000441 line 1000 at 113.03,176.911 rot 0
 part R20 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R21 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R21 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -345,7 +517,7 @@ part R21 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R21 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R21 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R21 lib Device:R sheet / symbol Device:R
-part R21 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000449 line 995 at 134.62,176.911 rot 0
+part R21 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000449 line 1018 at 134.62,176.911 rot 0
 part R21 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R22 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R22 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -353,7 +525,7 @@ part R22 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R22 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R22 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R22 lib Device:R sheet / symbol Device:R
-part R22 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000457 line 1013 at 151.13,176.911 rot 0
+part R22 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000457 line 1036 at 151.13,176.911 rot 0
 part R22 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R23 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R23 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -361,7 +533,7 @@ part R23 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R23 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R23 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R23 lib Device:R sheet / symbol Device:R
-part R23 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000465 line 1031 at 172.72,176.911 rot 0
+part R23 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000465 line 1054 at 172.72,176.911 rot 0
 part R23 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part R24 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
 part R24 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -369,15 +541,191 @@ part R24 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part R24 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R24 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part R24 lib Device:R sheet / symbol Device:R
-part R24 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000473 line 1049 at 189.23,176.911 rot 0
+part R24 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000473 line 1072 at 189.23,176.911 rot 0
 part R24 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R25 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R25 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R25 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R25 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R25 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R25 lib Device:R sheet / symbol Device:R
+part R25 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000688 line 1512 at 91.44,266.7 rot 0
+part R25 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R26 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R26 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R26 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R26 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R26 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R26 lib Device:R sheet / symbol Device:R
+part R26 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000694 line 1528 at 91.44,297.18 rot 0
+part R26 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R27 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R27 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R27 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R27 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R27 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R27 lib Device:R sheet / symbol Device:R
+part R27 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000700 line 1544 at 116.84,266.7 rot 0
+part R27 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R28 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R28 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R28 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R28 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R28 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R28 lib Device:R sheet / symbol Device:R
+part R28 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000706 line 1560 at 116.84,297.18 rot 0
+part R28 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R29 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R29 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R29 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R29 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R29 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R29 lib Device:R sheet / symbol Device:R
+part R29 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000712 line 1576 at 142.24,266.7 rot 0
+part R29 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R30 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R30 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R30 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R30 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R30 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R30 lib Device:R sheet / symbol Device:R
+part R30 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000718 line 1592 at 142.24,297.18 rot 0
+part R30 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R31 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R31 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R31 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R31 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R31 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R31 lib Device:R sheet / symbol Device:R
+part R31 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000724 line 1608 at 167.64,266.7 rot 0
+part R31 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R32 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R32 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R32 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R32 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R32 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R32 lib Device:R sheet / symbol Device:R
+part R32 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000730 line 1624 at 167.64,297.18 rot 0
+part R32 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R33 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R33 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R33 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R33 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R33 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R33 lib Device:R sheet / symbol Device:R
+part R33 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000736 line 1640 at 193.04,266.7 rot 0
+part R33 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R34 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R34 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R34 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R34 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R34 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R34 lib Device:R sheet / symbol Device:R
+part R34 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000742 line 1656 at 193.04,297.18 rot 0
+part R34 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R35 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R35 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R35 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R35 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R35 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R35 lib Device:R sheet / symbol Device:R
+part R35 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000748 line 1672 at 218.44,266.7 rot 0
+part R35 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R36 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R36 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R36 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R36 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R36 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R36 lib Device:R sheet / symbol Device:R
+part R36 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000754 line 1688 at 218.44,297.18 rot 0
+part R36 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R37 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R37 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R37 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R37 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R37 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R37 lib Device:R sheet / symbol Device:R
+part R37 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000760 line 1704 at 243.84,266.7 rot 0
+part R37 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R38 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R38 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R38 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R38 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R38 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R38 lib Device:R sheet / symbol Device:R
+part R38 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000766 line 1720 at 243.84,297.18 rot 0
+part R38 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R39 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R39 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R39 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R39 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R39 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R39 lib Device:R sheet / symbol Device:R
+part R39 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000772 line 1736 at 269.24,266.7 rot 0
+part R39 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R40 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R40 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R40 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R40 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R40 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R40 lib Device:R sheet / symbol Device:R
+part R40 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000778 line 1752 at 269.24,297.18 rot 0
+part R40 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R41 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R41 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R41 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R41 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R41 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R41 lib Device:R sheet / symbol Device:R
+part R41 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000784 line 1768 at 294.64,266.7 rot 0
+part R41 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R42 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R42 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R42 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R42 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R42 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R42 lib Device:R sheet / symbol Device:R
+part R42 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000790 line 1784 at 294.64,297.18 rot 0
+part R42 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R43 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R43 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R43 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R43 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R43 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R43 lib Device:R sheet / symbol Device:R
+part R43 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000796 line 1800 at 320.04,266.7 rot 0
+part R43 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R44 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R44 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R44 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R44 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R44 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R44 lib Device:R sheet / symbol Device:R
+part R44 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000802 line 1816 at 320.04,297.18 rot 0
+part R44 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R45 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R45 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R45 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R45 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R45 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R45 lib Device:R sheet / symbol Device:R
+part R45 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000808 line 1832 at 345.44,266.7 rot 0
+part R45 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part R46 field Value = 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch
+part R46 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R46 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part R46 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R46 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part R46 lib Device:R sheet / symbol Device:R
+part R46 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000814 line 1848 at 345.44,297.18 rot 0
+part R46 value = text 4.7k @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U1 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
 part U1 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U1 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U1 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U1 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U1 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
-part U1 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000002 line 128 at 40.64,35.56 rot 0
+part U1 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000002 line 151 at 40.64,35.56 rot 0
 part U1 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U2 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
 part U2 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -385,7 +733,7 @@ part U2 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U2 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U2 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U2 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
-part U2 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000031 line 182 at 91.44,35.56 rot 0
+part U2 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000031 line 205 at 91.44,35.56 rot 0
 part U2 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U3 field Value = PCA9515B @ sch i2c-13_static_offset_buffers.kicad_sch
 part U3 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -393,7 +741,7 @@ part U3 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U3 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U3 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U3 lib Interface_Fixture:PCA9515B sheet / symbol Interface_Fixture:PCA9515B
-part U3 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000061 line 237 at 142.24,35.56 rot 0
+part U3 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000061 line 260 at 142.24,35.56 rot 0
 part U3 value = text PCA9515B @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U4 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
 part U4 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -401,7 +749,7 @@ part U4 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U4 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U4 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U4 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
-part U4 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000100 line 306 at 243.84,35.56 rot 0
+part U4 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000100 line 329 at 243.84,35.56 rot 0
 part U4 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U5 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
 part U5 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -409,7 +757,7 @@ part U5 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U5 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U5 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U5 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
-part U5 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000130 line 361 at 40.64,88.9 rot 0
+part U5 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000130 line 384 at 40.64,88.9 rot 0
 part U5 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U6 field Value = TPS55288 @ sch i2c-13_static_offset_buffers.kicad_sch
 part U6 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -417,7 +765,7 @@ part U6 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U6 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U6 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U6 lib Power_Fixture:TPS55288 sheet / symbol Power_Fixture:TPS55288
-part U6 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000159 line 415 at 91.44,88.9 rot 0
+part U6 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000159 line 438 at 91.44,88.9 rot 0
 part U6 value = text TPS55288 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U7 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
 part U7 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -425,7 +773,7 @@ part U7 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U7 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U7 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U7 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
-part U7 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000179 line 455 at 142.24,88.9 rot 0
+part U7 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000179 line 478 at 142.24,88.9 rot 0
 part U7 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U8 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
 part U8 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -433,7 +781,7 @@ part U8 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U8 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U8 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U8 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
-part U8 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000208 line 509 at 193.04,88.9 rot 0
+part U8 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000208 line 532 at 193.04,88.9 rot 0
 part U8 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U9 field Value = TCA6408A @ sch i2c-13_static_offset_buffers.kicad_sch
 part U9 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -441,7 +789,7 @@ part U9 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U9 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U9 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U9 lib Interface_Expansion:TCA6408A sheet / symbol Interface_Expansion:TCA6408A
-part U9 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000237 line 563 at 243.84,88.9 rot 0
+part U9 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000237 line 586 at 243.84,88.9 rot 0
 part U9 value = text TCA6408A @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 part U10 field Value = MCU_IO12 @ sch i2c-13_static_offset_buffers.kicad_sch
 part U10 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
@@ -449,8 +797,80 @@ part U10 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
 part U10 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U10 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
 part U10 lib MCU_Fixture:MCU_IO12 sheet / symbol MCU_Fixture:MCU_IO12
-part U10 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000260 line 611 at 294.64,88.9 rot 0
+part U10 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000260 line 634 at 294.64,88.9 rot 0
 part U10 value = text MCU_IO12 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part U11 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
+part U11 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U11 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U11 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U11 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U11 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
+part U11 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000482 line 1091 at 40.64,220.98 rot 0
+part U11 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part U12 field Value = TCA9548A @ sch i2c-13_static_offset_buffers.kicad_sch
+part U12 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U12 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U12 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U12 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U12 lib Interface_Expansion:TCA9548A sheet / symbol Interface_Expansion:TCA9548A
+part U12 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000503 line 1137 at 91.44,220.98 rot 0
+part U12 value = text TCA9548A @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part U13 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
+part U13 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U13 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U13 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U13 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U13 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
+part U13 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000535 line 1199 at 142.24,220.98 rot 0
+part U13 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part U14 field Value = TPS55288 @ sch i2c-13_static_offset_buffers.kicad_sch
+part U14 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U14 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U14 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U14 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U14 lib Power_Fixture:TPS55288 sheet / symbol Power_Fixture:TPS55288
+part U14 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000556 line 1245 at 193.04,220.98 rot 0
+part U14 value = text TPS55288 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part U15 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
+part U15 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U15 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U15 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U15 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U15 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
+part U15 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000570 line 1279 at 243.84,220.98 rot 0
+part U15 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part U16 field Value = TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch
+part U16 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U16 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U16 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U16 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U16 lib Interface_Fixture:TCA9517 sheet / symbol Interface_Fixture:TCA9517
+part U16 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000622 line 1386 at 345.44,220.98 rot 0
+part U16 value = text TCA9517 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part U17 field Value = TPS55288 @ sch i2c-13_static_offset_buffers.kicad_sch
+part U17 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U17 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U17 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U17 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U17 lib Power_Fixture:TPS55288 sheet / symbol Power_Fixture:TPS55288
+part U17 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000643 line 1432 at 396.24,220.98 rot 0
+part U17 value = text TPS55288 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part U18 field Value = TCA9548A @ sch i2c-13_static_offset_buffers.kicad_sch
+part U18 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U18 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U18 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U18 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U18 lib Interface_Expansion:TCA9548A sheet / symbol Interface_Expansion:TCA9548A
+part U18 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000592 line 1326 at 294.64,220.98 rot 0
+part U18 value = text TCA9548A @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
+part U19 field Value = MCU_IO12 @ sch i2c-13_static_offset_buffers.kicad_sch
+part U19 flag dnp = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U19 flag exclude_from_sim = no @ sch i2c-13_static_offset_buffers.kicad_sch
+part U19 flag in_bom = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U19 flag on_board = yes @ sch i2c-13_static_offset_buffers.kicad_sch
+part U19 lib MCU_Fixture:MCU_IO12 sheet / symbol MCU_Fixture:MCU_IO12
+part U19 unit 1 sheet / uuid 9cb20894-0000-4000-8000-000000000657 line 1466 at 40.64,269.24 rot 0
+part U19 value = text MCU_IO12 @ sch i2c-13_static_offset_buffers.kicad_sch note "from the Value field"
 pin R1 1 name "" unit 1 net /SCL_2
 pin R1 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
 pin R1 2 name "" unit 1 net /SCL_3
@@ -547,6 +967,94 @@ pin R24 1 name "" unit 1 net +3V3
 pin R24 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
 pin R24 2 name "" unit 1 net /SDA_5B
 pin R24 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R25 1 name "" unit 1 net +3V3
+pin R25 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R25 2 name "" unit 1 net /SCL_6A
+pin R25 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R26 1 name "" unit 1 net +3V3
+pin R26 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R26 2 name "" unit 1 net /SDA_6A
+pin R26 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R27 1 name "" unit 1 net +3V3
+pin R27 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R27 2 name "" unit 1 net /SCL_6
+pin R27 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R28 1 name "" unit 1 net +3V3
+pin R28 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R28 2 name "" unit 1 net /SDA_6
+pin R28 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R29 1 name "" unit 1 net +3V3
+pin R29 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R29 2 name "" unit 1 net /SCL_60
+pin R29 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R30 1 name "" unit 1 net +3V3
+pin R30 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R30 2 name "" unit 1 net /SDA_60
+pin R30 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R31 1 name "" unit 1 net +3V3
+pin R31 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R31 2 name "" unit 1 net /SCL_61
+pin R31 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R32 1 name "" unit 1 net +3V3
+pin R32 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R32 2 name "" unit 1 net /SDA_61
+pin R32 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R33 1 name "" unit 1 net +3V3
+pin R33 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R33 2 name "" unit 1 net /SCL_62
+pin R33 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R34 1 name "" unit 1 net +3V3
+pin R34 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R34 2 name "" unit 1 net /SDA_62
+pin R34 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R35 1 name "" unit 1 net +3V3
+pin R35 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R35 2 name "" unit 1 net /SCL_6C
+pin R35 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R36 1 name "" unit 1 net +3V3
+pin R36 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R36 2 name "" unit 1 net /SDA_6C
+pin R36 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R37 1 name "" unit 1 net +3V3
+pin R37 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R37 2 name "" unit 1 net /SCL_6D
+pin R37 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R38 1 name "" unit 1 net +3V3
+pin R38 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R38 2 name "" unit 1 net /SDA_6D
+pin R38 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R39 1 name "" unit 1 net +3V3
+pin R39 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R39 2 name "" unit 1 net /SCL_7A
+pin R39 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R40 1 name "" unit 1 net +3V3
+pin R40 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R40 2 name "" unit 1 net /SDA_7A
+pin R40 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R41 1 name "" unit 1 net +3V3
+pin R41 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R41 2 name "" unit 1 net /SCL_70
+pin R41 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R42 1 name "" unit 1 net +3V3
+pin R42 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R42 2 name "" unit 1 net /SDA_70
+pin R42 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R43 1 name "" unit 1 net +3V3
+pin R43 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R43 2 name "" unit 1 net /SCL_71
+pin R43 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R44 1 name "" unit 1 net +3V3
+pin R44 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R44 2 name "" unit 1 net /SDA_71
+pin R44 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R45 1 name "" unit 1 net +3V3
+pin R45 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R45 2 name "" unit 1 net /SCL_7C
+pin R45 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R46 1 name "" unit 1 net +3V3
+pin R46 1 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
+pin R46 2 name "" unit 1 net /SDA_7C
+pin R46 2 type = passive @ sch i2c-13_static_offset_buffers.kicad_sch
 pin U1 1 name VCCA unit 1 net +3V3
 pin U1 1 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
 pin U1 2 name SCLA unit 1 net /SCL_1A
@@ -707,6 +1215,170 @@ pin U10 13 name PA10 unit 1 net /SCL_3A
 pin U10 13 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
 pin U10 14 name PA11 unit 1 net /SDA_3A
 pin U10 14 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U11 1 name VCCA unit 1 net +3V3
+pin U11 1 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U11 2 name SCLA unit 1 net /SCL_6A
+pin U11 2 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U11 3 name SDAA unit 1 net /SDA_6A
+pin U11 3 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U11 4 name GND unit 1 net GND
+pin U11 4 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U11 5 name EN unit 1 net +3V3
+pin U11 5 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U11 6 name SDAB unit 1 net /SDA_6
+pin U11 6 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U11 7 name SCLB unit 1 net /SCL_6
+pin U11 7 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U11 8 name VCCB unit 1 net +3V3
+pin U11 8 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 1 name A0 unit 1 net GND
+pin U12 1 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 2 name A1 unit 1 net GND
+pin U12 2 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 4 name SD0 unit 1 net /SDA_60
+pin U12 4 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 5 name SC0 unit 1 net /SCL_60
+pin U12 5 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 6 name SD1 unit 1 net /SDA_61
+pin U12 6 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 7 name SC1 unit 1 net /SCL_61
+pin U12 7 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 8 name SD2 unit 1 net /SDA_62
+pin U12 8 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 9 name SC2 unit 1 net /SCL_62
+pin U12 9 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 12 name GND unit 1 net GND
+pin U12 12 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 21 name A2 unit 1 net GND
+pin U12 21 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 22 name SCL unit 1 net /SCL_6
+pin U12 22 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 23 name SDA unit 1 net /SDA_6
+pin U12 23 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U12 24 name VCC unit 1 net +3V3
+pin U12 24 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U13 1 name VCCA unit 1 net +3V3
+pin U13 1 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U13 2 name SCLA unit 1 net /SCL_6C
+pin U13 2 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U13 3 name SDAA unit 1 net /SDA_6C
+pin U13 3 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U13 4 name GND unit 1 net GND
+pin U13 4 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U13 5 name EN unit 1 net +3V3
+pin U13 5 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U13 6 name SDAB unit 1 net /SDA_60
+pin U13 6 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U13 7 name SCLB unit 1 net /SCL_60
+pin U13 7 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U13 8 name VCCB unit 1 net +3V3
+pin U13 8 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U14 1 name VIN unit 1 net +3V3
+pin U14 1 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U14 5 name SCL unit 1 net /SCL_61
+pin U14 5 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U14 6 name SDA unit 1 net /SDA_61
+pin U14 6 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U14 13 name AGND unit 1 net GND
+pin U14 13 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U14 15 name MODE unit 1 net GND
+pin U14 15 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U15 1 name VCCA unit 1 net +3V3
+pin U15 1 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U15 2 name SCLA unit 1 net /SCL_62
+pin U15 2 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U15 3 name SDAA unit 1 net /SDA_62
+pin U15 3 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U15 4 name GND unit 1 net GND
+pin U15 4 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U15 5 name EN unit 1 net +3V3
+pin U15 5 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U15 6 name SDAB unit 1 net /SDA_6D
+pin U15 6 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U15 7 name SCLB unit 1 net /SCL_6D
+pin U15 7 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U15 8 name VCCB unit 1 net +3V3
+pin U15 8 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U16 1 name VCCA unit 1 net +3V3
+pin U16 1 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U16 2 name SCLA unit 1 net /SCL_7C
+pin U16 2 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U16 3 name SDAA unit 1 net /SDA_7C
+pin U16 3 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U16 4 name GND unit 1 net GND
+pin U16 4 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U16 5 name EN unit 1 net +3V3
+pin U16 5 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U16 6 name SDAB unit 1 net /SDA_70
+pin U16 6 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U16 7 name SCLB unit 1 net /SCL_70
+pin U16 7 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U16 8 name VCCB unit 1 net +3V3
+pin U16 8 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U17 1 name VIN unit 1 net +3V3
+pin U17 1 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U17 5 name SCL unit 1 net /SCL_71
+pin U17 5 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U17 6 name SDA unit 1 net /SDA_71
+pin U17 6 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U17 13 name AGND unit 1 net GND
+pin U17 13 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U17 15 name MODE unit 1 net GND
+pin U17 15 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 1 name A0 unit 1 net GND
+pin U18 1 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 2 name A1 unit 1 net GND
+pin U18 2 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 4 name SD0 unit 1 net /SDA_70
+pin U18 4 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 5 name SC0 unit 1 net /SCL_70
+pin U18 5 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 6 name SD1 unit 1 net /SDA_71
+pin U18 6 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 7 name SC1 unit 1 net /SCL_71
+pin U18 7 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 8 name SD2 unit 1 net unconnected-(U18-SD2-Pad8)
+pin U18 8 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 9 name SC2 unit 1 net unconnected-(U18-SC2-Pad9)
+pin U18 9 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 12 name GND unit 1 net GND
+pin U18 12 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 21 name A2 unit 1 net GND
+pin U18 21 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 22 name SCL unit 1 net /SCL_7A
+pin U18 22 type = input @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 23 name SDA unit 1 net /SDA_7A
+pin U18 23 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U18 24 name VCC unit 1 net +3V3
+pin U18 24 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 1 name VDD unit 1 net +3V3
+pin U19 1 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 2 name VSS unit 1 net GND
+pin U19 2 type = power_in @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 3 name PA0 unit 1 net /SCL_6A
+pin U19 3 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 4 name PA1 unit 1 net /SDA_6A
+pin U19 4 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 5 name PA2 unit 1 net /SCL_6C
+pin U19 5 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 6 name PA3 unit 1 net /SDA_6C
+pin U19 6 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 7 name PA4 unit 1 net /SCL_6D
+pin U19 7 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 8 name PA5 unit 1 net /SDA_6D
+pin U19 8 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 9 name PA6 unit 1 net /SCL_7A
+pin U19 9 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 10 name PA7 unit 1 net /SDA_7A
+pin U19 10 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 11 name PA8 unit 1 net /SCL_7C
+pin U19 11 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 12 name PA9 unit 1 net /SDA_7C
+pin U19 12 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 13 name PA10 unit 1 net /SCL_71
+pin U19 13 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
+pin U19 14 name PA11 unit 1 net /SDA_71
+pin U19 14 type = bidirectional @ sch i2c-13_static_offset_buffers.kicad_sch
 sheet / name "" file i2c-13_static_offset_buffers.kicad_sch uuid /
 source file i2c-13_static_offset_buffers.kicad_sch
 source tool kicad
@@ -731,6 +1403,25 @@ symbol Interface_Expansion:TCA6408A pin 14 unit 1 body 1 name SCL type input sty
 symbol Interface_Expansion:TCA6408A pin 15 unit 1 body 1 name SDA type bidirectional style line
 symbol Interface_Expansion:TCA6408A pin 16 unit 1 body 1 name VCCP type power_in style line
 symbol Interface_Expansion:TCA6408A units 1
+symbol Interface_Expansion:TCA9548A description "8-channel I2C switch, three of its channels"
+symbol Interface_Expansion:TCA9548A field Description "8-channel I2C switch, three of its channels"
+symbol Interface_Expansion:TCA9548A field Reference U
+symbol Interface_Expansion:TCA9548A field Value TCA9548A
+symbol Interface_Expansion:TCA9548A hash a533e8d22b7a7729
+symbol Interface_Expansion:TCA9548A pin 1 unit 1 body 1 name A0 type input style line
+symbol Interface_Expansion:TCA9548A pin 2 unit 1 body 1 name A1 type input style line
+symbol Interface_Expansion:TCA9548A pin 4 unit 1 body 1 name SD0 type bidirectional style line
+symbol Interface_Expansion:TCA9548A pin 5 unit 1 body 1 name SC0 type bidirectional style line
+symbol Interface_Expansion:TCA9548A pin 6 unit 1 body 1 name SD1 type bidirectional style line
+symbol Interface_Expansion:TCA9548A pin 7 unit 1 body 1 name SC1 type bidirectional style line
+symbol Interface_Expansion:TCA9548A pin 8 unit 1 body 1 name SD2 type bidirectional style line
+symbol Interface_Expansion:TCA9548A pin 9 unit 1 body 1 name SC2 type bidirectional style line
+symbol Interface_Expansion:TCA9548A pin 12 unit 1 body 1 name GND type power_in style line
+symbol Interface_Expansion:TCA9548A pin 21 unit 1 body 1 name A2 type input style line
+symbol Interface_Expansion:TCA9548A pin 22 unit 1 body 1 name SCL type input style line
+symbol Interface_Expansion:TCA9548A pin 23 unit 1 body 1 name SDA type bidirectional style line
+symbol Interface_Expansion:TCA9548A pin 24 unit 1 body 1 name VCC type power_in style line
+symbol Interface_Expansion:TCA9548A units 1
 symbol Interface_Fixture:PCA9515B description "Dual bidirectional I2C bus repeater"
 symbol Interface_Fixture:PCA9515B field Description "Dual bidirectional I2C bus repeater"
 symbol Interface_Fixture:PCA9515B field Reference U

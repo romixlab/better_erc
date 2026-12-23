@@ -14,11 +14,19 @@ subjects = ["part D10", "part D11", "part D12", "part D9", "part U5"]
 
 [[finding]]
 check = "CONN-3"
+subjects = ["part D13", "part U6"]
+
+[[finding]]
+check = "CONN-3"
 subjects = ["part D3", "part U2"]
 
 [[finding]]
 check = "CONN-3"
 subjects = ["part D4"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-11"

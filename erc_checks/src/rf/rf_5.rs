@@ -77,8 +77,13 @@ impl Check for Rf5 {
             }
             if !loose.is_empty() {
                 let drivers: Vec<PinId> = drivers.into_iter().collect();
+                let drive = if drivers.len() == 1 {
+                    "drives"
+                } else {
+                    "drive"
+                };
                 let what = format!(
-                    "{}: only {} drives it and nothing pulls it, so the path, gain or mode of {name} is undefined {}",
+                    "{}: only {} {drive} it and nothing pulls it, so the path, gain or mode of {name} is undefined {}",
                     pin_list(cx, &loose),
                     pin_list(cx, &drivers),
                     phase(cx, &drivers)
@@ -144,12 +149,13 @@ mod tests {
     fn floating_controls() {
         // U2 open, U3 with both inputs on ports alone, U4 with one of its three inputs open. Right or not judged:
         // U5 (a port and a pull-down), U6 (driven by the radio U8), U7 (tied to rail and ground). U9 and U10 have one
-        // input each open, named CONTROL1 and B.
+        // input each open, named CONTROL1 and B. The enables of U11 (VENABLE, SHDN, PWDN) are open, those of U12 tied.
         let found = crate::testing::fingerprints(&super::Rf5, "rf-5_front_end_controls");
         assert_eq!(
             found,
             [
                 "RF-5:pin U10.7",
+                "RF-5:pin U11.3|pin U11.4|pin U11.5",
                 "RF-5:pin U2.3",
                 "RF-5:pin U3.3|pin U3.4",
                 "RF-5:pin U4.5",

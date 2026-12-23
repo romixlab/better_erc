@@ -355,80 +355,6 @@ fn gates<'a>(cx: &'a Circuit, part: PartId) -> impl Iterator<Item = PinId> + 'a 
     })
 }
 
-/// Whether several elements of one part connect the nets of an edge. The conduction graph has one edge for them, so
-/// one element's resistance is too high.
-fn is_paralleled(cx: &Circuit, edges: &[Edge], edge: &Edge) -> bool {
-    let board = cx.board();
-    let own = || edges.iter().filter(|e| e.part == edge.part);
-    match edge.element {
-        Element::Resistor(_) => {
-            let pins = || board.part(edge.part).pins.iter().map(|p| board.pin(*p));
-            let connected = pins().filter(|p| p.net.is_some()).count();
-            let on = |net: NetId| pins().filter(|p| p.net == Some(net)).count();
-            let (a, b) = (on(edge.a), on(edge.b));
-            // A bussed array has one pin more than elements, any other two pins for each
-            let is_bussed = pins().any(|p| p.name.to_lowercase().starts_with("com"));
-            match is_bussed {
-                true => a.max(b) > 1 && own().count() + 1 < connected,
-                false => a.min(b) > 1 && own().count() * 2 < connected,
-            }
-        }
-        Element::Transistor {
-            control: Some(gate),
-        } => {
-            let on_gate = gates(cx, edge.part).filter(|p| board.pin(*p).net == Some(gate));
-            let same = own().filter(|e| e.element == edge.element);
-            same.count() < on_gate.count()
-        }
-        _ => false,
-    }
-}
-
-/// The edges of the shunts with four terminals (`Device:R_Shunt`), which the conduction graph has none for: the
-/// resistor between the current pins 1 and 4, and each sense pin joined to its current pin
-fn four_terminal_shunts(cx: &Circuit) -> Vec<Edge> {
-    let board = cx.board();
-    let mut out = Vec::new();
-    for part in cx.view.fitted_components() {
-        let inst = board.part(part);
-        let is_shunt = cx.classes.get(part).is_resistor()
-            && inst.lib_id.ends_with("R_Shunt")
-            && inst.pins.len() == 4
-            && !cx.conduction.edges.iter().any(|e| e.part == part);
-        if !is_shunt {
-            continue;
-        }
-        let pin = |number: &str| {
-            let mut pins = inst.pins.iter().copied();
-            pins.find(|p| board.pin(*p).number == number)
-        };
-        let resistor = Element::Resistor(cx.values.get(part).value);
-        let channels = [
-            (resistor, "1", "4"),
-            (Element::Short, "1", "2"),
-            (Element::Short, "4", "3"),
-        ];
-        for (element, a, b) in channels {
-            let (Some(pin_a), Some(pin_b)) = (pin(a), pin(b)) else {
-                continue;
-            };
-            let (Some(a), Some(b)) = (board.pin(pin_a).net, board.pin(pin_b).net) else {
-                continue;
-            };
-            if a != b {
-                out.push(Edge {
-                    part,
-                    element,
-                    a,
-                    b,
-                    pins: (pin_a, pin_b),
-                });
-            }
-        }
-    }
-    out
-}
-
 /// The on-resistance of a MOSFET as its datasheet gives it, at 25 °C
 struct OnResistance {
     spread: Spread,
@@ -489,26 +415,13 @@ struct Step {
 
 impl<'a> Network<'a> {
     fn of(cx: &'a Circuit<'a>, from: NetId, to: NetId, contact: &Known) -> Network<'a> {
-        let mut edges = cx.conduction.edges.clone();
-        edges.extend(four_terminal_shunts(cx));
+        let edges = cx.conduction.edges.clone();
         let mut at: BTreeMap<NetId, Vec<usize>> = BTreeMap::new();
         for (i, edge) in edges.iter().enumerate() {
             at.entry(edge.a).or_default().push(i);
             at.entry(edge.b).or_default().push(i);
         }
-        let channel_of = |edge: &Edge| {
-            let mut channel = channel(cx, edge, contact)?;
-            if channel.ohms.is_ok() && is_paralleled(cx, &edges, edge) {
-                channel.ohms = Err(Missing::new(format!(
-                    "Several elements of {} connect {} and {}: together they have less than the resistance of one, and how many there are is not worked out.",
-                    cx.part_name(edge.part),
-                    cx.net_name(edge.a),
-                    cx.net_name(edge.b),
-                )));
-            }
-            Some(channel)
-        };
-        let channels = edges.iter().map(channel_of).collect();
+        let channels = edges.iter().map(|e| channel(cx, e, contact)).collect();
         Network {
             cx,
             from,

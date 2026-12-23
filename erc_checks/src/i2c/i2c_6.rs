@@ -110,6 +110,7 @@ fn coarse(cx: &Ctx, part: PartId) -> Option<Coarse> {
     match kind {
         Some(
             ConnectorKind::TerminalBlock
+            | ConnectorKind::DSub
             | ConnectorKind::Rj45
             | ConnectorKind::UsbA
             | ConnectorKind::UsbB

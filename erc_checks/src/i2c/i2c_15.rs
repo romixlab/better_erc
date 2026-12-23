@@ -1,6 +1,9 @@
 //! `I2C-15` Mux channels that can join colliding devices, or too much capacitance
 
-use super::i2c_address::{Addressed, Clash, address_fact, clashes, inputs, shown, with_values};
+use super::i2c_address::{
+    Addressed, Clash, address_fact, channel_segments, clashes, inputs, segment_of, shown,
+    with_values,
+};
 use super::i2c_capacitance::{
     BUS_SPEED, CABLE_CAPACITANCE, PIN_CAPACITANCE, TRACE_CAPACITANCE, assumed, estimate, mode,
     picofarads,
@@ -245,20 +248,12 @@ fn overloaded(cx: &Ctx, addressed: &Addressed, mux: &Mux) -> Option<Finding> {
         return None;
     }
     let i2c = cx.i2c();
-    let own = cx.part_data().get(mux.part)?.data.i2c.as_ref()?;
-    let inputs = inputs(cx);
     let device = addressed.devices.iter().find(|d| d.part == mux.part)?;
-    let channels = own.channels.iter().flat_map(|c| &c.pins);
-    let sides = std::iter::once(Some([device.scl, device.sda]))
-        .chain(channels.map(|[scl, sda]| {
-            Some([inputs.net_of(mux.part, scl)?, inputs.net_of(mux.part, sda)?])
-        }));
-    // Only what a switch joins directly: a translator or a buffer keeps the capacitance behind it apart
-    let segments: BTreeSet<&BTreeSet<BusIdx>> = sides
-        .flatten()
-        .filter_map(|side| i2c.buses.iter().position(|bus| lines(bus) == side))
-        .filter_map(|bus| i2c.direct_segment(bus))
-        .collect();
+    let mut joined = channel_segments(cx, mux.part);
+    joined.extend(segment_of(cx, [device.scl, device.sda]));
+    // Only what a switch joins directly: what is behind a translator or a buffer on one of its sides is left out
+    let segments: Vec<&BTreeSet<BusIdx>> =
+        joined.iter().map(|i| &i2c.direct_segments[*i]).collect();
     let mode = mode(cx, &META);
     let max = mode.capacitance_max;
     let (mut scl, mut sda) = (0.0, 0.0);

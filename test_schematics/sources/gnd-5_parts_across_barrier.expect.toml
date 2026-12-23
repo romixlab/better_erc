@@ -86,10 +86,6 @@ check = "I2C-22"
 subjects = ["part U2", "part U3"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +5V_ISO", "part U1"]
-
-[[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J3.1"]
 

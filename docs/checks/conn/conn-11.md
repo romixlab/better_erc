@@ -20,7 +20,7 @@
 
 **How to check.** The stated current of a net, divided by the number of the connector's contacts on it, is compared with the contact rating as written. Shell and mounting pins do not count as contacts.
 
-The check uses a current only if all of it goes through the connector. Either the connector is the only source of the rail, or one other part is on the net besides capacitors, test points, clamps and large resistors. A rail that also feeds parts on the board, or that goes to a second connector, is not judged. The largest supply current that the connector brings in also comes back through its ground contacts, when it has one ground net.
+The check uses a current only if all of it goes through the connector. Either the connector is the only source of the rail, or one other part is on the net besides capacitors, test points, clamps and large resistors. A rail that also feeds parts on the board, or that goes to a second connector, is not judged. The currents of all supplies that the connector brings in also come back through its ground contacts, when it has one ground net: they are added up. A negative supply's current goes the other way in the ground, so positive and negative supplies are summed apart and the larger sum counts. Of supplies that meet behind diodes, transistors or switches, one feeds the load at a time: only the one with the largest current counts.
 
 A connector without a rating and a net without a current are not judged. The rating is not derated: state the value that holds for the number of loaded contacts and the ambient temperature.
 
@@ -55,6 +55,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             /MOT_A current = 1.5 A (project conn-11_contact_current.berc.toml nets."/MOT_A".current)
                             fix: more contacts in parallel, a connector with higher-rated contacts, or a power connector of its own
                             input in1:db2a31afa65e0df5
+  warning    CONN-11 #5mk   J6 is rated 1 A per contact: GND puts 1.2 A on its one contact
+                            net GND, part J6
+                            related: net +12V_E, net +12V_F
+                            J6 contact rating = 1 A (project conn-11_contact_current.berc.toml connectors.J6.contact_current)
+                            GND current = 1.2 A (derived the current of +12V_E and +12V_F comes back through the connector's ground)
+                            fix: more contacts in parallel, a connector with higher-rated contacts, or a power connector of its own
+                            input in1:626a638f1c35efec
 ```
 
 CONN-11 also fires on the test schematics of other checks: `conn-6_spare_contacts`.

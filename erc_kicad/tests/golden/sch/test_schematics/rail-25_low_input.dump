@@ -14,6 +14,9 @@ label / local FB4 at 243.84,191.77 net /FB4
 label / local FB5 at 99.06,247.65 net /FB5
 label / local FB5 at 147.32,240.03 net /FB5
 label / local FB5 at 284.48,200.66 net /FB5
+label / local FB6 at 236.22,248.92 net /FB6
+label / local FB6 at 340.36,199.39 net /FB6
+label / local FB6 at 340.36,240.03 net /FB6
 label / local SW1 at 91.44,101.6 net /SW1
 label / local SW1 at 147.32,95.25 net /SW1
 label / local SW2 at 50.8,143.51 net /SW2
@@ -24,6 +27,8 @@ label / local SW4 at 91.44,198.12 net /SW4
 label / local SW4 at 147.32,191.77 net /SW4
 label / local SW5 at 50.8,240.03 net /SW5
 label / local SW5 at 284.48,198.12 net /SW5
+label / local SW6 at 236.22,246.38 net /SW6
+label / local SW6 at 292.1,240.03 net /SW6
 label / power +1V8 at 147.32,199.39 net +1V8
 label / power +1V8 at 195.58,191.77 net +1V8
 label / power +3V3_A at 147.32,102.87 net +3V3_A
@@ -34,8 +39,12 @@ label / power +3V3_C at 243.84,151.13 net +3V3_C
 label / power +3V3_C at 292.1,143.51 net +3V3_C
 label / power +3V3_D at 50.8,247.65 net +3V3_D
 label / power +3V3_D at 99.06,240.03 net +3V3_D
+label / power +3V3_E at 292.1,247.65 net +3V3_E
+label / power +3V3_E at 340.36,191.77 net +3V3_E
 label / power +5V at 50.8,102.87 net +5V
 label / power +5V at 195.58,46.99 net +5V
+label / power +5V_U at 195.58,240.03 net +5V_U
+label / power +5V_U at 236.22,241.3 net +5V_U
 label / power +12V at 147.32,46.99 net +12V
 label / power +12V at 187.96,144.78 net +12V
 label / power +12V at 292.1,54.61 net +12V
@@ -49,14 +58,17 @@ label / power GND at 147.32,151.13 net GND
 label / power GND at 147.32,247.65 net GND
 label / power GND at 187.96,147.32 net GND
 label / power GND at 195.58,54.61 net GND
+label / power GND at 236.22,243.84 net GND
 label / power GND at 243.84,102.87 net GND
 label / power GND at 243.84,199.39 net GND
 label / power GND at 284.48,99.06 net GND
 label / power GND at 284.48,195.58 net GND
+label / power GND at 340.36,247.65 net GND
 label / power VBAT at 50.8,46.99 net VBAT
 label / power VBAT at 91.44,96.52 net VBAT
 label / power VBAT at 91.44,193.04 net VBAT
 label / power VBUS at 99.06,46.99 net VBUS
+label / power VBUS at 195.58,247.65 net VBUS
 label / power VBUS at 243.84,54.61 net VBUS
 label / power VIN_5 at 50.8,95.25 net VIN_5
 label / power VIN_5 at 284.48,193.04 net VIN_5
@@ -73,8 +85,12 @@ net +3V3_C class = Default @ sch rail-25_low_input.kicad_sch note "effective net
 net +3V3_C kind power
 net +3V3_D class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
 net +3V3_D kind power
+net +3V3_E class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
+net +3V3_E kind power
 net +5V class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
 net +5V kind power
+net +5V_U class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
+net +5V_U kind power
 net +12V class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
 net +12V kind power
 net /FB1 class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
@@ -87,6 +103,8 @@ net /FB4 class = Default @ sch rail-25_low_input.kicad_sch note "effective net c
 net /FB4 kind named
 net /FB5 class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
 net /FB5 kind named
+net /FB6 class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
+net /FB6 kind named
 net /SW1 class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
 net /SW1 kind named
 net /SW2 class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
@@ -97,6 +115,8 @@ net /SW4 class = Default @ sch rail-25_low_input.kicad_sch note "effective net c
 net /SW4 kind named
 net /SW5 class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
 net /SW5 kind named
+net /SW6 class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
+net /SW6 kind named
 net GND class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
 net GND kind power
 net VBAT class = Default @ sch rail-25_low_input.kicad_sch note "effective net class"
@@ -113,7 +133,7 @@ part D1 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part D1 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part D1 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part D1 lib Device:D_Schottky sheet / symbol Device:D_Schottky
-part D1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000029 line 271 at 243.84,50.8 rot 0
+part D1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000029 line 291 at 243.84,50.8 rot 0
 part D1 value = text CUS15S40 @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part D2 field Value = CUS15S40 @ sch rail-25_low_input.kicad_sch
 part D2 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -121,7 +141,7 @@ part D2 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part D2 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part D2 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
-part D2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000036 line 293 at 292.1,50.8 rot 0
+part D2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000036 line 313 at 292.1,50.8 rot 0
 part D2 value = text CUS15S40 @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part D3 field Value = CUS15S40 @ sch rail-25_low_input.kicad_sch
 part D3 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -129,15 +149,23 @@ part D3 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part D3 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part D3 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part D3 lib Device:D_Schottky sheet / symbol Device:D_Schottky
-part D3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000043 line 315 at 50.8,99.06 rot 0
+part D3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000043 line 335 at 50.8,99.06 rot 0
 part D3 value = text CUS15S40 @ sch rail-25_low_input.kicad_sch note "from the Value field"
+part D4 field Value = CUS15S40 @ sch rail-25_low_input.kicad_sch
+part D4 flag dnp = no @ sch rail-25_low_input.kicad_sch
+part D4 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
+part D4 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
+part D4 flag on_board = yes @ sch rail-25_low_input.kicad_sch
+part D4 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D4 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000195 line 727 at 195.58,243.84 rot 0
+part D4 value = text CUS15S40 @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part J1 field Value = PWR @ sch rail-25_low_input.kicad_sch
 part J1 flag dnp = no @ sch rail-25_low_input.kicad_sch
 part J1 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part J1 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part J1 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000001 line 183 at 50.8,50.8 rot 0
+part J1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000001 line 203 at 50.8,50.8 rot 0
 part J1 value = text PWR @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part J2 field Value = PWR @ sch rail-25_low_input.kicad_sch
 part J2 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -145,7 +173,7 @@ part J2 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part J2 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part J2 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000008 line 205 at 99.06,50.8 rot 0
+part J2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000008 line 225 at 99.06,50.8 rot 0
 part J2 value = text PWR @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part J3 field Value = PWR @ sch rail-25_low_input.kicad_sch
 part J3 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -153,7 +181,7 @@ part J3 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part J3 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part J3 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000015 line 227 at 147.32,50.8 rot 0
+part J3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000015 line 247 at 147.32,50.8 rot 0
 part J3 value = text PWR @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part J4 field Value = PWR @ sch rail-25_low_input.kicad_sch
 part J4 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -161,7 +189,7 @@ part J4 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part J4 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part J4 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J4 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000022 line 249 at 195.58,50.8 rot 0
+part J4 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000022 line 269 at 195.58,50.8 rot 0
 part J4 value = text PWR @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part L1 field Value = 4.7u @ sch rail-25_low_input.kicad_sch
 part L1 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -169,7 +197,7 @@ part L1 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part L1 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part L1 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part L1 lib Device:L sheet / symbol Device:L
-part L1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000061 line 363 at 147.32,99.06 rot 0
+part L1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000061 line 383 at 147.32,99.06 rot 0
 part L1 value = text 4.7u @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part L2 field Value = 4.7u @ sch rail-25_low_input.kicad_sch
 part L2 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -177,7 +205,7 @@ part L2 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part L2 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part L2 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part L2 lib Device:L sheet / symbol Device:L
-part L2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000090 line 437 at 50.8,147.32 rot 0
+part L2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000090 line 457 at 50.8,147.32 rot 0
 part L2 value = text 4.7u @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part L3 field Value = 4.7u @ sch rail-25_low_input.kicad_sch
 part L3 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -185,7 +213,7 @@ part L3 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part L3 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part L3 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part L3 lib Device:L sheet / symbol Device:L
-part L3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000119 line 511 at 243.84,147.32 rot 0
+part L3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000119 line 531 at 243.84,147.32 rot 0
 part L3 value = text 4.7u @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part L4 field Value = 4.7u @ sch rail-25_low_input.kicad_sch
 part L4 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -193,7 +221,7 @@ part L4 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part L4 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part L4 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part L4 lib Device:L sheet / symbol Device:L
-part L4 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000148 line 585 at 147.32,195.58 rot 0
+part L4 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000148 line 605 at 147.32,195.58 rot 0
 part L4 value = text 4.7u @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part L5 field Value = 4.7u @ sch rail-25_low_input.kicad_sch
 part L5 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -201,15 +229,23 @@ part L5 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part L5 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part L5 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part L5 lib Device:L sheet / symbol Device:L
-part L5 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000177 line 659 at 50.8,243.84 rot 0
+part L5 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000177 line 679 at 50.8,243.84 rot 0
 part L5 value = text 4.7u @ sch rail-25_low_input.kicad_sch note "from the Value field"
+part L6 field Value = 4.7u @ sch rail-25_low_input.kicad_sch
+part L6 flag dnp = no @ sch rail-25_low_input.kicad_sch
+part L6 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
+part L6 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
+part L6 flag on_board = yes @ sch rail-25_low_input.kicad_sch
+part L6 lib Device:L sheet / symbol Device:L
+part L6 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000213 line 775 at 292.1,243.84 rot 0
+part L6 value = text 4.7u @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R1 field Value = 69.8k @ sch rail-25_low_input.kicad_sch
 part R1 flag dnp = no @ sch rail-25_low_input.kicad_sch
 part R1 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R1 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R1 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R1 lib Device:R sheet / symbol Device:R
-part R1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000067 line 379 at 195.58,99.06 rot 0
+part R1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000067 line 399 at 195.58,99.06 rot 0
 part R1 value = text 69.8k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R2 field Value = 22.1k @ sch rail-25_low_input.kicad_sch
 part R2 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -217,7 +253,7 @@ part R2 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R2 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R2 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000073 line 395 at 243.84,99.06 rot 0
+part R2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000073 line 415 at 243.84,99.06 rot 0
 part R2 value = text 22.1k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R3 field Value = 69.8k @ sch rail-25_low_input.kicad_sch
 part R3 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -225,7 +261,7 @@ part R3 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R3 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R3 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000096 line 453 at 99.06,147.32 rot 0
+part R3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000096 line 473 at 99.06,147.32 rot 0
 part R3 value = text 69.8k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R4 field Value = 22.1k @ sch rail-25_low_input.kicad_sch
 part R4 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -233,7 +269,7 @@ part R4 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R4 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R4 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R4 lib Device:R sheet / symbol Device:R
-part R4 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000102 line 469 at 147.32,147.32 rot 0
+part R4 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000102 line 489 at 147.32,147.32 rot 0
 part R4 value = text 22.1k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R5 field Value = 69.8k @ sch rail-25_low_input.kicad_sch
 part R5 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -241,7 +277,7 @@ part R5 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R5 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R5 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R5 lib Device:R sheet / symbol Device:R
-part R5 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000125 line 527 at 292.1,147.32 rot 0
+part R5 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000125 line 547 at 292.1,147.32 rot 0
 part R5 value = text 69.8k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R6 field Value = 22.1k @ sch rail-25_low_input.kicad_sch
 part R6 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -249,7 +285,7 @@ part R6 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R6 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R6 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R6 lib Device:R sheet / symbol Device:R
-part R6 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000131 line 543 at 50.8,195.58 rot 0
+part R6 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000131 line 563 at 50.8,195.58 rot 0
 part R6 value = text 22.1k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R7 field Value = 20k @ sch rail-25_low_input.kicad_sch
 part R7 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -257,7 +293,7 @@ part R7 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R7 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R7 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R7 lib Device:R sheet / symbol Device:R
-part R7 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000154 line 601 at 195.58,195.58 rot 0
+part R7 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000154 line 621 at 195.58,195.58 rot 0
 part R7 value = text 20k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R8 field Value = 10k @ sch rail-25_low_input.kicad_sch
 part R8 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -265,7 +301,7 @@ part R8 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R8 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R8 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R8 lib Device:R sheet / symbol Device:R
-part R8 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000160 line 617 at 243.84,195.58 rot 0
+part R8 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000160 line 637 at 243.84,195.58 rot 0
 part R8 value = text 10k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R9 field Value = 69.8k @ sch rail-25_low_input.kicad_sch
 part R9 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -273,7 +309,7 @@ part R9 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R9 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R9 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R9 lib Device:R sheet / symbol Device:R
-part R9 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000183 line 675 at 99.06,243.84 rot 0
+part R9 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000183 line 695 at 99.06,243.84 rot 0
 part R9 value = text 69.8k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part R10 field Value = 22.1k @ sch rail-25_low_input.kicad_sch
 part R10 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -281,15 +317,31 @@ part R10 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part R10 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part R10 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part R10 lib Device:R sheet / symbol Device:R
-part R10 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000189 line 691 at 147.32,243.84 rot 0
+part R10 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000189 line 711 at 147.32,243.84 rot 0
 part R10 value = text 22.1k @ sch rail-25_low_input.kicad_sch note "from the Value field"
+part R11 field Value = 69.8k @ sch rail-25_low_input.kicad_sch
+part R11 flag dnp = no @ sch rail-25_low_input.kicad_sch
+part R11 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
+part R11 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
+part R11 flag on_board = yes @ sch rail-25_low_input.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000219 line 791 at 340.36,195.58 rot 0
+part R11 value = text 69.8k @ sch rail-25_low_input.kicad_sch note "from the Value field"
+part R12 field Value = 22.1k @ sch rail-25_low_input.kicad_sch
+part R12 flag dnp = no @ sch rail-25_low_input.kicad_sch
+part R12 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
+part R12 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
+part R12 flag on_board = yes @ sch rail-25_low_input.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000225 line 807 at 340.36,243.84 rot 0
+part R12 value = text 22.1k @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part U1 field Value = AP64060WU-7 @ sch rail-25_low_input.kicad_sch
 part U1 flag dnp = no @ sch rail-25_low_input.kicad_sch
 part U1 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part U1 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part U1 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part U1 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000050 line 337 at 99.06,99.06 rot 0
+part U1 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000050 line 357 at 99.06,99.06 rot 0
 part U1 value = text AP64060WU-7 @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part U2 field Value = AP64060WU-7 @ sch rail-25_low_input.kicad_sch
 part U2 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -297,7 +349,7 @@ part U2 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part U2 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part U2 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part U2 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000079 line 411 at 292.1,99.06 rot 0
+part U2 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000079 line 431 at 292.1,99.06 rot 0
 part U2 value = text AP64060WU-7 @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part U3 field Value = AP64060WU-7 @ sch rail-25_low_input.kicad_sch
 part U3 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -305,7 +357,7 @@ part U3 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part U3 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part U3 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part U3 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000108 line 485 at 195.58,147.32 rot 0
+part U3 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000108 line 505 at 195.58,147.32 rot 0
 part U3 value = text AP64060WU-7 @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part U4 field Value = RT5760A @ sch rail-25_low_input.kicad_sch
 part U4 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -313,7 +365,7 @@ part U4 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part U4 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part U4 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part U4 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U4 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000137 line 559 at 99.06,195.58 rot 0
+part U4 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000137 line 579 at 99.06,195.58 rot 0
 part U4 value = text RT5760A @ sch rail-25_low_input.kicad_sch note "from the Value field"
 part U5 field Value = AP64060WU-7 @ sch rail-25_low_input.kicad_sch
 part U5 flag dnp = no @ sch rail-25_low_input.kicad_sch
@@ -321,8 +373,16 @@ part U5 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
 part U5 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
 part U5 flag on_board = yes @ sch rail-25_low_input.kicad_sch
 part U5 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U5 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000166 line 633 at 292.1,195.58 rot 0
+part U5 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000166 line 653 at 292.1,195.58 rot 0
 part U5 value = text AP64060WU-7 @ sch rail-25_low_input.kicad_sch note "from the Value field"
+part U6 field Value = AP64060WU-7 @ sch rail-25_low_input.kicad_sch
+part U6 flag dnp = no @ sch rail-25_low_input.kicad_sch
+part U6 flag exclude_from_sim = no @ sch rail-25_low_input.kicad_sch
+part U6 flag in_bom = yes @ sch rail-25_low_input.kicad_sch
+part U6 flag on_board = yes @ sch rail-25_low_input.kicad_sch
+part U6 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U6 unit 1 sheet / uuid 2a250000-0000-4000-8000-000000000202 line 749 at 243.84,243.84 rot 0
+part U6 value = text AP64060WU-7 @ sch rail-25_low_input.kicad_sch note "from the Value field"
 pin D1 1 name K unit 1 net VIN_SYS
 pin D1 1 type = passive @ sch rail-25_low_input.kicad_sch
 pin D1 2 name A unit 1 net VBUS
@@ -335,6 +395,10 @@ pin D3 1 name K unit 1 net VIN_5
 pin D3 1 type = passive @ sch rail-25_low_input.kicad_sch
 pin D3 2 name A unit 1 net +5V
 pin D3 2 type = passive @ sch rail-25_low_input.kicad_sch
+pin D4 1 name K unit 1 net +5V_U
+pin D4 1 type = passive @ sch rail-25_low_input.kicad_sch
+pin D4 2 name A unit 1 net VBUS
+pin D4 2 type = passive @ sch rail-25_low_input.kicad_sch
 pin J1 1 name Pin_1 unit 1 net VBAT
 pin J1 1 type = passive @ sch rail-25_low_input.kicad_sch
 pin J1 2 name Pin_2 unit 1 net GND
@@ -371,6 +435,10 @@ pin L5 1 name "" unit 1 net /SW5
 pin L5 1 type = passive @ sch rail-25_low_input.kicad_sch
 pin L5 2 name "" unit 1 net +3V3_D
 pin L5 2 type = passive @ sch rail-25_low_input.kicad_sch
+pin L6 1 name "" unit 1 net /SW6
+pin L6 1 type = passive @ sch rail-25_low_input.kicad_sch
+pin L6 2 name "" unit 1 net +3V3_E
+pin L6 2 type = passive @ sch rail-25_low_input.kicad_sch
 pin R1 1 name "" unit 1 net +3V3_A
 pin R1 1 type = passive @ sch rail-25_low_input.kicad_sch
 pin R1 2 name "" unit 1 net /FB1
@@ -411,6 +479,14 @@ pin R10 1 name "" unit 1 net /FB5
 pin R10 1 type = passive @ sch rail-25_low_input.kicad_sch
 pin R10 2 name "" unit 1 net GND
 pin R10 2 type = passive @ sch rail-25_low_input.kicad_sch
+pin R11 1 name "" unit 1 net +3V3_E
+pin R11 1 type = passive @ sch rail-25_low_input.kicad_sch
+pin R11 2 name "" unit 1 net /FB6
+pin R11 2 type = passive @ sch rail-25_low_input.kicad_sch
+pin R12 1 name "" unit 1 net /FB6
+pin R12 1 type = passive @ sch rail-25_low_input.kicad_sch
+pin R12 2 name "" unit 1 net GND
+pin R12 2 type = passive @ sch rail-25_low_input.kicad_sch
 pin U1 1 name VIN unit 1 net VBAT
 pin U1 1 type = power_in @ sch rail-25_low_input.kicad_sch
 pin U1 2 name GND unit 1 net GND
@@ -451,6 +527,14 @@ pin U5 3 name SW unit 1 net /SW5
 pin U5 3 type = output @ sch rail-25_low_input.kicad_sch
 pin U5 4 name FB unit 1 net /FB5
 pin U5 4 type = input @ sch rail-25_low_input.kicad_sch
+pin U6 1 name VIN unit 1 net +5V_U
+pin U6 1 type = power_in @ sch rail-25_low_input.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch rail-25_low_input.kicad_sch
+pin U6 3 name SW unit 1 net /SW6
+pin U6 3 type = output @ sch rail-25_low_input.kicad_sch
+pin U6 4 name FB unit 1 net /FB6
+pin U6 4 type = input @ sch rail-25_low_input.kicad_sch
 sheet / name "" file rail-25_low_input.kicad_sch uuid /
 source file rail-25_low_input.kicad_sch
 source tool kicad
@@ -532,6 +616,13 @@ symbol power:+3V3_D field Value +3V3_D
 symbol power:+3V3_D hash 62ff7dfd206abec2
 symbol power:+3V3_D pin 1 unit 1 body 1 name +3V3_D type power_in style line
 symbol power:+3V3_D units 1 power global
+symbol power:+3V3_E description "Power symbol +3V3_E"
+symbol power:+3V3_E field Description "Power symbol +3V3_E"
+symbol power:+3V3_E field Reference "#PWR"
+symbol power:+3V3_E field Value +3V3_E
+symbol power:+3V3_E hash 65d2fc438b0eb5a3
+symbol power:+3V3_E pin 1 unit 1 body 1 name +3V3_E type power_in style line
+symbol power:+3V3_E units 1 power global
 symbol power:+5V description "Power symbol +5V"
 symbol power:+5V field Description "Power symbol +5V"
 symbol power:+5V field Reference "#PWR"
@@ -539,6 +630,13 @@ symbol power:+5V field Value +5V
 symbol power:+5V hash 544a98283458acaa
 symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
 symbol power:+5V units 1 power global
+symbol power:+5V_U description "Power symbol +5V_U"
+symbol power:+5V_U field Description "Power symbol +5V_U"
+symbol power:+5V_U field Reference "#PWR"
+symbol power:+5V_U field Value +5V_U
+symbol power:+5V_U hash fb8f7b7a2a9d565e
+symbol power:+5V_U pin 1 unit 1 body 1 name +5V_U type power_in style line
+symbol power:+5V_U units 1 power global
 symbol power:+12V description "Power symbol +12V"
 symbol power:+12V field Description "Power symbol +12V"
 symbol power:+12V field Reference "#PWR"

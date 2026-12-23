@@ -10,18 +10,42 @@ label / local DRAIN6 at 370.84,92.71 net /DRAIN6
 label / local DRAIN7 at 43.18,127 net /DRAIN7
 label / local DRAIN7 at 91.44,127 net /DRAIN7
 label / local DRAIN7 at 147.32,128.27 net /DRAIN7
+label / local DRAIN8 at 43.18,167.64 net /DRAIN8
+label / local DRAIN8 at 43.18,170.18 net /DRAIN8
+label / local DRAIN8 at 96.52,168.91 net /DRAIN8
+label / local DRAIN9 at 43.18,172.72 net /DRAIN9
+label / local DRAIN9 at 43.18,175.26 net /DRAIN9
+label / local DRAIN9 at 142.24,168.91 net /DRAIN9
+label / local DRAIN10 at 180.34,167.64 net /DRAIN10
+label / local DRAIN10 at 180.34,170.18 net /DRAIN10
+label / local DRAIN10 at 233.68,168.91 net /DRAIN10
+label / local DRAIN11 at 180.34,172.72 net /DRAIN11
+label / local DRAIN11 at 180.34,175.26 net /DRAIN11
+label / local DRAIN11 at 279.4,168.91 net /DRAIN11
+label / local DRAIN12 at 317.5,167.64 net /DRAIN12
+label / local DRAIN12 at 317.5,170.18 net /DRAIN12
+label / local DRAIN12 at 370.84,168.91 net /DRAIN12
+label / local DRAIN13 at 50.8,212.09 net /DRAIN13
+label / local DRAIN13 at 317.5,172.72 net /DRAIN13
+label / local DRAIN13 at 317.5,175.26 net /DRAIN13
 label / local GATE1 at 180.34,45.72 net /GATE1
 label / local GATE1 at 226.06,48.26 net /GATE1
 label / local GATE2 at 180.34,48.26 net /GATE2
 label / local GATE2 at 317.5,48.26 net /GATE2
 label / local GATE3 at 43.18,86.36 net /GATE3
 label / local GATE3 at 43.18,121.92 net /GATE3
+label / local GATE3 at 43.18,165.1 net /GATE3
 label / local GATE3 at 91.44,121.92 net /GATE3
 label / local GATE3 at 180.34,50.8 net /GATE3
+label / local GATE3 at 180.34,165.1 net /GATE3
+label / local GATE4 at 43.18,160.02 net /GATE4
 label / local GATE4 at 134.62,86.36 net /GATE4
 label / local GATE4 at 180.34,53.34 net /GATE4
+label / local GATE4 at 180.34,160.02 net /GATE4
 label / local GATE5 at 180.34,55.88 net /GATE5
 label / local GATE5 at 226.06,86.36 net /GATE5
+label / local GATE5 at 317.5,160.02 net /GATE5
+label / local GATE5 at 317.5,165.1 net /GATE5
 label / local GATE6 at 180.34,58.42 net /GATE6
 label / local GATE6 at 317.5,86.36 net /GATE6
 label / power +3V3 at 50.8,46.99 net +3V3
@@ -33,23 +57,35 @@ label / power +5V_A at 226.06,53.34 net +5V_A
 label / power +5V_A at 271.78,48.26 net +5V_A
 label / power +5V_B at 317.5,53.34 net +5V_B
 label / power +5V_B at 363.22,48.26 net +5V_B
+label / power +12V at 50.8,204.47 net +12V
 label / power +12V at 96.52,85.09 net +12V
+label / power +12V at 96.52,161.29 net +12V
 label / power +12V at 142.24,46.99 net +12V
+label / power +12V at 142.24,161.29 net +12V
 label / power +12V at 147.32,120.65 net +12V
 label / power +12V at 187.96,85.09 net +12V
+label / power +12V at 233.68,161.29 net +12V
 label / power +12V at 279.4,85.09 net +12V
+label / power +12V at 279.4,161.29 net +12V
 label / power +12V at 370.84,85.09 net +12V
+label / power +12V at 370.84,161.29 net +12V
 label / power GND at 43.18,88.9 net GND
 label / power GND at 43.18,124.46 net GND
+label / power GND at 43.18,157.48 net GND
+label / power GND at 43.18,162.56 net GND
 label / power GND at 50.8,54.61 net GND
 label / power GND at 91.44,124.46 net GND
 label / power GND at 96.52,54.61 net GND
 label / power GND at 134.62,88.9 net GND
 label / power GND at 142.24,54.61 net GND
 label / power GND at 180.34,43.18 net GND
+label / power GND at 180.34,157.48 net GND
+label / power GND at 180.34,162.56 net GND
 label / power GND at 226.06,88.9 net GND
 label / power GND at 271.78,50.8 net GND
 label / power GND at 317.5,88.9 net GND
+label / power GND at 317.5,157.48 net GND
+label / power GND at 317.5,162.56 net GND
 label / power GND at 363.22,50.8 net GND
 nc / at 180.34,60.96 pin U1 9
 nc / at 180.34,63.5 pin U1 10
@@ -73,6 +109,18 @@ net /DRAIN6 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective n
 net /DRAIN6 kind named
 net /DRAIN7 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective net class"
 net /DRAIN7 kind named
+net /DRAIN8 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective net class"
+net /DRAIN8 kind named
+net /DRAIN9 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective net class"
+net /DRAIN9 kind named
+net /DRAIN10 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective net class"
+net /DRAIN10 kind named
+net /DRAIN11 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective net class"
+net /DRAIN11 kind named
+net /DRAIN12 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective net class"
+net /DRAIN12 kind named
+net /DRAIN13 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective net class"
+net /DRAIN13 kind named
 net /GATE1 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective net class"
 net /GATE1 kind named
 net /GATE2 class = Default @ sch rate-5_mosfet_heat.kicad_sch note "effective net class"
@@ -97,7 +145,7 @@ part J1 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part J1 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part J1 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J1 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000001 line 142 at 50.8,50.8 rot 0
+part J1 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000001 line 160 at 50.8,50.8 rot 0
 part J1 value = text PWR @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part J2 field Value = PWR @ sch rate-5_mosfet_heat.kicad_sch
 part J2 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -105,7 +153,7 @@ part J2 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part J2 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part J2 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J2 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000008 line 164 at 96.52,50.8 rot 0
+part J2 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000008 line 182 at 96.52,50.8 rot 0
 part J2 value = text PWR @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part J3 field Value = PWR @ sch rate-5_mosfet_heat.kicad_sch
 part J3 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -113,7 +161,7 @@ part J3 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part J3 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part J3 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J3 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000015 line 186 at 142.24,50.8 rot 0
+part J3 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000015 line 204 at 142.24,50.8 rot 0
 part J3 value = text PWR @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part Q1 field Mpn1 = AO3401A @ sch rate-5_mosfet_heat.kicad_sch
 part Q1 field Value = AO3401A @ sch rate-5_mosfet_heat.kicad_sch
@@ -122,7 +170,7 @@ part Q1 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part Q1 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q1 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q1 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
-part Q1 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000045 line 247 at 233.68,50.8 rot 0
+part Q1 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000045 line 265 at 233.68,50.8 rot 0
 part Q1 value = text AO3401A @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part Q2 field Mpn1 = AO3401A @ sch rate-5_mosfet_heat.kicad_sch
 part Q2 field Value = AO3401A @ sch rate-5_mosfet_heat.kicad_sch
@@ -131,7 +179,7 @@ part Q2 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part Q2 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q2 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q2 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
-part Q2 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000061 line 294 at 325.12,50.8 rot 0
+part Q2 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000061 line 312 at 325.12,50.8 rot 0
 part Q2 value = text AO3401A @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part Q3 field Mpn1 = AO3400A @ sch rate-5_mosfet_heat.kicad_sch
 part Q3 field Value = AO3400A @ sch rate-5_mosfet_heat.kicad_sch
@@ -140,7 +188,7 @@ part Q3 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part Q3 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q3 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
-part Q3 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000077 line 341 at 50.8,88.9 rot 0
+part Q3 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000077 line 359 at 50.8,88.9 rot 0
 part Q3 value = text AO3400A @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part Q4 field Mpn1 = AO3400A @ sch rate-5_mosfet_heat.kicad_sch
 part Q4 field Value = AO3400A @ sch rate-5_mosfet_heat.kicad_sch
@@ -149,7 +197,7 @@ part Q4 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part Q4 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q4 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q4 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
-part Q4 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000091 line 376 at 142.24,88.9 rot 0
+part Q4 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000091 line 394 at 142.24,88.9 rot 0
 part Q4 value = text AO3400A @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part Q5 field Mpn1 = AO3400A @ sch rate-5_mosfet_heat.kicad_sch
 part Q5 field Value = AO3400A @ sch rate-5_mosfet_heat.kicad_sch
@@ -158,7 +206,7 @@ part Q5 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part Q5 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q5 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q5 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
-part Q5 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000105 line 411 at 233.68,88.9 rot 0
+part Q5 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000105 line 429 at 233.68,88.9 rot 0
 part Q5 value = text AO3400A @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part Q6 field Value = NMOS @ sch rate-5_mosfet_heat.kicad_sch
 part Q6 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -166,7 +214,7 @@ part Q6 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part Q6 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q6 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q6 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
-part Q6 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000119 line 446 at 325.12,88.9 rot 0
+part Q6 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000119 line 464 at 325.12,88.9 rot 0
 part Q6 value = text NMOS @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part Q7 field Value = AO3400A @ sch rate-5_mosfet_heat.kicad_sch
 part Q7 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -174,7 +222,7 @@ part Q7 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part Q7 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q7 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q7 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
-part Q7 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000133 line 480 at 50.8,124.46 rot 0
+part Q7 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000133 line 498 at 50.8,124.46 rot 0
 part Q7 value = text AO3400A @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part Q8 field Value = AO3400A @ sch rate-5_mosfet_heat.kicad_sch
 part Q8 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -182,15 +230,42 @@ part Q8 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part Q8 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q8 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part Q8 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
-part Q8 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000141 line 498 at 99.06,124.46 rot 0
+part Q8 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000141 line 516 at 99.06,124.46 rot 0
 part Q8 value = text AO3400A @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
+part Q9 field Mpn1 = AO4800 @ sch rate-5_mosfet_heat.kicad_sch
+part Q9 field Value = AO4800 @ sch rate-5_mosfet_heat.kicad_sch
+part Q9 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
+part Q9 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
+part Q9 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
+part Q9 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
+part Q9 lib Transistor_FET:AO4800 sheet / symbol Transistor_FET:AO4800
+part Q9 unit 1 sheet / uuid 65050000-0000-4000-8000-000000001000 line 550 at 50.8,165.1 rot 0
+part Q9 value = text AO4800 @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
+part Q10 field Mpn1 = AO4800 @ sch rate-5_mosfet_heat.kicad_sch
+part Q10 field Value = AO4800 @ sch rate-5_mosfet_heat.kicad_sch
+part Q10 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
+part Q10 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
+part Q10 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
+part Q10 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
+part Q10 lib Transistor_FET:AO4800 sheet / symbol Transistor_FET:AO4800
+part Q10 unit 1 sheet / uuid 65050000-0000-4000-8000-00000000101f line 617 at 187.96,165.1 rot 0
+part Q10 value = text AO4800 @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
+part Q11 field Mpn1 = AO4800 @ sch rate-5_mosfet_heat.kicad_sch
+part Q11 field Value = AO4800 @ sch rate-5_mosfet_heat.kicad_sch
+part Q11 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
+part Q11 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
+part Q11 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
+part Q11 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
+part Q11 lib Transistor_FET:AO4800 sheet / symbol Transistor_FET:AO4800
+part Q11 unit 1 sheet / uuid 65050000-0000-4000-8000-00000000103e line 684 at 325.12,165.1 rot 0
+part Q11 value = text AO4800 @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part R3 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
 part R3 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
 part R3 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part R3 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R3 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000085 line 360 at 96.52,88.9 rot 0
+part R3 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000085 line 378 at 96.52,88.9 rot 0
 part R3 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part R4 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
 part R4 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -198,7 +273,7 @@ part R4 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part R4 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R4 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R4 lib Device:R sheet / symbol Device:R
-part R4 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000099 line 395 at 187.96,88.9 rot 0
+part R4 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000099 line 413 at 187.96,88.9 rot 0
 part R4 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part R5 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
 part R5 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -206,7 +281,7 @@ part R5 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part R5 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R5 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R5 lib Device:R sheet / symbol Device:R
-part R5 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000113 line 430 at 279.4,88.9 rot 0
+part R5 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000113 line 448 at 279.4,88.9 rot 0
 part R5 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part R6 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
 part R6 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -214,7 +289,7 @@ part R6 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part R6 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R6 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R6 lib Device:R sheet / symbol Device:R
-part R6 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000127 line 464 at 370.84,88.9 rot 0
+part R6 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000127 line 482 at 370.84,88.9 rot 0
 part R6 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part R7 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
 part R7 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -222,8 +297,56 @@ part R7 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part R7 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R7 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part R7 lib Device:R sheet / symbol Device:R
-part R7 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000149 line 516 at 147.32,124.46 rot 0
+part R7 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000149 line 534 at 147.32,124.46 rot 0
 part R7 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
+part R8 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
+part R8 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
+part R8 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
+part R8 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R8 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid 65050000-0000-4000-8000-000000001013 line 585 at 96.52,165.1 rot 0
+part R8 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
+part R9 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
+part R9 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
+part R9 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
+part R9 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R9 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid 65050000-0000-4000-8000-000000001019 line 601 at 142.24,165.1 rot 0
+part R9 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
+part R10 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
+part R10 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
+part R10 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
+part R10 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R10 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 65050000-0000-4000-8000-000000001032 line 652 at 233.68,165.1 rot 0
+part R10 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
+part R11 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
+part R11 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
+part R11 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
+part R11 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R11 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 65050000-0000-4000-8000-000000001038 line 668 at 279.4,165.1 rot 0
+part R11 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
+part R12 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
+part R12 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
+part R12 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
+part R12 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R12 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 65050000-0000-4000-8000-000000001051 line 719 at 370.84,165.1 rot 0
+part R12 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
+part R13 field Value = 3R @ sch rate-5_mosfet_heat.kicad_sch
+part R13 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
+part R13 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
+part R13 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R13 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid 65050000-0000-4000-8000-000000001057 line 735 at 50.8,208.28 rot 0
+part R13 value = qty 3 ohm @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part U1 field Mpn1 = STM32G474RET6 @ sch rate-5_mosfet_heat.kicad_sch
 part U1 field Value = STM32G474RET6 @ sch rate-5_mosfet_heat.kicad_sch
 part U1 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -231,7 +354,7 @@ part U1 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part U1 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part U1 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part U1 lib MCU_Test:MCU_Ports sheet / symbol MCU_Test:MCU_Ports
-part U1 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000022 line 208 at 187.96,50.8 rot 0
+part U1 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000022 line 226 at 187.96,50.8 rot 0
 part U1 value = text STM32G474RET6 @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part U2 field Value = LOAD @ sch rate-5_mosfet_heat.kicad_sch
 part U2 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -239,7 +362,7 @@ part U2 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part U2 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part U2 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part U2 lib Test:Load sheet / symbol Test:Load
-part U2 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000054 line 272 at 279.4,50.8 rot 0
+part U2 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000054 line 290 at 279.4,50.8 rot 0
 part U2 value = text LOAD @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 part U3 field Value = LOAD @ sch rate-5_mosfet_heat.kicad_sch
 part U3 flag dnp = no @ sch rate-5_mosfet_heat.kicad_sch
@@ -247,7 +370,7 @@ part U3 flag exclude_from_sim = no @ sch rate-5_mosfet_heat.kicad_sch
 part U3 flag in_bom = yes @ sch rate-5_mosfet_heat.kicad_sch
 part U3 flag on_board = yes @ sch rate-5_mosfet_heat.kicad_sch
 part U3 lib Test:Load sheet / symbol Test:Load
-part U3 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000070 line 319 at 370.84,50.8 rot 0
+part U3 unit 1 sheet / uuid 65050000-0000-4000-8000-000000000070 line 337 at 370.84,50.8 rot 0
 part U3 value = text LOAD @ sch rate-5_mosfet_heat.kicad_sch note "from the Value field"
 pin J1 1 name Pin_1 unit 1 net +3V3
 pin J1 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
@@ -309,6 +432,54 @@ pin Q8 2 name S unit 1 net GND
 pin Q8 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
 pin Q8 3 name D unit 1 net /DRAIN7
 pin Q8 3 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q9 1 name S2 unit 1 net GND
+pin Q9 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q9 2 name G2 unit 1 net /GATE4
+pin Q9 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q9 3 name S1 unit 1 net GND
+pin Q9 3 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q9 4 name G1 unit 1 net /GATE3
+pin Q9 4 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q9 5 name D1 unit 1 net /DRAIN8
+pin Q9 5 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q9 6 name D1 unit 1 net /DRAIN8
+pin Q9 6 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q9 7 name D2 unit 1 net /DRAIN9
+pin Q9 7 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q9 8 name D2 unit 1 net /DRAIN9
+pin Q9 8 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q10 1 name S2 unit 1 net GND
+pin Q10 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q10 2 name G2 unit 1 net /GATE4
+pin Q10 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q10 3 name S1 unit 1 net GND
+pin Q10 3 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q10 4 name G1 unit 1 net /GATE3
+pin Q10 4 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q10 5 name D1 unit 1 net /DRAIN10
+pin Q10 5 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q10 6 name D1 unit 1 net /DRAIN10
+pin Q10 6 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q10 7 name D2 unit 1 net /DRAIN11
+pin Q10 7 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q10 8 name D2 unit 1 net /DRAIN11
+pin Q10 8 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q11 1 name S2 unit 1 net GND
+pin Q11 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q11 2 name G2 unit 1 net /GATE5
+pin Q11 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q11 3 name S1 unit 1 net GND
+pin Q11 3 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q11 4 name G1 unit 1 net /GATE5
+pin Q11 4 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q11 5 name D1 unit 1 net /DRAIN12
+pin Q11 5 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q11 6 name D1 unit 1 net /DRAIN12
+pin Q11 6 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q11 7 name D2 unit 1 net /DRAIN13
+pin Q11 7 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin Q11 8 name D2 unit 1 net /DRAIN13
+pin Q11 8 type = passive @ sch rate-5_mosfet_heat.kicad_sch
 pin R3 1 name "" unit 1 net +12V
 pin R3 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
 pin R3 2 name "" unit 1 net /DRAIN3
@@ -329,6 +500,30 @@ pin R7 1 name "" unit 1 net +12V
 pin R7 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
 pin R7 2 name "" unit 1 net /DRAIN7
 pin R7 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R8 1 name "" unit 1 net +12V
+pin R8 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R8 2 name "" unit 1 net /DRAIN8
+pin R8 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R9 1 name "" unit 1 net +12V
+pin R9 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R9 2 name "" unit 1 net /DRAIN9
+pin R9 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R10 1 name "" unit 1 net +12V
+pin R10 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R10 2 name "" unit 1 net /DRAIN10
+pin R10 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R11 1 name "" unit 1 net +12V
+pin R11 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R11 2 name "" unit 1 net /DRAIN11
+pin R11 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R12 1 name "" unit 1 net +12V
+pin R12 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R12 2 name "" unit 1 net /DRAIN12
+pin R12 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R13 1 name "" unit 1 net +12V
+pin R13 1 type = passive @ sch rate-5_mosfet_heat.kicad_sch
+pin R13 2 name "" unit 1 net /DRAIN13
+pin R13 2 type = passive @ sch rate-5_mosfet_heat.kicad_sch
 pin U1 1 name VDD unit 1 net +3V3
 pin U1 1 type = power_in @ sch rate-5_mosfet_heat.kicad_sch
 pin U1 2 name VSS unit 1 net GND
@@ -419,6 +614,20 @@ symbol Test:Load hash b34e5b682d74c582
 symbol Test:Load pin 1 unit 1 body 1 name VDD type power_in style line
 symbol Test:Load pin 2 unit 1 body 1 name GND type power_in style line
 symbol Test:Load units 1
+symbol Transistor_FET:AO4800 description "Dual N-Channel MOSFET, 30V, 6.9A, SOIC-8"
+symbol Transistor_FET:AO4800 field Description "Dual N-Channel MOSFET, 30V, 6.9A, SOIC-8"
+symbol Transistor_FET:AO4800 field Reference Q
+symbol Transistor_FET:AO4800 field Value AO4800
+symbol Transistor_FET:AO4800 hash af46ef30e1efd555
+symbol Transistor_FET:AO4800 pin 1 unit 1 body 1 name S2 type passive style line
+symbol Transistor_FET:AO4800 pin 2 unit 1 body 1 name G2 type passive style line
+symbol Transistor_FET:AO4800 pin 3 unit 1 body 1 name S1 type passive style line
+symbol Transistor_FET:AO4800 pin 4 unit 1 body 1 name G1 type passive style line
+symbol Transistor_FET:AO4800 pin 5 unit 1 body 1 name D1 type passive style line
+symbol Transistor_FET:AO4800 pin 6 unit 1 body 1 name D1 type passive style line
+symbol Transistor_FET:AO4800 pin 7 unit 1 body 1 name D2 type passive style line
+symbol Transistor_FET:AO4800 pin 8 unit 1 body 1 name D2 type passive style line
+symbol Transistor_FET:AO4800 units 1
 symbol power:+3V3 description "Power symbol +3V3"
 symbol power:+3V3 field Description "Power symbol +3V3"
 symbol power:+3V3 field Reference "#PWR"

@@ -57,8 +57,52 @@ check = "DBG-18"
 subjects = ["net /SCL_5B", "net /SDA_5B"]
 
 [[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_6", "net /SDA_6"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_60", "net /SDA_60"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_61", "net /SDA_61"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_62", "net /SDA_62"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_6A", "net /SDA_6A"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_6C", "net /SDA_6C"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_6D", "net /SDA_6D"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_70", "net /SDA_70"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_71", "net /SDA_71"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_7A", "net /SDA_7A"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_7C", "net /SDA_7C"]
+
+[[finding]]
 check = "DBG-3"
-subjects = ["part U10"]
+subjects = ["part U10", "part U19"]
 
 [[finding]]
 check = "DBG-4"
@@ -67,6 +111,22 @@ subjects = ["net +3V3"]
 [[finding]]
 check = "DBG-7"
 subjects = ["net +3V3", "pin U1.5"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U11.5"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U13.5"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U15.5"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U16.5"]
 
 [[finding]]
 check = "DBG-7"
@@ -99,6 +159,14 @@ subjects = ["net +3V3"]
 [[finding]]
 check = "I2C-13"
 subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "I2C-13"
+subjects = ["part U11", "part U13"]
+
+[[finding]]
+check = "I2C-13"
+subjects = ["part U11", "part U14"]
 
 [[finding]]
 check = "I2C-13"
@@ -183,6 +251,61 @@ cause = "DBG-18"
 
 [[finding]]
 check = "TEST-5"
+subjects = ["net /SCL_6"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_60"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_61"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_62"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_6A"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_6C"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_6D"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_70"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_71"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_7A"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_7C"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
 subjects = ["net /SDA_1"]
 cause = "DBG-18"
 
@@ -240,3 +363,63 @@ cause = "DBG-18"
 check = "TEST-5"
 subjects = ["net /SDA_5B"]
 cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_6"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_60"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_61"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_62"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_6A"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_6C"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_6D"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_70"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_71"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_7A"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_7C"]
+cause = "DBG-18"
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U18", "pin U18.8", "pin U18.9"]
+also = ["TEST-1"]

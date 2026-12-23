@@ -10,7 +10,7 @@ use erc_analysis::divider::{Divider, Leg};
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, PinUse};
-use erc_analysis::power::{NameRole, RailKind, name_voltage, read_name};
+use erc_analysis::power::{NameRole, RailKind, name_voltage, name_voltage_fact, read_name};
 use erc_analysis::power_tree::{Converter, ConverterKind, VoltageBy};
 use erc_analysis::value::format_si;
 use erc_model::{NetId, PartId, Provenance, Unit};
@@ -441,17 +441,18 @@ fn finding<'c, 'a>(
         .finding(&META)
         .nets(nets.iter().map(|(net, _)| *net))
         .fix("a name that says what the net is and no voltage (VBUS_SW, VBAT, VIN), on the net and the silkscreen, and parts rated for the full range");
-    for (net, volts) in nets {
+    for (net, _) in nets {
         let name = &cx.board().net(*net).name;
+        let Some(by_name) = name_voltage_fact(name, false) else {
+            continue;
+        };
         f = f
             .fact(
                 format!("{name} voltage by name"),
-                format_si(*volts, Unit::Volt),
-                Provenance::Derived {
-                    rule: "voltage from the net name".into(),
-                },
+                format_si(by_name.value, Unit::Volt),
+                by_name.source,
             )
-            .input(format!("{name}.name"), volts);
+            .input(format!("{name}.name"), by_name.value);
     }
     f
 }

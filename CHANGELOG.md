@@ -14,6 +14,81 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Changed
 
 - The agent skills cover `berc net`, `berc part`, `berc calc`, `berc arrange` and `berc usage`, and the develop skill names `better_erc_review`, `proto/` and the nextest test run.
+## [0.21.0] - 2026-12-24
+
+### Added
+
+- `LVL-12`: Direction pins that several channels share are read, from the part database.
+- `HS-8`: Protection parts on one line are added up and compared with the limit together.
+- `ETH-14`: A strap that the PHY needs, such as RX_CTRL of the DP83867, without a resistor is reported.
+- `USB-13`: A pin behind several resistors in series from VBUS is judged.
+- `RAIL-3`: Reports linked boards that name one joined net for different voltages.
+- `RAIL-3`: Reads the output voltage of TPS7A02, MCP1825, AP7361C, LP2985, SPX3819 and OKI-78SR part numbers.
+- `BKF-4`: Reports a power-path MOSFET with source and drain swapped.
+- `PIN-12`: `trickle_charge = true` on a net states a battery charged through a diode on purpose.
+- `DRV-1`, `DRV-10`, `DRV-20`, `DRV-21`: Judge a MOSFET with a current-sense resistor in its source.
+- `NET-13`: A test compares each test schematic with itself split over two linked boards.
+- `DRAW-58`: A finding carries the nets that its message names.
+- `CONN-21`: Linked boards whose mated pins join two different signals, or a signal and ground, are reported.
+- `VIEW-10`: The Boards view marks mated pins that join two different signals, or a signal and ground, in amber.
+- `NET-13`: `SystemMap::members` lists every board's net behind a joined net.
+- `DBG-5`: Outputs named `OCP` are fault outputs; the pin key `fault_output` in the part data adds or removes one.
+- `RATE-3`: Parallel shunts in series with a supply are judged.
+- `RATE-22`: Zeners in series are judged.
+- `RATE-5`: The heat of two low-side MOSFETs in one package is added up.
+- `LIB-10`: An exposed pad on the ground of the other isolated side is reported.
+- `CONN-1`: Lines are followed through series diodes, and D-sub connectors are known.
+- `CONN-6`, `CONN-11`: The return currents of a connector's supplies are added up; redundant supplies count once.
+- `RF-1`, `RF-2`: The antenna path goes on through a coaxial switch connector in line with it.
+- `RF-5`: Amplifier enables named PWDN, SHDN and VENABLE are read.
+- `LIB-18`: Makers' package names such as `S-PX2QFN-14` and `PG-TDSON-8` are read.
+- `DRAW-23`, `BOM-13`: DNI, NOPOP and `not fitted` are read as not fitted.
+- `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pins that state SCL and SDA.
+
+### Changed
+
+- `NET-5`: A name such as `DATA_5V` makes a rail only when something on the net is a supply.
+- `NET-13`: A joined rail takes its voltage from the first linked board that names one; the inspector shows which.
+- `RAIL-9`, `RAIL-25`: A `+5V` net that only a diode feeds from VBUS counts as VBUS less the diode's drop.
+- `DRV-4`: An ideal-diode controller has 10 ms to charge its gates (`ideal_diode_turn_on_max`).
+- `ANA-18`: A capacitor below 100 pF (`capacitor_min`) no longer counts as a filter.
+- `VIEW-42`: The page of MCU pins and the checks read ROM bootloader pins from one module.
+- `CONN-13`, `CONN-14`: Messages write a linked board's connector as `pump/J1`, like everywhere else.
+- `TOOL-6`: Opening a project in the app analyses its boards once instead of twice.
+- `TOOL-6`: Files picked together, such as an Altium schematic and its board, are not imported again while unchanged.
+- `I2C-8`, `I2C-21`: The capacitance behind a pass-transistor translator counts.
+- `I2C-13`: Raised lows are followed through the channels of a multiplexer.
+- `RATE-26`: The ripple heat of hybrid capacitors counts; they age like wet electrolytics.
+- `PAS-12`, `RATE-27`, `RATE-30`: The full swing of an inverting buck is used.
+- `RATE-25`: The ripple current is taken at the worst input voltage of the range.
+- `DEC-2`, `DEC-3`, `DEC-5`: A capacitor to the ground of the other isolated side no longer counts.
+
+### Fixed
+
+- `BOM-1`: A polarized capacitor and a non-polarized one are no longer paired.
+- `DBG-7`: EN of an inverting buck on its own ground, the negative output, is no longer reported.
+- `IMP-13`: Sheets in files outside the project's folder (`../shared/usb.kicad_sch`) are read.
+- `SER-9`, `SER-11`: RS-485 parts with pins named `D+` and `D-` are read.
+- `SER-20`: A connector whose mark says RS485 is not taken for RS-232.
+- `USB-6`: A Power Delivery source alone on its supply needs 10 µF, not 120 µF.
+- `USB-1`: A CC line that runs on to another connector is not reported.
+- `LIB-3`: MOSFET pins named S1, G1, D1 of a dual part are accepted.
+- `NET-28`: Pins `D+` and `D-` of an RS-485 transceiver are read as its bus lines, not as USB.
+- `NET-10`: Parallel elements of a resistor array or dual MOSFET count each, a four-terminal shunt once.
+- `I2C-8`: No pull-up is suggested that a device cannot pull low.
+- `I2C-1`: Pull-ups switched from one rail, and those behind a tie that crosses SCL and SDA, are accepted.
+- `CLK-10`: An ANTI_TAMP pin is not taken for an antenna.
+- `CLK-1`: A 32 kHz crystal does not count as the clock of USB or CAN.
+- `CONN-3`: `D+` and `D-` are read as the bus lines of RS-485 transceivers.
+- `NET-13`: Parts of linked boards are classed by their own designator, not by the board's name.
+- `NET-13`: Checks over a board link no longer count the mated connector as a part on the net.
+- `NET-13`: Differential pairs are found on nets joined over a board link.
+- `IO-1`: Antennas are no longer reported as floating inputs.
+- `BOOT-6`: On linked boards a mated connector alone is no way out for the bootloader.
+- `WIRE-14`: The ground pin of an inverting buck on its negative output is not reported.
+- `LVL-7`: Isolators and isolated transceivers with one supply per side are no longer reported.
+- `IO-1`: Inputs driven through a resistor array, four-terminal shunt, thermistor or fuse no longer count as floating.
+- `IO-6`, `IO-10`: A connector behind a shunt's sense pin or an array element is found.
 
 ## [0.20.1] - 2026-12-23
 

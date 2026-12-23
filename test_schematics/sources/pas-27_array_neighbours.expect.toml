@@ -74,19 +74,6 @@ check = "DRV-7"
 subjects = ["net /SW_U3", "part U3"]
 
 [[finding]]
-check = "IO-1"
-subjects = ["net /FB2", "pin U2.4"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /FB3", "pin U3.4"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /NRST", "pin U1.3"]
-cause = "CLK-5"
-
-[[finding]]
 check = "NAME-13"
 subjects = ["net +1V6"]
 

@@ -1,6 +1,10 @@
 # What better_erc finds on usb-13_vbus_sense.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
+check = "BOM-1"
+subjects = ["part R41", "part R61", "part R71", "part R91", "part R92"]
+
+[[finding]]
 check = "BOM-14"
 subjects = ["board usb-13_vbus_sense"]
 
@@ -61,6 +65,14 @@ check = "DBG-4"
 subjects = ["net /VBUS_7"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_9"]
+
+[[finding]]
 check = "DEC-1"
 subjects = ["net +3V3"]
 
@@ -85,12 +97,20 @@ check = "NAME-3"
 subjects = ["net /VBUS_7", "part J7"]
 
 [[finding]]
-check = "NAME-5"
-subjects = ["part R22", "part R41", "part R42", "part R61", "part R71"]
+check = "NAME-3"
+subjects = ["net /VBUS_8", "part J8"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /VBUS_9", "part J9"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part U21", "part U7"]
+subjects = ["part R22", "part R41", "part R42", "part R61", "part R71", "part R81", "part R82", "part R91"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part U21", "part U9"]
 
 [[finding]]
 check = "RAIL-19"
@@ -140,6 +160,14 @@ subjects = ["net /VBUS_7"]
 
 [[finding]]
 check = "TEST-4"
+subjects = ["net /VBUS_8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_9"]
+
+[[finding]]
+check = "TEST-4"
 subjects = ["net GND"]
 
 [[finding]]
@@ -170,6 +198,10 @@ subjects = ["part J6", "pin J6.B5"]
 check = "USB-13"
 subjects = ["net /SENSE_2", "pin U2.2"]
 confidence = "estimate"
+
+[[finding]]
+check = "USB-13"
+subjects = ["net /SENSE_8", "pin U8.14"]
 
 [[finding]]
 check = "USB-13"
@@ -211,3 +243,11 @@ subjects = ["part J6", "pin J6.A5", "pin J6.A6", "pin J6.A7", "pin J6.A8", "pin 
 [[finding]]
 check = "WIRE-8"
 subjects = ["part J7", "pin J7.2", "pin J7.3", "pin J7.4"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part J8", "pin J8.2", "pin J8.3", "pin J8.4"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part J9", "pin J9.2", "pin J9.3", "pin J9.4"]

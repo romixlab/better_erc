@@ -19,7 +19,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 
 | Table | What it holds |
 |---|---|
-| `[nets]` | the voltage, current, kind, speed, sleep level, and impedance of a net |
+| `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
 | `[power_states]` | states of the product that the schematic does not tell, such as sleep: the rails that are off and the voltages that differ |
 | `[intent]` | what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
 | `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
@@ -78,8 +78,9 @@ impedance = "90 Ω"
 | `speed` | the clock or bit rate of the signal: a number in hertz, or a text such as `"400k"`, `"5 MHz"`, or `"2 Mbit/s"` |
 | `sleep` | `low` or `high`: the level the net is held at while the design sleeps |
 | `impedance` | the controlled impedance of the trace: a number in ohms, or a text such as `"50 Ω"`. For a line of a differential pair, the impedance of the pair |
+| `trickle_charge` | `true` on the net of a battery that another supply charges on purpose with no charger, such as through a diode and a resistor |
 
-A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a sleep level, an impedance, or the kind `analog` does not make a net a rail.
+A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a sleep level, an impedance, a trickle charge, or the kind `analog` does not make a net a rail.
 
 In a text, `M` is mega and `m` is milli. A speed below 1 Hz is refused, so `"5m"` written for `"5M"` does not pass unnoticed.
 

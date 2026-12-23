@@ -56,6 +56,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `eth-2_rgmii_delay`
 
+<div class="berc-sheet" markdown>
+![The test schematic eth-2_rgmii_delay](../../assets/schematics/eth-2_rgmii_delay.svg#only-light){ width="2806" }
+![The test schematic eth-2_rgmii_delay](../../assets/schematics/eth-2_rgmii_delay-dark.svg#only-dark){ width="2806" }
+</div>
+
 ```text
   warning    ETH-2 #q9q     RGMII link of U1: the MAC delays the transmit clock and the PHY adds 2 ns more and the MAC delays the receive clock and the PHY adds 2 ns more. The receiver wants its clock 1 to 2.6 ns after the data
                             part U1

@@ -1,6 +1,6 @@
 //! `IO` - default states and pulls: inputs nothing drives, buttons and their pulls, gates and open-drain outputs
-//! without a pull, pull-ups and pull-downs on one net; on the pin types of the symbols, [`erc_analysis::pull`]
-//! and the probe access of [`erc_analysis::access`]
+//! without a pull, pull-ups and pull-downs on one net; on the pin types of the symbols, [`erc_analysis::pull`],
+//! [`erc_analysis::conduction`] and the probe access of [`erc_analysis::access`]
 
 mod io_1;
 mod io_10;
@@ -21,7 +21,9 @@ mod io_9;
 pub(crate) mod io_levels;
 
 use crate::Ctx;
-use erc_analysis::access::series_neighbours;
+use crate::rf::rf_ports::is_antenna;
+use erc_analysis::access::{access_pins, series_neighbours};
+use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
 use erc_analysis::pull::{Pulls, pulls};
@@ -65,10 +67,25 @@ pub(crate) fn drives(cx: &Ctx, pin: PinId) -> bool {
     }
 }
 
+/// Whether a channel gives one of its nets the level of the other: a resistor, winding, ferrite, short or fuse, and a
+/// transistor or switch, which can be on
+fn carries_level(element: Element) -> bool {
+    matches!(
+        element,
+        Element::Resistor(_)
+            | Element::Inductor
+            | Element::Ferrite
+            | Element::Short
+            | Element::Fuse
+            | Element::Transistor { .. }
+            | Element::Switch
+    )
+}
+
 /// The nets something can set the level of: rails and grounds, nets with a [`drives`] pin, and, until nothing
-/// changes, nets a fitted resistor, inductor, ferrite, jumper, net tie or crystal (its pins off the grounds) joins
-/// to a driven net, or a
-/// transistor's channel or a switch connects to one (a FET's drain and source, a BJT's collector and emitter)
+/// changes, nets that a channel of a fitted part ([`carries_level`]) or a crystal (its pins off the grounds) joins
+/// to a driven net. A switch or transistor whose channels the conduction graph does not pair joins all its nets, or
+/// its drain and source or collector and emitter.
 pub(crate) fn driven_nets(cx: &Ctx) -> BTreeSet<NetId> {
     let b = cx.board();
     let power = cx.power();
@@ -76,43 +93,46 @@ pub(crate) fn driven_nets(cx: &Ctx) -> BTreeSet<NetId> {
         .map(NetId::from_index)
         .filter(|n| power.is_power_net(*n) || net_pins(b, *n).any(|p| drives(cx, p)))
         .collect();
-    // Each conducting part with the groups of its nets that it joins
+    // The groups of nets that one channel or part joins
     let mut joins: Vec<Vec<NetId>> = Vec::new();
+    let mut paired: BTreeSet<PartId> = BTreeSet::new();
+    for edge in &cx.conduction().edges {
+        if carries_level(edge.element) {
+            joins.push(vec![edge.a, edge.b]);
+            paired.insert(edge.part);
+        }
+    }
     for part in cx.view().fitted_components() {
         let class = cx.classes().get(part);
-        let nets_of = |names: &[&str]| -> Vec<NetId> {
+        let nets_of = |wanted: &dyn Fn(&str) -> bool| -> Vec<NetId> {
             b.part(part)
                 .pins
                 .iter()
                 .map(|p| b.pin(*p))
-                .filter(|p| names.iter().any(|n| p.name.eq_ignore_ascii_case(n)))
+                .filter(|p| wanted(&p.name))
                 .filter_map(|p| p.net)
                 .collect()
         };
-        let all: Vec<NetId> = b
-            .part(part)
-            .pins
-            .iter()
-            .filter_map(|p| b.pin(*p).net)
-            .collect();
-        if (class.is_resistor() || class.is_dc_tie() || class == erc_model::PartClass::Inductor)
-            && b.part(part).pins.len() == 2
-        {
-            joins.push(all);
-        } else if class == erc_model::PartClass::Crystal {
+        let named = |names: &[&str]| {
+            nets_of(&|name: &str| names.iter().any(|n| name.eq_ignore_ascii_case(n)))
+        };
+        let group = if class == PartClass::Crystal {
             // The oscillator drives one side through the crystal; case pads on a ground are no path
-            joins.push(
-                all.into_iter()
-                    .filter(|n| !power.is_power_net(*n))
-                    .collect(),
-            );
+            let mut nets = nets_of(&|_: &str| true);
+            nets.retain(|n| !power.is_power_net(*n));
+            nets
+        } else if paired.contains(&part) {
+            Vec::new()
         } else if class.is_mosfet() {
-            joins.push(nets_of(&["S", "SOURCE", "D", "DRAIN"]));
+            named(&["S", "SOURCE", "D", "DRAIN"])
         } else if class.is_bjt() {
-            joins.push(nets_of(&["C", "COLLECTOR", "E", "EMITTER"]));
+            named(&["C", "COLLECTOR", "E", "EMITTER"])
         } else if class.is_switch() {
-            joins.push(all);
-        }
+            nets_of(&|_: &str| true)
+        } else {
+            Vec::new()
+        };
+        joins.push(group);
     }
     loop {
         let before = driven.len();
@@ -127,15 +147,42 @@ pub(crate) fn driven_nets(cx: &Ctx) -> BTreeSet<NetId> {
     }
 }
 
+/// The connector and test point pins on `net` or one series element away: a resistor (an element of an array too),
+/// a ferrite, a net tie, a jumper, or the short from a shunt's sense pin to its current pin. A far side on a rail or
+/// ground is a pull, not a way out.
+pub(crate) fn outside_pins(cx: &Ctx, net: NetId) -> Vec<PinId> {
+    let mut nets = BTreeSet::from([net]);
+    for edge in cx.conduction().edges_at(net) {
+        let series = match edge.element {
+            Element::Resistor(_) | Element::Ferrite | Element::Short => true,
+            // An open jumper is there to be closed
+            Element::Switch => cx.classes().get(edge.part) == PartClass::Jumper,
+            _ => false,
+        };
+        let far = edge.far(net);
+        if series && !cx.power().is_power_net(far) {
+            nets.insert(far);
+        }
+    }
+    let pins: BTreeSet<PinId> = nets
+        .into_iter()
+        .flat_map(|n| access_pins(cx.view(), cx.classes(), n))
+        .collect();
+    pins.into_iter().collect()
+}
+
 /// The input pins (pin type `input`) of fitted parts on nets nothing drives, by net; a pin with a no-connect flag
 /// is left out (the designer says so on purpose), and so are pins the part itself drives through what is fitted
 /// there: a regulator's bootstrap pin with a capacitor, and a soft-start, compensation, setting or internal
-/// supply pin with a capacitor or resistor
+/// supply pin with a capacitor or resistor. An antenna is no input, though KiCad types its pin as one.
 pub(crate) fn undriven_inputs(cx: &Ctx) -> BTreeMap<NetId, Vec<PinId>> {
     let b = cx.board();
     let driven = driven_nets(cx);
     let mut out: BTreeMap<NetId, Vec<PinId>> = BTreeMap::new();
     for part in cx.view().fitted_components() {
+        if is_antenna(cx, part) {
+            continue;
+        }
         for pin in &b.part(part).pins {
             let p = b.pin(*pin);
             if p.etype.get() != Some(&EcadPinType::Input) || p.no_connect {

@@ -115,20 +115,18 @@ fn power(word: &str, about: &str) -> Row {
     Row::new("Power", word).tooltip(about)
 }
 
-/// A clash however it is plugged is trouble, one that a turn makes or cures a warning
+/// A clash however it is plugged is trouble; one that a turn makes or cures, and a mismatch, a warning
 fn state(link: &Link) -> State {
     let clash = |way: &super::query::Way| {
         let name = way
             .name
             .as_deref()
             .map_or(String::new(), |n| format!("{n}: "));
-        match way.clashes {
-            0 => format!("{name}no clash"),
-            n => format!("{name}{}", super::pins_clash(n)),
-        }
+        format!("{name}{}", way.summary())
     };
     let why = link.ways.iter().map(clash).collect::<Vec<_>>().join("; ");
     match link.ways.iter().filter(|w| w.clashes > 0).count() {
+        0 if link.ways.iter().any(|w| w.mismatches > 0) => State::warning("mismatch", why),
         0 => State::Ready,
         n if n == link.ways.len() => State::trouble("clash", why),
         _ => State::warning("clash", why),

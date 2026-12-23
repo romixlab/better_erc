@@ -89,32 +89,50 @@ struct Unknown;
 
 struct Walk<'c, 'a> {
     cx: &'c Ctx<'a>,
+    /// The diodes whose surroundings are read, and the net at their other end
+    own: &'c [&'c Edge],
+    other_end: NetId,
     toward: Toward,
     channels: Channels,
     seen: BTreeSet<NetId>,
 }
 
-/// The network behind the end of `diode` at `net`; `None` when nothing holds the net, or something on the way has no
-/// known voltage or resistance. Loads are left out: they only take current away.
+/// The two ends of a diode, or of several in series: the net of the first at its `a`, of the last at its `b`
+fn ends(own: &[&Edge]) -> Option<(NetId, NetId)> {
+    Some((own.first()?.a, own.last()?.b))
+}
+
+/// The network behind the end at `net` of a diode, or of several in series given from the lowest up; `None` when
+/// nothing holds the net, or something on the way has no known voltage or resistance. Loads are left out: they only
+/// take current away.
 pub(crate) fn behind(
     cx: &Ctx,
-    diode: &Edge,
+    own: &[&Edge],
     net: NetId,
     toward: Toward,
     channels: Channels,
 ) -> Option<Behind> {
+    let (a, b) = ends(own)?;
+    let other_end = if net == a { b } else { a };
     let mut walk = Walk {
         cx,
+        own,
+        other_end,
         toward,
         channels,
-        seen: BTreeSet::from([diode.far(net)]),
+        seen: BTreeSet::from([other_end]),
     };
-    walk.node(net, diode, 0).ok().flatten()
+    walk.node(net, None, 0).ok().flatten()
 }
 
 impl Walk<'_, '_> {
-    /// The network at `net`, entered through `from`; `Ok(None)` when nothing holds it
-    fn node(&mut self, net: NetId, from: &Edge, depth: usize) -> Result<Option<Behind>, Unknown> {
+    /// The network at `net`, entered through `from`, `None` at the diode; `Ok(None)` when nothing holds it
+    fn node(
+        &mut self,
+        net: NetId,
+        from: Option<&Edge>,
+        depth: usize,
+    ) -> Result<Option<Behind>, Unknown> {
         let cx = self.cx;
         let power = cx.power();
         if power.switching_nodes.contains(&net) {
@@ -133,8 +151,12 @@ impl Walk<'_, '_> {
         }
         let mut branches = Vec::new();
         for edge in cx.conduction().edges_at(net) {
-            // What joins the diode's two ends directly is `beside`'s
-            if edge == from || (depth == 0 && edge.far(net) == from.far(net)) {
+            let passed = match from {
+                Some(from) => edge == from,
+                // What joins the diode's two ends directly is `beside`'s
+                None => self.own.contains(&edge) || edge.far(net) == self.other_end,
+            };
+            if passed {
                 continue;
             }
             branches.extend(self.branch(net, edge, depth)?);
@@ -192,7 +214,7 @@ impl Walk<'_, '_> {
                 return Err(Unknown);
             }
         };
-        let mut behind = self.node(far, edge, depth + 1)?;
+        let mut behind = self.node(far, Some(edge), depth + 1)?;
         if let Some(b) = &mut behind {
             b.ohms += ohms;
             b.volts += volts;
@@ -267,18 +289,20 @@ pub(crate) struct Beside {
     pub other_way: bool,
 }
 
-/// What joins the diode's two nets beside it; `None` when a part among it has no known resistance
-pub(crate) fn beside(cx: &Ctx, diode: &Edge) -> Option<Beside> {
+/// What joins the two ends of a diode, or of several in series, beside them; `None` when a part among it has no known
+/// resistance
+pub(crate) fn beside(cx: &Ctx, own: &[&Edge]) -> Option<Beside> {
+    let (a, b) = ends(own)?;
     let mut out = Beside::default();
     let across = cx
         .conduction()
-        .edges_at(diode.a)
-        .filter(|e| *e != diode && e.far(diode.a) == diode.b);
+        .edges_at(a)
+        .filter(|e| !own.contains(e) && e.far(a) == b);
     for edge in across {
         match edge.element {
             Element::Resistor(Some(ohms)) if ohms > 0.0 => out.siemens += ohms.recip(),
             Element::Diode | Element::Zener | Element::BodyDiode => {
-                if edge.a == diode.a {
+                if edge.a == a {
                     out.same_way = true;
                 } else {
                     out.other_way = true;

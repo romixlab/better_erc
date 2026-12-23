@@ -37,6 +37,10 @@ check = "DRV-20"
 subjects = ["net /GATE4", "part Q4"]
 
 [[finding]]
+check = "DRV-20"
+subjects = ["net /GATE6", "part Q6"]
+
+[[finding]]
 check = "DRV-5"
 subjects = ["net /GATE3", "part Q3"]
 
@@ -51,6 +55,14 @@ subjects = ["net /COIL2", "part K2"]
 [[finding]]
 check = "DRV-9"
 subjects = ["net /COIL5", "part K3"]
+
+[[finding]]
+check = "DRV-9"
+subjects = ["net /COIL6", "part K4"]
+
+[[finding]]
+check = "DRV-9"
+subjects = ["net /COIL7", "part K5"]
 
 [[finding]]
 check = "IO-11"
@@ -71,6 +83,14 @@ subjects = ["net /GATE4", "part Q4"]
 [[finding]]
 check = "IO-11"
 subjects = ["net /GATE5", "part Q5"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE6", "part Q6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE7", "part Q7"]
 
 [[finding]]
 check = "NAME-13"

@@ -82,12 +82,16 @@ inventory::submit!(Registered(&Rail25));
 mod tests {
     #[test]
     fn inputs_below_the_minimum() {
-        // U1 on a battery down to 3 V, U2 on VBUS or +12V behind a diode each. Right: U3 on +12V, U4 with a lower
-        // minimum on the battery, U5 on +5V behind a diode
+        // U1 on a battery down to 3 V, U2 on VBUS or +12V behind a diode each, U6 on a +5V_U that a diode
+        // feeds from VBUS. Right: U3 on +12V, U4 with a lower minimum on the battery, U5 on +5V behind a diode
         let found = crate::testing::fingerprints(&super::Rail25, "rail-25_low_input");
         assert_eq!(
             found,
-            ["RAIL-25:net VBAT|part U1", "RAIL-25:net VIN_SYS|part U2"],
+            [
+                "RAIL-25:net +5V_U|part U6",
+                "RAIL-25:net VBAT|part U1",
+                "RAIL-25:net VIN_SYS|part U2"
+            ],
             "{found:?}"
         );
     }
