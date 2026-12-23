@@ -644,6 +644,8 @@ fn connector_kind(t: &Text) -> Option<ConnectorKind> {
             || t.any(&["sd card", "microsd", "micro sd", "card socket"])
         {
             K::Card
+        } else if t.any(&["d-sub", "dsub", "sub-d", "subd", "d-subminiature"]) || names_d_sub(t) {
+            K::DSub
         } else if t.any(&["fpc", "ffc"]) {
             K::Fpc
         } else if t.word_starting("conn_coaxial")
@@ -656,6 +658,25 @@ fn connector_kind(t: &Text) -> Option<ConnectorKind> {
             return None;
         },
     )
+}
+
+/// The contact counts of the D-sub shells, standard and high density
+const D_SUB_CONTACTS: &[&str] = &[
+    "9", "15", "25", "26", "37", "44", "50", "62", "78", "100", "104",
+];
+
+/// Whether a word is a D-sub by its shell letter and contact count: `de9_plug`, `db25`, `da15_receptacle`; `db9` is
+/// what most people call a DE-9
+fn names_d_sub(t: &Text) -> bool {
+    t.0.split(|c: char| !c.is_ascii_alphanumeric())
+        .filter_map(|word| word.strip_prefix('d'))
+        .filter_map(|rest| rest.strip_prefix(|c: char| ('a'..='e').contains(&c)))
+        .any(|rest| {
+            let end = rest
+                .find(|c: char| !c.is_ascii_digit())
+                .unwrap_or(rest.len());
+            D_SUB_CONTACTS.contains(&&rest[..end])
+        })
 }
 
 /// Fills the kind a class left open from the text (description, keywords, symbol name)
@@ -880,10 +901,17 @@ fn logic_family(t: &Text) -> Option<LogicFamily> {
     None
 }
 
-/// The designator prefix (letters before the number): the last resort
+/// The designator prefix (letters before the number): the last resort. A linked board's part has the board's name in
+/// front (`sensor/U1`), which is left out; a virtual part (`#PWR01`) has no class.
 fn by_prefix(designator: &str) -> PartClass {
     use PartClass as P;
-    let prefix: String = designator
+    if designator.starts_with('#') {
+        return P::Unknown;
+    }
+    let own = designator
+        .rsplit_once('/')
+        .map_or(designator, |(_board, own)| own);
+    let prefix: String = own
         .chars()
         .take_while(|c| c.is_ascii_alphabetic())
         .collect::<String>()
@@ -1129,6 +1157,13 @@ mod tests {
                 kind: Some(ConnectorKind::MicroHdmi)
             })
         );
+        let d_sub = Some(P::Connector {
+            kind: Some(ConnectorKind::DSub),
+        });
+        assert_eq!(lib("Connector:DE9_Plug", ""), d_sub);
+        assert_eq!(lib("Connector:DB25_Receptacle_MountingHoles", ""), d_sub);
+        assert_eq!(desc("9-pin D-SUB connector, plug (male)"), d_sub);
+        assert_ne!(lib("Connector:DB90_Module", ""), d_sub);
         assert_eq!(lib("Connector:TestPoint", ""), Some(P::TestPoint));
         assert_eq!(
             lib("Device:D_Zener", ""),
@@ -1312,5 +1347,8 @@ mod tests {
         assert_eq!(by_prefix("BT1"), P::Battery);
         assert_eq!(by_prefix("TH1"), P::Thermistor { kind: None });
         assert_eq!(by_prefix("#PWR01"), P::Unknown);
+        assert_eq!(by_prefix("sensor/U1"), P::Ic, "a linked board's part");
+        assert_eq!(by_prefix("r2@A/TP3"), P::TestPoint);
+        assert_eq!(by_prefix("#sensor/U1"), P::Unknown);
     }
 }

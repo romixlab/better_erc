@@ -1,0 +1,17 @@
+# What better_erc finds on conn-1_linked_board.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board conn-1_linked_board"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board panel"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND = panel/GND"]
