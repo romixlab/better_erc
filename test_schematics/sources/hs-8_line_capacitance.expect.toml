@@ -17,6 +17,10 @@ check = "CONN-1"
 subjects = ["part J6"]
 
 [[finding]]
+check = "CONN-1"
+subjects = ["part J7"]
+
+[[finding]]
 check = "CONN-16"
 subjects = ["part J1", "pin J1.6"]
 cause = "USB-4"
@@ -77,6 +81,10 @@ check = "HS-13"
 subjects = ["part J5", "pin J5.18"]
 
 [[finding]]
+check = "HS-13"
+subjects = ["part J7", "pin J7.18"]
+
+[[finding]]
 check = "HS-8"
 subjects = ["net /A_DM", "net /A_DP", "part D1", "part D2"]
 
@@ -91,6 +99,10 @@ subjects = ["net /E_D0_N", "net /E_D0_P", "part D8", "part D9"]
 [[finding]]
 check = "HS-8"
 subjects = ["net /F_TX_N", "net /F_TX_P", "part D11"]
+
+[[finding]]
+check = "HS-8"
+subjects = ["net /G_D0_N", "net /G_D0_P", "part D12", "part D13"]
 
 [[finding]]
 check = "NAME-2"
@@ -131,6 +143,10 @@ subjects = ["net VBUS", "pin J6.A4", "pin J6.A9", "pin J6.B4", "pin J6.B9"]
 [[finding]]
 check = "RAIL-1"
 subjects = ["net +5V", "part J5"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net +5V", "part J7"]
 
 [[finding]]
 check = "RAIL-5"

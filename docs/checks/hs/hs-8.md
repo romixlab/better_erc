@@ -14,13 +14,13 @@
 
 **Looks at.** The line capacitance of protection parts, from the part data, and the bus of the lines they are on: USB 2.0 ports known to run at high speed, HDMI pairs, and USB 3 and PCIe lanes.
 
-**What it catches.** An ESD or TVS part on a high-speed line whose capacitance is above what the data rate tolerates: by default over 4 pF on USB 2.0 high speed, over 1.2 pF on HDMI, and over 0.5 pF on USB 3 and PCIe lanes.
+**What it catches.** An ESD or TVS part on a high-speed line whose capacitance is above what the data rate tolerates, or several of them that are above it together: by default over 4 pF on USB 2.0 high speed, over 1.2 pF on HDMI, and over 0.5 pF on USB 3 and PCIe lanes.
 
 **Why it matters.** The diode capacitance is a shunt load at the worst place, right at the connector: it slows edges, reflects and adds insertion loss. A general-purpose TVS of 10-50 pF that is fine on a button or a UART closes the eye at 480 Mbit/s and kills a 5 Gbit/s lane outright.
 
 **Example.** TI's own ratings show the scale: the TPD1E10B06 (12 pF) is rated for data rates up to 400 Mbit/s, below USB high speed; the TPD2E2U06 (1.5 pF typical) names USB 2.0 as its application; the TPD2EUSB30 (0.7 pF) supports more than 5 Gbit/s and the TPDxE05U06 (0.42-0.5 pF) up to 6 Gbit/s. A TPD1E10B06 pair on a high-speed USB port is the finding. An RCLAMP0502BA on a full-speed RP2350 port is not: 12 Mbit/s tolerates far more.
 
-**How to check.** better_erc (`erc_checks/src/hs/hs_8.rs`) takes every fitted part with a `line_capacitance` in its part data (the typical figure, else the maximum) and compares it with the limit of the line it is on:
+**How to check.** better_erc (`erc_checks/src/hs/hs_8.rs`) takes every fitted part with a `line_capacitance` in its part data (the typical figure, else the maximum) and compares it with the limit of the line it is on. When no part is over the limit alone, the parts of one line count together, on both sides of a choke, a series capacitor, a fuse or a 0 Ω link. Parts behind a resistor or a switch are not added:
 
 | Line | Recognised by | Setting | Source of the default |
 |---|---|---|---|
@@ -30,7 +30,7 @@
 
 These are guide values, not limits of the bus specifications. SSZT796 names stricter ones for faster links: 0.7 pF for HDMI 1.4, 0.5 pF for HDMI 2.0, 0.3 pF for USB at 10 Gbit/s and other fast serial links. Set the limits to those where the board runs that fast. A USB port whose speed nothing states is not judged, and neither is a part without a capacitance in its data. DisplayPort and SATA lanes are not judged.
 
-**Fix.** Pick a part rated for the interface (the datasheet's data-rate line is the better guide than the thresholds above), with flow-through pinout, placed right at the connector (SPRAAR7 §3.13-3.14).
+**Fix.** Keep one protection part on each line. Pick a part rated for the interface (the datasheet's data-rate line is the better guide than the thresholds above), with flow-through pinout, placed right at the connector (SPRAAR7 §3.13-3.14).
 
 **References.** TI *ESD Fundamentals, Part 4: ESD Capacitance*, SSZT796 (2018), table 1; TI datasheets: *TPD12S016*, SLLSE96F, [ti.com](https://www.ti.com/lit/ds/symlink/tpd12s016.pdf); *TPD1E10B06*, SLLSEB1G, [ti.com](https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf); *TPD2E2U06*, SLLSEG9C, [ti.com](https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf); *TPDxEUSB30*, SLVSAC2G, §8.2.2.2, [ti.com](https://www.ti.com/lit/ds/symlink/tpd4eusb30.pdf); *TPDxE05U06*, SLVSBO7O, [ti.com](https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf); SPRAAR7 §3.13-3.14.
 
