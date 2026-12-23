@@ -71,6 +71,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `CLK-1`: A 32 kHz crystal does not count as the clock of USB or CAN.
 - `CONN-3`: `D+` and `D-` are read as the bus lines of RS-485 transceivers.
 - `NET-13`: Parts of linked boards are classed by their own designator, not by the board's name.
+- `IO-1`: Inputs driven through a resistor array, four-terminal shunt, thermistor or fuse no longer count as floating.
+- `IO-6`, `IO-10`: A connector behind a shunt's sense pin or an array element is found.
 
 ## [0.20.1] - 2026-12-23
 

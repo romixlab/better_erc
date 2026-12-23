@@ -12,13 +12,13 @@
 
 **Looks at.** Pin types, smart about resistors and FETs.
 
-**What it catches.** A net with one or more input pins and nothing that can set its level: no output, no bidirectional pin, no resistor to a rail, no FET or switch that connects it to one.
+**What it catches.** A net with one or more input pins and nothing that can set its level: no output, no bidirectional pin, no resistor or shunt to a rail, no FET or switch that connects it to one.
 
 **Why it matters.** A CMOS input left open floats somewhere between the rails, picks up whatever couples into it and can sit in the threshold region, where both input transistors conduct: random readings, oscillation, and several milliamperes of shoot-through per input (SCBA004E §1). On an enable or a mode pin the part does something different from board to board.
 
 **Example.** A comparator's output stage removed in a revision while the MCU's `~ALERT` input stays on the net with nothing else: the IRQ fires at random and the low-power mode never holds.
 
-**How to check.** From KiCad pin types (`IMP-1`), list nets whose pins are all inputs (and passives). A resistor counts as a source when its far end is a rail or a driven net; a FET or switch counts when its other side is (`NET-10`); a connector alone does not (`IO-10`). A regulator's bootstrap pin (`CB`, `BST`, `BOOT`) with a capacitor on its net is left out: the regulator drives that node from its switching node through the capacitor.
+**How to check.** From KiCad pin types (`IMP-1`), list nets whose pins are all inputs (and passives). A resistor counts as a source when its far end is a rail or a driven net, and so does a thermistor, an element of an array, a shunt's sense pin, an inductor, a ferrite or a fuse; a FET or switch counts when its other side is (`NET-10`); a connector alone does not (`IO-10`). A regulator's bootstrap pin (`CB`, `BST`, `BOOT`) with a capacitor on its net is left out: the regulator drives that node from its switching node through the capacitor.
 
 **Fix.** A driver or a pull to the safe level.
 

@@ -161,14 +161,6 @@ check = "DEC-1"
 subjects = ["net +3V3"]
 
 [[finding]]
-check = "IO-1"
-subjects = ["net /KELVIN5_N", "pin U5.2"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /KELVIN5_P", "pin U5.1"]
-
-[[finding]]
 check = "IO-10"
 subjects = ["net /IN1", "pin U1.1"]
 also = ["IO-6"]
@@ -186,6 +178,16 @@ also = ["IO-6"]
 [[finding]]
 check = "IO-10"
 subjects = ["net /IN4", "pin U4.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /KELVIN5_N", "pin U5.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /KELVIN5_P", "pin U5.1"]
 also = ["IO-6"]
 
 [[finding]]

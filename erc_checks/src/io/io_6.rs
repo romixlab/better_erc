@@ -1,10 +1,9 @@
 //! `IO-6` High impedance nets acting as touch buttons
 
-use super::undriven_inputs;
+use super::{outside_pins, undriven_inputs};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
-use erc_analysis::access::reach;
 use erc_analysis::graph::net_pins;
 
 pub struct Io6;
@@ -15,7 +14,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Conduction,
+    ],
     overlaps: &["IO-1"],
     params: &[],
 };
@@ -26,14 +30,14 @@ impl Check for Io6 {
     }
 
     /// An IO-1 net (inputs nothing drives) that a finger, cable or probe reaches: a test point or connector pin on
-    /// it or one series part away, or a switch on it
+    /// it or one series element away ([`outside_pins`]), or a switch on it
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
         for (net, pins) in undriven_inputs(cx) {
-            let mut touch: Vec<_> = reach(cx.view(), cx.classes(), cx.power(), net)
+            let mut touch: Vec<_> = outside_pins(cx, net)
                 .into_iter()
-                .map(|r| b.pin(r.pin).part)
+                .map(|p| b.pin(p).part)
                 .collect();
             touch.extend(
                 net_pins(b, net)
