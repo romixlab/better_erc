@@ -169,7 +169,12 @@ pub(super) fn own_pinout(cx: &Ctx, part: PartId) -> bool {
     };
     let open_kind = matches!(
         kind,
-        None | Some(ConnectorKind::Header | ConnectorKind::TerminalBlock | ConnectorKind::Fpc)
+        None | Some(
+            ConnectorKind::Header
+                | ConnectorKind::TerminalBlock
+                | ConnectorKind::Fpc
+                | ConnectorKind::DSub
+        )
     );
     open_kind
         && pins

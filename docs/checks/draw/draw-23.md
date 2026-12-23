@@ -12,15 +12,15 @@
 
 **Looks at.** Symbol fields and attributes.
 
-**What it catches.** A fitted part whose value or another field says DNP, DNF, NF or DNM: its DNP attribute (in the variant view, `NET-20`) is not set.
+**What it catches.** A fitted part whose value or another field says DNP, DNF, NF, DNM, DNI, NOPOP or "not fitted": its DNP attribute (in the variant view, `NET-20`) is not set.
 
 **Why it matters.** The text marks nothing: the part stays in the BOM and placement files and is bought and placed with a value of "DNP"; the sheet does not cross it out.
 
 **How to check.** Three forms count, upper or lower case:
 
-- The whole text of any field is `DNP`, `DNF` or `DNM`, or `NF` in capitals.
-- The Value has `DNP`, `DNF` or `DNM` as a word of its own, with a space or any sign around it: `10k DNP`, `10k-DNP`, `100n (DNF)`. The text variable `${DNP}` shows the attribute itself and does not count. `NF` counts only alone, because `100 NF` is a capacitance.
-- A field named `DNP`, `DNF` or `DNM` says `yes`, `true`, `y`, `x` or `1`.
+- The whole text of any field is `DNP`, `DNF`, `DNM`, `DNI`, `NOPOP` or `not fitted`, or `NF` in capitals.
+- The Value has one of these as a word of its own, with a space or any sign around it: `10k DNP`, `10k-DNP`, `100n (DNF)`, `10k (not fitted)`. The text variable `${DNP}` shows the attribute itself and does not count. `NF` counts only alone, because `100 NF` is a capacitance.
+- A field named by one of these says `yes`, `true`, `y`, `x` or `1`.
 
 A remark in another field ("DNP on rev B") is not a finding.
 

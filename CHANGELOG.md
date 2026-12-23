@@ -31,6 +31,12 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `RATE-22`: Zeners in series are judged.
 - `RATE-5`: The heat of two low-side MOSFETs in one package is added up.
 - `LIB-10`: An exposed pad on the ground of the other isolated side is reported.
+- `CONN-1`: Lines are followed through series diodes, and D-sub connectors are known.
+- `CONN-6`, `CONN-11`: The return current of every supply on a connector is added up.
+- `RF-1`, `RF-2`: The antenna path goes on through a coaxial switch connector in line with it.
+- `RF-5`: Amplifier enables named PWDN, SHDN and VENABLE are read.
+- `LIB-18`: Makers' package names such as `S-PX2QFN-14` and `PG-TDSON-8` are read.
+- `DRAW-23`: DNI, NOPOP and `not fitted` are read as not fitted.
 - `NET-4`: I2C buses are found by net names in any case, CLK and DAT names, and pin names.
 
 ### Changed
@@ -61,6 +67,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `NET-28`: Pins `D+` and `D-` of an RS-485 transceiver are read as its bus lines, not as USB.
 - `NET-10`: Parallel elements of a resistor array or dual MOSFET count each, a four-terminal shunt once.
 - `I2C-8`: No pull-up is suggested that a device cannot pull low.
+- `CLK-10`: An ANTI_TAMP pin is not taken for an antenna.
+- `CLK-1`: A 32 kHz crystal does not count as the clock of USB or CAN.
+- `CONN-3`: `D+` and `D-` are read as the bus lines of RS-485 transceivers.
+- `NET-13`: Parts of linked boards are classed by their own designator, not by the board's name.
 
 ## [0.20.1] - 2026-12-23
 

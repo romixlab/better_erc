@@ -5,11 +5,12 @@ use super::{connectors, contacts};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
+use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
 use erc_model::class::{ConnectorKind, TransceiverKind};
 use erc_model::{EcadPinType, NetId, PartClass, PartId, PinId};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Conn1;
 
@@ -60,6 +61,7 @@ pub(crate) fn external(cx: &Ctx, connector: PartId) -> bool {
             | ConnectorKind::Hdmi
             | ConnectorKind::MicroHdmi
             | ConnectorKind::Rj45
+            | ConnectorKind::DSub
             | ConnectorKind::Barrel
             | ConnectorKind::TerminalBlock
             | ConnectorKind::Card
@@ -134,17 +136,39 @@ fn bare(cx: &Ctx, connector: PartId) -> Vec<Bare> {
         .into_iter()
         .filter(|(_, net)| !cx.power().is_power_net(*net) && !inside.contains(net))
         .filter_map(|(contact, net)| {
-            let line = joined(cx, net, series_min);
-            if line.keys().any(|n| guarded(cx, *n)) {
-                return None;
+            let mut line: BTreeSet<NetId> = BTreeSet::new();
+            for (at, ohms) in unguarded(cx, net, series_min)? {
+                line.insert(at);
+                line.extend(behind_diodes(cx, at, series_min - ohms));
             }
             let ics: Vec<PinId> = line
-                .keys()
+                .iter()
                 .flat_map(|n| net_pins(b, *n))
                 .filter(|p| exposed(cx, *p))
                 .collect();
             (!ics.is_empty()).then_some(Bare { contact, net, ics })
         })
+        .collect()
+}
+
+/// The nets joined to `net` over less than `ohms_max`; `None` when one of them has a clamp
+fn unguarded(cx: &Ctx, net: NetId, ohms_max: f64) -> Option<BTreeMap<NetId, f64>> {
+    let line = joined(cx, net, ohms_max);
+    (!line.keys().any(|n| guarded(cx, *n))).then_some(line)
+}
+
+/// The signal nets with no clamp behind a diode in series at `net`. Its direction does not matter: discharges come in
+/// both polarities, and one of them goes through forwards.
+fn behind_diodes(cx: &Ctx, net: NetId, ohms_max: f64) -> BTreeSet<NetId> {
+    let power = cx.power();
+    cx.conduction()
+        .edges_at(net)
+        .filter(|e| e.element == Element::Diode)
+        .filter(|e| matches!(cx.classes().get(e.part), PartClass::Diode { .. }))
+        .map(|e| e.far(net))
+        .filter(|far| !power.is_power_net(*far) && !power.switching_nodes.contains(far))
+        .filter_map(|far| unguarded(cx, far, ohms_max))
+        .flat_map(BTreeMap::into_keys)
         .collect()
 }
 
@@ -211,12 +235,26 @@ mod tests {
         // J1 (USB) straight to U1, J2 (a header with a cable in the project file) over 100 Ω. Quiet: J3 (USB with a
         // TVS per line), J4 (a header), J5 (10 kΩ in series), J6 (a CAN bus), J7 (a terminal block the project file
         // calls internal). J8's diode only leads to another signal; J9 has diodes to a rail and ground, J10 a diode to
-        // a net with a TVS
+        // a net with a TVS. J11 (a D-sub) goes straight to U7 and J13 through a diode in series; J12 is a D-sub with a
+        // TVS, J14 has one behind its series diode
         let found = crate::testing::fingerprints(&super::Conn1, "conn-1_bare_lines");
         assert_eq!(
             found,
-            ["CONN-1:part J1", "CONN-1:part J2", "CONN-1:part J8"],
+            [
+                "CONN-1:part J1",
+                "CONN-1:part J11",
+                "CONN-1:part J13",
+                "CONN-1:part J2",
+                "CONN-1:part J8"
+            ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn an_ic_on_a_linked_board() {
+        // J1 leads to U1 on the panel, an IC by its designator only. J3 leads to it too and has a TVS
+        let found = crate::testing::fingerprints(&super::Conn1, "conn-1_linked_board");
+        assert_eq!(found, ["CONN-1:part J1"], "{found:?}");
     }
 }

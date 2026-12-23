@@ -18,11 +18,19 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-7"
+subjects = ["net +3V3", "pin U12.4"]
+
+[[finding]]
+check = "DBG-7"
 subjects = ["net /LNA_ON", "pin U4.4"]
 
 [[finding]]
 check = "DBG-7"
 subjects = ["net /PA_ON", "pin U4.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net unconnected-(U11-SHDN-Pad4)", "pin U11.4"]
 
 [[finding]]
 check = "DEC-1"
@@ -36,6 +44,18 @@ cause = "WIRE-1"
 [[finding]]
 check = "IO-1"
 subjects = ["net unconnected-(U10-B-Pad7)", "pin U10.7"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net unconnected-(U11-PWDN-Pad5)", "pin U11.5"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net unconnected-(U11-SHDN-Pad4)", "pin U11.4"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net unconnected-(U11-VENABLE-Pad3)", "pin U11.3"]
 
 [[finding]]
 check = "IO-1"
@@ -53,6 +73,10 @@ subjects = ["net +3V3", "pin J1.1"]
 check = "RF-5"
 subjects = ["pin U10.7"]
 confidence = "estimate"
+
+[[finding]]
+check = "RF-5"
+subjects = ["pin U11.3", "pin U11.4", "pin U11.5"]
 
 [[finding]]
 check = "RF-5"
@@ -81,6 +105,10 @@ subjects = ["pin U8.4"]
 [[finding]]
 check = "TEST-1"
 subjects = ["part U10", "pin U10.7"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U11", "pin U11.3", "pin U11.4", "pin U11.5"]
 
 [[finding]]
 check = "TEST-1"

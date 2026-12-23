@@ -152,7 +152,8 @@ const CRYSTAL_PINS: &[&str] = &[
 /// Control inputs of front-end parts, letters and digits only and without a number at the end
 const CONTROLS: &[&str] = &[
     "CTRL", "CONTROL", "CTL", "CTRLA", "CTRLB", "CTLA", "CTLB", "VCTL", "VCTRL", "PAEN", "LNAEN",
-    "HGM", "CTX", "CRX", "CPS", "CSD", "CHL", "TXEN", "RXEN", "TXRX", "RXTX", "TR", "EN",
+    "HGM", "CTX", "CRX", "CPS", "CSD", "CHL", "TXEN", "RXEN", "TXRX", "RXTX", "TR", "EN", "PWDN",
+    "SHDN", "VENABLE",
 ];
 
 /// Whether a radio is a chip or a module, which has the matching network inside
@@ -462,13 +463,27 @@ pub(crate) fn is_antenna(cx: &Ctx, part: PartId) -> bool {
             && !is_front_end(cx, part, &text)
 }
 
-/// Whether a part is a coaxial connector at the end of a path: one with two signals is a test connector in line
+/// The signals of a coaxial connector; none for any other part
+fn coax_nets(cx: &Ctx, part: PartId) -> BTreeSet<NetId> {
+    let coax = PartClass::Connector {
+        kind: Some(ConnectorKind::Coax),
+    };
+    if cx.classes().get(part) == coax {
+        signal_nets(cx, part)
+    } else {
+        BTreeSet::new()
+    }
+}
+
+/// Whether a part is a coaxial connector at the end of a path: one with two signals is in line ([`is_inline`])
 fn is_coax(cx: &Ctx, part: PartId) -> bool {
-    cx.classes().get(part)
-        == PartClass::Connector {
-            kind: Some(ConnectorKind::Coax),
-        }
-        && signal_nets(cx, part).len() == 1
+    coax_nets(cx, part).len() == 1
+}
+
+/// Whether a part is a fitted coaxial connector with two signals: a test connector whose switch joins them until a
+/// plug is in
+pub(super) fn is_inline(cx: &Ctx, part: PartId) -> bool {
+    cx.fitted(part) && coax_nets(cx, part).len() == 2
 }
 
 /// The nets of a part that are neither rails nor grounds and join another part
@@ -514,6 +529,34 @@ fn passes(edge: &Edge, series_max: f64) -> Option<bool> {
     }
 }
 
+/// Where an RF signal goes from `net` through one fitted part: a channel that passes it, or the switch of a coaxial
+/// connector in line
+fn steps(cx: &Ctx, net: NetId, series_max: f64) -> Vec<Hop> {
+    let b = cx.board();
+    let channels = cx.conduction().edges_at(net).filter_map(|edge| {
+        Some(Hop {
+            part: edge.part,
+            to: edge.far(net),
+            tunes: passes(edge, series_max)?,
+        })
+    });
+    let connectors: BTreeSet<PartId> = net_pins(b, net)
+        .map(|p| b.pin(p).part)
+        .filter(|part| is_inline(cx, *part))
+        .collect();
+    let switched = connectors.into_iter().flat_map(|part| {
+        coax_nets(cx, part)
+            .into_iter()
+            .filter(|to| *to != net)
+            .map(move |to| Hop {
+                part,
+                to,
+                tunes: false,
+            })
+    });
+    channels.chain(switched).collect()
+}
+
 impl Walk {
     /// Follows the signal from `start` through the fitted parts; rails and grounds end it
     pub fn from(cx: &Ctx, start: NetId, series_max: f64, parts_max: f64) -> Walk {
@@ -522,21 +565,13 @@ impl Walk {
         let mut queue: VecDeque<(NetId, Vec<Hop>)> = VecDeque::from([(start, Vec::new())]);
         while let Some((net, path)) = queue.pop_front() {
             if (path.len() as f64) < parts_max {
-                for edge in cx.conduction().edges_at(net) {
-                    let far = edge.far(net);
-                    let Some(tunes) = passes(edge, series_max) else {
-                        continue;
-                    };
-                    if cx.power().is_power_net(far) || !seen.insert(far) {
+                for hop in steps(cx, net, series_max) {
+                    if cx.power().is_power_net(hop.to) || !seen.insert(hop.to) {
                         continue;
                     }
                     let mut longer = path.clone();
-                    longer.push(Hop {
-                        part: edge.part,
-                        to: far,
-                        tunes,
-                    });
-                    queue.push_back((far, longer));
+                    longer.push(hop);
+                    queue.push_back((hop.to, longer));
                 }
             }
             nets.push((net, path));
@@ -614,6 +649,7 @@ fn is_passed(cx: &Ctx, net: NetId, part: PartId, series_max: f64) -> bool {
             class,
             PartClass::Inductor | PartClass::FerriteBead | PartClass::NetTie
         )
+        || is_inline(cx, part)
         || cx
             .conduction()
             .edges_at(net)

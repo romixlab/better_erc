@@ -1,5 +1,7 @@
 //! `CLK-1` MCU with CAN or USB and no crystal
 
+use super::clk_accuracy::MAIN_CLOCK_MIN;
+use super::clk_parts::frequency;
 use crate::meta::*;
 use crate::mux::mux_pins::{functions, reached, shown, usb_links};
 use crate::ser::can_links::{can_lines, can_roles};
@@ -188,8 +190,7 @@ pub(super) fn is_clock_input(cx: &Ctx, pin: PinId) -> bool {
     by_data || matches!(cx.pins().what(pin), Some(PinUse::CrystalIn))
 }
 
-/// Whether the part's clock inputs are drawn and none has a clock source. A 32 kHz crystal counts as one: some
-/// parts trim an internal clock by it.
+/// Whether the part's clock inputs are drawn and none has a clock source
 fn lacks_clock(cx: &Ctx, part: PartId) -> bool {
     let b = cx.board();
     let inputs: Vec<PinId> = b
@@ -209,8 +210,8 @@ fn lacks_clock(cx: &Ctx, part: PartId) -> bool {
     !inputs.is_empty() && !inputs.iter().any(clocked)
 }
 
-/// Whether something on a net may clock the part: a crystal, an oscillator, a connector, another programmable part,
-/// or an IC's pin that is a clock output or named as a clock
+/// Whether something on a net may clock the part: a crystal or oscillator that states no low-speed frequency, a
+/// connector, another programmable part, or an IC's pin that is a clock output or named as a clock
 fn has_source(cx: &Ctx, net: NetId, part: PartId) -> bool {
     let b = cx.board();
     let names_clock = |name: &str| {
@@ -218,6 +219,11 @@ fn has_source(cx: &Ctx, net: NetId, part: PartId) -> bool {
         ["CLK", "OSC", "XTAL", "XOUT", "MCO"]
             .iter()
             .any(|w| name.contains(w))
+    };
+    // A 32 kHz crystal runs the real-time clock, not the PLL behind USB and CAN
+    let is_slow = |part: PartId, class: PartClass| {
+        matches!(class, PartClass::Crystal | PartClass::Oscillator)
+            && frequency(cx, part).is_some_and(|f| f.value < MAIN_CLOCK_MIN)
     };
     net_pins(b, net).any(|p| {
         let pin = b.pin(p);
@@ -231,6 +237,7 @@ fn has_source(cx: &Ctx, net: NetId, part: PartId) -> bool {
         };
         pin.part != part
             && cx.fitted(pin.part)
+            && !is_slow(pin.part, class)
             && (matches!(class, PartClass::Crystal | PartClass::Oscillator)
                 || class.is_connector()
                 || class.is_programmable()
@@ -245,8 +252,13 @@ mod tests {
     #[test]
     fn usb_and_can_without_a_crystal() {
         // U1 runs USB, U3 CAN with its crystal not fitted. U2 has a crystal, U4 an oscillator behind R1, U5 no USB or
-        // CAN in use, and the data of U6 gives no clock error: it may run USB from its internal clock
+        // CAN in use, and the data of U6 gives no clock error: it may run USB from its internal clock. U7 runs USB
+        // with a 32 kHz crystal alone, U8 has an 8 MHz one beside it
         let found = crate::testing::fingerprints(&super::Clk1, "clk-1_usb_can_without_crystal");
-        assert_eq!(found, ["CLK-1:part U1", "CLK-1:part U3"], "{found:?}");
+        assert_eq!(
+            found,
+            ["CLK-1:part U1", "CLK-1:part U3", "CLK-1:part U7"],
+            "{found:?}"
+        );
     }
 }

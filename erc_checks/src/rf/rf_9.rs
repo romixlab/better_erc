@@ -1,6 +1,6 @@
 //! `RF-9` Radio with nothing on its RF port
 
-use super::rf_ports::{Build, PARTS_MAX, Radio, SERIES_MAX, Walk, is_antenna, is_wired, radios};
+use super::rf_ports::{Build, PARTS_MAX, Radio, SERIES_MAX, Walk, is_antenna, is_inline, is_wired, radios};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
@@ -98,6 +98,10 @@ fn judge(cx: &Ctx, radio: &Radio) -> Option<Finding> {
         .map(|p| b.pin(p).part)
         .filter(|p| *p != radio.part)
         .collect();
+    // A cable to an antenna or a load can be in it
+    if on_nets.iter().any(|p| is_inline(cx, *p)) {
+        return None;
+    }
     // Of what is not fitted, only what could have ended or continued the path
     let empty: Vec<PartId> = on_nets
         .iter()
