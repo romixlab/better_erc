@@ -71,6 +71,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `NET-28`: Pins `D+` and `D-` of an RS-485 transceiver are read as its bus lines, not as USB.
 - `NET-10`: Parallel elements of a resistor array or dual MOSFET count each, a four-terminal shunt once.
 - `I2C-8`: No pull-up is suggested that a device cannot pull low.
+- `I2C-1`: Pull-ups switched from one rail, and those behind a tie that crosses SCL and SDA, are accepted.
 - `CLK-10`: An ANTI_TAMP pin is not taken for an antenna.
 - `CLK-1`: A 32 kHz crystal does not count as the clock of USB or CAN.
 - `CONN-3`: `D+` and `D-` are read as the bus lines of RS-485 transceivers.
