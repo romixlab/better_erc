@@ -1324,7 +1324,7 @@ mod tests {
             named_voltages("/VIN = a/+5V = a/P2 = b/+12V", false),
             [("a/+5V", 5.0), ("b/+12V", 12.0)]
         );
-        let rule = |n: &str| match read(n).voltage_fact(n, false).unwrap().source {
+        let rule = |n: &str| match read_name(n, false).voltage_fact(n, false).unwrap().source {
             Provenance::Derived { rule } => rule,
             other => panic!("{other:?}"),
         };
