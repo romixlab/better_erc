@@ -631,6 +631,85 @@ mod tests {
         assert!(i2c.buses.iter().any(|bus| bus.pull_up.is_some()));
     }
 
+    /// A bus on `/C2` and `/D2` with a pull-up each behind the P-FETs Q1 and Q2, which switch the rails `rails`, and
+    /// the MCU's second controller on it by two net ties, crossed
+    fn switched_and_crossed(rails: [&str; 2]) -> Board {
+        const PMOS: &str = "Transistor_FET:PMOS";
+        board(&[
+            (
+                "U1",
+                MCU,
+                &[
+                    ("I2C2_SCL", "/C2"),
+                    ("I2C2_SDA", "/D2"),
+                    ("I2C1_SCL", "/C1"),
+                    ("I2C1_SDA", "/D1"),
+                    ("PA0", "/ON_A"),
+                    ("PA1", "/ON_B"),
+                ],
+            ),
+            ("J1", "Connector:Plug", &[("1", "/C2"), ("2", "/D2")]),
+            ("U2", CHIP, &[("SCL", "/C2"), ("SDA", "/D2")]),
+            ("R1", "Device:R", &[("~", "/C2"), ("~", "/PULL_A")]),
+            ("R2", "Device:R", &[("~", "/D2"), ("~", "/PULL_B")]),
+            (
+                "Q1",
+                PMOS,
+                &[("G", "/ON_A"), ("S", rails[0]), ("D", "/PULL_A")],
+            ),
+            (
+                "Q2",
+                PMOS,
+                &[("G", "/ON_B"), ("S", rails[1]), ("D", "/PULL_B")],
+            ),
+            ("NT1", "Device:NetTie_2", &[("1", "/C1"), ("2", "/D2")]),
+            ("NT2", "Device:NetTie_2", &[("1", "/D1"), ("2", "/C2")]),
+        ])
+    }
+
+    #[test]
+    fn pull_ups_switched_from_one_rail() {
+        let b = switched_and_crossed(["+3V3", "+3V3"]);
+        let i2c = I2cBuses::with_mcu(b.view(None), &PartClasses::of(&b), &McuPins::default());
+        let pull_up = i2c.by_name("/C2+/D2").unwrap().pull_up.unwrap();
+        let name = |p| b.part(p).designator.as_str();
+        assert_eq!([name(pull_up.scl), name(pull_up.sda)], ["R1", "R2"]);
+        assert_eq!(b.net(pull_up.rail).name, "+3V3");
+        // Two rails, or a transistor to ground, are no pull-up pair
+        for rails in [["+3V3", "+1V8"], ["GND", "GND"]] {
+            let b = switched_and_crossed(rails);
+            let i2c = I2cBuses::with_mcu(b.view(None), &PartClasses::of(&b), &McuPins::default());
+            assert!(
+                i2c.buses.iter().all(|bus| bus.pull_up.is_none()),
+                "{rails:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_crossed_second_controller() {
+        let b = switched_and_crossed(["+3V3", "+3V3"]);
+        let classes = PartClasses::of(&b);
+        let i2c = I2cBuses::with_mcu(b.view(None), &classes, &McuPins::default());
+        assert_eq!(i2c.buses.len(), 2, "{:?}", i2c.buses);
+        assert_eq!(i2c.direct_segments.len(), 1, "{:?}", i2c.buses);
+        let segment = &i2c.direct_segments[0];
+        assert_eq!(i2c.pull_ups(segment).len(), 1);
+        let lines = i2c.segment_nets(segment).map(|nets| {
+            nets.into_iter()
+                .map(|n| b.net(n).name.as_str())
+                .collect::<Vec<_>>()
+        });
+        for (line, expected) in lines.iter().zip([["/C2", "/D1"], ["/C1", "/D2"]]) {
+            let mut line = line.clone();
+            line.sort_unstable();
+            assert_eq!(line, expected);
+        }
+        let physical = i2c.physical(&classes);
+        assert_eq!(physical.len(), 1);
+        assert_eq!(i2c.buses[physical[0]].name, "/C2+/D2");
+    }
+
     #[test]
     fn what_a_chip_select_is() {
         let with = |more: &[(&'static str, &'static str)]| {
