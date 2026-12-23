@@ -16,10 +16,12 @@ label / power +3V3_A at 129.54,48.26 net +3V3_A
 label / power +3V3_B at 129.54,137.16 net +3V3_B
 label / power +3V3_C at 233.68,48.26 net +3V3_C
 label / power +3V3_D at 281.94,48.26 net +3V3_D
+label / power +3V3_D at 289.56,85.09 net +3V3_D
 label / power +3V3_E at 233.68,137.16 net +3V3_E
 label / power +5V at 193.04,41.91 net +5V
 label / power +5V at 233.68,43.18 net +5V
 label / power +5V at 281.94,43.18 net +5V
+label / power +5V at 289.56,77.47 net +5V
 label / power +5V_E at 193.04,130.81 net +5V_E
 label / power +5V_E at 233.68,132.08 net +5V_E
 label / power +5V_E at 289.56,130.81 net +5V_E
@@ -109,6 +111,14 @@ part D2 flag on_board = yes @ sch rail-9_usb_ports.kicad_sch
 part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
 part D2 unit 1 sheet / uuid 2a091000-0000-4000-8000-000000000085 line 490 at 193.04,134.62 rot 0
 part D2 value = text CUS15S40 @ sch rail-9_usb_ports.kicad_sch note "from the Value field"
+part D3 field Value = CUS15S40 @ sch rail-9_usb_ports.kicad_sch
+part D3 flag dnp = no @ sch rail-9_usb_ports.kicad_sch
+part D3 flag exclude_from_sim = no @ sch rail-9_usb_ports.kicad_sch
+part D3 flag in_bom = yes @ sch rail-9_usb_ports.kicad_sch
+part D3 flag on_board = yes @ sch rail-9_usb_ports.kicad_sch
+part D3 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D3 unit 1 sheet / uuid 2a091000-0000-4000-8000-000000000115 line 580 at 289.56,81.28 rot 0
+part D3 value = text CUS15S40 @ sch rail-9_usb_ports.kicad_sch note "from the Value field"
 part FB1 field Value = 600R @ sch rail-9_usb_ports.kicad_sch
 part FB1 flag dnp = no @ sch rail-9_usb_ports.kicad_sch
 part FB1 flag exclude_from_sim = no @ sch rail-9_usb_ports.kicad_sch
@@ -211,6 +221,10 @@ pin D2 1 name K unit 1 net +5V_E
 pin D2 1 type = passive @ sch rail-9_usb_ports.kicad_sch
 pin D2 2 name A unit 1 net /VBUS_C
 pin D2 2 type = passive @ sch rail-9_usb_ports.kicad_sch
+pin D3 1 name K unit 1 net +5V
+pin D3 1 type = passive @ sch rail-9_usb_ports.kicad_sch
+pin D3 2 name A unit 1 net +3V3_D
+pin D3 2 type = passive @ sch rail-9_usb_ports.kicad_sch
 pin FB1 1 name "" unit 1 net +5V_E
 pin FB1 1 type = passive @ sch rail-9_usb_ports.kicad_sch
 pin FB1 2 name "" unit 1 net +5V_M

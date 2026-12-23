@@ -35,6 +35,7 @@ label / local sda_b at 259.08,55.88 net /sda_b
 label / local sda_b at 330.2,54.61 net /sda_b
 label / power +3V3 at 43.18,43.18 net +3V3
 label / power +3V3 at 50.8,101.6 net +3V3
+label / power +3V3 at 53.34,101.6 net +3V3
 label / power +3V3 at 106.68,48.26 net +3V3
 label / power +3V3 at 106.68,114.3 net +3V3
 label / power +3V3 at 157.48,48.26 net +3V3
@@ -119,8 +120,6 @@ net unconnected-(U2-PF0-Pad2) class = Default @ sch i2c-1_bus_names.kicad_sch no
 net unconnected-(U2-PF0-Pad2) kind unconnected
 net unconnected-(U2-PF1-Pad3) class = Default @ sch i2c-1_bus_names.kicad_sch note "effective net class"
 net unconnected-(U2-PF1-Pad3) kind unconnected
-net unconnected-(U2-VDDA-Pad5) class = Default @ sch i2c-1_bus_names.kicad_sch note "effective net class"
-net unconnected-(U2-VDDA-Pad5) kind unconnected
 part J9 field Value = PWR @ sch i2c-1_bus_names.kicad_sch
 part J9 flag dnp = no @ sch i2c-1_bus_names.kicad_sch
 part J9 flag exclude_from_sim = no @ sch i2c-1_bus_names.kicad_sch
@@ -273,7 +272,7 @@ pin U2 3 name PF1 unit 1 net unconnected-(U2-PF1-Pad3)
 pin U2 3 type = bidirectional @ sch i2c-1_bus_names.kicad_sch
 pin U2 4 name NRST unit 1 net unconnected-(U2-NRST-Pad4)
 pin U2 4 type = input @ sch i2c-1_bus_names.kicad_sch
-pin U2 5 name VDDA unit 1 net unconnected-(U2-VDDA-Pad5)
+pin U2 5 name VDDA unit 1 net +3V3
 pin U2 5 type = power_in @ sch i2c-1_bus_names.kicad_sch
 pin U2 6 name PA0 unit 1 net /SMB_CLK
 pin U2 6 type = bidirectional @ sch i2c-1_bus_names.kicad_sch

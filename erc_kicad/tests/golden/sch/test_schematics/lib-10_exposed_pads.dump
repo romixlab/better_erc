@@ -449,7 +449,6 @@ part U9 flag on_board = yes @ sch lib-10_exposed_pads.kicad_sch
 part U9 lib Driver_Motor:DRV8833_Test sheet / symbol Driver_Motor:DRV8833_Test
 part U9 unit 1 sheet / uuid 5a100000-0000-4000-8000-000000001037 line 765 at 142.24,147.32 rot 0
 part U9 value = text DRV8833PWP @ sch lib-10_exposed_pads.kicad_sch note "from the Value field"
-part U10 field Mpn1 = ISO1540DR @ sch lib-10_exposed_pads.kicad_sch
 part U10 field Value = ISO1540_Test @ sch lib-10_exposed_pads.kicad_sch
 part U10 flag dnp = no @ sch lib-10_exposed_pads.kicad_sch
 part U10 flag exclude_from_sim = no @ sch lib-10_exposed_pads.kicad_sch

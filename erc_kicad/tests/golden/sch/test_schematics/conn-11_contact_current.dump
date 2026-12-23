@@ -11,6 +11,10 @@ label / local OUT_43 at 119.38,365.76 net /OUT_43
 label / local OUT_44 at 195.58,365.76 net /OUT_44
 label / local OUT_45 at 119.38,429.26 net /OUT_45
 label / local OUT_46 at 195.58,429.26 net /OUT_46
+label / local OUT_47 at 195.58,492.76 net /OUT_47
+label / local VIN_47 at 127,476.25 net /VIN_47
+label / local VIN_47 at 127,501.65 net /VIN_47
+label / local VIN_47 at 195.58,487.68 net /VIN_47
 label / power +5V_D at 40.64,236.22 net +5V_D
 label / power +5V_D at 119.38,238.76 net +5V_D
 label / power +5V_D at 195.58,233.68 net +5V_D
@@ -31,6 +35,10 @@ label / power +12V_G at 45.72,419.1 net +12V_G
 label / power +12V_G at 119.38,424.18 net +12V_G
 label / power +12V_H at 45.72,421.64 net +12V_H
 label / power +12V_H at 195.58,424.18 net +12V_H
+label / power +12V_I at 45.72,482.6 net +12V_I
+label / power +12V_I at 127,483.87 net +12V_I
+label / power +12V_J at 45.72,485.14 net +12V_J
+label / power +12V_J at 127,509.27 net +12V_J
 label / power GND at 40.64,48.26 net GND
 label / power GND at 40.64,238.76 net GND
 label / power GND at 40.64,302.26 net GND
@@ -39,6 +47,7 @@ label / power GND at 45.72,109.22 net GND
 label / power GND at 45.72,360.68 net GND
 label / power GND at 45.72,424.18 net GND
 label / power GND at 45.72,426.72 net GND
+label / power GND at 45.72,487.68 net GND
 label / power GND at 114.3,172.72 net GND
 label / power GND at 119.38,236.22 net GND
 label / power GND at 119.38,363.22 net GND
@@ -49,7 +58,9 @@ label / power GND at 195.58,236.22 net GND
 label / power GND at 195.58,299.72 net GND
 label / power GND at 195.58,363.22 net GND
 label / power GND at 195.58,426.72 net GND
+label / power GND at 195.58,490.22 net GND
 nc / at 45.72,363.22 pin J6 4
+nc / at 45.72,490.22 pin J8 4
 net +5V_D class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
 net +5V_D kind power
 net +12V_A class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
@@ -66,6 +77,10 @@ net +12V_G class = Default @ sch conn-11_contact_current.kicad_sch note "effecti
 net +12V_G kind power
 net +12V_H class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
 net +12V_H kind power
+net +12V_I class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
+net +12V_I kind power
+net +12V_J class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
+net +12V_J kind power
 net /MOT_A class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
 net /MOT_A kind named
 net /MOT_B class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
@@ -86,17 +101,39 @@ net /OUT_45 class = Default @ sch conn-11_contact_current.kicad_sch note "effect
 net /OUT_45 kind named
 net /OUT_46 class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
 net /OUT_46 kind named
+net /OUT_47 class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
+net /OUT_47 kind named
+net /VIN_47 class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
+net /VIN_47 kind named
 net GND class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
 net GND kind power
 net unconnected-(J6-Pin_4-Pad4) class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
 net unconnected-(J6-Pin_4-Pad4) kind unconnected
+net unconnected-(J8-Pin_4-Pad4) class = Default @ sch conn-11_contact_current.kicad_sch note "effective net class"
+net unconnected-(J8-Pin_4-Pad4) kind unconnected
+part D1 field Value = SS34 @ sch conn-11_contact_current.kicad_sch
+part D1 flag dnp = no @ sch conn-11_contact_current.kicad_sch
+part D1 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
+part D1 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
+part D1 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
+part D1 lib Device:D sheet / symbol Device:D
+part D1 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000175 line 649 at 127,480.06 rot 0
+part D1 value = text SS34 @ sch conn-11_contact_current.kicad_sch note "from the Value field"
+part D2 field Value = SS34 @ sch conn-11_contact_current.kicad_sch
+part D2 flag dnp = no @ sch conn-11_contact_current.kicad_sch
+part D2 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
+part D2 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
+part D2 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
+part D2 lib Device:D sheet / symbol Device:D
+part D2 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000181 line 665 at 127,505.46 rot 0
+part D2 value = text SS34 @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part J1 field Value = Conn_01x02 @ sch conn-11_contact_current.kicad_sch
 part J1 flag dnp = no @ sch conn-11_contact_current.kicad_sch
 part J1 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part J1 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part J1 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J1 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000002 line 150 at 50.8,45.72 rot 0
+part J1 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000002 line 181 at 50.8,45.72 rot 0
 part J1 value = text Conn_01x02 @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part J2 field Value = Conn_01x04 @ sch conn-11_contact_current.kicad_sch
 part J2 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -104,7 +141,7 @@ part J2 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part J2 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part J2 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
-part J2 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000019 line 197 at 50.8,109.22 rot 0
+part J2 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000019 line 228 at 50.8,109.22 rot 0
 part J2 value = text Conn_01x04 @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part J3 field Value = Conn_01x02 @ sch conn-11_contact_current.kicad_sch
 part J3 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -112,7 +149,7 @@ part J3 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part J3 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part J3 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J3 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000042 line 260 at 50.8,172.72 rot 0
+part J3 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000042 line 291 at 50.8,172.72 rot 0
 part J3 value = text Conn_01x02 @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part J4 field Value = Conn_01x02 @ sch conn-11_contact_current.kicad_sch
 part J4 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -120,7 +157,7 @@ part J4 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part J4 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part J4 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J4 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000059 line 297 at 50.8,236.22 rot 0
+part J4 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000059 line 328 at 50.8,236.22 rot 0
 part J4 value = text Conn_01x02 @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part J5 field Value = Conn_01x02 @ sch conn-11_contact_current.kicad_sch
 part J5 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -128,7 +165,7 @@ part J5 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part J5 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part J5 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J5 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000086 line 374 at 50.8,299.72 rot 0
+part J5 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000086 line 405 at 50.8,299.72 rot 0
 part J5 value = text Conn_01x02 @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part J6 field Value = Conn_01x04 @ sch conn-11_contact_current.kicad_sch
 part J6 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -136,7 +173,7 @@ part J6 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part J6 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part J6 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part J6 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
-part J6 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000102 line 420 at 50.8,363.22 rot 0
+part J6 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000102 line 451 at 50.8,363.22 rot 0
 part J6 value = text Conn_01x04 @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part J7 field Value = Conn_01x04 @ sch conn-11_contact_current.kicad_sch
 part J7 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -144,15 +181,23 @@ part J7 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part J7 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part J7 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part J7 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
-part J7 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000114 line 452 at 50.8,426.72 rot 0
+part J7 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000114 line 483 at 50.8,426.72 rot 0
 part J7 value = text Conn_01x04 @ sch conn-11_contact_current.kicad_sch note "from the Value field"
+part J8 field Value = "REDUNDANT IN" @ sch conn-11_contact_current.kicad_sch
+part J8 flag dnp = no @ sch conn-11_contact_current.kicad_sch
+part J8 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
+part J8 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
+part J8 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
+part J8 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J8 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000163 line 617 at 50.8,490.22 rot 0
+part J8 value = text "REDUNDANT IN" @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U1 field Value = LDO_Test @ sch conn-11_contact_current.kicad_sch
 part U1 flag dnp = no @ sch conn-11_contact_current.kicad_sch
 part U1 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U1 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U1 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U1 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000009 line 172 at 203.2,45.72 rot 0
+part U1 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000009 line 203 at 203.2,45.72 rot 0
 part U1 value = text LDO_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U2 field Value = LDO_Test @ sch conn-11_contact_current.kicad_sch
 part U2 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -160,7 +205,7 @@ part U2 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U2 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U2 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U2 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U2 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000032 line 235 at 203.2,109.22 rot 0
+part U2 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000032 line 266 at 203.2,109.22 rot 0
 part U2 value = text LDO_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U3 field Value = HBridge_Test @ sch conn-11_contact_current.kicad_sch
 part U3 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -168,7 +213,7 @@ part U3 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U3 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U3 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U3 lib Driver_Motor:HBridge_Test sheet / symbol Driver_Motor:HBridge_Test
-part U3 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000047 line 270 at 127,172.72 rot 0
+part U3 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000047 line 301 at 127,172.72 rot 0
 part U3 value = text HBridge_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U5 field Value = LDO_Test @ sch conn-11_contact_current.kicad_sch
 part U5 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -176,7 +221,7 @@ part U5 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U5 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U5 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U5 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U5 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000093 line 396 at 203.2,299.72 rot 0
+part U5 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000093 line 427 at 203.2,299.72 rot 0
 part U5 value = text LDO_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U41 field Value = LDO_Test @ sch conn-11_contact_current.kicad_sch
 part U41 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -184,7 +229,7 @@ part U41 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U41 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U41 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U41 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U41 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000066 line 319 at 127,236.22 rot 0
+part U41 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000066 line 350 at 127,236.22 rot 0
 part U41 value = text LDO_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U42 field Value = LDO_Test @ sch conn-11_contact_current.kicad_sch
 part U42 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -192,7 +237,7 @@ part U42 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U42 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U42 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U42 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U42 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000076 line 349 at 203.2,236.22 rot 0
+part U42 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000076 line 380 at 203.2,236.22 rot 0
 part U42 value = text LDO_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U43 field Value = LDO_Test @ sch conn-11_contact_current.kicad_sch
 part U43 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -200,7 +245,7 @@ part U43 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U43 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U43 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U43 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U43 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000127 line 490 at 127,363.22 rot 0
+part U43 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000127 line 521 at 127,363.22 rot 0
 part U43 value = text LDO_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U44 field Value = LDO_Test @ sch conn-11_contact_current.kicad_sch
 part U44 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -208,7 +253,7 @@ part U44 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U44 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U44 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U44 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U44 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000136 line 514 at 203.2,363.22 rot 0
+part U44 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000136 line 545 at 203.2,363.22 rot 0
 part U44 value = text LDO_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U45 field Value = LDO_Test @ sch conn-11_contact_current.kicad_sch
 part U45 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -216,7 +261,7 @@ part U45 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U45 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U45 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U45 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U45 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000145 line 538 at 127,426.72 rot 0
+part U45 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000145 line 569 at 127,426.72 rot 0
 part U45 value = text LDO_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
 part U46 field Value = LDO_Test @ sch conn-11_contact_current.kicad_sch
 part U46 flag dnp = no @ sch conn-11_contact_current.kicad_sch
@@ -224,8 +269,24 @@ part U46 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
 part U46 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
 part U46 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
 part U46 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U46 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000154 line 562 at 203.2,426.72 rot 0
+part U46 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000154 line 593 at 203.2,426.72 rot 0
 part U46 value = text LDO_Test @ sch conn-11_contact_current.kicad_sch note "from the Value field"
+part U47 field Value = "LDO 5V" @ sch conn-11_contact_current.kicad_sch
+part U47 flag dnp = no @ sch conn-11_contact_current.kicad_sch
+part U47 flag exclude_from_sim = no @ sch conn-11_contact_current.kicad_sch
+part U47 flag in_bom = yes @ sch conn-11_contact_current.kicad_sch
+part U47 flag on_board = yes @ sch conn-11_contact_current.kicad_sch
+part U47 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U47 unit 1 sheet / uuid 4b110000-0000-4000-8000-000000000187 line 681 at 203.2,490.22 rot 0
+part U47 value = text "LDO 5V" @ sch conn-11_contact_current.kicad_sch note "from the Value field"
+pin D1 1 name K unit 1 net /VIN_47
+pin D1 1 type = passive @ sch conn-11_contact_current.kicad_sch
+pin D1 2 name A unit 1 net +12V_I
+pin D1 2 type = passive @ sch conn-11_contact_current.kicad_sch
+pin D2 1 name K unit 1 net /VIN_47
+pin D2 1 type = passive @ sch conn-11_contact_current.kicad_sch
+pin D2 2 name A unit 1 net +12V_J
+pin D2 2 type = passive @ sch conn-11_contact_current.kicad_sch
 pin J1 1 name Pin_1 unit 1 net +12V_A
 pin J1 1 type = passive @ sch conn-11_contact_current.kicad_sch
 pin J1 2 name Pin_2 unit 1 net GND
@@ -266,6 +327,14 @@ pin J7 3 name Pin_3 unit 1 net GND
 pin J7 3 type = passive @ sch conn-11_contact_current.kicad_sch
 pin J7 4 name Pin_4 unit 1 net GND
 pin J7 4 type = passive @ sch conn-11_contact_current.kicad_sch
+pin J8 1 name Pin_1 unit 1 net +12V_I
+pin J8 1 type = passive @ sch conn-11_contact_current.kicad_sch
+pin J8 2 name Pin_2 unit 1 net +12V_J
+pin J8 2 type = passive @ sch conn-11_contact_current.kicad_sch
+pin J8 3 name Pin_3 unit 1 net GND
+pin J8 3 type = passive @ sch conn-11_contact_current.kicad_sch
+pin J8 4 name Pin_4 unit 1 nc net unconnected-(J8-Pin_4-Pad4)
+pin J8 4 type = passive @ sch conn-11_contact_current.kicad_sch
 pin U1 1 name VIN unit 1 net +12V_A
 pin U1 1 type = power_in @ sch conn-11_contact_current.kicad_sch
 pin U1 2 name GND unit 1 net GND
@@ -328,6 +397,12 @@ pin U46 2 name GND unit 1 net GND
 pin U46 2 type = power_in @ sch conn-11_contact_current.kicad_sch
 pin U46 3 name VOUT unit 1 net /OUT_46
 pin U46 3 type = power_out @ sch conn-11_contact_current.kicad_sch
+pin U47 1 name VIN unit 1 net /VIN_47
+pin U47 1 type = power_in @ sch conn-11_contact_current.kicad_sch
+pin U47 2 name GND unit 1 net GND
+pin U47 2 type = power_in @ sch conn-11_contact_current.kicad_sch
+pin U47 3 name VOUT unit 1 net /OUT_47
+pin U47 3 type = power_out @ sch conn-11_contact_current.kicad_sch
 sheet / name "" file conn-11_contact_current.kicad_sch uuid /
 source file conn-11_contact_current.kicad_sch
 source tool kicad
@@ -350,6 +425,14 @@ symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive 
 symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
 symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
 symbol Connector_Generic:Conn_01x04 units 1
+symbol Device:D description Diode
+symbol Device:D field Description Diode
+symbol Device:D field Reference D
+symbol Device:D field Value D
+symbol Device:D hash a2cd49c810dae14f
+symbol Device:D pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D units 1
 symbol Driver_Motor:HBridge_Test description "Dual half-bridge motor driver"
 symbol Driver_Motor:HBridge_Test field Description "Dual half-bridge motor driver"
 symbol Driver_Motor:HBridge_Test field Reference U
@@ -425,6 +508,20 @@ symbol power:+12V_H field Value +12V_H
 symbol power:+12V_H hash 193134e142dc84f1
 symbol power:+12V_H pin 1 unit 1 body 1 name +12V_H type power_in style line
 symbol power:+12V_H units 1 power global
+symbol power:+12V_I description "Power symbol +12V_I"
+symbol power:+12V_I field Description "Power symbol +12V_I"
+symbol power:+12V_I field Reference "#PWR"
+symbol power:+12V_I field Value +12V_I
+symbol power:+12V_I hash 84d3a3420e3fc4e8
+symbol power:+12V_I pin 1 unit 1 body 1 name +12V_I type power_in style line
+symbol power:+12V_I units 1 power global
+symbol power:+12V_J description "Power symbol +12V_J"
+symbol power:+12V_J field Description "Power symbol +12V_J"
+symbol power:+12V_J field Reference "#PWR"
+symbol power:+12V_J field Value +12V_J
+symbol power:+12V_J hash 1197ee9b55e0d663
+symbol power:+12V_J pin 1 unit 1 body 1 name +12V_J type power_in style line
+symbol power:+12V_J units 1 power global
 symbol power:GND description "Power symbol GND"
 symbol power:GND field Description "Power symbol GND"
 symbol power:GND field Reference "#PWR"

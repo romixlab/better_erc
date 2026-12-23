@@ -143,6 +143,14 @@ check = "TEST-6"
 subjects = ["net /NRST"]
 
 [[finding]]
+check = "WIRE-1"
+subjects = ["net /SWCLK = probe/SWDIO", "pin probe/R1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SWDIO = probe/SWCLK", "pin probe/R2.1"]
+
+[[finding]]
 check = "WIRE-8"
 subjects = ["part J2", "pin J2.3", "pin J2.4"]
 

@@ -33,12 +33,24 @@ check = "SHORT-1"
 subjects = ["net GND = VBUS = adapter/GND = adapter/VBUS", "part adapter/C1"]
 
 [[finding]]
+check = "SHORT-2"
+subjects = ["net GND = VBUS = adapter/GND = adapter/VBUS", "part R2", "part adapter/R1"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net GND = adapter/GND"]
 
 [[finding]]
 check = "TEST-4"
 subjects = ["net VBUS = adapter/VBUS"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CC1", "pin R1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CC2", "pin R2.1"]
 
 [[finding]]
 check = "WIRE-1"
