@@ -63,13 +63,13 @@ impl Check for Conn21 {
                 ),
                 None => one_table.to_owned(),
             };
-            out.push(
-                cx.finding(&META)
-                    .part(link.a.1)
-                    .message(message)
-                    .fix(fix)
-                    .build(),
-            );
+            let finding = cx
+                .finding(&META)
+                .part(link.a.1)
+                .message(message)
+                .fix(fix)
+                .build();
+            out.push(boards.relate_far(finding, link));
         }
         out
     }
@@ -90,7 +90,7 @@ mod tests {
         assert_eq!(
             messages,
             [
-                "J1 mates mezz:P1: pin 3 /SDA meets mezz/SCL on pin 3, pin 4 /SCL meets mezz/SDA on pin 4, \
+                "J1 mates mezz/P1: pin 3 /SDA meets mezz/SCL on pin 3, pin 4 /SCL meets mezz/SDA on pin 4, \
                  pin 5 GND meets mezz/INT on pin 5, pin 6 /INT meets mezz/GND on pin 6"
             ]
         );
