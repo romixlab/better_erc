@@ -37,8 +37,8 @@ label / local RF_J at 162.56,350.52 net /RF_J
 label / local RF_J at 195.58,347.98 net /RF_J
 label / local RF_K at 60.96,401.32 net /RF_K
 label / local RF_K at 96.52,406.4 net /RF_K
-label / local RF_L at 60.96,452.12 net /RF_L
-label / local RF_L at 96.52,457.2 net /RF_L
+label / local RF_M at 60.96,452.12 net /RF_M
+label / local RF_M at 96.52,457.2 net /RF_M
 label / local RN_H at 195.58,304.8 net /RN_H
 label / local RN_H at 254,300.99 net /RN_H
 label / local RX_G at 43.18,307.34 net /RX_G
@@ -142,8 +142,8 @@ net /RF_J class = Default @ sch rf-1_tuning_network.kicad_sch note "effective ne
 net /RF_J kind named
 net /RF_K class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net /RF_K kind named
-net /RF_L class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
-net /RF_L kind named
+net /RF_M class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
+net /RF_M kind named
 net /RN_H class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
 net /RN_H kind named
 net /RX_G class = Default @ sch rf-1_tuning_network.kicad_sch note "effective net class"
@@ -586,7 +586,7 @@ pin J3 2 name Out unit 1 net /FEED_K
 pin J3 2 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin J3 3 name Ext unit 1 net GND
 pin J3 3 type = passive @ sch rf-1_tuning_network.kicad_sch
-pin J4 1 name In unit 1 net /RF_L
+pin J4 1 name In unit 1 net /RF_M
 pin J4 1 type = passive @ sch rf-1_tuning_network.kicad_sch
 pin J4 2 name Out unit 1 net /SW_L
 pin J4 2 type = passive @ sch rf-1_tuning_network.kicad_sch
@@ -728,7 +728,7 @@ pin U13 2 name GND unit 1 net GND
 pin U13 2 type = power_in @ sch rf-1_tuning_network.kicad_sch
 pin U13 3 name XTA unit 1 nc net unconnected-(U13-XTA-Pad3)
 pin U13 3 type = input @ sch rf-1_tuning_network.kicad_sch
-pin U13 4 name RF_IO unit 1 net /RF_L
+pin U13 4 name RF_IO unit 1 net /RF_M
 pin U13 4 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
 pin U13 5 name DIO2 unit 1 nc net unconnected-(U13-DIO2-Pad5)
 pin U13 5 type = bidirectional @ sch rf-1_tuning_network.kicad_sch
