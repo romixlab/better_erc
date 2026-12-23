@@ -334,7 +334,7 @@ impl Recogniser<'_> {
     }
 
     /// Resistors and transistors from a bus's lines to another bus (ties, discrete translators), or to an unnamed
-    /// pair of nets with one more part on it (a new bus behind a tie)
+    /// pair of nets with one more part on it, or more behind a net tie (a new bus behind it)
     fn find_interconnects(&self, buses: &mut Vec<I2cBus>) {
         let board = self.board;
         let mut changes: BTreeMap<BusIdx, Vec<Node>> = BTreeMap::new();
@@ -420,9 +420,16 @@ impl Recogniser<'_> {
                             }
                         }
                     }
-                    let [(target, complement)] = targets[..] else {
+                    // Behind a net tie or a jumper every part on both nets names the same pair; behind a resistor or
+                    // a transistor only a single part tells a bus from two switched nets
+                    let Some(&(target, complement)) = targets.first() else {
                         continue;
                     };
+                    let same_pair = self.classes.get(part).is_dc_tie()
+                        && targets.iter().all(|(_, c)| *c == complement);
+                    if targets.len() > 1 && !same_pair {
+                        continue;
+                    }
                     let Some(&far_complement) = part_nets(board, complement)
                         .iter()
                         .find(|n| **n != other_line)
