@@ -187,6 +187,49 @@ pub(super) fn loads(cx: &Ctx, part: PartId) -> Vec<Load> {
     out
 }
 
+/// Whether a link passes the current of a supply on
+fn passes(link: &Link) -> bool {
+    link.kind != LinkKind::Resistor || link.ohms.is_some_and(|o| o <= MAX_FEED_OHMS)
+}
+
+/// Whether a link joins two supplies into one, so that both carry current at once
+fn joins(link: &Link) -> bool {
+    passes(link)
+        && !matches!(
+            link.kind,
+            LinkKind::Diode | LinkKind::Transistor | LinkKind::Switch
+        )
+}
+
+fn total(supplies: &[(NetId, f64)]) -> f64 {
+    supplies.iter().map(|(_, amperes)| amperes).sum()
+}
+
+/// The supplies without those that stand in for another: of supplies that meet behind diodes, transistors or
+/// switches, one feeds the load at a time, and the one with the largest current counts
+fn at_once(cx: &Ctx, mut supplies: Vec<(NetId, f64)>) -> Vec<(NetId, f64)> {
+    let mut out = Vec::new();
+    while let Some((first, _)) = supplies.first().copied() {
+        let met = cx.feeds().region([first], &passes);
+        let (mut meeting, apart): (Vec<_>, Vec<_>) =
+            supplies.into_iter().partition(|(n, _)| met.contains_key(n));
+        supplies = apart;
+        let mut largest: Vec<(NetId, f64)> = Vec::new();
+        while let Some((one, _)) = meeting.first().copied() {
+            let joined = cx.feeds().region([one], &joins);
+            let (together, others): (Vec<_>, Vec<_>) = meeting
+                .into_iter()
+                .partition(|(n, _)| joined.contains_key(n));
+            meeting = others;
+            if largest.is_empty() || total(&together) > total(&largest) {
+                largest = together;
+            }
+        }
+        out.extend(largest);
+    }
+    out
+}
+
 /// The supplies whose currents add up in the ground a connector brings them in with, and the sum. The current of a
 /// negative supply goes the other way in that ground, so the larger of the two sums counts: the loads of the other
 /// polarity may be off.
@@ -200,7 +243,8 @@ fn returned(cx: &Ctx, brought: Vec<(NetId, f64)>) -> Option<(Vec<NetId>, f64)> {
         .into_iter()
         .filter(|supplies| !supplies.is_empty())
         .map(|supplies| {
-            let amperes = supplies.iter().map(|(_, a)| a).sum::<f64>();
+            let supplies = at_once(cx, supplies);
+            let amperes = total(&supplies);
             (supplies.into_iter().map(|(net, _)| net).collect(), amperes)
         })
         .max_by(|(_, a): &(Vec<NetId>, f64), (_, b)| a.total_cmp(b))
@@ -212,10 +256,8 @@ fn brings_in(cx: &Ctx, part: PartId, net: NetId) -> bool {
     if !cx.power().is_rail(net) || cx.power_tree().made_by(net).is_some() {
         return false;
     }
-    let pass =
-        |l: &Link| l.kind != LinkKind::Resistor || l.ohms.is_some_and(|o| o <= MAX_FEED_OHMS);
     cx.feeds()
-        .region([net], &pass)
+        .region([net], &passes)
         .into_keys()
         .flat_map(|n| cx.feeds().sources_on(n))
         .all(|s| s.part == part)
@@ -262,7 +304,8 @@ mod tests {
     fn contacts_above_their_rating() {
         // J1 2 A in and back over one contact each at 1 A; J3 1.5 A from a motor driver over one contact; J6 two
         // supplies of 600 mA that come back over one ground contact. Right or not judged: J2 (2 A over two contacts
-        // each), J4 (the regulator's 2 A also feed U4), J5 (no rating), J7 (as J6, with two ground contacts)
+        // each), J4 (the regulator's 2 A also feed U4), J5 (no rating), J7 (as J6, with two ground contacts),
+        // J8 (as J6, with the two supplies behind diodes into one regulator)
         let found = crate::testing::fingerprints(&super::Conn11, "conn-11_contact_current");
         assert_eq!(
             found,
