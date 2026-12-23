@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The voltage in a rail's name, against what makes the rail: the output a fixed regulator's MPN (without one, its Value) states, the stated voltage of a module's own regulator pin, or a resistor divider from a rail of known voltage when nothing else feeds the net. A rail behind a ferrite, inductor, fuse, net tie or 0 Ω resistor counts as the regulator's.
+**Looks at.** The voltage in a rail's name, against what makes the rail: the output a fixed regulator's MPN (without one, its Value) states, written out (`AMS1117-3.3`) or in the digits of a family with a known numbering (`TLV70233`, `AP7361C-33E`, `SPX3819M5-L-3-3`), the stated voltage of a module's own regulator pin, or a resistor divider from a rail of known voltage when nothing else feeds the net. A rail behind a ferrite, inductor, fuse, net tie or 0 Ω resistor counts as the regulator's.
 
 **What it catches.** A net whose name says one voltage (`+1V8_LDO`, `_3V3`, `5V0_`) while the source that feeds it makes another: a fixed regulator, a module's own regulator, a divider. A difference up to `voltage_tolerance` (5 % of the name's voltage) passes: `+1V25` at 1.2 V is a rounded name.
 
