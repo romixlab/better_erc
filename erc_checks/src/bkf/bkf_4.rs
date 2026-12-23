@@ -129,22 +129,31 @@ mod tests {
     fn converters_and_switches_with_a_live_output() {
         // D1 holds the output of the buck U1 up while J1 is absent, D4 the output of the MOSFET Q1 while J3 is. Right:
         // U2 (only its own input behind the diode D2), U3 (a load switch that blocks reverse current).
-        // Q2 has source and drain swapped: the jack J5 charges BT1 through its body diode. Q3 is the right way round.
         let found = crate::testing::fingerprints(&super::Bkf4, "bkf-4_live_output");
         assert_eq!(
             found,
             [
                 "BKF-4:net +12V|net +5V|part U1",
                 "BKF-4:net +3V3_IN|net +3V3_SW|part Q1",
-                "BKF-4:net +VBAT_P|net +VSYS_P|part Q2",
             ],
             "{found:?}"
         );
     }
 
     #[test]
-    fn a_swapped_mosfet_is_reported_once() {
-        // J2 may be absent while J1 holds +VSYS up: a live output as well, but the fix is to swap source and drain
+    fn swapped_mosfets_are_reported_once() {
+        // The jack J1 drives current into the jack J2 through the body diode of Q1, and into the cell BT1 through that
+        // of Q2. J2 may be absent while J1 holds +VSYS_B up: a live output as well, but the fix is to swap source and
+        // drain. Right: Q3, with its drain on BT2
+        let found = crate::testing::fingerprints(&super::Bkf4, "bkf-4_swapped_input");
+        assert_eq!(
+            found,
+            [
+                "BKF-4:net +VBAT_P|net +VSYS_P|part Q2",
+                "BKF-4:net +VIN_B|net +VSYS_B|part Q1",
+            ],
+            "{found:?}"
+        );
         let report = crate::testing::report_with(
             &super::Bkf4,
             "bkf-4_swapped_input",
@@ -152,7 +161,9 @@ mod tests {
         );
         let messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
         assert!(
-            matches!(messages[..], [m] if m.contains("source and drain are swapped")),
+            messages
+                .iter()
+                .all(|m| m.contains("source and drain are swapped")),
             "{messages:?}"
         );
     }
