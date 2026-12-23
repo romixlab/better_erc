@@ -72,7 +72,7 @@ pub trait BoardSource: fmt::Debug + Send + Sync {
 
 /// One import an open asks for
 pub struct ImportRequest<'a> {
-    /// The directory `files` are relative to
+    /// The directory `files` are relative to; files picked one by one ([`Project::open_files`]) may be elsewhere
     pub dir: &'a Path,
     /// The main file in `dir`
     pub main: &'a str,
@@ -372,8 +372,17 @@ impl Project {
 
     /// Opens a design whose files were picked one by one, from anywhere (a GUI's file dialogs): `main` (an Altium
     /// EDIF, an OrCAD pstxnet) with `others` beside it (the WireList, pstxprt, pstchip), each by its file name, as
-    /// if they were in `main`'s directory
-    pub fn open_files(main: &Path, others: &[PathBuf]) -> Result<Project, CheckError> {
+    /// if they were in `main`'s directory; with `opts`, telling `progress` when the import starts
+    ///
+    /// # Errors
+    ///
+    /// A file cannot be read, or what [`Project::open_with`] gives.
+    pub fn open_files(
+        main: &Path,
+        others: &[PathBuf],
+        opts: &OpenOptions,
+        progress: &mut dyn FnMut(Stage),
+    ) -> Result<Project, CheckError> {
         let mut files = MemFiles::default();
         let mut name_of = |p: &Path| -> Result<String, CheckError> {
             let name = p
@@ -398,9 +407,9 @@ impl Project {
             dir,
             main_name,
             &files,
-            &OpenOptions::default(),
+            opts,
             Parts::Read,
-            &mut |_| {},
+            progress,
         )
     }
 

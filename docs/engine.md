@@ -20,7 +20,7 @@ This is what `berc check hw/board` does. The `berc` command line tool is a thin 
 
 `Project::open` takes a design file, or a directory with one design in it. In a directory it takes the `.kicad_pro` when there is exactly one, else the one file an importer is surest about; several equally likely files are an error that names them. It also reads the [project file](project-file.md) and the [parts snapshot](parts.md) beside the design.
 
-`Project::open_files(main, others)` opens a design whose files were picked one by one, as the app's Altium and OrCAD pickers do. `Project::variants()` lists the design's variants.
+`Project::open_files(main, others, opts, progress)` opens a design whose files were picked one by one, as the app's Altium and OrCAD pickers do; its `OpenOptions` are those of `Project::open_with`, so a `BoardSource` keeps its import too. `Project::variants()` lists the design's variants.
 
 ## Choosing what a run does
 

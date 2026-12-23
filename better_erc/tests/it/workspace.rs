@@ -86,6 +86,38 @@ fn net_names(snapshot: &Snapshot) -> Vec<String> {
         .collect()
 }
 
+/// An Altium pair whose files are in two directories: read once while neither changes
+#[test]
+fn a_pair_of_picked_files_is_kept() {
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("workspace-picked");
+    let from = Path::new(env!("CARGO_MANIFEST_DIR")).join("../erc_import/tests/fixtures");
+    let edif = dir.join("edif/netlist_altium_edif.edf");
+    let wirelist = dir.join("wirelist/netlist_altium_wirelist.net");
+    for file in [&edif, &wirelist] {
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::copy(from.join(file.file_name().unwrap()), file).unwrap();
+    }
+    let (workspace, _events) = unwatched();
+    let pair = workspace.open(OpenSpec {
+        others: vec![wirelist.clone()],
+        ..OpenSpec::new(&edif)
+    });
+    let first = loaded(&workspace, &pair);
+    assert_eq!(workspace.imports(), 1);
+
+    assert!(workspace.reload(&pair));
+    let again = loaded(&workspace, &pair);
+    assert!(again.generation > first.generation);
+    assert_eq!(workspace.imports(), 1, "neither file changed");
+
+    let mut text = std::fs::read(&wirelist).unwrap();
+    text.push(b'\n');
+    std::fs::write(&wirelist, text).unwrap();
+    workspace.files_changed(&[wirelist]);
+    loaded(&workspace, &pair);
+    assert_eq!(workspace.imports(), 2, "the picked file counts where it is");
+}
+
 #[test]
 fn linked_boards_and_one_alone() {
     let (workspace, events) = unwatched();

@@ -148,7 +148,20 @@ fn open_files_from_two_directories() {
     std::fs::create_dir_all(edif.parent().unwrap()).unwrap();
     std::fs::copy(fixtures.join("netlist_altium_edif.edf"), &edif).unwrap();
     let alone = Project::open(&edif).unwrap();
-    let both = Project::open_files(&edif, &[wirelist]).unwrap();
+    let listing = std::sync::Arc::new(Listing::default());
+    let opts = erc_checks::OpenOptions {
+        boards: Some(listing.clone()),
+        ..Default::default()
+    };
+    let mut stages = Vec::new();
+    let both = Project::open_files(&edif, &[wirelist], &opts, &mut |s| stages.push(s)).unwrap();
+    let main = "netlist_altium_edif.edf".to_owned();
+    assert_eq!(
+        *listing.0.lock().unwrap(),
+        [main.clone()],
+        "the source gives the import"
+    );
+    assert_eq!(stages, [erc_checks::Stage::Importing(main)]);
     assert_eq!(both.importer, "altium");
     assert_eq!(both.main, "netlist_altium_edif.edf");
     let footprint = |p: &Project| {
@@ -165,7 +178,8 @@ fn open_files_from_two_directories() {
     let run = both.check(&CheckOptions::default()).unwrap();
     assert_eq!(run.importer, "altium");
     assert_eq!(footprint(&alone), None, "no WireList beside the EDIF");
-    let missing = Project::open_files(&edif, &[elsewhere.join("nothing.net")]);
+    let missing = [elsewhere.join("nothing.net")];
+    let missing = Project::open_files(&edif, &missing, &opts, &mut |_| {});
     assert!(matches!(missing, Err(CheckError::NotFound(_))));
 }
 
