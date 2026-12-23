@@ -295,7 +295,7 @@ impl Search<'_, '_> {
             let class = cx.classes().get(part);
             if on_line.contains(&part) {
                 ends.push(self.end(pin, &on_line)?);
-            } else if class.is_connector() || class == PartClass::Mated {
+            } else if class.is_connector() {
                 connector = true;
             } else if !self.is_beside(pin) {
                 return None;

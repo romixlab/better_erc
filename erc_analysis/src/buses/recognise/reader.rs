@@ -109,10 +109,7 @@ impl<'a> Reader<'a> {
         }
         class.is_ic()
             || class.is_connector()
-            || matches!(
-                class,
-                PartClass::Mated | PartClass::TestPoint | PartClass::Unknown
-            )
+            || matches!(class, PartClass::TestPoint | PartClass::Unknown)
     }
 
     /// The members on a net
@@ -416,7 +413,7 @@ impl<'a> Reader<'a> {
     /// A part that may start a transfer, or the way to one
     fn drives(&self, part: PartId) -> bool {
         let class = self.class(part);
-        class.is_programmable() || class.is_connector() || class == PartClass::Mated
+        class.is_programmable() || class.is_connector()
     }
 
     /// A UART line of a device as the controller on it names it: what a GPS sends is `RX`
@@ -456,7 +453,7 @@ impl<'a> Reader<'a> {
         others.remove(&part);
         let leads_off = |p: &PartId| {
             let class = self.class(*p);
-            class.is_connector() || matches!(class, PartClass::Mated | PartClass::TestPoint)
+            class.is_connector() || class == PartClass::TestPoint
         };
         if others.is_empty() || !others.iter().all(leads_off) {
             return None;

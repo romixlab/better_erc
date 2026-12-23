@@ -4,8 +4,15 @@
 use erc_model::{Board, EcadPinType, NetId, PartId, PinId};
 use std::collections::BTreeSet;
 
-/// The component pins on a net
+/// The component pins on a net. On the joined board of a system the contacts that meet another board's
+/// ([`Board::mated`]) are the wire between the boards and left out; [`net_pins_with_mated`] has them.
 pub fn net_pins(board: &Board, net: NetId) -> impl Iterator<Item = PinId> + '_ {
+    net_pins_with_mated(board, net).filter(|p| !board.mated.contains(p))
+}
+
+/// The component pins on a net, with the contacts that join it from board to board: for what lists or follows the
+/// connectors between boards
+pub fn net_pins_with_mated(board: &Board, net: NetId) -> impl Iterator<Item = PinId> + '_ {
     board
         .net(net)
         .pins
@@ -14,12 +21,12 @@ pub fn net_pins(board: &Board, net: NetId) -> impl Iterator<Item = PinId> + '_ {
         .filter(|p| board.is_component(board.pin(*p).part))
 }
 
-/// The number of component pins on a net
+/// The number of component pins on a net, mated contacts left out as in [`net_pins`]
 pub fn net_degree(board: &Board, net: NetId) -> usize {
     net_pins(board, net).count()
 }
 
-/// The components with a pin on any of `nets`
+/// The components with a pin on any of `nets`, those only there by a mated contact left out as in [`net_pins`]
 pub fn net_parts(board: &Board, nets: &[NetId]) -> BTreeSet<PartId> {
     nets.iter()
         .flat_map(|n| net_pins(board, *n))

@@ -826,8 +826,7 @@ impl<'a> Search<'a> {
     }
 
     fn is_connector(&self, pin: PinId) -> bool {
-        let class = self.class_at(pin);
-        class.is_connector() || class == PartClass::Mated
+        self.class_at(pin).is_connector()
     }
 
     /// An antenna, or the pin of a radio that goes to one

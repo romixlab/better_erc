@@ -85,7 +85,7 @@ pub(super) fn net(design: &Design, query: &str) -> Result<Target, LookupError> {
                 .iter()
                 .map(|(bi, n)| {
                     let b = &design.boards[bi.index()];
-                    let pins = erc_analysis::graph::net_degree(b, *n);
+                    let pins = erc_analysis::graph::net_pins_with_mated(b, *n).count();
                     let on = if several {
                         format!(" on {}", b.name)
                     } else {

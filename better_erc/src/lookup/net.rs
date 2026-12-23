@@ -6,7 +6,7 @@ use super::{
     Target, is_passive, resolve,
 };
 use erc_analysis::access::series_neighbours;
-use erc_analysis::graph::net_pins;
+use erc_analysis::graph::{net_pins, net_pins_with_mated};
 use erc_analysis::power::logic_driven;
 use erc_analysis::pull::{Pull, pulls};
 use erc_analysis::supply::part_rails;
@@ -190,7 +190,9 @@ pub fn net(path: &Path, name: &str, opts: &LookupOptions) -> Result<NetReport, L
 pub fn of(cx: &Ctx, net: NetId, depth: usize) -> NetReport {
     let b = cx.board();
     let power = NetPower::of(cx, net);
-    let mut pins: Vec<PinEnd> = net_pins(b, net).map(|p| PinEnd::of(cx, p)).collect();
+    let mut pins: Vec<PinEnd> = net_pins_with_mated(b, net)
+        .map(|p| PinEnd::of(cx, p))
+        .collect();
     pins.sort_by(PinEnd::order);
     let mut walk = Walk {
         cx,
@@ -264,7 +266,7 @@ fn names(cx: &Ctx, net: NetId) -> Vec<NetName> {
 /// The sheets a net's component pins and labels are on, by path
 fn sheets(cx: &Ctx, net: NetId) -> Vec<String> {
     let b = cx.board();
-    let mut out: BTreeSet<String> = net_pins(b, net)
+    let mut out: BTreeSet<String> = net_pins_with_mated(b, net)
         .map(|p| b.sheet_path(super::pin_sheet(b, p)))
         .collect();
     out.extend(
@@ -394,7 +396,7 @@ impl Walk<'_, '_> {
         }
         let conducting = path.iter().all(|p| conducts(cx, *p));
         if power.is_power() {
-            far.ends = net_pins(b, net)
+            far.ends = net_pins_with_mated(b, net)
                 .filter(|p| on_rail_as_signal(cx, *p))
                 .map(|p| PinEnd::of(cx, p))
                 .collect();
@@ -408,7 +410,7 @@ impl Walk<'_, '_> {
             self.rails_of(net, path, false);
         }
         let deeper = level < self.depth;
-        far.ends = net_pins(b, net)
+        far.ends = net_pins_with_mated(b, net)
             .filter(|p| b.pin(*p).part != through)
             .filter(|p| !deeper || !followed(cx, b.pin(*p).part))
             .map(|p| PinEnd::of(cx, p))

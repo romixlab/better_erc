@@ -178,6 +178,26 @@ fn maps_pair_pins() {
 }
 
 #[test]
+fn contacts_that_meet_are_mated() {
+    // Contact 2 of J1 meets contact 1 of P1; the other two meet nothing. P1's own has no net before the link
+    let host = board("host", &[("J1", ["A", "B"]), ("R1", ["B", "A"])]);
+    let module = board("m", &[("P1", ["", "Y"])]);
+    let design = Design {
+        boards: vec![host, module],
+        links: vec![link(
+            (0, 0),
+            (1, 0),
+            LinkMap::Table(vec![("2".into(), "1".into())]),
+        )],
+    };
+    assert!(design.boards.iter().all(|b| b.mated.is_empty()));
+    let sys = flatten(&design);
+    let flat = &sys.design.boards[0];
+    let mated: Vec<String> = flat.mated.iter().map(|p| flat.pin_name(*p)).collect();
+    assert_eq!(mated, ["J1.2", "m/P1.1"]);
+}
+
+#[test]
 fn mate_families_pair_pins_per_orientation() {
     let renumber = |mut b: Board, numbers: [&str; 2]| {
         for (p, n) in b.pins.iter_mut().zip(numbers) {

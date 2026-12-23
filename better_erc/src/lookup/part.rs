@@ -4,7 +4,7 @@ use super::{
     FindingLine, Group, LookupError, LookupOptions, NetPower, Opened, SCHEMA_VERSION, Target,
     resolve, unit_letter,
 };
-use erc_analysis::graph::net_pins;
+use erc_analysis::graph::net_pins_with_mated;
 use erc_analysis::pins::PinUse;
 use erc_analysis::supply::part_rails;
 use erc_checks::Ctx;
@@ -159,7 +159,7 @@ fn part_pin(cx: &Ctx, pin: PinId) -> PartPin {
     let power = p.net.map(|n| NetPower::of(cx, n));
     let mut others = Vec::new();
     if let Some(net) = p.net.filter(|_| !power.is_some_and(NetPower::is_power)) {
-        let mut ends: Vec<PinId> = net_pins(b, net)
+        let mut ends: Vec<PinId> = net_pins_with_mated(b, net)
             .filter(|o| b.pin(*o).part != p.part)
             .collect();
         let group = |p: &PinId| Group::of(cx.classes().get(b.pin(*p).part));

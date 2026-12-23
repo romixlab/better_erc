@@ -99,8 +99,7 @@ pub(super) fn buses(
 }
 
 pub(super) fn is_connector(cx: &Ctx, part: PartId) -> bool {
-    let class = cx.classes().get(part);
-    class.is_connector() || class == PartClass::Mated
+    cx.classes().get(part).is_connector()
 }
 
 impl Bus {
@@ -511,8 +510,7 @@ fn may_switch(cx: &Ctx, part: PartId, lines: &[BTreeSet<NetId>; 2]) -> bool {
         | PartClass::LoadSwitch
         | PartClass::Isolator
         | PartClass::Jumper
-        | PartClass::Connector { .. }
-        | PartClass::Mated => true,
+        | PartClass::Connector { .. } => true,
         PartClass::Ic | PartClass::Unknown => !lines.iter().all(|line| {
             let mut pins = b.part(part).pins.iter();
             pins.any(|p| b.pin(*p).net.is_some_and(|n| line.contains(&n)))
