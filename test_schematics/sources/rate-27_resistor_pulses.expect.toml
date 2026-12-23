@@ -322,11 +322,15 @@ subjects = ["net +5V_B", "part U16"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part C59", "part C69", "part C7"]
+subjects = ["part C59", "part C69", "part C89", "part C9"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part J11", "part J14", "part J17", "part J5", "part J7"]
+subjects = ["part J11", "part J14", "part J17", "part J5", "part J7", "part J8"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part L6", "part L8"]
 
 [[finding]]
 check = "NAME-5"
@@ -334,11 +338,11 @@ subjects = ["part Q4", "part Q7"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part R11", "part R14", "part R17", "part R51", "part R52", "part R61", "part R7"]
+subjects = ["part R11", "part R14", "part R17", "part R51", "part R52", "part R61", "part R62", "part R81", "part R9"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part U11", "part U6"]
+subjects = ["part U11", "part U6", "part U8"]
 
 [[finding]]
 check = "NAME-7"
