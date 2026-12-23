@@ -117,7 +117,7 @@ fn lowest_drop(cx: &Ctx, part: PartId) -> Option<f64> {
 
 fn judge(cx: &Ctx, part: PartId, channel: &OptoChannel) -> Option<Finding> {
     let led = diode(cx, part, channel)?;
-    let across = beside(cx, &led)?;
+    let across = beside(cx, &[&led])?;
     if across.same_way {
         return None;
     }
@@ -214,8 +214,8 @@ fn output(cx: &Ctx, part: PartId, channel: &OptoChannel) -> Option<Output> {
         b: e,
         pins: (c_pin, e_pin),
     };
-    let high = behind(cx, &transistor, c, Toward::High, Channels::Open)?;
-    let low = behind(cx, &transistor, e, Toward::Low, Channels::Open)?;
+    let high = behind(cx, &[&transistor], c, Toward::High, Channels::Open)?;
+    let low = behind(cx, &[&transistor], e, Toward::Low, Channels::Open)?;
     let ohms = high.ohms + low.ohms;
     let volts = high.volts - low.volts;
     if ohms <= 0.0 || volts <= 0.0 {

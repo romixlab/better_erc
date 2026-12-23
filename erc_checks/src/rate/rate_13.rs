@@ -178,7 +178,7 @@ fn at_cathode(cx: &Ctx, diode: &Edge) -> Option<Blocked> {
 /// The highest rail behind the cathode, through resistors or through another diode into it, with the voltage it puts
 /// there
 fn highest_at(cx: &Ctx, diode: &Edge) -> Option<(NetId, f64)> {
-    if let Some(network) = behind(cx, diode, diode.b, Toward::High, Channels::Open) {
+    if let Some(network) = behind(cx, &[diode], diode.b, Toward::High, Channels::Open) {
         let rail = network
             .rails
             .iter()
