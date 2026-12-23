@@ -355,7 +355,7 @@ fn a_highest_or_typical_value_is_no_lower_limit() {
 }
 
 #[test]
-fn parallel_elements_of_one_part_are_not_taken_for_one() {
+fn parallel_elements_of_one_part_all_count() {
     let names = ["R1.1", "R1.2", "R2.1", "R2.2"];
     let array = |nets: [&str; 4]| {
         let numbers = ["1", "2", "3", "4"];
@@ -368,8 +368,7 @@ fn parallel_elements_of_one_part_are_not_taken_for_one() {
             .build()
     };
     let entry = between(&array(["/A", "/B", "/A", "/B"]), "/A", "/B");
-    let why = reason(&figure(&entry, "Resistance").value);
-    assert!(why.contains("Several elements of RN1"), "{why}");
+    close(found(&entry, "Resistance"), [500.0; 3]);
     let entry = between(&array(["/A", "/M", "/M", "/B"]), "/A", "/B");
     close(found(&entry, "Resistance"), [2e3; 3]);
 
@@ -387,8 +386,7 @@ fn parallel_elements_of_one_part_are_not_taken_for_one() {
         .part_file("bench.toml", FET)
         .build();
     let entry = between(&bench, "/A", "/B");
-    let why = reason(&figure(&entry, "Resistance").value);
-    assert!(why.contains("Several elements of Q1"), "{why}");
+    close(found(&entry, "Resistance"), [0.0, 0.025, 0.025]);
 }
 
 #[test]
@@ -453,7 +451,7 @@ fn a_winding_counts_with_its_stated_resistance_as_the_highest() {
 }
 
 #[test]
-fn a_bussed_array_with_two_elements_on_one_net_is_unknown() {
+fn a_bussed_array_counts_each_element_on_a_net() {
     let array = |last: &str| {
         let pins = [
             Pin::passive("1", "common", "/A"),
@@ -471,6 +469,5 @@ fn a_bussed_array_with_two_elements_on_one_net_is_unknown() {
         [1e3; 3],
     );
     let entry = between(&array("/B"), "/A", "/B");
-    let why = reason(&figure(&entry, "Resistance").value);
-    assert!(why.contains("Several elements of RN1"), "{why}");
+    close(found(&entry, "Resistance"), [500.0; 3]);
 }

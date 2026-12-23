@@ -1,8 +1,8 @@
 //! Channels of passive parts: resistors, capacitors and their arrays, windings, fuses, net ties, jumpers, and pins
 //! joined inside a part.
 
-use super::Element;
 use super::reader::{Channel, Reader, Term, per_net, stem};
+use super::{Element, has_sense_terminals};
 use erc_model::{PinId, Unit};
 use std::collections::BTreeMap;
 
@@ -47,7 +47,21 @@ fn star(pins: &[PinId]) -> Vec<Channel> {
 }
 
 pub(super) fn resistors(r: &Reader) -> Vec<Channel> {
-    elements(r, Element::Resistor(r.value(Unit::Ohm)))
+    let element = Element::Resistor(r.value(Unit::Ohm));
+    if has_sense_terminals(r.view.board, r.part) {
+        return four_terminals(r, element).unwrap_or_default();
+    }
+    elements(r, element)
+}
+
+/// A shunt with four terminals: the resistor between the current pins, each sense pin joined to its current pin
+fn four_terminals(r: &Reader, element: Element) -> Option<Vec<Channel>> {
+    let pin = |number: &str| r.numbered(number).map(|t| t.id);
+    Some(vec![
+        (element, pin("1")?, pin("4")?),
+        (Element::Short, pin("1")?, pin("2")?),
+        (Element::Short, pin("4")?, pin("3")?),
+    ])
 }
 
 pub(super) fn capacitors(r: &Reader) -> Vec<Channel> {

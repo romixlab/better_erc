@@ -1,0 +1,8 @@
+# Findings of a whole test schematic that its two linked halves rightly do not have
+# (test_schematics/cases/tests/linked_split.rs, NET-13). Each entry:
+#
+# [[allowed]]
+# check = "I2C-3"
+# split = "small"            # small | large; both when left out
+# cases = ["i2c-3_name"]     # every case when left out
+# reason = "One sentence, by the check's page."

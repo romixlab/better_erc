@@ -14,4 +14,6 @@ A diode, a Zener diode or a bipolar transistor has no resistance that one number
 
 The low end of a MOSFET or a winding is 0 Ω where no source states a lowest value: a datasheet gives the typical or the highest one.
 
-Missing: elements of one part in parallel (a resistor array or a dual MOSFET is unknown there with the reason, windings and contacts count as one), the contact resistance of mated connectors, the resistance of fuses and analog switches (part files have no figure for them), the on-resistance at the gate voltage of the board, and the ways through relays, load switches and potentiometers.
+Elements of one part in parallel (a resistor array, a dual MOSFET) count each. Its contacts between the same nets count as one closed contact.
+
+Missing: the contact resistance of mated connectors, the resistance of fuses and analog switches (part files have no figure for them), the on-resistance at the gate voltage of the board, and the ways through relays, load switches and potentiometers.

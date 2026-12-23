@@ -22,6 +22,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `BKF-4`: Reports a power-path MOSFET with source and drain swapped.
 - `PIN-12`: `trickle_charge = true` on a net states a battery charged through a diode on purpose.
 - `DRV-1`, `DRV-10`, `DRV-20`, `DRV-21`: Judge a MOSFET with a current-sense resistor in its source.
+- `NET-13`: A test compares each test schematic with itself split over two linked boards.
+- `DRAW-58`: A finding carries the nets that its message names.
 
 ### Changed
 
@@ -30,6 +32,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `RAIL-9`, `RAIL-25`: A `+5V` net that only a diode feeds from VBUS counts as VBUS less the diode's drop.
 - `DRV-4`: An ideal-diode controller has 10 ms to charge its gates (`ideal_diode_turn_on_max`).
 - `ANA-18`: A capacitor below 100 pF (`capacitor_min`) no longer counts as a filter.
+- `VIEW-42`: The page of MCU pins and the checks read ROM bootloader pins from one module.
 
 ### Fixed
 
@@ -40,6 +43,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `USB-1`: A CC line that runs on to another connector is not reported.
 - `LIB-3`: MOSFET pins named S1, G1, D1 of a dual part are accepted.
 - `NET-28`: Pins `D+` and `D-` of an RS-485 transceiver are read as its bus lines, not as USB.
+- `NET-10`: Parallel elements of a resistor array or dual MOSFET count each, a four-terminal shunt once.
 
 ## [0.20.1] - 2026-12-23
 

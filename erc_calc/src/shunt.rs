@@ -12,7 +12,7 @@ use crate::reading::{Known, Missing, Reading, Spread, compute};
 use crate::registry::{Answer, Calculation};
 use crate::unit::Unit;
 use erc_analysis::analog::{AmpPin, AmpUnit, amp_pin, amp_supplies, amp_units, sense_pin};
-use erc_analysis::conduction::{Edge, Element};
+use erc_analysis::conduction::{Edge, Element, has_sense_terminals};
 use erc_analysis::divider::Divider;
 use erc_analysis::graph::{net_degree, net_pins};
 use erc_analysis::passive_role::PassiveRole;
@@ -35,10 +35,6 @@ const ARM_RESISTORS_MAX: usize = 3;
 const ONE_WAY_SHARE: f64 = 0.1;
 /// The pins an MCU's ADC takes its reference from, the first that the part has
 const MCU_REFERENCES: [&str; 3] = ["VREF+", "ADC_AVDD", "VDDA"];
-/// KiCad's symbols of a resistor with four terminals, without the library
-const FOUR_TERMINAL_SYMBOLS: [&str; 2] = ["R_Shunt", "R_Shunt_US"];
-/// The current and the sense pins of those symbols, each sense pin beside its current pin
-const FOUR_TERMINALS: [(&str, &str); 2] = [("1", "2"), ("4", "3")];
 /// The points of a line of the curve
 const CURVE_POINTS: usize = 101;
 
@@ -238,6 +234,7 @@ fn combine(parts: &[&Amounted], formula: impl Fn(&[f64]) -> f64 + 'static) -> Am
 
 /// A shunt: one resistor, or several between the same two nets
 struct Shunt {
+    /// One for each resistor: a part whose elements are in parallel stands here once for each
     parts: Vec<PartId>,
     ends: [NetId; 2],
     /// The nets at each end's voltage: the end, its sense terminals, and what a 0 Ω link joins to them
@@ -256,7 +253,8 @@ impl Shunt {
     }
 
     fn names(&self, cx: &Circuit) -> String {
-        let names: Vec<&str> = self.parts.iter().map(|p| cx.part_name(*p)).collect();
+        let mut names: Vec<&str> = self.parts.iter().map(|p| cx.part_name(*p)).collect();
+        names.dedup();
         names.join(", ")
     }
 
@@ -287,37 +285,26 @@ fn is_small(ohms: Option<f64>) -> bool {
 /// Every small resistor between two nets, parallel ones as one, by the first part
 fn shunts(cx: &Circuit) -> Vec<Shunt> {
     let mut found: BTreeMap<(NetId, NetId), Shunt> = BTreeMap::new();
-    let mut add = |part: PartId, ends: [NetId; 2], taps: [NetId; 2], is_four_terminal: bool| {
-        let grounds = ends.iter().filter(|n| cx.power.is_ground(**n)).count();
-        if ends[0] == ends[1] || grounds == 2 {
-            return;
+    for edge in &cx.conduction.edges {
+        let is_shunt = matches!(edge.element, Element::Resistor(ohms) if is_small(ohms))
+            && !cx.classes.get(edge.part).is_thermistor()
+            && !(cx.power.is_ground(edge.a) && cx.power.is_ground(edge.b));
+        if !is_shunt {
+            continue;
         }
-        let is_swapped = ends[1] < ends[0];
-        let order = if is_swapped { [1, 0] } else { [0, 1] };
-        let ends = order.map(|i| ends[i]);
+        let ends = [edge.a.min(edge.b), edge.a.max(edge.b)];
         let shunt = found.entry((ends[0], ends[1])).or_insert_with(|| Shunt {
             parts: Vec::new(),
             ends,
             taps: ends.map(|net| BTreeSet::from([net])),
-            is_four_terminal,
+            is_four_terminal: false,
         });
-        shunt.parts.push(part);
-        shunt.is_four_terminal |= is_four_terminal;
-        for (end, i) in order.into_iter().enumerate() {
-            shunt.taps[end].insert(taps[i]);
-        }
-    };
-    for edge in &cx.conduction.edges {
-        if let Element::Resistor(ohms) = edge.element
-            && is_small(ohms)
-            && !cx.classes.get(edge.part).is_thermistor()
-        {
-            add(edge.part, [edge.a, edge.b], [edge.a, edge.b], false);
-        }
-    }
-    for part in cx.view.fitted_components() {
-        if let Some((ends, taps)) = four_terminals(cx, part) {
-            add(part, ends, taps, true);
+        shunt.parts.push(edge.part);
+        if has_sense_terminals(cx.board(), edge.part) {
+            shunt.is_four_terminal = true;
+            for (end, taps) in ends.into_iter().zip(&mut shunt.taps) {
+                taps.extend(sense_nets(cx, edge.part, end));
+            }
         }
     }
     let mut shunts: Vec<Shunt> = found.into_values().collect();
@@ -335,28 +322,13 @@ fn shunts(cx: &Circuit) -> Vec<Shunt> {
     shunts
 }
 
-/// The current and the sense nets of a small resistor with four terminals, which the conduction graph has no edge for
-fn four_terminals(cx: &Circuit, part: PartId) -> Option<([NetId; 2], [NetId; 2])> {
-    let inst = cx.board().part(part);
-    let is_symbol = |name: &&str| inst.lib_id.ends_with(*name);
-    let is_shunt = cx.classes.get(part).is_resistor()
-        && FOUR_TERMINAL_SYMBOLS.iter().any(is_symbol)
-        && is_small(cx.values.get(part).value);
-    if !is_shunt {
-        return None;
-    }
-    let net = |number: &str| {
-        let mut pins = inst.pins.iter().map(|p| cx.board().pin(*p));
-        pins.find(|p| p.number == number)?.net
-    };
-    let [first, second] = FOUR_TERMINALS;
-    let ends = [net(first.0)?, net(second.0)?];
-    // An open sense terminal leaves the end itself
-    let taps = [
-        net(first.1).unwrap_or(ends[0]),
-        net(second.1).unwrap_or(ends[1]),
-    ];
-    Some((ends, taps))
+/// The nets of the sense terminals that a shunt with four terminals joins to one of its ends; none for a terminal
+/// that is open or on the end itself
+fn sense_nets(cx: &Circuit, part: PartId, end: NetId) -> impl Iterator<Item = NetId> {
+    cx.conduction
+        .edges_at(end)
+        .filter(move |e| e.part == part && e.element == Element::Short)
+        .map(move |e| e.far(end))
 }
 
 /// The resistance of a part that only filters: a resistor that is no shunt, a bead, a net tie
