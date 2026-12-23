@@ -75,4 +75,19 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Io1, "pas-27_array_neighbours");
         assert!(found.is_empty(), "{found:?}");
     }
+
+    /// KiCad types the pin of its antenna symbol as an input; the receivers on such lines still float
+    #[test]
+    fn antennas_are_no_inputs() {
+        let found = crate::testing::fingerprints(&super::Io1, "rf-3_dc_blocks");
+        assert_eq!(
+            found,
+            [
+                "IO-1:net /FEED_L|pin U6.11",
+                "IO-1:net /PORT_G|pin U3.2",
+                "IO-1:net /PORT_H|pin U4.2"
+            ],
+            "{found:?}"
+        );
+    }
 }

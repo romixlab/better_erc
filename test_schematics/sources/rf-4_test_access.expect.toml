@@ -18,7 +18,7 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "IO-1"
-subjects = ["net /FEED_F", "pin AE6.1", "pin U8.11"]
+subjects = ["net /FEED_F", "pin U8.11"]
 
 [[finding]]
 check = "PIN-4"
