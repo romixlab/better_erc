@@ -1,0 +1,85 @@
+# What better_erc finds on conn-21_swapped_signals.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board conn-21_swapped_signals"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board mezz"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board panel"]
+
+[[finding]]
+check = "CONN-21"
+subjects = ["part J1"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL = mezz/SDA", "net /SDA = mezz/SCL"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net mezz/SCL_S", "net mezz/SDA_S"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3 = mezz/+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V = mezz/+5V = panel/+5V"]
+
+[[finding]]
+check = "I2C-1"
+subjects = ["net mezz/SCL_S", "net mezz/SDA_S"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board panel"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3 = mezz/+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V = mezz/+5V = panel/+5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /DETECT = /INT = GND = mezz/GND = mezz/INT = panel/GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL = mezz/SDA"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA = mezz/SCL"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net mezz/SCL_S"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net mezz/SDA_S"]
+cause = "DBG-18"
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net mezz/INT_S", "pin mezz/R3.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net mezz/SCL_S", "pin mezz/R2.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net mezz/SDA_S", "pin mezz/R1.2"]

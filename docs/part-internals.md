@@ -166,12 +166,13 @@ The side of its board each connector sits on comes from the board's layout when 
 
 ### Checks on the link itself
 
-Two checks read the mated pins before the link joins them, each pin on its own board:
+Three checks read the mated pins before the link joins them, each pin on its own board:
 
 - `CONN-13` reports a link where a supply meets ground, a supply of another voltage, or a signal on the other board, in every orientation of a `mate` family. When another pairing has no such clash (the pin order reversed, the two rows of a two-row connector swapped, its columns reversed), the finding names it: a pinout drawn as seen from the wrong side shows this way.
 - `CONN-14` does the same for a link over a flat cable, and names the cable type and connector sides the pin order rests on.
+- `CONN-21` reports a link whose supplies meet rightly and whose signals do not: two nets named after different signals of one interface (SDA and SCL), or a signal on ground while the other connector has it on another pin.
 
-A signal on ground is not a clash, because a detect or strap pin does that on purpose. A net that only passes between connectors, such as a fixture's wire from one link to another, carries whatever its far ends carry, so it is not judged on its own.
+Any other signal on ground is not reported, because a detect or strap pin does that on purpose. A net that only passes between connectors, such as a fixture's wire from one link to another, carries whatever its far ends carry, so it is not judged on its own.
 
 ### Place a board on a fixture's needles
 
