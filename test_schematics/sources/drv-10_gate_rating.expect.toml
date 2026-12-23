@@ -29,6 +29,10 @@ check = "DRV-10"
 subjects = ["net /GATE7", "part Q7"]
 
 [[finding]]
+check = "DRV-10"
+subjects = ["net /GATE8", "part Q8"]
+
+[[finding]]
 check = "IO-11"
 subjects = ["net /GATE2", "part Q2"]
 
@@ -43,6 +47,14 @@ subjects = ["net /GATE6", "part Q6"]
 [[finding]]
 check = "IO-11"
 subjects = ["net /GATE7", "part Q7"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE8", "part Q8"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE9", "part Q9"]
 
 [[finding]]
 check = "RAIL-1"

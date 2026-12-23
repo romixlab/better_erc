@@ -6,6 +6,9 @@
 //! combination of these is a state, and each state gives one gate voltage. A net with anything else on it that
 //! could set its voltage (a connector, a diode, a base, an analog output) makes the states in which nothing holds
 //! it unknown.
+//!
+//! A source behind a current-sense resistor counts as on the ground or rail at the far end. The drop across the
+//! resistor only lowers the gate-source voltage, so a drive that is too low without it is too low with it.
 
 use crate::Ctx;
 use crate::finding::FindingBuilder;
@@ -27,6 +30,8 @@ pub(crate) const NETS_MAX: usize = 12;
 const DRIVERS_MAX: usize = 5;
 /// What a joint without resistance counts as in the network, ohms
 pub(crate) const JOINT_OHMS: f64 = 1e-3;
+/// Largest resistor between a source and its ground or rail that counts as a current-sense one, ohms
+const SHUNT_OHMS_MAX: f64 = 1.0;
 /// Voltages closer than this are one level
 pub(crate) const SAME_VOLTS: f64 = 0.01;
 
@@ -48,6 +53,8 @@ pub(crate) struct GateDrive {
     pub gate: NetId,
     pub drain: NetId,
     pub source: NetId,
+    /// The rail or ground the source is on, straight or behind a current-sense resistor; else the source's net
+    pub base: NetId,
     /// The pins that set the gate's level, none for a gate that only resistors hold
     pub drivers: Vec<PinId>,
     /// The gate voltage in every state that is known, with the rails at their lowest and at their highest
@@ -73,6 +80,8 @@ pub(crate) struct Fet {
     pub gate: NetId,
     pub drain: NetId,
     pub source: NetId,
+    /// The rail or ground the source is on, straight or behind a current-sense resistor; else the source's net
+    pub base: NetId,
 }
 
 /// What a driver does with its net
@@ -187,7 +196,31 @@ pub(crate) fn fet(cx: &Ctx, e: &Edge) -> Option<Fet> {
         gate,
         drain,
         source,
+        base: base(cx, source),
     })
+}
+
+/// The one rail or ground that resistors of up to [`SHUNT_OHMS_MAX`] join a source to; the net itself when it is on
+/// one, or when there is none or more than one
+fn base(cx: &Ctx, source: NetId) -> NetId {
+    if on_power(cx, source) {
+        return source;
+    }
+    let ends: BTreeSet<NetId> = cx
+        .conduction()
+        .edges_at(source)
+        .filter(|e| match e.element {
+            Element::Resistor(Some(ohms)) => ohms <= SHUNT_OHMS_MAX,
+            Element::Short => true,
+            _ => false,
+        })
+        .map(|e| e.far(source))
+        .filter(|far| on_power(cx, *far))
+        .collect();
+    match ends.first() {
+        Some(end) if ends.len() == 1 => *end,
+        _ => source,
+    }
 }
 
 fn gate_drive(cx: &Ctx, fet: &Fet) -> Option<GateDrive> {
@@ -196,7 +229,7 @@ fn gate_drive(cx: &Ctx, fet: &Fet) -> Option<GateDrive> {
         return None;
     }
     let mut rails = network.power_nets(cx);
-    rails.extend([fet.gate, fet.source].iter().filter(|n| on_power(cx, **n)));
+    rails.extend([fet.gate, fet.base].iter().filter(|n| on_power(cx, **n)));
     let grounds: BTreeSet<NetId> = rails
         .iter()
         .filter(|n| cx.power().is_ground(**n))
@@ -232,6 +265,7 @@ fn gate_drive(cx: &Ctx, fet: &Fet) -> Option<GateDrive> {
         gate: fet.gate,
         drain: fet.drain,
         source: fet.source,
+        base: fet.base,
         drivers: network.drivers.iter().map(|d| d.pin).collect(),
         levels,
         complete,
@@ -359,18 +393,20 @@ impl Network {
 
     fn join(&mut self, cx: &Ctx, fet: &Fet, edge: &Edge, far: NetId, ohms: f64) {
         // A resistor to a source on no rail only brings the gate closer to it
-        if far == fet.source && !on_power(cx, far) {
+        if far == fet.source && !on_power(cx, fet.base) {
             return;
         }
+        let end = |net: NetId| if net == fet.source { fet.base } else { net };
         if self.branches.iter().any(|b| b.pins == edge.pins) {
             return;
         }
         self.branches.push(Branch {
             pins: edge.pins,
-            a: edge.a,
-            b: edge.b,
+            a: end(edge.a),
+            b: end(edge.b),
             ohms: ohms.max(JOINT_OHMS),
         });
+        let far = end(far);
         if !on_power(cx, far) && !self.nets.contains(&far) {
             self.nets.push(far);
         }
@@ -650,10 +686,10 @@ fn own_ground(cx: &Ctx, part: PartId) -> Option<NetId> {
 }
 
 impl GateDrive {
-    /// The gate-source voltages over the known states; `None` when the source sits on no rail or ground with a
+    /// The gate-source voltages over the known states; `None` when the source is on no rail or ground with a
     /// voltage, or no state is known
     pub fn vgs(&self, cx: &Ctx) -> Option<Vgs> {
-        let source = volts(cx, self.source)?;
+        let source = volts(cx, self.base)?;
         let limit = self.clamp.as_ref().map_or(f64::INFINITY, |c| c.volts);
         let sign = match self.channel {
             Channel::N => 1.0,
@@ -686,15 +722,15 @@ impl GateDrive {
             || !self.complete
             || self.drivers.is_empty()
             || !power.is_rail(self.drain)
-            || power.is_ground(self.source)
+            || power.is_ground(self.base)
             || !self.feeds_a_load(cx)
         {
             return None;
         }
         let drain = volts(cx, self.drain)?;
         // Between two rails the lower one is what the gate has to be above
-        let (rail, lowest) = match volts(cx, self.source) {
-            Some(source) if source.min < drain.min => (self.source, source.min),
+        let (rail, lowest) = match volts(cx, self.base) {
+            Some(source) if source.min < drain.min => (self.base, source.min),
             _ => (self.drain, drain.min),
         };
         let gate = self.levels.iter().map(|(low, _)| *low).reduce(f64::max)?;

@@ -20,7 +20,7 @@
 
 **Example.** A slide switch puts 75 kΩ to ground on a line with a 10 kΩ pull-up to 3.3 V. An MCU reads the line as high, 2.9 V. The gate of a P-channel MOSFET on the same line rests 0.39 V from its source, and VGS(th) of that MOSFET starts at 0.4 V. With 470 kΩ in place of 75 kΩ only 0.07 V remain.
 
-**How to check.** For each MOSFET with its source on a rail or ground, solve the resistor network from the gate to the rails, once for each switch position. A gate network with a diode, a connector or an output that always drives is not judged, nor is a fixed divider that nothing switches: that one is a bias on purpose. A gate whose drive is too low to turn the transistor on is `DRV-1`'s, and a P-channel MOSFET that no level turns off is `DRV-2`'s.
+**How to check.** For each MOSFET with its source on a rail or ground, solve the resistor network from the gate to the rails, once for each switch position. A source behind a current-sense resistor of up to 1 Ω (a chosen value) counts as on the rail or ground at the far end; the drop across the resistor is not known and only lowers the gate-source voltage. A gate network with a diode, a connector or an output that always drives is not judged, nor is a fixed divider that nothing switches: that one is a bias on purpose. A gate whose drive is too low to turn the transistor on is `DRV-1`'s, and a P-channel MOSFET that no level turns off is `DRV-2`'s.
 
 The default of `threshold_margin` is a chosen value, not a datasheet figure.
 
