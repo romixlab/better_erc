@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on CFG-2, CFG-5, RPT-4 |
 
-**Missing:** switching losses, dual FETs, parallel FETs to ground, gates with an unknown state.
+**Missing:** switching losses, high-side switches in packages with two FETs, parallel FETs to ground, gates with an unknown state.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, signal following, part data, project file: nets.current.
 
@@ -24,7 +24,9 @@
 
 I²·R times the thermal resistance from junction to ambient, on top of the hottest `ambient` of the project (25 °C when none is stated, a chosen value), must not exceed the highest junction temperature. The thermal resistance holds for the datasheet's board, often a square inch of copper, so a small footprint gets hotter than this says.
 
-Switching losses are not counted, so a converter's MOSFETs are left out. The check says nothing about a gate whose level is not fully known, about a package with two MOSFETs, about MOSFETs in parallel from one net to ground, whose share of the current is not known, or about a MOSFET without these figures in the part database.
+The MOSFETs of one package heat each other. With loads to ground on two of them, their heat is added up, both taken as on at the same time, and the sum is multiplied by the package's thermal resistance. When the current or the gate voltage of one is not known, its heat is left out and the finding says so.
+
+Switching losses are not counted, so a converter's MOSFETs are left out. The check says nothing about a gate whose level is not fully known, about a high-side switch in a package with two MOSFETs, about MOSFETs in parallel from one net to ground, whose share of the current is not known, or about a MOSFET without these figures in the part database.
 
 **Fix.** A FET with lower Rds(on) at the actual gate drive, more gate drive, a larger package or more copper.
 
