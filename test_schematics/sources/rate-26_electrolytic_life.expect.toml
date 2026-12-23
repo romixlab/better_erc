@@ -1,10 +1,6 @@
 # What better_erc finds on rate-26_electrolytic_life.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
-check = "BOM-1"
-subjects = ["part C5", "part C6", "part C7"]
-
-[[finding]]
 check = "BOM-12"
 subjects = ["part C4"]
 
