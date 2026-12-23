@@ -32,6 +32,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `USB-6`: A Power Delivery source alone on its supply needs 10 µF, not 120 µF.
 - `USB-1`: A CC line that runs on to another connector is not reported.
 - `LIB-3`: MOSFET pins named S1, G1, D1 of a dual part are accepted.
+- `NET-28`: Pins `D+` and `D-` of an RS-485 transceiver are read as its bus lines, not as USB.
 
 ## [0.20.1] - 2026-12-23
 
