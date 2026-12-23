@@ -65,10 +65,10 @@ fn linked_boards_show_with_the_pins_that_clash() {
 
 #[test]
 fn signals_that_meet_wrongly_are_marked_beside_clashes() {
-    let mut h = boards(TWO_LINKS);
+    let h = boards(TWO_LINKS);
     h.get_by_label("4 pins clash, 4 mismatch");
     // A link without a clash
-    let h = boards(SWAPPED);
+    let mut h = boards(SWAPPED);
     h.get_by_label("4 pins mismatch");
     h.get_by_label("/SDA meets /SCL: the two signals do not belong together");
     h.get_by_label("/INT meets GND: the signal has another pin on the other board");
