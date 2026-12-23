@@ -13,7 +13,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Conduction,
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -24,8 +29,8 @@ impl Check for Io1 {
     }
 
     /// A net with input pins and nothing that can set its level ([`super::driven_nets`]): no output,
-    /// bidirectional or open-drain pin, no rail, no resistor, FET or switch to a driven net; a connector or test
-    /// point is no source (IO-10, IO-6 say which)
+    /// bidirectional or open-drain pin, no rail, no resistor, shunt, winding, fuse, FET or switch to a driven net; a
+    /// connector or test point is no source (IO-10, IO-6 say which)
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         undriven_inputs(cx)
@@ -56,10 +61,18 @@ mod tests {
             found,
             [
                 "IO-1:net /BST2_OPEN|pin U4.5",
+                "IO-1:net /IN_ARRAY_DEAD|pin U3.6",
                 "IO-1:net /IN_CAP_ONLY|pin U2.3",
                 "IO-1:net /IN_DEAD|pin U3.3"
             ],
             "{found:?}"
         );
+    }
+
+    /// Feedback dividers and a reset pull-up made of array elements
+    #[test]
+    fn array_elements_drive() {
+        let found = crate::testing::fingerprints(&super::Io1, "pas-27_array_neighbours");
+        assert!(found.is_empty(), "{found:?}");
     }
 }
