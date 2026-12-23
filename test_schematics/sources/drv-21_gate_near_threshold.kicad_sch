@@ -676,7 +676,7 @@
 		(instances (project "test_schematics" (path "/d0210001-0000-4000-8000-000000000000" (reference "#PWR032") (unit 1)))))
 	(symbol (lib_id "Device:R") (at 292.1 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d0210001-0000-4000-8000-000000000239")
 		(property "Reference" "R15" (at 292.85 181.88 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "30k" (at 292.85 183.88 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "27k" (at 292.85 183.88 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "" (at 292.1 182.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 292.1 182.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "d0210001-0000-4000-8000-000000000240"))

@@ -121,6 +121,7 @@ fn finding(
         .nets([diode.a, diode.b])
         .part(diode.part)
         .related_parts([from.port.part, to.port.part])
+        .related_nets([from.port.net, to.port.net])
         .message(format!(
             "{} turns {q} off, but still drives current from {} into {} through its body diode: source and drain are swapped",
             port(from),
