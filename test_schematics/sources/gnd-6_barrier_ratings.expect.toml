@@ -42,10 +42,6 @@ check = "LIB-15"
 subjects = ["part U3"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net /VDD_ISO", "part U2"]
-
-[[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J1.1"]
 

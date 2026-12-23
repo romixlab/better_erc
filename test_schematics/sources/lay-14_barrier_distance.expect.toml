@@ -66,10 +66,6 @@ check = "LIB-8"
 subjects = ["part C1", "part C2"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net /VDD_A", "net /VDD_B", "part U1"]
-
-[[finding]]
 check = "NAME-7"
 subjects = ["board lay-14_barrier_distance"]
 

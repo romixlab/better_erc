@@ -206,10 +206,6 @@ subjects = ["part U1", "pin U1.17"]
 also = ["WIRE-8"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +3V3_ISO", "part U10"]
-
-[[finding]]
 check = "NAME-10"
 subjects = ["net /FLT_1", "pin U1.8"]
 

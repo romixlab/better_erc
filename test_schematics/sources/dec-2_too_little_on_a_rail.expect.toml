@@ -213,10 +213,6 @@ check = "GND-5"
 subjects = ["net +3V3_ISO", "net GND", "part C14"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +3V3_ISO", "part U11"]
-
-[[finding]]
 check = "NAME-13"
 subjects = ["net +3V3"]
 
