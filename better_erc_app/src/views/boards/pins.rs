@@ -1,11 +1,10 @@
 //! The pins of one link: the ways to plug it, and which pin meets which.
 
-use super::pins_clash;
 use super::query::{Carries, End, Link, Net, Pin, PinRow, Verdict, Way};
 use crate::draw::{self, Follow};
 use crate::session::{Focus, Request};
 use better_erc::lookup::NetPower;
-use egui::{Align, Label, Layout, RichText, ScrollArea, Ui};
+use egui::{Align, Color32, Label, Layout, RichText, ScrollArea, Ui};
 use egui_extras::{Column, TableBuilder, TableRow};
 use ve_device::{BandTone, Choice, Kind, PlugContact, PlugFront};
 use ve_theme::{Tone, UiExt};
@@ -29,7 +28,7 @@ const NO_VOLTAGE: &str = "Neither the net's name nor the project file nor a conv
 const COLUMNS: [(&str, &str); 9] = [
     (
         "Pin",
-        "The pin on the board on the left of the diagram; pins that clash come first",
+        "The pin on the board on the left of the diagram; pins that clash come first, then those that mismatch",
     ),
     ("Function", "The pin's name in its symbol"),
     ("Net", "The net on the pin's own board"),
@@ -43,7 +42,8 @@ const COLUMNS: [(&str, &str); 9] = [
     ("Carries", "What that net carries on its own board"),
     (
         "Clash",
-        "Why the two must not meet: a supply on ground, on a signal or on another voltage",
+        "Why the two must not meet. Red: a supply on ground, on a signal or on another voltage. Amber: two signals \
+         that do not belong together, or a signal on ground that has a pin of its own",
     ),
 ];
 
@@ -85,11 +85,17 @@ fn facts(ui: &mut Ui, link: &Link, picked: usize) -> Option<usize> {
             .on_hover_text("The two connectors that are plugged into each other");
         ui.muted_label(&link.pairing)
             .on_hover_text("How the pins pair, from the project file");
-        let (word, tone) = match link.ways[picked].clashes {
-            0 => ("no clash".to_owned(), Tone::Neutral),
-            n => (pins_clash(n), Tone::Crit),
+        let way = &link.ways[picked];
+        let tone = match (way.clashes, way.mismatches) {
+            (0, 0) => Tone::Neutral,
+            (0, _) => Tone::Warn,
+            _ => Tone::Crit,
         };
-        ui.badge(word, tone, "Of the pins that meet as plugged below");
+        ui.badge(
+            way.summary(),
+            tone,
+            "Of the pins that meet as plugged below",
+        );
     });
     if link.ways.len() < 2 {
         return None;
@@ -109,16 +115,21 @@ fn place(end: &End) -> String {
 
 fn label(way: &Way) -> (String, String) {
     let name = way.name.as_deref().unwrap_or("as drawn");
-    match way.clashes {
-        0 => (
-            format!("{name}, no clash"),
-            format!("Show which pins meet: {name}"),
-        ),
-        n => (
-            format!("{name}, {n} clash"),
-            format!("Show which pins meet: {name}; {}", pins_clash(n)),
-        ),
-    }
+    let count = match (way.clashes, way.mismatches) {
+        (0, 0) => {
+            return (
+                format!("{name}, no clash"),
+                format!("Show which pins meet: {name}"),
+            );
+        }
+        (n, 0) => format!("{n} clash"),
+        (0, m) => format!("{m} mismatch"),
+        (n, m) => format!("{n} clash, {m} mismatch"),
+    };
+    (
+        format!("{name}, {count}"),
+        format!("Show which pins meet: {name}; {}", way.summary()),
+    )
 }
 
 /// The far connector as a plug, seen from the front, turned as it is picked
@@ -250,14 +261,24 @@ fn pin_row(row: &mut TableRow<'_, '_>, focus: &Focus, of: &PinRow, out: &mut Vec
     row.col(|ui| match &of.verdict {
         Verdict::Clash(why) => {
             let ink = ui.tokens().colors.crit;
-            ui.label(RichText::new("×").color(ink).strong());
-            ui.add(Label::new(RichText::new(why).color(ink)).truncate());
+            wrong(ui, "×", ink, why);
+        }
+        Verdict::Mismatch(why) => {
+            let tokens = ui.tokens();
+            let ink = tokens.legible(tokens.colors.warn, ui.visuals().panel_fill);
+            wrong(ui, "!", ink, why);
         }
         Verdict::Unknown(why) => {
             draw::text_or_dash(ui, None, why);
         }
         Verdict::Fits | Verdict::Alone => {}
     });
+}
+
+/// A sign and why the two pins must not meet
+fn wrong(ui: &mut Ui, sign: &str, ink: Color32, why: &str) {
+    ui.label(RichText::new(sign).color(ink).strong());
+    ui.add(Label::new(RichText::new(why).color(ink)).truncate());
 }
 
 /// The four cells of one side

@@ -10,9 +10,12 @@ code:
   - better_erc_app/src/views/boards/pins.rs
 related:
   - VIEW-11
+  - CONN-21
 ---
 
-A link that clashes has a sign: red when it clashes however it is plugged, amber when only one way does. A click on a
+A link that clashes has a sign: red when it clashes however it is plugged, amber when only one way does or
+when only signals mismatch. A row of the pins has the same marks, read by the rule of CONN-13 and CONN-21: red for a
+supply, amber for two different signals or a signal on ground. TX on TX is amber where SER-1 reports it. A click on a
 link shows its pins and selects both connectors; a connector selected in another view opens its link. The needles of a
 fixture on one board are one link.
 

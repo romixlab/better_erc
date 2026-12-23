@@ -4,6 +4,7 @@ use super::link::internals_of;
 use crate::session::Query;
 use better_erc::analysis::graph::net_degree;
 use better_erc::checks::internals::Spec;
+use better_erc::checks::mated::Meeting;
 use better_erc::lookup::NetPower;
 use better_erc::model::{BoardId, PartId, Subject, natural_cmp};
 use better_erc::workspace::query::{
@@ -66,10 +67,12 @@ pub struct End {
 pub struct Way {
     /// `plug flipped`; `None` for a link that fits one way only
     pub name: Option<String>,
-    /// The pins that clash, the others that meet, then those that meet none
+    /// The pins that clash, those that mismatch, the others that meet, then those that meet none
     pub rows: Vec<PinRow>,
     /// How many of the rows clash
     pub clashes: usize,
+    /// How many of the rows mismatch
+    pub mismatches: usize,
 }
 
 /// A pin with the one it meets; one of the two is there
@@ -85,8 +88,10 @@ pub struct PinRow {
 pub enum Verdict {
     /// What they carry goes together
     Fits,
-    /// It cannot both be right, and why
+    /// A supply is on what it must not meet, and why
     Clash(String),
+    /// A signal is on another one or on ground, and why
+    Mismatch(String),
     /// berc cannot tell, and why
     Unknown(String),
     /// A pin that meets none
@@ -286,11 +291,7 @@ impl Reader<'_> {
             far: bundle(|t| &t.far, "pads"),
             pairing: "Each needle meets the pad it lands on".to_owned(),
             is_usb_c: false,
-            ways: vec![Way {
-                name: None,
-                clashes: clashes(&rows),
-                rows,
-            }],
+            ways: vec![Way::new(None, rows)],
         }
     }
 
@@ -322,20 +323,20 @@ impl Reader<'_> {
             of.then_with(|| natural_cmp(&key(a).unwrap_or_default(), &key(b).unwrap_or_default()))
         });
         // In a long connector the clashes would be out of sight
-        rows.sort_by_key(|r| !matches!(r.verdict, Verdict::Clash(_)));
+        rows.sort_by_key(|r| match r.verdict {
+            Verdict::Clash(_) => 0,
+            Verdict::Mismatch(_) => 1,
+            Verdict::Fits | Verdict::Unknown(_) | Verdict::Alone => 2,
+        });
         rows.extend(alone);
-        Way {
-            name: orientation.name.clone(),
-            clashes: clashes(&rows),
-            rows,
-        }
+        Way::new(orientation.name.clone(), rows)
     }
 
     fn row(&self, table: &LinkTable, row: &LinkRow) -> PinRow {
         let host = self.pin(&table.host, &row.host);
         let far = self.pin(&table.far, &row.far);
         PinRow {
-            verdict: verdict(row.clash, &host, &far),
+            verdict: verdict(row.meeting, &host, &far),
             host: Some(host),
             far: Some(far),
         }
@@ -438,14 +439,13 @@ fn pairing(table: &LinkTable) -> String {
     .to_owned()
 }
 
-fn clashes(rows: &[PinRow]) -> usize {
-    let is_clash = |r: &&PinRow| matches!(r.verdict, Verdict::Clash(_));
-    rows.iter().filter(is_clash).count()
-}
-
-fn verdict(is_clash: bool, host: &Pin, far: &Pin) -> Verdict {
-    if is_clash {
-        return Verdict::Clash(format!("{} meets {}", carried(host), carried(far)));
+fn verdict(meeting: Meeting, host: &Pin, far: &Pin) -> Verdict {
+    match meeting {
+        Meeting::Supply => {
+            return Verdict::Clash(format!("{} meets {}", carried(host), carried(far)));
+        }
+        Meeting::Signals => return Verdict::Mismatch(mismatch(host, far)),
+        Meeting::Fits | Meeting::Unknown => {}
     }
     if [host, far].iter().any(|p| p.carries == Carries::Nothing) {
         return Verdict::Fits;
@@ -469,6 +469,16 @@ fn verdict(is_clash: bool, host: &Pin, far: &Pin) -> Verdict {
     }
 }
 
+/// Why a signal does not belong where it is, in words
+fn mismatch(host: &Pin, far: &Pin) -> String {
+    let is_ground = |p: &Pin| p.carries == Carries::Power(NetPower::Ground);
+    let meet = format!("{} meets {}", net_name(host), net_name(far));
+    match is_ground(host) || is_ground(far) {
+        true => format!("{meet}: the signal has another pin on the other board"),
+        false => format!("{meet}: the two signals do not belong together"),
+    }
+}
+
 /// What a pin of a clash carries, in words: `+5V (5 V)`
 fn carried(pin: &Pin) -> String {
     let what = match pin.carries {
@@ -483,6 +493,32 @@ fn carried(pin: &Pin) -> String {
 
 fn net_name(pin: &Pin) -> &str {
     pin.net.as_ref().map_or("no net", |n| n.net.name.as_str())
+}
+
+impl Way {
+    fn new(name: Option<String>, rows: Vec<PinRow>) -> Self {
+        let count = |is: fn(&Verdict) -> bool| rows.iter().filter(|r| is(&r.verdict)).count();
+        Self {
+            name,
+            clashes: count(|v| matches!(v, Verdict::Clash(_))),
+            mismatches: count(|v| matches!(v, Verdict::Mismatch(_))),
+            rows,
+        }
+    }
+
+    /// `4 pins clash, 2 mismatch`
+    pub fn summary(&self) -> String {
+        let some = |n: usize, one: &str, many: &str| match n {
+            1 => format!("1 pin {one}"),
+            n => format!("{n} pins {many}"),
+        };
+        match (self.clashes, self.mismatches) {
+            (0, 0) => "no clash".to_owned(),
+            (n, 0) => some(n, "clashes", "clash"),
+            (0, m) => some(m, "mismatches", "mismatch"),
+            (n, m) => format!("{}, {m} mismatch", some(n, "clashes", "clash")),
+        }
+    }
 }
 
 impl Link {
@@ -501,11 +537,6 @@ impl Link {
     /// The connectors at both ends
     pub fn parts(&self) -> impl Iterator<Item = &ItemRef> {
         self.host.parts.iter().chain(&self.far.parts)
-    }
-
-    /// The most clashes of a way to plug it
-    pub fn clashes_max(&self) -> usize {
-        self.ways.iter().map(|w| w.clashes).max().unwrap_or(0)
     }
 }
 
@@ -527,10 +558,16 @@ impl Boards {
         }
     }
 
-    /// The link to show before the person picks one: the first that clashes, else the first
+    /// The link to show before the person picks one: the first that clashes, else the first that mismatches, else the
+    /// first
     pub fn first(&self) -> Option<&Link> {
-        let clash = self.links.iter().find(|l| l.clashes_max() > 0);
-        clash.or(self.links.first())
+        let with = |count: fn(&Way) -> usize| {
+            let mut links = self.links.iter();
+            links.find(move |l| l.ways.iter().any(|w| count(w) > 0))
+        };
+        with(|w| w.clashes)
+            .or_else(|| with(|w| w.mismatches))
+            .or(self.links.first())
     }
 }
 
@@ -567,11 +604,44 @@ mod tests {
     fn a_clash_names_both_nets_with_what_they_carry() {
         let supply = pin("+3V3", rail(Some(3.3)));
         let ground = pin("GND", Carries::Power(NetPower::Ground));
-        let clash = verdict(true, &supply, &ground);
+        let clash = verdict(Meeting::Supply, &supply, &ground);
         assert_eq!(
             clash,
             Verdict::Clash("+3V3 (3.3 V) meets GND (ground)".to_owned())
         );
+    }
+
+    #[test]
+    fn a_signal_that_meets_another_or_ground_is_a_mismatch() {
+        let signal = |net| pin(net, Carries::Power(NetPower::Signal));
+        let ground = pin("GND", Carries::Power(NetPower::Ground));
+        let rows = [
+            (
+                signal("/SDA"),
+                signal("/SCL"),
+                "/SDA meets /SCL: the two signals do not belong together",
+            ),
+            (
+                signal("/INT"),
+                ground,
+                "/INT meets GND: the signal has another pin on the other board",
+            ),
+        ]
+        .map(|(host, far, why)| {
+            let verdict = verdict(Meeting::Signals, &host, &far);
+            assert_eq!(verdict, Verdict::Mismatch(why.to_owned()));
+            PinRow {
+                host: Some(host),
+                far: Some(far),
+                verdict,
+            }
+        });
+        let way = Way::new(None, rows.to_vec());
+        assert_eq!((way.clashes, way.mismatches), (0, 2));
+        assert_eq!(way.summary(), "2 pins mismatch");
+        let one = Way::new(None, rows[..1].to_vec());
+        assert_eq!(one.summary(), "1 pin mismatches");
+        assert_eq!(Way::new(None, Vec::new()).summary(), "no clash");
     }
 
     #[test]
@@ -582,11 +652,11 @@ mod tests {
         let nothing = pin("NC", Carries::Nothing);
         for other in [&no_volts, &passes] {
             assert!(matches!(
-                verdict(false, &supply, other),
+                verdict(Meeting::Fits, &supply, other),
                 Verdict::Unknown(_)
             ));
         }
-        assert_eq!(verdict(false, &supply, &nothing), Verdict::Fits);
-        assert_eq!(verdict(false, &nothing, &passes), Verdict::Fits);
+        assert_eq!(verdict(Meeting::Unknown, &supply, &nothing), Verdict::Fits);
+        assert_eq!(verdict(Meeting::Unknown, &nothing, &passes), Verdict::Fits);
     }
 }
