@@ -1,6 +1,7 @@
 //! `USB-6` USB host port with little bulk capacitance on VBUS
 
 use super::usb_vbus::{cc_pulls, joined, load_switches, power_inputs};
+use super::usb_vbus_ports::pd_controllers;
 use super::{port_role, vbus_nets};
 use crate::meta::*;
 use crate::text::designators;
@@ -24,16 +25,25 @@ static META: CheckMeta = CheckMeta {
     scope: Scope::Board,
     needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Rails],
     overlaps: &[],
-    params: &[Param {
-        name: "bulk_min",
-        default: 120e-6,
-        unit: "F",
-        doc: "the least capacitance on VBUS of the host ports that share one supply",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: "bulk_min",
+            default: 120e-6,
+            unit: "F",
+            doc: "the least capacitance on VBUS of the host ports that share one supply",
+            choices: &[],
+        },
+        Param {
+            name: "pd_bulk_min",
+            default: 10e-6,
+            unit: "F",
+            doc: "the least capacitance on VBUS of a USB Power Delivery source port that shares its supply with no other port",
+            choices: &[],
+        },
+    ],
 };
 
-/// How far below `bulk_min` a sum still passes, as a fraction: the rounding of adding up capacitors
+/// How far below its limit a sum still passes, as a fraction: the rounding of adding up capacitors
 const ROUNDING: f64 = 1e-9;
 
 /// A host port: a connector that hands out VBUS and carries USB data
@@ -51,6 +61,16 @@ struct Port {
 struct Group {
     nets: BTreeSet<NetId>,
     ports: Vec<Port>,
+}
+
+impl Group {
+    /// The parts that make the group a USB Power Delivery source on a supply of its own; empty for any other group
+    fn lone_pd_source(&self, cx: &Ctx) -> BTreeSet<PartId> {
+        match self.ports.as_slice() {
+            [port] => pd_controllers(cx, port.part),
+            _ => BTreeSet::new(),
+        }
+    }
 }
 
 /// Whether a USB 2.0 data contact of a connector goes to another part
@@ -165,12 +185,25 @@ impl Check for Usb6 {
     }
 
     /// The capacitors to ground on VBUS of the host ports that share a supply, added up: less than `bulk_min` is a
-    /// finding. A group with a capacitor whose value does not read is left out.
+    /// finding, for a Power Delivery source alone on its supply less than `pd_bulk_min`. A group with a
+    /// capacitor whose value does not read is left out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        let min = cx.param(&META, "bulk_min");
         let mut out = Vec::new();
         for group in groups(cx) {
+            let pd = group.lone_pd_source(cx);
+            let (limit, fix) = if pd.is_empty() {
+                (
+                    "bulk_min",
+                    "120 µF or more of low-ESR bulk on VBUS close to the connectors; for a Type-C port, in front of its VBUS switch",
+                )
+            } else {
+                (
+                    "pd_bulk_min",
+                    "10 µF or more on the supply of the port, in front of its VBUS switch",
+                )
+            };
+            let min = cx.param(&META, limit);
             let mut counted: BTreeSet<NetId> = BTreeSet::new();
             for p in &group.ports {
                 counted.extend(&p.own);
@@ -213,6 +246,7 @@ impl Check for Usb6 {
                 .parts(group.ports.iter().map(|p| p.part))
                 .nets(group.ports.iter().flat_map(|p| vbus_nets(cx, p.part)))
                 .related_parts(caps.iter().copied())
+                .related_parts(pd)
                 .message(format!(
                     "{who}, less than {}: a device's own 10 µF charges from it at attach and VBUS droops",
                     format_si(min, Unit::Farad)
@@ -228,11 +262,11 @@ impl Check for Usb6 {
             }
             out.push(
                 f.fact(
-                    "bulk_min",
+                    limit,
                     format_si(min, Unit::Farad),
-                    cx.param_source(&META, "bulk_min"),
+                    cx.param_source(&META, limit),
                 )
-                .fix("120 µF or more of low-ESR bulk on VBUS close to the connectors; for a Type-C port, in front of its VBUS switch")
+                .fix(fix)
                 .build(),
             );
         }
@@ -247,13 +281,15 @@ mod tests {
     #[test]
     fn little_bulk() {
         // J1 has 10 µF after its switch, J2 and J3 share a supply with 57 µF together, J7 (Type-C, Rp) 20 µF on both
-        // sides of its switch; J4 (150 µF), J5 (Type-C, 150 µF in front of its switch), J6 (a sink) quiet
+        // sides of its switch; J4 (150 µF), J5 (Type-C, 150 µF in front of its switch), J6 (a sink) quiet.
+        // Power Delivery sources alone on their supplies: J9 with 5.7 µF, J8 with 14.7 µF quiet
         assert_eq!(
             crate::testing::fingerprints(&super::Usb6, "usb-6_host_bulk"),
             [
                 "USB-6:net /VBUS_1|part J1",
                 "USB-6:net /VBUS_2|net /VBUS_3|part J2|part J3",
-                "USB-6:net /VBUS_7|part J7"
+                "USB-6:net /VBUS_7|part J7",
+                "USB-6:net /VBUS_9|part J9"
             ]
         );
     }

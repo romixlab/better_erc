@@ -435,5 +435,6 @@
 		(property "Datasheet" "" (at 172.72 156.21 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "62d74b40-0000-4000-8000-000000000155"))
 		(instances (project "test_schematics" (path "/62d74b40-0000-4000-8000-000000000000" (reference "#PWR023") (unit 1)))))
+	(text "RX_CTRL without a strap, which it needs" (exclude_from_sim no) (at 297.18 55.88 0) (effects (font (size 1.905 1.905)) (justify left)) (uuid "62d74b40-0000-4000-8000-000000000156"))
 	(sheet_instances (path "/" (page "1")))
 )

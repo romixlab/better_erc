@@ -10,6 +10,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::pins::PinUse;
 use erc_model::{PartId, PinId, Provenance};
+use std::collections::BTreeMap;
 
 pub struct Lvl12;
 
@@ -55,9 +56,8 @@ impl Check for Lvl12 {
                 .pins()
                 .of_part(cx.view(), part, |u| u == PinUse::Direction)
                 .collect();
-            for pin in &pins {
-                out.extend(floating(cx, *pin).or_else(|| reversed(cx, part, *pin, &pins)));
-            }
+            out.extend(pins.iter().filter_map(|pin| floating(cx, *pin)));
+            out.extend(reversed(cx, part, &pins));
         }
         out
     }
@@ -113,7 +113,8 @@ fn side(name: &str) -> Option<(String, char, String)> {
 
 /// Whether a direction pin sets the channel: the only one of the part, the one of the channel's bank (`1DIR` for
 /// `1A2`), or the one with the channel's number (`DIR2` for `A2`) where each channel has its own. With fewer `DIR`
-/// pins than channels, which of them a pin sets, and with what level, differs from part to part.
+/// pins than channels, which of them a pin sets, and with what level, differs from part to part: only the part data
+/// tells.
 fn governs(dir: &str, dirs: usize, channels: usize, before: &str, after: &str) -> bool {
     if dirs == 1 {
         return true;
@@ -126,85 +127,171 @@ fn governs(dir: &str, dirs: usize, channels: usize, before: &str, after: &str) -
     }
 }
 
-/// The finding on a direction pin at a fixed level that points a channel against its signal
-fn reversed(cx: &Ctx, part: PartId, pin: PinId, all: &[PinId]) -> Option<Finding> {
+/// The direction pins that set one channel, and the document that says so. The channel goes from A to B while an odd
+/// number of them is high; a single one drives A to B when it is high.
+struct Setters<'a> {
+    pins: Vec<PinId>,
+    doc: Option<&'a str>,
+}
+
+/// The direction pins of the channel at `side_a`: those that the part data gives for the channel, else the one that
+/// its name ties to it
+fn setters<'a>(
+    cx: &'a Ctx,
+    part: PartId,
+    side_a: PinId,
+    all: &[PinId],
+    channels: usize,
+) -> Option<Setters<'a>> {
     let b = cx.board();
-    let high = fixed_level(cx, pin)?;
+    let name = &b.pin(side_a).name;
+    let stated = cx
+        .part_data()
+        .get(part)
+        .map(|entry| entry.data.directions.as_slice())
+        .unwrap_or_default();
+    if !stated.is_empty() {
+        let same = |own: &String| own.eq_ignore_ascii_case(name);
+        let group = stated.iter().find(|d| d.channels.iter().any(same))?;
+        let pins: Vec<PinId> = group
+            .pins
+            .iter()
+            .filter_map(|own| {
+                all.iter()
+                    .copied()
+                    .find(|p| b.pin(*p).name.eq_ignore_ascii_case(own))
+            })
+            .collect();
+        return (pins.len() == group.pins.len()).then_some(Setters {
+            pins,
+            doc: Some(&group.doc),
+        });
+    }
+    let (before, _, after) = side(name)?;
+    let pin = all
+        .iter()
+        .copied()
+        .find(|p| governs(&b.pin(*p).name, all.len(), channels, &before, &after))?;
+    Some(Setters {
+        pins: vec![pin],
+        doc: None,
+    })
+}
+
+/// The channels that one set of direction pins at fixed levels points against their signals
+struct Reversed<'a> {
+    doc: Option<&'a str>,
+    a_to_b: bool,
+    wrong: Vec<Wrong>,
+}
+
+/// The findings on direction pins at fixed levels that point a channel against its signal, one for each set of pins
+fn reversed(cx: &Ctx, part: PartId, all: &[PinId]) -> Vec<Finding> {
+    let b = cx.board();
     if !always_on(cx, part) {
-        return None;
+        return Vec::new();
     }
     let series_max = cx.param(&META, "series_max");
-    let dir = &b.pin(pin).name;
-    let mut wrong: Vec<Wrong> = Vec::new();
     let channels: Vec<&Edge> = cx
         .conduction()
         .edges
         .iter()
         .filter(|edge| edge.part == part && edge.element == Element::Buffered)
         .collect();
+    let mut found: BTreeMap<Vec<PinId>, Reversed> = BTreeMap::new();
     for edge in &channels {
-        let ends = [edge.pins.0, edge.pins.1].map(|p| (p, side(&b.pin(p).name)));
-        let [
-            (first, Some((before, letter, after))),
-            (second, Some((_, other, _))),
-        ] = ends
-        else {
+        let letter = |p: PinId| side(&b.pin(p).name).map(|(_, letter, _)| letter);
+        let (side_a, side_b) = match (letter(edge.pins.0), letter(edge.pins.1)) {
+            (Some('A'), Some('B')) => (edge.pins.0, edge.pins.1),
+            (Some('B'), Some('A')) => (edge.pins.1, edge.pins.0),
+            _ => continue,
+        };
+        let Some(set) = setters(cx, part, side_a, all, channels.len()) else {
             continue;
         };
-        if letter == other || !governs(dir, all.len(), channels.len(), &before, &after) {
+        let levels: Option<Vec<bool>> = set.pins.iter().map(|p| fixed_level(cx, *p)).collect();
+        let Some(levels) = levels else {
             continue;
-        }
-        // High drives A to B
-        let (input, output) = if (letter == 'A') == high {
-            (first, second)
+        };
+        let a_to_b = levels.iter().filter(|high| **high).count() % 2 == 1;
+        let (input, output) = if a_to_b {
+            (side_a, side_b)
         } else {
-            (second, first)
+            (side_b, side_a)
         };
         for (pin, output) in [(output, true), (input, false)] {
             if let Some(by) = against(cx, pin, output, series_max) {
-                wrong.push(Wrong { pin, output, by });
+                found
+                    .entry(set.pins.clone())
+                    .or_insert_with(|| Reversed {
+                        doc: set.doc,
+                        a_to_b,
+                        wrong: Vec::new(),
+                    })
+                    .wrong
+                    .push(Wrong { pin, output, by });
             }
         }
     }
-    if wrong.is_empty() {
-        return None;
-    }
-    let (held, to, through) = match control(cx, pin) {
-        Control::Held(held) => (held_text(cx, &held), Some(held.to), held.through),
-        _ => ("left to the pull inside the part".into(), None, Vec::new()),
-    };
-    let way = if high { "A to B" } else { "B to A" };
+    found
+        .into_iter()
+        .map(|(pins, reversed)| reversed_finding(cx, &pins, &reversed))
+        .collect()
+}
+
+fn reversed_finding(cx: &Ctx, pins: &[PinId], reversed: &Reversed) -> Finding {
+    let b = cx.board();
+    let mut to = Vec::new();
+    let mut through = Vec::new();
+    let held: Vec<String> = pins
+        .iter()
+        .map(|pin| {
+            let level = match control(cx, *pin) {
+                Control::Held(held) => {
+                    let text = held_text(cx, &held);
+                    to.push(held.to);
+                    through.extend(held.through);
+                    text
+                }
+                _ => "left to the pull inside the part".into(),
+            };
+            format!("{} is {level}", pin_list(cx, &[*pin]))
+        })
+        .collect();
+    let wrong = &reversed.wrong;
+    let way = if reversed.a_to_b { "A to B" } else { "B to A" };
     let texts: Vec<String> = wrong.iter().map(|w| w.text(cx)).collect();
     let mut f = cx
         .finding(&META)
-        .pin(pin)
+        .pins(pins.iter().copied())
         .nets(wrong.iter().filter_map(|w| b.pin(w.pin).net))
         .related_pins(wrong.iter().flat_map(|w| [w.pin, w.by.pin]))
         .related_nets(to)
         .related_parts(through)
         .message(format!(
-            "direction pin {} is {held}, which drives {way} against the signal: {}",
-            pin_list(cx, &[pin]),
+            "direction pin {}, which drives {way} against the signal: {}",
+            held.join(" and "),
             texts.join("; ")
         ))
         .fact(
             "direction",
             way,
-            Provenance::Assumed {
-                rule: "a high direction pin drives A to B, as usual on translators".into(),
-            },
+            reversed.doc.map_or_else(
+                || Provenance::Assumed {
+                    rule: "a high direction pin drives A to B, as usual on translators".into(),
+                },
+                |doc| Provenance::Datasheet { doc: doc.into() },
+            ),
         );
-    for w in &wrong {
+    for w in wrong {
         f = f.fact(
             pin_list(cx, &[w.by.pin]),
             if w.output { "drives" } else { "listens" },
             w.source(cx),
         );
     }
-    Some(
-        f.fix("the direction pin at the other level, or the two sides swapped")
-            .build(),
-    )
+    f.fix("the direction pin at the other level, or the two sides swapped")
+        .build()
 }
 
 inventory::submit!(Registered(&Lvl12));
@@ -234,12 +321,14 @@ mod tests {
     fn direction_pins() {
         // U2 open, U3 on a GPIO alone, U4 tied so that B drives the MCU's TX, U5 pulled so that the MCU's RX faces an
         // input and the module's TXD an output. Right: U6 (tied with the signal), U7 (a GPIO with a pull), U8 (its MCU
-        // pin can be TX or RX), U9 (pulled inside the part), U13 (two DIR pins for eight
-        // channels). The bank digit first: U14 with 1DIR open
+        // pin can be TX or RX), U9 (pulled inside the part). The bank digit first: U14 with
+        // 1DIR open. Two DIR pins for eight channels: U15 with both high, which turns channel 5 against the MCU's TX.
+        // Right: U13 (DIR2 low) and U17 (both high, the TX on channel 4)
         let found = crate::testing::fingerprints(&super::Lvl12, "lvl-12_direction_pins");
         assert_eq!(
             found,
             [
+                "LVL-12:net /AX5_TX|pin U15.11|pin U15.2",
                 "LVL-12:net /GNSS_TXD|net /USART1_RX|pin U5.5",
                 "LVL-12:net /USART1_TX|pin U4.5",
                 "LVL-12:pin U14.2",

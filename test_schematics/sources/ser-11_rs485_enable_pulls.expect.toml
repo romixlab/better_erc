@@ -10,7 +10,7 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-3"
-subjects = ["part U10", "part U11"]
+subjects = ["part U10", "part U11", "part U14", "part U15"]
 
 [[finding]]
 check = "DBG-4"
@@ -23,6 +23,22 @@ subjects = ["net +3V3", "part U10"]
 [[finding]]
 check = "DEC-7"
 subjects = ["net +3V3", "part U11"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3", "part U12"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3", "part U13"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3", "part U14"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3", "part U15"]
 
 [[finding]]
 check = "DEC-7"
@@ -51,6 +67,16 @@ subjects = ["net +3V3", "part U7"]
 [[finding]]
 check = "DEC-7"
 subjects = ["net +3V3", "part U8"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /DI12", "pin U12.4"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /DI13", "pin U13.4"]
+cause = "WIRE-1"
 
 [[finding]]
 check = "IO-1"
@@ -128,6 +154,11 @@ confidence = "estimate"
 
 [[finding]]
 check = "SER-11"
+subjects = ["net /DE12", "part U12"]
+confidence = "estimate"
+
+[[finding]]
+check = "SER-11"
 subjects = ["net /DE3", "part U3"]
 confidence = "estimate"
 
@@ -144,6 +175,14 @@ confidence = "estimate"
 [[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.1", "pin U1.4", "pin U1.6", "pin U1.7"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U12", "pin U12.1", "pin U12.4", "pin U12.6", "pin U12.7"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U13", "pin U13.1", "pin U13.4", "pin U13.6", "pin U13.7"]
 
 [[finding]]
 check = "TEST-1"
@@ -199,11 +238,43 @@ subjects = ["net /B8", "pin U8.7"]
 
 [[finding]]
 check = "WIRE-1"
+subjects = ["net /DI12", "pin U12.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /DI13", "pin U13.4"]
+
+[[finding]]
+check = "WIRE-1"
 subjects = ["net /DI7", "pin U7.4"]
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /DI8", "pin U8.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /N12", "pin U12.7"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /N13", "pin U13.7"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /P12", "pin U12.6"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /P13", "pin U13.6"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /RO12", "pin U12.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /RO13", "pin U13.1"]
 
 [[finding]]
 check = "WIRE-1"
@@ -312,4 +383,14 @@ subjects = ["net /TX6", "pin U6.4"]
 [[finding]]
 check = "WIRE-8"
 subjects = ["part U11", "pin U11.5", "pin U11.6", "pin U11.7"]
+also = ["TEST-1"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U14", "pin U14.4", "pin U14.5", "pin U14.6", "pin U14.7"]
+also = ["TEST-1"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U15", "pin U15.4", "pin U15.5", "pin U15.6", "pin U15.7"]
 also = ["TEST-1"]

@@ -6,3 +6,5 @@ summary: Level shifter direction pin floating, or fixed against the signal's dir
 code:
   - erc_checks/src/lvl/lvl_12.rs
 ---
+
+With fewer direction pins than channels, the part data tell which pins set a channel (`[[part.direction]]`).
