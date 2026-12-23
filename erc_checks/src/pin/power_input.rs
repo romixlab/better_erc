@@ -69,7 +69,7 @@ pub(super) fn carries(l: &Link) -> bool {
 }
 
 /// Whether a link carries a supply on whatever a switch, transistor or jumper is set to
-pub(super) fn always_carries(l: &Link) -> bool {
+pub(crate) fn always_carries(l: &Link) -> bool {
     carries(l)
         && !matches!(
             l.kind,

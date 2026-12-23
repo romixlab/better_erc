@@ -1,5 +1,6 @@
 //! `BKF-4` Backfeed through MOSFETs in DC-DC converters
 
+use super::bkf_4_power_path::reversed;
 use super::bkf_4_reverse::{backfed, finding, stated};
 use crate::meta::*;
 use crate::text::designators;
@@ -40,7 +41,7 @@ impl Check for Bkf4 {
 
     /// Three kinds of path from a rail that is on into one that is off, with something on the latter: the inductor and
     /// high-side switch of a buck converter, a load switch that passes current back by its part data, and the body
-    /// diode of a MOSFET between two rails
+    /// diode of a MOSFET between two rails. Then the power-path MOSFETs with source and drain swapped.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let converters = cx.power_tree().converters.iter();
         let mut out: Vec<Finding> = converters.filter_map(|c| through(cx, c)).collect();
@@ -49,6 +50,7 @@ impl Check for Bkf4 {
                 .iter()
                 .filter_map(|((on, off), parts)| through_switch(cx, *off, *on, parts)),
         );
+        out.extend(reversed(cx, &META));
         out
     }
 }
@@ -121,13 +123,15 @@ mod tests {
     #[test]
     fn converters_and_switches_with_a_live_output() {
         // D1 holds the output of the buck U1 up while J1 is absent, D4 the output of the MOSFET Q1 while J3 is. Right:
-        // U2 (only its own input behind the diode D2), U3 (a load switch that blocks reverse current)
+        // U2 (only its own input behind the diode D2), U3 (a load switch that blocks reverse current).
+        // Q2 has source and drain swapped: the jack J5 charges BT1 through its body diode. Q3 is the right way round.
         let found = crate::testing::fingerprints(&super::Bkf4, "bkf-4_live_output");
         assert_eq!(
             found,
             [
                 "BKF-4:net +12V|net +5V|part U1",
                 "BKF-4:net +3V3_IN|net +3V3_SW|part Q1",
+                "BKF-4:net +VBAT_P|net +VSYS_P|part Q2",
             ],
             "{found:?}"
         );
