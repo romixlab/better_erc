@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The lowest voltage at the input of each regulator, against the minimum of its recommended supply range (`vin`) in the [part data](../../part-database.md). The lowest input is the low end of the range in the project file, of the computed output of the regulator in front, or the voltage in the name. A VBUS net without a voltage counts as `usb_c_vbus_min` when only Type-C connectors feed it, and as `usb_vbus_min` otherwise.
+**Looks at.** The lowest voltage at the input of each regulator, against the minimum of its recommended supply range (`vin`) in the [part data](../../part-database.md). The lowest input is the low end of the range in the project file, of the computed output of the regulator in front, or the voltage in the name. A voltage that only the net's name states does not hold where nothing but diodes feeds the net: a `+5V` behind a diode from VBUS is at VBUS less the forward voltage. A VBUS net without a voltage counts as `usb_c_vbus_min` when only Type-C connectors feed it, and as `usb_vbus_min` otherwise.
 
 **What it catches.** A regulator whose input, at the low end of its range (a discharged battery, a sagging cable, the far end of a diode-OR), drops below the part's minimum operating Vin. Behind diodes the lowest of the rails in front counts, less the forward voltage of its diode, since that rail may be the only one with power.
 

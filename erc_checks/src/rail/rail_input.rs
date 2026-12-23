@@ -1,14 +1,14 @@
 //! The lowest voltage a regulator's input falls to, for `RAIL-9` and `RAIL-25`: the low end of the rail it is on, or
-//! of a rail that feeds it through a diode, less the diode's drop.
+//! of a rail that feeds it through a diode, less the diode's drop. `RAIL-12` reads it for its highest duty cycle.
 
 use crate::Ctx;
 use crate::finding::FindingBuilder;
 use crate::meta::{CheckMeta, Param};
 use crate::usb::usb_vbus_ports::usb_kind;
 use erc_analysis::RailKind;
-use erc_analysis::feed::{Link, LinkKind};
+use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS};
 use erc_analysis::graph::net_parts;
-use erc_analysis::power_tree::ConverterKind;
+use erc_analysis::power_tree::{ConverterKind, VoltageBy};
 use erc_analysis::value::format_si;
 use erc_model::class::ConnectorKind;
 use erc_model::{NetId, PartId, Provenance, Unit};
@@ -61,14 +61,18 @@ pub(super) struct LowEnd {
 /// The low end of `input`. An input without a voltage of its own takes that of the lowest rail in front of its
 /// diodes, as each of them may be the only one with power. `None` when nothing states a voltage, when a diode has no
 /// forward voltage in the part data, and when something besides diodes feeds the input.
+///
+/// A voltage that only the name of the input states gives way to a lower one behind its diodes: a `+5V` that a
+/// diode feeds from VBUS is not at 5 V.
 pub(super) fn low_end(cx: &Ctx, meta: &CheckMeta, input: NetId) -> Option<LowEnd> {
     if let Some(stated) = stated(cx, meta, input) {
-        return Some(LowEnd {
+        let behind = behind_diodes_of_named(cx, meta, input).filter(|l| l.volts < stated.volts);
+        return Some(behind.unwrap_or(LowEnd {
             volts: stated.volts,
             rail: input,
             stated,
             diode: None,
-        });
+        }));
     }
     let feeds = cx.feeds();
     let by_diodes = feeds.sources_on(input).is_empty()
@@ -78,10 +82,47 @@ pub(super) fn low_end(cx: &Ctx, meta: &CheckMeta, input: NetId) -> Option<LowEnd
     if !by_diodes {
         return None;
     }
-    feeds
-        .links_at(input)
-        .filter(|l| l.kind == LinkKind::Diode && l.forward == Some(input))
-        .filter_map(|l| behind_diode(cx, meta, input, l))
+    lowest_behind_diodes(cx, meta, input)
+}
+
+/// The low end of the lowest rail in front of the diodes that conduct into `net`
+fn lowest_behind_diodes(cx: &Ctx, meta: &CheckMeta, net: NetId) -> Option<LowEnd> {
+    cx.feeds()
+        .links_at(net)
+        .filter(|l| l.kind == LinkKind::Diode && l.forward == Some(net))
+        .filter_map(|l| behind_diode(cx, meta, net, l))
+        .min_by(|a, b| a.volts.total_cmp(&b.volts))
+}
+
+/// The low end behind the diodes of an input whose voltage only names state. `None` when anything but diodes may
+/// bring power to it, over ferrites, inductors, fuses, jumpers and small resistors too: a regulator holds its rail
+/// at the voltage in the name.
+fn behind_diodes_of_named(cx: &Ctx, meta: &CheckMeta, input: NetId) -> Option<LowEnd> {
+    let (feeds, tree) = (cx.feeds(), cx.power_tree());
+    let joins = |l: &Link| match l.kind {
+        LinkKind::Diode | LinkKind::Transistor | LinkKind::Switch => false,
+        LinkKind::Resistor => l.ohms.is_none_or(|r| r <= MAX_FEED_OHMS),
+        _ => true,
+    };
+    let joined: Vec<NetId> = feeds.region([input], &joins).into_keys().collect();
+    let by_name = |net: NetId| {
+        tree.voltage(net)
+            .is_none_or(|f| matches!(f.value.1, VoltageBy::Name | VoltageBy::Passed(_)))
+    };
+    let only_diodes = joined.iter().all(|net| {
+        by_name(*net)
+            && tree.made_by(*net).is_none()
+            && feeds.sources_on(*net).is_empty()
+            && feeds
+                .links_at(*net)
+                .all(|l| !matches!(l.kind, LinkKind::Transistor | LinkKind::Switch))
+    });
+    if !only_diodes {
+        return None;
+    }
+    joined
+        .into_iter()
+        .filter_map(|net| lowest_behind_diodes(cx, meta, net))
         .min_by(|a, b| a.volts.total_cmp(&b.volts))
 }
 

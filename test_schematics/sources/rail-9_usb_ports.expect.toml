@@ -14,6 +14,30 @@ subjects = ["net +3V3_B"]
 
 [[finding]]
 check = "DBG-4"
+subjects = ["net +3V3_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_E"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_E"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_M"]
+
+[[finding]]
+check = "DBG-4"
 subjects = ["net /VBUS_B"]
 
 [[finding]]
@@ -22,11 +46,23 @@ subjects = ["net /VBUS_C"]
 
 [[finding]]
 check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V_E"]
+
+[[finding]]
+check = "DEC-1"
 subjects = ["net /VBUS_B"]
 
 [[finding]]
 check = "DEC-1"
 subjects = ["net /VBUS_C"]
+
+[[finding]]
+check = "DEC-4"
+subjects = ["net +5V_E", "net +5V_M", "part FB1"]
 
 [[finding]]
 check = "NAME-3"
@@ -37,12 +73,24 @@ check = "NAME-3"
 subjects = ["net /VBUS_C", "part J1"]
 
 [[finding]]
+check = "PIN-1"
+subjects = ["net +5V_M", "pin J3.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V_M", "pin J3.1"]
+
+[[finding]]
 check = "PIN-4"
 subjects = ["net /VBUS_B", "pin J2.1"]
 
 [[finding]]
 check = "PIN-4"
 subjects = ["net /VBUS_C", "pin J1.A4", "pin J1.A9", "pin J1.B4", "pin J1.B9"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V_M", "pin J3.1"]
 
 [[finding]]
 check = "PIN-5"
@@ -58,6 +106,11 @@ subjects = ["net +3V3_B", "net /VBUS_B", "part U2"]
 confidence = "estimate"
 
 [[finding]]
+check = "RAIL-9"
+subjects = ["net +3V3_C", "net +5V", "part U3"]
+confidence = "estimate"
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3"]
 
@@ -66,12 +119,48 @@ check = "TEST-1"
 subjects = ["part U2", "pin U2.3"]
 
 [[finding]]
+check = "TEST-1"
+subjects = ["part U3", "pin U3.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U4", "pin U4.3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U5", "pin U5.3"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3_A"]
 
 [[finding]]
 check = "TEST-4"
 subjects = ["net +3V3_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_M"]
 
 [[finding]]
 check = "TEST-4"
