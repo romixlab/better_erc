@@ -1,0 +1,3 @@
+[internals.valve]
+schematic = "boards/valve.kicad_sch"
+description = "Valve board: names the host's rails for 12 V and 3.3 V"

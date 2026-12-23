@@ -1,0 +1,13 @@
+# What better_erc finds on rail-3_linked_board_names_voltage.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rail-3_linked_board_names_voltage"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board valve"]
+
+[[finding]]
+check = "RAIL-3"
+subjects = ["net /VALVE = valve/+12V", "part U1"]

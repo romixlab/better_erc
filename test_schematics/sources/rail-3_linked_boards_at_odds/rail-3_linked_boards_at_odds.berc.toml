@@ -1,0 +1,7 @@
+[internals.fan]
+schematic = "boards/fan.kicad_sch"
+description = "Fan board: takes 5 V and 3.3 V from the harness"
+
+[internals.pump]
+schematic = "boards/pump.kicad_sch"
+description = "Pump board: takes 12 V where the harness brings the fan's 5 V, and 3.3 V"

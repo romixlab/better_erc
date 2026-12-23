@@ -10,11 +10,11 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** The voltage in a rail's name, against what makes the rail: the output a fixed regulator's MPN (without one, its Value) states, the stated voltage of a module's own regulator pin, or a resistor divider from a rail of known voltage when nothing else feeds the net. A rail behind a ferrite, inductor, fuse, net tie or 0 Ω resistor counts as the regulator's.
+**Looks at.** The voltage in a rail's name, against what makes the rail: the output a fixed regulator's MPN (without one, its Value) states, the stated voltage of a module's own regulator pin, or a resistor divider from a rail of known voltage when nothing else feeds the net. A rail behind a ferrite, inductor, fuse, net tie or 0 Ω resistor counts as the regulator's. On linked boards also the voltages that the boards name one joined net for.
 
-**What it catches.** A net whose name says one voltage (`+1V8_LDO`, `_3V3`, `5V0_`) while the source that feeds it makes another: a fixed regulator, a module's own regulator, a divider. A difference up to `voltage_tolerance` (5 % of the name's voltage) passes: `+1V25` at 1.2 V is a rounded name.
+**What it catches.** A net whose name says one voltage (`+1V8_LDO`, `_3V3`, `5V0_`) while the source that feeds it makes another: a fixed regulator, a module's own regulator, a divider. A difference up to `voltage_tolerance` (5 % of the name's voltage) passes: `+1V25` at 1.2 V is a rounded name. It also catches a harness or backplane net that joins `fan/+5V` with `pump/+12V`: two supplies on one wire, or a wrong name. A joined net takes its voltage from its first member that names one, the host's first, and the finding says which.
 
-**What it leaves out.** An adjustable regulator: its reference voltage is not known yet, so its feedback divider gives no output voltage (`RAIL-2`). A regulator with several outputs, one whose ground pin sits on no ground, a charger, and a rail whose regulators state different voltages or none are not judged either. The sign is not compared (`NAME-11`), and a net the project file gives a range is `NAME-8`'s.
+**What it leaves out.** An adjustable regulator: its reference voltage is not known yet, so its feedback divider gives no output voltage (`RAIL-2`). A regulator with several outputs, one whose ground pin sits on no ground, a charger, and a rail whose regulators state different voltages or none are not judged either. The sign is not compared (`NAME-11`), and a net the project file gives a range is `NAME-8`'s. Where the host's own net names a voltage, or is a signal, the other board's supply meets it at a mated pin: that is `CONN-13`'s, or `CONN-14`'s over a flat cable.
 
 **Why it matters.** People and firmware trust the name. A rail named 1.8 V that is 3.3 V gets connected to 1.8 V parts in the next revision, and the test plan measures against the wrong value. When the name is right and the part is wrong, the same comparison finds the real bug (`RAIL-4`).
 
