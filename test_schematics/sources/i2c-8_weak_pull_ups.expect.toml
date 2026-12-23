@@ -151,6 +151,10 @@ subjects = ["net /SCL9", "net /SDA9", "part R15", "part R16"]
 confidence = "estimate"
 
 [[finding]]
+check = "LVL-4"
+subjects = ["net +3V3", "part Q3", "part Q4"]
+
+[[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J9.1"]
 

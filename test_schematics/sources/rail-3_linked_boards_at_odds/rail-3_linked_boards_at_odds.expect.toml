@@ -17,5 +17,45 @@ check = "CONN-13"
 subjects = ["part J2"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net +24V = pump/+12V_AUX"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /W1 = fan/+5V = pump/+12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /W2 = fan/+3V3 = pump/VDD_3V3"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board pump"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rail-3_linked_boards_at_odds"]
+
+[[finding]]
 check = "RAIL-3"
 subjects = ["net /W1 = fan/+5V = pump/+12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V = pump/+12V_AUX"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /W1 = fan/+5V = pump/+12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /W2 = fan/+3V3 = pump/VDD_3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND = fan/GND = pump/GND"]

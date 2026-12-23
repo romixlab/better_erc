@@ -41,11 +41,11 @@ labels = [
 [classes]
 C1 = "capacitor (derived class from the library symbol)"
 C2 = "capacitor (derived class from the library symbol)"
-F1 = "fuse (derived class from the library symbol)"
+F1 = "one-time fuse (derived class from the library symbol)"
 FB1 = "ferrite bead (derived class from the library symbol)"
 J1 = "header connector (derived class from the library symbol)"
 J2 = "header connector (derived class from the library symbol)"
-J3 = "connector (derived class from the library symbol)"
+J3 = "header connector (derived class from the library symbol)"
 L1 = "inductor (derived class from the library symbol)"
 R1 = "resistor (derived class from the library symbol)"
 U1 = "MCU (derived class from the library symbol)"

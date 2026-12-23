@@ -9,6 +9,9 @@ label / local FBK5 at 370.84,199.39 net /FBK5
 label / local FBK6 at 226.06,248.92 net /FBK6
 label / local FBK6 at 325.12,245.11 net /FBK6
 label / local FBK6 at 370.84,237.49 net /FBK6
+label / local FBK8 at 88.9,325.12 net /FBK8
+label / local FBK8 at 187.96,321.31 net /FBK8
+label / local FBK8 at 233.68,313.69 net /FBK8
 label / local GATE1 at 134.62,48.26 net /GATE1
 label / local GATE1 at 187.96,54.61 net /GATE1
 label / local GATE1 at 233.68,46.99 net /GATE1
@@ -28,12 +31,20 @@ label / local SNUB5 at 142.24,245.11 net /SNUB5
 label / local SNUB5 at 187.96,237.49 net /SNUB5
 label / local SNUB6 at 142.24,283.21 net /SNUB6
 label / local SNUB6 at 187.96,275.59 net /SNUB6
+label / local SNUB8 at 50.8,359.41 net /SNUB8
+label / local SNUB8 at 96.52,351.79 net /SNUB8
+label / local SNUB9 at 142.24,359.41 net /SNUB9
+label / local SNUB9 at 187.96,351.79 net /SNUB9
 label / local SW5 at 142.24,237.49 net /SW5
 label / local SW5 at 226.06,208.28 net /SW5
 label / local SW5 at 279.4,199.39 net /SW5
 label / local SW6 at 142.24,275.59 net /SW6
 label / local SW6 at 226.06,246.38 net /SW6
 label / local SW6 at 279.4,237.49 net /SW6
+label / local SW8 at 50.8,351.79 net /SW8
+label / local SW8 at 88.9,322.58 net /SW8
+label / local SW8 at 142.24,313.69 net /SW8
+label / local SW8 at 142.24,351.79 net /SW8
 label / power +5V_A at 50.8,237.49 net +5V_A
 label / power +5V_A at 88.9,238.76 net +5V_A
 label / power +5V_A at 279.4,207.01 net +5V_A
@@ -50,6 +61,8 @@ label / power +12V_D at 134.62,200.66 net +12V_D
 label / power +12V_D at 233.68,161.29 net +12V_D
 label / power +12V_D at 279.4,161.29 net +12V_D
 label / power +12V_D at 325.12,161.29 net +12V_D
+label / power +12V_F at 50.8,313.69 net +12V_F
+label / power +12V_F at 88.9,314.96 net +12V_F
 label / power +24V at 187.96,199.39 net +24V
 label / power +24V at 226.06,200.66 net +24V
 label / power +24V at 226.06,238.76 net +24V
@@ -77,24 +90,33 @@ label / power +48V_EF at 43.18,129.54 net +48V_EF
 label / power +48V_EF at 187.96,123.19 net +48V_EF
 label / power +48V_EF at 226.06,124.46 net +48V_EF
 label / power +48V_EF at 370.84,92.71 net +48V_EF
+label / power -12V at 88.9,317.5 net -12V
+label / power -12V at 88.9,320.04 net -12V
+label / power -12V at 233.68,321.31 net -12V
+label / power -12V at 279.4,321.31 net -12V
 label / power GND at 43.18,165.1 net GND
 label / power GND at 50.8,54.61 net GND
 label / power GND at 50.8,207.01 net GND
 label / power GND at 50.8,245.11 net GND
 label / power GND at 50.8,283.21 net GND
+label / power GND at 50.8,321.31 net GND
 label / power GND at 88.9,241.3 net GND
 label / power GND at 88.9,279.4 net GND
 label / power GND at 96.52,168.91 net GND
 label / power GND at 96.52,207.01 net GND
+label / power GND at 96.52,359.41 net GND
 label / power GND at 134.62,203.2 net GND
 label / power GND at 142.24,130.81 net GND
 label / power GND at 142.24,168.91 net GND
+label / power GND at 142.24,321.31 net GND
 label / power GND at 180.34,165.1 net GND
 label / power GND at 187.96,92.71 net GND
 label / power GND at 187.96,130.81 net GND
 label / power GND at 187.96,207.01 net GND
 label / power GND at 187.96,245.11 net GND
 label / power GND at 187.96,283.21 net GND
+label / power GND at 187.96,313.69 net GND
+label / power GND at 187.96,359.41 net GND
 label / power GND at 226.06,127 net GND
 label / power GND at 226.06,203.2 net GND
 label / power GND at 226.06,205.74 net GND
@@ -107,6 +129,7 @@ label / power GND at 271.78,88.9 net GND
 label / power GND at 279.4,54.61 net GND
 label / power GND at 279.4,130.81 net GND
 label / power GND at 279.4,168.91 net GND
+label / power GND at 279.4,313.69 net GND
 label / power GND at 317.5,50.8 net GND
 label / power GND at 325.12,92.71 net GND
 label / power GND at 325.12,130.81 net GND
@@ -122,6 +145,8 @@ net +12V_C class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effecti
 net +12V_C kind power
 net +12V_D class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net +12V_D kind power
+net +12V_F class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
+net +12V_F kind power
 net +24V class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net +24V kind power
 net +48V_A class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
@@ -136,6 +161,8 @@ net +48V_E class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effecti
 net +48V_E kind power
 net +48V_EF class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net +48V_EF kind power
+net -12V class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
+net -12V kind power
 net /DIS3 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net /DIS3 kind named
 net /DIS4 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
@@ -144,6 +171,8 @@ net /FBK5 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effectiv
 net /FBK5 kind named
 net /FBK6 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net /FBK6 kind named
+net /FBK8 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
+net /FBK8 kind named
 net /GATE1 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net /GATE1 kind named
 net /GATE2 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
@@ -158,10 +187,16 @@ net /SNUB5 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effecti
 net /SNUB5 kind named
 net /SNUB6 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net /SNUB6 kind named
+net /SNUB8 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
+net /SNUB8 kind named
+net /SNUB9 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
+net /SNUB9 kind named
 net /SW5 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net /SW5 kind named
 net /SW6 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net /SW6 kind named
+net /SW8 class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
+net /SW8 kind named
 net GND class = Default @ sch rate-27_resistor_pulses.kicad_sch note "effective net class"
 net GND kind power
 part C1 field Value = 470uF @ sch rate-27_resistor_pulses.kicad_sch
@@ -170,7 +205,7 @@ part C1 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part C1 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C1 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C1 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C1 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000036 line 331 at 279.4,50.8 rot 0
+part C1 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000036 line 351 at 279.4,50.8 rot 0
 part C1 value = qty 0.00047 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part C2 field Value = 22uF @ sch rate-27_resistor_pulses.kicad_sch
 part C2 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -178,7 +213,7 @@ part C2 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part C2 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C2 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C2 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C2 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000085 line 476 at 233.68,88.9 rot 0
+part C2 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000085 line 496 at 233.68,88.9 rot 0
 part C2 value = qty 0.000022 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part C3 field Value = 1000uF @ sch rate-27_resistor_pulses.kicad_sch
 part C3 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -186,7 +221,7 @@ part C3 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part C3 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C3 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C3 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C3 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000155 line 686 at 325.12,127 rot 0
+part C3 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000155 line 706 at 325.12,127 rot 0
 part C3 value = qty 0.001 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part C4 field Value = 1000uF @ sch rate-27_resistor_pulses.kicad_sch
 part C4 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -194,7 +229,7 @@ part C4 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part C4 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C4 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C4 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C4 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000202 line 819 at 279.4,165.1 rot 0
+part C4 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000202 line 839 at 279.4,165.1 rot 0
 part C4 value = qty 0.001 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part C5 field Value = 1nF @ sch rate-27_resistor_pulses.kicad_sch
 part C5 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -202,7 +237,7 @@ part C5 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part C5 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C5 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C5 lib Device:C sheet / symbol Device:C
-part C5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000300 line 1089 at 187.96,241.3 rot 0
+part C5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000300 line 1109 at 187.96,241.3 rot 0
 part C5 value = qty 0.000000001 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part C6 field Value = 1nF @ sch rate-27_resistor_pulses.kicad_sch
 part C6 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -210,7 +245,7 @@ part C6 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part C6 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C6 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C6 lib Device:C sheet / symbol Device:C
-part C6 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000357 line 1242 at 187.96,279.4 rot 0
+part C6 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000357 line 1262 at 187.96,279.4 rot 0
 part C6 value = qty 0.000000001 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part C7 field Value = 470uF @ sch rate-27_resistor_pulses.kicad_sch
 part C7 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -218,15 +253,31 @@ part C7 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part C7 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C7 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C7 lib Device:C_Polarized sheet / symbol Device:C_Polarized
-part C7 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000134 line 620 at 187.96,127 rot 0
+part C7 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000134 line 640 at 187.96,127 rot 0
 part C7 value = qty 0.00047 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part C8 field Value = 1nF @ sch rate-27_resistor_pulses.kicad_sch
+part C8 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part C8 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part C8 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part C8 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000001033 line 1415 at 96.52,355.6 rot 0
+part C8 value = qty 0.000000001 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part C9 field Value = 1nF @ sch rate-27_resistor_pulses.kicad_sch
+part C9 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part C9 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part C9 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part C9 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part C9 lib Device:C sheet / symbol Device:C
+part C9 unit 1 sheet / uuid 727a0000-0000-4000-8000-00000000103e line 1442 at 187.96,355.6 rot 0
+part C9 value = qty 0.000000001 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part C59 field Value = 47uF @ sch rate-27_resistor_pulses.kicad_sch
 part C59 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
 part C59 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part C59 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C59 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C59 lib Device:C sheet / symbol Device:C
-part C59 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000281 line 1034 at 50.8,241.3 rot 0
+part C59 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000281 line 1054 at 50.8,241.3 rot 0
 part C59 value = qty 0.000047 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part C69 field Value = 47uF @ sch rate-27_resistor_pulses.kicad_sch
 part C69 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -234,15 +285,23 @@ part C69 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part C69 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C69 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part C69 lib Device:C sheet / symbol Device:C
-part C69 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000338 line 1187 at 50.8,279.4 rot 0
+part C69 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000338 line 1207 at 50.8,279.4 rot 0
 part C69 value = qty 0.000047 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part C89 field Value = 47uF @ sch rate-27_resistor_pulses.kicad_sch
+part C89 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part C89 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part C89 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part C89 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part C89 lib Device:C sheet / symbol Device:C
+part C89 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000001027 line 1382 at 279.4,317.5 rot 0
+part C89 value = qty 0.000047 F @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J1 field Value = PWR @ sch rate-27_resistor_pulses.kicad_sch
 part J1 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
 part J1 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J1 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J1 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J1 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000001 line 230 at 50.8,50.8 rot 0
+part J1 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000001 line 250 at 50.8,50.8 rot 0
 part J1 value = text PWR @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J2 field Value = PWR @ sch rate-27_resistor_pulses.kicad_sch
 part J2 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -250,7 +309,7 @@ part J2 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J2 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J2 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J2 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000050 line 375 at 370.84,50.8 rot 0
+part J2 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000050 line 395 at 370.84,50.8 rot 0
 part J2 value = text PWR @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J3 field Value = PWR @ sch rate-27_resistor_pulses.kicad_sch
 part J3 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -258,7 +317,7 @@ part J3 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J3 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J3 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J3 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000148 line 664 at 279.4,127 rot 0
+part J3 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000148 line 684 at 279.4,127 rot 0
 part J3 value = text PWR @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J4 field Value = PWR @ sch rate-27_resistor_pulses.kicad_sch
 part J4 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -266,7 +325,7 @@ part J4 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J4 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J4 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J4 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000195 line 797 at 233.68,165.1 rot 0
+part J4 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000195 line 817 at 233.68,165.1 rot 0
 part J4 value = text PWR @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J5 field Value = PWR @ sch rate-27_resistor_pulses.kicad_sch
 part J5 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -274,7 +333,7 @@ part J5 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J5 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J5 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000242 line 930 at 187.96,203.2 rot 0
+part J5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000242 line 950 at 187.96,203.2 rot 0
 part J5 value = text PWR @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J7 field Value = PWR @ sch rate-27_resistor_pulses.kicad_sch
 part J7 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -282,15 +341,23 @@ part J7 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J7 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J7 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J7 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J7 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000099 line 520 at 325.12,88.9 rot 0
+part J7 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000099 line 540 at 325.12,88.9 rot 0
 part J7 value = text PWR @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part J8 field Value = PWR @ sch rate-27_resistor_pulses.kicad_sch
+part J8 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part J8 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part J8 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part J8 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part J8 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J8 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000001000 line 1278 at 50.8,317.5 rot 0
+part J8 value = text PWR @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J11 field Value = ON @ sch rate-27_resistor_pulses.kicad_sch
 part J11 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
 part J11 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J11 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J11 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J11 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J11 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000030 line 315 at 233.68,50.8 rot 0
+part J11 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000030 line 335 at 233.68,50.8 rot 0
 part J11 value = text ON @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J12 field Value = ON @ sch rate-27_resistor_pulses.kicad_sch
 part J12 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -298,7 +365,7 @@ part J12 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J12 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J12 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J12 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J12 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000079 line 460 at 187.96,88.9 rot 0
+part J12 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000079 line 480 at 187.96,88.9 rot 0
 part J12 value = text ON @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J13 field Value = OFF @ sch rate-27_resistor_pulses.kicad_sch
 part J13 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -306,7 +373,7 @@ part J13 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J13 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J13 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J13 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J13 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000182 line 759 at 142.24,165.1 rot 0
+part J13 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000182 line 779 at 142.24,165.1 rot 0
 part J13 value = text OFF @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J14 field Value = OFF @ sch rate-27_resistor_pulses.kicad_sch
 part J14 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -314,7 +381,7 @@ part J14 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J14 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J14 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J14 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J14 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000229 line 892 at 96.52,203.2 rot 0
+part J14 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000229 line 912 at 96.52,203.2 rot 0
 part J14 value = text OFF @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part J17 field Value = ON @ sch rate-27_resistor_pulses.kicad_sch
 part J17 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -322,7 +389,7 @@ part J17 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part J17 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J17 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part J17 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J17 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000128 line 604 at 142.24,127 rot 0
+part J17 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000128 line 624 at 142.24,127 rot 0
 part J17 value = text ON @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part L5 field Value = 33uH @ sch rate-27_resistor_pulses.kicad_sch
 part L5 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -330,7 +397,7 @@ part L5 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part L5 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part L5 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part L5 lib Device:L sheet / symbol Device:L
-part L5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000263 line 986 at 279.4,203.2 rot 0
+part L5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000263 line 1006 at 279.4,203.2 rot 0
 part L5 value = qty 0.000033 H @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part L6 field Value = 33uH @ sch rate-27_resistor_pulses.kicad_sch
 part L6 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -338,15 +405,23 @@ part L6 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part L6 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part L6 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part L6 lib Device:L sheet / symbol Device:L
-part L6 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000320 line 1139 at 279.4,241.3 rot 0
+part L6 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000320 line 1159 at 279.4,241.3 rot 0
 part L6 value = qty 0.000033 H @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part L8 field Value = 33uH @ sch rate-27_resistor_pulses.kicad_sch
+part L8 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part L8 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part L8 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part L8 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part L8 lib Device:L sheet / symbol Device:L
+part L8 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000001015 line 1334 at 142.24,317.5 rot 0
+part L8 value = qty 0.000033 H @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part Q1 field Value = PMOS @ sch rate-27_resistor_pulses.kicad_sch
 part Q1 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
 part Q1 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part Q1 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q1 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q1 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
-part Q1 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000015 line 275 at 142.24,50.8 rot 0
+part Q1 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000015 line 295 at 142.24,50.8 rot 0
 part Q1 value = text PMOS @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part Q2 field Value = PMOS @ sch rate-27_resistor_pulses.kicad_sch
 part Q2 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -354,7 +429,7 @@ part Q2 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part Q2 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q2 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q2 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
-part Q2 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000064 line 420 at 96.52,88.9 rot 0
+part Q2 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000064 line 440 at 96.52,88.9 rot 0
 part Q2 value = text PMOS @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part Q3 field Value = NMOS @ sch rate-27_resistor_pulses.kicad_sch
 part Q3 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -362,7 +437,7 @@ part Q3 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part Q3 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q3 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
-part Q3 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000168 line 725 at 50.8,165.1 rot 0
+part Q3 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000168 line 745 at 50.8,165.1 rot 0
 part Q3 value = text NMOS @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part Q4 field Value = NMOS @ sch rate-27_resistor_pulses.kicad_sch
 part Q4 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -370,7 +445,7 @@ part Q4 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part Q4 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q4 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q4 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
-part Q4 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000215 line 858 at 370.84,165.1 rot 0
+part Q4 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000215 line 878 at 370.84,165.1 rot 0
 part Q4 value = text NMOS @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part Q7 field Value = PMOS @ sch rate-27_resistor_pulses.kicad_sch
 part Q7 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -378,7 +453,7 @@ part Q7 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part Q7 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q7 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part Q7 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
-part Q7 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000113 line 564 at 50.8,127 rot 0
+part Q7 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000113 line 584 at 50.8,127 rot 0
 part Q7 value = text PMOS @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R1 field Mpn1 = CRCW0603100RFKEA @ sch rate-27_resistor_pulses.kicad_sch
 part R1 field Value = 100R @ sch rate-27_resistor_pulses.kicad_sch
@@ -387,7 +462,7 @@ part R1 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R1 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R1 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R1 lib Device:R sheet / symbol Device:R
-part R1 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000008 line 252 at 96.52,50.8 rot 0
+part R1 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000008 line 272 at 96.52,50.8 rot 0
 part R1 value = qty 100 ohm @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R2 field Mpn1 = CRCW2512470RFKEG @ sch rate-27_resistor_pulses.kicad_sch
 part R2 field Value = 470R @ sch rate-27_resistor_pulses.kicad_sch
@@ -396,7 +471,7 @@ part R2 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R2 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R2 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000057 line 397 at 50.8,88.9 rot 0
+part R2 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000057 line 417 at 50.8,88.9 rot 0
 part R2 value = qty 470 ohm @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R3 field Mpn1 = CRCW0805100RFKEA @ sch rate-27_resistor_pulses.kicad_sch
 part R3 field Value = 100R @ sch rate-27_resistor_pulses.kicad_sch
@@ -405,7 +480,7 @@ part R3 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R3 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R3 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000162 line 708 at 370.84,127 rot 0
+part R3 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000162 line 728 at 370.84,127 rot 0
 part R3 value = qty 100 ohm @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R4 field Mpn1 = CRCW12061K00FKEA @ sch rate-27_resistor_pulses.kicad_sch
 part R4 field Value = 1k @ sch rate-27_resistor_pulses.kicad_sch
@@ -414,7 +489,7 @@ part R4 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R4 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R4 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R4 lib Device:R sheet / symbol Device:R
-part R4 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000209 line 841 at 325.12,165.1 rot 0
+part R4 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000209 line 861 at 325.12,165.1 rot 0
 part R4 value = text 1k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R5 field Mpn1 = CRCW060310R0FKEA @ sch rate-27_resistor_pulses.kicad_sch
 part R5 field Value = 10R @ sch rate-27_resistor_pulses.kicad_sch
@@ -423,7 +498,7 @@ part R5 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R5 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R5 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R5 lib Device:R sheet / symbol Device:R
-part R5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000295 line 1078 at 142.24,241.3 rot 0
+part R5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000295 line 1098 at 142.24,241.3 rot 0
 part R5 value = qty 10 ohm @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R6 field Mpn1 = CRCW120610R0FKEA @ sch rate-27_resistor_pulses.kicad_sch
 part R6 field Value = 10R @ sch rate-27_resistor_pulses.kicad_sch
@@ -432,7 +507,7 @@ part R6 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R6 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R6 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R6 lib Device:R sheet / symbol Device:R
-part R6 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000352 line 1231 at 142.24,279.4 rot 0
+part R6 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000352 line 1251 at 142.24,279.4 rot 0
 part R6 value = qty 10 ohm @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R7 field Value = 100R @ sch rate-27_resistor_pulses.kicad_sch
 part R7 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -440,15 +515,33 @@ part R7 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R7 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R7 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R7 lib Device:R sheet / symbol Device:R
-part R7 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000106 line 542 at 370.84,88.9 rot 0
+part R7 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000106 line 562 at 370.84,88.9 rot 0
 part R7 value = qty 100 ohm @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part R8 field Mpn1 = CRCW060310R0FKEA @ sch rate-27_resistor_pulses.kicad_sch
+part R8 field Value = 10R @ sch rate-27_resistor_pulses.kicad_sch
+part R8 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part R8 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part R8 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part R8 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid 727a0000-0000-4000-8000-00000000102e line 1404 at 50.8,355.6 rot 0
+part R8 value = qty 10 ohm @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part R9 field Mpn1 = CRCW120610R0FKEA @ sch rate-27_resistor_pulses.kicad_sch
+part R9 field Value = 10R @ sch rate-27_resistor_pulses.kicad_sch
+part R9 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part R9 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part R9 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part R9 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000001039 line 1431 at 142.24,355.6 rot 0
+part R9 value = qty 10 ohm @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R11 field Value = 100k @ sch rate-27_resistor_pulses.kicad_sch
 part R11 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
 part R11 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R11 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R11 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R11 lib Device:R sheet / symbol Device:R
-part R11 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000024 line 299 at 187.96,50.8 rot 0
+part R11 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000024 line 319 at 187.96,50.8 rot 0
 part R11 value = text 100k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R12 field Value = 100k @ sch rate-27_resistor_pulses.kicad_sch
 part R12 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -456,7 +549,7 @@ part R12 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R12 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R12 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R12 lib Device:R sheet / symbol Device:R
-part R12 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000073 line 444 at 142.24,88.9 rot 0
+part R12 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000073 line 464 at 142.24,88.9 rot 0
 part R12 value = text 100k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R13 field Value = 100k @ sch rate-27_resistor_pulses.kicad_sch
 part R13 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -464,7 +557,7 @@ part R13 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R13 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R13 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R13 lib Device:R sheet / symbol Device:R
-part R13 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000176 line 743 at 96.52,165.1 rot 0
+part R13 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000176 line 763 at 96.52,165.1 rot 0
 part R13 value = text 100k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R14 field Value = 100k @ sch rate-27_resistor_pulses.kicad_sch
 part R14 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -472,7 +565,7 @@ part R14 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R14 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R14 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R14 lib Device:R sheet / symbol Device:R
-part R14 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000223 line 876 at 50.8,203.2 rot 0
+part R14 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000223 line 896 at 50.8,203.2 rot 0
 part R14 value = text 100k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R17 field Value = 100k @ sch rate-27_resistor_pulses.kicad_sch
 part R17 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -480,7 +573,7 @@ part R17 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R17 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R17 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R17 lib Device:R sheet / symbol Device:R
-part R17 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000122 line 588 at 96.52,127 rot 0
+part R17 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000122 line 608 at 96.52,127 rot 0
 part R17 value = text 100k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R51 field Value = 30.9k @ sch rate-27_resistor_pulses.kicad_sch
 part R51 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -488,7 +581,7 @@ part R51 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R51 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R51 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R51 lib Device:R sheet / symbol Device:R
-part R51 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000269 line 1002 at 325.12,203.2 rot 0
+part R51 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000269 line 1022 at 325.12,203.2 rot 0
 part R51 value = text 30.9k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R52 field Value = 10k @ sch rate-27_resistor_pulses.kicad_sch
 part R52 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -496,7 +589,7 @@ part R52 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R52 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R52 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R52 lib Device:R sheet / symbol Device:R
-part R52 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000275 line 1018 at 370.84,203.2 rot 0
+part R52 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000275 line 1038 at 370.84,203.2 rot 0
 part R52 value = text 10k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R61 field Value = 30.9k @ sch rate-27_resistor_pulses.kicad_sch
 part R61 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -504,7 +597,7 @@ part R61 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R61 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R61 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R61 lib Device:R sheet / symbol Device:R
-part R61 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000326 line 1155 at 325.12,241.3 rot 0
+part R61 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000326 line 1175 at 325.12,241.3 rot 0
 part R61 value = text 30.9k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part R62 field Value = 10k @ sch rate-27_resistor_pulses.kicad_sch
 part R62 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -512,15 +605,31 @@ part R62 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part R62 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R62 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part R62 lib Device:R sheet / symbol Device:R
-part R62 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000332 line 1171 at 370.84,241.3 rot 0
+part R62 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000332 line 1191 at 370.84,241.3 rot 0
 part R62 value = text 10k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part R81 field Value = 88.7k @ sch rate-27_resistor_pulses.kicad_sch
+part R81 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part R81 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part R81 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part R81 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part R81 lib Device:R sheet / symbol Device:R
+part R81 unit 1 sheet / uuid 727a0000-0000-4000-8000-00000000101b line 1350 at 187.96,317.5 rot 0
+part R81 value = text 88.7k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part R82 field Value = 10k @ sch rate-27_resistor_pulses.kicad_sch
+part R82 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part R82 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part R82 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part R82 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part R82 lib Device:R sheet / symbol Device:R
+part R82 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000001021 line 1366 at 233.68,317.5 rot 0
+part R82 value = text 10k @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part U5 field Value = LM2596S-ADJ @ sch rate-27_resistor_pulses.kicad_sch
 part U5 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
 part U5 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part U5 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U5 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U5 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
-part U5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000249 line 952 at 233.68,203.2 rot 0
+part U5 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000249 line 972 at 233.68,203.2 rot 0
 part U5 value = text LM2596S-ADJ @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part U6 field Value = LM2596S-ADJ @ sch rate-27_resistor_pulses.kicad_sch
 part U6 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -528,15 +637,23 @@ part U6 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part U6 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U6 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U6 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
-part U6 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000306 line 1105 at 233.68,241.3 rot 0
+part U6 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000306 line 1125 at 233.68,241.3 rot 0
 part U6 value = text LM2596S-ADJ @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
+part U8 field Value = LM2596S-ADJ @ sch rate-27_resistor_pulses.kicad_sch
+part U8 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
+part U8 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
+part U8 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
+part U8 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
+part U8 lib Regulator_Switching:Buck_EN_Test sheet / symbol Regulator_Switching:Buck_EN_Test
+part U8 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000001007 line 1300 at 96.52,317.5 rot 0
+part U8 value = text LM2596S-ADJ @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part U11 field Value = LOAD @ sch rate-27_resistor_pulses.kicad_sch
 part U11 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
 part U11 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part U11 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U11 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U11 lib Test:Load sheet / symbol Test:Load
-part U11 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000043 line 353 at 325.12,50.8 rot 0
+part U11 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000043 line 373 at 325.12,50.8 rot 0
 part U11 value = text LOAD @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part U12 field Value = LOAD @ sch rate-27_resistor_pulses.kicad_sch
 part U12 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -544,7 +661,7 @@ part U12 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part U12 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U12 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U12 lib Test:Load sheet / symbol Test:Load
-part U12 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000092 line 498 at 279.4,88.9 rot 0
+part U12 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000092 line 518 at 279.4,88.9 rot 0
 part U12 value = text LOAD @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part U13 field Value = LOAD @ sch rate-27_resistor_pulses.kicad_sch
 part U13 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -552,7 +669,7 @@ part U13 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part U13 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U13 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U13 lib Test:Load sheet / symbol Test:Load
-part U13 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000188 line 775 at 187.96,165.1 rot 0
+part U13 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000188 line 795 at 187.96,165.1 rot 0
 part U13 value = text LOAD @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part U14 field Value = LOAD @ sch rate-27_resistor_pulses.kicad_sch
 part U14 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -560,7 +677,7 @@ part U14 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part U14 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U14 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U14 lib Test:Load sheet / symbol Test:Load
-part U14 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000235 line 908 at 142.24,203.2 rot 0
+part U14 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000235 line 928 at 142.24,203.2 rot 0
 part U14 value = text LOAD @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part U15 field Value = LOAD @ sch rate-27_resistor_pulses.kicad_sch
 part U15 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -568,7 +685,7 @@ part U15 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part U15 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U15 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U15 lib Test:Load sheet / symbol Test:Load
-part U15 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000288 line 1056 at 96.52,241.3 rot 0
+part U15 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000288 line 1076 at 96.52,241.3 rot 0
 part U15 value = text LOAD @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part U16 field Value = LOAD @ sch rate-27_resistor_pulses.kicad_sch
 part U16 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -576,7 +693,7 @@ part U16 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part U16 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U16 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U16 lib Test:Load sheet / symbol Test:Load
-part U16 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000345 line 1209 at 96.52,279.4 rot 0
+part U16 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000345 line 1229 at 96.52,279.4 rot 0
 part U16 value = text LOAD @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 part U17 field Value = LOAD @ sch rate-27_resistor_pulses.kicad_sch
 part U17 flag dnp = no @ sch rate-27_resistor_pulses.kicad_sch
@@ -584,7 +701,7 @@ part U17 flag exclude_from_sim = no @ sch rate-27_resistor_pulses.kicad_sch
 part U17 flag in_bom = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U17 flag on_board = yes @ sch rate-27_resistor_pulses.kicad_sch
 part U17 lib Test:Load sheet / symbol Test:Load
-part U17 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000141 line 642 at 233.68,127 rot 0
+part U17 unit 1 sheet / uuid 727a0000-0000-4000-8000-000000000141 line 662 at 233.68,127 rot 0
 part U17 value = text LOAD @ sch rate-27_resistor_pulses.kicad_sch note "from the Value field"
 pin C1 1 name "" unit 1 net +48V_AF
 pin C1 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
@@ -614,6 +731,14 @@ pin C7 1 name "" unit 1 net +48V_EF
 pin C7 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin C7 2 name "" unit 1 net GND
 pin C7 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin C8 1 name "" unit 1 net /SNUB8
+pin C8 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin C8 2 name "" unit 1 net GND
+pin C8 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin C9 1 name "" unit 1 net /SNUB9
+pin C9 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin C9 2 name "" unit 1 net GND
+pin C9 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin C59 1 name "" unit 1 net +5V_A
 pin C59 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin C59 2 name "" unit 1 net GND
@@ -622,6 +747,10 @@ pin C69 1 name "" unit 1 net +5V_B
 pin C69 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin C69 2 name "" unit 1 net GND
 pin C69 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin C89 1 name "" unit 1 net GND
+pin C89 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin C89 2 name "" unit 1 net -12V
+pin C89 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin J1 1 name Pin_1 unit 1 net +48V_A
 pin J1 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin J1 2 name Pin_2 unit 1 net GND
@@ -646,6 +775,10 @@ pin J7 1 name Pin_1 unit 1 net +48V_E
 pin J7 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin J7 2 name Pin_2 unit 1 net GND
 pin J7 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin J8 1 name Pin_1 unit 1 net +12V_F
+pin J8 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin J8 2 name Pin_2 unit 1 net GND
+pin J8 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin J11 1 name Pin_1 unit 1 net /GATE1
 pin J11 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin J11 2 name Pin_2 unit 1 net GND
@@ -674,6 +807,10 @@ pin L6 1 name "" unit 1 net /SW6
 pin L6 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin L6 2 name "" unit 1 net +5V_B
 pin L6 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin L8 1 name "" unit 1 net /SW8
+pin L8 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin L8 2 name "" unit 1 net GND
+pin L8 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin Q1 1 name G unit 1 net /GATE1
 pin Q1 1 type = input @ sch rate-27_resistor_pulses.kicad_sch
 pin Q1 2 name S unit 1 net +48V_A
@@ -732,6 +869,14 @@ pin R7 1 name "" unit 1 net +48V_E
 pin R7 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin R7 2 name "" unit 1 net +48V_EF
 pin R7 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin R8 1 name "" unit 1 net /SW8
+pin R8 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin R8 2 name "" unit 1 net /SNUB8
+pin R8 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin R9 1 name "" unit 1 net /SW8
+pin R9 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin R9 2 name "" unit 1 net /SNUB9
+pin R9 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin R11 1 name "" unit 1 net +48V_A
 pin R11 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin R11 2 name "" unit 1 net /GATE1
@@ -768,6 +913,14 @@ pin R62 1 name "" unit 1 net /FBK6
 pin R62 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin R62 2 name "" unit 1 net GND
 pin R62 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin R81 1 name "" unit 1 net GND
+pin R81 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin R81 2 name "" unit 1 net /FBK8
+pin R81 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin R82 1 name "" unit 1 net /FBK8
+pin R82 1 type = passive @ sch rate-27_resistor_pulses.kicad_sch
+pin R82 2 name "" unit 1 net -12V
+pin R82 2 type = passive @ sch rate-27_resistor_pulses.kicad_sch
 pin U5 1 name VIN unit 1 net +24V
 pin U5 1 type = power_in @ sch rate-27_resistor_pulses.kicad_sch
 pin U5 2 name GND unit 1 net GND
@@ -788,6 +941,16 @@ pin U6 4 name SW unit 1 net /SW6
 pin U6 4 type = output @ sch rate-27_resistor_pulses.kicad_sch
 pin U6 5 name FB unit 1 net /FBK6
 pin U6 5 type = input @ sch rate-27_resistor_pulses.kicad_sch
+pin U8 1 name VIN unit 1 net +12V_F
+pin U8 1 type = power_in @ sch rate-27_resistor_pulses.kicad_sch
+pin U8 2 name GND unit 1 net -12V
+pin U8 2 type = power_in @ sch rate-27_resistor_pulses.kicad_sch
+pin U8 3 name EN unit 1 net -12V
+pin U8 3 type = input @ sch rate-27_resistor_pulses.kicad_sch
+pin U8 4 name SW unit 1 net /SW8
+pin U8 4 type = output @ sch rate-27_resistor_pulses.kicad_sch
+pin U8 5 name FB unit 1 net /FBK8
+pin U8 5 type = input @ sch rate-27_resistor_pulses.kicad_sch
 pin U11 1 name VDD unit 1 net +48V_AF
 pin U11 1 type = power_in @ sch rate-27_resistor_pulses.kicad_sch
 pin U11 2 name GND unit 1 net GND
@@ -925,6 +1088,13 @@ symbol power:+12V_D field Value +12V_D
 symbol power:+12V_D hash 731ddbd16ac2918d
 symbol power:+12V_D pin 1 unit 1 body 1 name +12V_D type power_in style line
 symbol power:+12V_D units 1 power global
+symbol power:+12V_F description "Power symbol +12V_F"
+symbol power:+12V_F field Description "Power symbol +12V_F"
+symbol power:+12V_F field Reference "#PWR"
+symbol power:+12V_F field Value +12V_F
+symbol power:+12V_F hash 07187011dee3231f
+symbol power:+12V_F pin 1 unit 1 body 1 name +12V_F type power_in style line
+symbol power:+12V_F units 1 power global
 symbol power:+24V description "Power symbol +24V"
 symbol power:+24V field Description "Power symbol +24V"
 symbol power:+24V field Reference "#PWR"
@@ -974,6 +1144,13 @@ symbol power:+48V_EF field Value +48V_EF
 symbol power:+48V_EF hash 26ddfb370d7a4f0f
 symbol power:+48V_EF pin 1 unit 1 body 1 name +48V_EF type power_in style line
 symbol power:+48V_EF units 1 power global
+symbol power:-12V description "Power symbol -12V"
+symbol power:-12V field Description "Power symbol -12V"
+symbol power:-12V field Reference "#PWR"
+symbol power:-12V field Value -12V
+symbol power:-12V hash 60c5268167b3f816
+symbol power:-12V pin 1 unit 1 body 1 name -12V type power_in style line
+symbol power:-12V units 1 power global
 symbol power:GND description "Power symbol GND"
 symbol power:GND field Description "Power symbol GND"
 symbol power:GND field Reference "#PWR"

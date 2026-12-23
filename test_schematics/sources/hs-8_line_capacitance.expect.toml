@@ -77,14 +77,6 @@ check = "DEC-1"
 subjects = ["net VBUS"]
 
 [[finding]]
-check = "HS-13"
-subjects = ["part J5", "pin J5.18"]
-
-[[finding]]
-check = "HS-13"
-subjects = ["part J7", "pin J7.18"]
-
-[[finding]]
 check = "HS-8"
 subjects = ["net /A_DM", "net /A_DP", "part D1", "part D2"]
 
@@ -141,14 +133,6 @@ check = "PIN-5"
 subjects = ["net VBUS", "pin J6.A4", "pin J6.A9", "pin J6.B4", "pin J6.B9"]
 
 [[finding]]
-check = "RAIL-1"
-subjects = ["net +5V", "part J5"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net +5V", "part J7"]
-
-[[finding]]
 check = "RAIL-5"
 subjects = ["net +3V3"]
 also = ["RAIL-1"]
@@ -196,3 +180,11 @@ subjects = ["part J3", "pin J3.6"]
 [[finding]]
 check = "USB-4"
 subjects = ["part J4", "pin J4.6"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part D13", "pin D13.3", "pin D13.4"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part J7", "pin J7.13", "pin J7.14", "pin J7.15", "pin J7.16", "pin J7.19"]

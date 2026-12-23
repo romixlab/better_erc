@@ -296,3 +296,11 @@ subjects = ["net -15V"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-14"
+subjects = ["net -12V", "part U5", "pin U5.2"]
+
+[[finding]]
+check = "WIRE-14"
+subjects = ["net -15V", "part U6", "pin U6.2"]

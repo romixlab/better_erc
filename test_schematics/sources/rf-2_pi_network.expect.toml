@@ -17,6 +17,15 @@ check = "DEC-1"
 subjects = ["net +3V3"]
 
 [[finding]]
+check = "IO-1"
+subjects = ["net /FEED_K", "pin AE7.1"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /FEED_J", "pin AE6.1"]
+also = ["IO-6"]
+
+[[finding]]
 check = "IO-10"
 subjects = ["net /RF_D", "pin U4.3"]
 also = ["IO-6"]

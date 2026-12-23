@@ -202,11 +202,19 @@ subjects = ["net +3V3_C", "part U7"]
 
 [[finding]]
 check = "DEC-7"
+subjects = ["net +3V3_ISO", "part U9"]
+
+[[finding]]
+check = "DEC-7"
 subjects = ["net +5V_B", "part U5"]
 
 [[finding]]
 check = "GND-5"
 subjects = ["net +3V3_ISO", "net GND", "part C14"]
+
+[[finding]]
+check = "LVL-7"
+subjects = ["net +3V3", "net +3V3_ISO", "part U11"]
 
 [[finding]]
 check = "NAME-13"

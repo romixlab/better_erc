@@ -12,6 +12,8 @@ label / power +1V8_A at 147.32,54.61 net +1V8_A
 label / power +1V8_LDO at 91.44,53.34 net +1V8_LDO
 label / power +1V8_LDO at 147.32,46.99 net +1V8_LDO
 label / power +1V8_M at 43.18,149.86 net +1V8_M
+label / power +1V8_N at 187.96,193.04 net +1V8_N
+label / power +1V8_P at 236.22,193.04 net +1V8_P
 label / power +1V25_REF at 99.06,151.13 net +1V25_REF
 label / power +1V25_REF at 147.32,143.51 net +1V25_REF
 label / power +2V5 at 236.22,53.34 net +2V5
@@ -29,8 +31,10 @@ label / power +5V at 91.44,48.26 net +5V
 label / power +5V at 99.06,143.51 net +5V
 label / power +5V at 139.7,96.52 net +5V
 label / power +5V at 187.96,48.26 net +5V
+label / power +5V at 187.96,187.96 net +5V
 label / power +5V at 195.58,143.51 net +5V
 label / power +5V at 236.22,48.26 net +5V
+label / power +5V at 236.22,187.96 net +5V
 label / power +5V at 284.48,48.26 net +5V
 label / power +5V0_M at 91.44,193.04 net +5V0_M
 label / power +24V at 50.8,186.69 net +24V
@@ -46,7 +50,9 @@ label / power GND at 139.7,99.06 net GND
 label / power GND at 139.7,190.5 net GND
 label / power GND at 147.32,151.13 net GND
 label / power GND at 187.96,50.8 net GND
+label / power GND at 187.96,190.5 net GND
 label / power GND at 236.22,50.8 net GND
+label / power GND at 236.22,190.5 net GND
 label / power GND at 243.84,151.13 net GND
 label / power GND at 284.48,50.8 net GND
 label / power GND at 292.1,102.87 net GND
@@ -60,6 +66,10 @@ net +1V8_LDO class = Default @ sch rail-3_wrong_voltage_names.kicad_sch note "ef
 net +1V8_LDO kind power
 net +1V8_M class = Default @ sch rail-3_wrong_voltage_names.kicad_sch note "effective net class"
 net +1V8_M kind power
+net +1V8_N class = Default @ sch rail-3_wrong_voltage_names.kicad_sch note "effective net class"
+net +1V8_N kind power
+net +1V8_P class = Default @ sch rail-3_wrong_voltage_names.kicad_sch note "effective net class"
+net +1V8_P kind power
 net +1V25_REF class = Default @ sch rail-3_wrong_voltage_names.kicad_sch note "effective net class"
 net +1V25_REF kind power
 net +2V5 class = Default @ sch rail-3_wrong_voltage_names.kicad_sch note "effective net class"
@@ -92,7 +102,7 @@ part FB1 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part FB1 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part FB1 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part FB1 lib Device:FerriteBead sheet / symbol Device:FerriteBead
-part FB1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000018 line 288 at 147.32,50.8 rot 0
+part FB1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000018 line 308 at 147.32,50.8 rot 0
 part FB1 value = qty 600 ohm @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part J1 field Value = PWR @ sch rail-3_wrong_voltage_names.kicad_sch
 part J1 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -100,7 +110,7 @@ part J1 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part J1 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part J1 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000001 line 236 at 50.8,50.8 rot 0
+part J1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000001 line 256 at 50.8,50.8 rot 0
 part J1 value = text PWR @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part J8 field Value = 24V @ sch rail-3_wrong_voltage_names.kicad_sch
 part J8 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -108,7 +118,7 @@ part J8 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part J8 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part J8 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part J8 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
-part J8 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000142 line 641 at 50.8,190.5 rot 0
+part J8 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000142 line 661 at 50.8,190.5 rot 0
 part J8 value = qty 24 V @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part L1 field Value = 4.7u @ sch rail-3_wrong_voltage_names.kicad_sch
 part L1 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -116,7 +126,7 @@ part L1 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part L1 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part L1 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part L1 lib Device:L sheet / symbol Device:L
-part L1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000067 line 432 at 99.06,99.06 rot 0
+part L1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000067 line 452 at 99.06,99.06 rot 0
 part L1 value = text 4.7u @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part L2 field Value = 4.7u @ sch rail-3_wrong_voltage_names.kicad_sch
 part L2 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -124,7 +134,7 @@ part L2 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part L2 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part L2 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part L2 lib Device:L sheet / symbol Device:L
-part L2 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000084 line 474 at 195.58,99.06 rot 0
+part L2 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000084 line 494 at 195.58,99.06 rot 0
 part L2 value = text 4.7u @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part R1 field Value = 16.9k @ sch rail-3_wrong_voltage_names.kicad_sch
 part R1 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -132,7 +142,7 @@ part R1 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part R1 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R1 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R1 lib Device:R sheet / symbol Device:R
-part R1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000090 line 490 at 243.84,99.06 rot 0
+part R1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000090 line 510 at 243.84,99.06 rot 0
 part R1 value = text 16.9k @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part R2 field Value = 10k @ sch rail-3_wrong_voltage_names.kicad_sch
 part R2 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -140,7 +150,7 @@ part R2 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part R2 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R2 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R2 lib Device:R sheet / symbol Device:R
-part R2 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000096 line 506 at 292.1,99.06 rot 0
+part R2 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000096 line 526 at 292.1,99.06 rot 0
 part R2 value = text 10k @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part R3 field Value = 10k @ sch rail-3_wrong_voltage_names.kicad_sch
 part R3 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -148,7 +158,7 @@ part R3 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part R3 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R3 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R3 lib Device:R sheet / symbol Device:R
-part R3 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000112 line 553 at 99.06,147.32 rot 0
+part R3 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000112 line 573 at 99.06,147.32 rot 0
 part R3 value = text 10k @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part R4 field Value = 10k @ sch rail-3_wrong_voltage_names.kicad_sch
 part R4 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -156,7 +166,7 @@ part R4 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part R4 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R4 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R4 lib Device:R sheet / symbol Device:R
-part R4 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000119 line 575 at 147.32,147.32 rot 0
+part R4 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000119 line 595 at 147.32,147.32 rot 0
 part R4 value = text 10k @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part R5 field Value = 10k @ sch rail-3_wrong_voltage_names.kicad_sch
 part R5 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -164,7 +174,7 @@ part R5 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part R5 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R5 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R5 lib Device:R sheet / symbol Device:R
-part R5 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000126 line 597 at 195.58,147.32 rot 0
+part R5 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000126 line 617 at 195.58,147.32 rot 0
 part R5 value = text 10k @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part R6 field Value = 10k @ sch rail-3_wrong_voltage_names.kicad_sch
 part R6 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -172,7 +182,7 @@ part R6 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part R6 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R6 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part R6 lib Device:R sheet / symbol Device:R
-part R6 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000133 line 619 at 243.84,147.32 rot 0
+part R6 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000133 line 639 at 243.84,147.32 rot 0
 part R6 value = text 10k @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part U1 field Value = TLV70233 @ sch rail-3_wrong_voltage_names.kicad_sch
 part U1 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -180,7 +190,7 @@ part U1 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part U1 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U1 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000008 line 258 at 99.06,50.8 rot 0
+part U1 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000008 line 278 at 99.06,50.8 rot 0
 part U1 value = text TLV70233 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part U2 field Value = TLV70218 @ sch rail-3_wrong_voltage_names.kicad_sch
 part U2 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -188,7 +198,7 @@ part U2 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part U2 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U2 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U2 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U2 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000025 line 310 at 195.58,50.8 rot 0
+part U2 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000025 line 330 at 195.58,50.8 rot 0
 part U2 value = text TLV70218 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part U3 field Value = AMS1117-3.3 @ sch rail-3_wrong_voltage_names.kicad_sch
 part U3 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -196,7 +206,7 @@ part U3 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part U3 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U3 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U3 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U3 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000035 line 340 at 243.84,50.8 rot 0
+part U3 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000035 line 360 at 243.84,50.8 rot 0
 part U3 value = text AMS1117-3.3 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part U4 field Value = TLV75801 @ sch rail-3_wrong_voltage_names.kicad_sch
 part U4 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -204,7 +214,7 @@ part U4 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part U4 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U4 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U4 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U4 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000045 line 370 at 292.1,50.8 rot 0
+part U4 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000045 line 390 at 292.1,50.8 rot 0
 part U4 value = text TLV75801 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part U5 field Value = LM2596S-5.0 @ sch rail-3_wrong_voltage_names.kicad_sch
 part U5 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -212,7 +222,7 @@ part U5 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part U5 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U5 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U5 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U5 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000055 line 400 at 50.8,99.06 rot 0
+part U5 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000055 line 420 at 50.8,99.06 rot 0
 part U5 value = text LM2596S-5.0 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part U6 field Value = LM2596S-5.0 @ sch rail-3_wrong_voltage_names.kicad_sch
 part U6 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -220,7 +230,7 @@ part U6 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part U6 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U6 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U6 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
-part U6 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000073 line 448 at 147.32,99.06 rot 0
+part U6 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000073 line 468 at 147.32,99.06 rot 0
 part U6 value = text LM2596S-5.0 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part U7 field Mpn1 = AMS1117-1.8 @ sch rail-3_wrong_voltage_names.kicad_sch
 part U7 field Value = AMS1117-3.3 @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -229,7 +239,7 @@ part U7 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part U7 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U7 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U7 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U7 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000102 line 522 at 50.8,147.32 rot 0
+part U7 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000102 line 542 at 50.8,147.32 rot 0
 part U7 value = text AMS1117-3.3 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part U8 field Value = R-78E5.0-0.5 @ sch rail-3_wrong_voltage_names.kicad_sch
 part U8 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -237,7 +247,7 @@ part U8 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part U8 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U8 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U8 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U8 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000150 line 663 at 99.06,190.5 rot 0
+part U8 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000150 line 683 at 99.06,190.5 rot 0
 part U8 value = text R-78E5.0-0.5 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 part U9 field Value = R-78E5.0-0.5 @ sch rail-3_wrong_voltage_names.kicad_sch
 part U9 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
@@ -245,8 +255,24 @@ part U9 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
 part U9 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U9 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
 part U9 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
-part U9 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000160 line 693 at 147.32,190.5 rot 0
+part U9 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000160 line 713 at 147.32,190.5 rot 0
 part U9 value = text R-78E5.0-0.5 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
+part U10 field Value = AP7361C-33E-13 @ sch rail-3_wrong_voltage_names.kicad_sch
+part U10 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
+part U10 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
+part U10 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
+part U10 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
+part U10 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U10 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000167 line 743 at 195.58,190.5 rot 0
+part U10 value = text AP7361C-33E-13 @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
+part U11 field Value = SPX3819M5-L-1-8/TR @ sch rail-3_wrong_voltage_names.kicad_sch
+part U11 flag dnp = no @ sch rail-3_wrong_voltage_names.kicad_sch
+part U11 flag exclude_from_sim = no @ sch rail-3_wrong_voltage_names.kicad_sch
+part U11 flag in_bom = yes @ sch rail-3_wrong_voltage_names.kicad_sch
+part U11 flag on_board = yes @ sch rail-3_wrong_voltage_names.kicad_sch
+part U11 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U11 unit 1 sheet / uuid 3a113000-0000-4000-8000-000000000177 line 773 at 243.84,190.5 rot 0
+part U11 value = text SPX3819M5-L-1-8/TR @ sch rail-3_wrong_voltage_names.kicad_sch note "from the Value field"
 pin FB1 1 name "" unit 1 net +1V8_LDO
 pin FB1 1 type = passive @ sch rail-3_wrong_voltage_names.kicad_sch
 pin FB1 2 name "" unit 1 net +1V8_A
@@ -349,6 +375,18 @@ pin U9 2 name GND unit 1 net GND
 pin U9 2 type = power_in @ sch rail-3_wrong_voltage_names.kicad_sch
 pin U9 3 name VOUT unit 1 net +3V3_M
 pin U9 3 type = power_out @ sch rail-3_wrong_voltage_names.kicad_sch
+pin U10 1 name VIN unit 1 net +5V
+pin U10 1 type = power_in @ sch rail-3_wrong_voltage_names.kicad_sch
+pin U10 2 name GND unit 1 net GND
+pin U10 2 type = power_in @ sch rail-3_wrong_voltage_names.kicad_sch
+pin U10 3 name VOUT unit 1 net +1V8_N
+pin U10 3 type = power_out @ sch rail-3_wrong_voltage_names.kicad_sch
+pin U11 1 name VIN unit 1 net +5V
+pin U11 1 type = power_in @ sch rail-3_wrong_voltage_names.kicad_sch
+pin U11 2 name GND unit 1 net GND
+pin U11 2 type = power_in @ sch rail-3_wrong_voltage_names.kicad_sch
+pin U11 3 name VOUT unit 1 net +1V8_P
+pin U11 3 type = power_out @ sch rail-3_wrong_voltage_names.kicad_sch
 sheet / name "" file rail-3_wrong_voltage_names.kicad_sch uuid /
 source file rail-3_wrong_voltage_names.kicad_sch
 source tool kicad
@@ -447,6 +485,20 @@ symbol power:+1V8_M field Value +1V8_M
 symbol power:+1V8_M hash 700d5a698de1deda
 symbol power:+1V8_M pin 1 unit 1 body 1 name +1V8_M type power_in style line
 symbol power:+1V8_M units 1 power global
+symbol power:+1V8_N description "Power symbol +1V8_N"
+symbol power:+1V8_N field Description "Power symbol +1V8_N"
+symbol power:+1V8_N field Reference "#PWR"
+symbol power:+1V8_N field Value +1V8_N
+symbol power:+1V8_N hash 5a8e7d53d91e93f1
+symbol power:+1V8_N pin 1 unit 1 body 1 name +1V8_N type power_in style line
+symbol power:+1V8_N units 1 power global
+symbol power:+1V8_P description "Power symbol +1V8_P"
+symbol power:+1V8_P field Description "Power symbol +1V8_P"
+symbol power:+1V8_P field Reference "#PWR"
+symbol power:+1V8_P field Value +1V8_P
+symbol power:+1V8_P hash 75dfc67489527797
+symbol power:+1V8_P pin 1 unit 1 body 1 name +1V8_P type power_in style line
+symbol power:+1V8_P units 1 power global
 symbol power:+1V25_REF description "Power symbol +1V25_REF"
 symbol power:+1V25_REF field Description "Power symbol +1V25_REF"
 symbol power:+1V25_REF field Reference "#PWR"

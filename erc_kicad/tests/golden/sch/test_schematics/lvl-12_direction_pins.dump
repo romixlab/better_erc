@@ -1,4 +1,12 @@
 board lvl-12_direction_pins
+label / local AX4_TX at 214.63,266.7 net /AX4_TX
+label / local AX4_TX at 218.44,218.44 net /AX4_TX
+label / local AX4_TX_1V8 at 242.57,256.54 net /AX4_TX_1V8
+label / local AX4_TX_1V8 at 279.4,245.11 net /AX4_TX_1V8
+label / local AX5_TX at 113.03,269.24 net /AX5_TX
+label / local AX5_TX at 116.84,218.44 net /AX5_TX
+label / local AX5_TX_1V8 at 140.97,259.08 net /AX5_TX_1V8
+label / local AX5_TX_1V8 at 177.8,245.11 net /AX5_TX_1V8
 label / local AX_TX at 26.67,261.62 net /AX_TX
 label / local AX_TX at 30.48,218.44 net /AX_TX
 label / local AX_TX_1V8 at 54.61,251.46 net /AX_TX_1V8
@@ -44,6 +52,8 @@ label / local USART3_TX at 30.48,55.88 net /USART3_TX
 label / local USART3_TX at 147.32,167.64 net /USART3_TX
 label / power +1V8 at 57.15,246.38 net +1V8
 label / power +1V8 at 57.15,309.88 net +1V8
+label / power +1V8 at 143.51,246.38 net +1V8
+label / power +1V8 at 245.11,246.38 net +1V8
 label / power +3V3 at 19.05,248.92 net +3V3
 label / power +3V3 at 19.05,314.96 net +3V3
 label / power +3V3 at 24.13,246.38 net +3V3
@@ -56,11 +66,19 @@ label / power +3V3 at 30.48,162.56 net +3V3
 label / power +3V3 at 88.9,81.28 net +3V3
 label / power +3V3 at 99.06,41.91 net +3V3
 label / power +3V3 at 99.06,123.19 net +3V3
+label / power +3V3 at 100.33,251.46 net +3V3
+label / power +3V3 at 105.41,248.92 net +3V3
+label / power +3V3 at 110.49,246.38 net +3V3
+label / power +3V3 at 114.3,213.36 net +3V3
 label / power +3V3 at 147.32,81.28 net +3V3
 label / power +3V3 at 147.32,121.92 net +3V3
 label / power +3V3 at 147.32,129.54 net +3V3
 label / power +3V3 at 147.32,162.56 net +3V3
+label / power +3V3 at 201.93,251.46 net +3V3
 label / power +3V3 at 205.74,162.56 net +3V3
+label / power +3V3 at 207.01,248.92 net +3V3
+label / power +3V3 at 212.09,246.38 net +3V3
+label / power +3V3 at 215.9,213.36 net +3V3
 label / power +5V at 50.8,81.28 net +5V
 label / power +5V at 50.8,121.92 net +5V
 label / power +5V at 50.8,162.56 net +5V
@@ -84,8 +102,11 @@ label / power GND at 30.48,83.82 net GND
 label / power GND at 30.48,124.46 net GND
 label / power GND at 30.48,165.1 net GND
 label / power GND at 88.9,83.82 net GND
+label / power GND at 90.17,256.54 net GND
+label / power GND at 95.25,254 net GND
 label / power GND at 99.06,49.53 net GND
 label / power GND at 99.06,171.45 net GND
+label / power GND at 109.22,215.9 net GND
 label / power GND at 114.3,257.81 net GND
 label / power GND at 119.38,49.53 net GND
 label / power GND at 147.32,83.82 net GND
@@ -93,15 +114,28 @@ label / power GND at 147.32,88.9 net GND
 label / power GND at 147.32,124.46 net GND
 label / power GND at 147.32,165.1 net GND
 label / power GND at 147.32,170.18 net GND
+label / power GND at 177.8,257.81 net GND
+label / power GND at 191.77,256.54 net GND
+label / power GND at 196.85,254 net GND
 label / power GND at 205.74,124.46 net GND
 label / power GND at 205.74,165.1 net GND
+label / power GND at 210.82,215.9 net GND
 label / power GND at 264.16,165.1 net GND
+label / power GND at 279.4,257.81 net GND
 net +1V8 class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
 net +1V8 kind power
 net +3V3 class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
 net +3V3 kind power
 net +5V class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
 net +5V kind power
+net /AX4_TX class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net /AX4_TX kind named
+net /AX4_TX_1V8 class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net /AX4_TX_1V8 kind named
+net /AX5_TX class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net /AX5_TX kind named
+net /AX5_TX_1V8 class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net /AX5_TX_1V8 kind named
 net /AX_TX class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
 net /AX_TX kind named
 net /AX_TX_1V8 class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
@@ -196,6 +230,62 @@ net unconnected-(U14-2B1-Pad11) class = Default @ sch lvl-12_direction_pins.kica
 net unconnected-(U14-2B1-Pad11) kind unconnected
 net unconnected-(U14-2B2-Pad10) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
 net unconnected-(U14-2B2-Pad10) kind unconnected
+net unconnected-(U15-A1-Pad3) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-A1-Pad3) kind unconnected
+net unconnected-(U15-A2-Pad4) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-A2-Pad4) kind unconnected
+net unconnected-(U15-A3-Pad5) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-A3-Pad5) kind unconnected
+net unconnected-(U15-A4-Pad6) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-A4-Pad6) kind unconnected
+net unconnected-(U15-A6-Pad8) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-A6-Pad8) kind unconnected
+net unconnected-(U15-A7-Pad9) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-A7-Pad9) kind unconnected
+net unconnected-(U15-A8-Pad10) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-A8-Pad10) kind unconnected
+net unconnected-(U15-B1-Pad21) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-B1-Pad21) kind unconnected
+net unconnected-(U15-B2-Pad20) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-B2-Pad20) kind unconnected
+net unconnected-(U15-B3-Pad19) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-B3-Pad19) kind unconnected
+net unconnected-(U15-B4-Pad18) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-B4-Pad18) kind unconnected
+net unconnected-(U15-B6-Pad16) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-B6-Pad16) kind unconnected
+net unconnected-(U15-B7-Pad15) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-B7-Pad15) kind unconnected
+net unconnected-(U15-B8-Pad14) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U15-B8-Pad14) kind unconnected
+net unconnected-(U17-A1-Pad3) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-A1-Pad3) kind unconnected
+net unconnected-(U17-A2-Pad4) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-A2-Pad4) kind unconnected
+net unconnected-(U17-A3-Pad5) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-A3-Pad5) kind unconnected
+net unconnected-(U17-A5-Pad7) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-A5-Pad7) kind unconnected
+net unconnected-(U17-A6-Pad8) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-A6-Pad8) kind unconnected
+net unconnected-(U17-A7-Pad9) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-A7-Pad9) kind unconnected
+net unconnected-(U17-A8-Pad10) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-A8-Pad10) kind unconnected
+net unconnected-(U17-B1-Pad21) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-B1-Pad21) kind unconnected
+net unconnected-(U17-B2-Pad20) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-B2-Pad20) kind unconnected
+net unconnected-(U17-B3-Pad19) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-B3-Pad19) kind unconnected
+net unconnected-(U17-B5-Pad17) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-B5-Pad17) kind unconnected
+net unconnected-(U17-B6-Pad16) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-B6-Pad16) kind unconnected
+net unconnected-(U17-B7-Pad15) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-B7-Pad15) kind unconnected
+net unconnected-(U17-B8-Pad14) class = Default @ sch lvl-12_direction_pins.kicad_sch note "effective net class"
+net unconnected-(U17-B8-Pad14) kind unconnected
 part J1 field Value = "+3V3 in" @ sch lvl-12_direction_pins.kicad_sch
 part J1 flag dnp = no @ sch lvl-12_direction_pins.kicad_sch
 part J1 flag exclude_from_sim = no @ sch lvl-12_direction_pins.kicad_sch
@@ -236,6 +326,22 @@ part J5 flag on_board = yes @ sch lvl-12_direction_pins.kicad_sch
 part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
 part J5 unit 1 sheet / uuid 12c12001-0000-4000-8000-000000000281 line 801 at 114.3,251.46 rot 0
 part J5 value = text AX @ sch lvl-12_direction_pins.kicad_sch note "from the Value field"
+part J6 field Value = AX @ sch lvl-12_direction_pins.kicad_sch
+part J6 flag dnp = no @ sch lvl-12_direction_pins.kicad_sch
+part J6 flag exclude_from_sim = no @ sch lvl-12_direction_pins.kicad_sch
+part J6 flag in_bom = yes @ sch lvl-12_direction_pins.kicad_sch
+part J6 flag on_board = yes @ sch lvl-12_direction_pins.kicad_sch
+part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J6 unit 1 sheet / uuid 12c12001-0000-4000-8000-000000000382 line 997 at 177.8,251.46 rot 0
+part J6 value = text AX @ sch lvl-12_direction_pins.kicad_sch note "from the Value field"
+part J7 field Value = AX @ sch lvl-12_direction_pins.kicad_sch
+part J7 flag dnp = no @ sch lvl-12_direction_pins.kicad_sch
+part J7 flag exclude_from_sim = no @ sch lvl-12_direction_pins.kicad_sch
+part J7 flag in_bom = yes @ sch lvl-12_direction_pins.kicad_sch
+part J7 flag on_board = yes @ sch lvl-12_direction_pins.kicad_sch
+part J7 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J7 unit 1 sheet / uuid 12c12001-0000-4000-8000-000000000448 line 1123 at 279.4,251.46 rot 0
+part J7 value = text AX @ sch lvl-12_direction_pins.kicad_sch note "from the Value field"
 part R1 field Value = 10k @ sch lvl-12_direction_pins.kicad_sch
 part R1 flag dnp = no @ sch lvl-12_direction_pins.kicad_sch
 part R1 flag exclude_from_sim = no @ sch lvl-12_direction_pins.kicad_sch
@@ -364,6 +470,38 @@ part U14 flag on_board = yes @ sch lvl-12_direction_pins.kicad_sch
 part U14 lib Logic_LevelTranslator:SN74AVC4T245 sheet / symbol Logic_LevelTranslator:SN74AVC4T245
 part U14 unit 1 sheet / uuid 12c12001-0000-4000-8000-000000000290 line 820 at 40.64,317.5 rot 0
 part U14 value = text SN74AVC4T245PWR @ sch lvl-12_direction_pins.kicad_sch note "from the Value field"
+part U15 field Value = SN74AXC8T245PWR @ sch lvl-12_direction_pins.kicad_sch
+part U15 flag dnp = no @ sch lvl-12_direction_pins.kicad_sch
+part U15 flag exclude_from_sim = no @ sch lvl-12_direction_pins.kicad_sch
+part U15 flag in_bom = yes @ sch lvl-12_direction_pins.kicad_sch
+part U15 flag on_board = yes @ sch lvl-12_direction_pins.kicad_sch
+part U15 lib Logic_LevelTranslator:SN74AXC8T245 sheet / symbol Logic_LevelTranslator:SN74AXC8T245
+part U15 unit 1 sheet / uuid 12c12001-0000-4000-8000-000000000337 line 917 at 127,254 rot 0
+part U15 value = text SN74AXC8T245PWR @ sch lvl-12_direction_pins.kicad_sch note "from the Value field"
+part U16 field Value = STM32G0B1 @ sch lvl-12_direction_pins.kicad_sch
+part U16 flag dnp = no @ sch lvl-12_direction_pins.kicad_sch
+part U16 flag exclude_from_sim = no @ sch lvl-12_direction_pins.kicad_sch
+part U16 flag in_bom = yes @ sch lvl-12_direction_pins.kicad_sch
+part U16 flag on_board = yes @ sch lvl-12_direction_pins.kicad_sch
+part U16 lib MCU_Fixture:MCU_UART sheet / symbol MCU_Fixture:MCU_UART
+part U16 unit 1 sheet / uuid 12c12001-0000-4000-8000-000000000325 line 890 at 127,220.98 rot 0
+part U16 value = text STM32G0B1 @ sch lvl-12_direction_pins.kicad_sch note "from the Value field"
+part U17 field Value = SN74AXC8T245PWR @ sch lvl-12_direction_pins.kicad_sch
+part U17 flag dnp = no @ sch lvl-12_direction_pins.kicad_sch
+part U17 flag exclude_from_sim = no @ sch lvl-12_direction_pins.kicad_sch
+part U17 flag in_bom = yes @ sch lvl-12_direction_pins.kicad_sch
+part U17 flag on_board = yes @ sch lvl-12_direction_pins.kicad_sch
+part U17 lib Logic_LevelTranslator:SN74AXC8T245 sheet / symbol Logic_LevelTranslator:SN74AXC8T245
+part U17 unit 1 sheet / uuid 12c12001-0000-4000-8000-000000000403 line 1043 at 228.6,254 rot 0
+part U17 value = text SN74AXC8T245PWR @ sch lvl-12_direction_pins.kicad_sch note "from the Value field"
+part U18 field Value = STM32G0B1 @ sch lvl-12_direction_pins.kicad_sch
+part U18 flag dnp = no @ sch lvl-12_direction_pins.kicad_sch
+part U18 flag exclude_from_sim = no @ sch lvl-12_direction_pins.kicad_sch
+part U18 flag in_bom = yes @ sch lvl-12_direction_pins.kicad_sch
+part U18 flag on_board = yes @ sch lvl-12_direction_pins.kicad_sch
+part U18 lib MCU_Fixture:MCU_UART sheet / symbol MCU_Fixture:MCU_UART
+part U18 unit 1 sheet / uuid 12c12001-0000-4000-8000-000000000391 line 1016 at 228.6,220.98 rot 0
+part U18 value = text STM32G0B1 @ sch lvl-12_direction_pins.kicad_sch note "from the Value field"
 pin J1 1 name Pin_1 unit 1 net +3V3
 pin J1 1 type = passive @ sch lvl-12_direction_pins.kicad_sch
 pin J1 2 name Pin_2 unit 1 net GND
@@ -384,6 +522,14 @@ pin J5 1 name Pin_1 unit 1 net /AX_TX_1V8
 pin J5 1 type = passive @ sch lvl-12_direction_pins.kicad_sch
 pin J5 2 name Pin_2 unit 1 net GND
 pin J5 2 type = passive @ sch lvl-12_direction_pins.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /AX5_TX_1V8
+pin J6 1 type = passive @ sch lvl-12_direction_pins.kicad_sch
+pin J6 2 name Pin_2 unit 1 net GND
+pin J6 2 type = passive @ sch lvl-12_direction_pins.kicad_sch
+pin J7 1 name Pin_1 unit 1 net /AX4_TX_1V8
+pin J7 1 type = passive @ sch lvl-12_direction_pins.kicad_sch
+pin J7 2 name Pin_2 unit 1 net GND
+pin J7 2 type = passive @ sch lvl-12_direction_pins.kicad_sch
 pin R1 1 name "" unit 1 net +3V3
 pin R1 1 type = passive @ sch lvl-12_direction_pins.kicad_sch
 pin R1 2 name "" unit 1 net /DIR_5
@@ -608,6 +754,106 @@ pin U14 15 name 1~{OE} unit 1 net GND
 pin U14 15 type = input @ sch lvl-12_direction_pins.kicad_sch
 pin U14 16 name VCCB unit 1 net +1V8
 pin U14 16 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U15 1 name VCCA unit 1 net +3V3
+pin U15 1 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U15 2 name DIR1 unit 1 net +3V3
+pin U15 2 type = input @ sch lvl-12_direction_pins.kicad_sch
+pin U15 3 name A1 unit 1 net unconnected-(U15-A1-Pad3)
+pin U15 3 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 4 name A2 unit 1 net unconnected-(U15-A2-Pad4)
+pin U15 4 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 5 name A3 unit 1 net unconnected-(U15-A3-Pad5)
+pin U15 5 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 6 name A4 unit 1 net unconnected-(U15-A4-Pad6)
+pin U15 6 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 7 name A5 unit 1 net /AX5_TX
+pin U15 7 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 8 name A6 unit 1 net unconnected-(U15-A6-Pad8)
+pin U15 8 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 9 name A7 unit 1 net unconnected-(U15-A7-Pad9)
+pin U15 9 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 10 name A8 unit 1 net unconnected-(U15-A8-Pad10)
+pin U15 10 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 11 name DIR2 unit 1 net +3V3
+pin U15 11 type = input @ sch lvl-12_direction_pins.kicad_sch
+pin U15 12 name GND unit 1 net GND
+pin U15 12 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U15 14 name B8 unit 1 net unconnected-(U15-B8-Pad14)
+pin U15 14 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 15 name B7 unit 1 net unconnected-(U15-B7-Pad15)
+pin U15 15 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 16 name B6 unit 1 net unconnected-(U15-B6-Pad16)
+pin U15 16 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 17 name B5 unit 1 net /AX5_TX_1V8
+pin U15 17 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 18 name B4 unit 1 net unconnected-(U15-B4-Pad18)
+pin U15 18 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 19 name B3 unit 1 net unconnected-(U15-B3-Pad19)
+pin U15 19 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 20 name B2 unit 1 net unconnected-(U15-B2-Pad20)
+pin U15 20 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 21 name B1 unit 1 net unconnected-(U15-B1-Pad21)
+pin U15 21 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U15 22 name ~{OE} unit 1 net GND
+pin U15 22 type = input @ sch lvl-12_direction_pins.kicad_sch
+pin U15 23 name VCCB unit 1 net +1V8
+pin U15 23 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U16 1 name VDD unit 1 net +3V3
+pin U16 1 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U16 2 name VSS unit 1 net GND
+pin U16 2 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U16 3 name PA9 unit 1 net /AX5_TX
+pin U16 3 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 1 name VCCA unit 1 net +3V3
+pin U17 1 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U17 2 name DIR1 unit 1 net +3V3
+pin U17 2 type = input @ sch lvl-12_direction_pins.kicad_sch
+pin U17 3 name A1 unit 1 net unconnected-(U17-A1-Pad3)
+pin U17 3 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 4 name A2 unit 1 net unconnected-(U17-A2-Pad4)
+pin U17 4 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 5 name A3 unit 1 net unconnected-(U17-A3-Pad5)
+pin U17 5 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 6 name A4 unit 1 net /AX4_TX
+pin U17 6 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 7 name A5 unit 1 net unconnected-(U17-A5-Pad7)
+pin U17 7 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 8 name A6 unit 1 net unconnected-(U17-A6-Pad8)
+pin U17 8 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 9 name A7 unit 1 net unconnected-(U17-A7-Pad9)
+pin U17 9 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 10 name A8 unit 1 net unconnected-(U17-A8-Pad10)
+pin U17 10 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 11 name DIR2 unit 1 net +3V3
+pin U17 11 type = input @ sch lvl-12_direction_pins.kicad_sch
+pin U17 12 name GND unit 1 net GND
+pin U17 12 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U17 14 name B8 unit 1 net unconnected-(U17-B8-Pad14)
+pin U17 14 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 15 name B7 unit 1 net unconnected-(U17-B7-Pad15)
+pin U17 15 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 16 name B6 unit 1 net unconnected-(U17-B6-Pad16)
+pin U17 16 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 17 name B5 unit 1 net unconnected-(U17-B5-Pad17)
+pin U17 17 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 18 name B4 unit 1 net /AX4_TX_1V8
+pin U17 18 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 19 name B3 unit 1 net unconnected-(U17-B3-Pad19)
+pin U17 19 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 20 name B2 unit 1 net unconnected-(U17-B2-Pad20)
+pin U17 20 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 21 name B1 unit 1 net unconnected-(U17-B1-Pad21)
+pin U17 21 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
+pin U17 22 name ~{OE} unit 1 net GND
+pin U17 22 type = input @ sch lvl-12_direction_pins.kicad_sch
+pin U17 23 name VCCB unit 1 net +1V8
+pin U17 23 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U18 1 name VDD unit 1 net +3V3
+pin U18 1 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U18 2 name VSS unit 1 net GND
+pin U18 2 type = power_in @ sch lvl-12_direction_pins.kicad_sch
+pin U18 3 name PA9 unit 1 net /AX4_TX
+pin U18 3 type = bidirectional @ sch lvl-12_direction_pins.kicad_sch
 sheet / name "" file lvl-12_direction_pins.kicad_sch uuid /
 source file lvl-12_direction_pins.kicad_sch
 source tool kicad

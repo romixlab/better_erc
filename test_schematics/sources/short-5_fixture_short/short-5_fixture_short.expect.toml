@@ -113,6 +113,10 @@ check = "SHORT-5"
 subjects = ["net GND = dut/+3V3 = dut/GND = probe/GND", "part dut/U1", "pin dut/U1.8"]
 
 [[finding]]
+check = "TEST-1"
+subjects = ["part dut/U1", "pin dut/U1.1", "pin dut/U1.2", "pin dut/U1.3", "pin dut/U1.5"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

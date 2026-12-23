@@ -17,6 +17,10 @@ check = "CONN-1"
 subjects = ["part J5"]
 
 [[finding]]
+check = "CONN-1"
+subjects = ["part J7"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /PORT3_A", "pin J3.1", "pin U1.29"]
 
@@ -66,6 +70,10 @@ check = "DEC-7"
 subjects = ["net +3V3", "part U2"]
 
 [[finding]]
+check = "DEC-7"
+subjects = ["net +3V3", "part U3"]
+
+[[finding]]
 check = "IO-10"
 subjects = ["net /PORT2_B", "pin U2.5"]
 also = ["IO-6"]
@@ -91,3 +99,12 @@ subjects = ["net +3V3"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part J7", "pin J7.1", "pin J7.4", "pin J7.6", "pin J7.7", "pin J7.8", "pin J7.9"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U3", "pin U3.11", "pin U3.12", "pin U3.15", "pin U3.17", "pin U3.29", "pin U3.32", "pin U3.45", "pin U3.46", "pin U3.47", "pin U3.48"]
+also = ["TEST-1"]

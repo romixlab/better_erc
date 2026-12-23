@@ -9,6 +9,14 @@ check = "CONN-11"
 subjects = ["net +12V_D", "net GND", "part J4"]
 
 [[finding]]
+check = "CONN-17"
+subjects = ["part J1", "part J5"]
+
+[[finding]]
+check = "CONN-17"
+subjects = ["part J4", "part J5"]
+
+[[finding]]
 check = "CONN-6"
 subjects = ["net +12V_A", "net GND", "part J1"]
 

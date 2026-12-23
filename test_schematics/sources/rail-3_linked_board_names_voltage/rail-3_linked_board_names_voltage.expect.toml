@@ -9,5 +9,61 @@ check = "BOM-14"
 subjects = ["board valve"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net +15V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /LOGIC = valve/+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VALVE = valve/+12V"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +15V", "part U2"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /LOGIC", "part U2"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /VALVE", "part U1"]
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board rail-3_linked_board_names_voltage"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +15V", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +15V", "pin J2.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +15V", "pin J2.1"]
+
+[[finding]]
 check = "RAIL-3"
 subjects = ["net /VALVE = valve/+12V", "part U1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +15V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /LOGIC = valve/+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VALVE = valve/+12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND = valve/GND"]

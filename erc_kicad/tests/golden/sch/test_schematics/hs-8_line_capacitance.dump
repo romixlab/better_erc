@@ -59,6 +59,28 @@ label / local F_TX_N at 228.6,372.11 net /F_TX_N
 label / local F_TX_P at 101.6,337.82 net /F_TX_P
 label / local F_TX_P at 167.64,350.52 net /F_TX_P
 label / local F_TX_P at 228.6,349.25 net /F_TX_P
+label / local G_CK_N at 320.04,53.34 net /G_CK_N
+label / local G_CK_N at 355.6,53.34 net /G_CK_N
+label / local G_CK_P at 320.04,50.8 net /G_CK_P
+label / local G_CK_P at 355.6,50.8 net /G_CK_P
+label / local G_D0_N at 320.04,58.42 net /G_D0_N
+label / local G_D0_N at 355.6,58.42 net /G_D0_N
+label / local G_D0_N at 421.64,60.96 net /G_D0_N
+label / local G_D0_N at 421.64,111.76 net /G_D0_N
+label / local G_D0_P at 320.04,55.88 net /G_D0_P
+label / local G_D0_P at 355.6,55.88 net /G_D0_P
+label / local G_D0_P at 421.64,58.42 net /G_D0_P
+label / local G_D0_P at 421.64,109.22 net /G_D0_P
+label / local G_D1_N at 320.04,63.5 net /G_D1_N
+label / local G_D1_N at 355.6,63.5 net /G_D1_N
+label / local G_D1_N at 452.12,60.96 net /G_D1_N
+label / local G_D1_P at 320.04,60.96 net /G_D1_P
+label / local G_D1_P at 355.6,60.96 net /G_D1_P
+label / local G_D1_P at 452.12,58.42 net /G_D1_P
+label / local G_D2_N at 320.04,68.58 net /G_D2_N
+label / local G_D2_N at 355.6,68.58 net /G_D2_N
+label / local G_D2_P at 320.04,66.04 net /G_D2_P
+label / local G_D2_P at 355.6,66.04 net /G_D2_P
 label / power +3V3 at 35.56,45.72 net +3V3
 label / power +3V3 at 35.56,106.68 net +3V3
 label / power +3V3 at 35.56,167.64 net +3V3
@@ -66,7 +88,9 @@ label / power +3V3 at 35.56,170.18 net +3V3
 label / power +3V3 at 35.56,231.14 net +3V3
 label / power +3V3 at 35.56,281.94 net +3V3
 label / power +3V3 at 35.56,347.98 net +3V3
+label / power +3V3 at 287.02,50.8 net +3V3
 label / power +5V at 132.08,281.94 net +5V
+label / power +5V at 388.62,50.8 net +5V
 label / power GND at 35.56,50.8 net GND
 label / power GND at 35.56,111.76 net GND
 label / power GND at 35.56,172.72 net GND
@@ -99,6 +123,15 @@ label / power GND at 167.64,294.64 net GND
 label / power GND at 167.64,355.6 net GND
 label / power GND at 228.6,288.29 net GND
 label / power GND at 228.6,311.15 net GND
+label / power GND at 281.94,53.34 net GND
+label / power GND at 393.7,53.34 net GND
+label / power GND at 398.78,55.88 net GND
+label / power GND at 403.86,58.42 net GND
+label / power GND at 408.94,60.96 net GND
+label / power GND at 414.02,63.5 net GND
+label / power GND at 419.1,63.5 net GND
+label / power GND at 419.1,73.66 net GND
+label / power GND at 419.1,114.3 net GND
 label / power VBUS at 35.56,48.26 net VBUS
 label / power VBUS at 35.56,109.22 net VBUS
 label / power VBUS at 132.08,43.18 net VBUS
@@ -189,6 +222,22 @@ net /F_TX_N class = Default @ sch hs-8_line_capacitance.kicad_sch note "effectiv
 net /F_TX_N kind named
 net /F_TX_P class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
 net /F_TX_P kind named
+net /G_CK_N class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net /G_CK_N kind named
+net /G_CK_P class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net /G_CK_P kind named
+net /G_D0_N class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net /G_D0_N kind named
+net /G_D0_P class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net /G_D0_P kind named
+net /G_D1_N class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net /G_D1_N kind named
+net /G_D1_P class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net /G_D1_P kind named
+net /G_D2_N class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net /G_D2_N kind named
+net /G_D2_P class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net /G_D2_P kind named
 net GND class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
 net GND kind power
 net VBUS class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
@@ -207,6 +256,14 @@ net unconnected-(D11-D2--Pad4) class = Default @ sch hs-8_line_capacitance.kicad
 net unconnected-(D11-D2--Pad4) kind unconnected
 net unconnected-(D11-NC-Pad5) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
 net unconnected-(D11-NC-Pad5) kind unconnected
+net unconnected-(D12-NC-Pad5) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net unconnected-(D12-NC-Pad5) kind unconnected
+net unconnected-(D13-D2+-Pad3) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net unconnected-(D13-D2+-Pad3) kind unconnected
+net unconnected-(D13-D2--Pad4) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net unconnected-(D13-D2--Pad4) kind unconnected
+net unconnected-(D13-NC-Pad5) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net unconnected-(D13-NC-Pad5) kind unconnected
 net unconnected-(J1-ID-Pad4) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
 net unconnected-(J1-ID-Pad4) kind unconnected
 net unconnected-(J1-Shield-Pad6) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
@@ -257,6 +314,16 @@ net unconnected-(J6-TX2+-PadB2) class = Default @ sch hs-8_line_capacitance.kica
 net unconnected-(J6-TX2+-PadB2) kind unconnected
 net unconnected-(J6-TX2--PadB3) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
 net unconnected-(J6-TX2--PadB3) kind unconnected
+net unconnected-(J7-CEC-Pad13) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net unconnected-(J7-CEC-Pad13) kind unconnected
+net unconnected-(J7-HPD-Pad19) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net unconnected-(J7-HPD-Pad19) kind unconnected
+net unconnected-(J7-SCL-Pad15) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net unconnected-(J7-SCL-Pad15) kind unconnected
+net unconnected-(J7-SDA-Pad16) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net unconnected-(J7-SDA-Pad16) kind unconnected
+net unconnected-(J7-UTILITY-Pad14) class = Default @ sch hs-8_line_capacitance.kicad_sch note "effective net class"
+net unconnected-(J7-UTILITY-Pad14) kind unconnected
 part C1 field Value = 220n @ sch hs-8_line_capacitance.kicad_sch
 part C1 flag dnp = no @ sch hs-8_line_capacitance.kicad_sch
 part C1 flag exclude_from_sim = no @ sch hs-8_line_capacitance.kicad_sch
@@ -361,6 +428,22 @@ part D11 flag on_board = yes @ sch hs-8_line_capacitance.kicad_sch
 part D11 lib Power_Protection:TPD4E1U06 sheet / symbol Power_Protection:TPD4E1U06
 part D11 unit 1 sheet / uuid 05080001-0000-4000-8000-0000000001bd line 1065 at 182.88,353.06 rot 0
 part D11 value = text TPD4E1U06DCKR @ sch hs-8_line_capacitance.kicad_sch note "from the Value field"
+part D12 field Value = TPD4E1U06DCKR @ sch hs-8_line_capacitance.kicad_sch
+part D12 flag dnp = no @ sch hs-8_line_capacitance.kicad_sch
+part D12 flag exclude_from_sim = no @ sch hs-8_line_capacitance.kicad_sch
+part D12 flag in_bom = yes @ sch hs-8_line_capacitance.kicad_sch
+part D12 flag on_board = yes @ sch hs-8_line_capacitance.kicad_sch
+part D12 lib Power_Protection:TPD4E1U06 sheet / symbol Power_Protection:TPD4E1U06
+part D12 unit 1 sheet / uuid 05080001-0000-4000-8000-000000000292 line 1263 at 436.88,60.96 rot 0
+part D12 value = text TPD4E1U06DCKR @ sch hs-8_line_capacitance.kicad_sch note "from the Value field"
+part D13 field Value = TPD4E1U06DCKR @ sch hs-8_line_capacitance.kicad_sch
+part D13 flag dnp = no @ sch hs-8_line_capacitance.kicad_sch
+part D13 flag exclude_from_sim = no @ sch hs-8_line_capacitance.kicad_sch
+part D13 flag in_bom = yes @ sch hs-8_line_capacitance.kicad_sch
+part D13 flag on_board = yes @ sch hs-8_line_capacitance.kicad_sch
+part D13 lib Power_Protection:TPD4E1U06 sheet / symbol Power_Protection:TPD4E1U06
+part D13 unit 1 sheet / uuid 05080001-0000-4000-8000-000000000310 line 1291 at 436.88,111.76 rot 0
+part D13 value = text TPD4E1U06DCKR @ sch hs-8_line_capacitance.kicad_sch note "from the Value field"
 part J1 field Value = USB_B_Micro @ sch hs-8_line_capacitance.kicad_sch
 part J1 flag dnp = no @ sch hs-8_line_capacitance.kicad_sch
 part J1 flag exclude_from_sim = no @ sch hs-8_line_capacitance.kicad_sch
@@ -409,6 +492,14 @@ part J6 flag on_board = yes @ sch hs-8_line_capacitance.kicad_sch
 part J6 lib Connector:USB_C_Receptacle sheet / symbol Connector:USB_C_Receptacle
 part J6 unit 1 sheet / uuid 05080001-0000-4000-8000-000000000174 line 942 at 116.84,353.06 rot 0
 part J6 value = text USB_C_Receptacle @ sch hs-8_line_capacitance.kicad_sch note "from the Value field"
+part J7 field Value = HDMI_A @ sch hs-8_line_capacitance.kicad_sch
+part J7 flag dnp = no @ sch hs-8_line_capacitance.kicad_sch
+part J7 flag exclude_from_sim = no @ sch hs-8_line_capacitance.kicad_sch
+part J7 flag in_bom = yes @ sch hs-8_line_capacitance.kicad_sch
+part J7 flag on_board = yes @ sch hs-8_line_capacitance.kicad_sch
+part J7 lib Connector:HDMI_A sheet / symbol Connector:HDMI_A
+part J7 unit 1 sheet / uuid 05080001-0000-4000-8000-000000000234 line 1165 at 370.84,60.96 rot 0
+part J7 value = text HDMI_A @ sch hs-8_line_capacitance.kicad_sch note "from the Value field"
 part U1 field Value = TUSB1210BRHBR @ sch hs-8_line_capacitance.kicad_sch
 part U1 flag dnp = no @ sch hs-8_line_capacitance.kicad_sch
 part U1 flag exclude_from_sim = no @ sch hs-8_line_capacitance.kicad_sch
@@ -457,6 +548,14 @@ part U6 flag on_board = yes @ sch hs-8_line_capacitance.kicad_sch
 part U6 lib Interface_USB:USB3_CONTROLLER sheet / symbol Interface_USB:USB3_CONTROLLER
 part U6 unit 1 sheet / uuid 05080001-0000-4000-8000-00000000015f line 906 at 50.8,353.06 rot 0
 part U6 value = text USB3_CONTROLLER @ sch hs-8_line_capacitance.kicad_sch note "from the Value field"
+part U7 field Value = HDMI_TX @ sch hs-8_line_capacitance.kicad_sch
+part U7 flag dnp = no @ sch hs-8_line_capacitance.kicad_sch
+part U7 flag exclude_from_sim = no @ sch hs-8_line_capacitance.kicad_sch
+part U7 flag in_bom = yes @ sch hs-8_line_capacitance.kicad_sch
+part U7 flag on_board = yes @ sch hs-8_line_capacitance.kicad_sch
+part U7 lib Video_Fixture:HDMI_TX sheet / symbol Video_Fixture:HDMI_TX
+part U7 unit 1 sheet / uuid 05080001-0000-4000-8000-000000000201 line 1117 at 304.8,60.96 rot 0
+part U7 value = text HDMI_TX @ sch hs-8_line_capacitance.kicad_sch note "from the Value field"
 pin C1 1 name "" unit 1 net /F_SRC_P
 pin C1 1 type = passive @ sch hs-8_line_capacitance.kicad_sch
 pin C1 2 name "" unit 1 net /F_TX_P
@@ -533,6 +632,30 @@ pin D11 5 name NC unit 1 nc net unconnected-(D11-NC-Pad5)
 pin D11 5 type = no_connect @ sch hs-8_line_capacitance.kicad_sch
 pin D11 6 name D1- unit 1 net /F_TX_N
 pin D11 6 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D12 1 name D1+ unit 1 net /G_D0_P
+pin D12 1 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D12 2 name GND unit 1 net GND
+pin D12 2 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D12 3 name D2+ unit 1 net /G_D1_P
+pin D12 3 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D12 4 name D2- unit 1 net /G_D1_N
+pin D12 4 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D12 5 name NC unit 1 nc net unconnected-(D12-NC-Pad5)
+pin D12 5 type = no_connect @ sch hs-8_line_capacitance.kicad_sch
+pin D12 6 name D1- unit 1 net /G_D0_N
+pin D12 6 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D13 1 name D1+ unit 1 net /G_D0_P
+pin D13 1 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D13 2 name GND unit 1 net GND
+pin D13 2 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D13 3 name D2+ unit 1 net unconnected-(D13-D2+-Pad3)
+pin D13 3 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D13 4 name D2- unit 1 net unconnected-(D13-D2--Pad4)
+pin D13 4 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin D13 5 name NC unit 1 nc net unconnected-(D13-NC-Pad5)
+pin D13 5 type = no_connect @ sch hs-8_line_capacitance.kicad_sch
+pin D13 6 name D1- unit 1 net /G_D0_N
+pin D13 6 type = passive @ sch hs-8_line_capacitance.kicad_sch
 pin J1 1 name VBUS unit 1 net VBUS
 pin J1 1 type = power_in @ sch hs-8_line_capacitance.kicad_sch
 pin J1 2 name D- unit 1 net /A_DM
@@ -671,6 +794,46 @@ pin J6 B12 name GND unit 1 net GND
 pin J6 B12 type = passive @ sch hs-8_line_capacitance.kicad_sch
 pin J6 S1 name SHIELD unit 1 net GND
 pin J6 S1 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 1 name D2+ unit 1 net /G_D2_P
+pin J7 1 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 2 name D2S unit 1 net GND
+pin J7 2 type = power_in @ sch hs-8_line_capacitance.kicad_sch
+pin J7 3 name D2- unit 1 net /G_D2_N
+pin J7 3 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 4 name D1+ unit 1 net /G_D1_P
+pin J7 4 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 5 name D1S unit 1 net GND
+pin J7 5 type = power_in @ sch hs-8_line_capacitance.kicad_sch
+pin J7 6 name D1- unit 1 net /G_D1_N
+pin J7 6 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 7 name D0+ unit 1 net /G_D0_P
+pin J7 7 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 8 name D0S unit 1 net GND
+pin J7 8 type = power_in @ sch hs-8_line_capacitance.kicad_sch
+pin J7 9 name D0- unit 1 net /G_D0_N
+pin J7 9 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 10 name CK+ unit 1 net /G_CK_P
+pin J7 10 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 11 name CKS unit 1 net GND
+pin J7 11 type = power_in @ sch hs-8_line_capacitance.kicad_sch
+pin J7 12 name CK- unit 1 net /G_CK_N
+pin J7 12 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 13 name CEC unit 1 net unconnected-(J7-CEC-Pad13)
+pin J7 13 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 14 name UTILITY unit 1 net unconnected-(J7-UTILITY-Pad14)
+pin J7 14 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 15 name SCL unit 1 net unconnected-(J7-SCL-Pad15)
+pin J7 15 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 16 name SDA unit 1 net unconnected-(J7-SDA-Pad16)
+pin J7 16 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 17 name GND unit 1 net GND
+pin J7 17 type = power_in @ sch hs-8_line_capacitance.kicad_sch
+pin J7 18 name +5V unit 1 net +5V
+pin J7 18 type = power_in @ sch hs-8_line_capacitance.kicad_sch
+pin J7 19 name HPD unit 1 net unconnected-(J7-HPD-Pad19)
+pin J7 19 type = passive @ sch hs-8_line_capacitance.kicad_sch
+pin J7 SH name SH unit 1 net GND
+pin J7 SH type = passive @ sch hs-8_line_capacitance.kicad_sch
 pin U1 18 name DP unit 1 net /A_DP
 pin U1 18 type = bidirectional @ sch hs-8_line_capacitance.kicad_sch
 pin U1 19 name DM unit 1 net /A_DM
@@ -741,6 +904,26 @@ pin U6 5 name VDD unit 1 net +3V3
 pin U6 5 type = power_in @ sch hs-8_line_capacitance.kicad_sch
 pin U6 6 name GND unit 1 net GND
 pin U6 6 type = power_in @ sch hs-8_line_capacitance.kicad_sch
+pin U7 1 name TMDS_CLK_P unit 1 net /G_CK_P
+pin U7 1 type = output @ sch hs-8_line_capacitance.kicad_sch
+pin U7 2 name TMDS_CLK_N unit 1 net /G_CK_N
+pin U7 2 type = output @ sch hs-8_line_capacitance.kicad_sch
+pin U7 3 name TMDS_D0_P unit 1 net /G_D0_P
+pin U7 3 type = output @ sch hs-8_line_capacitance.kicad_sch
+pin U7 4 name TMDS_D0_N unit 1 net /G_D0_N
+pin U7 4 type = output @ sch hs-8_line_capacitance.kicad_sch
+pin U7 5 name TMDS_D1_P unit 1 net /G_D1_P
+pin U7 5 type = output @ sch hs-8_line_capacitance.kicad_sch
+pin U7 6 name TMDS_D1_N unit 1 net /G_D1_N
+pin U7 6 type = output @ sch hs-8_line_capacitance.kicad_sch
+pin U7 7 name TMDS_D2_P unit 1 net /G_D2_P
+pin U7 7 type = output @ sch hs-8_line_capacitance.kicad_sch
+pin U7 8 name TMDS_D2_N unit 1 net /G_D2_N
+pin U7 8 type = output @ sch hs-8_line_capacitance.kicad_sch
+pin U7 9 name VDD unit 1 net +3V3
+pin U7 9 type = power_in @ sch hs-8_line_capacitance.kicad_sch
+pin U7 10 name GND unit 1 net GND
+pin U7 10 type = power_in @ sch hs-8_line_capacitance.kicad_sch
 sheet / name "" file hs-8_line_capacitance.kicad_sch uuid /
 source file hs-8_line_capacitance.kicad_sch
 source tool kicad

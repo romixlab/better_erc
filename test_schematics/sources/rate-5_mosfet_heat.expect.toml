@@ -165,18 +165,6 @@ check = "LIB-1"
 subjects = ["part U1"]
 
 [[finding]]
-check = "LIB-3"
-subjects = ["part Q10"]
-
-[[finding]]
-check = "LIB-3"
-subjects = ["part Q11"]
-
-[[finding]]
-check = "LIB-3"
-subjects = ["part Q9"]
-
-[[finding]]
 check = "NAME-13"
 subjects = ["net +5V"]
 

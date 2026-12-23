@@ -2,7 +2,7 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C1", "part C3", "part C5", "part C7", "part C71"]
+subjects = ["part C1", "part C3", "part C5", "part C7", "part C71", "part C8", "part C81", "part C91"]
 
 [[finding]]
 check = "BOM-1"
@@ -13,20 +13,12 @@ check = "BOM-14"
 subjects = ["board usb-6_host_bulk"]
 
 [[finding]]
-check = "CONN-2"
-subjects = ["net /CC1_8", "pin J8.A5", "pin U81.3"]
+check = "CONN-1"
+subjects = ["part J8"]
 
 [[finding]]
-check = "CONN-2"
-subjects = ["net /CC1_9", "pin J9.A5", "pin U91.3"]
-
-[[finding]]
-check = "CONN-2"
-subjects = ["net /CC2_8", "pin J8.B5", "pin U81.4"]
-
-[[finding]]
-check = "CONN-2"
-subjects = ["net /CC2_9", "pin J9.B5", "pin U91.4"]
+check = "CONN-1"
+subjects = ["part J9"]
 
 [[finding]]
 check = "DBG-4"
@@ -154,7 +146,15 @@ subjects = ["net /5V_8", "part U8"]
 
 [[finding]]
 check = "DEC-7"
+subjects = ["net /5V_8", "part U81"]
+
+[[finding]]
+check = "DEC-7"
 subjects = ["net /5V_9", "part U9"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /5V_9", "part U91"]
 
 [[finding]]
 check = "NAME-13"
@@ -190,11 +190,15 @@ subjects = ["net /VBUS_6", "part J6"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part C11", "part C51", "part C7", "part C71"]
+subjects = ["part C11", "part C51", "part C71", "part C81", "part C9", "part C91"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part R19", "part R28", "part R29", "part R38", "part R39", "part R48", "part R49", "part R51", "part R52", "part R58", "part R59", "part R61", "part R62", "part R68", "part R69", "part R71", "part R72", "part R78"]
+subjects = ["part R19", "part R28", "part R29", "part R38", "part R39", "part R48", "part R49", "part R51", "part R52", "part R58", "part R59", "part R61", "part R62", "part R68", "part R69", "part R71", "part R72", "part R78", "part R79", "part R88", "part R89", "part R98"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part U81", "part U9", "part U91"]
 
 [[finding]]
 check = "NAME-7"

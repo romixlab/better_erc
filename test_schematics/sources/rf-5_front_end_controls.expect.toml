@@ -77,6 +77,7 @@ confidence = "estimate"
 [[finding]]
 check = "RF-5"
 subjects = ["pin U11.3", "pin U11.4", "pin U11.5"]
+confidence = "estimate"
 
 [[finding]]
 check = "RF-5"

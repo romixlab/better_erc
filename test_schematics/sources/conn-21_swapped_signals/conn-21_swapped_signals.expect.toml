@@ -33,6 +33,10 @@ check = "DBG-4"
 subjects = ["net +5V = mezz/+5V = panel/+5V"]
 
 [[finding]]
+check = "DEC-11"
+subjects = ["net +5V = mezz/+5V = panel/+5V", "part C2", "part mezz/C2", "part panel/C1"]
+
+[[finding]]
 check = "I2C-1"
 subjects = ["net mezz/SCL_S", "net mezz/SDA_S"]
 
@@ -50,7 +54,7 @@ subjects = ["net +5V = mezz/+5V = panel/+5V"]
 
 [[finding]]
 check = "TEST-4"
-subjects = ["net /DETECT = /INT = GND = mezz/GND = mezz/INT = panel/GND"]
+subjects = ["net GND = /DETECT = /INT = mezz/INT = mezz/GND = panel/GND"]
 
 [[finding]]
 check = "TEST-5"

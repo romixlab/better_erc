@@ -337,6 +337,14 @@ check = "NAME-7"
 subjects = ["board rate-25_ripple_current"]
 
 [[finding]]
+check = "NAME-8"
+subjects = ["net +24V_F"]
+
+[[finding]]
+check = "NAME-8"
+subjects = ["net +24V_G"]
+
+[[finding]]
 check = "PIN-1"
 subjects = ["net +12V_A", "pin J1.1"]
 

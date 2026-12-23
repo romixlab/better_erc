@@ -20,6 +20,12 @@ label / local GATE5 at 332.74,104.14 net /GATE5
 label / local GATE6 at 99.06,151.13 net /GATE6
 label / local GATE6 at 147.32,143.51 net /GATE6
 label / local GATE6 at 187.96,139.7 net /GATE6
+label / local GATE7 at 50.8,186.69 net /GATE7
+label / local GATE7 at 99.06,179.07 net /GATE7
+label / local GATE7 at 139.7,175.26 net /GATE7
+label / local GATE8 at 50.8,222.25 net /GATE8
+label / local GATE8 at 99.06,214.63 net /GATE8
+label / local GATE8 at 139.7,210.82 net /GATE8
 label / local LOAD1 at 236.22,38.1 net /LOAD1
 label / local LOAD1 at 292.1,36.83 net /LOAD1
 label / local LOAD2 at 91.44,73.66 net /LOAD2
@@ -32,12 +38,24 @@ label / local LOAD5 at 50.8,143.51 net /LOAD5
 label / local LOAD5 at 332.74,109.22 net /LOAD5
 label / local LOAD6 at 187.96,144.78 net /LOAD6
 label / local LOAD6 at 243.84,143.51 net /LOAD6
+label / local LOAD7 at 139.7,180.34 net /LOAD7
+label / local LOAD7 at 243.84,179.07 net /LOAD7
+label / local LOAD8 at 139.7,215.9 net /LOAD8
+label / local LOAD8 at 243.84,214.63 net /LOAD8
 label / local LOW1 at 147.32,44.45 net /LOW1
 label / local LOW1 at 195.58,36.83 net /LOW1
 label / local LOW3 at 243.84,80.01 net /LOW3
 label / local LOW3 at 292.1,72.39 net /LOW3
+label / local LOW7 at 99.06,186.69 net /LOW7
+label / local LOW7 at 292.1,179.07 net /LOW7
+label / local SHUNT7 at 139.7,177.8 net /SHUNT7
+label / local SHUNT7 at 195.58,179.07 net /SHUNT7
+label / local SHUNT8 at 139.7,213.36 net /SHUNT8
+label / local SHUNT8 at 195.58,214.63 net /SHUNT8
 label / power +3V3 at 43.18,33.02 net +3V3
 label / power +3V3 at 50.8,151.13 net +3V3
+label / power +3V3 at 50.8,179.07 net +3V3
+label / power +3V3 at 50.8,214.63 net +3V3
 label / power +3V3 at 91.44,71.12 net +3V3
 label / power +3V3 at 99.06,36.83 net +3V3
 label / power +3V3 at 99.06,107.95 net +3V3
@@ -46,20 +64,26 @@ label / power +3V3 at 195.58,72.39 net +3V3
 label / power +3V3 at 236.22,35.56 net +3V3
 label / power +3V3 at 243.84,115.57 net +3V3
 label / power +3V3 at 243.84,151.13 net +3V3
+label / power +3V3 at 243.84,186.69 net +3V3
+label / power +3V3 at 243.84,222.25 net +3V3
 label / power +3V3 at 332.74,71.12 net +3V3
 label / power +3V3 at 340.36,36.83 net +3V3
 label / power GND at 43.18,35.56 net GND
 label / power GND at 50.8,80.01 net GND
 label / power GND at 50.8,115.57 net GND
+label / power GND at 99.06,222.25 net GND
 label / power GND at 147.32,80.01 net GND
 label / power GND at 147.32,115.57 net GND
 label / power GND at 147.32,151.13 net GND
 label / power GND at 187.96,106.68 net GND
 label / power GND at 187.96,142.24 net GND
 label / power GND at 195.58,44.45 net GND
+label / power GND at 195.58,186.69 net GND
+label / power GND at 195.58,222.25 net GND
 label / power GND at 292.1,44.45 net GND
 label / power GND at 292.1,80.01 net GND
 label / power GND at 292.1,115.57 net GND
+label / power GND at 292.1,186.69 net GND
 label / power GND at 332.74,106.68 net GND
 nc / at 43.18,48.26 pin U1 7
 net +3V3 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
@@ -76,6 +100,10 @@ net /GATE5 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effe
 net /GATE5 kind named
 net /GATE6 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
 net /GATE6 kind named
+net /GATE7 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
+net /GATE7 kind named
+net /GATE8 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
+net /GATE8 kind named
 net /LOAD1 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
 net /LOAD1 kind named
 net /LOAD2 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
@@ -88,10 +116,20 @@ net /LOAD5 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effe
 net /LOAD5 kind named
 net /LOAD6 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
 net /LOAD6 kind named
+net /LOAD7 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
+net /LOAD7 kind named
+net /LOAD8 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
+net /LOAD8 kind named
 net /LOW1 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
 net /LOW1 kind named
 net /LOW3 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
 net /LOW3 kind named
+net /LOW7 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
+net /LOW7 kind named
+net /SHUNT7 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
+net /SHUNT7 kind named
+net /SHUNT8 class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
+net /SHUNT8 kind named
 net GND class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
 net GND kind power
 net unconnected-(U1-PA4-Pad7) class = Default @ sch drv-21_gate_near_threshold.kicad_sch note "effective net class"
@@ -144,6 +182,22 @@ part J6 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
 part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
 part J6 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000172 line 515 at 243.84,147.32 rot 0
 part J6 value = text LOAD @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part J7 field Value = LOAD @ sch drv-21_gate_near_threshold.kicad_sch
+part J7 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part J7 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part J7 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part J7 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part J7 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J7 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000202 line 585 at 243.84,182.88 rot 0
+part J7 value = text LOAD @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part J8 field Value = LOAD @ sch drv-21_gate_near_threshold.kicad_sch
+part J8 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part J8 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part J8 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part J8 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part J8 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J8 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000233 line 661 at 243.84,218.44 rot 0
+part J8 value = text LOAD @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
 part Q1 field Value = SSM3J35MFV @ sch drv-21_gate_near_threshold.kicad_sch
 part Q1 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
 part Q1 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
@@ -192,6 +246,22 @@ part Q6 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
 part Q6 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
 part Q6 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000164 line 497 at 195.58,147.32 rot 0
 part Q6 value = text AO3400A @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part Q7 field Value = SSM3K16FV @ sch drv-21_gate_near_threshold.kicad_sch
+part Q7 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part Q7 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part Q7 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part Q7 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part Q7 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q7 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000189 line 557 at 147.32,182.88 rot 0
+part Q7 value = text SSM3K16FV @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part Q8 field Value = SSM3K16FV @ sch drv-21_gate_near_threshold.kicad_sch
+part Q8 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part Q8 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part Q8 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part Q8 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part Q8 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q8 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000220 line 633 at 147.32,218.44 rot 0
+part Q8 value = text SSM3K16FV @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
 part R1 field Value = 10k @ sch drv-21_gate_near_threshold.kicad_sch
 part R1 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
 part R1 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
@@ -272,6 +342,46 @@ part R10 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
 part R10 lib Device:R sheet / symbol Device:R
 part R10 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000158 line 481 at 147.32,147.32 rot 0
 part R10 value = text 10k @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part R11 field Value = 100k @ sch drv-21_gate_near_threshold.kicad_sch
+part R11 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R11 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R11 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R11 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000178 line 531 at 50.8,182.88 rot 0
+part R11 value = text 100k @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part R12 field Value = 10m @ sch drv-21_gate_near_threshold.kicad_sch
+part R12 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R12 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R12 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R12 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000196 line 569 at 195.58,182.88 rot 0
+part R12 value = text 10m @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part R13 field Value = 100k @ sch drv-21_gate_near_threshold.kicad_sch
+part R13 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R13 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R13 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R13 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000208 line 601 at 50.8,218.44 rot 0
+part R13 value = text 100k @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part R14 field Value = 10m @ sch drv-21_gate_near_threshold.kicad_sch
+part R14 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R14 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R14 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R14 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000227 line 645 at 195.58,218.44 rot 0
+part R14 value = text 10m @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part R15 field Value = 30k @ sch drv-21_gate_near_threshold.kicad_sch
+part R15 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R15 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part R15 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R15 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part R15 lib Device:R sheet / symbol Device:R
+part R15 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000239 line 677 at 292.1,182.88 rot 0
+part R15 value = text 30k @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
 part SW1 field Value = SW_Push @ sch drv-21_gate_near_threshold.kicad_sch
 part SW1 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
 part SW1 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
@@ -296,6 +406,22 @@ part SW3 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
 part SW3 lib Switch:SW_Push sheet / symbol Switch:SW_Push
 part SW3 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000112 line 365 at 147.32,111.76 rot 0
 part SW3 value = text SW_Push @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part SW4 field Value = SW_Push @ sch drv-21_gate_near_threshold.kicad_sch
+part SW4 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part SW4 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part SW4 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part SW4 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part SW4 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW4 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000184 line 547 at 99.06,182.88 rot 0
+part SW4 value = text SW_Push @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
+part SW5 field Value = SW_Push @ sch drv-21_gate_near_threshold.kicad_sch
+part SW5 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
+part SW5 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
+part SW5 flag in_bom = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part SW5 flag on_board = yes @ sch drv-21_gate_near_threshold.kicad_sch
+part SW5 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW5 unit 1 sheet / uuid d0210001-0000-4000-8000-000000000214 line 617 at 99.06,218.44 rot 0
+part SW5 value = text SW_Push @ sch drv-21_gate_near_threshold.kicad_sch note "from the Value field"
 part U1 field Value = STM32 @ sch drv-21_gate_near_threshold.kicad_sch
 part U1 flag dnp = no @ sch drv-21_gate_near_threshold.kicad_sch
 part U1 flag exclude_from_sim = no @ sch drv-21_gate_near_threshold.kicad_sch
@@ -328,6 +454,14 @@ pin J6 1 name Pin_1 unit 1 net /LOAD6
 pin J6 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin J6 2 name Pin_2 unit 1 net +3V3
 pin J6 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin J7 1 name Pin_1 unit 1 net /LOAD7
+pin J7 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin J7 2 name Pin_2 unit 1 net +3V3
+pin J7 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin J8 1 name Pin_1 unit 1 net /LOAD8
+pin J8 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin J8 2 name Pin_2 unit 1 net +3V3
+pin J8 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin Q1 1 name G unit 1 net /GATE1
 pin Q1 1 type = input @ sch drv-21_gate_near_threshold.kicad_sch
 pin Q1 2 name S unit 1 net +3V3
@@ -364,6 +498,18 @@ pin Q6 2 name S unit 1 net GND
 pin Q6 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin Q6 3 name D unit 1 net /LOAD6
 pin Q6 3 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin Q7 1 name G unit 1 net /GATE7
+pin Q7 1 type = input @ sch drv-21_gate_near_threshold.kicad_sch
+pin Q7 2 name S unit 1 net /SHUNT7
+pin Q7 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin Q7 3 name D unit 1 net /LOAD7
+pin Q7 3 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin Q8 1 name G unit 1 net /GATE8
+pin Q8 1 type = input @ sch drv-21_gate_near_threshold.kicad_sch
+pin Q8 2 name S unit 1 net /SHUNT8
+pin Q8 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin Q8 3 name D unit 1 net /LOAD8
+pin Q8 3 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin R1 1 name "" unit 1 net +3V3
 pin R1 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin R1 2 name "" unit 1 net /GATE1
@@ -404,6 +550,26 @@ pin R10 1 name "" unit 1 net /GATE6
 pin R10 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin R10 2 name "" unit 1 net GND
 pin R10 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R11 1 name "" unit 1 net +3V3
+pin R11 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R11 2 name "" unit 1 net /GATE7
+pin R11 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R12 1 name "" unit 1 net /SHUNT7
+pin R12 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R12 2 name "" unit 1 net GND
+pin R12 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R13 1 name "" unit 1 net +3V3
+pin R13 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R13 2 name "" unit 1 net /GATE8
+pin R13 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R14 1 name "" unit 1 net /SHUNT8
+pin R14 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R14 2 name "" unit 1 net GND
+pin R14 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R15 1 name "" unit 1 net /LOW7
+pin R15 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin R15 2 name "" unit 1 net GND
+pin R15 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin SW1 1 name "" unit 1 net /GATE1
 pin SW1 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin SW1 2 name "" unit 1 net /LOW1
@@ -416,6 +582,14 @@ pin SW3 1 name "" unit 1 net /GATE4
 pin SW3 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin SW3 2 name "" unit 1 net GND
 pin SW3 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin SW4 1 name "" unit 1 net /GATE7
+pin SW4 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin SW4 2 name "" unit 1 net /LOW7
+pin SW4 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin SW5 1 name "" unit 1 net /GATE8
+pin SW5 1 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
+pin SW5 2 name "" unit 1 net GND
+pin SW5 2 type = passive @ sch drv-21_gate_near_threshold.kicad_sch
 pin U1 1 name VDD unit 1 net +3V3
 pin U1 1 type = power_in @ sch drv-21_gate_near_threshold.kicad_sch
 pin U1 2 name VSS unit 1 net GND

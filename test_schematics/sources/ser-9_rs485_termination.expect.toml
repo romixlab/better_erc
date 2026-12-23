@@ -47,6 +47,10 @@ subjects = ["net +3V3", "part U14"]
 
 [[finding]]
 check = "DEC-7"
+subjects = ["net +3V3", "part U15"]
+
+[[finding]]
+check = "DEC-7"
 subjects = ["net +3V3", "part U16"]
 
 [[finding]]
@@ -175,7 +179,7 @@ subjects = ["part JP12", "part JP3"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part R101", "part R111", "part R121", "part R141", "part R3", "part R41", "part R44", "part R5", "part R7", "part R91", "part R92"]
+subjects = ["part R101", "part R111", "part R121", "part R141", "part R161", "part R3", "part R41", "part R44", "part R5", "part R7", "part R91", "part R92"]
 
 [[finding]]
 check = "RAIL-5"

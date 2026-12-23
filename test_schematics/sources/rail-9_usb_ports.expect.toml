@@ -65,6 +65,10 @@ check = "DEC-4"
 subjects = ["net +5V_E", "net +5V_M", "part FB1"]
 
 [[finding]]
+check = "NAME-13"
+subjects = ["net +5V"]
+
+[[finding]]
 check = "NAME-3"
 subjects = ["net /VBUS_B", "part J2"]
 
@@ -73,11 +77,7 @@ check = "NAME-3"
 subjects = ["net /VBUS_C", "part J1"]
 
 [[finding]]
-check = "PIN-1"
-subjects = ["net +5V_M", "pin J3.1"]
-
-[[finding]]
-check = "PIN-4"
+check = "PIN-3"
 subjects = ["net +5V_M", "pin J3.1"]
 
 [[finding]]
@@ -87,10 +87,6 @@ subjects = ["net /VBUS_B", "pin J2.1"]
 [[finding]]
 check = "PIN-4"
 subjects = ["net /VBUS_C", "pin J1.A4", "pin J1.A9", "pin J1.B4", "pin J1.B9"]
-
-[[finding]]
-check = "PIN-5"
-subjects = ["net +5V_M", "pin J3.1"]
 
 [[finding]]
 check = "PIN-5"

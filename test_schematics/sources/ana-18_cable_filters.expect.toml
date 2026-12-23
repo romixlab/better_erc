@@ -76,12 +76,12 @@ also = ["IO-6"]
 
 [[finding]]
 check = "IO-10"
-subjects = ["net /MOSI", "pin U1.10"]
+subjects = ["net /MOSI", "pin U1.10", "pin U3.10"]
 also = ["IO-6"]
 
 [[finding]]
 check = "IO-10"
-subjects = ["net /SCK", "pin U1.9"]
+subjects = ["net /SCK", "pin U1.9", "pin U3.9"]
 also = ["IO-6"]
 
 [[finding]]

@@ -1,6 +1,10 @@
 # What better_erc finds on usb-13_vbus_sense.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
 
 [[finding]]
+check = "BOM-1"
+subjects = ["part R41", "part R61", "part R71", "part R91", "part R92"]
+
+[[finding]]
 check = "BOM-14"
 subjects = ["board usb-13_vbus_sense"]
 
@@ -102,11 +106,11 @@ subjects = ["net /VBUS_9", "part J9"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part R22", "part R41", "part R42", "part R61", "part R71"]
+subjects = ["part R22", "part R41", "part R42", "part R61", "part R71", "part R81", "part R82", "part R91"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part U21", "part U7"]
+subjects = ["part U21", "part U9"]
 
 [[finding]]
 check = "RAIL-19"

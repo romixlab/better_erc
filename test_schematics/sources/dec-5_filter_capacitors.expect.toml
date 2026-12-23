@@ -18,7 +18,111 @@ subjects = ["part C4", "part C8", "part C9"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board dec-5_filter_capacitors"]
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C13"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C14"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-4"
@@ -90,6 +194,14 @@ check = "DEC-5"
 subjects = ["pin U2.18"]
 
 [[finding]]
+check = "LVL-7"
+subjects = ["net +3V3", "net +3V3_ISO", "part U13"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +3V3"]
+
+[[finding]]
 check = "RAIL-5"
 subjects = ["net +1V8"]
 also = ["RAIL-1"]
@@ -102,6 +214,7 @@ also = ["RAIL-1"]
 [[finding]]
 check = "RAIL-5"
 subjects = ["net +3V3_ISO"]
+also = ["RAIL-1"]
 
 [[finding]]
 check = "RAIL-5"

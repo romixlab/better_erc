@@ -136,7 +136,7 @@ subjects = ["net /RE5", "pin U5.2"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part R3", "part R6", "part R7", "part R70", "part R80"]
+subjects = ["part R130", "part R3", "part R6", "part R7", "part R70", "part R80"]
 
 [[finding]]
 check = "NAME-5"

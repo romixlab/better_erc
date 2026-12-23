@@ -25,6 +25,10 @@ check = "CONN-2"
 subjects = ["net /CC1_5", "pin J5.A5", "pin U5.28"]
 
 [[finding]]
+check = "CONN-4"
+subjects = ["part J10"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1", "part U5"]
 
@@ -47,6 +51,10 @@ subjects = ["net /VBUS_6"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net /VBUS_7"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS_8"]
 
 [[finding]]
 check = "DBG-4"
@@ -123,6 +131,10 @@ subjects = ["net /VBUS_6"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net /VBUS_7"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_8"]
 
 [[finding]]
 check = "TEST-4"

@@ -105,6 +105,10 @@ check = "DRV-7"
 subjects = ["net /SW6", "part U6"]
 
 [[finding]]
+check = "NAME-13"
+subjects = ["net +5V"]
+
+[[finding]]
 check = "PIN-1"
 subjects = ["net +12V", "pin J3.1"]
 
@@ -162,7 +166,11 @@ subjects = ["net VBAT", "part J1", "part U1", "part U4"]
 
 [[finding]]
 check = "PIN-6"
-subjects = ["net VBUS", "part J2", "part U2", "part U6"]
+subjects = ["net VBUS", "part J2", "part U2"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net VBUS", "part J2", "part U6"]
 
 [[finding]]
 check = "RAIL-22"

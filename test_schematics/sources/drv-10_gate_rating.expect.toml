@@ -57,12 +57,9 @@ check = "IO-11"
 subjects = ["net /GATE9", "part Q9"]
 
 [[finding]]
-check = "RAIL-1"
-subjects = ["net +3V3", "part U1"]
-
-[[finding]]
-check = "TEST-1"
-subjects = ["part U1", "pin U1.1"]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
 
 [[finding]]
 check = "TEST-4"

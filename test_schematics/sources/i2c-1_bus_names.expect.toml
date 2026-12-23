@@ -49,8 +49,16 @@ check = "DBG-4"
 subjects = ["net +3V3"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net unconnected-(U2-VDDA-Pad5)"]
+
+[[finding]]
 check = "DEC-1"
 subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net unconnected-(U2-VDDA-Pad5)"]
 
 [[finding]]
 check = "I2C-1"
@@ -79,8 +87,16 @@ subjects = ["net unconnected-(U2-NRST-Pad4)", "pin U2.4"]
 cause = "CLK-5"
 
 [[finding]]
+check = "LVL-7"
+subjects = ["net +3V3", "net unconnected-(U2-VDDA-Pad5)", "part U2"]
+
+[[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J9.1"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net unconnected-(U2-VDDA-Pad5)", "part U2"]
 
 [[finding]]
 check = "TEST-1"
@@ -93,6 +109,10 @@ subjects = ["net +3V3"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net unconnected-(U2-VDDA-Pad5)"]
 
 [[finding]]
 check = "TEST-5"
@@ -146,5 +166,5 @@ cause = "DBG-18"
 
 [[finding]]
 check = "WIRE-8"
-subjects = ["part U2", "pin U2.10", "pin U2.11", "pin U2.12", "pin U2.13", "pin U2.14", "pin U2.19", "pin U2.2", "pin U2.20", "pin U2.3", "pin U2.8", "pin U2.9"]
+subjects = ["part U2", "pin U2.10", "pin U2.11", "pin U2.12", "pin U2.13", "pin U2.14", "pin U2.19", "pin U2.2", "pin U2.20", "pin U2.3", "pin U2.5", "pin U2.8", "pin U2.9"]
 also = ["TEST-1"]
