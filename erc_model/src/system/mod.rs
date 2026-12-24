@@ -356,6 +356,10 @@ impl Builder<'_> {
             self.flat.pins.push(q);
             self.map.pins.push((id, PinId::from_index(qi)));
         }
+        let open = b.open.iter();
+        self.flat
+            .open
+            .extend(open.map(|(p, name)| (PartId::from_index(o.parts + p.index()), name.clone())));
         for (li, l) in b.labels.iter().enumerate() {
             let mut l = l.clone();
             l.sheet = sheet(l.sheet);
@@ -482,5 +486,8 @@ pub fn flatten_oriented(design: &Design, orientations: &[usize]) -> System {
     }
 }
 
+mod detach;
 #[cfg(test)]
 mod tests;
+
+pub use detach::{detach, gone_with};

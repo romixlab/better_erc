@@ -8,7 +8,7 @@ use crate::layout::Layout;
 use crate::pin_function::StatedFunction;
 use crate::value::Value;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 macro_rules! id {
@@ -320,6 +320,10 @@ pub struct Board {
     /// contact is the wire between the boards. Empty on a board by itself.
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub mated: BTreeSet<PinId>,
+    /// The connectors a linked board was taken off (NET-29), with that board's name: nothing is on them, and they are no
+    /// way in for power. Filled before a run, never by an importer.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub open: BTreeMap<PartId, String>,
 }
 
 /// A sheet instance in the hierarchy

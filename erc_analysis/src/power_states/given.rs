@@ -1,22 +1,23 @@
-//! States the project gives: what firmware or a person does that the schematic does not tell, such as sleep.
+//! Any state of the product, by its causes, and the states the project names: what firmware or a person does, such as
+//! sleep.
 //!
-//! Such a state says for some rails that they are off or at which voltage they are on, and nothing of the others. What
-//! follows from it is worked out: a rail with no way to a supply but through rails that are off is off as well, and one
-//! behind a link or a diode to a rail that is on is on. Everything else is unknown.
+//! Such a state is a set of switches like any other, and what follows from it is worked out in the same way. The project
+//! may add voltages of rails that differ in it. A rail with a voltage has power: where the schematic does not tell
+//! whether it is on, the voltage does. It does not switch on what the state switches off.
 
-use super::evaluate::Levels;
-use super::{Control, EVERYTHING_ON, Feed, Level, PowerState, PowerStates};
+use super::evaluate::{Levels, Setting};
+use super::{Cause, EVERYTHING_ON, Level, PowerState, PowerStates};
 use crate::power_tree::{PowerTree, Span, VoltageBy};
-use erc_model::{Board, NetId, PartId, Provenance};
+use erc_model::{NetId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A power state as the project gives it
 #[derive(Clone, Debug, PartialEq)]
 pub struct GivenState {
     pub name: String,
-    /// The nets without power
-    pub off: BTreeSet<NetId>,
-    /// The nets with power, at a voltage of their own. One at 0 V is off.
+    /// What differs from everything on
+    pub causes: BTreeSet<Cause>,
+    /// The voltages of the nets that differ from those with everything on
     pub volts: BTreeMap<NetId, Span>,
     /// Where the project gives it
     pub source: Provenance,
@@ -25,96 +26,106 @@ pub struct GivenState {
 impl PowerStates {
     /// Adds the states the project gives. One with the name of a state read from the schematic takes its place; none
     /// takes that of [`EVERYTHING_ON`].
-    pub fn give(&mut self, given: Vec<GivenState>, tree: &PowerTree, board: &Board) {
-        let makers = makers(tree, board);
-        for state in given.into_iter().filter(|s| s.name != EVERYTHING_ON) {
-            let levels = self.given_levels(&state, &makers);
-            let volts = passed_on(&state, &levels, tree);
+    pub fn give(&mut self, given: Vec<GivenState>, tree: &PowerTree) {
+        for given in given.into_iter().filter(|s| s.name != EVERYTHING_ON) {
+            let state = PowerState {
+                source: Some(given.source),
+                ..self.state(given.name, given.causes, &given.volts, tree)
+            };
             self.states.retain(|s| s.name != state.name);
-            self.states.push(PowerState {
-                name: state.name,
-                causes: BTreeSet::new(),
-                source: Some(state.source),
-                levels,
-                volts,
+            self.states.push(state);
+        }
+    }
+
+    /// The state with these causes, whatever their combination, and the voltages stated for it. A linked board that is
+    /// taken off stays so.
+    pub fn state(
+        &self,
+        name: String,
+        mut causes: BTreeSet<Cause>,
+        volts: &BTreeMap<NetId, Span>,
+        tree: &PowerTree,
+    ) -> PowerState {
+        causes.extend(self.absent_boards());
+        let mut levels = self.levels(Setting::of(&causes, false));
+        let is_open = |net: &NetId| levels.get(net).is_none_or(|l| *l == Level::Unknown);
+        let live: BTreeSet<NetId> = volts.keys().copied().filter(is_open).collect();
+        if !live.is_empty() {
+            levels = self.levels(Setting {
+                live: &live,
+                ..Setting::of(&causes, false)
             });
         }
+        PowerState {
+            name,
+            causes,
+            source: None,
+            volts: passed_on(volts, &levels, tree),
+            levels,
+        }
     }
 
-    /// Power spread from what the state gives and from the sources, which may be present or not
-    fn given_levels(&self, state: &GivenState, makers: &BTreeSet<PartId>) -> Levels {
-        let known = self.states.iter().flat_map(|s| s.levels.keys());
-        let mut levels: Levels = known.map(|net| (*net, Level::Off)).collect();
-        let fed = self.sources.iter().flat_map(|s| &s.nets);
-        levels.extend(fed.chain(&self.unclear).map(|net| (*net, Level::Unknown)));
-        let mut stated: Levels = state.off.iter().map(|net| (*net, Level::Off)).collect();
-        stated.extend(state.volts.iter().map(|(net, volts)| {
-            let is_off = volts.min == 0.0 && volts.max == 0.0;
-            (*net, if is_off { Level::Off } else { Level::On })
-        }));
-        levels.extend(&stated);
-        // A level only rises, so this ends
-        let mut is_changed = true;
-        while is_changed {
-            is_changed = false;
-            for feed in self.feeds.iter().filter(|f| !stated.contains_key(&f.to)) {
-                let level = given_level(feed, &levels, &stated, makers);
-                if levels.get(&feed.to).is_none_or(|now| level > *now) {
-                    levels.insert(feed.to, level);
-                    is_changed = true;
-                }
+    /// The causes that take a net off by themselves, else the fewest that do it together; none for a net that is off
+    /// without them or that they leave on
+    pub fn off_by(&self, net: NetId, causes: &BTreeSet<Cause>) -> Vec<Cause> {
+        self.enough(causes, |causes| {
+            let levels = self.levels(Setting::of(causes, false));
+            levels.get(&net) == Some(&Level::Off)
+        })
+    }
+
+    /// The causes that leave a change without effect: with them in place no net is at another level for it. None while
+    /// it has an effect, and for a change that has none even by itself.
+    pub fn taken_by(&self, change: &BTreeSet<Cause>, causes: &BTreeSet<Cause>) -> Vec<Cause> {
+        let others: BTreeSet<Cause> = causes.difference(change).copied().collect();
+        self.enough(&others, |others| {
+            let both: BTreeSet<Cause> = others.union(change).copied().collect();
+            let at = |causes: &BTreeSet<Cause>| self.levels(Setting::of(causes, false));
+            at(others) == at(&both)
+        })
+    }
+
+    /// The causes of a set that alone make `holds` true, else a smallest part of the set that does; none where the whole
+    /// set does not, or none of it does as well
+    fn enough(
+        &self,
+        causes: &BTreeSet<Cause>,
+        holds: impl Fn(&BTreeSet<Cause>) -> bool,
+    ) -> Vec<Cause> {
+        let base = self.absent_boards();
+        let with = |causes: &BTreeSet<Cause>| holds(&causes.union(&base).copied().collect());
+        if !with(causes) || with(&BTreeSet::new()) {
+            return Vec::new();
+        }
+        let alone = |cause: &Cause| with(&BTreeSet::from([*cause]));
+        let singles: Vec<Cause> = causes.iter().copied().filter(alone).collect();
+        if !singles.is_empty() {
+            return singles;
+        }
+        let mut left = causes.clone();
+        for cause in causes {
+            let mut fewer = left.clone();
+            fewer.remove(cause);
+            if with(&fewer) {
+                left = fewer;
             }
         }
-        levels
+        left.into_iter().collect()
     }
-}
-
-/// The parts that make a supply or take one: whether they run is not known, though what feeds them is on
-fn makers(tree: &PowerTree, board: &Board) -> BTreeSet<PartId> {
-    let loads = tree
-        .loads
-        .values()
-        .flatten()
-        .map(|pin| board.pin(*pin).part);
-    tree.converters
-        .iter()
-        .map(|c| c.part)
-        .chain(loads)
-        .collect()
-}
-
-/// What a feed brings its net in a state the project gives
-fn given_level(feed: &Feed, levels: &Levels, stated: &Levels, makers: &BTreeSet<PartId>) -> Level {
-    let level = |net: &NetId| levels.get(net).copied().unwrap_or(Level::Off);
-    let is_off = match &feed.control.value {
-        Control::Never => true,
-        Control::Rails {
-            rails,
-            inverted: false,
-        } => rails.iter().any(|net| level(net) == Level::Off),
-        // Only what the state gives holds for good here: another level may still rise
-        Control::Rails {
-            rails,
-            inverted: true,
-        } => rails.iter().all(|net| stated.get(net) == Some(&Level::On)),
-        Control::Always | Control::Driven { .. } | Control::Unknown => false,
-    };
-    let bias = feed.bias.as_ref().map_or(Level::On, |b| b.level(levels));
-    if is_off || bias == Level::Off {
-        return Level::Off;
-    }
-    let passes_on = feed.control.value == Control::Always && !makers.contains(&feed.part);
-    level(&feed.from).min(if passes_on { Level::On } else { Level::Unknown })
 }
 
 /// The voltages the state gives, also of the rails that take theirs from one of them through a link or a load switch
-fn passed_on(state: &GivenState, levels: &Levels, tree: &PowerTree) -> BTreeMap<NetId, Span> {
+fn passed_on(
+    stated: &BTreeMap<NetId, Span>,
+    levels: &Levels,
+    tree: &PowerTree,
+) -> BTreeMap<NetId, Span> {
     let is_off = |net: &NetId| levels.get(net) == Some(&Level::Off);
-    let mut volts = state.volts.clone();
+    let mut volts = stated.clone();
     for net in tree.voltages.keys() {
         let mut seen = BTreeSet::new();
         let mut at = *net;
-        while seen.insert(at) && !state.volts.contains_key(&at) {
+        while seen.insert(at) && !stated.contains_key(&at) {
             // A rail named `+3V3A` states 3.3 V itself, and still takes what the link in front of it brings
             let mut facts = tree.voltages.get(&at).into_iter().flat_map(|f| f.iter());
             let front = facts.find_map(|fact| match fact.value.1 {
@@ -126,7 +137,7 @@ fn passed_on(state: &GivenState, levels: &Levels, tree: &PowerTree) -> BTreeMap<
                 None => break,
             }
         }
-        if let Some(span) = state.volts.get(&at) {
+        if let Some(span) = stated.get(&at) {
             volts.insert(*net, *span);
         }
     }

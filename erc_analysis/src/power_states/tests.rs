@@ -107,26 +107,54 @@ impl Bench {
         })
     }
 
-    /// Adds a state as the project gives it: the nets that are off, and those with a voltage
-    fn give(&mut self, name: &str, off: &[&str], volts: &[(&str, f64)]) {
+    /// Adds a state as the project gives it: what differs from everything on, and the nets with a voltage
+    fn give(&mut self, name: &str, causes: &[Cause], volts: &[(&str, f64)]) {
+        let state = GivenState {
+            name: name.to_owned(),
+            causes: causes.iter().copied().collect(),
+            volts: self.volts(volts),
+            source: Provenance::ProjectFile {
+                file: "t.berc.toml".to_owned(),
+                key: format!("states.{name}"),
+            },
+        };
+        self.states.give(vec![state], &self.tree);
+    }
+
+    fn volts(&self, volts: &[(&str, f64)]) -> BTreeMap<NetId, Span> {
         let exact = |v: f64| Span {
             min: v,
             nominal: v,
             max: v,
         };
-        let state = GivenState {
-            name: name.to_owned(),
-            off: off.iter().map(|n| self.net(n)).collect(),
-            volts: volts
-                .iter()
-                .map(|(n, v)| (self.net(n), exact(*v)))
-                .collect(),
-            source: Provenance::ProjectFile {
-                file: "t.berc.toml".to_owned(),
-                key: format!("power_states.{name}"),
-            },
-        };
-        self.states.give(vec![state], &self.tree, &self.board);
+        volts
+            .iter()
+            .map(|(n, v)| (self.net(n), exact(*v)))
+            .collect()
+    }
+
+    fn stated(&self, net: &str) -> Cause {
+        Cause::Stated(self.net(net))
+    }
+
+    fn absent(&self, designator: &str) -> Cause {
+        Cause::Absent(self.board.part_by_designator(designator).unwrap())
+    }
+
+    /// The driver of the supply of a rail switched off
+    fn off(&self, rail: &str) -> Cause {
+        let rail = self.net(rail);
+        let mut switched = self.states.switched.iter();
+        Cause::SwitchedOff(switched.find(|s| s.rails.contains(&rail)).unwrap().driver)
+    }
+
+    /// The level of a net with these causes together
+    fn with(&self, causes: &[Cause], net: &str) -> Option<Level> {
+        let causes = causes.iter().copied().collect();
+        let state = self
+            .states
+            .state("t".to_owned(), causes, &BTreeMap::new(), &self.tree);
+        state.level(self.net(net))
     }
 
     fn state(&self, name: &str) -> &PowerState {
@@ -476,24 +504,26 @@ fn sleeper() -> Bench {
 #[test]
 fn a_state_of_the_project_says_what_is_off_and_at_which_voltage() {
     let mut b = sleeper();
-    b.give("sleep", &["+1V8"], &[("+3V3", 1.8)]);
+    b.give("sleep", &[b.off("+1V8")], &[("+3V3", 1.8)]);
     assert_eq!(b.level("sleep", "+1V8"), Some(Level::Off));
-    assert_eq!(b.level("sleep", "+3V3"), Some(Level::On));
-    assert_eq!(b.level("sleep", "+3V3A"), Some(Level::On), "through 0 Ohm");
-    assert_eq!(b.level("sleep", "+VBAT"), Some(Level::Unknown), "not named");
+    for net in ["+3V3", "+3V3A", "+VBAT"] {
+        assert_eq!(b.level("sleep", net), Some(Level::On), "{net}");
+    }
     let volts = |state: &str, net: &str| b.state(state).voltage(b.net(net)).map(|s| s.nominal);
     assert_eq!(volts("sleep", "+3V3"), Some(1.8));
-    assert_eq!(volts("sleep", "+3V3A"), Some(1.8));
+    assert_eq!(volts("sleep", "+3V3A"), Some(1.8), "through 0 Ohm");
     assert_eq!(volts("sleep", "+VBAT"), None);
     assert_eq!(volts("everything on", "+3V3"), None);
 }
 
 #[test]
-fn a_rail_fed_only_from_one_that_is_off_is_off() {
+fn a_rail_stated_off_takes_down_what_it_feeds() {
     let mut b = sleeper();
-    b.give("shelf", &["+3V3"], &[("+VBAT", 3.7)]);
-    assert_eq!(b.level("shelf", "+1V8"), Some(Level::Off));
-    assert_eq!(b.level("shelf", "+3V3A"), Some(Level::Off));
+    b.give("shelf", &[b.stated("+3V3")], &[("+VBAT", 3.7)]);
+    for net in ["+3V3", "+3V3A", "+1V8"] {
+        assert_eq!(b.level("shelf", net), Some(Level::Off), "{net}");
+    }
+    assert_eq!(b.level("shelf", "+VBAT"), Some(Level::On));
     // The schematic has no way to it: the enable of U1 is on its own input
     let why = b.why("+3V3", "+VBAT");
     assert_eq!(
@@ -503,30 +533,35 @@ fn a_rail_fed_only_from_one_that_is_off_is_off() {
 }
 
 #[test]
-fn a_rail_the_project_puts_at_zero_volts_is_off() {
+fn a_voltage_does_not_switch_on_what_the_state_has_off() {
     let mut b = sleeper();
-    b.give("flat", &[], &[("+VBAT", 0.0)]);
-    for net in ["+VBAT", "+3V3", "+1V8"] {
-        assert_eq!(b.level("flat", net), Some(Level::Off), "{net}");
-    }
-    assert_eq!(b.state("flat").voltage(b.net("+VBAT")), None);
+    b.give("odd", &[b.absent("BT1")], &[("+3V3", 1.8)]);
+    assert_eq!(b.level("odd", "+3V3"), Some(Level::Off));
+    assert_eq!(b.state("odd").voltage(b.net("+3V3")), None);
 }
 
 #[test]
-fn a_regulator_is_not_known_to_run_in_a_state_of_the_project() {
-    let mut b = sleeper();
-    b.give("low", &[], &[("+VBAT", 3.0)]);
-    assert_eq!(b.level("low", "+3V3"), Some(Level::Unknown));
-    assert_eq!(b.level("low", "+1V8"), Some(Level::Unknown));
+fn a_voltage_says_that_a_rail_of_unknown_supply_is_on() {
+    let mut b = Bench::of(&[
+        mcu!("U1", "+3V3", "/A"),
+        battery!("BT1", "+VBAT"),
+        two!("R1", "Device:R", "0", "+3V3", "+3V3A"),
+        mcu!("U2", "+3V3A", "/B"),
+    ]);
+    b.give("plain", &[], &[]);
+    b.give("low", &[], &[("+3V3", 1.8)]);
+    assert_eq!(b.level("plain", "+3V3"), Some(Level::Unknown));
+    assert_eq!(b.level("low", "+3V3"), Some(Level::On));
+    assert_eq!(b.level("low", "+3V3A"), Some(Level::On));
 }
 
 #[test]
 fn a_state_of_the_project_takes_the_place_of_one_with_its_name() {
     let mut b = sleeper();
     let before = b.states.states.len();
-    b.give("BT1 absent", &["+VBAT"], &[]);
-    b.give("everything on", &["+VBAT"], &[]);
-    b.give("sleep", &["+1V8"], &[]);
+    b.give("BT1 absent", &[b.absent("BT1")], &[]);
+    b.give("everything on", &[b.absent("BT1")], &[]);
+    b.give("sleep", &[b.off("+1V8")], &[]);
     assert_eq!(b.states.states.len(), before + 1);
     assert!(b.state("BT1 absent").source.is_some());
     assert!(b.state("everything on").source.is_none());
@@ -539,6 +574,177 @@ fn a_board_without_a_supply_takes_a_state_of_the_project() {
     assert_eq!(b.state_names(), BTreeSet::from(["everything on"]));
     b.give("sleep", &[], &[]);
     assert_eq!(b.level("sleep", "/A"), None);
+}
+
+/// Two supplies from two sources: `+3V3` from the USB with `+1V8` switched behind it, `+2V8` switched from the battery
+fn two_ways() -> Bench {
+    Bench::of(&[
+        usb!("J1", "+5V_USB"),
+        battery!("BT1", "+VBAT"),
+        ldo!("U1", "+5V_USB", "/EN_A", "+3V3"),
+        ldo!("U3", "+3V3", "/EN_B", "+1V8"),
+        ldo!("U4", "+VBAT", "/EN_C", "+2V8"),
+        ldo!("U5", "+VBAT", "+VBAT", "+3V0"),
+        (
+            "U2",
+            "MCU_Test:Wide",
+            "MCU",
+            "Microcontroller",
+            &[
+                ("VDD", "power_in", "+3V0"),
+                ("VSS", "power_in", "GND"),
+                ("PA0", "bidirectional", "/EN_A"),
+                ("PA1", "bidirectional", "/EN_B"),
+                ("PA2", "bidirectional", "/EN_C"),
+            ],
+        ),
+    ])
+}
+
+#[test]
+fn two_switches_are_off_together() {
+    let b = two_ways();
+    let both = [b.off("+1V8"), b.off("+2V8")];
+    assert_eq!(b.with(&both, "+1V8"), Some(Level::Off));
+    assert_eq!(b.with(&both, "+2V8"), Some(Level::Off));
+    assert_eq!(b.with(&both, "+3V3"), Some(Level::On));
+    // One alone leaves the other supply on
+    assert_eq!(b.with(&both[..1], "+2V8"), Some(Level::On));
+}
+
+#[test]
+fn a_rail_is_off_by_its_own_switch_or_by_one_before_it() {
+    let b = two_ways();
+    let (own, before) = (b.off("+1V8"), b.off("+3V3"));
+    let by = |causes: &[Cause]| {
+        let causes = causes.iter().copied().collect();
+        b.states.off_by(b.net("+1V8"), &causes)
+    };
+    assert_eq!(by(&[own]), [own]);
+    assert_eq!(by(&[before]), [before]);
+    assert_eq!(by(&[b.absent("J1")]), [b.absent("J1")]);
+    assert_eq!(by(&[own, before]).len(), 2);
+    assert!(by(&[b.off("+2V8")]).is_empty(), "it is on");
+}
+
+#[test]
+fn a_switch_behind_one_that_is_off_has_no_effect() {
+    let b = two_ways();
+    let taken = |change: Cause, causes: &[Cause]| {
+        let causes = causes.iter().copied().collect();
+        b.states.taken_by(&BTreeSet::from([change]), &causes)
+    };
+    let (own, before) = (b.off("+1V8"), b.off("+3V3"));
+    assert_eq!(taken(own, &[before]), [before]);
+    assert_eq!(taken(own, &[before, own]), [before], "also once it is off");
+    assert_eq!(taken(own, &[b.absent("J1")]), [b.absent("J1")]);
+    assert!(taken(own, &[]).is_empty());
+    assert!(taken(own, &[b.off("+2V8")]).is_empty());
+    assert!(taken(before, &[own]).is_empty(), "it still takes +3V3 down");
+}
+
+#[test]
+fn the_drivers_are_listed_with_their_rails() {
+    let b = two_ways();
+    let rails: BTreeSet<Vec<&str>> = b
+        .states
+        .switched
+        .iter()
+        .map(|s| {
+            s.rails
+                .iter()
+                .map(|n| b.board.net(*n).name.as_str())
+                .collect()
+        })
+        .collect();
+    let expected = BTreeSet::from([vec!["+3V3"], vec!["+1V8"], vec!["+2V8"]]);
+    assert_eq!(rails, expected);
+}
+
+#[test]
+fn an_answer_lists_every_state_it_holds_in() {
+    let mut b = two_ways();
+    b.give("sleep", &[b.off("+1V8"), b.off("+2V8")], &[]);
+    let states = |b: &Bench, off: &str, on: &str| {
+        let fact = b.states.off_while(b.net(off), b.net(on)).unwrap();
+        fact.value.states
+    };
+    assert_eq!(
+        states(&b, "+1V8", "+VBAT"),
+        ["+3V3 off", "+1V8 off", "J1 absent", "sleep"]
+    );
+    assert_eq!(
+        states(&b, "+2V8", "+5V_USB"),
+        ["+2V8 off", "BT1 absent", "sleep"]
+    );
+}
+
+/// A board whose connector J5 lost the linked board `radio`, which brought `+5V_IN` there, and a battery supply
+fn without_radio(is_taken_off: bool) -> Bench {
+    let mut board = board(&[
+        (
+            "J5",
+            "Connector_Generic:Conn_01x02",
+            "RADIO",
+            "Generic connector",
+            &[("1", P, "+5V_IN"), ("2", P, "GND")],
+        ),
+        battery!("BT1", "+VBAT"),
+        ldo!("U1", "+5V_IN", "+5V_IN", "+3V3"),
+        mcu!("U2", "+3V3", "/A"),
+        ldo!("U3", "+VBAT", "+VBAT", "+1V8"),
+        mcu!("U4", "+1V8", "/B"),
+    ]);
+    if is_taken_off {
+        let j5 = board.part_by_designator("J5").unwrap();
+        board.open.insert(j5, "radio".to_owned());
+    }
+    Bench::new(board)
+}
+
+#[test]
+fn the_power_a_board_brought_is_gone_with_it() {
+    let b = without_radio(true);
+    let resting = &b.states.states[0];
+    assert_eq!(resting.name, "radio detached");
+    let level = |net: &str| resting.level(b.net(net));
+    assert_eq!(level("+5V_IN"), Some(Level::Off));
+    assert_eq!(level("+3V3"), Some(Level::Off));
+    assert_eq!(level("+1V8"), Some(Level::On));
+    assert_eq!(b.sources(), ["BT1"], "an open connector brings nothing");
+    assert_eq!(b.why("+3V3", "+1V8").as_deref(), Some("radio is detached"));
+    // Other switches are not combined with it
+    assert_eq!(b.state_names(), BTreeSet::from(["radio detached"]));
+    assert!(!b.states.needs(b.net("+1V8"), b.net("+3V3")));
+}
+
+#[test]
+fn a_connector_that_is_not_open_still_brings_power() {
+    let b = without_radio(false);
+    assert_eq!(b.sources(), ["BT1", "J5"]);
+    assert_eq!(b.level("everything on", "+3V3"), Some(Level::On));
+    assert_eq!(b.level("J5 absent", "+3V3"), Some(Level::Off));
+}
+
+#[test]
+fn a_board_that_took_power_leaves_the_rails_on() {
+    let mut board = board(&[
+        battery!("BT1", "+VBAT"),
+        ldo!("U1", "+VBAT", "+VBAT", "+3V3"),
+        mcu!("U2", "+3V3", "/A"),
+        (
+            "J5",
+            "Connector_Generic:Conn_01x02",
+            "SENSOR",
+            "Generic connector",
+            &[("1", P, "+3V3"), ("2", P, "GND")],
+        ),
+    ]);
+    let j5 = board.part_by_designator("J5").unwrap();
+    board.open.insert(j5, "sensor".to_owned());
+    let b = Bench::new(board);
+    assert_eq!(b.level("sensor detached", "+3V3"), Some(Level::On));
+    assert_eq!(b.why("+3V3", "+VBAT"), None);
 }
 
 #[test]

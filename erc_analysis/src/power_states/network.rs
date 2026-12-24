@@ -90,11 +90,16 @@ pub(super) fn build(src: Sources) -> PowerStates {
     feeds.extend(secondaries);
 
     let sources = src.sources(&feeds, &passages);
-    let roots: BTreeSet<NetId> = sources
+    let mut roots: BTreeSet<NetId> = sources
         .iter()
         .flat_map(|s| s.nets.iter().copied())
         .collect();
-    let directed = direct(&feeds, &passages, &roots);
+    let mut directed = direct(&feeds, &passages, &roots);
+    let open = src.open_connectors(&feeds, &directed, &roots);
+    if !open.is_empty() {
+        roots.extend(open.iter().flat_map(|s| s.nets.iter().copied()));
+        directed = direct(&feeds, &passages, &roots);
+    }
     feeds.extend(directed);
 
     // A winding is the primary when its power does not come from a transformer
@@ -115,6 +120,7 @@ pub(super) fn build(src: Sources) -> PowerStates {
         feeds,
         unclear,
         supplies,
+        open,
         ..PowerStates::default()
     }
 }
@@ -607,6 +613,40 @@ impl Sources<'_> {
         handed_out.extend(&switched);
         take(false, &handed_out);
         out.into_values().collect()
+    }
+
+    /// The connectors a linked board was taken off, with the rails only it brought: those nothing else feeds
+    fn open_connectors(
+        self,
+        feeds: &[Feed],
+        directed: &[Feed],
+        roots: &BTreeSet<NetId>,
+    ) -> Vec<PowerSource> {
+        let board = self.view.board;
+        if board.open.is_empty() {
+            return Vec::new();
+        }
+        let mut all = feeds.to_vec();
+        all.extend(directed.iter().cloned());
+        let mut start: BTreeSet<NetId> = self.module_outputs().into_iter().collect();
+        start.extend(roots);
+        let fed = reached(&all, start);
+        let converters = self.tree.converters.iter();
+        let makers = converters.filter(|c| c.kind != ConverterKind::LoadSwitch);
+        let made = reached(&all, makers.filter_map(|c| c.output));
+        let lost = |net: &NetId| {
+            self.power.is_rail(*net)
+                && self.carries(*net)
+                && !fed.contains(net)
+                && !made.contains(net)
+        };
+        let of_part = |part: PartId| PowerSource {
+            part,
+            kind: SourceKind::Connector,
+            nets: part_nets(board, part).into_iter().filter(lost).collect(),
+        };
+        let found = board.open.keys().map(|part| of_part(*part));
+        found.filter(|s| !s.nets.is_empty()).collect()
     }
 
     /// The outputs of chargers that are the battery's: by name, or the only one
