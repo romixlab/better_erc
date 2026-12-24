@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-25
+
 ### Added
 
 - A state of the product is a set of switches: linked boards detached, sources absent, supplies off, in any combination (NET-29).
