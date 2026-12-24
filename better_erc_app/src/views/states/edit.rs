@@ -368,8 +368,8 @@ fn name_problem(name: &str, known: &ProjectStates) -> Option<String> {
 
 /// The boards and sources of the project and those `def` names, with whether `def` changes them
 fn switches(known: &ProjectStates, def: &StateDef) -> Vec<(SwitchKey, bool)> {
-    let detached = def.detached.iter().map(|name| SwitchKey::board(name));
-    let absent = def.absent.iter().map(|name| SwitchKey::source(name));
+    let detached = def.detached.iter().map(SwitchKey::board);
+    let absent = def.absent.iter().map(SwitchKey::source);
     let changed: BTreeSet<SwitchKey> = detached.chain(absent).collect();
     let rows = known.switches.iter().map(|r| &r.key);
     let rows = rows.filter(|k| k.kind != SwitchKind::Supply);

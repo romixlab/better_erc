@@ -415,6 +415,16 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
         self
     }
 
+    /// The listed states that a finding on several lines holds in: those of any of them, none when one of the lines
+    /// holds with everything on
+    pub fn while_any_off<'w>(self, whys: impl IntoIterator<Item = &'w OffWhile>) -> Self {
+        let whys: Vec<&OffWhile> = whys.into_iter().collect();
+        if whys.iter().any(|why| why.states.is_empty()) {
+            return self;
+        }
+        whys.into_iter().fold(self, Self::while_off)
+    }
+
     /// Where to look, besides what the subjects say
     pub fn location(mut self, l: Location) -> Self {
         self.locations.push(l);

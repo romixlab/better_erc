@@ -222,8 +222,8 @@ impl States {
         }
         def.description = change.description.or(def.description);
         let state = snapshot.product.named_as(name, &def);
-        if !state.problems.is_empty() {
-            let problems = state.problems;
+        if !state.unknown.is_empty() {
+            let problems = state.unknown;
             let name = name.to_owned();
             return Err(StatesError::Wrong { name, problems });
         }
@@ -278,7 +278,7 @@ impl StateEntry {
             description: state.def.description.clone(),
             changed: state.changed.clone(),
             voltages: state.def.voltages.clone(),
-            problems: state.problems.clone(),
+            problems: state.problems(),
         }
     }
 

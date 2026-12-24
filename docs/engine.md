@@ -286,7 +286,7 @@ A rail with several feeds, such as two diodes or a power multiplexer, is on whil
 
 The states are `All on`, `Off`, with every source absent, and those of the [project file](project-file.md#states-of-the-product). `state(..)` works out any other set of switches. `unpowered(state, ..)` lists the parts without supply in a state.
 
-Where a state has a linked board detached, the boards that are left are analysed again as a system of their own, with the connectors to that board open. The checks run on them, and a finding that the whole system has too is not repeated.
+Where a state has a linked board detached, the boards that are left are analysed again as a system of their own, with the connectors to that board open. Every check runs on them, since a pull-up or a terminator can leave with its board, and a finding that the whole system has too is not repeated. In a state that has a board off, the findings on that board alone do not hold.
 
 An answer that rests on something the schematic does not state, such as an enable that nothing drives or a rail chosen by an analog switch, is an assumption. A rail that is not followed back to a source has no answer. Firmware is not read, so a pin that can switch a supply counts as one that does. Leakage through a body diode or a disabled boost converter is not counted as power.
 

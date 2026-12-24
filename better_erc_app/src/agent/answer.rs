@@ -210,7 +210,7 @@ fn projects(session: &Session, own: &ProjectName) -> Result<Value, String> {
         let named = snapshot.as_ref().map(|s| {
             let named = s.named_states().iter();
             let named = named.map(|n| {
-                json!({ "name": n.name, "description": n.def.description, "changed": n.changed, "problems": n.problems })
+                json!({ "name": n.name, "description": n.def.description, "changed": n.changed, "problems": n.problems() })
             });
             named.collect::<Vec<_>>()
         });

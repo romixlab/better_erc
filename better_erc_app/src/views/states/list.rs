@@ -88,14 +88,15 @@ fn about(named: &NamedState) -> String {
 
 /// The problems of a named state, if it has any
 pub(super) fn problems(ui: &mut Ui, named: &NamedState) {
-    if named.problems.is_empty() {
+    let problems = named.problems();
+    if problems.is_empty() {
         return;
     }
-    let text = match named.problems.len() {
+    let text = match problems.len() {
         1 => "1 problem".to_owned(),
         many => format!("{many} problems"),
     };
-    ui.badge(text, Tone::Warn, named.problems.join("\n"));
+    ui.badge(text, Tone::Warn, problems.join("\n"));
 }
 
 /// What a named state changes, beside its name

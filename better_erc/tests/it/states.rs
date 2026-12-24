@@ -157,7 +157,7 @@ fn a_named_state_is_chosen_with_its_voltages() {
     let [sleep] = snapshot.named_states() else {
         panic!("{:?}", snapshot.named_states());
     };
-    assert_eq!(sleep.problems, [""; 0]);
+    assert_eq!(sleep.problems(), [""; 0]);
     let state = workspace.choose_state(&name, "sleep").unwrap();
     assert_eq!(state.changed, set(&["supply:+3V3_SENS"]));
     let [graph] = view(&workspace).power().try_into().unwrap();
