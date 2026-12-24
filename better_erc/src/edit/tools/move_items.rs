@@ -187,7 +187,12 @@ fn what(hit: &Hit, on: &Surroundings<'_>) -> Result<(What, String), Fixed> {
     let selected = selected(&all, on.selection);
     let is_selected = selected.iter().any(|h| h.id.as_ref() == Some(&symbol));
     let ids: BTreeSet<ItemId> = match is_selected {
-        true => selected.into_iter().map(id_of).collect::<Result<_, _>>()?,
+        true => {
+            let units = other_units(&all, &symbol);
+            let taken = selected.into_iter().map(id_of);
+            let taken = taken.filter(|id| !id.as_ref().is_ok_and(|id| units.contains(id)));
+            taken.collect::<Result<_, _>>()?
+        }
         false => BTreeSet::from([symbol.clone()]),
     };
     let name = match ids.len() {
@@ -218,6 +223,18 @@ fn selected<'a>(all: &'a [Hit], selection: &BTreeSet<ItemRef>) -> Vec<&'a Hit> {
     whole
         .filter(|h| h.items.iter().any(|i| selection.contains(i)))
         .collect()
+}
+
+/// The other units of the part that `symbol` is a unit of. The selection names the part and not a unit, so a drag of one
+/// unit would take them along.
+fn other_units(all: &[Hit], symbol: &ItemId) -> BTreeSet<ItemId> {
+    let is_of_part = |h: &&Hit| matches!(h.target, Target::Part | Target::Field);
+    let of_parts = || all.iter().filter(is_of_part);
+    let own = of_parts().filter(|h| h.id.as_ref() == Some(symbol));
+    let part: BTreeSet<&ItemRef> = own.flat_map(|h| h.items.iter()).collect();
+    let units = of_parts().filter(|h| h.items.iter().any(|i| part.contains(i)));
+    let ids = units.filter_map(|h| h.id.clone());
+    ids.filter(|id| id != symbol).collect()
 }
 
 fn id_of(hit: &Hit) -> Result<ItemId, Fixed> {
@@ -343,6 +360,26 @@ mod tests {
         // A selected pin does not move its part with others
         let pin_and_part = ["p:b/R1.2", "p:b/R2"];
         assert_eq!(dragged(3, &pin_and_part), [moved("Move R2", &["r2"])]);
+    }
+
+    #[test]
+    fn a_drag_of_a_unit_leaves_the_other_units_of_its_part() {
+        let row = Row(vec![
+            hit(0, Target::Part, ("U1", "p:b/U1", "u1a")),
+            hit(1, Target::Pin, ("U1.2", "p:b/U1.2", "u1a")),
+            hit(2, Target::Part, ("U1", "p:b/U1", "u1b")),
+            hit(3, Target::Field, ("U1", "p:b/U1", "u1b")),
+            hit(4, Target::Part, ("R2", "p:b/R2", "r2")),
+        ]);
+        let dragged =
+            |place, on: &[&str]| does(&mut MoveTool::default(), &row, on, &drag(place));
+        assert_eq!(dragged(0, &["p:b/U1"]), [moved("Move U1", &["u1a"])]);
+        assert_eq!(dragged(1, &["p:b/U1"]), [moved("Move U1", &["u1a"])]);
+        assert_eq!(dragged(2, &["p:b/U1"]), [moved("Move U1", &["u1b"])]);
+        // The pointer is on none of the units, so all that is selected moves
+        let both = ["p:b/U1", "p:b/R2"];
+        let all = moved("Move 3 items", &["r2", "u1a", "u1b"]);
+        assert_eq!(dragged(4, &both), [all]);
     }
 
     #[test]
