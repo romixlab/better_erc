@@ -43,6 +43,28 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
 ```
 
+### `clk-5_known_parts`
+
+```text
+  warning    CLK-5 #sgx     U3.1 (NRST) on /NRST_X: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset
+                            net /NRST_X, pin U3.1
+                            fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
+```
+
+### `clk-5_other_functions`
+
+```text
+  warning    CLK-5 #637     U4.5 (~{HOLD}/~{RESET}/IO_{3}) on /FLASH_HOLD: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset
+                            net /FLASH_HOLD, pin U4.5
+                            fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
+  warning    CLK-5 #f3n     U3.5 (~{RESET}) on /FLASH_RST: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset
+                            net /FLASH_RST, pin U3.5
+                            fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
+  warning    CLK-5 #mds     U6.5 (~{HOLD}/~{RESET}/IO_{3}) on /SPI_HOLD: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset
+                            net /SPI_HOLD, pin U6.5
+                            fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
+```
+
 ### `clk-5_reset_pull_ups`
 
 <div class="berc-sheet" markdown>
@@ -59,6 +81,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
 ```
 
-CLK-5 also fires on the test schematics of other checks: `bkf-9_driven_while_off`, `boot-11_late_straps`, `boot-1_floating_boot_pin`, `boot-3_wrong_boot_level`, `boot-4_ignored_boot_pin`, `boot-5_no_bootloader_entry`, `boot-9_loaded_straps`, `clk-17_watchdog_wired_hard`, `conn-15_debug_pinouts`, `conn-18_supply_next_to_ground`, `conn-19_high_voltage_next_to_logic`, `dbg-17_swd_without_reset`, `dbg-20_stuck_bus`, `i2c-10_non_equal_pull_ups`, `i2c-1_bus_names`, `i2c-1_no_pull_ups`, `i2c-2_multiple_pull_ups`, `i2c-7_segments`, `i2c-9_non_standard_pull_ups`, `io-13_pulled_into_reset`, `leak-3_spare_pins`, `mem-4_flash_control_pins`, `mem-6_emmc_supply_and_reset`, `mux-4_reset_pin_as_gpio`, `pas-27_array_neighbours`, `test-6_bring_up_nets`.
+CLK-5 also fires on the test schematics of other checks: `bkf-9_driven_while_off`, `boot-3_wrong_boot_level`, `boot-5_no_bootloader_entry`, `clk-17_watchdog_wired_hard`, `conn-15_debug_pinouts`, `conn-18_supply_next_to_ground`, `conn-19_high_voltage_next_to_logic`, `dbg-17_swd_without_reset`, `dbg-20_stuck_bus`, `i2c-10_non_equal_pull_ups`, `i2c-1_bus_names`, `i2c-1_no_pull_ups`, `i2c-2_multiple_pull_ups`, `i2c-7_segments`, `i2c-9_non_standard_pull_ups`, `io-13_pulled_into_reset`, `mem-4_flash_control_pins`, `mem-6_emmc_supply_and_reset`, `pas-27_array_neighbours`, `test-6_bring_up_nets`.
 
 <!-- berc:generated-end -->

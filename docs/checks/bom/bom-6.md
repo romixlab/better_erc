@@ -26,6 +26,23 @@
 
 <!-- berc:generated (written by `just book`) -->
 
+## Test schematics
+
+Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-6` reports on it.
+
+### `bom-6_open_values`
+
+```text
+  error      BOM-6 #eh8     R3 and R7 are mounted with the placeholder value `0?` (also BOM-5)
+                            part R3, part R7
+                            Value = 0? (sch bom-6_open_values.kicad_sch)
+                            fix: decide the value, or make the part DNP
+  warning    BOM-6 #pbe     R1 and R2 are mounted with the placeholder value `0?`; the order code gets it built, the sheet still says that the value is open (also BOM-5)
+                            part R1, part R2
+                            Value = 0? (sch bom-6_open_values.kicad_sch)
+                            fix: decide the value, or make the part DNP
+```
+
 BOM-6 also fires on the test schematics of other checks: `bom-10_values`.
 
 <!-- berc:generated-end -->

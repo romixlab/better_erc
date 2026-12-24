@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist |
 
-**Data it needs:** graph, values.
+**Data it needs:** graph, values, part classes.
 
 <!-- berc:facts-end -->
 
@@ -46,6 +46,27 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: correct the MPN on the parts whose value was edited
 ```
 
-BOM-17 also fires on the test schematics of other checks: `pas-21_unrated_safety_capacitors`, `pas-30_ferrite_saturation`, `pas-34_beads_as_inductors`.
+### `bom-17_order_codes`
+
+```text
+  error      BOM-17 #vtj    MPNs C1608X5R0G476M080AC, CL10A476MQ8NZNE and GRM188R60G476ME15D carry 2 different values: 47u on C1, C2; 100u on C3
+                            part C1, part C2, part C3
+                            C1 Value = 47u (sch bom-17_order_codes.kicad_sch)
+                            C2 Value = 47u (sch bom-17_order_codes.kicad_sch)
+                            C3 Value = 100u (sch bom-17_order_codes.kicad_sch)
+                            fix: correct the MPN on the parts whose value was edited
+  error      BOM-17 #e6d    MPN TVS12A carries 2 different values: TVS12A on D4; TVS24A on D5
+                            part D4, part D5
+                            D4 Value = TVS12A (sch bom-17_order_codes.kicad_sch)
+                            D5 Value = TVS24A (sch bom-17_order_codes.kicad_sch)
+                            fix: correct the MPN on the parts whose value was edited
+  error      BOM-17 #q0g    MPN LDO33TEST carries 2 different values: LDO_1V8 on U2; LDO_3V3 on U1
+                            part U1, part U2
+                            U2 Value = LDO_1V8 (sch bom-17_order_codes.kicad_sch)
+                            U1 Value = LDO_3V3 (sch bom-17_order_codes.kicad_sch)
+                            fix: correct the MPN on the parts whose value was edited
+```
+
+BOM-17 also fires on the test schematics of other checks: `bom-23_order_codes_differ`, `bom-9_order_codes`, `pas-21_unrated_safety_capacitors`, `pas-30_ferrite_saturation`, `pas-34_beads_as_inductors`.
 
 <!-- berc:generated-end -->

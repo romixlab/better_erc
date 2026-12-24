@@ -30,6 +30,15 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only IO-6` reports on it.
 
+### `io-6_internal_pull_up`
+
+```text
+  warning    IO-6 #y25      U2.1 (ID) on /ID_B float and TP2 can touch the net: a touch sensor, it flips with a finger or ESD (also IO-1)
+                            net /ID_B, pin U2.1
+                            related: part TP2
+                            fix: a pull (10-100 kΩ) on the board side, and ESD protection where it leaves the enclosure
+```
+
 ### `io-6_touch_inputs`
 
 <div class="berc-sheet" markdown>

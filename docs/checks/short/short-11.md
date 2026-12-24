@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist (NET-7 for pins whose type the symbol gets wrong |
 
-**Data it needs:** graph, fitted parts.
+**Data it needs:** graph, part classes, fitted parts.
 
 <!-- berc:facts-end -->
 
@@ -32,6 +32,14 @@ Outputs that take turns are left out: each part has an output enable that a sign
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only SHORT-11` reports on it.
 
+### `short-11_no_rails`
+
+```text
+  error      SHORT-11 #wpe  /BUS: push-pull outputs U1.2 (Y), U2.2 (Y) drive one net
+                            net /BUS, part U1, part U2, pin U1.2, pin U2.2
+                            fix: make one open-drain or tri-state, combine through a gate, or separate them with a series resistor; an assembly option is DNP
+```
+
 ### `short-11_output_conflict`
 
 <div class="berc-sheet" markdown>
@@ -45,6 +53,20 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: make one open-drain or tri-state, combine through a gate, or separate them with a series resistor; an assembly option is DNP
 ```
 
-SHORT-11 also fires on the test schematics of other checks: `conn-15_debug_pinouts`, `eth-6_ref_clk_direction`, `name-4_uart_names`, `rail-1_unpowered_pins`.
+### `short-11_released_outputs`
+
+```text
+  error      SHORT-11 #2de  /BUS_Z: push-pull outputs U6.4 (Y), U9.4 (Y) drive one net
+                            net /BUS_Z, part U6, part U9, pin U6.4, pin U9.4
+                            fix: make one open-drain or tri-state, combine through a gate, or separate them with a series resistor; an assembly option is DNP
+  error      SHORT-11 #w8d  /MISO_2: push-pull outputs U4.4 (MISO), U5.4 (MISO) drive one net
+                            net /MISO_2, part U4, part U5, pin U4.4, pin U5.4
+                            fix: make one open-drain or tri-state, combine through a gate, or separate them with a series resistor; an assembly option is DNP
+  error      SHORT-11 #app  /MISO_3: push-pull outputs U10.4 (MISO), U11.4 (DOUT) drive one net
+                            net /MISO_3, part U10, part U11, pin U10.4, pin U11.4
+                            fix: make one open-drain or tri-state, combine through a gate, or separate them with a series resistor; an assembly option is DNP
+```
+
+SHORT-11 also fires on the test schematics of other checks: `bom-4_two_groups`, `conn-15_debug_pinouts`, `eth-6_ref_clk_direction`, `name-4_uart_names`, `rail-1_unpowered_pins`.
 
 <!-- berc:generated-end -->

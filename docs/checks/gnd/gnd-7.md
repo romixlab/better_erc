@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | easy, depends on NET-5 |
 
-**Data it needs:** graph, part classes, values, rails.
+**Data it needs:** graph, part classes, values, rails, signal following.
 
 <!-- berc:facts-end -->
 
@@ -67,6 +67,14 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net Chassis, part C2, part R1, pin J2.S1
                             related: net GND
                             fix: shield and case bond pins straight on GND at the connector, with several vias; a project that wants a series part waives this finding
+```
+
+### `gnd-7_isolated_shields`
+
+```text
+  warning    GND-7 #49a     /CAN_SHLD_B is joined to no signal ground: a floating shield does not shield and charges up until it arcs
+                            net /CAN_SHLD_B
+                            fix: join the chassis net to GND at one point, with a net tie or 0 Ω near the connectors
 ```
 
 GND-7 also fires on the test schematics of other checks: `conn-20_floating_frames`, `pas-21_unrated_safety_capacitors`, `ser-23_bus_ground`, `usb-4_shield`, `wire-14_ground_pin_not_ground`.

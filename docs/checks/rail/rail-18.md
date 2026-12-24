@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | easy, depends on NET-5 |
 
-**Data it needs:** graph, part classes, rails.
+**Data it needs:** graph, part classes, rails, pin roles.
 
 <!-- berc:facts-end -->
 
@@ -26,6 +26,14 @@
 
 <!-- berc:generated (written by `just book`) -->
 
+## Settings
+
+Set them in the project file under `[checks."RAIL-18"]`, or for one run with `--set RAIL-18.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `RAIL-18.internal_supply` | 4.5 V | a rail below this is under what a regulator's internal supply (VCC, INTVCC) makes, so the pin drives the rail |
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RAIL-18` reports on it.
@@ -41,6 +49,30 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      RAIL-18 #8qb   the outputs of J3 and U1 all drive /3V3_EXT: parallel regulators fight, the higher one takes the load
                             net /3V3_EXT, part J3, part U1
                             fix: one regulator for the current needed, a part made for paralleling with ballast, or ORing diodes when two sources are meant (PIN-12)
+```
+
+### `rail-18_external_vcc`
+
+```text
+  error      RAIL-18 #n9s   the outputs of U3 and U4 all drive +3V3: parallel regulators fight, the higher one takes the load
+                            net +3V3, part U3, part U4
+                            fix: one regulator for the current needed, a part made for paralleling with ballast, or ORing diodes when two sources are meant (PIN-12)
+```
+
+### `rail-18_internal_supply_low`
+
+```text
+  error      RAIL-18 #w8t   the internal supply of U3 is on +3V3, which U2 drives: it is at 3.3 V, below what such a supply makes, so the pin feeds the whole rail
+                            net +3V3, part U2, part U3
+                            internal_supply = 4.5 (derived RAIL-18 default)
+                            fix: only a capacitor on the pin, or an external supply in the range its datasheet allows
+  error      RAIL-18 #3va   the internal supplies of U6 and U7 all drive /+VCC_TIED: each regulates it for its own chip, and they fight
+                            net /+VCC_TIED, part U6, part U7
+                            fix: a net and a capacitor of its own for each internal supply pin
+  warning    RAIL-18 #c18   the internal supply of U5 is on /+VAUX, which U4 drives: its voltage is not known, and below the internal supply the pin feeds the whole rail
+                            net /+VAUX, part U4, part U5
+                            internal_supply = 4.5 (derived RAIL-18 default)
+                            fix: only a capacitor on the pin, or an external supply in the range its datasheet allows
 ```
 
 ### `rail-18_module_schematic`

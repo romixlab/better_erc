@@ -54,6 +54,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    LIB-19 #yvd    U2 pin 1 (NC) is hidden on the net of pin 3 (GND), which means something else: the sheet never shows that this pin is tied there
                             part U2, pin U2.1, pin U2.3
                             fix: draw the pin visibly in the symbol and wire it on the sheet; only pins of the same meaning (the grounds, the pad) may be grouped under one
+  warning    LIB-19 #hnn    U5 pin 7 (RESERVED) is hidden and connects to nothing
+                            part U5, pin U5.7
+                            fix: draw the pin visibly in the symbol and wire it on the sheet
+  warning    LIB-19 #de2    U5 pin 8 (VREF_OUT) is hidden and connects to nothing
+                            part U5, pin U5.8
+                            fix: draw the pin visibly in the symbol and wire it on the sheet
 ```
 
 LIB-19 also fires on the test schematics of other checks: `wire-10_hidden_power_pins`.

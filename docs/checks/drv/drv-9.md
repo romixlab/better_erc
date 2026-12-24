@@ -30,6 +30,15 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRV-9` reports on it.
 
+### `drv-9_relay_contacts`
+
+```text
+  error      DRV-9 #9kv     relay K1 is switched on /K1_RESET by Q2 with no flyback diode, TVS or RC: the coil's kick takes the switch into avalanche
+                            net /K1_RESET, part K1
+                            related: part Q2
+                            fix: a diode across the coil (cathode to the supply side), with a Zener in series for fast release; or a TVS where the driver has the headroom
+```
+
 ### `drv-9_relay_flyback`
 
 <div class="berc-sheet" markdown>

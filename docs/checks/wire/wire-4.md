@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
 
-**Data it needs:** schematic drawing.
+**Data it needs:** schematic drawing, part classes.
 
 <!-- berc:facts-end -->
 

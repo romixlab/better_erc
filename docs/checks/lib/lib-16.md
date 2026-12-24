@@ -52,6 +52,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: pick the footprint of the symbol's package, or make the pin and pad numbers match in the library; give an exposed pad a pin
 ```
 
-LIB-16 also fires on the test schematics of other checks: `lib-11_diode_polarity`.
+LIB-16 also fires on the test schematics of other checks: `lib-11_diode_polarity`, `lib-15_coupler_pads`.
 
 <!-- berc:generated-end -->

@@ -30,6 +30,15 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only MUX-1` reports on it.
 
+### `mux-1_controller_functions`
+
+```text
+  error      MUX-1 #zh4     net /ETH_TXD1: inputs meet with no output: nothing drives the line (U1.6 PC5, U3.2 TXD1)
+                            net /ETH_TXD1, part U1, part U3
+                            related: pin U1.6, pin U3.2
+                            fix: join an output to an input: TX to RX between UARTs, TXD to TXD at a CAN transceiver or Ethernet PHY
+```
+
 ### `mux-1_swapped_signals`
 
 <div class="berc-sheet" markdown>
@@ -56,6 +65,39 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: swap the connection, or rename the net if the name is the error
 ```
 
-MUX-1 also fires on the test schematics of other checks: `name-4_uart_names`, `ser-1_uart_not_crossed`, `ser-8_flow_control_not_crossed`, `short-12_pair_halves_tied`.
+### `mux-1_transceivers_and_hubs`
+
+```text
+  error      MUX-1 #kd5     net /CAN_B_RX: outputs of two parts meet: both drive the line (U4.4 PD1, U5.4 RXD)
+                            net /CAN_B_RX, part U4, part U5
+                            related: pin U4.4, pin U5.4
+                            fix: join an output to an input: TX to RX between UARTs, TXD to TXD at a CAN transceiver or Ethernet PHY
+  error      MUX-1 #mw9     net /CAN_B_TX: inputs meet with no output: nothing drives the line (U4.3 PD0, U5.1 TXD)
+                            net /CAN_B_TX, part U4, part U5
+                            related: pin U4.3, pin U5.1
+                            fix: join an output to an input: TX to RX between UARTs, TXD to TXD at a CAN transceiver or Ethernet PHY
+  error      MUX-1 #37d     net /USB_B_DM (D-) lands on U8.4 D+ (D+)
+                            net /USB_B_DM, part U8
+                            related: pin U8.4
+                            fix: swap the connection, or rename the net if the name is the error
+  error      MUX-1 #f85     net /USB_B_DP (D+) lands on U8.3 D- (D-)
+                            net /USB_B_DP, part U8
+                            related: pin U8.3
+                            fix: swap the connection, or rename the net if the name is the error
+  error      MUX-1 #8hx     net /USB_E_DM (D-) lands on U10.5 USBDP_DN3 (D+)
+                            net /USB_E_DM, part U10
+                            related: pin U10.5
+                            fix: swap the connection, or rename the net if the name is the error
+  error      MUX-1 #k5p     net /USB_F_DP (D+) lands on U10.1 USBDM_DN2 (D-)
+                            net /USB_F_DP, part U10
+                            related: pin U10.1
+                            fix: swap the connection, or rename the net if the name is the error
+  warning    MUX-1 #yqk     U6 has D+ and D- crossed (U6.2 USBDP_DN2 on /USB_A_DM, U6.1 USBDM_DN2 on /USB_A_DP): a setting of the part exchanges them, and until it is made the link does not work
+                            net /USB_A_DM, net /USB_A_DP, part U6
+                            related: pin U6.1, pin U6.2
+                            fix: swap the pair, or make the setting and note it on the sheet
+```
+
+MUX-1 also fires on the test schematics of other checks: `name-4_uart_names`, `ser-7_can_lines_crossed`, `short-12_pair_halves_tied`.
 
 <!-- berc:generated-end -->

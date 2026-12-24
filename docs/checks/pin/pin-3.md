@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | easy, depends on NET-5 |
 
-**Data it needs:** graph, part classes, rails.
+**Data it needs:** graph, part classes, rails, signal following.
 
 <!-- berc:facts-end -->
 
@@ -44,6 +44,15 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a current-limited load switch or eFuse per output (TPS2553, TPS25947 class) with its fault output read by the MCU, or a separate regulator for the outputs
 ```
 
+### `pin-3_shared_rail`
+
+```text
+  warning    PIN-3 #09v     J1.1 (Pin_1) and J2.1 (Pin_1) hand +3V3 out to the connectors directly: a short there pulls down the rail U2 run from
+                            net +3V3, pin J1.1, pin J2.1
+                            related: part U2
+                            fix: a current-limited load switch or eFuse per output (TPS2553, TPS25947 class) with its fault output read by the MCU, or a separate regulator for the outputs
+```
+
 ### `pin-3_unprotected_outputs`
 
 <div class="berc-sheet" markdown>
@@ -66,6 +75,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a current-limited load switch or eFuse per output (TPS2553, TPS25947 class) with its fault output read by the MCU, or a separate regulator for the outputs
 ```
 
-PIN-3 also fires on the test schematics of other checks: `bat-3_load_on_battery`, `bat-6_low_lockout`, `bkf-11_terminal_block`, `bkf-9_driven_while_off`, `conn-11_contact_current`, `dbg-13_card_without_warning`, `dbg-13_watched_input`, `mem-12_card_power`, `name-8_moving_rails`, `pin-10_polyfuse_hold`, `pin-12_joined_sources`, `pin-13_series_diode`, `rail-13_disabled_boost`, `rail-21_derated_output_caps`, `rail-26_slow_rectifiers`, `rail-9_usb_ports`, `rate-28_inductor_heating`, `seq-3_card_supply`, `seq-9_switched_supplies`, `wire-14_ground_pin_not_ground`.
+PIN-3 also fires on the test schematics of other checks: `bat-3_load_on_battery`, `bat-6_low_lockout`, `bkf-11_terminal_block`, `bkf-9_driven_while_off`, `conn-11_contact_current`, `dbg-13_card_without_warning`, `dbg-13_watched_input`, `mem-12_card_power`, `name-8_moving_rails`, `pin-10_polyfuse_hold`, `pin-12_joined_sources`, `pin-13_series_diode`, `rail-13_disabled_boost`, `rail-21_derated_output_caps`, `rail-26_slow_rectifiers`, `rail-5_power_through_parts`, `rail-9_usb_ports`, `rate-28_inductor_heating`, `seq-3_card_supply`, `seq-9_switched_supplies`, `short-3_branches`, `short-3_switched_supply`, `wire-14_ground_pin_not_ground`.
 
 <!-- berc:generated-end -->

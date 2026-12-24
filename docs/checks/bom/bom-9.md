@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | easy, depends on netlist |
 
-**Data it needs:** graph.
+**Data it needs:** graph, part classes.
 
 <!-- berc:facts-end -->
 
@@ -43,6 +43,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: fill in the value (and the MPN)
 ```
 
-BOM-9 also fires on the test schematics of other checks: `bom-10_values`.
+### `bom-9_order_codes`
+
+```text
+  error      BOM-9 #w27     Q3 has no value
+                            part Q3
+                            fix: fill in the value (and the MPN)
+  error      BOM-9 #11j     Q5 has no value
+                            part Q5
+                            fix: fill in the value (and the MPN)
+  warning    BOM-9 #eqs     R1 has no value: only the order code RC0402FR-0710KL says what is fitted
+                            part R1
+                            fix: fill in the value; for a part without one, its type (the order code)
+  suggestion BOM-9 #2g7     Q1 and Q2 have no value: only the order code CSD23382F4 says what is fitted
+                            part Q1, part Q2
+                            fix: fill in the value; for a part without one, its type (the order code)
+```
+
+BOM-9 also fires on the test schematics of other checks: `bom-10_values`, `drv-5_no_values`.
 
 <!-- berc:generated-end -->

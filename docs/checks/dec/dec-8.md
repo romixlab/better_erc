@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | easy, depends on NET-5 |
 
-**Data it needs:** graph, part classes, rails.
+**Data it needs:** graph, part classes, rails. **Folds in:** [`DEC-1`](dec-1.md).
 
 <!-- berc:facts-end -->
 
@@ -38,7 +38,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  warning    DEC-8 #t0v     +3V3_VDDA behind resistor R1 feeds 1 power pin and has no capacitor; C1 and C2 sit on the source side +3V3_DCDC
+  warning    DEC-8 #t0v     +3V3_VDDA behind resistor R1 feeds 1 power pin and has no capacitor; C1 and C2 sit on the source side +3V3_DCDC (also DEC-1)
                             net +3V3_VDDA, part R1
                             related: net +3V3_DCDC, part C1, part C2
                             fix: put the capacitors on the load side, at the pins

@@ -69,4 +69,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a pull-up (10 to 100 kΩ) to a rail that is up before the line is read
 ```
 
+RAIL-14 also fires on the test schematics of other checks: `logic-7_flags_and_coils`.
+
 <!-- berc:generated-end -->

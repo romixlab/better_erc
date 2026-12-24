@@ -94,6 +94,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 0402 isolated resistor arrays (Panasonic EXB class) where the routing allows; keep discrete parts where rework or precision matters
 ```
 
+### `bom-4_two_groups`
+
+```text
+  suggestion BOM-4 #x2k     2 groups of 10 kΩ 0402 resistors could be arrays; placement not checked (no layout): 4 (R1, R2, R3, R4) between U1 and /+3V3: 1 × 4-element 0402 array; 4 (R5, R6, R7, R8) between U2 and /+3V3: 1 × 4-element 0402 array
+                            net /+3V3, part R1, part R2, part R3, part R4, part R5, part R6, part R7, part R8
+                            related: part U1, part U2
+                            min_group = 4 (derived BOM-4 default)
+                            spread_max = 10 mm (derived BOM-4 default)
+                            fix: 0402 isolated resistor arrays (Panasonic EXB class) where the routing allows; keep discrete parts where rework or precision matters
+```
+
 BOM-4 also fires on the test schematics of other checks: `bom-19_odd_one_out`, `pas-18_resistors_in_sulfur`, `pas-19_resistor_ahead_of_clamp`.
 
 <!-- berc:generated-end -->

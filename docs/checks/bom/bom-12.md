@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on CFG-9, IMP-6 |
 
-**Data it needs:** graph, part classes, parts snapshot.
+**Data it needs:** graph, part classes, values, parts snapshot.
 
 <!-- berc:facts-end -->
 
@@ -120,11 +120,31 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             Mpn1.tolerance = 5 (partdb parts.lock.toml RC0402JR-074K7L tolerance (manual))
                             fix: correct the MPN to one of the part's value and tolerance
                             input in1:5357c46058823ed1
-  info       BOM-12 #qbe    C4: not checked: Mpn1 CL05A104KA5NNNC has no rated_voltage
+  info       BOM-12 #qbe    C4: not checked: Mpn1 CAP-0402-100N has no rated_voltage
                             part C4
                             fix: add the facts to the part source and run `berc parts refresh`
 ```
 
-BOM-12 also fires on the test schematics of other checks: `bom-15_lifecycle`, `bom-21_mpn_makers`, `lib-8_chip_pads`, `pas-30_ferrite_saturation`, `pas-39_thermal_ageing`, `rate-26_electrolytic_life`, `rate-3_shunt_power`.
+### `bom-12_order_codes`
+
+```text
+  error      BOM-12 #j0y    C1: Voltage states 50 V, the lowest rating of its MPNs is 25 V (Mpn1 CL05A104KA5NNNC): write Voltage 25V
+                            part C1, item C1 Voltage
+                            Voltage = 50V (sch bom-12_order_codes.kicad_sch)
+                            Mpn1.rated_voltage = 25 (datasheet Samsung Electro-Mechanics, Multilayer Ceramic Capacitors catalog (Jan 2024), Part Numbering, p. 6-8)
+                            drawing.fields.rating_rounding_max = 1 (derived BOM-12 default)
+                            fix: write the Voltage field as the finding says, or change the MPNs; the field states the worst of them
+                            input in1:05e688764a50a520
+  error      BOM-12 #6dp    R2 Mpn1 RT0603FRE0710KL: ±1 %, Tolerance asks ±0.1 %
+                            part R2, item R2 Mpn1
+                            R2.Value = 10000 (sch bom-12_order_codes.kicad_sch)
+                            Mpn1.resistance = 10000 (partdb parts.lock.toml RT0603FRE0710KL resistance (manual))
+                            R2.Tolerance = 0.1% (sch bom-12_order_codes.kicad_sch)
+                            Mpn1.tolerance = 1 (datasheet Yageo data sheet: Thin film chip resistors RT series, product specification V.17 (12 Feb 2026), p. 2)
+                            fix: correct the MPN to one of the part's value and tolerance
+                            input in1:558008421553fa35
+```
+
+BOM-12 also fires on the test schematics of other checks: `bom-15_lifecycle`, `bom-21_mpn_makers`, `lib-8_chip_pads`, `pas-39_thermal_ageing`, `rate-26_electrolytic_life`, `rate-3_shunt_power`.
 
 <!-- berc:generated-end -->

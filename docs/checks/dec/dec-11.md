@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-done">●</span> done | easy, depends on IMP-6, NET-5 |
 
-**Data it needs:** graph, part classes, rails, values.
+**Data it needs:** graph, part classes, rails, values, pin roles.
 
 <!-- berc:facts-end -->
 
@@ -56,6 +56,28 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: several of one value, or a graded set (10 µF, 2.2 µF, 470 nF, 100 nF); for fast rails a PDN target and a simulation
 ```
 
-DEC-11 also fires on the test schematics of other checks: `bom-19_odd_one_out`, `bom-2_second_ratings`, `conn-13_mirrored_mezzanine`, `conn-21_swapped_signals`, `dec-2_too_little_on_a_rail`, `dec-7_regulator_caps`, `draw-15_distant_decoupling`, `i2c-1_pull_ups_on_linked_board`, `i2c-5_same_address_on_linked_board`, `pas-11_class_3_capacitors`, `pas-17_stiff_capacitors`, `pas-35_undamped_beads`, `rate-1_capacitor_voltage`, `short-5_fixture_short`, `usb-5_device_bulk`.
+### `dec-11_external_vcc`
+
+```text
+  suggestion DEC-11 #vna    +5V: 10 nF (C1) next to 10 µF (C2), 1000× apart with no value in between: an anti-resonance peak
+                            net +5V, part C1, part C2
+                            max_ratio = 10 (derived DEC-11 default)
+                            fix: several of one value, or a graded set (10 µF, 2.2 µF, 470 nF, 100 nF); for fast rails a PDN target and a simulation
+```
+
+### `dec-11_one_habit`
+
+```text
+  suggestion DEC-11 #stb    2 rails have 10 nF next to 10 µF, 1000× apart with no value in between: an anti-resonance peak on +1V0, +1V2
+                            net +1V0, net +1V2, part C1, part C2, part C3, part C4
+                            max_ratio = 10 (derived DEC-11 default)
+                            fix: several of one value, or a graded set (10 µF, 2.2 µF, 470 nF, 100 nF); for fast rails a PDN target and a simulation
+  suggestion DEC-11 #zdj    +1V8: 470 pF (C7) next to 1 µF (C8), 2128× apart with no value in between: an anti-resonance peak
+                            net +1V8, part C7, part C8
+                            max_ratio = 10 (derived DEC-11 default)
+                            fix: several of one value, or a graded set (10 µF, 2.2 µF, 470 nF, 100 nF); for fast rails a PDN target and a simulation
+```
+
+DEC-11 also fires on the test schematics of other checks: `bom-19_odd_one_out`, `dec-2_too_little_on_a_rail`, `dec-7_regulator_caps`, `draw-15_distant_decoupling`, `i2c-1_pull_ups_on_linked_board`, `i2c-5_same_address_on_linked_board`, `pas-11_class_3_capacitors`, `pas-17_stiff_capacitors`, `pas-35_undamped_beads`, `short-5_fixture_short`, `usb-5_device_bulk`.
 
 <!-- berc:generated-end -->

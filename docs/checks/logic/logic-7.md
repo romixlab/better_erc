@@ -60,6 +60,23 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a pull-up to the receiver's rail, sized per IO-17
 ```
 
+### `logic-7_flags_and_coils`
+
+```text
+  error      LOGIC-7 #51x   /LEVEL is driven only by open-emitter output U4.1 and has no pull-down: it floats when released
+                            net /LEVEL, part U4
+                            related: pin U4.1
+                            fix: a pull-down to ground
+  error      LOGIC-7 #9fm   /PG_B is driven only by open-collector (open-drain) output U2.3 and has no pull-up: it floats when released
+                            net /PG_B, part U2
+                            related: pin U2.3
+                            fix: a pull-up to the receiver's rail, sized per IO-17
+  error      LOGIC-7 #9k7   /SENSE is driven only by open-collector (open-drain) output U3.6 and has no pull-up: it floats when released
+                            net /SENSE, part U3
+                            related: pin U3.6
+                            fix: a pull-up to the receiver's rail, sized per IO-17
+```
+
 ### `logic-7_mcu_open_drain_receiver`
 
 <div class="berc-sheet" markdown>
@@ -92,6 +109,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a pull-up to the receiver's rail, sized per IO-17
 ```
 
-LOGIC-7 also fires on the test schematics of other checks: `conn-15_debug_pinouts`, `conn-19_high_voltage_next_to_logic`, `dbg-5_silent_flags`, `dbg-8_open_drain_pull_ups`, `drv-9_relay_flyback`, `io-13_pulled_into_reset`, `io-15_no_connect_flag`, `io-15_open_drain_flags`, `io-8_fet_switched_pull`, `io-8_internal_pulls`, `io-8_switched_pull`, `rail-14_power_good_pull_ups`, `rate-18_load_current`.
+LOGIC-7 also fires on the test schematics of other checks: `conn-15_debug_pinouts`, `conn-19_high_voltage_next_to_logic`, `dbg-8_open_drain_pull_ups`, `io-13_pulled_into_reset`, `io-15_internal_pull_ups`, `io-15_no_connect_flag`, `io-15_open_drain_flags`, `io-8_fet_switched_pull`, `io-8_internal_pulls`, `io-8_switched_pull`, `rail-14_power_good_pull_ups`.
 
 <!-- berc:generated-end -->

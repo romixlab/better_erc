@@ -57,8 +57,8 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             MM5Z3V6T1G zener voltage = 3.6 V (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
                             fix: keep the MPNs that fit the circuit and take the others off the part; a difference that a variant wants belongs in the variant's own fields
                             input in1:e536599824b8d467
-  warning    BOM-23 #01d    the MPNs of D3 are not the same part: stand-off voltage 58 V (SMAJ58CA) and 36 V (SMAJ36CA)
-                            part D3
+  warning    BOM-23 #kyf    the MPNs of D3 and D6 are not the same part: stand-off voltage 58 V (SMAJ58CA) and 36 V (SMAJ36CA)
+                            part D3, part D6
                             SMAJ58CA stand-off voltage = 58 V (partdb builtin:littelfuse/smaj.toml SMAJ)
                             SMAJ36CA stand-off voltage = 36 V (partdb builtin:littelfuse/smaj.toml SMAJ)
                             fix: keep the MPNs that fit the circuit and take the others off the part; a difference that a variant wants belongs in the variant's own fields

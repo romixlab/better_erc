@@ -70,4 +70,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:8f61d7a2cd72c3ea
 ```
 
+### `lib-11_swapped_names`
+
+```text
+  error      LIB-11 #wkc    D3 and D4 on footprint Fixture:D_SOD-523: the cathode bar on the silkscreen is at pad 1, which is the anode in the symbol
+                            part D3, part D4
+                            cathode bar = pad 1 (pcb lib-11_swapped_names.kicad_pcb)
+                            fix: compare the symbol's pin names and drawing with the datasheet: give the cathode the number of the pad at the bar, then check the nets on both pins
+                            input in1:c6fcd854763c81d5
+  warning    LIB-11 #e8r    D1 and D2 on footprint Fixture:D_SOD-523: the cathode bar on the silkscreen is at pad 1, which is the anode in the symbol; the part itself blocks to ground, as mounted: the symbol names its pins the wrong way round
+                            part D1, part D2
+                            cathode bar = pad 1 (pcb lib-11_swapped_names.kicad_pcb)
+                            fix: compare the symbol's pin names and drawing with the datasheet: give the cathode the number of the pad at the bar, then check the nets on both pins
+                            input in1:c6fcd854763c81d5
+```
+
 <!-- berc:generated-end -->

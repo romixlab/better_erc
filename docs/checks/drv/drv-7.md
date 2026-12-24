@@ -38,7 +38,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  warning    DRV-7 #etg     switching node /SW of U3 has no RC snubber to ground or a rail, not even a footprint
+  suggestion DRV-7 #etg     switching node /SW of U3 has no RC snubber to ground or a rail, not even a footprint
                             net /SW, part U3
                             fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
 ```
@@ -54,8 +54,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-7 #ssa     switching node /PHASE_A of Q1 and Q2 has no RC snubber to ground or a rail, not even a footprint
                             net /PHASE_A, part Q1, part Q2
                             fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
-  warning    DRV-7 #eet     switching node /SW1 of U1 has no RC snubber to ground or a rail, not even a footprint
+  suggestion DRV-7 #eet     switching node /SW1 of U1 has no RC snubber to ground or a rail, not even a footprint
                             net /SW1, part U1
+                            fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
+```
+
+### `drv-7_integrated_switches`
+
+```text
+  warning    DRV-7 #bk1     switching node /SW_BIG of Q1, Q2 and U2 has no RC snubber to ground or a rail, not even a footprint
+                            net /SW_BIG, part Q1, part Q2, part U2
+                            fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
+  warning    DRV-7 #36m     switching node /SW_DIODE of U4 has no RC snubber to ground or a rail, not even a footprint
+                            net /SW_DIODE, part U4
+                            fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
+  suggestion DRV-7 #9cb     switching node /SW_SMALL of U1 has no RC snubber to ground or a rail, not even a footprint
+                            net /SW_SMALL, part U1
                             fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
 ```
 

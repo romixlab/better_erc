@@ -40,6 +40,23 @@ Set them in the project file under `[checks."ANA-26"]`, or for one run with `--s
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only ANA-26` reports on it.
 
+### `ana-26_divided_signals`
+
+```text
+  error      ANA-26 #khv    U1.1 (NO) sees 6 V through R3 and R4 from +12V, GND, beyond U1's supply 0 V to 3.3 V (+3V3, GND): its ESD diode to the positive supply conducts, back-powers that rail and lets the signal leak into the other channels
+                            net /HALF, part U1, pin U1.1
+                            related: net +3V3, net +12V, net GND, part R3, part R4
+                            voltage of +12V = 12 V (derived voltage from the net name)
+                            margin = 300 mV (derived ANA-26 default)
+                            fix: keep the signal within the switch's supply: a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch
+  error      ANA-26 #7gt    U2.1 (NO) sees 12 V through R5 from +12V, beyond U2's supply 0 V to 3.3 V (+3V3, GND): its ESD diode to the positive supply conducts, back-powers that rail and lets the signal leak into the other channels
+                            net /TENTH_OPEN, part U2, pin U2.1
+                            related: net +3V3, net +12V, net GND, part R5
+                            voltage of +12V = 12 V (derived voltage from the net name)
+                            margin = 300 mV (derived ANA-26 default)
+                            fix: keep the signal within the switch's supply: a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch
+```
+
 ### `ana-26_switch_supply`
 
 <div class="berc-sheet" markdown>

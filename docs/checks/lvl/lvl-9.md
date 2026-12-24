@@ -44,4 +44,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: gates to the lower rail, sources on the lower side, drains on the higher side
 ```
 
+### `lvl-9_line_switches`
+
+```text
+  error      LVL-9 #pjp     shifter Q6 and Q7 between /I2C_C and /I2C_C_FAR: the gate +5V (5 V) is above the low side's rail +3V3 (3.3 V): the FETs never open and the low side follows the high side up
+                            net +5V, part Q6, part Q7
+                            related: net +3V3
+                            fix: gates to the lower rail, sources on the lower side, drains on the higher side
+  error      LVL-9 #cq1     shifter Q4 and Q5 between /I2C_B and /I2C_B_FAR: the gate /EN_B is no rail
+                            net /EN_B, part Q4, part Q5
+                            fix: gates to the lower rail, sources on the lower side, drains on the higher side
+  error      LVL-9 #xq5     shifter Q8 and Q9 between /I2C_D and /I2C_D_FAR: the gate GND is no rail
+                            net GND, part Q8, part Q9
+                            fix: gates to the lower rail, sources on the lower side, drains on the higher side
+```
+
 <!-- berc:generated-end -->

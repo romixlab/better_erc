@@ -46,6 +46,20 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: run `berc parts refresh` and commit parts.lock.toml
 ```
 
+### `bom-20_second_sources`
+
+```text
+  warning    BOM-20 #8rn    MPNs CRCW040210K0FKED, ERJ-2RKF1002X and RC0402FR-0710KL on R1 are not in the parts snapshot: their facts and footprint reviews are not checked
+                            part R1
+                            fix: run `berc parts refresh` and commit parts.lock.toml
+  warning    BOM-20 #2kv    MPN ERJ-2RKF1001X on R2, R3 is not in the parts snapshot: its facts and footprint reviews are not checked
+                            part R2, part R3
+                            fix: run `berc parts refresh` and commit parts.lock.toml
+  warning    BOM-20 #yas    MPN RC0402FR-071KL on R2, R3, R4 is not in the parts snapshot: its facts and footprint reviews are not checked
+                            part R2, part R3, part R4
+                            fix: run `berc parts refresh` and commit parts.lock.toml
+```
+
 BOM-20 also fires on the test schematics of other checks: `pas-30_ferrite_saturation`, `pas-39_thermal_ageing`, `rate-26_electrolytic_life`.
 
 <!-- berc:generated-end -->

@@ -26,6 +26,6 @@
 
 <!-- berc:generated (written by `just book`) -->
 
-BOM-5 also fires on the test schematics of other checks: `bom-10_values`.
+BOM-5 also fires on the test schematics of other checks: `bom-10_values`, `bom-6_open_values`.
 
 <!-- berc:generated-end -->

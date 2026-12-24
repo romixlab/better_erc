@@ -46,21 +46,9 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  suggestion LAY-7 #1eg     test point TP1 is on SWCLK, but no silk text at it says so
-                            part TP1
-                            related: net /SWCLK
-                            fix: print the net name beside the test point; the text variable ${NET_NAME(1)} on the footprint's silk keeps it in step with the schematic
-  suggestion LAY-7 #cyk     test point TP10 is on MOTOR_CTRL, but no silk text at it says so
-                            part TP10
-                            related: net /MOTOR_CTRL
-                            fix: print the net name beside the test point; the text variable ${NET_NAME(1)} on the footprint's silk keeps it in step with the schematic
-  suggestion LAY-7 #2s9     test point TP4 is on VBUS, but no silk text at it says so
-                            part TP4
-                            related: net /VBUS
-                            fix: print the net name beside the test point; the text variable ${NET_NAME(1)} on the footprint's silk keeps it in step with the schematic
-  suggestion LAY-7 #an4     test point TP7 is on BOOT0, but no silk text at it says so
-                            part TP7
-                            related: net /BOOT0
+  suggestion LAY-7 #p84     4 test points have no silk text at them that names their net: TP1 (SWCLK), TP4 (VBUS), TP7 (BOOT0) and TP10 (MOTOR_CTRL)
+                            part TP1, part TP4, part TP7, part TP10
+                            related: net /BOOT0, net /MOTOR_CTRL, net /SWCLK, net /VBUS
                             fix: print the net name beside the test point; the text variable ${NET_NAME(1)} on the footprint's silk keeps it in step with the schematic
 ```
 
