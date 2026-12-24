@@ -25,6 +25,7 @@ mod drv_8;
 pub(crate) mod drv_9;
 mod drv_driver;
 pub(crate) mod drv_gate;
+mod relay_coil;
 
 use crate::Ctx;
 use erc_analysis::graph::{net_pins, series_paths};
@@ -163,15 +164,19 @@ fn load_path(cx: &Ctx, pin: PinId) -> bool {
 /// control pin (a fan's PWM input) switches no load current and is left out. A switched pin is clamped by a
 /// suppressor ([`suppressors`]) to another pin of the load, across the transistor to its other main terminal, or to
 /// a rail or ground; by an IC switch whose pin named `COM` sits on another pin of the load (a ULN2003's internal
-/// diodes).
+/// diodes). Of a relay whose coil pins are known ([`relay_coil::coil_pins`]) only those are looked at: a transistor, a
+/// transceiver or a mux on a contact switches no coil.
 pub(crate) fn unclamped(cx: &Ctx, load: PartId, ics: bool) -> Vec<(NetId, BTreeSet<PartId>)> {
     let b = cx.board();
     let power = cx.power();
+    let coil = (cx.classes().get(load) == PartClass::Relay)
+        .then(|| relay_coil::coil_pins(cx, load))
+        .flatten();
     let load_nets: BTreeSet<NetId> = b
         .part(load)
         .pins
         .iter()
-        .filter(|p| load_path(cx, **p))
+        .filter(|p| load_path(cx, **p) && coil.as_ref().is_none_or(|c| c.contains(p)))
         .filter_map(|p| b.pin(*p).net)
         .collect();
     let mut out = Vec::new();
