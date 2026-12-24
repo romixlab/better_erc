@@ -1,4 +1,4 @@
-//! `BOM-22` Maker field (`MfgN`) without the MPN field it belongs beside
+//! `BOM-22` Maker field without its MPN field
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

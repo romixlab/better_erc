@@ -1,4 +1,4 @@
-# `MUX-1` SCL goes to a pin named SCL, MISO to MISO etc
+# `MUX-1` Bus signal on a pin named for another signal
 
 <!-- berc:facts (written by `just book`) -->
 

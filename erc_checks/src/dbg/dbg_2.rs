@@ -1,4 +1,4 @@
-//! `DBG-2` No series resistors on an obvious debug header (e.g. SWD)
+//! `DBG-2` No series resistors on a debug header
 
 use super::{named_pins, programmable};
 use crate::meta::*;

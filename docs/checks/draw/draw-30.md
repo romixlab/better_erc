@@ -1,4 +1,4 @@
-# `DRAW-30` Several power or ground symbols of one rail on one pin group of a part, instead of the pins wired together to one symbol
+# `DRAW-30` Several power symbols of one rail on one pin group
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `DBG-13` No early power-fail signal on a board that writes storage (SD, eMMC, flash)
+//! `DBG-13` No early power-fail signal on a board that writes storage
 
 use super::power_paths::{carries, supply};
 use crate::mem::{card_parts, line_nets, sd_pins_of};

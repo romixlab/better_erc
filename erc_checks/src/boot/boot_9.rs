@@ -1,4 +1,4 @@
-//! `BOOT-9` Strapping pin shared with a peripheral signal without a series resistor
+//! `BOOT-9` Strapping pin shared with a signal, no series resistor
 
 use super::boot_pins::{Level, level, role_source, with_role};
 use crate::meta::*;

@@ -1,4 +1,4 @@
-# `SEQ-7` Multi-rail part whose datasheet orders its supplies, with nothing enforcing the order
+# `SEQ-7` Supply order of a multi-rail part not enforced
 
 <!-- berc:facts (written by `just book`) -->
 

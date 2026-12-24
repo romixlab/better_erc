@@ -1,4 +1,4 @@
-//! `ANA-4` Current sense resistor straight to ground or power: suggest net ties
+//! `ANA-4` Current sense resistor straight to ground or power
 
 use super::{sense_pairs, shunts};
 use crate::meta::*;

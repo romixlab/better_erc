@@ -1,4 +1,4 @@
-//! `LVL-12` Level shifter direction pin floating, or fixed against the signal's direction
+//! `LVL-12` Level shifter direction pin floating or set wrong
 
 use super::control_pins::{
     Control, always_on, control, fixed_level, held_text, may_be_open, open_source,

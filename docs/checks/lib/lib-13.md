@@ -1,4 +1,4 @@
-# `LIB-13` Units of one part disagree
+# `LIB-13` Units of one symbol disagree on footprint, value or power
 
 <!-- berc:facts (written by `just book`) -->
 

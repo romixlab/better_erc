@@ -1,4 +1,4 @@
-# `LVL-5` Bidirectional level shifter used for unidirectional signals
+# `LVL-5` Bidirectional level shifter on unidirectional signals
 
 <!-- berc:facts (written by `just book`) -->
 

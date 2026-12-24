@@ -2,7 +2,7 @@
 //! tier), has its detail page section, declares overlaps the catalogue marks with `≈`, and `list` reports every
 //! other catalogue id as planned.
 
-use erc_checks::catalogue::{catalogue, detail, needs_text};
+use erc_checks::catalogue::{Catalogue, TITLE_MAX, catalogue, detail, needs_text};
 use erc_checks::{CheckState, check, list, registered};
 use std::collections::BTreeSet;
 
@@ -51,7 +51,7 @@ fn registered_checks_match_the_catalogue() {
             }
             let marked = |a: &str, b: &str| {
                 cat.entry(a)
-                    .is_some_and(|x| x.title.contains(&format!("≈ {b}")))
+                    .is_some_and(|x| x.similar.iter().any(|s| s == b))
             };
             if !(marked(m.id, o) || marked(o, m.id)) {
                 wrong.push(format!(
@@ -67,6 +67,57 @@ fn registered_checks_match_the_catalogue() {
             }
         }
     }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// The checks whose title is longer than [`TITLE_MAX`], each with its length and title
+fn long_titles(cat: &Catalogue) -> Vec<String> {
+    cat.entries
+        .iter()
+        .map(|e| (e, e.title.chars().count()))
+        .filter(|(_, length)| *length > TITLE_MAX)
+        .map(|(e, length)| format!("{}: {length} characters: {}", e.id, e.title))
+        .collect()
+}
+
+#[test]
+fn titles_are_short() {
+    let long = long_titles(catalogue());
+    assert!(
+        long.is_empty(),
+        "titles over {TITLE_MAX} characters in docs/checks.md; the rest belongs on the check's page:\n{}",
+        long.join("\n")
+    );
+}
+
+/// The limit counts characters, not bytes, without the `≈` marks, and names the check that breaks it
+#[test]
+fn a_long_title_is_named() {
+    let line = |number: usize, title: &str| {
+        format!(
+            "- <a id=\"i2c-{number}\"></a>🛑 `I2C-{number}` {title} ≈ I2C-9 · impl: easy (NET-4) · [📖](checks/i2c/i2c-{number}.md)\n"
+        )
+    };
+    let text = line(1, &"Ω".repeat(TITLE_MAX)) + &line(2, &"Ω".repeat(TITLE_MAX + 1));
+    let long = long_titles(&Catalogue::parse(&text));
+    assert_eq!(long.len(), 1, "{long:?}");
+    assert!(long[0].starts_with("I2C-2: 61 characters"), "{long:?}");
+}
+
+/// The heading of a check's page is its catalogue title
+#[test]
+fn page_headings_are_the_titles() {
+    let wrong: Vec<String> = catalogue()
+        .entries
+        .iter()
+        .filter_map(|e| {
+            let page = detail(&e.id).unwrap_or_default();
+            let heading = page.lines().next().unwrap_or_default();
+            let title = format!("# `{}` {}", e.id, e.title);
+            (heading != title)
+                .then(|| format!("{heading:?} on the page, {title:?} in the catalogue"))
+        })
+        .collect();
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 

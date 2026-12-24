@@ -1,4 +1,4 @@
-//! `BOOT-2` Strapping pin shared with a signal that another device may drive at reset
+//! `BOOT-2` Strapping pin that another device may drive at reset
 
 use super::boot_9::{How, Strap, line, loses, straps};
 use super::boot_pins::with_role;

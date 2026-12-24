@@ -1,4 +1,4 @@
-# `RAIL-17` Regulator configuration pins floating where the datasheet says tie them
+# `RAIL-17` Regulator configuration pin floating
 
 <!-- berc:facts (written by `just book`) -->
 

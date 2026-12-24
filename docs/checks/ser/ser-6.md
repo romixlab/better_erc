@@ -1,4 +1,4 @@
-# `SER-6` Not the whole bus is connected to a device
+# `SER-6` Device not connected to the whole bus
 
 <!-- berc:facts (written by `just book`) -->
 

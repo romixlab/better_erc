@@ -1,4 +1,4 @@
-//! `DBG-17` SWD header without NRST (and SWO): the probe cannot reset a stuck target or trace
+//! `DBG-17` SWD header without NRST or SWO
 
 use super::{pin_reach, pins_with, programmable};
 use crate::meta::*;

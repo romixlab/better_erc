@@ -1,4 +1,4 @@
-//! `DRAW-9` Text overlapping other text, a symbol body or a wire (fields, labels, notes)
+//! `DRAW-9` Text overlaps other text, a symbol or a wire
 
 use super::overlap::{bare, finding};
 use crate::meta::*;

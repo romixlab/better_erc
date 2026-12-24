@@ -1,4 +1,4 @@
-# `DBG-21` JTAG pulls: TCK without a pull-down, TMS and TDI without pull-ups, nTRST floating
+# `DBG-21` JTAG pull missing on TCK, TMS, TDI or nTRST
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `PAS-19` Thin-film or small thick-film resistor where pulses or ESD arrive
+# `PAS-19` Thin-film or small resistor where pulses or ESD arrive
 
 <!-- berc:facts (written by `just book`) -->
 

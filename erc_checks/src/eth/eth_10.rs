@@ -1,4 +1,4 @@
-//! `ETH-10` PoE powered device without isolation or without its classification or detection resistor
+//! `ETH-10` PoE device without isolation or a classification resistor
 
 use super::eth_ports::{carries_supply, joined, may_be_driven};
 use super::eth_straps::datasheet;

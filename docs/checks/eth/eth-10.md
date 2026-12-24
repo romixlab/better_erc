@@ -1,4 +1,4 @@
-# `ETH-10` PoE PD without isolation or classification resistor
+# `ETH-10` PoE device without isolation or a classification resistor
 
 <!-- berc:facts (written by `just book`) -->
 

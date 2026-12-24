@@ -1,4 +1,4 @@
-//! `MUX-5` Debug pins (SWDIO, SWCLK, JTAG) reused as GPIO
+//! `MUX-5` Debug pins reused as GPIO
 
 use super::mux_pins::{reached, shown};
 use crate::dbg::debug_pins::{DebugLine, DebugPort};

@@ -1,4 +1,4 @@
-//! `ETH-8` MDI pair polarity or pair order against the jack's pinout
+//! `ETH-8` MDI pair polarity or order wrong at the jack
 
 use super::eth_ports::joined;
 use super::eth_straps::datasheet;

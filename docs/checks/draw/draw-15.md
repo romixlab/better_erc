@@ -1,4 +1,4 @@
-# `DRAW-15` Decoupling capacitor drawn far from the power pin it serves, or on another sheet ≈ LAY-17
+# `DRAW-15` Decoupling capacitor drawn far from its power pin
 
 <!-- berc:facts (written by `just book`) -->
 

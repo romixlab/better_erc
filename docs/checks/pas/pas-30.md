@@ -1,4 +1,4 @@
-# `PAS-30` Ferrite-core inductor whose saturation current is below the converter's current limit
+# `PAS-30` Ferrite-core inductor saturates below the current limit
 
 <!-- berc:facts (written by `just book`) -->
 

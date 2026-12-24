@@ -1,4 +1,4 @@
-//! `BOOT-11` Strapping pin that settles only after the reset releases
+//! `BOOT-11` Strapping pin settles only after the reset releases
 
 use super::boot_pins::{role_source, with_role};
 use crate::drv::drv_21_rest::{Network, Rest};

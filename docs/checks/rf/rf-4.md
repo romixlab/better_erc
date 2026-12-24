@@ -1,4 +1,4 @@
-# `RF-4` Suggest an inline RF test connector
+# `RF-4` No inline RF test connector
 
 <!-- berc:facts (written by `just book`) -->
 

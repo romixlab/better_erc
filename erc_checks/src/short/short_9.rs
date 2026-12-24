@@ -1,4 +1,4 @@
-//! `SHORT-9` Power to ground through a forward-biased diode or a MOSFET body diode
+//! `SHORT-9` Power to ground through a forward-biased diode
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

@@ -1,4 +1,4 @@
-# `RAIL-13` Boost converter output not isolated when disabled
+# `RAIL-13` Boost converter passes its input through when disabled
 
 <!-- berc:facts (written by `just book`) -->
 

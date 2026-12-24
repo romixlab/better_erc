@@ -1,4 +1,4 @@
-//! `RF-6` Radio crystal or TCXO tolerance looser than the radio requires
+//! `RF-6` Crystal or TCXO tolerance too loose for the radio
 
 use crate::clk::clk_accuracy::{Owner, inaccurate};
 use crate::meta::*;

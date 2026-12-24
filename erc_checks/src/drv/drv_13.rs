@@ -1,4 +1,4 @@
-//! `DRV-13` Low-side switch under a load whose signals are ground-referenced elsewhere
+//! `DRV-13` Low-side switch under a load with ground-referenced signals
 
 use super::designators;
 use crate::meta::*;

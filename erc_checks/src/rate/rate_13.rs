@@ -1,4 +1,4 @@
-//! `RATE-13` Diode current or reverse voltage
+//! `RATE-13` Diode current or reverse voltage above its rating
 
 use super::diode_source::{
     Channels, Toward, Worst, about, behind, drops_nothing, is_tvs, no_active_part, rail_facts,

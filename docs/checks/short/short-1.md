@@ -1,4 +1,4 @@
-# `SHORT-1` Net shunting a known part
+# `SHORT-1` Net shorts out a part
 
 <!-- berc:facts (written by `just book`) -->
 

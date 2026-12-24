@@ -1,4 +1,4 @@
-# `BKF-2` General case: IO across two power domains
+# `BKF-2` Line between two power domains feeds the one that is off
 
 <!-- berc:facts (written by `just book`) -->
 

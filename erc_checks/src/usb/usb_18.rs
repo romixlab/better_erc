@@ -1,4 +1,4 @@
-//! `USB-18` CC or SBU protection that clamps in range or adds too much capacitance
+//! `USB-18` CC or SBU protection clamps in range or loads the line
 
 use super::usb_vbus_ports::{PD_VBUS_MAX, PortVbus, VBUS_MAX, cc_controllers, port_vbus};
 use super::{cc_path, connected, type_c, vbus_nets};

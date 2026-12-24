@@ -1,4 +1,4 @@
-//! `SER-21` USB-UART bridge RTS and DTR wired to boot and reset, or deliberately not
+//! `SER-21` USB-UART bridge RTS/DTR drives reset directly, or is unused
 
 use crate::boot::boot_6_rom::{RomPort, rom_ports};
 use crate::meta::*;

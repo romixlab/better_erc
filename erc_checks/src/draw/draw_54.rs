@@ -1,4 +1,4 @@
-//! `DRAW-54` Part placed far from the other parts of its nets
+//! `DRAW-54` Part far from the other parts of its nets
 
 use super::links::{placed, symbol_item};
 use super::{location, sheet_subject};

@@ -1,4 +1,4 @@
-//! `DRAW-29` Pin joined directly to another pin, with no wire between them
+//! `DRAW-29` Pin joined directly to another pin without a wire
 
 use super::{PIN_LEAD, at, location, nm, sheet_subject};
 use crate::meta::*;

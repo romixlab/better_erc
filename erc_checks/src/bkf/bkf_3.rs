@@ -1,4 +1,4 @@
-//! `BKF-3` A pass-transistor translator whose body diodes feed the high side's rail while it is off
+//! `BKF-3` Backfeed through a MOSFET body diode in a translator
 
 use super::bkf_1::OFF_CURRENT_MAX;
 use super::bkf_clamps::diode_current;

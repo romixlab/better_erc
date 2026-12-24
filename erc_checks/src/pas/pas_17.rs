@@ -1,4 +1,4 @@
-//! `PAS-17` Large ceramic capacitor with stiff terminations across a battery or an unfused input
+//! `PAS-17` Large MLCC across a battery without flex-safe termination
 
 use super::pasrobust_codes::named;
 use crate::bat::lithium::{Protection, packs};

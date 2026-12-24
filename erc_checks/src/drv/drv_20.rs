@@ -1,4 +1,4 @@
-//! `DRV-20` RDS(on) only specified at a gate voltage above the drive available
+//! `DRV-20` Rds(on) only specified above the available gate voltage
 
 use super::drv_1::too_low;
 use super::drv_gate::{GateDrive, SAME_VOLTS, gate_drives, rated};

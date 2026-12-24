@@ -1,4 +1,4 @@
-//! `HS-1` PCIe, USB 3 and DisplayPort lanes: AC coupling capacitors missing, on the wrong side or twice
+//! `HS-1` PCIe, USB 3 or DP lane with wrong AC coupling capacitors
 
 use super::hs_12::{Bus, Direction, far_lane, lane, names_own_lanes, symbol_text};
 use super::pair_links::{MAX_HOPS, end_net, is_usb_connector, line_paths};

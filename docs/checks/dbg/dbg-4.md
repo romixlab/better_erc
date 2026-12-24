@@ -1,4 +1,4 @@
-# `DBG-4` No power rail LEDs
+# `DBG-4` No LED on a power rail
 
 <!-- berc:facts (written by `just book`) -->
 

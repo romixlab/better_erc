@@ -1,4 +1,4 @@
-//! `PAS-4` Hold-up or backup capacitor whose own leakage is comparable to the load it holds
+//! `PAS-4` Hold-up capacitor whose own leakage drains it
 
 use super::pas_leak::{Leaking, capacitors, typical};
 use crate::losses::{about, datasheet};

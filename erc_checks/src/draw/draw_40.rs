@@ -1,4 +1,4 @@
-//! `DRAW-40` Power or tie wiring much longer than it needs, with a cheaper drawing at hand
+//! `DRAW-40` Wiring much longer than it needs to be
 
 use super::branch::{better, branches};
 use super::moving::{Limits, Placed, placements};

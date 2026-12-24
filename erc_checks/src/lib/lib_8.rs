@@ -1,4 +1,4 @@
-//! `LIB-8` Footprint pads too small or too large for the part's terminals
+//! `LIB-8` Footprint pads too small or too large for the terminals
 
 use super::model_entries::{board_file, groups_by_index};
 use crate::component;

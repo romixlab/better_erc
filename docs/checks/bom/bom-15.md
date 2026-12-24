@@ -1,4 +1,4 @@
-# `BOM-15` MPN not recommended for new designs, obsolete or single-source
+# `BOM-15` MPN obsolete, not for new designs, or single-source
 
 <!-- berc:facts (written by `just book`) -->
 

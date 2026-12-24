@@ -1,4 +1,4 @@
-# `LIB-11` Pin to pad mapping wrong on a polarized part
+# `LIB-11` Symbol pins mapped to wrong pads on a polarized part
 
 <!-- berc:facts (written by `just book`) -->
 

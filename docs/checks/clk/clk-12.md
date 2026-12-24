@@ -1,4 +1,4 @@
-# `CLK-12` Active oscillator output into a crystal pin without bypass mode or attenuation
+# `CLK-12` Oscillator into a crystal pin without bypass or attenuation
 
 <!-- berc:facts (written by `just book`) -->
 

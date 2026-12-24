@@ -1,4 +1,4 @@
-//! `I2C-6` I2C over a coarse connector
+//! `I2C-6` I2C on a connector that suggests a cable
 
 use super::lines;
 use crate::component;

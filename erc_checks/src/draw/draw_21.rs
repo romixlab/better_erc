@@ -1,4 +1,4 @@
-//! `DRAW-21` Sheets of one project on mixed paper sizes, or a sheet larger than A3
+//! `DRAW-21` Mixed paper sizes, or a sheet larger than A3
 
 use super::sheet_frame::{most_common, odd_one, sheet_list};
 use super::{MM, nm, sheet_subject};

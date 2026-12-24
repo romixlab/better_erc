@@ -1,4 +1,4 @@
-# `RATE-1` Capacitor voltage rating margins
+# `RATE-1` Capacitor voltage rating without margin
 
 <!-- berc:facts (written by `just book`) -->
 

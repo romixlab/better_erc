@@ -1,4 +1,4 @@
-# `ANA-17` Sensor divider and ADC reference on different sources
+# `ANA-17` Sensor divider and ADC on different references
 
 <!-- berc:facts (written by `just book`) -->
 

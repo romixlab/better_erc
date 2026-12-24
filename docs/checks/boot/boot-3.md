@@ -1,4 +1,4 @@
-# `BOOT-3` Strapping pin pulled to a mode the design does not want
+# `BOOT-3` Strapping pin pulled to an unwanted mode
 
 <!-- berc:facts (written by `just book`) -->
 

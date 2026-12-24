@@ -1,4 +1,4 @@
-# `PIN-3` Power outputs on connectors from nets used on board
+# `PIN-3` Connector power output without short or overload protection
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `BOOT-1` Boot or strapping pin with no defined level at reset
+//! `BOOT-1` Boot or strapping pin without a defined level at reset
 
 use super::boot_pins::{Level, level, role_source, with_role};
 use crate::meta::*;

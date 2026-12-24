@@ -1,4 +1,4 @@
-//! `RAIL-14` PGOOD output without a pull-up, or pulled to a rail that is not up
+//! `RAIL-14` PGOOD output without a pull-up to a rail that is up
 
 use super::{MAX_FEED, feeds_power, pin_list};
 use crate::meta::*;

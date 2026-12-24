@@ -1,4 +1,4 @@
-//! `LOGIC-4` Sum of the pin currents above the total an MCU allows
+//! `LOGIC-4` Total IO current of an IC or bank too high
 
 use super::logic_6::{Load, surely_drives, total, volts};
 use crate::meta::*;

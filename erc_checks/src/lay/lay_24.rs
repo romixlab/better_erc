@@ -1,4 +1,4 @@
-//! `LAY-24` Fab notes without stackup, impedance targets or IPC-356 netlist
+//! `LAY-24` Fab notes without stackup, impedance or IPC-356 netlist
 
 use crate::meta::*;
 use crate::project_file::nets::toml_key;

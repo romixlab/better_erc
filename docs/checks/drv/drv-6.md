@@ -1,4 +1,4 @@
-# `DRV-6` Q-Q chain not back to back
+# `DRV-6` MOSFET pair not back to back
 
 <!-- berc:facts (written by `just book`) -->
 

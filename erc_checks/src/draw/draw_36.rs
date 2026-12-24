@@ -1,6 +1,4 @@
-//! `DRAW-36` Near-miss alignment: label anchors, power symbols, tie verticals or part edges on one side of a part
-//! or within a window, off a shared column or row by more than zero and less than the snap distance, when one of
-//! them can move onto the other's line and leave a drawing that works
+//! `DRAW-36` Near-miss alignment
 
 use super::section::{Section, sections};
 use super::{

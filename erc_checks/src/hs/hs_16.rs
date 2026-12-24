@@ -1,4 +1,4 @@
-//! `HS-16` Reference clock coupling vs receiver type
+//! `HS-16` Reference clock termination wrong for the receiver
 
 use crate::meta::*;
 use crate::text::{designators, pin_list};

@@ -1,4 +1,4 @@
-//! `LAY-1` Schematic and layout match
+//! `LAY-1` Schematic and layout do not match
 
 use crate::meta::*;
 use crate::text::{designators, first_of};

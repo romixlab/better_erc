@@ -1,4 +1,4 @@
-//! `PAS-10` Dielectric absorption where a capacitor must forget its past voltage
+//! `PAS-10` Dielectric absorption in a sampling or reset capacitor
 
 use super::pasdiel::{Body, capacitors, finding, listed, signal_ends, unfit};
 use crate::meta::*;

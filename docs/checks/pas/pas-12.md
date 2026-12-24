@@ -1,4 +1,4 @@
-# `PAS-12` Class 2 ceramic or polyester film in a high-dV/dt or high-AC-current position
+# `PAS-12` Class 2 ceramic or polyester film at high dV/dt or AC
 
 <!-- berc:facts (written by `just book`) -->
 

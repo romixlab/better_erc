@@ -1,4 +1,4 @@
-//! `ANA-2` High-impedance analog input next to a clock on a part
+//! `ANA-2` Sensitive pin next to a high-speed pin on a part
 
 use super::adc_levels::{Source, may_be_analog, source, stated_analog};
 use super::analog_path::{joined, series_ohms};

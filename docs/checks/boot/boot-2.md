@@ -1,4 +1,4 @@
-# `BOOT-2` Strapping pin shared with a signal that another device may drive at reset
+# `BOOT-2` Strapping pin that another device may drive at reset
 
 <!-- berc:facts (written by `just book`) -->
 
@@ -18,7 +18,7 @@
 
 **Why it matters.** The strap's resistor sets the level only if nothing else drives the pin while it is sampled. Another part that powers up first, runs its own reset sequence, or outputs a clock overrides it.
 
-**Example.** ESP32 GPIO0 used as the RMII reference clock input from an Ethernet PHY: the clock runs during power-up and can latch GPIO0 low, so the chip enters download mode (ESP32 checklist, Ethernet MAC). The same shape on a LAN8720A: an LED from LED1 to VDD2A is a pull-up on the REGOFF strap, which turns the PHY's internal regulator off (LAN8720A §3.7.3).
+**Example.** ESP32 GPIO0 used as the RMII reference clock input from an Ethernet PHY: the clock runs during power-up and can latch GPIO0 low, so the chip enters download mode (ESP32 checklist, Ethernet MAC). The same shape on a LAN8720A: an LED from LED1 to VDD2A is a pull-up on the REGOFF strap, which turns the PHY's internal regulator off (LAN8720A §3.7.3). Other cases are a UART bridge on GPIO0 of an ESP32, and a card or a display on a boot configuration pin of an i.MX.
 
 **How to check.** For each strap held at one level by a resistor or by the pull inside the part, follow its line through at most two series resistors to the push-pull outputs of other fitted ICs. The strap wins if the series resistor is large enough against the strap resistor: the limit is the setting `load_share_max` of [BOOT-9](boot-9.md), which also reports the outputs with a known level in reset, UART outputs and clock outputs. Not reported are open-drain outputs and flags, SPI data outputs, pins of programmable parts, bus transceivers on an MCU ([MUX-4](../mux/mux-4.md)), pins that are straps themselves, and gates, translators and switches, which pass on another level. A BOOT0 pin that is not a GPIO is left out, because a part on it is there to choose the boot memory. Whether the other part is powered or held in reset at that moment is not evaluated.
 

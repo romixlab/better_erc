@@ -1,4 +1,4 @@
-# `RATE-6` LDO current rating
+# `RATE-6` LDO current above its rating
 
 <!-- berc:facts (written by `just book`) -->
 

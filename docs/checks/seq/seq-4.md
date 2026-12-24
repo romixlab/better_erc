@@ -1,4 +1,4 @@
-# `SEQ-4` Soft-start circuit with a MOSFET or resistor as load
+# `SEQ-4` Soft start too fast for its load, or too slow for its MOSFET
 
 <!-- berc:facts (written by `just book`) -->
 

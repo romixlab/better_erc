@@ -1,4 +1,4 @@
-# `LOGIC-2` IO going to two MCUs or SoCs
+# `LOGIC-2` IO shared by two MCUs or SoCs
 
 <!-- berc:facts (written by `just book`) -->
 

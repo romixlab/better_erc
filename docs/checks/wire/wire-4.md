@@ -1,4 +1,4 @@
-# `WIRE-4` Hierarchical sheet pin without a matching label
+# `WIRE-4` Sheet pin without a label inside, or unconnected outside
 
 <!-- berc:facts (written by `just book`) -->
 

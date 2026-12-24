@@ -1,4 +1,4 @@
-# `DRV-4` Several gates on one driver: charge-pump capacity
+# `DRV-4` Too many gates for one driver's charge pump
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `I2C-16` Device at a reserved address
+//! `I2C-16` I2C device at a reserved address
 
 use super::i2c_address::{Addressed, address_fact, shown, with_values};
 use crate::meta::*;

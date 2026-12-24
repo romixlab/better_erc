@@ -1,4 +1,4 @@
-# `DBG-5` No error flag LEDs when flags aren't routed to IOs
+# `DBG-5` No LED on an error flag that reaches no IO
 
 <!-- berc:facts (written by `just book`) -->
 

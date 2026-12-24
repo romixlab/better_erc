@@ -1,4 +1,4 @@
-//! `ERR-1` Part with a known hardware erratum that touches this circuit
+//! `ERR-1` Known hardware erratum touches this circuit
 
 use crate::meta::*;
 use crate::text::{designators, pin_list};

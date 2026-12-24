@@ -1,4 +1,4 @@
-# `BOOT-4` Boot pin wired but ignored by the factory option bytes or fuses
+# `BOOT-4` Boot pin ignored by the factory option bytes or fuses
 
 <!-- berc:facts (written by `just book`) -->
 

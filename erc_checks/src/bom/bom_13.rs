@@ -1,4 +1,4 @@
-//! `BOM-13` Variant: a part's DNP flag disagrees with its per-variant fields
+//! `BOM-13` DNP flag disagrees with the per-variant fields
 
 use crate::meta::*;
 use crate::text::{and_list, designators, first_of};

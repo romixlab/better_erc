@@ -1,4 +1,4 @@
-# `HS-1` AC coupling caps on PCIe and DP lanes
+# `HS-1` PCIe, USB 3 or DP lane with wrong AC coupling capacitors
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `CONN-1` No protection on lines going to connectors
+# `CONN-1` No protection on a line to a connector
 
 <!-- berc:facts (written by `just book`) -->
 

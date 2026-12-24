@@ -1,4 +1,4 @@
-//! `PAS-9` Passive that sings: audio-band excitation of a class 2 ceramic or an open-core inductor
+//! `PAS-9` Ceramic or inductor that sings at audio frequencies
 
 use super::pasdiel::{Unfit, finding, listed, unfit};
 use crate::meta::*;

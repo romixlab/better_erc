@@ -1,4 +1,4 @@
-//! `PAS-20` Passives without AEC-Q200 on a board for a car, or for another harsh place
+//! `PAS-20` Consumer-grade passives on an automotive design
 
 use super::pasrobust_codes::{Lacking, board_finding, failing};
 use crate::meta::*;

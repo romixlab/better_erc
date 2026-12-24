@@ -1,4 +1,4 @@
-# `ANA-16` Gain or filter resistors far outside the sane range
+# `ANA-16` Op-amp gain or filter resistor far out of range
 
 <!-- berc:facts (written by `just book`) -->
 

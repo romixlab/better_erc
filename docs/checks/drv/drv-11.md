@@ -1,4 +1,4 @@
-# `DRV-11` MOSFET body diode conducting in the off state
+# `DRV-11` MOSFET body diode conducts in the off state
 
 <!-- berc:facts (written by `just book`) -->
 

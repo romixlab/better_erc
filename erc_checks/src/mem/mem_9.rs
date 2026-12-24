@@ -1,4 +1,4 @@
-//! `MEM-9` DDR VREF (CA, DQ) not at VDD/2, or VTT termination missing on a fly-by topology
+//! `MEM-9` DDR VREF not at VDD/2, or VTT termination missing
 
 use super::line_nets;
 use super::mem_2_pins::{address, drams};

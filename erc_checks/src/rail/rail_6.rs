@@ -1,5 +1,4 @@
-//! `RAIL-6` Current-limit resistor against the datasheet's range, the current the project states and the contacts
-//! that the limit protects
+//! `RAIL-6` Current-limit resistor does not give the stated limit
 
 use crate::conn::conn_12_rating::connector_fact;
 use crate::drv::drv_21_rest::Network;

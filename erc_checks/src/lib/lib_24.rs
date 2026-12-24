@@ -1,4 +1,4 @@
-//! `LIB-24` Copper pad with no lead of the 3D model over it
+//! `LIB-24` Copper pad without a lead of the 3D model on it
 
 use super::model_entries::{board_file, groups_by_index};
 use crate::libraries::READ;

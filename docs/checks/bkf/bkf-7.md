@@ -1,4 +1,4 @@
-# `BKF-7` Power through IO or I2C lines
+# `BKF-7` Part powered through its IO or I2C lines
 
 <!-- berc:facts (written by `just book`) -->
 

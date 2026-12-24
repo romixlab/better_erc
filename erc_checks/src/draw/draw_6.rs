@@ -1,4 +1,4 @@
-//! `DRAW-6` Wire drawn on top of another wire, or of zero length (left over after a drag)
+//! `DRAW-6` Wire on top of another wire, or of zero length
 
 use super::wire_drawn::{drawn_wires, shared_run};
 use super::{at, location, one, sheet_subject};

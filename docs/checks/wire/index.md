@@ -18,23 +18,23 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`WIRE-1` Net with a single pin (a label with no partner, a typo in one of two labels)](wire-1.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-2` Net names that differ only in case, separator or suffix (`RESET_N` and `RESET_n`, `3V3` and `+3V3`): almost always one net meant](wire-2.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-3` Label not attached to a wire or pin (dangling, offset by a grid step)](wire-3.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-4` Hierarchical sheet pin without a matching label inside the sheet, or unconnected on the parent](wire-4.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-5` Power symbol and a signal label with the same name: the signal is silently on the rail](wire-5.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-6` Global label used on one sheet only, where a local label was meant (or the other end is misspelled)](wire-6.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-1` Net with a single pin](wire-1.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-2` Net names that differ only in case, separator or suffix](wire-2.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-3` Label not attached to a wire or pin](wire-3.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-4` Sheet pin without a label inside, or unconnected outside](wire-4.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-5` Power symbol and a signal label with the same name](wire-5.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-6` Global label used on one sheet only](wire-6.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`WIRE-7` No-connect flag on a pin that also has a wire](wire-7.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-8` Unconnected pin without a no-connect flag: not decided, or forgotten ≈ TEST-1](wire-8.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-9` No-connect flag on a pin the datasheet says must be tied (an unused input, a mode pin, an exposed pad)](wire-9.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-10` Hidden power pins on a symbol connected implicitly by name: the connection is not visible on the sheet](wire-10.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-11` Unnamed (auto-named) net with many pins or crossing sheets: give it a name](wire-11.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-12` Same label text in different scopes (a local and a global label, a sheet pin and a global label): joined in one tool, separate in another, and the designer assumes one of the two](wire-12.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-13` Output pin whose net reaches no input (an output into nothing but passives or a test point)](wire-13.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-14` Ground-named pin (GND, VSS, AGND, PGND) on a net that is not a ground](wire-14.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-15` Four-way wire junction, or a label placed over several wires: the connection is ambiguous to a reader](wire-15.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-16` Bus mismatch: a member net not in the bus it joins, bus widths that differ, indices out of range](wire-16.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-17` ERC or DRC rules silenced in the project file: list them in the report, they hide findings](wire-17.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`WIRE-18` Wire joining two different net names (`+12V` wired to `+12V_F1`): one name silently vanishes](wire-18.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-8` Unconnected pin without a no-connect flag](wire-8.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-9` No-connect flag on a pin that must be tied](wire-9.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-10` Hidden power pin connected by name](wire-10.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-11` Unnamed net with many pins or crossing sheets](wire-11.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-12` Same label text in different scopes](wire-12.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-13` Output pin whose net reaches no input](wire-13.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-14` Ground-named pin on a net that is not a ground](wire-14.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-15` Four-way junction or a label over several wires](wire-15.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-16` Bus member, width or index mismatch](wire-16.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-17` ERC or DRC rule silenced in the project file](wire-17.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`WIRE-18` Wire joining two different net names](wire-18.md) | warning | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

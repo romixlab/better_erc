@@ -1,4 +1,4 @@
-//! `BOM-8` LED swapped (polarity)
+//! `BOM-8` LED polarity swapped
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

@@ -1,4 +1,4 @@
-# `RAIL-10` Switching regulator bootstrap capacitor missing or off value
+# `RAIL-10` Bootstrap capacitor of a regulator missing or off value
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `ANA-17` Ratiometric sensor excited from a different source than the ADC's reference
+//! `ANA-17` Sensor divider and ADC on different references
 
 use super::analog_path::{AdcInput, adc_inputs, joined, series_ohms};
 use super::connected;

@@ -1,4 +1,4 @@
-//! `DEC-13` Datasheet-specified bias or set resistors missing, off value, or looser than the tolerance asked
+//! `DEC-13` Datasheet bias or set resistor missing, off or too loose
 
 use crate::component::{candidates, field};
 use crate::meta::*;

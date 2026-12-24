@@ -1,4 +1,4 @@
-//! `CLK-12` Active oscillator output into a crystal pin without bypass mode or attenuation
+//! `CLK-12` Oscillator into a crystal pin without bypass or attenuation
 
 use super::clk_1::is_clock_input;
 use super::clk_accuracy::clock_inputs;

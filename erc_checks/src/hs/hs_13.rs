@@ -1,4 +1,4 @@
-//! `HS-13` HDMI source: +5 V, the DDC lines and hot plug detect
+//! `HS-13` HDMI +5V, DDC or HPD wired wrong
 
 use super::hs_hdmi::{HdmiContact, hdmi_contact, is_hdmi_connector};
 use super::hs_lines::{Line, LinePull};

@@ -1,4 +1,4 @@
-//! `ETH-11` RGMII, RMII and MII lines without the series resistors the PHY's datasheet asks for
+//! `ETH-11` RGMII / RMII lines without series resistors
 
 use super::eth_straps::datasheet;
 use crate::meta::*;

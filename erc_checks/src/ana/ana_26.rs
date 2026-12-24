@@ -1,4 +1,4 @@
-//! `ANA-26` Signal on an analog switch or mux pin beyond the switch's supply
+//! `ANA-26` Signal beyond the supply of an analog switch or mux
 
 use super::supply_span::{net_range, span_text, tolerant};
 use crate::meta::*;

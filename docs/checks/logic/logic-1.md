@@ -1,4 +1,4 @@
-# `LOGIC-1` Logical contradictions in GPIO or GPIO expander connections
+# `LOGIC-1` GPIO connections that contradict each other
 
 <!-- berc:facts (written by `just book`) -->
 

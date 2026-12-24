@@ -1,4 +1,4 @@
-# `USB-19` Type-C receptacle variant without the pins the design needs
+# `USB-19` Type-C receptacle without the pins the design needs
 
 <!-- berc:facts (written by `just book`) -->
 

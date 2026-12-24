@@ -1,4 +1,4 @@
-# `MEM-6` eMMC VCCQ on another voltage than the host IO bank, or RST_n without a pull-up
+# `MEM-6` eMMC VCCQ off the host's voltage, or RST_n not pulled up
 
 <!-- berc:facts (written by `just book`) -->
 

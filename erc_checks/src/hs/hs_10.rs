@@ -1,4 +1,4 @@
-//! `HS-10` Differential pair P and N swapped between two parts of a link that cannot invert polarity
+//! `HS-10` Differential pair polarity swapped
 
 use super::pair_links::{MAX_HOPS, end_net, is_endpoint, is_usb_connector, line_paths, usb_half};
 use crate::meta::*;

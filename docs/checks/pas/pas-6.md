@@ -1,4 +1,4 @@
-# `PAS-6` Class 2 or 3 ceramic where the capacitance sets a frequency, time or corner that must hold
+# `PAS-6` Class 2 or 3 ceramic sets a frequency, time or corner
 
 <!-- berc:facts (written by `just book`) -->
 

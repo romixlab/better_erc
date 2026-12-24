@@ -1,4 +1,4 @@
-//! `LAY-5` Stitching vias
+//! `LAY-5` Ground pours joined by too few stitching vias
 
 use super::copper::{Pour, is_teardrop, pours, stack, via_on};
 use super::lay_12::{holds, lists};

@@ -1,4 +1,4 @@
-//! `CLK-17` External watchdog with no way to disable it for debugging
+//! `CLK-17` External watchdog that debugging cannot disable
 
 use super::is_reset_input;
 use crate::meta::*;

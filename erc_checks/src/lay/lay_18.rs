@@ -1,4 +1,4 @@
-//! `LAY-18` No keepout under the antenna or around the crystal
+//! `LAY-18` No keep-out under the antenna or around the crystal
 
 use super::copper::{Pour, pad_outlines, pads, poured, pours, stack, tracks};
 use super::{NM_PER_MM, prefix};

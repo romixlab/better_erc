@@ -1,4 +1,4 @@
-//! `DRAW-3` Symbol pin, wire end, label anchor or sheet pin off the 1.27 mm connection grid
+//! `DRAW-3` Pin, wire end or label off the connection grid
 
 use super::wire_drawn::{drawn_wires, sheet_pin_item};
 use super::{body_of, nm, one};

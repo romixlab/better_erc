@@ -1,4 +1,4 @@
-# `RAIL-12` Conversion ratio vs switching frequency
+# `RAIL-12` Conversion ratio out of reach at the switching frequency
 
 <!-- berc:facts (written by `just book`) -->
 

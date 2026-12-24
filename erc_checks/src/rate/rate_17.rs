@@ -1,5 +1,4 @@
-//! `RATE-17` Electrolytic or tantalum without voltage derating, or tantalum on a low-impedance rail without surge
-//! limiting
+//! `RATE-17` Electrolytic or tantalum without derating
 
 use super::diode_source::same_rail;
 use super::rate_1::Rate1;

@@ -1,4 +1,4 @@
-# `CONN-20` Exposed metal with no ESD path
+# `CONN-20` Exposed metal without an ESD path
 
 <!-- berc:facts (written by `just book`) -->
 

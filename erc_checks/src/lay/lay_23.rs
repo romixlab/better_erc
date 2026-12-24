@@ -1,4 +1,4 @@
-//! `LAY-23` Silk over pads or vias, text too small for the fab, bottom text not mirrored
+//! `LAY-23` Silk over pads, text too small, bottom text not mirrored
 
 use super::copper::{Copper, bbox, measured_copper};
 use super::lay_6_marks::{places, polyline};

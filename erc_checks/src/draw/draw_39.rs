@@ -1,4 +1,4 @@
-//! `DRAW-39` Nets that travel together between blocks drawn as single labels, not as a bus
+//! `DRAW-39` Nets that run together drawn as single labels
 
 use super::arrange::{self, SheetPlan};
 use super::{MM, sheet_subject};

@@ -1,4 +1,4 @@
-//! `DRAW-37` Note box about one part, far from it, with no leader to it
+//! `DRAW-37` Note box about a part without a leader to it
 
 use super::draw_37_leaders::leaders;
 use super::{location, nm, sheet_subject};

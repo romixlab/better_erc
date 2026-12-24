@@ -1,4 +1,4 @@
-# `RATE-15` Inductor saturation current below the converter's peak current
+# `RATE-15` Inductor saturates below the converter's peak current
 
 <!-- berc:facts (written by `just book`) -->
 

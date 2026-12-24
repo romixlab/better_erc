@@ -1,4 +1,4 @@
-//! `SER-23` RS-485 or CAN node with no ground reference to the bus
+//! `SER-23` RS-485 or CAN node without a proper ground reference
 
 use super::bus_termination::{Bus, Ohms, buses};
 use super::bus_transceiver::{can_lines, can_transceivers, rs485_lines, rs485_transceivers};

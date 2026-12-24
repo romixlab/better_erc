@@ -1,4 +1,4 @@
-//! `IO-16` Pull-up and pull-down both on one net: an accidental divider, neither level clean
+//! `IO-16` Pull-up and pull-down both on one net
 
 use super::net_pulls;
 use crate::meta::*;

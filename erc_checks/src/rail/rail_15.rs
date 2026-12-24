@@ -1,4 +1,4 @@
-//! `RAIL-15` Enable pin tied or driven above its maximum, or below its high threshold
+//! `RAIL-15` Enable pin above its maximum or below its high threshold
 
 use super::enable_net::{ControlNet, Level, converter_pins, driver_supply};
 use super::{designators, pin_list};

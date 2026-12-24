@@ -1,4 +1,4 @@
-//! `GND-6` Isolation rating vs the voltage the barrier must hold
+//! `GND-6` Isolation rating below the voltage across the barrier
 
 use super::designators;
 use super::gnd_5::{deliberate, rated_voltage, safety_rated};

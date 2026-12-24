@@ -1,5 +1,4 @@
-//! `DRAW-41` Wire bending right at a pin or a power symbol: its first or last segment shorter than one major grid
-//! step, or across the pin's axis
+//! `DRAW-41` Wire bending right at a pin or a power symbol
 
 use super::{PIN_LEAD, at, nm, one};
 use crate::meta::*;

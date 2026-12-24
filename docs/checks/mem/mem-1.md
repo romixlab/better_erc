@@ -1,4 +1,4 @@
-# `MEM-1` SD / eMMC CMD and DAT lines without pull-ups
+# `MEM-1` SD or eMMC CMD or DAT line without a pull-up
 
 <!-- berc:facts (written by `just book`) -->
 

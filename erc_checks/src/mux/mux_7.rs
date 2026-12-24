@@ -1,4 +1,4 @@
-//! `MUX-7` One peripheral signal on two pins, or two peripherals in use that exclude each other
+//! `MUX-7` Signal on two pins, or a shared peripheral used twice
 
 use super::mux_pins::{functions, reached, shown, usb_links};
 use crate::meta::*;

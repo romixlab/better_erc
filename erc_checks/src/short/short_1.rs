@@ -1,4 +1,4 @@
-//! `SHORT-1` Net shunting a known part
+//! `SHORT-1` Net shorts out a part
 
 use super::{pins_named, two_terminal};
 use crate::meta::*;

@@ -1,4 +1,4 @@
-//! `ETH-5` Unused pairs and centre taps without Bob Smith termination
+//! `ETH-5` Ethernet pairs without a proper Bob Smith termination
 
 use crate::component::{Ratings, candidates, field, quantity};
 use crate::meta::*;

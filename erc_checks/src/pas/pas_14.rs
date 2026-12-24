@@ -1,4 +1,4 @@
-//! `PAS-14` Wet aluminium electrolytic on a product rated for the cold
+//! `PAS-14` Wet aluminium electrolytic in a cold environment
 
 use super::paspower_circuit::order_code;
 use crate::losses::assumed;

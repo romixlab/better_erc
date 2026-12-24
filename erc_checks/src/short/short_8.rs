@@ -1,4 +1,4 @@
-//! `SHORT-8` Direct connections to battery and other high-energy nets
+//! `SHORT-8` Direct connection to a battery or other high-energy net
 
 use crate::bat::lithium::{Pack, Protection, packs, states_protected_packs};
 use crate::meta::*;

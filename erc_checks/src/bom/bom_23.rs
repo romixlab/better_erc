@@ -1,4 +1,4 @@
-//! `BOM-23` Order codes of one part that are not the same part
+//! `BOM-23` Order codes of one part that name different parts
 
 use crate::component::{self, SAME_REL};
 use crate::meta::*;

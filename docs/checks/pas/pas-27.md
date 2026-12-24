@@ -1,4 +1,4 @@
-# `PAS-27` Resistor array whose elements sit at very different potentials or mix power and precision
+# `PAS-27` Resistor array with mixed potentials or roles
 
 <!-- berc:facts (written by `just book`) -->
 

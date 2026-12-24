@@ -102,7 +102,7 @@ Every check has a page in this book, and `berc explain` prints it in the termina
 
 ```console
 $ berc explain I2C-9
-I2C-9 Pull-up value outside the recommended range
+I2C-9 I2C pull-up outside the recommended range
 
 warning · impl: easy
 

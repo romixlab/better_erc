@@ -1,4 +1,4 @@
-# `RATE-14` TVS clamp above the protected pin's maximum
+# `RATE-14` TVS clamps above the protected pin's maximum
 
 <!-- berc:facts (written by `just book`) -->
 

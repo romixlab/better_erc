@@ -1,4 +1,4 @@
-//! `LVL-13` Level shifter output enable floating, or enabled before both of its rails are up
+//! `LVL-13` Level shifter output enable floating or active too early
 
 use super::control_pins::{Control, control, held_text, may_be_open, open_source};
 use crate::meta::*;

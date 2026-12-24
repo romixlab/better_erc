@@ -1,4 +1,4 @@
-# `LIB-30` Dropped: `mx3:` Datasheet link out of step with the MPN fields
+# `LIB-30` Dropped: `mx3:` Datasheet link check
 
 <!-- berc:facts (written by `just book`) -->
 

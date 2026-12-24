@@ -1,4 +1,4 @@
-# `SER-21` USB-UART bridge RTS/DTR wired to boot and reset, or not
+# `SER-21` USB-UART bridge RTS/DTR drives reset directly, or is unused
 
 <!-- berc:facts (written by `just book`) -->
 

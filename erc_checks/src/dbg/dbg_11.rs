@@ -1,4 +1,4 @@
-//! `DBG-11` Suggest 0R on USART TX, RX, CTS, RTS and SPI MOSI, MISO, as they're often wrong
+//! `DBG-11` No 0R in series with UART or SPI lines
 
 use crate::meta::*;
 use crate::text::pin_list;

@@ -1,4 +1,4 @@
-//! `RAIL-4` Fixed-output regulator whose output differs from the voltage of the net it feeds
+//! `RAIL-4` Fixed-output regulator gives another voltage than stated
 
 use crate::meta::*;
 use crate::text::{and_list, designators};

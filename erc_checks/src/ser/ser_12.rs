@@ -1,4 +1,4 @@
-//! `SER-12` RS-485 A/B or CAN H/L swapped against the connector's documented pinout
+//! `SER-12` RS-485 A/B or CAN H/L swapped at the connector
 
 use super::bus_termination::{Bus, Ohms, buses};
 use super::bus_transceiver::{can_lines, can_transceivers, rs485_lines, rs485_transceivers};

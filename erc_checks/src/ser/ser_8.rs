@@ -1,4 +1,4 @@
-//! `SER-8` UART flow control mis-paired
+//! `SER-8` UART flow control paired wrong
 
 use super::uart_links::{Lines, clashes, finding};
 use crate::meta::*;

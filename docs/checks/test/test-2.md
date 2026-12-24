@@ -1,4 +1,4 @@
-# `TEST-2` Several test points on one net (incl. through 0R), unless top and bottom
+# `TEST-2` Several test points on one net
 
 <!-- berc:facts (written by `just book`) -->
 

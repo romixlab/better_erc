@@ -1,4 +1,4 @@
-//! `LVL-1` Pull-up or divider to a voltage the pin on it is not made for
+//! `LVL-1` Pull-up or divider to another voltage level
 
 use super::level_links::{
     Driver, Limit, Line, Link, Network, Rail, Relief, links, logic_drive, rail, too_high, too_low,

@@ -1,4 +1,4 @@
-//! `MUX-2` The MCU pin does not support the function its symbol, or the part on its net, asks for
+//! `MUX-2` Pin lacks the alternate function its net needs
 
 use super::mux_pins::{functions, is_analog, is_programmable_io, reached, shown, usb_links};
 use super::pin_names;

@@ -1,4 +1,4 @@
-//! `RATE-14` TVS clamping voltage above the absolute maximum of the pin it protects
+//! `RATE-14` TVS clamps above the protected pin's maximum
 
 use super::rate_11_supply::{Limit, database, own_ground, part_number, pin_limits};
 use crate::component::SAME_REL;

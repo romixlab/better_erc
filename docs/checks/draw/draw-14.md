@@ -1,4 +1,4 @@
-# `DRAW-14` Connector drawn in the middle of the circuit instead of at the sheet's edge, with its protection beside it
+# `DRAW-14` Connector drawn in the middle of the circuit
 
 <!-- berc:facts (written by `just book`) -->
 

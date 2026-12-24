@@ -1,4 +1,4 @@
-//! `I2C-4` Pull-up to a non-rail net
+//! `I2C-4` I2C pull-up to a net that is not a rail
 
 use super::lines;
 use crate::io::net_pulls;

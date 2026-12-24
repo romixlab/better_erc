@@ -1,4 +1,4 @@
-//! `BOM-10` Value that doesn't parse or isn't a standard series value
+//! `BOM-10` Value that does not parse or is not a standard one
 
 use crate::meta::*;
 use crate::placeholder::placeholder;

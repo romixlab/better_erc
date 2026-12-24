@@ -1,4 +1,4 @@
-//! `LVL-15` Single-MOSFET level shifter on a fast push-pull line
+//! `LVL-15` Single-MOSFET shifter on a fast push-pull line
 
 use super::auto_direction::{is_named, pulls};
 use super::signal_direction::{Flow, Signal};

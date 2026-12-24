@@ -1,4 +1,4 @@
-# `BAT-6` Regulator or boost running from a battery without undervoltage lockout
+# `BAT-6` Regulator on a battery without undervoltage lockout
 
 <!-- berc:facts (written by `just book`) -->
 

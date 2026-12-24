@@ -1,4 +1,4 @@
-# `LVL-2` 1V8 output to 3V3 input and similar: compare thresholds
+# `LVL-2` Output level misses the input's thresholds
 
 <!-- berc:facts (written by `just book`) -->
 

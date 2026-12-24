@@ -1,4 +1,4 @@
-# `LVL-11` Edge-accelerated auto-direction shifter driving push-pull signals into a load
+# `LVL-11` Auto-direction shifter drives push-pull signals into a load
 
 <!-- berc:facts (written by `just book`) -->
 

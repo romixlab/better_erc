@@ -1,4 +1,4 @@
-//! `I2C-7` Series tie resistor on an I2C line too high
+//! `I2C-7` Series resistor on an I2C line too high
 
 use super::{lines, ohms, shown};
 use crate::meta::*;

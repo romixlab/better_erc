@@ -1,4 +1,4 @@
-# `IO-8` Mention a needed pull-up or down where it applies
+# `IO-8` Pull-up or pull-down missing where one is needed
 
 <!-- berc:facts (written by `just book`) -->
 

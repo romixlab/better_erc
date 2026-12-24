@@ -1,4 +1,4 @@
-//! `DRV-6` Q-Q chain not back to back
+//! `DRV-6` MOSFET pair not back to back
 
 use super::{DRAIN, SOURCE, pin_named};
 use crate::meta::*;

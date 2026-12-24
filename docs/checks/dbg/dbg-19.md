@@ -1,4 +1,4 @@
-# `DBG-19` Debug header VTref not wired straight to the target rail; a header VCC pin that back-powers the board
+# `DBG-19` Debug header VTref not straight on the target rail
 
 <!-- berc:facts (written by `just book`) -->
 

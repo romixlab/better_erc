@@ -1,4 +1,4 @@
-# `PAS-32` Unshielded or semi-shielded power inductor near circuits sensitive to magnetic fields
+# `PAS-32` Unshielded inductor near a magnetically sensitive circuit
 
 <!-- berc:facts (written by `just book`) -->
 

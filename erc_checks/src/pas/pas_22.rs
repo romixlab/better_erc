@@ -1,4 +1,4 @@
-//! `PAS-22` Precision resistor whose drift over temperature and life exceeds its role's budget
+//! `PAS-22` Precision resistor drifts beyond its role's budget
 
 use super::pas_40;
 use super::pasres_grade::{Budget, Grade, Sourced, ambient, budget, grades, percent};

@@ -1,4 +1,4 @@
-# `WIRE-10` Hidden power pins connected by name
+# `WIRE-10` Hidden power pin connected by name
 
 <!-- berc:facts (written by `just book`) -->
 

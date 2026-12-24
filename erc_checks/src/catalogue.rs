@@ -11,6 +11,9 @@ mod embedded {
     include!(concat!(env!("OUT_DIR"), "/docs.rs"));
 }
 
+/// The most characters a check's title may have, so that a findings list, `berc check` and the book show it whole
+pub const TITLE_MAX: usize = 60;
+
 /// A category of the catalogue (`### 🚌 I2C - I2C`)
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Category {
@@ -28,8 +31,10 @@ pub struct Entry {
     /// `I2C`
     pub category: String,
     pub severity: Severity,
-    /// The line's text between the id and `· impl:`
+    /// The fault in at most [`TITLE_MAX`] characters: the line's text after the id, up to `≈` or `· impl:`
     pub title: String,
+    /// The checks named after the title's `≈`, which report the same or nearly the same fault
+    pub similar: Vec<String>,
     pub tier: Tier,
     /// The FEATURES.md ids it depends on, as written (`NET-4, NET-10`, `netlist`)
     pub depends: String,
@@ -88,7 +93,7 @@ impl Catalogue {
     }
 }
 
-/// `- <a id="i2c-3"></a>🛑 \`I2C-3\` Title · impl: easy (NET-4, NET-10) · [📖](checks/i2c/i2c-3.md) <!-- -->`
+/// `- <a id="i2c-3"></a>🛑 \`I2C-3\` Title ≈ I2C-4, I2C-18 · impl: easy (NET-4, NET-10) · [📖](checks/i2c/i2c-3.md) <!-- -->`
 fn parse_entry(line: &str) -> Option<Entry> {
     let rest = line.split_once("</a>")?.1;
     let (emoji, rest) = rest.split_once(' ')?;
@@ -102,6 +107,14 @@ fn parse_entry(line: &str) -> Option<Entry> {
     let rest = rest.strip_prefix('`')?;
     let (id, rest) = rest.split_once('`')?;
     let (title, rest) = rest.split_once(" · impl: ")?;
+    let (title, marks) = title.split_once(" ≈ ").unwrap_or((title, ""));
+    let similar = marks
+        .split(',')
+        // `BOM-3 (board-wide)`, `≈ PAS-40`
+        .filter_map(|m| m.trim_start_matches([' ', '≈']).split(' ').next())
+        .filter(|m| !m.is_empty())
+        .map(str::to_owned)
+        .collect();
     let (tier_part, rest) = rest.split_once(" · [📖](checks/")?;
     let (tier, depends) = match tier_part.split_once(' ') {
         Some((t, d)) => (t, d.trim().trim_start_matches('(').trim_end_matches(')')),
@@ -114,6 +127,7 @@ fn parse_entry(line: &str) -> Option<Entry> {
         category: id.split('-').next()?.to_string(),
         severity,
         title: title.trim().to_string(),
+        similar,
         tier: Tier::from_name(tier)?,
         depends: depends.to_string(),
         page: page.to_string(),
@@ -379,14 +393,12 @@ mod tests {
 
     #[test]
     fn index_line() {
-        let e = parse_entry("- <a id=\"i2c-3\"></a>🛑 `I2C-3` Pull-up from two series resistors to nowhere (part of I2C-1) · impl: easy (NET-4, NET-10) · [📖](checks/i2c/i2c-3.md) <!-- CHK-162 -->").unwrap();
+        let e = parse_entry("- <a id=\"i2c-3\"></a>🛑 `I2C-3` Pull-up from two series resistors to nowhere ≈ I2C-4 (one resistor), I2C-18 · impl: easy (NET-4, NET-10) · [📖](checks/i2c/i2c-3.md) <!-- CHK-162 -->").unwrap();
         assert_eq!(e.id, "I2C-3");
         assert_eq!(e.category, "I2C");
         assert_eq!(e.severity, Severity::Error);
-        assert_eq!(
-            e.title,
-            "Pull-up from two series resistors to nowhere (part of I2C-1)"
-        );
+        assert_eq!(e.title, "Pull-up from two series resistors to nowhere");
+        assert_eq!(e.similar, ["I2C-4", "I2C-18"]);
         assert_eq!(e.tier, Tier::Easy);
         assert_eq!(e.depends, "NET-4, NET-10");
         assert_eq!((e.page.as_str(), e.anchor.as_str()), ("i2c", "i2c-3"));
@@ -395,19 +407,20 @@ mod tests {
             (w.severity, w.depends.as_str()),
             (Severity::Warning, "netlist")
         );
+        assert!(w.similar.is_empty());
     }
 
     #[test]
     fn explanation_as_text_and_markdown() {
         let e = explain("I2C-3").unwrap();
         let md = e.to_markdown();
-        assert!(md.starts_with("# `I2C-3` Pull-up"), "{md}");
+        assert!(md.starts_with("# `I2C-3` I2C pull-up"), "{md}");
         assert!(md.contains("\n\nerror · impl: easy\n"), "{md}");
         assert!(md.contains("**What it catches.**"));
         assert!(md.contains("better_erc runs this check"));
         let text = e.to_text();
         assert!(
-            text.starts_with("I2C-3 Pull-up from two series resistors to nowhere\n"),
+            text.starts_with("I2C-3 I2C pull-up from two series resistors to nowhere\n"),
             "{text}"
         );
         assert!(text.contains("What it catches. A pull-up"), "{text}");

@@ -1,4 +1,4 @@
-//! `PIN-13` Reverse protection by a series diode on an input over about 1 A
+//! `PIN-13` Series diode as reverse protection on an input over 1 A
 
 use super::power_input::power_inputs;
 use crate::component::SAME_REL;

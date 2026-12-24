@@ -1,4 +1,4 @@
-//! `DRAW-57` The same circuit drawn twice: propose one sheet used twice
+//! `DRAW-57` The same circuit drawn twice
 
 use super::repeat::{End, Graph, Match, STEPS_MAX, Search, Sources};
 use crate::meta::*;

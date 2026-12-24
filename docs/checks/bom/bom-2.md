@@ -1,4 +1,4 @@
-# `BOM-2` Capacitor voltage, size and dielectric report: find odd ones
+# `BOM-2` Capacitor with an odd voltage, size or dielectric
 
 <!-- berc:facts (written by `just book`) -->
 

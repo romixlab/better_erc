@@ -1,4 +1,4 @@
-# `DEC-13` Datasheet-specified bias or set resistors missing, off value, or too loose
+# `DEC-13` Datasheet bias or set resistor missing, off or too loose
 
 <!-- berc:facts (written by `just book`) -->
 

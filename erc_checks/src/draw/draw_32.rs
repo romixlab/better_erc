@@ -1,5 +1,4 @@
-//! `DRAW-32` Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout,
-//! Cost, Ref, Spec) by its box's stroke colour or its text's prefix
+//! `DRAW-32` Free-standing text, or a note of no known kind
 
 use super::block::is_cost;
 use super::draw_50::note_id;

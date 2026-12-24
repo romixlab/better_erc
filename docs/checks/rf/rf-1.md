@@ -1,4 +1,4 @@
-# `RF-1` RF port without tuning network
+# `RF-1` RF port without a tuning network
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `BOM-4` Propose consolidating identical resistors into resistor networks
+# `BOM-4` Identical resistors that could be a resistor network
 
 <!-- berc:facts (written by `just book`) -->
 

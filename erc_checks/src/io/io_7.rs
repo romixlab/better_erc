@@ -1,4 +1,4 @@
-//! `IO-7` Button to ground with a pull-down, or button to power with a pull-up
+//! `IO-7` Button and pull resistor on the same side
 
 use super::{button_sides, net_pulls, same_level, switches};
 use crate::meta::*;

@@ -1,5 +1,4 @@
-//! `DRAW-56` Net in pieces where a wire would do: a small part joined by a label to another piece of its net on the
-//! same sheet, where a wire, with the part moved if need be, would join them
+//! `DRAW-56` Net in pieces where a wire would do
 
 use super::draw_52;
 use super::links::{Placed, groups, placed, symbol_item};

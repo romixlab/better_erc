@@ -1,4 +1,4 @@
-# `RATE-22` Zener power at the maximum current its series resistor allows
+# `RATE-22` Zener power above its rating
 
 <!-- berc:facts (written by `just book`) -->
 

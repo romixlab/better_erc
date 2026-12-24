@@ -1,4 +1,4 @@
-//! `DRAW-53` Sheet whose parts are joined by labels more than by wires
+//! `DRAW-53` Sheet joined by labels more than by wires
 
 use super::links::{Link, placed};
 use super::sheet_subject;

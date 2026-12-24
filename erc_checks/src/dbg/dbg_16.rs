@@ -1,4 +1,4 @@
-//! `DBG-16` No firmware-driven LED (heartbeat), only power LEDs
+//! `DBG-16` No LED that firmware drives
 
 use super::{led_ends, leds, programmable, with_resistor_ends};
 use crate::meta::*;

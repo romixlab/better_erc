@@ -1,4 +1,4 @@
-# `NAME-1` Inconsistent naming of inverted signals: suggest one notation
+# `NAME-1` Inverted signals named in several notations
 
 <!-- berc:facts (written by `just book`) -->
 

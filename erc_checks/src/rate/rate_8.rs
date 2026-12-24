@@ -1,4 +1,4 @@
-//! `RATE-8` Parts not specified for the ambient temperatures of the product
+//! `RATE-8` Temperature ranges that do not fit together
 
 use super::rate_11_supply::part_number;
 use crate::component::{dielectric, fitted_sorted};

@@ -1,4 +1,4 @@
-# `LVL-7` Several power rails on a part and no banks defined: warn
+# `LVL-7` Part with several power rails and no banks defined
 
 <!-- berc:facts (written by `just book`) -->
 

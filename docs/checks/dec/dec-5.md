@@ -1,4 +1,4 @@
-# `DEC-5` Datasheet-specified filter or bypass capacitors missing or off value
+# `DEC-5` Datasheet filter or bypass capacitor missing or off value
 
 <!-- berc:facts (written by `just book`) -->
 

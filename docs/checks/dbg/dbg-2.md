@@ -1,4 +1,4 @@
-# `DBG-2` No series resistors on an obvious debug header (e.g. SWD)
+# `DBG-2` No series resistors on a debug header
 
 <!-- berc:facts (written by `just book`) -->
 

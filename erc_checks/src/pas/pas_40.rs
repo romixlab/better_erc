@@ -1,4 +1,4 @@
-//! `PAS-40` One precision circuit mixing precision and general-grade passives
+//! `PAS-40` Precision circuit with general-grade passives
 
 use super::pasres_grade::{Budget, Grade, budget, grades, percent, widest};
 use super::pasres_net::{Network, Purpose, networks};

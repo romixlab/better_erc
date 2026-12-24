@@ -1,4 +1,4 @@
-//! `BKF-1` An output drives inputs of a part whose supply is off, and feeds it through their clamp diodes
+//! `BKF-1` Rail back-powered through an IO pin
 
 use super::bkf_lines::{
     Crossing, by_holder, crossings, current_text, describe, fed_text, pins_text, reason,

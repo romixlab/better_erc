@@ -1,4 +1,4 @@
-# `PAS-21` Capacitor across mains or an isolation barrier that is not safety rated
+# `PAS-21` Mains or barrier capacitor without a safety rating
 
 <!-- berc:facts (written by `just book`) -->
 

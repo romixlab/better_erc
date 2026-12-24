@@ -1,4 +1,4 @@
-//! `I2C-21` Bus capacitance over 400 pF
+//! `I2C-21` I2C bus capacitance over 400 pF
 
 use super::i2c_capacitance::{
     BUS_SPEED, CABLE_CAPACITANCE, Mode, PIN_CAPACITANCE, TRACE_CAPACITANCE, assumed, breakdown,

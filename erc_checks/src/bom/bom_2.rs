@@ -1,4 +1,4 @@
-//! `BOM-2` Capacitors of one value and case in a second rating or dielectric that the usual one replaces
+//! `BOM-2` Capacitor with an odd voltage, size or dielectric
 
 use crate::component::dielectric::covers;
 use crate::component::{fitted_sorted, working_voltage};

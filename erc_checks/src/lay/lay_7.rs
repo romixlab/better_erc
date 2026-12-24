@@ -1,4 +1,4 @@
-//! `LAY-7` Test points without their net name on the silk
+//! `LAY-7` Test point without its net name on the silk
 
 use super::{NM_PER_MM, SIDES, distance, on_layer, prefix};
 use crate::meta::*;

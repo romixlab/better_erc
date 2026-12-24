@@ -1,4 +1,4 @@
-//! `DEC-5` Datasheet-specified filter or bypass capacitors missing or at a different value than the datasheet gives
+//! `DEC-5` Datasheet filter or bypass capacitor missing or off value
 
 use crate::meta::*;
 use crate::required::{Accepted, Found, Owner, cases, find, least, supplied};

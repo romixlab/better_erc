@@ -1,4 +1,4 @@
-# `DBG-10` Many things on one power net: suggest splitting with a 0R before each power input
+# `DBG-10` Many loads on one power net without 0R links
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `MEM-10` DDR RESET_n without a pull-down, CKE without a defined level at power-up
+# `MEM-10` DDR RESET_n or CKE without a defined level at power-up
 
 <!-- berc:facts (written by `just book`) -->
 

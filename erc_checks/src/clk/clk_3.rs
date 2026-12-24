@@ -1,4 +1,4 @@
-//! `CLK-3` Crystal NC pins may need to go to ground
+//! `CLK-3` Crystal NC pin not on ground
 
 use crate::meta::*;
 use crate::text::pin_list;

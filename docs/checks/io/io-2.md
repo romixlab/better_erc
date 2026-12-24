@@ -1,4 +1,4 @@
-# `IO-2` IO to an input without pull-up/down
+# `IO-2` IO drives an input without a pull-up or pull-down
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `PAS-12` Class 2 ceramic or polyester film in a high-dV/dt or high-AC-current position
+//! `PAS-12` Class 2 ceramic or polyester film at high dV/dt or AC
 
 use super::pasdiel::{Body, Unfit, capacitors, finding, listed, network, signal_ends, unfit};
 use crate::meta::*;

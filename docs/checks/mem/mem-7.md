@@ -1,4 +1,4 @@
-# `MEM-7` SD host IO voltage vs card mode
+# `MEM-7` SD host IO voltage does not allow the card mode
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `CLK-6` Suggest a cap on buttons to reset inputs; note hw debounce in the programmer report
+# `CLK-6` Reset button without a capacitor
 
 <!-- berc:facts (written by `just book`) -->
 

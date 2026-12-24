@@ -1,4 +1,4 @@
-//! `SHORT-3` Non-DNM part shunting another mounted part
+//! `SHORT-3` Mounted part shorts out another mounted part
 
 use super::is_link;
 use crate::meta::*;

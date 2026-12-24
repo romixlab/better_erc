@@ -1,4 +1,4 @@
-//! `IO-1` Input pin without a drive source, smart about resistors, FETs etc.
+//! `IO-1` Input pin without a drive source
 
 use super::undriven_inputs;
 use crate::meta::*;

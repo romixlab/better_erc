@@ -1,4 +1,4 @@
-//! `LIB-21` Symbol or its footprint in a library outside the project's allowed set
+//! `LIB-21` Library outside the project's allowed set
 
 use crate::meta::*;
 use crate::text::first_of;

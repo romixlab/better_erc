@@ -1,4 +1,4 @@
-//! `CLK-8` Crystal load capacitors vs the crystal's CL
+//! `CLK-8` Crystal load capacitors do not match the crystal's CL
 
 use super::clk_parts::{Crystal, crystals, load};
 use crate::meta::*;

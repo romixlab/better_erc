@@ -1,4 +1,4 @@
-# `SHORT-5` Supply pins shorted to ground, or ground pins to a rail
+# `SHORT-5` Supply pin shorted to ground, or ground pin to a rail
 
 <!-- berc:facts (written by `just book`) -->
 

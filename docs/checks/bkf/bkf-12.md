@@ -1,4 +1,4 @@
-# `BKF-12` Pull-up from a rail that can be off onto a bus that stays on
+# `BKF-12` Pull-up from a switched rail onto a bus that stays on
 
 <!-- berc:facts (written by `just book`) -->
 

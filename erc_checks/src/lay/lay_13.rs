@@ -1,4 +1,4 @@
-//! `LAY-13` Track barely touching a via or pad it should connect to
+//! `LAY-13` Track barely touching a via or pad
 
 use super::copper::{Copper, Groups, Pour, bbox, measured_copper, nearest, pours, via_on};
 use super::lay_12::{copper_layers, lists};

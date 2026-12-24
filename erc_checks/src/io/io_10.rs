@@ -1,4 +1,4 @@
-//! `IO-10` Input driven only from a connector: floats when nothing is plugged in
+//! `IO-10` Input driven only from a connector
 
 use super::{outside_pins, undriven_inputs};
 use crate::meta::*;

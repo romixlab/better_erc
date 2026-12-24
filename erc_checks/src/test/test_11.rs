@@ -1,4 +1,4 @@
-//! `TEST-11` A fixture needle lands on a pad or hole without a net
+//! `TEST-11` Fixture needle on a pad or hole without a net
 
 use super::needle::{finding, links, needle_name, pad_of, with_state};
 use crate::meta::*;

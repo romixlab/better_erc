@@ -1,4 +1,4 @@
-//! `ETH-7` PHY LED pins that double as straps
+//! `ETH-7` PHY LED pulls its strap pin to the wrong level
 
 use super::eth_straps::{Held, Led, StrapPin, datasheet, leds, phys, pulled};
 use crate::meta::*;

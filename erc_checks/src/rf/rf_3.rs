@@ -1,4 +1,4 @@
-//! `RF-3` Suggest DC block caps between RF parts
+//! `RF-3` No DC block capacitor between RF parts
 
 use super::rf_dc::{DcPort, FEED_MAX, dc_ports, dc_reach, is_rail};
 use super::rf_ports::{PARTS_MAX, SERIES_MAX, feeds, signal_nets, sources};

@@ -1,4 +1,4 @@
-//! `I2C-19` Pull-ups of a segment to a rail that can be off while the rest of the bus is on
+//! `I2C-19` I2C segment pull-ups to a rail that can be off
 
 use super::offbus_devices::{off_while, on_meanwhile};
 use super::{lines, names};

@@ -1,4 +1,4 @@
-//! `BOM-5` No TODOs or "calculate later" values left
+//! `BOM-5` TODO or "calculate later" value left
 
 use crate::meta::*;
 use crate::placeholder::placeholder;

@@ -1,4 +1,4 @@
-//! `PIN-9` TVS clamping voltage above the absolute maximum of what it protects
+//! `PIN-9` TVS clamps above the absolute maximum of what it protects
 
 use super::pin_8_standoff::{inputs, placed};
 use super::power_input::power_inputs;

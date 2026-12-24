@@ -1,4 +1,4 @@
-//! `CLK-13` Oscillator or clock buffer output-enable / standby pin floating
+//! `CLK-13` Oscillator or clock buffer enable pin floating
 
 use super::clk_parts::is_clock_part;
 use crate::meta::*;

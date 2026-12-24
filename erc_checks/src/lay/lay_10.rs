@@ -1,4 +1,4 @@
-//! `LAY-10` Large pads (exposed pads, screw pads, big THT) with a full paste aperture
+//! `LAY-10` Large pad with a full paste aperture
 
 use super::{NM_PER_MM, SIDES, on_layer};
 use crate::meta::*;

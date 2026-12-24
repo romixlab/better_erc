@@ -1,4 +1,4 @@
-//! `MUX-8` 5 V net on a pin that is not 5 V tolerant where the part has tolerant pins to choose from
+//! `MUX-8` 5 V net on a pin that is not 5 V tolerant
 
 use super::mux_7::chosen;
 use crate::lvl::level_links::{

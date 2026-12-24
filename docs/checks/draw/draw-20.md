@@ -1,4 +1,4 @@
-# `DRAW-20` Sheets of one project with different revisions in their title blocks
+# `DRAW-20` Sheets of one project with different revisions
 
 <!-- berc:facts (written by `just book`) -->
 

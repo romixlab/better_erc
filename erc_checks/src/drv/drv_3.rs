@@ -1,4 +1,4 @@
-//! `DRV-3` PWM from MCU or SoC pins driving transistors directly
+//! `DRV-3` PWM from an MCU or SoC pin drives a transistor directly
 
 use super::designators;
 use crate::meta::*;

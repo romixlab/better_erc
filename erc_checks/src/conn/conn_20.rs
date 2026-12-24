@@ -1,4 +1,4 @@
-//! `CONN-20` Exposed metal of a button, an encoder or a potentiometer with no path for a discharge
+//! `CONN-20` Exposed metal without an ESD path
 
 use crate::meta::*;
 use crate::text::pin_list;

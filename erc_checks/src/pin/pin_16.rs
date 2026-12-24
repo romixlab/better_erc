@@ -1,4 +1,4 @@
-//! `PIN-16` No undervoltage lockout on a power input whose source can sag
+//! `PIN-16` No undervoltage lockout on an input whose source can sag
 
 use super::pin_14::{cable_length, stated};
 use super::power_input::{InputKind, PowerInput, power_inputs};

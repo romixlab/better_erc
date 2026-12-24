@@ -1,4 +1,4 @@
-//! `HS-3` Clocked buses where some signals go through dividers or buffers and others don't
+//! `HS-3` Clocked bus with only some lines through a buffer
 
 use crate::mem::{card_parts, sd_pins_of};
 use crate::meta::*;

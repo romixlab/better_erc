@@ -1,4 +1,4 @@
-//! `BKF-9` Connector pins through which a device with its own supply feeds this board while it is off
+//! `BKF-9` Connector pin can feed an unpowered board
 
 use super::bkf_1::OFF_CURRENT_MAX;
 use super::bkf_10::carries_supply;

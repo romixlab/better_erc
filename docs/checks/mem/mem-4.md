@@ -1,4 +1,4 @@
-# `MEM-4` SPI / QSPI flash WP#, HOLD# or RESET# floating
+# `MEM-4` SPI flash WP#, HOLD# or RESET# floating
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `RAIL-1` Power input pins of parts not powered
+# `RAIL-1` Power input pin not powered
 
 <!-- berc:facts (written by `just book`) -->
 

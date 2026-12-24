@@ -1,4 +1,4 @@
-# `LVL-6` A better suited bank exists for the net voltage or target bank voltage
+# `LVL-6` Better suited IO bank free for the net's voltage
 
 <!-- berc:facts (written by `just book`) -->
 

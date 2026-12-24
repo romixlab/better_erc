@@ -1,4 +1,4 @@
-//! `DEC-2` Less capacitance on a rail than the datasheets of its parts ask for
+//! `DEC-2` Decoupling values differ from the recommended ones
 
 use crate::component::SAME_REL;
 use crate::meta::*;

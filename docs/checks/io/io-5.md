@@ -1,4 +1,4 @@
-# `IO-5` If IO pin default states are known, derive checks
+# `IO-5` Fault under the known default state of an IO pin
 
 <!-- berc:facts (written by `just book`) -->
 

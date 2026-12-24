@@ -1,4 +1,4 @@
-//! `CONN-2` GPIOs straight to connectors without series protection
+//! `CONN-2` GPIO straight to a connector without series protection
 
 use super::{connectors, contacts};
 use crate::meta::*;

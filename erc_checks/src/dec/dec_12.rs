@@ -1,4 +1,4 @@
-//! `DEC-12` Polarized capacitor with its negative terminal on the higher-potential net
+//! `DEC-12` Polarized capacitor connected the wrong way round
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

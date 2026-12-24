@@ -1,4 +1,4 @@
-# `RAIL-24` Regulator EN pin floating on a part without an internal pull
+# `RAIL-24` Regulator EN pin floating without an internal pull
 
 <!-- berc:facts (written by `just book`) -->
 

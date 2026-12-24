@@ -1,4 +1,4 @@
-# `DRV-5` MOSFET inverter: gate resistor against Cgd coupling
+# `DRV-5` MOSFET inverter without a gate resistor
 
 <!-- berc:facts (written by `just book`) -->
 

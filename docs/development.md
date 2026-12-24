@@ -181,7 +181,7 @@ The KiCad reader is tested against kicad-cli: `erc_kicad/tests/differential.rs` 
 
 A check is one Rust file with its catalogue entry, its page and its test schematic. The steps:
 
-1. **Catalogue line and page.** Add the check's line to [checks.md](checks.md), with the next free number of its category. Write its page `docs/checks/<category>/<id>.md` by copying a sibling page: keep its `<!-- berc:... -->` marker lines, which `just book` fills, and write the `**Looks at.**` paragraph, which the not-run hint quotes.
+1. **Catalogue line and page.** Add the check's line to [checks.md](checks.md), with the next free number of its category. The title names the fault in at most 60 characters, which a test checks, and is also the heading of the page; everything else goes on the page. Write its page `docs/checks/<category>/<id>.md` by copying a sibling page: keep its `<!-- berc:... -->` marker lines, which `just book` fills, and write the `**Looks at.**` paragraph, which the not-run hint quotes.
 2. **The code.** Write `erc_checks/src/<category>/<id>.rs` (`i2c/i2c_10.rs`) and add the module to the category's `mod.rs`. The file holds a `static META: CheckMeta`, an `impl Check` and a registration; see the example below.
 3. **Missing analyses.** A missing analysis goes into `erc_analysis` with its test, a lazy accessor on `Ctx` and, when it is new data, a `Need` with its availability. A missing accessor of the model goes into `erc_model` with its test.
 4. **Test schematic.** Draw `test_schematics/sources/<id>_<slug>.kicad_sch` with the failing and the correct case. Run the spec test with `BLESS=1` to write its `.expect.toml`, and add a `[[not_run]]` block by hand only where the page says the check must not run without a need.

@@ -1,4 +1,4 @@
-//! `PAS-39` Iron-powder inductor run hot: thermal ageing
+//! `PAS-39` Iron-powder inductor run hot
 
 use super::pas_31::{Core, Power};
 use super::paspower_circuit::order_code;

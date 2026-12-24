@@ -1,4 +1,4 @@
-//! `NAME-6` Suggest per page designators; highlight missing ones
+//! `NAME-6` Designators not numbered per page
 
 use super::{Numbering, numbered_parts, numbering};
 use crate::meta::*;

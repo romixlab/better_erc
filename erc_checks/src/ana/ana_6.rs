@@ -1,4 +1,4 @@
-//! `ANA-6` Op-amp input outside its common-mode range
+//! `ANA-6` Signal outside the op-amp's input common-mode range
 
 use super::ana_amp_levels::{
     DcLevel, ROUNDING, datasheet, dc_level, figure_max, is_used, rail_end, rail_range, supplies,

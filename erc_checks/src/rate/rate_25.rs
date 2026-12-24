@@ -1,4 +1,4 @@
-//! `RATE-25` Capacitor ripple current rating below the RMS current it carries
+//! `RATE-25` Capacitor ripple current above its rating
 
 use crate::component::SAME_REL;
 use crate::losses::{Stated as Load, about, output_current};

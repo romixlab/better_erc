@@ -1,4 +1,4 @@
-//! `RATE-3` Shunt power ratings
+//! `RATE-3` Shunt power above its rating
 
 use super::rate_3_rating::RatedPower;
 use crate::ana::shunts;

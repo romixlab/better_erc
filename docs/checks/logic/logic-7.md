@@ -1,4 +1,4 @@
-# `LOGIC-7` Open-drain or open-collector output as the only driver of a net with no pull-up
+# `LOGIC-7` Open-drain output alone on a net without a pull-up
 
 <!-- berc:facts (written by `just book`) -->
 

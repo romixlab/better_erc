@@ -1,4 +1,4 @@
-# `LIB-7` Pin name hides a shared special function
+# `LIB-7` Symbol pin name hides a shared special function
 
 <!-- berc:facts (written by `just book`) -->
 

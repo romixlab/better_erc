@@ -1,4 +1,4 @@
-# `ANA-8` Op-amp input driven beyond its supply with no series resistance
+# `ANA-8` Op-amp input beyond its supply without series resistance
 
 <!-- berc:facts (written by `just book`) -->
 

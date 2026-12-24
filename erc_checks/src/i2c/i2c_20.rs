@@ -1,4 +1,4 @@
-//! `I2C-20` Clock-stretching device on a master that cannot stretch
+//! `I2C-20` Clock-stretching I2C device on a master that cannot stretch
 
 use super::i2c_controllers::controllers;
 use super::{lines, names};

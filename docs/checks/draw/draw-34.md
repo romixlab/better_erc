@@ -1,4 +1,4 @@
-# `DRAW-34` Items closer than their clearance margins (symbol bodies, power symbols, fields, labels, note boxes)
+# `DRAW-34` Items closer than their clearance margins
 
 <!-- berc:facts (written by `just book`) -->
 

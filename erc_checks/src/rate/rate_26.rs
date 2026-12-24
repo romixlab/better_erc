@@ -1,4 +1,4 @@
-//! `RATE-26` Electrolytic capacitor lifetime at the board's temperature below the product's life
+//! `RATE-26` Electrolytic capacitor life below the product's life
 
 use super::rate_25::{Inputs, Overload, Power, bank, overloads};
 use crate::losses::{about, assumed, hottest_ambient};

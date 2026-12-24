@@ -1,4 +1,4 @@
-//! `LAY-6` Polarized part or IC without a pin-1 / polarity mark on the silk
+//! `LAY-6` Polarized part without a pin-1 mark on the silk
 
 use super::lay_6_marks::{Turnable, fab_box, has_orientation, is_under, mark_name};
 use super::on_layer;

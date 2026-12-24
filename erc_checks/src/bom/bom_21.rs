@@ -1,5 +1,4 @@
-//! `BOM-21` MPN whose maker is not settled: several parts to choose from and no `MfgN`, or an `MfgN` the part source
-//! has no part of the MPN by
+//! `BOM-21` MPN whose maker is not settled
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

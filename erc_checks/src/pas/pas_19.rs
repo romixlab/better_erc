@@ -1,4 +1,4 @@
-//! `PAS-19` Small chip resistor that takes the strikes on an outside line ahead of its protection
+//! `PAS-19` Thin-film or small resistor where pulses or ESD arrive
 
 use super::pasrobust_codes::named;
 use crate::conn::conn_1::external;

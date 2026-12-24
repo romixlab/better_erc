@@ -1,4 +1,4 @@
-# `GND-2` Suggest a Y cap between isolated grounds
+# `GND-2` No Y capacitor between isolated grounds
 
 <!-- berc:facts (written by `just book`) -->
 

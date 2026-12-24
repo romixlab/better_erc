@@ -1,4 +1,4 @@
-//! `DRV-8` Flyback without feedback and no resistive or zener load on output
+//! `DRV-8` Open-loop flyback without a minimum load
 
 use crate::meta::*;
 use crate::text::designators;

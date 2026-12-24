@@ -1,4 +1,4 @@
-# `TEST-9` Fixture needle within its tolerance of the pad's edge or of another pad
+# `TEST-9` Fixture needle too close to its pad's edge or another pad
 
 <!-- berc:facts (written by `just book`) -->
 

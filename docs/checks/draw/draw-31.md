@@ -1,4 +1,4 @@
-# `DRAW-31` Section of a sheet without a heading naming its function
+# `DRAW-31` Section of a sheet without a heading
 
 <!-- berc:facts (written by `just book`) -->
 

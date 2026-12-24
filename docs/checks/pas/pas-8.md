@@ -1,4 +1,4 @@
-# `PAS-8` Piezoelectric ceramic on a low-noise, high-impedance node in a product that vibrates
+# `PAS-8` Piezoelectric ceramic on a low-noise node that vibrates
 
 <!-- berc:facts (written by `just book`) -->
 

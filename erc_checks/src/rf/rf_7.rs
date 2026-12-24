@@ -1,4 +1,4 @@
-//! `RF-7` Module ANT pin wired to an external antenna while the module's onboard antenna is selected (or both)
+//! `RF-7` RF pin wired on a module that has its own antenna
 
 use super::rf_ports::{PARTS_MAX, Radio, SERIES_MAX, Walk, radios};
 use crate::meta::*;

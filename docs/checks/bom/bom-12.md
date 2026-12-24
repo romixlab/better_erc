@@ -1,4 +1,4 @@
-# `BOM-12` Value field vs the MPN's parameters
+# `BOM-12` Value field disagrees with the MPN
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `ETH-4` PHY address straps unset, duplicate or 0
+//! `ETH-4` PHY address strap unset, duplicate or 0
 
 use super::eth_straps::{Held, Phy, StrapPin, datasheet, held, others, phys};
 use crate::mem::line_nets;

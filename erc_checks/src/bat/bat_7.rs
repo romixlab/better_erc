@@ -1,4 +1,4 @@
-//! `BAT-7` Fuel gauge sense resistor not in the leg the gauge expects
+//! `BAT-7` Fuel gauge sense resistor in the wrong leg
 
 use crate::ana::{connected, shunts};
 use crate::meta::*;

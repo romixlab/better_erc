@@ -1,4 +1,4 @@
-# `NAME-12` Unannotated or duplicate reference designators
+# `NAME-12` Unannotated or duplicate reference designator
 
 <!-- berc:facts (written by `just book`) -->
 

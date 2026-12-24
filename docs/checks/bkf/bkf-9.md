@@ -1,4 +1,4 @@
-# `BKF-9` Connector pins an external device can drive while the board is unpowered
+# `BKF-9` Connector pin can feed an unpowered board
 
 <!-- berc:facts (written by `just book`) -->
 

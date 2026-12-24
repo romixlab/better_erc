@@ -1,4 +1,4 @@
-//! `IO-17` Pull value too weak for the leakage on the net, or too strong for the driver
+//! `IO-17` Pull resistor too weak for leakage or too strong to drive
 
 use super::net_pulls;
 use crate::meta::*;

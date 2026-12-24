@@ -1,4 +1,4 @@
-# `MUX-8` 5 V net on a pin that is not 5 V tolerant where the part has tolerant (FT) pins
+# `MUX-8` 5 V net on a pin that is not 5 V tolerant
 
 <!-- berc:facts (written by `just book`) -->
 

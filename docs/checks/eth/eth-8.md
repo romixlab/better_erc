@@ -1,4 +1,4 @@
-# `ETH-8` MDI pair polarity or order against the jack
+# `ETH-8` MDI pair polarity or order wrong at the jack
 
 <!-- berc:facts (written by `just book`) -->
 

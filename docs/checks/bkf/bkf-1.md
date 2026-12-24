@@ -1,4 +1,4 @@
-# `BKF-1` Power backfeed through IO
+# `BKF-1` Rail back-powered through an IO pin
 
 <!-- berc:facts (written by `just book`) -->
 

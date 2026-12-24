@@ -1,4 +1,4 @@
-//! `DRAW-16` Drawing fills too little of the sheet, or runs into the frame or the title block
+//! `DRAW-16` Drawing too small for its sheet, or into the frame
 
 use super::{HEADING_SIZE, location, nm, sheet_subject};
 use crate::meta::*;

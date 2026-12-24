@@ -1,4 +1,4 @@
-//! `LIB-11` Footprint pad to symbol pin mapping wrong for a polarized part
+//! `LIB-11` Symbol pins mapped to wrong pads on a polarized part
 
 use super::model_entries::board_file;
 use crate::meta::*;

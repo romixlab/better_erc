@@ -1,4 +1,4 @@
-# `DRAW-29` Pin joined directly to another pin, with no wire between them
+# `DRAW-29` Pin joined directly to another pin without a wire
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `PAS-15` Polarized capacitor where the voltage across it can reverse or is AC
+# `PAS-15` Polarized capacitor on a reversing or AC voltage
 
 <!-- berc:facts (written by `just book`) -->
 

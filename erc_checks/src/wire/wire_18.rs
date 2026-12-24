@@ -1,4 +1,4 @@
-//! `WIRE-18` Wire joining two different net names: one of the names silently vanishes
+//! `WIRE-18` Wire joining two different net names
 
 use crate::meta::*;
 use crate::{Ctx, Finding, Location};

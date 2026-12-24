@@ -1,4 +1,4 @@
-# `DEC-4` Caution against ferrite beads without measurements
+# `DEC-4` Ferrite bead in series with a supply
 
 <!-- berc:facts (written by `just book`) -->
 

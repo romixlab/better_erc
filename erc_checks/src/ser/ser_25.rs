@@ -1,4 +1,4 @@
-//! `SER-25` CAN or RS-485 termination absent while the board has no power
+//! `SER-25` CAN or RS-485 termination absent without power
 
 use super::bus_termination::{Bus, Ohms, Termination, Way, buses, resistors, unread, ways};
 use super::bus_transceiver::{can_lines, can_transceivers, rs485_lines, rs485_transceivers};

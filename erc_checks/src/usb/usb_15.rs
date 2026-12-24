@@ -1,4 +1,4 @@
-//! `USB-15` SuperSpeed pairs without an orientation mux
+//! `USB-15` Type-C SuperSpeed pairs without an orientation mux
 
 use super::{connected, type_c};
 use crate::meta::*;

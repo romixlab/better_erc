@@ -1,4 +1,4 @@
-//! `RATE-4` MOSFET Vds rating
+//! `RATE-4` MOSFET Vds above its rating
 
 use super::rate_11_supply::{database, part_number};
 use crate::component::{SAME_REL, fitted_sorted};

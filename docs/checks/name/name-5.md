@@ -1,4 +1,4 @@
-# `NAME-5` Gaps in designator series on rev A or standalone
+# `NAME-5` Gap in a designator series
 
 <!-- berc:facts (written by `just book`) -->
 

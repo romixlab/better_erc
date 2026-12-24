@@ -1,4 +1,4 @@
-# `LAY-3` Auto courtyard check and fix
+# `LAY-3` Courtyard missing or uneven around its part
 
 <!-- berc:facts (written by `just book`) -->
 

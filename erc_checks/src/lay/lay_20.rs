@@ -1,4 +1,4 @@
-//! `LAY-20` Pin-1 orientation differs between connectors of one type on the board
+//! `LAY-20` Pin 1 turned differently on connectors of one type
 
 use super::{NM_PER_MM, on_layer};
 use crate::meta::*;

@@ -1,4 +1,4 @@
-//! `RATE-22` Zener power at the maximum current its series resistor allows
+//! `RATE-22` Zener power above its rating
 
 use super::diode_source::{
     Behind, Beside, Channels, Rating, Toward, Worst, about, behind, beside, rail_facts, rail_names,

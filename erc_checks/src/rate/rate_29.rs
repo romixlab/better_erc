@@ -1,4 +1,4 @@
-//! `RATE-29` Zero-ohm jumper or bridge carrying more than its current rating
+//! `RATE-29` Zero-ohm jumper above its current rating
 
 use crate::component::{SAME_REL, candidates, case_code};
 use crate::losses::{SeriesCurrent, assumed, series_current};

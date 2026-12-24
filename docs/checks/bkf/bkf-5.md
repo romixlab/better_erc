@@ -1,4 +1,4 @@
-# `BKF-5` Backfeed through LDOs
+# `BKF-5` Backfeed through an LDO
 
 <!-- berc:facts (written by `just book`) -->
 

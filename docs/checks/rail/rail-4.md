@@ -1,4 +1,4 @@
-# `RAIL-4` Fixed-output regulator whose MPN voltage differs from the net it feeds
+# `RAIL-4` Fixed-output regulator gives another voltage than stated
 
 <!-- berc:facts (written by `just book`) -->
 

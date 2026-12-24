@@ -1,4 +1,4 @@
-//! `BOOT-4` Boot pin wired but ignored by the factory option bytes or fuses
+//! `BOOT-4` Boot pin ignored by the factory option bytes or fuses
 
 use super::boot_pins::{Level, level, role_source, with_role};
 use crate::meta::*;

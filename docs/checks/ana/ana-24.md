@@ -1,4 +1,4 @@
-# `ANA-24` Weakest link along a chain wastes a precise part
+# `ANA-24` Weakest link wastes a precise part of its chain
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `PAS-30` Ferrite-core inductor whose saturation current is below the converter's switch current limit
+//! `PAS-30` Ferrite-core inductor saturates below the current limit
 
 use super::paspower_circuit::{order_code, switches};
 use crate::losses::{about, assumed, datasheet, hottest_ambient};

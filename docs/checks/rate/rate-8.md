@@ -1,4 +1,4 @@
-# `RATE-8` Temperature ranges that make no sense
+# `RATE-8` Temperature ranges that do not fit together
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `PIN-11` Fuse or polyfuse rated above the contacts of the connector it protects
+//! `PIN-11` Fuse or polyfuse rated above the connector, cable or trace
 
 use super::pin_7::{Rated, rated};
 use crate::component::{SAME_REL, fitted_sorted};
