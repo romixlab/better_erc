@@ -302,7 +302,7 @@ impl<'t> Sheet<'t> {
         let tree = &self.tree;
         let at = tree
             .children(symbol, "property")
-            .find(|p| tree.arg(p, 0).as_deref() == Some(m.field))
+            .find(|p| tree.property_name(p).as_deref() == Some(m.field))
             .and_then(|p| tree.child(p, "at"));
         let place = at.and_then(|at| Some([self.length(at, 0)?, self.length(at, 1)?]));
         place.ok_or_else(|| Refusal::NoField {

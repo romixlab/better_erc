@@ -507,9 +507,10 @@ fn raw_symbol(s: &Sexp, lines: &Lines) -> RawSymbol {
         .map(|p| {
             let a = p.child("at");
             let e = effects(p);
+            let (name, value) = p.property();
             RawField {
-                name: p.arg(0).unwrap_or("").to_string(),
-                value: p.arg(1).unwrap_or("").to_string(),
+                name: name.unwrap_or("").to_string(),
+                value: value.unwrap_or("").to_string(),
                 at: Pt::new(nm(a, 0).unwrap_or(0), nm(a, 1).unwrap_or(0)),
                 angle: a.and_then(|a| a.num(2)).unwrap_or(0.0).round() as i32,
                 hidden: e.hidden,
@@ -621,7 +622,7 @@ fn label(fonts: &Fonts, item: &Sexp, head: &str, lines: &Lines) -> Option<DrawnL
         let shown_fields: Vec<String> = item
             .children("property")
             .filter(|p| !effects(p).hidden)
-            .filter_map(|p| p.arg(1).map(super::unescape))
+            .filter_map(|p| p.property().1.map(super::unescape))
             .collect();
         make_text(fonts, shown_fields.join(" "), start, vertical, &body)
     } else {
@@ -792,8 +793,9 @@ fn sheet_symbol(fonts: &Fonts, item: &Sexp) -> Option<DrawnSheet> {
         uuid: item.value("uuid").unwrap_or("").to_string(),
     };
     for p in item.children("property") {
-        let value = p.arg(1).unwrap_or("").to_string();
-        match p.arg(0) {
+        let (name, value) = p.property();
+        let value = value.unwrap_or("").to_string();
+        match name {
             Some("Sheetname" | "Sheet name") => sheet.name = value.clone(),
             Some("Sheetfile" | "Sheet file") => sheet.file = value.clone(),
             _ => {}
@@ -801,7 +803,7 @@ fn sheet_symbol(fonts: &Fonts, item: &Sexp) -> Option<DrawnSheet> {
         if let Some(a) = p.child("at") {
             let e = effects(p);
             sheet.fields.push(DrawnField {
-                name: p.arg(0).unwrap_or("").to_string(),
+                name: name.unwrap_or("").to_string(),
                 text: make_text(
                     fonts,
                     super::unescape(&value),

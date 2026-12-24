@@ -342,6 +342,35 @@ fn a_write_protected_file_is_not_replaced() {
     sheet.apply(&to).unwrap();
 }
 
+/// KiCad 9 writes the word `private` before the name of a private field
+#[test]
+fn a_private_field_is_moved_by_its_name() {
+    let private = |text: &str, name: &str| {
+        let old = format!("(property \"{name}\" ");
+        let at = text.find(R501).unwrap();
+        let at = at + text[at..].find(&old).unwrap();
+        let mut text = text.to_owned();
+        text.replace_range(
+            at..at + old.len(),
+            &format!("(property private \"{name}\" "),
+        );
+        text
+    };
+    let before = private(&private(&original(), "Reference"), "Value");
+    let mut sheet = sheet("private", &before);
+    let (at, halign, vertical) = drawn(&sheet, R501, "Value");
+    let by = (2_250_000, 0);
+    let inverse = sheet.apply(&move_field(R501, "Value", by)).unwrap();
+    assert_eq!(
+        changed(&before, &text(&sheet)),
+        [("(at 109.75 53 0)", "(at 112 53 0)")]
+    );
+    let moved = Pt::new(at.x + by.0, at.y + by.1);
+    assert_eq!(drawn(&sheet, R501, "Value"), (moved, halign, vertical));
+    sheet.apply(&inverse).unwrap();
+    assert!(text(&sheet) == before);
+}
+
 #[test]
 fn a_uuid_that_is_there_twice_is_refused() {
     let before = original().replace(R502, R501);
