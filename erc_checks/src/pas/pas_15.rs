@@ -202,6 +202,7 @@ fn finding(cx: &Ctx, cap: Cap, turns: &Turns) -> Finding {
             .related_parts(why.value.parts(b))
             .related_pins(why.value.pins())
             .fact("- side", on_minus.shown(), on_minus.source.clone())
+            .while_off(&why.value)
             .fact(format!("{plus} off"), &why.value.state, why.source.clone())
             .input("minus", on_minus.shown()),
         Turns::Bus(bus, pin) => f

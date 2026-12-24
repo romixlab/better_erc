@@ -41,7 +41,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    BKF-7 #7xh     U5 on +3V3_SENS, which is off when U2.3 (PA0) switches off U3.3 (EN): +3V3 still feeds +3V3_SENS through the clamp diodes of U5.4 (~{HOLD}), tied to it with no resistor in the way (estimate)
                             net +3V3_SENS, part U5
                             related: net +3V3, part U2, part U3, pin U2.3, pin U3.3, pin U5.4
-                            +3V3_SENS off while +3V3 is on = +3V3_SENS off (derived power state `+3V3_SENS off`)
+                            +3V3_SENS off while +3V3 is on = 3v3_sens_off (derived power state `3v3_sens_off`)
                             U5.4 supply = +3V3_SENS (derived the part's only supply)
                             U5.4 without supply = clamps to its supply (assumed a CMOS pin has a clamp diode to its supply)
                             fix: tie enables, straps and other fixed inputs to the part's own supply, or keep that supply on

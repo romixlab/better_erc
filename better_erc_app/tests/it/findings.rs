@@ -1,6 +1,6 @@
 //! The Findings view on the test schematics.
 
-use crate::support::{app, copy, no_views, options, painted, schematic, settle};
+use crate::support::{app, copy, no_views, options, painted, schematic, sensors_off_and, settle};
 use better_erc::Severity;
 use better_erc::workspace::Scope;
 use better_erc_app::BetterErcApp;
@@ -101,7 +101,10 @@ fn an_estimate_says_what_was_assumed() {
 
 #[test]
 fn a_waived_finding_shows_who_waived_it() {
-    let mut h = app(options(vec![copy(DESIGN, "waived", WAIVER)], view));
+    let mut h = app(options(
+        vec![copy(DESIGN, "waived", &sensors_off_and(WAIVER))],
+        view,
+    ));
     assert!(
         h.query_by_label_contains(I2C_11).is_none(),
         "hidden at first"
@@ -282,7 +285,7 @@ fn a_click_in_a_block_opens_that_finding() {
 
 #[test]
 fn a_waived_cause_brings_its_consequences_back() {
-    let waived = copy(DESIGN, "waived_cause", CAUSE_WAIVER);
+    let waived = copy(DESIGN, "waived_cause", &sensors_off_and(CAUSE_WAIVER));
     let mut h = with_panel(vec![waived], view);
     h.get_by_label("1 waived finding is not counted");
     // The two lines of the bus count on their own again
@@ -377,7 +380,7 @@ fn a_sheet_of_the_panel_leaves_its_findings() {
 
 #[test]
 fn the_panel_leaves_out_waived_findings() {
-    let waived = copy(DESIGN, "panel_waived", WAIVER);
+    let waived = copy(DESIGN, "panel_waived", &sensors_off_and(WAIVER));
     let h = with_panel(vec![waived], view);
     assert!(has_group(&h, "I2C-5") && !has_group(&h, "I2C-11"));
     h.get_by_label("1 waived finding is not counted");

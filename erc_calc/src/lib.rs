@@ -4,7 +4,7 @@
 //!
 //! | Need | Item |
 //! |---|---|
-//! | What a calculation reads: the board, its analyses, the power state | [`Circuit`] |
+//! | What a calculation reads: the board, its analyses, the state | [`Circuit`] |
 //! | A value with its tolerance and sources, and arithmetic on it | [`Known`], [`Reading`], [`compute`] |
 //! | What a calculation returns | [`Answer`], [`Entry`], [`Figure`], [`Table`], [`Curve`] |
 //! | Which entries say nothing, and what they lack | [`Entry::has_known`], [`Gaps`] |

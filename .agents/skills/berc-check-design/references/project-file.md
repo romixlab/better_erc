@@ -24,7 +24,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | Table | What it holds |
 |---|---|
 | `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
-| `[power_states]` | states of the product that the schematic does not tell, such as sleep: the rails that are off and the voltages that differ |
+| `[states]` | the [states of the product](https://berc.vhrd.tech/project-file/#states-of-the-product), such as sleep or without the display board, that the checks run in |
 | `[intent]` | what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
 | `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
 | `[derating]` | how far below its rating a part must work |
@@ -320,21 +320,55 @@ The settings you are most likely to set:
 
 The [DRAW checks overview](https://berc.vhrd.tech/checks/draw/) lists every `drawing.*` setting with its default, the [I2C checks overview](https://berc.vhrd.tech/checks/i2c/#shared-settings) every `i2c.*` one. `--set NAME=VALUE` on the command line wins over the file here too.
 
-## Power states of the product
+## States of the product
 
-The schematic does not tell every state the product can be in. Firmware can put a regulator into a sleep mode, and a person can remove a battery. Each `[power_states.NAME]` table describes one such state. `off` lists the nets without power, and `voltages` gives the nets whose voltage differs from normal operation, in the same form as `[nets]`:
+A product is not always whole and powered. Firmware switches a supply off, a person removes the battery, or a board is unplugged. Many faults show only then: a pull-up feeds a part whose supply is off, or a line floats once its board is gone.
+
+A **state** is a set of **switches** that are not in their usual position. There are three kinds:
+
+| Switch | Changed in a state | Key | In the project file |
+|---|---|---|---|
+| a linked board | detached: its parts and pull-ups are gone, and the power it brought | `board:display` | `detached` |
+| a source: a connector or battery that brings power | absent | `source:J1` | `absent` |
+| a supply that goes off by itself | off | `supply:+3V3_SENS` | `off` |
+
+better_erc finds the switches in the schematic. What goes off together is one switch: a load switch with the regulators behind it that have no enable of their own, or two regulators with one enable signal. A regulator with an enable of its own is a switch of its own. It is also off when the supply before it is.
+
+The checks run in the **listed** states, and in no other combination. Every project has two of them without a line in its file: **Off**, with every source absent, and **All on**. List the others that your product is used in. [SEQ-10](https://berc.vhrd.tech/checks/seq/seq-10/) names the switches that no listed state changes yet.
+
+Each state is a table with its name:
 
 ```toml
-[power_states.sleep]
+[states.sleep]
+description = "Firmware stops the sensors"
 off = ["+3V3_SENS"]
 voltages = { "+3V3" = 1.8 }
+
+[states.bare]
+detached = ["display"]
+absent = ["BT1"]
 ```
 
-A state joins those that the schematic gives, such as a switch that is off or a connector that is unplugged. The checks, the calculations, and the app use it. A state with the name of one from the schematic replaces it. The name `everything on` is taken.
+| Key | What it holds |
+|---|---|
+| `description` | what the state is, for people |
+| `detached` | linked boards, by their names in this file; the boards linked through them go too |
+| `absent` | connectors and batteries, by designator |
+| `off` | rails that are off, each by one of its nets |
+| `voltages` | the rails whose voltage differs, in the same form as in `[nets]` |
 
-What a state says decides more rails than those it names. A rail that is fed only from rails that are off is off too. A rail behind a diode or a series resistor from a rail that is on is on. Every other rail is unknown in the state, also one behind a regulator, because firmware can switch the regulator off.
+What follows from the switches is worked out from the schematic: the rails behind them, and the parts without a supply. A rail in `off` that has no switch of its own is taken as off. A rail in `voltages` is taken as on, unless a switch of the state takes it down. A rail stays unknown where the schematic does not tell whether it is on. A name that the design does not have gets a note under the report.
 
-While a state is chosen, its voltages replace the usual ones. A rail at 0 V is off. A net that no board has gets a note under the report.
+`berc states` lists the switches and the states, and writes the states to this file:
+
+```sh
+berc states
+berc states set sleep supply:+3V3_SENS --volts +3V3=1.8 --description "Firmware stops the sensors"
+berc states set on-battery source:J1 --volts VBAT=3.0..4.2
+berc states remove sleep
+```
+
+`berc check --state sleep` and `berc calc --state sleep` look at one state. Both take switches in place of a name too, to try a combination that is not listed: `--state source:J1 --state supply:+3V3_SENS`.
 
 ## Report units and the parts snapshot
 

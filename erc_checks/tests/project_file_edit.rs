@@ -3,11 +3,11 @@
 use erc_checks::link::LinkedKind;
 use erc_checks::project_file::edit::{Edit, EditError, Link, Seen, apply};
 use erc_checks::project_file::nets::NetVoltage;
-use erc_checks::project_file::power_states::PowerStateDef;
+use erc_checks::project_file::states::StateDef;
 use erc_checks::project_file::waiver::Waiver;
 use erc_checks::project_file::{ProjectFile, load, write};
 use erc_model::Time;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 const FILE: &str = "board.berc.toml";
@@ -178,25 +178,32 @@ fn line_ends_of_windows_stay() {
 }
 
 #[test]
-fn a_power_state_is_added_changed_and_removed() {
-    let state = |off: &[&str], volts: &[(&str, f64)]| PowerStateDef {
+fn a_state_is_added_changed_and_removed() {
+    let state = |off: &[&str], volts: &[(&str, f64)]| StateDef {
+        description: Some("stopped".to_owned()),
         off: off.iter().map(|n| (*n).to_owned()).collect(),
         voltages: volts
             .iter()
             .map(|(n, v)| ((*n).to_owned(), NetVoltage::fixed(*v)))
             .collect(),
+        ..StateDef::default()
     };
-    let set = |state| Edit::PowerState {
+    let set = |state| Edit::State {
         name: "sleep".to_owned(),
         state,
     };
     let first = state(&["+3V3_SENS"], &[("+3V3", 1.8)]);
     let out = edited(TEXT, set(Some(first.clone())));
-    let new = "\n[power_states.sleep]\noff = [\"+3V3_SENS\"]\nvoltages = { \"+3V3\" = 1.8 }\n";
+    let new = "\n[states.sleep]\ndescription = \"stopped\"\noff = [\"+3V3_SENS\"]\nvoltages = { \"+3V3\" = 1.8 }\n";
     assert_eq!(out, format!("{TEXT}{new}"));
-    let read = |text: &str| ProjectFile::parse(FILE, text).unwrap().config.power_states;
+    let read = |text: &str| ProjectFile::parse(FILE, text).unwrap().config.states;
     assert_eq!(read(&out)["sleep"], first);
-    let second = state(&["+5V", "VBUS"], &[]);
+    let second = StateDef {
+        description: None,
+        detached: BTreeSet::from(["display".to_owned()]),
+        absent: BTreeSet::from(["BT1".to_owned()]),
+        ..state(&["+5V", "VBUS"], &[])
+    };
     let out = edited(&out, set(Some(second.clone())));
     assert_eq!(read(&out)["sleep"], second);
     assert_eq!(edited(&out, set(None)), TEXT);

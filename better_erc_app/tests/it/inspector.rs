@@ -1,9 +1,10 @@
 //! The inspector on test schematics: each kind of item, linked boards and several items at once.
 
-use crate::support::{app, copy, options, painted, schematic, settle, settle_until};
+use crate::support::{app, copy_with, options, painted, schematic, settle, settle_until};
+use better_erc::workspace::states::SwitchKey;
 use better_erc::workspace::{Item, ItemRef, Nth};
 use better_erc_app::BetterErcApp;
-use better_erc_app::session::Request;
+use better_erc_app::session::{Request, StateChange};
 use better_erc_app::views::PartsView;
 use egui::Key;
 use egui_kittest::Harness;
@@ -134,10 +135,8 @@ fn a_rail_that_is_off_says_why() {
     let mut h = open(DESIGN);
     let rail = item(&h, None, Item::Net(Nth::first("+3V3_SENS")));
     let project = rail.project.clone();
-    h.state().session().apply([Request::PowerState {
-        project,
-        state: Some("+3V3_SENS off".to_owned()),
-    }]);
+    let off = StateChange::Toggle(SwitchKey::supply("+3V3_SENS"));
+    h.state().session().apply([Request::State(project, off)]);
     select(&mut h, vec![rail]);
     h.get_by_label("U2.3");
     h.snapshot("inspector_off");
@@ -156,8 +155,7 @@ const VOLTS_FIELD: &str = "Voltage of +3V3_SENS in the project file";
 
 /// The app on a copy of the design with this project file, the rail selected
 fn rail_of_copy(scratch: &str, project_file: &str) -> (Harness<'static, BetterErcApp>, PathBuf) {
-    let path = copy(DESIGN, scratch, project_file);
-    let file = path.with_extension("berc.toml");
+    let (path, file) = copy_with(DESIGN, scratch, project_file);
     let mut h = open_path(path);
     let rail = item(&h, None, Item::Net(Nth::first("+3V3_SENS")));
     select(&mut h, vec![rail]);

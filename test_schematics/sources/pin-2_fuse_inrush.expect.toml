@@ -182,6 +182,10 @@ check = "PIN-5"
 subjects = ["net +12V_F", "pin J6.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pin-2_fuse_inrush"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V_A"]
 

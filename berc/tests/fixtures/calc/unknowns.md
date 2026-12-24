@@ -1,6 +1,6 @@
 # Calculations of pas-17_stiff_capacitors.kicad_sch
 
-Power state: everything on
+State: All on
 
 ## Passive calculators
 

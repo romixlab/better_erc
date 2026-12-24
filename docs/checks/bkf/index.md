@@ -2,7 +2,7 @@
 
 The `BKF` checks of the [check catalogue](../../checks.md). Each check has a page of its own: what it catches, why it matters, an example, how better_erc finds it, the usual fix and where to read more, with the test schematics that show it firing.
 
-Backfeed is current flowing into a power domain that is meant to be off, through a path that was never drawn as a supply: input clamp diodes, MOSFET body diodes, pull-up resistors, a regulator run backwards. The off domain then sits at some undefined voltage, its parts start half-way and latch up or hold a bus, and the domain that feeds it carries a load it was not designed for. Nearly every check here needs to know which rails can be off while others are on: the power states of `NET-8`.
+Backfeed is current flowing into a power domain that is meant to be off, through a path that was never drawn as a supply: input clamp diodes, MOSFET body diodes, pull-up resistors, a regulator run backwards. The off domain then sits at some undefined voltage, its parts start half-way and latch up or hold a bus, and the domain that feeds it carries a load it was not designed for. Nearly every check here needs to know which rails can be off while others are on. It looks at the listed [states of the product](../../project-file.md#states-of-the-product): one that no state shows is not found, and [`SEQ-10`](../seq/seq-10.md) names the supplies that no listed state switches off.
 
 References used throughout:
 

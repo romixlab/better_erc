@@ -1,6 +1,7 @@
 //! The workspace's events as the bottom bar's jobs and messages, and as repaints: a thread waits for them, so a
 //! change shows without the UI thread asking.
 
+use super::state::lost_text;
 use super::{Session, lock};
 use crate::task;
 use better_erc::Stage;
@@ -103,7 +104,12 @@ impl Bridge {
             Event::Closed { project } => {
                 self.running.remove(&project);
             }
-            Event::PowerState { .. } => {}
+            Event::State { project, lost, .. } => {
+                if !lost.is_empty() {
+                    let text = lost_text(&project, &lost.into_iter().collect());
+                    self.bar.messages.push(Message::new(Tone::Warn, text));
+                }
+            }
             Event::NotWatching { why } => {
                 let text = format!("Changed files are not read again by themselves: {why}");
                 self.bar.messages.push(Message::new(Tone::Warn, text));
@@ -119,7 +125,7 @@ impl Bridge {
     }
 
     fn restore(&self, session: &Session, project: &ProjectName) {
-        if let Err(why) = session.restore_power_state(project) {
+        if let Err(why) = session.restore_state(project) {
             self.bar.messages.push(Message::new(Tone::Warn, why));
         }
     }

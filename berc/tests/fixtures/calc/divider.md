@@ -1,6 +1,6 @@
 # Calculations of lookup.kicad_sch
 
-Power state: everything on
+State: All on
 
 ## Voltage dividers
 

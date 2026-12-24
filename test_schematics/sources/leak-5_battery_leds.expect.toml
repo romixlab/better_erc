@@ -109,6 +109,10 @@ check = "PIN-4"
 subjects = ["net +BATT", "pin BT1.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board leak-5_battery_leds"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U10", "pin U10.3"]
 

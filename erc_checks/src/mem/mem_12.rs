@@ -126,7 +126,7 @@ fn always(cx: &Ctx, net: NetId, host: &Host) -> Option<Always> {
     }
     let supply = host.supply?;
     let followed = states.has_origin(net) && states.has_origin(supply);
-    (followed && states.off_while(net, supply).is_none()).then_some(Always::Together(supply))
+    (followed && states.needs(supply, net)).then_some(Always::Together(supply))
 }
 
 fn finding(cx: &Ctx, pin: PinId, net: NetId, host: &Host, always: &Always) -> Finding {

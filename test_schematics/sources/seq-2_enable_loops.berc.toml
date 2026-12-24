@@ -1,0 +1,8 @@
+[states.without_j1]
+absent = ["J1"]
+
+[states.without_j2]
+absent = ["J2"]
+
+[states.without_j3]
+absent = ["J3"]

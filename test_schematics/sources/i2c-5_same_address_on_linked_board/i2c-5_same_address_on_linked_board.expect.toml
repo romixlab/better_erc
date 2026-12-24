@@ -81,6 +81,10 @@ check = "RAIL-19"
 subjects = ["net +3V3 = sensor/+3V3", "pin U1.5"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board i2c-5_same_address_on_linked_board"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3 = sensor/+3V3"]
 

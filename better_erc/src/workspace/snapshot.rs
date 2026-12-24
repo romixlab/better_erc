@@ -3,7 +3,10 @@
 use super::inputs::{Hash, Inputs};
 use super::item::{Item, ItemRef};
 use super::names::Names;
-use super::{OpenSpec, ProjectName};
+use super::product::Product;
+use super::query::Named;
+use super::states::{NamedState, ProjectState, StateError, Switch, SwitchKey, SwitchSet};
+use super::{OpenSpec, ProjectName, switches};
 use crate::review::{self, Review, ReviewEdit, ReviewError, Reviews, Standing};
 use erc_analysis::Interfaces;
 use erc_analysis::class::PartClasses;
@@ -23,6 +26,7 @@ use erc_checks::engine::{self, Analysed};
 use erc_checks::mated::Carried;
 use erc_checks::project_file::edit::{Edit, EditError, Seen};
 use erc_checks::project_file::{self, ProjectFile};
+use erc_checks::states::{LinkedBoards, Switchboard};
 use erc_checks::{CheckError, CheckRun, Config, Ctx, OpenOptions, Project, RunOptions};
 use erc_model::part_data::McuPins;
 use erc_model::system::SystemMap;
@@ -56,8 +60,12 @@ pub struct Snapshot {
     pub own_boards: usize,
     /// The check run, or why the checks could not run
     pub run: Result<Arc<CheckRun>, Arc<CheckError>>,
-    /// What is analysed as one circuit: the linked boards together, else each board
-    pub circuits: Vec<Circuit>,
+    /// What is analysed as one circuit: the linked boards together, else each board. Every linked board is attached.
+    pub circuits: Arc<Vec<Circuit>>,
+    /// The same circuits in any state of the product
+    pub(crate) product: Arc<Product>,
+    switches: Arc<Vec<Switch>>,
+    named_states: Arc<Vec<NamedState>>,
     /// What the pins of linked connectors carry on their own board; a pin that is not in it: not known
     pub(super) carried: BTreeMap<(BoardId, PinId), Carried>,
     pub(super) names: Names,
@@ -118,7 +126,7 @@ pub struct Analyses {
 
 impl Snapshot {
     /// Checks and analyses an opened project; the generation is set when it is published
-    pub(super) fn of(name: &ProjectName, project: Project, spec: &OpenSpec) -> Snapshot {
+    pub(crate) fn of(name: &ProjectName, project: Project, spec: &OpenSpec) -> Snapshot {
         let (run, kept) = match project.check_with(&spec.check, Kept::of) {
             Ok((run, kept)) => (Ok(run), kept),
             // Boards and circuits show without a run too
@@ -131,12 +139,16 @@ impl Snapshot {
         };
         opened.config.overlay(&spec.check.run.config);
         let reviews = Reviews::load(&project.dir.join(review::file_name(&project.main)), name);
-        Snapshot {
+        let product = Product::new(kept.design.clone(), kept.opts, kept.circuits.clone());
+        let mut snapshot = Snapshot {
             project: name.clone(),
             generation: 0,
             names: Names::new(&kept.design),
             own_boards,
             circuits: kept.circuits,
+            named_states: Arc::new(product.named()),
+            switches: Arc::default(),
+            product: Arc::new(product),
             carried: kept.carried,
             design: kept.design,
             run: run.map(Arc::new).map_err(Arc::new),
@@ -147,7 +159,56 @@ impl Snapshot {
             project_file: project.file.map(Arc::new),
             reviews: reviews.map(Arc::new).map_err(Arc::new),
             inputs: Inputs::default(),
+        };
+        // The analyses without the boards a named state takes off are ready before somebody chooses it
+        for state in snapshot.named_states.iter() {
+            product_without(&snapshot.product, &state.changed);
         }
+        snapshot.switches = Arc::new(switches::list(&snapshot));
+        snapshot
+    }
+
+    /// Every switch of the product: the linked boards, the sources, the supplies, each kind in natural order
+    pub fn switches(&self) -> &[Switch] {
+        &self.switches
+    }
+
+    /// The states the project file names, by name
+    pub fn named_states(&self) -> &[NamedState] {
+        &self.named_states
+    }
+
+    /// The state by its name: Off, All on, or one the project file names
+    pub(crate) fn choose(&self, name: &str) -> Result<ProjectState, StateError> {
+        self.product.choose(name, &self.named_states)
+    }
+
+    /// The state with these switches changed
+    pub(super) fn state_of(&self, changed: &SwitchSet) -> Result<ProjectState, StateError> {
+        let keys: Vec<SwitchKey> = changed.iter().filter(|k| !self.has(k)).cloned().collect();
+        if keys.is_empty() {
+            return Ok(self.product.state_of(changed.clone(), &self.named_states));
+        }
+        Err(StateError::NoSwitch {
+            keys,
+            known: self.switches.iter().map(|s| s.key.clone()).collect(),
+        })
+    }
+
+    /// What `state`, of an earlier snapshot, is in this one, and the switches this one no longer has
+    pub(super) fn carry_over(&self, state: &ProjectState) -> (ProjectState, Vec<SwitchKey>) {
+        let (kept, lost): (SwitchSet, SwitchSet) =
+            state.changed.iter().cloned().partition(|key| self.has(key));
+        let by_name = state.name.as_deref().map(|name| self.choose(name));
+        let state = match by_name {
+            Some(Ok(state)) => state,
+            Some(Err(_)) | None => self.product.state_of(kept, &self.named_states),
+        };
+        (state, lost.into_iter().collect())
+    }
+
+    fn has(&self, key: &SwitchKey) -> bool {
+        self.switches.iter().any(|s| s.key == *key)
     }
 
     /// Does `edits` to the project file, all of them or none, and gives its path; a design without one gets it. It
@@ -289,16 +350,38 @@ impl Snapshot {
         self.circuits.iter().find(|c| c.has(board))
     }
 
-    /// The names of the power states of every circuit, each once, everything on first
-    pub fn power_states(&self) -> Vec<&str> {
-        let mut out: Vec<&str> = Vec::new();
-        for state in self.circuits.iter().flat_map(Circuit::states) {
-            if !out.contains(&state.name.as_str()) {
-                out.push(&state.name);
-            }
-        }
-        out
+    /// The item behind an item of one of its circuits
+    pub(super) fn item_of(&self, circuit: &Circuit, subject: Subject) -> ItemRef {
+        self.item(circuit.origin(subject))
+            .expect("a circuit's items are those of the snapshot's design")
     }
+
+    pub(super) fn named_part(&self, circuit: &Circuit, part: PartId) -> Named {
+        Named {
+            item: self.item_of(circuit, Subject::Part(circuit.board, part)),
+            name: circuit.on().part(part).designator.clone(),
+        }
+    }
+
+    pub(super) fn named_pin(&self, circuit: &Circuit, pin: PinId) -> Named {
+        let p = circuit.on().pin(pin);
+        Named {
+            item: self.item_of(circuit, Subject::Pin(circuit.board, pin)),
+            name: format!("{}.{}", circuit.on().part(p.part).designator, p.number),
+        }
+    }
+
+    pub(super) fn named_net(&self, circuit: &Circuit, net: NetId) -> Named {
+        Named {
+            item: self.item_of(circuit, Subject::Net(circuit.board, net)),
+            name: circuit.on().net(net).name.clone(),
+        }
+    }
+}
+
+/// Works out the circuits without the boards that `changed` takes off
+fn product_without(product: &Product, changed: &SwitchSet) {
+    product.without(&product.gone(changed));
 }
 
 impl Circuit {
@@ -350,7 +433,12 @@ impl Circuit {
 
     /// Whether a board of the snapshot is in this circuit
     pub fn has(&self, board: BoardId) -> bool {
-        self.map.is_some() || board == self.board
+        if self.map.is_none() {
+            return board == self.board;
+        }
+        // One that is taken off has nothing left in it
+        let part = self.parts.range((board, PartId::from_index(0))..).next();
+        part.is_some_and(|((on, _), _)| *on == board)
     }
 
     /// The board and item of the snapshot's design behind an item of this circuit
@@ -378,20 +466,29 @@ impl Circuit {
         self.pins.get(&(board, pin)).copied()
     }
 
-    /// The power states, everything on first
+    /// The states the checks look at: All on, Off, and those the project file names
     pub fn states(&self) -> &[PowerState] {
         &self.analyses.power_states.states
     }
 
-    /// The state called `name`, or everything on when it is `None` or this circuit has no such state
-    pub fn state(&self, name: Option<&str>) -> Option<&PowerState> {
-        let states = self.states();
-        name.and_then(|name| states.iter().find(|s| s.name == name))
-            .or_else(|| states.first())
+    /// The state with every switch in its usual position
+    pub fn resting(&self) -> Option<&PowerState> {
+        self.analyses.power_states.resting()
     }
 
-    /// What a calculation reads, in the state [`Circuit::state`] gives for `state`
-    pub fn calc(&self, state: Option<&str>) -> erc_calc::Circuit<'_> {
+    /// The listed state called `name`
+    pub(super) fn listed(&self, name: &str) -> Option<&PowerState> {
+        self.states().iter().find(|s| s.name == name)
+    }
+
+    /// The switches of the circuit; `linked` has the boards it was analysed without
+    pub(super) fn switchboard<'a>(&'a self, linked: &'a LinkedBoards<'a>) -> Switchboard<'a> {
+        let of = &*self.analyses;
+        Switchboard::new(&of.power_states, &of.power_tree, self.on(), linked)
+    }
+
+    /// What a calculation reads, in a state of the circuit; `None`: every switch in its usual position
+    pub fn calc<'a>(&'a self, state: Option<&'a PowerState>) -> erc_calc::Circuit<'a> {
         let of = &*self.analyses;
         erc_calc::Circuit {
             view: self.view(),
@@ -406,7 +503,7 @@ impl Circuit {
             tree: &of.power_tree,
             conduction: &of.conduction,
             states: &of.power_states,
-            state: self.state(state),
+            state: state.or_else(|| self.resting()),
             roles: &of.passive_roles,
             tech: &of.passive_tech,
             lock: of.lock.as_ref(),
@@ -451,11 +548,7 @@ impl Analyses {
 }
 
 /// The circuits of an opened project without a run of the checks, for a command that shows only them
-pub(crate) fn circuits_of(
-    project: &Project,
-    variant: Option<&str>,
-    config: &Config,
-) -> Vec<Circuit> {
+pub(crate) fn product_of(project: &Project, variant: Option<&str>, config: &Config) -> Product {
     let opts = RunOptions {
         variant: variant.map(str::to_owned),
         config: config.clone(),
@@ -463,7 +556,9 @@ pub(crate) fn circuits_of(
         ..RunOptions::default()
     };
     engine::analyse(&project.imported.design, &opts, |analysed| {
-        circuits(analysed, &Arc::new(analysed.design.clone()))
+        let design = Arc::new(analysed.design.clone());
+        let circuits = Arc::new(circuits(analysed, &design));
+        Product::new(design, Arc::new(opts.clone()), circuits)
     })
 }
 
@@ -483,7 +578,8 @@ fn without_run(project: &Project, run: &RunOptions) -> Kept {
 /// What a snapshot keeps of the analyses of its check run
 struct Kept {
     design: Arc<Design>,
-    circuits: Vec<Circuit>,
+    opts: Arc<RunOptions>,
+    circuits: Arc<Vec<Circuit>>,
     carried: BTreeMap<(BoardId, PinId), Carried>,
 }
 
@@ -491,7 +587,8 @@ impl Kept {
     fn of(analysed: &Analysed) -> Self {
         let design = Arc::new(analysed.design.clone());
         Self {
-            circuits: circuits(analysed, &design),
+            circuits: Arc::new(circuits(analysed, &design)),
+            opts: Arc::new(analysed.opts.clone()),
             carried: carried(analysed),
             design,
         }
@@ -512,11 +609,15 @@ fn carried(analysed: &Analysed) -> BTreeMap<(BoardId, PinId), Carried> {
 /// The linked boards as one circuit, or each board as one; `design` is the analysed one
 fn circuits(analysed: &Analysed, design: &Arc<Design>) -> Vec<Circuit> {
     if let Some((map, cx)) = &analysed.system {
-        let flat = Arc::new(cx.design.clone());
-        let map = Arc::new((*map).clone());
-        return vec![Circuit::new(flat, cx.board_id, Some(map), cx)];
+        return vec![system_circuit(map, cx)];
     }
     let each = analysed.boards.iter();
     each.map(|cx| Circuit::new(design.clone(), cx.board_id, None, cx))
         .collect()
+}
+
+/// The linked boards, all or some of them, as one circuit
+pub(super) fn system_circuit(map: &SystemMap, cx: &Ctx) -> Circuit {
+    let flat = Arc::new(cx.design.clone());
+    Circuit::new(flat, cx.board_id, Some(Arc::new(map.clone())), cx)
 }

@@ -125,6 +125,10 @@ check = "RAIL-1"
 subjects = ["net +12V", "part U1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pin-4_small_cells"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.1"]
 

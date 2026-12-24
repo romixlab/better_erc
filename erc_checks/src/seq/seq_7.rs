@@ -279,6 +279,7 @@ fn finding(
         Broken::Off(why) => (
             f.related_parts(why.value.parts(b))
                 .related_pins(why.value.pins())
+                .while_off(&why.value)
                 .fact(
                     format!("{early} off while {late} is on"),
                     &why.value.state,

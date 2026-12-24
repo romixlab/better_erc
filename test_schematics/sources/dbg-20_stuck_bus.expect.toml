@@ -135,6 +135,10 @@ check = "RATE-11"
 subjects = ["net +3V3", "part U7"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board dbg-20_stuck_bus"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

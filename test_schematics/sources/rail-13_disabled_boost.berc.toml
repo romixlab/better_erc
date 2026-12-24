@@ -1,0 +1,11 @@
+[states.5v_a_off]
+off = ["+5V_A"]
+
+[states.5v_b_off]
+off = ["+5V_B"]
+
+[states.5v_d_off]
+off = ["+5V_D"]
+
+[states.5v_f_off]
+off = ["+5V_F"]

@@ -3,3 +3,6 @@ voltage = { min = -5, max = 5 }
 
 [nets."/SENSE"]
 voltage = { min = 5, max = 10 }
+
+[states.3v3_a_off]
+off = ["+3V3_A"]

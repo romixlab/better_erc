@@ -177,6 +177,10 @@ check = "RAIL-3"
 subjects = ["net +3V3_M", "part U9"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-3_wrong_voltage_names"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U10", "pin U10.3"]
 

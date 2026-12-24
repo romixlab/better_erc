@@ -157,6 +157,10 @@ subjects = ["net +1V8"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board lvl-12_direction_pins"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U14", "pin U14.2"]
 

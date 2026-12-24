@@ -125,6 +125,10 @@ check = "PIN-5"
 subjects = ["net +12V", "pin J3.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pas-17_stiff_capacitors"]
+
+[[finding]]
 check = "SHORT-8"
 subjects = ["net +BATT", "part BT1"]
 

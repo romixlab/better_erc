@@ -182,7 +182,9 @@ fn an_agent_reads_the_design_and_steers_the_app() {
     for (name, arguments) in [
         ("part", json!({ "item": "NOPE1" })),
         ("nets", json!({ "project": "not open" })),
-        ("set_power_state", json!({ "state": "no such state" })),
+        ("set_state", json!({ "state": "no such state" })),
+        ("set_state", json!({ "switches": ["source:NOPE1"] })),
+        ("set_state", json!({ "switches": ["J1 absent"] })),
         ("select", json!({ "items": 5 })),
     ] {
         assert!(server.call(name, arguments).is_err(), "{name}");

@@ -1,4 +1,4 @@
-//! Parts without power in the shown power state (VIEW-14): grey when off, in a dotted frame when berc cannot tell.
+//! Parts without power in the shown state (VIEW-14): grey when off, in a dotted frame when berc cannot tell.
 //! With everything on there are such parts too: one held off for good, one on a rail whose source is not known.
 
 use super::{AROUND, Overlay, Showing, rounded};
@@ -162,7 +162,7 @@ fn dotted(scene: &SheetScene, symbol: usize) -> Option<Item> {
 mod tests {
     use super::*;
     use crate::views::sheets::support::{PARTS, scene};
-    use better_erc::workspace::query::SwitchOff;
+    use better_erc::workspace::states::SwitchKey;
     use better_erc::workspace::{OpenSpec, ProjectName, Workspace, WorkspaceOptions};
     use paint_list::kurbo::{Affine, Rect};
     use paint_list::{Layer, Op, View};
@@ -189,17 +189,11 @@ mod tests {
         (workspace, project)
     }
 
-    /// The answer for the sensors design in the state that takes away +3V3_SENS and the fewest other rails
+    /// The answer for the sensors design with +3V3_SENS switched off
     fn without_sensors() -> Unpowered {
         let (workspace, project) = opened(SENSORS);
-        let graphs = workspace.select(&Scope::default()).power();
-        let mut rails = graphs.iter().flat_map(|g| &g.rails);
-        let rail = rails.find(|r| r.net.name == "+3V3_SENS").unwrap();
-        let SwitchOff::Possible { states } = &rail.switch_off else {
-            panic!("{:?}", rail.switch_off);
-        };
         workspace
-            .set_power_state(&project, Some(&states[0]))
+            .toggle_switch(&project, &SwitchKey::supply("+3V3_SENS"))
             .unwrap();
         UnpoweredQuery.run(&workspace.select(&Scope::default()))
     }

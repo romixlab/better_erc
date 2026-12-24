@@ -15,3 +15,24 @@ cable_length = 0.3
 
 [connectors.J6]
 cable_length = 3
+
+[states.without_j1]
+absent = ["J1"]
+
+[states.without_j2]
+absent = ["J2"]
+
+[states.without_j3]
+absent = ["J3"]
+
+[states.without_j4]
+absent = ["J4"]
+
+[states.without_j5]
+absent = ["J5"]
+
+[states.without_j6]
+absent = ["J6"]
+
+[states.5v_f_off]
+off = ["+5V_F"]

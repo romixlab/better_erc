@@ -229,6 +229,10 @@ check = "PIN-5"
 subjects = ["net +12V_H", "pin J6.2"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board conn-6_spare_contacts"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V_A"]
 

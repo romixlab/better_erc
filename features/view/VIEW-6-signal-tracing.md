@@ -31,7 +31,7 @@ Trace page. Up and Down move while the field has the keyboard, Enter or a click 
 marked and scrolled into view when the trace starts elsewhere, not after a click in the list. A net joined over linked
 boards is one row, on the board its name is from.
 
-A trace from a rail is a part of the Power page's map (VIEW-7), drawn as it is there and in the chosen power state: back
+A trace from a rail is a part of the Power page's map (VIEW-7), drawn as it is there and in the state now: back
 through beads, fuses, shunts, switches and converters to the sources, forward to the rails made from it. Other feeders
 of a rail made from it are shown and not followed. Loads hang at each rail in boxes by kind (ICs, connectors, pull-ups,
 others) that come folded; the capacitors to ground are one box with their total capacitance and are no loads. Test points,

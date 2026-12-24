@@ -133,6 +133,10 @@ check = "PIN-5"
 subjects = ["net +5V", "pin J1.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pas-15_capacitors_that_reverse"]
+
+[[finding]]
 check = "SER-17"
 subjects = ["net /CAN_RX", "part U1", "part U4"]
 confidence = "estimate"

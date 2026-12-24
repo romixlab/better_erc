@@ -1,11 +1,13 @@
 //! Mated pins of linked boards (NET-13): what each side of a link carries, and the pairs that meet wrongly
 //! (CONN-13, CONN-14, CONN-21). Each side is read on its own board, before the link joins the two nets into one.
 
-use crate::finding::SubjectRef;
+use crate::finding::part_ref;
+use crate::internals::PartSettings;
+use crate::meta::CheckMeta;
 use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::names::{self, Interface};
-use erc_model::{BoardId, BoardLink, LinkMap, NetKind, PinId, Subject};
+use erc_model::{BoardId, BoardLink, LinkMap, NetKind, PinId};
 use serde::{Deserialize, Serialize};
 
 /// Pairs a message lists before it counts the rest
@@ -212,17 +214,27 @@ impl<'a> Boards<'a> {
 
     /// A link's end as the flattened system names it: the host's part (`J1`), the linked board's (`sensor/J1`)
     pub(crate) fn end(&self, (b, p): (BoardId, erc_model::PartId)) -> String {
-        let board = self.cx(b).board();
-        erc_model::system::designator(&board.name, b.index() == 0, &board.part(p).designator)
+        crate::link::name_of(self.cx(b).design, (b, p))
     }
 
-    /// Adds the linked board's connector to the related subjects of a finding on the host's connector of `link`
-    pub(crate) fn relate_far(&self, mut finding: Finding, link: &BoardLink) -> Finding {
-        finding.related.push(SubjectRef {
-            subject: Subject::Part(link.b.0, link.b.1),
-            kind: "part".to_owned(),
-            name: self.end(link.b),
-        });
+    /// The `[parts.REF]` table of the near connector of `link`, the one that names the other
+    pub(crate) fn settings(&self, link: &BoardLink) -> Option<&'a PartSettings> {
+        let cx = self.cx(link.a.0);
+        crate::link::settings(cx.design, cx.config(), link.a)
+    }
+
+    /// A finding on the near connector of `link`, the far one related
+    pub(crate) fn finding(
+        &self,
+        meta: &'static CheckMeta,
+        link: &BoardLink,
+        message: String,
+        fix: String,
+    ) -> Finding {
+        let cx = self.cx(link.a.0);
+        let near = cx.finding(meta).linked_part(link.a.1);
+        let mut finding = near.message(message).fix(fix).build();
+        finding.related.push(part_ref(cx.design, link.b));
         finding
     }
 }

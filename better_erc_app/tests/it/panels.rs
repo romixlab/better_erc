@@ -81,9 +81,6 @@ fn the_views_show_the_project_in_front() {
     let mut h = with_projects(vec![schematic(DESIGN), schematic(OTHER)]);
     assert_eq!(in_front(&h), OTHER, "the one opened last");
     h.snapshot("project_tabs");
-    // The long names leave room for one tab
-    h.get_by_label_contains("1 more projects").click();
-    settle(&mut h);
     h.get_by_label(DESIGN).click();
     settle(&mut h);
     assert_eq!(in_front(&h), DESIGN);

@@ -222,6 +222,10 @@ subjects = ["net /SUP_6", "part U6"]
 confidence = "estimate"
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board seq-4_soft_start"]
+
+[[finding]]
 check = "SEQ-4"
 subjects = ["net /LOAD_1", "part Q1"]
 confidence = "estimate"

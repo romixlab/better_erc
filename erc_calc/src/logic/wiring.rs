@@ -315,7 +315,7 @@ impl<'a> Wiring<'a> {
             let state = &state.name;
             (
                 Level::Unknown,
-                format!("{rail} has no supply in the power state `{state}`."),
+                format!("{rail} has no supply in the state `{state}`."),
             )
         } else {
             (
@@ -499,7 +499,7 @@ impl<'a> Wiring<'a> {
                 if let Some(state) = cx.state.filter(|state| state.is_off(pull.to)) {
                     add(pull, |s| &mut s.unsure);
                     doubt = Some(format!(
-                        "{} pulls {} to {}, which has no supply in the power state `{}`.",
+                        "{} pulls {} to {}, which has no supply in the state `{}`.",
                         cx.part_name(pull.part),
                         cx.net_name(*net),
                         cx.net_name(pull.to),

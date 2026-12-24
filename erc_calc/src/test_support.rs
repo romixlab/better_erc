@@ -28,7 +28,7 @@ use erc_analysis::passive_role::{self, PassiveRoles};
 use erc_analysis::passive_tech::{PassiveTech, Sources};
 use erc_analysis::pins::Pins;
 use erc_analysis::power::{DeclaredRole, NetDecl, NetSource, Power, PowerOptions, RailKind};
-use erc_analysis::power_states::PowerStates;
+use erc_analysis::power_states::{Cause, PowerState, PowerStates};
 use erc_analysis::power_tree::PowerTree;
 use erc_analysis::value::Values;
 use erc_model::part_data::McuPins;
@@ -419,12 +419,12 @@ impl Built {
         }
     }
 
-    /// The names of the board's power states, everything on first
+    /// The names of the board's states, everything on first
     pub fn states(&self) -> Vec<&str> {
         self.states.states.iter().map(|s| s.name.as_str()).collect()
     }
 
-    /// The same in one power state
+    /// The same in one of [`Built::states`]
     ///
     /// # Panics
     ///
@@ -434,6 +434,23 @@ impl Built {
         let known = self.states();
         Circuit {
             state: Some(found.unwrap_or_else(|| panic!("no state {state}, only {known:?}"))),
+            ..self.circuit()
+        }
+    }
+
+    /// The state with these connectors or batteries absent, for [`Built::circuit_at`]
+    pub fn without(&self, sources: &[&str]) -> PowerState {
+        let part = |name: &&str| self.circuit().find_part(name).expect("a part of the bench");
+        let causes = sources.iter().map(|name| Cause::Absent(part(name)));
+        let name = format!("{} absent", sources.join(" and "));
+        self.states
+            .state(name, causes.collect(), &BTreeMap::new(), &self.tree)
+    }
+
+    /// The same in a state of [`Built::without`]
+    pub fn circuit_at<'a>(&'a self, state: &'a PowerState) -> Circuit<'a> {
+        Circuit {
+            state: Some(state),
             ..self.circuit()
         }
     }

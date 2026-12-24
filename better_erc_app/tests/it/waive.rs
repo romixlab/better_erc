@@ -1,6 +1,6 @@
 //! Waiving a finding from the Findings page (CFG-3).
 
-use crate::support::{app, copy, options, settle, settle_until};
+use crate::support::{SENSORS_OFF, app, copy, options, sensors_off_and, settle, settle_until};
 use better_erc::checks::project_file::waiver::Waiver;
 use better_erc::workspace::Snapshot;
 use better_erc_app::BetterErcApp;
@@ -50,7 +50,7 @@ fn open(path: PathBuf, text: &str) -> App {
 
 /// The app on a copy of the design with this project file, its I2C-11 finding open
 fn open_copy(scratch: &str, project_file: &str) -> (App, PathBuf) {
-    let path = copy(DESIGN, scratch, project_file);
+    let path = copy(DESIGN, scratch, &sensors_off_and(project_file));
     let file = path.with_extension("berc.toml");
     (open(path, I2C_11), file)
 }
@@ -151,7 +151,7 @@ fn a_finding_is_waived_in_the_project_file_and_the_waiver_removed() {
     assert!(h.query_by_label("Waive…").is_none(), "it is waived already");
     click_once(&mut h, "Remove waiver");
     settle_until(&mut h, "the reload", |h| waivers(h).is_empty());
-    assert_eq!(read(&file), "");
+    assert_eq!(read(&file), SENSORS_OFF);
 }
 
 #[test]
@@ -176,7 +176,7 @@ fn the_form_says_what_it_lacks() {
 
     click(&mut h, "Cancel");
     assert!(h.query_by_label(REASON).is_none(), "the form is closed");
-    assert!(!file.exists());
+    assert_eq!(read(&file), sensors_off_and(""), "nothing is written");
 }
 
 #[test]
@@ -185,13 +185,14 @@ fn a_refused_waiver_says_why_and_keeps_what_was_typed() {
     click(&mut h, "Waive…");
     fill(&mut h, REASON, WHY);
     fill(&mut h, WHO, "Jane Doe");
-    std::fs::write(&file, "# new\n").unwrap();
+    let new = format!("# new\n{SENSORS_OFF}");
+    std::fs::write(&file, &new).unwrap();
     click_once(&mut h, "Waive");
     settle_until(&mut h, "the message", |h| {
         h.query_by_label_contains("changed since it was read")
             .is_some()
     });
-    assert_eq!(read(&file), "# new\n");
+    assert_eq!(read(&file), new);
     assert_eq!(h.get_by_label(REASON).value().as_deref(), Some(WHY));
     // The file is read again: the next click writes
     settle_until(&mut h, "the reload", |h| !is_off(h, "Waive"));
@@ -214,7 +215,7 @@ fn a_file_that_cannot_be_written_leaves_the_form_on() {
     click_once(&mut h, "Waive");
     settle_until(&mut h, "the refusal", |h| !is_off(h, "Waive"));
     allow(0o755);
-    assert!(!file.exists());
+    assert_eq!(read(&file), sensors_off_and(""), "nothing is written");
     assert_eq!(h.get_by_label(REASON).value().as_deref(), Some(WHY));
 }
 

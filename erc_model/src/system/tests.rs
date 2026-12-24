@@ -281,3 +281,69 @@ fn unnamed_nets_take_the_given_name() {
         "the host pin on no net joins its partner's"
     );
 }
+
+/// A host with a module on J1, a sensor on the module's P2 and a display on J2
+fn chain() -> Design {
+    let host = board(
+        "host",
+        &[
+            ("J1", ["/3V3_EXT", "GND"]),
+            ("J2", ["+5V", "GND"]),
+            ("R1", ["/3V3_EXT", "+5V"]),
+        ],
+    );
+    let module = board(
+        "module",
+        &[("P1", ["+3V3", "GND"]), ("P2", ["+3V3", "GND"])],
+    );
+    let sensor = board("sensor", &[("P1", ["VDD", "GND"])]);
+    let display = board("display", &[("P1", ["VIN", "GND"])]);
+    Design {
+        boards: vec![host, module, sensor, display],
+        links: vec![
+            link((0, 0), (1, 0), LinkMap::ByNumber),
+            link((1, 1), (2, 0), LinkMap::ByNumber),
+            link((0, 1), (3, 0), LinkMap::ByNumber),
+        ],
+    }
+}
+
+#[test]
+fn a_board_taken_off_leaves_its_connector_open() {
+    let design = chain();
+    let left = detach(&design, &BTreeSet::from(["display"]));
+    assert_eq!(left.links.len(), 2);
+    let flat = &flatten(&left).design.boards[0];
+    let open: Vec<(&str, &str)> = flat
+        .open
+        .iter()
+        .map(|(part, name)| (flat.part(*part).designator.as_str(), name.as_str()))
+        .collect();
+    assert_eq!(open, [("J2", "display")]);
+    assert!(flat.part_by_designator("display/P1").is_none());
+    assert!(flat.part_by_designator("sensor/P1").is_some());
+    let joined = net_names(&flatten(&left).design);
+    assert!(joined.contains(&"+5V".to_owned()), "{joined:?}");
+}
+
+#[test]
+fn a_board_linked_through_another_goes_with_it() {
+    let design = chain();
+    let ids = |names: &[&str]| -> Vec<u32> {
+        let gone = gone_with(&design, &names.iter().copied().collect());
+        gone.into_iter().map(|b| b.0).collect()
+    };
+    assert_eq!(ids(&["module"]), [1, 2]);
+    assert_eq!(ids(&["sensor"]), [2]);
+    assert_eq!(ids(&["module", "display"]), [1, 2, 3]);
+    assert!(ids(&[]).is_empty());
+    assert!(ids(&["host", "nowhere"]).is_empty());
+    let left = detach(&design, &BTreeSet::from(["sensor"]));
+    let flat = &flatten(&left).design.boards[0];
+    let open: Vec<&str> = flat
+        .open
+        .keys()
+        .map(|part| flat.part(*part).designator.as_str())
+        .collect();
+    assert_eq!(open, ["module/P2"], "the connector of a linked board");
+}

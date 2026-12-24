@@ -181,6 +181,10 @@ check = "RAIL-21"
 subjects = ["net +5V_E", "part U5"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-21_derated_output_caps"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

@@ -13,6 +13,7 @@ pub const AFTER_HELP: &str = "Exit codes: 0 shown (also when there is no such ci
 name the design does not have.\n\nExamples:\n  berc calc\n  berc calc --list\n  \
 berc calc hw/board --only divider --part R12\n  berc calc --only divider --set top=5.25 --net VBUS_SENSE\n  \
 berc calc --state sleep --format md > calculations.md\n  \
+berc calc --state source:J1 --state supply:+3V3_SENS\n  \
 berc calc --format json | jq '.sections[].entries[] | {title, figures}'";
 
 #[derive(Clone, Copy, PartialEq, Eq, ValueEnum)]
@@ -43,9 +44,10 @@ pub struct CalcArgs {
     /// Only circuits with this net, by its full name or its last part
     #[arg(long, value_name = "N", add = ArgValueCandidates::new(complete::net_names))]
     net: Option<String>,
-    /// The power state the figures hold in; without it everything is on
-    #[arg(long, value_name = "S", add = ArgValueCandidates::new(complete::power_states))]
-    state: Option<String>,
+    /// The state the figures hold in, by its name, or the switches changed in it, each with its own --state; without it
+    /// everything is on. `berc states` lists both.
+    #[arg(long, value_name = "S", add = ArgValueCandidates::new(complete::states))]
+    state: Vec<String>,
     /// The variant whose fitted parts count
     #[arg(long, value_name = "V", add = ArgValueCandidates::new(complete::variants))]
     variant: Option<String>,

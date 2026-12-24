@@ -2,8 +2,9 @@
 //! goes through [`Session::apply`], as a click does.
 
 use super::commands::{Boards, Command, PowerRows};
-use crate::session::{Request, Session};
-use better_erc::workspace::query::{PowerGraph, Waived};
+use crate::session::{Request, Session, StateChange};
+use better_erc::workspace::query::Waived;
+use better_erc::workspace::states::SwitchKey;
 use better_erc::workspace::{
     FindingFilter, GroupBy, ItemRef, LoadState, ProjectInfo, ProjectName, Scope, Selection,
 };
@@ -88,7 +89,7 @@ pub(super) fn answer(
             project,
             rows,
             skip,
-        } => power(&on(project)?.power(), rows, skip),
+        } => power(&on(project)?, rows, skip),
         Command::Calculations {
             project,
             name,
@@ -109,7 +110,11 @@ pub(super) fn answer(
             done(session, Request::Scope(scope.clone()));
             to_json(&json!({ "scope": scope }))
         }
-        Command::SetPowerState { project, state } => power_state(session, own, project, state),
+        Command::SetState {
+            project,
+            state,
+            switches,
+        } => set_state(session, own, project, change(state, &switches)?),
     }
 }
 
@@ -202,7 +207,18 @@ fn projects(session: &Session, own: &ProjectName) -> Result<Value, String> {
     let workspace = session.workspace();
     let rows = workspace.projects().into_iter().map(|p| {
         let snapshot = workspace.snapshot(&p.name);
-        let states = snapshot.as_ref().map(|s| s.power_states());
+        let named = snapshot.as_ref().map(|s| {
+            let named = s.named_states().iter();
+            let named = named.map(|n| {
+                json!({ "name": n.name, "description": n.def.description, "changed": n.changed, "problems": n.problems() })
+            });
+            named.collect::<Vec<_>>()
+        });
+        let switches = snapshot.as_ref().map(|s| {
+            let switches = s.switches().iter();
+            let switches = switches.map(|s| json!({ "key": s.key, "label": s.label }));
+            switches.collect::<Vec<_>>()
+        });
         let not_checked = snapshot.as_ref().and_then(|s| s.run.as_ref().err());
         json!({
             "is_yours": p.name == *own,
@@ -213,8 +229,9 @@ fn projects(session: &Session, own: &ProjectName) -> Result<Value, String> {
             "error": p.error.map(|e| e.to_string()),
             "not_checked": not_checked.map(|e| e.to_string()),
             "generation": p.generation,
-            "power_state": p.power_state,
-            "power_states": states,
+            "product_state": p.product_state,
+            "switches": switches,
+            "named_states": named,
         })
     });
     to_json(&rows.collect::<Vec<_>>())
@@ -231,15 +248,25 @@ fn findings(on: &Selection, filter: &FindingFilter, skip: usize) -> Result<Value
     page(&rows, skip)
 }
 
-fn power(graphs: &[PowerGraph], rows: PowerRows, skip: usize) -> Result<Value, String> {
+fn power(on: &Selection, rows: PowerRows, skip: usize) -> Result<Value, String> {
+    let graphs = on.power();
     let mut all = Vec::new();
-    for graph in graphs {
+    if rows == PowerRows::Switches {
+        for (project, switches) in on.switches() {
+            for switch in switches {
+                let mut row = to_json(&switch)?;
+                row["project"] = to_json(&project)?;
+                all.push(row);
+            }
+        }
+    }
+    for graph in &graphs {
         let of_graph = match rows {
             PowerRows::Rails => to_json(&graph.rails),
             PowerRows::Sources => to_json(&graph.sources),
             PowerRows::Converters => to_json(&graph.converters),
             PowerRows::Feeds => to_json(&graph.feeds),
-            PowerRows::States => to_json(&graph.states),
+            PowerRows::Switches => break,
         }?;
         let Value::Array(of_graph) = of_graph else {
             continue;
@@ -250,7 +277,7 @@ fn power(graphs: &[PowerGraph], rows: PowerRows, skip: usize) -> Result<Value, S
         }
     }
     let mut answer = page(&all, skip)?;
-    answer["power_state"] = to_json(&graphs.first().and_then(|g| g.state.as_ref()))?;
+    answer["product_state"] = to_json(&on.projects.first().map(|p| &p.state))?;
     Ok(answer)
 }
 
@@ -298,25 +325,33 @@ fn select(session: &Session, own: &ProjectName, texts: &[String]) -> Result<Valu
     answer
 }
 
-fn power_state(
+/// The state a call asks for
+fn change(state: Option<String>, switches: &[String]) -> Result<StateChange, String> {
+    if switches.is_empty() {
+        return Ok(state.map_or(StateChange::AllOn, StateChange::Named));
+    }
+    if state.is_some() {
+        return Err("give `state` or `switches`, not both".to_owned());
+    }
+    let keys = switches.iter().map(|text| {
+        let key = text.parse::<SwitchKey>();
+        key.map_err(|e| format!("{text:?} is no switch: {e}"))
+    });
+    Ok(StateChange::Switches(keys.collect::<Result<_, _>>()?))
+}
+
+/// Shows a project in a state it has; the known ones when it has no such state or switch
+fn set_state(
     session: &Session,
     own: &ProjectName,
     project: Option<String>,
-    state: Option<String>,
+    change: StateChange,
 ) -> Result<Value, String> {
     let project = project_of(session, own, project)?.name;
-    let snapshot = session.workspace().snapshot(&project);
-    let snapshot = snapshot.ok_or_else(|| format!("{project} is not loaded"))?;
-    let known = snapshot.power_states();
-    if let Some(state) = &state
-        && !known.contains(&state.as_str())
-    {
-        return Err(format!(
-            "no power state {state:?}; the states: {}",
-            known.join(", ")
-        ));
+    let state = session.set_state(&project, change);
+    let state = state.map_err(|e| e.to_string())?;
+    if let Some(repainter) = session.repainter() {
+        repainter.repaint();
     }
-    let answer = json!({ "project": &project, "power_state": &state });
-    done(session, Request::PowerState { project, state });
-    Ok(answer)
+    to_json(&json!({ "project": project, "product_state": state }))
 }

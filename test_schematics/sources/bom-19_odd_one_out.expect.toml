@@ -104,6 +104,10 @@ check = "RAIL-19"
 subjects = ["net +3V3", "pin U1.5", "pin U2.5"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board bom-19_odd_one_out"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

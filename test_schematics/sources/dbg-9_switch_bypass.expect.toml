@@ -190,6 +190,10 @@ check = "PIN-4"
 subjects = ["net +5V", "pin J1.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board dbg-9_switch_bypass"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U10", "pin U10.3"]
 

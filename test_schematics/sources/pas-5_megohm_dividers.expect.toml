@@ -109,6 +109,10 @@ check = "PIN-6"
 subjects = ["net +24V", "part J1", "part U2"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pas-5_megohm_dividers"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +17V"]
 

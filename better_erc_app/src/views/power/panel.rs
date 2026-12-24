@@ -5,6 +5,7 @@ use super::WHAT;
 use super::query::{PowerMap, PowerQuery, Rail};
 use crate::draw::{Filtered, content};
 use crate::session::{GroupFilter, Request, Session};
+use crate::views::states::words;
 use better_erc::workspace::query::{Named, Supply};
 use egui::{
     CornerRadius, Galley, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui, WidgetInfo,
@@ -72,10 +73,15 @@ fn show(ui: &mut Ui, page: Filtered<'_, PowerFilter>, maps: &[PowerMap], out: &m
     for map in maps.iter().filter(|m| !m.rails.is_empty()) {
         let on = map.rails.iter().filter(|r| r.row.supply == Supply::On);
         let heading = format!("{}: {} of {} on", map.name, on.count(), map.rails.len());
-        ui.muted_label(heading).on_hover_text(match &map.state {
-            Some(state) => format!("The rails that are on in the power state \"{state}\""),
-            None => "The rails that are on with every source in and every switch closed".to_owned(),
-        });
+        ui.muted_label(heading)
+            .on_hover_text(if map.state.is_everything_on() {
+                "The rails that are on with every source in and every switch closed".to_owned()
+            } else {
+                format!(
+                    "The rails that are on in the state now: {}",
+                    words::state(&map.state)
+                )
+            });
         for rail in &map.rails {
             let current = page.current;
             let is_current = current.is_some_and(|f| rail.members.contains(&f.0.item));
@@ -119,12 +125,8 @@ impl<'a> Row<'a> {
         };
         let known = row.volts.map(|v| Number::volts(Some(v)).to_string());
         let (state, said, about) = match &row.supply {
-            Supply::On => ("on", "on", "On in the chosen power state".to_owned()),
-            Supply::Off { reason, .. } => (
-                "off",
-                "off",
-                format!("Off in the chosen power state: {reason}"),
-            ),
+            Supply::On => ("on", "on", "On in the state now".to_owned()),
+            Supply::Off { reason, .. } => ("off", "off", format!("Off in the state now: {reason}")),
             Supply::Unknown { reason, .. } => (
                 "—",
                 "on or off not known",

@@ -53,6 +53,10 @@ check = "RATE-8"
 subjects = ["part U3"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-8_temperature_ranges"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

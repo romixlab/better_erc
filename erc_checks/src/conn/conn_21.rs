@@ -2,6 +2,7 @@
 
 use super::mated::{Boards, better, describe, mating};
 use crate::meta::*;
+use crate::project_file::nets::toml_key;
 use crate::{Ctx, Finding};
 
 pub struct Conn21;
@@ -46,10 +47,8 @@ impl Check for Conn21 {
             }
             let (a, b) = (boards.end(link.a), boards.end(link.b));
             let mut message = format!("{a} mates {b}: {}", what.join("; "));
-            let host = &cx.board().part(link.a.1).designator;
-            let settings = cx.config().parts.get(host);
             // A cable's type and sides give its pin order, not a map
-            let is_cable = settings.is_some_and(|s| s.cable.is_some());
+            let is_cable = boards.settings(link).is_some_and(|s| s.cable.is_some());
             let alt = (link.orientations() == 1 && !is_cable)
                 .then(|| better(&boards, link))
                 .flatten();
@@ -59,17 +58,12 @@ impl Check for Conn21 {
             let one_table = "give each signal the same pin on both connectors, from one signal table for the interface";
             let fix = match alt.and_then(|a| a.setting) {
                 Some(setting) => format!(
-                    "if the boards really meet that way, set {setting} under [parts.{host}]; else {one_table}"
+                    "if the boards really meet that way, set {setting} under [parts.{}]; else {one_table}",
+                    toml_key(&a)
                 ),
                 None => one_table.to_owned(),
             };
-            let finding = cx
-                .finding(&META)
-                .part(link.a.1)
-                .message(message)
-                .fix(fix)
-                .build();
-            out.push(boards.relate_far(finding, link));
+            out.push(boards.finding(&META, link, message, fix));
         }
         out
     }

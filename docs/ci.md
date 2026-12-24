@@ -156,10 +156,9 @@ berc check [PROJECT] [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
 | `--require NEED` | data that must be there on every board, else exit code 3 |
 | `--set NAME=VALUE` | a setting over its default and over the project file, repeatable |
 | `--theme FILE` | a KiCad colour theme ([DRAW-42](checks/draw/draw-42.md) judges colours on it), repeatable |
+| `--state S` | only what holds in this [state of the product](project-file.md#states-of-the-product), by its name or by the switches changed in it, repeatable |
 | `--units` | positions and lengths in messages in `mm` (default), `mil` or `in`; over the project file's `[report] units` |
 | `--no-related` | leave out the parts and nets a message names besides its subjects (the `related:` line); JSON always has them |
 | `--no-merge` | show every finding in full in text and Markdown; by default the findings of one check that say the same are one block |
-
-`--state` is reserved for a named power state and refused until the project file can name one.
 
 In the better_erc repository, `just check` runs `berc check` on the test schematics against the committed `test_schematics/berc-baseline.json`, since they have findings on purpose, and `just check-baseline` rewrites it.

@@ -355,8 +355,7 @@ fn what_is_no_falling_supply_has_no_entry() {
 fn a_supply_that_is_off_has_no_entry() {
     let bench = battery().build();
     assert_eq!(bench.run("sag", &[]).entries.len(), 2);
-    let absent = bench.states().into_iter().find(|s| *s == "J1 absent");
-    let cx = bench.circuit_in(absent.expect("the only supply can be absent"));
+    let cx = bench.circuit_in("Off");
     let answer = run(&cx, "sag", &[]);
     assert!(answer.entries.is_empty(), "{:#?}", answer.entries);
 }

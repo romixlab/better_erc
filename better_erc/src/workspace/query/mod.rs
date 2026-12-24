@@ -7,12 +7,13 @@
 //! | Parts | [`Selection::parts`], one with its fields and pins: [`Selection::part`] |
 //! | Links | [`Selection::links`] |
 //! | Power | [`Selection::power`] |
+//! | States | [`Selection::switches`], [`Selection::state_tables`], another state: [`Selection::in_state`] |
 //! | I2C | [`Selection::i2c`] |
 //! | Calculations | [`Selection::calculate`] |
 //! | Sheets | [`Selection::sheets`], one as drawn: [`Selection::sheet`] |
 //!
 //! Linked boards are asked as one circuit: a net that runs over a connector is one row with its members, and a level
-//! is that of the project's chosen power state. Every item comes as a [`Named`] or an [`ItemRef`] of its own board.
+//! is that of the state of the product chosen for the project (NET-29): a detached board's items are in no circuit then. Every item comes as a [`Named`] or an [`ItemRef`] of its own board.
 //!
 //! What berc cannot tell is `None` or [`Supply::Unknown`], never a zero, an empty text or off.
 
@@ -25,6 +26,7 @@ mod parts;
 mod power;
 mod sheet_items;
 mod sheets;
+mod states;
 mod supply;
 
 pub use calc::CalcItem;
@@ -35,13 +37,13 @@ pub use i2c::{I2cBusRow, I2cDeviceRow, I2cNode, I2cNodeKind, I2cPullUp};
 pub use links::{LinkEnd, LinkOrientation, LinkPin, LinkRow, LinkTable};
 pub use nets::{NetDetail, NetPin, NetRow};
 pub use parts::{FindingCounts, PartDetail, PartPin, PartRow};
-pub use power::{
-    ConverterRow, FeedControl, FeedRow, PowerGraph, PowerSourceRow, PowerStateRow, RailRow,
-};
+pub use power::{ConverterRow, FeedControl, FeedRow, PowerGraph, PowerSourceRow, RailRow};
 pub use sheet_items::SheetItem;
 pub use sheets::{SheetDrawing, SheetRow, SheetTree};
 pub use supply::{Supply, SwitchOff};
 
+use super::product::{Levels, View};
+use super::states::ProjectState;
 use super::{Circuit, ItemRef, ProjectName, Snapshot};
 use erc_checks::CheckError;
 use erc_model::{BoardId, NetId, PartClass, PartId, PinId, Subject};
@@ -86,16 +88,17 @@ pub struct Selection {
 pub struct Selected {
     pub snapshot: Arc<Snapshot>,
     pub boards: Vec<BoardId>,
-    /// The power state chosen; `None`: everything on
-    pub power_state: Option<String>,
+    /// The state of the product it is looked at in
+    pub state: ProjectState,
+    view: Arc<View>,
 }
 
 /// Tells whether a view's rows are still right without a query; from [`Selection::key`]
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct SelectionKey {
     scope: Scope,
-    /// The generation of each snapshot, one of its kind in a workspace, with the power state chosen
-    projects: Vec<(u64, Option<String>)>,
+    /// The generation of each snapshot, one of its kind in a workspace, with the state chosen
+    projects: Vec<(u64, ProjectState)>,
 }
 
 /// An item with the name to show for it
@@ -108,8 +111,8 @@ pub struct Named {
 }
 
 impl Selection {
-    pub(super) fn new(scope: &Scope, loaded: Vec<(Arc<Snapshot>, Option<String>)>) -> Selection {
-        let projects = loaded.into_iter().filter_map(|(snapshot, power_state)| {
+    pub(super) fn new(scope: &Scope, loaded: Vec<(Arc<Snapshot>, ProjectState)>) -> Selection {
+        let projects = loaded.into_iter().filter_map(|(snapshot, state)| {
             let count = match scope {
                 Scope::Project(_) => snapshot.own_boards,
                 _ => snapshot.design.boards.len(),
@@ -119,9 +122,10 @@ impl Selection {
                 _ => (0..count).map(BoardId::from_index).collect(),
             };
             Some(Selected {
+                view: snapshot.product.view(&state),
                 snapshot,
                 boards,
-                power_state,
+                state,
             })
         });
         Selection {
@@ -136,7 +140,7 @@ impl Selection {
         SelectionKey {
             scope: self.scope.clone(),
             projects: projects
-                .map(|s| (s.snapshot.generation, s.power_state.clone()))
+                .map(|s| (s.snapshot.generation, s.state.clone()))
                 .collect(),
         }
     }
@@ -160,37 +164,50 @@ impl Selection {
 }
 
 impl Selected {
-    /// The circuits with a selected board, each with what a row needs of it
+    /// The circuits of the state with a selected board, each with what a row needs of it
     fn circuits(&self) -> impl Iterator<Item = On<'_>> {
-        self.snapshot
-            .circuits
-            .iter()
-            .filter(|c| self.boards.iter().any(|b| c.has(*b)))
-            .map(|c| self.on(c))
-    }
-
-    fn on<'s>(&'s self, circuit: &'s Circuit) -> On<'s> {
-        On {
+        let on = |circuit: &Circuit| self.boards.iter().any(|b| circuit.has(*b));
+        let circuits = self.view.circuits().filter(move |(c, _)| on(c));
+        circuits.map(|(circuit, levels)| On {
             selected: self,
             circuit,
+            levels,
+        })
+    }
+
+    /// The circuit of the state a board is in; `None` for a board that is taken off
+    fn circuit(&self, board: BoardId) -> Option<On<'_>> {
+        let (circuit, levels) = self.view.circuits().find(|(c, _)| c.has(board))?;
+        Some(On {
+            selected: self,
+            circuit,
+            levels,
+        })
+    }
+
+    /// The same boards in another state
+    fn in_state(&self, state: ProjectState) -> Self {
+        Self {
+            snapshot: self.snapshot.clone(),
+            boards: self.boards.clone(),
+            view: self.snapshot.product.view(&state),
+            state,
         }
     }
 }
 
-/// A circuit of a selected project
+/// A circuit of a selected project, in the state of the product it is looked at in
 #[derive(Clone, Copy)]
 struct On<'s> {
     selected: &'s Selected,
     circuit: &'s Circuit,
+    levels: &'s Levels,
 }
 
 impl On<'_> {
     /// The item behind an item of the circuit
     fn item(&self, subject: Subject) -> ItemRef {
-        self.selected
-            .snapshot
-            .item(self.circuit.origin(subject))
-            .expect("a circuit's items are those of the snapshot's design")
+        self.selected.snapshot.item_of(self.circuit, subject)
     }
 
     /// Whether the item behind an item of the circuit is on a selected board
@@ -206,9 +223,7 @@ impl On<'_> {
     }
 
     fn part(&self, part: PartId) -> Named {
-        let item = self.item(Subject::Part(self.circuit.board, part));
-        let name = self.designator(part).to_owned();
-        Named { item, name }
+        self.selected.snapshot.named_part(self.circuit, part)
     }
 
     /// The designator in the circuit: that of a linked board's part has the board in front
@@ -217,18 +232,11 @@ impl On<'_> {
     }
 
     fn pin(&self, pin: PinId) -> Named {
-        let p = self.circuit.on().pin(pin);
-        Named {
-            item: self.item(Subject::Pin(self.circuit.board, pin)),
-            name: format!("{}.{}", self.designator(p.part), p.number),
-        }
+        self.selected.snapshot.named_pin(self.circuit, pin)
     }
 
     fn net(&self, net: NetId) -> Named {
-        Named {
-            item: self.item(Subject::Net(self.circuit.board, net)),
-            name: self.circuit.on().net(net).name.clone(),
-        }
+        self.selected.snapshot.named_net(self.circuit, net)
     }
 
     /// The class of a part in words; `None` when nothing tells it

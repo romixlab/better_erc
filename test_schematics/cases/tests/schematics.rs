@@ -135,7 +135,7 @@ fn schematics_match_their_expectations() {
         let mut seen = BTreeSet::new();
         let mut ids = BTreeSet::new();
         for f in report.findings.iter().chain(&report.candidates) {
-            if !seen.insert((&f.board, &f.fingerprint, &f.state)) {
+            if !seen.insert((&f.board, &f.fingerprint)) {
                 failed.push(format!(
                     "{name}.kicad_sch: two findings share the fingerprint {}",
                     f.fingerprint

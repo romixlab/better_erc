@@ -118,6 +118,10 @@ check = "PIN-6"
 subjects = ["net +5V0_USB", "part J1", "part U1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pin-3_unprotected_outputs"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U3", "pin U3.4"]
 

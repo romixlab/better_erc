@@ -579,8 +579,6 @@ impl Project {
                 .into_iter()
                 .map(note),
         );
-        let absent = project_file::power_states::absent_nets(config, &self.imported.design);
-        notes.extend(absent.into_iter().map(note));
         let mut part_errors: Vec<String> = (0..self.imported.design.boards.len())
             .map(|i| Ctx::new(&self.imported.design, BoardId::from_index(i), None, config))
             .flat_map(|cx| cx.part_data().errors.clone())
@@ -893,7 +891,7 @@ pub fn verdict(report: &Report, fail_on: Severity, unavailable: Vec<Unavailable>
                 .folded_into
                 .as_ref()
                 .map_or(&f.fingerprint, |r| &r.fingerprint);
-            (&f.board, &f.state, shown)
+            (&f.board, shown)
         })
         .collect();
     let failing = failing.len();

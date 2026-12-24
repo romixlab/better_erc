@@ -78,8 +78,8 @@ pub struct FindingRow {
     pub confidence: Confidence,
     pub message: String,
     pub fix: Option<String>,
-    /// The power state it was found in
-    pub power_state: Option<String>,
+    /// The listed states it was found in; empty when it holds with everything on too
+    pub states: Vec<String>,
     /// What it is about
     pub subjects: Vec<Named>,
     /// What the message names besides
@@ -121,7 +121,6 @@ pub fn arrange(rows: &[&FindingRow]) -> Vec<FindingBlock> {
         (
             row.project.clone(),
             row.board.clone(),
-            row.power_state.clone(),
             fingerprint.to_owned(),
         )
     };
@@ -301,7 +300,7 @@ impl Selected {
             confidence: f.confidence,
             message: f.message.clone(),
             fix: f.fix.clone(),
-            power_state: f.state.clone(),
+            states: f.states.clone(),
             subjects: f.subjects.iter().filter_map(named).collect(),
             related: f.related.iter().filter_map(named).collect(),
             fingerprint: f.fingerprint.clone(),

@@ -415,6 +415,25 @@ cable = { type = "opposite-side", contacts = ["top", "top"], sides = ["top", "bo
 }
 
 #[test]
+fn linked_boards_in_a_circle_are_refused() {
+    let boards = "[internals.a]\nproject = \"a\"\n[internals.b]\nproject = \"b\"\n";
+    let circle = format!(
+        "{boards}[parts.J1]\ninternals = \"a:J1\"\n[parts.\"a/J2\"]\ninternals = \"b@X:J1\"\n[parts.\"b@X/J2\"]\ninternals = \"a:J3\"\n"
+    );
+    assert_eq!(
+        err(&circle),
+        "b.berc.toml: parts.\"b@X/J2\".internals: the linked boards go round in a circle, a to b@X to a: take one of these links out"
+    );
+    let own = format!("{boards}[parts.\"a/J2\"]\ninternals = \"a:J1\"\n");
+    assert!(err(&own).contains("a to a"), "{}", err(&own));
+    // Two ways to one board, and a chain through another instance, are none
+    let two_ways = format!(
+        "{boards}[parts.J1]\ninternals = \"a@1:J1\"\n[parts.J2]\ninternals = \"a@2:J1\"\n[parts.\"a@1/J2\"]\ninternals = \"b@X:J1\"\n[parts.\"a@2/J2\"]\ninternals = \"b@X:J2\"\n[parts.\"b@X/J3\"]\ninternals = \"a@3:J1\"\n"
+    );
+    ProjectFile::parse("b.berc.toml", &two_ways).unwrap();
+}
+
+#[test]
 fn position_links() {
     use crate::needles::{Origin, PositionDef};
     use erc_model::layout::Side;
@@ -810,6 +829,20 @@ fn overlay_merges_fact_by_fact() {
     assert_eq!(c.connectors["J1"].cable_length, Some(2.0));
     assert_eq!(c.part_files["a.toml"], "new");
     assert_eq!(c.part_files["b.toml"], "kept");
+}
+
+/// The states of both files are listed; one named in both is the other file's
+#[test]
+fn overlay_adds_states_by_name() {
+    let mut c =
+        config("[states.sleep]\noff = [\"+3V3\"]\n[states.bare]\ndetached = [\"display\"]\n");
+    let over = config("[states.sleep]\noff = [\"+1V8\"]\n");
+    c.overlay(&over);
+    assert_eq!(c.states.len(), 2);
+    assert!(c.states["sleep"].off.contains("+1V8"));
+    assert_eq!(c.states["sleep"].off.len(), 1);
+    c.overlay(&Config::default());
+    assert_eq!(c.states.len(), 2);
 }
 
 /// The power analysis: a current alone changes nothing, a kind that is a source of power makes a rail

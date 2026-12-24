@@ -1,0 +1,11 @@
+[states.without_j1]
+absent = ["J1"]
+
+[states.without_j2]
+absent = ["J2"]
+
+[states.1v2_g_off]
+off = ["+1V2_G"]
+
+[states.1v8_c_off]
+off = ["+1V8_C"]

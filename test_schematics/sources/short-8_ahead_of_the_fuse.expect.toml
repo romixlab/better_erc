@@ -89,6 +89,10 @@ check = "PIN-1"
 subjects = ["net /BAT_B", "pin BT2.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board short-8_ahead_of_the_fuse"]
+
+[[finding]]
 check = "SHORT-8"
 subjects = ["net /BAT_A", "part BT1"]
 

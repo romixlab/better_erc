@@ -22,6 +22,7 @@ pub mod def;
 pub use apply::apply;
 pub use def::{InternalsDef, PinDef};
 
+use crate::project_file::nets::toml_key;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::fmt;
@@ -64,6 +65,16 @@ impl Spec {
             instance: instance.map(str::to_owned),
             header: header.map(str::to_owned),
         })
+    }
+}
+
+impl Spec {
+    /// The name of the board or module it means: `bluepill`, `bluepill@A`
+    pub fn board(&self) -> String {
+        match &self.instance {
+            Some(i) => format!("{}@{i}", self.name),
+            None => self.name.clone(),
+        }
     }
 }
 
@@ -119,24 +130,24 @@ impl PartSettings {
     }
 }
 
-/// The internals a part names and where the name came from (`project file parts.J5.internals`, `J5 field
-/// Internals`): the project file's `[parts.REF]` over the field, on the host board (`host`) only
+/// The internals a part of `board` names and where the name came from (`project file parts.J5.internals`, `J5 field
+/// Internals`): the project file's `[parts.REF]` over the field
 pub(crate) fn named(
+    board: &erc_model::Board,
+    is_host: bool,
     part: &erc_model::Part,
     config: &crate::ctx::Config,
-    host: bool,
 ) -> Option<(String, String)> {
-    let own = host
-        .then(|| config.parts.get(&part.designator))
-        .flatten()
-        .and_then(|s| s.internals.as_deref());
+    let stated = config.part_settings(board, is_host, &part.designator);
+    let own = stated.and_then(|s| s.internals.as_deref());
+    let name = || erc_model::system::designator(&board.name, is_host, &part.designator);
     match (own, part.field(FIELD)) {
-        (Some(t), _) => Some((
-            t.to_owned(),
-            format!("project file parts.{}.internals", part.designator),
-        )),
+        (Some(t), _) => {
+            let key = toml_key(&name());
+            Some((t.to_owned(), format!("project file parts.{key}.internals")))
+        }
         (None, Some(t)) if !t.trim().is_empty() => {
-            Some((t.to_owned(), format!("{} field {FIELD}", part.designator)))
+            Some((t.to_owned(), format!("{} field {FIELD}", name())))
         }
         _ => None,
     }

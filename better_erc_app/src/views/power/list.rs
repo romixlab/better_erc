@@ -1,10 +1,10 @@
 //! The rails beside the diagram, a line each: voltage, what feeds it, and its switch.
 
 use super::diagram::{Asked, Picture};
-use super::query::{Click, PowerMap, Rail, bare};
+use super::query::{Click, PowerMap, Rail, bare, click};
 use super::switch::Menu;
 use crate::session::{Focus, Request};
-use better_erc::workspace::query::{Named, Supply, SwitchOff};
+use better_erc::workspace::query::{Named, Supply};
 use egui::text::{LayoutJob, TextFormat, TextWrapping};
 use egui::{Response, ScrollArea, Sense, Stroke, TextStyle, Ui, vec2};
 use ve_device::{LineShown, Number, PanelLine, State, WordSwitch, sign};
@@ -37,10 +37,10 @@ pub(super) fn rails(
                     let asked = Asked {
                         project: map.project.clone(),
                         rail: rail.row.net.name.clone(),
-                        click: click(map, rail),
+                        click: click(&rail.row, None),
                         map: index,
                     };
-                    if line(ui, rail, &feeds, (focus, &asked), menu, out) {
+                    if line(ui, rail, &feeds, (focus, &asked, maps), menu, out) {
                         picked = Some(Picture::rail_node(rail));
                     }
                 });
@@ -55,7 +55,7 @@ fn line(
     ui: &mut Ui,
     rail: &Rail,
     feeds: &[&Named],
-    (focus, asked): (&Focus, &Asked),
+    (focus, asked, maps): (&Focus, &Asked, &[PowerMap]),
     menu: &mut Menu,
     out: &mut Vec<Request>,
 ) -> bool {
@@ -109,7 +109,7 @@ fn line(
     if shown.inner.wanted.is_some() {
         let at = shown.inner.response.rect.left_bottom();
         // A switch that asks for nothing takes no click
-        let _refusal = menu.ask(asked, at, out);
+        let _refusal = menu.ask((asked, maps), at, out);
     }
     if focus.selects(&rail.members) || focus.hovers(&rail.members) {
         let t = ui.tokens();
@@ -146,7 +146,7 @@ fn panel_line(
             Supply::Unknown { .. } => None,
         };
         let label = format!("{} supply", asked.rail);
-        let does = "Show the design in a power state with this rail off, or with everything on";
+        let does = "Switch the rail off, or what holds it off back on. The other switches stay.";
         let width = ui.available_width();
         WordSwitch::new(&label, does, is_on)
             .state(state)
@@ -173,12 +173,4 @@ fn name_cell(ui: &mut Ui, name: &str, from: &str) -> Response {
     let at = rect.left_center() - vec2(0.0, galley.size().y / 2.0);
     ui.painter().galley(at, galley, t.colors.text);
     cell
-}
-
-fn click(map: &PowerMap, rail: &Rail) -> Click {
-    match (&rail.row.supply, &rail.row.switch_off) {
-        (Supply::Off { .. }, _) if map.state.is_some() => Click::EverythingOn,
-        (_, SwitchOff::Possible { states }) => Click::States(states.clone()),
-        (_, SwitchOff::Impossible { reason }) => Click::Nothing(reason.clone()),
-    }
 }

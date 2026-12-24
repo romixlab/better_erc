@@ -141,6 +141,10 @@ subjects = ["net /GATE5", "part Q11"]
 confidence = "estimate"
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-5_mosfet_heat"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

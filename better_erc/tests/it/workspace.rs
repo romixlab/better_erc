@@ -6,8 +6,8 @@ use better_erc::model::layout::PadId;
 use better_erc::model::{BoardId, LabelId, NetId, PartId, PinId, SheetId, Subject};
 use better_erc::workspace::query::{FindingRow, NetDetail, PowerGraph, Supply, SwitchOff, arrange};
 use better_erc::workspace::{
-    Event, Events, FindingFilter, GroupBy, Item, ItemRef, LoadState, OpenSpec, PowerStateError,
-    ProjectInfo, ProjectName, Scope, Snapshot, Workspace, WorkspaceOptions,
+    Event, Events, FindingFilter, GroupBy, Item, ItemRef, LoadState, OpenSpec, ProjectInfo,
+    ProjectName, Scope, Snapshot, Workspace, WorkspaceOptions,
 };
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -16,14 +16,14 @@ use std::time::Duration;
 /// Only a hang takes this long
 const HANG: Duration = Duration::from_secs(120);
 
-const HOST: &str = "i2c-1_pull_ups_on_linked_board";
+pub(crate) const HOST: &str = "i2c-1_pull_ups_on_linked_board";
 
-fn sources() -> PathBuf {
+pub(crate) fn sources() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources")
 }
 
 /// The main schematic of a fixture in a directory of its own
-fn fixture(name: &str) -> PathBuf {
+pub(crate) fn fixture(name: &str) -> PathBuf {
     sources().join(name).join(format!("{name}.kicad_sch"))
 }
 
@@ -41,7 +41,7 @@ fn copy_dir(from: &Path, to: &Path) {
 }
 
 /// The host with its linked sensor board in a fresh directory: the main schematic and the sensor's
-fn linked_copy(test: &str) -> (PathBuf, PathBuf) {
+pub(crate) fn linked_copy(test: &str) -> (PathBuf, PathBuf) {
     let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("workspace-{test}"));
     let _ = std::fs::remove_dir_all(&dir);
     copy_dir(&sources().join(HOST), &dir);
@@ -57,14 +57,14 @@ fn replace(file: &Path, from: &str, to: &str) {
     std::fs::write(file, text.replace(from, to)).unwrap();
 }
 
-fn unwatched() -> (Workspace, Events) {
+pub(crate) fn unwatched() -> (Workspace, Events) {
     Workspace::new(WorkspaceOptions {
         watch: false,
         ..WorkspaceOptions::default()
     })
 }
 
-fn loaded(workspace: &Workspace, name: &ProjectName) -> Arc<Snapshot> {
+pub(crate) fn loaded(workspace: &Workspace, name: &ProjectName) -> Arc<Snapshot> {
     assert!(workspace.wait_idle(HANG), "a load hangs");
     let info = info(workspace, name);
     assert_eq!(info.state, LoadState::Ready, "{:?}", info.error);
@@ -76,7 +76,7 @@ fn info(workspace: &Workspace, name: &ProjectName) -> ProjectInfo {
     projects.find(|p| p.name == *name).unwrap()
 }
 
-fn drain(events: &Events) -> Vec<Event> {
+pub(crate) fn drain(events: &Events) -> Vec<Event> {
     std::iter::from_fn(|| events.try_next()).collect()
 }
 
@@ -481,58 +481,11 @@ fn findings_are_arranged_by_cause_and_message() {
     assert_eq!(alone[0].message, rows[folded].message);
 }
 
-fn rail<'g>(graph: &'g PowerGraph, name: &str) -> &'g better_erc::workspace::query::RailRow {
+pub(crate) fn rail<'g>(
+    graph: &'g PowerGraph,
+    name: &str,
+) -> &'g better_erc::workspace::query::RailRow {
     graph.rails.iter().find(|r| r.net.name == name).unwrap()
-}
-
-#[test]
-fn a_power_state_reaches_every_query() {
-    let (workspace, events) = unwatched();
-    let name = workspace.open(OpenSpec::new(fixture(HOST)));
-    loaded(&workspace, &name);
-    drain(&events);
-    let select = || workspace.select(&Scope::Project(name.clone()));
-    let on = select();
-    let [graph] = on.power().try_into().unwrap();
-    let rail_name = "+3V3 = sensor/+3V3";
-    let row = rail(&graph, rail_name);
-    assert_eq!(row.supply, Supply::On);
-    assert_eq!(row.boards, [HOST, "sensor"]);
-    let span = row.span.unwrap();
-    assert_eq!(row.volts, Some(span.nominal));
-    assert!(span.min <= span.nominal && span.nominal <= span.max);
-    let SwitchOff::Possible { states } = &row.switch_off else {
-        panic!("{:?}", row.switch_off);
-    };
-    assert_eq!(states, &["J2 absent"]);
-
-    workspace.set_power_state(&name, Some(&states[0])).unwrap();
-    assert!(matches!(
-        drain(&events).as_slice(),
-        [Event::PowerState { state: Some(_), .. }]
-    ));
-    let off = select();
-    assert_ne!(on.key(), off.key());
-    let [graph] = off.power().try_into().unwrap();
-    let Supply::Off { reason, causes } = &rail(&graph, rail_name).supply else {
-        panic!("the rail is off");
-    };
-    assert_eq!(reason, "J2 is absent");
-    assert_eq!(causes[0].item.to_string(), format!("{HOST}:{HOST}/J2"));
-    let part: ItemRef = format!("{HOST}:{HOST}/U1").parse().unwrap();
-    let part = off.part(&part).unwrap().row;
-    assert!(matches!(part.supply, Some(Supply::Off { .. })));
-    // A selection made before keeps its state
-    assert_eq!(rail(&on.power()[0], rail_name).supply, Supply::On);
-
-    // The choice stays over a reload
-    assert!(workspace.reload(&name));
-    loaded(&workspace, &name);
-    assert_eq!(workspace.power_state(&name).as_deref(), Some("J2 absent"));
-    let wrong = workspace.set_power_state(&name, Some("no such state"));
-    assert!(matches!(wrong, Err(PowerStateError::NoState { .. })));
-    workspace.set_power_state(&name, None).unwrap();
-    assert_eq!(select().power()[0].state.as_deref(), Some("everything on"));
 }
 
 /// The rails of a test schematic with everything on
@@ -568,7 +521,7 @@ fn a_rail_says_why_it_is_not_on() {
 
     let graph = rails_of("rail-15_enable_levels");
     let row = rail(&graph, "/OUT9");
-    let Supply::Off { reason, causes } = &row.supply else {
+    let Supply::Off { reason, causes, .. } = &row.supply else {
         panic!("{:?}", row.supply);
     };
     assert_eq!(reason, "U9 is held off: U9.3 (EN) is tied to ground");

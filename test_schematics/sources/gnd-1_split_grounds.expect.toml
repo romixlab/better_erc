@@ -65,6 +65,10 @@ check = "PIN-4"
 subjects = ["net +5V_ISO", "pin J2.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board gnd-1_split_grounds"]
+
+[[finding]]
 check = "SHORT-3"
 subjects = ["net CHASSIS", "net GND", "part C2", "part R3"]
 

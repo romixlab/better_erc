@@ -215,7 +215,7 @@ mod tests {
             confidence: Confidence::Certain,
             message: format!("{net} is wrong"),
             fix: None,
-            power_state: None,
+            states: Vec::new(),
             subjects: vec![Named {
                 item,
                 name: net.to_owned(),

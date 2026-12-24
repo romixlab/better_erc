@@ -361,6 +361,10 @@ subjects = ["net /12V_8", "part U8"]
 cause = "WIRE-1"
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board bkf-11_vbus_on_rail"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3"]
 

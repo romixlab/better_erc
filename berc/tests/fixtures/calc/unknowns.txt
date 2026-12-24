@@ -1,4 +1,4 @@
-Power state: everything on
+State: All on
 
 Passive calculators
 

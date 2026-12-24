@@ -113,6 +113,10 @@ check = "RAIL-3"
 subjects = ["net -15V", "part R6", "part R7", "part R8", "part R9"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board dbg-7_enable_pulls"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3"]
 

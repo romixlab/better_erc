@@ -149,6 +149,10 @@ check = "PIN-5"
 subjects = ["net +5V", "pin J20.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board seq-9_switched_supplies"]
+
+[[finding]]
 check = "SEQ-6"
 subjects = ["net /VDD_CARD1", "part Q1"]
 confidence = "estimate"

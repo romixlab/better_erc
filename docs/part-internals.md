@@ -112,6 +112,41 @@ A linked board's sheets belong to another project, so an editor of the host proj
 
 The two connectors of a link are a join between boards, not an edge of the system. Power and protection checks do not treat their pins as places where power or signals enter: the supply of the sensor board comes from the host's regulator, not from its header.
 
+### Link on from a linked board
+
+An adapter often sits between the host and the board behind it. Its own connectors link on the same way: name the part with its board, in quotes because of the slash. The table takes the same keys as one of a host part, `internals`, `map`, `mate`, `cable`, `pins` and `functions`:
+
+```toml
+[parts.J1]
+internals = "adapter:J9"
+
+[parts."adapter/J1"]
+internals = "dut:J1"
+map = "reversed"
+```
+
+Only the project file of the board you check links. A linked board's own project file and the `Internals` fields on its schematic are not followed, because they speak of that board's project.
+
+Links go on to any depth, but not in a circle: when the boards behind `dut` lead back to `adapter`, the project file is refused with the boards of the circle.
+
+Two connectors that name the same instance hold one board. Here a device under test sits between two adapters:
+
+```toml
+[parts.J1]
+internals = "adapter@left:J9"
+
+[parts.J2]
+internals = "adapter@right:J9"
+
+[parts."adapter@left/J1"]
+internals = "dut@A:J401"
+
+[parts."adapter@right/J1"]
+internals = "dut@A:J501"
+```
+
+Detach one adapter in a [state](project-file.md#states-of-the-product), and the device stays on the other; with both detached it is gone too. A finding on the device points at the host part it is reached through.
+
 ### Pair the pins
 
 By default, pin 1 of the host connector mates with pin 1 of the linked connector, pin 2 with pin 2, and so on. When the boards meet in another order, set `map` on the host part under `[parts.REF]`:

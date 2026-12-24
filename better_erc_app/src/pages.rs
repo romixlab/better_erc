@@ -4,7 +4,7 @@ use crate::session::{Query, Request, Session};
 use crate::summary::{count, counts_in_words, worst};
 use crate::views::{
     AgentView, BoardsView, BusesView, CalcView, CompareView, FindingsView, McuView, NetsView,
-    PartsView, PowerView, ReviewView, SheetsView, TraceView,
+    PartsView, PowerView, ReviewView, SheetsView, StatesView, TraceView,
 };
 use crate::views::{
     boards, buses, compare, findings, mcu, nets, parts, power, review, sheets, trace,
@@ -43,6 +43,7 @@ pub enum Page {
     Parts,
     Nets,
     Power,
+    States,
     Boards,
     Buses,
     Sheets,
@@ -68,11 +69,12 @@ struct About {
 
 impl Page {
     /// Every page in the panel's order; the first shows in a fresh layout
-    pub const ALL: [Page; 13] = [
+    pub const ALL: [Page; 14] = [
         Page::Findings,
         Page::Parts,
         Page::Nets,
         Page::Power,
+        Page::States,
         Page::Boards,
         Page::Buses,
         Page::Sheets,
@@ -114,9 +116,17 @@ impl Page {
                 key: "power",
                 title: "Power",
                 icon: ph::LIGHTNING,
-                summary: "Sources, converters, rails and loads, and what a power state switches off",
+                summary: "Sources, converters, rails and loads, and what is off in the state now",
                 action: "page.power",
                 keys: &["Ctrl+4"],
+            },
+            Page::States => About {
+                key: "states",
+                title: "States",
+                icon: ph::TOGGLE_RIGHT,
+                summary: "The boards, sources and supplies to switch, and every rail in the state now",
+                action: "page.states",
+                keys: &[],
             },
             Page::Boards => About {
                 key: "boards",
@@ -215,6 +225,7 @@ impl Page {
             Page::Parts => Box::<PartsView>::default(),
             Page::Nets => Box::<NetsView>::default(),
             Page::Power => Box::<PowerView>::default(),
+            Page::States => Box::<StatesView>::default(),
             Page::Boards => Box::<BoardsView>::default(),
             Page::Buses => Box::<BusesView>::default(),
             Page::Sheets => Box::<SheetsView>::default(),
@@ -241,7 +252,7 @@ impl Page {
             Page::Compare => Some(compare::panel::panel),
             Page::Review => Some(review::panel::panel),
             Page::Trace => Some(trace::panel::panel),
-            Page::Agent | Page::Calc => None,
+            Page::Agent | Page::Calc | Page::States => None,
         }
     }
 

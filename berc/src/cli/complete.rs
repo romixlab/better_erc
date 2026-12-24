@@ -128,14 +128,49 @@ pub fn calculation_inputs() -> Vec<CompletionCandidate> {
         .collect()
 }
 
-/// The power states of the design named on the command line ([`design`])
-pub fn power_states() -> Vec<CompletionCandidate> {
-    let states = design().and_then(|p| better_erc::calc::power_states(&p).ok());
-    states
-        .into_iter()
-        .flatten()
-        .map(|name| CompletionCandidate::new(name).help(Some("power state".into())))
+/// What `berc states` shows of the design named on the command line ([`design`])
+fn product() -> Option<better_erc::states::StatesReport> {
+    let states = better_erc::states::States::of(design()?, None).ok()?;
+    Some(states.report())
+}
+
+/// The states of the design and its switches, which `--state` takes both
+pub fn states() -> Vec<CompletionCandidate> {
+    let report = product();
+    let names = report.iter().flat_map(|r| &r.states).map(state);
+    names
+        .chain(report.iter().flat_map(|r| &r.switches).map(switch))
         .collect()
+}
+
+/// The states the project file names (`berc states set`, `berc states remove`)
+pub fn named_states() -> Vec<CompletionCandidate> {
+    let report = product();
+    // Off and All on are first and no project file has them
+    let named = report.iter().flat_map(|r| r.states.iter().skip(2));
+    named.map(state).collect()
+}
+
+/// The switches of the design (`berc states set`)
+pub fn switches() -> Vec<CompletionCandidate> {
+    let report = product();
+    report
+        .iter()
+        .flat_map(|r| &r.switches)
+        .map(switch)
+        .collect()
+}
+
+fn state(state: &better_erc::states::StateEntry) -> CompletionCandidate {
+    let help = match &state.description {
+        Some(description) => format!("{description} ({})", state.in_words()),
+        None => state.in_words(),
+    };
+    CompletionCandidate::new(&state.name).help(Some(help.into()))
+}
+
+fn switch(switch: &better_erc::states::SwitchEntry) -> CompletionCandidate {
+    CompletionCandidate::new(switch.key.to_string()).help(Some(switch.takes_down(false).into()))
 }
 
 /// The footprint references of the board named earlier on the command line, each with its library footprint: a

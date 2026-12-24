@@ -113,6 +113,10 @@ check = "PIN-5"
 subjects = ["net +VIN_B", "pin J2.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board bkf-4_swapped_input"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3"]
 

@@ -235,6 +235,10 @@ subjects = ["net +5V"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board usb-20_dead_battery"]
+
+[[finding]]
 check = "SHORT-6"
 subjects = ["net GND", "part U1", "pin U1.5"]
 

@@ -71,9 +71,10 @@ impl PartClasses {
         PartClasses::with(board, &[])
     }
 
-    /// Classifies every part of `board`, asking `sources` first (in order)
+    /// Classifies every part of `board`, asking `sources` first (in order). A connector that a linked board was taken off
+    /// stays a mated one: nothing from outside comes in there.
     pub fn with(board: &Board, sources: &[&dyn ClassSource]) -> PartClasses {
-        PartClasses(
+        let mut classes = PartClasses(
             (0..board.parts.len())
                 .map(PartId::from_index)
                 .map(|p| {
@@ -83,7 +84,16 @@ impl PartClasses {
                         .unwrap_or_else(|| classify(board, p))
                 })
                 .collect(),
-        )
+        );
+        for part in board.open.keys() {
+            classes.0[part.index()] = Fact::new(
+                PartClass::Mated,
+                Provenance::Derived {
+                    rule: "a connector whose linked board is detached (NET-29)".to_owned(),
+                },
+            );
+        }
+        classes
     }
 
     pub fn get(&self, part: PartId) -> PartClass {

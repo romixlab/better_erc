@@ -1,6 +1,6 @@
 ---
 name: berc-check-design
-description: Use when running `berc check` on a design, reading its findings, getting a "not run" check to run, tuning the berc.toml project file, waiving findings, linking boards, or setting up CI with a baseline. Not for drawing style (berc-schematic-drawing) or parts.lock.toml (berc-parts-footprints).
+description: Use when running `berc check` on a design, reading its findings, getting a "not run" check to run, listing the states of a product with `berc states`, tuning the berc.toml project file, waiving findings, linking boards, or setting up CI with a baseline. Not for drawing style (berc-schematic-drawing) or parts.lock.toml (berc-parts-footprints).
 ---
 # Check a design with berc
 
@@ -25,6 +25,79 @@ Do not add a baseline, raise a threshold or turn a check off only to pass.
 - Give the design its missing data before turning a check off.
 - A finding id such as `#ttq` is for the next command only. Store the fingerprint from the JSON report instead.
 
+## List the states of the product first
+
+The checks look at the product only in its listed states: Off, All on, and those in the project file. A board that sleeps, runs from its battery or works without a module has faults that show in no other state. So before the findings are read:
+
+1. Run `berc states`. It lists the switches, the states, and the switches that no state changes yet (`SEQ-10`).
+2. Find out from the design documents and the firmware which combinations the product is really used in. Ask when they do not say.
+3. Write each with `berc states set`, with a `--description` that says when the product is in it.
+4. Do not add every combination, and do not add one that never happens only to silence `SEQ-10`: waive that with the reason.
+
+<!-- berc:from command states -->
+
+The states of a product and its switches: linked boards, sources, supplies.
+
+Without a command it lists them, with what each switch takes down and the switches that no state changes yet. `set` and `remove` write the states to the project file (berc.toml).
+
+```sh
+berc states [OPTIONS] [PROJECT]
+berc states <COMMAND>
+```
+
+- `[PROJECT]`: The design: a directory with one design in it, or a design file; default `.`
+- `--variant <V>`: The variant whose fitted parts count
+- `--all`: Name the parts that lose their supply with a switch too, not only how many they are; JSON always does
+- `--format <FORMAT>`: How to show them (`text`, `json`); default `text`
+
+A state is the set of switches that are not in their usual position: a linked board detached, a source absent, a supply off. The checks run in the states listed here, and in no other combination. Every project has Off (every source absent) and All on.
+
+Exit codes: 0 shown or written, 2 usage or read error, or a switch the design does not have.
+
+```sh
+berc states hw/board
+berc states set sleep supply:+3V3_SENS --description 'firmware stops the sensors'
+berc states set on-battery source:J1 --volts VBAT=3.0..4.2 --project hw/board
+berc states set bare board:display
+berc states remove sleep
+berc states --format json | jq '.switches[].key'
+```
+
+<!-- berc:from-end -->
+
+<!-- berc:from command states set -->
+
+Add a state to the project file, or change it; the checks run in it from then on.
+
+The switches given replace those of the state. A description or voltages that are not given stay as they are.
+
+```sh
+berc states set [OPTIONS] <NAME> [SWITCH]...
+```
+
+- `<NAME>`: The state's name
+- `[SWITCH]...`: The switches changed in it: board:NAME detached, source:DESIGNATOR absent, supply:RAIL off
+- `--volts <NET=V>`: A rail with another voltage in it, one value or a range (`+3V3=1.8`, `VBAT=3.0..4.2`), repeatable
+- `--description <TEXT>`: What the state is, for people
+- `--project <PATH>`: The design: a directory with one design in it, or a design file; default `.`
+
+<!-- berc:from-end -->
+
+<!-- berc:from command states remove -->
+
+Remove a state from the project file.
+
+```sh
+berc states remove [OPTIONS] <NAME>
+```
+
+- `<NAME>`: The state's name
+- `--project <PATH>`: The design: a directory with one design in it, or a design file; default `.`
+
+<!-- berc:from-end -->
+
+`--state` of `berc check` and `berc calc` tries a combination without writing it: `--state source:J1 --state supply:+3V3_SENS`.
+
 ## Run the checks
 
 <!-- berc:from command check -->
@@ -39,7 +112,7 @@ berc check [OPTIONS] [PROJECT]
 
 - `[PROJECT]`: The design: a directory or a file; default `.`
 - `--variant <V>`: Check this variant (DNP and field overrides applied) instead of the base design
-- `--state <S>`: Power state to check in: reserved, a project cannot name one yet (NET-8)
+- `--state <S>`: Only what holds in this state, by its name, or with these switches changed, each with its own --state (`berc states` lists both); switches given are checked as a state of their own
 - `--only <CAT,ID>`: Only these check ids and categories, comma-separated (`I2C,BOM-5`); a finding id (`#k3f`, as the report prints it after a finding) keeps only that finding
 - `--set <NAME=VALUE>`: A setting over its default, repeatable: `drawing.clearance.part=2`, `drawing.clearance.spacing=sparse`, `I2C-9.min_pull_up=1000`
 - `--theme <THEME.json>`: A KiCad colour theme (`colors/*.json`), repeatable: what `DRAW-42` looks at the sheets on
@@ -203,7 +276,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | Table | What it holds |
 |---|---|
 | `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
-| `[power_states]` | states of the product that the schematic does not tell, such as sleep: the rails that are off and the voltages that differ |
+| `[states]` | the [states of the product](https://berc.vhrd.tech/project-file/#states-of-the-product), such as sleep or without the display board, that the checks run in |
 | `[intent]` | what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
 | `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
 | `[derating]` | how far below its rating a part must work |

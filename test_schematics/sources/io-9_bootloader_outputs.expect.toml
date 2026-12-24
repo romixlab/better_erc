@@ -114,6 +114,10 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board io-9_bootloader_outputs"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U2", "pin U2.1", "pin U2.2", "pin U2.3", "pin U2.4", "pin U2.7", "pin U2.8"]
 

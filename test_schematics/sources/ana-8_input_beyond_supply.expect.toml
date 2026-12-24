@@ -75,6 +75,10 @@ subjects = ["net +5V"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board ana-8_input_beyond_supply"]
+
+[[finding]]
 check = "SHORT-4"
 subjects = ["net +12V", "net GND", "part R4", "part R5"]
 

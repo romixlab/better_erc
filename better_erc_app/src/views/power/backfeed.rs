@@ -1,5 +1,5 @@
 //! The paths of the `BKF` findings. A finding names its items and says in words how they hang together: which rail
-//! feeds which is worked out here from the feeds and the power states.
+//! feeds which is worked out here from the feeds and the states.
 
 use super::query::{At, PowerMap};
 use better_erc::model::{PartClass, Subject};

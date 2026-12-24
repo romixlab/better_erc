@@ -7,9 +7,12 @@
 //! says how the pins pair. [`ProjectFile::read_linked`](crate::project_file::ProjectFile::read_linked) reads the
 //! boards when the project opens; [`apply`] adds one per instance to the design before a run, and fills
 //! [`Design::links`].
+//!
+//! A linked board links on from its own connector (NET-31): `[parts."adapter/J1"]` in the host's project file names
+//! the board behind it as `[parts.J1]` does for the host, to any depth.
 
 use crate::ctx::Config;
-use crate::internals::{self, Spec};
+use crate::internals::{self, PartSettings, Spec};
 use crate::project::{BoardSource, ImportRequest};
 use erc_import::Registry;
 use erc_model::{
@@ -17,7 +20,7 @@ use erc_model::{
 };
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::sync::Arc;
 
@@ -114,10 +117,10 @@ pub fn read(
     Ok(board)
 }
 
-/// A link found on the host, before its board is placed
+/// A link a part names, before its board is placed
 struct Found {
-    /// The host part
-    part: PartId,
+    /// The part, on the host or on a board linked before
+    from: (BoardId, PartId),
     /// The instance's board name (`bluepill@A`)
     instance: String,
     /// The entry's name (`bluepill`)
@@ -126,79 +129,165 @@ struct Found {
     origin: String,
 }
 
-/// The design with a board for each linked instance the host's parts name, and the links between them; notes on
-/// links that could not be made. The design is copied only when there is a link.
+/// The design with a board for each linked instance the project file's parts name, and the links between them; notes
+/// on links that could not be made. The host's parts link first, then those of each board linked so far (NET-31), so
+/// an instance that several connectors name is one board. The design is copied only when there is a link.
 pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<String>) {
     let mut notes = Vec::new();
     let Some(host) = design.boards.first() else {
         return (Cow::Borrowed(design), notes);
     };
-    let found = found(host, config, &mut notes);
-    if found.is_empty() {
+    let first = found(host, BoardId(0), config, &mut notes);
+    let mut placed_by_position = by_position(config);
+    if first.is_empty() && placed_by_position.is_empty() {
         return (Cow::Borrowed(design), notes);
     }
-    let mut out = design.clone();
-    let mut boards: BTreeMap<String, BoardId> = BTreeMap::new();
-    let mut headers: BTreeMap<(String, String), PartId> = BTreeMap::new();
-    for f in found {
-        let def = &config.linked[&f.name];
+    let mut linker = Linker {
+        out: design.clone(),
+        config,
+        boards: BTreeMap::new(),
+        headers: BTreeMap::new(),
+        notes,
+    };
+    for f in first {
+        linker.link(f);
+    }
+    // Every board's parts are read once, so this ends whatever the links are
+    let mut next = design.boards.len();
+    loop {
+        while next < linker.out.boards.len() {
+            let id = BoardId::from_index(next);
+            let found = found(linker.out.board(id), id, config, &mut linker.notes);
+            for f in found {
+                linker.link(f);
+            }
+            next += 1;
+        }
+        let Some(name) = placed_by_position.pop_first() else {
+            break;
+        };
+        linker.board(name, name);
+    }
+    (Cow::Owned(linker.out), linker.notes)
+}
+
+/// The linked boards that a position link names and whose own parts link on: [`crate::needles`] finds them placed
+fn by_position(config: &Config) -> BTreeSet<&str> {
+    let links_on = |name: &str| {
+        let mut keys = config.parts.keys().filter_map(|k| k.rsplit_once('/'));
+        config.linked.contains_key(name) && keys.any(|(board, _)| board == name)
+    };
+    let ends = config.positions.values();
+    ends.flat_map(|p| [p.breakout.as_str(), p.board.as_str()])
+        .filter(|name| links_on(name))
+        .collect()
+}
+
+/// The design while its boards are linked
+struct Linker<'c> {
+    out: Design,
+    config: &'c Config,
+    /// The board of each instance
+    boards: BTreeMap<String, BoardId>,
+    /// The part each header of an instance is linked to
+    headers: BTreeMap<(String, String), (BoardId, PartId)>,
+    notes: Vec<String>,
+}
+
+impl Linker<'_> {
+    /// The board of `instance`, placed the first time it is named; `None` when the entry `name` was not read
+    fn board(&mut self, instance: &str, name: &str) -> Option<BoardId> {
+        if let Some(id) = self.boards.get(instance) {
+            return Some(*id);
+        }
+        let mut board = Board::clone(self.config.linked[name].board.as_ref()?);
+        instance.clone_into(&mut board.name);
+        self.out.boards.push(board);
+        let id = BoardId::from_index(self.out.boards.len() - 1);
+        self.boards.insert(instance.to_owned(), id);
+        Some(id)
+    }
+
+    fn link(&mut self, f: Found) {
+        let def = &self.config.linked[&f.name];
         let Some(board) = &def.board else {
-            notes.push(format!(
+            self.notes.push(format!(
                 "{}: the board of {} was not read, not linked",
                 f.origin, f.name
             ));
-            continue;
+            return;
         };
         let Some(header) = board.part_by_designator(&f.header) else {
-            notes.push(format!(
+            self.notes.push(format!(
                 "{}: {} has no part {}, not linked",
                 f.origin, def.path, f.header
             ));
-            continue;
+            return;
         };
-        if let Some(other) = headers.insert((f.instance.clone(), f.header.clone()), f.part) {
-            notes.push(format!(
+        let end = (f.instance.clone(), f.header.clone());
+        if let Some(other) = self.headers.get(&end) {
+            self.notes.push(format!(
                 "{}: {} is also {}:{}; name the instances ({}@A:{h}, {}@B:{h}), not linked",
                 f.origin,
-                host.part(other).designator,
+                name_of(&self.out, *other),
                 f.instance,
                 f.header,
                 f.name,
                 f.name,
                 h = f.header
             ));
-            continue;
+            return;
         }
-        let id = *boards.entry(f.instance.clone()).or_insert_with(|| {
-            let mut b = Board::clone(board);
-            b.name.clone_from(&f.instance);
-            out.boards.push(b);
-            BoardId::from_index(out.boards.len() - 1)
-        });
-        let settings = config.parts.get(&host.part(f.part).designator);
+        self.headers.insert(end, f.from);
+        let Some(id) = self.board(&f.instance, &f.name) else {
+            return;
+        };
+        let near = self.out.board(f.from.0);
+        let settings = settings(&self.out, self.config, f.from);
         let map = match settings.map(|s| (&s.map, &s.cable)) {
             Some((Some(map), _)) => map.clone(),
-            Some((None, Some(cable))) => cable.map(host, f.part, board, header),
+            Some((None, Some(cable))) => cable.map(near, f.from.1, board, header),
             _ => LinkMap::ByNumber,
         };
-        out.links.push(BoardLink {
-            a: (BoardId(0), f.part),
+        self.out.links.push(BoardLink {
+            a: f.from,
             b: (id, header),
             map,
             source: Provenance::ProjectFile {
-                file: config.file.clone().unwrap_or_default(),
+                file: self.config.file.clone().unwrap_or_default(),
                 key: format!("internals.{}.{}", f.name, def.kind.key()),
             },
         });
     }
-    (Cow::Owned(out), notes)
 }
 
-/// The host's parts whose internals name a linked board, in part order
-fn found(host: &Board, config: &Config, notes: &mut Vec<String>) -> Vec<Found> {
+/// A part as the project file and the joined boards name it: `J5` on the host, `adapter/J1` on a linked board
+pub(crate) fn name_of(design: &Design, (board, part): (BoardId, PartId)) -> String {
+    let b = design.board(board);
+    erc_model::system::designator(&b.name, board.index() == 0, &b.part(part).designator)
+}
+
+/// The `[parts.REF]` table of a part on any board of the design
+pub(crate) fn settings<'c>(
+    design: &Design,
+    config: &'c Config,
+    (board, part): (BoardId, PartId),
+) -> Option<&'c PartSettings> {
+    let b = design.board(board);
+    config.part_settings(b, board.index() == 0, &b.part(part).designator)
+}
+
+/// The parts of `board` whose internals name a linked board, in part order. The parts of a linked board name one in
+/// the host's project file only: its schematic's own `Internals` fields speak of that board's project.
+fn found(board: &Board, id: BoardId, config: &Config, notes: &mut Vec<String>) -> Vec<Found> {
+    let is_host = id.index() == 0;
     let mut out = Vec::new();
-    for (i, part) in host.parts.iter().enumerate() {
-        let Some((text, origin)) = internals::named(part, config, true) else {
+    for (i, part) in board.parts.iter().enumerate() {
+        let stated = || config.part_settings(board, is_host, &part.designator);
+        if !is_host && stated().is_none_or(|s| s.internals.is_none()) {
+            continue;
+        }
+        let Some((text, origin)) = internals::named(board, is_host, part, config) else {
             continue;
         };
         let Some(spec) = Spec::parse(&text) else {
@@ -214,17 +303,61 @@ fn found(host: &Board, config: &Config, notes: &mut Vec<String>) -> Vec<Found> {
             ));
             continue;
         };
-        let instance = match &spec.instance {
-            Some(i) => format!("{}@{i}", spec.name),
-            None => spec.name.clone(),
-        };
         out.push(Found {
-            part: PartId::from_index(i),
-            instance,
+            from: (id, PartId::from_index(i)),
+            instance: spec.board(),
             name: spec.name,
             header,
             origin,
         });
     }
     out
+}
+
+/// The first circle of boards that link on to each other, from the `[parts]` table that closes it: that table's key,
+/// and the boards in order, the first again at the end
+pub(crate) fn circle(config: &Config) -> Option<(&str, Vec<String>)> {
+    let mut onward: BTreeMap<&str, Vec<(&str, String)>> = BTreeMap::new();
+    for (key, part) in &config.parts {
+        let (Some((board, _)), Some(text)) = (key.rsplit_once('/'), &part.internals) else {
+            continue;
+        };
+        let linked = Spec::parse(text).filter(|s| config.linked.contains_key(&s.name));
+        if let Some(spec) = linked {
+            onward.entry(board).or_default().push((key, spec.board()));
+        }
+    }
+    let mut done = BTreeSet::new();
+    let starts: Vec<&str> = onward.keys().copied().collect();
+    starts
+        .into_iter()
+        .find_map(|start| circle_from(start, &onward, &mut done))
+}
+
+/// [`circle`] among the boards reached from `start`; `done` holds the boards known to lead into none
+fn circle_from<'c>(
+    start: &str,
+    onward: &BTreeMap<&'c str, Vec<(&'c str, String)>>,
+    done: &mut BTreeSet<String>,
+) -> Option<(&'c str, Vec<String>)> {
+    // The boards on the way from `start`, each with the number of its links followed
+    let mut way = vec![(start.to_owned(), 0)];
+    while let Some((board, followed)) = way.last_mut() {
+        let links = onward.get(board.as_str());
+        let Some((key, to)) = links.and_then(|l| l.get(*followed)) else {
+            done.insert(board.clone());
+            way.pop();
+            continue;
+        };
+        *followed += 1;
+        if let Some(at) = way.iter().position(|(b, _)| b == to) {
+            let mut boards: Vec<String> = way.drain(at..).map(|(b, _)| b).collect();
+            boards.push(to.clone());
+            return Some((key, boards));
+        }
+        if !done.contains(to) {
+            way.push((to.clone(), 0));
+        }
+    }
+    None
 }

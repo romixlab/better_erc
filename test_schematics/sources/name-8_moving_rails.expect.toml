@@ -159,6 +159,10 @@ check = "PIN-5"
 subjects = ["net /VBUS_PD", "pin J1.A4", "pin J1.A9", "pin J1.B4", "pin J1.B9"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board name-8_moving_rails"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

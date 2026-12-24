@@ -101,6 +101,10 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board ana-6_common_mode_range"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U4", "pin U4.5"]
 

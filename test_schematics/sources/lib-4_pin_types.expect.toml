@@ -115,6 +115,10 @@ check = "RAIL-10"
 subjects = ["pin U2.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board lib-4_pin_types"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.1", "pin U1.3", "pin U1.6"]
 

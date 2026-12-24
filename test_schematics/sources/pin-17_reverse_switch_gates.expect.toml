@@ -186,6 +186,10 @@ check = "PIN-5"
 subjects = ["net +3V3_E", "pin J5.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pin-17_reverse_switch_gates"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U2", "pin U2.3"]
 

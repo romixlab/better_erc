@@ -536,7 +536,8 @@ fn without_j1(bench: Bench) -> [Value; 2] {
         let answer = run(cx, "logic", &[]);
         figure(&answer.entries[0], "Function of /Y").value.clone()
     };
-    [of(&bench.circuit()), of(&bench.circuit_in("J1 absent"))]
+    let absent = bench.without(&["J1"]);
+    [of(&bench.circuit()), of(&bench.circuit_at(&absent))]
 }
 
 #[test]

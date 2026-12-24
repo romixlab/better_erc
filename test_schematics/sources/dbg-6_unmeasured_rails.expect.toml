@@ -170,6 +170,10 @@ check = "RAIL-19"
 subjects = ["net +3V3", "pin U1.5", "pin U1.6"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board dbg-6_unmeasured_rails"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

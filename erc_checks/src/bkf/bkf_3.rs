@@ -202,6 +202,7 @@ fn finding(cx: &Ctx, on: NetId, off: NetId, ways: &[Way]) -> Option<Finding> {
             designators(cx, parts.iter().copied()),
             format_si(worst.amps(), Unit::Ampere),
         ))
+        .while_off(why)
         .fact(format!("{to} off"), why.reason(b), worst.why.source.clone());
     for way in ways {
         f = f

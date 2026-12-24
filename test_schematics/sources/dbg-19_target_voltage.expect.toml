@@ -217,6 +217,10 @@ check = "PIN-4"
 subjects = ["net /+3V3", "pin J6.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board dbg-19_target_voltage"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net /+1V8"]
 

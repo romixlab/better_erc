@@ -26,9 +26,7 @@ impl CalcReport {
     /// The report as Markdown
     pub fn markdown(&self, unknowns: Unknowns) -> String {
         let mut out = format!("# Calculations of {}\n", self.design);
-        if let Some(state) = &self.state {
-            let _ = writeln!(out, "\nPower state: {state}");
-        }
+        let _ = writeln!(out, "\nState: {}", self.state);
         for section in &self.sections {
             let _ = writeln!(out, "\n## {}", section.title);
             for note in &section.notes {

@@ -224,6 +224,7 @@ fn finding(cx: &Ctx, port: PartId, device: &Device, off: &Fact<OffWhile>) -> Fin
             off.value.reason(b),
             pin_list(cx, &[device.pin]),
         ))
+        .while_off(&off.value)
         .fact("power state", &off.value.state, off.source.clone())
         .fix(
             "VBUS through a divider (USB-13) to the controller's VBUS-sense pin or a GPIO, and the pull-up on only \

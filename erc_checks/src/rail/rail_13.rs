@@ -117,6 +117,7 @@ fn finding(cx: &Ctx, c: &Converter, path: &Path, fed: &Backfed) -> Finding {
             designators(cx, path.parts.iter().copied().chain([c.part])),
             designators(cx, fed.takers.iter().copied()),
         ))
+        .while_off(why)
         .fact(
             format!("{off} off while {on} is on"),
             &why.state,

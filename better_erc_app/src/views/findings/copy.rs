@@ -27,10 +27,7 @@ pub(super) fn text(row: &Row) -> String {
     line("Fix", found.fix.as_deref().unwrap_or_default());
     line("Project", &found.project.to_string());
     line("Board", &found.board);
-    line(
-        "Power state",
-        found.power_state.as_deref().unwrap_or_default(),
-    );
+    line("States", &found.states.join("; "));
     line("Variant", row.variant.as_deref().unwrap_or_default());
     line("About", &names(&row.subjects));
     line("Related", &names(&row.related));

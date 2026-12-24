@@ -1009,6 +1009,10 @@ check = "PIN-5"
 subjects = ["net +20V", "pin J1.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board test-4_forty_rails"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U41", "pin U41.3", "pin U41.4", "pin U41.5"]
 

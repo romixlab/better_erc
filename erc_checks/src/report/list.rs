@@ -116,12 +116,7 @@ fn names(f: &Finding) -> impl Iterator<Item = &str> {
 
 fn nested(findings: &[Finding]) -> Vec<Shown<'_>> {
     let key = |f: &'_ Finding, fingerprint: &str| {
-        (
-            f.board.clone(),
-            f.variant.clone(),
-            f.state.clone(),
-            fingerprint.to_owned(),
-        )
+        (f.board.clone(), f.variant.clone(), fingerprint.to_owned())
     };
     let mut out: Vec<Shown> = Vec::new();
     let mut places = BTreeMap::new();

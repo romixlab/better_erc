@@ -151,6 +151,10 @@ check = "RATE-19"
 subjects = ["net /VBUS_3", "part J3"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-19_pd_vbus_ratings"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U2", "pin U2.3"]
 

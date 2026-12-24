@@ -57,8 +57,7 @@ fn a_drag_closes_the_tooltip() {
 #[test]
 fn a_part_that_is_off_or_in_doubt_says_why_and_one_with_its_supply_nothing() {
     // R501 is on VCC_3V3, Q504 on VCC_1V8
-    const SLEEP: &str =
-        "[power_states.sleep]\noff = [\"VCC_1V8\"]\nvoltages = { \"VCC_3V3\" = 3.3 }\n";
+    const SLEEP: &str = "[states.sleep]\noff = [\"VCC_1V8\"]\nvoltages = { \"VCC_3V3\" = 3.3 }\n";
     let mut h = page(copy(PARTS, "sheets-tooltip-power", SLEEP));
     // What the tooltip of a part says, sorted
     let said = |h: &mut App, part: &str| {
@@ -78,7 +77,7 @@ fn a_part_that_is_off_or_in_doubt_says_why_and_one_with_its_supply_nothing() {
 
     let project = drawing(&h, SHEET).sheet.item.project.clone();
     let workspace = h.state().session().workspace();
-    workspace.set_power_state(&project, Some("sleep")).unwrap();
+    workspace.choose_state(&project, "sleep").unwrap();
     settle(&mut h);
     let off = "Off: the project file has it off in the state `sleep`";
     assert_eq!(said(&mut h, "Q504"), [off, "Part", "Q504"]);

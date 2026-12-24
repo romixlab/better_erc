@@ -123,7 +123,9 @@ pub(super) fn supply(
     }
     ui.vertical(|ui| {
         draw::supply(ui, supply);
-        if let Some(Supply::Off { reason, causes } | Supply::Unknown { reason, causes }) = supply {
+        if let Some(Supply::Off { reason, causes, .. } | Supply::Unknown { reason, causes }) =
+            supply
+        {
             ui.add(Label::new(reason).wrap());
             for cause in causes {
                 draw::name(ui, focus, cause, &[], out);

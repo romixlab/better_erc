@@ -1,36 +1,42 @@
-//! The dialog that writes a power state to the project file: its name, the rails that are off, and the voltages.
+//! The dialog that writes a named state to the project file: its name and description, the boards that are detached,
+//! the sources that are absent, the rails that are off, and the voltages.
 
-use super::ProjectStates;
+use super::query::ProjectStates;
+use super::words;
 use crate::session::Request;
-use better_erc::analysis::power_states::EVERYTHING_ON;
+use better_erc::checks::project_file::StateDef;
 use better_erc::checks::project_file::edit::Edit;
 use better_erc::checks::project_file::nets::NetVoltage;
-use better_erc::checks::project_file::power_states::PowerStateDef;
 use better_erc::workspace::ProjectName;
-use egui::{Context, Grid, Key, Modifiers, ScrollArea, Ui};
+use better_erc::workspace::states::{ALL_ON, OFF, SwitchKey, SwitchKind};
+use egui::{Context, Grid, Id, Key, Modifiers, ScrollArea, Ui};
+use std::collections::BTreeSet;
 use ve_theme::props::{TextField, TextFieldResponse};
 use ve_theme::{ActionButton, ConfirmButton, Dialog, DialogOutcome, Tone, UiExt};
 
-/// What a state says of the rails it does not name
-pub(super) const OTHERS_UNKNOWN: &str =
-    "A rail the state does not name is unknown in it, unless the rails it names decide.";
+/// What a state says of the switches it does not name
+const OTHERS_USUAL: &str =
+    "What the state does not name is as in All on, unless what it names takes it down.";
 
 const WIDTH: f32 = 460.0;
 const LIST_HEIGHT_MAX: f32 = 360.0;
 const VOLTS_WIDTH: f32 = 140.0;
 
-/// A power state as a person writes it, before it is saved
+/// A named state as a person writes it, before it is saved
 #[derive(Clone, Debug)]
 pub(super) struct Draft {
     project: ProjectName,
     name: String,
+    description: String,
     /// What the project file said of it when the dialog opened; `None` for a new state
-    given: Option<PowerStateDef>,
+    given: Option<StateDef>,
+    /// The boards and sources, each with whether the state changes it
+    switches: Vec<(SwitchKey, bool)>,
     rows: Vec<Row>,
     /// Why the net typed last was not taken
     refused: Option<String>,
     /// Tells the fields of this dialog apart from those of the dialogs before it, which may keep a refused text
-    opening: u64,
+    opening: Id,
 }
 
 /// What the state says of a net: nothing, that it is off, or its voltage
@@ -50,16 +56,16 @@ enum Answer {
 }
 
 impl Draft {
-    /// A state without a name
-    pub(super) fn new(known: &ProjectStates) -> Draft {
-        let mut draft = Draft::of(known, "", &PowerStateDef::default());
+    /// A state without a name, which begins with what `def` says
+    pub(super) fn new(known: &ProjectStates, def: &StateDef) -> Draft {
+        let mut draft = Draft::of(known, "", def);
         draft.given = None;
         draft
     }
 
     /// A state of the project file, to change it
-    pub(super) fn of(known: &ProjectStates, name: &str, def: &PowerStateDef) -> Draft {
-        let mut nets: Vec<&String> = known.rails.iter().collect();
+    pub(super) fn of(known: &ProjectStates, name: &str, def: &StateDef) -> Draft {
+        let mut nets: Vec<&String> = known.stated.iter().collect();
         for net in def.off.iter().chain(def.voltages.keys()) {
             if !nets.contains(&net) {
                 nets.push(net);
@@ -74,16 +80,21 @@ impl Draft {
         Draft {
             project: known.project.clone(),
             name: name.to_owned(),
+            description: def.description.clone().unwrap_or_default(),
             given: Some(def.clone()),
+            switches: switches(known, def),
             rows: rows.collect(),
             refused: None,
-            opening: 0,
+            opening: Id::NULL,
         }
     }
 
-    /// As the dialog opened the `opening`th time
-    pub(super) fn opened(self, opening: u64) -> Draft {
-        Draft { opening, ..self }
+    /// As the dialog of the view `id` opened the `opening`th time
+    pub(super) fn opened(self, id: Id, opening: u64) -> Draft {
+        Draft {
+            opening: id.with(opening),
+            ..self
+        }
     }
 
     pub(super) fn project(&self) -> &ProjectName {
@@ -99,20 +110,22 @@ impl Draft {
         out: &mut Vec<Request>,
     ) -> Option<Draft> {
         let title = if self.given.is_some() {
-            format!("Power state {} of {}", self.name, self.project)
+            format!("State {} of {}", self.name, self.project)
         } else {
-            format!("New power state of {}", self.project)
+            format!("New state of {}", self.project)
         };
         let mut is_removed = false;
         let stale = self.stale(known).or_else(|| {
             is_pending.then(|| "The project is being read again: wait for it to end".to_owned())
         });
-        let dialog = Dialog::new(("power-state", self.opening), title).width(WIDTH);
+        let dialog = Dialog::new(("state", self.opening), title).width(WIDTH);
         let asked = dialog.show(ctx, |ui, answers| {
             let mut is_taken_back = self.name_field(ui, known);
+            is_taken_back |= self.description_field(ui);
             ui.add_space(8.0);
-            ui.muted_label(OTHERS_UNKNOWN);
+            ui.muted_label(OTHERS_USUAL);
             ui.add_space(8.0);
+            self.switch_checks(ui, known);
             is_taken_back |= self.list(ui, known);
             ui.add_space(8.0);
             is_taken_back |= self.net_field(ui, known);
@@ -153,7 +166,7 @@ impl Draft {
             Some(DialogOutcome::Answer(Answer::Save)) => Some(self.def()),
             Some(DialogOutcome::Answer(Answer::Cancel) | DialogOutcome::Dismissed) => return None,
         };
-        let edit = Edit::PowerState {
+        let edit = Edit::State {
             name: self.name,
             state,
         };
@@ -165,8 +178,8 @@ impl Draft {
     fn stale(&self, known: &ProjectStates) -> Option<String> {
         let given = self.given.as_ref()?;
         let again = "cancel, and edit it again";
-        match known.given.get(&self.name) {
-            Some(now) if now == given => None,
+        match known.named.iter().find(|n| n.name == self.name) {
+            Some(now) if now.def == *given => None,
             Some(_) => Some(format!(
                 "The project file says something else of {} now: {again}",
                 self.name
@@ -185,10 +198,10 @@ impl Draft {
     fn name_field(&mut self, ui: &mut Ui, known: &ProjectStates) -> bool {
         let fixed = "A state keeps its name: remove it and name a new one";
         let field = TextField::new(&self.name)
-            .id_salt("power state name")
-            .label("Name of the power state")
+            .id_salt("state name")
+            .label("Name of the state")
             .hint("sleep")
-            .tooltip("What the picker calls the state")
+            .tooltip("What the bottom bar calls the state")
             .disabled_because(self.given.is_some().then_some(fixed))
             .trim()
             .show(ui);
@@ -204,6 +217,37 @@ impl Draft {
         field.taken_back
     }
 
+    /// Draws the field of the description; whether Escape took its text back
+    fn description_field(&mut self, ui: &mut Ui) -> bool {
+        let field = TextField::new(&self.description)
+            .id_salt("state description")
+            .label("Description of the state")
+            .hint("what the product does in it")
+            .tooltip("Optional: shown beside the state's name")
+            .trim()
+            .show(ui);
+        if let Some(text) = field.committed {
+            self.description = text;
+        }
+        field.taken_back
+    }
+
+    /// The boards and the sources, each to change in the state
+    fn switch_checks(&mut self, ui: &mut Ui, known: &ProjectStates) {
+        if self.switches.is_empty() {
+            return;
+        }
+        ui.horizontal_wrapped(|ui| {
+            for (key, is_changed) in &mut self.switches {
+                let check = ui.check(is_changed, words::changed(key));
+                if !known.switches.iter().any(|r| r.key == *key) {
+                    check.on_hover_text("The project has no such board or source now");
+                }
+            }
+        });
+        ui.add_space(8.0);
+    }
+
     /// Every rail, with what the state says of it; whether Escape took a text back
     fn list(&mut self, ui: &mut Ui, known: &ProjectStates) -> bool {
         if self.rows.is_empty() {
@@ -213,14 +257,12 @@ impl Draft {
         let mut is_taken_back = false;
         let scroll = ScrollArea::vertical().max_height(LIST_HEIGHT_MAX);
         scroll.show(ui, |ui| {
-            Grid::new("power state rails")
-                .num_columns(3)
-                .show(ui, |ui| {
-                    for row in &mut self.rows {
-                        is_taken_back |= row.show(ui, known);
-                        ui.end_row();
-                    }
-                });
+            Grid::new("state rails").num_columns(3).show(ui, |ui| {
+                for row in &mut self.rows {
+                    is_taken_back |= row.show(ui, known);
+                    ui.end_row();
+                }
+            });
         });
         is_taken_back
     }
@@ -228,30 +270,35 @@ impl Draft {
     /// Takes a net that is no rail into the list; whether Escape took the text back
     fn net_field(&mut self, ui: &mut Ui, known: &ProjectStates) -> bool {
         let field = TextField::new("")
-            .id_salt("power state net")
-            .label("Another net for the power state")
+            .id_salt("state net")
+            .label("Another net for the state")
             .hint("another net")
-            .tooltip("The full name of a net that is not in the list")
+            .tooltip(
+                "The name of a net that is not in the list, with its sheets where others share it",
+            )
             .trim()
             .show(ui);
         if is_touched(&field) {
             self.refused = None;
         }
-        let Some(net) = &field.committed else {
+        let Some(typed) = &field.committed else {
             return field.taken_back;
         };
-        self.refused = if self.rows.iter().any(|r| r.net == *net) {
-            Some(format!("{net} is in the list already"))
-        } else if !known.nets.contains(net) {
-            Some(format!("The project's boards have no net {net}"))
-        } else {
-            self.rows.push(Row {
-                net: net.clone(),
-                is_off: false,
-                volts: None,
-                refused: None,
-            });
-            None
+        let net = net_of(known, typed);
+        self.refused = match net {
+            Err(why) => Some(why),
+            Ok(net) if self.rows.iter().any(|r| r.net == net) => {
+                Some(format!("{typed} is in the list already"))
+            }
+            Ok(net) => {
+                self.rows.push(Row {
+                    net,
+                    is_off: false,
+                    volts: None,
+                    refused: None,
+                });
+                None
+            }
         };
         if self.refused.is_some() {
             field.refuse(ui.ctx());
@@ -263,7 +310,7 @@ impl Draft {
     fn remove_button(&self, ui: &mut Ui, why_off: Option<&str>) -> bool {
         let tooltip = "Takes the state out of the project file";
         let question = format!("Remove {}? The project file loses what it says.", self.name);
-        let button = ConfirmButton::new("remove power state", "Remove…", tooltip);
+        let button = ConfirmButton::new("remove state", "Remove…", tooltip);
         let button = button.question(question).confirm("Remove state", tooltip);
         let button = button.disabled_because(why_off);
         ui.horizontal(|ui| button.show(ui).confirmed).inner
@@ -275,18 +322,29 @@ impl Draft {
             Some(_) => None,
             None => name_problem(&self.name, known),
         };
-        let says_nothing = self.rows.iter().all(|r| !r.is_off && r.volts.is_none());
+        let is_switched = self.switches.iter().any(|(_, is_changed)| *is_changed);
+        let says_nothing = !is_switched && self.rows.iter().all(|r| !r.is_off && r.volts.is_none());
         name.or_else(|| self.refusals().next().cloned())
             .or_else(|| {
                 says_nothing
-                    .then(|| "Say of one rail at least that it is off, or its voltage".to_owned())
+                    .then(|| "Change one switch at least, or give a rail its voltage".to_owned())
             })
     }
 
-    fn def(&self) -> PowerStateDef {
+    fn def(&self) -> StateDef {
+        let changed = |kind: SwitchKind| {
+            let keys = self
+                .switches
+                .iter()
+                .filter(move |(key, is)| *is && key.kind == kind);
+            keys.map(|(key, _)| key.name.clone()).collect()
+        };
         let off = self.rows.iter().filter(|r| r.is_off);
         let on = self.rows.iter().filter(|r| !r.is_off);
-        PowerStateDef {
+        StateDef {
+            description: (!self.description.is_empty()).then(|| self.description.clone()),
+            detached: changed(SwitchKind::Board),
+            absent: changed(SwitchKind::Source),
             off: off.map(|r| r.net.clone()).collect(),
             voltages: on.filter_map(|r| Some((r.net.clone(), r.volts?))).collect(),
         }
@@ -298,14 +356,51 @@ fn name_problem(name: &str, known: &ProjectStates) -> Option<String> {
     if name.is_empty() {
         return Some("The state needs a name".to_owned());
     }
-    if name.eq_ignore_ascii_case(EVERYTHING_ON) {
-        return Some(format!("{EVERYTHING_ON} is the state every project has"));
+    if let Some(given) = [OFF, ALL_ON]
+        .into_iter()
+        .find(|g| name.eq_ignore_ascii_case(g))
+    {
+        return Some(format!("{given} is a state every project has"));
     }
-    if known.given.contains_key(name) {
-        return Some(format!("The project file has a state {name} already"));
+    let is_taken = known.named.iter().any(|n| n.name == name);
+    is_taken.then(|| format!("The project file has a state {name} already"))
+}
+
+/// The boards and sources of the project and those `def` names, with whether `def` changes them
+fn switches(known: &ProjectStates, def: &StateDef) -> Vec<(SwitchKey, bool)> {
+    let detached = def.detached.iter().map(SwitchKey::board);
+    let absent = def.absent.iter().map(SwitchKey::source);
+    let changed: BTreeSet<SwitchKey> = detached.chain(absent).collect();
+    let rows = known.switches.iter().map(|r| &r.key);
+    let rows = rows.filter(|k| k.kind != SwitchKind::Supply);
+    let mut keys: Vec<SwitchKey> = rows.cloned().collect();
+    let gone = changed.iter().filter(|k| !keys.contains(k));
+    let gone: Vec<SwitchKey> = gone.cloned().collect();
+    keys.extend(gone);
+    keys.into_iter()
+        .map(|key| {
+            let is_changed = changed.contains(&key);
+            (key, is_changed)
+        })
+        .collect()
+}
+
+/// The net a person means by its name in the project file or as the app shows it; why not when it is none, or several
+fn net_of(known: &ProjectStates, typed: &str) -> Result<String, String> {
+    if known.nets.contains(typed) {
+        return Ok(typed.to_owned());
     }
-    let is_derived = known.states.iter().any(|s| s.name == name);
-    is_derived.then(|| format!("The schematic gives a state {name} already"))
+    let is_meant = |net: &&String| words::plain(net) == typed || words::rail(net) == typed;
+    let mut meant = known.nets.iter().filter(is_meant);
+    match (meant.next(), meant.next()) {
+        (Some(net), None) => Ok(net.clone()),
+        (Some(one), Some(other)) => Err(format!(
+            "Several nets are called {typed}: say which, such as {} or {}",
+            words::plain(one),
+            words::plain(other)
+        )),
+        (None, _) => Err(format!("The project's boards have no net {typed}")),
+    }
 }
 
 /// Whether a refused text is no longer what the field shows
@@ -316,21 +411,22 @@ fn is_touched(field: &TextFieldResponse) -> bool {
 impl Row {
     /// Draws the net, and what the state says of it; whether Escape took the voltage's text back
     fn show(&mut self, ui: &mut Ui, known: &ProjectStates) -> bool {
+        let name = known.names.short(&self.net);
         let foreign = known.foreign.get(&self.net).map(|board| {
             format!("{board}, a linked board, has the rail: its own project file states it")
         });
-        if known.foreign.contains_key(&self.net) || known.nets.contains(&self.net) {
-            ui.label(&self.net);
+        if known.stated.contains(&self.net) || known.nets.contains(&self.net) {
+            ui.label(&name).on_hover_text(words::plain(&self.net));
         } else {
             let why = "The project's boards have no net of this name";
-            ui.muted_label(&self.net).on_hover_text(why);
+            ui.muted_label(&name).on_hover_text(why);
         }
         let check = ui
             .add_enabled_ui(foreign.is_none(), |ui| ui.check(&mut self.is_off, "Off"))
             .inner
             .on_hover_text("The rail has no power in this state");
         ui.ctx().accesskit_node_builder(check.id, |node| {
-            node.set_label(format!("{} is off", self.net));
+            node.set_label(format!("{name} is off"));
         });
         if let Some(why) = &foreign {
             check.on_disabled_hover_text(why.as_str());
@@ -345,8 +441,8 @@ impl Row {
         };
         let text = self.volts.map(|v| v.to_string()).unwrap_or_default();
         let field = TextField::new(&text)
-            .id_salt(("power state volts", &self.net))
-            .label(format!("Voltage of {}", self.net))
+            .id_salt(("state volts", &self.net))
+            .label(format!("Voltage of {name}"))
             .hint("not stated")
             .tooltip(
                 "The rail is on, at this voltage: 1.8, 3 to 4.2, or 3.7 (3 to 4.2). An empty text takes it back.",
@@ -365,7 +461,7 @@ impl Row {
                 Ok(volts) => self.volts = Some(volts),
                 Err(e) => {
                     field.refuse(ui.ctx());
-                    self.refused = Some(format!("Voltage of {}: {e}", self.net));
+                    self.refused = Some(format!("Voltage of {name}: {e}"));
                 }
             },
         }

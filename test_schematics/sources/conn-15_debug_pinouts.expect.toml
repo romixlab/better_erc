@@ -191,6 +191,10 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J9.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board conn-15_debug_pinouts"]
+
+[[finding]]
 check = "SHORT-11"
 subjects = ["net /SWCLK", "part J3", "part J7", "pin J3.4", "pin J7.3"]
 

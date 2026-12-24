@@ -2,6 +2,7 @@
 
 use super::mated::{Boards, better, describe, mating};
 use crate::meta::*;
+use crate::project_file::nets::toml_key;
 use crate::{Ctx, Finding};
 
 pub struct Conn13;
@@ -29,13 +30,7 @@ impl Check for Conn13 {
         let boards = Boards::new(cx);
         let mut out = Vec::new();
         for link in &cx.design.links {
-            let host = cx.board().part(link.a.1);
-            if cx
-                .config()
-                .parts
-                .get(&host.designator)
-                .is_some_and(|s| s.cable.is_some())
-            {
+            if boards.settings(link).is_some_and(|s| s.cable.is_some()) {
                 continue;
             }
             let (a, b) = (boards.end(link.a), boards.end(link.b));
@@ -71,17 +66,11 @@ impl Check for Conn13 {
             let fix = match alt.and_then(|a| a.setting) {
                 Some(setting) => format!(
                     "if the boards really meet that way, set {setting} under [parts.{}]; else {one_table}",
-                    host.designator
+                    toml_key(&a)
                 ),
                 None => one_table.to_owned(),
             };
-            let finding = cx
-                .finding(&META)
-                .part(link.a.1)
-                .message(message)
-                .fix(fix)
-                .build();
-            out.push(boards.relate_far(finding, link));
+            out.push(boards.finding(&META, link, message, fix));
         }
         out
     }

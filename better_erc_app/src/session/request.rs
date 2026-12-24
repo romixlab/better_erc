@@ -1,6 +1,6 @@
 //! What a drawing function asks for: it changes nothing itself, its view hands the requests to [`Session::apply`].
 
-use super::{FilteredPage, PageFilter, Session, lock};
+use super::{FilteredPage, PageFilter, Session, StateChange, lock};
 use crate::pages::Page;
 use better_erc::checks::project_file::edit::Edit;
 use better_erc::diff::revision::Revision;
@@ -25,11 +25,8 @@ pub enum Request {
     Hover(Vec<ItemRef>),
     /// The scope of every view that has none of its own
     Scope(Scope),
-    /// Show a project in one of its power states; `None`: everything on
-    PowerState {
-        project: ProjectName,
-        state: Option<String>,
-    },
+    /// Change the state of the product a project is shown in; every view follows it
+    State(ProjectName, StateChange),
     /// Filter a page for the project this scope is about
     Filter(Scope, PageFilter),
     /// Show everything on a page again
@@ -78,9 +75,7 @@ impl Session {
                 }
                 Request::Hover(items) => lock(&self.0.focus).hover(items),
                 Request::Scope(scope) => lock(&self.0.focus).set_scope(scope),
-                Request::PowerState { project, state } => {
-                    self.set_power_state(&project, state.as_deref());
-                }
+                Request::State(project, change) => self.change_state(&project, change),
                 Request::Filter(scope, filter) => self.set_filter(&scope, filter),
                 Request::ClearFilter(scope, page) => self.clear_filter(&scope, page),
                 Request::CompareWith(project, older) => self.compare_with(&project, older),
@@ -109,11 +104,5 @@ impl Session {
     /// The page that was asked for since the last call
     pub(crate) fn take_page(&self) -> Option<Page> {
         lock(&self.0.page).take()
-    }
-
-    fn set_power_state(&self, project: &ProjectName, state: Option<&str>) {
-        if let Err(e) = self.workspace().set_power_state(project, state) {
-            self.say(Message::new(Tone::Warn, format!("{project}: {e}")));
-        }
     }
 }

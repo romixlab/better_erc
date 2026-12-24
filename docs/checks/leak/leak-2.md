@@ -41,7 +41,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   suggestion LEAK-2 #r4x    U2 must hold U2.5 (PA2), U2.6 (PA3) and U2.7 (PA4) low or high-impedance while +3V3_A is off, which is when U2.3 (PA0) switches off U3.3 (EN): they lead to U5, whose pins have clamp diodes to +3V3_A (estimate)
                             net +3V3_A, part U2
                             related: net +3V3, part U3, part U5, pin U2.3, pin U2.5, pin U2.6, pin U2.7, pin U3.3, pin U5.3, pin U5.4, pin U5.5
-                            +3V3_A off = U2.3 (PA0) switches off U3.3 (EN) (derived power state `+3V3_A off`)
+                            +3V3_A off = U2.3 (PA0) switches off U3.3 (EN) (derived power state `3v3_a_off`)
                             U5.5 clamp diode = to +3V3_A (assumed a CMOS pin has a clamp diode to its supply)
                             U5.5 supply = +3V3_A (derived the part's only supply)
                             +3V3 voltage = 3.3 V (sch leak-2_pins_into_other_domains.kicad_sch)
@@ -50,7 +50,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   suggestion LEAK-2 #3fs    U2 must hold U2.8 (PA5) low or high-impedance while +3V3_C is off, which is when U2.4 (PA1) switches off U4.3 (EN): they lead to U6, whose pins have clamp diodes to +3V3_C (estimate)
                             net +3V3_C, part U2
                             related: net +3V3, part U4, part U6, pin U2.4, pin U2.8, pin U4.3, pin U6.3
-                            +3V3_C off = U2.4 (PA1) switches off U4.3 (EN) (derived power state `+3V3_C off`)
+                            +3V3_C off = U2.4 (PA1) switches off U4.3 (EN) (derived power state `3v3_c_off`)
                             U6.3 clamp diode = to +3V3_C (assumed a CMOS pin has a clamp diode to its supply)
                             U6.3 supply = +3V3_C (derived the part's only supply)
                             +3V3 voltage = 3.3 V (sch leak-2_pins_into_other_domains.kicad_sch)

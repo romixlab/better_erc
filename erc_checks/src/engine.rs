@@ -8,9 +8,11 @@ use crate::ctx::{Availability, Config, Ctx};
 use crate::finding::{Confidence, Finding, NotRun, sorted_names};
 use crate::libraries::Libraries;
 use crate::meta::{Check, Need, Scope, Severity, registered};
+use crate::project_file::{StateDef, states};
 use crate::report::{BoardSummary, CheckStatus, Note, Report, Status, Summary, Timing};
 use crate::short_id;
-use erc_model::system::{System, SystemMap};
+use crate::states::{ALL_ON, LinkedBoards, Named, OFF, SwitchKeyError, SwitchSet, describe};
+use erc_model::system::{self, System, SystemMap};
 use erc_model::{BoardId, Design, Imported, NoteKind};
 use erc_parts::PartsLock;
 use rayon::prelude::*;
@@ -28,12 +30,18 @@ pub struct RunOptions {
     /// Only these check ids or categories (`I2C-3`, `BOM`); empty for all. A `#id` entry keeps only the findings
     /// whose id starts with it ([`crate::short_id`]), and selects no check
     pub only: Vec<String>,
+    /// Only the findings that hold in this state of the product (NET-29): one name, or the switches that are changed
+    /// ([`crate::states::SwitchKey`] as text), which the run then lists as a state too; empty: those of every state
+    pub state: Vec<String>,
     pub config: Config,
     /// The project's parts snapshot (CFG-9)
     pub parts: Option<Arc<PartsLock>>,
     /// The libraries behind the design's own boards, when they are to be read ([`crate::libraries`])
     pub libraries: Option<Arc<dyn Libraries>>,
 }
+
+/// The kind of the notes on named states
+const STATES_NOTE: &str = "states";
 
 /// Why a run could not start
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -42,6 +50,10 @@ pub enum RunError {
     UnknownVariant(String),
     /// Neither a registered check id nor a category
     UnknownCheck(String),
+    /// The state asked for is neither listed nor made of switches
+    UnknownState { name: String, known: Vec<String> },
+    /// What the switches asked for name that the design does not have
+    UnknownSwitches(Vec<String>),
 }
 
 impl fmt::Display for RunError {
@@ -49,11 +61,93 @@ impl fmt::Display for RunError {
         match self {
             RunError::UnknownVariant(v) => write!(f, "no variant {v}"),
             RunError::UnknownCheck(c) => write!(f, "no check or category {c}"),
+            RunError::UnknownState { name, known } => write!(
+                f,
+                "no state {name}; the states: {}. Switches go as board:NAME, source:DESIGNATOR, supply:RAIL",
+                known.join(", ")
+            ),
+            RunError::UnknownSwitches(messages) => write!(f, "--state: {}", messages.join("; ")),
         }
     }
 }
 
 impl std::error::Error for RunError {}
+
+/// The state that [`RunOptions::state`] asks for
+struct Asked {
+    name: String,
+    /// Whether every project has it, or the project file names it
+    is_listed: bool,
+}
+
+impl Asked {
+    /// The state, and the options with it listed when it is one by its switches
+    fn of(opts: &RunOptions) -> Result<(Option<Asked>, Cow<'_, RunOptions>), RunError> {
+        let listed = &opts.config.states;
+        let is_listed = |name: &str| [OFF, ALL_ON].contains(&name) || listed.contains_key(name);
+        let named = match opts.state.as_slice() {
+            [] => return Ok((None, Cow::Borrowed(opts))),
+            [one] if is_listed(one) => Some(one),
+            _ => None,
+        };
+        if let Some(name) = named {
+            let name = name.clone();
+            let is_listed = true;
+            return Ok((Some(Asked { name, is_listed }), Cow::Borrowed(opts)));
+        }
+        let mut switches = SwitchSet::new();
+        for text in &opts.state {
+            let key = text.parse().map_err(|_: SwitchKeyError| {
+                let own = [OFF, ALL_ON].map(str::to_owned).into_iter();
+                RunError::UnknownState {
+                    name: text.clone(),
+                    known: own.chain(listed.keys().cloned()).collect(),
+                }
+            })?;
+            switches.insert(key);
+        }
+        let name = describe(&switches);
+        let mut opts = opts.clone();
+        let states = &mut opts.config.states;
+        states.insert(name.clone(), StateDef::of(&switches));
+        let is_listed = false;
+        Ok((Some(Asked { name, is_listed }), Cow::Owned(opts)))
+    }
+
+    /// Refuses switches the design does not have; what a listed state says wrong is a note
+    fn check(&self, states: &[Named]) -> Result<(), RunError> {
+        let own = states.iter().find(|state| state.name == self.name);
+        match own {
+            Some(own) if !self.is_listed && !own.unknown.is_empty() => {
+                Err(RunError::UnknownSwitches(own.unknown.clone()))
+            }
+            _ => Ok(()),
+        }
+    }
+
+    /// The boards that are not there in the state
+    fn gone(&self, analysed: &Analysed, states: &[Named]) -> BTreeSet<BoardId> {
+        let own = states.iter().find(|state| state.name == self.name);
+        let (Some(own), Some((_, cx))) = (own, &analysed.system) else {
+            return BTreeSet::new();
+        };
+        let names = cx.switchboard().gone(&own.changed);
+        let boards = (0..analysed.design.boards.len()).map(BoardId::from_index);
+        boards
+            .filter(|b| names.contains(&analysed.design.board(*b).name))
+            .collect()
+    }
+
+    /// Whether a finding holds in the state without the boards of `gone`. One about a board that is not there does
+    /// not, unless the run without the board has it too.
+    fn has(&self, f: &Finding, gone: &BTreeSet<BoardId>) -> bool {
+        let is_gone = |s: &crate::SubjectRef| gone.contains(&s.subject.board());
+        match f.states.is_empty() {
+            true => !f.subjects.iter().any(is_gone),
+            false => f.states.contains(&self.name),
+        }
+    }
+}
 
 /// The analyses of a design: the ones its checks read, each done once, and the others on first use
 pub struct Analysed<'d> {
@@ -63,6 +157,7 @@ pub struct Analysed<'d> {
     pub boards: Vec<Ctx<'d>>,
     /// The linked boards as one, with the way back to them; `None` without links
     pub system: Option<(&'d SystemMap, Ctx<'d>)>,
+    pub opts: &'d RunOptions,
 }
 
 impl<'d> Analysed<'d> {
@@ -83,16 +178,53 @@ impl<'d> Analysed<'d> {
         Self {
             design,
             boards: boards.collect(),
-            system: system.map(|sys| (&sys.map, system_context(sys, opts))),
+            system: system.map(|sys| {
+                let linked = LinkedBoards::attached(design);
+                (&sys.map, system_context(sys, linked, opts))
+            }),
+            opts,
         }
     }
 }
 
 /// The context of the linked boards as one
-fn system_context<'d>(sys: &'d System, opts: &'d RunOptions) -> Ctx<'d> {
+fn system_context<'d>(sys: &'d System, linked: LinkedBoards<'d>, opts: &'d RunOptions) -> Ctx<'d> {
     let flat = &sys.design.boards[0];
     let variant = opts.variant.as_ref().and_then(|v| flat.variant_by_name(v));
-    Ctx::new(&sys.design, BoardId(0), variant, &opts.config).with_parts(opts.parts.as_deref())
+    Ctx::new(&sys.design, BoardId(0), variant, &opts.config)
+        .with_parts(opts.parts.as_deref())
+        .with_linked(linked)
+}
+
+/// What `keep` takes of the analyses of an applied design without the linked boards of `gone` (NET-29): the boards that
+/// are left, joined as one
+pub fn analyse_without<T>(
+    design: &Design,
+    gone: &BTreeSet<String>,
+    opts: &RunOptions,
+    keep: impl FnOnce(&SystemMap, &Ctx) -> T,
+) -> T {
+    let sys = without(design, gone);
+    keep(&sys.map, &detached_context(&sys, design, gone, opts))
+}
+
+fn without(design: &Design, gone: &BTreeSet<String>) -> System {
+    let boards: BTreeSet<&str> = gone.iter().map(String::as_str).collect();
+    system::flatten(&system::detach(design, &boards))
+}
+
+/// The context of `sys`, which is `design` [`without`] the boards of `gone`
+fn detached_context<'d>(
+    sys: &'d System,
+    design: &'d Design,
+    gone: &BTreeSet<String>,
+    opts: &'d RunOptions,
+) -> Ctx<'d> {
+    let linked = LinkedBoards {
+        design,
+        detached: gone.clone(),
+    };
+    system_context(sys, linked, opts)
 }
 
 /// Boards joined through connectors: the electrical checks run once on the system as one board (NET-13)
@@ -216,6 +348,8 @@ fn run_keeping<T>(
     keep: impl FnOnce(&Analysed) -> T,
 ) -> Result<(Report, T), RunError> {
     let start = Instant::now();
+    let (state, opts) = Asked::of(opts)?;
+    let opts = &*opts;
     let selected = select(checks, opts)?;
     // Boards linked to the design come after its own
     let own_boards = design.boards.len();
@@ -252,6 +386,13 @@ fn run_keeping<T>(
         &mut outcomes,
         &mut notes,
     );
+    let named = named_states(&analysed, opts);
+    notes.extend(state_notes(&named));
+    let gone = state.as_ref().map(|state| state.gone(&analysed, &named));
+    let gone = gone.unwrap_or_default();
+    if let Some(state) = &state {
+        state.check(&named)?;
+    }
     let checks_micros = checks_start.elapsed().as_micros() as u64;
     crate::link::locate::add_host_locations(
         design,
@@ -314,6 +455,10 @@ fn run_keeping<T>(
         let causes: Vec<Finding> = findings.iter().filter(|f| picked(f)).cloned().collect();
         findings.retain(|f| picked(f) || causes.iter().any(|c| f.is_folded_into(c)));
         candidates.retain(picked);
+    }
+    if let Some(state) = &state {
+        findings.retain(|f| state.has(f, &gone));
+        candidates.retain(|f| state.has(f, &gone));
     }
     for s in &mut statuses {
         if let Status::Ran { findings: n, .. } = &mut s.status {
@@ -410,6 +555,7 @@ fn run_boards(
             .collect();
         let mut found = flat_pass(&here, sys, cx, design, outcomes, notes);
         add_orientations(&here, design, opts, &mut found);
+        add_detached(&here, design, cx, opts, &mut found);
         add(outcomes, found);
     }
 }
@@ -459,9 +605,9 @@ fn add_orientations(
                 .iter()
                 .map(|c| (c.meta().id, Outcome::default()))
                 .collect();
-            let cx = system_context(&sys, opts);
+            let cx = system_context(&sys, LinkedBoards::attached(design), opts);
             let turned = flat_pass(checks, &sys, &cx, design, &mut scratch, &mut Vec::new());
-            let host = &design.board(link.a.0).part(link.a.1).designator;
+            let host = crate::link::name_of(design, link.a);
             let name = link.orientation_name(o).unwrap_or_default();
             for (id, findings, micros) in turned {
                 let Some(slot) = found.iter_mut().find(|(i, _, _)| *i == id) else {
@@ -471,10 +617,7 @@ fn add_orientations(
                 for mut f in findings {
                     if seen.insert(key(id, &f)) {
                         f.message = format!("{} ({host}: {name})", f.message);
-                        let part = crate::finding::subject_ref(
-                            design.board(link.a.0),
-                            erc_model::Subject::Part(link.a.0, link.a.1),
-                        );
+                        let part = crate::finding::part_ref(design, link.a);
                         if !f.subjects.iter().chain(&f.related).any(|s| *s == part) {
                             f.related.push(part);
                         }
@@ -484,6 +627,107 @@ fn add_orientations(
             }
         }
     }
+}
+
+/// The findings of the states with linked boards taken off (NET-29), each set of boards once, added to `found`. Every
+/// check of the joined boards runs again: a line may lose what pulls, drives, terminates or feeds it. A finding that
+/// the system with every board has too gets the states on top, and one that holds with everything on stays as it is
+fn add_detached(
+    checks: &[&'static dyn Check],
+    design: &Design,
+    cx: &Ctx,
+    opts: &RunOptions,
+    found: &mut Found,
+) {
+    if opts.config.states.is_empty() {
+        return;
+    }
+    let switches = cx.switchboard();
+    let mut sets: BTreeMap<BTreeSet<String>, Vec<String>> = BTreeMap::new();
+    for state in states::named(&opts.config, &switches) {
+        let gone = switches.gone(&state.changed);
+        if !gone.is_empty() {
+            sets.entry(gone).or_default().push(state.name);
+        }
+    }
+    for (gone, names) in sets {
+        let sys = without(design, &gone);
+        let cx = detached_context(&sys, design, &gone, opts);
+        let mut scratch = checks
+            .iter()
+            .map(|c| (c.meta().id, Outcome::default()))
+            .collect();
+        let more = flat_pass(checks, &sys, &cx, design, &mut scratch, &mut Vec::new());
+        for (id, findings, micros) in more {
+            let Some(slot) = found.iter_mut().find(|(i, _, _)| *i == id) else {
+                continue;
+            };
+            slot.2 += micros;
+            for mut f in findings {
+                if f.states.is_empty() {
+                    f.states.clone_from(&names);
+                }
+                if slot.1.iter().any(|known| holds_all_of(known, &f)) {
+                    continue;
+                }
+                let same = slot.1.iter_mut();
+                let same = same.filter(|o| o.fingerprint == f.fingerprint && o.board == f.board);
+                match same.last() {
+                    None => slot.1.push(f),
+                    Some(known) if known.states.is_empty() => {}
+                    Some(known) => known.states.append(&mut f.states),
+                }
+            }
+        }
+    }
+}
+
+/// Whether `known` holds with everything on and names all that `f` names and more of the same kinds: a finding on every
+/// part or line of one cause, which a detached board leaves with fewer of them
+fn holds_all_of(known: &Finding, f: &Finding) -> bool {
+    fn named(f: &Finding) -> BTreeSet<(&str, &str)> {
+        let subjects = f.subjects.iter();
+        subjects
+            .map(|s| (s.kind.as_str(), s.name.as_str()))
+            .collect()
+    }
+    fn kinds(f: &Finding) -> BTreeSet<&str> {
+        f.subjects.iter().map(|s| s.kind.as_str()).collect()
+    }
+    let key = |f: &Finding| f.fingerprint[f.fingerprint_names().len()..].to_owned();
+    known.states.is_empty()
+        && known.board == f.board
+        && key(known) == key(f)
+        && kinds(known) == kinds(f)
+        && named(known).is_superset(&named(f))
+}
+
+/// The named states of the project file by the switches of the design's boards
+fn named_states(analysed: &Analysed, opts: &RunOptions) -> Vec<Named> {
+    if opts.config.states.is_empty() {
+        return Vec::new();
+    }
+    match &analysed.system {
+        Some((_, cx)) => states::named(&opts.config, &cx.switchboard()),
+        None => {
+            let boards = analysed.boards.iter().map(Ctx::switchboard);
+            states::named_on_all(&opts.config, boards)
+        }
+    }
+}
+
+/// What the named states name that no board has, and say that a board does not do, one note each
+fn state_notes(named: &[Named]) -> Vec<Note> {
+    let notes = named.iter().flat_map(|state| {
+        let place = states::place(&state.name);
+        let messages = state.unknown.iter().chain(&state.contradictions);
+        messages.map(move |message| Note {
+            kind: STATES_NOTE.to_owned(),
+            at: String::new(),
+            message: format!("{place}: {message}"),
+        })
+    });
+    notes.collect()
 }
 
 /// What the report says about one board
