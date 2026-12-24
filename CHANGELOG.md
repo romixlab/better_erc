@@ -19,10 +19,24 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `VIEW-54`: the crate paint_canvas shows large drawings in egui, and draws again only what changed.
 - `VIEW-55`: better_erc has the types for editing sheets: tools, operations, undo, and snapping.
 - `VIEW-13`: a selection made on another page opens the sheet that shows it.
+- `VIEW-13`: what the pointer is on, in any view, is outlined on the sheet, and a tooltip names it.
+- `VIEW-13`: the Sheets page moves to a part, pin, or net selected on another page or sheet.
+- `VIEW-13`: a selected net is lit on every sheet, and the tree marks the sheets that show the selection.
+- `VIEW-13`: findings are marked on the items they are about; hover shows them, a click selects their items.
+- `VIEW-13`: a double click on a linked connector pin opens the other board with the paired pin selected.
+- `VIEW-14`: on the Sheets page, parts without power in the chosen state are grey, parts in doubt have a dotted frame.
+- `VIEW-55`: Wire and Label tools draw right-angled wires with junctions and place labels; sheet files stay unchanged.
+- `VIEW-55`: tools snap to pins, labels, and wires; a move tool drags parts and fields with a preview.
+- `VIEW-55`: fields of symbols can be moved in a `.kicad_sch` through the edit API, with an exact undo.
+- `VIEW-55`: the Sheets page moves fields in the `.kicad_sch`, with undo; off until turned on in Settings.
 
 ### Changed
 
 - `VIEW-54`: building the app needs Rust 1.96; the `berc` command line tool still builds with 1.92.
+
+### Fixed
+
+- `VIEW-13`: the sheets of a linked board in another folder have their drawings.
 
 ## [0.22.2] - 2026-12-24
 
