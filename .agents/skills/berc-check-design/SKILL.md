@@ -72,6 +72,7 @@ berc check [OPTIONS] [PROJECT]
 - `--no-related`: Leave the related parts, pins and nets out of text, Markdown and SARIF; JSON always has them
 - `--merge`: Show findings of one check that say the same as one block, with every finding named in it (the default); text and Markdown only
 - `--no-merge`: Show every finding in full in text and Markdown; JSON and SARIF always have every finding
+- `--linked`: List what the linked boards have by themselves too, not only its count per board; JSON always has it
 
 Exit codes: 0 nothing at or above --fail-on, 1 findings at or above --fail-on (with --baseline: new ones only), 2 usage or import error, 3 a --require'd need is not available.
 
@@ -318,4 +319,4 @@ A waiver also stops applying after its `expires` day. A waiver that matches no f
 - [references/linked-boards.md](references/linked-boards.md): connectors, modules, and boards checked together
 - [references/part-files.md](references/part-files.md): a part's class, limits and pins stated in the project's `parts/` folder
 
-<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 CFG-13 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 RPT-32 TOOL-4 TOOL-5 TOOL-24 -->
+<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 CFG-13 CFG-14 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 RPT-32 TOOL-4 TOOL-5 TOOL-24 -->

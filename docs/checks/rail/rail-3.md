@@ -46,7 +46,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  warning    RAIL-3 #1zg    /VALVE = valve/+12V is named for 12 V but U1 (AMS1117-5.0) makes 5 V
+  warning    RAIL-3 #tb9    /VALVE = valve/+12V is named for 12 V but U1 (AMS1117-5.0) makes 5 V
                             net /VALVE = valve/+12V, part U1
                             U1 output = 5 V (sch rail-3_linked_board_names_voltage.kicad_sch)
                             /VALVE = valve/+12V voltage by name = 12 V (derived voltage from the net name: valve/+12V)
@@ -62,7 +62,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  warning    RAIL-3 #34b    one net joins rails named for different voltages: fan/+5V for 5 V and pump/+12V for 12 V; berc goes by fan/+5V
+  warning    RAIL-3 #y0d    one net joins rails named for different voltages: fan/+5V for 5 V and pump/+12V for 12 V; berc goes by fan/+5V
                             net /W1 = fan/+5V = pump/+12V
                             fan/+5V voltage by name = 5 V (derived voltage from the net name)
                             pump/+12V voltage by name = 12 V (derived voltage from the net name)

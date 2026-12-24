@@ -146,7 +146,7 @@ berc check hw/board --set I2C-9.min_pull_up=1000 --set drawing.notes=../doc/note
 berc check [PROJECT] [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
                    [--baseline report.json] [--fail-on error|warning|suggestion] [--require NEED]
                    [--set NAME=VALUE] [--theme THEME.json] [--units mm|mil|in] [--no-related]
-                   [--no-merge]
+                   [--no-merge] [--linked]
 ```
 
 | Option | What it does |
@@ -160,11 +160,11 @@ berc check [PROJECT] [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
 | `--require NEED` | data that must be there on every board, else exit code 3 |
 | `--set NAME=VALUE` | a setting over its default and over the project file, repeatable |
 | `--theme FILE` | a KiCad colour theme ([DRAW-42](https://berc.vhrd.tech/checks/draw/draw-42/) judges colours on it), repeatable |
+| `--state S` | only what holds in this [state of the product](https://berc.vhrd.tech/project-file/#states-of-the-product), by its name or by the switches changed in it, repeatable |
 | `--units` | positions and lengths in messages in `mm` (default), `mil` or `in`; over the project file's `[report] units` |
 | `--no-related` | leave out the parts and nets a message names besides its subjects (the `related:` line); JSON always has them |
 | `--no-merge` | show every finding in full in text and Markdown; by default the findings of one check that say the same are one block |
-
-`--state` is reserved for a named power state and refused until the project file can name one.
+| `--linked` | list what the linked boards have [by themselves](https://berc.vhrd.tech/part-internals/#findings-a-linked-board-has-by-itself) too, not only its count per board; JSON always has it |
 
 In the better_erc repository, `just check` runs `berc check` on the test schematics against the committed `test_schematics/berc-baseline.json`, since they have findings on purpose, and `just check-baseline` rewrites it.
 

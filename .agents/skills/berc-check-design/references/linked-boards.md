@@ -116,6 +116,68 @@ A linked board's sheets belong to another project, so an editor of the host proj
 
 The two connectors of a link are a join between boards, not an edge of the system. Power and protection checks do not treat their pins as places where power or signals enter: the supply of the sensor board comes from the host's regulator, not from its header.
 
+### What the linked board's own file says
+
+A linked board brings the files that lie beside it. better_erc reads its [project file](https://berc.vhrd.tech/project-file/), its part files, and its `parts.lock.toml`, as a check of that board by itself does. What the file states about nets, parts, connectors, and pins holds on that board, and so do its settings and the checks it turns off. A voltage that the sensor board states for its `+3V3` therefore also holds on the joined net `+3V3 = sensor/+3V3`.
+
+The host's file goes first. When both files state the same fact about a joined net or a linked part, the host's value holds. To state a fact about a linked part or net in the host's file, use its name on the joined boards:
+
+```toml
+[parts."sensor/U1"]
+value = "TMP117"
+```
+
+Two stated voltages that cannot both hold on a joined net are listed as a note of the kind `link`. The note names both files, both values, and the value that is used.
+
+Links and states in the linked board's file are not read, because they describe a product of which that board is the host. A setting of a check, such as a threshold, applies to the checks that run on each board alone. The checks on the joined boards use the host's settings.
+
+### Findings a linked board has by itself
+
+A linked board often has findings of its own that have nothing to do with the host. To keep them apart, better_erc also checks each linked board by itself, with its own files. A finding that is there too is counted for that board and is not listed:
+
+```text
+sensor: 6 errors, 40 warnings of its own; check it by itself
+```
+
+The report lists the rest: every finding with a part or net of the host, every finding on a net that crosses a link, and every finding that the linked board does not have by itself. An open input of the sensor board that only the host leaves open is one of those.
+
+The findings of a linked board by itself do not fail the run, are not new against a baseline, and are not in the totals of the summary. `berc check --linked` lists them too. The JSON report always has them, marked with `linked_own`, and the counts are in the summary of the board. On the Findings page of the app, "Linked boards" in the toolbar shows them.
+
+### Link on from a linked board
+
+An adapter often sits between the host and the board behind it. Its own connectors link on the same way: name the part with its board, in quotes because of the slash. The table takes the same keys as one of a host part, `internals`, `map`, `mate`, `cable`, `pins` and `functions`:
+
+```toml
+[parts.J1]
+internals = "adapter:J9"
+
+[parts."adapter/J1"]
+internals = "dut:J1"
+map = "reversed"
+```
+
+Only the project file of the board you check links. A linked board's own project file and the `Internals` fields on its schematic are not followed, because they speak of that board's project.
+
+Links go on to any depth, but not in a circle: when the boards behind `dut` lead back to `adapter`, the project file is refused with the boards of the circle.
+
+Two connectors that name the same instance hold one board. Here a device under test sits between two adapters:
+
+```toml
+[parts.J1]
+internals = "adapter@left:J9"
+
+[parts.J2]
+internals = "adapter@right:J9"
+
+[parts."adapter@left/J1"]
+internals = "dut@A:J401"
+
+[parts."adapter@right/J1"]
+internals = "dut@A:J501"
+```
+
+Detach one adapter in a [state](https://berc.vhrd.tech/project-file/#states-of-the-product), and the device stays on the other; with both detached it is gone too. A finding on the device points at the host part it is reached through.
+
 ### Pair the pins
 
 By default, pin 1 of the host connector mates with pin 1 of the linked connector, pin 2 with pin 2, and so on. When the boards meet in another order, set `map` on the host part under `[parts.REF]`:
