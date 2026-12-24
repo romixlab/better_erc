@@ -1,8 +1,6 @@
 //! The command line: every command with its options and help texts, and what each does. `src/main.rs` runs it, and
 //! `erc_book` reads the definitions for the agent skills.
 
-use better_erc::diff::DiffError;
-use better_erc::model::placecmp::{Origin, PlaceOptions};
 use better_erc::probe::CaseSize;
 use better_erc::{CheckError, CheckOptions, Need, RunOptions, RunState, Severity, Stage, Tier};
 use clap::builder::PossibleValuesParser;
@@ -16,6 +14,7 @@ use std::process::ExitCode;
 mod calc;
 mod compare;
 mod complete;
+mod diff;
 mod guidance;
 mod lookup;
 mod many;
@@ -36,9 +35,6 @@ const VERSION: &str = concat!(
 /// Shown under --help. Completion is dynamic (clap_complete's `CompleteEnv`): the shell asks berc itself.
 const AFTER_HELP: &str = "Shell completion: add `source <(COMPLETE=bash berc)` to ~/.bashrc, \
 `source <(COMPLETE=zsh berc)` to ~/.zshrc, or `COMPLETE=fish berc | source` to ~/.config/fish/config.fish.";
-
-/// Exit codes of `berc diff`, under its --help
-const DIFF_AFTER_HELP: &str = "Exit codes: 0 the same, 1 different, 2 usage or import error.";
 
 /// Exit codes of `berc check`, under its --help
 const CHECK_AFTER_HELP: &str = "Exit codes: 0 nothing at or above --fail-on, 1 findings at or above --fail-on \
@@ -217,18 +213,24 @@ enum Command {
     /// their inputs. No check runs.
     #[command(after_help = calc::AFTER_HELP)]
     Calc(calc::CalcArgs),
-    /// Compare two designs: their placements (--pnp) or their nets (--nets)
+    /// Compare two revisions of a design, or two designs: findings, nets, parts and BOM lines
+    ///
+    /// `berc diff DESIGN REVISION` tells what changed since a git revision, `berc diff DESIGN OLD NEW` what changed
+    /// between two, `berc diff A B` what changed from design A to design B. --findings, --nets, --parts and --bom
+    /// choose; without them all four are compared, with the linked boards. Git is only read: no checkout changes. A
+    /// change is said once: the pins of a new part are listed with the part, not as changes of its nets.
+    ///
+    /// --nets alone with two designs compares their own boards, without linked ones, and takes any with nets (a KiCad
+    /// project or schematic, a netlist, Altium EDIF or WireList, OrCAD, an Altium Smart PDF). Each net is the set of
+    /// pins it connects: nets match by their pins whatever their names, so a schematic and a PDF of the same board
+    /// compare even where the PDF names nets per sheet.
     ///
     /// --pnp: A and B are PnP files (KiCad, Altium, Allegro CSV), board files (.kicad_pcb) or KiCad projects with
     /// their board. A board compared with a PnP file is brought into the PnP file's frame first: from --origin, y
     /// up, without the footprints excluded from position files, and with --exclude-dnp and --exclude-from-bom
     /// also without those. The summary line of a side says how many were left out.
-    ///
-    /// --nets: A and B are any designs with nets (a KiCad project or schematic, a netlist, Altium EDIF or WireList,
-    /// OrCAD, an Altium Smart PDF). Each net is the set of pins it connects: nets match by their pins whatever their
-    /// names, so a schematic and a PDF of the same board compare even where the PDF names nets per sheet.
-    #[command(after_help = DIFF_AFTER_HELP)]
-    Diff(DiffArgs),
+    #[command(after_help = diff::DIFF_AFTER_HELP)]
+    Diff(diff::DiffArgs),
     /// The check catalogue, and the findings of two berc versions compared
     Checks {
         #[command(subcommand)]
@@ -720,48 +722,6 @@ struct PlaceFieldsArgs {
     set: Vec<String>,
 }
 
-#[derive(clap::Args)]
-#[command(group(clap::ArgGroup::new("mode").required(true).args(["pnp", "nets"])))]
-struct DiffArgs {
-    /// The first design: a file or a directory
-    #[arg(value_hint = ValueHint::AnyPath)]
-    a: PathBuf,
-    /// The second design
-    #[arg(value_hint = ValueHint::AnyPath)]
-    b: PathBuf,
-    /// Compare the placements: each footprint's position, rotation, side, value and package by reference
-    #[arg(long)]
-    pnp: bool,
-    /// Compare the nets: each net as the pins it connects; renamed, removed and added nets and net class changes
-    #[arg(long)]
-    nets: bool,
-    /// The origin the PnP file was exported from, for a board compared with one
-    #[arg(long, value_enum, default_value_t = OriginArg::Page)]
-    origin: OriginArg,
-    /// Leave the board's do-not-populate footprints out, as `kicad-cli pcb export pos --exclude-dnp` does
-    #[arg(long)]
-    exclude_dnp: bool,
-    /// Leave the board's footprints marked exclude_from_bom out, for a fab output without them
-    #[arg(long)]
-    exclude_from_bom: bool,
-    /// Largest difference in x or y that counts as the same position, in mm
-    #[arg(long, value_name = "MM", default_value_t = 0.0)]
-    tolerance: f64,
-    /// Largest difference in rotation that counts as the same, in degrees
-    #[arg(long, value_name = "DEG", default_value_t = 0.0)]
-    rotation_tolerance: f64,
-    #[arg(long, value_enum, default_value_t = ListFormat::Text)]
-    format: ListFormat,
-}
-
-#[derive(Clone, Copy, ValueEnum)]
-enum OriginArg {
-    /// The page's top left corner (KiCad's default)
-    Page,
-    /// The board's drill and place file origin (KiCad's --use-drill-file-origin)
-    Aux,
-}
-
 #[derive(Subcommand)]
 enum ChecksCommand {
     /// Every check of the catalogue, implemented or planned; with --project what a run there does with each
@@ -864,7 +824,7 @@ pub fn run() -> ExitCode {
         Command::Check(args) => check(args),
         Command::Waive(args) => waive(&args),
         Command::Explain { id, format } => explain(&id, format),
-        Command::Diff(args) => diff(args),
+        Command::Diff(args) => diff::diff(&args),
         Command::PlaceFields(args) => place_fields(&args),
         Command::Arrange(args) => arrange(&args),
         Command::ProbeAccess(args) => probe_access(&args),
@@ -1306,45 +1266,7 @@ fn check(args: CheckArgs) -> ExitCode {
     ExitCode::from(run.verdict.exit.code())
 }
 
-fn diff(args: DiffArgs) -> ExitCode {
-    if args.nets {
-        let spinner = progress::Delayed::start();
-        spinner.set("reading the designs".into());
-        let d = better_erc::diff::nets(&args.a, &args.b);
-        spinner.finish();
-        return match d {
-            Ok(d) => show_diff(args.format, &d.to_text_color(), &d.to_json(), d.is_empty()),
-            Err(e) => {
-                error(&e.to_string());
-                ExitCode::from(DiffError::EXIT_CODE)
-            }
-        };
-    }
-    let opts = PlaceOptions {
-        position_tolerance: (args.tolerance * 1e6).round() as i64,
-        rotation_tolerance: args.rotation_tolerance,
-        origin: match args.origin {
-            OriginArg::Page => Origin::Page,
-            OriginArg::Aux => Origin::Aux,
-        },
-        exclude_dnp: args.exclude_dnp,
-        exclude_from_bom: args.exclude_from_bom,
-    };
-    let spinner = progress::Delayed::start();
-    spinner.set("reading the designs".into());
-    let d = better_erc::diff::pnp(&args.a, &args.b, &opts);
-    spinner.finish();
-    let d = match d {
-        Ok(d) => d,
-        Err(e) => {
-            error(&e.to_string());
-            return ExitCode::from(DiffError::EXIT_CODE);
-        }
-    };
-    show_diff(args.format, &d.to_text_color(), &d.to_json(), d.is_empty())
-}
-
-/// A comparison on stdout; exit 1 when it found a difference
+/// Print a comparison: 0 where both sides are the same, 1 where not
 fn show_diff(format: ListFormat, text: &str, json: &str, same: bool) -> ExitCode {
     match format {
         ListFormat::Text => {

@@ -1,11 +1,16 @@
 //! Comparisons of two designs on disk, the library side of `berc diff`, each side any path [`Project::open`] reads:
 //! the placements ([`pnp`]: two PnP files, two boards, or a board and a PnP file) and the nets ([`nets`]: any two
 //! designs with connectivity, a KiCad schematic and an Altium Smart PDF of the same board as well as two revisions).
-//! [`findings`] compares what two berc versions find on the same designs. The netlist, BOM and findings deltas between
-//! two git refs come with RPT-16 and RPT-17.
+//! [`findings`] compares what two berc versions find on the same designs. Two revisions of one design, from git or
+//! from disk, are compared by [`revision_report`]: findings, nets, parts and BOM lines.
 
 pub mod findings;
+mod git;
+pub mod net_changes;
+mod older;
 pub mod revision;
+pub mod revision_findings;
+pub mod revision_report;
 
 use crate::{CheckError, Project};
 use erc_model::Board;
@@ -54,6 +59,8 @@ pub enum DiffError {
     NoLayout(PathBuf),
     /// One side has no nets (a PnP file)
     NoNets(PathBuf),
+    /// One side has a sheet that could not be read, so its nets are not all known
+    NotWhole(revision::RevisionError),
 }
 
 impl DiffError {
@@ -74,6 +81,7 @@ impl fmt::Display for DiffError {
                 "{}: no nets (a schematic, a netlist or a Smart PDF; a PnP file has none)",
                 p.display()
             ),
+            DiffError::NotWhole(e) => e.fmt(f),
         }
     }
 }
@@ -82,6 +90,7 @@ impl std::error::Error for DiffError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             DiffError::Open(e) => Some(e),
+            DiffError::NotWhole(e) => Some(e),
             DiffError::NoLayout(_) | DiffError::NoNets(_) => None,
         }
     }
@@ -147,7 +156,11 @@ pub fn nets(a: &Path, b: &Path) -> Result<NetsDiff, DiffError> {
     let open = |path: &Path| -> Result<Project, DiffError> {
         let p = Project::open(path).map_err(DiffError::Open)?;
         match netted(&p) {
-            Some(_) => Ok(p),
+            Some(board) => {
+                let name = path.display().to_string();
+                revision::whole_board(board, &name).map_err(DiffError::NotWhole)?;
+                Ok(p)
+            }
             None => Err(DiffError::NoNets(path.to_path_buf())),
         }
     };

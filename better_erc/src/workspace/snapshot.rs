@@ -23,7 +23,7 @@ use erc_checks::engine::{self, Analysed};
 use erc_checks::mated::Carried;
 use erc_checks::project_file::edit::{Edit, EditError, Seen};
 use erc_checks::project_file::{self, ProjectFile};
-use erc_checks::{CheckError, CheckRun, Config, Ctx, Project, RunOptions};
+use erc_checks::{CheckError, CheckRun, Config, Ctx, OpenOptions, Project, RunOptions};
 use erc_model::part_data::McuPins;
 use erc_model::system::SystemMap;
 use erc_model::{Board, BoardId, Design, NetId, PartId, PinId, Subject, Time, VariantId, View};
@@ -47,6 +47,9 @@ pub struct Snapshot {
     pub main: String,
     /// The importer's name (`kicad`, `altium`)
     pub importer: &'static str,
+    /// What it was opened and checked with, for another revision of it treated alike: KiCad's font and the caller's
+    /// settings. Without the source of imports, which keeps files that are on disk.
+    pub opened: OpenOptions,
     /// The project's own boards, then those linked to them, with the links
     pub design: Arc<Design>,
     /// How many of the boards are the project's own
@@ -122,6 +125,11 @@ impl Snapshot {
             Err(error) => (Err(error), without_run(&project, &spec.check.run)),
         };
         let own_boards = project.imported.design.boards.len();
+        let mut opened = OpenOptions {
+            boards: None,
+            ..spec.open.clone()
+        };
+        opened.config.overlay(&spec.check.run.config);
         let reviews = Reviews::load(&project.dir.join(review::file_name(&project.main)), name);
         Snapshot {
             project: name.clone(),
@@ -135,6 +143,7 @@ impl Snapshot {
             dir: project.dir,
             main: project.main,
             importer: project.importer,
+            opened,
             project_file: project.file.map(Arc::new),
             reviews: reviews.map(Arc::new).map_err(Arc::new),
             inputs: Inputs::default(),

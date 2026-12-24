@@ -5,16 +5,17 @@ use better_erc::diff::revision::{
     BomChange, DesignDiff, FieldChange, PartChange, PartChangeKind, Revision, RevisionError,
     compare,
 };
+use better_erc::diff::{DiffError, nets};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-fn schematic(name: &str) -> String {
+pub(crate) fn schematic(name: &str) -> String {
     let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
     std::fs::read_to_string(sources.join(name).with_extension("kicad_sch")).unwrap()
 }
 
 /// A fresh directory
-fn dir(test: &str) -> PathBuf {
+pub(crate) fn dir(test: &str) -> PathBuf {
     let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("revision-{test}"));
     // Left by an earlier run
     std::fs::remove_dir_all(&dir).ok();
@@ -191,7 +192,7 @@ fn nets_are_compared_by_their_pins() {
 }
 
 /// Runs git in `dir`, away from the repository a hook that runs the tests may name
-fn git(dir: &Path, args: &[&str]) {
+pub(crate) fn git(dir: &Path, args: &[&str]) {
     let out = Command::new("git")
         .args(["-c", "user.name=test", "-c", "user.email=test@example.com"])
         .args([
@@ -323,6 +324,15 @@ fn a_sheet_that_no_commit_has_is_unknown_not_added() {
         panic!("{refused:?}");
     };
     assert_eq!(named, sheet);
+    // The same of two designs on disk whose nets are compared
+    let alone = dir("sheet-alone").join(format!("{name}.kicad_sch"));
+    std::fs::copy(&main, &alone).unwrap();
+    let refused = nets(&alone, &main);
+    assert!(
+        matches!(refused, Err(DiffError::NotWhole(_))),
+        "{refused:?}"
+    );
+    assert!(nets(&main, &main).unwrap().is_empty());
 
     git(&root, &["add", "."]);
     git(&root, &["commit", "--quiet", "-m", "with the sheet"]);

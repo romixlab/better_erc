@@ -7,7 +7,7 @@ use super::words::{self, Words};
 use better_erc::model::LabelKind;
 use better_erc::model::geometry::{
     Colour, Dir, DrawnGraphic, DrawnLabel, DrawnPin, DrawnSheet, DrawnSheetPin, DrawnSymbol,
-    DrawnTextBox, DrawnWire, HAlign, Rect, Shape,
+    DrawnTextBox, DrawnWire, HAlign, Rect, Shape, SheetGeometry,
 };
 use better_erc::model::layout::Pt;
 use better_erc::workspace::query::SheetDrawing;
@@ -37,15 +37,19 @@ const WITH_LINES: f64 = 6.0;
 
 /// The sheet as a layer
 pub(super) fn of(drawing: &SheetDrawing, inks: &Inks) -> Result<Layer, NoFont> {
-    let mut picture = Picture {
-        drawing,
-        inks,
-        typesetter: words::typesetter()?,
-        symbols: HashMap::new(),
-        items: Vec::new(),
-    };
+    let geometry = drawing.geometry();
+    let mut picture = Picture::new(geometry, inks)?;
+    picture.drawing = Some(drawing);
+    picture.paper(geometry, &drawing.sheet.name);
     picture.draw();
     Ok(Layer::new(picture.items))
+}
+
+/// What is drawn on a sheet, without the paper, its texts as the file has them
+pub(super) fn loose(geometry: &SheetGeometry, inks: &Inks) -> Result<Vec<Item>, NoFont> {
+    let mut picture = Picture::new(geometry, inks)?;
+    picture.draw();
+    Ok(picture.items)
 }
 
 /// What makes two symbols look alike: everything their fragment is made of, relative to where they are
@@ -62,7 +66,9 @@ struct Look {
 type Looks = Vec<(Look, Arc<Fragment>)>;
 
 struct Picture<'a> {
-    drawing: &'a SheetDrawing,
+    geometry: &'a SheetGeometry,
+    /// What the design says of the symbols; without it they are as the file has them
+    drawing: Option<&'a SheetDrawing>,
     inks: &'a Inks,
     typesetter: Typesetter,
     /// The fragments made so far, by the library symbol and its unit
@@ -71,9 +77,19 @@ struct Picture<'a> {
 }
 
 impl<'a> Picture<'a> {
+    fn new(geometry: &'a SheetGeometry, inks: &'a Inks) -> Result<Self, NoFont> {
+        Ok(Self {
+            geometry,
+            drawing: None,
+            inks,
+            typesetter: words::typesetter()?,
+            symbols: HashMap::new(),
+            items: Vec::new(),
+        })
+    }
+
     fn draw(&mut self) {
-        let sheet = self.drawing.geometry();
-        self.paper();
+        let sheet = self.geometry;
         for item in &sheet.graphics {
             self.graphic(item);
         }
@@ -133,8 +149,7 @@ impl<'a> Picture<'a> {
             .push(Item::stroke(line, styled(&stroke), paint(ink)));
     }
 
-    fn paper(&mut self) {
-        let sheet = self.drawing.geometry();
+    fn paper(&mut self, sheet: &SheetGeometry, name: &str) {
         let (width, height) = sheet.paper_size;
         let paper = Rect::of(Pt::new(0, 0), Pt::new(width, height));
         self.items
@@ -154,7 +169,7 @@ impl<'a> Picture<'a> {
             block.company.clone(),
             block.title.clone(),
             format!("{}   {}", block.date, rev).trim().to_owned(),
-            format!("Sheet: {}   File: {}", self.drawing.sheet.name, sheet.file),
+            format!("Sheet: {name}   File: {}", sheet.file),
         ]);
         lines.retain(|l| !l.is_empty());
         let top = frame.max.y - BLOCK_LINE * lines.len() as i64;
@@ -227,7 +242,7 @@ impl<'a> Picture<'a> {
     }
 
     fn symbol(&mut self, at: usize, symbol: &'a DrawnSymbol) {
-        let opacity = match self.drawing.is_left_out(at) {
+        let opacity = match self.drawing.is_some_and(|d| d.is_left_out(at)) {
             true => LEFT_OUT,
             false => 1.0,
         };
@@ -238,7 +253,10 @@ impl<'a> Picture<'a> {
             opacity,
         }));
         for field in symbol.fields.iter().filter(|f| !f.hidden) {
-            let text = self.drawing.field_text(at, field);
+            let text = match self.drawing {
+                Some(drawing) => drawing.field_text(at, field),
+                None => field.text.text.as_str().into(),
+            };
             let words = Words {
                 text: &text,
                 ..Words::from(&field.text)

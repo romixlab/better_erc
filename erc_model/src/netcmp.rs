@@ -5,7 +5,7 @@
 use crate::canon::natural_cmp;
 use crate::design::Board;
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// A net as the pins it connects
 pub type PinSet = BTreeSet<String>;
@@ -23,6 +23,12 @@ pub struct NetDiff {
     pub same: usize,
     /// Nets with the same pins whose resolved net classes differ, both stated: (name in a, class in a, class in b)
     pub classes: Vec<(String, String, String)>,
+    /// The resolved net class of each net of `only_a` that states one, by the net's name
+    #[serde(skip)]
+    pub class_a: BTreeMap<String, String>,
+    /// The same of `only_b`
+    #[serde(skip)]
+    pub class_b: BTreeMap<String, String>,
 }
 
 impl NetDiff {
@@ -108,5 +114,13 @@ pub fn compare(a: &Board, b: &Board) -> NetDiff {
         }
     }
     d.only_b.sort_by(|x, y| natural_cmp(&x.0, &y.0));
+    let stated = |board: &Board, nets: &[(String, PinSet)]| -> BTreeMap<String, String> {
+        nets.iter()
+            .map(|(name, _)| (name.clone(), class(board, name)))
+            .filter(|(_, class)| !class.is_empty())
+            .collect()
+    };
+    d.class_a = stated(a, &d.only_a);
+    d.class_b = stated(b, &d.only_b);
     d
 }

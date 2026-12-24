@@ -19,6 +19,7 @@ nav = [
         { "Part internals" = "part-internals.md" },
         { "Waivers" = "waivers.md" },
         { "Checks in CI" = "ci.md" },
+        { "Compare two revisions" = "compare-revisions.md" },
         { "Readable git diffs" = "git-diffs.md" },
     ] },
     { "Drawing schematics" = [
