@@ -17,7 +17,8 @@ pub(super) struct SheetHits<'a> {
 
 impl HitTest for SheetHits<'_> {
     fn hit(&self, at: Pt, reach: i64) -> Option<Hit> {
-        let mark = self.marks.iter().find(|m| m.rect.grown(reach).contains(at));
+        // Without the reach, and without its edge: a mark touches the pin or the wire it is about, which must stay free
+        let mark = self.marks.iter().find(|m| m.rect.grown(-1).contains(at));
         let finding = mark.map(|m| Hit {
             target: Target::Finding,
             name: m.text.clone(),
@@ -78,6 +79,13 @@ mod tests {
         assert_eq!(
             (hit.target, hit.name.as_str()),
             (Target::Finding, "too hot")
+        );
+        let beside = Pt::new(rect.max.x, at.y);
+        let hit = on(std::slice::from_ref(&mark)).hit(beside, 1_000_000);
+        assert_eq!(
+            hit.unwrap().target,
+            Target::Part,
+            "the mark only touches it"
         );
     }
 
