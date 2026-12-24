@@ -105,7 +105,7 @@ A group of nets with too few lines for an interface, such as a lone reference cl
 
 ## Follow a signal
 
-The Signal trace page shows the way of a signal from a net or a pin through resistors, switches, level translators, and connectors to the pins at its ends, also on linked boards.
+The Signal trace page shows the way of a signal from a net or a pin through resistors, switches, level translators, and connectors to the pins at its ends, also on linked boards. Its panel lists every net, by name and group: a click starts the trace there.
 
 The field "Find a net or a pin" starts a trace. It searches every open design as you type:
 
@@ -113,9 +113,11 @@ The field "Find a net or a pin" starts a trace. It searches every open design as
 - A part, such as `U3`, for all its pins
 - A pin by its number or its name, such as `U3.14` or `sda`; several words narrow the list, as in `u3 sda`
 
-Signals come first. Supplies and unconnected pins are at the end and cannot be chosen, and their hover text says why. A net or pin that you select on another page starts a trace too.
+Grounds and unconnected pins are at the end and cannot be chosen, and their hover text says why. A net or pin that you select on another page starts a trace too.
 
 In the diagram, a click selects a net or a pin, and a double click starts the trace there. "Back" returns to the trace before.
+
+A trace from a supply shows where its power comes from and what it feeds. It goes back through ferrites, fuses, switches, and converters to the connectors and batteries, and forward to the supplies made from it. The loads of each supply are in boxes by kind: ICs, connectors, pull-ups, and others. The capacitors are in one box with their total capacitance. A click on the fold mark of a box lists its parts. The page draws a supply that is off in the chosen power state as the Power page does. To start this trace from the trace of a signal, double-click a line that names the supply.
 
 ## Compare with an older revision
 

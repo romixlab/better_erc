@@ -16,6 +16,7 @@ mod focus;
 mod page_filters;
 mod request;
 mod saved;
+mod trace;
 
 pub use answers::{AnswerOptions, Query, Reply};
 use bridge::Bridge;
@@ -79,6 +80,7 @@ struct Inner {
     focus: Mutex<focus::State>,
     answers: answers::Answers,
     agents: Agents,
+    trace: Mutex<trace::State>,
     /// A view asked for the dialog that opens files
     open_files: Mutex<bool>,
     /// The page an agent asked for
@@ -121,6 +123,7 @@ impl Session {
             focus: Mutex::default(),
             answers: answers::Answers::new(options.answers),
             agents: Agents::new(options.agent),
+            trace: Mutex::default(),
             open_files: Mutex::default(),
             page: Mutex::default(),
             page_panel: Mutex::new(true),

@@ -16,6 +16,11 @@ pub enum Request {
     Select(Vec<ItemRef>),
     /// Add these items to the selection, or take them out when they are in it
     Toggle(Vec<ItemRef>),
+    /// Start the trace at this net or pin, and select these items with it
+    Trace {
+        start: ItemRef,
+        select: Vec<ItemRef>,
+    },
     /// The pointer is on these items in this frame
     Hover(Vec<ItemRef>),
     /// The scope of every view that has none of its own
@@ -53,7 +58,10 @@ pub enum Request {
 impl Request {
     /// Whether it changes the selection
     pub(crate) fn selects(&self) -> bool {
-        matches!(self, Request::Select(_) | Request::Toggle(_))
+        matches!(
+            self,
+            Request::Select(_) | Request::Toggle(_) | Request::Trace { .. }
+        )
     }
 }
 
@@ -64,6 +72,10 @@ impl Session {
             match request {
                 Request::Select(items) => lock(&self.0.focus).select(items),
                 Request::Toggle(items) => lock(&self.0.focus).toggle(items),
+                Request::Trace { start, select } => {
+                    lock(&self.0.focus).select(select);
+                    self.ask_trace(start);
+                }
                 Request::Hover(items) => lock(&self.0.focus).hover(items),
                 Request::Scope(scope) => lock(&self.0.focus).set_scope(scope),
                 Request::PowerState { project, state } => {

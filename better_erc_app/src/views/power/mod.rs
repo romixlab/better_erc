@@ -2,12 +2,12 @@
 //! chosen power state. `query.rs` has what is asked, `diagram.rs` what is drawn for it, `list.rs` the rails beside it.
 
 mod backfeed;
-mod diagram;
+pub(in crate::views) mod diagram;
 mod export;
 mod list;
 pub(crate) mod panel;
-mod query;
-mod switch;
+pub(in crate::views) mod query;
+pub(in crate::views) mod switch;
 
 pub use panel::PowerFilter;
 

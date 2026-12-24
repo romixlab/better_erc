@@ -24,4 +24,5 @@ mod projects;
 mod review;
 mod support;
 mod trace;
+mod trace_panel;
 mod waive;

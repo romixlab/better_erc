@@ -23,28 +23,37 @@ const LOAD_ROWS_MAX: usize = 60;
 const DASH: &str = "—";
 
 /// A diagram with what its items stand for
-pub(super) struct Picture {
-    pub(super) diagram: Diagram,
+pub(in crate::views) struct Picture {
+    pub(in crate::views) diagram: Diagram,
     /// What a click on a node, a wire or a frame selects
     items: HashMap<Item, Vec<ItemRef>>,
-    pub(super) switches: HashMap<EdgeId, Asked>,
-    pub(super) style: Style,
+    pub(in crate::views) switches: HashMap<EdgeId, Asked>,
+    pub(in crate::views) style: Style,
 }
 
 /// What the switch of a wire asks for, and of which project
 #[derive(Clone, Debug)]
-pub(super) struct Asked {
-    pub(super) project: ProjectName,
+pub(in crate::views) struct Asked {
+    pub(in crate::views) project: ProjectName,
     /// The rail behind the switch
-    pub(super) rail: String,
-    pub(super) click: Click,
+    pub(in crate::views) rail: String,
+    pub(in crate::views) click: Click,
     /// The power map it is in
-    pub(super) map: usize,
+    pub(in crate::views) map: usize,
 }
 
 impl Picture {
     /// The picture of `maps`; the nodes in `turned` are folded where they would be open and the other way round
-    pub(super) fn new(maps: &[PowerMap], turned: &BTreeSet<String>) -> Self {
+    pub(in crate::views) fn new(maps: &[PowerMap], turned: &BTreeSet<String>) -> Self {
+        Self::with(maps, turned, |_| {})
+    }
+
+    /// The picture with what `more` adds to each map
+    pub(in crate::views) fn with(
+        maps: &[PowerMap],
+        turned: &BTreeSet<String>,
+        mut more: impl FnMut(&mut Draw<'_>),
+    ) -> Self {
         let rails: usize = maps.iter().map(|m| m.rails.len()).sum();
         let boards: usize = maps.iter().map(|m| m.boards.len()).sum();
         let mut picture = Self {
@@ -76,24 +85,25 @@ impl Picture {
                 edges: Vec::new(),
             };
             draw.all();
+            more(&mut draw);
             draw.finish();
         }
         picture
     }
 
-    pub(super) fn items(&self, item: &Item) -> &[ItemRef] {
+    pub(in crate::views) fn items(&self, item: &Item) -> &[ItemRef] {
         self.items.get(item).map_or(&[], Vec::as_slice)
     }
 
     /// The node or wire that stands for one of `wanted`, nodes first
-    pub(super) fn find(&self, wanted: impl Fn(&[ItemRef]) -> bool) -> Option<Item> {
+    pub(in crate::views) fn find(&self, wanted: impl Fn(&[ItemRef]) -> bool) -> Option<Item> {
         let nodes = self.diagram.nodes().iter();
         let mut nodes = nodes.map(|n| Item::Node(n.id.clone()));
         nodes.find(|n| wanted(self.items(n)))
     }
 
     /// The node of a rail
-    pub(super) fn rail_node(rail: &Rail) -> Item {
+    pub(in crate::views) fn rail_node(rail: &Rail) -> Item {
         Item::Node(NodeId::from(rail_id(rail, 0).as_str()))
     }
 }
@@ -105,7 +115,7 @@ fn rail_id(rail: &Rail, place: usize) -> String {
 }
 
 /// Volts with up to three decimals: `3.3 V`
-pub(super) fn volts(volts: f64) -> String {
+pub(in crate::views) fn volts(volts: f64) -> String {
     let digits = format!("{volts:.3}");
     let digits = digits.trim_end_matches('0').trim_end_matches('.');
     format!("{digits} V")
@@ -129,7 +139,8 @@ fn flow(supply: &Supply) -> Flow {
     }
 }
 
-struct Draw<'a> {
+/// A map while its picture is put together
+pub(in crate::views) struct Draw<'a> {
     picture: &'a mut Picture,
     map: &'a PowerMap,
     index: usize,
@@ -201,7 +212,7 @@ impl Draw<'_> {
         self.picture.items.insert(item, items);
     }
 
-    fn add(&mut self, node: Node, on: &ItemRef, items: Vec<ItemRef>) {
+    pub(in crate::views) fn add(&mut self, node: Node, on: &ItemRef, items: Vec<ItemRef>) {
         let node = if self.has_frames {
             node.frame(board_of(on).to_string().as_str())
         } else {
@@ -211,9 +222,15 @@ impl Draw<'_> {
         self.nodes.push(node);
     }
 
-    fn wire(&mut self, edge: Edge, items: Vec<ItemRef>) {
+    pub(in crate::views) fn wire(&mut self, edge: Edge, items: Vec<ItemRef>) {
         self.keep(Item::Edge(edge.id.clone()), items);
         self.edges.push(edge);
+    }
+
+    /// The node added under `id`
+    pub(in crate::views) fn node_mut(&mut self, id: &str) -> Option<&mut Node> {
+        let id = NodeId::from(id);
+        self.nodes.iter_mut().find(|n| n.id == id)
     }
 
     fn is_folded(&self, id: &str) -> bool {
@@ -280,7 +297,7 @@ impl Draw<'_> {
         }
     }
 
-    fn rail_id(&self, at: At) -> String {
+    pub(in crate::views) fn rail_id(&self, at: At) -> String {
         rail_id(self.map.rail(at), at.1)
     }
 
@@ -467,7 +484,7 @@ impl Draw<'_> {
                 node = node.state(State::warning("backfeed", sign.as_str()));
             }
             self.add(node, &on.net.item, rail.members.clone());
-            self.loads(&id, rail, on.loads.as_slice());
+            self.loads((index, place), on.loads.as_slice());
         }
         for crossing in &rail.crossings {
             let (from, to) = (crossing.from_pins.join(", "), crossing.to_pins.join(", "));
@@ -483,41 +500,50 @@ impl Draw<'_> {
     }
 
     /// The loads of a rail as one node that opens to their names
-    fn loads(&mut self, rail_id: &str, rail: &Rail, loads: &[Named]) {
-        let Some(first) = loads.first() else {
+    fn loads(&mut self, at: At, loads: &[Named]) {
+        if loads.is_empty() {
             return;
-        };
-        let id = format!("loads of {rail_id}");
+        }
+        let id = self.group_id(at, "loads");
         let names: Vec<String> = loads.iter().map(bare).collect();
-        let supply = &rail.row.supply;
         let title = match names.as_slice() {
             [one] => one.clone(),
             many => format!("{} loads", many.len()),
         };
-        let mut node = Node::new(id.as_str(), title).tooltip(format!(
-            "{} supplies {}",
-            rail.row.net.name,
-            names.join(", ")
-        ));
+        let mut node = Node::new(id.as_str(), title);
         if names.len() > 1 {
-            node = node.folded(!self.turned.contains(&id));
             for some in names.chunks(names.len().div_ceil(LOAD_ROWS_MAX)) {
                 node = node.row(Row::new(some.join(", "), ""));
             }
         }
-        let state = supply_state(&rail.row.net.name, supply);
+        let items = loads.iter().map(|l| l.item.clone()).collect();
+        self.hang(at, node, &names.join(", "), items);
+    }
+
+    /// The id of a box that hangs at a rail
+    pub(in crate::views) fn group_id(&self, at: At, kind: &str) -> String {
+        format!("{kind} of {}", self.rail_id(at))
+    }
+
+    /// Hangs a box of parts at the rail that supplies them, folded as it comes when it has rows
+    pub(in crate::views) fn hang(&mut self, at: At, node: Node, names: &str, items: Vec<ItemRef>) {
+        let rail = self.map.rail(at);
+        let (name, supply) = (&rail.row.net.name, &rail.row.supply);
+        let about = format!("{name} supplies {names}");
+        let mut node = node.tooltip(about.as_str());
+        if !node.rows.is_empty() {
+            node.folded = Some(!self.turned.contains(&node.id.to_string()));
+        }
+        let state = supply_state(name, supply);
         if matches!(state, State::NotNow(_)) {
             node = node.state(state);
         }
-        let items: Vec<ItemRef> = loads.iter().map(|l| l.item.clone()).collect();
-        self.add(node, &first.item, items.clone());
-        let edge = Edge::new((rail_id, "out"), (id.as_str(), "in"));
-        let edge = with_supply(edge, &rail.row.net.name, supply).tooltip(format!(
-            "{} supplies {}",
-            rail.row.net.name,
-            names.join(", ")
-        ));
-        self.wire(edge, items);
+        let edge = Edge::new(
+            (self.rail_id(at).as_str(), "out"),
+            (node.id.to_string().as_str(), "in"),
+        );
+        self.add(node, &self.map.place(at).net.item, items.clone());
+        self.wire(with_supply(edge, name, supply).tooltip(about), items);
     }
 
     fn backfeed(&mut self, path: &Backfeed) {
