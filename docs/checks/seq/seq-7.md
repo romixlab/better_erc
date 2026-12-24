@@ -61,7 +61,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    SEQ-7 #5x3a    U3 needs VDD1.8 (+1V8_C) up before VDDIO (+3V3), but +1V8_C is off when U20.3 (PA0) switches off U13.3 (EN), while +3V3 is on
                             net +1V8_C, net +3V3, part U3
                             related: part U13, part U20, pin U3.1, pin U3.2, pin U13.3, pin U20.3
-                            +1V8_C off while +3V3 is on = +1V8_C off (derived power state `+1V8_C off`)
+                            +1V8_C off while +3V3 is on = 1v8_c_off (derived power state `1v8_c_off`)
                             supply order = VDD1.8 before VDDIO (datasheet USB3315-2.1 section 5.5.3 p. 26; VDDIO stays below 0.7 V while VDD1.8 is off, table 3.1 p. 12)
                             fix: the enable of the later supply from the power-good output or the rail of the earlier one, a sequencer, or a load switch for the later supply
                             input in1:a735c4d0720727ef

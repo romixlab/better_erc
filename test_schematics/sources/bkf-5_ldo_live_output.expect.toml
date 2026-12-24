@@ -134,6 +134,10 @@ check = "PIN-5"
 subjects = ["net +5V_IN", "pin J4.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board bkf-5_ldo_live_output"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U3", "pin U3.4"]
 

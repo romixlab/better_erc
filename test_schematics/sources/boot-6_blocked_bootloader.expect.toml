@@ -114,10 +114,6 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board boot-6_blocked_bootloader"]
-
-[[finding]]
 check = "SHORT-6"
 subjects = ["net GND", "part U6", "pin U6.24"]
 

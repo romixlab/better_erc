@@ -735,6 +735,9 @@ fn add_detached(
                 if f.states.is_empty() {
                     f.states.clone_from(&names);
                 }
+                if slot.1.iter().any(|known| holds_all_of(known, &f)) {
+                    continue;
+                }
                 let same = slot.1.iter_mut();
                 let same = same.filter(|o| o.fingerprint == f.fingerprint && o.board == f.board);
                 match same.last() {
@@ -745,6 +748,26 @@ fn add_detached(
             }
         }
     }
+}
+
+/// Whether `known` holds with everything on and names all that `f` names and more of the same kinds: a finding on every
+/// part or line of one cause, which a detached board leaves with fewer of them
+fn holds_all_of(known: &Finding, f: &Finding) -> bool {
+    fn named(f: &Finding) -> BTreeSet<(&str, &str)> {
+        let subjects = f.subjects.iter();
+        subjects
+            .map(|s| (s.kind.as_str(), s.name.as_str()))
+            .collect()
+    }
+    fn kinds(f: &Finding) -> BTreeSet<&str> {
+        f.subjects.iter().map(|s| s.kind.as_str()).collect()
+    }
+    let key = |f: &Finding| f.fingerprint[f.fingerprint_names().len()..].to_owned();
+    known.states.is_empty()
+        && known.board == f.board
+        && key(known) == key(f)
+        && kinds(known) == kinds(f)
+        && named(known).is_superset(&named(f))
 }
 
 /// The named states of the project file by the switches of the design's boards

@@ -196,10 +196,6 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board ser-21_modem_lines"]
-
-[[finding]]
 check = "SER-1"
 subjects = ["net /RX10", "part U10", "part U9"]
 

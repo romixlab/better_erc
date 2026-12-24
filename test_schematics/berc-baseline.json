@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "tool": "better_erc 0.24.0",
+  "schema": 2,
+  "tool": "better_erc 0.25.0",
   "summary": {
     "boards": [
       {
@@ -23,7 +23,7 @@
     "repeats": 4,
     "candidates": 1,
     "ran": 516,
-    "not_run": 115,
+    "not_run": 116,
     "planned": 20
   },
   "checks": [
@@ -34,7 +34,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 109
+      "micros": 3380
     },
     {
       "id": "PIN-2",
@@ -43,7 +43,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 44
+      "micros": 7
     },
     {
       "id": "PIN-3",
@@ -52,7 +52,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 1
     },
     {
       "id": "PIN-4",
@@ -61,7 +61,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 1
     },
     {
       "id": "PIN-5",
@@ -70,7 +70,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 1
     },
     {
       "id": "PIN-6",
@@ -79,7 +79,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 1
     },
     {
       "id": "PIN-7",
@@ -98,7 +98,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 86
+      "micros": 15
     },
     {
       "id": "PIN-9",
@@ -107,7 +107,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 81
+      "micros": 8
     },
     {
       "id": "PIN-10",
@@ -136,7 +136,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 50
     },
     {
       "id": "PIN-13",
@@ -155,7 +155,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 2
     },
     {
       "id": "PIN-15",
@@ -164,7 +164,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 41
+      "micros": 13
     },
     {
       "id": "PIN-16",
@@ -183,7 +183,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 1
     },
     {
       "id": "RAIL-1",
@@ -192,7 +192,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1368
+      "micros": 247
     },
     {
       "id": "RAIL-2",
@@ -201,7 +201,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 5
     },
     {
       "id": "RAIL-3",
@@ -210,7 +210,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 346
+      "micros": 46
     },
     {
       "id": "RAIL-4",
@@ -219,7 +219,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 0
     },
     {
       "id": "RAIL-5",
@@ -228,7 +228,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 953
+      "micros": 195
     },
     {
       "id": "RAIL-6",
@@ -237,7 +237,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 11
     },
     {
       "id": "RAIL-7",
@@ -246,7 +246,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 0
     },
     {
       "id": "RAIL-8",
@@ -255,7 +255,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 0
     },
     {
       "id": "RAIL-9",
@@ -264,7 +264,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 0
     },
     {
       "id": "RAIL-10",
@@ -273,7 +273,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 1
     },
     {
       "id": "RAIL-11",
@@ -282,7 +282,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 0
     },
     {
       "id": "RAIL-12",
@@ -291,7 +291,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 5
     },
     {
       "id": "RAIL-13",
@@ -310,7 +310,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 170
+      "micros": 22
     },
     {
       "id": "RAIL-15",
@@ -319,7 +319,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 18
+      "micros": 0
     },
     {
       "id": "RAIL-16",
@@ -328,7 +328,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 0
     },
     {
       "id": "RAIL-17",
@@ -337,7 +337,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 0
     },
     {
       "id": "RAIL-18",
@@ -346,7 +346,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 2
     },
     {
       "id": "RAIL-19",
@@ -355,7 +355,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 3665
+      "micros": 106
     },
     {
       "id": "RAIL-20",
@@ -364,7 +364,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 85
+      "micros": 10
     },
     {
       "id": "RAIL-21",
@@ -383,7 +383,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 0
     },
     {
       "id": "RAIL-23",
@@ -401,7 +401,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 16
     },
     {
       "id": "RAIL-25",
@@ -410,7 +410,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 2
     },
     {
       "id": "RAIL-26",
@@ -419,7 +419,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 0
     },
     {
       "id": "DEC-1",
@@ -428,7 +428,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 323
+      "micros": 156
     },
     {
       "id": "DEC-2",
@@ -437,7 +437,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 10
     },
     {
       "id": "DEC-3",
@@ -446,7 +446,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 1
     },
     {
       "id": "DEC-4",
@@ -455,7 +455,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 3
     },
     {
       "id": "DEC-5",
@@ -473,7 +473,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 60
+      "micros": 15
     },
     {
       "id": "DEC-7",
@@ -482,7 +482,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 4
     },
     {
       "id": "DEC-8",
@@ -491,7 +491,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 5
     },
     {
       "id": "DEC-9",
@@ -510,7 +510,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 624
+      "micros": 74
     },
     {
       "id": "DEC-11",
@@ -519,7 +519,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 69
+      "micros": 9
     },
     {
       "id": "DEC-12",
@@ -528,7 +528,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 1
     },
     {
       "id": "DEC-13",
@@ -537,7 +537,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 1
     },
     {
       "id": "SEQ-1",
@@ -553,7 +553,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 0
     },
     {
       "id": "SEQ-3",
@@ -562,7 +562,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 44
+      "micros": 15
     },
     {
       "id": "SEQ-4",
@@ -571,7 +571,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 48
+      "micros": 4
     },
     {
       "id": "SEQ-5",
@@ -580,7 +580,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 2
     },
     {
       "id": "SEQ-6",
@@ -589,7 +589,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 1
     },
     {
       "id": "SEQ-7",
@@ -608,7 +608,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 2
     },
     {
       "id": "SEQ-9",
@@ -621,13 +621,23 @@
       "hint": "no connector or battery brings a rail in, so no rail is followed back to a source (NET-8) (the check looks at: the supplies that firmware switches off, their capacitors and resistors to ground, the discharge inside the switch, and the voltage that a part's supply has to fall below (the part database, or the SD specification for a card in a socket))"
     },
     {
+      "id": "SEQ-10",
+      "title": "Switch that no listed state changes",
+      "severity": "suggestion",
+      "tier": "hard",
+      "status": "not_run",
+      "check": "SEQ-10",
+      "need": "power states",
+      "hint": "no connector or battery brings a rail in, so no rail is followed back to a source (NET-8) (the check looks at: the switches of the product (linked boards, connectors and batteries that bring power, supplies that go off by themselves) and the states the project file lists)"
+    },
+    {
       "id": "GND-1",
       "title": "Split grounds without an isolated circuit",
       "severity": "warning",
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6296
+      "micros": 4769
     },
     {
       "id": "GND-2",
@@ -636,7 +646,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6271
+      "micros": 3990
     },
     {
       "id": "GND-3",
@@ -645,7 +655,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6201
+      "micros": 1785
     },
     {
       "id": "GND-4",
@@ -654,7 +664,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6426
+      "micros": 436
     },
     {
       "id": "GND-5",
@@ -663,7 +673,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7379
+      "micros": 405
     },
     {
       "id": "GND-6",
@@ -682,7 +692,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 32
+      "micros": 4
     },
     {
       "id": "DRV-1",
@@ -691,7 +701,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 136
+      "micros": 3158
     },
     {
       "id": "DRV-2",
@@ -700,7 +710,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 34
+      "micros": 6
     },
     {
       "id": "DRV-3",
@@ -709,7 +719,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 127
+      "micros": 13
     },
     {
       "id": "DRV-4",
@@ -718,7 +728,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 37
+      "micros": 3
     },
     {
       "id": "DRV-5",
@@ -727,7 +737,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 64
+      "micros": 24
     },
     {
       "id": "DRV-6",
@@ -736,7 +746,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 81
+      "micros": 94
     },
     {
       "id": "DRV-7",
@@ -745,7 +755,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 37
+      "micros": 6
     },
     {
       "id": "DRV-8",
@@ -754,7 +764,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 8
     },
     {
       "id": "DRV-9",
@@ -763,7 +773,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 1
     },
     {
       "id": "DRV-10",
@@ -772,7 +782,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 283
+      "micros": 6531
     },
     {
       "id": "DRV-11",
@@ -781,7 +791,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 34
+      "micros": 1
     },
     {
       "id": "DRV-12",
@@ -790,7 +800,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 20
+      "micros": 3
     },
     {
       "id": "DRV-13",
@@ -799,7 +809,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 2
     },
     {
       "id": "DRV-14",
@@ -808,7 +818,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 23
+      "micros": 3
     },
     {
       "id": "DRV-15",
@@ -817,7 +827,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 22
+      "micros": 2
     },
     {
       "id": "DRV-16",
@@ -826,7 +836,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 133
+      "micros": 29
     },
     {
       "id": "DRV-17",
@@ -835,7 +845,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 20
+      "micros": 3
     },
     {
       "id": "DRV-18",
@@ -844,7 +854,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 0
     },
     {
       "id": "DRV-19",
@@ -853,7 +863,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 76
+      "micros": 19
     },
     {
       "id": "DRV-20",
@@ -862,7 +872,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 145
+      "micros": 25
     },
     {
       "id": "DRV-21",
@@ -871,7 +881,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 71
+      "micros": 2089
     },
     {
       "id": "BAT-1",
@@ -880,7 +890,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 71
+      "micros": 7
     },
     {
       "id": "BAT-2",
@@ -889,7 +899,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 1
     },
     {
       "id": "BAT-3",
@@ -898,7 +908,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 1
     },
     {
       "id": "BAT-4",
@@ -907,7 +917,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 1
     },
     {
       "id": "BAT-5",
@@ -926,7 +936,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 2
     },
     {
       "id": "BAT-7",
@@ -935,7 +945,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 1
     },
     {
       "id": "SHORT-1",
@@ -944,7 +954,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 180
+      "micros": 28
     },
     {
       "id": "SHORT-2",
@@ -953,7 +963,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 574
+      "micros": 76
     },
     {
       "id": "SHORT-3",
@@ -962,7 +972,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 355
+      "micros": 44
     },
     {
       "id": "SHORT-4",
@@ -971,7 +981,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 178
+      "micros": 37
     },
     {
       "id": "SHORT-5",
@@ -980,7 +990,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 733
+      "micros": 191
     },
     {
       "id": "SHORT-6",
@@ -989,7 +999,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 43
+      "micros": 12
     },
     {
       "id": "SHORT-7",
@@ -998,7 +1008,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13158
+      "micros": 30
     },
     {
       "id": "SHORT-8",
@@ -1007,7 +1017,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 85
+      "micros": 2039
     },
     {
       "id": "SHORT-9",
@@ -1016,7 +1026,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 2
     },
     {
       "id": "SHORT-10",
@@ -1025,7 +1035,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 351
+      "micros": 66
     },
     {
       "id": "SHORT-11",
@@ -1034,7 +1044,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 159
+      "micros": 43
     },
     {
       "id": "SHORT-12",
@@ -1043,7 +1053,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2029
+      "micros": 331
     },
     {
       "id": "WIRE-1",
@@ -1052,7 +1062,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 3,
-      "micros": 816
+      "micros": 194
     },
     {
       "id": "WIRE-2",
@@ -1061,7 +1071,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 188
+      "micros": 57
     },
     {
       "id": "WIRE-3",
@@ -1070,7 +1080,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4836
+      "micros": 1618
     },
     {
       "id": "WIRE-4",
@@ -1079,7 +1089,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 86
+      "micros": 35
     },
     {
       "id": "WIRE-5",
@@ -1088,7 +1098,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 295
+      "micros": 151
     },
     {
       "id": "WIRE-6",
@@ -1097,7 +1107,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 34
+      "micros": 4
     },
     {
       "id": "WIRE-7",
@@ -1106,7 +1116,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 1
     },
     {
       "id": "WIRE-8",
@@ -1115,7 +1125,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 19,
-      "micros": 3846
+      "micros": 3602
     },
     {
       "id": "WIRE-9",
@@ -1124,7 +1134,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 35
+      "micros": 5
     },
     {
       "id": "WIRE-10",
@@ -1133,7 +1143,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 99
+      "micros": 41
     },
     {
       "id": "WIRE-11",
@@ -1142,7 +1152,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 21
+      "micros": 1
     },
     {
       "id": "WIRE-12",
@@ -1151,7 +1161,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 108
+      "micros": 20
     },
     {
       "id": "WIRE-13",
@@ -1160,7 +1170,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 305
+      "micros": 25
     },
     {
       "id": "WIRE-14",
@@ -1169,7 +1179,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 713
+      "micros": 127
     },
     {
       "id": "WIRE-15",
@@ -1178,7 +1188,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6230
+      "micros": 719
     },
     {
       "id": "WIRE-16",
@@ -1187,7 +1197,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 1
     },
     {
       "id": "WIRE-17",
@@ -1196,7 +1206,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 51
+      "micros": 13
     },
     {
       "id": "WIRE-18",
@@ -1205,7 +1215,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 151
+      "micros": 67
     },
     {
       "id": "BKF-1",
@@ -1291,7 +1301,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 2237
+      "micros": 417
     },
     {
       "id": "BKF-10",
@@ -1300,7 +1310,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 5
     },
     {
       "id": "BKF-11",
@@ -1309,7 +1319,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 3
     },
     {
       "id": "BKF-12",
@@ -1328,7 +1338,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 213
+      "micros": 47
     },
     {
       "id": "LEAK-2",
@@ -1347,7 +1357,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 2
     },
     {
       "id": "LEAK-4",
@@ -1356,7 +1366,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 2
     },
     {
       "id": "LEAK-5",
@@ -1365,7 +1375,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 26
+      "micros": 3
     },
     {
       "id": "LEAK-6",
@@ -1384,7 +1394,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 1
     },
     {
       "id": "LVL-1",
@@ -1393,7 +1403,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 13651
+      "micros": 4134
     },
     {
       "id": "LVL-2",
@@ -1402,7 +1412,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4468
+      "micros": 1732
     },
     {
       "id": "LVL-3",
@@ -1411,7 +1421,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3174
+      "micros": 25
     },
     {
       "id": "LVL-4",
@@ -1420,7 +1430,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 334
+      "micros": 48
     },
     {
       "id": "LVL-5",
@@ -1429,7 +1439,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14121
+      "micros": 1234
     },
     {
       "id": "LVL-6",
@@ -1445,7 +1455,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 6043
+      "micros": 4119
     },
     {
       "id": "LVL-8",
@@ -1454,7 +1464,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 164
+      "micros": 36
     },
     {
       "id": "LVL-9",
@@ -1463,7 +1473,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 94
+      "micros": 14
     },
     {
       "id": "LVL-10",
@@ -1472,7 +1482,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7936
+      "micros": 643
     },
     {
       "id": "LVL-11",
@@ -1481,7 +1491,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 43
+      "micros": 6
     },
     {
       "id": "LVL-12",
@@ -1490,7 +1500,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 69
+      "micros": 8
     },
     {
       "id": "LVL-13",
@@ -1499,7 +1509,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 21
+      "micros": 3
     },
     {
       "id": "LVL-14",
@@ -1508,7 +1518,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3089
+      "micros": 3
     },
     {
       "id": "LVL-15",
@@ -1517,7 +1527,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1187
+      "micros": 138
     },
     {
       "id": "IO-1",
@@ -1526,7 +1536,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 11,
-      "micros": 774
+      "micros": 190
     },
     {
       "id": "IO-2",
@@ -1535,7 +1545,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 143
+      "micros": 24
     },
     {
       "id": "IO-3",
@@ -1544,7 +1554,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3448
+      "micros": 5616
     },
     {
       "id": "IO-4",
@@ -1567,7 +1577,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 566
+      "micros": 182
     },
     {
       "id": "IO-7",
@@ -1576,7 +1586,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 2
     },
     {
       "id": "IO-8",
@@ -1585,7 +1595,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 471
+      "micros": 194
     },
     {
       "id": "IO-9",
@@ -1594,7 +1604,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 34
+      "micros": 5
     },
     {
       "id": "IO-10",
@@ -1603,7 +1613,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 529
+      "micros": 140
     },
     {
       "id": "IO-11",
@@ -1612,7 +1622,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 3
     },
     {
       "id": "IO-12",
@@ -1621,7 +1631,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 101
+      "micros": 105
     },
     {
       "id": "IO-13",
@@ -1630,7 +1640,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 450
+      "micros": 95
     },
     {
       "id": "IO-14",
@@ -1639,7 +1649,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 99
+      "micros": 24
     },
     {
       "id": "IO-15",
@@ -1648,7 +1658,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 412
+      "micros": 103
     },
     {
       "id": "IO-16",
@@ -1657,7 +1667,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3547
+      "micros": 2104
     },
     {
       "id": "IO-17",
@@ -1666,7 +1676,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 285
+      "micros": 53
     },
     {
       "id": "IO-18",
@@ -1692,7 +1702,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1980
+      "micros": 450
     },
     {
       "id": "LOGIC-3",
@@ -1701,7 +1711,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3682
+      "micros": 80
     },
     {
       "id": "LOGIC-4",
@@ -1710,7 +1720,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 7
     },
     {
       "id": "LOGIC-5",
@@ -1729,7 +1739,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 438
+      "micros": 598
     },
     {
       "id": "LOGIC-7",
@@ -1738,7 +1748,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 124
+      "micros": 29
     },
     {
       "id": "LOGIC-8",
@@ -1747,7 +1757,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 224
+      "micros": 105
     },
     {
       "id": "MUX-1",
@@ -1756,7 +1766,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 20206
+      "micros": 956
     },
     {
       "id": "MUX-2",
@@ -1765,7 +1775,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7775
+      "micros": 519
     },
     {
       "id": "MUX-3",
@@ -1781,7 +1791,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 4
     },
     {
       "id": "MUX-5",
@@ -1790,7 +1800,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7652
+      "micros": 5197
     },
     {
       "id": "MUX-6",
@@ -1799,7 +1809,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3289
+      "micros": 68
     },
     {
       "id": "MUX-7",
@@ -1808,7 +1818,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 581
+      "micros": 71
     },
     {
       "id": "MUX-8",
@@ -1817,7 +1827,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 11510
+      "micros": 8182
     },
     {
       "id": "BOOT-1",
@@ -1826,7 +1836,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 5,
-      "micros": 226
+      "micros": 2218
     },
     {
       "id": "BOOT-2",
@@ -1835,7 +1845,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 55
+      "micros": 8
     },
     {
       "id": "BOOT-3",
@@ -1844,7 +1854,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 87
+      "micros": 10
     },
     {
       "id": "BOOT-4",
@@ -1853,7 +1863,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 1
     },
     {
       "id": "BOOT-5",
@@ -1872,7 +1882,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 36
+      "micros": 6
     },
     {
       "id": "BOOT-7",
@@ -1881,7 +1891,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 2
     },
     {
       "id": "BOOT-8",
@@ -1890,7 +1900,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 2
     },
     {
       "id": "BOOT-9",
@@ -1899,7 +1909,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 4
     },
     {
       "id": "BOOT-10",
@@ -1908,7 +1918,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 1
     },
     {
       "id": "BOOT-11",
@@ -1917,7 +1927,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 2
     },
     {
       "id": "CLK-1",
@@ -1926,7 +1936,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 2
     },
     {
       "id": "CLK-2",
@@ -1945,7 +1955,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 21
+      "micros": 3
     },
     {
       "id": "CLK-4",
@@ -1954,7 +1964,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 163
+      "micros": 40
     },
     {
       "id": "CLK-5",
@@ -1963,7 +1973,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 954
+      "micros": 154
     },
     {
       "id": "CLK-6",
@@ -1972,7 +1982,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 705
+      "micros": 81
     },
     {
       "id": "CLK-7",
@@ -1981,7 +1991,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 2963
+      "micros": 111
     },
     {
       "id": "CLK-8",
@@ -1990,7 +2000,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 28
+      "micros": 3
     },
     {
       "id": "CLK-9",
@@ -1999,7 +2009,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 40
+      "micros": 6
     },
     {
       "id": "CLK-10",
@@ -2008,7 +2018,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 2
     },
     {
       "id": "CLK-11",
@@ -2017,7 +2027,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 2
     },
     {
       "id": "CLK-12",
@@ -2026,7 +2036,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 138
+      "micros": 26
     },
     {
       "id": "CLK-13",
@@ -2035,7 +2045,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 84
+      "micros": 21
     },
     {
       "id": "CLK-14",
@@ -2044,7 +2054,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 704
+      "micros": 80
     },
     {
       "id": "CLK-15",
@@ -2053,7 +2063,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 644
+      "micros": 77
     },
     {
       "id": "CLK-16",
@@ -2062,7 +2072,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 210
+      "micros": 28
     },
     {
       "id": "CLK-17",
@@ -2071,7 +2081,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 195
+      "micros": 30
     },
     {
       "id": "CLK-18",
@@ -2080,7 +2090,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 688
+      "micros": 101
     },
     {
       "id": "CLK-19",
@@ -2089,7 +2099,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 67
+      "micros": 16
     },
     {
       "id": "I2C-1",
@@ -2098,7 +2108,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 11977
+      "micros": 47
     },
     {
       "id": "I2C-2",
@@ -2107,7 +2117,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 3,
-      "micros": 230
+      "micros": 67
     },
     {
       "id": "I2C-3",
@@ -2116,7 +2126,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 182
+      "micros": 42
     },
     {
       "id": "I2C-4",
@@ -2125,7 +2135,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 511
+      "micros": 87
     },
     {
       "id": "I2C-5",
@@ -2134,7 +2144,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 182
+      "micros": 30
     },
     {
       "id": "I2C-6",
@@ -2143,7 +2153,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 24
+      "micros": 4
     },
     {
       "id": "I2C-7",
@@ -2152,7 +2162,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 8625
+      "micros": 86
     },
     {
       "id": "I2C-8",
@@ -2161,7 +2171,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1432
+      "micros": 2175
     },
     {
       "id": "I2C-9",
@@ -2170,7 +2180,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 430
+      "micros": 129
     },
     {
       "id": "I2C-10",
@@ -2179,7 +2189,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 218
+      "micros": 165
     },
     {
       "id": "I2C-11",
@@ -2198,7 +2208,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 234
+      "micros": 55
     },
     {
       "id": "I2C-13",
@@ -2207,7 +2217,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 241
+      "micros": 36
     },
     {
       "id": "I2C-14",
@@ -2216,7 +2226,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 2
     },
     {
       "id": "I2C-15",
@@ -2225,7 +2235,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 79
+      "micros": 120
     },
     {
       "id": "I2C-16",
@@ -2234,7 +2244,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14957
+      "micros": 25
     },
     {
       "id": "I2C-17",
@@ -2243,7 +2253,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 136
+      "micros": 29
     },
     {
       "id": "I2C-18",
@@ -2252,7 +2262,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 51
+      "micros": 6
     },
     {
       "id": "I2C-19",
@@ -2271,7 +2281,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 76
+      "micros": 16
     },
     {
       "id": "I2C-21",
@@ -2280,7 +2290,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3650
+      "micros": 1488
     },
     {
       "id": "I2C-22",
@@ -2289,7 +2299,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 86
+      "micros": 7
     },
     {
       "id": "SER-1",
@@ -2298,7 +2308,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1985
+      "micros": 242
     },
     {
       "id": "SER-2",
@@ -2307,7 +2317,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 628
+      "micros": 80
     },
     {
       "id": "SER-3",
@@ -2316,7 +2326,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1164
+      "micros": 185
     },
     {
       "id": "SER-4",
@@ -2325,7 +2335,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 3
     },
     {
       "id": "SER-5",
@@ -2334,7 +2344,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1448
+      "micros": 295
     },
     {
       "id": "SER-6",
@@ -2343,7 +2353,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8804
+      "micros": 135
     },
     {
       "id": "SER-7",
@@ -2352,7 +2362,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 646
+      "micros": 63
     },
     {
       "id": "SER-8",
@@ -2361,7 +2371,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1471
+      "micros": 238
     },
     {
       "id": "SER-9",
@@ -2370,7 +2380,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 353
+      "micros": 70
     },
     {
       "id": "SER-10",
@@ -2379,7 +2389,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3467
+      "micros": 66
     },
     {
       "id": "SER-11",
@@ -2388,7 +2398,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 593
+      "micros": 69
     },
     {
       "id": "SER-12",
@@ -2397,7 +2407,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3599
+      "micros": 182
     },
     {
       "id": "SER-13",
@@ -2406,7 +2416,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1628
+      "micros": 124
     },
     {
       "id": "SER-14",
@@ -2415,7 +2425,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 44
+      "micros": 5
     },
     {
       "id": "SER-15",
@@ -2424,7 +2434,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2236
+      "micros": 133
     },
     {
       "id": "SER-16",
@@ -2443,7 +2453,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10449
+      "micros": 564
     },
     {
       "id": "SER-18",
@@ -2452,7 +2462,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 528
+      "micros": 74
     },
     {
       "id": "SER-19",
@@ -2461,7 +2471,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2891
+      "micros": 65
     },
     {
       "id": "SER-20",
@@ -2470,7 +2480,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 118
+      "micros": 14
     },
     {
       "id": "SER-21",
@@ -2479,7 +2489,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 899
+      "micros": 89
     },
     {
       "id": "SER-22",
@@ -2488,7 +2498,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 1
     },
     {
       "id": "SER-23",
@@ -2497,7 +2507,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 3768
+      "micros": 201
     },
     {
       "id": "SER-24",
@@ -2516,7 +2526,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2876
+      "micros": 180
     },
     {
       "id": "ETH-1",
@@ -2525,7 +2535,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 2
     },
     {
       "id": "ETH-2",
@@ -2544,7 +2554,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 597
+      "micros": 89
     },
     {
       "id": "ETH-4",
@@ -2553,7 +2563,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 26
+      "micros": 4
     },
     {
       "id": "ETH-5",
@@ -2562,7 +2572,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 50
+      "micros": 3
     },
     {
       "id": "ETH-6",
@@ -2571,7 +2581,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 32
+      "micros": 2
     },
     {
       "id": "ETH-7",
@@ -2580,7 +2590,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 85
     },
     {
       "id": "ETH-8",
@@ -2598,7 +2608,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 39
+      "micros": 5
     },
     {
       "id": "ETH-10",
@@ -2616,7 +2626,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 1
     },
     {
       "id": "ETH-12",
@@ -2625,7 +2635,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 208
+      "micros": 40
     },
     {
       "id": "ETH-13",
@@ -2634,7 +2644,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 121
+      "micros": 29
     },
     {
       "id": "ETH-14",
@@ -2643,7 +2653,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 1
     },
     {
       "id": "MEM-1",
@@ -2652,7 +2662,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 31
+      "micros": 14
     },
     {
       "id": "MEM-2",
@@ -2661,7 +2671,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 2
     },
     {
       "id": "MEM-3",
@@ -2670,7 +2680,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 10
     },
     {
       "id": "MEM-4",
@@ -2679,7 +2689,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 3
     },
     {
       "id": "MEM-5",
@@ -2688,7 +2698,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 1
     },
     {
       "id": "MEM-6",
@@ -2697,7 +2707,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 10
     },
     {
       "id": "MEM-7",
@@ -2716,7 +2726,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 406
+      "micros": 85
     },
     {
       "id": "MEM-9",
@@ -2725,7 +2735,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 117
+      "micros": 35
     },
     {
       "id": "MEM-10",
@@ -2734,7 +2744,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 3
     },
     {
       "id": "MEM-11",
@@ -2743,7 +2753,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 2
     },
     {
       "id": "MEM-12",
@@ -2762,7 +2772,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 483
+      "micros": 181
     },
     {
       "id": "HS-2",
@@ -2771,7 +2781,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3526
+      "micros": 476
     },
     {
       "id": "HS-3",
@@ -2780,7 +2790,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 411
+      "micros": 3270
     },
     {
       "id": "HS-4",
@@ -2789,7 +2799,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 307
+      "micros": 98
     },
     {
       "id": "HS-5",
@@ -2798,7 +2808,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1107
+      "micros": 244
     },
     {
       "id": "HS-6",
@@ -2807,7 +2817,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1046
+      "micros": 1372
     },
     {
       "id": "HS-7",
@@ -2816,7 +2826,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 23
     },
     {
       "id": "HS-8",
@@ -2825,7 +2835,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1112
+      "micros": 176
     },
     {
       "id": "HS-9",
@@ -2834,7 +2844,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 3
     },
     {
       "id": "HS-10",
@@ -2843,7 +2853,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1295
+      "micros": 220
     },
     {
       "id": "HS-11",
@@ -2852,7 +2862,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 204
+      "micros": 73
     },
     {
       "id": "HS-12",
@@ -2861,7 +2871,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 349
+      "micros": 3033
     },
     {
       "id": "HS-13",
@@ -2870,7 +2880,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 2
     },
     {
       "id": "HS-14",
@@ -2879,7 +2889,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 34
+      "micros": 66
     },
     {
       "id": "HS-15",
@@ -2888,7 +2898,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1103
+      "micros": 2291
     },
     {
       "id": "HS-16",
@@ -2897,7 +2907,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 1
     },
     {
       "id": "RF-1",
@@ -2906,7 +2916,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 457
+      "micros": 935
     },
     {
       "id": "RF-2",
@@ -2915,7 +2925,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 547
+      "micros": 380
     },
     {
       "id": "RF-3",
@@ -2924,7 +2934,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 771
+      "micros": 584
     },
     {
       "id": "RF-4",
@@ -2933,7 +2943,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 812
+      "micros": 626
     },
     {
       "id": "RF-5",
@@ -2942,7 +2952,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 167
+      "micros": 74
     },
     {
       "id": "RF-6",
@@ -2951,7 +2961,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 46
+      "micros": 4
     },
     {
       "id": "RF-7",
@@ -2960,7 +2970,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 526
+      "micros": 272
     },
     {
       "id": "RF-8",
@@ -2969,7 +2979,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 3843
+      "micros": 323
     },
     {
       "id": "RF-9",
@@ -2978,7 +2988,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 343
+      "micros": 228
     },
     {
       "id": "USB-1",
@@ -2987,7 +2997,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 21
+      "micros": 4
     },
     {
       "id": "USB-2",
@@ -2996,7 +3006,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 2
     },
     {
       "id": "USB-3",
@@ -3005,7 +3015,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 3
     },
     {
       "id": "USB-4",
@@ -3014,7 +3024,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 42
+      "micros": 26
     },
     {
       "id": "USB-5",
@@ -3023,7 +3033,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 18
+      "micros": 3
     },
     {
       "id": "USB-6",
@@ -3032,7 +3042,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 2
     },
     {
       "id": "USB-7",
@@ -3041,7 +3051,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 24
+      "micros": 4
     },
     {
       "id": "USB-8",
@@ -3050,7 +3060,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 3
     },
     {
       "id": "USB-9",
@@ -3059,7 +3069,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 63
+      "micros": 11
     },
     {
       "id": "USB-10",
@@ -3068,7 +3078,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 1
     },
     {
       "id": "USB-11",
@@ -3077,7 +3087,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 7
     },
     {
       "id": "USB-12",
@@ -3096,7 +3106,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 2
     },
     {
       "id": "USB-14",
@@ -3105,7 +3115,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 24
+      "micros": 10
     },
     {
       "id": "USB-15",
@@ -3114,7 +3124,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 2
     },
     {
       "id": "USB-16",
@@ -3123,7 +3133,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 1
     },
     {
       "id": "USB-17",
@@ -3132,7 +3142,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 1
     },
     {
       "id": "USB-18",
@@ -3141,7 +3151,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 3
     },
     {
       "id": "USB-19",
@@ -3160,7 +3170,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 283
+      "micros": 82
     },
     {
       "id": "CONN-1",
@@ -3169,7 +3179,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 20
+      "micros": 2
     },
     {
       "id": "CONN-2",
@@ -3178,7 +3188,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 291
+      "micros": 61
     },
     {
       "id": "CONN-3",
@@ -3187,7 +3197,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 12
     },
     {
       "id": "CONN-4",
@@ -3196,7 +3206,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 3
     },
     {
       "id": "CONN-5",
@@ -3205,7 +3215,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 144
+      "micros": 27
     },
     {
       "id": "CONN-6",
@@ -3224,7 +3234,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 1
     },
     {
       "id": "CONN-8",
@@ -3233,7 +3243,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 2
     },
     {
       "id": "CONN-9",
@@ -3242,7 +3252,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 1
     },
     {
       "id": "CONN-10",
@@ -3251,7 +3261,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 24
+      "micros": 4
     },
     {
       "id": "CONN-11",
@@ -3270,7 +3280,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 32
+      "micros": 6
     },
     {
       "id": "CONN-13",
@@ -3299,7 +3309,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 2
     },
     {
       "id": "CONN-16",
@@ -3308,7 +3318,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 2
     },
     {
       "id": "CONN-17",
@@ -3317,7 +3327,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 3
     },
     {
       "id": "CONN-18",
@@ -3326,7 +3336,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 1
     },
     {
       "id": "CONN-19",
@@ -3335,7 +3345,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 36
+      "micros": 6
     },
     {
       "id": "CONN-20",
@@ -3344,7 +3354,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 50
+      "micros": 23
     },
     {
       "id": "CONN-21",
@@ -3363,7 +3373,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 224
+      "micros": 48
     },
     {
       "id": "ANA-2",
@@ -3372,7 +3382,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 503
+      "micros": 130
     },
     {
       "id": "ANA-3",
@@ -3381,7 +3391,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 197
+      "micros": 5
     },
     {
       "id": "ANA-4",
@@ -3390,7 +3400,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 396
+      "micros": 76
     },
     {
       "id": "ANA-5",
@@ -3399,7 +3409,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 3
     },
     {
       "id": "ANA-6",
@@ -3408,7 +3418,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 47
+      "micros": 4
     },
     {
       "id": "ANA-7",
@@ -3417,7 +3427,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 1
     },
     {
       "id": "ANA-8",
@@ -3426,7 +3436,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 4
     },
     {
       "id": "ANA-9",
@@ -3435,7 +3445,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 2
     },
     {
       "id": "ANA-10",
@@ -3444,7 +3454,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 1
     },
     {
       "id": "ANA-11",
@@ -3453,7 +3463,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 2
     },
     {
       "id": "ANA-12",
@@ -3462,7 +3472,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 1
     },
     {
       "id": "ANA-13",
@@ -3471,7 +3481,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 248
+      "micros": 28
     },
     {
       "id": "ANA-14",
@@ -3480,7 +3490,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 341
+      "micros": 87
     },
     {
       "id": "ANA-15",
@@ -3499,7 +3509,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 23
+      "micros": 3
     },
     {
       "id": "ANA-17",
@@ -3508,7 +3518,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 146
+      "micros": 67
     },
     {
       "id": "ANA-18",
@@ -3527,7 +3537,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 1
     },
     {
       "id": "ANA-20",
@@ -3536,7 +3546,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 94
+      "micros": 18
     },
     {
       "id": "ANA-21",
@@ -3545,7 +3555,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 1
     },
     {
       "id": "ANA-22",
@@ -3554,7 +3564,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 387
+      "micros": 93
     },
     {
       "id": "ANA-23",
@@ -3563,7 +3573,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 35
+      "micros": 5
     },
     {
       "id": "ANA-24",
@@ -3586,7 +3596,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 3
     },
     {
       "id": "RATE-1",
@@ -3625,7 +3635,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 71
+      "micros": 14
     },
     {
       "id": "RATE-5",
@@ -3654,7 +3664,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 1
     },
     {
       "id": "RATE-8",
@@ -3692,7 +3702,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 329
+      "micros": 9088
     },
     {
       "id": "RATE-12",
@@ -3701,7 +3711,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 5
     },
     {
       "id": "RATE-13",
@@ -3710,7 +3720,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 1
     },
     {
       "id": "RATE-14",
@@ -3719,7 +3729,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 67
+      "micros": 8
     },
     {
       "id": "RATE-15",
@@ -3748,7 +3758,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 73
+      "micros": 13
     },
     {
       "id": "RATE-18",
@@ -3757,7 +3767,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3320
+      "micros": 57
     },
     {
       "id": "RATE-19",
@@ -3766,7 +3776,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 2
     },
     {
       "id": "RATE-20",
@@ -3775,7 +3785,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1759
+      "micros": 179
     },
     {
       "id": "RATE-21",
@@ -3794,7 +3804,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 1
     },
     {
       "id": "RATE-23",
@@ -3803,7 +3813,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 4
     },
     {
       "id": "RATE-24",
@@ -3812,7 +3822,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 1
     },
     {
       "id": "RATE-25",
@@ -3881,7 +3891,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 81
+      "micros": 11
     },
     {
       "id": "PAS-1",
@@ -3930,7 +3940,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 569
+      "micros": 127
     },
     {
       "id": "PAS-6",
@@ -4126,7 +4136,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 1
     },
     {
       "id": "PAS-26",
@@ -4145,7 +4155,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 76
+      "micros": 25
     },
     {
       "id": "PAS-28",
@@ -4154,7 +4164,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 22
+      "micros": 2
     },
     {
       "id": "PAS-29",
@@ -4163,7 +4173,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 0
     },
     {
       "id": "PAS-30",
@@ -4182,7 +4192,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 0
     },
     {
       "id": "PAS-32",
@@ -4208,7 +4218,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 31
+      "micros": 3
     },
     {
       "id": "PAS-35",
@@ -4227,7 +4237,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 20
+      "micros": 3
     },
     {
       "id": "PAS-37",
@@ -4243,7 +4253,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 1
     },
     {
       "id": "PAS-39",
@@ -4282,7 +4292,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 35
+      "micros": 5
     },
     {
       "id": "DBG-1",
@@ -4291,7 +4301,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 5066
+      "micros": 224
     },
     {
       "id": "DBG-2",
@@ -4300,7 +4310,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 379
+      "micros": 38
     },
     {
       "id": "DBG-3",
@@ -4309,7 +4319,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 248
+      "micros": 22
     },
     {
       "id": "DBG-4",
@@ -4318,7 +4328,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 160
+      "micros": 53
     },
     {
       "id": "DBG-5",
@@ -4327,7 +4337,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 267
+      "micros": 57
     },
     {
       "id": "DBG-6",
@@ -4336,7 +4346,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 67
+      "micros": 15
     },
     {
       "id": "DBG-7",
@@ -4345,7 +4355,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 3479
+      "micros": 120
     },
     {
       "id": "DBG-8",
@@ -4354,7 +4364,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 454
+      "micros": 104
     },
     {
       "id": "DBG-9",
@@ -4363,7 +4373,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 1
     },
     {
       "id": "DBG-10",
@@ -4372,7 +4382,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 187
+      "micros": 52
     },
     {
       "id": "DBG-11",
@@ -4381,7 +4391,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 427
+      "micros": 1580
     },
     {
       "id": "DBG-12",
@@ -4397,7 +4407,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 52
+      "micros": 15
     },
     {
       "id": "DBG-14",
@@ -4406,7 +4416,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 202
+      "micros": 42
     },
     {
       "id": "DBG-15",
@@ -4415,7 +4425,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 0
     },
     {
       "id": "DBG-16",
@@ -4424,7 +4434,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 23
+      "micros": 4
     },
     {
       "id": "DBG-17",
@@ -4433,7 +4443,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 350
+      "micros": 75
     },
     {
       "id": "DBG-18",
@@ -4442,7 +4452,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 14,
-      "micros": 971
+      "micros": 3907
     },
     {
       "id": "DBG-19",
@@ -4451,7 +4461,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 8391
+      "micros": 6663
     },
     {
       "id": "DBG-20",
@@ -4470,7 +4480,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5828
+      "micros": 6060
     },
     {
       "id": "DBG-22",
@@ -4479,7 +4489,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2147
+      "micros": 339
     },
     {
       "id": "DBG-23",
@@ -4488,7 +4498,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 234
+      "micros": 25
     },
     {
       "id": "DBG-24",
@@ -4504,7 +4514,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 2020
+      "micros": 7175
     },
     {
       "id": "TEST-2",
@@ -4513,7 +4523,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 102
+      "micros": 21
     },
     {
       "id": "TEST-3",
@@ -4532,7 +4542,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 106
+      "micros": 38
     },
     {
       "id": "TEST-5",
@@ -4541,7 +4551,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 28,
-      "micros": 14478
+      "micros": 419
     },
     {
       "id": "TEST-6",
@@ -4550,7 +4560,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 192
+      "micros": 27
     },
     {
       "id": "TEST-7",
@@ -4559,7 +4569,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 67
+      "micros": 7
     },
     {
       "id": "TEST-8",
@@ -4608,7 +4618,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 1632
+      "micros": 138
     },
     {
       "id": "BOM-2",
@@ -4627,7 +4637,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 457
+      "micros": 78
     },
     {
       "id": "BOM-4",
@@ -4636,7 +4646,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 350
+      "micros": 5608
     },
     {
       "id": "BOM-5",
@@ -4645,7 +4655,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6706
+      "micros": 1736
     },
     {
       "id": "BOM-6",
@@ -4654,7 +4664,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 625
+      "micros": 207
     },
     {
       "id": "BOM-7",
@@ -4670,7 +4680,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 42
+      "micros": 56
     },
     {
       "id": "BOM-9",
@@ -4679,7 +4689,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 644
+      "micros": 294
     },
     {
       "id": "BOM-10",
@@ -4688,7 +4698,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 73
+      "micros": 17
     },
     {
       "id": "BOM-11",
@@ -4697,7 +4707,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 28
+      "micros": 5
     },
     {
       "id": "BOM-12",
@@ -4716,7 +4726,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 9
     },
     {
       "id": "BOM-14",
@@ -4725,7 +4735,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 8554
+      "micros": 317
     },
     {
       "id": "BOM-15",
@@ -4744,7 +4754,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 554
+      "micros": 102
     },
     {
       "id": "BOM-17",
@@ -4753,7 +4763,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 190
+      "micros": 27
     },
     {
       "id": "BOM-18",
@@ -4769,7 +4779,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1004
+      "micros": 3673
     },
     {
       "id": "BOM-20",
@@ -4798,7 +4808,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 261
+      "micros": 53
     },
     {
       "id": "BOM-23",
@@ -4807,7 +4817,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 237
+      "micros": 46
     },
     {
       "id": "NAME-1",
@@ -4816,7 +4826,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 210
+      "micros": 35
     },
     {
       "id": "NAME-2",
@@ -4825,7 +4835,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2893
+      "micros": 30
     },
     {
       "id": "NAME-3",
@@ -4834,7 +4844,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9275
+      "micros": 85
     },
     {
       "id": "NAME-4",
@@ -4843,7 +4853,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 113
+      "micros": 17
     },
     {
       "id": "NAME-5",
@@ -4852,7 +4862,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 340
+      "micros": 58
     },
     {
       "id": "NAME-6",
@@ -4861,7 +4871,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 208
+      "micros": 19
     },
     {
       "id": "NAME-7",
@@ -4870,7 +4880,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 7924
+      "micros": 651
     },
     {
       "id": "NAME-8",
@@ -4879,7 +4889,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 231
+      "micros": 22
     },
     {
       "id": "NAME-9",
@@ -4888,7 +4898,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 164
+      "micros": 4232
     },
     {
       "id": "NAME-10",
@@ -4897,7 +4907,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 129
+      "micros": 33
     },
     {
       "id": "NAME-11",
@@ -4906,7 +4916,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 330
+      "micros": 57
     },
     {
       "id": "NAME-12",
@@ -4915,7 +4925,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 101
+      "micros": 27
     },
     {
       "id": "NAME-13",
@@ -4924,7 +4934,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 86
+      "micros": 6588
     },
     {
       "id": "DRAW-1",
@@ -4933,7 +4943,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 527
+      "micros": 120
     },
     {
       "id": "DRAW-2",
@@ -4942,7 +4952,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 60
+      "micros": 19
     },
     {
       "id": "DRAW-3",
@@ -4951,7 +4961,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 333
+      "micros": 86
     },
     {
       "id": "DRAW-4",
@@ -4960,7 +4970,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8829
+      "micros": 704
     },
     {
       "id": "DRAW-5",
@@ -4969,7 +4979,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 20
+      "micros": 13
     },
     {
       "id": "DRAW-6",
@@ -4978,7 +4988,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7440
+      "micros": 4294
     },
     {
       "id": "DRAW-7",
@@ -4987,7 +4997,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 12739
+      "micros": 4531
     },
     {
       "id": "DRAW-8",
@@ -4996,7 +5006,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 92
+      "micros": 27
     },
     {
       "id": "DRAW-9",
@@ -5005,7 +5015,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 16845
+      "micros": 1161
     },
     {
       "id": "DRAW-10",
@@ -5014,7 +5024,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 849
+      "micros": 2717
     },
     {
       "id": "DRAW-11",
@@ -5023,7 +5033,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 38
+      "micros": 15
     },
     {
       "id": "DRAW-12",
@@ -5032,7 +5042,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 530
+      "micros": 106
     },
     {
       "id": "DRAW-13",
@@ -5041,7 +5051,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 32
+      "micros": 9
     },
     {
       "id": "DRAW-14",
@@ -5050,7 +5060,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 833
+      "micros": 329
     },
     {
       "id": "DRAW-15",
@@ -5059,7 +5069,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 153
+      "micros": 179
     },
     {
       "id": "DRAW-16",
@@ -5068,7 +5078,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 324
+      "micros": 64
     },
     {
       "id": "DRAW-17",
@@ -5077,7 +5087,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 94
+      "micros": 44
     },
     {
       "id": "DRAW-18",
@@ -5086,7 +5096,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 21
     },
     {
       "id": "DRAW-19",
@@ -5095,7 +5105,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 6,
-      "micros": 107
+      "micros": 41
     },
     {
       "id": "DRAW-20",
@@ -5104,7 +5114,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 1
     },
     {
       "id": "DRAW-21",
@@ -5113,7 +5123,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 4,
-      "micros": 90
+      "micros": 46
     },
     {
       "id": "DRAW-22",
@@ -5122,7 +5132,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 53
+      "micros": 10
     },
     {
       "id": "DRAW-23",
@@ -5131,7 +5141,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 513
+      "micros": 84
     },
     {
       "id": "DRAW-24",
@@ -5140,7 +5150,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6532
+      "micros": 184
     },
     {
       "id": "DRAW-25",
@@ -5149,7 +5159,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 102
+      "micros": 17
     },
     {
       "id": "DRAW-26",
@@ -5158,7 +5168,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 76
+      "micros": 40
     },
     {
       "id": "DRAW-27",
@@ -5177,7 +5187,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 583
+      "micros": 89
     },
     {
       "id": "DRAW-29",
@@ -5186,7 +5196,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9920
+      "micros": 5931
     },
     {
       "id": "DRAW-30",
@@ -5195,7 +5205,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8161
+      "micros": 127
     },
     {
       "id": "DRAW-31",
@@ -5204,7 +5214,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 1,
-      "micros": 20301
+      "micros": 13326
     },
     {
       "id": "DRAW-32",
@@ -5213,7 +5223,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 137
+      "micros": 30
     },
     {
       "id": "DRAW-33",
@@ -5222,7 +5232,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 4
     },
     {
       "id": "DRAW-34",
@@ -5231,7 +5241,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 4,
-      "micros": 23422
+      "micros": 2209
     },
     {
       "id": "DRAW-35",
@@ -5240,7 +5250,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 71
+      "micros": 29
     },
     {
       "id": "DRAW-36",
@@ -5249,7 +5259,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 30221
+      "micros": 2901
     },
     {
       "id": "DRAW-37",
@@ -5258,7 +5268,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 133
+      "micros": 33
     },
     {
       "id": "DRAW-38",
@@ -5267,7 +5277,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 44
+      "micros": 8
     },
     {
       "id": "DRAW-40",
@@ -5276,7 +5286,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 2,
-      "micros": 942233
+      "micros": 154330
     },
     {
       "id": "DRAW-39",
@@ -5285,7 +5295,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 36134
+      "micros": 5162
     },
     {
       "id": "DRAW-41",
@@ -5294,7 +5304,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8416
+      "micros": 604
     },
     {
       "id": "DRAW-42",
@@ -5313,7 +5323,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 280
+      "micros": 83
     },
     {
       "id": "DRAW-44",
@@ -5322,7 +5332,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 291
+      "micros": 91
     },
     {
       "id": "DRAW-45",
@@ -5331,7 +5341,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 257
+      "micros": 75
     },
     {
       "id": "DRAW-46",
@@ -5340,7 +5350,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 3
     },
     {
       "id": "DRAW-47",
@@ -5349,7 +5359,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 46
+      "micros": 16
     },
     {
       "id": "DRAW-48",
@@ -5358,7 +5368,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 146
+      "micros": 38
     },
     {
       "id": "DRAW-49",
@@ -5367,7 +5377,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1868
+      "micros": 177
     },
     {
       "id": "DRAW-50",
@@ -5386,7 +5396,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 20
+      "micros": 4
     },
     {
       "id": "DRAW-52",
@@ -5395,7 +5405,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 747
+      "micros": 3146
     },
     {
       "id": "DRAW-53",
@@ -5404,7 +5414,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 393
+      "micros": 131
     },
     {
       "id": "DRAW-54",
@@ -5413,7 +5423,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4604
+      "micros": 478
     },
     {
       "id": "DRAW-56",
@@ -5422,7 +5432,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 2,
-      "micros": 29880
+      "micros": 5471
     },
     {
       "id": "DRAW-57",
@@ -5431,7 +5441,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9136
+      "micros": 624
     },
     {
       "id": "DRAW-58",
@@ -5440,7 +5450,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 19907
+      "micros": 6142
     },
     {
       "id": "DRAW-59",
@@ -5449,7 +5459,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 2
     },
     {
       "id": "LIB-1",
@@ -5458,7 +5468,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 239
+      "micros": 63
     },
     {
       "id": "LIB-2",
@@ -5467,7 +5477,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 107
+      "micros": 18
     },
     {
       "id": "LIB-3",
@@ -5476,7 +5486,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 46
+      "micros": 8
     },
     {
       "id": "LIB-4",
@@ -5485,7 +5495,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8833
+      "micros": 624
     },
     {
       "id": "LIB-5",
@@ -5494,7 +5504,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 953
+      "micros": 336
     },
     {
       "id": "LIB-6",
@@ -5503,7 +5513,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 331
+      "micros": 47
     },
     {
       "id": "LIB-7",
@@ -5512,7 +5522,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 76
+      "micros": 8
     },
     {
       "id": "LIB-8",
@@ -5521,7 +5531,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 55
+      "micros": 9
     },
     {
       "id": "LIB-9",
@@ -5530,7 +5540,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 4
     },
     {
       "id": "LIB-10",
@@ -5539,7 +5549,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 11531
+      "micros": 495
     },
     {
       "id": "LIB-11",
@@ -5548,7 +5558,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 28
+      "micros": 4
     },
     {
       "id": "LIB-12",
@@ -5557,7 +5567,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 40
+      "micros": 6
     },
     {
       "id": "LIB-13",
@@ -5566,7 +5576,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 484
+      "micros": 277
     },
     {
       "id": "LIB-14",
@@ -5575,7 +5585,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 2
     },
     {
       "id": "LIB-15",
@@ -5584,7 +5594,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 771
+      "micros": 103
     },
     {
       "id": "LIB-16",
@@ -5593,7 +5603,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 322
+      "micros": 112
     },
     {
       "id": "LIB-17",
@@ -5612,7 +5622,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 28
+      "micros": 5
     },
     {
       "id": "LIB-19",
@@ -5621,7 +5631,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 4
     },
     {
       "id": "LIB-20",
@@ -5630,7 +5640,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 3
     },
     {
       "id": "LIB-21",
@@ -5679,7 +5689,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 5
     },
     {
       "id": "LIB-26",
@@ -5698,7 +5708,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 3
     },
     {
       "id": "LIB-28",
@@ -5707,7 +5717,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 6
     },
     {
       "id": "LIB-29",
@@ -5716,7 +5726,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 35
+      "micros": 4
     },
     {
       "id": "LIB-30",
@@ -5732,7 +5742,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6053
+      "micros": 4
     },
     {
       "id": "LAY-1",
@@ -5741,7 +5751,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 55
+      "micros": 3
     },
     {
       "id": "LAY-2",
@@ -5764,7 +5774,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 72
+      "micros": 7
     },
     {
       "id": "LAY-5",
@@ -5783,7 +5793,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 1
     },
     {
       "id": "LAY-7",
@@ -5792,7 +5802,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 2
     },
     {
       "id": "LAY-8",
@@ -5821,7 +5831,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 2
     },
     {
       "id": "LAY-11",
@@ -5840,7 +5850,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 1
     },
     {
       "id": "LAY-13",
@@ -5849,7 +5859,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 22
+      "micros": 3
     },
     {
       "id": "LAY-14",
@@ -5868,7 +5878,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 0
     },
     {
       "id": "LAY-16",
@@ -5887,7 +5897,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 37
+      "micros": 6
     },
     {
       "id": "LAY-18",
@@ -5896,7 +5906,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 151
+      "micros": 55
     },
     {
       "id": "LAY-19",
@@ -5912,7 +5922,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 1
     },
     {
       "id": "LAY-21",
@@ -5921,7 +5931,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 0
     },
     {
       "id": "LAY-22",
@@ -5939,7 +5949,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 34
+      "micros": 5
     },
     {
       "id": "LAY-24",
@@ -6063,7 +6073,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC has loads (U201, U202, U203, U204, U301, U302, U601 and U602) but no source: no regulator, connector, switch or series part brings power to it",
       "facts": [],
       "fingerprint": "RAIL-5:net VCC",
@@ -6186,7 +6195,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC2_3V3 has loads (U405) but no source: no regulator, connector, switch or series part brings power to it",
       "facts": [],
       "fingerprint": "RAIL-5:net VCC2_3V3",
@@ -6249,7 +6257,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC_1V2 has loads (U404 and U407) but no source: no regulator, connector, switch or series part brings power to it",
       "facts": [],
       "fingerprint": "RAIL-5:net VCC_1V2",
@@ -6322,7 +6329,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC_1V8 has loads (U406 and U506) but no source: no regulator, connector, switch or series part brings power to it",
       "facts": [],
       "fingerprint": "RAIL-5:net VCC_1V8",
@@ -6455,7 +6461,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC_3V3 has loads (U401, U402, U403, U404, U408, U501, U502 and U503) but no source: no regulator, connector, switch or series part brings power to it",
       "facts": [],
       "fingerprint": "RAIL-5:net VCC_3V3",
@@ -6566,7 +6571,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U201.1 BOOT0 is open: it floats while the chip reads it at reset, and a high level does not start the flash",
       "facts": [
         {
@@ -6614,7 +6618,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U301.1 BOOT0 is open: it floats while the chip reads it at reset, and a high level does not start the flash",
       "facts": [
         {
@@ -6662,7 +6665,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U401.1 BOOT0 is open: it floats while the chip reads it at reset, and a high level does not start the flash",
       "facts": [
         {
@@ -6710,7 +6712,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U501.1 BOOT0 is open: it floats while the chip reads it at reset, and a high level does not start the flash",
       "facts": [
         {
@@ -6758,7 +6759,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U601.1 BOOT0 is open: it floats while the chip reads it at reset, and a high level does not start the flash",
       "facts": [
         {
@@ -6816,7 +6816,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C no pull-ups/I2C1: no pull-ups on SCL and SDA",
       "facts": [],
       "fingerprint": "I2C-1:net /C20: I2C no pull-ups/SCL1|net /C20: I2C no pull-ups/SDA1",
@@ -6917,7 +6916,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C no pull-ups/I2C2: pull-ups R202 and R201 meet on /C20: I2C no pull-ups/I2C1_EN, which reaches no rail",
       "facts": [],
       "fingerprint": "I2C-3:net /C20: I2C no pull-ups/I2C1_EN|net /C20: I2C no pull-ups/SCL2|net /C20: I2C no pull-ups/SDA2|part R201|part R202",
@@ -7028,7 +7026,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C no pull-ups/I2C3: pull-ups R204 and R203 meet on /C20: I2C no pull-ups/I2C3_P, which reaches no rail",
       "facts": [],
       "fingerprint": "I2C-3:net /C20: I2C no pull-ups/I2C3_P|net /C20: I2C no pull-ups/SCL3|net /C20: I2C no pull-ups/SDA3|part R203|part R204",
@@ -7139,7 +7136,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C22: I2C Segments/I2C2_3V3: pull-ups R404 and R402 go to /C22: I2C Segments/SDA2_EN, which is no rail: the bus works only once something drives it high",
       "facts": [],
       "fingerprint": "I2C-4:net /C22: I2C Segments/SCL2_3V3|net /C22: I2C Segments/SDA2_3V3|net /C22: I2C Segments/SDA2_EN|part R402|part R404",
@@ -7292,7 +7288,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC feeds 11 power pins of U201, U202, U203, U204, U301, U302, U601 and U602 and has no capacitor to a ground",
       "facts": [],
       "fingerprint": "DEC-1:net VCC",
@@ -7413,7 +7408,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC2_3V3 feeds 1 power pin of U405 and has no capacitor to a ground",
       "facts": [],
       "fingerprint": "DEC-1:net VCC2_3V3",
@@ -7474,7 +7468,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC_1V2 feeds 2 power pins of U404 and U407 and has no capacitor to a ground",
       "facts": [],
       "fingerprint": "DEC-1:net VCC_1V2",
@@ -7545,7 +7538,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC_1V8 feeds 2 power pins of U406 and U506 and has no capacitor to a ground",
       "facts": [],
       "fingerprint": "DEC-1:net VCC_1V8",
@@ -7676,7 +7668,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC_3V3 feeds 10 power pins of U401, U402, U403, U404, U408, U501, U502 and U503 and has no capacitor to a ground",
       "facts": [],
       "fingerprint": "DEC-1:net VCC_3V3",
@@ -7815,7 +7806,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "2 nets reach one pin only: /C20: I2C no pull-ups/I2C2_EN (U201.7), /C20: I2C no pull-ups/I2C4_EN (U201.6): labels without a partner, or misspelled ones",
       "facts": [],
       "fingerprint": "WIRE-1:net /C20: I2C no pull-ups/I2C2_EN|net /C20: I2C no pull-ups/I2C4_EN|pin U201.6|pin U201.7",
@@ -7879,7 +7869,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C no pull-ups/I2C3_EN reaches one pin only (R205.1): a label without a partner, or a misspelled one",
       "facts": [],
       "fingerprint": "WIRE-1:net /C20: I2C no pull-ups/I2C3_EN|pin R205.1",
@@ -7955,7 +7944,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "2 nets reach one pin only: /C22: I2C Segments/SCL_NOT_I2C (U401.6), /C22: I2C Segments/SDATA_SMTH_ELSE (U401.7): labels without a partner, or misspelled ones",
       "facts": [],
       "fingerprint": "WIRE-1:net /C22: I2C Segments/SCL_NOT_I2C|net /C22: I2C Segments/SDATA_SMTH_ELSE|pin U401.6|pin U401.7",
@@ -8119,7 +8107,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U201.2 (PF0), U201.3 (PF1), U201.8 (PA2), U201.9 (PA3), U201.10 (PA4), U201.11 (PA5), U201.12 (PA6), U201.13 (PA7), U201.14 (PB1), U201.19 (PA13) and U201.20 (PA14) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U201|pin U201.10|pin U201.11|pin U201.12|pin U201.13|pin U201.14|pin U201.19|pin U201.2|pin U201.20|pin U201.3|pin U201.8|pin U201.9",
@@ -8199,7 +8186,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U202.1 (IO0), U202.2 (IO1), U202.3 (IO2) and U202.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U202|pin U202.1|pin U202.2|pin U202.3|pin U202.5",
@@ -8279,7 +8265,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U203.1 (IO0), U203.2 (IO1), U203.3 (IO2) and U203.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U203|pin U203.1|pin U203.2|pin U203.3|pin U203.5",
@@ -8359,7 +8344,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U204.1 (IO0), U204.2 (IO1), U204.3 (IO2) and U204.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U204|pin U204.1|pin U204.2|pin U204.3|pin U204.5",
@@ -8529,7 +8513,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U301.2 (PF0), U301.3 (PF1), U301.6 (PA0), U301.7 (PA1), U301.8 (PA2), U301.9 (PA3), U301.10 (PA4), U301.11 (PA5), U301.12 (PA6), U301.13 (PA7), U301.14 (PB1), U301.19 (PA13) and U301.20 (PA14) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U301|pin U301.10|pin U301.11|pin U301.12|pin U301.13|pin U301.14|pin U301.19|pin U301.2|pin U301.20|pin U301.3|pin U301.6|pin U301.7|pin U301.8|pin U301.9",
@@ -8609,7 +8592,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U302.1 (IO0), U302.2 (IO1), U302.3 (IO2) and U302.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U302|pin U302.1|pin U302.2|pin U302.3|pin U302.5",
@@ -8729,7 +8711,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U401.2 (PF0), U401.3 (PF1), U401.8 (PA2), U401.9 (PA3), U401.10 (PA4), U401.11 (PA5), U401.13 (PA7) and U401.14 (PB1) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U401|pin U401.10|pin U401.11|pin U401.13|pin U401.14|pin U401.2|pin U401.3|pin U401.8|pin U401.9",
@@ -8809,7 +8790,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U402.1 (IO0), U402.2 (IO1), U402.3 (IO2) and U402.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U402|pin U402.1|pin U402.2|pin U402.3|pin U402.5",
@@ -8889,7 +8869,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U403.1 (IO0), U403.2 (IO1), U403.3 (IO2) and U403.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U403|pin U403.1|pin U403.2|pin U403.3|pin U403.5",
@@ -8969,7 +8948,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U405.1 (IO0), U405.2 (IO1), U405.3 (IO2) and U405.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U405|pin U405.1|pin U405.2|pin U405.3|pin U405.5",
@@ -9049,7 +9027,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U406.1 (IO0), U406.2 (IO1), U406.3 (IO2) and U406.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U406|pin U406.1|pin U406.2|pin U406.3|pin U406.5",
@@ -9129,7 +9106,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U407.1 (IO0), U407.2 (IO1), U407.3 (IO2) and U407.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U407|pin U407.1|pin U407.2|pin U407.3|pin U407.5",
@@ -9209,7 +9185,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U408.1 (IO0), U408.2 (IO1), U408.3 (IO2) and U408.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U408|pin U408.1|pin U408.2|pin U408.3|pin U408.5",
@@ -9379,7 +9354,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U501.2 (PF0), U501.3 (PF1), U501.6 (PA0), U501.7 (PA1), U501.8 (PA2), U501.9 (PA3), U501.10 (PA4), U501.11 (PA5), U501.12 (PA6), U501.13 (PA7), U501.14 (PB1), U501.19 (PA13) and U501.20 (PA14) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U501|pin U501.10|pin U501.11|pin U501.12|pin U501.13|pin U501.14|pin U501.19|pin U501.2|pin U501.20|pin U501.3|pin U501.6|pin U501.7|pin U501.8|pin U501.9",
@@ -9459,7 +9433,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U502.1 (IO0), U502.2 (IO1), U502.3 (IO2) and U502.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U502|pin U502.1|pin U502.2|pin U502.3|pin U502.5",
@@ -9539,7 +9512,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U503.1 (IO0), U503.2 (IO1), U503.3 (IO2) and U503.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U503|pin U503.1|pin U503.2|pin U503.3|pin U503.5",
@@ -9619,7 +9591,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U506.1 (IO0), U506.2 (IO1), U506.3 (IO2) and U506.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U506|pin U506.1|pin U506.2|pin U506.3|pin U506.5",
@@ -9789,7 +9760,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U601.2 (PF0), U601.3 (PF1), U601.6 (PA0), U601.7 (PA1), U601.8 (PA2), U601.9 (PA3), U601.10 (PA4), U601.11 (PA5), U601.12 (PA6), U601.13 (PA7), U601.14 (PB1), U601.19 (PA13) and U601.20 (PA14) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U601|pin U601.10|pin U601.11|pin U601.12|pin U601.13|pin U601.14|pin U601.19|pin U601.2|pin U601.20|pin U601.3|pin U601.6|pin U601.7|pin U601.8|pin U601.9",
@@ -9869,7 +9839,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U602.1 (IO0), U602.2 (IO1), U602.3 (IO2) and U602.5 (IO3) have no connection and no no-connect flag: left open on purpose, or forgotten",
       "facts": [],
       "fingerprint": "WIRE-8:part U602|pin U602.1|pin U602.2|pin U602.3|pin U602.5",
@@ -9929,7 +9898,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U404 is supplied from 2 rails (VCC_1V2, VCC_3V3) and nothing says which supply its signal pins follow",
       "facts": [],
       "fingerprint": "LVL-7:net VCC_1V2|net VCC_3V3|part U404",
@@ -9977,7 +9945,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U201.1 (BOOT0) on unconnected-(U201-BOOT0-Pad1): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U201-BOOT0-Pad1)|pin U201.1",
@@ -10030,7 +9997,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U201.4 (NRST) on unconnected-(U201-NRST-Pad4): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U201-NRST-Pad4)|pin U201.4",
@@ -10083,7 +10049,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U301.1 (BOOT0) on unconnected-(U301-BOOT0-Pad1): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U301-BOOT0-Pad1)|pin U301.1",
@@ -10136,7 +10101,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U301.4 (NRST) on unconnected-(U301-NRST-Pad4): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U301-NRST-Pad4)|pin U301.4",
@@ -10189,7 +10153,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U401.1 (BOOT0) on unconnected-(U401-BOOT0-Pad1): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U401-BOOT0-Pad1)|pin U401.1",
@@ -10242,7 +10205,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U401.4 (NRST) on unconnected-(U401-NRST-Pad4): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U401-NRST-Pad4)|pin U401.4",
@@ -10295,7 +10257,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U404.8 (EN) on unconnected-(U404-EN-Pad8): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U404-EN-Pad8)|pin U404.8",
@@ -10343,7 +10304,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U501.1 (BOOT0) on unconnected-(U501-BOOT0-Pad1): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U501-BOOT0-Pad1)|pin U501.1",
@@ -10396,7 +10356,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U501.4 (NRST) on unconnected-(U501-NRST-Pad4): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U501-NRST-Pad4)|pin U501.4",
@@ -10449,7 +10408,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U601.1 (BOOT0) on unconnected-(U601-BOOT0-Pad1): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U601-BOOT0-Pad1)|pin U601.1",
@@ -10502,7 +10460,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U601.4 (NRST) on unconnected-(U601-NRST-Pad4): nothing drives the net, the input floats",
       "facts": [],
       "fingerprint": "IO-1:net unconnected-(U601-NRST-Pad4)|pin U601.4",
@@ -10555,7 +10512,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U201.4 (NRST) on unconnected-(U201-NRST-Pad4): an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset",
       "facts": [],
       "fingerprint": "CLK-5:net unconnected-(U201-NRST-Pad4)|pin U201.4",
@@ -10603,7 +10559,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U301.4 (NRST) on unconnected-(U301-NRST-Pad4): an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset",
       "facts": [],
       "fingerprint": "CLK-5:net unconnected-(U301-NRST-Pad4)|pin U301.4",
@@ -10651,7 +10606,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U401.4 (NRST) on unconnected-(U401-NRST-Pad4): an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset",
       "facts": [],
       "fingerprint": "CLK-5:net unconnected-(U401-NRST-Pad4)|pin U401.4",
@@ -10699,7 +10653,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U501.4 (NRST) on unconnected-(U501-NRST-Pad4): an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset",
       "facts": [],
       "fingerprint": "CLK-5:net unconnected-(U501-NRST-Pad4)|pin U501.4",
@@ -10747,7 +10700,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U601.4 (NRST) on unconnected-(U601-NRST-Pad4): an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset",
       "facts": [],
       "fingerprint": "CLK-5:net unconnected-(U601-NRST-Pad4)|pin U601.4",
@@ -10795,7 +10747,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U201.4 (NRST) on unconnected-(U201-NRST-Pad4): an active-low reset with no capacitor to ground; noise, ESD and slow supply ramps reach it unfiltered",
       "facts": [],
       "fingerprint": "CLK-7:net unconnected-(U201-NRST-Pad4)|pin U201.4",
@@ -10843,7 +10794,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U301.4 (NRST) on unconnected-(U301-NRST-Pad4): an active-low reset with no capacitor to ground; noise, ESD and slow supply ramps reach it unfiltered",
       "facts": [],
       "fingerprint": "CLK-7:net unconnected-(U301-NRST-Pad4)|pin U301.4",
@@ -10891,7 +10841,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U401.4 (NRST) on unconnected-(U401-NRST-Pad4): an active-low reset with no capacitor to ground; noise, ESD and slow supply ramps reach it unfiltered",
       "facts": [],
       "fingerprint": "CLK-7:net unconnected-(U401-NRST-Pad4)|pin U401.4",
@@ -10939,7 +10888,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U501.4 (NRST) on unconnected-(U501-NRST-Pad4): an active-low reset with no capacitor to ground; noise, ESD and slow supply ramps reach it unfiltered",
       "facts": [],
       "fingerprint": "CLK-7:net unconnected-(U501-NRST-Pad4)|pin U501.4",
@@ -10987,7 +10935,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U601.4 (NRST) on unconnected-(U601-NRST-Pad4): an active-low reset with no capacitor to ground; noise, ESD and slow supply ramps reach it unfiltered",
       "facts": [],
       "fingerprint": "CLK-7:net unconnected-(U601-NRST-Pad4)|pin U601.4",
@@ -11087,7 +11034,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C107: I2C multiple pull-ups/I2C1_1V8: R509, R510, R511 pull up besides the pair R507 and R508",
       "facts": [],
       "fingerprint": "I2C-2:net /C107: I2C multiple pull-ups/SCL1_1V8|net /C107: I2C multiple pull-ups/SDA1_1V8|part R509|part R510|part R511",
@@ -11273,7 +11219,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C107: I2C multiple pull-ups/I2C1_3V3 and /C107: I2C multiple pull-ups/I2C_U7: 2 pull-up pairs on one segment (R501, R503, R504, R502)",
       "facts": [],
       "fingerprint": "I2C-2:net /C107: I2C multiple pull-ups/SCL1_3V3|net /C107: I2C multiple pull-ups/SCL_U7|net /C107: I2C multiple pull-ups/SDA1_3V3|net /C107: I2C multiple pull-ups/SDA_U7|part R501|part R502|part R503|part R504",
@@ -11440,7 +11385,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C22: I2C Segments/I2C1_3V3 and /C22: I2C Segments/I2C_U7 and /C22: I2C Segments/I2C1_3V3_to_U408: 2 pull-up pairs on one segment (R401, R403, R416, R415)",
       "facts": [],
       "fingerprint": "I2C-2:net /C22: I2C Segments/SCL1_3V3|net /C22: I2C Segments/SDA1_3V3|net /C22: I2C Segments/UNM1|net /C22: I2C Segments/UNM2|part R401|part R403|part R415|part R416",
@@ -11587,7 +11531,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C22: I2C Segments/I2C1_3V3 to /C22: I2C Segments/I2C1_3V3_to_U408: tie R414/R413 is 1 kΩ, over 100 Ω",
       "facts": [
         {
@@ -11724,7 +11667,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C non standard pull-ups/I2C: pull-up R301 1 kΩ, R302 1 kΩ outside 2.2 kΩ..10 kΩ",
       "facts": [
         {
@@ -11861,7 +11803,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C non equal pull-ups/I2C: SCL pull-up R601 is 3 kΩ, SDA pull-up R602 is 3.3 kΩ",
       "facts": [
         {
@@ -11969,7 +11910,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "debug header J401 has no pin on a supply of U401: the probe gets no VTref to see the target's power and level",
       "facts": [],
       "fingerprint": "DBG-19:part J401|part U401",
@@ -12375,7 +12315,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "no passive has an MPN: 36 parts in the BOM leave the choice to the assembler (resistor 0: R405, R406, R505 and R506; resistor 0R: R205; resistor 10K: R401, R402, R403, R404, R501, R502, R503 and R504; resistor 10R: R413; resistor 1K: R301, R302 and R414; resistor 2K2: R407 and R408; resistor 3K0: R601; resistor 3K3: R201, R202, R203, R204, R409, R411, R507, R508, R509, R510, R511 and R602; resistor 4K7: R410, R412, R415 and R416)",
       "facts": [
         {
@@ -12774,7 +12713,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "J401 (header connector) is fitted without an MPN",
       "facts": [],
       "fingerprint": "BOM-14:part J401",
@@ -12862,7 +12800,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "Q401, Q402, Q403, Q404, Q503 and Q504 (N-channel MOSFET BSS138) are fitted without an MPN",
       "facts": [],
       "fingerprint": "BOM-14:part Q401|part Q402|part Q403|part Q404|part Q503|part Q504",
@@ -12985,7 +12922,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U201, U301, U401, U501 and U601 (MCU STM32F030F4Px) are fitted without an MPN",
       "facts": [],
       "fingerprint": "BOM-14:part U201|part U301|part U401|part U501|part U601",
@@ -13189,7 +13125,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U202, U203, U204, U302, U402, U403, U405, U406, U407, U408, U502, U503, U506 and U602 (IC PCA9536DP) are fitted without an MPN",
       "facts": [],
       "fingerprint": "BOM-14:part U202|part U203|part U204|part U302|part U402|part U403|part U405|part U406|part U407|part U408|part U502|part U503|part U506|part U602",
@@ -13344,7 +13279,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U404 (pass-FET translator PCA9306) is fitted without an MPN",
       "facts": [],
       "fingerprint": "BOM-14:part U404",
@@ -13424,7 +13358,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "R507 joins other parts of its net on this sheet by name, where a wire would do: SCL1_1V8 to U506",
       "facts": [],
       "fingerprint": "DRAW-56:item R507 body|part R507|sheet /C107: I2C multiple pull-ups/@a66a1be4",
@@ -13548,7 +13481,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "R510 joins other parts of its net on this sheet by name, where a wire would do: SDA1_1V8 to R508",
       "facts": [],
       "fingerprint": "DRAW-56:item R510 body|part R510|sheet /C107: I2C multiple pull-ups/@0618a10d",
@@ -13744,7 +13676,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "analog supply U401.5 (VDDA) and U501.5 (VDDA) on VCC_3V3 shares VCC_3V3 with the digital supply pins of U401, U402, U403, U404, U408, U501, U502 and U503 on the same net: no ferrite, RC or regulator filters it",
       "facts": [],
       "fingerprint": "RAIL-19:net VCC_3V3|pin U401.5|pin U501.5",
@@ -13963,7 +13894,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "analog supply U201.5 (VDDA), U301.5 (VDDA) and U601.5 (VDDA) on VCC shares VCC with the digital supply pins of U201, U202, U203, U204, U301, U302, U601 and U602 on the same net: no ferrite, RC or regulator filters it",
       "facts": [],
       "fingerprint": "RAIL-19:net VCC|pin U201.5|pin U301.5|pin U601.5",
@@ -14089,7 +14019,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SCL2_3V3 goes straight from J401.2 (Pin_2) to U401.19 (PA13) with nothing in series: a fault on the cable drives the pin's clamp diodes",
       "facts": [],
       "fingerprint": "CONN-2:net /C22: I2C Segments/SCL2_3V3|pin J401.2|pin U401.19",
@@ -14164,7 +14093,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SDA2_3V3 goes straight from J401.1 (Pin_1) to U401.20 (PA14) with nothing in series: a fault on the cable drives the pin's clamp diodes",
       "facts": [],
       "fingerprint": "CONN-2:net /C22: I2C Segments/SDA2_3V3|pin J401.1|pin U401.20",
@@ -14259,7 +14187,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "no LED on the board of U201, U301, U401, U501 and U601: nothing shows that the firmware runs",
       "facts": [],
       "fingerprint": "DBG-3:part U201|part U301|part U401|part U501|part U601",
@@ -14333,7 +14260,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "no LED shows VCC",
       "facts": [],
       "fingerprint": "DBG-4:net VCC",
@@ -14361,7 +14287,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "no LED shows VCC2_3V3",
       "facts": [],
       "fingerprint": "DBG-4:net VCC2_3V3",
@@ -14389,7 +14314,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "no LED shows VCC_1V2",
       "facts": [],
       "fingerprint": "DBG-4:net VCC_1V2",
@@ -14417,7 +14341,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "no LED shows VCC_1V8",
       "facts": [],
       "fingerprint": "DBG-4:net VCC_1V8",
@@ -14445,7 +14368,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "no LED shows VCC_3V3",
       "facts": [],
       "fingerprint": "DBG-4:net VCC_3V3",
@@ -14483,7 +14405,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U404.8 (EN) left with no pull either way",
       "facts": [],
       "fingerprint": "DBG-7:net unconnected-(U404-EN-Pad8)|pin U404.8",
@@ -14603,7 +14524,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC feeds 8 parts directly (U201, U202, U203, U204, U301, U302, U601 and U602): no branch can be isolated or measured",
       "facts": [
         {
@@ -14804,7 +14724,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC_3V3 feeds 8 parts directly (U401, U402, U403, U404, U408, U501, U502 and U503): no branch can be isolated or measured",
       "facts": [
         {
@@ -14933,7 +14852,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C107: I2C multiple pull-ups/I2C1_1V8: /C107: I2C multiple pull-ups/SCL1_1V8 and /C107: I2C multiple pull-ups/SDA1_1V8 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C107: I2C multiple pull-ups/SCL1_1V8|net /C107: I2C multiple pull-ups/SDA1_1V8",
@@ -15012,7 +14930,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C107: I2C multiple pull-ups/I2C1_3V3: /C107: I2C multiple pull-ups/SCL1_3V3 and /C107: I2C multiple pull-ups/SDA1_3V3 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C107: I2C multiple pull-ups/SCL1_3V3|net /C107: I2C multiple pull-ups/SDA1_3V3",
@@ -15067,7 +14984,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C107: I2C multiple pull-ups/I2C_U7: /C107: I2C multiple pull-ups/SCL_U7 and /C107: I2C multiple pull-ups/SDA_U7 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C107: I2C multiple pull-ups/SCL_U7|net /C107: I2C multiple pull-ups/SDA_U7",
@@ -15122,7 +15038,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C no pull-ups/I2C1: /C20: I2C no pull-ups/SCL1 and /C20: I2C no pull-ups/SDA1 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C20: I2C no pull-ups/SCL1|net /C20: I2C no pull-ups/SDA1",
@@ -15193,7 +15108,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C no pull-ups/I2C2: /C20: I2C no pull-ups/SCL2 and /C20: I2C no pull-ups/SDA2 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C20: I2C no pull-ups/SCL2|net /C20: I2C no pull-ups/SDA2",
@@ -15248,7 +15162,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C no pull-ups/I2C3: /C20: I2C no pull-ups/SCL3 and /C20: I2C no pull-ups/SDA3 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C20: I2C no pull-ups/SCL3|net /C20: I2C no pull-ups/SDA3",
@@ -15303,7 +15216,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C non equal pull-ups/I2C: /C20: I2C non equal pull-ups/SCL and /C20: I2C non equal pull-ups/SDA reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C20: I2C non equal pull-ups/SCL|net /C20: I2C non equal pull-ups/SDA",
@@ -15374,7 +15286,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C20: I2C non standard pull-ups/I2C: /C20: I2C non standard pull-ups/SCL and /C20: I2C non standard pull-ups/SDA reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C20: I2C non standard pull-ups/SCL|net /C20: I2C non standard pull-ups/SDA",
@@ -15445,7 +15356,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C22: I2C Segments/I2C1_1V2: /C22: I2C Segments/SCL1_1V2 and /C22: I2C Segments/SDA1_1V2 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C22: I2C Segments/SCL1_1V2|net /C22: I2C Segments/SDA1_1V2",
@@ -15500,7 +15410,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C22: I2C Segments/I2C1_1V8: /C22: I2C Segments/SCL1_1V8 and /C22: I2C Segments/SDA1_1V8 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C22: I2C Segments/SCL1_1V8|net /C22: I2C Segments/SDA1_1V8",
@@ -15555,7 +15464,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C22: I2C Segments/I2C1_3V3_VCC2: /C22: I2C Segments/SCL1_3V3_VCC2 and /C22: I2C Segments/SDA1_3V3_VCC2 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C22: I2C Segments/SCL1_3V3_VCC2|net /C22: I2C Segments/SDA1_3V3_VCC2",
@@ -15610,7 +15518,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C22: I2C Segments/I2C1_3V3: /C22: I2C Segments/SCL1_3V3 and /C22: I2C Segments/SDA1_3V3 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C22: I2C Segments/SCL1_3V3|net /C22: I2C Segments/SDA1_3V3",
@@ -15665,7 +15572,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C22: I2C Segments/I2C_U7: /C22: I2C Segments/SCL_U7 and /C22: I2C Segments/SDA_U7 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C22: I2C Segments/SCL_U7|net /C22: I2C Segments/SDA_U7",
@@ -15720,7 +15626,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "I2C bus /C22: I2C Segments/I2C1_3V3_to_U408: /C22: I2C Segments/UNM2 and /C22: I2C Segments/UNM1 reach no test point or header for an analyser",
       "facts": [],
       "fingerprint": "DBG-18:net /C22: I2C Segments/UNM1|net /C22: I2C Segments/UNM2",
@@ -15805,7 +15710,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U201: 4 pins unconnected, no test point can reach them: U201.1 BOOT0 (input), U201.4 NRST (input), U201.6 PA0 (bidirectional), U201.7 PA1 (bidirectional)",
       "facts": [],
       "fingerprint": "TEST-1:part U201|pin U201.1|pin U201.4|pin U201.6|pin U201.7",
@@ -15863,7 +15767,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U301: 2 pins unconnected, no test point can reach them: U301.1 BOOT0 (input), U301.4 NRST (input)",
       "facts": [],
       "fingerprint": "TEST-1:part U301|pin U301.1|pin U301.4",
@@ -15941,7 +15844,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U401: 4 pins unconnected, no test point can reach them: U401.1 BOOT0 (input), U401.4 NRST (input), U401.6 PA0 (bidirectional), U401.7 PA1 (bidirectional)",
       "facts": [],
       "fingerprint": "TEST-1:part U401|pin U401.1|pin U401.4|pin U401.6|pin U401.7",
@@ -15989,7 +15891,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U404: 1 pin unconnected, no test point can reach it: U404.8 EN (input)",
       "facts": [],
       "fingerprint": "TEST-1:part U404|pin U404.8",
@@ -16047,7 +15948,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U501: 2 pins unconnected, no test point can reach them: U501.1 BOOT0 (input), U501.4 NRST (input)",
       "facts": [],
       "fingerprint": "TEST-1:part U501|pin U501.1|pin U501.4",
@@ -16105,7 +16005,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U601: 2 pins unconnected, no test point can reach them: U601.1 BOOT0 (input), U601.4 NRST (input)",
       "facts": [],
       "fingerprint": "TEST-1:part U601|pin U601.1|pin U601.4",
@@ -16143,7 +16042,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "ground GND has no test point",
       "facts": [],
       "fingerprint": "TEST-4:net GND",
@@ -16171,7 +16069,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "rail VCC has no test point",
       "facts": [],
       "fingerprint": "TEST-4:net VCC",
@@ -16199,7 +16096,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "rail VCC2_3V3 has no test point",
       "facts": [],
       "fingerprint": "TEST-4:net VCC2_3V3",
@@ -16227,7 +16123,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "rail VCC_1V2 has no test point",
       "facts": [],
       "fingerprint": "TEST-4:net VCC_1V2",
@@ -16255,7 +16150,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "rail VCC_1V8 has no test point",
       "facts": [],
       "fingerprint": "TEST-4:net VCC_1V8",
@@ -16283,7 +16177,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "rail VCC_3V3 has no test point",
       "facts": [],
       "fingerprint": "TEST-4:net VCC_3V3",
@@ -16311,7 +16204,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C107: I2C multiple pull-ups/SCL1_1V8 (I2C bus /C107: I2C multiple pull-ups/I2C1_1V8) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C107: I2C multiple pull-ups/SCL1_1V8",
@@ -16361,7 +16253,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C107: I2C multiple pull-ups/SCL1_3V3 (I2C bus /C107: I2C multiple pull-ups/I2C1_3V3) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C107: I2C multiple pull-ups/SCL1_3V3",
@@ -16403,7 +16294,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C107: I2C multiple pull-ups/SCL_U7 (I2C bus /C107: I2C multiple pull-ups/I2C_U7) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C107: I2C multiple pull-ups/SCL_U7",
@@ -16445,7 +16335,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C107: I2C multiple pull-ups/SDA1_1V8 (I2C bus /C107: I2C multiple pull-ups/I2C1_1V8) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C107: I2C multiple pull-ups/SDA1_1V8",
@@ -16503,7 +16392,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C107: I2C multiple pull-ups/SDA1_3V3 (I2C bus /C107: I2C multiple pull-ups/I2C1_3V3) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C107: I2C multiple pull-ups/SDA1_3V3",
@@ -16545,7 +16433,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C107: I2C multiple pull-ups/SDA_U7 (I2C bus /C107: I2C multiple pull-ups/I2C_U7) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C107: I2C multiple pull-ups/SDA_U7",
@@ -16587,7 +16474,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C no pull-ups/SCL1 (I2C bus /C20: I2C no pull-ups/I2C1) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C no pull-ups/SCL1",
@@ -16637,7 +16523,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C no pull-ups/SCL2 (I2C bus /C20: I2C no pull-ups/I2C2) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C no pull-ups/SCL2",
@@ -16679,7 +16564,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C no pull-ups/SCL3 (I2C bus /C20: I2C no pull-ups/I2C3) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C no pull-ups/SCL3",
@@ -16721,7 +16605,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C no pull-ups/SDA1 (I2C bus /C20: I2C no pull-ups/I2C1) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C no pull-ups/SDA1",
@@ -16771,7 +16654,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C no pull-ups/SDA2 (I2C bus /C20: I2C no pull-ups/I2C2) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C no pull-ups/SDA2",
@@ -16813,7 +16695,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C no pull-ups/SDA3 (I2C bus /C20: I2C no pull-ups/I2C3) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C no pull-ups/SDA3",
@@ -16855,7 +16736,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C non equal pull-ups/SCL (I2C bus /C20: I2C non equal pull-ups/I2C) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C non equal pull-ups/SCL",
@@ -16905,7 +16785,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C non equal pull-ups/SDA (I2C bus /C20: I2C non equal pull-ups/I2C) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C non equal pull-ups/SDA",
@@ -16955,7 +16834,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C non standard pull-ups/SCL (I2C bus /C20: I2C non standard pull-ups/I2C) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C non standard pull-ups/SCL",
@@ -17005,7 +16883,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C20: I2C non standard pull-ups/SDA (I2C bus /C20: I2C non standard pull-ups/I2C) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C20: I2C non standard pull-ups/SDA",
@@ -17055,7 +16932,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SCL1_1V2 (I2C bus /C22: I2C Segments/I2C1_1V2) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SCL1_1V2",
@@ -17097,7 +16973,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SCL1_1V8 (I2C bus /C22: I2C Segments/I2C1_1V8) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SCL1_1V8",
@@ -17139,7 +17014,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SCL1_3V3 (I2C bus /C22: I2C Segments/I2C1_3V3) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SCL1_3V3",
@@ -17181,7 +17055,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SCL1_3V3_VCC2 (I2C bus /C22: I2C Segments/I2C1_3V3_VCC2) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SCL1_3V3_VCC2",
@@ -17223,7 +17096,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SCL_U7 (I2C bus /C22: I2C Segments/I2C_U7) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SCL_U7",
@@ -17265,7 +17137,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SDA1_1V2 (I2C bus /C22: I2C Segments/I2C1_1V2) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SDA1_1V2",
@@ -17307,7 +17178,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SDA1_1V8 (I2C bus /C22: I2C Segments/I2C1_1V8) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SDA1_1V8",
@@ -17349,7 +17219,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SDA1_3V3 (I2C bus /C22: I2C Segments/I2C1_3V3) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SDA1_3V3",
@@ -17391,7 +17260,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SDA1_3V3_VCC2 (I2C bus /C22: I2C Segments/I2C1_3V3_VCC2) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SDA1_3V3_VCC2",
@@ -17433,7 +17301,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/SDA_U7 (I2C bus /C22: I2C Segments/I2C_U7) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/SDA_U7",
@@ -17475,7 +17342,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/UNM1 (I2C bus /C22: I2C Segments/I2C1_3V3_to_U408) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/UNM1",
@@ -17517,7 +17383,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "/C22: I2C Segments/UNM2 (I2C bus /C22: I2C Segments/I2C1_3V3_to_U408) has no test point or header pin",
       "facts": [],
       "fingerprint": "TEST-5:net /C22: I2C Segments/UNM2",
@@ -17849,7 +17714,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "resistors 1 kΩ (R301, R302, R414), 2.2 kΩ (R407, R408), 3 kΩ (R601), 3.3 kΩ (R201, R202, R203, R204, R409, R411, R507, R508, R509, R510, R511, R602), 4.7 kΩ (R410, R412, R415, R416) and 10 kΩ (R401, R402, R403, R404, R501, R502, R503, R504) are each one E-series step from another: could some of them be one value?",
       "facts": [],
       "fingerprint": "BOM-1:part R201|part R202|part R203|part R204|part R301|part R302|part R401|part R402|part R403|part R404|part R407|part R408|part R409|part R410|part R411|part R412|part R414|part R415|part R416|part R501|part R502|part R503|part R504|part R507|part R508|part R509|part R510|part R511|part R601|part R602",
@@ -18170,7 +18034,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U501-U506: U504-U505 missing",
       "facts": [
         {
@@ -18286,7 +18149,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "no rail name reads as `+xVy` (VCC, VCC2_3V3, VCC_1V2, VCC_1V8, VCC_3V3): strict mode finds no voltage; the full grammar reads 4 of 5",
       "facts": [
         {
@@ -18324,7 +18186,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC2_3V3 is one of 2 rails of 3.3 V, without its source in the name",
       "facts": [],
       "fingerprint": "NAME-13:net VCC2_3V3",
@@ -18352,7 +18213,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "VCC_3V3 is one of 2 rails of 3.3 V, without its source in the name",
       "facts": [],
       "fingerprint": "NAME-13:net VCC_3V3",
@@ -18380,7 +18240,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the circuit covers 2 % of the A3 sheet inside its frame, less than 30 %: 49.53 mm by 36.14 mm",
       "facts": [],
       "fingerprint": "DRAW-16:sheet /",
@@ -18414,7 +18273,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the circuit covers 27 % of the A4 sheet inside its frame, less than 30 %: 231.43 mm by 59.69 mm",
       "facts": [],
       "fingerprint": "DRAW-16:sheet /C20: I2C no pull-ups/",
@@ -18448,7 +18306,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the circuit's centre at x 38.74 y 34.58 is 171.27 mm left of and 97.92 mm above the centre of the A3 sheet",
       "facts": [],
       "fingerprint": "DRAW-17:sheet /",
@@ -18482,7 +18339,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the title block has no title, no revision and no date",
       "facts": [],
       "fingerprint": "DRAW-19:sheet /",
@@ -18516,7 +18372,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the title block has no title, no revision and no date",
       "facts": [],
       "fingerprint": "DRAW-19:sheet /C107: I2C multiple pull-ups/",
@@ -18550,7 +18405,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the title block has no title, no revision and no date",
       "facts": [],
       "fingerprint": "DRAW-19:sheet /C20: I2C no pull-ups/",
@@ -18584,7 +18438,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the title block has no title, no revision and no date",
       "facts": [],
       "fingerprint": "DRAW-19:sheet /C20: I2C non equal pull-ups/",
@@ -18618,7 +18471,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the title block has no title, no revision and no date",
       "facts": [],
       "fingerprint": "DRAW-19:sheet /C20: I2C non standard pull-ups/",
@@ -18652,7 +18504,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the title block has no title, no revision and no date",
       "facts": [],
       "fingerprint": "DRAW-19:sheet /C22: I2C Segments/",
@@ -18708,7 +18559,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the paper is A4, but A3 on / and /C22: I2C Segments/",
       "facts": [],
       "fingerprint": "DRAW-21:sheet /C107: I2C multiple pull-ups/",
@@ -18776,7 +18626,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the paper is A4, but A3 on / and /C22: I2C Segments/",
       "facts": [],
       "fingerprint": "DRAW-21:sheet /C20: I2C no pull-ups/",
@@ -18844,7 +18693,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the paper is A5, but A3 on / and /C22: I2C Segments/",
       "facts": [],
       "fingerprint": "DRAW-21:sheet /C20: I2C non equal pull-ups/",
@@ -18912,7 +18760,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "the paper is A5, but A3 on / and /C22: I2C Segments/",
       "facts": [],
       "fingerprint": "DRAW-21:sheet /C20: I2C non standard pull-ups/",
@@ -18968,7 +18815,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "label I2C1_EN at x 140.97 y 88.9: stub 8.89 mm under text 7.74 mm",
       "facts": [],
       "fingerprint": "DRAW-28:item label I2C1_EN|sheet /C20: I2C no pull-ups/@84ed55c8",
@@ -19031,7 +18877,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "power VCC2_3V3 at x 210.82 y 163.51 is 1.27 mm short of its margin to Q401 body at x 210.82 y 155.89",
       "facts": [],
       "fingerprint": "DRAW-34:item Q401 body|item power VCC2_3V3|sheet /C22: I2C Segments/@417e65a7",
@@ -19103,7 +18948,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "power VCC_1V8 at x 222.25 y 65.72 is 1.27 mm short of its margin to Q403 body at x 222.25 y 58.1",
       "facts": [],
       "fingerprint": "DRAW-34:item Q403 body|item power VCC_1V8|sheet /C22: I2C Segments/@c55646c1",
@@ -19180,7 +19024,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "Q503 body at x 182.88 y 45.4 is 1.27 mm short of its margin to power VCC_1V8 at x 182.88 y 53.02",
       "facts": [],
       "fingerprint": "DRAW-34:item Q503 body|item power VCC_1V8|sheet /C107: I2C multiple pull-ups/@a80e9b22",
@@ -19242,7 +19085,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "power VCC2_3V3 at x 231.14 y 140.65 is 0.42 mm short of its margin to power VCC2_3V3 at x 241.3 y 140.65",
       "facts": [],
       "fingerprint": "DRAW-34:item power VCC2_3V3|sheet /C22: I2C Segments/@b549529f",
@@ -19319,7 +19161,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "power GND at y 85.09, power VCC_3V3 at y 86.36: 1.27 mm",
       "facts": [],
       "fingerprint": "DRAW-36:item power GND|item power VCC_3V3|sheet /C107: I2C multiple pull-ups/@d5718f8d",
@@ -19391,7 +19232,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "wire of SCL1_3V3 at x 172.72 could move to x 171.45, in line with wire of VCC_3V3: 1.27 mm",
       "facts": [],
       "fingerprint": "DRAW-36:item wire of SCL1_3V3|item wire of VCC_3V3|sheet /C107: I2C multiple pull-ups/@ef4f70cb",
@@ -19458,7 +19298,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "R402 at x 147.32 y 100.33 has 3 bends, 2 crossings and 49.53 mm of wire on its nets; turned 90° clockwise, moved to x 142.24 y 99.06, it takes 3 bends, 1 crossing and 38.1 mm",
       "facts": [],
       "fingerprint": "DRAW-40:item R402 body|sheet /C22: I2C Segments/@a538481d",
@@ -19511,7 +19350,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "U503 at x 204.47 y 104.14 has 0 bends, 1 crossing and 53.34 mm of wire on its nets; moved with what hangs on its other pins to x 191.77 y 104.14, it takes 0 bends, no crossing and 31.75 mm",
       "facts": [],
       "fingerprint": "DRAW-40:item U503 body|sheet /C107: I2C multiple pull-ups/@5e336a55",
@@ -19648,7 +19486,6 @@
         }
       ],
       "variant": null,
-      "state": null,
       "message": "2 sections and no heading that names one: R203, R204, R205 and 1 more; R201, R202, U201 and 2 more",
       "facts": [],
       "fingerprint": "DRAW-31:sheet /C20: I2C no pull-ups/",
@@ -19791,7 +19628,7 @@
     }
   ],
   "timing": {
-    "checks_micros": 1516004,
-    "total_micros": 1530538
+    "checks_micros": 392593,
+    "total_micros": 407227
   }
 }

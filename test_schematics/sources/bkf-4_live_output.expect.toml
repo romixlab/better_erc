@@ -168,6 +168,10 @@ check = "RATE-11"
 subjects = ["net +3V3_IN", "part U3"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board bkf-4_live_output"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.5"]
 

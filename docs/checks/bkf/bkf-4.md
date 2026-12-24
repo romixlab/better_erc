@@ -53,17 +53,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      BKF-4 #3ap     +12V is off when J1 is absent, while +5V is on: +5V feeds +12V through the inductor and the high-side switch of U1, and with it J1 (estimate)
                             net +5V, net +12V, part U1
                             related: part J1
-                            +12V off while +5V is on = J1 absent (derived power state `J1 absent`)
+                            +12V off while +5V is on = without_j1 (derived power state `without_j1`)
                             path = the inductor and the high-side switch of U1 (assumed the high-side switch of a buck converter has a body diode)
                             fix: an ideal diode or a Schottky diode in series with the output, a switch of two MOSFETs back to back, or a part that blocks reverse current
-                            input in1:1617e7987434281d
+                            input in1:e8d3e677eabca2de
   error      BKF-4 #emv     +3V3_IN is off when J3 is absent, while +3V3_SW is on: +3V3_SW feeds +3V3_IN through the body diode of Q1, and with it J3 and U3
                             net +3V3_IN, net +3V3_SW, part Q1
                             related: part J3, part U3
-                            +3V3_IN off while +3V3_SW is on = J3 absent (derived power state `J3 absent`)
+                            +3V3_IN off while +3V3_SW is on = without_j3 (derived power state `without_j3`)
                             path = the body diode of Q1 (derived the direction of the MOSFET)
                             fix: an ideal diode or a Schottky diode in series with the output, a switch of two MOSFETs back to back, or a part that blocks reverse current
-                            input in1:c6d9c7ec6017ae39
+                            input in1:e5adba2b56746cdb
 ```
 
 ### `bkf-4_swapped_input`

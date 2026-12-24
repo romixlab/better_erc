@@ -41,7 +41,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    BKF-8 #p55     I2C bus /A_I2C: +3V3_SENS is off when U2.3 (PA0) switches off U3.3 (EN), while R1 and R2 pull the bus up to +3V3: the clamp diodes of U4.3 (SCL) and U4.4 (SDA) feed +3V3_SENS from the bus and hold it low, and no transfer works for U2 and U6 (estimate)
                             net +3V3_SENS, net /A_SCL, net /A_SDA
                             related: net +3V3, part R1, part R2, part U2, part U3, part U6, pin U2.3, pin U3.3, pin U4.3, pin U4.4
-                            +3V3_SENS off while +3V3 is on = +3V3_SENS off (derived power state `+3V3_SENS off`)
+                            +3V3_SENS off while +3V3 is on = 3v3_sens_off (derived power state `3v3_sens_off`)
                             U4.3 without supply = clamps to its supply (assumed a CMOS pin has a clamp diode to its supply)
                             U4.4 without supply = clamps to its supply (assumed a CMOS pin has a clamp diode to its supply)
                             fix: check the datasheet's limit on SCL and SDA at VDD = 0 V; without fail-safe pins, an always-on rail, or a bus switch that opens with the rail

@@ -45,10 +45,10 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RAIL-13 #ysy   +5V_A is meant to be off when U9.3 (PA0) switches off U1.3 (EN), but D1, L1 and U1 still joins it to +3V7: J2 gets the input voltage less a diode drop
                             net +3V7, net +5V_A, part U1
                             related: part D1, part J2, part L1, part U9, pin U1.3, pin U9.3
-                            +5V_A off while +3V7 is on = +5V_A off (derived power state `+5V_A off`)
+                            +5V_A off while +3V7 is on = 5v_a_off (derived power state `5v_a_off`)
                             path while disabled = input to output (derived an inductor and a diode in series)
                             fix: a boost converter that disconnects its load while it is disabled, or a load switch behind it
-                            input in1:655c15f3114daa16
+                            input in1:dc90d570f0f2af5f
 ```
 
 <!-- berc:generated-end -->

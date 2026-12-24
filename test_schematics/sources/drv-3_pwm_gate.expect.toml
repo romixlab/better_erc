@@ -139,10 +139,6 @@ subjects = ["net /+3V3", "part U1"]
 cause = "WIRE-1"
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board drv-3_pwm_gate"]
-
-[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.6"]
 

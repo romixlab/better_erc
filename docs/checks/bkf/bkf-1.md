@@ -53,7 +53,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      BKF-1 #s7q     U2 feeds +3V3_A, which is off when U2.3 (PA0) switches off U3.3 (EN): U2.5 (PA2), U2.6 (PA3) and U2.7 (PA4) drive U5, whose pins have clamp diodes to +3V3_A, with no resistor in the way (estimate) (also LEAK-2)
                             net +3V3_A, part U2
                             related: net +3V3, part U3, part U5, pin U2.3, pin U2.5, pin U2.6, pin U2.7, pin U3.3, pin U5.3, pin U5.4, pin U5.5
-                            +3V3_A off = U2.3 (PA0) switches off U3.3 (EN) (derived power state `+3V3_A off`)
+                            +3V3_A off = U2.3 (PA0) switches off U3.3 (EN) (derived power state `3v3_a_off`)
                             U5.5 clamp diode = to +3V3_A (assumed a CMOS pin has a clamp diode to its supply)
                             U5.5 supply = +3V3_A (derived the part's only supply)
                             +3V3 voltage = 3.3 V (sch bkf-1_switched_domain.kicad_sch)

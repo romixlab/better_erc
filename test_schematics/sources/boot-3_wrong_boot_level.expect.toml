@@ -195,10 +195,6 @@ check = "PIN-4"
 subjects = ["net /+3V3", "pin J1.1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board boot-3_wrong_boot_level"]
-
-[[finding]]
 check = "TEST-1"
 subjects = ["part U4", "pin U4.26"]
 

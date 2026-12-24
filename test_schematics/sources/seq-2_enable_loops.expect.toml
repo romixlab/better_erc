@@ -161,6 +161,10 @@ check = "PIN-6"
 subjects = ["net +12V", "part J2", "part U7"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board seq-2_enable_loops"]
+
+[[finding]]
 check = "SEQ-2"
 subjects = ["net +3V3", "part U1"]
 

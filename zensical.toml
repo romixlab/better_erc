@@ -127,6 +127,7 @@ nav = [
             { "SEQ-7 Supply order of a multi-rail part not enforced" = "checks/seq/seq-7.md" },
             { "SEQ-8 Reset of a multi-rail part released by an RC alone" = "checks/seq/seq-8.md" },
             { "SEQ-9 Rail not discharged at power-off for a part that needs it" = "checks/seq/seq-9.md" },
+            { "SEQ-10 Switch that no listed state changes" = "checks/seq/seq-10.md" },
         ] },
         { "Grounds and isolation" = [
             "checks/gnd/index.md",

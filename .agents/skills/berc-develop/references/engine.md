@@ -108,7 +108,7 @@ Every check reports the same `Finding` type. The fields a caller reads most are 
 
 The fingerprint leaves `related` out, so adding a related subject keeps waivers and baselines valid. For drawing checks the fingerprint ends in `@` and 8 hex digits of the drawn items' UUIDs, so two labels of one name are two findings.
 
-A finding also carries `variant` and `state`: the variant it was found in, and a named power state, which a project cannot set yet.
+A finding also carries `variant` and `states`: the variant it was found in, and the listed states of the product it holds in. `states` is empty for a finding that also holds with everything on.
 
 ## How certain a finding is
 
@@ -228,7 +228,7 @@ The analyses a check author reaches for most:
 | `cx.values()` | each part's value in the unit its class gives, with tolerance, ratings, dielectric and E-series | `Values` |
 | `cx.power()` | rails with their voltages and sources, grounds, ground groups joined at DC, switching nodes | `Rails` |
 | `cx.feeds()` | the source pins of each net, and the parts that carry power between nets | `Rails` |
-| `cx.power_states()` | which rails can be off while others are on, and why ([below](https://berc.vhrd.tech/engine/#how-power-states-are-found)) | `PowerStates` |
+| `cx.power_states()` | which rails can be off while others are on, and why ([below](https://berc.vhrd.tech/engine/#how-states-are-found)) | `PowerStates` |
 | `cx.passive_roles()` | what each resistor, capacitor, inductor and ferrite bead is for, with the pins it serves ([below](https://berc.vhrd.tech/engine/#how-passive-roles-are-found)) | `PassiveRoles` |
 | `cx.passive_tech()` | what each resistor, capacitor, inductor and ferrite bead is made of, and its ratings, each with its source ([below](https://berc.vhrd.tech/engine/#how-a-passives-technology-is-found)) | `PassiveTech` |
 | `cx.i2c()` | the I2C buses: pull-up pairs, devices, ties, translators, segments | `Graph`, `PartClasses` |
@@ -272,9 +272,9 @@ A regulator's bootstrap node is never a rail: a net on a regulator pin named `CB
 
 A rail's voltage keeps every source: the name's reading and the project file's, which ranks first. Grounds joined by a fitted net tie, jumper, 0 Ω resistor, ferrite or inductor form one ground group. A switching node, the net between an IC and an inductor that no name makes a rail, is neither rail nor ground.
 
-### How power states are found
+### How states are found
 
-`cx.power_states()` answers whether one rail can be off while another is on: `off_while(off, on)` gives the shortest reason, with the parts and pins it rests on, such as `U2.3 (PA0) switches off U3.3 (EN)` or `J1 is absent`. A reason from the schematic goes first. Where it has none, a state of the project file answers, with the file as the source.
+`cx.power_states()` answers whether one rail can be off while another is on: `off_while(off, on)` gives the shortest reason, with the parts and pins it rests on, such as `U2.3 (PA0) switches off U3.3 (EN)` or `J1 is absent`. A reason from the schematic goes first. It looks at the listed states only, so a state of the project file is also named as a source.
 
 Power enters at the sources: connectors and batteries. A connector is no source when a converter on the board makes its rail, or when a USB port, barrel jack or battery feeds that rail. Converters, load switches, transistors, diodes and series parts take the power on, each under a condition:
 
@@ -287,7 +287,9 @@ Power enters at the sources: connectors and batteries. A connector is no source 
 
 A rail with several feeds, such as two diodes or a power multiplexer, is on while one of them brings power. A MOSFET whose body diode points along the current is always on, so a reverse-polarity transistor is no switch.
 
-The states are `everything on`, one with each switched supply off, one with each source absent and, on boards with more than two sources, one with each source alone. `unpowered(state, ..)` lists the parts without supply in a state.
+The states are `All on`, `Off`, with every source absent, and those of the [project file](https://berc.vhrd.tech/project-file/#states-of-the-product). `state(..)` works out any other set of switches. `unpowered(state, ..)` lists the parts without supply in a state.
+
+Where a state has a linked board detached, the boards that are left are analysed again as a system of their own, with the connectors to that board open. Every check runs on them, since a pull-up or a terminator can leave with its board, and a finding that the whole system has too is not repeated. In a state that has a board off, the findings on that board alone do not hold.
 
 An answer that rests on something the schematic does not state, such as an enable that nothing drives or a rail chosen by an analog switch, is an assumption. A rail that is not followed back to a source has no answer. Firmware is not read, so a pin that can switch a supply counts as one that does. Leakage through a body diode or a disabled boost converter is not counted as power.
 

@@ -164,7 +164,7 @@ impl Skills<'_> {
                 .find_subcommand(name)
                 .ok_or_else(|| format!("berc has no command `{path}`"))?;
         }
-        if command.has_subcommands() {
+        if command.is_subcommand_required_set() {
             return Err(format!(
                 "`berc {path}` is a group: name one of its commands"
             ));
@@ -175,7 +175,13 @@ impl Skills<'_> {
             writeln!(out, "{}\n", help_text(&about.to_string())).unwrap();
         }
         let usage = command.clone().render_usage().to_string();
-        let usage = usage.trim_start_matches("Usage:").trim();
+        let usage: Vec<&str> = usage
+            .trim_start_matches("Usage:")
+            .lines()
+            .map(str::trim)
+            .collect();
+        let usage = usage.join("\n");
+        let usage = usage.trim();
         writeln!(out, "```sh\n{usage}\n```\n").unwrap();
         for a in command.get_arguments() {
             if a.is_hide_set() || ["help", "version"].contains(&a.get_id().as_str()) {
@@ -625,5 +631,23 @@ mod tests {
             s.fill("<!-- berc:from nothing -->\n<!-- berc:from-end -->")
                 .is_err()
         );
+    }
+    #[test]
+    fn a_group_that_runs_by_itself_is_told_as_a_command() {
+        let mut command = berc::cli::command();
+        command.build();
+        let mut s = Skills {
+            docs: Path::new(""),
+            features: BTreeMap::new(),
+            command,
+            commands_used: BTreeSet::new(),
+            features_used: BTreeSet::new(),
+        };
+        let states = s.command("states").expect("lists the states");
+        assert!(
+            states.contains("```sh\nberc states [OPTIONS] [PROJECT]\nberc states <COMMAND>\n```"),
+            "{states}"
+        );
+        assert!(s.command("fp").is_err(), "a group alone does nothing");
     }
 }
