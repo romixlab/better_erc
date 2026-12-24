@@ -1,5 +1,5 @@
 //! What powers what: sources, converters and switches, rails and loads of the open designs as a diagram, in the
-//! chosen power state. `query.rs` has what is asked, `diagram.rs` what is drawn for it, `list.rs` the rails beside it.
+//! state now. `query.rs` has what is asked, `diagram.rs` what is drawn for it, `list.rs` the rails beside it.
 
 mod backfeed;
 pub(in crate::views) mod diagram;
@@ -12,7 +12,8 @@ pub(in crate::views) mod switch;
 pub use panel::PowerFilter;
 
 use crate::draw::{self, Filtered};
-use crate::session::{Focus, Request, Session, ViewScope};
+use crate::session::{Focus, Request, Session, StateChange, ViewScope};
+use crate::views::states::words;
 use diagram::Picture;
 use egui::Vec2;
 use query::{PowerMap, PowerQuery};
@@ -109,7 +110,7 @@ impl Widget for PowerView {
     fn frame_spec(&self) -> FrameSpec {
         FrameSpec {
             about: "What powers what in the open designs: sources on the left, then converters, switches, rails and \
-                    loads. A switch in a wire shows the design in a power state in which it is open."
+                    loads. A click on a switch in a wire turns that switch and keeps the others."
                 .into(),
             ..FrameSpec::default()
         }
@@ -205,7 +206,7 @@ impl Canvas {
         {
             let at = ui.input(|i| i.pointer.interact_pos());
             let at = at.unwrap_or(shown.response.rect.center());
-            if let Some(refusal) = self.menu.ask(asked, at, out) {
+            if let Some(refusal) = self.menu.ask((asked, maps), at, out) {
                 session.say(Message::new(Tone::Warn, refusal));
             }
         }
@@ -273,31 +274,35 @@ impl Canvas {
 
 /// The state each project is shown in, with the way back to everything on
 fn states_shown(ui: &mut Ui, maps: &[PowerMap], out: &mut Vec<Request>) {
-    let switched = maps.iter().filter(|m| m.state.is_some());
+    let switched = maps.iter().filter(|m| !m.state.is_everything_on());
     let mut projects = BTreeSet::new();
     for map in switched {
-        let Some(state) = map.state.as_ref().filter(|_| projects.insert(&map.project)) else {
+        if !projects.insert(&map.project) {
             continue;
-        };
+        }
+        let state = words::state(&map.state);
         let text = if maps.iter().any(|m| m.project != map.project) {
             format!("{}: {state}", map.project)
         } else {
-            state.clone()
+            state
         };
         ui.badge(
             text,
             Tone::Accent,
-            "The power state shown: a switch is open or a plug is out",
+            format!(
+                "The state shown: {}",
+                words::all_changed(&map.state.changed)
+            ),
         );
         let back = ActionButton::new(
             "Everything on",
-            "Close every switch and plug every source in",
+            "Put every switch back in its usual position",
         );
         if ui.add(back).clicked() {
-            out.push(Request::PowerState {
-                project: map.project.clone(),
-                state: None,
-            });
+            out.push(Request::State(
+                map.project.clone(),
+                StateChange::EverythingOn,
+            ));
         }
     }
 }

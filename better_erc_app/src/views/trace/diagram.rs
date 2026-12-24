@@ -506,7 +506,7 @@ fn supply_row(label: &str, rail: &Rail) -> Row {
     let line = rail_line(rail);
     match &rail.supply {
         Some(Supply::Off { reason, .. }) => Row::new(label, format!("{line}, off"))
-            .tooltip(format!("Off in the chosen power state: {reason}")),
+            .tooltip(format!("Off in the state now: {reason}")),
         Some(Supply::Unknown { reason, .. }) => Row::new(label, format!("{line}, on: {DASH}"))
             .tooltip(format!("berc cannot tell whether it is on: {reason}")),
         _ if rail.volts.is_none() => {

@@ -2,7 +2,7 @@
 
 use super::{Session, lock};
 use better_erc::workspace::ProjectName;
-use better_erc::workspace::states::{SwitchKey, SwitchSet, describe};
+use better_erc::workspace::states::{ProjectState, StateError, SwitchKey, SwitchSet, describe};
 use ve_dash::Message;
 use ve_theme::Tone;
 
@@ -28,15 +28,23 @@ pub(super) fn lost_text(project: &ProjectName, lost: &SwitchSet) -> String {
 }
 
 impl Session {
-    pub(super) fn change_state(&self, project: &ProjectName, change: StateChange) {
+    /// Changes the state a project is shown in; the state it is in then
+    pub(crate) fn set_state(
+        &self,
+        project: &ProjectName,
+        change: StateChange,
+    ) -> Result<ProjectState, StateError> {
         let workspace = self.workspace();
-        let changed = match change {
+        match change {
             StateChange::EverythingOn => workspace.clear_state(project),
             StateChange::Named(name) => workspace.choose_state(project, &name),
             StateChange::Toggle(key) => workspace.toggle_switch(project, &key),
             StateChange::Switches(switches) => workspace.set_state(project, switches),
-        };
-        if let Err(e) = changed {
+        }
+    }
+
+    pub(super) fn change_state(&self, project: &ProjectName, change: StateChange) {
+        if let Err(e) = self.set_state(project, change) {
             self.say(Message::new(Tone::Warn, format!("{project}: {e}")));
         }
     }

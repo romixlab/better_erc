@@ -119,7 +119,7 @@ impl Widget for CalcView {
     fn frame_spec(&self) -> FrameSpec {
         FrameSpec {
             about: "What the circuits of the open designs do in figures, each with its tolerance and where it comes \
-                    from. Voltages are those of the power state chosen in the top bar."
+                    from. Voltages are those of the state now, which the bottom bar shows."
                 .into(),
             ..FrameSpec::default()
         }

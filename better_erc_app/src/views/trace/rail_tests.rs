@@ -4,6 +4,7 @@ use super::super::follow::trace;
 use super::super::query::{TraceQuery, Traced};
 use super::*;
 use better_erc::workspace::query::Supply;
+use better_erc::workspace::states::SwitchKey;
 use better_erc::workspace::{OpenSpec, Scope, Workspace, WorkspaceOptions};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -21,15 +22,16 @@ fn schematic(design: &str) -> PathBuf {
         .with_extension("kicad_sch")
 }
 
-fn on(path: &Path, state: Option<&str>) -> Selection {
+fn on(path: &Path, absent: Option<&str>) -> Selection {
     let (workspace, _events) = Workspace::new(WorkspaceOptions {
         watch: false,
         ..WorkspaceOptions::default()
     });
     let project = workspace.open(OpenSpec::new(path));
     assert!(workspace.wait_idle(Duration::from_secs(60)), "a load hangs");
-    if state.is_some() {
-        workspace.set_power_state(&project, state).unwrap();
+    if let Some(source) = absent {
+        let source = SwitchKey::source(source);
+        workspace.toggle_switch(&project, &source).unwrap();
         assert!(workspace.wait_idle(Duration::from_secs(60)), "a load hangs");
     }
     workspace.select(&Scope::Workspace)
@@ -117,8 +119,8 @@ fn a_limit_stops_it_and_further_goes_on() {
 }
 
 #[test]
-fn a_rail_off_in_the_power_state_says_so() {
-    let on = on(&schematic(POWER), Some("J3 absent"));
+fn a_rail_off_in_the_state_says_so() {
+    let on = on(&schematic(POWER), Some("J3"));
     let trace = rail(&on, "+3V3_SW", 9, &[]);
     let supplies = trace.map().rails.iter();
     let off = supplies.filter(|r| matches!(r.row.supply, Supply::Off { .. }));

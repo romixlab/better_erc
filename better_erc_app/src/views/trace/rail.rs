@@ -277,7 +277,7 @@ impl Walk<'_> {
             project: map.project.clone(),
             name: map.name.clone(),
             state: map.state.clone(),
-            states: map.states.clone(),
+            switches: map.switches.clone(),
             boards: Vec::new(),
             sources: sources.collect(),
             parts: parts.collect(),

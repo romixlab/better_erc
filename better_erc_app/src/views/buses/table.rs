@@ -31,7 +31,7 @@ const COLUMNS: [(&str, &str); 6] = [
     ("Voltage", "The nominal voltage of the pull-ups' rail"),
     (
         "Supply",
-        "Whether the pull-ups' rail, or the part, has its supply in the chosen power state",
+        "Whether the pull-ups' rail, or the part, has its supply in the state now",
     ),
     ("Board", "The boards of the bus, or the board of the part"),
 ];

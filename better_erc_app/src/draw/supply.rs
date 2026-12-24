@@ -18,7 +18,7 @@ const DIGITS: f32 = 44.0;
 
 const NO_VOLTAGE: &str = "Neither the net's name nor the project file nor a converter states it.";
 
-/// Whether something has its supply in the chosen power state, with the reason on hover: a green light with `on`, an
+/// Whether something has its supply in the state now, with the reason on hover: a green light with `on`, an
 /// open switch with `off`, a dash when berc cannot tell. `None`, for what no power reaches, draws nothing.
 pub fn supply(ui: &mut Ui, supply: Option<&Supply>) -> Response {
     let (rect, response) = ui.allocate_exact_size(vec2(SIGN + WORD, HEIGHT), Sense::hover());
@@ -60,8 +60,8 @@ pub fn supply(ui: &mut Ui, supply: Option<&Supply>) -> Response {
         );
     }
     let said = match supply {
-        Supply::On => "Has its supply in the chosen power state".to_owned(),
-        Supply::Off { reason, .. } => format!("Off in the chosen power state: {reason}"),
+        Supply::On => "Has its supply in the state now".to_owned(),
+        Supply::Off { reason, .. } => format!("Off in the state now: {reason}"),
         Supply::Unknown { reason, .. } => format!("berc cannot tell whether it is on: {reason}"),
     };
     response.widget_info(|| WidgetInfo::labeled(WidgetType::Label, true, format!("supply {word}")));

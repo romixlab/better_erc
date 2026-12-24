@@ -277,8 +277,7 @@ impl Draw<'_> {
             .flow(if is_out { Flow::Idle } else { Flow::Live })
             .tooltip(about);
         if is_out {
-            let state = self.map.state.as_deref().unwrap_or("this state");
-            node = node.state(State::not_now(format!("{name} is absent in {state}")));
+            node = node.state(State::not_now(format!("{name} is absent")));
         } else if let Some(sign) = signs.get(&source.part.item) {
             node = node.state(State::warning("backfeed", sign.as_str()));
         }
@@ -401,7 +400,7 @@ impl Draw<'_> {
             position: Position::Closed,
         }) = &output.switch
         {
-            told = format!("{told}\nNo power state switches it off: {why}");
+            told = format!("{told}\nNo switch takes it off: {why}");
         }
         self.wire(edge.tooltip(told), vec![part.part.item.clone()]);
     }

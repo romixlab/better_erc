@@ -9,9 +9,9 @@ use ve_theme::Tone;
 /// that stand under their cause among the same rows
 pub(crate) fn count<'a>(rows: impl IntoIterator<Item = &'a FindingRow>) -> FindingCounts {
     let rows: Vec<&FindingRow> = rows.into_iter().collect();
-    // As `arrange` tells findings apart: another project, board or power state can have the same fingerprint
+    // As `arrange` tells findings apart: another project, board or states can have the same fingerprint
     let key = |row: &'a FindingRow, fingerprint: &'a str| {
-        (&row.project, &row.board, &row.power_state, fingerprint)
+        (&row.project, &row.board, &row.states, fingerprint)
     };
     let causes = rows.iter().filter(|r| r.cause.is_none());
     let causes: BTreeSet<_> = causes.map(|r| key(r, &r.fingerprint)).collect();
