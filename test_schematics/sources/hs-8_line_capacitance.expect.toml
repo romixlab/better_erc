@@ -138,6 +138,10 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board hs-8_line_capacitance"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

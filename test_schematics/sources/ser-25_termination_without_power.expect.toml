@@ -315,6 +315,10 @@ check = "PIN-4"
 subjects = ["net +5V", "pin J90.2"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board ser-25_termination_without_power"]
+
+[[finding]]
 check = "SER-25"
 subjects = ["part K1"]
 

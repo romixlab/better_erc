@@ -374,8 +374,7 @@ fn a_supply_that_is_off_has_no_entry() {
         .resistor("R1", "1k", ["+3V3", "GND"])
         .build();
     assert_eq!(bench.run("consumption", &[]).entries.len(), 1);
-    let absent = bench.states().into_iter().find(|s| *s == "J1 absent");
-    let cx = bench.circuit_in(absent.expect("the only supply can be absent"));
+    let cx = bench.circuit_in("Off");
     let answer = run(&cx, "consumption", &[]);
     assert!(answer.entries.is_empty(), "{:#?}", answer.entries);
 }

@@ -5,6 +5,7 @@ use crate::ctx::Config;
 use erc_analysis::power::{
     DeclaredRole, GroundKind, NameRole, NetDecl, NetSource, RailKind, read_name,
 };
+use erc_analysis::power_tree::Span;
 use erc_model::{Board, Fact, NetId, Provenance};
 use serde::{Deserialize, Serialize};
 use std::fmt;
@@ -157,6 +158,15 @@ impl NetVoltage {
     /// A range rather than one value
     pub fn is_range(&self) -> bool {
         self.min != self.max
+    }
+
+    /// The range to compute with; the middle is the nominal value of one that states none
+    pub fn span(&self) -> Span {
+        Span {
+            min: self.min,
+            nominal: self.nominal.unwrap_or((self.min + self.max) / 2.0),
+            max: self.max,
+        }
     }
 
     /// The largest magnitude the net reaches, for a rating

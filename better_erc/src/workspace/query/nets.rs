@@ -20,7 +20,7 @@ pub struct NetRow {
     pub power: NetPower,
     /// What states its voltage (`sch`: its name; `project`, `derived`)
     pub volts_from: Option<String>,
-    /// Whether it has its supply in the chosen power state; `None` for ground and for a signal no power reaches
+    /// Whether it has its supply in the chosen state; `None` for ground and for a signal no power reaches
     pub supply: Option<Supply>,
     /// How many component pins are on it
     pub pins: usize,
@@ -68,7 +68,7 @@ impl Selection {
         let (selected, Subject::Net(board, net)) = self.find(item)? else {
             return None;
         };
-        let on = selected.on(selected.snapshot.circuit(board)?);
+        let on = selected.circuit(board)?;
         let net = on.circuit.net(board, net)?;
         let mut pins: Vec<NetPin> = net_pins_with_mated(on.circuit.on(), net)
             .map(|p| on.net_pin(p))

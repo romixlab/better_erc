@@ -101,6 +101,10 @@ check = "RAIL-19"
 subjects = ["net +3V3", "pin U1.5"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board short-5_fixture_short"]
+
+[[finding]]
 check = "SHORT-1"
 subjects = ["net GND = dut/+3V3 = dut/GND = probe/GND", "part dut/C1"]
 

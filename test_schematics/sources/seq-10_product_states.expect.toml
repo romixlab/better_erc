@@ -1,0 +1,110 @@
+# What better_erc finds on seq-10_product_states.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BAT-1"
+subjects = ["part BT1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board seq-10_product_states"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_SENS"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_USB"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VBAT"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +VSYS"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +VSYS", "pin U1.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /SENS_EN", "pin U3.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +VSYS"]
+
+[[finding]]
+check = "IO-3"
+subjects = ["net /SENS_EN", "pin U3.3"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V_USB", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +VBAT", "pin BT1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V_USB", "pin J1.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board seq-10_product_states"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U3", "pin U3.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_SENS"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_USB"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VBAT"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +VSYS"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /SENS_EN"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U2", "pin U2.10", "pin U2.11", "pin U2.12", "pin U2.13", "pin U2.14", "pin U2.4", "pin U2.5", "pin U2.6", "pin U2.7", "pin U2.8", "pin U2.9"]
+also = ["TEST-1"]

@@ -340,7 +340,7 @@ fn rename_nets(config: &mut Config, halves: &[Half; 2]) {
     };
     let nets = std::mem::take(&mut config.nets);
     config.nets = nets.into_iter().map(|(n, f)| (renamed(n), f)).collect();
-    for state in config.power_states.values_mut() {
+    for state in config.states.values_mut() {
         let off = std::mem::take(&mut state.off);
         state.off = off.into_iter().map(renamed).collect();
         let voltages = std::mem::take(&mut state.voltages);

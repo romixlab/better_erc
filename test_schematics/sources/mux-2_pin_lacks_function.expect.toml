@@ -110,6 +110,10 @@ subjects = ["net /+3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board mux-2_pin_lacks_function"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U2", "pin U2.6", "pin U2.7"]
 

@@ -425,6 +425,10 @@ check = "RATE-27"
 subjects = ["part R8"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-27_resistor_pulses"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V_C"]
 

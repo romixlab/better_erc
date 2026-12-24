@@ -205,6 +205,10 @@ check = "RATE-13"
 subjects = ["net +VSYS", "part D6"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-13_diode_ratings"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +28V"]
 

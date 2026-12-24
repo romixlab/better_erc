@@ -10,7 +10,8 @@ use crate::project_file::derating::Derating;
 use crate::project_file::intent::{ConnectorFacts, Intent};
 use crate::project_file::nets::{NetFacts, ProjectNets};
 use crate::project_file::part_files;
-use crate::project_file::power_states::{self, PowerStateDef};
+use crate::project_file::states::{self, StateDef};
+use crate::states::{LinkedBoards, Switchboard};
 use crate::units::Units;
 use erc_analysis::buses::Inputs as InterfaceInputs;
 use erc_analysis::conduction::Conduction;
@@ -50,9 +51,9 @@ pub struct Config {
     /// What the project states about nets, by net name
     #[serde(default)]
     pub nets: BTreeMap<String, NetFacts>,
-    /// The power states the project names (NET-8)
+    /// The states of the product the project names (NET-29)
     #[serde(default)]
-    pub power_states: BTreeMap<String, PowerStateDef>,
+    pub states: BTreeMap<String, StateDef>,
     /// Derating factors per part class and technology
     #[serde(default)]
     pub derating: Derating,
@@ -169,6 +170,8 @@ impl Config {
             .extend(other.functions.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.linked
             .extend(other.linked.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.states
+            .extend(other.states.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.positions
             .extend(other.positions.iter().map(|(k, v)| (k.clone(), v.clone())));
     }
@@ -615,6 +618,7 @@ pub struct Ctx<'a> {
     config: &'a Config,
     parts: Option<&'a PartsLock>,
     libraries: Option<&'a dyn Libraries>,
+    linked: LinkedBoards<'a>,
     footprint_models: OnceLock<Vec<FootprintModels>>,
     classes: OnceLock<PartClasses>,
     values: OnceLock<Values>,
@@ -651,6 +655,7 @@ impl<'a> Ctx<'a> {
             config,
             parts: None,
             libraries: None,
+            linked: LinkedBoards::attached(design),
             footprint_models: OnceLock::new(),
             classes: OnceLock::new(),
             values: OnceLock::new(),
@@ -693,6 +698,17 @@ impl<'a> Ctx<'a> {
     pub fn with_libraries(mut self, libraries: Option<&'a dyn Libraries>) -> Ctx<'a> {
         self.libraries = libraries;
         self
+    }
+
+    /// The context of the boards `linked` tells of, joined into the one of this context
+    pub fn with_linked(mut self, linked: LinkedBoards<'a>) -> Ctx<'a> {
+        self.linked = linked;
+        self
+    }
+
+    /// The boards of the product and which of them are detached (NET-29)
+    pub fn linked(&self) -> &LinkedBoards<'a> {
+        &self.linked
     }
 
     /// The libraries behind the board (Need::Libraries)
@@ -851,11 +867,24 @@ impl<'a> Ctx<'a> {
                 self.power_tree(),
                 self.conduction(),
             );
-            let board = self.board();
-            let given = power_states::given(self.config(), board);
-            states.give(given, self.power_tree(), board);
+            if !self.config.states.is_empty() {
+                let given = {
+                    let switches = self.switches_of(&states);
+                    states::given(self.config, &switches, &self.linked.detached)
+                };
+                states.give(given, self.power_tree());
+            }
             states
         })
+    }
+
+    /// The switches of the board by their keys (NET-29)
+    pub fn switchboard(&self) -> Switchboard<'_> {
+        self.switches_of(self.power_states())
+    }
+
+    fn switches_of<'s>(&'s self, states: &'s PowerStates) -> Switchboard<'s> {
+        Switchboard::new(states, self.power_tree(), self.board(), &self.linked)
     }
 
     /// What each resistor, capacitor, inductor and ferrite bead is for (Need::PassiveRoles)

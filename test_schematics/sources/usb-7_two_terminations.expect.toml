@@ -109,6 +109,10 @@ check = "NAME-5"
 subjects = ["part U1", "part U5", "part U9"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board usb-7_two_terminations"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

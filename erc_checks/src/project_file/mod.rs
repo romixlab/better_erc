@@ -61,7 +61,7 @@
 //! rotation = 180
 //! side = "bottom"
 //!
-//! [power_states.sleep]
+//! [states.sleep]
 //! off = ["+3V3_SENS"]
 //!
 //! [[waiver]]
@@ -81,8 +81,8 @@ mod links;
 mod measure;
 pub mod nets;
 pub mod part_files;
-pub mod power_states;
 pub mod rgmii;
+pub mod states;
 pub mod waiver;
 
 use crate::catalogue::catalogue;
@@ -330,9 +330,8 @@ impl ProjectFile {
                 "internals" => read_internals(&mut r, v, &mut config)?,
                 "functions" => functions::read(&mut r, v, &mut config)?,
                 "links" => links::read(&mut r, v, &mut config)?,
-                power_states::TABLE => {
-                    power_states::read(&mut r, v, &mut config.power_states)?;
-                }
+                states::TABLE => states::read(&mut r, v, &mut config.states)?,
+                states::OLD_TABLE => return Err(states::old_table(&r, v)),
                 "report" => read_report(&mut r, v, &mut config)?,
                 _ => r.unknown(key),
             }
@@ -908,6 +907,7 @@ fn read_waiver(r: &mut Reader, path: &str, e: &Value) -> Result<Waiver, ProjectF
 mod fs;
 #[cfg(feature = "import")]
 pub use fs::{Staged, find, load, write};
+pub use states::StateDef;
 
 #[cfg(test)]
 mod tests;

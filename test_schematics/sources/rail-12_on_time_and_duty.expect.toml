@@ -201,6 +201,10 @@ check = "RAIL-12"
 subjects = ["net +5V_C", "net VIN_C", "part U3"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-12_on_time_and_duty"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +1V2_B"]
 

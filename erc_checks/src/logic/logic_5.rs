@@ -109,16 +109,14 @@ fn waits(cx: &Ctx) -> Waits {
 /// The controllers without any supply while one of `drivers` switches off what it switches
 fn without_supply(cx: &Ctx, drivers: &[PinId]) -> BTreeSet<PartId> {
     let states = cx.power_states();
-    states
-        .states
-        .iter()
-        .filter(|state| {
-            state.causes.len() == 1
-                && state.causes.iter().all(
-                    |cause| matches!(cause, StateCause::SwitchedOff(pin) if drivers.contains(pin)),
-                )
+    let switched = states.switched.iter().map(|s| s.driver);
+    switched
+        .filter(|driver| drivers.contains(driver))
+        .map(|driver| {
+            let causes = BTreeSet::from([StateCause::SwitchedOff(driver)]);
+            states.state(String::new(), causes, &BTreeMap::new(), cx.power_tree())
         })
-        .flat_map(|state| states.unpowered(state, cx.power_tree(), cx.board()))
+        .flat_map(|state| states.unpowered(&state, cx.power_tree(), cx.board()))
         .filter(|part| cx.fitted(*part) && cx.classes().get(*part).is_programmable())
         .collect()
 }

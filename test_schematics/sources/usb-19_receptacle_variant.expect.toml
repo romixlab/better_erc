@@ -57,6 +57,10 @@ check = "NAME-7"
 subjects = ["board usb-19_receptacle_variant"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board usb-19_receptacle_variant"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net /VBUS_1"]
 

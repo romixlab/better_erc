@@ -177,6 +177,10 @@ check = "PIN-5"
 subjects = ["net /BAT_E", "pin J6.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board bat-3_load_on_battery"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U11", "pin U11.4"]
 

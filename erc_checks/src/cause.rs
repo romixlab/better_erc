@@ -97,7 +97,8 @@ impl Consequence {
     fn holds(&self, f: &Finding, cause: &Finding) -> bool {
         f.board == cause.board
             && f.variant == cause.variant
-            && f.state == cause.state
+            && (cause.states.is_empty()
+                || (!f.states.is_empty() && f.states.iter().all(|s| cause.states.contains(s))))
             && self.every.iter().all(|kind| {
                 let of = names(f, kind);
                 !of.is_empty() && of.is_subset(&names(cause, kind))
@@ -187,7 +188,7 @@ mod tests {
             subjects: refs(subjects),
             related: refs(related),
             variant: None,
-            state: None,
+            states: Vec::new(),
             message: String::new(),
             facts: Vec::new(),
             fingerprint: format!("{check}:{}", subjects.join("|")),

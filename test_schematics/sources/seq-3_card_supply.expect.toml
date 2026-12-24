@@ -336,6 +336,10 @@ subjects = ["net +5V"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board seq-3_card_supply"]
+
+[[finding]]
 check = "SEQ-3"
 subjects = ["net +3V0", "part J21"]
 

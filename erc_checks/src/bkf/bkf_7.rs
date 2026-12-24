@@ -124,6 +124,7 @@ fn finding(cx: &Ctx, off: NetId, on: NetId, fed: &[Fed]) -> Option<Finding> {
             why.reason(b),
             pin_list(cx, &pins),
         ))
+        .while_off(why)
         .fact(
             format!("{off_name} off while {on_name} is on"),
             &why.state,

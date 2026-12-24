@@ -111,6 +111,10 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board conn-8_micro_hdmi_pinout"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

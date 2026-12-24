@@ -203,6 +203,7 @@ fn finding(cx: &Ctx, segment: &BTreeSet<BusIdx>, pull_up: &PullUp, joint: &Joint
             designators(cx, [joint.part]),
             names(cx, &joint.other),
         ))
+        .while_off(why)
         .fact(
             format!("{off} off while {on} is on"),
             &why.state,

@@ -83,6 +83,10 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J1.4"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board conn-19_high_voltage_next_to_logic"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3", "pin U1.4", "pin U1.5", "pin U1.6"]
 

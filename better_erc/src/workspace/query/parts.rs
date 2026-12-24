@@ -29,7 +29,7 @@ pub struct PartRow {
     pub fitted: bool,
     /// The rails it is supplied from
     pub rails: Vec<Named>,
-    /// Off when one of those rails is in the chosen power state, else unknown when one is; `None`: no rail is known
+    /// Off when one of those rails is in the chosen state, else unknown when one is; `None`: no rail is known
     pub supply: Option<Supply>,
     /// The findings about it or its pins; `None` when the checks could not run
     pub findings: Option<FindingCounts>,
@@ -74,7 +74,7 @@ pub struct PartPin {
     /// The net it is on, over every board
     pub net: Option<Named>,
     pub power: Option<NetPower>,
-    /// Whether that net has its supply in the chosen power state
+    /// Whether that net has its supply in the chosen state
     pub supply: Option<Supply>,
 }
 
@@ -121,7 +121,7 @@ impl Selection {
             Subject::Pin(b, p) => (b, selected.snapshot.design.board(b).pin(p).part),
             _ => return None,
         };
-        let on = selected.on(selected.snapshot.circuit(board)?);
+        let on = selected.circuit(board)?;
         let id = on.circuit.part(board, part)?;
         let b = on.circuit.on();
         let view = on.circuit.view();

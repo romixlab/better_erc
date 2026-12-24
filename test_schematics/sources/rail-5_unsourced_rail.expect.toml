@@ -94,6 +94,10 @@ subjects = ["net +5V0_FLT"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-5_unsourced_rail"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

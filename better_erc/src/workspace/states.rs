@@ -9,7 +9,9 @@
 use super::ProjectName;
 use super::query::Named;
 use erc_checks::project_file::StateDef;
-pub use erc_checks::states::{SwitchKey, SwitchKeyError, SwitchKind, SwitchSet, describe};
+pub use erc_checks::states::{
+    ALL_ON, OFF, SwitchKey, SwitchKeyError, SwitchKind, SwitchSet, describe,
+};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
@@ -23,7 +25,8 @@ pub struct Switch {
     /// The board, the connector or battery, or the pin that drives the supply; the rail where only the project file
     /// tells of the supply
     pub item: Named,
-    /// The rails it switches itself: those of the board or source, those right behind the driver
+    /// The rails it switches itself: those of the board or source; of a supply every rail that goes with it, those
+    /// right behind the driver first
     pub own: Vec<Named>,
     /// Every rail that is off once it is changed and on otherwise, its own among them
     pub rails: Vec<Named>,
@@ -41,7 +44,7 @@ pub struct Switch {
 pub struct ProjectState {
     /// The switches not in their usual position
     pub changed: SwitchSet,
-    /// The named state of the project file it is, whose voltages hold
+    /// Its name: [`OFF`], or one of the project file's, whose voltages hold
     pub name: Option<String>,
 }
 
@@ -54,14 +57,9 @@ impl ProjectState {
         }
     }
 
-    /// Whether every switch is in its usual position and no named state is chosen
+    /// Whether every switch is in its usual position: the state All on
     pub fn is_everything_on(&self) -> bool {
         self.changed.is_empty() && self.name.is_none()
-    }
-
-    /// The state in words: its name, else the changed switches, else `everything on`
-    pub fn label(&self) -> String {
-        self.name.clone().unwrap_or_else(|| describe(&self.changed))
     }
 }
 
@@ -94,7 +92,7 @@ pub struct StateTable {
     pub project: ProjectName,
     /// The board, or the project's board with those linked to it
     pub board: String,
-    /// The states of the columns: everything on, then the project's named states
+    /// The states of the columns: Off, All on, then the project's named states
     pub states: Vec<ProjectState>,
     pub rails: Vec<StateTableRow>,
 }
@@ -119,7 +117,9 @@ pub enum StateError {
         keys: Vec<SwitchKey>,
         known: Vec<SwitchKey>,
     },
-    /// The project file names no such state
+    /// A text that names no switch
+    NoKey(SwitchKeyError),
+    /// The project has no state of that name
     NoState { name: String, known: Vec<String> },
 }
 
@@ -137,52 +137,12 @@ impl fmt::Display for StateError {
             Self::NoSwitch { keys, known } => {
                 write!(f, "no switch {}; the switches: {}", list(keys), list(known))
             }
-            Self::NoState { name, known } if known.is_empty() => {
-                write!(f, "no state {name}: the project file names none")
-            }
+            Self::NoKey(error) => write!(f, "{error}"),
             Self::NoState { name, known } => {
-                write!(f, "no state {name}; the named states: {}", known.join(", "))
+                write!(f, "no state {name}; the states: {}", known.join(", "))
             }
         }
     }
 }
 
 impl std::error::Error for StateError {}
-
-/// The signatures the views use, until their bodies are in place:
-///
-/// ```ignore
-/// impl Workspace {
-///     pub fn state(&self, project: &ProjectName) -> Option<ProjectState>;       // None: no such project
-///     pub fn set_state(&self, project: &ProjectName, changed: SwitchSet) -> Result<ProjectState, StateError>;
-///     pub fn toggle_switch(&self, project: &ProjectName, key: &SwitchKey) -> Result<ProjectState, StateError>;
-///     pub fn choose_state(&self, project: &ProjectName, name: &str) -> Result<ProjectState, StateError>;
-///     pub fn clear_state(&self, project: &ProjectName) -> Result<ProjectState, StateError>;
-/// }
-/// // ProjectInfo.state is the LoadState as before; ProjectInfo.power_state becomes:
-/// pub struct ProjectInfo { pub product_state: ProjectState, .. }
-/// // Event::PowerState becomes; `lost`: switches a reload no longer has, dropped from the state:
-/// Event::State { project: ProjectName, state: ProjectState, lost: Vec<SwitchKey> }
-/// impl Snapshot {
-///     pub fn switches(&self) -> &[Switch];           // boards, sources, supplies, each in natural order
-///     pub fn named_states(&self) -> &[NamedState];   // by name
-/// }
-/// impl Selection {
-///     pub fn switches(&self) -> Vec<(ProjectName, Vec<SwitchRow>)>;
-///     pub fn in_state(&self, project: &ProjectName, state: &ProjectState) -> Result<Selection, StateError>;
-///     pub fn state_tables(&self) -> Vec<StateTable>;
-/// }
-/// pub struct Selected { pub state: ProjectState, .. }                       // was power_state
-/// pub enum Supply { On, Off { reason, causes, by: Vec<SwitchKey> }, Unknown { reason, causes } }
-/// pub enum SwitchOff { Possible { switches: Vec<SwitchKey> }, Impossible { reason } }  // was states
-/// pub struct PowerGraph { pub state: ProjectState, .. }                     // `states` goes, PowerStateRow too
-/// pub struct PowerSourceRow { pub switch: Option<SwitchKey>, .. }
-/// pub struct FeedRow { pub switch: Option<SwitchKey>, .. }
-/// pub struct FindingRow { pub states: Vec<String>, .. }  // was power_state; empty: with everything on too
-/// // erc_checks::project_file
-/// pub struct StateDef { description: Option<String>, detached, absent, off: BTreeSet<String>,
-///                       voltages: BTreeMap<String, NetVoltage> }
-/// impl StateDef { pub fn of(changed: &SwitchSet) -> StateDef; }
-/// Edit::State { name: String, state: Option<StateDef> }                     // was Edit::PowerState
-/// ```
-pub(super) const _CONTRACT: () = ();

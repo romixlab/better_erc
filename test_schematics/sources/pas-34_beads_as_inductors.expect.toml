@@ -222,6 +222,10 @@ check = "PIN-6"
 subjects = ["net +12V", "part J1", "part U1", "part U2", "part U3", "part U4"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pas-34_beads_as_inductors"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

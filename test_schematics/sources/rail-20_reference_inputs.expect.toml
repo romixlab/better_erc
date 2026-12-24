@@ -102,6 +102,10 @@ check = "RAIL-20"
 subjects = ["net /VREF_A", "pin U1.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-20_reference_inputs"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

@@ -111,6 +111,10 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J90.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board lvl-11_loaded_shifters"]
+
+[[finding]]
 check = "SER-5"
 subjects = ["pin U11.4"]
 confidence = "estimate"

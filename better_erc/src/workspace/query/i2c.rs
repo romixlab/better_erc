@@ -37,7 +37,7 @@ pub struct I2cPullUp {
     pub rail: Named,
     /// The rail's nominal voltage
     pub volts: Option<f64>,
-    /// Whether the rail is on in the chosen power state
+    /// Whether the rail is on in the chosen state
     pub supply: Option<Supply>,
 }
 

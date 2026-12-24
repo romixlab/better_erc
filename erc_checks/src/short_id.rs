@@ -24,7 +24,7 @@ pub const FULL_ID_LEN: usize = 13;
 /// Crockford's base32 digits, lower case
 const ALPHABET: &[u8; 32] = b"0123456789abcdefghjkmnpqrstvwxyz";
 
-/// The full id of `f`: [`FULL_ID_LEN`] base32 characters of the hash of its board, fingerprint and state
+/// The full id of `f`: [`FULL_ID_LEN`] base32 characters of the hash of its board and fingerprint
 pub fn full_id(f: &Finding) -> String {
     hash_id(f, None)
 }
@@ -41,7 +41,6 @@ fn hash_id(f: &Finding, salt: Option<&str>) -> String {
     hasher.update(b"\n");
     hasher.update(f.fingerprint.as_bytes());
     hasher.update(b"\n");
-    hasher.update(f.state.as_deref().unwrap_or("").as_bytes());
     if let Some(salt) = salt {
         hasher.update(b"\n");
         hasher.update(salt.as_bytes());

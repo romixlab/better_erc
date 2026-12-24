@@ -544,7 +544,7 @@ fn ordered(
     }
 }
 
-/// Whether a part has its supply in the power state looked at
+/// Whether a part has its supply in the state looked at
 fn supplied(cx: &Circuit, part: PartId) -> Result<(), Missing> {
     let Some(state) = cx.state else {
         return Ok(());
@@ -555,7 +555,7 @@ fn supplied(cx: &Circuit, part: PartId) -> Result<(), Missing> {
         .filter_map(|pin| cx.board().pin(*pin).net);
     match supplies.any(|net| state.is_off(net)) {
         true => Err(Missing::new(format!(
-            "{} has no supply in the power state `{}`.",
+            "{} has no supply in the state `{}`.",
             cx.part_name(part),
             state.name
         ))),

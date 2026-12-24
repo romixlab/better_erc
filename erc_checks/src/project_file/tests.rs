@@ -812,6 +812,20 @@ fn overlay_merges_fact_by_fact() {
     assert_eq!(c.part_files["b.toml"], "kept");
 }
 
+/// The states of both files are listed; one named in both is the other file's
+#[test]
+fn overlay_adds_states_by_name() {
+    let mut c =
+        config("[states.sleep]\noff = [\"+3V3\"]\n[states.bare]\ndetached = [\"display\"]\n");
+    let over = config("[states.sleep]\noff = [\"+1V8\"]\n");
+    c.overlay(&over);
+    assert_eq!(c.states.len(), 2);
+    assert!(c.states["sleep"].off.contains("+1V8"));
+    assert_eq!(c.states["sleep"].off.len(), 1);
+    c.overlay(&Config::default());
+    assert_eq!(c.states.len(), 2);
+}
+
 /// The power analysis: a current alone changes nothing, a kind that is a source of power makes a rail
 #[test]
 fn net_kinds_reach_the_power_analysis() {

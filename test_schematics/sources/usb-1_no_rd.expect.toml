@@ -101,6 +101,10 @@ check = "RAIL-19"
 subjects = ["net +3V3", "pin U5.6"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board usb-1_no_rd"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U5", "pin U5.5"]
 

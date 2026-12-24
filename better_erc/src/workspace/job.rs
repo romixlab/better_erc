@@ -5,6 +5,7 @@ use super::event::{Event, Sender, Stage};
 use super::inputs::{Inputs, plain};
 use super::load::{Loaded, load};
 use super::snapshot::Snapshot;
+use super::states::ProjectState;
 use super::{LoadError, LoadState, OpenSpec, ProjectInfo, ProjectName, WorkspaceOptions};
 #[cfg(not(target_arch = "wasm32"))]
 use erc_checks::project::design_of;
@@ -47,7 +48,7 @@ pub(super) struct Entry {
     error: Option<Arc<LoadError>>,
     /// The files the last load rests on, a failed one's too
     inputs: Option<Arc<Inputs>>,
-    pub power_state: Option<String>,
+    pub product_state: ProjectState,
 }
 
 impl Entry {
@@ -67,7 +68,7 @@ impl Entry {
             state,
             error: self.error.clone(),
             generation: self.snapshot.as_ref().map(|s| s.generation),
-            power_state: self.power_state.clone(),
+            product_state: self.product_state.clone(),
         }
     }
 }
@@ -227,7 +228,7 @@ impl Shared {
             snapshot: None,
             error: None,
             inputs: None,
-            power_state: None,
+            product_state: ProjectState::default(),
         });
         state.queue(id, Reason::Asked);
         drop(state);
@@ -436,19 +437,19 @@ impl Shared {
                 Ok(mut snapshot) => {
                     snapshot.generation = generation;
                     snapshot.inputs = inputs;
-                    let known = |s: &String| snapshot.power_states().contains(&s.as_str());
-                    let gone = entry.power_state.as_ref().is_some_and(|s| !known(s));
+                    let (state_now, lost) = snapshot.carry_over(&entry.product_state);
                     replaced = entry.snapshot.replace(Arc::new(snapshot));
                     entry.error = None;
                     events.push(Event::Loaded {
                         project: project.clone(),
                         generation,
                     });
-                    if gone {
-                        entry.power_state = None;
-                        events.push(Event::PowerState {
+                    if state_now != entry.product_state || !lost.is_empty() {
+                        entry.product_state = state_now.clone();
+                        events.push(Event::State {
                             project,
-                            state: None,
+                            state: state_now,
+                            lost,
                         });
                     }
                     state.generation = generation;

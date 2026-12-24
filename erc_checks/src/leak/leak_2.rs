@@ -77,7 +77,12 @@ mod tests {
         let backfeed = crate::check("BKF-1").expect("BKF-1 is registered");
         let checks: [&'static dyn crate::Check; 2] = [&super::Leak2, backfeed];
         let design = crate::testing::design("bkf-1_switched_domain");
-        let report = crate::run_with(&checks, &design, &crate::RunOptions::default()).unwrap();
+        let report = crate::run_with(
+            &checks,
+            &design,
+            &crate::testing::with_project("bkf-1_switched_domain"),
+        )
+        .unwrap();
         let mut found: Vec<&str> = report
             .findings
             .iter()

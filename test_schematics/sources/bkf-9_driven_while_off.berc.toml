@@ -1,0 +1,8 @@
+[states.3v3_a_off]
+off = ["+3V3_A"]
+
+[states.3v3_c_off]
+off = ["+3V3_C"]
+
+[states.pu_2_off]
+off = ["/PU_2"]

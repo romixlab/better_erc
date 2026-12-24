@@ -153,6 +153,10 @@ check = "RAIL-7"
 subjects = ["part R5", "pin U3.4"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-7_feedback_dividers"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

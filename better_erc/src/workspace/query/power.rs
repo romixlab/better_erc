@@ -1,11 +1,12 @@
-//! The power view: what brings each rail up, what it supplies, and which rails are off in a power state.
+//! The power view: what brings each rail up, what it supplies, and which rails are off in the chosen state.
 
 use super::{Named, On, Selection, Supply, SwitchOff};
 use crate::workspace::ProjectName;
+use crate::workspace::states::{ProjectState, SwitchKey};
 use erc_analysis::feed::SourceKind;
-use erc_analysis::power_states::{Cause, Control, Feed, PowerState};
+use erc_analysis::power_states::{Cause, Control, Feed, PowerSource};
 use erc_analysis::power_tree::{Converter, ConverterKind, Span};
-use erc_model::NetId;
+use erc_model::{NetId, Provenance};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -15,10 +16,8 @@ pub struct PowerGraph {
     pub project: ProjectName,
     /// The board, or the project's board with those linked to it
     pub name: String,
-    /// Every state the design can be in, everything on first
-    pub states: Vec<PowerStateRow>,
-    /// The state the levels are of: the chosen one, else everything on
-    pub state: Option<String>,
+    /// The state of the product the levels are of
+    pub state: ProjectState,
     /// Where power enters: connectors and batteries
     pub sources: Vec<PowerSourceRow>,
     /// The parts that make one rail from another
@@ -30,24 +29,14 @@ pub struct PowerGraph {
     pub rails: Vec<RailRow>,
 }
 
-/// A power state and what sets it apart from everything on
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct PowerStateRow {
-    pub name: String,
-    /// The pins whose feeds are switched off
-    pub switched_off: Vec<Named>,
-    /// The connectors unplugged and the batteries removed
-    pub absent: Vec<Named>,
-    /// The parts that may be off: what controls them is not known
-    pub unclear: Vec<Named>,
-}
-
 /// A connector or battery that brings power
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PowerSourceRow {
     pub part: Named,
     pub kind: SourceKind,
     pub rails: Vec<Named>,
+    /// The switch that has it absent
+    pub switch: Option<SwitchKey>,
 }
 
 /// A regulator, charger or load switch
@@ -69,6 +58,8 @@ pub struct FeedRow {
     /// The enable, gate or base that switches it
     pub enable: Option<Named>,
     pub control: FeedControl,
+    /// The switch of the supply it passes on; `None` when no driver switches it
+    pub switch: Option<SwitchKey>,
     /// What says so (`rule ...`), with the reason when the control is not known
     pub because: String,
 }
@@ -112,7 +103,7 @@ pub struct RailRow {
     pub volts_from: Option<String>,
     /// Whether it is on in the state
     pub supply: Supply,
-    /// The power states that switch it off, or why none does
+    /// The switches that take it down, or why none does
     pub switch_off: SwitchOff,
     /// The parts it supplies
     pub loads: Vec<Named>,
@@ -130,29 +121,14 @@ impl On<'_> {
     fn power_graph(&self) -> PowerGraph {
         let analyses = &self.circuit.analyses;
         let states = &analyses.power_states;
-        let chosen = self.circuit.state(self.selected.power_state.as_deref());
         let feed_ends = states.feeds.iter().flat_map(|f| [f.from, f.to]);
         let mut nets: BTreeSet<NetId> = analyses.power.rails.keys().copied().collect();
         nets.extend(feed_ends.filter(|n| self.level(*n).is_some()));
         PowerGraph {
             project: self.selected.snapshot.project.clone(),
             name: self.circuit.on().name.clone(),
-            states: self
-                .circuit
-                .states()
-                .iter()
-                .map(|s| self.power_state(s))
-                .collect(),
-            state: chosen.map(|s| s.name.clone()),
-            sources: states
-                .sources
-                .iter()
-                .map(|s| PowerSourceRow {
-                    part: self.part(s.part),
-                    kind: s.kind,
-                    rails: self.nets(&s.nets),
-                })
-                .collect(),
+            state: self.selected.state.clone(),
+            sources: states.sources.iter().map(|s| self.source(s)).collect(),
             converters: analyses
                 .power_tree
                 .converters
@@ -173,21 +149,13 @@ impl On<'_> {
         nets.iter().map(|n| self.net(*n)).collect()
     }
 
-    fn power_state(&self, state: &PowerState) -> PowerStateRow {
-        let mut row = PowerStateRow {
-            name: state.name.clone(),
-            switched_off: Vec::new(),
-            absent: Vec::new(),
-            unclear: Vec::new(),
-        };
-        for cause in &state.causes {
-            match cause {
-                Cause::SwitchedOff(pin) => row.switched_off.push(self.pin(*pin)),
-                Cause::Absent(part) => row.absent.push(self.part(*part)),
-                Cause::Unclear(part) => row.unclear.push(self.part(*part)),
-            }
+    fn source(&self, s: &PowerSource) -> PowerSourceRow {
+        PowerSourceRow {
+            part: self.part(s.part),
+            kind: s.kind,
+            rails: self.nets(&s.nets),
+            switch: self.levels.keys.get(&Cause::Absent(s.part)).cloned(),
         }
-        row
     }
 
     fn converter(&self, c: &Converter) -> ConverterRow {
@@ -222,7 +190,15 @@ impl On<'_> {
                 }
             }
         };
+        let switch = match &f.control.value {
+            Control::Driven { driver, .. } => {
+                let keys = &self.levels.keys;
+                keys.get(&Cause::SwitchedOff(*driver)).cloned()
+            }
+            _ => None,
+        };
         FeedRow {
+            switch,
             part: self.part(f.part),
             from: self.net(f.from),
             to: self.net(f.to),
@@ -235,10 +211,7 @@ impl On<'_> {
     fn rail(&self, net: NetId) -> RailRow {
         let tree = &self.circuit.analyses.power_tree;
         let design = &self.selected.snapshot.design;
-        let state = self.circuit.state(self.selected.power_state.as_deref());
-        let of_state = state.and_then(|s| Some((s.voltage(net)?, s.source.as_ref()?)));
-        let usual = || tree.voltage(net).map(|v| (v.value.0, &v.source));
-        let voltage = of_state.or_else(usual);
+        let voltage = self.voltage(net);
         let board = self.circuit.on();
         let loads: BTreeMap<_, _> = tree
             .loads
@@ -265,5 +238,13 @@ impl On<'_> {
             switch_off: self.switch_off(net),
             loads: loads.into_values().collect(),
         }
+    }
+
+    /// The voltage of a net and what states it: the state's own where the project gives one, else the usual one
+    pub(super) fn voltage(&self, net: NetId) -> Option<(Span, &Provenance)> {
+        let state = &self.levels.power;
+        let of_state = state.voltage(net).zip(state.source.as_ref());
+        let tree = &self.circuit.analyses.power_tree;
+        of_state.or_else(|| tree.voltage(net).map(|v| (v.value.0, &v.source)))
     }
 }

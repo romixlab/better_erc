@@ -1,4 +1,4 @@
-//! What a calculation reads: a board as one variant mounts it, its analyses, the power state looked at and what the
+//! What a calculation reads: a board as one variant mounts it, its analyses, the state looked at and what the
 //! project states. The same context comes from a run of the checks, from the app's open projects (linked boards as one
 //! circuit) and from the tests.
 
@@ -58,7 +58,7 @@ pub struct Circuit<'a> {
     pub tree: &'a PowerTree,
     pub conduction: &'a Conduction,
     pub states: &'a PowerStates,
-    /// The power state looked at; `None`: every rail as the board has it with all supplies on
+    /// The state looked at; `None`: every rail as the board has it with all supplies on
     pub state: Option<&'a PowerState>,
     pub roles: &'a PassiveRoles,
     pub tech: &'a PassiveTech,
@@ -175,12 +175,12 @@ impl<'a> Circuit<'a> {
         Ok(Known::input(name, Spread::exact(number), unit, source))
     }
 
-    /// The voltage of a net against its ground: the one the project gives for the power state looked at, else a rail's
+    /// The voltage of a net against its ground: the one the project gives for the state looked at, else a rail's
     /// from the project file, its name or its regulator; 0 V on a ground
     ///
     /// # Errors
     ///
-    /// Nothing gives the voltage, or the net has no supply in the power state looked at.
+    /// Nothing gives the voltage, or the net has no supply in the state looked at.
     pub fn volts(&self, net: NetId) -> Reading {
         let name = self.net_name(net);
         if self.power.is_ground(net) {
@@ -193,7 +193,7 @@ impl<'a> Circuit<'a> {
             && state.is_off(net)
         {
             return Err(Missing::new(format!(
-                "{name} has no supply in the power state `{}`.",
+                "{name} has no supply in the state `{}`.",
                 state.name
             )));
         }
@@ -215,7 +215,7 @@ impl<'a> Circuit<'a> {
         Ok(Known::input(name, spread, Unit::Volt, fact.source.clone()))
     }
 
-    /// Whether a net has its supply in the power state looked at; `None` for a net that no power is known to reach
+    /// Whether a net has its supply in the state looked at; `None` for a net that no power is known to reach
     pub fn level(&self, net: NetId) -> Option<Level> {
         self.state?.level(net)
     }

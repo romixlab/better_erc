@@ -1,5 +1,6 @@
 //! What the session tells its reader: [`Event`]s on a bounded channel ([`Events`]).
 
+use super::states::{ProjectState, SwitchKey};
 use super::{LoadError, ProjectName};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -31,10 +32,12 @@ pub enum Event {
     Closed {
         project: ProjectName,
     },
-    /// Another power state is chosen; `None`: everything on
-    PowerState {
+    /// The project is looked at in another state of the product
+    State {
         project: ProjectName,
-        state: Option<String>,
+        state: ProjectState,
+        /// The changed switches that a reloaded design no longer has
+        lost: Vec<SwitchKey>,
     },
     /// Files cannot be watched, and why: a project is read again only on [`Workspace::reload`](super::Workspace::reload)
     NotWatching {

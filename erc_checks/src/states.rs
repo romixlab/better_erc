@@ -2,10 +2,16 @@
 //!
 //! A linked board is attached or detached, a source (a connector, a battery) present or absent, a supply on or off.
 //! A state is the set of the switches that are not in their usual position ([`SwitchSet`]); the empty set is
-//! everything on.
+//! [`ALL_ON`]. Checks run in the listed states: [`ALL_ON`], [`OFF`], and those the project file names.
 
+pub use erc_analysis::power_states::{ALL_ON, OFF};
+
+use erc_analysis::power_states::{Cause, PowerState, PowerStates, SwitchedSupply};
+use erc_analysis::power_tree::{PowerTree, Span};
+use erc_model::system::{self, JOIN, primary_name};
+use erc_model::{Board, Design, NetId, PartId};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::str::FromStr;
 
@@ -138,13 +144,246 @@ impl TryFrom<String> for SwitchKey {
     }
 }
 
-/// The changed switches in words, `everything on` for none: `J1 absent, +3V3_SD off`
+/// The changed switches in words, `All on` for none: `J1 absent, +3V3_SD off`
 pub fn describe(set: &SwitchSet) -> String {
     if set.is_empty() {
-        return erc_analysis::power_states::EVERYTHING_ON.to_owned();
+        return ALL_ON.to_owned();
     }
     let words: Vec<String> = set.iter().map(SwitchKey::changed).collect();
     words.join(", ")
+}
+
+/// The boards of a design and which of them are taken off
+#[derive(Clone, Debug)]
+pub struct LinkedBoards<'a> {
+    /// The design with every board attached
+    pub design: &'a Design,
+    /// The boards that are off, those that went with another one too
+    pub detached: BTreeSet<String>,
+}
+
+impl<'a> LinkedBoards<'a> {
+    /// Every board of the design attached
+    pub fn attached(design: &'a Design) -> Self {
+        Self {
+            design,
+            detached: BTreeSet::new(),
+        }
+    }
+
+    /// The boards that are off once those of `set` are detached, with the ones linked through them
+    pub fn gone(&self, set: &SwitchSet) -> BTreeSet<String> {
+        let boards = set.iter().filter(|key| key.kind == SwitchKind::Board);
+        let names: BTreeSet<&str> = boards.map(|key| key.name.as_str()).collect();
+        let gone = system::gone_with(self.design, &names).into_iter();
+        gone.map(|id| self.design.board(id).name.clone()).collect()
+    }
+
+    /// The linked boards by name; the first board is the host and has no switch
+    pub fn names(&self) -> impl Iterator<Item = &'a str> {
+        self.design.boards.iter().skip(1).map(|b| b.name.as_str())
+    }
+
+    fn is_linked(&self, name: &str) -> bool {
+        let named = |board: erc_model::BoardId| self.design.board(board).name == name;
+        let mut links = self.design.links.iter();
+        self.names().any(|n| n == name) && links.any(|l| named(l.a.0) || named(l.b.0))
+    }
+}
+
+/// A named state of the project file by the switches and nets of a board
+#[derive(Clone, Debug, PartialEq)]
+pub struct Named {
+    pub name: String,
+    pub changed: SwitchSet,
+    pub volts: BTreeMap<NetId, Span>,
+    /// What the state says that the design does not have or do, one message each; the rest of it holds
+    pub problems: Vec<String>,
+}
+
+/// The switches of a circuit by their keys: which cause of a power state each one stands for
+#[derive(Debug)]
+pub struct Switchboard<'a> {
+    states: &'a PowerStates,
+    tree: &'a PowerTree,
+    board: &'a Board,
+    linked: &'a LinkedBoards<'a>,
+    sources: BTreeMap<&'a str, PartId>,
+    supplies: BTreeMap<String, &'a SwitchedSupply>,
+    /// Every net by each name it goes by on the boards it joins
+    nets: BTreeMap<&'a str, NetId>,
+}
+
+impl<'a> Switchboard<'a> {
+    /// The switches that the analysis of `board` knows; the board may be several linked ones joined into one
+    pub fn new(
+        states: &'a PowerStates,
+        tree: &'a PowerTree,
+        board: &'a Board,
+        linked: &'a LinkedBoards<'a>,
+    ) -> Self {
+        let first_rail = |s: &SwitchedSupply| {
+            let rail = s.rails.first();
+            rail.map(|net| primary_name(&board.net(*net).name))
+        };
+        let mut supplies = BTreeMap::new();
+        for supply in &states.switched {
+            let Some(rail) = first_rail(supply) else {
+                continue;
+            };
+            let same = states
+                .switched
+                .iter()
+                .filter(|s| first_rail(s) == Some(rail));
+            let name = if same.count() > 1 {
+                let pin = board.pin(supply.driver);
+                format!(
+                    "{rail} via {}.{}",
+                    board.part(pin.part).designator,
+                    pin.number
+                )
+            } else {
+                rail.to_owned()
+            };
+            supplies.insert(name, supply);
+        }
+        let sources = states.sources.iter();
+        let nets = board.nets.iter().enumerate();
+        Self {
+            states,
+            tree,
+            board,
+            linked,
+            sources: sources
+                .map(|s| (board.part(s.part).designator.as_str(), s.part))
+                .collect(),
+            supplies,
+            nets: nets
+                .flat_map(|(i, net)| {
+                    let names = net.name.split(JOIN);
+                    names.map(move |name| (name, NetId::from_index(i)))
+                })
+                .collect(),
+        }
+    }
+
+    /// Every switch: the linked boards, the sources, the supplies
+    pub fn keys(&self) -> SwitchSet {
+        let boards = self
+            .linked
+            .names()
+            .filter(|name| self.linked.is_linked(name));
+        let boards = boards.map(SwitchKey::board);
+        let sources = self.sources.keys().map(|name| SwitchKey::source(*name));
+        let supplies = self.supplies.keys().map(SwitchKey::supply);
+        boards.chain(sources).chain(supplies).collect()
+    }
+
+    /// The switches changed in [`OFF`]: every source absent
+    pub fn off(&self) -> SwitchSet {
+        self.sources
+            .keys()
+            .map(|name| SwitchKey::source(*name))
+            .collect()
+    }
+
+    /// The switch that goes by `name`. A supply goes by any rail that it alone takes down; a net that no driver takes
+    /// down is a supply of its own, off as the project says.
+    pub fn find(&self, kind: SwitchKind, name: &str) -> Option<SwitchKey> {
+        match kind {
+            SwitchKind::Board => self.linked.is_linked(name).then(|| SwitchKey::board(name)),
+            SwitchKind::Source => {
+                let is_source = self.sources.contains_key(name);
+                is_source.then(|| SwitchKey::source(name))
+            }
+            SwitchKind::Supply => {
+                if self.supplies.contains_key(name) {
+                    return Some(SwitchKey::supply(name));
+                }
+                let net = self.net(name)?;
+                let takes_down = |supply: &SwitchedSupply| {
+                    let off = BTreeSet::from([Cause::SwitchedOff(supply.driver)]);
+                    supply.rails.contains(&net) && !self.states.off_by(net, &off).is_empty()
+                };
+                let mut drivers = self.supplies.iter().filter(|(_, s)| takes_down(s));
+                match (drivers.next(), drivers.next()) {
+                    (Some((key, _)), None) => Some(SwitchKey::supply(key)),
+                    _ => Some(SwitchKey::supply(primary_name(&self.board.net(net).name))),
+                }
+            }
+        }
+    }
+
+    /// The net that goes by `name` on one of the boards
+    pub fn net(&self, name: &str) -> Option<NetId> {
+        self.nets.get(name).copied()
+    }
+
+    /// What a switch changes in a power state; `None` for a linked board, which takes its parts along, and for a key
+    /// the design does not have
+    pub fn cause(&self, key: &SwitchKey) -> Option<Cause> {
+        let name = key.name.as_str();
+        match key.kind {
+            SwitchKind::Board => None,
+            SwitchKind::Source => self.sources.get(name).map(|part| Cause::Absent(*part)),
+            SwitchKind::Supply => match self.supplies.get(name) {
+                Some(supply) => Some(Cause::SwitchedOff(supply.driver)),
+                None => self.net(name).map(Cause::Stated),
+            },
+        }
+    }
+
+    /// The causes of the switches of a set, without the boards
+    pub fn causes(&self, set: &SwitchSet) -> BTreeSet<Cause> {
+        set.iter().filter_map(|key| self.cause(key)).collect()
+    }
+
+    /// The switch behind a cause; `None` where a part has no known control
+    pub fn key(&self, cause: Cause) -> Option<SwitchKey> {
+        match cause {
+            Cause::Absent(part) => Some(match self.board.open.get(&part) {
+                Some(linked) => SwitchKey::board(linked),
+                None => SwitchKey::source(&self.board.part(part).designator),
+            }),
+            Cause::SwitchedOff(pin) => {
+                let mut supplies = self.supplies.iter();
+                let found = supplies.find(|(_, supply)| supply.driver == pin);
+                found.map(|(name, _)| SwitchKey::supply(name))
+            }
+            Cause::Stated(net) => Some(SwitchKey::supply(primary_name(&self.board.net(net).name))),
+            Cause::Unclear(_) => None,
+        }
+    }
+
+    /// The boards that are off once those of `set` are detached
+    pub fn gone(&self, set: &SwitchSet) -> BTreeSet<String> {
+        self.linked.gone(set)
+    }
+
+    /// The power state with the switches of `set` changed, as far as this circuit has them; a detached board needs the
+    /// circuit without it
+    pub fn state(
+        &self,
+        name: String,
+        set: &SwitchSet,
+        volts: &BTreeMap<NetId, Span>,
+    ) -> PowerState {
+        self.states.state(name, self.causes(set), volts, self.tree)
+    }
+
+    /// What a named state says of a net that its own switches contradict
+    pub(crate) fn contradictions(&self, named: &Named, off: &BTreeSet<String>) -> Vec<String> {
+        let state = self.state(named.name.clone(), &named.changed, &named.volts);
+        let name = |net: &NetId| primary_name(&self.board.net(*net).name);
+        let volts = named.volts.keys().filter(|net| state.is_off(**net));
+        let volts = volts.map(|net| format!("{} has a voltage and is off in the state", name(net)));
+        let on = off
+            .iter()
+            .filter_map(|n| self.net(n))
+            .filter(|net| state.is_on(*net));
+        let on = on.map(|net| format!("{} stays on: another supply feeds it", name(&net)));
+        volts.chain(on).collect()
+    }
 }
 
 #[cfg(test)]
@@ -173,6 +412,6 @@ mod tests {
     fn a_set_is_told_in_words() {
         let set = SwitchSet::from([SwitchKey::supply("+3V3_SD"), SwitchKey::source("J1")]);
         assert_eq!(describe(&set), "J1 absent, +3V3_SD off");
-        assert_eq!(describe(&SwitchSet::new()), "everything on");
+        assert_eq!(describe(&SwitchSet::new()), ALL_ON);
     }
 }

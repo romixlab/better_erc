@@ -145,6 +145,10 @@ check = "RAIL-1"
 subjects = ["net unconnected-(U3-VCC-Pad8)", "part U3"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board wire-9_flagged_required_pins"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.7"]
 

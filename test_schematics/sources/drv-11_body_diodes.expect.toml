@@ -65,6 +65,10 @@ check = "PIN-5"
 subjects = ["net +5V", "pin J1.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board drv-11_body_diodes"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

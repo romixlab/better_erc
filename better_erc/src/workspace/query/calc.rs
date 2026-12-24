@@ -53,7 +53,7 @@ impl Selection {
     /// board in front. `None` for another kind of item, and for one that is not selected.
     pub fn name_in_circuit(&self, item: &ItemRef) -> Option<String> {
         let (selected, subject) = self.find(item)?;
-        let circuit = selected.snapshot.circuit(subject.board())?;
+        let circuit = selected.circuit(subject.board())?.circuit;
         let board = circuit.on();
         match subject {
             Subject::Part(on, part) => {
@@ -65,7 +65,7 @@ impl Selection {
         }
     }
 
-    /// Every calculation with its entries on the selected boards, in the chosen power state of each project.
+    /// Every calculation with its entries on the selected boards, in the chosen state of each project.
     /// `given` has the inputs by the name of the calculation; [`Section::error`] tells which do not read.
     pub fn calculate(&self, given: &BTreeMap<String, Given>) -> Vec<Section<CalcItem>> {
         let circuits: Vec<On> = self.projects.iter().flat_map(|p| p.circuits()).collect();
@@ -80,7 +80,7 @@ impl Selection {
                     false => project.to_string(),
                 };
                 Place {
-                    cx: on.circuit.calc(on.selected.power_state.as_deref()),
+                    cx: on.circuit.calc(Some(&on.levels.power)),
                     on: (circuits.len() > 1).then_some(place),
                     keep: Box::new(move |items| on.shows(items)),
                     name: Box::new(move |item| on.calc_item(item)),

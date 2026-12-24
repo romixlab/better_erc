@@ -92,6 +92,7 @@ pub(crate) fn finding(
             why.reason(b),
             first_of(&takers, NAMED_MAX),
         ))
+        .while_off(why)
         .fact(
             format!("{off} off while {on} is on"),
             &why.state,

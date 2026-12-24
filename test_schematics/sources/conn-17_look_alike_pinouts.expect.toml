@@ -81,6 +81,10 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J9.2"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board conn-17_look_alike_pinouts"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

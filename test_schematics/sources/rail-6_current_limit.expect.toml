@@ -222,6 +222,10 @@ check = "RAIL-6"
 subjects = ["part R6", "part U6"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-6_current_limit"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

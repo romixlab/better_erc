@@ -141,6 +141,10 @@ check = "PIN-4"
 subjects = ["net +5V", "pin J1.7"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board drv-15_no_dead_time"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

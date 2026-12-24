@@ -109,6 +109,10 @@ check = "RAIL-22"
 subjects = ["part L3"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board name-3_unnamed_voltage"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3"]
 

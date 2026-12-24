@@ -1,4 +1,4 @@
-//! Consumption (RPT-2): the current that each supply gives in the power state looked at, by what takes it.
+//! Consumption (RPT-2): the current that each supply gives in the state looked at, by what takes it.
 //!
 //! [`Network`] works out what resistors draw between the rails, [`led_current`] what an LED draws, and
 //! [`input_current`] carries the current of a converter's output to its input. What an IC draws
@@ -36,7 +36,7 @@ const SLEEP: &str = "sleep";
 pub static CALC: Calculation = Calculation {
     name: "consumption",
     title: "Consumption",
-    summary: "The current of each supply in the chosen power state.",
+    summary: "The current of each supply in the chosen state.",
     features: &["RPT-2"],
     inputs: INPUTS,
     run,
@@ -1058,9 +1058,7 @@ impl<'a> Consumers<'a> {
             }
         }
         if let Some(state) = cx.state {
-            entry
-                .notes
-                .push(format!("In the power state `{}`.", state.name));
+            entry.notes.push(format!("In the state `{}`.", state.name));
         }
         if !draw.outlets.is_empty() {
             entry.notes.push(format!(

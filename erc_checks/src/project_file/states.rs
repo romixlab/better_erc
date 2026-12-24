@@ -1,33 +1,50 @@
-//! `[power_states.NAME]`: a state of the product the schematic does not tell (NET-8), such as sleep or a removed
-//! battery: the rails that are off in it and the voltages of the rails that differ.
+//! `[states.NAME]`: a state of the product by its name (NET-29), such as sleep or a removed battery: the switches that
+//! are changed in it and the voltages of the rails that differ.
 //!
 //! ```toml
-//! [power_states.sleep]
+//! [states.sleep]
+//! description = "Firmware stops the sensors"
+//! detached = ["display"]
+//! absent = ["BT1"]
 //! off = ["+3V3_SENS"]
 //! voltages = { "+3V3" = 1.8, VBAT = { min = 3.0, max = 4.2 } }
 //! ```
 //!
-//! A rail the state does not name is unknown to it, unless what the state says decides it: one fed only from rails that
-//! are off is off as well.
+//! Every switch the state does not name is in its usual position, and what the others take down follows from the
+//! schematic.
 
 use super::nets::{NetVoltage, toml_key};
 use super::{ProjectFileError, Reader, kind, read_voltage};
 use crate::ctx::Config;
-use erc_analysis::power_states::{EVERYTHING_ON, GivenState};
-use erc_analysis::power_tree::Span;
-use erc_model::system::primary_name;
-use erc_model::{Board, Design, NetId, Provenance};
+use crate::states::{ALL_ON, Named, OFF, SwitchKind, SwitchSet, Switchboard};
+use erc_analysis::power_states::GivenState;
+use erc_model::Provenance;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use toml::Value;
 
 /// The table of the project file
-pub const TABLE: &str = "power_states";
+pub const TABLE: &str = "states";
 
-/// One state as the project file gives it, nets by name
+/// How many states a project may name: each is checked, and each set of detached boards is a run of its own
+const STATES_MAX: usize = 64;
+
+/// The table that named states before NET-29
+pub(super) const OLD_TABLE: &str = "power_states";
+
+/// One state as the project file gives it, everything by name
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-pub struct PowerStateDef {
-    /// The rails without power
+pub struct StateDef {
+    /// What the state is, for people
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    /// The linked boards that are taken off
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub detached: BTreeSet<String>,
+    /// The connectors and batteries that bring no power
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub absent: BTreeSet<String>,
+    /// The rails that are switched off
     #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
     pub off: BTreeSet<String>,
     /// The rails whose voltage differs from the one with everything on
@@ -35,19 +52,68 @@ pub struct PowerStateDef {
     pub voltages: BTreeMap<String, NetVoltage>,
 }
 
-/// Every `[power_states.NAME]` table
+impl StateDef {
+    /// The table that writes these switches down
+    pub fn of(changed: &SwitchSet) -> StateDef {
+        let mut def = StateDef::default();
+        for key in changed {
+            def.names_mut(key.kind).insert(key.name.clone());
+        }
+        def
+    }
+
+    /// The names of one kind of switch that the state changes
+    pub fn names(&self, kind: SwitchKind) -> &BTreeSet<String> {
+        match kind {
+            SwitchKind::Board => &self.detached,
+            SwitchKind::Source => &self.absent,
+            SwitchKind::Supply => &self.off,
+        }
+    }
+
+    fn names_mut(&mut self, kind: SwitchKind) -> &mut BTreeSet<String> {
+        match kind {
+            SwitchKind::Board => &mut self.detached,
+            SwitchKind::Source => &mut self.absent,
+            SwitchKind::Supply => &mut self.off,
+        }
+    }
+}
+
+impl SwitchKind {
+    /// The key of a `[states.NAME]` table that lists the switches of this kind
+    pub fn table_key(self) -> &'static str {
+        match self {
+            SwitchKind::Board => "detached",
+            SwitchKind::Source => "absent",
+            SwitchKind::Supply => "off",
+        }
+    }
+}
+
+/// Every `[states.NAME]` table
 pub(super) fn read(
     r: &mut Reader,
     v: &Value,
-    states: &mut BTreeMap<String, PowerStateDef>,
+    states: &mut BTreeMap<String, StateDef>,
 ) -> Result<(), ProjectFileError> {
-    for (name, v) in r.table(TABLE, v)? {
+    let tables = r.table(TABLE, v)?;
+    if tables.len() > STATES_MAX {
+        return Err(r.err(
+            TABLE,
+            format!("{} states, {STATES_MAX} at most", tables.len()),
+        ));
+    }
+    for (name, v) in tables {
         let path = format!("{TABLE}.{}", toml_key(name));
         if name.trim().is_empty() {
-            return Err(r.err(&path, "a power state needs a name"));
+            return Err(r.err(&path, "a state needs a name"));
         }
-        if name == EVERYTHING_ON {
-            let why = "this is the state with every supply present, which the schematic gives";
+        if let Some(own) = [ALL_ON, OFF]
+            .iter()
+            .find(|own| own.eq_ignore_ascii_case(name.trim()))
+        {
+            let why = format!("every project has the state {own} already: take another name");
             return Err(r.err(&path, why));
         }
         let state = read_one(r, &path, v)?;
@@ -56,83 +122,37 @@ pub(super) fn read(
     Ok(())
 }
 
-/// The states of the project file for the power analysis of a board. A net of linked boards goes by its name on the
-/// first of them, as in `[nets]`. A name the board has no net of is left out: [`absent_nets`] tells of it.
-pub fn given(config: &Config, board: &Board) -> Vec<GivenState> {
-    if config.power_states.is_empty() {
-        return Vec::new();
-    }
-    let nets: BTreeMap<&str, NetId> = board
-        .nets
-        .iter()
-        .enumerate()
-        .map(|(i, net)| (primary_name(&net.name), NetId::from_index(i)))
-        .collect();
-    let states = config.power_states.iter();
-    states
-        .map(|(name, def)| GivenState {
-            name: name.clone(),
-            off: def
-                .off
-                .iter()
-                .filter_map(|net| nets.get(net.as_str()).copied())
-                .collect(),
-            volts: def
-                .voltages
-                .iter()
-                .filter_map(|(net, volts)| Some((*nets.get(net.as_str())?, span(volts))))
-                .collect(),
-            source: Provenance::ProjectFile {
-                file: config.file.clone().unwrap_or_default(),
-                key: format!("{TABLE}.{}", toml_key(name)),
-            },
-        })
-        .collect()
+/// The error for a `[power_states.NAME]` table: how to write it now
+pub(super) fn old_table(r: &Reader, v: &Value) -> ProjectFileError {
+    let names = v.as_table().into_iter().flat_map(|t| t.keys());
+    let name = names.map(|n| toml_key(n)).next();
+    let name = name.unwrap_or_else(|| "NAME".to_owned());
+    r.err(
+        OLD_TABLE,
+        format!(
+            "write [{TABLE}.{name}]: `off` lists the rails a switch takes down, `absent` the connectors and batteries, \
+             `detached` the linked boards; a rail at 0 V goes into `off`"
+        ),
+    )
 }
 
-/// The voltage to compute with is the middle of a range that states none
-fn span(volts: &NetVoltage) -> Span {
-    Span {
-        min: volts.min,
-        nominal: volts.nominal.unwrap_or((volts.min + volts.max) / 2.0),
-        max: volts.max,
-    }
-}
-
-/// The nets of the power states that no board has, one message each
-pub fn absent_nets(config: &Config, design: &Design) -> Vec<String> {
-    let boards = design.boards.iter();
-    let names: BTreeSet<&str> = boards
-        .flat_map(|b| b.nets.iter().map(|n| n.name.as_str()))
-        .collect();
-    let mut out = Vec::new();
-    for (state, def) in &config.power_states {
-        let absent = def.off.iter().chain(def.voltages.keys());
-        out.extend(
-            absent
-                .filter(|net| !names.contains(net.as_str()))
-                .map(|net| format!("{TABLE}.{}: no board has a net {net}", toml_key(state))),
-        );
-    }
-    out
-}
-
-fn read_one(r: &mut Reader, path: &str, v: &Value) -> Result<PowerStateDef, ProjectFileError> {
-    let mut state = PowerStateDef::default();
+fn read_one(r: &mut Reader, path: &str, v: &Value) -> Result<StateDef, ProjectFileError> {
+    let mut state = StateDef::default();
     for (key, v) in r.table(path, v)? {
-        let path = format!("{path}.{key}");
+        let path = format!("{path}.{}", toml_key(key));
+        if let Some(kind) = SwitchKind::ALL.into_iter().find(|k| k.table_key() == key) {
+            *state.names_mut(kind) = read_names(r, &path, kind, v)?;
+            continue;
+        }
         match key.as_str() {
-            "off" => {
-                let names = v
-                    .as_array()
-                    .ok_or_else(|| r.err(&path, format!("a list of nets, not {}", kind(v))))?;
-                for name in names {
-                    state.off.insert(r.string(&path, name)?.to_owned());
-                }
-            }
+            "description" => state.description = Some(r.string(&path, v)?.to_owned()),
             "voltages" => {
                 for (net, v) in r.table(&path, v)? {
-                    let volts = read_voltage(r, &format!("{path}.{}", toml_key(net)), v)?;
+                    let path = format!("{path}.{}", toml_key(net));
+                    let volts = read_voltage(r, &path, v)?;
+                    if volts.min == 0.0 && volts.max == 0.0 {
+                        return Err(r.err(&path, "a rail at 0 V is off: list it in `off`"));
+                    }
                     state.voltages.insert(net.clone(), volts);
                 }
             }
@@ -145,65 +165,175 @@ fn read_one(r: &mut Reader, path: &str, v: &Value) -> Result<PowerStateDef, Proj
     Ok(state)
 }
 
+fn read_names(
+    r: &Reader,
+    path: &str,
+    of: SwitchKind,
+    v: &Value,
+) -> Result<BTreeSet<String>, ProjectFileError> {
+    let what = match of {
+        SwitchKind::Board => "linked boards",
+        SwitchKind::Source => "connectors and batteries",
+        SwitchKind::Supply => "nets",
+    };
+    let names = v
+        .as_array()
+        .ok_or_else(|| r.err(path, format!("a list of {what}, not {}", kind(v))))?;
+    let names = names
+        .iter()
+        .map(|name| Ok(r.string(path, name)?.to_owned()));
+    names.collect()
+}
+
+/// The named states of the project file by the switches of a design, by name
+pub fn named(config: &Config, switches: &Switchboard) -> Vec<Named> {
+    let states = config.states.iter();
+    states
+        .map(|(name, def)| {
+            let mut problems = Vec::new();
+            let mut changed = SwitchSet::new();
+            for kind in SwitchKind::ALL {
+                for item in def.names(kind) {
+                    match switches.find(kind, item) {
+                        Some(key) => {
+                            changed.insert(key);
+                        }
+                        None => problems.push(no_such(kind, item)),
+                    }
+                }
+            }
+            let volts = def.voltages.iter().filter_map(|(net, volts)| {
+                let id = switches.net(net);
+                if id.is_none() {
+                    problems.push(no_such(SwitchKind::Supply, net));
+                }
+                Some((id?, volts.span()))
+            });
+            let volts = volts.collect();
+            let mut named = Named {
+                name: name.clone(),
+                changed,
+                volts,
+                problems,
+            };
+            // Without a detached board the circuit at hand is the one the state is about
+            if switches.gone(&named.changed).is_empty() {
+                let more = switches.contradictions(&named, &def.off);
+                named.problems.extend(more);
+            }
+            named
+        })
+        .collect()
+}
+
+fn no_such(kind: SwitchKind, name: &str) -> String {
+    match kind {
+        SwitchKind::Board => format!("no board {name} is linked"),
+        SwitchKind::Source => format!("{name} is no connector or battery that brings power"),
+        SwitchKind::Supply => format!("no board has a net {name}"),
+    }
+}
+
+/// Where the project file has a named state: `states.sleep`
+pub(crate) fn place(name: &str) -> String {
+    format!("{TABLE}.{}", toml_key(name))
+}
+
+/// What the named states say that the design does not have or do, one message each
+pub(crate) fn problems(config: &Config, switches: &Switchboard) -> Vec<String> {
+    let states = named(config, switches).into_iter();
+    let messages = states.flat_map(|state| {
+        let place = place(&state.name);
+        let problems = state.problems.into_iter();
+        problems.map(move |p| format!("{place}: {p}"))
+    });
+    messages.collect()
+}
+
+/// The named states for the power analysis of a board. A state with other boards detached than those the analysis is
+/// of (`detached`) is left out.
+pub(crate) fn given(
+    config: &Config,
+    switches: &Switchboard,
+    detached: &BTreeSet<String>,
+) -> Vec<GivenState> {
+    let states = named(config, switches).into_iter();
+    states
+        .filter(|state| switches.gone(&state.changed) == *detached)
+        .map(|state| GivenState {
+            causes: switches.causes(&state.changed),
+            source: Provenance::ProjectFile {
+                file: config.file.clone().unwrap_or_default(),
+                key: place(&state.name),
+            },
+            name: state.name,
+            volts: state.volts,
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::project_file::ProjectFile;
-    use erc_model::{Facts, Net, NetKind};
+    use crate::states::SwitchKey;
 
-    fn config(text: &str) -> Config {
-        ProjectFile::parse("t.berc.toml", text).unwrap().config
+    fn state(text: &str) -> StateDef {
+        let config = ProjectFile::parse("t.berc.toml", text).unwrap().config;
+        config.states["sleep"].clone()
+    }
+
+    fn error(text: &str) -> String {
+        let read = ProjectFile::parse("t.berc.toml", text);
+        read.unwrap_err().to_string()
     }
 
     #[test]
-    fn a_net_no_board_has_is_told() {
-        let config =
-            config("[power_states.sleep]\noff = [\"+1V8\"]\nvoltages = { \"+3V3\" = 1.8 }\n");
-        assert_eq!(
-            absent_nets(&config, &Design::default()),
-            [
-                "power_states.sleep: no board has a net +1V8",
-                "power_states.sleep: no board has a net +3V3",
-            ]
+    fn a_table_reads_back_as_its_switches() {
+        let def = state(
+            "[states.sleep]\ndescription = \"stopped\"\ndetached = [\"display\"]\nabsent = [\"BT1\"]\noff = [\"+1V8\"]\n",
         );
-    }
-
-    #[test]
-    fn a_state_of_the_file_comes_with_its_nets_and_its_key() {
-        let config = config(
-            "[power_states.sleep]\noff = [\"+1V8\", \"GONE\"]\nvoltages = { \"+3V3\" = { min = 3.0, max = 3.6 } }\n",
-        );
-        let net = |name: &str| Net {
-            name: name.to_owned(),
-            kind: NetKind::Power,
-            class: Facts::default(),
-            pins: Vec::new(),
-            labels: Vec::new(),
-        };
-        let board = Board {
-            nets: vec![net("+1V8"), net("+3V3 = sensor/+3V3")],
-            ..Default::default()
-        };
-        let states = given(&config, &board);
-        let [state] = states.as_slice() else {
-            panic!("{states:?}");
-        };
-        assert_eq!(state.off, BTreeSet::from([NetId::from_index(0)]));
-        let volts = state.volts[&NetId::from_index(1)];
-        assert!((volts.nominal - 3.3).abs() < 1e-9);
+        assert_eq!(def.description.as_deref(), Some("stopped"));
+        let set = SwitchSet::from([
+            SwitchKey::board("display"),
+            SwitchKey::source("BT1"),
+            SwitchKey::supply("+1V8"),
+        ]);
+        let written = StateDef::of(&set);
         assert_eq!(
-            state.source,
-            Provenance::ProjectFile {
-                file: "t.berc.toml".to_owned(),
-                key: "power_states.sleep".to_owned(),
+            written,
+            StateDef {
+                description: None,
+                ..def
             }
         );
     }
 
     #[test]
-    fn the_name_of_everything_on_is_refused() {
-        let text = "[power_states.\"everything on\"]\noff = [\"+1V8\"]\n";
-        let e = ProjectFile::parse("t.berc.toml", text).unwrap_err();
-        assert!(e.to_string().contains("every supply present"), "{e}");
+    fn the_names_of_the_states_of_every_project_are_refused() {
+        for name in ["All on", "all on", "OFF"] {
+            let e = error(&format!("[states.\"{name}\"]\noff = [\"+1V8\"]\n"));
+            assert!(e.contains("take another name"), "{e}");
+        }
+    }
+
+    #[test]
+    fn a_table_of_the_old_form_says_how_to_write_it() {
+        let e = error("[power_states.deep-sleep]\noff = [\"+1V8\"]\n");
+        assert!(e.contains("write [states.deep-sleep]"), "{e}");
+    }
+
+    #[test]
+    fn a_rail_at_zero_volts_belongs_into_off() {
+        let e = error("[states.sleep]\nvoltages = { VBAT = 0 }\n");
+        assert!(e.contains("list it in `off`"), "{e}");
+        let low = state("[states.sleep]\nvoltages = { VBAT = { min = 0, max = 4.2 } }\n");
+        assert_eq!(low.voltages.len(), 1);
+    }
+
+    #[test]
+    fn a_rail_is_not_off_with_a_voltage() {
+        let e = error("[states.sleep]\noff = [\"+1V8\"]\nvoltages = { \"+1V8\" = 1.8 }\n");
+        assert!(e.contains("+1V8 is off and has a voltage"), "{e}");
     }
 }

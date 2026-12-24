@@ -1,12 +1,15 @@
-//! Why a net has its supply or not in a power state, and which states take it away.
+//! Why a net has its supply or not in a state of the product, and which switches take it away.
 
+use super::states::that_switch_off;
 use super::{Named, On};
+use crate::workspace::ItemRef;
+use crate::workspace::states::{SwitchKey, SwitchKind};
 use erc_analysis::power_states::{Cause, Control, Feed, Level, OffWhile, PowerState, Switched};
-use erc_model::NetId;
+use erc_model::{NetId, Subject};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
-/// Whether a net has its supply in the chosen power state
+/// Whether a net has its supply in the chosen state
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", tag = "is")]
 pub enum Supply {
@@ -16,6 +19,9 @@ pub enum Supply {
         reason: String,
         /// What the reason comes from: a pin that switches, a part that is absent, a rail
         causes: Vec<Named>,
+        /// The changed switches that take it away, each by itself or, where none does, together. Empty when it is
+        /// off with everything on too.
+        by: Vec<SwitchKey>,
     },
     Unknown {
         /// Why berc cannot tell (`what switches U3 is not known: ...`)
@@ -29,9 +35,9 @@ pub enum Supply {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", tag = "is")]
 pub enum SwitchOff {
-    /// In these power states, by name, the one that changes the fewest other rails first; never empty
-    Possible { states: Vec<String> },
-    /// In none, and why
+    /// By each of these switches, the one that takes the fewest other rails along first; never empty
+    Possible { switches: Vec<SwitchKey> },
+    /// By none, and why
     Impossible { reason: String },
 }
 
@@ -39,11 +45,6 @@ pub enum SwitchOff {
 type Why = (String, Vec<Named>);
 
 impl On<'_> {
-    /// The chosen state
-    fn state(&self) -> Option<&PowerState> {
-        self.circuit.state(self.selected.power_state.as_deref())
-    }
-
     /// The level of a net in a state; `None` for a net that is no rail and that power reaches in no state
     fn level_in(&self, state: &PowerState, net: NetId) -> Option<Level> {
         if self.circuit.analyses.power.is_rail(net) {
@@ -51,24 +52,22 @@ impl On<'_> {
         }
         // The analysis follows signals through series parts too, and has them off
         let live = |s: &PowerState| s.level(net).is_some_and(|level| level != Level::Off);
-        let mut states = self.circuit.states().iter();
+        let listed = self.circuit.resting().into_iter();
+        let mut states = listed.chain(self.circuit.states()).chain([state]);
         states.any(live).then(|| state.level(net)).flatten()
     }
 
     /// The level of a net in the chosen state
     pub(super) fn level(&self, net: NetId) -> Option<Level> {
-        self.level_in(self.state()?, net)
+        self.level_in(&self.levels.power, net)
     }
 
     /// [`On::level`] with the reason for one that is not on
     pub(super) fn supply(&self, net: NetId) -> Option<Supply> {
-        let state = self.state()?;
-        Some(match self.level_in(state, net)? {
+        let state = &self.levels.power;
+        Some(match self.level(net)? {
             Level::On => Supply::On,
-            Level::Off => {
-                let (reason, causes) = self.why_off(state, net);
-                Supply::Off { reason, causes }
-            }
+            Level::Off => self.off(net),
             Level::Unknown => {
                 let (reason, causes) = self.why_unknown(state, net);
                 Supply::Unknown { reason, causes }
@@ -76,40 +75,40 @@ impl On<'_> {
         })
     }
 
-    /// The states that switch a rail off
+    /// The switches that take a rail down
     pub(super) fn switch_off(&self, net: NetId) -> SwitchOff {
-        let impossible = |reason| SwitchOff::Impossible { reason };
-        let Some((all_on, others)) = self.circuit.states().split_first() else {
-            return impossible("no power state is known".to_owned());
+        let switches = that_switch_off(self.selected.snapshot.switches(), &self.whole_net(net));
+        if !switches.is_empty() {
+            let switches = switches.into_iter().map(|s| s.key.clone()).collect();
+            return SwitchOff::Possible { switches };
+        }
+        let Some(all_on) = self.circuit.resting() else {
+            return SwitchOff::Impossible {
+                reason: "no state is known".to_owned(),
+            };
         };
-        match self.level_in(all_on, net) {
-            Some(Level::On) => {}
+        let reason = match self.level_in(all_on, net) {
+            Some(Level::On) if self.circuit.analyses.power.is_rail(net) => self.why_always(net),
+            Some(Level::On) => "it is no rail, and the switches are those of rails".to_owned(),
             Some(Level::Off) => {
-                let why = self.why_off(all_on, net).0;
-                return impossible(format!("it is off with everything on: {why}"));
+                let held = self.held_off(all_on, net);
+                let why = held.map_or_else(no_source, |(why, _)| why);
+                format!("it is off with everything on: {why}")
             }
-            Some(Level::Unknown) | None => return impossible(self.why_unknown(all_on, net).0),
-        }
-        let rails = &self.circuit.analyses.power.rails;
-        let mut states: Vec<(usize, &str)> = others
-            .iter()
-            .filter(|s| s.is_off(net))
-            .map(|s| {
-                let changed = rails.keys().filter(|r| s.level(**r) != all_on.level(**r));
-                (changed.count(), s.name.as_str())
-            })
-            .collect();
-        if states.is_empty() {
-            return impossible(if self.circuit.analyses.power.is_rail(net) {
-                self.why_always(net)
-            } else {
-                "it is no rail, and the power states are those of rails".to_owned()
-            });
-        }
-        states.sort_by_key(|(changed, _)| *changed);
-        SwitchOff::Possible {
-            states: states.into_iter().map(|(_, s)| s.to_owned()).collect(),
-        }
+            Some(Level::Unknown) | None => self.why_unknown(all_on, net).0,
+        };
+        SwitchOff::Impossible { reason }
+    }
+
+    /// The item of a net with every board attached: the switches name their rails by it
+    fn whole_net(&self, net: NetId) -> ItemRef {
+        let snapshot = &self.selected.snapshot;
+        let member = self.circuit.members(net).first();
+        let whole = member.and_then(|(board, net)| {
+            let circuit = snapshot.circuit(*board)?;
+            Some(snapshot.named_net(circuit, circuit.net(*board, *net)?).item)
+        });
+        whole.unwrap_or_else(|| self.item(Subject::Net(self.circuit.board, net)))
     }
 
     fn feeds(&self) -> &[Feed] {
@@ -129,7 +128,7 @@ impl On<'_> {
         behind
     }
 
-    /// Why a net that is on stays on in every state
+    /// Why a net that is on stays on whatever switch is changed
     fn why_always(&self, net: NetId) -> String {
         let behind = self.behind(net);
         let sources = self.circuit.analyses.power_states.sources.iter();
@@ -140,41 +139,51 @@ impl On<'_> {
         match names.as_slice() {
             [] => "it is always fed".to_owned(),
             [one] => format!("it is always fed from {one}"),
-            many => format!("no state takes away all of {}", many.join(", ")),
+            many => format!("no switch takes away all of {}", many.join(", ")),
         }
     }
 
-    /// Why a net is off in a state: what sets the state apart, else what holds it off with everything on
-    fn why_off(&self, state: &PowerState, net: NetId) -> Why {
-        if state.source.is_some() {
-            let why = format!("the project file has it off in the state `{}`", state.name);
-            return (why, Vec::new());
-        }
-        let resting = self.circuit.states().first();
-        if !resting.is_some_and(|s| s.is_off(net)) {
-            let behind = self.behind(net);
-            let causes = state.causes.iter().copied();
-            let causes: Vec<Cause> = causes.filter(|c| self.reaches(*c, &behind)).collect();
-            if !causes.is_empty() {
-                return self.explain(state, net, &behind, causes);
+    /// Why a net is off in the chosen state: what sets the state apart, else what holds it off with everything on
+    fn off(&self, net: NetId) -> Supply {
+        let state = &self.levels.power;
+        let states = &self.circuit.analyses.power_states;
+        let causes = states.off_by(net, &state.causes);
+        if !causes.is_empty() {
+            let mut by: Vec<SwitchKey> = Vec::new();
+            for key in causes.iter().filter_map(|c| self.levels.keys.get(c)) {
+                if !by.contains(key) {
+                    by.push(key.clone());
+                }
             }
+            let (reason, causes) = self.explain(state, net, &self.behind(net), causes);
+            return Supply::Off { reason, causes, by };
         }
-        self.held_off(state, net)
-            .unwrap_or_else(|| ("no source feeds it".to_owned(), Vec::new()))
-    }
-
-    /// Whether a cause acts on one of the nets
-    fn reaches(&self, cause: Cause, nets: &BTreeSet<NetId>) -> bool {
-        let mut feeds = self.feeds().iter().filter(|f| nets.contains(&f.to));
-        match cause {
-            Cause::SwitchedOff(pin) => feeds.any(
-                |f| matches!(&f.control.value, Control::Driven { driver, .. } if *driver == pin),
-            ),
-            Cause::Unclear(part) => feeds.any(|f| f.part == part),
-            Cause::Absent(part) => {
-                let mut sources = self.circuit.analyses.power_states.sources.iter();
-                sources.any(|s| s.part == part && !s.nets.is_disjoint(nets))
-            }
+        // Taking the boards off does it, whatever else is changed
+        let taken = that_switch_off(self.selected.snapshot.switches(), &self.whole_net(net));
+        let taken = taken
+            .into_iter()
+            .filter(|s| s.key.kind == SwitchKind::Board);
+        let taken: Vec<_> = taken
+            .filter(|s| self.selected.state.changed.contains(&s.key))
+            .collect();
+        if !taken.is_empty() {
+            let phrases: Vec<String> = taken
+                .iter()
+                .map(|s| format!("{} is detached", s.key.name))
+                .collect();
+            return Supply::Off {
+                reason: phrases.join(" and "),
+                causes: taken.iter().map(|s| s.item.clone()).collect(),
+                by: taken.iter().map(|s| s.key.clone()).collect(),
+            };
+        }
+        let (reason, causes) = self
+            .held_off(state, net)
+            .unwrap_or_else(|| (no_source(), Vec::new()));
+        Supply::Off {
+            reason,
+            causes,
+            by: Vec::new(),
         }
     }
 
@@ -202,12 +211,14 @@ impl On<'_> {
         let items = causes.iter().map(|cause| match cause {
             Cause::SwitchedOff(pin) => self.pin(*pin),
             Cause::Absent(part) | Cause::Unclear(part) => self.part(*part),
+            Cause::Stated(net) => self.net(*net),
         });
         let items = items.collect();
         let off = OffWhile {
             on: net,
             off: net,
             state: state.name.clone(),
+            states: Vec::new(),
             causes,
             switches,
         };
@@ -277,13 +288,6 @@ impl On<'_> {
 
     /// Why it is not known whether a net is on: the first feed to it that may be on and is not known to be
     fn why_unknown(&self, state: &PowerState, net: NetId) -> Why {
-        if state.source.is_some() {
-            let why = format!(
-                "the state `{}` of the project file does not say, and nothing in it decides",
-                state.name
-            );
-            return (why, Vec::new());
-        }
         let unknown = |net: NetId| state.level(net) == Some(Level::Unknown);
         let feeds = self.feeds().iter().filter(|f| f.to == net);
         for feed in feeds.filter(|f| state.level(f.from).is_some_and(|l| l != Level::Off)) {
@@ -325,6 +329,10 @@ impl On<'_> {
         }
         ("no source is known to feed it".to_owned(), Vec::new())
     }
+}
+
+fn no_source() -> String {
+    "no source feeds it".to_owned()
 }
 
 /// What the control of a feed rests on, in words

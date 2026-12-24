@@ -397,6 +397,10 @@ check = "PIN-5"
 subjects = ["net +5V", "pin J20.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board mem-12_card_power"]
+
+[[finding]]
 check = "SEQ-3"
 subjects = ["net +3V3", "part J1"]
 

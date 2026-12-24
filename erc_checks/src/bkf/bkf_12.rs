@@ -254,6 +254,7 @@ fn finding(cx: &Ctx, bus: Option<BusIdx>, rail: NetId, lines: &[Line]) -> Option
             first.why.value.reason(b),
             pin_list(cx, &users),
         ))
+        .while_off(&first.why.value)
         .fact(
             format!("{name} off"),
             &first.why.value.state,

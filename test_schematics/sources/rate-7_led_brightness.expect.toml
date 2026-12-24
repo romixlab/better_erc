@@ -67,6 +67,10 @@ subjects = ["part D3"]
 confidence = "estimate"
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-7_led_brightness"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

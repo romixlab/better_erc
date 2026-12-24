@@ -253,6 +253,10 @@ check = "RATE-3"
 subjects = ["part R4"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-3_shunt_power"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

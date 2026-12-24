@@ -53,9 +53,7 @@ impl CalcReport {
     /// The report as text, coloured when `colour`
     pub fn render(&self, unknowns: Unknowns, colour: bool) -> String {
         let mut out = String::new();
-        if let Some(state) = &self.state {
-            let _ = writeln!(out, "Power state: {state}");
-        }
+        let _ = writeln!(out, "State: {}", self.state);
         for section in &self.sections {
             let _ = writeln!(out, "\n{}", paint(colour, BOLD, &section.title));
             for note in &section.notes {

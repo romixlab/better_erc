@@ -93,7 +93,7 @@ fn the_list_names_each_with_its_inputs() {
 fn wrong_names_are_refused() {
     let of = |more: &[&str]| refused(&[&["calc", &design()], more].concat());
     assert!(of(&["--only", "dividers"]).contains("known: divider"));
-    assert!(of(&["--state", "asleep"]).contains("no power state"));
+    assert!(of(&["--state", "asleep"]).contains("no state asleep"));
     assert!(of(&["--part", "R9999"]).contains("R9999"));
     assert!(of(&["--net", "NOT_A_NET"]).contains("NOT_A_NET"));
     assert!(of(&["--set", "top=+5V"]).contains("one calculation"));

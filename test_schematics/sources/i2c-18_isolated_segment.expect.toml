@@ -66,6 +66,10 @@ check = "PIN-4"
 subjects = ["net +5V_ISO", "pin J2.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board i2c-18_isolated_segment"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +1V8"]
 

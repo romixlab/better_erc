@@ -9,10 +9,11 @@
 //! A new kind of edit is a variant of [`Edit`] and one function here.
 
 use super::nets::{NetVoltage, toml_key};
-use super::power_states::{self, PowerStateDef};
+use super::states::{self, StateDef};
 use super::waiver::{Waiver, day};
 use super::{ProjectFile, ProjectFileError};
 use crate::link::LinkedKind;
+use crate::states::SwitchKind;
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::fmt;
@@ -34,10 +35,10 @@ pub enum Edit {
         net: String,
         voltage: Option<NetVoltage>,
     },
-    /// Add or change a power state; `None` removes it
-    PowerState {
+    /// Add or change a named state; `None` removes it
+    State {
         name: String,
-        state: Option<PowerStateDef>,
+        state: Option<StateDef>,
     },
     /// Link another design to connectors of this one, or change where a link goes
     Link(Link),
@@ -152,7 +153,7 @@ pub fn apply(file: &str, text: &str, edits: &[Edit]) -> Result<String, EditError
                 editor.remove_waiver(fingerprint, board.as_deref())?;
             }
             Edit::NetVoltage { net, voltage } => editor.net_voltage(net, *voltage)?,
-            Edit::PowerState { name, state } => editor.power_state(name, state.as_ref())?,
+            Edit::State { name, state } => editor.state(name, state.as_ref())?,
             Edit::Link(link) => editor.link(link)?,
         }
     }
@@ -260,28 +261,40 @@ impl Editor<'_> {
         Ok(())
     }
 
-    fn power_state(&mut self, name: &str, state: Option<&PowerStateDef>) -> Result<(), EditError> {
+    fn state(&mut self, name: &str, state: Option<&StateDef>) -> Result<(), EditError> {
         let Some(state) = state else {
-            return match self.remove(&[power_states::TABLE], name) {
+            return match self.remove(&[states::TABLE], name) {
                 true => Ok(()),
-                false => Err(self.not_there(format!("power state {name}"))),
+                false => Err(self.not_there(format!("state {name}"))),
             };
         };
-        let path = [power_states::TABLE, name];
-        let off = self.form(&format!("{}.off", key_path(&path)));
-        let voltages = self.form(&format!("{}.voltages", key_path(&path)));
+        let path = [states::TABLE, name];
+        let form = |editor: &Self, key: &str| editor.form(&format!("{}.{key}", key_path(&path)));
+        let voltages = form(self, "voltages");
+        let not_lists = SwitchKind::ALL.map(|kind| (kind, form(self, kind.table_key())));
         let table = self.table(&path)?;
-        table
-            .entry("off")
-            .or_insert_with(|| Item::Value(Array::new().into()));
-        let list = table
-            .get_mut("off")
-            .and_then(Item::as_array_mut)
-            .ok_or(off)?;
-        list.retain(|v| v.as_str().is_some_and(|net| state.off.contains(net)));
-        for net in &state.off {
-            if !list.iter().any(|v| v.as_str() == Some(net)) {
-                list.push(net.as_str());
+        match &state.description {
+            Some(text) => set(table, "description", text.as_str().into()),
+            None => {
+                table.remove("description");
+            }
+        }
+        for (kind, not_a_list) in not_lists {
+            let (key, names) = (kind.table_key(), state.names(kind));
+            if names.is_empty() {
+                table.remove(key);
+                continue;
+            }
+            let list = table
+                .entry(key)
+                .or_insert_with(|| Item::Value(Array::new().into()))
+                .as_array_mut()
+                .ok_or(not_a_list)?;
+            list.retain(|v| v.as_str().is_some_and(|name| names.contains(name)));
+            for name in names {
+                if !list.iter().any(|v| v.as_str() == Some(name)) {
+                    list.push(name.as_str());
+                }
             }
         }
         if state.voltages.is_empty() {

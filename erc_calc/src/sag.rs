@@ -128,7 +128,7 @@ pub(crate) struct Feeder {
     pub kind: Option<ConverterKind>,
 }
 
-/// The nets of a board by the supply they belong to, in the power state looked at
+/// The nets of a board by the supply they belong to, in the state looked at
 pub(crate) struct Supplies<'a> {
     cx: Circuit<'a>,
     /// Nets joined by ferrites, fuses, filter inductors, links and small resistors

@@ -239,6 +239,10 @@ check = "RAIL-1"
 subjects = ["net unconnected-(J5-+5V-Pad18)", "part J5"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board hs-13_source_side"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U12", "pin U12.4"]
 

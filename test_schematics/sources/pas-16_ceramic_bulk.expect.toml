@@ -529,6 +529,10 @@ check = "PIN-6"
 subjects = ["net +5V_H", "part J8", "part U8"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pas-16_ceramic_bulk"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V_A"]
 

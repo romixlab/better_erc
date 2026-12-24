@@ -53,6 +53,10 @@ check = "RAIL-3"
 subjects = ["net /VALVE = valve/+12V", "part U1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-3_linked_board_names_voltage"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +15V"]
 

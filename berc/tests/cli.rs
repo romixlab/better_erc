@@ -8,6 +8,8 @@ mod calc;
 mod compare;
 #[path = "cli/lookup.rs"]
 mod lookup;
+#[path = "cli/states.rs"]
+mod states;
 
 fn berc(args: &[&str]) -> std::process::Output {
     Command::new(env!("CARGO_BIN_EXE_berc"))
@@ -76,6 +78,7 @@ fn help_lists_each_command_with_its_about() {
         ("net", "Where a net goes: its names, its pins"),
         ("part", "A part's value, MPNs, footprint and rails"),
         ("calc", "What the circuits do in figures"),
+        ("states", "The states of a product and its switches"),
         ("diff", "Compare two designs"),
         ("checks", "The check catalogue"),
         ("fp", "Footprint review: the review hash of a footprint"),

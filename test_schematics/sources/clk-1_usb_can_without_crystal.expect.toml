@@ -98,6 +98,10 @@ subjects = ["net /+3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board clk-1_usb_can_without_crystal"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U13", "pin U13.6", "pin U13.7"]
 

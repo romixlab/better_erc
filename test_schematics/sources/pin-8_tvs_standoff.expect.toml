@@ -97,6 +97,10 @@ check = "PIN-8"
 subjects = ["net +5V_USB", "part D3"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pin-8_tvs_standoff"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3"]
 

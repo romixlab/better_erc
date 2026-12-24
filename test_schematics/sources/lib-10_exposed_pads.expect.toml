@@ -250,6 +250,10 @@ check = "PIN-4"
 subjects = ["net +5V_ISO", "pin J3.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board lib-10_exposed_pads"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.10", "pin U1.11", "pin U1.14", "pin U1.15", "pin U1.16", "pin U1.2", "pin U1.4", "pin U1.5", "pin U1.7", "pin U1.8", "pin U1.9"]
 

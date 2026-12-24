@@ -192,6 +192,10 @@ subjects = ["part R2", "part R3"]
 confidence = "estimate"
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-20_termination_fault"]
+
+[[finding]]
 check = "SER-13"
 subjects = ["part J2", "part R2", "part R3", "part U2"]
 

@@ -213,6 +213,10 @@ subjects = ["part C6"]
 confidence = "estimate"
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-26_electrolytic_life"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

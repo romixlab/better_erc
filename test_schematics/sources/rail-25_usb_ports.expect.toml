@@ -98,6 +98,10 @@ subjects = ["net /VBUS_B", "part U3"]
 confidence = "estimate"
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-25_usb_ports"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3_A"]
 

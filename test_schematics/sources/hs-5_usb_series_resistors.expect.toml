@@ -82,6 +82,10 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board hs-5_usb_series_resistors"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

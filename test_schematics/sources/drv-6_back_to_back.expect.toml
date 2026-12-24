@@ -57,6 +57,10 @@ check = "PIN-4"
 subjects = ["net /VREF_OUT", "pin J2.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board drv-6_back_to_back"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

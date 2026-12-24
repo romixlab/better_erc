@@ -193,6 +193,10 @@ subjects = ["net +5V"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board usb-17_id_pin"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U41", "pin U41.3"]
 

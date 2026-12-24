@@ -17,7 +17,7 @@ use std::collections::BTreeMap;
 use std::fmt::Write;
 
 /// The version of the JSON schema of [`Report`]; bumped on any incompatible change
-pub const SCHEMA_VERSION: u32 = 1;
+pub const SCHEMA_VERSION: u32 = 2;
 
 /// Everything a run found and did
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

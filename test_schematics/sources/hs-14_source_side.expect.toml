@@ -95,6 +95,10 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J4.20"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board hs-14_source_side"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

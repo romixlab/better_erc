@@ -3,6 +3,7 @@
 use crate::ctx::Ctx;
 use crate::meta::{CheckMeta, Severity};
 use crate::project_file::waiver::FindingWaiver;
+use erc_analysis::power_states::OffWhile;
 use erc_model::{Board, Provenance, Subject, natural_cmp};
 use serde::{Deserialize, Serialize};
 use std::fmt;
@@ -90,8 +91,9 @@ pub struct Finding {
     pub related: Vec<SubjectRef>,
     /// The variant it was found in, when the run was for one
     pub variant: Option<String>,
-    /// The power state it was found in (NET-8)
-    pub state: Option<String>,
+    /// The listed states it holds in, by name (NET-29); empty when it holds with everything on too
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub states: Vec<String>,
     pub message: String,
     pub facts: Vec<FindingFact>,
     /// Check id and the sorted subject names, with `@` and a key hash where a drawn item's UUID or an axis tells it
@@ -120,7 +122,7 @@ pub struct Finding {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub waiver: Option<FindingWaiver>,
     /// A few characters that name it in this run (`k3f`, written `#k3f`), from the hash of its board,
-    /// fingerprint and state ([`crate::short_id`]); empty until the run assigns it
+    /// fingerprint ([`crate::short_id`]); empty until the run assigns it
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub short_id: String,
     /// The severity its own check gave it, where a consequence folded under it is more severe and raised
@@ -214,7 +216,6 @@ impl Finding {
             r.fingerprint == cause.fingerprint
                 && self.board == cause.board
                 && self.variant == cause.variant
-                && self.state == cause.state
         })
     }
 
@@ -266,6 +267,7 @@ pub struct FindingBuilder<'c, 'a> {
     keys: Vec<String>,
     /// What [`Finding::covers`] names
     covers: Vec<Vec<Subject>>,
+    states: Vec<String>,
 }
 
 impl<'c, 'a> FindingBuilder<'c, 'a> {
@@ -286,6 +288,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             inputs: Vec::new(),
             keys: Vec::new(),
             covers: Vec::new(),
+            states: Vec::new(),
         }
     }
 
@@ -389,6 +392,16 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
     /// in, on exactly these subjects, and never a more severe finding. Out of the fingerprint.
     pub fn covers(mut self, subjects: impl IntoIterator<Item = Subject>) -> Self {
         self.covers.push(subjects.into_iter().collect());
+        self
+    }
+
+    /// The listed states it holds in ([`Finding::states`]), as the power analysis says why a rail is off
+    pub fn while_off(mut self, why: &OffWhile) -> Self {
+        for state in &why.states {
+            if !self.states.contains(state) {
+                self.states.push(state.clone());
+            }
+        }
         self
     }
 
@@ -537,7 +550,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
                 .cx
                 .variant
                 .map(|v| board.variants[v.index()].name.clone()),
-            state: None,
+            states: self.states,
             message: self.message,
             facts: self.facts,
             fingerprint,

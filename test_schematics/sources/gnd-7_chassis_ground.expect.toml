@@ -25,6 +25,10 @@ check = "NAME-7"
 subjects = ["board gnd-7_chassis_ground"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board gnd-7_chassis_ground"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net /SHIELD_ETH"]
 

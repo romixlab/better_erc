@@ -69,6 +69,7 @@ impl OffDevices {
                 designators(cx, pulls),
                 pin_list(cx, &pins),
             ))
+            .while_off(&self.why.value)
             .fact(
                 format!("{off} off while {on} is on"),
                 &self.why.value.state,

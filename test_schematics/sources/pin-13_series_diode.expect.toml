@@ -157,6 +157,10 @@ check = "PIN-5"
 subjects = ["net +12V_F", "pin J6.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board pin-13_series_diode"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3"]
 

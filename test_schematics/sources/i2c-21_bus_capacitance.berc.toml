@@ -1,2 +1,8 @@
 [i2c]
 cable_capacitance = 380
+
+[states.without_3v3]
+absent = ["J1", "J2", "J9"]
+
+[states.without_1v8]
+absent = ["J10"]

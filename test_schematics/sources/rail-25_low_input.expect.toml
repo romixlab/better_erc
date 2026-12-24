@@ -191,6 +191,10 @@ subjects = ["net VIN_SYS", "part U2"]
 confidence = "estimate"
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-25_low_input"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V"]
 

@@ -71,6 +71,10 @@ check = "PIN-5"
 subjects = ["net +5V", "pin J1.1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board io-17_pull_window"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

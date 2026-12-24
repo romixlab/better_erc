@@ -37,8 +37,11 @@ mod item;
 mod job;
 mod load;
 mod names;
+mod product;
 pub mod query;
 mod snapshot;
+pub mod states;
+mod switches;
 #[cfg(not(target_arch = "wasm32"))]
 mod watch;
 
@@ -46,12 +49,13 @@ pub use event::{Event, Events, Stage};
 pub use inputs::{Hash as FileHash, hash as file_hash};
 pub use item::{Item, ItemRef, ItemRefError, Nth};
 pub use query::{FindingFilter, GroupBy, Scope, Selection, SelectionKey};
-pub(crate) use snapshot::circuits_of;
+pub(crate) use snapshot::product_of;
 pub use snapshot::{Analyses, Circuit, Snapshot};
 
 use erc_checks::{CheckError, CheckOptions, OpenOptions};
 use erc_model::Subject;
 use serde::{Deserialize, Serialize};
+use states::{ProjectState, StateError, SwitchKey, SwitchSet};
 use std::fmt;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -175,8 +179,8 @@ pub struct ProjectInfo {
     pub error: Option<Arc<LoadError>>,
     /// Of its snapshot; `None` before the first
     pub generation: Option<u64>,
-    /// The power state chosen; `None`: everything on
-    pub power_state: Option<String>,
+    /// The state of the product it is looked at in
+    pub product_state: ProjectState,
 }
 
 /// Why a project was not loaded
@@ -216,28 +220,6 @@ impl std::error::Error for LoadError {
         }
     }
 }
-
-/// Why a power state was not chosen
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum PowerStateError {
-    /// No project of that name has a snapshot
-    NoProject(ProjectName),
-    /// The project has no such state
-    NoState { name: String, known: Vec<String> },
-}
-
-impl fmt::Display for PowerStateError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            PowerStateError::NoProject(name) => write!(f, "no project {name} is loaded"),
-            PowerStateError::NoState { name, known } => {
-                write!(f, "no power state {name}; the states: {}", known.join(", "))
-            }
-        }
-    }
-}
-
-impl std::error::Error for PowerStateError {}
 
 /// The open projects with their snapshots, loaded on threads of its own.
 ///
@@ -311,14 +293,14 @@ impl Workspace {
         self.shared.lock().entry(project)?.snapshot.clone()
     }
 
-    /// The boards of `scope` in the snapshots and power states of now
+    /// The boards of `scope` in the snapshots and states of now
     pub fn select(&self, scope: &Scope) -> Selection {
         let state = self.shared.lock();
-        let loaded: Vec<(Arc<Snapshot>, Option<String>)> = state
+        let loaded: Vec<(Arc<Snapshot>, ProjectState)> = state
             .projects
             .iter()
             .filter(|e| scope.project().is_none_or(|p| *p == e.name))
-            .filter_map(|e| Some((e.snapshot.clone()?, e.power_state.clone())))
+            .filter_map(|e| Some((e.snapshot.clone()?, e.product_state.clone())))
             .collect();
         drop(state);
         Selection::new(scope, loaded)
@@ -331,45 +313,101 @@ impl Workspace {
         Some((snapshot, subject))
     }
 
-    /// The power state chosen for a project; `None`: everything on
-    pub fn power_state(&self, project: &ProjectName) -> Option<String> {
-        self.shared.lock().entry(project)?.power_state.clone()
+    /// The state of the product a project is looked at in; `None` when no project has that name
+    pub fn state(&self, project: &ProjectName) -> Option<ProjectState> {
+        Some(self.shared.lock().entry(project)?.product_state.clone())
     }
 
-    /// Chooses the power state every query of the project answers in, by its name; `None`: everything on. The
-    /// choice stays over a reload while the project has the state.
+    /// Looks at a project with these switches changed and every other one in its usual position; every query of the
+    /// project then answers in that state. It stays over a reload, as far as the design still has the switches.
+    ///
+    /// # Errors
+    ///
+    /// The project is not loaded or has no such switch.
+    pub fn set_state(
+        &self,
+        project: &ProjectName,
+        changed: SwitchSet,
+    ) -> Result<ProjectState, StateError> {
+        self.change_state(project, |snapshot, _| snapshot.state_of(&changed))
+    }
+
+    /// Changes one switch: out of its usual position, or back
+    ///
+    /// # Errors
+    ///
+    /// The project is not loaded or has no such switch.
+    pub fn toggle_switch(
+        &self,
+        project: &ProjectName,
+        key: &SwitchKey,
+    ) -> Result<ProjectState, StateError> {
+        self.change_state(project, |snapshot, now| {
+            let mut changed = now.changed.clone();
+            if !changed.remove(key) {
+                changed.insert(key.clone());
+            }
+            snapshot.state_of(&changed)
+        })
+    }
+
+    /// Looks at a project in a state by its name: [`OFF`](states::OFF), [`ALL_ON`](states::ALL_ON), or one the
+    /// project file names
     ///
     /// # Errors
     ///
     /// The project is not loaded or has no such state.
-    pub fn set_power_state(
+    pub fn choose_state(
         &self,
         project: &ProjectName,
-        state: Option<&str>,
-    ) -> Result<(), PowerStateError> {
-        let mut shared = self.shared.lock();
-        let no_project = || PowerStateError::NoProject(project.clone());
-        let entry = shared.entry_mut(project).ok_or_else(no_project)?;
-        let snapshot = entry.snapshot.as_ref().ok_or_else(no_project)?;
-        if let Some(name) = state {
-            let known = snapshot.power_states();
-            if !known.contains(&name) {
-                return Err(PowerStateError::NoState {
-                    name: name.to_owned(),
-                    known: known.into_iter().map(str::to_owned).collect(),
+        name: &str,
+    ) -> Result<ProjectState, StateError> {
+        self.change_state(project, |snapshot, _| snapshot.choose(name))
+    }
+
+    /// Looks at a project with every switch in its usual position
+    ///
+    /// # Errors
+    ///
+    /// The project is not loaded.
+    pub fn clear_state(&self, project: &ProjectName) -> Result<ProjectState, StateError> {
+        self.set_state(project, SwitchSet::new())
+    }
+
+    /// Puts a project in the state that `next` makes of its snapshot and state, worked out without the lock
+    fn change_state(
+        &self,
+        project: &ProjectName,
+        next: impl Fn(&Snapshot, &ProjectState) -> Result<ProjectState, StateError>,
+    ) -> Result<ProjectState, StateError> {
+        let no_project = || StateError::NoProject(project.clone());
+        loop {
+            let (snapshot, now) = {
+                let shared = self.shared.lock();
+                let entry = shared.entry(project).ok_or_else(no_project)?;
+                let snapshot = entry.snapshot.clone().ok_or_else(no_project)?;
+                (snapshot, entry.product_state.clone())
+            };
+            let state = next(&snapshot, &now)?;
+            let mut shared = self.shared.lock();
+            let entry = shared.entry_mut(project).ok_or_else(no_project)?;
+            let is_same = entry.snapshot.as_ref();
+            let is_same = is_same.is_some_and(|s| Arc::ptr_eq(s, &snapshot));
+            if !is_same || entry.product_state != now {
+                // A load or another change came between
+                continue;
+            }
+            if state != now {
+                entry.product_state = state.clone();
+                drop(shared);
+                self.shared.send(Event::State {
+                    project: project.clone(),
+                    state: state.clone(),
+                    lost: Vec::new(),
                 });
             }
+            return Ok(state);
         }
-        let state = state.map(str::to_owned);
-        if entry.power_state != state {
-            entry.power_state.clone_from(&state);
-            drop(shared);
-            self.shared.send(Event::PowerState {
-                project: project.clone(),
-                state,
-            });
-        }
-        Ok(())
     }
 
     /// How many imports ran since the start, for a view of what the cache saves

@@ -469,6 +469,10 @@ check = "RATE-25"
 subjects = ["part C6"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rate-25_ripple_current"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +12V_A"]
 

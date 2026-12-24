@@ -123,6 +123,10 @@ subjects = ["net +3V3_C", "net VIN_C", "part U3"]
 confidence = "estimate"
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board rail-9_no_headroom"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.3"]
 

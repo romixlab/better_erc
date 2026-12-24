@@ -98,6 +98,10 @@ subjects = ["net /VP_U3"]
 also = ["RAIL-1"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board bat-1_bare_cells"]
+
+[[finding]]
 check = "TEST-1"
 subjects = ["part U4", "pin U4.3"]
 

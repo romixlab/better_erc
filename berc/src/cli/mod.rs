@@ -20,6 +20,7 @@ mod guidance;
 mod lookup;
 mod many;
 mod progress;
+mod states;
 mod usage;
 
 pub use guidance::GUIDANCE;
@@ -217,6 +218,12 @@ enum Command {
     /// their inputs. No check runs.
     #[command(after_help = calc::AFTER_HELP)]
     Calc(calc::CalcArgs),
+    /// The states of a product and its switches: linked boards, sources, supplies
+    ///
+    /// Without a command it lists them, with what each switch takes down and the switches that no state changes yet.
+    /// `set` and `remove` write the states to the project file (berc.toml).
+    #[command(after_help = states::AFTER_HELP)]
+    States(states::StatesArgs),
     /// Compare two designs: their placements (--pnp) or their nets (--nets)
     ///
     /// --pnp: A and B are PnP files (KiCad, Altium, Allegro CSV), board files (.kicad_pcb) or KiCad projects with
@@ -631,9 +638,10 @@ struct CheckArgs {
     /// Check this variant (DNP and field overrides applied) instead of the base design
     #[arg(long, value_name = "V", add = ArgValueCandidates::new(complete::variants))]
     variant: Option<String>,
-    /// Power state to check in: reserved, a project cannot name one yet (NET-8)
-    #[arg(long, value_name = "S")]
-    state: Option<String>,
+    /// Only what holds in this state, by its name, or with these switches changed, each with its own --state
+    /// (`berc states` lists both); switches given are checked as a state of their own
+    #[arg(long, value_name = "S", add = ArgValueCandidates::new(complete::states))]
+    state: Vec<String>,
     /// Only these check ids and categories, comma-separated (`I2C,BOM-5`); a finding id (`#k3f`, as the report
     /// prints it after a finding) keeps only that finding
     #[arg(long, value_name = "CAT,ID", value_delimiter = ',',
@@ -871,6 +879,7 @@ pub fn run() -> ExitCode {
         Command::Net(args) => lookup::net(&args),
         Command::Part(args) => lookup::part(&args),
         Command::Calc(args) => calc::calc(args),
+        Command::States(args) => states::states(args),
         Command::Checks {
             command:
                 ChecksCommand::List {
@@ -1225,13 +1234,6 @@ fn check_config(args: &CheckArgs) -> Result<better_erc::Config, String> {
 }
 
 fn check(args: CheckArgs) -> ExitCode {
-    if args.state.is_some() {
-        error(
-            "--state is reserved for power states a project names, which it cannot do yet (NET-8): \
-             the checks that need power states look at each one the schematic gives",
-        );
-        return ExitCode::from(CheckError::EXIT_CODE);
-    }
     let baseline = match args.baseline.as_deref().map(better_erc::read_baseline) {
         Some(Ok(b)) => Some(b),
         Some(Err(e)) => return check_error(&e),
@@ -1248,6 +1250,7 @@ fn check(args: CheckArgs) -> ExitCode {
         run: RunOptions {
             variant: args.variant,
             only: args.only,
+            state: args.state,
             config,
             // The project's own, read with it
             parts: None,

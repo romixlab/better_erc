@@ -564,7 +564,7 @@ fn markdown_lists_the_related_subjects() {
 }
 
 #[test]
-fn json_is_the_report_schema_1() {
+fn json_is_the_report_schema_2() {
     let out = berc(&[
         "check",
         i2c1().to_str().unwrap(),
@@ -575,7 +575,7 @@ fn json_is_the_report_schema_1() {
     ]);
     assert_eq!(code(&out), 1);
     let v = json(&out);
-    assert_eq!(v["schema"], 1);
+    assert_eq!(v["schema"], 2);
     assert!(v["tool"].as_str().unwrap().starts_with("better_erc "));
     assert_eq!(v["summary"]["errors"], 3);
     let checks: Vec<&str> = v["findings"]
@@ -761,16 +761,53 @@ fn exit_codes() {
     );
 }
 
+/// A design with two sources, a supply always on and one with an enable, in a directory of its own
+fn supplies(test: &str) -> PathBuf {
+    let main = scratch(test).join("board.kicad_sch");
+    std::fs::copy(sources().join("seq-10_product_states.kicad_sch"), &main).unwrap();
+    main
+}
+
+/// `--state` keeps what holds in one state; switches are checked as a state of their own
 #[test]
-fn state_is_refused_not_faked() {
-    let out = berc(&["check", i2c1().to_str().unwrap(), "--state", "sleep"]);
-    assert_eq!(code(&out), 2);
-    assert!(
-        stderr(&out).contains("--state is reserved for power states"),
-        "{}",
-        stderr(&out)
-    );
-    assert!(out.stdout.is_empty());
+fn state_keeps_what_holds_in_it() {
+    let main = supplies("check-state");
+    let path = main.to_str().unwrap();
+    let findings = |more: &[&str]| -> Vec<Value> {
+        let args = [
+            &["check", path, "--only", "SEQ-10", "--format", "json"],
+            more,
+        ]
+        .concat();
+        let out = berc(&args);
+        assert_ne!(code(&out), 2, "{}", stderr(&out));
+        json(&out)["findings"].as_array().unwrap().clone()
+    };
+    let all = findings(&[]);
+    assert_eq!(all.len(), 1);
+    assert!(all[0]["message"].as_str().unwrap().contains("+3V3_SENS"));
+    // It holds in every state
+    assert_eq!(findings(&["--state", "All on"]).len(), 1);
+    // The switches given are listed for the run: only the other ones are left without a state
+    let some = findings(&["--state", "supply:+3V3_SENS"]);
+    assert_eq!(some.len(), 1);
+    assert!(!some[0]["message"].as_str().unwrap().contains("+3V3_SENS"));
+}
+
+#[test]
+fn an_unknown_state_or_switch_is_refused() {
+    let main = supplies("check-state-unknown");
+    let path = main.to_str().unwrap();
+    for (state, says) in [
+        ("sleep", "All on"),
+        ("source:J99", "J99 is no connector"),
+        ("rail:+3V3", "rail:+3V3"),
+    ] {
+        let out = berc(&["check", path, "--state", state]);
+        assert_eq!(code(&out), 2, "{state}");
+        assert!(stderr(&out).contains(says), "{state}: {}", stderr(&out));
+        assert!(out.stdout.is_empty());
+    }
 }
 
 #[test]
@@ -791,7 +828,7 @@ fn require_an_unavailable_need_is_3() {
         "{}",
         stderr(&out)
     );
-    assert_eq!(json(&out)["schema"], 1, "the report is still written");
+    assert_eq!(json(&out)["schema"], 2, "the report is still written");
     // What is there passes
     assert_eq!(
         code(&berc(&[
@@ -917,7 +954,7 @@ fn baseline_of_another_schema_is_refused() {
     ]);
     assert_eq!(code(&out), 2);
     assert!(
-        stderr(&out).contains("report schema 0, this better_erc reads schema 1"),
+        stderr(&out).contains("report schema 0, this better_erc reads schema 2"),
         "{}",
         stderr(&out)
     );

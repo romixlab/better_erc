@@ -2,7 +2,7 @@
 //! opened design, the library side of `berc calc`, and what the workspace's query shares with it
 //! ([`Selection::calculate`](crate::workspace::Selection::calculate)).
 //!
-//! Linked boards are one circuit, and a voltage is that of the power state asked for. No check runs.
+//! Linked boards are one circuit, and a voltage is that of the state asked for. No check runs.
 
 mod markdown;
 mod text;
@@ -15,7 +15,8 @@ pub use erc_calc::{
 pub use markdown::markdown_list;
 pub use text::render_list;
 
-use crate::workspace::{Circuit, circuits_of};
+use crate::workspace::states::StateError;
+use crate::workspace::{Circuit, product_of};
 use erc_calc::{Answer, FindError, Gaps, Names};
 use erc_checks::project_file::nets::toml_key;
 use erc_checks::{CheckError, Config, Ctx, Project};
@@ -41,8 +42,8 @@ pub struct CalcOptions {
     pub part: Option<String>,
     /// Only circuits with this net
     pub net: Option<String>,
-    /// The power state by name; `None`: everything on
-    pub state: Option<String>,
+    /// The state of the product (NET-29): one name, or the switches that are changed; empty: everything on
+    pub state: Vec<String>,
     /// The inputs of the one calculation in [`CalcOptions::only`]
     pub given: Given,
 }
@@ -125,8 +126,8 @@ pub struct CalcReport {
     pub schema_version: u32,
     /// The design's main file
     pub design: String,
-    /// The power state the figures hold in; `None` when no state is known
-    pub state: Option<String>,
+    /// The state the figures hold in, in words
+    pub state: String,
     pub sections: Vec<Section<ItemName>>,
 }
 
@@ -135,12 +136,14 @@ pub struct CalcReport {
 pub enum CalcError {
     /// The design did not open
     Check(CheckError),
-    /// The design has no variant, power state or calculation of that name
+    /// The design has no variant or calculation of that name
     Unknown {
         what: &'static str,
         name: String,
         known: Vec<String>,
     },
+    /// The product has no such state or switch
+    State(StateError),
     /// No part or net, or several, by the name to filter by
     Find(FindError),
     Input(InputError),
@@ -158,6 +161,7 @@ impl fmt::Display for CalcError {
             CalcError::Unknown { what, name, known } => {
                 write!(f, "no {what} `{name}`; known: {}", known.join(", "))
             }
+            CalcError::State(e) => write!(f, "{e}"),
             CalcError::Find(e) => write!(f, "{e}"),
             CalcError::Input(e) => write!(f, "{e}"),
             CalcError::InputsNeedOne => {
@@ -171,6 +175,7 @@ impl std::error::Error for CalcError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             CalcError::Check(e) => Some(e),
+            CalcError::State(e) => Some(e),
             CalcError::Find(e) => Some(e),
             CalcError::Input(e) => Some(e),
             CalcError::Unknown { .. } | CalcError::InputsNeedOne => None,
@@ -295,7 +300,7 @@ fn chosen(only: &[String]) -> Result<Vec<&'static Calculation>, CalcError> {
 
 /// The item a filter names on each circuit; an error when it is on none, or stands for several on one
 fn filter<'c, I: Into<Item>>(
-    circuits: &'c [Circuit],
+    circuits: &[&'c Circuit],
     text: Option<&str>,
     find: impl Fn(&erc_calc::Circuit<'c>, &str) -> Result<I, FindError>,
 ) -> Result<Vec<Option<Item>>, CalcError> {
@@ -340,28 +345,20 @@ pub fn run(path: &Path, opts: &CalcOptions) -> Result<CalcReport, CalcError> {
             known: project.variants(),
         });
     }
-    let circuits = circuits_of(&project, opts.variant.as_deref(), &config);
-    let state = opts.state.as_deref();
-    let known = state_names(&circuits);
-    if let Some(name) = state
-        && !known.iter().any(|k| k == name)
-    {
-        return Err(CalcError::Unknown {
-            what: "power state",
-            name: name.to_owned(),
-            known,
-        });
-    }
+    let product = product_of(&project, opts.variant.as_deref(), &config);
+    let state = product.state_from(&opts.state).map_err(CalcError::State)?;
+    let view = product.view(&state);
+    let circuits: Vec<&Circuit> = view.circuits().map(|(circuit, _)| circuit).collect();
     let parts = filter(&circuits, opts.part.as_deref(), |cx, text| {
         cx.find_part(text)
     })?;
     let nets = filter(&circuits, opts.net.as_deref(), |cx, text| cx.find_net(text))?;
     let (by_part, by_net) = (opts.part.is_some(), opts.net.is_some());
-    let places: Vec<Place<ItemName>> = circuits
-        .iter()
+    let places: Vec<Place<ItemName>> = view
+        .circuits()
         .zip(parts.into_iter().zip(nets))
-        .map(|(circuit, (part, net))| {
-            let cx = circuit.calc(state);
+        .map(|((circuit, levels), (part, net))| {
+            let cx = circuit.calc(Some(&levels.power));
             let has = |items: &[Item], item: Option<Item>| item.is_some_and(|i| items.contains(&i));
             Place {
                 cx,
@@ -380,7 +377,7 @@ pub fn run(path: &Path, opts: &CalcOptions) -> Result<CalcReport, CalcError> {
     Ok(CalcReport {
         schema_version: SCHEMA_VERSION,
         design: project.main.clone(),
-        state: opts.state.clone().or_else(|| known.first().cloned()),
+        state: state.label(),
         sections: sections
             .collect::<Result<_, _>>()
             .map_err(CalcError::Input)?,
@@ -394,24 +391,4 @@ fn settings(project: &Project) -> Result<Config, CalcError> {
         .read_paths(&project.dir)
         .map_err(|message| CalcError::Check(CheckError::Setting(message)))?;
     Ok(config)
-}
-
-/// The names of the power states of an opened design, everything on first
-///
-/// # Errors
-///
-/// A file that the project file names does not read.
-pub fn power_states(project: &Project) -> Result<Vec<String>, CalcError> {
-    let config = settings(project)?;
-    Ok(state_names(&circuits_of(project, None, &config)))
-}
-
-fn state_names(circuits: &[Circuit]) -> Vec<String> {
-    let mut names: Vec<String> = Vec::new();
-    for state in circuits.iter().flat_map(Circuit::states) {
-        if !names.contains(&state.name) {
-            names.push(state.name.clone());
-        }
-    }
-    names
 }

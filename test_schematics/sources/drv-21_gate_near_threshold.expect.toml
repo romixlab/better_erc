@@ -93,6 +93,10 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J8.2"]
 
 [[finding]]
+check = "SEQ-10"
+subjects = ["board drv-21_gate_near_threshold"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 
