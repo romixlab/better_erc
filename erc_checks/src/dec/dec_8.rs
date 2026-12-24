@@ -4,7 +4,7 @@ use super::{caps, designators};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::supply::power_in_pins;
-use erc_model::{NetId, PartClass};
+use erc_model::{NetId, PartClass, Subject};
 
 pub struct Dec8;
 
@@ -15,7 +15,7 @@ static META: CheckMeta = CheckMeta {
     tier: Tier::Easy,
     scope: Scope::Board,
     needs: &[Need::Graph, Need::PartClasses, Need::Rails],
-    overlaps: &[],
+    overlaps: &["DEC-1"],
     params: &[],
 };
 
@@ -59,6 +59,7 @@ impl Check for Dec8 {
                     cx.finding(&META)
                         .part(part)
                         .net(pin_side)
+                        .covers([Subject::Net(cx.board_id, pin_side)])
                         .related_parts(source_caps.iter().copied())
                         .related_nets([source])
                         .message(format!(
@@ -88,5 +89,23 @@ mod tests {
     fn capacitors_on_the_wrong_side() {
         let found = crate::testing::fingerprints(&super::Dec8, "dec-8_source_side_caps");
         assert_eq!(found, ["DEC-8:net +3V3_VDDA|part R1"], "{found:?}");
+    }
+
+    #[test]
+    fn takes_in_the_rail_without_a_capacitor() {
+        // The bare rail behind R1 is DEC-1's finding too: one fault, one finding
+        let report = crate::engine::run_with(
+            &[&crate::dec::dec_1::Dec1, &super::Dec8],
+            &crate::testing::design("dec-8_source_side_caps"),
+            &crate::RunOptions::default(),
+        )
+        .unwrap();
+        let on_vdda: Vec<(&str, &[String])> = report
+            .findings
+            .iter()
+            .filter(|f| f.fingerprint_names().contains("+3V3_VDDA"))
+            .map(|f| (f.check.as_str(), f.also.as_slice()))
+            .collect();
+        assert_eq!(on_vdda, [("DEC-8", &["DEC-1".to_owned()][..])]);
     }
 }

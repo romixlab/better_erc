@@ -18,7 +18,7 @@
 
 **Example.** The right form: `+3V3A` is `+3V3` through a 0 Ω resistor, with 4.7 µF and 100 nF on the `+3V3A` side, at the VDDA pin. Rename the capacitors' net back to `+3V3` and VDDA has nothing local: that is the case the check flags.
 
-**How to check.** For each two-pin series part between two rail nets (`NET-5`), the net that holds power-input pins must also hold at least one capacitor to ground.
+**How to check.** For each two-pin series part between two rail nets (`NET-5`), the net that holds power-input pins must also hold at least one capacitor to ground. The finding takes in `DEC-1` on the same net.
 
 **Fix.** Put the capacitors on the load side, at the pin; keep a capacitor on the source side only if the filter design needs it.
 
