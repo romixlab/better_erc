@@ -18,11 +18,11 @@
 
 **Example.** `5k` written for 5.1 kΩ (5.00 kΩ is in no E series, E96 has 4.99 kΩ), `10K` vs `10k` mixed, `2.2 K` with a space.
 
-**How to check.** Resistor, capacitor and inductor values are read in the unit their part class gives (`erc_analysis::value::Values`, `erc_checks/src/bom/bom_10.rs`), on the parts the variant fits: a value that does not read is reported, and so is odd notation (more than one space before the multiplier, a small `r`, an `R` after a multiplier, a decimal comma, the unit as a separate word, text after the value that is no tolerance, rating or dielectric). A value in no E series up to E192 is reported with the nearest E24 and E96 values. A resistor below `max_shunt` (1 Ω) is a current shunt and is sold in round values such as 5 mΩ, so it is held to no series. Values of other classes (a crystal's frequency, a fuse's current) are read but not held to a series.
+**How to check.** Resistor, capacitor and inductor values are read in the unit their part class gives (`erc_analysis::value::Values`, `erc_checks/src/bom/bom_10.rs`), on the parts the variant fits: a value that does not read is reported, and so is odd notation (more than one space before the multiplier, a small `r`, an `R` after a multiplier, a decimal comma, the unit as a separate word, text after the value that is no tolerance, rating or dielectric). A value in no E series up to E192 is reported with the nearest E24 and E96 values. A resistor below `max_shunt` (1 Ω) is a current shunt and is sold in round values such as 5 mΩ, so it is held to no series. Values of other classes (a crystal's frequency, a fuse's current) are read but not held to a series. The parts of a class with one value text are one finding. A value that is the part's own order code is right, and so is a name (`RID_BOM`) on a part with order codes, which say what is fitted. A KiCad expression (`@{5/20*1000}`) is not worked out; it is reported as info, as no check knows that value.
 
 **Fix.** One notation across the project (`4k7`, `100n`); values from the series the parts come from.
 
-**References.** E series (E24, E96 values); FEATURES.md (`BOM-10`, `IMP-6`).
+**References.** E series (E24, E96 values); FEATURES.md (`BOM-10`, `IMP-6`). Test schematics `bom-10_values` and `bom-10_order_codes`.
 
 <!-- berc:generated (written by `just book`) -->
 

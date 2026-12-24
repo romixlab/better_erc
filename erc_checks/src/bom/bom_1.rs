@@ -2,6 +2,7 @@
 
 use crate::component::{case_code, default_var, stated, written};
 use crate::meta::*;
+use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::package::Package;
 use erc_analysis::value::format_si;
@@ -86,6 +87,24 @@ struct Used {
     parts: Vec<PartId>,
 }
 
+/// The values, smallest first, in chains: each value of a chain is one step from another of it, in the smallest
+/// series that has both. Values with no such neighbour are left out.
+fn chains(used: &[Used]) -> Vec<Vec<&Used>> {
+    let mut chains: Vec<Vec<&Used>> = Vec::new();
+    for u in used {
+        let step = |c: &&Used| c.series.max(u.series).steps(c.value, u.value) == Some(1);
+        let (near, mut rest): (Vec<_>, Vec<_>) =
+            chains.into_iter().partition(|chain| chain.iter().any(step));
+        let mut joined: Vec<&Used> = near.into_iter().flatten().collect();
+        joined.push(u);
+        joined.sort_by(|a, c| a.value.total_cmp(&c.value));
+        rest.push(joined);
+        chains = rest;
+    }
+    chains.retain(|chain| chain.len() > 1);
+    chains
+}
+
 impl Check for Bom1 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -93,8 +112,9 @@ impl Check for Bom1 {
 
     /// The distinct values of the fitted resistors and of the fitted capacitors of one [`Kind`] (polarized or not,
     /// case size and ratings); two values one step apart in the smallest series that has both (33 Ω and 39 Ω in E12,
-    /// 4.7 kΩ and 5.1 kΩ in E24, 1 µF and 2.2 µF in E3) are a finding, with the parts of both. Parts of another kind
-    /// could not share one part, so they are never paired.
+    /// 4.7 kΩ and 5.1 kΩ in E24, 1 µF and 2.2 µF in E3) are a finding, with the parts of both; values that follow
+    /// each other so (2.2 kΩ, 2.7 kΩ and 3.3 kΩ) are one finding. Parts of another kind could not share one part, so
+    /// they are never paired.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -126,34 +146,35 @@ impl Check for Bom1 {
             let case = kind.case.map(|c| format!(" in {c}")).unwrap_or_default();
             let mut used: Vec<Used> = used.into_values().collect();
             used.sort_by(|a, c| a.value.total_cmp(&c.value));
-            for (i, a) in used.iter().enumerate() {
-                for c in &used[i + 1..] {
-                    let series = a.series.max(c.series);
-                    if series.steps(a.value, c.value) != Some(1) {
-                        continue;
-                    }
-                    let list = |u: &Used| {
-                        let mut names: Vec<&str> = u
-                            .parts
-                            .iter()
-                            .map(|p| b.part(*p).designator.as_str())
-                            .collect();
-                        names.sort_by(|x, y| natural_cmp(x, y));
-                        format!("{} ({})", format_si(u.value, unit), names.join(", "))
-                    };
-                    out.push(
-                        cx.finding(&META)
-                            .parts(a.parts.iter().chain(&c.parts).copied())
-                            .message(format!(
-                                "{class}s {} and {}{case} are one {} step apart: could they be one value?",
-                                list(a),
-                                list(c),
-                                series.name()
-                            ))
-                            .fix("pick one value where the circuit allows (pull-ups, LED resistors, series terminations, bulk decoupling); leave dividers and filters alone")
-                            .build(),
-                    );
-                }
+            let list = |u: &Used| {
+                let mut names: Vec<&str> = u
+                    .parts
+                    .iter()
+                    .map(|p| b.part(*p).designator.as_str())
+                    .collect();
+                names.sort_by(|x, y| natural_cmp(x, y));
+                format!("{} ({})", format_si(u.value, unit), names.join(", "))
+            };
+            for chain in chains(&used) {
+                let listed: Vec<String> = chain.iter().map(|u| list(u)).collect();
+                let listed = and_list(&listed);
+                let message = match chain.as_slice() {
+                    [a, c] => format!(
+                        "{class}s {listed}{case} are one {} step apart: could they be one value?",
+                        a.series.max(c.series).name()
+                    ),
+                    _ => format!(
+                        "{class}s {listed}{case} are each one E-series step from another: could some of them be one \
+                         value?"
+                    ),
+                };
+                out.push(
+                    cx.finding(&META)
+                        .parts(chain.iter().flat_map(|u| &u.parts).copied())
+                        .message(message)
+                        .fix("pick one value where the circuit allows (pull-ups, LED resistors, series terminations, bulk decoupling); leave dividers and filters alone")
+                        .build(),
+                );
             }
         }
         out
@@ -185,6 +206,22 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Bom1, "bom-1_different_parts"),
             ["BOM-1:part R1|part R3", "BOM-1:part R5|part R6"]
+        );
+    }
+
+    // R1 2k2, R2 2k7 and R3 3k3 follow each other in E12; R4 10k is a step from none
+    #[test]
+    fn values_in_a_row() {
+        let sch = "bom-1_values_in_a_row";
+        assert_eq!(
+            crate::testing::fingerprints(&super::Bom1, sch),
+            ["BOM-1:part R1|part R2|part R3"]
+        );
+        let report = crate::testing::report_with(&super::Bom1, sch, &crate::RunOptions::default());
+        assert_eq!(
+            report.findings[0].message,
+            "resistors 2.2 kΩ (R1), 2.7 kΩ (R2) and 3.3 kΩ (R3) in 0402 are each one E-series step from another: could \
+             some of them be one value?"
         );
     }
 }

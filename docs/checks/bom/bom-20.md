@@ -18,7 +18,7 @@
 
 **Example.** `Mpn2` of C1 set to `GRM155R60J105KE19D` after the last `berc parts refresh`: the rated voltage of the new candidate is never compared with the rail.
 
-**How to check.** Every MPN field (`Mpn1`, `MPN_2`, `Manufacturer_Part_Number`, ...) of each fitted part, against the snapshot's `[[part]]` entries by MPN as written. better_erc (`erc_checks/src/bom/bom_20.rs`) reports one finding per missing MPN on the parts carrying it. Without a snapshot the check does not run.
+**How to check.** Every MPN field (`Mpn1`, `MPN_2`, `Manufacturer_Part_Number`, ...) of each fitted part, against the snapshot's `[[part]]` entries by MPN as written. better_erc (`erc_checks/src/bom/bom_20.rs`) reports one finding for all missing MPNs of the same parts. Without a snapshot the check does not run.
 
 **Fix.** Run `berc parts refresh` and commit the new `parts.lock.toml` with the change.
 

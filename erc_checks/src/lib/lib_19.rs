@@ -10,7 +10,8 @@ const STRICT: Param = Param {
     name: "strict",
     default: 0.0,
     unit: "",
-    doc: "1: also report hidden pins grouped with a visible pin of the same meaning, and hidden no-connect pins",
+    doc: "1: also report hidden pins grouped with a visible pin of the same meaning, and hidden no-connect and \
+          reserved pins",
     choices: &[],
 };
 
@@ -45,11 +46,21 @@ fn same_meaning(hidden: &str, visible: &str) -> bool {
     hidden.eq_ignore_ascii_case(visible) || pad_name(hidden)
 }
 
+/// A name that says the pin is to be left open: not connected inside the part, or reserved by its maker
+fn open_name(name: &str) -> bool {
+    let stem = name.trim_end_matches(|c: char| c.is_ascii_digit() || c == '_');
+    [
+        "NC", "N.C.", "N/C", "NIC", "DNC", "DNU", "RESERVED", "RSVD", "RSV",
+    ]
+    .iter()
+    .any(|n| stem.eq_ignore_ascii_case(n))
+}
+
 /// How a hidden pin sits
 enum Hidden {
     /// Under a visible pin of the same meaning on its net: allowed, reported only when strict
     Grouped(PinId),
-    /// A no-connect pin on no net: allowed, reported only when strict
+    /// A no-connect or reserved pin on no net: allowed, reported only when strict
     NoConnect,
     /// On a net with visible pins of the part, none of the same meaning
     Mixed(Vec<PinId>),
@@ -64,7 +75,8 @@ impl Check for Lib19 {
 
     /// For each hidden pin of a fitted part, the visible pins of the same part on its net: one of the same name (or
     /// the hidden pin is the pad) groups it, others mean it hides a different function under them, none means it
-    /// joins its net unseen. Pins on no net and typed no-connect are left alone unless strict.
+    /// joins its net unseen. Pins on no net that are typed no-connect, or named as pins to leave open, are left
+    /// alone unless strict.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let strict = cx.param(&META, STRICT.name) != 0.0;
@@ -94,7 +106,9 @@ impl Check for Lib19 {
                     Hidden::Grouped(m)
                 } else if !visible.is_empty() {
                     Hidden::Mixed(visible)
-                } else if on_net.is_none() && etype == Some(EcadPinType::NoConnect) {
+                } else if on_net.is_none()
+                    && (etype == Some(EcadPinType::NoConnect) || open_name(&pin.name))
+                {
                     Hidden::NoConnect
                 } else {
                     Hidden::Alone
@@ -168,7 +182,8 @@ mod tests {
 
     // U1: GND pins and the pad hidden under one visible GND pin. U2: an N.C. pin (the TPD6S300A's 16 / 17, the
     // TPD8S300A's D4 / D3) hidden under GND. U3: a hidden power input VCC alone, joining VCC by name. U4: a hidden
-    // no-connect pin.
+    // no-connect pin. U5: on no net, an NC pin typed passive, a RESERVED pin, and a hidden reference output, which the
+    // sheet must show.
     const SCHEMATIC: &str = "lib-19_hidden_pins";
 
     #[test]
@@ -177,7 +192,8 @@ mod tests {
             crate::testing::fingerprints(&super::Lib19, SCHEMATIC),
             [
                 "LIB-19:net VCC|part U3|pin U3.5",
-                "LIB-19:part U2|pin U2.1|pin U2.3"
+                "LIB-19:part U2|pin U2.1|pin U2.3",
+                "LIB-19:part U5|pin U5.8",
             ]
         );
     }
@@ -194,6 +210,9 @@ mod tests {
                 "LIB-19:part U1|pin U1.3|pin U1.7",
                 "LIB-19:part U2|pin U2.1|pin U2.3",
                 "LIB-19:part U4|pin U4.6",
+                "LIB-19:part U5|pin U5.6",
+                "LIB-19:part U5|pin U5.7",
+                "LIB-19:part U5|pin U5.8",
             ]
         );
     }

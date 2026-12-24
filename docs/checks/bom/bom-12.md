@@ -20,7 +20,7 @@
 
 **How to check.** Decode the MPN per vendor family (Yageo RC, Panasonic ERJ, Samsung CL, Murata GRM, ...), compare value, tolerance, voltage and case size with the fields and the footprint; check every alternate MPN of a part too.
 
-better_erc (`erc_checks/src/bom/bom_12.rs`) takes the facts from the parts snapshot (`parts.lock.toml`, [project file](../../project-file.md) `[parts]`), where the part source put the decoded and supplier values. For each fitted resistor, capacitor and inductor it checks two kinds of field.
+better_erc (`erc_checks/src/bom/bom_12.rs`) takes the facts from the parts snapshot (`parts.lock.toml`, [project file](../../project-file.md) `[parts]`), where the part source put the decoded and supplier values. A fact the snapshot lacks is read from the [part files](../../project-file.md) or from the order code itself ([part series](../../part-series.md)): `RT0603BRD07100KL` says ±0.1 % by its letter `B`. For each fitted resistor, capacitor and inductor it checks two kinds of field.
 
 Requirements hold for every MPN on its own:
 
@@ -35,7 +35,7 @@ Display fields state the worst over all MPNs of the part, so the drawing shows w
 |---|---|---|
 | `Voltage`, or a rating in the value (`100n 50V`) | `DEFAULT_C_VOLTAGE` for a capacitor | the lowest rated voltage among the MPNs |
 | `Power`, or a rating in the value | `DEFAULT_R_POWER` for a resistor | the lowest rated power among the MPNs |
-| `Dielectric`, or the value's code (`100n X7R`) | `DEFAULT_C_DIELECTRIC` for a capacitor | the worst dielectric among the ceramic MPNs: the one every other covers |
+| `Dielectric`, or the value's code (`100n X7R`) | `DEFAULT_C_DIELECTRIC` for a capacitor, unless it is known to be no ceramic | the worst dielectric among the ceramic MPNs: the one every other covers |
 
 A voltage or power field states a rating when its text equals the rating, or rounds it. A rounding passes when two conditions hold:
 
@@ -46,7 +46,7 @@ For example, `63mW` states 62.5 mW (1/16 W, which datasheets label 63 mW), becau
 
 One dielectric covers another when it spans at least the same temperatures with at most the same capacitance change (`X7R` covers `X5R`, any class 1 code such as `C0G` covers any class 2). A display miss is one finding on the field (`item R1 Power`) that names the value to write; `Package` is `LIB-6`'s. What the circuit needs of the rating is the `RATE` checks' (`Vworking`, `Vreq_min`).
 
-A requirement miss is one finding per part and MPN field (`item C4 Mpn2`) naming the margin. Every finding carries the hash of the inputs it rests on (the fields, the MPNs' facts), so a [waiver](../../project-file.md) pinned to it goes stale when any of them changes. A fact the snapshot lacks is never a pass: the part gets one `info` finding naming each MPN and fact not checked, or the MPN the part source does not know. An MPN the snapshot does not list is `BOM-20`'s.
+A requirement miss is one finding per part and MPN field (`item C4 Mpn2`) naming the margin. Every finding carries the hash of the inputs it rests on (the fields, the MPNs' facts), so a [waiver](../../project-file.md) pinned to it goes stale when any of them changes. A fact that neither the snapshot, the part files nor the order code states is never a pass: the part gets one `info` finding naming each MPN and fact not checked, or the MPN the part source does not know. An MPN the snapshot does not list is `BOM-20`'s.
 
 An example finding: `R1: Power states 167 mW, the lowest rating of its MPNs is 63 mW (Mpn2 RL0402FR-070R47L): write Power 63mW`. A capacitor that states `Voltage` 10V, the lowest rating of its two MPNs, passes.
 

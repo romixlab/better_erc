@@ -18,11 +18,11 @@
 
 **Example.** A 4.7 µH inductor with value and footprint but no MPN: the assembler fits a 0.8 A part on a 2 A buck.
 
-**How to check.** Parts not DNP whose MPN field (by name, configurable: `MPN`, `Mfr. Part`, `Manufacturer_Part_Number`) is empty. Test points, mounting holes and fiducials are exempt. better_erc (`erc_checks/src/bom/bom_14.rs`) reads every field whose name starts with `MPN` (`Mpn1`, `MPN_2`) or is `Mfr. Part`, `Mfr PN`, `Manufacturer Part Number` (case and punctuation ignored), in the variant checked; a part with one non-empty is fine. Parts out of the BOM and net ties are exempt too. When no part of the board has an MPN, that is one finding for the board, not one per part. The field names become configurable with the project file (`CFG-2`).
+**How to check.** Parts not DNP whose MPN field (by name, configurable: `MPN`, `Mfr. Part`, `Manufacturer_Part_Number`) is empty. Test points, mounting holes and fiducials are exempt. better_erc (`erc_checks/src/bom/bom_14.rs`) reads every field whose name starts with `MPN` (`Mpn1`, `MPN_2`) or is `Mfr. Part`, `Mfr PN`, `Manufacturer Part Number` (case and punctuation ignored), in the variant checked; a part with one non-empty is fine. Parts out of the BOM and net ties are exempt too. So are a part whose value says `DNP` (`DRAW-23` asks for the flag) and the footprint of a Tag-Connect cable, on which nothing is mounted. The parts of a class with one value are one finding. When more than `most` (half, a chosen value) of the parts to buy have no MPN, that is one finding for the board, which names them all by value. The field names become configurable with the project file (`CFG-2`).
 
 **Fix.** Fill in the MPN, with alternates for passives.
 
-**References.** KiCad variants (field name templates, Symbol Fields Table).
+**References.** KiCad variants (field name templates, Symbol Fields Table). Test schematics `bom-14_mpn`, `bom-14_groups`, `bom-14_most`.
 
 <!-- berc:generated (written by `just book`) -->
 

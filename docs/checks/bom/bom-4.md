@@ -18,7 +18,7 @@
 
 **Example.** Eight 10 kΩ pull-ups on a parallel bus next to an MCU: two Bourns CAT16-103J4LF arrays (4 isolated elements, 1206 size) replace them.
 
-**How to check.** Identical resistors whose one end goes to pins of the same part (or the same connector) and whose other end is shared (a rail) or free. better_erc (`erc_checks/src/bom/bom_4.rs`) looks at fitted two-pin resistors of one value and case whose one end is on signal pins of the same IC or connector (one resistor per net, not a supply net) and whose other ends share a net (pull-ups) or are all apart (series resistors). A group inside a bigger one is the bigger one's finding.
+**How to check.** Identical resistors whose one end goes to pins of the same part (or the same connector) and whose other end is shared (a rail) or free. better_erc (`erc_checks/src/bom/bom_4.rs`) looks at fitted two-pin resistors of one value and case whose one end is on signal pins of the same IC or connector (one resistor per net, not a supply net) and whose other ends share a net (pull-ups) or are all apart (series resistors). A group inside a bigger one is the bigger one's finding. All groups of one value and case are one finding that lists them.
 
 A group becomes a finding only when an array would really replace it, which takes three conditions:
 

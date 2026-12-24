@@ -5,4 +5,5 @@ status: done
 summary: One MPN with different values.
 code:
   - erc_checks/src/bom/bom_17.rs
+  - erc_checks/src/bom/written_value.rs
 ---

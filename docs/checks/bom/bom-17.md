@@ -18,11 +18,11 @@
 
 **Example.** A pull-up block copied from an I2C bus to a reset line, value changed from 4k7 to 100k, MPN `RC0402FR-074K7L` left as it was: the reset line gets 4.7 kΩ.
 
-**How to check.** Group parts by MPN; more than one distinct value (after normalising notation, `IMP-6`) is a finding. better_erc (`erc_checks/src/bom/bom_17.rs`) groups the parts, DNP ones too (another variant may fit them), by every MPN field they carry, and compares the values read in their class's unit (`4k7` and `4.7k` are one value; a value that does not read compares as text).
+**How to check.** Group parts by MPN; more than one distinct value (after normalising notation, `IMP-6`) is a finding. better_erc (`erc_checks/src/bom/bom_17.rs`) groups the parts, DNP ones too (another variant may fit them), by every MPN field they carry, and compares the values read in their class's unit (`4k7` and `4.7k` are one value; a value that does not read compares as text). A value that is a name (`RID_BOM`) or a KiCad expression stands against no other: the order codes are the value there. Values that have the MPN as a word agree (`TVS58CA` and `main: TVS58CA; low: TVS36CA`, a part with an order code per variant). When an edited part has several MPNs that stand against the same values, that is one finding.
 
 **Fix.** Correct the MPN on the edited parts.
 
-**References.** Yageo RC_L "Ordering information - global part number"; catalogue `BOM-12`.
+**References.** Yageo RC_L "Ordering information - global part number"; catalogue `BOM-12`. Test schematics `bom-17_mpn_values` and `bom-17_order_codes`.
 
 <!-- berc:generated (written by `just book`) -->
 

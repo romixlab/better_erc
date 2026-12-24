@@ -1,6 +1,7 @@
 //! `BOM-20` MPN on the board but not in the parts snapshot
 
 use crate::meta::*;
+use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_model::{PartId, natural_cmp};
 use erc_parts::lock::PartKey;
@@ -26,8 +27,8 @@ impl Check for Bom20 {
     }
 
     /// Every MPN field of the fitted parts in the variant checked, with the maker beside it, against the
-    /// snapshot's parts: one finding per MPN (and maker) the snapshot lacks, on the parts carrying it. The checks that read part facts judge such an MPN on
-    /// nothing, so it would slip through unreviewed.
+    /// snapshot's parts: one finding for the MPNs (and makers) the snapshot lacks on the same parts. The checks that
+    /// read part facts judge such an MPN on nothing, so it would slip through unreviewed.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(lock) = cx.parts() else {
             return Vec::new();
@@ -46,10 +47,18 @@ impl Check for Bom20 {
                 }
             }
         }
-        missing
+        // One set of parts carries all its missing MPNs: one finding, not one per second source
+        let mut by_parts: BTreeMap<Vec<PartId>, Vec<String>> = BTreeMap::new();
+        for (key, parts) in missing {
+            by_parts.entry(parts).or_default().push(key.describe());
+        }
+        by_parts
             .into_iter()
-            .map(|(key, mut parts)| {
-                let mpn = key.describe();
+            .map(|(mut parts, mpns)| {
+                let (noun, are, their) = match mpns.len() {
+                    1 => ("MPN", "is", "its"),
+                    _ => ("MPNs", "are", "their"),
+                };
                 parts.sort_by(|a, c| natural_cmp(&b.part(*a).designator, &b.part(*c).designator));
                 let names: Vec<&str> = parts
                     .iter()
@@ -58,7 +67,9 @@ impl Check for Bom20 {
                 cx.finding(&META)
                     .parts(parts.iter().copied())
                     .message(format!(
-                        "MPN {mpn} on {} is not in the parts snapshot: its facts and footprint reviews are not checked",
+                        "{noun} {} on {} {are} not in the parts snapshot: {their} facts and footprint reviews are not \
+                         checked",
+                        and_list(&mpns),
                         names.join(", ")
                     ))
                     .fix("run `berc parts refresh` and commit parts.lock.toml")
@@ -69,3 +80,34 @@ impl Check for Bom20 {
 }
 
 inventory::submit!(Registered(&Bom20));
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::testing::{report_with, with_lock};
+
+    // The snapshot lists no part. R1 has three order codes, R2 and R3 the same two, R4 one of those two.
+    #[test]
+    fn one_finding_per_set_of_parts() {
+        let sch = "bom-20_second_sources";
+        let report = report_with(&Bom20, sch, &with_lock(sch));
+        let mut messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        messages.sort_unstable();
+        let unchecked = "facts and footprint reviews are not checked";
+        assert_eq!(
+            messages,
+            [
+                format!(
+                    "MPN ERJ-2RKF1001X on R2, R3 is not in the parts snapshot: its {unchecked}"
+                ),
+                format!(
+                    "MPN RC0402FR-071KL on R2, R3, R4 is not in the parts snapshot: its {unchecked}"
+                ),
+                format!(
+                    "MPNs CRCW040210K0FKED, ERJ-2RKF1002X and RC0402FR-0710KL on R1 are not in the parts snapshot: \
+                     their {unchecked}"
+                ),
+            ]
+        );
+    }
+}
