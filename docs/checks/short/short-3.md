@@ -18,7 +18,9 @@
 
 **Example.** Two 0 Ω resistors bypass a TXS0102 level shifter as an assembly option and are DNP in every variant, but a BOM export that ignores variants lists them as fitted. Fitted, they short the shifter's A and B sides: a 1.8 V rail tied to 3.3 V MCU pins.
 
-**How to check.** For parts whose terminal sets are on the same pair of nets, count the ones fitted in the current variant; a 0 Ω, jumper or switch parallel to another fitted part is a finding.
+**How to check.** For parts whose terminal sets are on the same pair of nets, count the ones fitted in the current variant; a 0 Ω, jumper or switch parallel to another fitted part is a finding. A push button is left out: it shorts what it sits across only while it is pressed, as a reset button does with its capacitor. A second jumper across the button is still found.
+
+Two fitted links from one net to two rails are a finding when the rails are two supplies: their stated voltages differ, or each has a source of its own. Links from one supply to several nets, such as 0 Ω from `+3V3` to `VDDA` and to `VBAT`, are branches of it and select nothing.
 
 **Fix.** Mark the option DNP in every variant that does not use it, and generate BOMs from the variants, not from the base flags.
 
