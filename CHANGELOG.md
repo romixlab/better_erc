@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-24
+
 ### Added
 
 - `CFG-13`: the project file states what a pin does, by reference or part number, over the automatic reading.
