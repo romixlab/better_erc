@@ -18,7 +18,7 @@
 
 **Example.** The USB-C plug contacts A2 and B2 (TX1+, TX2+) go straight to two GPIOs of an STM32G0B1 with an ESD array only, no series resistor and no overvoltage protection. A damaged cable or a bit of debris that bridges them to VBUS (up to 20 V once PD has negotiated) puts that voltage on the MCU pin with only the ESD array to stop it. A line with 255 Ω in series, a 5V6 Zener on the MCU side and a 12 V TVS at the connector is the safe form: a 12 V fault there drives about 25 mA into the Zener, not into the MCU.
 
-**How to check.** Pins of ICs (MCU, logic, transceiver logic side) on a net that also has a connector pin, with no resistor, ferrite or buffer between them (`find_chains`). Pins of interfaces that cannot take a series resistor (USB, Ethernet, high-speed lanes) are exempt by net class.
+**How to check.** Pins of ICs (MCU, logic, transceiver logic side) on a net that also has a connector pin, with no resistor, ferrite or buffer between them (`find_chains`). Pins of interfaces that cannot take a series resistor (USB, Ethernet, high-speed lanes) are exempt by net class. So are the lines of a memory card socket: no cable brings a fault to them, and `CONN-1` asks for their ESD diodes.
 
 **Fix.** 100 Ω-1 kΩ in series near the connector, behind the TVS; size it from the worst fault voltage and the pin's injection limit, and check it against the signal's speed and the receiver's input current. A buffer or a translator with Ioff for lines that need drive.
 
