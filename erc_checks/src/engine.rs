@@ -708,6 +708,8 @@ fn add_detached(
     if opts.config.states.is_empty() {
         return;
     }
+    let of_circuit = checks.iter().copied().filter(|c| !on_the_whole(c.meta()));
+    let checks: Vec<&'static dyn Check> = of_circuit.collect();
     let switches = cx.switchboard();
     let mut sets: BTreeMap<BTreeSet<String>, Vec<String>> = BTreeMap::new();
     for state in states::named(&opts.config, &switches) {
@@ -725,7 +727,7 @@ fn add_detached(
             .map(|c| (c.meta().id, Outcome::default()))
             .collect();
         let notes = &mut Vec::new();
-        let more = flat_pass(checks, &sys, &cx, design, opts, &mut scratch, notes);
+        let more = flat_pass(&checks, &sys, &cx, design, opts, &mut scratch, notes);
         for (id, findings, micros) in more {
             let Some(slot) = found.iter_mut().find(|(i, _, _)| *i == id) else {
                 continue;
@@ -922,6 +924,14 @@ fn on_each_board(meta: &crate::meta::CheckMeta) -> bool {
                     | Need::EcadProject
             )
         })
+}
+
+/// Whether a check judges the product as it is drawn and probed, with every board attached: a net that ends at the
+/// connector of a detached board is no drawing fault, and test points are for the whole product (NET-29). All other
+/// checks run with boards detached too, those of connectors as well: a line may lose its protection with a board.
+fn on_the_whole(meta: &crate::meta::CheckMeta) -> bool {
+    const CATEGORIES: [&str; 2] = ["WIRE", "TEST"];
+    CATEGORIES.contains(&meta.category)
 }
 
 /// Whether a check reads the links between boards themselves, and so runs once on the boards as linked, never on

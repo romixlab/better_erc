@@ -249,6 +249,22 @@ fn a_pull_that_leaves_with_its_board_is_missed() {
     assert!(gate.message.contains("Q1"), "{}", gate.message);
 }
 
+#[test]
+fn a_net_that_ends_at_a_detached_board_is_no_drawing_fault() {
+    let nets = ["+3V3", "GATE", "GND"];
+    let host = [usb("J1", "+3V3"), header("J9", nets)];
+    let display = [
+        header("J9", nets),
+        mcu("U1", ["+3V3", "GATE", "PA1"]),
+        resistor("R1", ["GATE", "GND"]),
+    ];
+    let design = with_display(&host, &display);
+    let on_gate = |f: &Finding| f.subjects.iter().any(|s| s.name.contains("GATE"));
+    assert!(!found("WIRE-1", &design, BARE).iter().any(on_gate));
+    // The host alone has it: there is no board that the net goes on to
+    assert!(found("WIRE-1", &alone(&host), "").iter().any(on_gate));
+}
+
 /// One finding on all resistors, as checks do that name every part of one cause
 struct AllResistors;
 
