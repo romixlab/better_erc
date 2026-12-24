@@ -64,7 +64,11 @@ fn a_drag_closes_the_tooltip() {
 fn a_part_that_is_off_or_in_doubt_says_why() {
     // +1V8, which R3 is on, waits for an enable loop that never starts
     const LOOPS: &str = "seq-2_enable_loops";
-    let is_said = |h: &App| texts(h).iter().any(|t| t.ends_with("which is off"));
+    let is_said = |h: &App| {
+        let texts = texts(h);
+        let mut lines = texts.iter().filter(|t| t.starts_with("Off: "));
+        lines.any(|t| t.ends_with("which is off"))
+    };
     let mut h = page(schematic(LOOPS));
     assert!(!is_said(&h), "only the tooltip says it");
     let at = place(&h, LOOPS, (ItemKind::Body, "R3"));
@@ -73,7 +77,7 @@ fn a_part_that_is_off_or_in_doubt_says_why() {
 
     // Nothing in this design feeds VCC_3V3
     let mut h = page(schematic(PARTS));
-    let why = "no source is known to feed it";
+    let why = "berc cannot tell whether it is on: no source is known to feed it";
     assert!(!says(&h, why), "only the tooltip says it");
     let at = place(&h, SHEET, (ItemKind::Body, "R501"));
     rest(&mut h, at);
