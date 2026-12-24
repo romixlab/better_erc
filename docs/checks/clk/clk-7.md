@@ -18,7 +18,7 @@
 
 **Example.** An RP2350's `RUN` has 10 kΩ and 100 nF, and the pin also goes to the SWD header: without the capacitor, that header and whatever cable hangs on it feed noise straight into the reset.
 
-**How to check.** Reset-role pins (`IMP-1`) whose net has no capacitor to ground. A pin that shares its name with a reset but does another job is left out: `RUN` of a converter, which enables it (`ITH/RUN`), and a flash's `HOLD/RESET/IO3` that goes to a controller as a data line.
+**How to check.** Reset-role pins (`IMP-1`) whose net has no capacitor to ground. A pin that shares its name with a reset but does another job is left out: `RUN` of a converter, which enables it (`ITH/RUN`), and a flash's `HOLD/RESET/IO3` that goes to a controller as a data line. It is one only when the flash's IO2 goes to the same controller; with IO2 (`WP`) elsewhere, a spare pin of the controller drives the reset, and the check judges it.
 
 **Fix.** 10-100 nF (1 µF where a power-up delay is wanted), within the driver's capability to pull it low.
 

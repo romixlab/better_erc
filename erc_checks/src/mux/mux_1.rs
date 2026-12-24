@@ -164,17 +164,35 @@ fn passes_crossed(cx: &Ctx, part: PartId) -> bool {
     common >= 2 && channels >= 2
 }
 
-/// Takes out of `nets` the crossed USB pins that a setting of their part exchanges, by part. A part with one line of
-/// a pair crossed and not the other keeps its errors: exchanging the two would not mend it
+/// The port of a USB data pin: its name without the first word for the line (`USBDP_DN2` and `USBDM_DN2` are `USB_DN2`)
+fn usb_port(name: &str, line: Signal) -> String {
+    let name = name.to_uppercase();
+    let words: &[&str] = if line == Signal::UsbDp {
+        &["DP", "D+", "D_P"]
+    } else {
+        &["DM", "D-", "D_M", "D_N", "DN"]
+    };
+    match words.iter().find(|word| name.contains(**word)) {
+        Some(word) => name.replacen(word, "", 1),
+        None => name,
+    }
+}
+
+/// Takes out of `nets` the crossed USB pins that a setting of their part exchanges, by part. A port with one line of
+/// its pair crossed and not the other keeps its errors: exchanging the two would not mend it
 fn take_swappable(cx: &Ctx, nets: &mut Vec<Misplaced>) -> BTreeMap<PartId, Vec<(NetId, PinId)>> {
     let b = cx.board();
     let swappable = |w: &Wrong| {
         let usb = matches!(w.signals[..], [Signal::UsbDp | Signal::UsbDm]);
         usb && can_swap(cx, w.pin)
     };
-    let mut lines: BTreeMap<PartId, (usize, usize)> = BTreeMap::new();
+    let port = |w: &Wrong| {
+        let pin = b.pin(w.pin);
+        (pin.part, usb_port(&pin.name, w.signals[0]))
+    };
+    let mut lines: BTreeMap<(PartId, String), (usize, usize)> = BTreeMap::new();
     for w in nets.iter().flat_map(|m| &m.wrong).filter(|w| swappable(w)) {
-        let (dp, dm) = lines.entry(b.pin(w.pin).part).or_default();
+        let (dp, dm) = lines.entry(port(w)).or_default();
         if w.signals[..] == [Signal::UsbDp] {
             *dp += 1;
         } else {
@@ -186,10 +204,9 @@ fn take_swappable(cx: &Ctx, nets: &mut Vec<Misplaced>) -> BTreeMap<PartId, Vec<(
     for m in nets.iter_mut() {
         let net = m.net;
         m.wrong.retain(|w| {
-            let part = b.pin(w.pin).part;
-            let taken = lines.contains_key(&part) && swappable(w);
+            let taken = swappable(w) && lines.contains_key(&port(w));
             if taken {
-                out.entry(part).or_default().push((net, w.pin));
+                out.entry(b.pin(w.pin).part).or_default().push((net, w.pin));
             }
             !taken
         });
@@ -245,13 +262,79 @@ fn undone_by_setting(cx: &Ctx, part: PartId, pins: &[(NetId, PinId)]) -> Finding
         .build()
 }
 
-/// What a UART pin does on its net: `Tx` drives it, `Rx` listens. A CAN or LIN transceiver and an Ethernet PHY name
-/// their pins from the controller's side (`TXD` is an input), and so does any other part without firmware whose pin
-/// type contradicts the pin's name
-fn uart_signal(cx: &Ctx, pin: PinId) -> Option<Signal> {
+/// Words of a controller's pin functions that belong to a CAN transceiver (`FDCAN1_RX`, `TXCAN`, `TWAI_TX`)
+const CAN_WORDS: &[&str] = &["CAN", "TWAI"];
+
+/// Words of a controller's pin functions that belong to an Ethernet PHY (`ETH_TXD0`, `RMII_RXD1`, `GMAC_TX0`)
+const ETHERNET_WORDS: &[&str] = &["ETH", "MII", "EMAC", "GMAC", "ENET"];
+
+/// The words of the functions that the fitted CAN transceivers and Ethernet PHYs among `pins` need of a controller;
+/// empty on a net without one
+fn peer_words(cx: &Ctx, pins: &[PinId]) -> Vec<&'static str> {
+    let b = cx.board();
+    pins.iter()
+        .map(|p| b.pin(*p).part)
+        .filter(|part| cx.fitted(*part))
+        .filter_map(|part| match cx.classes().get(part) {
+            PartClass::Transceiver {
+                kind: Some(TransceiverKind::Can),
+            } => Some(CAN_WORDS),
+            PartClass::Transceiver {
+                kind: Some(TransceiverKind::EthPhy),
+            } => Some(ETHERNET_WORDS),
+            _ => None,
+        })
+        .flatten()
+        .copied()
+        .collect()
+}
+
+/// The direction of a data line's function with one of `stems` in its name: `FDCAN1_RX`, `CANTX0`, `TXCAN`,
+/// `ETH_RXD0`, `RGMII_TX_D1`. A clock or a strobe (`ETH_TX_CLK`, `ETH_RX_DV`) is none
+fn function_line(function: &str, stems: &[&str]) -> Option<Signal> {
+    let name = function.to_uppercase();
+    if !stems.iter().any(|stem| name.contains(stem)) {
+        return None;
+    }
+    let mut words = name
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .map(|w| w.trim_end_matches(|c: char| c.is_ascii_digit()))
+        .filter(|w| !w.is_empty())
+        .rev();
+    let last = words.next()?;
+    let line = if matches!(last, "D" | "DATA") {
+        words.next()?
+    } else {
+        let bare = stems.iter().find_map(|stem| last.strip_suffix(stem));
+        bare.filter(|rest| !rest.is_empty()).unwrap_or(last)
+    };
+    if line.ends_with("TX") || line.ends_with("TXD") {
+        Some(Signal::Tx)
+    } else if line.ends_with("RX") || line.ends_with("RXD") {
+        Some(Signal::Rx)
+    } else {
+        None
+    }
+}
+
+/// What a UART pin does on its net: `Tx` drives it, `Rx` listens. With a CAN transceiver or an Ethernet PHY on the
+/// net, `peer` has the words of its functions ([`peer_words`]): a programmable pin counts by those functions alone,
+/// and a pin without one, or with both directions, gives no verdict (its UART alternate is not in use there). A CAN
+/// or LIN transceiver and an Ethernet PHY name their pins from the controller's side (`TXD` is an input), and so
+/// does any other part without firmware whose pin type contradicts the pin's name
+fn uart_signal(cx: &Ctx, pin: PinId, peer: &[&str]) -> Option<Signal> {
     let b = cx.board();
     let p = b.pin(pin);
     let class = cx.classes().get(p.part);
+    if class.is_programmable() && !peer.is_empty() {
+        let lines: Vec<Signal> = pin_names(b, pin)
+            .into_iter()
+            .flat_map(|name| name.split('/'))
+            .filter_map(|function| function_line(function, peer))
+            .collect();
+        let first = *lines.first()?;
+        return lines.iter().all(|line| *line == first).then_some(first);
+    }
     let signals: Vec<Signal> = interface_signals(pin_names(b, pin))
         .into_iter()
         .filter(|s| s.interface() == Interface::Uart)
@@ -287,10 +370,11 @@ fn uart_fault(cx: &Ctx, n: NetId) -> Option<Finding> {
     let b = cx.board();
     let class = |pin: PinId| cx.classes().get(b.pin(pin).part);
     let pins: Vec<PinId> = net_pins(b, n).collect();
+    let peer = peer_words(cx, &pins);
     let uart: Vec<(PinId, Signal)> = pins
         .iter()
         .filter(|p| !class(**p).is_connector() && class(**p) != PartClass::TestPoint)
-        .filter_map(|p| Some((*p, uart_signal(cx, *p)?)))
+        .filter_map(|p| Some((*p, uart_signal(cx, *p, &peer)?)))
         .collect();
     let of = |sig: Signal| -> Vec<PinId> {
         uart.iter()
@@ -348,7 +432,8 @@ mod tests {
     #[test]
     fn pins_named_from_the_other_side() {
         // Quiet: the CAN transceiver U2 (TXD is its input), the PHY U3 and the switch U7, crossed on both sides. The
-        // CAN transceiver U5 is crossed. U6 is a hub whose setting exchanges its pair. U8 is crossed on one side
+        // CAN transceiver U5 is crossed. U6 is a hub whose setting exchanges its pair. U8 is crossed on one side.
+        // U10 is a hub with D+ wrong on one port and D- on another, which no setting mends
         assert_eq!(
             crate::testing::fingerprints(&super::Mux1, "mux-1_transceivers_and_hubs"),
             [
@@ -356,9 +441,44 @@ mod tests {
                 "MUX-1:net /CAN_B_TX|part U4|part U5",
                 "MUX-1:net /USB_A_DM|net /USB_A_DP|part U6",
                 "MUX-1:net /USB_B_DM|part U8",
-                "MUX-1:net /USB_B_DP|part U8"
+                "MUX-1:net /USB_B_DP|part U8",
+                "MUX-1:net /USB_E_DM|part U10",
+                "MUX-1:net /USB_F_DP|part U10"
             ]
         );
+    }
+
+    /// Every pin of U1 has a UART alternate that says the opposite of its CAN or Ethernet function. Quiet: PB8 and PB9
+    /// at the CAN transceiver U2, PB12 at TXD0 of the PHY U3, and PA9, which has a UART function only, at RXD of the
+    /// CAN transceiver U4. PC5 (ETH_RXD1) is at TXD1 of the PHY
+    #[test]
+    fn controller_pins_by_the_function_their_peer_needs() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Mux1, "mux-1_controller_functions"),
+            ["MUX-1:net /ETH_TXD1|part U1|part U3"]
+        );
+    }
+
+    #[test]
+    fn directions_of_functions() {
+        use super::{CAN_WORDS, ETHERNET_WORDS, function_line};
+        use erc_analysis::names::Signal;
+        for name in ["FDCAN1_TX", "CAN_TX", "CANTX0", "TXCAN", "TWAI_TX"] {
+            assert_eq!(function_line(name, CAN_WORDS), Some(Signal::Tx), "{name}");
+        }
+        for name in ["ETH_RXD0", "ETH_RMII_RXD1", "RGMII_RX_D2", "GMAC_RX0"] {
+            let line = function_line(name, ETHERNET_WORDS);
+            assert_eq!(line, Some(Signal::Rx), "{name}");
+        }
+        for name in [
+            "UART5_RX",
+            "ETH_TX_CLK",
+            "ETH_TX_EN",
+            "ETH_RX_DV",
+            "ETH_MDC",
+        ] {
+            assert_eq!(function_line(name, ETHERNET_WORDS), None, "{name}");
+        }
     }
 
     #[test]
@@ -376,6 +496,20 @@ mod tests {
             .collect();
         assert_eq!(warnings.len(), 1, "{warnings:?}");
         assert!(warnings[0].starts_with("U6 "), "{warnings:?}");
+    }
+
+    #[test]
+    fn ports_of_usb_pins() {
+        use erc_analysis::names::Signal;
+        for (plus, minus, port) in [
+            ("USBDP_DN2", "USBDM_DN2", "USB_DN2"),
+            ("USBDP_UP", "USBDM_UP", "USB_UP"),
+            ("D+", "D-", ""),
+            ("USB_DP1", "USB_DN1", "USB_1"),
+        ] {
+            assert_eq!(super::usb_port(plus, Signal::UsbDp), port, "{plus}");
+            assert_eq!(super::usb_port(minus, Signal::UsbDm), port, "{minus}");
+        }
     }
 
     #[test]

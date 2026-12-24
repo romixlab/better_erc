@@ -8,7 +8,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::access::series_neighbours;
 use erc_analysis::analog::is_analog_input;
 use erc_analysis::connector::{TypeCPin, type_c_pins};
-use erc_analysis::feed::SourceKind;
+use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::{net_pins, net_pins_with_mated};
 use erc_analysis::pull::{Pull, Pulls};
 use erc_analysis::value::format_si;
@@ -159,9 +159,9 @@ fn sense_divider(cx: &Ctx, net: NetId, ups: &[Pull]) -> bool {
 /// with a pin on `reach`, two-terminal passives and the pulls left out, each with a pin on a rail of known voltage
 /// (an IC's supply, a module header's 3.3 V pin). Such a pull-up alone would drive the input past its supply, so
 /// the pull-down is what makes it work: the pair scales a higher rail down to be measured (12 V into an ADC), not a
-/// logic level. A rail of unknown voltage counts when only connectors bring it and no reader is supplied from it: an
-/// input supply or VBUS being measured. A reader with no rail of known voltage leaves the IO voltage unknown, and the
-/// check stays.
+/// logic level. A rail of unknown voltage counts when only connectors bring it and no reader is supplied from it,
+/// directly or through the parts that [`same_supply`] follows: an input supply or VBUS being measured. A reader
+/// with no rail of known voltage leaves the IO voltage unknown, and the check stays.
 fn above_readers(cx: &Ctx, reach: &[NetId], p: &Pulls) -> bool {
     let b = cx.board();
     let power = cx.power();
@@ -200,13 +200,43 @@ fn above_readers(cx: &Ctx, reach: &[NetId], p: &Pulls) -> bool {
         let sources = cx.feeds().sources_on(rail);
         !sources.is_empty()
             && sources.iter().all(|s| s.kind == SourceKind::Connector)
-            && !net_pins(b, rail).any(|pin| readers.contains(&b.pin(pin).part))
+            && !same_supply(cx, rail)
+                .into_iter()
+                .flat_map(|net| net_pins(b, net))
+                .any(|pin| readers.contains(&b.pin(pin).part))
     };
     !readers.is_empty()
         && p.up.iter().all(|u| match power.volts(u.to) {
             Some(v) => v > io + 1e-6,
             None => measured_from_outside(u.to),
         })
+}
+
+/// The rails at about the voltage of `rail`, itself among them: behind ferrites, fuses, jumpers, switches, small
+/// resistors, and an inductor or a diode. Not behind both of these: an inductor and a diode make a boost converter,
+/// whose output is another voltage
+fn same_supply(cx: &Ctx, rail: NetId) -> BTreeSet<NetId> {
+    let behind = |filter: LinkKind| {
+        let pass = move |link: &Link| match link.kind {
+            LinkKind::Resistor => link.ohms.is_some_and(|r| r <= MAX_FEED_OHMS),
+            LinkKind::Transistor => false,
+            LinkKind::Inductor | LinkKind::Diode => link.kind == filter,
+            LinkKind::Ferrite
+            | LinkKind::Fuse
+            | LinkKind::Switch
+            | LinkKind::Jumper
+            | LinkKind::NetTie
+            | LinkKind::Internal => true,
+        };
+        cx.feeds().reach([rail], &pass)
+    };
+    let mut out: BTreeSet<NetId> = [LinkKind::Inductor, LinkKind::Diode]
+        .into_iter()
+        .flat_map(|filter| behind(filter).into_keys())
+        .filter(|net| cx.power().is_rail(*net))
+        .collect();
+    out.insert(rail);
+    out
 }
 
 /// Whether a pull-up or pull-down of the divider is a thermistor (NTC or PTC): the divider measures temperature on
@@ -264,13 +294,17 @@ mod tests {
         assert_eq!(found, ["IO-16:net /BOOT_SEL|part R3|part R4"], "{found:?}");
     }
 
-    /// U1 measures a supply of unknown voltage from J1; U2 runs its IO from the rail its strap is pulled to
+    /// U1 measures a supply of unknown voltage from J1; U2 runs its IO from the rail its strap is pulled to. U3 is
+    /// supplied from the rail of its strap through a ferrite
     #[test]
     fn divider_from_a_supply_outside() {
         let found = crate::testing::fingerprints(&super::Io16, "io-16_outside_supply");
         assert_eq!(
             found,
-            ["IO-16:net /MODE_STRAP|part R3|part R4"],
+            [
+                "IO-16:net /MODE_STRAP|part R3|part R4",
+                "IO-16:net /X_STRAP|part R5|part R6"
+            ],
             "{found:?}"
         );
     }

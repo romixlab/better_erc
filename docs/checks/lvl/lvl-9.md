@@ -18,7 +18,7 @@
 
 **Example.** Gates tied to `+5V` in a 3.3 V/5 V shifter: the 3.3 V side is pulled to about 3.5-4 V through the FETs whenever the bus is idle, through the 3.3 V devices' clamps.
 
-**How to check.** The gate net of each FET in a recognised shifter must be the rail of the source-side pull-ups and the lower of the two rails (`NET-5`). A P-channel pair with its gates on a signal is a switch in the lines, not a shifter, and is left out.
+**How to check.** The gate net of each FET in a recognised shifter must be the rail of the source-side pull-ups and the lower of the two rails (`NET-5`). A P-channel pair with its gates on a signal is a switch in the lines, not a shifter, and is left out. A P-channel pair with its gates on ground always conducts and isolates nothing, so it is reported.
 
 **Fix.** Gate to the lower rail, sources on the lower side, drains on the higher side.
 
