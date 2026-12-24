@@ -1,4 +1,4 @@
-# `PAS-1` Passive on a pin does not meet the selection its datasheet states
+# `PAS-1` Passive does not meet the datasheet's selection for its pin
 
 <!-- berc:facts (written by `just book`) -->
 

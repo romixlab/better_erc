@@ -1,6 +1,6 @@
 ---
 id: I2C-13
-title: Static-offset buffers in series or facing a low-VIL device
+title: I2C static-offset buffers in series, or facing a low VIL
 status: done
 summary: Static-offset bus buffers in series or facing a device with a low VIL, also through a multiplexer's channel.
 code:

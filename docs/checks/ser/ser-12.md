@@ -1,4 +1,4 @@
-# `SER-12` RS-485 A/B or CAN H/L swapped against the connector's pinout
+# `SER-12` RS-485 A/B or CAN H/L swapped at the connector
 
 <!-- berc:facts (written by `just book`) -->
 

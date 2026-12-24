@@ -1,8 +1,8 @@
 ---
 id: IO-13
-title: Peripheral reset pin pulled into reset by default, driven by a controller that resets
+title: Peripheral reset asserted whenever its controller resets
 status: done
-summary: Peripheral reset pin pulled into reset by default, driven by a controller that resets.
+summary: Peripheral reset asserted whenever its controller resets.
 code:
   - erc_checks/src/io/io_13.rs
 ---

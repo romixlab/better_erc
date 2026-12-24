@@ -1,4 +1,4 @@
-//! `SER-17` Transceiver logic side on a different rail than the MCU pins it talks to
+//! `SER-17` Transceiver VIO on another rail than the MCU pins
 
 use crate::lvl::level_links::{Driver, Fault, Limit, Link, Relief, links, too_high, too_low};
 use crate::meta::*;

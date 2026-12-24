@@ -1,6 +1,6 @@
 ---
 id: DRAW-13
-title: Sheet pin sides
+title: Sheet symbol with inputs on the right or outputs left
 status: done
 summary: Sheet symbols with inputs on the right or outputs on the left.
 ---

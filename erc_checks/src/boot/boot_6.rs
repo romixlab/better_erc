@@ -1,4 +1,4 @@
-//! `BOOT-6` ROM bootloader interface not reachable from outside with the firmware dead
+//! `BOOT-6` ROM bootloader out of reach when the firmware is dead
 
 use super::boot_6_exit::{Exit, causes, exit};
 use super::boot_6_rom::{RomPort, rom_ports};

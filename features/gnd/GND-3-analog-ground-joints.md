@@ -1,6 +1,6 @@
 ---
 id: GND-3
-title: Analog ground joints
+title: Analog and digital ground joined more than once, or never
 status: done
 summary: Analog ground joined to other grounds by zero or several parts.
 code:

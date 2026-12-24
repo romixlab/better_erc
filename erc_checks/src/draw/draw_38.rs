@@ -1,4 +1,4 @@
-//! `DRAW-38` Leader line crossing a wire, a part, a label or text
+//! `DRAW-38` Leader line crosses a wire, a part or text
 
 use super::draw_37_leaders::{Leader, leaders};
 use super::{location, near_point, nm, sheet_subject};

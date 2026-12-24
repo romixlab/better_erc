@@ -232,7 +232,7 @@ fn has_source(cx: &Ctx, net: NetId, part: PartId) -> bool {
             matches!(
                 cx.pins().what(p),
                 Some(PinUse::ClockOut | PinUse::CrystalOut)
-            ) || names_clock(&pin.name)
+            ) || names_clock(pin.function_text())
                 || names_clock(&b.net(net).name)
         };
         pin.part != part

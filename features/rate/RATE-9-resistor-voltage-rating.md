@@ -1,6 +1,6 @@
 ---
 id: RATE-9
-title: Resistor voltage rating
+title: Resistor voltage above its rating
 status: done
 summary: MPN voltage rating of a resistor against the derated working value.
 code:

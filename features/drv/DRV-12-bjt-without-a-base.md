@@ -1,6 +1,6 @@
 ---
 id: DRV-12
-title: BJT without a base resistor
+title: BJT base driven from a logic pin without a base resistor
 status: done
 summary: BJT switch base on an IC output with no base resistor.
 code:

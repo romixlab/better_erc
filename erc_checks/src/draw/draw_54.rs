@@ -1,6 +1,7 @@
-//! `DRAW-54` Part placed far from the other parts of its nets
+//! `DRAW-54` Part far from the other parts of its nets
 
-use super::links::{placed, symbol_item};
+use super::links::placed;
+use super::near::Index;
 use super::{location, sheet_subject};
 use crate::meta::*;
 use crate::{Ctx, Finding};
@@ -74,14 +75,14 @@ fn nearest(scene: &Scene, me: &Drawn, all: &[Drawn]) -> Option<(usize, i64, NetI
 
 fn finding(
     cx: &Ctx,
-    scene: &Scene,
+    scene: &Index,
     me: &Drawn,
     other: &Drawn,
     gap: i64,
     net: NetId,
 ) -> Option<Finding> {
     let sheet = sheet_subject(cx, scene);
-    let item = symbol_item(scene, me.symbol)?;
+    let item = scene.symbol_item(me.symbol)?;
     let b = cx.board();
     let units = cx.units();
     let max = (cx.param(&META, DISTANCE_MAX.name) * super::MM).round() as i64;
@@ -93,7 +94,7 @@ fn finding(
         .related_nets([net])
         .scene_item(sheet, item)
         .location(location(scene, item, item.rect.center()));
-    if let Some(o) = symbol_item(scene, other.symbol) {
+    if let Some(o) = scene.symbol_item(other.symbol) {
         f = f.location(location(scene, o, o.rect.center()));
     }
     Some(
@@ -122,6 +123,7 @@ impl Check for Draw54 {
         let max = (cx.param(&META, DISTANCE_MAX.name) * super::MM).round() as i64;
         let mut out = Vec::new();
         for scene in cx.scenes() {
+            let scene = &Index::new(scene);
             let g = scene.geometry;
             let all: Vec<Drawn> = placed(cx, scene)
                 .into_iter()

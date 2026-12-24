@@ -1,4 +1,4 @@
-# `CLK-13` Oscillator or clock buffer output-enable / standby pin floating
+# `CLK-13` Oscillator or clock buffer enable pin floating
 
 <!-- berc:facts (written by `just book`) -->
 

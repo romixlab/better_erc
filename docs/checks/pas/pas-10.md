@@ -1,4 +1,4 @@
-# `PAS-10` Dielectric absorption where a capacitor must forget its past voltage
+# `PAS-10` Dielectric absorption in a sampling or reset capacitor
 
 <!-- berc:facts (written by `just book`) -->
 

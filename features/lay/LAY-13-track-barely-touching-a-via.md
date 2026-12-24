@@ -2,7 +2,7 @@
 id: LAY-13
 title: Track barely touching a via or pad
 status: wip
-summary: Track barely touching a via or pad it should connect to.
+summary: Track barely touching a via or pad.
 code:
   - erc_checks/src/lay/lay_13.rs
 ---

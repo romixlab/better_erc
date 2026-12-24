@@ -1,6 +1,6 @@
 ---
 id: CLK-5
-title: Undriven reset input
+title: No pull-up on a reset input
 status: done
 summary: Active-low reset input with no pull-up or driver.
 code:

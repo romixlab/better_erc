@@ -1,4 +1,4 @@
-# `RATE-28` Inductor RMS current above its thermal rating, or temperature rise beyond its maximum
+# `RATE-28` Inductor RMS current above its thermal rating
 
 <!-- berc:facts (written by `just book`) -->
 

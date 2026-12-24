@@ -1,6 +1,6 @@
 ---
 id: NAME-6
-title: Designator outside its series
+title: Designators not numbered per page
 status: done
 summary: Parts outside their sheet's designator series.
 code:

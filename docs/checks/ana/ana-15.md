@@ -1,4 +1,4 @@
-# `ANA-15` Sense gain times shunt drop saturates or wastes the range
+# `ANA-15` Current sense gain saturates or wastes the ADC range
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `LAY-15` Mounting holes without a decision
+# `LAY-15` Mounting hole without a ground or isolation decision
 
 <!-- berc:facts (written by `just book`) -->
 

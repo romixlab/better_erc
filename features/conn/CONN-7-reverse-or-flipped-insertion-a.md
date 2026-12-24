@@ -1,8 +1,8 @@
 ---
 id: CONN-7
-title: "Reverse or flipped insertion: a pinout without power shorts"
+title: Connector that shorts power when plugged in reversed
 status: wip
-summary: "Reverse or flipped insertion: a pinout without power shorts."
+summary: Connector that shorts power when plugged in reversed.
 code:
   - erc_checks/src/conn/conn_7.rs
 ---

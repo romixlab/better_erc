@@ -1,6 +1,6 @@
 ---
 id: RATE-8
-title: Temperature ranges that make no sense
+title: Temperature ranges that do not fit together
 status: wip
 summary: Parts not specified for the ambient temperatures of the product.
 code:

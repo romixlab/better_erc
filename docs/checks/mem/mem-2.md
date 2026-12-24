@@ -1,4 +1,4 @@
-# `MEM-2` DDR pin swap across bytes and other errors
+# `MEM-2` DDR pins swapped across bytes, or wired wrong
 
 <!-- berc:facts (written by `just book`) -->
 

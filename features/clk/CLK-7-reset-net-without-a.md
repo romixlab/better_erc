@@ -1,6 +1,6 @@
 ---
 id: CLK-7
-title: Reset net without a capacitor
+title: No capacitor on a reset input
 status: done
 summary: Active-low reset net with no capacitor to ground.
 code:

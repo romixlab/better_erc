@@ -1,4 +1,4 @@
-//! `USB-1` Type-C without 5k1
+//! `USB-1` Type-C port without 5.1k CC resistors
 
 use super::usb_vbus_ports::is_ucpd_cc;
 use super::{cc_path, connected, pin, type_c, vbus_nets};

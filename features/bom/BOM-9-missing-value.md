@@ -1,6 +1,6 @@
 ---
 id: BOM-9
-title: Missing value
+title: Part without a value
 status: done
 summary: Part without a value.
 code:

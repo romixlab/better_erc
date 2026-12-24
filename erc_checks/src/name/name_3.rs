@@ -1,4 +1,4 @@
-//! `NAME-3` Power net names without voltage when it's clearly fixed
+//! `NAME-3` Fixed-voltage power net without its voltage in the name
 
 use super::named_nets;
 use crate::meta::*;

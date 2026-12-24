@@ -1,6 +1,6 @@
 ---
 id: DRAW-31
-title: Section without a heading
+title: Section of a sheet without a heading
 status: wip
 summary: Section without a heading (candidates only).
 ---

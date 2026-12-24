@@ -1,8 +1,8 @@
 ---
 id: BOM-23
-title: Order codes of one part that are not the same part
+title: Order codes of one part that name different parts
 status: wip
-summary: Order codes of one part that are not the same part.
+summary: Order codes of one part that name different parts.
 code:
   - erc_checks/src/bom/bom_23.rs
 ---

@@ -1,4 +1,4 @@
-# `LOGIC-5` Dependency loops in bring-up, update or recovery
+# `LOGIC-5` Dependency loop in bring-up, update or recovery
 
 <!-- berc:facts (written by `just book`) -->
 

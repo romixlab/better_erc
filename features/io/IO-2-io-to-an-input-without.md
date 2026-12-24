@@ -1,6 +1,6 @@
 ---
 id: IO-2
-title: IO to an input without pull-up/down
+title: IO drives an input without a pull-up or pull-down
 status: done
 summary: "Select inputs of an analog switch that only ports drive, with no pull: the path through the switch is undefined during reset."
 code:

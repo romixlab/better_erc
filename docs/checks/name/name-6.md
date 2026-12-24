@@ -1,4 +1,4 @@
-# `NAME-6` Suggest per page designators; highlight missing ones
+# `NAME-6` Designators not numbered per page
 
 <!-- berc:facts (written by `just book`) -->
 

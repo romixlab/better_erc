@@ -1,4 +1,4 @@
-# `RATE-5` MOSFET power dissipation estimate
+# `RATE-5` MOSFET dissipation too high
 
 <!-- berc:facts (written by `just book`) -->
 

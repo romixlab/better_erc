@@ -1,8 +1,8 @@
 ---
 id: TEST-3
-title: All harness connector pins self-testable
+title: Harness connector pin that the board cannot test itself
 status: done
-summary: All harness connector pins self-testable.
+summary: Harness connector pin that the board cannot test itself.
 code:
   - erc_checks/src/test/test_3.rs
 ---

@@ -1,6 +1,6 @@
 ---
 id: PIN-11
-title: Fuse or polyfuse rated above the connector, cable or trace it protects
+title: Fuse or polyfuse rated above the connector, cable or trace
 status: wip
 summary: Fuse or polyfuse rated above the contacts of the connector it protects.
 code:

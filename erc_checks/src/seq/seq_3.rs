@@ -1,4 +1,4 @@
-//! `SEQ-3` SD card insertion inrush: no switch or resistor in the card's supply, or no capacitor behind it
+//! `SEQ-3` SD card supply without inrush limiting
 
 use crate::mem::{card_parts, line_nets, sd_pins_of};
 use crate::meta::*;

@@ -123,6 +123,8 @@ pins matching PA* (2)
 
 After the arrow come the other ends of the pin's net: `REF.PIN` for ICs, connectors, and other parts, and only the reference for passives and test points. For a rail or a ground, the arrow shows only its kind, because the list would be long; `berc net` shows it.
 
+A pin whose function the [project file states](project-file.md#say-what-a-pin-does) shows that function after its name, and a list below the pins gives the key that states it.
+
 `--pins` picks pins by number, name, alternate function, or net. A pattern with `*` or `?` is a glob, such as `PA*`. Any other pattern matches a pin number exactly or a part of the other texts, such as `usart`. Case does not matter.
 
 ## Findings and variants

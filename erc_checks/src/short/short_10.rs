@@ -1,4 +1,4 @@
-//! `SHORT-10` Power to ground through a TVS or zener that conducts at the net's voltage
+//! `SHORT-10` Power to ground through a TVS or zener
 
 use crate::component::fitted_sorted;
 use crate::meta::*;

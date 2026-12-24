@@ -1,8 +1,8 @@
 ---
 id: USB-3
-title: Exposed SBU with a pull-down stronger than zSBUTermination
+title: Exposed Type-C SBU with too strong a pull-down
 status: done
-summary: Exposed SBU with a pull-down stronger than zSBUTermination.
+summary: Exposed Type-C SBU with too strong a pull-down.
 code:
   - erc_checks/src/usb/usb_3.rs
 ---

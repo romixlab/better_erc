@@ -1,8 +1,8 @@
 ---
 id: LAY-5
-title: Stitching vias
+title: Ground pours joined by too few stitching vias
 status: wip
-summary: Stitching vias.
+summary: Ground pours joined by too few stitching vias.
 code:
   - erc_checks/src/lay/lay_5.rs
 ---

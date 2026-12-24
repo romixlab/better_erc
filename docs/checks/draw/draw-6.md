@@ -1,4 +1,4 @@
-# `DRAW-6` Wire drawn on top of another wire, or of zero length (left over after a drag)
+# `DRAW-6` Wire on top of another wire, or of zero length
 
 <!-- berc:facts (written by `just book`) -->
 

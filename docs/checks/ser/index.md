@@ -34,30 +34,30 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`SER-1` USART TX connected to TX (not crossed) ≈ MUX-1](ser-1.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-2` SPI CS line grounded: some ICs need it to work](ser-2.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-3` CAN or RS-485 terminator based on MOSFETs or SSRs](ser-3.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`SER-4` LVDS without terminators](ser-4.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`SER-5` Not the whole bus is present, maybe nets shorted out ≈ SER-6](ser-5.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-6` Not the whole bus is connected to a device](ser-6.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-7` CAN TX and RX crossed between MCU and transceiver (they are not crossed, unlike UART)](ser-7.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-8` UART flow control mis-paired: CTS to CTS, or RTS of one side not to CTS of the other](ser-8.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-9` RS-485 bus without termination at both ends (120 Ω) where this board is an end node, or a 120 Ω on a node in the middle; on a bus that leaves the board a single 60 Ω, or a fixed 120 Ω with no stated place](ser-9.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-10` RS-485 without fail-safe biasing (A pulled up, B pulled down) on a transceiver without built-in fail-safe: idle bus reads noise](ser-10.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`SER-11` RS-485 DE / ~RE without a pull to the receive state: the transceiver may drive the bus while the MCU is in reset](ser-11.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-12` RS-485 A/B or CAN H/L swapped against the connector's documented pinout](ser-12.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`SER-13` CAN termination wrong for the node's place: none at a bus end, or a 120 Ω on a node in the middle; on a bus that leaves the board a single 60 Ω, or a fixed 120 Ω with no stated place](ser-13.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`SER-14` CAN split termination (2 × 60 Ω) without the centre capacitor to ground](ser-14.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`SER-15` CAN transceiver STB, S or EN pin floating: it stays in standby or silent mode](ser-15.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-16` CAN FD data rate above the transceiver's class (a classic 1 Mbit/s transceiver on a 5 Mbit/s FD bus)](ser-16.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`SER-17` Transceiver logic side (VIO) on a different rail than the MCU pins it talks to](ser-17.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-18` SPI chip select shared by two slaves, or a slave whose MISO does not tri-state when deselected on a shared MISO](ser-18.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`SER-19` SPI slave CS without a pull-up (flash, sensor, any slave): floats during the host's reset, the slave sees commands in the noise and a second slave answers on a shared MISO](ser-19.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`SER-20` RS-232 levels (±12 V) straight into MCU pins, no transceiver](ser-20.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SER-21` USB-UART bridge RTS / DTR wired to boot and reset for auto-programming, or deliberately not: say which](ser-21.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`SER-22` 1-Wire with parasitically powered devices and only a weak pull-up: suggest a strong pull-up switch](ser-22.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`SER-23` RS-485 or CAN node with no ground reference to the bus (no ground wire, no isolation), or its ground tied straight to the remote ground (loop): the standards want a resistor-separated ground or an isolated node ≈ CONN-4](ser-23.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`SER-24` RS-485 unit-load budget exceeded: nodes plus the bias network over 32 UL (256 with 1/8-UL transceivers)](ser-24.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`SER-25` CAN or RS-485 termination on the open contact of a relay that does not latch: it is absent until the board has power](ser-25.md) | info | <span class="berc-dot berc-done">●</span> done |
+| [`SER-1` USART TX connected to TX](ser-1.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-2` SPI CS line grounded](ser-2.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-3` CAN or RS-485 terminator switched by a MOSFET or SSR](ser-3.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`SER-4` LVDS without a terminator](ser-4.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SER-5` Serial bus with a line missing or two lines shorted](ser-5.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-6` Device not connected to the whole bus](ser-6.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-7` CAN TX and RX crossed between MCU and transceiver](ser-7.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-8` UART flow control paired wrong](ser-8.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-9` RS-485 termination wrong for the node's place](ser-9.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-10` RS-485 without fail-safe biasing](ser-10.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`SER-11` RS-485 driver enable without a pull to receive](ser-11.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-12` RS-485 A/B or CAN H/L swapped at the connector](ser-12.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SER-13` CAN termination wrong for the node's place](ser-13.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`SER-14` CAN split termination without the centre capacitor](ser-14.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`SER-15` CAN transceiver STB, S or EN pin floating](ser-15.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-16` CAN FD data rate above the transceiver's class](ser-16.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`SER-17` Transceiver VIO on another rail than the MCU pins](ser-17.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-18` SPI chip select shared, or MISO that does not tri-state](ser-18.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SER-19` SPI slave CS without a pull-up](ser-19.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`SER-20` RS-232 levels straight into MCU pins](ser-20.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SER-21` USB-UART bridge RTS/DTR drives reset directly, or is unused](ser-21.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SER-22` 1-Wire with parasitic power and only a weak pull-up](ser-22.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SER-23` RS-485 or CAN node without a proper ground reference](ser-23.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SER-24` RS-485 unit-load budget exceeded](ser-24.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`SER-25` CAN or RS-485 termination absent without power](ser-25.md) | info | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

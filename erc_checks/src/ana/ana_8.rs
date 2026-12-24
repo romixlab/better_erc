@@ -1,4 +1,4 @@
-//! `ANA-8` Op-amp input driven beyond its supply with no series resistance
+//! `ANA-8` Op-amp input beyond its supply without series resistance
 
 use super::supply_span::{net_range, span_text, tolerant};
 use super::{connected, units};

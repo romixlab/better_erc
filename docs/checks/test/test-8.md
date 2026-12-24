@@ -1,4 +1,4 @@
-# `TEST-8` Fixture needle lands on no pad of the board it presses on (position link)
+# `TEST-8` Fixture needle lands on no pad
 
 <!-- berc:facts (written by `just book`) -->
 

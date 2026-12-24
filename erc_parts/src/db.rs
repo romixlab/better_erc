@@ -12,6 +12,7 @@ use erc_model::PartId;
 use erc_model::part_data::PartEntry;
 use erc_model::view::View;
 use file::Entry;
+pub use pattern::Pattern;
 use std::collections::BTreeMap;
 use std::fmt;
 use std::sync::OnceLock;
@@ -290,6 +291,12 @@ pub const FIGURES: &[FigureKey] = &[
         "a fixed-gain amplifier's gain, volts per volt",
     ),
     key(
+        "gain_bandwidth",
+        "Hz",
+        Bound::Any,
+        "an op-amp's gain-bandwidth product, typical unless `min` gives the lowest",
+    ),
+    key(
         "gate_charge",
         "C",
         Bound::Any,
@@ -446,6 +453,12 @@ pub const FIGURES: &[FigureKey] = &[
         "a one-time fuse's melting integral (I²t) for a pulse too short for the heat to leave the element",
     ),
     key(
+        "offset_voltage",
+        "V",
+        Bound::Max,
+        "the largest input offset voltage of an op-amp, as a magnitude",
+    ),
+    key(
         "on_time_min",
         "s",
         Bound::Any,
@@ -572,6 +585,18 @@ pub const FIGURES: &[FigureKey] = &[
         "how long an MCU holds itself in reset after its supply has risen",
     ),
     key(
+        "reverse_leakage",
+        "A",
+        Bound::Max,
+        "the highest reverse leakage current of a zener or TVS at `reverse_leakage_volts`",
+    ),
+    key(
+        "reverse_leakage_volts",
+        "V",
+        Bound::Max,
+        "the reverse voltage that leakage is given at, for a TVS without it the stand-off voltage",
+    ),
+    key(
         "reverse_recovery",
         "s",
         Bound::Any,
@@ -606,6 +631,18 @@ pub const FIGURES: &[FigureKey] = &[
         "H",
         Bound::Any,
         "the leakage inductance of a common-mode choke, in series with the differential signal",
+    ),
+    key(
+        "supply_current",
+        "A",
+        Bound::Any,
+        "the current an IC takes from its supplies while it runs, all its supply pins together, without what its outputs drive",
+    ),
+    key(
+        "supply_current_sleep",
+        "A",
+        Bound::Any,
+        "the same while the part sleeps or is shut down",
     ),
     key(
         "switch_current_max",
@@ -815,7 +852,7 @@ fn by_value<'a>(database: &Database<'a>, value: &str, makers: &[&str]) -> Option
 /// The part numbers a part is looked up by, the best first: its MPN fields; without one its Value; without a Value
 /// that could be a part number its symbol's library name. A symbol is often drawn for another part than the one
 /// fitted, so its name never speaks against a number on the part.
-fn part_numbers<'a>(view: View<'a>, part: PartId) -> Vec<&'a str> {
+pub fn part_numbers<'a>(view: View<'a>, part: PartId) -> Vec<&'a str> {
     let mpns: Vec<&str> = mpns(view, part).into_iter().map(|(_, m)| m).collect();
     if !mpns.is_empty() {
         return mpns;
@@ -927,6 +964,90 @@ mod tests {
     use super::*;
     use std::collections::BTreeSet;
     use std::path::Path;
+
+    /// The texts a part of the test schematics could be looked up by: every property value and every symbol name
+    fn schematic_numbers() -> BTreeSet<String> {
+        fn walk(dir: &Path, out: &mut BTreeSet<String>) {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    walk(&path, out);
+                } else if path.extension().is_some_and(|e| e == "kicad_sch") {
+                    let text = std::fs::read_to_string(&path).unwrap();
+                    let quoted = |rest: &str, n: usize| rest.split('"').nth(n).map(str::to_owned);
+                    out.extend(
+                        text.split("(property ")
+                            .skip(1)
+                            .filter_map(|r| quoted(r, 3)),
+                    );
+                    let ids = text.split("(lib_id ").skip(1).filter_map(|r| quoted(r, 1));
+                    out.extend(ids.filter_map(|id| Some(id.split_once(':')?.1.to_owned())));
+                }
+            }
+        }
+        let mut out = BTreeSet::new();
+        let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
+        walk(&sources, &mut out);
+        // Descriptions and links are no part numbers
+        out.retain(|t| !t.contains(char::is_whitespace) && !t.contains("://"));
+        out
+    }
+
+    #[test]
+    fn the_prefix_rejects_only_what_the_whole_pattern_rejects() {
+        let patterns: Vec<_> = builtin().0.iter().flat_map(Entry::all_patterns).collect();
+        let mut numbers = schematic_numbers();
+        assert!(numbers.len() > 1000 && patterns.len() > 100);
+        let odd = [
+            "", "*", "?", "***", "[AB]", "Ω", "µ", "é*", "ß", "TLV", "tlv702é",
+        ];
+        numbers.extend(odd.map(str::to_owned));
+        let numbers: Vec<String> = numbers.into_iter().collect();
+        let same = |p: &pattern::Pattern, number: &str| {
+            let (short, full) = (p.matches(number), p.matches_in_full(number));
+            assert_eq!(short, full, "{} on {number:?}", p.text);
+            full
+        };
+        let found: usize = std::thread::scope(|s| {
+            let parts = patterns.chunks(patterns.len().div_ceil(3));
+            let threads: Vec<_> = parts
+                .map(|part| {
+                    let numbers = &numbers;
+                    s.spawn(move || {
+                        let on =
+                            |p: &&pattern::Pattern| numbers.iter().filter(|n| same(p, n)).count();
+                        part.iter().map(on).sum::<usize>()
+                    })
+                })
+                .collect();
+            threads.into_iter().map(|t| t.join().unwrap()).sum()
+        });
+        assert!(found > 0);
+        // Numbers made from the patterns, each on its own pattern and those beside it in the files
+        for (i, p) in patterns.iter().enumerate() {
+            let prefix: String = p.text.chars().take(p.literal).collect();
+            let less: String = p.text.chars().take(p.literal - 1).collect();
+            let filled = p.text.replace(['*', '?'], "7");
+            let made = [
+                p.text.clone(),
+                p.text.to_lowercase(),
+                format!("{prefix}{prefix}"),
+                format!("{less}{prefix}"),
+                format!("{prefix}é{prefix}"),
+                format!("{less}Ω"),
+                format!(" {prefix}"),
+                filled.to_lowercase(),
+                filled,
+                prefix,
+                less,
+            ];
+            for q in &patterns[i.saturating_sub(20)..(i + 20).min(patterns.len())] {
+                for number in &made {
+                    same(q, number);
+                }
+            }
+        }
+    }
 
     fn entry(name: &str, pattern: &str) -> Entry {
         let text = format!("[[part]]\nname = \"{name}\"\nmatch = [\"{pattern}\"]\n");

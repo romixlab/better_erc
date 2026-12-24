@@ -1,6 +1,6 @@
 ---
 id: SER-21
-title: USB-UART bridge RTS/DTR wired to boot and reset, or not
+title: USB-UART bridge RTS/DTR drives reset directly, or is unused
 status: wip
 summary: USB-UART bridge RTS and DTR wired to boot and reset, or deliberately not.
 code:

@@ -1,4 +1,4 @@
-# `DRV-8` Open-loop flyback with no minimum load on its output
+# `DRV-8` Open-loop flyback without a minimum load
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,6 +1,6 @@
 ---
 id: BAT-2
-title: Charger thermistor pin floating or tied so it disables charging
+title: Charger thermistor pin floating or tied wrong
 status: done
 summary: Charger thermistor pin floating or tied in a way that disables charging.
 code:

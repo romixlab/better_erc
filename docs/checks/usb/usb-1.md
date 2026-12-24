@@ -1,4 +1,4 @@
-# `USB-1` Type-C without 5k1
+# `USB-1` Type-C port without 5.1k CC resistors
 
 <!-- berc:facts (written by `just book`) -->
 

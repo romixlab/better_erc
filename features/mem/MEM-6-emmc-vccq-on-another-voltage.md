@@ -1,6 +1,6 @@
 ---
 id: MEM-6
-title: eMMC VCCQ on another voltage than the host IO bank, or RST_n without a pull-up
+title: eMMC VCCQ off the host's voltage, or RST_n not pulled up
 status: wip
 summary: eMMC VCCQ on another voltage than the host's IO bank, or RST_n without a pull-up.
 code:

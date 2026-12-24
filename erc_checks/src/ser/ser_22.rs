@@ -1,4 +1,4 @@
-//! `SER-22` 1-Wire with parasitically powered devices and only a weak pull-up
+//! `SER-22` 1-Wire with parasitic power and only a weak pull-up
 
 use crate::lvl::level_links::Network;
 use crate::meta::*;

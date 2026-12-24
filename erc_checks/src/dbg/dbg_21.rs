@@ -1,4 +1,4 @@
-//! `DBG-21` JTAG pulls: TCK without a pull-down, TMS and TDI without pull-ups, nTRST floating
+//! `DBG-21` JTAG pull missing on TCK, TMS, TDI or nTRST
 
 use super::debug_pins::{DebugLine, DebugPort, Held, floating_pins, floats_inside};
 use super::pin_reach;

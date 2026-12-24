@@ -1,4 +1,4 @@
-//! `ANA-7` Op-amp output that stops short of the level it has to reach
+//! `ANA-7` Op-amp output swing short of what the next stage needs
 
 use super::adc_levels::may_be_analog;
 use super::ana_6::outside;

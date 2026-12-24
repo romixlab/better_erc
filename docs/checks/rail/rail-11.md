@@ -1,4 +1,4 @@
-# `RAIL-11` Feedback divider sensing the wrong node
+# `RAIL-11` Feedback divider senses the wrong node
 
 <!-- berc:facts (written by `just book`) -->
 

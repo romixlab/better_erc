@@ -1,4 +1,4 @@
-//! `RF-1` RF port without tuning network
+//! `RF-1` RF port without a tuning network
 
 use super::rf_ports::{Build, PARTS_MAX, Radio, SERIES_MAX, Walk, radios};
 use crate::meta::*;

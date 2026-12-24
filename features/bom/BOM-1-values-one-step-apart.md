@@ -1,6 +1,6 @@
 ---
 id: BOM-1
-title: Values one step apart
+title: Resistor or capacitor values a step apart
 status: done
 summary: R or C values one series step apart.
 code:

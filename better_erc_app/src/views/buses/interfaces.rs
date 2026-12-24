@@ -187,7 +187,7 @@ impl<'a> Reader<'a> {
     /// The one interface signal of a pin; `None` when it has several, as a pin of a controller mostly
     fn pin(&self, pin: PinId) -> Option<Told> {
         let p = self.here.circuit.on().pin(pin);
-        let name = p.alt.as_deref().unwrap_or(&p.name);
+        let name = p.chosen_text();
         if self.cards.contains(&p.part) {
             let signal = match *sd_pins(name).first()? {
                 SdPin::Cmd => "CMD".to_owned(),
@@ -277,7 +277,7 @@ impl<'a> Reader<'a> {
             parts.extend(ends.iter().map(|p| board.pin(*p).part));
             let pins = ends.iter().map(|p| {
                 let pin = board.pin(*p);
-                let name = pin.alt.as_deref().unwrap_or(&pin.name);
+                let name = pin.chosen_text();
                 let shown = if name.is_empty() || name == "~" {
                     pin.number.clone()
                 } else {

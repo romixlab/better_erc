@@ -214,11 +214,7 @@ impl Board {
         }
 
         // Labels and no-connect flags by their dump line
-        let lines: Vec<String> = self
-            .labels
-            .iter()
-            .map(|l| dump::label_line(self, l))
-            .collect();
+        let lines = dump::label_lines(self);
         let map = sort_remap_with(&mut self.labels, |i, _| Nat(lines[i].clone()));
         for n in &mut self.nets {
             for x in &mut n.labels {
@@ -226,11 +222,7 @@ impl Board {
             }
             n.labels.sort();
         }
-        let lines: Vec<String> = self
-            .no_connects
-            .iter()
-            .map(|n| dump::nc_line(self, n))
-            .collect();
+        let lines = dump::nc_lines(self);
         sort_remap_with(&mut self.no_connects, |i, _| Nat(lines[i].clone()));
 
         self.net_classes

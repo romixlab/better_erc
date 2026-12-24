@@ -62,7 +62,7 @@ impl DesignParts {
 ///
 /// The design does not open, or one of its boards has no variant of the name asked for.
 pub fn parts(path: &Path, opts: &LookupOptions) -> Result<Vec<PartReport>, LookupError> {
-    let opened = Opened::open(path)?;
+    let opened = Opened::open(path, opts)?;
     let mut out = Vec::new();
     for i in 0..opened.design().boards.len() {
         let cx = opened.ctx(BoardId::from_index(i), opts)?;

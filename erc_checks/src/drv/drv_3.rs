@@ -1,4 +1,4 @@
-//! `DRV-3` PWM from MCU or SoC pins driving transistors directly
+//! `DRV-3` PWM from an MCU or SoC pin drives a transistor directly
 
 use super::designators;
 use crate::meta::*;
@@ -263,7 +263,7 @@ fn is_pwm_output(signal: &PeripheralSignal) -> bool {
 /// channel, so that it could carry one says nothing.
 fn is_called_pwm(cx: &Ctx, pin: PinId, nets: &BTreeSet<NetId>) -> bool {
     let b = cx.board();
-    b.pin(pin).alt.as_deref().is_some_and(says_pwm)
+    b.pin(pin).chosen_alt().is_some_and(says_pwm)
         || nets.iter().any(|n| {
             let net = b.net(*n);
             net.kind == NetKind::Named && says_pwm(&net.name)

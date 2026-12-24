@@ -89,6 +89,9 @@ pub struct PartSettings {
     /// Pin roles by pin number, over the internals'
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub pins: BTreeMap<String, PinDef>,
+    /// What its pins do, by pin number or name, over the names of the pins (CFG-13)
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub functions: crate::project_file::functions::PinFunctions,
     /// The Value the part had when these were written; a part with another one is reported
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,

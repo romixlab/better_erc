@@ -1,8 +1,8 @@
 ---
 id: I2C-20
-title: Clock-stretching device on a master that cannot stretch
+title: Clock-stretching I2C device on a master that cannot stretch
 status: wip
-summary: Clock-stretching device on a master that cannot stretch.
+summary: Clock-stretching I2C device on a master that cannot stretch.
 code:
   - erc_checks/src/i2c/i2c_20.rs
 ---

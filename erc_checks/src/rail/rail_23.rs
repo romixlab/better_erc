@@ -1,4 +1,4 @@
-//! `RAIL-23` Regulator symbol shared by siblings with different VFB or Vout
+//! `RAIL-23` Regulator symbol shared by siblings of different voltage
 
 use super::designators;
 use crate::meta::*;

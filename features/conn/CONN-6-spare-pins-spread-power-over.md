@@ -1,6 +1,6 @@
 ---
 id: CONN-6
-title: "Spare pins: spread power over more pins"
+title: Spare connector pins that could carry power
 status: wip
 summary: "Connectors with spare pins: spread power over more of them."
 code:

@@ -405,6 +405,10 @@ check = "RAIL-26"
 subjects = ["net /SW6", "part U6"]
 
 [[finding]]
+check = "RAIL-26"
+subjects = ["net /SW8", "part U8"]
+
+[[finding]]
 check = "RATE-27"
 subjects = ["part R1"]
 

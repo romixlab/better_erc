@@ -1,4 +1,4 @@
-# `RF-2` RF net to connector without PI network
+# `RF-2` RF net to a connector without a PI network
 
 <!-- berc:facts (written by `just book`) -->
 

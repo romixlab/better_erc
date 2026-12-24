@@ -1,4 +1,4 @@
-//! `MEM-1` SD / eMMC CMD and DAT lines without pull-ups (10k-100k)
+//! `MEM-1` SD or eMMC CMD or DAT line without a pull-up
 
 use super::{card_parts, line_pulls, sd_pins_of};
 use crate::meta::*;

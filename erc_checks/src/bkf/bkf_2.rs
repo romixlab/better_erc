@@ -1,4 +1,4 @@
-//! `BKF-2` Lines across two power domains feed the one that is off, whichever side drives
+//! `BKF-2` Line between two power domains feeds the one that is off
 
 use super::bkf_1::{OFF_CURRENT_MAX, pair, split};
 use super::bkf_lines::{

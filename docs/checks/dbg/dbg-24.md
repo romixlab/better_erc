@@ -1,4 +1,4 @@
-# `DBG-24` No non-volatile or backup storage for reset cause and crash logs
+# `DBG-24` No storage for reset cause and crash logs
 
 <!-- berc:facts (written by `just book`) -->
 

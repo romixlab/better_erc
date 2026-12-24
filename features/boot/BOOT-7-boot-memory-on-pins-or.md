@@ -1,8 +1,8 @@
 ---
 id: BOOT-7
-title: Boot memory on pins or a bus the ROM cannot boot from
+title: Boot memory where the ROM cannot boot from
 status: wip
-summary: Boot memory on pins or a bus the ROM cannot boot from.
+summary: Boot memory where the ROM cannot boot from.
 code:
   - erc_checks/src/boot/boot_7.rs
 ---

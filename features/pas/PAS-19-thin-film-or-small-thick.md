@@ -1,6 +1,6 @@
 ---
 id: PAS-19
-title: Thin-film or small thick-film resistor where pulses or ESD arrive
+title: Thin-film or small resistor where pulses or ESD arrive
 status: wip
 summary: Small chip resistor that takes the strikes on an outside line ahead of its protection.
 code:

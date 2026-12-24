@@ -1,4 +1,4 @@
-# `DRAW-25` Hierarchical sheet without a meaningful name (`Sheet1`, `Untitled`), or two sheets with the same title
+# `DRAW-25` Sheet without a meaningful name, or a title used twice
 
 <!-- berc:facts (written by `just book`) -->
 

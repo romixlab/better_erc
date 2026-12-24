@@ -1,8 +1,8 @@
 ---
 id: PAS-40
-title: One precision circuit mixing precision and general-grade passives
+title: Precision circuit with general-grade passives
 status: wip
-summary: One precision circuit mixing precision and general-grade passives.
+summary: Precision circuit with general-grade passives.
 code:
   - erc_checks/src/pas/pas_40.rs
 ---

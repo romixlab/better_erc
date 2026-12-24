@@ -1,4 +1,4 @@
-//! `BOM-15` MPN not recommended for new designs, on its last order or obsolete
+//! `BOM-15` MPN obsolete, not for new designs, or single-source
 
 use crate::component::{self, Candidate};
 use crate::meta::*;

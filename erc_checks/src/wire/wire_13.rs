@@ -85,7 +85,9 @@ impl Check for Wire13 {
             if drivers.is_empty() || pins.len() < 2 {
                 continue;
             }
-            let setting = drivers.iter().any(|q| is_setting_pin(&b.pin(*q).name));
+            let setting = drivers
+                .iter()
+                .any(|q| is_setting_pin(b.pin(*q).function_text()));
             // Breadth first over nets, through series parts
             let mut seen = vec![net];
             let mut front = vec![net];

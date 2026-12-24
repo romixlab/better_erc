@@ -1,4 +1,4 @@
-//! `DRAW-11` Net label written vertically where a horizontal wire stub would carry it
+//! `DRAW-11` Net label written vertically
 
 use super::draw_28::STUB_EXTRA;
 use super::wiring::GRID;

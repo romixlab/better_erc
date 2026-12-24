@@ -1,8 +1,8 @@
 ---
 id: PAS-27
-title: Resistor array whose elements sit at very different potentials or mix power and precision
+title: Resistor array with mixed potentials or roles
 status: done
-summary: Resistor array whose elements sit at very different potentials or mix power and precision.
+summary: Resistor array with mixed potentials or roles.
 code:
   - erc_checks/src/pas/pas_27.rs
 ---

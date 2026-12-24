@@ -1,8 +1,8 @@
 ---
 id: CLK-17
-title: External watchdog with no way to disable it for debugging
+title: External watchdog that debugging cannot disable
 status: done
-summary: External watchdog with no way to disable it for debugging.
+summary: External watchdog that debugging cannot disable.
 code:
   - erc_checks/src/clk/clk_17.rs
 ---

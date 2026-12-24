@@ -1,6 +1,6 @@
 ---
 id: TEST-4
-title: Rail without a test point
+title: Power rail or ground without a test point
 status: done
 summary: Rail or ground with no test point.
 code:

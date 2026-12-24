@@ -1,8 +1,8 @@
 ---
 id: MUX-4
-title: GPIO on a pin that is NRST, BOOT or another reset-time function by default
+title: GPIO on a reset, boot or other reset-time pin
 status: wip
-summary: GPIO on a pin that is NRST, BOOT or another reset-time function by default.
+summary: GPIO on a reset, boot or other reset-time pin.
 code:
   - erc_checks/src/mux/mux_4.rs
 ---

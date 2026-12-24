@@ -1,4 +1,4 @@
-# `LEAK-2` Pins that cannot be high in some power states
+# `LEAK-2` Pin that cannot be high in some power states
 
 <!-- berc:facts (written by `just book`) -->
 

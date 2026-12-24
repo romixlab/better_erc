@@ -1,4 +1,4 @@
-# `LIB-5` Pins missing or duplicated against the package
+# `LIB-5` Symbol pins missing or duplicated against the package
 
 <!-- berc:facts (written by `just book`) -->
 

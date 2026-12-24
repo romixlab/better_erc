@@ -1,4 +1,4 @@
-# `PAS-39` Iron-powder inductor run hot: thermal ageing
+# `PAS-39` Iron-powder inductor run hot
 
 <!-- berc:facts (written by `just book`) -->
 

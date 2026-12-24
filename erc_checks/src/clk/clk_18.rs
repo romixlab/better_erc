@@ -1,4 +1,4 @@
-//! `CLK-18` Clock output fanned out to several loads without a buffer or series termination
+//! `CLK-18` Clock fanned out without a buffer or series termination
 
 use crate::meta::*;
 use crate::text::pin_list;
@@ -55,7 +55,7 @@ impl Check for Clk18 {
                     Some(EcadPinType::Output | EcadPinType::TriState)
                 );
                 let driver = (class == PartClass::Oscillator && output)
-                    || states(&p.name, PinFunction::ClockOut)
+                    || states(p.function_text(), PinFunction::ClockOut)
                     || (output && class.is_ic() && clock_name(&b.net(net).name));
                 if driver {
                     drivers.entry(net).or_default().push(*pin);
@@ -65,7 +65,7 @@ impl Check for Clk18 {
         let mut out = Vec::new();
         for (net, pins) in drivers {
             let bus = net_pins(b, net).any(|p| {
-                functions(&b.pin(p).name).iter().any(|f| {
+                functions(b.pin(p).function_text()).iter().any(|f| {
                     f.function.is_spi()
                         || f.function.is_debug()
                         || matches!(f.function, PinFunction::I2cScl | PinFunction::I2cSda)

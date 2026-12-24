@@ -1,4 +1,4 @@
-//! `GND-7` Connector shields and case bonds against the product's enclosure, and floating chassis nets
+//! `GND-7` Connector shield or case not bonded to the right ground
 
 use super::{designators, links};
 use crate::meta::*;

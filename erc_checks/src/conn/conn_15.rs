@@ -1,4 +1,4 @@
-//! `CONN-15` Debug header pinout against the standard it claims
+//! `CONN-15` Debug header pinout differs from its standard
 
 use super::{connectors, contacts};
 use crate::internals::{Spec, builtin, named};

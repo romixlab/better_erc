@@ -1,4 +1,4 @@
-//! `I2C-11` I2C device that loses its supply while the bus is on, without fail-safe inputs
+//! `I2C-11` Unpowered I2C device holds the bus low
 
 use super::offbus_devices::off_devices;
 use crate::meta::*;

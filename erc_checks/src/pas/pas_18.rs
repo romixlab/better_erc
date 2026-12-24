@@ -1,4 +1,4 @@
-//! `PAS-18` Thick film resistors with silver electrodes on a board in sulfurous air
+//! `PAS-18` Silver thick-film resistors in a sulfur environment
 
 use super::pasrobust_codes::{Lacking, board_finding, failing};
 use crate::meta::*;

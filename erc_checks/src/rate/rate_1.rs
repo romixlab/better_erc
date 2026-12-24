@@ -1,4 +1,4 @@
-//! `RATE-1` Capacitor voltage rating margins
+//! `RATE-1` Capacitor voltage rating without margin
 
 use super::{Stress, judge_minimum, judge_rating};
 use crate::component::{self, Candidate};

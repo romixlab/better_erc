@@ -1,4 +1,4 @@
-//! `SEQ-5` High voltage net without self-discharge resistors
+//! `SEQ-5` High-voltage net without a discharge resistor
 
 use crate::meta::*;
 use crate::text::designators;

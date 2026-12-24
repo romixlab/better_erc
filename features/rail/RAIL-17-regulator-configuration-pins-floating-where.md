@@ -1,8 +1,8 @@
 ---
 id: RAIL-17
-title: Regulator configuration pins floating where the datasheet says tie them
+title: Regulator configuration pin floating
 status: done
-summary: Regulator configuration pins floating where the datasheet says tie them.
+summary: Regulator configuration pin floating.
 code:
   - erc_checks/src/rail/rail_17.rs
 ---

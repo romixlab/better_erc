@@ -1,4 +1,4 @@
-//! `RATE-6` Load of a linear regulator above its rated output current
+//! `RATE-6` LDO current above its rating
 
 use super::rate_11_supply::part_number;
 use crate::component::SAME_REL;

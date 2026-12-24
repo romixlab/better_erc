@@ -1,8 +1,8 @@
 ---
 id: TEST-7
-title: Test points too small or too close for the probe or fixture they are meant for (layout)
+title: Test point too small or too close for its probe
 status: wip
-summary: Test points too small or too close for the probe or fixture they are meant for.
+summary: Test point too small or too close for its probe.
 code:
   - erc_checks/src/test/test_7.rs
 ---

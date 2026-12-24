@@ -1,4 +1,4 @@
-# `PIN-16` No undervoltage lockout on a power input whose source can sag
+# `PIN-16` No undervoltage lockout on an input whose source can sag
 
 <!-- berc:facts (written by `just book`) -->
 

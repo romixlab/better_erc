@@ -7,6 +7,7 @@ use crate::engine::{Analysed, RunError, RunOptions, run_analysed};
 use crate::finding::{BaselineState, Finding};
 use crate::kicad_libraries::KicadLibraries;
 use crate::meta::{Need, Severity};
+use crate::pin_functions;
 use crate::project_file::edit::{Edit, EditError, Seen};
 use crate::project_file::waiver::{self, Accepted};
 use crate::project_file::{self, ProjectFile, ProjectFileError};
@@ -504,6 +505,20 @@ impl Project {
             .from(opts.boards.as_deref())
             .map_err(|error| CheckError::Import { file, error })?;
         let file = project_file;
+        if let Some(pf) = &file
+            && let Some(misfit) = pin_functions::misfits(&imported.design, &pf.config)
+                .into_iter()
+                .next()
+        {
+            return Err(CheckError::ProjectFile {
+                dir: dir.clone(),
+                error: ProjectFileError::Key {
+                    file: pf.file.clone(),
+                    key: misfit.key,
+                    message: misfit.message,
+                },
+            });
+        }
         let lock_name = file
             .as_ref()
             .map_or(erc_parts::lock::FILE_NAME, |f| f.parts.lock_path());

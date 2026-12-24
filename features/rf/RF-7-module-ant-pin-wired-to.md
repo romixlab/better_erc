@@ -1,8 +1,8 @@
 ---
 id: RF-7
-title: Module ANT pin wired to an external antenna while the onboard antenna is selected
+title: RF pin wired on a module that has its own antenna
 status: wip
-summary: Module ANT pin wired to an external antenna while the module's onboard antenna is selected (or both).
+summary: RF pin wired on a module that has its own antenna.
 code:
   - erc_checks/src/rf/rf_7.rs
 ---

@@ -1,4 +1,4 @@
-# `BOM-8` LED swapped (polarity)
+# `BOM-8` LED polarity swapped
 
 <!-- berc:facts (written by `just book`) -->
 

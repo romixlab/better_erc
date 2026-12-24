@@ -1,4 +1,4 @@
-//! `TEST-8` A fixture needle lands on no pad of the board it presses on
+//! `TEST-8` Fixture needle lands on no pad
 
 use super::needle::{finding, links, needle_name, pad_of, with_state};
 use crate::meta::*;

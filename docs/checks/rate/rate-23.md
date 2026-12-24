@@ -1,4 +1,4 @@
-# `RATE-23` Optocoupler LED current vs its CTR at the load
+# `RATE-23` Optocoupler LED current too low for its CTR, or too high
 
 <!-- berc:facts (written by `just book`) -->
 

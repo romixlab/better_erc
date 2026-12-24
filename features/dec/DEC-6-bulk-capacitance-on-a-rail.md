@@ -1,8 +1,8 @@
 ---
 id: DEC-6
-title: Bulk capacitance on a rail below what its regulator or load needs
+title: Bulk capacitance on a rail below what it needs
 status: wip
-summary: Bulk capacitance on a rail below what its regulator or load needs.
+summary: Bulk capacitance on a rail below what it needs.
 code:
   - erc_checks/src/dec/dec_6.rs
 ---

@@ -1,6 +1,6 @@
 ---
 id: ANA-7
-title: Op-amp output swing vs what the next stage needs
+title: Op-amp output swing short of what the next stage needs
 status: wip
 summary: Op-amp output that stops short of the level it has to reach.
 code:

@@ -1,4 +1,4 @@
-//! `TEST-3` All harness connector pins self-testable
+//! `TEST-3` Harness connector pin that the board cannot test itself
 
 use crate::meta::*;
 use crate::project_file::nets::toml_key;
@@ -42,7 +42,7 @@ fn tests(cx: &Ctx, pin: PinId) -> bool {
     let p = cx.board().pin(pin);
     let class = cx.classes().get(p.part);
     let reset = || {
-        functions(&p.name)
+        functions(p.function_text())
             .iter()
             .any(|f| f.function == PinFunction::Reset)
     };

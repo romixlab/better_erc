@@ -1,8 +1,8 @@
 ---
 id: DBG-21
-title: "JTAG pulls: TCK without a pull-down, TMS and TDI without pull-ups, nTRST floating"
+title: JTAG pull missing on TCK, TMS, TDI or nTRST
 status: wip
-summary: "JTAG pulls: TCK without a pull-down, TMS and TDI without pull-ups, nTRST floating."
+summary: JTAG pull missing on TCK, TMS, TDI or nTRST.
 code:
   - erc_checks/src/dbg/dbg_21.rs
 ---

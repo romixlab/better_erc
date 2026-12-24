@@ -12,4 +12,6 @@ For each supply that is on, a table lists what takes its current: resistors betw
 
 A net is a supply when a converter, connector or battery feeds it and an IC or module takes its supply from it. Supplies where no current is known get no entry; one note names them together, and another names the supply nets that nothing is seen to feed. Where several supplies feed one load, its current is unknown on each. A connector on a rail that the board makes is named, as what it feeds does not count.
 
-Missing: the supply current of ICs and converters. The part data has no figure for it, in run or in sleep, so it is unknown unless the project file states the current of the net or the input `ic` gives one for all.
+The supply current of ICs and converters is the figure `supply_current` of the part data, or `supply_current_sleep` with the input `mode` at `sleep`. The input `ic` gives one for all and goes first. Without a figure the current is unknown, unless the project file states the current of the net.
+
+Missing: the figures of real parts, no embedded part file states them yet; the share of each supply of a part with several, whose figure is that of all together; a sleep mode for each part, as `mode` counts for all.

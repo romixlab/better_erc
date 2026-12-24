@@ -210,7 +210,8 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `[checks]` | checks to skip, severities and thresholds |
 | `[drawing]`, `[grounds]`, `[i2c]`, `[libraries]` | settings shared by several checks and tools |
 | `[report]` | the units messages are written in |
-| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY |
+| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) |
+| `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
 | `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](https://berc.vhrd.tech/part-internals/) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
 
@@ -242,6 +243,8 @@ A threshold given on the command line with `--set ID.NAME=VALUE` wins over the f
 <!-- berc:from-end -->
 
 Every table and key, with examples: [references/project-file.md](references/project-file.md).
+
+When a finding comes from a wrong reading of an IC's pin, such as `GPIO0` used as power good, state the function instead of waiving the finding: `GPIO0 = "power_good"` under `[parts.U4.functions]`, or under `[functions."TPS6213*"]` for every part of that number. The words are in [Say what a pin does](https://berc.vhrd.tech/project-file/#say-what-a-pin-does).
 
 ## Waive a finding
 
@@ -295,4 +298,4 @@ A waiver also stops applying after its `expires` day. A waiver that matches no f
 - [references/linked-boards.md](references/linked-boards.md): connectors, modules, and boards checked together
 - [references/part-files.md](references/part-files.md): a part's class, limits and pins stated in the project's `parts/` folder
 
-<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 TOOL-4 TOOL-5 TOOL-24 -->
+<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 CFG-13 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 TOOL-4 TOOL-5 TOOL-24 -->

@@ -1,8 +1,8 @@
 ---
 id: DRV-20
-title: RDS(on) only specified at a gate voltage above the drive available
+title: Rds(on) only specified above the available gate voltage
 status: done
-summary: RDS(on) only specified at a gate voltage above the drive available.
+summary: Rds(on) only specified above the available gate voltage.
 code:
   - erc_checks/src/drv/drv_20.rs
 ---

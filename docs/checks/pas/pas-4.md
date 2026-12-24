@@ -1,4 +1,4 @@
-# `PAS-4` Hold-up or backup capacitor whose own leakage drains what it holds
+# `PAS-4` Hold-up capacitor whose own leakage drains it
 
 <!-- berc:facts (written by `just book`) -->
 

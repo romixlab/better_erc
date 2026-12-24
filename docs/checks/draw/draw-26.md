@@ -1,4 +1,4 @@
-# `DRAW-26` Sheet with calculated parts (feedback divider, current-set resistor, filter, timing) and no note that gives the calculation or the reason
+# `DRAW-26` Calculated part without a note that gives the calculation
 
 <!-- berc:facts (written by `just book`) -->
 

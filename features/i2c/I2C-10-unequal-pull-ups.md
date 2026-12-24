@@ -1,6 +1,6 @@
 ---
 id: I2C-10
-title: Unequal pull-ups
+title: SCL and SDA pull-ups of different value
 status: done
 summary: SCL and SDA pull-ups differ.
 code:

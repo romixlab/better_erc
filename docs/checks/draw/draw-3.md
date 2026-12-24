@@ -1,4 +1,4 @@
-# `DRAW-3` Symbol pin, wire end, label anchor or sheet pin off the 1.27 mm connection grid ≈ WIRE-3
+# `DRAW-3` Pin, wire end or label off the connection grid
 
 <!-- berc:facts (written by `just book`) -->
 

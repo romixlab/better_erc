@@ -1,4 +1,4 @@
-//! `MUX-2` The MCU pin does not support the function its symbol, or the part on its net, asks for
+//! `MUX-2` Pin lacks the alternate function its net needs
 
 use super::mux_pins::{functions, is_analog, is_programmable_io, reached, shown, usb_links};
 use super::pin_names;
@@ -313,7 +313,10 @@ fn phys(cx: &Ctx) -> Vec<Finding> {
             continue;
         }
         let pins = &b.part(phy).pins;
-        let names: BTreeSet<String> = pins.iter().flat_map(|p| tokens(&b.pin(*p).name)).collect();
+        let names: BTreeSet<String> = pins
+            .iter()
+            .flat_map(|p| tokens(b.pin(*p).function_text()))
+            .collect();
         for bus in [PhyBus::Ulpi, PhyBus::Mii] {
             if !bus.marks().iter().all(|m| names.contains(*m)) {
                 continue;
@@ -321,7 +324,7 @@ fn phys(cx: &Ctx) -> Vec<Finding> {
             let mut right: BTreeSet<PartId> = BTreeSet::new();
             let mut wrong: BTreeMap<PartId, Vec<(PinId, PinId, String)>> = BTreeMap::new();
             for pin in pins {
-                let wanted = bus.signals(&b.pin(*pin).name);
+                let wanted = bus.signals(b.pin(*pin).function_text());
                 if wanted.is_empty() {
                     continue;
                 }

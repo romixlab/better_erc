@@ -1,4 +1,4 @@
-//! `CLK-4` Load on a crystal pin used as an IO that is more than the pin gives
+//! `CLK-4` Crystal pin used as IO
 
 use crate::drv::drv_18::led_colour;
 use crate::meta::*;

@@ -1,4 +1,4 @@
-# `LVL-12` Level shifter direction pin (DIR) floating, or fixed against the signal's direction
+# `LVL-12` Level shifter direction pin floating or set wrong
 
 <!-- berc:facts (written by `just book`) -->
 

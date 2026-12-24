@@ -20,17 +20,17 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`SHORT-1` Net shunting a known part (R, C, L, transistor...): most likely a net label collision, or a port and net label with the same name ≈ SHORT-2](short-1.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SHORT-2` Accidental net name collision, e.g. on I2C: VCCa-R-R-VCCa/b, or two 0R leading to the same net](short-2.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SHORT-3` Non-DNM part shunting another mounted part](short-3.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SHORT-4` Short circuit between power and ground through low value resistor(s)](short-4.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`SHORT-5` VDD/VCC pins shorted to GND, or GND/VEE to power nets](short-5.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SHORT-6` Inputs shorted to ground or power without a resistor](short-6.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`SHORT-7` Shorted IOs: warn that they must be driven together](short-7.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`SHORT-8` Direct connections to battery and other high energy nets](short-8.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`SHORT-9` Power to ground through a forward-biased diode or a MOSFET body diode](short-9.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SHORT-10` Power to ground through a TVS or zener whose standoff voltage is below the net voltage](short-10.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SHORT-11` Two push-pull outputs on one net (output-output conflict)](short-11.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`SHORT-12` Differential pair with P tied to N: a label typo or a wrong bus entry](short-12.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SHORT-1` Net shorts out a part](short-1.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SHORT-2` Accidental net name collision](short-2.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SHORT-3` Mounted part shorts out another mounted part](short-3.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SHORT-4` Power to ground through low-value resistors](short-4.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SHORT-5` Supply pin shorted to ground, or ground pin to a rail](short-5.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SHORT-6` Input shorted to ground or power without a resistor](short-6.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SHORT-7` IO pins shorted together](short-7.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`SHORT-8` Direct connection to a battery or other high-energy net](short-8.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SHORT-9` Power to ground through a forward-biased diode](short-9.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SHORT-10` Power to ground through a TVS or zener](short-10.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SHORT-11` Two push-pull outputs on one net](short-11.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`SHORT-12` Differential pair with P tied to N](short-12.md) | error | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

@@ -1,4 +1,4 @@
-# `RAIL-8` LDO output capacitor not what the part needs for stability
+# `RAIL-8` LDO output capacitor outside what its stability needs
 
 <!-- berc:facts (written by `just book`) -->
 

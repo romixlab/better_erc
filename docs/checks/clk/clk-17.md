@@ -1,4 +1,4 @@
-# `CLK-17` External watchdog with no way to disable it for debugging
+# `CLK-17` External watchdog that debugging cannot disable
 
 <!-- berc:facts (written by `just book`) -->
 

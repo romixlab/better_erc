@@ -1,4 +1,4 @@
-//! `PAS-21` Capacitor across the mains or an isolation barrier that is not safety rated
+//! `PAS-21` Mains or barrier capacitor without a safety rating
 
 use super::pasrobust_codes::{failing, named};
 use crate::gnd::isolation::{Isolation, is_circuit_ground};

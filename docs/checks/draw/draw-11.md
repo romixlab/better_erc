@@ -1,4 +1,4 @@
-# `DRAW-11` Net label written vertically where a horizontal wire stub would carry it
+# `DRAW-11` Net label written vertically
 
 <!-- berc:facts (written by `just book`) -->
 

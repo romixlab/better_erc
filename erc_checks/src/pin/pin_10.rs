@@ -1,4 +1,4 @@
-//! `PIN-10` Polyfuse hold current below the load, or its resistance in an accurate supply
+//! `PIN-10` Polyfuse holds less than the load, or drops an accurate rail
 
 use crate::component::SAME_REL;
 use crate::losses::{SeriesCurrent, about, assumed, datasheet, hottest_ambient, series_current};

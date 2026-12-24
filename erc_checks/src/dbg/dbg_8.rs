@@ -1,4 +1,4 @@
-//! `DBG-8` Suggest DNM pull-ups on open drain pins; test point detector should highlight those nets
+//! `DBG-8` No unfitted pull-up on an open-drain pin
 
 use crate::io::{net_pulls, switches_resistor};
 use crate::meta::*;
@@ -39,7 +39,7 @@ impl Check for Dbg8 {
             let class = cx.classes().get(part);
             for pin in &b.part(part).pins {
                 let p = b.pin(*pin);
-                let fns = functions(&p.name);
+                let fns = functions(p.function_text());
                 if fns
                     .iter()
                     .any(|f| matches!(f.function, PinFunction::I2cScl | PinFunction::I2cSda))
@@ -95,7 +95,7 @@ impl Check for Dbg8 {
 fn i2c_line(cx: &Ctx, net: NetId) -> bool {
     let b = cx.board();
     net_pins(b, net).any(|pin| {
-        functions(&b.pin(pin).name)
+        functions(b.pin(pin).function_text())
             .iter()
             .any(|f| matches!(f.function, PinFunction::I2cScl | PinFunction::I2cSda))
     })

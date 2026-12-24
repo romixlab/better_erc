@@ -1,4 +1,4 @@
-//! `DRAW-58` Blocks of a sheet joined by labels where a placement would wire them
+//! `DRAW-58` Blocks joined by labels where wires would do
 
 use super::arrange::{self, SheetPlan};
 use super::sheet_subject;

@@ -1,4 +1,4 @@
-# `LAY-12` Big THT pads into a plane without thermal relief
+# `LAY-12` Big through-hole pad in a plane without thermal relief
 
 <!-- berc:facts (written by `just book`) -->
 

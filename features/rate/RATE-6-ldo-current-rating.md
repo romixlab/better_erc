@@ -1,6 +1,6 @@
 ---
 id: RATE-6
-title: LDO current rating
+title: LDO current above its rating
 status: wip
 summary: Load of a linear regulator above its rated output current.
 code:

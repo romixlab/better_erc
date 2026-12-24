@@ -1,8 +1,8 @@
 ---
 id: USB-14
-title: Hub straps and upstream VBUS detect not per the datasheet
+title: USB hub straps or VBUS detect not per the datasheet
 status: wip
-summary: Hub straps and upstream VBUS detect not per the datasheet.
+summary: USB hub straps or VBUS detect not per the datasheet.
 code:
   - erc_checks/src/usb/usb_14.rs
 ---

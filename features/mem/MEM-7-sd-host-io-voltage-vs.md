@@ -1,6 +1,6 @@
 ---
 id: MEM-7
-title: SD host IO voltage vs card mode
+title: SD host IO voltage does not allow the card mode
 status: done
 summary: "SD host IO voltage vs card mode: a stated UHS-I speed on pins fixed at 3.3 V."
 code:

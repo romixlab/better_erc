@@ -1,4 +1,4 @@
-# `DRAW-8` Reference or value reading vertically: the fields of a rotated part turned with it instead of being placed horizontally
+# `DRAW-8` Reference or value reads vertically
 
 <!-- berc:facts (written by `just book`) -->
 

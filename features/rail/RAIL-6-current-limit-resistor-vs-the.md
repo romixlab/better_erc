@@ -1,6 +1,6 @@
 ---
 id: RAIL-6
-title: Current-limit resistor vs the limit the design states
+title: Current-limit resistor does not give the stated limit
 status: wip
 summary: Current-limit resistor against the datasheet's range, the current the project states and the contacts that the limit protects.
 code:

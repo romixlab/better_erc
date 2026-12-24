@@ -1,4 +1,4 @@
-# `CONN-8` MicroHDMI wired with the full size HDMI pinout
+# `CONN-8` MicroHDMI wired with the full-size HDMI pinout
 
 <!-- berc:facts (written by `just book`) -->
 

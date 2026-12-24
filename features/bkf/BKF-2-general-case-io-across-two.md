@@ -1,6 +1,6 @@
 ---
 id: BKF-2
-title: "General case: IO across two power domains"
+title: Line between two power domains feeds the one that is off
 status: wip
 summary: Lines across two power domains feed the one that is off, whichever side drives.
 code:

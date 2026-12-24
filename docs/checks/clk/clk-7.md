@@ -1,4 +1,4 @@
-# `CLK-7` No capacitor on a reset_n input
+# `CLK-7` No capacitor on a reset input
 
 <!-- berc:facts (written by `just book`) -->
 

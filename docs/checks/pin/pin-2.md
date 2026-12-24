@@ -1,4 +1,4 @@
-# `PIN-2` Fast blow fuse where inrush is expected
+# `PIN-2` Fast-blow fuse where inrush is expected
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `WIRE-15` Four-way wire junction, or a label placed over several wires
+//! `WIRE-15` Four-way junction or a label over several wires
 
 use crate::meta::*;
 use crate::{Ctx, Finding, Location};

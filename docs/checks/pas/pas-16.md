@@ -1,4 +1,4 @@
-# `PAS-16` Cable-fed or hot-plugged power input with only low-ESR ceramics
+# `PAS-16` Cable-fed input with only low-ESR ceramics
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,6 +1,6 @@
 ---
 id: WIRE-11
-title: Large auto-named net
+title: Unnamed net with many pins or crossing sheets
 status: done
 summary: Large or multi-sheet auto-named net.
 code:

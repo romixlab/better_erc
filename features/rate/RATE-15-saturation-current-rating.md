@@ -1,6 +1,6 @@
 ---
 id: RATE-15
-title: Saturation current rating
+title: Inductor saturates below the converter's peak current
 status: done
 summary: MPN saturation current rating of an inductor against the derated working value.
 code:

@@ -187,6 +187,8 @@ The `sym-lib-table` lookup follows the library wherever it lives, even for a cop
 
 ### When nothing is recorded
 
+With `--footprint`, KiCad must have none of the files to change open, nor the root schematic of the design: else the review is not recorded either, and the message names the locked file and who has it open.
+
 `berc fp accept` records nothing when anything is wrong: references whose footprints differ, a footprint without a schematic symbol, a part without an MPN, an MPN to cover that no reference carries, a family asked of an MPN that decodes into none, or a hash that is not `fp1:` and 16 hex digits. `--format json` shows the covers, the MPNs left out, the review as the source stored it and the snapshot refreshed.
 
 ## Checking a symbol library before a board uses it

@@ -1,4 +1,4 @@
-//! `USB-20` STM32 UCPD dead-battery pins wired against the port's role
+//! `USB-20` STM32 UCPD dead-battery pins wired against the port role
 
 use super::{PortRole, cc_contact, cc_path, connected, port_role, vbus_nets};
 use crate::meta::*;

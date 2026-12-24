@@ -1,4 +1,4 @@
-# `PAS-38` Inductor DCR current sensing without temperature compensation
+# `PAS-38` Inductor DCR sensing without temperature compensation
 
 <!-- berc:facts (written by `just book`) -->
 

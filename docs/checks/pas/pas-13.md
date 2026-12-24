@@ -1,4 +1,4 @@
-# `PAS-13` Switching regulator output capacitor technology not what its compensation assumes
+# `PAS-13` Output capacitor type wrong for the compensation
 
 <!-- berc:facts (written by `just book`) -->
 

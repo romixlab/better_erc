@@ -1,8 +1,8 @@
 ---
 id: RF-3
-title: Suggest DC block caps between RF parts
+title: No DC block capacitor between RF parts
 status: wip
-summary: Suggest DC block caps between RF parts.
+summary: No DC block capacitor between RF parts.
 code:
   - erc_checks/src/rf/rf_3.rs
 ---

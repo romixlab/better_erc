@@ -1,6 +1,6 @@
 ---
 id: IO-9
-title: Pins a part drives in its non-firmware modes
+title: Pull on a control input that the ROM bootloader overrides
 status: wip
 summary: "Pins a part drives in its non-firmware modes: ROM bootloader outputs against the level the board holds."
 code:

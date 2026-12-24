@@ -1,6 +1,6 @@
 ---
 id: DRV-6
-title: Back-to-back MOSFETs
+title: MOSFET pair not back to back
 status: done
 summary: Back-to-back MOSFETs with body diodes the same way.
 code:

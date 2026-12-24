@@ -1,6 +1,6 @@
 ---
 id: CONN-16
-title: Floating connector shell
+title: Connector shell or mounting pins left floating
 status: done
 summary: Connector shell or mounting pins floating.
 code:

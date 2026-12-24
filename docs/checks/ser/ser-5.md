@@ -1,4 +1,4 @@
-# `SER-5` Not the whole bus is present
+# `SER-5` Serial bus with a line missing or two lines shorted
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `GND-2` Suggest a Y cap between isolated grounds
+//! `GND-2` No Y capacitor between isolated grounds
 
 use super::designators;
 use super::iso_spans::spanned_domains;

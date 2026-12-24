@@ -1,4 +1,4 @@
-//! `USB-6` USB host port with little bulk capacitance on VBUS
+//! `USB-6` USB host port with less than 120 µF bulk on VBUS
 
 use super::usb_vbus::{cc_pulls, joined, load_switches, power_inputs};
 use super::usb_vbus_ports::pd_controllers;

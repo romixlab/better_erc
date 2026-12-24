@@ -1,4 +1,4 @@
-//! `RATE-5` Heat in a MOSFET that carries a stated current
+//! `RATE-5` MOSFET dissipation too high
 
 use super::rate_11_supply::part_number;
 use crate::drv::drv_gate::{GateDrive, SAME_VOLTS, gate_drives};

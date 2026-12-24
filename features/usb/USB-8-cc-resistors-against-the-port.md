@@ -1,6 +1,6 @@
 ---
 id: USB-8
-title: CC resistors against the port role
+title: CC resistor against the port role
 status: wip
 summary: CC resistors against the port's role.
 code:

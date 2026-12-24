@@ -1,4 +1,4 @@
-//! `SEQ-4` Soft start of a MOSFET switch: too fast for its supply, or too slow for the MOSFET
+//! `SEQ-4` Soft start too fast for its load, or too slow for its MOSFET
 
 use super::gate_ramp::{PARAMS, Switch, switches, time};
 use crate::losses::{about, datasheet, switched_current};

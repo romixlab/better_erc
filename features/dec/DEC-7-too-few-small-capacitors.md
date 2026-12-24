@@ -1,6 +1,6 @@
 ---
 id: DEC-7
-title: Too few small capacitors
+title: Fewer decoupling capacitors than power pins
 status: done
 summary: Fewer small capacitors than power pins.
 code:

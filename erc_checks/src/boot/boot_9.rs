@@ -1,4 +1,4 @@
-//! `BOOT-9` Strapping pin shared with a peripheral signal without a series resistor
+//! `BOOT-9` Strapping pin shared with a signal, no series resistor
 
 use super::boot_pins::{Level, level, role_source, with_role};
 use crate::meta::*;
@@ -254,7 +254,7 @@ fn against(cx: &Ctx, pin: PinId, level: StrapLevel, strapped: PartClass) -> Opti
     if drive.value != Drive::PushPull || class.is_programmable() || bus {
         return None;
     }
-    let sends = functions(&cx.board().pin(pin).name)
+    let sends = functions(cx.board().pin(pin).function_text())
         .iter()
         .any(|f| f.function == PinFunction::UartTx);
     if sends && !high {

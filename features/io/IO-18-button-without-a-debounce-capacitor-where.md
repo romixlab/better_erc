@@ -1,8 +1,8 @@
 ---
 id: IO-18
-title: Button without a debounce capacitor where the firmware assumes an RC filter
+title: Button without a debounce capacitor
 status: wip
-summary: Button without a debounce capacitor where the firmware assumes an RC filter.
+summary: Button without a debounce capacitor.
 code:
   - erc_checks/src/io/io_18.rs
 ---

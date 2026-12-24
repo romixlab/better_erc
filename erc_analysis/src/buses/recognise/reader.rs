@@ -358,7 +358,7 @@ impl<'a> Reader<'a> {
         if is_other || !self.is_member(part) {
             return None;
         }
-        let name = p.alt.as_deref().unwrap_or(&p.name);
+        let name = p.chosen_text();
         let own = words::read(name);
         let by_use = self
             .uses(part)
@@ -534,7 +534,7 @@ fn passed(
         let named = |p: &PinId| {
             let pin = board.pin(*p);
             let is_line = pin.name.ends_with(|c: char| c.is_ascii_digit());
-            is_line.then_some((&*pin.name, pin.net?))
+            is_line.then_some((pin.function_text(), pin.net?))
         };
         for (name, net) in pins.iter().filter_map(named) {
             let same = pins.iter().filter_map(named);

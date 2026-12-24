@@ -1,4 +1,4 @@
-//! `TEST-1` Unconnected pins without test points (optional report table)
+//! `TEST-1` Unconnected pin without a test point
 
 use crate::meta::*;
 use crate::wire::undecided_pins;

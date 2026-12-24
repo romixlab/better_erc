@@ -1,6 +1,6 @@
 ---
 id: DBG-17
-title: SWD without reset or SWO
+title: SWD header without NRST or SWO
 status: done
 summary: SWD header without reset or SWO.
 code:

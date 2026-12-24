@@ -1,4 +1,4 @@
-# `DRAW-21` Sheets of one project on mixed paper sizes, or a sheet larger than A3
+# `DRAW-21` Mixed paper sizes, or a sheet larger than A3
 
 <!-- berc:facts (written by `just book`) -->
 

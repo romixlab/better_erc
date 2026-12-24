@@ -1,8 +1,8 @@
 ---
 id: BOOT-11
-title: Strapping pin that settles only after the reset releases
+title: Strapping pin settles only after the reset releases
 status: wip
-summary: Strapping pin that settles only after the reset releases.
+summary: Strapping pin settles only after the reset releases.
 code:
   - erc_checks/src/boot/boot_11.rs
 ---

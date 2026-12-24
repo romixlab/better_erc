@@ -1,6 +1,6 @@
 ---
 id: IO-7
-title: Switch pulled to its own level
+title: Button and pull resistor on the same side
 status: done
 summary: Switch with a pull to the same level it switches to.
 code:

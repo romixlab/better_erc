@@ -1,6 +1,6 @@
 ---
 id: LIB-6
-title: Package against footprint
+title: Footprint does not match the MPN's package
 status: done
 summary: "`Package` field and MPN case against the footprint's chip case."
 code:

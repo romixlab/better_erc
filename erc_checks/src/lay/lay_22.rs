@@ -1,4 +1,4 @@
-//! `LAY-22` Copper or parts too close to the board edge or a V-score line
+//! `LAY-22` Copper or parts too close to the board edge or V-score
 
 use super::copper::{Copper, bbox, measured_copper, nearest};
 use super::lay_6_marks::polyline;

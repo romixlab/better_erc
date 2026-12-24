@@ -1,4 +1,4 @@
-//! `WIRE-10` Hidden power pins on a symbol connected implicitly by name
+//! `WIRE-10` Hidden power pin connected by name
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

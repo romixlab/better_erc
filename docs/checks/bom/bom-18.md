@@ -1,4 +1,4 @@
-# `BOM-18` Parts of the vendor's typical application or reference design left out without a stated reason
+# `BOM-18` Part of the reference design left out without a reason
 
 <!-- berc:facts (written by `just book`) -->
 

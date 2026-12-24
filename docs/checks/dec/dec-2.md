@@ -1,4 +1,4 @@
-# `DEC-2` Recommended decoupling values
+# `DEC-2` Decoupling values differ from the recommended ones
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `DBG-4` No power rail LEDs
+//! `DBG-4` No LED on a power rail
 
 use super::{led_ends, leds};
 use crate::meta::*;

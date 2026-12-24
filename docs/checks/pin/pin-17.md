@@ -1,4 +1,4 @@
-# `PIN-17` PMOS reverse-polarity switch beyond Vgs(max), or not fully on at low input
+# `PIN-17` PMOS reverse-polarity switch with a wrong gate voltage
 
 <!-- berc:facts (written by `just book`) -->
 

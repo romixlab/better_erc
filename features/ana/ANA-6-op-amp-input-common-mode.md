@@ -1,6 +1,6 @@
 ---
 id: ANA-6
-title: Op-amp input common-mode range vs the signal
+title: Signal outside the op-amp's input common-mode range
 status: wip
 summary: Op-amp input outside its common-mode range.
 code:

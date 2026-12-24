@@ -1,4 +1,4 @@
-//! `DRV-1` MOSFET gate threshold vs driving level
+//! `DRV-1` MOSFET gate threshold too high for its drive level
 
 use super::drv_gate::{GateDrive, SAME_VOLTS, gate_drives, rated};
 use crate::meta::*;

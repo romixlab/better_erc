@@ -1,4 +1,4 @@
-//! `CLK-19` Crystal tolerance vs the interface that uses it
+//! `CLK-19` Crystal tolerance too loose for its interface
 
 use super::clk_accuracy::{Owner, inaccurate};
 use crate::meta::*;

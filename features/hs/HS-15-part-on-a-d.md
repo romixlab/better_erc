@@ -1,6 +1,6 @@
 ---
 id: HS-15
-title: Part on a D-PHY lane
+title: Series part on a MIPI DSI or CSI lane
 status: wip
 summary: Fitted part on a MIPI D-PHY lane.
 code:

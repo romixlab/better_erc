@@ -1,6 +1,6 @@
 ---
 id: BOM-5
-title: Placeholder values
+title: TODO or "calculate later" value left
 status: done
 summary: Placeholder values (`?`, `TBD`, `calc`).
 code:

@@ -1,4 +1,4 @@
-# `MUX-2` MCUs with SVD/pin data: check the alternate function actually supports the mode used
+# `MUX-2` Pin lacks the alternate function its net needs
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,8 +1,8 @@
 ---
 id: I2C-22
-title: Several masters on one bus
+title: Several masters on one I2C bus
 status: wip
-summary: Several masters on one bus.
+summary: Several masters on one I2C bus.
 code:
   - erc_checks/src/i2c/i2c_22.rs
 ---

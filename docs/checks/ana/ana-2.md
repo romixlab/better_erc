@@ -1,4 +1,4 @@
-# `ANA-2` Sensitive pins next to high-speed pins on a part
+# `ANA-2` Sensitive pin next to a high-speed pin on a part
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,8 +1,8 @@
 ---
 id: PAS-7
-title: Class 2 ceramic in an audio or precision analog signal path
+title: Class 2 ceramic in an audio or precision signal path
 status: wip
-summary: Class 2 ceramic in an audio or precision analog signal path.
+summary: Class 2 ceramic in an audio or precision signal path.
 code:
   - erc_checks/src/pas/pas_7.rs
 ---

@@ -1,4 +1,4 @@
-//! `RAIL-17` Regulator configuration pins floating where the datasheet says tie them
+//! `RAIL-17` Regulator configuration pin floating
 
 use super::enable_net::{ControlNet, converter_pins, forbidden};
 use super::pin_list;

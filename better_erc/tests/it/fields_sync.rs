@@ -2,6 +2,7 @@
 //! the board default removed, a new one added and placed, and BOM-12's display findings gone afterwards
 
 use better_erc::fields::{Op, SyncOptions, render, sync};
+use better_erc::kicad::lock::lock_path;
 use better_erc::{CheckOptions, Project};
 use std::path::{Path, PathBuf};
 
@@ -283,4 +284,34 @@ fn writes_the_worst_of_the_mpns() {
     // C2's new field stands in the file, shown
     let sch = std::fs::read_to_string(dir.join("bom-12_mpn_vs_fields.kicad_sch")).unwrap();
     assert!(sch.contains("(property \"Voltage\" \"25V\""), "{sch}");
+}
+
+/// KiCad has the schematic open: nothing is written until its lock is gone
+#[test]
+fn a_schematic_open_in_kicad_is_not_written() {
+    let dir = design("locked");
+    let file = dir.join("bom-12_mpn_vs_fields.kicad_sch");
+    let before = std::fs::read_to_string(&file).unwrap();
+    // A lock from another computer: whether KiCad runs on this one does not matter
+    let lock = r#"{"username": "someone", "hostname": "not-this-computer.invalid"}"#;
+    std::fs::write(lock_path(&file), lock).unwrap();
+    let write = SyncOptions {
+        write: true,
+        ..SyncOptions::default()
+    };
+    let refused = sync(&dir, &write).unwrap_err().to_string();
+    assert_eq!(
+        refused,
+        format!(
+            "{} is open in KiCad by someone@not-this-computer.invalid: close it there first",
+            file.display()
+        )
+    );
+    assert!(std::fs::read_to_string(&file).unwrap() == before);
+    // A dry run only reads
+    assert!(!ops(&dir, false).0.fields.is_empty());
+
+    std::fs::remove_file(lock_path(&file)).unwrap();
+    assert_eq!(ops(&dir, true).0.written, [&*file]);
+    assert!(std::fs::read_to_string(&file).unwrap() != before);
 }

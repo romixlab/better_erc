@@ -1,6 +1,6 @@
 ---
 id: DRAW-10
-title: Unaligned labels
+title: Stacked labels not aligned
 status: done
 summary: Stacked labels not aligned.
 ---

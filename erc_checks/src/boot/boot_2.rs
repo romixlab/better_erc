@@ -1,4 +1,4 @@
-//! `BOOT-2` Strapping pin shared with a signal that another device may drive at reset
+//! `BOOT-2` Strapping pin that another device may drive at reset
 
 use super::boot_9::{How, Strap, line, loses, straps};
 use super::boot_pins::with_role;
@@ -137,7 +137,7 @@ fn drives(cx: &Ctx, pin: PinId, strapped: PartClass) -> Option<Provenance> {
     }
     let model = cx.pins().get(pin)?;
     let drive = model.drive.as_ref()?;
-    let left_out = functions(&cx.board().pin(pin).name)
+    let left_out = functions(cx.board().pin(pin).function_text())
         .iter()
         .any(|f| LEFT_OUT.contains(&f.function))
         || cx.pins().what(pin) == Some(PinUse::ClockOut);

@@ -1,4 +1,4 @@
-# `DEC-3` STM32 VCAP pins need 2.2 µF ceramic caps
+# `DEC-3` STM32 VCAP pin without its 2.2 µF ceramic capacitor
 
 <!-- berc:facts (written by `just book`) -->
 

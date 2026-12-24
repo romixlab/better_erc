@@ -1,6 +1,6 @@
 ---
 id: ANA-12
-title: Comparator without hysteresis
+title: Comparator on a slow or noisy signal without hysteresis
 status: done
 summary: Comparator with no hysteresis.
 code:

@@ -1,4 +1,4 @@
-//! `SER-21` USB-UART bridge RTS and DTR wired to boot and reset, or deliberately not
+//! `SER-21` USB-UART bridge RTS/DTR drives reset directly, or is unused
 
 use crate::boot::boot_6_rom::{RomPort, rom_ports};
 use crate::meta::*;
@@ -90,7 +90,7 @@ impl Bridge {
         let named = |wanted: &dyn Fn(&str) -> bool| -> Vec<PinId> {
             pins.iter()
                 .copied()
-                .filter(|p| wanted(&b.pin(*p).name))
+                .filter(|p| wanted(b.pin(*p).function_text()))
                 .collect()
         };
         if named(&|n| usb_data(n).is_some()).is_empty() {

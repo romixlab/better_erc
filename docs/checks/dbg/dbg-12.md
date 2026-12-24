@@ -1,4 +1,4 @@
-# `DBG-12` Spot potentially useful 0R series resistors (AI?)
+# `DBG-12` No 0R series resistor where one would help debugging
 
 <!-- berc:facts (written by `just book`) -->
 

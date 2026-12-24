@@ -1,4 +1,4 @@
-# `SHORT-9` Power to ground through a forward-biased diode or a body diode
+# `SHORT-9` Power to ground through a forward-biased diode
 
 <!-- berc:facts (written by `just book`) -->
 

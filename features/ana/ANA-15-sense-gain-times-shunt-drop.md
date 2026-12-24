@@ -1,6 +1,6 @@
 ---
 id: ANA-15
-title: Sense gain times shunt drop saturates or wastes the range
+title: Current sense gain saturates or wastes the ADC range
 status: done
 summary: Shunt and gain leave the output range unused at rated current, or clip below it.
 code:

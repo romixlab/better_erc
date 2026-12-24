@@ -1,6 +1,6 @@
 ---
 id: DRAW-35
-title: Horizontal capacitor
+title: Capacitor between a rail and ground drawn horizontal
 status: done
 summary: Capacitor between a rail and ground drawn horizontal.
 ---

@@ -1,4 +1,4 @@
-//! `DRAW-44` Two sections closer than the section gap
+//! `DRAW-44` Two sections of a sheet closer than the section gap
 
 use super::section::sections;
 use super::{HEADING_SIZE, SECTION_REACH, location, nm, sheet_subject};

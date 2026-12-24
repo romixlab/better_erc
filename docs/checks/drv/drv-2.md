@@ -1,4 +1,4 @@
-# `DRV-2` High-side MOSFETs driven incorrectly
+# `DRV-2` High-side MOSFET driven incorrectly
 
 <!-- berc:facts (written by `just book`) -->
 

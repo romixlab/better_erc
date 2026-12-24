@@ -1,4 +1,4 @@
-# `RF-5` RF switch, LNA or PA control pins floating
+# `RF-5` RF switch, LNA or PA control pin floating
 
 <!-- berc:facts (written by `just book`) -->
 

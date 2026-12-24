@@ -1,6 +1,6 @@
 ---
 id: BKF-1
-title: Power backfeed through IO
+title: Rail back-powered through an IO pin
 status: wip
 summary: An output drives inputs of a part whose supply is off, and feeds it through their clamp diodes.
 code:

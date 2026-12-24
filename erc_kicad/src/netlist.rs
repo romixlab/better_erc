@@ -666,6 +666,7 @@ impl Reader {
                         net: Some(id),
                         no_connect: false,
                         alt: None,
+                        function: None,
                     });
                 }
                 _ => self.notes.unknown(&ctx, item),

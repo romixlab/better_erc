@@ -1,8 +1,8 @@
 ---
 id: RAIL-3
-title: Net name carries a voltage that is wrong
+title: Net name states a wrong voltage
 status: done
-summary: Net name carries a voltage that is wrong.
+summary: Net name states a wrong voltage.
 code:
   - erc_checks/src/rail/rail_3.rs
 related: [CONN-13, NET-13]

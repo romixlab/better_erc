@@ -1,8 +1,8 @@
 ---
 id: DBG-6
-title: Power rails not monitored by an ADC
+title: Power rail not monitored by an ADC
 status: wip
-summary: Power rails not monitored by an ADC.
+summary: Power rail not monitored by an ADC.
 code:
   - erc_checks/src/dbg/dbg_6.rs
 ---

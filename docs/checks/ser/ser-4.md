@@ -1,4 +1,4 @@
-# `SER-4` LVDS without terminators
+# `SER-4` LVDS without a terminator
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `DRAW-24` Text smaller than 1.27 mm (fields, labels, pin names, notes): unreadable on a print of the sheet's paper size
+# `DRAW-24` Text smaller than 1.27 mm
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -77,6 +77,12 @@ impl Pattern {
 
     /// Whether the whole part number fits
     pub fn matches(&self, number: &str) -> bool {
+        // Most patterns fail on the literal text they start with
+        let mut start = number.chars().map(|c| c.to_ascii_uppercase());
+        let mut literal = self.pieces.iter().take(self.literal);
+        if !literal.all(|piece| start.next().is_some_and(|c| piece.takes(c))) {
+            return false;
+        }
         let number: Vec<char> = number.chars().map(|c| c.to_ascii_uppercase()).collect();
         // The positions in the number the pieces so far can end at
         let mut ends = vec![false; number.len() + 1];
@@ -93,6 +99,27 @@ impl Pattern {
                     }
                 })
                 .collect();
+        }
+        ends[number.len()]
+    }
+
+    /// [`Pattern::matches`] without its look at the literal prefix, to hold the two against each other
+    #[cfg(test)]
+    pub fn matches_in_full(&self, number: &str) -> bool {
+        let number: Vec<char> = number.chars().map(|c| c.to_ascii_uppercase()).collect();
+        let mut ends = vec![false; number.len() + 1];
+        ends[0] = true;
+        for piece in &self.pieces {
+            let mut run = false;
+            let next = (0..ends.len()).map(|i| {
+                if *piece == Piece::Run {
+                    run |= ends[i];
+                    run
+                } else {
+                    i > 0 && ends[i - 1] && piece.takes(number[i - 1])
+                }
+            });
+            ends = next.collect();
         }
         ends[number.len()]
     }

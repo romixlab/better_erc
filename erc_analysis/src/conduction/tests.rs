@@ -60,6 +60,7 @@ impl Sketch {
                 net: Some(net),
                 no_connect: false,
                 alt: None,
+                function: None,
             });
             ids.push(id);
         }

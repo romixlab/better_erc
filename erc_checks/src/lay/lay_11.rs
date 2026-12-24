@@ -1,4 +1,4 @@
-//! `LAY-11` Small parts (0402 and under) packed too closely for hand assembly where hand assembly is planned
+//! `LAY-11` Small parts too close for hand assembly
 
 use super::copper::{Copper, Groups, bbox, measured_copper, nearest};
 use super::lay_8;

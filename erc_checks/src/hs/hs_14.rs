@@ -1,5 +1,4 @@
-//! `HS-14` DisplayPort source: the AUX pulls and their side of the capacitors, hot plug detect, DP_PWR, and the
-//! adaptor detect of a dual-mode port
+//! `HS-14` DisplayPort AUX, HPD or DP_PWR wired wrong
 
 use super::hs_12::symbol_text;
 use super::hs_lines::Line;

@@ -1,4 +1,4 @@
-# `PAS-3` Capacitor leakage comparable to the charging current of a soft-start, tracking or timing pin
+# `PAS-3` Capacitor leakage stalls a soft-start or timing pin
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,5 +1,4 @@
-//! `HS-2` Lanes in another order at the far end of a link, and pairs whose two lines are exchanged where a part may
-//! undo it
+//! `HS-2` Lane or bit swap that both ends must support
 
 use super::hs_10::{End, can_swap, ends, followed_by_hs_7, link};
 use super::hs_12::{Bus, Direction, lane};

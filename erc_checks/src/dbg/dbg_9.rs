@@ -1,4 +1,4 @@
-//! `DBG-9` Suggest DNM 0R bypasses on power switches
+//! `DBG-9` No unfitted 0R bypass on a power switch
 
 use super::power_paths::supply;
 use crate::meta::*;

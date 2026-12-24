@@ -1,6 +1,6 @@
 ---
 id: I2C-3
-title: Pull-up to nowhere
+title: I2C pull-up from two series resistors to nowhere
 status: done
 summary: Pull-up through series resistors to nowhere.
 code:

@@ -1,5 +1,4 @@
-//! `ETH-14` Multi-level strap dividers that leave their window, straps that need a divider and have none, and
-//! capacitors on multi-level straps
+//! `ETH-14` PHY multi-level strap divider computed wrong
 
 use super::eth_straps::{StrapPin, datasheet, driven, leds, phys};
 use crate::component::{candidates, field};

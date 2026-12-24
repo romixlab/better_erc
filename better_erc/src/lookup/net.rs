@@ -173,7 +173,7 @@ pub struct PartRails {
 
 /// The report of the net `name` names in the design at `path`
 pub fn net(path: &Path, name: &str, opts: &LookupOptions) -> Result<NetReport, LookupError> {
-    let opened = Opened::open(path)?;
+    let opened = Opened::open(path, opts)?;
     let Target::Net { board, net, pin } = resolve::net(opened.design(), name)? else {
         unreachable!("resolve::net gives only nets")
     };

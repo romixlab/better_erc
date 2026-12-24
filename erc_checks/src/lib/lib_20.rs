@@ -1,4 +1,4 @@
-//! `LIB-20` Board places a footprint other than the one its symbol's `Footprint` field names
+//! `LIB-20` Placed footprint overrides the symbol's own `Footprint`
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

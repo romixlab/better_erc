@@ -1,4 +1,4 @@
-//! `SER-4` LVDS without terminators
+//! `SER-4` LVDS without a terminator
 
 use super::bus_termination::{Ohms, Way, is_connector, unfitted, unread, ways};
 use super::bus_transceiver::wired;

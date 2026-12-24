@@ -1,6 +1,6 @@
 ---
 id: DRV-10
-title: Gate drive beyond VGS(max)
+title: Gate drive beyond Vgs(max)
 status: done
 summary: Gate drive beyond VGS(max).
 code:

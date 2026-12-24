@@ -1,6 +1,6 @@
 ---
 id: IO-15
-title: Flag without a pull-up
+title: Open-drain interrupt or fault output without a pull-up
 status: done
 summary: Open-drain interrupt, fault or power-good flag with no pull-up.
 code:

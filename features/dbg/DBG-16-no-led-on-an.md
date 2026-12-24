@@ -1,6 +1,6 @@
 ---
 id: DBG-16
-title: No LED on an MCU
+title: No LED that firmware drives
 status: done
 summary: LEDs on the board, none driven by an MCU.
 code:

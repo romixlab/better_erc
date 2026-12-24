@@ -1,6 +1,6 @@
 ---
 id: DRAW-41
-title: Wire bending at a pin
+title: Wire bending right at a pin or a power symbol
 status: done
-summary: Wire bending right at a pin or power symbol.
+summary: Wire bending right at a pin or a power symbol.
 ---

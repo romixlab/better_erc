@@ -1,8 +1,8 @@
 ---
 id: CLK-10
-title: Crystal frequency outside the range the part's oscillator supports
+title: Crystal frequency outside the oscillator's range
 status: done
-summary: Crystal frequency outside the range the part's oscillator supports.
+summary: Crystal frequency outside the oscillator's range.
 code:
   - erc_checks/src/clk/clk_10.rs
 ---

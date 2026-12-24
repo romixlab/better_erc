@@ -1,6 +1,6 @@
 ---
 id: ANA-3
-title: Shunt without a filter
+title: Shunt lines to the amplifier without a filter
 status: done
 summary: Shunt into a current-sense amplifier with no filter.
 code:

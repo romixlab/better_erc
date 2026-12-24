@@ -1,4 +1,4 @@
-//! `IO-16` Pull-up and pull-down both on one net: an accidental divider, neither level clean
+//! `IO-16` Pull-up and pull-down both on one net
 
 use super::net_pulls;
 use crate::meta::*;
@@ -61,8 +61,7 @@ impl Check for Io16 {
                 let p = b.pin(pin);
                 let class = cx.classes().get(p.part);
                 cx.fitted(p.part)
-                    && (is_analog_input(&p.name)
-                        || p.alt.as_deref().is_some_and(is_analog_input)
+                    && (p.function_texts().any(is_analog_input)
                         || matches!(
                             class,
                             PartClass::Opamp

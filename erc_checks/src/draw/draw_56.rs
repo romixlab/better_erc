@@ -1,8 +1,8 @@
-//! `DRAW-56` Net in pieces where a wire would do: a small part joined by a label to another piece of its net on the
-//! same sheet, where a wire, with the part moved if need be, would join them
+//! `DRAW-56` Net in pieces where a wire would do
 
 use super::draw_52;
-use super::links::{Placed, groups, placed, symbol_item};
+use super::links::{Placed, groups, placed};
+use super::near::Index;
 use super::wiring::{Away, GRID, Wiring, stays, window};
 use super::{
     CLEARANCE_PART, CLEARANCE_POWER, CLEARANCE_TEXT, STEP, W_BEND, W_CROSS, W_CROSS_NEAR, W_LEN,
@@ -18,6 +18,7 @@ use erc_model::design::{EcadPinType, LabelKind};
 use erc_model::geometry::{Dir, DrawnSymbol, Rect};
 use erc_model::{NetId, PartId, Pt};
 use std::collections::{BTreeMap, BTreeSet};
+use std::rc::Rc;
 
 pub struct Draw56;
 
@@ -97,17 +98,23 @@ enum Want {
 
 /// A sheet with its parts sorted into groups and its ties by name
 struct Sheet<'s, 'a> {
-    scene: &'s Scene<'a>,
+    scene: &'s Index<'s, 'a>,
     parts: Vec<Placed>,
     groups: Vec<Vec<usize>>,
-    /// The group of each placed symbol, by symbol index
-    group_of: BTreeMap<usize, usize>,
     /// The ties each signal label name or power symbol name is on
     by_name: BTreeMap<String, Vec<usize>>,
+    /// Those of them with a supply pin of a part
+    supplies: BTreeMap<String, Vec<usize>>,
+    /// The placed symbols of each reference, by index into `parts`
+    by_reference: BTreeMap<&'a str, Vec<usize>>,
+    /// Which place each tie is: the group of a part on it, or the tie itself for a label or a port alone
+    place: Vec<usize>,
+    /// Whether each tie has a power or ground symbol
+    powered: Vec<bool>,
 }
 
 impl<'s, 'a> Sheet<'s, 'a> {
-    fn of(cx: &Ctx, scene: &'s Scene<'a>) -> Self {
+    fn of(cx: &Ctx, scene: &'s Index<'s, 'a>) -> Self {
         let parts = placed(cx, scene);
         let groups = groups(&parts);
         let mut group_of = BTreeMap::new();
@@ -117,38 +124,61 @@ impl<'s, 'a> Sheet<'s, 'a> {
             }
         }
         let mut by_name: BTreeMap<String, Vec<usize>> = BTreeMap::new();
+        let mut supplies: BTreeMap<String, Vec<usize>> = BTreeMap::new();
         for t in 0..scene.ties.len() {
+            let supplied = supplied(scene, t);
             for name in names(scene, t) {
+                if supplied {
+                    supplies.entry(name.clone()).or_default().push(t);
+                }
                 by_name.entry(name).or_default().push(t);
             }
         }
+        let g = scene.geometry;
+        let mut by_reference: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+        for (i, p) in parts.iter().enumerate() {
+            let reference = g.symbols[p.symbol].reference.as_str();
+            by_reference.entry(reference).or_default().push(i);
+        }
+        let place = scene.ties.iter().enumerate().map(|(t, tie)| {
+            let parts = tie.pins.iter().filter(|p| !g.symbols[p.symbol].power);
+            let on = parts.filter_map(|p| group_of.get(&p.symbol));
+            on.min().copied().unwrap_or(groups.len() + t)
+        });
         Sheet {
+            place: place.collect(),
+            powered: (0..scene.ties.len()).map(|t| powered(scene, t)).collect(),
+            supplies,
+            by_reference,
             scene,
             parts,
             groups,
-            group_of,
             by_name,
         }
     }
 
-    /// Which place a tie is: the group of a part on it, or the tie itself for a label or a port alone
-    fn place(&self, tie: usize) -> usize {
-        let g = self.scene.geometry;
-        let on = self.scene.ties[tie].pins.iter();
-        on.filter(|p| !g.symbols[p.symbol].power)
-            .filter_map(|p| self.group_of.get(&p.symbol))
-            .min()
-            .copied()
-            .unwrap_or(self.groups.len() + tie)
+    /// The other ties without a power symbol that carry one of `tie`'s names; `None` when they and `tie` are more than
+    /// `places_max` places
+    fn pieces(&self, tie: usize, places_max: usize) -> Option<Vec<usize>> {
+        let names = names(self.scene, tie);
+        let on = names.iter().filter_map(|n| self.by_name.get(n)).flatten();
+        let mut out: BTreeSet<usize> = BTreeSet::new();
+        let mut places = BTreeSet::from([self.place[tie]]);
+        for t in on.filter(|t| **t != tie && !self.powered[**t]) {
+            places.insert(self.place[*t]);
+            if places.len() > places_max {
+                return None;
+            }
+            out.insert(*t);
+        }
+        Some(out.into_iter().collect())
     }
 
-    /// The other ties on this sheet that carry one of `tie`'s names
-    fn pieces(&self, tie: usize) -> Vec<usize> {
-        let mut out: BTreeSet<usize> = BTreeSet::new();
-        for name in names(self.scene, tie) {
-            out.extend(self.by_name.get(&name).into_iter().flatten().copied());
-        }
-        out.remove(&tie);
+    /// The other ties on this sheet that carry one of `tie`'s names and a supply pin of a part
+    fn supplies(&self, tie: usize) -> Vec<usize> {
+        let names = names(self.scene, tie);
+        let on = names.iter().filter_map(|n| self.supplies.get(n)).flatten();
+        let out: BTreeSet<usize> = on.copied().filter(|t| *t != tie).collect();
         out.into_iter().collect()
     }
 }
@@ -388,11 +418,6 @@ struct Try {
     shift: Shift,
 }
 
-/// The group, as it would stand after a move
-struct Moved {
-    rects: Vec<(Rect, ItemKind, Option<usize>)>,
-}
-
 /// Where the group could move so that short wires join all its nets: positions around each of `contacts`, a pin or
 /// label of a partner, with the group's pin on a net that partner takes there, in each quarter turn, nearest first.
 /// Of the first that keep their margins and route every net under the cost limit, the cheapest wires in all
@@ -414,58 +439,42 @@ fn movement(
     let carried: Vec<usize> = members
         .iter()
         .flat_map(|i| sheet.parts[*i].pins.iter().map(|(t, _)| *t))
-        .filter(|t| !ties.contains(t) && powered(scene, *t))
+        .filter(|t| !ties.contains(t) && sheet.powered[*t])
         .collect();
     let away = Away {
         ties: &carried,
         symbols: &symbols,
         gone: &[],
     };
-    let group: Vec<&Item> = scene.items.iter().filter(|i| away.has(i)).collect();
+    let group = away.items(scene);
     let span = Rect::around(group.iter().flat_map(|i| [i.rect.min, i.rect.max]))?;
+    let near = Rect::around(contacts.iter().map(|(p, _)| *p))?;
+    let stays = Standing {
+        run,
+        away: &away,
+        ties: &ties,
+        partners: &partners,
+        extent: span.width().max(span.height()),
+        near,
+    };
     let mut tries: Vec<Try> = Vec::new();
     for (c, at) in contacts {
         let leads = asks.iter().filter(|a| a.partners.contains(at));
         let mine = leads.flat_map(|a| &scene.ties[a.tie].pins);
+        let mut fixed: Option<Vec<&Item>> = None;
         for p in mine.filter(|p| symbols.contains(&p.symbol)) {
-            let from = g.symbols[p.symbol].pins[p.pin].at;
+            let fixed = fixed.get_or_insert_with(|| stays.about(*c));
             for k in 0..4u8 {
-                for dx in -RING..=RING {
-                    for dy in -RING..=RING {
-                        let to = Pt::new(c.x + dx * GRID, c.y + dy * GRID);
-                        let moved = (to.x - from.x).abs() + (to.y - from.y).abs();
-                        tries.push(Try {
-                            key: (dx.abs() + dy.abs(), moved),
-                            pin: *p,
-                            shift: Shift { from, to, k },
-                        });
-                    }
-                }
+                tries.extend(stays.free(&group, fixed, *c, *p, k));
             }
         }
     }
     tries.sort_by_key(|t| (t.key, t.pin, t.shift.k, t.shift.to.x, t.shift.to.y));
-    let reach = span.width().max(span.height()) + RING * GRID + run.wiring.margin(ItemKind::Body);
-    let near = Rect::around(contacts.iter().map(|(p, _)| *p))?.grown(reach * 2);
-    let fixed: Vec<&Item> = scene
-        .items
-        .iter()
-        .filter(|i| {
-            !away.has(i) && !i.tie.is_some_and(|t| ties.contains(&t)) && i.rect.overlaps(near)
-        })
-        .collect();
     let mut fitted = 0;
     let mut best: Option<(usize, f64, &Try, Vec<Lead>)> = None;
     for t in &tries {
-        let moved = Moved {
-            rects: group
-                .iter()
-                .map(|i| (t.shift.rect(i), i.kind, i.tie))
-                .collect(),
-        };
-        if !fits(run, &moved, &fixed, (&ties, &partners), t.pin, &t.shift) {
-            continue;
-        }
+        let solid = group.iter().filter(|i| !i.kind.is_text());
+        let moved: Vec<Rect> = solid.map(|i| t.shift.rect(i)).collect();
         fitted += 1;
         let done = best.as_ref().is_some_and(|(at, ..)| fitted > at + RIVALS);
         if fitted > ROUTES_MAX || done {
@@ -494,44 +503,127 @@ fn movement(
     Some((place, leads))
 }
 
-/// Whether the moved group keeps its margins to everything that stays; the partners' local labels give way to it,
-/// and their wires may meet the moved pins on the nets joined
-fn fits(
-    run: &Run,
-    moved: &Moved,
-    fixed: &[&Item],
-    (ties, partners): (&[usize], &[usize]),
-    pin: PinRef,
-    shift: &Shift,
-) -> bool {
-    let g = run.sheet.scene.geometry;
-    let end = shift.to;
-    let (dx, dy) = turned(g.symbols[pin.symbol].pins[pin.pin].outward, shift.k).step();
-    let lead = Rect::of(end, Pt::new(end.x + dx * GRID, end.y + dy * GRID));
-    !fixed.iter().any(|f| {
-        let partner = f.tie.is_some_and(|t| partners.contains(&t));
-        if partner && f.kind == ItemKind::Label && !stays(run.sheet.scene, f) {
-            return false;
-        }
-        if !partner && !f.kind.is_text() && lead.overlaps(f.rect) {
-            return true;
-        }
-        moved.rects.iter().any(|(r, kind, own)| {
-            if partner && f.kind.is_wire() && own.is_some_and(|o| ties.contains(&o)) {
-                return false;
+/// What stays on the sheet while a group moves
+struct Standing<'r, 's, 'a> {
+    run: &'r Run<'r, 's, 'a>,
+    away: &'r Away<'r>,
+    /// The group's ties to join, and the pieces they join
+    ties: &'r [usize],
+    partners: &'r [usize],
+    /// The longer side of the group's box
+    extent: i64,
+    /// The box around every contact
+    near: Rect,
+}
+
+impl<'s> Standing<'_, 's, '_> {
+    /// The items in the way of the group at a place around the contact `c`: all but its own, and the partners' local
+    /// labels, which give way to it
+    fn about(&self, c: Pt) -> Vec<&'s Item> {
+        let scene = self.run.sheet.scene;
+        let wiring = self.run.wiring;
+        let reach = self.extent + RING * GRID + wiring.margin(ItemKind::Body);
+        let near = self.near.grown(reach * 2);
+        // A moved item ends no farther from the group's pin than twice the group's longer side
+        let around = 2 * self.extent + (RING + 1) * GRID + wiring.margin_max();
+        let items = scene.items_near(Rect::of(c, c).grown(around)).into_iter();
+        items
+            .map(|i| &scene.scene().items[i])
+            .filter(|i| i.rect.overlaps(near) && !self.away.has(i))
+            .filter(|i| !i.tie.is_some_and(|t| self.ties.contains(&t)))
+            .filter(|i| !(self.partner(i) && i.kind == ItemKind::Label && !stays(scene, i)))
+            .collect()
+    }
+
+    fn partner(&self, item: &Item) -> bool {
+        item.tie.is_some_and(|t| self.partners.contains(&t))
+    }
+
+    /// The places around the contact `c` where the group, turned `k` times about its pin, keeps its margins to
+    /// everything in `fixed`; the partners' wires may meet the moved pins on the nets joined
+    fn free(&self, group: &[&Item], fixed: &[&Item], c: Pt, pin: PinRef, k: u8) -> Vec<Try> {
+        let g = self.run.sheet.scene.geometry;
+        let wiring = self.run.wiring;
+        let drawn = &g.symbols[pin.symbol].pins[pin.pin];
+        let from = drawn.at;
+        // As the group would stand with its pin on the contact
+        let on = Shift { from, to: c, k };
+        let rects: Vec<Rect> = group.iter().map(|i| on.rect(i)).collect();
+        let (dx, dy) = turned(drawn.outward, k).step();
+        let lead = Rect::of(c, Pt::new(c.x + dx * GRID, c.y + dy * GRID));
+        let mut blocked = Ring::default();
+        for f in fixed {
+            let partner = self.partner(f);
+            if !partner && !f.kind.is_text() {
+                blocked.meet(lead, f.rect);
             }
-            let m = run.wiring.margin(*kind).max(run.wiring.margin(f.kind));
-            r.grown(m).overlaps(f.rect)
+            for (r, i) in rects.iter().zip(group) {
+                let joins = i.tie.is_some_and(|t| self.ties.contains(&t));
+                if partner && f.kind.is_wire() && joins {
+                    continue;
+                }
+                let m = wiring.margin(i.kind).max(wiring.margin(f.kind));
+                blocked.meet(r.grown(m), f.rect);
+            }
+        }
+        let places = blocked.open().map(|(dx, dy)| {
+            let to = Pt::new(c.x + dx * GRID, c.y + dy * GRID);
+            let moved = (to.x - from.x).abs() + (to.y - from.y).abs();
+            Try {
+                key: (dx.abs() + dy.abs(), moved),
+                pin,
+                shift: Shift { from, to, k },
+            }
+        });
+        places.collect()
+    }
+}
+
+/// The grid points up to [`RING`] steps from a contact each way, and which of them are taken
+struct Ring([[bool; Ring::SIDE]; Ring::SIDE]);
+
+impl Default for Ring {
+    fn default() -> Self {
+        Ring([[false; Ring::SIDE]; Ring::SIDE])
+    }
+}
+
+impl Ring {
+    const SIDE: usize = 2 * RING as usize + 1;
+
+    /// Takes the points where the box `r`, moved from the contact to them, overlaps `fixed`
+    fn meet(&mut self, r: Rect, fixed: Rect) {
+        // The steps s with lo < s * GRID < hi, as places in the ring
+        let steps = |lo: i64, hi: i64| {
+            let first = lo.div_euclid(GRID) + 1;
+            let last = -(-hi).div_euclid(GRID) - 1;
+            let clip = |s: i64| (s.clamp(-RING - 1, RING + 1) + RING) as isize;
+            (clip(first).max(0) as usize)..((clip(last) + 1).clamp(0, Self::SIDE as isize) as usize)
+        };
+        let rows = steps(fixed.min.y - r.max.y, fixed.max.y - r.min.y);
+        for column in steps(fixed.min.x - r.max.x, fixed.max.x - r.min.x) {
+            for row in rows.clone() {
+                self.0[column][row] = true;
+            }
+        }
+    }
+
+    /// The points not taken, in grid steps from the contact
+    fn open(&self) -> impl Iterator<Item = (i64, i64)> {
+        let columns = (-RING..=RING).zip(&self.0);
+        columns.flat_map(|(dx, column)| {
+            let rows = (-RING..=RING).zip(column).filter(|(_, taken)| !**taken);
+            rows.map(move |(dy, _)| (dx, dy))
         })
-    })
+    }
 }
 
 /// The wires from the moved group's pins to each net's partners, on the sheet with the group at its new place, each
-/// crossing those routed before it at a cost; `None` when one has no route
+/// crossing those routed before it at a cost, and none running through a `moved` box; `None` when one has no route
 fn wire_moved(
     run: &Run,
     away: &Away,
-    moved: &Moved,
+    moved: &[Rect],
     asks: &[Ask],
     shift: &Shift,
 ) -> Option<Vec<Lead>> {
@@ -578,13 +670,12 @@ fn wire_moved(
                 });
                 let anchor = pins.first()?.1;
                 let w = window(scene, points.chain(pins.iter().map(|p| p.1)))?;
+                let area = run.wiring.reached(w, &from, &to, run.limits.cost_max)?;
                 let mut ties = vec![a.tie];
                 ties.extend(&a.partners);
-                let mut map = run.wiring.map(scene, &ties, away, w, anchor)?;
-                for (r, kind, _) in &moved.rects {
-                    if !kind.is_text() {
-                        map.block(*r);
-                    }
+                let mut map = run.wiring.map(scene, &ties, away, area, anchor)?;
+                for r in moved {
+                    map.block(*r);
                 }
                 for r in &drawn {
                     for s in r.points.windows(2) {
@@ -620,9 +711,12 @@ fn in_place(run: &Run, a: &Ask) -> Option<Wired> {
     };
     let anchor = from.iter().flat_map(point).next()?;
     let w = window(scene, from.iter().chain(&to).flat_map(point))?;
+    let area = run.wiring.reached(w, &from, &to, run.limits.cost_max)?;
     let mut ties = vec![a.tie];
     ties.extend(&a.partners);
-    let map = run.wiring.map(scene, &ties, &Away::default(), w, anchor)?;
+    let map = run
+        .wiring
+        .map(scene, &ties, &Away::default(), area, anchor)?;
     let route = map.route(&run.wiring.weights, &from, &to, run.limits.cost_max)?;
     let end = *route.points.last()?;
     let lands = landing(scene, &a.partners, end, run.units);
@@ -657,7 +751,7 @@ fn plan(run: &Run, members: &[usize], asks: Vec<Ask>) -> (Vec<Join>, Option<Plac
     }
     // The block every net reaches, the nearest of them; else the pieces of the nets with no route
     let places =
-        |a: &Ask| -> BTreeSet<usize> { a.partners.iter().map(|t| sheet.place(*t)).collect() };
+        |a: &Ask| -> BTreeSet<usize> { a.partners.iter().map(|t| sheet.place[*t]).collect() };
     let mut common: Option<BTreeSet<usize>> = None;
     for (a, _) in &asks_wired {
         let p = places(a);
@@ -667,11 +761,11 @@ fn plan(run: &Run, members: &[usize], asks: Vec<Ask>) -> (Vec<Join>, Option<Plac
     let at_common: Vec<usize> = asks_wired
         .iter()
         .flat_map(|(a, _)| a.partners.iter().copied())
-        .filter(|t| common.contains(&sheet.place(*t)))
+        .filter(|t| common.contains(&sheet.place[*t]))
         .collect();
     let block = nearest(sheet, members, &at_common)
         .first()
-        .map(|t| sheet.place(*t));
+        .map(|t| sheet.place[*t]);
     let moving: Vec<Ask> = asks_wired
         .iter()
         .map(|(a, _)| Ask {
@@ -681,7 +775,7 @@ fn plan(run: &Run, members: &[usize], asks: Vec<Ask>) -> (Vec<Join>, Option<Plac
                 .partners
                 .iter()
                 .copied()
-                .filter(|t| block.is_none_or(|b| sheet.place(*t) == b))
+                .filter(|t| block.is_none_or(|b| sheet.place[*t] == b))
                 .collect(),
             want: a.want,
         })
@@ -744,8 +838,11 @@ fn tie_net(cx: &Ctx, sheet: &Sheet, tie: usize) -> Option<NetId> {
     let b = cx.board();
     let g = sheet.scene.geometry;
     sheet.scene.ties[tie].pins.iter().find_map(|p| {
-        let part = sheet.parts.iter().find(|q| q.symbol == p.symbol)?.part;
-        let number = &g.symbols[p.symbol].pins[p.pin].number;
+        let symbol = &g.symbols[p.symbol];
+        let mut parts = sheet.by_reference.get(symbol.reference.as_str())?.iter();
+        let part = parts.find(|i| sheet.parts[**i].symbol == p.symbol)?;
+        let part = sheet.parts[*part].part;
+        let number = &symbol.pins[p.pin].number;
         let pins = b.part(part).pins.iter().map(|q| b.pin(*q));
         pins.filter(|q| &q.number == number).find_map(|q| q.net)
     })
@@ -807,9 +904,8 @@ fn nearest(sheet: &Sheet, members: &[usize], pieces: &[usize]) -> Vec<usize> {
     let scene = sheet.scene;
     let g = scene.geometry;
     let body = |symbol: usize| {
-        let items = scene.items.iter();
-        let mine = items.filter(move |i| i.kind == ItemKind::Body && i.owner == Some(symbol));
-        mine.map(|i| i.rect)
+        let items = scene.owned_items(symbol);
+        items.filter(|i| i.kind == ItemKind::Body).map(|i| i.rect)
     };
     let symbols = members.iter().map(|i| sheet.parts[*i].symbol);
     let Some(group) = Rect::around(symbols.flat_map(body).flat_map(|r| [r.min, r.max])) else {
@@ -883,7 +979,7 @@ fn label_joins(
         .collect();
     let mut out = Vec::new();
     for tie in ties {
-        if powered(scene, tie) {
+        if sheet.powered[tie] {
             continue;
         }
         let signal: Vec<String> = names(scene, tie)
@@ -891,20 +987,9 @@ fn label_joins(
             .filter(|n| !matches!(role(n), NameRole::Ground(_)))
             .collect();
         let Some(name) = signal.first() else { continue };
-        let partners: Vec<usize> = sheet
-            .pieces(tie)
-            .into_iter()
-            .filter(|t| !powered(scene, *t))
-            .collect();
-        if partners.is_empty() {
-            continue;
-        }
-        let places: BTreeSet<usize> = partners
-            .iter()
-            .chain([&tie])
-            .map(|t| sheet.place(*t))
-            .collect();
-        if places.len() <= limits.places_max {
+        if let Some(partners) = sheet.pieces(tie, limits.places_max)
+            && !partners.is_empty()
+        {
             out.push((tie, name.clone(), partners));
         }
     }
@@ -949,7 +1034,7 @@ fn finding(
     let subject = sheet_subject(cx, scene);
     let items: Vec<&Item> = members
         .iter()
-        .filter_map(|i| symbol_item(scene, sheet.parts[*i].symbol))
+        .filter_map(|i| scene.symbol_item(sheet.parts[*i].symbol))
         .collect();
     let first = items.first()?;
     let ids: BTreeSet<PartId> = members.iter().map(|i| sheet.parts[*i].part).collect();
@@ -979,11 +1064,11 @@ fn finding(
         format!("move {reference} to {at} at {}°, {then}", p.rotation)
     });
     let named: BTreeSet<&str> = joins.iter().map(|j| j.partner.as_str()).collect();
-    let related = sheet
-        .parts
-        .iter()
-        .filter(|p| named.contains(g.symbols[p.symbol].reference.as_str()))
-        .map(|p| p.part)
+    let partners = named.iter().filter_map(|n| sheet.by_reference.get(n));
+    let partners: BTreeSet<usize> = partners.flatten().copied().collect();
+    let related = partners
+        .into_iter()
+        .map(|i| sheet.parts[i].part)
         .filter(|p| !ids.contains(p));
     let nets = joins.iter().filter_map(|j| tie_net(cx, sheet, j.tie));
     let mut f = cx
@@ -1007,28 +1092,23 @@ fn finding(
 }
 
 /// Whether the groups reported before this one tell all its joins from their side: one wire joins both, so the
-/// second finding would ask for it again. A side that found no room does not count.
+/// second finding would ask for it again. A side that found no room does not count. `reported` holds the joins of each
+/// group by each of its references.
 fn told(
     sheet: &Sheet,
-    reported: &[(&[usize], Vec<Join>)],
+    reported: &BTreeMap<&str, Vec<Rc<Vec<Join>>>>,
     members: &[usize],
     joins: &[Join],
 ) -> bool {
     let symbols = &sheet.scene.geometry.symbols;
-    let holds = |group: &[usize], name: &str| {
-        group
-            .iter()
-            .any(|i| symbols[sheet.parts[*i].symbol].reference == name)
+    let holds = |name: &str| {
+        let mut own = members.iter().map(|i| sheet.parts[*i].symbol);
+        own.any(|s| symbols[s].reference == name)
     };
     joins.iter().all(|j| {
-        reported.iter().any(|(group, theirs)| {
-            holds(group, &j.partner)
-                && theirs.iter().any(|t| {
-                    t.name == j.name
-                        && holds(members, &t.partner)
-                        && !matches!(t.how, How::Room { .. })
-                })
-        })
+        let groups = reported.get(j.partner.as_str());
+        let mut theirs = groups.into_iter().flatten().flat_map(|g| g.iter());
+        theirs.any(|t| t.name == j.name && holds(&t.partner) && !matches!(t.how, How::Room { .. }))
     })
 }
 
@@ -1055,7 +1135,8 @@ impl Check for Draw56 {
         let wiring = Wiring::of(cx, &META);
         let mut out = Vec::new();
         for scene in cx.scenes() {
-            let sheet = Sheet::of(cx, scene);
+            let index = Index::new(scene);
+            let sheet = Sheet::of(cx, &index);
             let run = Run {
                 sheet: &sheet,
                 wiring: &wiring,
@@ -1073,7 +1154,7 @@ impl Check for Draw56 {
                     *per_rail.entry(rail.as_str()).or_default() += members.len();
                 }
             }
-            let mut reported: Vec<(&[usize], Vec<Join>)> = Vec::new();
+            let mut reported: BTreeMap<&str, Vec<Rc<Vec<Join>>>> = BTreeMap::new();
             for (k, members) in sheet.groups.iter().enumerate() {
                 if !small(&sheet, members, &limits) {
                     continue;
@@ -1091,9 +1172,7 @@ impl Check for Draw56 {
                 let mut serves: Vec<usize> = Vec::new();
                 let mut cap: Option<Ask> = None;
                 if let Some((tie, rail)) = &caps[k] {
-                    let pieces = sheet.pieces(*tie).into_iter();
-                    let supplies: Vec<usize> = pieces.filter(|t| supplied(scene, *t)).collect();
-                    serves = nearest(&sheet, members, &supplies);
+                    serves = nearest(&sheet, members, &sheet.supplies(*tie));
                     let routed =
                         per_rail.get(rail.as_str()).copied().unwrap_or(0) > limits.caps_max;
                     cap = Some(Ask {
@@ -1128,7 +1207,12 @@ impl Check for Draw56 {
                 };
                 if !joins.is_empty() && !told(&sheet, &reported, members, &joins) {
                     out.extend(finding(cx, &sheet, members, (&joins, place.as_ref())));
-                    reported.push((members, joins));
+                    let joins = Rc::new(joins);
+                    for i in members {
+                        let s = &scene.geometry.symbols[sheet.parts[*i].symbol];
+                        let of = reported.entry(s.reference.as_str()).or_default();
+                        of.push(Rc::clone(&joins));
+                    }
                 }
             }
         }

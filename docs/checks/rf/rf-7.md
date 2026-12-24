@@ -1,4 +1,4 @@
-# `RF-7` Module ANT pin wired to an external antenna while the onboard antenna is selected
+# `RF-7` RF pin wired on a module that has its own antenna
 
 <!-- berc:facts (written by `just book`) -->
 

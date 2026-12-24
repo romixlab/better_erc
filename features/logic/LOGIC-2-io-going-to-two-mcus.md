@@ -1,8 +1,8 @@
 ---
 id: LOGIC-2
-title: IO going to two MCUs or SoCs
+title: IO shared by two MCUs or SoCs
 status: wip
-summary: IO going to two MCUs or SoCs.
+summary: IO shared by two MCUs or SoCs.
 code:
   - erc_checks/src/logic/logic_2.rs
 ---

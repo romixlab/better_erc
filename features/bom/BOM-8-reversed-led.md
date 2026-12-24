@@ -1,6 +1,6 @@
 ---
 id: BOM-8
-title: Reversed LED
+title: LED polarity swapped
 status: done
 summary: LED turned round.
 code:

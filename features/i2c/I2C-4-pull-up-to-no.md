@@ -1,6 +1,6 @@
 ---
 id: I2C-4
-title: Pull-up to no rail
+title: I2C pull-up to a net that is not a rail
 status: done
 summary: Pull-up pair to a net that is no rail, or to an unsourced rail.
 code:

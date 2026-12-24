@@ -1,4 +1,4 @@
-# `NAME-2` Inconsistent naming of differential pairs: suggest one notation
+# `NAME-2` Differential pairs named in several notations
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `HS-12` PCIe, USB 3 and SATA: a transmitter wired to the other side's transmitter
+//! `HS-12` TX and RX not crossed between host and device
 
 use super::pair_links::{MAX_HOPS, end_net, is_endpoint, is_usb_connector, line_paths};
 use crate::meta::*;

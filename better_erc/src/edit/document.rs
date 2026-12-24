@@ -55,13 +55,7 @@ impl fmt::Display for Refusal {
             Refusal::NoField { symbol, field } => write!(f, "symbol {symbol} has no field {field}"),
             Refusal::Unsupported(what) => write!(f, "{what} is not supported in this file"),
             Refusal::Locked { file, owner } => {
-                let by = owner.as_ref().map(|o| format!(" by {o}"));
-                let by = by.unwrap_or_default();
-                write!(
-                    f,
-                    "{} is open in KiCad{by}: close it there first",
-                    file.display()
-                )
+                f.write_str(&crate::kicad_write::open_in_kicad(file, owner.as_deref()))
             }
             Refusal::Changed { file } => write!(
                 f,

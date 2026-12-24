@@ -16,6 +16,7 @@ use crate::entry::{Axis, Curve, Entry, Figure};
 use crate::input::{InputKind, InputSpec, Inputs};
 use crate::reading::{Known, Missing, Reading, Spread, compute};
 use crate::registry::{Answer, Calculation};
+use crate::sag::stated_limit;
 use crate::unit::Unit;
 use erc_analysis::conduction;
 use erc_analysis::divider::{Divider, Element, Leg, dividers, is_feedback_pin};
@@ -88,7 +89,7 @@ const INPUTS: &[InputSpec] = &[
     InputSpec {
         key: "leakage",
         title: "Leakage",
-        help: "The highest reverse leakage current of the diode from its datasheet. No part data states it: without it, the shift is unknown.",
+        help: "The highest reverse leakage current of the diode from its datasheet. Without it, the leakage in the part data counts.",
         kind: InputKind::Number {
             unit: Unit::Ampere,
             default: None,
@@ -99,7 +100,7 @@ const INPUTS: &[InputSpec] = &[
     InputSpec {
         key: "leakage_volts",
         title: "Leakage voltage",
-        help: "The reverse voltage at which the datasheet states the leakage. Without it, the standoff voltage from the part data counts.",
+        help: "The reverse voltage at which the datasheet states the leakage. Without it, the voltage of the leakage in the part data counts, or else the standoff voltage.",
         kind: InputKind::Number {
             unit: Unit::Volt,
             default: None,
@@ -192,7 +193,7 @@ fn is_regulated(cx: &Circuit, divider: &Divider) -> bool {
         .any(|pin| {
             cx.view.fitted(pin.part)
                 && cx.classes.get(pin.part).is_ic()
-                && is_feedback_pin(&pin.name)
+                && is_feedback_pin(pin.function_text())
         })
 }
 
@@ -286,13 +287,17 @@ impl<'a> Found<'a> {
             top: positive(volts.map_or_else(|| cx.volts(divider.top.end), Ok)),
             zener: zener.map_or_else(|| zener_volts(cx, diode), Ok),
             test_current: Ok(test_current.unwrap_or_else(|| assumed_test_current(cx, diode))),
-            leakage: given("leakage", "leakage").ok_or_else(|| {
-                Missing::new(format!(
-                    "No source states the leakage current of {}: the input `leakage` gives it, from the datasheet.",
-                    cx.part_name(diode)
-                ))
-            }),
-            leakage_volts: leakage_volts.map_or_else(|| standoff(cx, diode), Ok),
+            leakage: given("leakage", "leakage")
+                .or_else(|| stated_limit(cx, diode, "reverse_leakage", Unit::Ampere))
+                .ok_or_else(|| {
+                    Missing::new(format!(
+                        "No source states the leakage current of {}: `reverse_leakage` in a part file for its MPN or the input `leakage` would.",
+                        cx.part_name(diode)
+                    ))
+                }),
+            leakage_volts: leakage_volts
+                .or_else(|| stated_limit(cx, diode, "reverse_leakage_volts", Unit::Volt))
+                .map_or_else(|| standoff(cx, diode), Ok),
         };
         if let Some(missing) = found.contradiction() {
             found.leakage = Err(missing);
@@ -312,12 +317,12 @@ impl<'a> Found<'a> {
         let name = self.cx.part_name(self.diode);
         if leakage_volts?.high >= zener?.low {
             return Some(Missing::new(format!(
-                "The leakage of {name} is stated at a voltage that is not below its lowest zener voltage: check the inputs `leakage_volts` and `zener`."
+                "The leakage of {name} is stated at a voltage that is not below its lowest zener voltage: check the inputs `leakage_volts` and `zener`, or the part file."
             )));
         }
         (leakage?.high >= test_current?.low).then(|| {
             Missing::new(format!(
-                "The leakage of {name} is not below its test current: check the inputs `leakage` and `test_current`."
+                "The leakage of {name} is not below its test current: check the inputs `leakage` and `test_current`, or the part file."
             ))
         })
     }
@@ -618,7 +623,7 @@ fn standoff(cx: &Circuit, part: PartId) -> Reading {
         .and_then(|(figure, source)| Some((figure.max.or(figure.typ)?, source)));
     let (volts, source) = found.ok_or_else(|| {
         Missing::new(format!(
-            "No source states at which voltage the leakage of {name} is measured: `standoff` in a part file for its MPN or the input `leakage_volts` would."
+            "No source states at which voltage the leakage of {name} is measured: `reverse_leakage_volts` or `standoff` in a part file for its MPN or the input `leakage_volts` would."
         ))
     })?;
     let name = format!("{name} standoff voltage");

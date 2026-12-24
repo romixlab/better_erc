@@ -1,4 +1,4 @@
-# `DRAW-19` Title block without a title, revision or date, or with a text variable that does not resolve
+# `DRAW-19` Title block without a title, revision or date
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `BAT-3` Charger without power path while the system load sits on the battery
+# `BAT-3` Charger without power path, system load on the battery
 
 <!-- berc:facts (written by `just book`) -->
 

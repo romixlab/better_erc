@@ -1,8 +1,8 @@
 ---
 id: PAS-38
-title: Inductor DCR current sensing without temperature compensation
+title: Inductor DCR sensing without temperature compensation
 status: wip
-summary: Inductor DCR current sensing without temperature compensation.
+summary: Inductor DCR sensing without temperature compensation.
 code:
   - erc_checks/src/pas/pas_38.rs
 ---

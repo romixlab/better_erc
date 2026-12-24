@@ -1,4 +1,4 @@
-# `MUX-6` Analog signal on a pin without that analog function
+# `MUX-6` Analog signal on a pin without an analog function
 
 <!-- berc:facts (written by `just book`) -->
 

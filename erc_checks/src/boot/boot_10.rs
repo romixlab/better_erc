@@ -1,4 +1,4 @@
-//! `BOOT-10` FPGA configuration pins floating or without the required pulls
+//! `BOOT-10` FPGA configuration pin floating or without its pull
 
 use super::boot_pins::{Level, level};
 use crate::meta::*;

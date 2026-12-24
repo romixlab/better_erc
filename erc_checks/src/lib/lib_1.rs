@@ -1,4 +1,4 @@
-//! `LIB-1` Symbol pin names differ from the same part elsewhere in the database
+//! `LIB-1` Symbol pin names differ from the same part elsewhere
 
 use crate::meta::*;
 use crate::text::{and_list, designators, pin_list};

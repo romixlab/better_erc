@@ -1,4 +1,4 @@
-//! `LIB-13` Units of one multi-unit symbol with different footprints, values or power nets
+//! `LIB-13` Units of one symbol disagree on footprint, value or power
 
 use super::lib_13_nets::{drawn_unit, repeated_pins};
 use super::lib_14::unit_name;

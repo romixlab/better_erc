@@ -1,4 +1,4 @@
-//! `BOOT-5` No way to force the ROM bootloader on a board updated in the field
+//! `BOOT-5` No way to force the ROM bootloader
 
 use super::boot_pins::{level, role_source, with_role};
 use crate::meta::*;

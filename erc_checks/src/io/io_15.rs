@@ -40,7 +40,11 @@ impl Check for Io15 {
             for pin in &b.part(part).pins {
                 let p = b.pin(*pin);
                 // A no-connect flag says the flag is left open on purpose (polled instead)
-                if p.no_connect || !functions(&p.name).iter().any(|f| f.function.is_flag()) {
+                if p.no_connect
+                    || !functions(p.function_text())
+                        .iter()
+                        .any(|f| f.function.is_flag())
+                {
                     continue;
                 }
                 let open = match p.etype.get() {

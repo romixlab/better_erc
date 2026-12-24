@@ -1,4 +1,4 @@
-# `IO-9` Pins a part drives in its non-firmware modes
+# `IO-9` Pull on a control input that the ROM bootloader overrides
 
 <!-- berc:facts (written by `just book`) -->
 

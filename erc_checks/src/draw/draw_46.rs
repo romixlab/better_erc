@@ -1,4 +1,4 @@
-//! `DRAW-46` Leader into a small part off its centre, not diagonal, or clipped by the outline
+//! `DRAW-46` Leader into a small part off centre or not diagonal
 
 use super::{COLOUR_SLACK, near_colour, nm, one};
 use crate::meta::*;

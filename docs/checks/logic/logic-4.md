@@ -1,4 +1,4 @@
-# `LOGIC-4` Total IO current per IC or bank
+# `LOGIC-4` Total IO current of an IC or bank too high
 
 <!-- berc:facts (written by `just book`) -->
 

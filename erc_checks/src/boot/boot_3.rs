@@ -1,4 +1,4 @@
-//! `BOOT-3` Strapping pin pulled to a mode the design does not want
+//! `BOOT-3` Strapping pin pulled to an unwanted mode
 
 use super::boot_pins::{Level, Tie, level, role_source, with_role};
 use crate::meta::*;

@@ -1,4 +1,4 @@
-# `DBG-22` SWDIO without a pull-up or SWCLK without a pull-down (10k-100k)
+# `DBG-22` SWDIO without a pull-up or SWCLK without a pull-down
 
 <!-- berc:facts (written by `just book`) -->
 

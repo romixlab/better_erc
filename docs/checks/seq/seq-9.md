@@ -1,4 +1,4 @@
-# `SEQ-9` Output capacitors not discharged at power-off for a part that needs a full power-on reset
+# `SEQ-9` Rail not discharged at power-off for a part that needs it
 
 <!-- berc:facts (written by `just book`) -->
 

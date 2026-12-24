@@ -1,4 +1,4 @@
-# `RAIL-2` Regulator output from its divider vs the net it feeds
+# `RAIL-2` Feedback divider gives another voltage than the net states
 
 <!-- berc:facts (written by `just book`) -->
 

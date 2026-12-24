@@ -1,4 +1,4 @@
-# `SHORT-10` TVS or zener with standoff voltage below the net voltage
+# `SHORT-10` Power to ground through a TVS or zener
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,6 +1,6 @@
 ---
 id: IO-14
-title: Configuration, mode or address straps of a non-MCU part floating
+title: Configuration, mode or address strap floating
 status: done
 summary: Configuration, mode or address straps of a non-MCU part floating where the datasheet requires a level.
 code:

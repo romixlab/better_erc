@@ -1,8 +1,8 @@
 //! The report of one part: its fields and each pin with its net and the net's other ends.
 
 use super::{
-    FindingLine, Group, LookupError, LookupOptions, NetPower, Opened, SCHEMA_VERSION, Target,
-    resolve, unit_letter,
+    FindingLine, Group, LookupError, LookupOptions, NetPower, Opened, SCHEMA_VERSION, StatedPin,
+    Target, resolve, unit_letter,
 };
 use erc_analysis::graph::net_pins_with_mated;
 use erc_analysis::pins::PinUse;
@@ -55,6 +55,9 @@ pub struct PartPin {
     pub name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alt: Option<String>,
+    /// The function the project file states for it, which goes before its name
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stated: Option<StatedPin>,
     pub etype: Option<String>,
     /// What the pin is for, as the checks read it from the part data and its name (`supply`, `chip_select`);
     /// `None` when nothing says, or the part is not fitted
@@ -85,7 +88,7 @@ pub fn part(
     pins: Option<&str>,
     opts: &LookupOptions,
 ) -> Result<PartReport, LookupError> {
-    let opened = Opened::open(path)?;
+    let opened = Opened::open(path, opts)?;
     let Target::Part { board, part } = resolve::part(opened.design(), reference)? else {
         unreachable!("resolve::part gives only parts")
     };
@@ -184,6 +187,7 @@ fn part_pin(cx: &Ctx, pin: PinId) -> PartPin {
         pin: p.number.clone(),
         name: p.name.clone(),
         alt: p.alt.clone(),
+        stated: StatedPin::of(p),
         etype: p.etype.get().map(|t| t.name().to_owned()),
         pin_use,
         active_low: active_low.flatten(),

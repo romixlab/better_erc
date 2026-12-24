@@ -5,6 +5,7 @@
 
 use crate::fact::{Fact, Facts, Provenance};
 use crate::layout::Layout;
+use crate::pin_function::StatedFunction;
 use crate::value::Value;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -620,6 +621,43 @@ pub struct PinInst {
     pub no_connect: bool,
     /// The alternate pin function chosen on the placed symbol
     pub alt: Option<String>,
+    /// The function the project file states for it. It goes before every reading of the pin's name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub function: Option<Fact<StatedFunction>>,
+}
+
+impl PinInst {
+    /// The text that says what the pin is for: of the stated function (`~{RESET}`), else the symbol's pin name.
+    /// Whatever reads a function out of a pin name reads it from here; [`PinInst::name`] is for display and for
+    /// finding the pin in part data.
+    pub fn function_text(&self) -> &str {
+        match &self.function {
+            Some(f) => f.value.text(),
+            None => &self.name,
+        }
+    }
+
+    /// Like [`PinInst::function_text`], with the alternate function chosen on the symbol before the pin's name
+    pub fn chosen_text(&self) -> &str {
+        match (&self.function, &self.alt) {
+            (Some(f), _) => f.value.text(),
+            (None, Some(alt)) => alt,
+            (None, None) => &self.name,
+        }
+    }
+
+    /// The alternate function chosen on the symbol, unless the project file states the pin's function
+    pub fn chosen_alt(&self) -> Option<&str> {
+        match self.function {
+            Some(_) => None,
+            None => self.alt.as_deref(),
+        }
+    }
+
+    /// Every text that says what the pin is for: [`PinInst::function_text`], then [`PinInst::chosen_alt`]
+    pub fn function_texts(&self) -> impl Iterator<Item = &str> {
+        std::iter::once(self.function_text()).chain(self.chosen_alt())
+    }
 }
 
 /// How a net got its name

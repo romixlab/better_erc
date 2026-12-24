@@ -1,4 +1,4 @@
-//! `USB-19` Type-C receptacle variant without the pins the design needs
+//! `USB-19` Type-C receptacle without the pins the design needs
 
 use super::type_c;
 use crate::meta::*;

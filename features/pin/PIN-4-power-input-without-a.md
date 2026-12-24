@@ -1,6 +1,6 @@
 ---
 id: PIN-4
-title: Power input without a fuse
+title: No overcurrent protection on a power input
 status: done
 summary: Power input reaching power pins with no fuse.
 code:

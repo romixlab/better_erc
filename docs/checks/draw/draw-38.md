@@ -1,4 +1,4 @@
-# `DRAW-38` Leader line crossing a wire, a part, a label or text
+# `DRAW-38` Leader line crosses a wire, a part or text
 
 <!-- berc:facts (written by `just book`) -->
 

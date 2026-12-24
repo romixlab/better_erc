@@ -1,6 +1,6 @@
 ---
 id: LVL-12
-title: Level shifter direction pin (DIR) floating, or fixed against the signal's direction
+title: Level shifter direction pin floating or set wrong
 status: done
 summary: Level shifter direction pin floating, or fixed against the signal's direction.
 code:

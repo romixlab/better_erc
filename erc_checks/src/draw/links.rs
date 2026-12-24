@@ -2,7 +2,7 @@
 //! the label checks (`DRAW-52`, `DRAW-53`, `DRAW-54`).
 
 use crate::Ctx;
-use erc_analysis::scene::{Item, ItemKind, PinRef, Scene};
+use erc_analysis::scene::{PinRef, Scene};
 use erc_model::PartId;
 use erc_model::design::LabelKind;
 use erc_model::geometry::DrawnSymbol;
@@ -105,14 +105,6 @@ pub(super) fn placed(cx: &Ctx, scene: &Scene) -> Vec<Placed> {
         });
     }
     out
-}
-
-/// The body of a symbol, or the first item of it
-pub(super) fn symbol_item<'s>(scene: &'s Scene, symbol: usize) -> Option<&'s Item> {
-    let own = || scene.items.iter().filter(move |i| i.owner == Some(symbol));
-    own()
-        .find(|i| i.kind == ItemKind::Body)
-        .or_else(|| own().find(|i| !i.kind.is_wire()))
 }
 
 /// The names of the local and global labels on a tie, sorted; a hierarchical label is the sheet's port, not a link

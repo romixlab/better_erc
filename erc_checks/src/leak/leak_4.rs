@@ -1,4 +1,4 @@
-//! `LEAK-4` Resistor divider or pull through a normally closed button or switch
+//! `LEAK-4` Divider or pull through a normally closed switch
 
 use crate::io::net_pulls;
 use crate::meta::*;

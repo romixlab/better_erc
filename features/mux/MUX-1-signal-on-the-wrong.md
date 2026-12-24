@@ -1,6 +1,6 @@
 ---
 id: MUX-1
-title: Signal on the wrong function
+title: Bus signal on a pin named for another signal
 status: done
 summary: Interface signal on a pin named for another (SCL and SDA, TX and TX).
 code:

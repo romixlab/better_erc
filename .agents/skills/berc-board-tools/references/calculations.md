@@ -156,7 +156,7 @@ The gain comes from the whole network around the op-amp. A feedback of several r
 
 An op-amp without feedback, with more positive than negative feedback, or with a transistor in its loop gets no entry. A note names it and gives the reason. An unused channel gets a note too.
 
-The ranges come from the part files: `in_footroom`, `in_headroom`, `out_footroom`, and `out_headroom`. The part files cannot state the offset voltage and the gain-bandwidth product, so take these from the datasheet. The input `offset` sets the offset voltage, and `gbw` sets the gain-bandwidth product. The input `bias` sets the current of an input pin and replaces the leakage current in the part data. The input `capacitance` sets the capacitance at the inverting input of a transimpedance amplifier: that of the photodiode and of the op-amp's input. Without it, the bandwidth of such a stage is unknown. These four apply to every op-amp shown, so name one with the input `part`.
+The ranges come from the part files: `in_footroom`, `in_headroom`, `out_footroom`, and `out_headroom`. They also state the largest offset voltage as `offset_voltage` and the gain-bandwidth product as `gain_bandwidth`. The inputs `offset` and `gbw` set these two and go before the part data. Without either, the output offset or the bandwidth is unknown. The input `bias` sets the current of an input pin and replaces the leakage current in the part data. The input `capacitance` sets the capacitance at the inverting input of a transimpedance amplifier: that of the photodiode and of the op-amp's input. Without it, the bandwidth of such a stage is unknown. These four apply to every op-amp shown, so name one with the input `part`.
 
 ## Current shunts
 
@@ -209,7 +209,7 @@ Two curves show the shift and the voltage at the pin over the top voltage. Betwe
 
 A datasheet states the leakage as a limit. The shift is that of a diode at this limit, and most diodes shift the reading less.
 
-The shift needs the leakage from the datasheet of the diode, which no part data states yet. Without it the shift is unknown, and the curves show an ideal diode:
+The shift needs the leakage of the diode. A part file states it as `reverse_leakage`, at the voltage `reverse_leakage_volts`. The inputs go before the part file. Without either, the shift is unknown, and the curves show an ideal diode:
 
 ```sh
 berc calc --only zener --set part=D1 --set leakage=1u --set leakage_volts=2
@@ -221,8 +221,8 @@ berc calc --only zener --set part=D1 --set leakage=1u --set leakage_volts=2
 | `top` | the voltage on top of the divider |
 | `zener` | the zener voltage, or the breakdown voltage of a TVS |
 | `test_current` | the current at which the datasheet states the zener voltage; 5 mA is assumed for a zener and 1 mA for a TVS |
-| `leakage` | the reverse leakage current |
-| `leakage_volts` | the voltage at which the datasheet states the leakage; for a TVS, the standoff voltage of the part data counts without it |
+| `leakage` | the reverse leakage current; without it, that of the part data counts |
+| `leakage_volts` | the voltage at which the datasheet states the leakage; without it, that of the part data counts, or else the standoff voltage of a TVS |
 
 ## Revision resistors
 
@@ -331,7 +331,9 @@ The input `rail` picks one supply by any of its nets. The input `low` sets the v
 
 This calculation adds up the current that each supply gives in the chosen power state. The entry `+3V3 current` lists the consumers on `+3V3`: resistors down to a ground or a lower supply, LEDs, converters with the load on their output, and integrated circuits.
 
-The part data does not state what an integrated circuit draws, so that current is unknown at first. The total then says which parts are missing, and the counted current is the least that the supply gives. To close the gap, state the `current` of the net in the project file. It counts in place of the parts on that net and behind it.
+What an integrated circuit draws comes from its part file: `supply_current` while it runs, `supply_current_sleep` while it sleeps. The input `mode` picks one of the two for all parts: `run`, which counts without it, or `sleep`. The sources of a figure name the datasheet with its conditions, and say whether the value is typical or the highest.
+
+Without that figure the current of the part is unknown. It is also unknown for a part with several supplies, because the figure is that of all of them together. The total then says which parts are missing, and the counted current is the least that the supply gives. To close the gap, state the `current` of the net in the project file. It counts in place of the parts on that net and behind it.
 
 | Figure | What it means |
 |---|---|
@@ -343,7 +345,7 @@ The part data does not state what an integrated circuit draws, so that current i
 
 A linear regulator takes the current of its load from its input. A switching converter takes the power of its load, divided by its efficiency.
 
-The input `efficiency` sets that efficiency for all switching converters. Without it, 85 % is assumed. The input `ic` gives one supply current to count for each integrated circuit and each converter, for example 1 mA for a first estimate.
+The input `efficiency` sets that efficiency for all switching converters. Without it, 85 % is assumed. The input `ic` gives one supply current to count for each integrated circuit and each converter, for example 1 mA for a first estimate. It goes before the part data.
 
 ## Resistance between nets
 

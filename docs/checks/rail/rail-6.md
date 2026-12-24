@@ -1,4 +1,4 @@
-# `RAIL-6` Current-limit resistor vs the limit the design states
+# `RAIL-6` Current-limit resistor does not give the stated limit
 
 <!-- berc:facts (written by `just book`) -->
 

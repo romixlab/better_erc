@@ -1,4 +1,4 @@
-# `RF-3` Suggest DC block caps between RF parts
+# `RF-3` No DC block capacitor between RF parts
 
 <!-- berc:facts (written by `just book`) -->
 

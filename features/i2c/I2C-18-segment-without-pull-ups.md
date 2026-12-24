@@ -1,6 +1,6 @@
 ---
 id: I2C-18
-title: Segment without pull-ups
+title: I2C bus segment without its own pull-ups
 status: done
 summary: Segment behind a translator, buffer or isolator without its own pull-ups (muxes not recognised yet).
 code:

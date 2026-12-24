@@ -1,4 +1,4 @@
-//! `BAT-6` Regulator or boost running from a battery without undervoltage lockout
+//! `BAT-6` Regulator on a battery without undervoltage lockout
 
 use super::lithium::{Pack, Protection, packs, wired};
 use super::pin_net::held;

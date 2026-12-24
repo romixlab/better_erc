@@ -1,6 +1,6 @@
 ---
 id: SEQ-7
-title: Multi-rail part whose datasheet orders its supplies, with nothing enforcing the order
+title: Supply order of a multi-rail part not enforced
 status: wip
 summary: Multi-rail part whose datasheet orders its supplies, with nothing on the board enforcing the order.
 code:

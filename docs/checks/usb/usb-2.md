@@ -1,4 +1,4 @@
-# `USB-2` No overvoltage protection on Type-C CC and SBU
+# `USB-2` No overvoltage protection on Type-C CC or SBU
 
 <!-- berc:facts (written by `just book`) -->
 

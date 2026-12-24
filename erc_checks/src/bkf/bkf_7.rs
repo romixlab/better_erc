@@ -1,4 +1,4 @@
-//! `BKF-7` Part fed through a signal pin while its supply is off
+//! `BKF-7` Part powered through its IO or I2C lines
 
 use super::bkf_clamps::{CLAMP_DROP, Unpowered, supply, unpowered};
 use crate::i2c::offbus_devices::off_while;

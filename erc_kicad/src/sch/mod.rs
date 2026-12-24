@@ -817,6 +817,7 @@ fn assemble(
                         net,
                         no_connect: nets.no_connect.contains(&item),
                         alt: alt.clone(),
+                        function: None,
                     });
                 }
             }

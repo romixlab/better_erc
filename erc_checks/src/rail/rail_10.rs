@@ -1,4 +1,4 @@
-//! `RAIL-10` Switching regulator bootstrap capacitor missing or far from the datasheet value
+//! `RAIL-10` Bootstrap capacitor of a regulator missing or off value
 
 use crate::meta::*;
 use crate::required::{Accepted, Owner, cases, find};

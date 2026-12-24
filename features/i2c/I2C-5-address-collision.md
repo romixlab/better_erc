@@ -1,6 +1,6 @@
 ---
 id: I2C-5
-title: Address collision
+title: I2C address collision
 status: wip
 summary: I2C address collision.
 code:

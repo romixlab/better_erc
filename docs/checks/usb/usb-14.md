@@ -1,4 +1,4 @@
-# `USB-14` Hub straps and upstream VBUS detect not per the datasheet
+# `USB-14` USB hub straps or VBUS detect not per the datasheet
 
 <!-- berc:facts (written by `just book`) -->
 

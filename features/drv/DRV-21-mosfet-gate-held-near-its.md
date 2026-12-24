@@ -1,8 +1,8 @@
 ---
 id: DRV-21
-title: MOSFET gate held near its threshold in a steady state
+title: MOSFET gate held near its threshold
 status: wip
-summary: MOSFET gate held near its threshold in a steady state.
+summary: MOSFET gate held near its threshold.
 code:
   - erc_checks/src/drv/drv_21.rs
 ---

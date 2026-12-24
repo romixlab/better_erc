@@ -1,4 +1,4 @@
-//! `LVL-10` An output's high level above the absolute maximum of the input it drives
+//! `LVL-10` Output above the absolute maximum of the input it drives
 
 use super::level_links::{Fault, Limit, Link, Relief, faults, links, too_high};
 use crate::meta::*;

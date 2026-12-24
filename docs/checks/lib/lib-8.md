@@ -1,4 +1,4 @@
-# `LIB-8` Pads too small or too large for the terminals
+# `LIB-8` Footprint pads too small or too large for the terminals
 
 <!-- berc:facts (written by `just book`) -->
 

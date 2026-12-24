@@ -1,6 +1,6 @@
 ---
 id: PAS-30
-title: Ferrite-core inductor whose saturation current is below the converter's current limit
+title: Ferrite-core inductor saturates below the current limit
 status: wip
 summary: Ferrite-core inductor whose saturation current is below the converter's switch current limit.
 code:

@@ -1,8 +1,8 @@
 ---
 id: PAS-32
-title: Unshielded or semi-shielded power inductor near circuits sensitive to magnetic fields
+title: Unshielded inductor near a magnetically sensitive circuit
 status: wip
-summary: Unshielded or semi-shielded power inductor near circuits sensitive to magnetic fields.
+summary: Unshielded inductor near a magnetically sensitive circuit.
 code:
   - erc_checks/src/pas/pas_32.rs
 ---

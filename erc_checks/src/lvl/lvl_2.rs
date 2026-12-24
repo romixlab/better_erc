@@ -1,4 +1,4 @@
-//! `LVL-2` An output's high level below what the input it drives reads as high
+//! `LVL-2` Output level misses the input's thresholds
 
 use super::level_links::{Fault, Limit, Link, faults, links, too_low};
 use crate::meta::*;

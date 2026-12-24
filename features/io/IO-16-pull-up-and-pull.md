@@ -1,6 +1,6 @@
 ---
 id: IO-16
-title: Pull-up and pull-down on a net
+title: Pull-up and pull-down both on one net
 status: done
 summary: Signal net with both a pull-up and a pull-down.
 code:

@@ -1,4 +1,4 @@
-//! `HS-11` PCIe sideband signals missing, without a pull-up, or a card without its presence loop
+//! `HS-11` PCIe sideband signals missing or unpulled
 
 use super::hs_12::{Bus, lane, names_own_lanes};
 use super::hs_lines::Line;

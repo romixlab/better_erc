@@ -1,4 +1,4 @@
-//! `RAIL-20` Reference input without its own decoupling, or from a noisy rail
+//! `RAIL-20` Reference input without decoupling, or from a noisy rail
 
 use super::pin_list;
 use super::rail_19::analog_supply_name;

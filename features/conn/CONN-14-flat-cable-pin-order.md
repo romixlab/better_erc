@@ -1,6 +1,6 @@
 ---
 id: CONN-14
-title: Flat cable pin order
+title: FPC or FFC contact side does not give the pin order
 status: done
 summary: Flat cable pin order from cable type, contact and board sides.
 code:

@@ -1,8 +1,8 @@
 ---
 id: LAY-7
-title: Test points without their net name on the silk
+title: Test point without its net name on the silk
 status: done
-summary: Test points without their net name on the silk.
+summary: Test point without its net name on the silk.
 code:
   - erc_checks/src/lay/lay_7.rs
 ---

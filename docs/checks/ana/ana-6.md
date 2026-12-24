@@ -1,4 +1,4 @@
-# `ANA-6` Op-amp input common-mode range vs the signal
+# `ANA-6` Signal outside the op-amp's input common-mode range
 
 <!-- berc:facts (written by `just book`) -->
 

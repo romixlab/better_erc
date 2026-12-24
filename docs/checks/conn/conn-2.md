@@ -1,4 +1,4 @@
-# `CONN-2` GPIOs straight to connectors without series protection
+# `CONN-2` GPIO straight to a connector without series protection
 
 <!-- berc:facts (written by `just book`) -->
 

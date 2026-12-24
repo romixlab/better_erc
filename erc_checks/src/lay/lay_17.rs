@@ -1,4 +1,4 @@
-//! `LAY-17` Decoupling capacitor far from the pin it serves
+//! `LAY-17` Decoupling capacitor far from its pin
 
 use super::NM_PER_MM;
 use super::copper::pads_gap;

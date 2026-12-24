@@ -1,4 +1,4 @@
-# `RATE-9` Resistor voltage rating
+# `RATE-9` Resistor voltage above its rating
 
 <!-- berc:facts (written by `just book`) -->
 

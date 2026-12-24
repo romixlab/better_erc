@@ -1,4 +1,4 @@
-//! `DRV-2` High-side MOSFETs driven incorrectly
+//! `DRV-2` High-side MOSFET driven incorrectly
 
 use super::drv_gate::{GateDrive, SAME_VOLTS, gate_drives, rated};
 use crate::meta::*;

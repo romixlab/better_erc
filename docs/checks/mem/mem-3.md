@@ -1,4 +1,4 @@
-# `MEM-3` SD / eMMC CLK with a pull-up, or CD / WP switch pins without one
+# `MEM-3` Pull-up on SD or eMMC CLK, or none on CD or WP
 
 <!-- berc:facts (written by `just book`) -->
 

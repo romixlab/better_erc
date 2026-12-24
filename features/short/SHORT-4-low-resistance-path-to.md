@@ -1,6 +1,6 @@
 ---
 id: SHORT-4
-title: Low-resistance path to ground
+title: Power to ground through low-value resistors
 status: wip
 summary: Low-resistance series path from a rail to ground.
 code:

@@ -1,6 +1,6 @@
 ---
 id: CONN-8
-title: Micro HDMI pinout
+title: MicroHDMI wired with the full-size HDMI pinout
 status: done
 summary: Micro HDMI wired with the type A pinout.
 code:

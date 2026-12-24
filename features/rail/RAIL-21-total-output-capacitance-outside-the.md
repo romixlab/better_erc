@@ -1,6 +1,6 @@
 ---
 id: RAIL-21
-title: Total output capacitance outside the stable range after DC-bias derating
+title: Regulator output capacitance outside its range when derated
 status: wip
 summary: Total output capacitance outside the stable range after DC-bias derating, or more than soft start charges.
 code:

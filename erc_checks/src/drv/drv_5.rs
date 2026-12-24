@@ -1,4 +1,4 @@
-//! `DRV-5` MOSFET inverter: gate resistor against Cgd coupling
+//! `DRV-5` MOSFET inverter without a gate resistor
 
 use super::{DRAIN, GATE, SOURCE, logic_drivers, pin_named};
 use crate::meta::*;

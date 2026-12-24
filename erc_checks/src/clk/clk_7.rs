@@ -1,4 +1,4 @@
-//! `CLK-7` No capacitor on a reset_n input: noise and brown-outs reach it
+//! `CLK-7` No capacitor on a reset input
 
 use super::active_low_reset_nets;
 use crate::meta::*;

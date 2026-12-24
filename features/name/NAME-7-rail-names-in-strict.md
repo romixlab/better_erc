@@ -1,6 +1,6 @@
 ---
 id: NAME-7
-title: Rail names in strict mode
+title: No power net name that strict mode can read
 status: done
 summary: No rail named `+xVy` in strict mode.
 code:

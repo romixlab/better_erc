@@ -1,5 +1,4 @@
-//! `PAS-1` Passive on a pin does not meet the selection its datasheet states, where no more specific check covers the
-//! parameter
+//! `PAS-1` Passive does not meet the datasheet's selection for its pin
 
 use crate::meta::*;
 use crate::required::{Case, selections};

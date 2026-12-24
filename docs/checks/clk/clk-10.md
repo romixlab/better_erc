@@ -1,4 +1,4 @@
-# `CLK-10` Crystal frequency outside the range the part's oscillator supports
+# `CLK-10` Crystal frequency outside the oscillator's range
 
 <!-- berc:facts (written by `just book`) -->
 

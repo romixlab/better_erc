@@ -1,8 +1,8 @@
 ---
 id: BKF-5
-title: Backfeed through LDOs
+title: Backfeed through an LDO
 status: wip
-summary: Backfeed through LDOs.
+summary: Backfeed through an LDO.
 code:
   - erc_checks/src/bkf/bkf_5.rs
 ---

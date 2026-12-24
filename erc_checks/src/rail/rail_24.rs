@@ -1,4 +1,4 @@
-//! `RAIL-24` Regulator EN pin floating on a part without an internal pull
+//! `RAIL-24` Regulator EN pin floating without an internal pull
 
 use super::enable_net::{ControlNet, converter_pins, forbidden};
 use super::pin_list;

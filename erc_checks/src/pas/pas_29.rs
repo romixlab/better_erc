@@ -1,4 +1,4 @@
-//! `PAS-29` NTC inrush limiter without a bypass
+//! `PAS-29` NTC inrush limiter without a bypass or time to cool
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

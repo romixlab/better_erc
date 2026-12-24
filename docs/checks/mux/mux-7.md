@@ -1,4 +1,4 @@
-# `MUX-7` One peripheral signal on two pins, or two uses of a shared peripheral
+# `MUX-7` Signal on two pins, or a shared peripheral used twice
 
 <!-- berc:facts (written by `just book`) -->
 

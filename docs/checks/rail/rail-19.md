@@ -1,4 +1,4 @@
-# `RAIL-19` Analog supply fed straight from the digital rail without a filter
+# `RAIL-19` Analog supply on the digital rail without a filter
 
 <!-- berc:facts (written by `just book`) -->
 

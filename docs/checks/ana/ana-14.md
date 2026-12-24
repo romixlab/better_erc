@@ -1,4 +1,4 @@
-# `ANA-14` Current sense amplifier common-mode rating below the bus
+# `ANA-14` Current sense amplifier rated below its bus voltage
 
 <!-- berc:facts (written by `just book`) -->
 

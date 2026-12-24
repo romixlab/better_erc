@@ -1,6 +1,6 @@
 ---
 id: CONN-13
-title: Clashing mated supplies
+title: Mating pair pinout not mirrored
 status: done
 summary: Mated pins of linked boards whose supplies clash, every orientation.
 code:

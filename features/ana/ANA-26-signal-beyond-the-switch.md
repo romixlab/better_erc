@@ -1,6 +1,6 @@
 ---
 id: ANA-26
-title: Signal beyond the switch supply
+title: Signal beyond the supply of an analog switch or mux
 status: wip
 summary: Signal on an analog switch or mux pin beyond the switch's supply.
 code:

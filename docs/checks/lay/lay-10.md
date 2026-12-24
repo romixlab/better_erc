@@ -1,4 +1,4 @@
-# `LAY-10` Large pads with a full paste aperture
+# `LAY-10` Large pad with a full paste aperture
 
 <!-- berc:facts (written by `just book`) -->
 

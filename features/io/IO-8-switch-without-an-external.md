@@ -1,6 +1,6 @@
 ---
 id: IO-8
-title: Switch without an external pull
+title: Pull-up or pull-down missing where one is needed
 status: done
 summary: Switch or open-drain output that needs an internal pull.
 code:

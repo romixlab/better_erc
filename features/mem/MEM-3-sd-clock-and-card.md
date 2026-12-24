@@ -1,6 +1,6 @@
 ---
 id: MEM-3
-title: SD clock and card-detect pulls
+title: Pull-up on SD or eMMC CLK, or none on CD or WP
 status: wip
 summary: SD CLK with a pull-up, or card-detect without a pull.
 code:

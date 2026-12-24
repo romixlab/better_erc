@@ -1,8 +1,8 @@
 ---
 id: ETH-5
-title: Unused pairs and centre taps without Bob Smith termination
+title: Ethernet pairs without a proper Bob Smith termination
 status: wip
-summary: Unused pairs and centre taps without Bob Smith termination.
+summary: Ethernet pairs without a proper Bob Smith termination.
 code:
   - erc_checks/src/eth/eth_5.rs
 ---

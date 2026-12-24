@@ -1,6 +1,7 @@
-//! `DRAW-52` Label island: a small part, or a few parts wired to each other, joined to the sheet by labels only
+//! `DRAW-52` Parts joined to their sheet by labels alone
 
-use super::links::{Placed, groups, label_names, placed, symbol_item};
+use super::links::{Placed, groups, label_names, placed};
+use super::near::Index;
 use super::{location, sheet_subject};
 use crate::meta::*;
 use crate::{Ctx, Finding};
@@ -89,14 +90,14 @@ fn label_nets(cx: &Ctx, scene: &Scene, ties: &BTreeSet<usize>) -> BTreeSet<NetId
 
 fn finding(
     cx: &Ctx,
-    scene: &Scene,
+    scene: &Index,
     parts: &[&Placed],
     labels: &BTreeSet<usize>,
 ) -> Option<Finding> {
     let sheet = sheet_subject(cx, scene);
     let items: Vec<_> = parts
         .iter()
-        .filter_map(|p| symbol_item(scene, p.symbol))
+        .filter_map(|p| scene.symbol_item(p.symbol))
         .collect();
     let first = items.first()?;
     let mut names: Vec<String> = labels.iter().flat_map(|t| label_names(scene, *t)).collect();
@@ -143,6 +144,7 @@ impl Check for Draw52 {
         let (parts_max, pins_max) = (parts_max(cx), pins_max(cx));
         let mut out = Vec::new();
         for scene in cx.scenes() {
+            let scene = &Index::new(scene);
             let parts = placed(cx, scene);
             for group in groups(&parts) {
                 let Some(labels) = island(scene, &parts, &group, parts_max, pins_max) else {

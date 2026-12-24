@@ -43,7 +43,7 @@ fn named(cx: &Ctx, part: PartId, names: &[&str]) -> Vec<PinId> {
         .iter()
         .copied()
         .filter(|p| {
-            functions(&b.pin(*p).name)
+            functions(b.pin(*p).function_text())
                 .iter()
                 .any(|f| names.contains(&f.as_str()))
         })

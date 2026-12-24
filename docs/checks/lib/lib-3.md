@@ -1,4 +1,4 @@
-# `LIB-3` MOSFET pins not named G/D/S
+# `LIB-3` MOSFET symbol pins not named G/D/S
 
 <!-- berc:facts (written by `just book`) -->
 

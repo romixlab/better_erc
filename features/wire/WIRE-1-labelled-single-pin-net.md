@@ -1,6 +1,6 @@
 ---
 id: WIRE-1
-title: Labelled single-pin net
+title: Net with a single pin
 status: done
 summary: Labelled net with a single pin.
 code:

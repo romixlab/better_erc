@@ -109,14 +109,14 @@ fn role(cx: &Ctx, pin: PinId) -> Option<Role> {
     if cx.mcu_pins().at_reset(pin).contains(&ResetRole::Reset) {
         return Some(Role::Reset);
     }
-    let alt = cx.board().pin(pin).alt.as_deref();
+    let alt = cx.board().pin(pin).chosen_alt();
     if alt.is_some_and(|alt| states(alt, PinFunction::ClockOut)) {
         return Some(Role::Clock);
     }
     match cx.pins().what(pin)? {
         PinUse::Reset { .. } => Some(Role::Reset),
         // An SPI clock is its bus's (`TEST-5`)
-        PinUse::ClockOut if !states(&cx.board().pin(pin).name, PinFunction::SpiSck) => {
+        PinUse::ClockOut if !states(cx.board().pin(pin).function_text(), PinFunction::SpiSck) => {
             Some(Role::Clock)
         }
         PinUse::PowerGood => Some(Role::PowerGood),

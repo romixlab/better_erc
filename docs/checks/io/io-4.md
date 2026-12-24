@@ -1,4 +1,4 @@
-# `IO-4` Assume IO pins are high/low/Z by default and look for bugs
+# `IO-4` Fault under an assumed default state of an IO pin
 
 <!-- berc:facts (written by `just book`) -->
 

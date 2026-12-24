@@ -1,6 +1,6 @@
 ---
 id: BOM-12
-title: MPN data against fields
+title: Value field disagrees with the MPN
 status: done
 summary: MPN data from the parts snapshot against the value, tolerance and rating fields.
 code:

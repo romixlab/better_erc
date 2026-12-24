@@ -1,4 +1,4 @@
-//! `PAS-28` NTC thermistor biased so its self-heating exceeds the measurement's accuracy
+//! `PAS-28` NTC thermistor self-heating exceeds the accuracy
 
 use super::pasres_volts::volts;
 use crate::losses::{about, assumed};

@@ -1,4 +1,4 @@
-# `RAIL-3` Net name carries a voltage that is wrong
+# `RAIL-3` Net name states a wrong voltage
 
 <!-- berc:facts (written by `just book`) -->
 

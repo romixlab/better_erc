@@ -1,4 +1,4 @@
-# `DRAW-52` Label island
+# `DRAW-52` Parts joined to their sheet by labels alone
 
 <!-- berc:facts (written by `just book`) -->
 

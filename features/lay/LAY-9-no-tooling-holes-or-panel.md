@@ -1,8 +1,8 @@
 ---
 id: LAY-9
-title: No tooling holes or panel rails planned
+title: No tooling holes or panel rails
 status: wip
-summary: No tooling holes or panel rails planned.
+summary: No tooling holes or panel rails.
 code:
   - erc_checks/src/lay/lay_9.rs
 ---

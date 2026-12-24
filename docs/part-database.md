@@ -106,6 +106,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `frequency_stability` | | `max` | How far a crystal's frequency moves over its temperature range, as a fraction |
 | `frequency_tolerance` | | `max` | How far off a crystal's frequency is at 25 °C, as a fraction: 30e-6 for ±30 ppm |
 | `gain` | | | The gain of a fixed-gain amplifier, in volts per volt |
+| `gain_bandwidth` | Hz |  | The gain-bandwidth product of an op-amp: 1e6 for 1 MHz. Most datasheets give only a typical value, as `typ`. A guaranteed lowest one is `min`. Name the supply voltage and the load in `doc` |
 | `gate_charge` | C | | A MOSFET's total gate charge at the lowest gate voltage that the datasheet gives it for: 48e-9 for 48 nC. Name the gate voltage in `doc` |
 | `gate_current` | A | | The current that the charge pump of a driver gives the gate of a MOSFET to turn it on, for a controller whose datasheet states it: an ideal-diode or hot-swap controller |
 | `gate_drive` | V | | The gate-source voltage that such a driver holds the MOSFET on with |
@@ -132,6 +133,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `luminous_current` | A | | The forward current that `luminous_intensity` is given at, as `typ` |
 | `luminous_intensity` | cd | | The luminous intensity of an LED on its axis: 0.25 for 250 mcd |
 | `melting_i2t` | A²s | | The melting integral (I²t) of a one-time fuse, for a pulse so short that no heat leaves the element. The nominal value is `typ` |
+| `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
 | `on_time_min` | s | | The shortest on-time of a converter's switch |
 | `osc_gm` | S | `min` | The lowest transconductance, in A/V, of the main crystal oscillator of an MCU, for a datasheet that does not give `osc_gm_crit` |
 | `osc_gm_crit` | S | `max` | The highest critical gain, in A/V, of a crystal that the main oscillator of an MCU starts (Gm_crit_max; some datasheets call it Gm, "maximum critical crystal transconductance") |
@@ -153,12 +155,16 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `ref_ohms` | Ω | | The resistance between an amplifier's reference pin and each of its inputs |
 | `ref_source_ohms` | Ω | `max` | The highest source resistance that the datasheet allows at an amplifier's reference pin |
 | `reset_delay` | s | | How long an MCU holds itself in reset after its supply has risen: 250e-6 for 250 µs. The pins that select the boot memory are read after it |
+| `reverse_leakage` | A | `max` | The highest reverse leakage current of a zener or a TVS, at the voltage `reverse_leakage_volts`. Name the temperature in `doc` |
+| `reverse_leakage_volts` | V | `max` | The reverse voltage that `reverse_leakage` is given at. Leave it out for a TVS whose leakage is given at its `standoff` voltage |
 | `reverse_recovery` | s | | A diode's reverse recovery time |
 | `reverse_voltage_max` | V | `max` | The reverse voltage that a diode or an LED is rated for: the DC rating if the datasheet also gives a higher peak rating |
 | `ripple_ratio` | | | The recommended peak-to-peak ripple current of the inductor, as a fraction of `iout_max` |
 | `soft_start_time` | s | | The time that a regulator takes to raise its output at start-up: 1e-3 for 1 ms. Leave it out if a capacitor on the board sets it |
 | `standoff` | V | `max` | The reverse stand-off voltage of a TVS |
 | `stray_inductance` | H | | The stray (leakage) inductance of a common-mode choke, which is in series with the differential signal |
+| `supply_current` | A |  | The current that an IC takes while it runs, through all its supply pins together and without what its outputs drive. For a converter, its own current without a load. The typical value is `typ`, the guaranteed highest one `max`. Name the supply voltage, the clock and the temperature in `doc` |
+| `supply_current_sleep` | A |  | The same while the part sleeps, stands by or is shut down. Name the mode in `doc`; with several modes, take the one that the part is meant to wait in |
 | `switch_current_max` | A | `max` | The continuous drain or collector current that a transistor is rated for, as a magnitude: the highest steady-state figure at 25 °C if the datasheet gives several, with its condition in `doc` |
 | `switch_limit` | A | | The current at which a converter turns its own switch off in each cycle, at 25 °C or over temperature as the datasheet gives it. Leave it out for a controller, whose sense resistor sets the limit |
 | `theta_ja` | °C/W | `max` | The thermal resistance from junction to ambient of a regulator or MOSFET in its package, usually a figure of a variant. `doc` names the package and the board it was measured on |

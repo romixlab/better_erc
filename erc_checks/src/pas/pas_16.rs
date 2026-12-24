@@ -1,4 +1,4 @@
-//! `PAS-16` Cable-fed or hot-plugged power input with only low-ESR ceramics
+//! `PAS-16` Cable-fed input with only low-ESR ceramics
 
 use crate::meta::*;
 use crate::pin::pin_14::{self, Rings, Weakest};

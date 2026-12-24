@@ -1,4 +1,4 @@
-//! `SER-11` RS-485 DE / ~RE without a pull to the receive state
+//! `SER-11` RS-485 driver enable without a pull to receive
 
 use super::bus_control::{Wiring, floats_in_reset, wiring};
 use super::bus_transceiver::{functions, rs485_transceivers};

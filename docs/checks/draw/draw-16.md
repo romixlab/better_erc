@@ -1,4 +1,4 @@
-# `DRAW-16` Drawing fills too little of the sheet (paper too big for it) or runs into the frame or the title block
+# `DRAW-16` Drawing too small for its sheet, or into the frame
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `USB-8` CC resistors against the port role
+# `USB-8` CC resistor against the port role
 
 <!-- berc:facts (written by `just book`) -->
 

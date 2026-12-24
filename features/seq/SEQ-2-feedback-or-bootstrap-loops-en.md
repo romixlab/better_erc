@@ -1,8 +1,8 @@
 ---
 id: SEQ-2
-title: "Feedback or bootstrap loops: EN from the device's own output"
+title: Regulator enabled by its own output never starts
 status: done
-summary: "Feedback or bootstrap loops: EN from the device's own output."
+summary: Regulator enabled by its own output never starts.
 code:
   - erc_checks/src/seq/seq_2.rs
 ---

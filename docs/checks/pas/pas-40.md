@@ -1,4 +1,4 @@
-# `PAS-40` One precision circuit mixing precision and general-grade passives
+# `PAS-40` Precision circuit with general-grade passives
 
 <!-- berc:facts (written by `just book`) -->
 

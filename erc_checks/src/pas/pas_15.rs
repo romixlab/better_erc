@@ -1,4 +1,4 @@
-//! `PAS-15` Polarized capacitor between two nets that can swap order
+//! `PAS-15` Polarized capacitor on a reversing or AC voltage
 
 use crate::conn::protect::{Below, Bus, goes_below};
 use crate::dec::dec_12::terminals;

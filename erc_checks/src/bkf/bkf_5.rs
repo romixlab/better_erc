@@ -1,4 +1,4 @@
-//! `BKF-5` Backfeed through LDOs
+//! `BKF-5` Backfeed through an LDO
 
 use super::bkf_4_reverse::{backfed, finding, stated};
 use crate::meta::*;

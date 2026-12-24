@@ -1,4 +1,4 @@
-//! `DBG-19` Debug header VTref not wired straight to the target rail, or a header supply pin that back-powers the board
+//! `DBG-19` Debug header VTref not straight on the target rail
 
 use super::debug_pins::{DebugLine, DebugPort};
 use super::{pin_reach, programmable};
@@ -298,7 +298,7 @@ impl<'c, 'a> Header<'c, 'a> {
                 .any(|pin| {
                     let sampled = |role: &ResetRole| !role.is_debug();
                     cx.mcu_pins().at_reset(pin).iter().any(sampled)
-                        || states_control(&b.pin(pin).name)
+                        || states_control(b.pin(pin).function_text())
                 })
     }
 

@@ -1,6 +1,6 @@
 ---
 id: DBG-1
-title: Unreachable debug pins
+title: SWD/JTAG not connected
 status: done
 summary: MCU, SoC or FPGA whose SWD or JTAG pins reach no connector or test point.
 code:

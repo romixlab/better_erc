@@ -1,4 +1,4 @@
-//! `DBG-20` No hardware way to reset or power-cycle bus peripherals after an MCU-only reset
+//! `DBG-20` Bus peripherals not reset by an MCU-only reset
 
 use crate::i2c::i2c_controllers::controllers;
 use crate::meta::*;

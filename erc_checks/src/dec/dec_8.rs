@@ -1,4 +1,4 @@
-//! `DEC-8` Decoupling only on the source side of a ferrite, filter or series resistor
+//! `DEC-8` Decoupling only on the source side of a filter or resistor
 
 use super::{caps, designators};
 use crate::meta::*;

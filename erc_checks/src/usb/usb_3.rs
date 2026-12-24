@@ -1,4 +1,4 @@
-//! `USB-3` Exposed SBU with a pull-down stronger than zSBUTermination
+//! `USB-3` Exposed Type-C SBU with too strong a pull-down
 
 use super::{behind_protector, connected, type_c};
 use crate::meta::*;

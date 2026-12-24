@@ -1,4 +1,4 @@
-//! `I2C-18` Bus segment without its own pull-ups
+//! `I2C-18` I2C bus segment without its own pull-ups
 
 use super::{lines, names};
 use crate::meta::*;

@@ -1,8 +1,8 @@
 ---
 id: SER-9
-title: RS-485 bus without termination at both ends
+title: RS-485 termination wrong for the node's place
 status: done
-summary: RS-485 bus without termination at both ends.
+summary: RS-485 termination wrong for the node's place.
 code:
   - erc_checks/src/ser/ser_9.rs
 ---

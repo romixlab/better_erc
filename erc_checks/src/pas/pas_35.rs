@@ -1,4 +1,4 @@
-//! `PAS-35` Ferrite bead feeding a low-ESR ceramic-only load: undamped resonance
+//! `PAS-35` Ferrite bead and low-ESR ceramics resonate undamped
 
 use super::paspower_circuit::{joined, switches};
 use crate::component::SAME_REL;

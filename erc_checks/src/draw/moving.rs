@@ -2,9 +2,10 @@
 //! from the moved pin to what its wires joined, and scored against the wires as drawn. Read by `DRAW-40`.
 
 use super::branch::fewer;
-use super::wiring::{Away, GRID, REACH, Wiring, of_symbol, window};
+use super::near::{Index, point};
+use super::wiring::{Away, GRID, REACH, Wiring, window};
 use draw_check::{End, Map, Route, Score, Segment};
-use erc_analysis::scene::{Item, ItemKind, Scene};
+use erc_analysis::scene::{Item, ItemKind};
 use erc_model::LabelKind;
 use erc_model::Pt;
 use erc_model::geometry::{Dir, Rect};
@@ -137,7 +138,7 @@ pub(super) struct Placed {
 /// the clearance margins and crossing the nets routed before at a cost. A place that keeps its margins is tried
 /// nearest estimate first, and counts only where its wires take fewer bends or crossings than drawn and no more of
 /// either; a part whose wires as drawn waste less than `saving` on straight lines is left as it is.
-pub(super) fn placements(scene: &Scene, wiring: &Wiring, limits: &Limits) -> Vec<Placed> {
+pub(super) fn placements(scene: &Index, wiring: &Wiring, limits: &Limits) -> Vec<Placed> {
     let g = scene.geometry;
     let mut tie_of: BTreeMap<(usize, usize), usize> = BTreeMap::new();
     for (t, tie) in scene.ties.iter().enumerate() {
@@ -172,7 +173,7 @@ pub(super) fn placements(scene: &Scene, wiring: &Wiring, limits: &Limits) -> Vec
 /// not so. A part with at most `nets_max` pins weighs every net; a larger one carries what hangs on a pin wired to
 /// no other part, and weighs at most `nets_max` nets that are
 fn nets_of(
-    scene: &Scene,
+    scene: &Index,
     symbol: usize,
     tie_of: &BTreeMap<(usize, usize), usize>,
     nets_max: usize,
@@ -183,7 +184,7 @@ fn nets_of(
     let mut nets = Vec::new();
     let mut carried = Carried::default();
     for (k, pin) in s.pins.iter().enumerate() {
-        if g.no_connects.contains(&pin.at) {
+        if scene.no_connects_near(point(pin.at)).next().is_some() {
             continue;
         }
         let tie = *tie_of.get(&(symbol, k))?;
@@ -200,7 +201,7 @@ fn nets_of(
 
 /// Whether the wires at the pin join no other part's pin and no sheet pin, only power symbols, labels and the part's
 /// own pins, and stay within [`REACH`] of its body: then they, their power symbols and labels go into `carried`
-fn hangs(scene: &Scene, tie: usize, symbol: usize, at: Pt, carried: &mut Carried) -> bool {
+fn hangs(scene: &Index, tie: usize, symbol: usize, at: Pt, carried: &mut Carried) -> bool {
     let g = scene.geometry;
     let t = &scene.ties[tie];
     let mut points: Vec<Pt> = vec![at];
@@ -235,13 +236,12 @@ fn hangs(scene: &Scene, tie: usize, symbol: usize, at: Pt, carried: &mut Carried
             return false;
         }
     }
-    let sheet = g.sheets.iter().flat_map(|s| &s.pins).any(|q| on(q.at));
+    let mut sheet_pins = Rect::around(points.iter().copied())
+        .into_iter()
+        .flat_map(|r| scene.sheet_pins_near(r));
+    let sheet = sheet_pins.any(on);
     // Stubs only: a wire that runs off far from the part is a line of its own
-    let body = scene
-        .items
-        .iter()
-        .filter(|i| i.owner == Some(symbol) && i.kind == ItemKind::Body);
-    let Some(near) = Rect::around(body.flat_map(|i| [i.rect.min, i.rect.max])) else {
+    let Some(near) = body_box(scene, symbol) else {
         return false;
     };
     let near = near.grown(REACH);
@@ -267,9 +267,17 @@ fn hangs(scene: &Scene, tie: usize, symbol: usize, at: Pt, carried: &mut Carried
     true
 }
 
+/// The box around a symbol's body
+fn body_box(scene: &Index, symbol: usize) -> Option<Rect> {
+    let bodies = scene
+        .owned_items(symbol)
+        .filter(|i| i.kind == ItemKind::Body);
+    bodies.map(|i| i.rect).reduce(Rect::union)
+}
+
 /// The window a part's wires are routed in: the part, its wires that go and [`REACH`] around them, on the paper
-fn wide(scene: &Scene, symbol: usize, nets: &[Net]) -> Option<Rect> {
-    let items = scene.items.iter().filter(|i| i.owner == Some(symbol));
+fn wide(scene: &Index, symbol: usize, nets: &[Net]) -> Option<Rect> {
+    let items = scene.owned_items(symbol);
     let wires = nets.iter().flat_map(|n| &n.wires).flat_map(|w| [w.a, w.b]);
     window(
         scene,
@@ -284,7 +292,7 @@ type Stretch = (Pt, Pt, usize);
 /// along the wires, and what stays grouped by the pieces it is joined in without them; `None` when the pin has no
 /// wire, another of the part's pins is on the net, it reaches nothing near, or more than [`PIECES_MAX`] pieces.
 /// A part that `taps` lines drawn between others leaves their wires: only its own branch goes.
-fn net(scene: &Scene, tie: usize, (symbol, pin): (usize, usize), taps: bool) -> Option<Net> {
+fn net(scene: &Index, tie: usize, (symbol, pin): (usize, usize), taps: bool) -> Option<Net> {
     let g = scene.geometry;
     let t = &scene.ties[tie];
     let at = g.symbols[symbol].pins[pin].at;
@@ -293,17 +301,10 @@ fn net(scene: &Scene, tie: usize, (symbol, pin): (usize, usize), taps: bool) -> 
     }
     // What the wires join: other parts' pins, met against the way they point, ports and sheet pins; each with the
     // box that stands for it, a part's body or the point itself
-    let body = |k: usize| {
-        let items = scene
-            .items
-            .iter()
-            .filter(|i| i.owner == Some(k) && i.kind == ItemKind::Body);
-        Rect::around(items.flat_map(|i| [i.rect.min, i.rect.max]))
-    };
     let mut stops: Vec<(Pt, End, Rect)> = Vec::new();
     for p in t.pins.iter().filter(|p| p.symbol != symbol) {
         let q = &g.symbols[p.symbol].pins[p.pin];
-        let what = body(p.symbol).unwrap_or(Rect::of(q.at, q.at));
+        let what = body_box(scene, p.symbol).unwrap_or(Rect::of(q.at, q.at));
         stops.push((q.at, End::Point(q.at, Some(q.outward.opposite())), what));
     }
     for l in t.labels.iter().map(|l| &g.labels[*l]) {
@@ -312,7 +313,12 @@ fn net(scene: &Scene, tie: usize, (symbol, pin): (usize, usize), taps: bool) -> 
         }
     }
     let on_tie = |q: Pt| t.wires.iter().any(|w| g.wires[*w].segment().contains(q));
-    for q in g.sheets.iter().flat_map(|s| s.pins.iter().map(|p| p.at)) {
+    let extent = t
+        .wires
+        .iter()
+        .map(|w| g.wires[*w].bbox())
+        .reduce(Rect::union);
+    for q in extent.into_iter().flat_map(|r| scene.sheet_pins_near(r)) {
         if on_tie(q) {
             stops.push((q, End::Point(q, None), Rect::of(q, q)));
         }
@@ -321,7 +327,7 @@ fn net(scene: &Scene, tie: usize, (symbol, pin): (usize, usize), taps: bool) -> 
     let stretches = stretches(scene, tie, &ends, at);
     let (dist, prev) = walk(&stretches, at, None)?;
     // Only what stands near the part is wired to it: a far end of the net stays where its wire runs out
-    let part = body(symbol)?.grown(REACH);
+    let part = body_box(scene, symbol)?.grown(REACH);
     let near: Vec<(Pt, End)> = stops
         .iter()
         .filter(|(p, _, what)| dist.contains_key(p) && what.overlaps(part))
@@ -372,7 +378,7 @@ fn net(scene: &Scene, tie: usize, (symbol, pin): (usize, usize), taps: bool) -> 
 
 /// The tie's wires cut at every point where something meets them: a wire's end, a junction, a pin, a port, the pin
 /// the walk starts from
-fn stretches(scene: &Scene, tie: usize, stops: &[(Pt, End)], from: Pt) -> Vec<Stretch> {
+fn stretches(scene: &Index, tie: usize, stops: &[(Pt, End)], from: Pt) -> Vec<Stretch> {
     let g = scene.geometry;
     let t = &scene.ties[tie];
     let mut points: BTreeSet<Pt> = t
@@ -380,7 +386,9 @@ fn stretches(scene: &Scene, tie: usize, stops: &[(Pt, End)], from: Pt) -> Vec<St
         .iter()
         .flat_map(|w| [g.wires[*w].a, g.wires[*w].b])
         .collect();
-    points.extend(g.junctions.iter().copied());
+    for w in &t.wires {
+        points.extend(scene.junctions_near(g.wires[*w].bbox()));
+    }
     points.extend(stops.iter().map(|(p, _)| *p));
     points.insert(from);
     let mut out = Vec::new();
@@ -503,7 +511,7 @@ fn pieces(stretches: &[Stretch], go: &BTreeSet<usize>, near: &[(Pt, End)]) -> Ve
 /// The corners of the stretches that go: a point where exactly two stretches meet, both going, at a right angle,
 /// with no junction, pin or port there
 fn corners(
-    scene: &Scene,
+    scene: &Index,
     stretches: &[Stretch],
     go: &BTreeSet<usize>,
     stops: &BTreeSet<Pt>,
@@ -521,13 +529,13 @@ fn corners(
                 && go.contains(&y)
                 && upright(x) != upright(y)
                 && !stops.contains(p)
-                && !scene.geometry.junctions.contains(p)
+                && scene.junctions_near(point(**p)).next().is_none()
         })
         .count()
 }
 
 /// The wires as drawn: each net scored on its own, crossing the nets after it and the rest of the sheet
-fn drawn(scene: &Scene, wiring: &Wiring, nets: &[Net], window: Rect, anchor: Pt) -> Option<Score> {
+fn drawn(scene: &Index, wiring: &Wiring, nets: &[Net], window: Rect, anchor: Pt) -> Option<Score> {
     let mut total = Score::default();
     let mut gone: Vec<String> = Vec::new();
     let mut rest: Vec<Segment> = Vec::new();
@@ -582,7 +590,7 @@ fn least(nets: &[Net], pins: &[Pt]) -> i64 {
 
 /// The part's best place, where it stands or elsewhere, when it saves `saving` on the wires as drawn
 fn weigh(
-    scene: &Scene,
+    scene: &Index,
     wiring: &Wiring,
     limits: &Limits,
     symbol: usize,
@@ -593,11 +601,12 @@ fn weigh(
     let mut symbols = vec![symbol];
     symbols.extend(carried.symbols.iter().copied());
     // The part and what moves with it
-    let moves = |i: &Item| {
-        let owned = i.owner.is_some_and(|o| symbols.contains(&o)) && of_symbol(i.kind);
-        owned || carried.drawn.contains(&i.uuid)
+    let moves = Away {
+        symbols: &symbols,
+        gone: &carried.drawn,
+        ..Away::default()
     };
-    let part: Vec<&Item> = scene.items.iter().filter(|i| moves(i)).collect();
+    let part: Vec<&Item> = moves.items(scene);
     let span = Rect::around(part.iter().flat_map(|i| [i.rect.min, i.rect.max]))?;
     let w = wide(scene, symbol, nets)?;
     let pin_at = |n: &Net| s.pins[n.pin].at;
@@ -674,9 +683,10 @@ fn weigh(
     tries.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
     let near = w.grown(span.width().max(span.height()));
     let mut fixed: Vec<Stays> = scene
-        .items
-        .iter()
-        .filter(|i| !moves(i) && !gone.contains(&i.uuid) && i.rect.overlaps(near))
+        .items_near(near)
+        .into_iter()
+        .map(|i| &scene.items[i])
+        .filter(|i| !moves.has(i) && !gone.contains(&i.uuid) && i.rect.overlaps(near))
         .map(|i| (i.rect, i.kind, i.tie))
         .collect();
     // What is left of the cut wires stays too
@@ -763,7 +773,7 @@ fn fits(wiring: &Wiring, moved: &[Moved], fixed: &[Stays], ties: &[usize]) -> bo
 /// stays, crossing the nets routed before it; `None` when one has no route or the total passes `limit`
 #[expect(clippy::too_many_arguments)]
 fn rewired(
-    scene: &Scene,
+    scene: &Index,
     wiring: &Wiring,
     (nets, s): (&[Net], &erc_model::geometry::DrawnSymbol),
     away: &Away,

@@ -1,4 +1,4 @@
-//! `RATE-2` Resistor power rating
+//! `RATE-2` Resistor power above its rating
 
 use super::{Stress, field_stress, judge_minimum, judge_rating};
 use crate::component;

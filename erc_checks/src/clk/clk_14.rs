@@ -1,4 +1,4 @@
-//! `CLK-14` Reset input driven by a push-pull output: fights the debugger, supervisor or button that also drives it
+//! `CLK-14` Reset input driven by a push-pull output
 
 use super::{push_pull_outputs, reset_nets};
 use crate::meta::*;

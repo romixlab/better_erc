@@ -1,4 +1,4 @@
-# `CONN-14` FPC / FFC contact side and pin order vs the cable
+# `CONN-14` FPC or FFC contact side does not give the pin order
 
 <!-- berc:facts (written by `just book`) -->
 

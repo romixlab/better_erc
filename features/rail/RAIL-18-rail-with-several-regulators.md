@@ -1,6 +1,6 @@
 ---
 id: RAIL-18
-title: Rail with several regulators
+title: Two regulator outputs tied together
 status: done
 summary: Rail driven by two or more regulators.
 code:

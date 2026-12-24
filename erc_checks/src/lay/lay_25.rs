@@ -1,4 +1,4 @@
-//! `LAY-25` Hot parts next to oscillators, references, ADCs or temperature sensors
+//! `LAY-25` Hot part next to a sensitive one
 
 use super::{NM_PER_MM, distance};
 use crate::losses::{Stated, about, assumed, output_current, series_current};

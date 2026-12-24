@@ -1,8 +1,8 @@
 ---
 id: HS-16
-title: Reference clock termination vs receiver type
+title: Reference clock termination wrong for the receiver
 status: wip
-summary: Reference clock coupling vs receiver type.
+summary: Reference clock termination wrong for the receiver.
 code:
   - erc_checks/src/hs/hs_16.rs
 ---

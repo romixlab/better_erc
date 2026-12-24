@@ -1,4 +1,4 @@
-//! `I2C-15` Mux channels that can join colliding devices, or too much capacitance
+//! `I2C-15` I2C mux channels that can join colliding devices
 
 use super::i2c_address::{
     Addressed, Clash, address_fact, channel_segments, clashes, inputs, segment_of, shown,

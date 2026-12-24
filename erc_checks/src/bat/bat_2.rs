@@ -1,4 +1,4 @@
-//! `BAT-2` Charger thermistor pin floating or tied in a way that disables charging
+//! `BAT-2` Charger thermistor pin floating or tied wrong
 
 use super::pin_net::held;
 use crate::meta::*;

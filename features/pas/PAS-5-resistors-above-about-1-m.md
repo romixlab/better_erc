@@ -1,8 +1,8 @@
 ---
 id: PAS-5
-title: Resistors above about 1 MΩ in a precision divider or bias network
+title: Resistor above 1 MΩ in a precision divider or bias network
 status: wip
-summary: Resistors above about 1 MΩ in a precision divider or bias network.
+summary: Resistor above 1 MΩ in a precision divider or bias network.
 code:
   - erc_checks/src/pas/pas_5.rs
 ---

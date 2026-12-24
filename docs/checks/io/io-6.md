@@ -1,4 +1,4 @@
-# `IO-6` High impedance nets acting as touch buttons
+# `IO-6` High-impedance net that acts as a touch button
 
 <!-- berc:facts (written by `just book`) -->
 

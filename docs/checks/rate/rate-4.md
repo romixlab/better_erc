@@ -1,4 +1,4 @@
-# `RATE-4` MOSFET Vds rating
+# `RATE-4` MOSFET Vds above its rating
 
 <!-- berc:facts (written by `just book`) -->
 

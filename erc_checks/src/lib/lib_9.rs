@@ -1,4 +1,4 @@
-//! `LIB-9` Footprint without a pin-1 or polarity mark on silk and fab layers
+//! `LIB-9` Footprint without a pin-1 or polarity mark
 
 use super::model_entries::{board_file, groups};
 use crate::lay::lay_6_marks::{Turnable, has_orientation, mark_name};

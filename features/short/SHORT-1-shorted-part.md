@@ -1,6 +1,6 @@
 ---
 id: SHORT-1
-title: Shorted part
+title: Net shorts out a part
 status: done
 summary: Two-terminal part or transistor shorted by one net.
 code:

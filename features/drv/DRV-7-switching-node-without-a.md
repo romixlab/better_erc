@@ -1,6 +1,6 @@
 ---
 id: DRV-7
-title: Switching node without a snubber
+title: No snubber on a half-bridge output
 status: done
 summary: Switching node with no snubber footprint.
 code:

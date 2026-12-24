@@ -1,4 +1,4 @@
-//! `LIB-16` Symbol pin without a footprint pad, pad without a pin, or a pin mapped to a pad twice
+//! `LIB-16` Symbol pin without a pad, or pad without a pin
 
 use super::lib_13_nets::repeated_pins;
 use crate::meta::*;

@@ -1,8 +1,8 @@
 ---
 id: LOGIC-5
-title: Dependency loops in bring-up, update or recovery
+title: Dependency loop in bring-up, update or recovery
 status: wip
-summary: Dependency loops in bring-up, update or recovery.
+summary: Dependency loop in bring-up, update or recovery.
 code:
   - erc_checks/src/logic/logic_5.rs
 ---

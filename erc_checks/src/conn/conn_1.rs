@@ -1,4 +1,4 @@
-//! `CONN-1` No protection on lines going to connectors
+//! `CONN-1` No protection on a line to a connector
 
 use super::protect::{bus_of, guarded, joined, net_names};
 use super::{connectors, contacts};

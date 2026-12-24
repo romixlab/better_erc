@@ -1,4 +1,4 @@
-//! `RATE-7` Indicator LED driven far brighter than an indicator needs
+//! `RATE-7` LED too bright
 
 use super::diode_source::{
     Beside, Toward, Worst, about, beside, forward_voltage, rail_facts, rail_names,

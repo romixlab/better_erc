@@ -1,4 +1,4 @@
-# `ANA-23` Sense path through copper or a high-TCR part, or not from Kelvin points
+# `ANA-23` Shunt sensed through copper or not at Kelvin points
 
 <!-- berc:facts (written by `just book`) -->
 

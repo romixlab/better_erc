@@ -1,6 +1,6 @@
 ---
 id: USB-1
-title: CC pin without Rd
+title: Type-C port without 5.1k CC resistors
 status: done
 summary: Type-C CC pin without its 5.1 kΩ pull-down.
 code:

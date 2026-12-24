@@ -1,4 +1,4 @@
-# `LAY-22` Copper or parts too close to the board edge or a V-score
+# `LAY-22` Copper or parts too close to the board edge or V-score
 
 <!-- berc:facts (written by `just book`) -->
 

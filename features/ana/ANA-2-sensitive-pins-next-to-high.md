@@ -1,6 +1,6 @@
 ---
 id: ANA-2
-title: Sensitive pins next to high-speed pins on a part
+title: Sensitive pin next to a high-speed pin on a part
 status: wip
 summary: High-impedance analog input next to a clock on a part.
 code:

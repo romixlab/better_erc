@@ -1,4 +1,4 @@
-# `BKF-10` Level shifter whose pull-ups feed an unpowered target
+# `BKF-10` Level shifter pull-ups feed an unpowered target
 
 <!-- berc:facts (written by `just book`) -->
 

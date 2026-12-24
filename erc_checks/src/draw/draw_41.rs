@@ -1,6 +1,6 @@
-//! `DRAW-41` Wire bending right at a pin or a power symbol: its first or last segment shorter than one major grid
-//! step, or across the pin's axis
+//! `DRAW-41` Wire bending right at a pin or a power symbol
 
+use super::near::Index;
 use super::{PIN_LEAD, at, nm, one};
 use crate::meta::*;
 use crate::{Ctx, Finding};
@@ -33,15 +33,14 @@ impl Check for Draw41 {
         let lead = nm(cx, &META, &PIN_LEAD);
         let mut out = Vec::new();
         for scene in cx.scenes() {
+            let scene = &Index::new(scene);
             let g = scene.geometry;
             for (r, p) in scene.pins() {
                 let Some(item) = scene.pin_item(r) else {
                     continue;
                 };
-                let on_pin = g
-                    .wires
-                    .iter()
-                    .any(|w| !w.segment().is_empty() && w.segment().contains(p.at));
+                let mut wires = scene.wires_at(p.at);
+                let on_pin = wires.any(|w| !g.wires[w].segment().is_empty());
                 let end = scene.run_end(p.at, p.outward);
                 let run = (end.x - p.at.x).abs() + (end.y - p.at.y).abs();
                 let what = if !on_pin || (run == 0 && test_point(cx, &g.symbols[r.symbol])) {

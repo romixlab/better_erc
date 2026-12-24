@@ -1,4 +1,4 @@
-//! `IO-3` Enable driven by an MCU or SoC GPIO without a pull: undefined during reset and boot
+//! `IO-3` Enable driven by a GPIO without a pull
 
 use super::io_levels::{
     control, control_pins, level_name, on_level, phase, reset_level, when_open,

@@ -1,6 +1,6 @@
 ---
 id: ANA-11
-title: Unused op-amp channel
+title: Unused op-amp channel left floating
 status: done
 summary: Unused op-amp channel left floating or badly tied.
 code:

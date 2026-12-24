@@ -1,4 +1,4 @@
-# `RAIL-15` Enable pin tied or driven above its maximum, or below its high threshold
+# `RAIL-15` Enable pin above its maximum or below its high threshold
 
 <!-- berc:facts (written by `just book`) -->
 

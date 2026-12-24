@@ -1,6 +1,6 @@
 ---
 id: LVL-4
-title: BSS138 shifter pull-ups
+title: I2C translator pull-up to the wrong voltage
 status: done
 summary: BSS138-pair shifter pulled to wrong rails.
 code:

@@ -1,12 +1,13 @@
-//! `DRAW-29` Pin joined directly to another pin, with no wire between them
+//! `DRAW-29` Pin joined directly to another pin without a wire
 
+use super::near::{Index, TiedPin};
 use super::{PIN_LEAD, at, location, nm, sheet_subject};
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_analysis::scene::{PinRef, Scene};
+use erc_analysis::scene::PinRef;
 use erc_model::Pt;
 use erc_model::geometry::DrawnPin;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Draw29;
 
@@ -21,12 +22,14 @@ static META: CheckMeta = CheckMeta {
     params: &[PIN_LEAD],
 };
 
-/// A part's pins, power symbols left out: a power symbol sits on a pin by design
-fn part_pins<'s>(scene: &'s Scene) -> Vec<(PinRef, &'s DrawnPin)> {
-    let g = scene.geometry;
-    scene
-        .pins()
-        .filter(|(r, _)| !g.symbols[r.symbol].power)
+/// The parts' pins that end at one of the points, in the sheet's order, power symbols left out: a power symbol sits
+/// on a pin by design
+fn part_pins<'s>(scene: &Index<'s, '_>, at: [Pt; 2]) -> BTreeMap<PinRef, &'s DrawnPin> {
+    let symbols = &scene.scene().geometry.symbols;
+    let ending = at.into_iter().flat_map(|p| scene.pins_at(p));
+    let of_part = ending.filter(|p| !symbols[p.pin.symbol].power);
+    of_part
+        .map(|TiedPin { pin, .. }| (pin, &symbols[pin.symbol].pins[pin.pin]))
         .collect()
 }
 
@@ -41,21 +44,22 @@ impl Check for Draw29 {
         let mut out = Vec::new();
         for scene in cx.scenes() {
             let sheet = sheet_subject(cx, scene);
-            let pins = part_pins(scene);
+            let scene = &Index::new(scene);
+            let symbols = &scene.geometry.symbols;
             let mut seen: BTreeSet<(PinRef, PinRef)> = BTreeSet::new();
-            for (ra, a) in &pins {
+            for (ra, a) in scene.pins().filter(|(r, _)| !symbols[r.symbol].power) {
                 let end: Pt = scene.run_end(a.at, a.outward);
-                for (rb, b) in &pins {
+                for (rb, b) in part_pins(scene, [a.at, end]) {
                     let gap = (end.x - a.at.x).abs() + (end.y - a.at.y).abs();
                     let touching = a.at == b.at;
                     let short = gap > 0 && gap < lead && end == b.at;
                     if ra.symbol == rb.symbol || !(touching || short) {
                         continue;
                     }
-                    if !seen.insert((*ra.min(rb), *ra.max(rb))) {
+                    if !seen.insert((ra.min(rb), ra.max(rb))) {
                         continue;
                     }
-                    let (Some(ia), Some(ib)) = (scene.pin_item(*ra), scene.pin_item(*rb)) else {
+                    let (Some(ia), Some(ib)) = (scene.pin_item(ra), scene.pin_item(rb)) else {
                         continue;
                     };
                     let how = if touching {

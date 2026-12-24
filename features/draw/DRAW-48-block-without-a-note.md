@@ -1,6 +1,6 @@
 ---
 id: DRAW-48
-title: Block without a note
+title: Functional block with no note on its sheet
 status: done
 summary: Block (parts sharing a `Block` field) with no note on its sheet.
 ---

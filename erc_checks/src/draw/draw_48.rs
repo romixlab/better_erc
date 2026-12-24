@@ -1,4 +1,4 @@
-//! `DRAW-48` Functional block (parts sharing a `Block` field) with no note beside it
+//! `DRAW-48` Functional block with no note on its sheet
 
 use super::block::{Block, blocks, finding, is_cost};
 use super::{HEADING_SIZE, nm};

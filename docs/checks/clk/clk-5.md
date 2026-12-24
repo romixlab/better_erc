@@ -1,4 +1,4 @@
-# `CLK-5` No pull-up on a reset_n input
+# `CLK-5` No pull-up on a reset input
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `DRAW-18` Sheet too dense to read at its paper size: split it
+# `DRAW-18` Sheet too dense to read at its paper size
 
 <!-- berc:facts (written by `just book`) -->
 

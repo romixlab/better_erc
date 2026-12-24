@@ -1,4 +1,4 @@
-//! `LIB-15` Symbol with no power pins at all (hidden, or forgotten)
+//! `LIB-15` Symbol without power pins
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

@@ -1,8 +1,8 @@
 ---
 id: LAY-24
-title: Fab notes without stackup, impedance targets or IPC-356 netlist
+title: Fab notes without stackup, impedance or IPC-356 netlist
 status: wip
-summary: Fab notes without stackup, impedance targets or IPC-356 netlist.
+summary: Fab notes without stackup, impedance or IPC-356 netlist.
 code:
   - erc_checks/src/lay/lay_24.rs
 ---

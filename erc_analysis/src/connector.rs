@@ -154,6 +154,7 @@ mod tests {
             net: None,
             no_connect: false,
             alt: None,
+            function: None,
         }
     }
 

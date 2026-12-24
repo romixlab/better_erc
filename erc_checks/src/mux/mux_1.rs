@@ -1,4 +1,4 @@
-//! `MUX-1` SCL goes to a pin named SCL, MISO to MISO etc
+//! `MUX-1` Bus signal on a pin named for another signal
 
 use crate::meta::*;
 use crate::{Ctx, Finding};
@@ -19,12 +19,13 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
-/// Every name a pin answers to: its own, the alternate chosen, the symbol's alternates
+/// Every name a pin answers to: its own, the alternate chosen, the symbol's alternates; for a pin whose function the
+/// project file states, that function alone
 pub(crate) fn pin_names(b: &Board, pin: PinId) -> Vec<&str> {
     let p = b.pin(pin);
-    let mut names = vec![p.name.as_str()];
-    names.extend(p.alt.as_deref());
-    if let Some(sym) = b.part(p.part).symbol.map(|s| &b.symbols[s.index()])
+    let mut names: Vec<&str> = p.function_texts().collect();
+    if p.function.is_none()
+        && let Some(sym) = b.part(p.part).symbol.map(|s| &b.symbols[s.index()])
         && let Some(def) = sym.pins.iter().find(|d| d.number == p.number)
     {
         names.extend(def.alternates.iter().map(|a| a.name.as_str()));

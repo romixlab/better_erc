@@ -1,4 +1,4 @@
-//! `DBG-5` No error flag LEDs when flags aren't routed to IOs
+//! `DBG-5` No LED on an error flag that reaches no IO
 
 use super::named_pins;
 use crate::meta::*;
@@ -135,7 +135,7 @@ fn is_flag(cx: &Ctx, pin: PinId) -> bool {
         return false;
     }
     let named = |words: &[&str]| {
-        words_of(&p.name)
+        words_of(p.function_text())
             .iter()
             .any(|w| words.contains(&w.as_str()))
     };

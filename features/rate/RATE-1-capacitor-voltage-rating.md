@@ -1,6 +1,6 @@
 ---
 id: RATE-1
-title: Capacitor voltage rating
+title: Capacitor voltage rating without margin
 status: done
 summary: MPN voltage rating of a capacitor against the derated working value.
 code:

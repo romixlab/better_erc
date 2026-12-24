@@ -1,6 +1,6 @@
 ---
 id: LVL-7
-title: Several supplies without bank data
+title: Part with several power rails and no banks defined
 status: done
 summary: Part with power-input pins on several rails and no bank data.
 code:

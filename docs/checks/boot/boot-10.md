@@ -1,4 +1,4 @@
-# `BOOT-10` FPGA configuration pins floating or without the required pulls
+# `BOOT-10` FPGA configuration pin floating or without its pull
 
 <!-- berc:facts (written by `just book`) -->
 
@@ -25,7 +25,7 @@
 | Lattice ECP5 | CFGMDN[2:0] need a pull-down of 500 Ω or less for a low |
 | Lattice iCE40 | CRESET_B needs a pull-up when nothing drives it |
 
-**Why it matters.** FPGA configuration is a handshake on open-drain and weakly pulled pins. The CFGMDN pins of an ECP5 have weak internal pull-ups, so a low needs an external pull-down under 500 Ω. CRESET_B of an iCE40 has no internal pull-up at all. CDONE of a T8 is an open drain, and the FPGA enters user mode only once it reads high. Missing pulls give an FPGA that configures on the bench and not in the cold, or a DONE that never reaches the level a supervisor waits for.
+**Why it matters.** FPGA configuration is a handshake on open-drain and weakly pulled pins. The CFGMDN pins of an ECP5 have weak internal pull-ups, so a low needs an external pull-down under 500 Ω. CRESET_B of an iCE40 has no internal pull-up at all. CDONE of a T8 is an open drain, and the FPGA enters user mode only once it reads high. Missing pulls give an FPGA that configures on the bench and not in the cold, or a DONE that never reaches the level a supervisor waits for. Other FPGAs have the same kinds of pins under other names: the mode selects MSEL or CFG, nCONFIG or PROGRAM_B, nSTATUS or INIT_B, CONF_DONE or DONE, PUDC_B, nCE and nCEO.
 
 **Example.** An ECP5 board has CFGMDN0 and CFGMDN2 at ground through 10 kΩ. Against the internal pull-ups the pins can read high, and the FPGA does not start from its SPI flash.
 

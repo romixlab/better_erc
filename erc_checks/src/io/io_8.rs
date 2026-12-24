@@ -1,4 +1,4 @@
-//! `IO-8` Mention a needed pull-up or down where it applies, e.g. buttons
+//! `IO-8` Pull-up or pull-down missing where one is needed
 
 use super::{button_sides, net_pulls, switches, switches_resistor};
 use crate::meta::*;
@@ -77,7 +77,7 @@ impl Check for Io8 {
                     p.etype.get(),
                     Some(EcadPinType::OpenCollector | EcadPinType::OpenEmitter)
                 );
-                let named = functions(&p.name).iter().any(|f| {
+                let named = functions(p.function_text()).iter().any(|f| {
                     f.function.is_flag()
                         || matches!(f.function, PinFunction::I2cScl | PinFunction::I2cSda)
                 });

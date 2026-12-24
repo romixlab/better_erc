@@ -1,4 +1,4 @@
-# `BOOT-11` Strapping pin that settles only after the reset releases
+# `BOOT-11` Strapping pin settles only after the reset releases
 
 <!-- berc:facts (written by `just book`) -->
 

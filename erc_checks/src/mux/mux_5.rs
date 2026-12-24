@@ -1,4 +1,4 @@
-//! `MUX-5` Debug pins (SWDIO, SWCLK, JTAG) reused as GPIO
+//! `MUX-5` Debug pins reused as GPIO
 
 use super::mux_pins::{reached, shown};
 use crate::dbg::debug_pins::{DebugLine, DebugPort};
@@ -128,7 +128,7 @@ fn is_port(cx: &Ctx, pin: PinId) -> bool {
 /// The alternate chosen in the schematic is a signal of another peripheral (`USART2_TX` on SWCLK)
 fn other_alternate(cx: &Ctx, pin: PinId, net: NetId) -> Option<Taken> {
     let b = cx.board();
-    let alt = b.pin(pin).alt.as_deref()?;
+    let alt = b.pin(pin).chosen_alt()?;
     let debug = functions(alt).iter().any(|f| f.function.is_debug());
     if debug || net_degree(b, net) < 2 {
         return None;
@@ -175,7 +175,7 @@ fn load(cx: &Ctx, pin: PinId, net: NetId) -> Option<Taken> {
             let works = if class.is_transistor() {
                 matches!(what.value, PinUse::Gate | PinUse::Base)
             } else {
-                class.is_ic() && (is_control(what.value) || on_bus(&b.pin(p).name))
+                class.is_ic() && (is_control(what.value) || on_bus(b.pin(p).function_text()))
             };
             works.then(|| Taken {
                 text: format!("goes to {}", shown(b, p)),

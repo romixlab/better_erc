@@ -1,4 +1,4 @@
-# `RAIL-20` Reference input without its own decoupling, or from a noisy rail
+# `RAIL-20` Reference input without decoupling, or from a noisy rail
 
 <!-- berc:facts (written by `just book`) -->
 

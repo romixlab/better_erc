@@ -1,4 +1,4 @@
-//! `LAY-8` No fiducials (three global, local ones at fine-pitch parts) on a machine-assembled board
+//! `LAY-8` No fiducials on a machine-assembled board
 
 use super::{NM_PER_MM, SIDES, distance, on_layer, side_name};
 use crate::meta::*;

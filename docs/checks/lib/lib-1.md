@@ -1,4 +1,4 @@
-# `LIB-1` Pin names differ from the same part elsewhere
+# `LIB-1` Symbol pin names differ from the same part elsewhere
 
 <!-- berc:facts (written by `just book`) -->
 

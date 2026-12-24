@@ -1,10 +1,12 @@
 //! A signal wire from a part's pin to the first joint of its net, and the cheapest wire the router finds from that
 //! pin to the rest of the net: read by `DRAW-40`
 
+use super::near::Index;
 use super::wiring::{Away, Wiring, window};
 use draw_check::{End, Route, Score, Segment};
-use erc_analysis::scene::{PinRef, Scene};
+use erc_analysis::scene::PinRef;
 use erc_model::Pt;
+use erc_model::geometry::Rect;
 
 /// The wires from a pin up to the first point where something else joins them
 pub(super) struct Branch {
@@ -28,7 +30,7 @@ pub(super) struct Better {
 /// The tie's branches with a bend: from each part's pin along wires that nothing else meets, to the first junction,
 /// pin, sheet pin, fork or T, at a wire's end or inside it. A pin in the middle of a wire, a pin with two wires, and
 /// a stub that ends at a label or nowhere have none. Two pins wired to each other give one branch, from the first.
-pub(super) fn branches(scene: &Scene, tie: usize) -> Vec<Branch> {
+pub(super) fn branches(scene: &Index, tie: usize) -> Vec<Branch> {
     let g = scene.geometry;
     let t = &scene.ties[tie];
     let pin_at = |p: &PinRef| g.symbols[p.symbol].pins[p.pin].at;
@@ -50,7 +52,7 @@ pub(super) fn branches(scene: &Scene, tie: usize) -> Vec<Branch> {
 }
 
 /// The branch from `pin`, or `None` when it has none
-fn walk(scene: &Scene, tie: usize, pin: PinRef) -> Option<Branch> {
+fn walk(scene: &Index, tie: usize, pin: PinRef) -> Option<Branch> {
     let g = scene.geometry;
     let t = &scene.ties[tie];
     let start = g.symbols[pin.symbol].pins[pin.pin].at;
@@ -59,10 +61,12 @@ fn walk(scene: &Scene, tie: usize, pin: PinRef) -> Option<Branch> {
         .iter()
         .filter(|q| (q.symbol, q.pin) != (pin.symbol, pin.pin))
         .map(|q| g.symbols[q.symbol].pins[q.pin].at);
-    let sheet_pins = g.sheets.iter().flat_map(|s| s.pins.iter().map(|p| p.at));
+    // The walk stays on the tie's wires
+    let wires = t.wires.iter().map(|w| g.wires[*w].bbox());
+    let extent = wires.fold(Rect::of(start, start), Rect::union);
     let stops: Vec<Pt> = pins
-        .chain(sheet_pins)
-        .chain(g.junctions.iter().copied())
+        .chain(scene.sheet_pins_near(extent))
+        .chain(scene.junctions_near(extent))
         .collect();
     if stops.contains(&start) {
         return None;
@@ -138,7 +142,7 @@ fn straight(a: Pt, b: Pt, c: Pt) -> bool {
 /// the branch runs more than `detour_max` times its length, and it takes fewer bends or crossings and no more of
 /// either: a shorter wire alone is no fault
 pub(super) fn better(
-    scene: &Scene,
+    scene: &Index,
     wiring: &Wiring,
     tie: usize,
     b: &Branch,

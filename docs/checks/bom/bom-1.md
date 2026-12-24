@@ -1,4 +1,4 @@
-# `BOM-1` Resistors (or capacitors) with values a step apart that could be one value
+# `BOM-1` Resistor or capacitor values a step apart
 
 <!-- berc:facts (written by `just book`) -->
 

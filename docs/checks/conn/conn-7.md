@@ -1,4 +1,4 @@
-# `CONN-7` Reverse or flipped insertion: a pinout without power shorts
+# `CONN-7` Connector that shorts power when plugged in reversed
 
 <!-- berc:facts (written by `just book`) -->
 

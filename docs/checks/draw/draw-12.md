@@ -1,4 +1,4 @@
-# `DRAW-12` Symbol placed so its inputs face right and its outputs left (pin types as drawn, after rotation and mirror), against the sheet's left-to-right flow
+# `DRAW-12` Symbol drawn against the left-to-right signal flow
 
 <!-- berc:facts (written by `just book`) -->
 

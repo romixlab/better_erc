@@ -1,4 +1,4 @@
-//! `IO-18` Button without a debounce capacitor where the firmware assumes an RC filter
+//! `IO-18` Button without a debounce capacitor
 
 use super::{button_sides, net_pulls, switches};
 use crate::meta::*;
@@ -42,7 +42,7 @@ fn io_pins(cx: &Ctx, nets: &BTreeSet<NetId>) -> Vec<PinId> {
                 p.etype.get(),
                 Some(EcadPinType::Bidirectional | EcadPinType::Input | EcadPinType::TriState)
             );
-            let control = functions(&p.name)
+            let control = functions(p.function_text())
                 .iter()
                 .any(|f| matches!(f.function, PinFunction::Reset | PinFunction::Enable));
             cx.fitted(p.part) && cx.classes().get(p.part).is_programmable() && input && !control

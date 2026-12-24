@@ -1,4 +1,4 @@
-# `RATE-21` Linear regulator dissipation vs its package
+# `RATE-21` Linear regulator dissipation too high for its package
 
 <!-- berc:facts (written by `just book`) -->
 

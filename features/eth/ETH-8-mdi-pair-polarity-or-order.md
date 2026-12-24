@@ -1,8 +1,8 @@
 ---
 id: ETH-8
-title: MDI pair polarity or order against the jack
+title: MDI pair polarity or order wrong at the jack
 status: wip
-summary: MDI pair polarity or pair order against the jack's pinout.
+summary: MDI pair polarity or order wrong at the jack.
 code:
   - erc_checks/src/eth/eth_8.rs
 ---

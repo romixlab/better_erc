@@ -45,6 +45,11 @@
 //!
 //! [parts]
 //! lock = "parts.lock.toml"
+//! [parts.U4.functions]
+//! GPIO0 = "power_good"
+//!
+//! [functions."TPS6213*"]
+//! 7 = { function = "enable", active = "high" }
 //!
 //! [report]
 //! units = "mil"
@@ -70,6 +75,7 @@
 
 pub mod derating;
 pub mod edit;
+pub mod functions;
 pub mod intent;
 mod links;
 mod measure;
@@ -322,6 +328,7 @@ impl ProjectFile {
                 "waiver" => waivers = read_waivers(&mut r, v)?,
                 "parts" => parts = read_parts(&mut r, v, &mut config)?,
                 "internals" => read_internals(&mut r, v, &mut config)?,
+                "functions" => functions::read(&mut r, v, &mut config)?,
                 "links" => links::read(&mut r, v, &mut config)?,
                 power_states::TABLE => {
                     power_states::read(&mut r, v, &mut config.power_states)?;
@@ -669,6 +676,7 @@ fn read_part(
                 });
             }
             "cable" => s.cable = Some(read_cable(r, &p, v)?),
+            "functions" => s.functions = functions::read_pins(r, &p, v)?,
             "rgmii_delay" => s.rgmii_delay = Some(rgmii::read(r, &p, v)?),
             "pins" => {
                 for (n, v) in r.table(&p, v)? {

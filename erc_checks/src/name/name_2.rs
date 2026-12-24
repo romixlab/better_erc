@@ -1,4 +1,4 @@
-//! `NAME-2` Inconsistent naming of differential pairs
+//! `NAME-2` Differential pairs named in several notations
 
 use super::named_nets;
 use crate::meta::*;

@@ -1,4 +1,4 @@
-//! `SER-9` RS-485 bus without termination at both ends
+//! `SER-9` RS-485 termination wrong for the node's place
 
 use super::bus_termination::{Ohms, Termination, buses, doubled, extra, missing, unstated};
 use super::bus_transceiver::{rs485_lines, rs485_transceivers};

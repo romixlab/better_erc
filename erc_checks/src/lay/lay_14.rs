@@ -1,4 +1,4 @@
-//! `LAY-14` Creepage and clearance below the requirement across high voltage and isolation barriers
+//! `LAY-14` Creepage or clearance too small across high voltage
 
 use super::copper::{Area, Copper, Near, bbox, measured_copper, nearest, pours, via_on};
 use super::lay_12::lists;

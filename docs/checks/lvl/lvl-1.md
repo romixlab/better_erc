@@ -1,4 +1,4 @@
-# `LVL-1` Pull-up, divider or other circuitry to a different voltage level
+# `LVL-1` Pull-up or divider to another voltage level
 
 <!-- berc:facts (written by `just book`) -->
 

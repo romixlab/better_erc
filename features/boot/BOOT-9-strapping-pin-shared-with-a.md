@@ -1,8 +1,8 @@
 ---
 id: BOOT-9
-title: Strapping pin shared with a peripheral signal without a series resistor
+title: Strapping pin shared with a signal, no series resistor
 status: wip
-summary: Strapping pin shared with a peripheral signal without a series resistor.
+summary: Strapping pin shared with a signal, no series resistor.
 code:
   - erc_checks/src/boot/boot_9.rs
 ---

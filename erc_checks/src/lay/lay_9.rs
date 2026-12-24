@@ -1,4 +1,4 @@
-//! `LAY-9` No tooling holes or panel rails planned
+//! `LAY-9` No tooling holes or panel rails
 
 use super::lay_8;
 use super::{NM_PER_MM, on_layer};

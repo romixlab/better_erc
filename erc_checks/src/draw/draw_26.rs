@@ -1,4 +1,4 @@
-//! `DRAW-26` Sheet with calculated parts and no note that gives a calculation or a reason
+//! `DRAW-26` Calculated part without a note that gives the calculation
 
 use super::block::is_cost;
 use super::draw_50::note_id;

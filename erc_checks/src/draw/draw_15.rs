@@ -1,4 +1,4 @@
-//! `DRAW-15` Decoupling capacitors drawn far from the supply pins of their rail, or on a sheet without one
+//! `DRAW-15` Decoupling capacitor drawn far from its power pin
 
 use super::drawn_nets::drawn_pins;
 use super::links::{Placed, placed};

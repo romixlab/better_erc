@@ -1,8 +1,8 @@
 ---
 id: PAS-35
-title: "Ferrite bead feeding a low-ESR ceramic-only load: undamped resonance"
+title: Ferrite bead and low-ESR ceramics resonate undamped
 status: wip
-summary: "Ferrite bead feeding a low-ESR ceramic-only load: undamped resonance."
+summary: Ferrite bead and low-ESR ceramics resonate undamped.
 code:
   - erc_checks/src/pas/pas_35.rs
 ---

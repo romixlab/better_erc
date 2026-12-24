@@ -1,8 +1,8 @@
 ---
 id: LAY-25
-title: Hot parts next to sensitive ones
+title: Hot part next to a sensitive one
 status: wip
-summary: Hot parts next to oscillators, references, ADCs or temperature sensors.
+summary: Hot part next to a sensitive one.
 code:
   - erc_checks/src/lay/lay_25.rs
 ---

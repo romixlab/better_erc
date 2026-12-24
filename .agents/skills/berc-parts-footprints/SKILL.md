@@ -85,9 +85,9 @@ berc fields sync [OPTIONS] [PROJECT]
 - `--write`: Edit the .kicad_sch files in place; without it nothing is written
 - `--set <NAME=VALUE>`: A setting over its default, repeatable: `drawing.fields.rating_rounding_max=0.5`, or one for placing new fields (`drawing.fields.pitch=2.54`)
 
-Exit codes: 0 planned (or written), 2 usage, read or write error, no parts.lock.toml; nothing is written when any file fails to edit.
+Exit codes: 0 planned (or written), 2 usage, read or write error, no parts.lock.toml; nothing is written when any file fails to edit or is open in KiCad.
 
-Close the schematic in KiCad before --write. Run `berc parts refresh` first.
+Close the schematic in KiCad before --write: a sheet that KiCad has open, by its own lock file or that of the root schematic, is refused. Run `berc parts refresh` first.
 
 ```sh
 berc fields sync
@@ -147,7 +147,7 @@ berc fp accept [OPTIONS] <REFERENCES|--hash <HASH>> [PROJECT]
 - `--footprint-id <LIB:NAME>`: The `Lib:Name` of the footprint --hash names, for display
 - `--mpn <MPN>`: Cover this MPN alone (one part), repeatable
 - `--family-of <MPN>`: Cover this MPN's family (its scheme and package segments), repeatable
-- `--footprint <LIB:NAME>`: Also set the symbol's Footprint to this (`Lib:Name`), in its library and every schematic copy: offered by `berc fp check` as the placed footprint, when it differs from what the symbol itself names
+- `--footprint <LIB:NAME>`: Also set the symbol's Footprint to this (`Lib:Name`), in its library and every schematic copy: offered by `berc fp check` as the placed footprint, when it differs from what the symbol itself names. Nothing is recorded or written while KiCad has one of these files open
 - `--doc <NO@REV>`: The datasheet's document number and revision, `DS30154@Rev16`
 - `--pdf <b3:HEX>`: The datasheet PDF by the document library's content hash: `b3:` and its blake3 hex
 - `--page <N>`: The datasheet page the land pattern is on, 1-based

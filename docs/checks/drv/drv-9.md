@@ -1,4 +1,4 @@
-# `DRV-9` Relays without flyback diode
+# `DRV-9` Relay without a flyback diode
 
 <!-- berc:facts (written by `just book`) -->
 

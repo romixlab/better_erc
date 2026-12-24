@@ -5,7 +5,9 @@ use crate::lookup::NetPower;
 use crate::workspace::ItemRef;
 use erc_analysis::supply::part_rails;
 use erc_checks::{Confidence, Severity};
-use erc_model::{EcadPinType, PartClass, PartId, PinId, Subject, natural_cmp};
+use erc_model::{
+    EcadPinType, Fact, PartClass, PartId, PinId, StatedFunction, Subject, natural_cmp,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -65,6 +67,8 @@ pub struct PartPin {
     pub name: Option<String>,
     /// The alternate function chosen in the schematic
     pub alt: Option<String>,
+    /// The function the project file states for it, with the key that does
+    pub stated: Option<Fact<StatedFunction>>,
     pub etype: Option<EcadPinType>,
     pub no_connect: bool,
     /// The net it is on, over every board
@@ -219,6 +223,7 @@ impl On<'_> {
             number: pin.number.clone(),
             name: stated(&pin.name),
             alt: pin.alt.clone(),
+            stated: pin.function.clone(),
             etype: pin.etype.get().copied(),
             no_connect: pin.no_connect,
             net: pin.net.map(|n| self.net(n)),

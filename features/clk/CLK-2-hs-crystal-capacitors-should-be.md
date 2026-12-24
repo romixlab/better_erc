@@ -1,8 +1,8 @@
 ---
 id: CLK-2
-title: HS crystal capacitors should be high frequency rated
+title: HS crystal capacitor not high-frequency rated
 status: done
-summary: HS crystal capacitors should be high frequency rated.
+summary: HS crystal capacitor not high-frequency rated.
 code:
   - erc_checks/src/clk/clk_2.rs
 ---

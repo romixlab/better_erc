@@ -1,4 +1,4 @@
-# `DEC-6` Bulk capacitance on a rail below what its regulator or load needs
+# `DEC-6` Bulk capacitance on a rail below what it needs
 
 <!-- berc:facts (written by `just book`) -->
 

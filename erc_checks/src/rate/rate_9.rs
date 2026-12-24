@@ -1,4 +1,4 @@
-//! `RATE-9` Resistor voltage rating
+//! `RATE-9` Resistor voltage above its rating
 
 use super::{Stress, judge_minimum, judge_rating};
 use crate::component;
