@@ -20,6 +20,6 @@ pub use document::{Document, Refusal};
 pub use history::{History, STEPS_MAX};
 pub use hit::{Hit, HitTest, Target};
 pub use kicad::KicadSheet;
-pub use operation::{Addition, Cutting, FieldSpot, ItemId, Operation};
+pub use operation::{Addition, Cutting, ItemId, Operation};
 pub use snap::{Grid, NoSnaps, SnapKind, SnapPoint, SnapSource, snap};
 pub use tool::{Effect, Event, Key, Modifiers, Pointer, Preview, Surroundings, Tool};

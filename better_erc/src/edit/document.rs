@@ -30,6 +30,8 @@ pub enum Refusal {
         /// Who has it open, when the lock says
         owner: Option<String>,
     },
+    /// The file is not as it was last read or written here
+    Changed { file: PathBuf },
     /// The file could not be read or written
     Io {
         file: PathBuf,
@@ -61,6 +63,11 @@ impl fmt::Display for Refusal {
                     file.display()
                 )
             }
+            Refusal::Changed { file } => write!(
+                f,
+                "{} was changed by another program: try again when it has been read again",
+                file.display()
+            ),
             Refusal::Io { file, error } => write!(f, "{}: {error}", file.display()),
             Refusal::Edit { file, error } => write!(f, "{}: {error}", file.display()),
         }

@@ -84,6 +84,8 @@ pub enum Effect {
 pub struct Preview {
     /// Items shown moved by this much
     pub moved: Vec<(ItemId, Pt)>,
+    /// Fields shown moved by this much, by their symbol and name; the symbol stays
+    pub moved_fields: Vec<(ItemId, String, Pt)>,
     /// New wires
     pub wires: Vec<Segment>,
     /// New texts, each with its connection point

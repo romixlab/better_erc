@@ -48,8 +48,8 @@ impl Grid {
 
 /// Knows the places of a sheet that things can be connected to
 pub trait SnapSource {
-    /// The places no farther than `reach` nanometres from a point, in any order. For a wire it is the place on it that
-    /// is nearest to `at`.
+    /// The places no farther than `reach` nanometres from a point, in any order. A wire within reach gives the point
+    /// of the grid on it that is nearest to `at`, which may be farther away.
     fn near(&self, at: Pt, reach: i64) -> Vec<SnapPoint>;
 }
 

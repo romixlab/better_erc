@@ -2,24 +2,24 @@
 
 use erc_model::LabelKind;
 use erc_model::Pt;
-use erc_model::geometry::{Dir, HAlign};
+use erc_model::geometry::Dir;
 use std::fmt;
 
 /// An item of a schematic file by the UUID the file gives it
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ItemId(pub String);
 
+impl ItemId {
+    /// A new UUID, for an item that is added
+    pub fn random() -> ItemId {
+        ItemId(uuid::Uuid::new_v4().to_string())
+    }
+}
+
 impl fmt::Display for ItemId {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.0)
     }
-}
-
-/// Where a field is drawn: upright, vertically centred on `at`
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct FieldSpot {
-    pub at: Pt,
-    pub halign: HAlign,
 }
 
 /// Something new on a sheet. The one who adds it chooses its UUID, so that an undo and a redo give the same file.
@@ -39,12 +39,19 @@ pub enum Addition {
         /// The way the text goes from it
         runs: Dir,
     },
+    /// Joins the wires at a place: a wire that ends on the middle of another connects only with one
+    Junction {
+        id: ItemId,
+        at: Pt,
+    },
 }
 
 impl Addition {
     pub fn id(&self) -> &ItemId {
         match self {
-            Addition::Wire { id, .. } | Addition::Label { id, .. } => id,
+            Addition::Wire { id, .. }
+            | Addition::Label { id, .. }
+            | Addition::Junction { id, .. } => id,
         }
     }
 }
@@ -72,7 +79,7 @@ pub enum Operation {
         symbol: ItemId,
         /// `Reference`, `Value`, `Power`
         field: String,
-        to: FieldSpot,
+        by: Pt,
     },
     /// Writes the text of a field of a symbol
     SetField {
@@ -97,7 +104,8 @@ impl Operation {
             Operation::Remove(items) => items.is_empty(),
             Operation::PutBack(items) => items.is_empty(),
             Operation::Batch(all) => all.iter().all(Operation::is_empty),
-            Operation::MoveField { .. } | Operation::SetField { .. } => false,
+            Operation::MoveField { by, .. } => *by == Pt::new(0, 0),
+            Operation::SetField { .. } => false,
         }
     }
 }

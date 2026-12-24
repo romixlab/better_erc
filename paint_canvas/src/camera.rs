@@ -69,6 +69,18 @@ impl Canvas {
         self.is_fitted = false;
     }
 
+    /// Whether all of a box of the drawing is on the canvas. `bounds` is the whole drawing, `size` the canvas's on
+    /// the screen.
+    pub fn shows(&self, target: kurbo::Rect, bounds: kurbo::Rect, size: Vec2) -> bool {
+        // A fitted canvas takes its place only when it looks, which it may not have done yet
+        let (centre, zoom) = match self.is_fitted && bounds.area() > 0.0 {
+            true => (bounds.center(), self.zoom_for(bounds, size)),
+            false => (self.centre, self.zoom),
+        };
+        let half = kurbo::Vec2::new(size.x.into(), size.y.into()) * (self.unit / zoom / 2.0);
+        kurbo::Rect::from_points(centre - half, centre + half).contains_rect(target)
+    }
+
     /// Moves the camera by what the person did to `response`, and looks. `bounds` is the whole drawing.
     pub fn look(
         &mut self,
@@ -297,5 +309,19 @@ mod tests {
         canvas.reveal(large, size);
         let sight = sight(&canvas);
         assert!(sight.rect.contains_rect(sight.rect_to_screen(large)));
+    }
+
+    #[test]
+    fn a_box_shows_when_all_of_it_is_on_the_canvas() {
+        let mut canvas = canvas();
+        let size = vec2(1000.0, 700.0);
+        let corner = kurbo::Rect::new(0.0, 0.0, 9000.0, 9000.0);
+        assert!(canvas.shows(corner, PAPER, size), "a new canvas is fitted");
+        assert!(!canvas.shows(corner - kurbo::Vec2::new(1e6, 0.0), PAPER, size));
+        canvas.reveal(corner + kurbo::Vec2::new(1e6, 0.0), size);
+        assert!(!canvas.shows(corner, PAPER, size));
+        // Half of it is beyond the edge
+        canvas.reveal(corner + kurbo::Vec2::new(500_000.0, 0.0), size);
+        assert!(!canvas.shows(corner, PAPER, size));
     }
 }
