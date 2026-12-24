@@ -37,13 +37,11 @@ pub use query::SheetsQuery;
 
 use crate::draw;
 use crate::session::{Request, Session, ViewScope};
+use better_erc::workspace::Scope;
 use better_erc::workspace::query::SheetTree;
-use better_erc::workspace::{ItemRef, Scope};
 use canvas::Canvas;
 use inks::Inks;
 use scene::SceneQuery;
-use std::collections::BTreeSet;
-use std::sync::Arc;
 use ve_app::prelude::*;
 use ve_theme::props::notice;
 use ve_theme::{EmptyState, Tone, UiExt};
@@ -58,9 +56,10 @@ pub struct SheetsView {
     scope: ViewScope,
     #[serde(skip)]
     canvas: Canvas,
-    /// The selection that needs no other sheet: made here, or its sheet is already open
+    /// [`Focus::selected`](crate::session::Focus::selected) of the selection that needs no other sheet: made here, or a
+    /// sheet of it was opened
     #[serde(skip)]
-    settled: Arc<BTreeSet<ItemRef>>,
+    settled: u64,
 }
 
 #[typetag::serde(name = "sheets")]
@@ -105,7 +104,7 @@ impl Widget for SheetsView {
         let is_own = out.iter().any(is_own);
         session.apply(out);
         if is_own {
-            self.settled = session.focus().selection;
+            self.settled = session.focus().selected;
         }
     }
 
@@ -127,21 +126,25 @@ impl SheetsView {
         (scope, trees): (&Scope, &[SheetTree]),
         out: &mut Vec<Request>,
     ) {
-        let selection = session.focus().selection;
-        if self.settled == selection {
+        let selected = session.focus().selected;
+        if self.settled == selected {
             return;
         }
         let showing = tree_marks::showing(session, scope);
-        if showing.pending {
+        // After an error the value is an older answer
+        if showing.pending || showing.error.is_some() {
             return;
         }
-        self.settled = selection;
         let Some(showing) = showing.value else {
             return;
         };
         let chosen = session.filters(scope).sheets;
         let current = query::shown(trees, chosen.as_ref());
-        if let Some(sheet) = query::to_open(trees, current, &showing) {
+        // With no sheet of it here it stays open: the boards of another scope can have one
+        if current.is_some_and(|c| showing.contains(&c.sheet.item)) {
+            self.settled = selected;
+        } else if let Some(sheet) = query::to_open(trees, current, &showing) {
+            self.settled = selected;
             out.push(Request::Filter(
                 scope.clone(),
                 SheetsFilter(sheet.clone()).into(),

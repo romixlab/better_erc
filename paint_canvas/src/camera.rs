@@ -58,11 +58,11 @@ impl Canvas {
         self.is_fitted = true;
     }
 
-    /// Brings a box of the drawing into the middle, at the zoom it is at or smaller when the box needs it. `size` is
-    /// the canvas's on the screen.
-    pub fn reveal(&mut self, target: kurbo::Rect, size: Vec2) {
-        self.zoom = self
-            .zoom
+    /// Brings a box of the drawing into the middle, at the zoom it is at or smaller when the box needs it. `bounds` is
+    /// the whole drawing, `size` the canvas's on the screen.
+    pub fn reveal(&mut self, target: kurbo::Rect, bounds: kurbo::Rect, size: Vec2) {
+        let (_, zoom) = self.place(bounds, size);
+        self.zoom = zoom
             .min(self.zoom_for(target, size))
             .max(*self.zooms.start());
         self.centre = target.center();
@@ -72,11 +72,7 @@ impl Canvas {
     /// Whether all of a box of the drawing is on the canvas. `bounds` is the whole drawing, `size` the canvas's on
     /// the screen.
     pub fn shows(&self, target: kurbo::Rect, bounds: kurbo::Rect, size: Vec2) -> bool {
-        // A fitted canvas takes its place only when it looks, which it may not have done yet
-        let (centre, zoom) = match self.is_fitted && bounds.area() > 0.0 {
-            true => (bounds.center(), self.zoom_for(bounds, size)),
-            false => (self.centre, self.zoom),
-        };
+        let (centre, zoom) = self.place(bounds, size);
         let half = kurbo::Vec2::new(size.x.into(), size.y.into()) * (self.unit / zoom / 2.0);
         kurbo::Rect::from_points(centre - half, centre + half).contains_rect(target)
     }
@@ -99,10 +95,7 @@ impl Canvas {
             self.centre -= kurbo::Vec2::new(by.x.into(), by.y.into()) * self.points();
             self.is_fitted = false;
         }
-        if self.is_fitted && bounds.area() > 0.0 {
-            self.zoom = self.zoom_for(bounds, rect.size());
-            self.centre = bounds.center();
-        }
+        (self.centre, self.zoom) = self.place(bounds, rect.size());
         let sight = Sight {
             id: response.id,
             rect,
@@ -135,6 +128,15 @@ impl Canvas {
         self.zoom = (self.zoom * factor).clamp(*self.zooms.start(), *self.zooms.end());
         self.centre = fixed - at * self.points();
         self.is_fitted = false;
+    }
+
+    /// The centre and the zoom on a canvas of this size. A fitted canvas keeps its own only when it looks, which it may
+    /// not have done yet, or not at this size.
+    fn place(&self, bounds: kurbo::Rect, size: Vec2) -> (Point, f64) {
+        match self.is_fitted && bounds.area() > 0.0 {
+            true => (bounds.center(), self.zoom_for(bounds, size)),
+            false => (self.centre, self.zoom),
+        }
     }
 
     /// World units in a screen point now
@@ -258,11 +260,13 @@ mod tests {
     }
 
     const PAPER: kurbo::Rect = kurbo::Rect::new(0.0, 0.0, 297_000.0, 210_000.0);
+    /// Fits a canvas of 1000 by 700 points at zoom 1
+    const WIDE: kurbo::Rect = kurbo::Rect::new(0.0, 0.0, 952_000.0, 652_000.0);
 
     #[test]
     fn a_place_goes_to_the_screen_and_back() {
         let mut canvas = canvas();
-        canvas.reveal(PAPER, vec2(1000.0, 700.0));
+        canvas.reveal(PAPER, PAPER, vec2(1000.0, 700.0));
         let sight = sight(&canvas);
         let place = Point::new(81_280.0, 50_800.0);
         let back = sight.to_world(sight.to_screen(place));
@@ -303,12 +307,29 @@ mod tests {
     fn a_reveal_shows_the_box_and_does_not_zoom_in() {
         let mut canvas = canvas();
         let size = vec2(1000.0, 700.0);
-        canvas.reveal(kurbo::Rect::new(5000.0, 5000.0, 6000.0, 6000.0), size);
+        let small = kurbo::Rect::new(5000.0, 5000.0, 6000.0, 6000.0);
+        canvas.reveal(small, WIDE, size);
         assert_eq!(canvas.zoom(), 1.0);
         let large = PAPER.scale_from_origin(10.0);
-        canvas.reveal(large, size);
+        canvas.reveal(large, WIDE, size);
         let sight = sight(&canvas);
         assert!(sight.rect.contains_rect(sight.rect_to_screen(large)));
+    }
+
+    #[test]
+    fn a_reveal_on_a_fitted_canvas_starts_from_the_fitted_zoom() {
+        let size = vec2(1000.0, 700.0);
+        let drawing = WIDE.scale_from_origin(4.0);
+        let beside = kurbo::Rect::new(-9000.0, 0.0, -8000.0, 1000.0);
+        let mut canvas = canvas();
+        // It has not looked yet
+        canvas.reveal(beside, drawing, size);
+        assert_eq!(canvas.zoom(), 0.25);
+        assert!(canvas.shows(beside, drawing, size));
+        // It looked at another size: half as large, it fits at half the zoom or less
+        canvas.fit();
+        canvas.reveal(beside, drawing, size / 2.0);
+        assert!(canvas.zoom() < 0.125);
     }
 
     #[test]
@@ -318,10 +339,10 @@ mod tests {
         let corner = kurbo::Rect::new(0.0, 0.0, 9000.0, 9000.0);
         assert!(canvas.shows(corner, PAPER, size), "a new canvas is fitted");
         assert!(!canvas.shows(corner - kurbo::Vec2::new(1e6, 0.0), PAPER, size));
-        canvas.reveal(corner + kurbo::Vec2::new(1e6, 0.0), size);
+        canvas.reveal(corner + kurbo::Vec2::new(1e6, 0.0), WIDE, size);
         assert!(!canvas.shows(corner, PAPER, size));
         // Half of it is beyond the edge
-        canvas.reveal(corner + kurbo::Vec2::new(500_000.0, 0.0), size);
+        canvas.reveal(corner + kurbo::Vec2::new(500_000.0, 0.0), WIDE, size);
         assert!(!canvas.shows(corner, PAPER, size));
     }
 }

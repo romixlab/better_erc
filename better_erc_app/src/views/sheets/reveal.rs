@@ -8,13 +8,12 @@ use egui::Vec2;
 use paint_canvas::Canvas;
 use paint_list::kurbo::Rect;
 use std::collections::BTreeSet;
-use std::sync::Arc;
 
 /// Remembers which selection the canvas has already gone to
 #[derive(Debug, Default)]
 pub(super) struct Reveal {
-    /// The selection of the last frame
-    selection: Arc<BTreeSet<ItemRef>>,
+    /// [`Focus::selected`] of the last frame
+    selected: u64,
     /// The sheets that went to it already, or that it was made on: each goes once, when it first shows
     done: BTreeSet<ItemRef>,
     /// The sheet of the last frame, where a selection of the canvas's own was made
@@ -32,8 +31,8 @@ impl Reveal {
         (scene, focus): (&SheetScene, &Focus),
     ) {
         let is_own = std::mem::take(&mut self.is_own);
-        if self.selection != focus.selection {
-            self.selection = Arc::clone(&focus.selection);
+        if self.selected != focus.selected {
+            self.selected = focus.selected;
             self.done.clear();
             if is_own {
                 self.done.extend(self.shown.take());
@@ -50,7 +49,7 @@ impl Reveal {
         if let Some(target) = selected(scene, focus)
             && !canvas.shows(target, scene.bounds(), size)
         {
-            canvas.reveal(target, size);
+            canvas.reveal(target, scene.bounds(), size);
         }
     }
 
@@ -72,13 +71,15 @@ mod tests {
     use super::*;
     use crate::views::sheets::support::{REPEATED, scene};
     use better_erc::analysis::scene::ItemKind;
+    use std::sync::Arc;
 
     const SIZE: Vec2 = Vec2::new(800.0, 600.0);
 
     /// A canvas that looks at a place beside the paper
     fn astray() -> Canvas {
         let mut canvas = Canvas::new(264_583.0, 0.02..=40.0);
-        canvas.reveal(Rect::new(-9e9, -9e9, -8.99e9, -8.99e9), SIZE);
+        let beside = Rect::new(-9e9, -9e9, -8.99e9, -8.99e9);
+        canvas.reveal(beside, Rect::new(0.0, 0.0, 1e9, 1e9), SIZE);
         canvas
     }
 
@@ -92,10 +93,14 @@ mod tests {
             i.kind == ItemKind::Power && i.name == "GND"
         };
         let ground = items.iter().find(is_ground).expect("the sheet has a GND");
-        let focus = Focus {
-            selection: Arc::new(ground.items.iter().cloned().collect()),
+        let selection = Arc::new(ground.items.iter().cloned().collect());
+        // The net selected for the first time, the second and so on
+        let nth = |selected| Focus {
+            selection: Arc::clone(&selection),
+            selected,
             ..Focus::default()
         };
+        let focus = nth(1);
         let mut reveal = Reveal::default();
         // Whether the sheet has the net in view after a frame on a canvas that did not
         let goes = |reveal: &mut Reveal, on: &SheetScene, focus: &Focus| {
@@ -111,8 +116,8 @@ mod tests {
         assert!(!goes(&mut reveal, there, &focus), "it went twice");
         assert!(!goes(&mut reveal, here, &focus), "its own sheet moved");
 
-        // The same net from another page moves this sheet too
-        assert!(!goes(&mut reveal, here, &Focus::default()));
-        assert!(goes(&mut reveal, here, &focus));
+        // The same net selected again on another page moves this sheet too
+        assert!(goes(&mut reveal, here, &nth(2)));
+        assert!(!goes(&mut reveal, here, &nth(2)), "it went twice");
     }
 }
