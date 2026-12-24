@@ -1,8 +1,8 @@
 //! `berc net` and `berc part`: where a signal goes, and what a part's pins are on (`TOOL-26`); `berc parts list`: the
 //! same for every part of many designs.
 
-use crate::many::Jobs;
-use crate::{ListFormat, complete, error, progress};
+use super::many::Jobs;
+use super::{ListFormat, complete, error, progress};
 use better_erc::CheckError;
 use better_erc::lookup::{self, DesignParts, LookupOptions, PartsReport};
 use clap::ValueHint;

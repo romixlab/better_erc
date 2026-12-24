@@ -950,6 +950,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [TOOL-27 Parts list](features/tool/TOOL-27-parts-list.md): `berc parts list`: every part of one or more designs with its fields and pins, as JSON ([docs/net-lookup.md](docs/net-lookup.md)).
 - ✅ [TOOL-28 Compare two berc versions](features/tool/TOOL-28-compare-two-berc-versions.md): `berc checks compare --against BERC`: findings gone and added per design and check between two berc versions ([docs/development.md](docs/development.md)).
 - ✅ [TOOL-29 Calculations on the command line](features/tool/TOOL-29-berc-calc.md): `berc calc`: what the circuits of a design do in figures with tolerances and sources, as text, JSON or Markdown ([docs/calculations.md](docs/calculations.md)).
+- ✅ [TOOL-30 Agent skills from one source](features/tool/TOOL-30-generated-agent-skills.md): The agent skills in `.agents/skills`, written from the command definitions, the checks and the book ([docs/development.md](docs/development.md)).
 
 ## Code generation (`GEN`)
 

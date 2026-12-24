@@ -328,6 +328,10 @@ impl Availability {
         let board = cx.board();
         let components: Vec<PartId> = cx.components().collect();
         let missing = |why: &str| Availability::Missing { why: why.into() };
+        // Why it is not there, what to do about it and the feature that reads it
+        let lacks = |why: &str, id: &str| Availability::Missing {
+            why: format!("{why}: {}{id}", need.give().unwrap_or_default()),
+        };
         let count = |have: usize, of: usize, what: &str| {
             if of == 0 || have == of {
                 Availability::Available
@@ -384,7 +388,7 @@ impl Availability {
                         "no layout: a schematic PDF carries none (its PCB prints are drawings only)",
                     )
                 } else {
-                    missing("no layout: import the project with its .kicad_pcb")
+                    lacks("no layout", "")
                 }
             }
             Need::Drawing => {
@@ -395,23 +399,19 @@ impl Availability {
                         "no schematic drawing: a Smart PDF gives net labels and ports but no wires or no-connect flags",
                     )
                 } else {
-                    missing(
-                        "no schematic drawing (labels, no-connect flags): import the .kicad_sch, not a netlist",
-                    )
+                    lacks("no schematic drawing (labels, no-connect flags)", "")
                 }
             }
             Need::Geometry => {
                 if board.geometry.is_some() {
                     Availability::Available
                 } else {
-                    missing(
-                        "no drawing geometry: import the .kicad_sch, not a netlist or a PDF (NET-26)",
-                    )
+                    lacks("no drawing geometry", " (NET-26)")
                 }
             }
             Need::ColourTheme => {
                 if cx.themes().is_empty() {
-                    missing("no colour theme: pass KiCad's colors/*.json with --theme")
+                    lacks("no colour theme", "")
                 } else {
                     Availability::Available
                 }
@@ -421,7 +421,7 @@ impl Availability {
                 if files.iter().any(|f| f.ends_with(".kicad_pro")) {
                     Availability::Available
                 } else {
-                    missing("no KiCad project file: import the schematic with its .kicad_pro")
+                    lacks("no KiCad project file", "")
                 }
             }
             Need::Variant => {
@@ -438,9 +438,7 @@ impl Availability {
             }
             Need::MultiBoard => {
                 if design.links.is_empty() {
-                    missing(
-                        "one board only: join boards through connectors in the project file (NET-13)",
-                    )
+                    lacks("one board only", " (NET-13)")
                 } else {
                     Availability::Available
                 }
@@ -448,9 +446,7 @@ impl Availability {
             Need::Rails => {
                 let p = cx.power();
                 if p.rails.is_empty() && p.grounds.is_empty() {
-                    missing(
-                        "no net reads as a rail or ground: name rails `+3V3`, `VDD_1V8`, grounds `GND`, or use power symbols and power pins (NET-5)",
-                    )
+                    lacks("no net reads as a rail or ground", " (NET-5)")
                 } else {
                     Availability::Available
                 }
@@ -460,8 +456,9 @@ impl Availability {
                 if of == 0 {
                     missing("no rails (NET-5)")
                 } else if have == 0 {
-                    missing(
-                        "no rail name carries a voltage (`+3V3`, `VDD_1V8`, `-5V`); set them under `[nets]` in the project file (CFG-2)",
+                    lacks(
+                        "no rail name carries a voltage (`+3V3`, `VDD_1V8`, `-5V`)",
+                        " (CFG-2)",
                     )
                 } else if have == of {
                     Availability::Available
@@ -490,18 +487,14 @@ impl Availability {
                 (have, of) => count(have, of, "a passive role"),
             },
             Need::PassiveTech => match cx.passive_tech().coverage() {
-                (0, _) => missing(
-                    "nothing says what any passive is made of: add MPN fields, or `Dielectric` fields on the capacitors (NET-24)",
-                ),
+                (0, _) => lacks("nothing says what any passive is made of", " (NET-24)"),
                 (have, of) => count(have, of, "a passive technology"),
             },
             Need::PartsLock => {
                 if cx.parts.is_some() {
                     Availability::Available
                 } else {
-                    missing(
-                        "no parts snapshot beside the project: `berc parts refresh` writes parts.lock.toml (CFG-9)",
-                    )
+                    lacks("no parts snapshot beside the project", " (CFG-9)")
                 }
             }
             Need::Libraries => {
@@ -514,8 +507,9 @@ impl Availability {
                         "the libraries of a linked board are not read: check that board by itself",
                     )
                 } else {
-                    missing(
-                        "the KiCad libraries and 3D model files are read only when asked: --set libraries.read=yes, or `read = \"yes\"` under `[libraries]` in the project file",
+                    lacks(
+                        "the KiCad libraries and 3D model files are read only when asked",
+                        "",
                     )
                 }
             }
@@ -553,28 +547,34 @@ impl Availability {
 
 /// Whether the pin model, the vendor's MCU pin data or the part database knows anything of the board
 fn pin_and_part_data(need: Need, cx: &Ctx, components: &[PartId]) -> Availability {
-    let (known, why) = match need {
+    let (known, why, id) = match need {
         Need::PinFunctions => (
             !cx.mcu_pins().pins.is_empty(),
-            "no MCU the vendor pin data covers: give the MCU's full part number in its value or MPN field (NET-12)",
+            "no MCU the vendor pin data covers",
+            "NET-12",
         ),
         Need::PartDb => (
             !cx.part_data().entries.is_empty(),
-            "no part data for a part of this board: describe the part in a TOML file in `parts/` beside the project file (CFG-5)",
+            "no part data for a part of this board",
+            "CFG-5",
         ),
         _ => {
             let (board, pins) = (cx.board(), cx.pins());
             let mut all = components.iter().flat_map(|p| &board.part(*p).pins);
             (
                 all.any(|pin| pins.what(*pin).is_some()),
-                "no pin of a fitted part says what it is for: name the symbols' pins as the datasheet does, or set roles under `[parts.REF.pins]` in the project file (NET-7)",
+                "no pin of a fitted part says what it is for",
+                "NET-7",
             )
         }
     };
     if known {
         Availability::Available
     } else {
-        Availability::Missing { why: why.into() }
+        let give = need.give().unwrap_or_default();
+        Availability::Missing {
+            why: format!("{why}: {give} ({id})"),
+        }
     }
 }
 

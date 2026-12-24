@@ -1,6 +1,6 @@
 [package]
 name = "erc_book"
-description = "Writes the book's check pages: each check's explanation, settings and test schematics with what better_erc finds on them"
+description = "Writes the book's check pages, with what better_erc finds on the test schematics, and the agent skills from the book and the code"
 authors.workspace = true
 edition.workspace = true
 version.workspace = true
@@ -10,5 +10,7 @@ include.workspace = true
 publish = false
 
 [dependencies]
+berc = { path = "../berc" }
+clap = "4.5"
 erc_cases = { path = "../test_schematics/cases" }
 erc_checks = { path = "../erc_checks" }

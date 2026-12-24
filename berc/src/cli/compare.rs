@@ -1,7 +1,7 @@
 //! `berc checks compare`: the findings of another berc version against this one's, over many designs.
 
-use crate::many::Jobs;
-use crate::{ListFormat, VERSION, complete, error, open_options, progress};
+use super::many::Jobs;
+use super::{ListFormat, VERSION, complete, error, open_options, progress};
 use better_erc::diff::findings::{DesignFindings, Findings, FindingsDiff};
 use better_erc::{CheckError, CheckOptions, RunOptions};
 use clap::ValueHint;

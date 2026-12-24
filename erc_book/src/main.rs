@@ -4,10 +4,13 @@
 //! of the test schematics in `docs/assets/schematics` come from `just netlists`. Every test schematic is run once
 //! through the checks, as the spec test runs it, so each page shows what better_erc reports today. In the
 //! catalogue, `docs/checks.md`, it writes each check's status on its index line and the status section's counts.
+//! From the book and the code it then writes the blocks of the agent skills in `.agents/skills` ([`skills`]).
 //!
-//! Usage: `erc_book DOCS [--check]`. `--check` writes nothing and fails when a file would change.
+//! Usage: `erc_book DOCS [--skills] [--check]`. `--skills` does the agent skills alone, which needs no run of the test
+//! schematics. `--check` writes nothing and fails when a file would change.
 
 mod page;
+mod skills;
 mod status;
 
 use erc_cases::{Case, cases, sources};
@@ -22,7 +25,7 @@ use std::path::{Path, PathBuf};
 const NAV_START: &str = "    # berc:checks-nav";
 const NAV_END: &str = "    # berc:checks-nav-end";
 
-const USAGE: &str = "usage: erc_book DOCS [--check]";
+const USAGE: &str = "usage: erc_book DOCS [--skills] [--check]";
 
 fn main() -> std::process::ExitCode {
     match run() {
@@ -37,19 +40,56 @@ fn main() -> std::process::ExitCode {
 fn run() -> Result<(), String> {
     let mut docs = None;
     let mut check = false;
+    let mut skills_only = false;
     for a in std::env::args().skip(1) {
         match a.as_str() {
             "--check" => check = true,
+            "--skills" => skills_only = true,
             _ if docs.is_none() && !a.starts_with('-') => docs = Some(PathBuf::from(a)),
             _ => return Err(USAGE.to_owned()),
         }
     }
     let docs = docs.ok_or(USAGE)?;
+    let root = docs.parent().unwrap_or(Path::new("."));
+    let features = feature_files(&root.join("features"))?;
+    let mut files = skills::files(root, &docs, &features)?;
+    if !skills_only {
+        files.extend(pages(root, &docs, &features)?);
+    }
+    let changed: Vec<(&PathBuf, &String)> = files
+        .iter()
+        .filter(|(p, text)| std::fs::read_to_string(p).ok().as_ref() != Some(*text))
+        .collect();
+    if check {
+        if !changed.is_empty() {
+            let names: Vec<String> = changed
+                .iter()
+                .map(|(p, _)| p.display().to_string())
+                .collect();
+            return Err(format!(
+                "the book's check pages or the agent skills are stale, `just book` writes them again:\n  {}",
+                names.join("\n  ")
+            ));
+        }
+        println!("{} files are current", files.len());
+        return Ok(());
+    }
+    for (path, text) in &changed {
+        std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))?;
+    }
+    println!("{} of {} files written", changed.len(), files.len());
+    Ok(())
+}
+
+/// The check pages, the catalogue and the nav of the book
+fn pages(
+    root: &Path,
+    docs: &Path,
+    features: &[String],
+) -> Result<BTreeMap<PathBuf, String>, String> {
     let runs = run_cases()?;
     let pictures = docs.join("assets/schematics");
-    let root = docs.parent().unwrap_or(Path::new("."));
     let cat = catalogue();
-    let features = feature_files(&root.join("features"))?;
     let sources = Sources {
         registered: erc_checks::meta::registered()
             .iter()
@@ -84,43 +124,23 @@ fn run() -> Result<(), String> {
     }
     let config = root.join("zensical.toml");
     files.insert(config.clone(), nav(&config)?);
-    let changed: Vec<(&PathBuf, &String)> = files
-        .iter()
-        .filter(|(p, text)| std::fs::read_to_string(p).ok().as_ref() != Some(*text))
-        .collect();
-    if check {
-        if !changed.is_empty() {
-            let names: Vec<String> = changed
-                .iter()
-                .map(|(p, _)| p.display().to_string())
-                .collect();
-            return Err(format!(
-                "the book's check pages are stale, `just book` writes them again:\n  {}",
-                names.join("\n  ")
-            ));
-        }
-        println!("{} check pages are current", cat.entries.len());
-        return Ok(());
-    }
-    for (path, text) in &changed {
-        std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))?;
-    }
-    println!("{} of {} files written", changed.len(), files.len());
-    Ok(())
+    Ok(files)
+}
+
+/// What a folder holds, in order of the names
+fn entries(folder: &Path) -> Result<Vec<PathBuf>, String> {
+    let mut paths = std::fs::read_dir(folder)
+        .and_then(|es| {
+            es.map(|e| e.map(|e| e.path()))
+                .collect::<Result<Vec<_>, _>>()
+        })
+        .map_err(|e| format!("{}: {e}", folder.display()))?;
+    paths.sort();
+    Ok(paths)
 }
 
 /// The texts of the feature files, `<area>/<ID>-<slug>.md` in `folder`
 fn feature_files(folder: &Path) -> Result<Vec<String>, String> {
-    let entries = |dir: &Path| -> Result<Vec<PathBuf>, String> {
-        let mut paths = std::fs::read_dir(dir)
-            .and_then(|es| {
-                es.map(|e| e.map(|e| e.path()))
-                    .collect::<Result<Vec<_>, _>>()
-            })
-            .map_err(|e| format!("{}: {e}", dir.display()))?;
-        paths.sort();
-        Ok(paths)
-    };
     let mut out = Vec::new();
     for area in entries(folder)?.iter().filter(|p| p.is_dir()) {
         for file in entries(area)? {
@@ -145,15 +165,42 @@ fn fill(path: &Path, text: &str, name: &str, body: &str) -> Result<String, Strin
     })
 }
 
-/// Every test schematic with what all checks find on it
+/// Every test schematic with what all checks find on it, on every core
 fn run_cases() -> Result<Vec<(Case, Report)>, String> {
     let all = cases(&sources()).map_err(|e| e.to_string())?;
-    all.into_iter()
-        .map(|c| {
-            let report = c.run().map_err(|e| format!("{}: {e}", c.name))?;
-            Ok((c, report))
-        })
-        .collect()
+    let threads = std::thread::available_parallelism().map_or(1, usize::from);
+    let share = all.len().div_ceil(threads).max(1);
+    // Neighbours in the list are alike and take alike long, so each thread takes every n-th schematic
+    let mut shares: Vec<Vec<(usize, Case)>> = Vec::new();
+    for (i, case) in all.into_iter().enumerate() {
+        let thread = i % threads;
+        if shares.len() <= thread {
+            shares.push(Vec::with_capacity(share));
+        }
+        shares[thread].push((i, case));
+    }
+    let run = |cases: Vec<(usize, Case)>| -> Result<Vec<(usize, Case, Report)>, String> {
+        cases
+            .into_iter()
+            .map(|(i, c)| {
+                let report = c.run().map_err(|e| format!("{}: {e}", c.name))?;
+                Ok((i, c, report))
+            })
+            .collect()
+    };
+    let mut done = std::thread::scope(|s| {
+        let running: Vec<_> = shares
+            .into_iter()
+            .map(|c| s.spawn(move || run(c)))
+            .collect();
+        let mut done = Vec::new();
+        for thread in running {
+            done.extend(thread.join().map_err(|_| "a check panicked")??);
+        }
+        Ok::<_, String>(done)
+    })?;
+    done.sort_by_key(|(i, ..)| *i);
+    Ok(done.into_iter().map(|(_, c, r)| (c, r)).collect())
 }
 
 fn findings(report: &Report) -> impl Iterator<Item = &Finding> {

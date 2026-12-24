@@ -131,7 +131,7 @@ fn settings(out: &mut String, id: &str, params: &[Param]) {
 }
 
 /// A setting's default as a reader writes it
-fn default(p: &Param) -> String {
+pub fn default(p: &Param) -> String {
     if !p.choices.is_empty() {
         // A word setting holds the index of its word
         #[expect(

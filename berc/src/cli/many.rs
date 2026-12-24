@@ -1,6 +1,6 @@
 //! One task over many designs, several at a time, for the commands that take more than one.
 
-use crate::progress::Delayed;
+use super::progress::Delayed;
 use std::num::NonZeroUsize;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};

@@ -243,6 +243,41 @@ impl Need {
         Need::FIXED.iter().find(|n| n.slug() == slug).copied()
     }
 
+    /// What to do when a design lacks it, for the not-run hint and the agent skill; `None` where the design itself
+    /// has it or not
+    pub fn give(self) -> Option<&'static str> {
+        Some(match self {
+            Need::Rails => {
+                "name rails `+3V3`, `VDD_1V8`, grounds `GND`, or use power symbols and power pins"
+            }
+            Need::RailVoltages => "set them under `[nets]` in the project file",
+            Need::PinRoles | Need::PinThresholds => {
+                "name the symbols' pins as the datasheet does, or set roles under `[parts.REF.pins]` in the project file"
+            }
+            Need::PinFunctions => "give the MCU's full part number in its value or MPN field",
+            Need::PassiveTech => "add MPN fields, or `Dielectric` fields on the capacitors",
+            Need::Layout => "import the project with its .kicad_pcb",
+            Need::Drawing => "import the .kicad_sch, not a netlist",
+            Need::Geometry => "import the .kicad_sch, not a netlist or a PDF",
+            Need::ColourTheme => "pass KiCad's colors/*.json with --theme",
+            Need::EcadProject => "import the schematic with its .kicad_pro",
+            Need::PartDb => "describe the part in a TOML file in `parts/` beside the project file",
+            Need::PartsLock => "`berc parts refresh` writes parts.lock.toml",
+            Need::Libraries => {
+                "--set libraries.read=yes, or `read = \"yes\"` under `[libraries]` in the project file"
+            }
+            Need::MultiBoard => "join boards through connectors in the project file",
+            Need::Graph
+            | Need::PartClasses
+            | Need::Values
+            | Need::PowerStates
+            | Need::Conduction
+            | Need::PassiveRoles
+            | Need::Variant
+            | Need::Project(_) => return None,
+        })
+    }
+
     /// One line on what the need is, for completion and help
     pub fn about(self) -> &'static str {
         match self {

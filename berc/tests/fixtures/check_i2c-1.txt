@@ -10,8 +10,8 @@ I2C - I2C
                             #7df  /I2C3 · R204 and R203 · /I2C3_P (net /SCL3, net /SDA3)
 
 Not run
-  I2C-11   needs rail voltages: no rail name carries a voltage (`+3V3`, `VDD_1V8`, `-5V`); set them under `[nets]` in the project file (CFG-2) (the check looks at: the I2C buses with their pull-ups, the supply of each device, which rails can be off while others are on, and the part data of SCL and SDA)
-  I2C-12   needs rail voltages: no rail name carries a voltage (`+3V3`, `VDD_1V8`, `-5V`); set them under `[nets]` in the project file (CFG-2) (the check looks at: the I2C functions of the controller's pins, the clock timeout and the fixed input thresholds of the devices in the part data, the pull-ups, series resistors and rails)
+  I2C-11   needs rail voltages: no rail name carries a voltage (`+3V3`, `VDD_1V8`, `-5V`): set them under `[nets]` in the project file (CFG-2) (the check looks at: the I2C buses with their pull-ups, the supply of each device, which rails can be off while others are on, and the part data of SCL and SDA)
+  I2C-12   needs rail voltages: no rail name carries a voltage (`+3V3`, `VDD_1V8`, `-5V`): set them under `[nets]` in the project file (CFG-2) (the check looks at: the I2C functions of the controller's pins, the clock timeout and the fixed input thresholds of the devices in the part data, the pull-ups, series resistors and rails)
   I2C-19   needs power states: no connector or battery brings a rail in, so no rail is followed back to a source (NET-8) (the check looks at: the bus segments on both sides of a translator, buffer or isolator, the rails of their pull-ups, the supplies and enables of the part between them, and which rails can be off while others are on)
 
 Notes

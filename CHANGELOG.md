@@ -11,6 +11,15 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `TOOL-30`: The agent skills are written from the command definitions, the checks and the book.
+
+### Changed
+
+- `TOOL-3`: `berc textconv --help` no longer recommends git's text cache, which goes stale after an upgrade.
+- `TOOL-30`: The agent skills cover `berc net`, `berc part`, `berc calc`, `berc arrange` and the whole project file.
+
 ## [0.21.0] - 2026-12-24
 
 ### Added

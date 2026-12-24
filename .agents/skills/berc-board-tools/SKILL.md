@@ -1,61 +1,277 @@
 ---
 name: berc-board-tools
-description: Use when reviewing KiCad file changes in git with `berc textconv`, comparing two designs' nets or placements with `berc diff`, finding which nets a hand probe reaches with `berc probe-access`, or listing the parts and pins of designs as JSON with `berc parts list`.
+description: Use when asking where a net goes or what a part is connected to with `berc net` and `berc part`, working out circuit figures with `berc calc` (dividers, filters, converters, losses), reviewing KiCad changes in git with `berc textconv`, comparing two designs with `berc diff`, finding what a hand probe reaches with `berc probe-access`, or listing parts and pins as JSON with `berc parts list`.
 ---
-# berc board tools
+# Ask berc about a board
 
-Four commands beside the checks.
+<!-- Blocks between `berc:from` lines are written by `just skills-text` from the code and the book; edit their source, not this file. -->
 
-## Readable git diffs of KiCad files
+These commands read a design and answer a question. None of them changes a file.
+
+## Rules
+
+- Ask `berc net` and `berc part` before tracing a connection through a `.kicad_sch` by hand.
+- For many parts use one `berc parts list --format json`, not `berc part` in a loop.
+- Every figure of `berc calc` names its sources. Quote a figure with its tolerance, and pass on "unknown" as it is.
+
+## Where a net goes
+
+<!-- berc:from command net -->
+
+Where a net goes: its names, its pins with their types, the passives on it and what is behind them, its rails.
+
+Pins are grouped as ICs, other parts, connectors, passives and test points. The tree follows resistors, capacitors, inductors, ferrites, diodes, fuses, net ties and jumpers --depth deep, naming each as the checks see it (pull-up, pull-down, series, decoupling, filter); it stops at rails and grounds. The rails are those of each IC on the net and behind its resistors, ferrites, inductors, fuses and links; parts on rails that share none are flagged. No check runs unless --findings.
 
 ```sh
-git config --global diff.kicad.textconv "berc textconv"
+berc net [OPTIONS] <NAME> [PROJECT]
 ```
 
-and in repo's `.gitattributes` (or `.git/info/attributes` for yourself):
+- `<NAME>`: The net: its full name (`/MCU/USB_VBUS_S`), a label drawn on any sheet or the last part of its name (`USB_VBUS_S`), or a pin as REF.PIN with the pin's number or name (`U301.55`, `U301.PD2`); case and then a part of the name are tried when nothing matches exactly
+- `[PROJECT]`: The design: a directory with one design in it, or a design file; default `.`
+- `--depth <N>`: How many two-pin passives deep the tree goes; 0 shows no tree; default `1`
+- `--sch`: Draw the net top to bottom in place of the pin list and the tree: the net as a vertical line, each pin and passive on a row of its own, the net behind a passive as a short branch, rails and grounds as end symbols
+- `--ascii`: Draw with plain ASCII instead of box-drawing characters
+- `--variant <V>`: The variant whose fitted parts count (DNP is marked by it)
+- `--findings`: Run the checks and add the findings that name it (slower: every check runs)
+- `--format <FORMAT>`: Text for a person, JSON for a program (`text`, `json`); default `text`
+- `--json`: The same as --format json
 
-```gitattributes
-*.kicad_sch diff=kicad
-*.kicad_pcb diff=kicad
-*.kicad_pro diff=kicad
+Exit codes: 0 shown, 2 usage or read error, no net or several match the name.
+
+```sh
+berc net USB_VBUS_S
+berc net /MCU/USB_VBUS_S hw/board --depth 2
+berc net U301.PD2
+berc net usb_vbus --findings
+berc net HUB_EN --sch --depth 2
+berc net HUB_EN --format json
 ```
 
-`git diff`, `git log -p`, `git show` and lazygit then show parts, values, fields, nets, settings, one fact per line. Moves and reorders give no diff. Use to review KiCad change before describing or committing it.
+<!-- berc:from-end -->
 
-- `berc textconv FILE` prints text directly; `--with-geometry` adds positions, rotations, wires, tracks; `--all` shows `.kicad_pro` settings folded away as KiCad 10.0.6 defaults.
-- `git diff --no-textconv` shows raw file once.
-- `git diff --stat` counts raw lines whatever textconv shows.
-- Leave `diff.kicad.cachetextconv` off. If someone turned it on, clear after berc upgrade: `git update-ref -d refs/notes/textconv/kicad`.
+## What a part is connected to
+
+<!-- berc:from command part -->
+
+A part's value, MPNs, footprint and rails, and each pin with its type, net and the net's other ends.
+
+The other ends of a signal net show as REF.PIN for ICs, connectors and other parts, as REF for passives and test points; a rail or ground shows its kind only (`berc net` lists its pins). No check runs unless --findings.
+
+```sh
+berc part [OPTIONS] <REFERENCE> [PROJECT]
+```
+
+- `<REFERENCE>`: The part's reference (`U2101`); case is ignored when nothing matches exactly
+- `[PROJECT]`: The design: a directory with one design in it, or a design file; default `.`
+- `--pins <PATTERN>`: Only the pins whose number, name, alternate or net match: a glob with `*` and `?` (`PA*`), else the number exactly or a part of the rest (`usart`); case is ignored
+- `--variant <V>`: The variant whose fitted parts count (DNP is marked by it)
+- `--findings`: Run the checks and add the findings that name it (slower: every check runs)
+- `--format <FORMAT>`: Text for a person, JSON for a program (`text`, `json`); default `text`
+- `--json`: The same as --format json
+
+Exit codes: 0 shown, 2 usage or read error, no part or several match the reference.
+
+```sh
+berc part U2101
+berc part U301 hw/board --pins 'PA*'
+berc part U301 --pins usart
+berc part R303 --findings --format json
+```
+
+<!-- berc:from-end -->
+
+## Every part and pin
+
+<!-- berc:from command parts list -->
+
+List every part of one or more designs: symbol, class, MPNs, footprint, and with JSON each pin.
+
+The JSON holds for each part what `berc part` reports: its library symbol, class, MPNs and footprint, and each pin's number, name, electrical type, net, use and no-connect flag. Each design is read once and no check runs, so a script over many designs needs one call. Parts not fitted are listed and marked DNP.
+
+```sh
+berc parts list [OPTIONS] [PROJECTS]...
+```
+
+- `[PROJECTS]...`: The designs: each a directory with one design in it, or a design file; default `.`
+- `--variant <V>`: The variant whose fitted parts count (DNP is marked by it)
+- `--jobs <N>`: How many designs to work on at a time; default `4`
+- `--format <FORMAT>`: Text: one line per part; JSON: each part with its pins (`text`, `json`); default `text`
+
+Exit codes: 0 listed, 2 usage error, or a design that could not be read (the others are still listed).
+
+```sh
+berc parts list hw/board
+berc parts list hw/*/*.kicad_pro --format json > parts.json
+berc parts list --format json | jq '.designs[].parts[] | select(.class == "MCU") | .mpns'
+```
+
+<!-- berc:from-end -->
+
+## Figures of the circuits
+
+<!-- berc:from command calc -->
+
+What the circuits do in figures: divider voltages and the like, with tolerances and where each number is from.
+
+Each calculation finds its circuits itself. A figure shows its value with the lowest and highest it takes over the tolerances, or says why it is unknown. Linked boards are one circuit. --list names the calculations with their inputs. No check runs.
+
+```sh
+berc calc [OPTIONS] [PROJECT]
+```
+
+- `[PROJECT]`: The design: a directory with one design in it, or a design file; default `.`
+- `--list`: List the calculations with their inputs and read no design
+- `--only <NAME>`: Only this calculation; give it again for more
+- `--part <R>`: Only circuits with this part, by its reference
+- `--net <N>`: Only circuits with this net, by its full name or its last part
+- `--state <S>`: The power state the figures hold in; without it everything is on
+- `--variant <V>`: The variant whose fitted parts count
+- `--set <KEY=VALUE>`: An input of the one calculation in --only; --list shows them
+- `--all`: Show the circuits without a known figure too, not only their number and what they lack. --part and --net do so by themselves, and JSON always has them
+- `--format <FORMAT>`: How to show them (`text`, `json`, `md`); default `text`
+
+Exit codes: 0 shown (also when there is no such circuit), 2 usage or read error, or a name the design does not have.
+
+```sh
+berc calc
+berc calc --list
+berc calc hw/board --only divider --part R12
+berc calc --only divider --set top=5.25 --net VBUS_SENSE
+berc calc --state sleep --format md > calculations.md
+berc calc --format json | jq '.sections[].entries[] | {title, figures}'
+```
+
+<!-- berc:from-end -->
+
+What it works out:
+
+<!-- berc:from features RPT-1 RPT-3 RPT-4 RPT-5 RPT-6 RPT-7 RPT-8 RPT-9 RPT-10 RPT-11 RPT-19 -->
+
+- Decoupling capacitance per net, derated at working voltage.
+- DC-DC: input and output caps, inductor value, saturation current.
+- DC-DC power MOSFET losses.
+- Rail sensitivity, such as a battery on 3V3 going down to 3 V or lower.
+- Voltage dividers: ratio, coefficient, tap voltage, and the highest voltage a chain of resistors takes.
+- Divider with a capacitor: corner frequency, pass-band gain, gain and phase over frequency.
+- Zener in parallel with a voltage divider: offset graph.
+- RC and LC filters: corner frequencies, pass-band gain, resonance and its peak, gain and phase over frequency.
+- Op-amp: gain, mode, rail-to-rail, leakage, offset, transfer function.
+- Shunt voltages with optional amplifier: resulting values and current ranges.
+- Revision resistor calculator (table to alpha or numeric value).
+
+<!-- berc:from-end -->
 
 ## Compare two designs
 
-```sh
-berc diff --nets A B          # any designs with nets: KiCad project/schematic, netlist, Altium EDIF/WireList, OrCAD, Smart PDF
-berc diff --pnp A B           # PnP files (KiCad, Altium, Allegro CSV), .kicad_pcb, or projects with a board
-```
+<!-- berc:from command diff -->
 
-- `--nets` matches nets by set of pins they connect, so renamed nets pair up. Lists renamed, removed, added nets and net class changes. Use to compare schematic with vendor's Smart PDF or netlist from another tool.
-- `--pnp` compares position, rotation, side, value, package per reference. Board compared with PnP file first brought into PnP frame: `--origin page` (default) or `aux` (KiCad's `--use-drill-file-origin`), y up. `--exclude-dnp` and `--exclude-from-bom` match fab output. `--tolerance MM` and `--rotation-tolerance DEG` allow slack.
+Compare two designs: their placements (--pnp) or their nets (--nets).
 
-## Probe access
+--pnp: A and B are PnP files (KiCad, Altium, Allegro CSV), board files (.kicad_pcb) or KiCad projects with their board. A board compared with a PnP file is brought into the PnP file's frame first: from --origin, y up, without the footprints excluded from position files, and with --exclude-dnp and --exclude-from-bom also without those. The summary line of a side says how many were left out.
+
+--nets: A and B are any designs with nets (a KiCad project or schematic, a netlist, Altium EDIF or WireList, OrCAD, an Altium Smart PDF). Each net is the set of pins it connects: nets match by their pins whatever their names, so a schematic and a PDF of the same board compare even where the PDF names nets per sheet.
 
 ```sh
-berc probe-access hw/board                       # table per net: top, bottom (yes / series / -), vias, pads to touch
-berc probe-access hw/board --format json         # schema 1; ignore unknown fields and kinds
-berc probe-access hw/board --passive-size-min 0603 --part-pitch-min 1.27 --connector-pitch-min 2.54
+berc diff [OPTIONS] <--pnp|--nets> <A> <B>
 ```
 
-Needs `.kicad_pcb`. Counts test points and connectors (fitted or not), pads marked `pad_prop_testpoint`, two-terminal passives 0402 and up, leads of other parts at 0.65 mm pitch or more. Never counts USB, HDMI, RJ45, card, FPC/FFC and coax connectors, pads under QFN/DFN/SON/LGA/BGA/CSP bodies, or enclosed thermal pads. One series resistor, ferrite, net tie or jumper away counts as `series` (net tie counts as direct). Run on layout before ordering boards; nets with `-` on both sides need test point or opened via.
+- `<A>`: The first design: a file or a directory
+- `<B>`: The second design
+- `--pnp`: Compare the placements: each footprint's position, rotation, side, value and package by reference
+- `--nets`: Compare the nets: each net as the pins it connects; renamed, removed and added nets and net class changes
+- `--origin <ORIGIN>`: The origin the PnP file was exported from, for a board compared with one (`page`, `aux`); default `page`
+- `--exclude-dnp`: Leave the board's do-not-populate footprints out, as `kicad-cli pcb export pos --exclude-dnp` does
+- `--exclude-from-bom`: Leave the board's footprints marked exclude_from_bom out, for a fab output without them
+- `--tolerance <MM>`: Largest difference in x or y that counts as the same position, in mm; default `0`
+- `--rotation-tolerance <DEG>`: Largest difference in rotation that counts as the same, in degrees; default `0`
+- `--format <FORMAT>` (`text`, `json`); default `text`
 
-## List parts and pins
+Exit codes: 0 the same, 1 different, 2 usage or import error.
+
+<!-- berc:from-end -->
+
+## Readable git diffs of KiCad files
+
+<!-- berc:from command textconv -->
+
+Print a .kicad_sch, .kicad_pcb or .kicad_pro as sorted, line-oriented text for git diff.
+
+One fact per line, no UUIDs, no coordinates, so re-saving or reordering never shows as a change.
+Set up once:
+
+```text
+.gitattributes:  *.kicad_sch diff=kicad
+                 *.kicad_pcb diff=kicad
+                 *.kicad_pro diff=kicad
+git config --global diff.kicad.textconv "berc textconv"
+```
 
 ```sh
-berc parts list hw/board                                   # one line per part
-berc parts list hw/*/*.kicad_pro --format json > parts.json   # many designs, each part with its pins
+berc textconv [OPTIONS] <FILE>
 ```
 
-JSON (schema 1): `designs[].parts[]`, each entry same as `berc part REF --json`: `reference`, `value`, `class`, `symbol`, `mpns`, `footprint`, `dnp`, `pins[]` with `pin`, `name`, `etype`, `net`, `use` (`supply`, `chip_select`, ...), `active_low`, `no_connect`. Use one call, never `berc part` in a loop. Design that fails to read has `error`, exit code 2, others still listed.
+- `<FILE>`: The KiCad file (git passes a temporary copy of each side)
+- `--with-geometry`: Add positions, rotations, wires and tracks
+- `--all`: .kicad_pro only: also show settings that look like KiCad's default, folded out by default
 
-## Where to read more
+<!-- berc:from-end -->
 
-- `docs/net-lookup.md`, `docs/git-diffs.md`, `docs/probe-access.md`, `berc diff --help`
+<!-- berc:from section git-diffs.md#set-it-up -->
+
+1. Tell git how to convert KiCad files, once per computer:
+
+    ```sh
+    git config --global diff.kicad.textconv "berc textconv"
+    ```
+
+2. Tell git which files to convert, in each repository with KiCad files. Commit this as `.gitattributes`, or put it in `.git/info/attributes` for yourself only:
+
+    ```gitattributes
+    *.kicad_sch diff=kicad
+    *.kicad_pcb diff=kicad
+    *.kicad_pro diff=kicad
+    ```
+
+The stored files do not change: only what git shows you does. [Getting started](https://berc.vhrd.tech/start/) covers installing `berc`.
+
+<!-- berc:from-end -->
+
+## Where a probe reaches
+
+<!-- berc:from command probe-access -->
+
+Where a probe reaches each net of a board, by side: the pads a hand probe touches, and the vias.
+
+Test points and connectors count by their part class, fitted or not, as for the DBG and TEST checks, and so do pads KiCad marks as test points. A connector of a shielded or fine-pitch kind (USB, HDMI, RJ45, card socket, FPC, coax) never counts, any other only with a pad pitch of at least --connector-pitch-min.
+
+Of other parts, the pads of a two-terminal passive (resistor, capacitor, inductor, ferrite, diode, LED, fuse) count from --passive-size-min up, and the leads of any other part from a pitch of --part-pitch-min: SOT, SOIC and 0.65 mm TSSOP by default. A pad under the part's body never counts: QFN, DFN, SON, LGA and BGA packages (by the footprint name), and a surface-mount pad enclosed by the others (an exposed pad).
+
+Pads that do not count are listed with why. A pad is on a side when it has copper and a mask opening there: an SMD pad on its footprint's side, a through-hole pad on both. Access one series part (resistor, ferrite, net tie, jumper) away shows as `series`. Each net lists its vias with the outer sides they reach; `hwb pcb tent-vias` reads the JSON to open vias for hand probing.
+
+```sh
+berc probe-access [OPTIONS] [PROJECT]
+```
+
+- `[PROJECT]`: The KiCad project: a directory, its .kicad_pro, .kicad_sch or .kicad_pcb; default `.`
+- `--connector-pitch-min <MM>`: A connector counts only with its pads at least this far apart, mm (the nearest two, centre to centre); default `1.27`
+- `--passive-size-min <SIZE>`: A two-terminal passive's pads count only from this case size up (imperial code, from the footprint name; a footprint without one: its pad centres at least 0.8 of that size's length apart); default `0402`
+- `--part-pitch-min <MM>`: Any other part's pads count only with its leads at least this far apart, mm (the nearest two of different numbers, centre to centre); default `0.65`
+- `--format <FORMAT>` (`text`, `json`); default `text`
+
+Exit codes: 0 listed, 2 usage or read error, no board file.
+
+```sh
+berc probe-access hw/board
+berc probe-access hw/board --format json
+berc probe-access hw/board --passive-size-min 0603 --part-pitch-min 1.27
+```
+
+<!-- berc:from-end -->
+
+## More
+
+- [references/net-lookup.md](references/net-lookup.md): how to read the answers of `berc net` and `berc part`
+- [references/calculations.md](references/calculations.md): each calculation and its inputs
+- [references/probe-access.md](references/probe-access.md): what counts as access, the JSON
+
+<!-- berc:covers TOOL-1 TOOL-3 TOOL-15 TOOL-16 TOOL-26 TOOL-27 TOOL-29 -->

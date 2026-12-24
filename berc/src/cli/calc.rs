@@ -1,7 +1,7 @@
 //! `berc calc`: what the circuits of a design do, in figures.
 
-use crate::lookup::{fail, show};
-use crate::{complete, progress};
+use super::lookup::{fail, show};
+use super::{complete, progress};
 use better_erc::calc::{self, CalcOptions, CalcReport, Unknowns};
 use clap::{ValueEnum, ValueHint};
 use clap_complete::engine::ArgValueCandidates;
