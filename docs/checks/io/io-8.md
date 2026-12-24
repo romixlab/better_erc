@@ -75,6 +75,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `io-8_pull_behind_diode`
 
+<div class="berc-sheet" markdown>
+![The test schematic io-8_pull_behind_diode](../../assets/schematics/io-8_pull_behind_diode.svg#only-light){ width="1076" }
+![The test schematic io-8_pull_behind_diode](../../assets/schematics/io-8_pull_behind_diode-dark.svg#only-dark){ width="1076" }
+</div>
+
 ```text
   suggestion IO-8 #9wf      SW2 pulls /KEY_B to GND with no external pull-up: the reader needs an internal pull-up to see it high while released
                             net /KEY_B, part SW2

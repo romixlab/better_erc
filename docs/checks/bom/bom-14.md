@@ -40,6 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-14_groups`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-14_groups](../../assets/schematics/bom-14_groups.svg#only-light){ width="1391" }
+![The test schematic bom-14_groups](../../assets/schematics/bom-14_groups-dark.svg#only-dark){ width="1391" }
+</div>
+
 ```text
   warning    BOM-14 #5kq    R1 and R2 (resistor 10k) are fitted without an MPN
                             part R1, part R2
@@ -50,6 +55,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `bom-14_most`
+
+<div class="berc-sheet" markdown>
+![The test schematic bom-14_most](../../assets/schematics/bom-14_most.svg#only-light){ width="807" }
+![The test schematic bom-14_most](../../assets/schematics/bom-14_most-dark.svg#only-dark){ width="807" }
+</div>
 
 ```text
   warning    BOM-14 #kp7    3 of 4 passives in the BOM have no MPN and leave the choice to the assembler (capacitor 100n: C1; resistor 10k: R1 and R2)

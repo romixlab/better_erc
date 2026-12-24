@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-6_open_values`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-6_open_values](../../assets/schematics/bom-6_open_values.svg#only-light){ width="1064" }
+![The test schematic bom-6_open_values](../../assets/schematics/bom-6_open_values-dark.svg#only-dark){ width="1064" }
+</div>
+
 ```text
   error      BOM-6 #eh8     R3 and R7 are mounted with the placeholder value `0?` (also BOM-5)
                             part R3, part R7

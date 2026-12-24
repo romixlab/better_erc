@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `mux-1_controller_functions`
 
+<div class="berc-sheet" markdown>
+![The test schematic mux-1_controller_functions](../../assets/schematics/mux-1_controller_functions.svg#only-light){ width="1354" }
+![The test schematic mux-1_controller_functions](../../assets/schematics/mux-1_controller_functions-dark.svg#only-dark){ width="1354" }
+</div>
+
 ```text
   error      MUX-1 #zh4     net /ETH_TXD1: inputs meet with no output: nothing drives the line (U1.6 PC5, U3.2 TXD1)
                             net /ETH_TXD1, part U1, part U3
@@ -66,6 +71,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `mux-1_transceivers_and_hubs`
+
+<div class="berc-sheet" markdown>
+![The test schematic mux-1_transceivers_and_hubs](../../assets/schematics/mux-1_transceivers_and_hubs.svg#only-light){ width="1724" }
+![The test schematic mux-1_transceivers_and_hubs](../../assets/schematics/mux-1_transceivers_and_hubs-dark.svg#only-dark){ width="1724" }
+</div>
 
 ```text
   error      MUX-1 #kd5     net /CAN_B_RX: outputs of two parts meet: both drive the line (U4.4 PD1, U5.4 RXD)

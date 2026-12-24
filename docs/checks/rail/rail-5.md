@@ -62,6 +62,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rail-5_own_supply_off`
 
+<div class="berc-sheet" markdown>
+![The test schematic rail-5_own_supply_off](../../assets/schematics/rail-5_own_supply_off.svg#only-light){ width="1752" }
+![The test schematic rail-5_own_supply_off](../../assets/schematics/rail-5_own_supply_off-dark.svg#only-dark){ width="1752" }
+</div>
+
 ```text
   error      RAIL-5 #yhj    /+VCORE_A has loads (U2 and C1) but no source: no regulator, connector, switch or series part brings power to it (also RAIL-1)
                             net /+VCORE_A
@@ -78,6 +83,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `rail-5_power_through_parts`
+
+<div class="berc-sheet" markdown>
+![The test schematic rail-5_power_through_parts](../../assets/schematics/rail-5_power_through_parts.svg#only-light){ width="1745" }
+![The test schematic rail-5_power_through_parts](../../assets/schematics/rail-5_power_through_parts-dark.svg#only-dark){ width="1745" }
+</div>
 
 ```text
   error      RAIL-5 #bef    /+VBUS_B has loads (U17 and U18 and C16) but no source: no regulator, connector, switch or series part brings power to it (also RAIL-1)

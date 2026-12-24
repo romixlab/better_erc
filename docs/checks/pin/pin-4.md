@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pin-4_main_cells`
 
+<div class="berc-sheet" markdown>
+![The test schematic pin-4_main_cells](../../assets/schematics/pin-4_main_cells.svg#only-light){ width="1719" }
+![The test schematic pin-4_main_cells](../../assets/schematics/pin-4_main_cells-dark.svg#only-dark){ width="1719" }
+</div>
+
 ```text
   warning    PIN-4 #kez     power comes in on BT2.1 (+) (/+VCHARGED) and reaches U3 with no fuse, polyfuse or eFuse on the way
                             net /+VCHARGED, pin BT2.1
@@ -44,6 +49,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `pin-4_small_cells`
+
+<div class="berc-sheet" markdown>
+![The test schematic pin-4_small_cells](../../assets/schematics/pin-4_small_cells.svg#only-light){ width="1734" }
+![The test schematic pin-4_small_cells](../../assets/schematics/pin-4_small_cells-dark.svg#only-dark){ width="1734" }
+</div>
 
 ```text
   warning    PIN-4 #r7w     power comes in on BT3.1 (+) (/+VCELL) and reaches U4 with no fuse, polyfuse or eFuse on the way

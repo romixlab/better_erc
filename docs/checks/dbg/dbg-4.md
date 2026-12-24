@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `dbg-4_joined_rails`
 
+<div class="berc-sheet" markdown>
+![The test schematic dbg-4_joined_rails](../../assets/schematics/dbg-4_joined_rails.svg#only-light){ width="2521" }
+![The test schematic dbg-4_joined_rails](../../assets/schematics/dbg-4_joined_rails-dark.svg#only-dark){ width="2521" }
+</div>
+
 ```text
   suggestion DBG-4 #b4b     no LED shows +1V8
                             net +1V8

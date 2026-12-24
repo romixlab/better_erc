@@ -71,6 +71,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `gnd-7_isolated_shields`
 
+<div class="berc-sheet" markdown>
+![The test schematic gnd-7_isolated_shields](../../assets/schematics/gnd-7_isolated_shields.svg#only-light){ width="2133" }
+![The test schematic gnd-7_isolated_shields](../../assets/schematics/gnd-7_isolated_shields-dark.svg#only-dark){ width="2133" }
+</div>
+
 ```text
   warning    GND-7 #49a     /CAN_SHLD_B is joined to no signal ground: a floating shield does not shield and charges up until it arcs
                             net /CAN_SHLD_B

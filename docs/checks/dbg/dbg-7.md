@@ -73,6 +73,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `dbg-7_supervisor_switch`
 
+<div class="berc-sheet" markdown>
+![The test schematic dbg-7_supervisor_switch](../../assets/schematics/dbg-7_supervisor_switch.svg#only-light){ width="1002" }
+![The test schematic dbg-7_supervisor_switch](../../assets/schematics/dbg-7_supervisor_switch-dark.svg#only-dark){ width="1002" }
+</div>
+
 ```text
   suggestion DBG-7 #bvq     U2.3 (EN) tied to +3V3
                             net +3V3, pin U2.3

@@ -61,6 +61,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `drv-7_integrated_switches`
 
+<div class="berc-sheet" markdown>
+![The test schematic drv-7_integrated_switches](../../assets/schematics/drv-7_integrated_switches.svg#only-light){ width="2570" }
+![The test schematic drv-7_integrated_switches](../../assets/schematics/drv-7_integrated_switches-dark.svg#only-dark){ width="2570" }
+</div>
+
 ```text
   warning    DRV-7 #bk1     switching node /SW_BIG of Q1, Q2 and U2 has no RC snubber to ground or a rail, not even a footprint
                             net /SW_BIG, part Q1, part Q2, part U2

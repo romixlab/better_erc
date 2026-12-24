@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lib-15_coupler_pads`
 
+<div class="berc-sheet" markdown>
+![The test schematic lib-15_coupler_pads](../../assets/schematics/lib-15_coupler_pads.svg#only-light){ width="699" }
+![The test schematic lib-15_coupler_pads](../../assets/schematics/lib-15_coupler_pads-dark.svg#only-dark){ width="699" }
+</div>
+
 ```text
   warning    LIB-15 #j26    U2 (Isolator:OPTO_PLAIN, isolator): the symbol has no power pins, so no check sees its supply
                             part U2

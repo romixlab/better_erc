@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `conn-2_card_socket`
 
+<div class="berc-sheet" markdown>
+![The test schematic conn-2_card_socket](../../assets/schematics/conn-2_card_socket.svg#only-light){ width="1018" }
+![The test schematic conn-2_card_socket](../../assets/schematics/conn-2_card_socket-dark.svg#only-dark){ width="1018" }
+</div>
+
 ```text
   suggestion CONN-2 #ems    /IO_A goes straight from J2.1 (Pin_1) to U1.4 (PA0) with nothing in series: a fault on the cable drives the pin's clamp diodes
                             net /IO_A, pin J2.1, pin U1.4

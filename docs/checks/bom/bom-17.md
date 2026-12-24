@@ -48,6 +48,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-17_order_codes`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-17_order_codes](../../assets/schematics/bom-17_order_codes.svg#only-light){ width="1593" }
+![The test schematic bom-17_order_codes](../../assets/schematics/bom-17_order_codes-dark.svg#only-dark){ width="1593" }
+</div>
+
 ```text
   error      BOM-17 #vtj    MPNs C1608X5R0G476M080AC, CL10A476MQ8NZNE and GRM188R60G476ME15D carry 2 different values: 47u on C1, C2; 100u on C3
                             part C1, part C2, part C3

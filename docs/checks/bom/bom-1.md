@@ -69,6 +69,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-1_values_in_a_row`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-1_values_in_a_row](../../assets/schematics/bom-1_values_in_a_row.svg#only-light){ width="591" }
+![The test schematic bom-1_values_in_a_row](../../assets/schematics/bom-1_values_in_a_row-dark.svg#only-dark){ width="591" }
+</div>
+
 ```text
   suggestion BOM-1 #4dx     resistors 2.2 kΩ (R1), 2.7 kΩ (R2) and 3.3 kΩ (R3) in 0402 are each one E-series step from another: could some of them be one value?
                             part R1, part R2, part R3

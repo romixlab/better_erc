@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `drv-9_relay_contacts`
 
+<div class="berc-sheet" markdown>
+![The test schematic drv-9_relay_contacts](../../assets/schematics/drv-9_relay_contacts.svg#only-light){ width="2528" }
+![The test schematic drv-9_relay_contacts](../../assets/schematics/drv-9_relay_contacts-dark.svg#only-dark){ width="2528" }
+</div>
+
 ```text
   error      DRV-9 #9kv     relay K1 is switched on /K1_RESET by Q2 with no flyback diode, TVS or RC: the coil's kick takes the switch into avalanche
                             net /K1_RESET, part K1

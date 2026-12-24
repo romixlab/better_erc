@@ -46,6 +46,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lvl-9_line_switches`
 
+<div class="berc-sheet" markdown>
+![The test schematic lvl-9_line_switches](../../assets/schematics/lvl-9_line_switches.svg#only-light){ width="1716" }
+![The test schematic lvl-9_line_switches](../../assets/schematics/lvl-9_line_switches-dark.svg#only-dark){ width="1716" }
+</div>
+
 ```text
   error      LVL-9 #pjp     shifter Q6 and Q7 between /I2C_C and /I2C_C_FAR: the gate +5V (5 V) is above the low side's rail +3V3 (3.3 V): the FETs never open and the low side follows the high side up
                             net +5V, part Q6, part Q7

@@ -45,6 +45,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `clk-5_known_parts`
 
+<div class="berc-sheet" markdown>
+![The test schematic clk-5_known_parts](../../assets/schematics/clk-5_known_parts.svg#only-light){ width="951" }
+![The test schematic clk-5_known_parts](../../assets/schematics/clk-5_known_parts-dark.svg#only-dark){ width="951" }
+</div>
+
 ```text
   warning    CLK-5 #sgx     U3.1 (NRST) on /NRST_X: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset
                             net /NRST_X, pin U3.1
@@ -52,6 +57,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `clk-5_other_functions`
+
+<div class="berc-sheet" markdown>
+![The test schematic clk-5_other_functions](../../assets/schematics/clk-5_other_functions.svg#only-light){ width="1720" }
+![The test schematic clk-5_other_functions](../../assets/schematics/clk-5_other_functions-dark.svg#only-dark){ width="1720" }
+</div>
 
 ```text
   warning    CLK-5 #637     U4.5 (~{HOLD}/~{RESET}/IO_{3}) on /FLASH_HOLD: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset

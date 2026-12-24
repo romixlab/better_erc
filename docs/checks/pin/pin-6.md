@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pin-6_two_inputs`
 
+<div class="berc-sheet" markdown>
+![The test schematic pin-6_two_inputs](../../assets/schematics/pin-6_two_inputs.svg#only-light){ width="1712" }
+![The test schematic pin-6_two_inputs](../../assets/schematics/pin-6_two_inputs-dark.svg#only-dark){ width="1712" }
+</div>
+
 ```text
   suggestion PIN-6 #q12     power from J1.1 (Pin_1) (/+VIN_A) and J2.1 (Pin_1) (/+VIN_B) reaches the switching regulator U1 with only its own C1: no ferrite, inductor or bulk capacitor filters the input
                             net /+VIN_A, net /+VIN_B, part J1, part J2, part U1

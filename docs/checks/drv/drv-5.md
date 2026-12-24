@@ -50,6 +50,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `drv-5_held_drain`
 
+<div class="berc-sheet" markdown>
+![The test schematic drv-5_held_drain](../../assets/schematics/drv-5_held_drain.svg#only-light){ width="2516" }
+![The test schematic drv-5_held_drain](../../assets/schematics/drv-5_held_drain-dark.svg#only-dark){ width="2516" }
+</div>
+
 ```text
   warning    DRV-5 #8mn     Q2 inverts with a pull-up on /BIAS_B, and its gate /OFF_B is driven straight by U1.3 (PA1): the gate edge couples through Cgd and drives the drain below ground
                             net /OFF_B, part Q2
@@ -72,6 +77,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `drv-5_no_values`
+
+<div class="berc-sheet" markdown>
+![The test schematic drv-5_no_values](../../assets/schematics/drv-5_no_values.svg#only-light){ width="1326" }
+![The test schematic drv-5_no_values](../../assets/schematics/drv-5_no_values-dark.svg#only-dark){ width="1326" }
+</div>
 
 ```text
   warning    DRV-5 #j2b     Q1 inverts with a pull-up on /EN_LOW, and its gate /OFF is driven straight by U1.2 (PA0): the gate edge couples through Cgd and drives the drain below ground

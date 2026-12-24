@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `short-11_no_rails`
 
+<div class="berc-sheet" markdown>
+![The test schematic short-11_no_rails](../../assets/schematics/short-11_no_rails.svg#only-light){ width="880" }
+![The test schematic short-11_no_rails](../../assets/schematics/short-11_no_rails-dark.svg#only-dark){ width="880" }
+</div>
+
 ```text
   error      SHORT-11 #wpe  /BUS: push-pull outputs U1.2 (Y), U2.2 (Y) drive one net
                             net /BUS, part U1, part U2, pin U1.2, pin U2.2
@@ -54,6 +59,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `short-11_released_outputs`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-11_released_outputs](../../assets/schematics/short-11_released_outputs.svg#only-light){ width="2566" }
+![The test schematic short-11_released_outputs](../../assets/schematics/short-11_released_outputs-dark.svg#only-dark){ width="2566" }
+</div>
 
 ```text
   error      SHORT-11 #2de  /BUS_Z: push-pull outputs U6.4 (Y), U9.4 (Y) drive one net

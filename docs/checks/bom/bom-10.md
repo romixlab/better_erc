@@ -40,6 +40,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-10_order_codes`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-10_order_codes](../../assets/schematics/bom-10_order_codes.svg#only-light){ width="1232" }
+![The test schematic bom-10_order_codes](../../assets/schematics/bom-10_order_codes-dark.svg#only-dark){ width="1232" }
+</div>
+
 ```text
   warning    BOM-10 #zch    L2: `LQM21PN2R2MC0D` does not read as an inductance
                             part L2

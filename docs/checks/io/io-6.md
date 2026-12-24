@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `io-6_internal_pull_up`
 
+<div class="berc-sheet" markdown>
+![The test schematic io-6_internal_pull_up](../../assets/schematics/io-6_internal_pull_up.svg#only-light){ width="1326" }
+![The test schematic io-6_internal_pull_up](../../assets/schematics/io-6_internal_pull_up-dark.svg#only-dark){ width="1326" }
+</div>
+
 ```text
   warning    IO-6 #y25      U2.1 (ID) on /ID_B float and TP2 can touch the net: a touch sensor, it flips with a finger or ESD (also IO-1)
                             net /ID_B, pin U2.1

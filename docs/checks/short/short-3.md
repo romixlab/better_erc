@@ -34,6 +34,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `short-3_branches`
 
+<div class="berc-sheet" markdown>
+![The test schematic short-3_branches](../../assets/schematics/short-3_branches.svg#only-light){ width="2589" }
+![The test schematic short-3_branches](../../assets/schematics/short-3_branches-dark.svg#only-dark){ width="2589" }
+</div>
+
 ```text
   error      SHORT-3 #hyb   JP1 (jumper) is fitted across SW2, which it shorts out (/BOOT to GND)
                             net /BOOT, net GND, part JP1, part SW2
@@ -44,6 +49,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `short-3_closed_buttons`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-3_closed_buttons](../../assets/schematics/short-3_closed_buttons.svg#only-light){ width="2512" }
+![The test schematic short-3_closed_buttons](../../assets/schematics/short-3_closed_buttons-dark.svg#only-dark){ width="2512" }
+</div>
 
 ```text
   error      SHORT-3 #etn   SW2 (switch) is fitted across C2, which it shorts out (/BOOT to GND)
@@ -72,6 +82,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `short-3_no_rails`
 
+<div class="berc-sheet" markdown>
+![The test schematic short-3_no_rails](../../assets/schematics/short-3_no_rails.svg#only-light){ width="899" }
+![The test schematic short-3_no_rails](../../assets/schematics/short-3_no_rails-dark.svg#only-dark){ width="899" }
+</div>
+
 ```text
   error      SHORT-3 #ng2   R2 (0 Ω) is fitted across R1, which it shorts out (/FILT_IN to /FILT_OUT)
                             net /FILT_IN, net /FILT_OUT, part R1, part R2
@@ -79,6 +94,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `short-3_switched_supply`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-3_switched_supply](../../assets/schematics/short-3_switched_supply.svg#only-light){ width="2561" }
+![The test schematic short-3_switched_supply](../../assets/schematics/short-3_switched_supply-dark.svg#only-dark){ width="2561" }
+</div>
 
 ```text
   error      SHORT-3 #9z1   R1 and R2 are both fitted and join +5V_A and +5V_B through /VLOAD

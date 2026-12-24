@@ -58,6 +58,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `dec-11_external_vcc`
 
+<div class="berc-sheet" markdown>
+![The test schematic dec-11_external_vcc](../../assets/schematics/dec-11_external_vcc.svg#only-light){ width="1714" }
+![The test schematic dec-11_external_vcc](../../assets/schematics/dec-11_external_vcc-dark.svg#only-dark){ width="1714" }
+</div>
+
 ```text
   suggestion DEC-11 #vna    +5V: 10 nF (C1) next to 10 µF (C2), 1000× apart with no value in between: an anti-resonance peak
                             net +5V, part C1, part C2
@@ -66,6 +71,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `dec-11_one_habit`
+
+<div class="berc-sheet" markdown>
+![The test schematic dec-11_one_habit](../../assets/schematics/dec-11_one_habit.svg#only-light){ width="1735" }
+![The test schematic dec-11_one_habit](../../assets/schematics/dec-11_one_habit-dark.svg#only-dark){ width="1735" }
+</div>
 
 ```text
   suggestion DEC-11 #stb    2 rails have 10 nF next to 10 µF, 1000× apart with no value in between: an anti-resonance peak on +1V0, +1V2

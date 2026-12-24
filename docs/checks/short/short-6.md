@@ -60,6 +60,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `short-6_power_controller`
 
+<div class="berc-sheet" markdown>
+![The test schematic short-6_power_controller](../../assets/schematics/short-6_power_controller.svg#only-light){ width="1357" }
+![The test schematic short-6_power_controller](../../assets/schematics/short-6_power_controller-dark.svg#only-dark){ width="1357" }
+</div>
+
 ```text
   error      SHORT-6 #wah   U3.5 (GPIO1, bidirectional) is tied straight to the rail +3V3: a short when it drives the other level
                             net +3V3, part U3, pin U3.5

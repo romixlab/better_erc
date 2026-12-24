@@ -96,6 +96,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-4_two_groups`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-4_two_groups](../../assets/schematics/bom-4_two_groups.svg#only-light){ width="839" }
+![The test schematic bom-4_two_groups](../../assets/schematics/bom-4_two_groups-dark.svg#only-dark){ width="839" }
+</div>
+
 ```text
   suggestion BOM-4 #x2k     2 groups of 10 kΩ 0402 resistors could be arrays; placement not checked (no layout): 4 (R1, R2, R3, R4) between U1 and /+3V3: 1 × 4-element 0402 array; 4 (R5, R6, R7, R8) between U2 and /+3V3: 1 × 4-element 0402 array
                             net /+3V3, part R1, part R2, part R3, part R4, part R5, part R6, part R7, part R8

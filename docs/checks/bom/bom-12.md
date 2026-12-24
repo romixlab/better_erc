@@ -127,6 +127,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-12_order_codes`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-12_order_codes](../../assets/schematics/bom-12_order_codes.svg#only-light){ width="921" }
+![The test schematic bom-12_order_codes](../../assets/schematics/bom-12_order_codes-dark.svg#only-dark){ width="921" }
+</div>
+
 ```text
   error      BOM-12 #j0y    C1: Voltage states 50 V, the lowest rating of its MPNs is 25 V (Mpn1 CL05A104KA5NNNC): write Voltage 25V
                             part C1, item C1 Voltage

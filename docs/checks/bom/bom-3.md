@@ -58,6 +58,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-3_grouped`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-3_grouped](../../assets/schematics/bom-3_grouped.svg#only-light){ width="1555" }
+![The test schematic bom-3_grouped](../../assets/schematics/bom-3_grouped-dark.svg#only-dark){ width="1555" }
+</div>
+
 ```text
   suggestion BOM-3 #nna     1 part in case 0603 (R13) and 1 part in case 0805 (R14) among 12 0402
                             part R13, part R14

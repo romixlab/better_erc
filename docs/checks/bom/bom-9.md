@@ -45,6 +45,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `bom-9_order_codes`
 
+<div class="berc-sheet" markdown>
+![The test schematic bom-9_order_codes](../../assets/schematics/bom-9_order_codes.svg#only-light){ width="904" }
+![The test schematic bom-9_order_codes](../../assets/schematics/bom-9_order_codes-dark.svg#only-dark){ width="904" }
+</div>
+
 ```text
   error      BOM-9 #w27     Q3 has no value
                             part Q3

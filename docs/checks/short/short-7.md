@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `short-7_linked_parts`
 
+<div class="berc-sheet" markdown>
+![The test schematic short-7_linked_parts](../../assets/schematics/short-7_linked_parts.svg#only-light){ width="647" }
+![The test schematic short-7_linked_parts](../../assets/schematics/short-7_linked_parts-dark.svg#only-dark){ width="647" }
+</div>
+
 ```text
   warning    SHORT-7 #ayc   /CC_CROSSED: IOs U1.7 (PB15/UCPD1_CC2), U1.8 (PD1/UCPD2_DBCC1) are tied together; firmware must never drive them against each other
                             net /CC_CROSSED, pin U1.7, pin U1.8

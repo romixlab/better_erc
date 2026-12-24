@@ -42,6 +42,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `ana-26_divided_signals`
 
+<div class="berc-sheet" markdown>
+![The test schematic ana-26_divided_signals](../../assets/schematics/ana-26_divided_signals.svg#only-light){ width="2508" }
+![The test schematic ana-26_divided_signals](../../assets/schematics/ana-26_divided_signals-dark.svg#only-dark){ width="2508" }
+</div>
+
 ```text
   error      ANA-26 #khv    U1.1 (NO) sees 6 V through R3 and R4 from +12V, GND, beyond U1's supply 0 V to 3.3 V (+3V3, GND): its ESD diode to the positive supply conducts, back-powers that rail and lets the signal leak into the other channels
                             net /HALF, part U1, pin U1.1

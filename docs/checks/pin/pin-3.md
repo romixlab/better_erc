@@ -46,6 +46,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `pin-3_shared_rail`
 
+<div class="berc-sheet" markdown>
+![The test schematic pin-3_shared_rail](../../assets/schematics/pin-3_shared_rail.svg#only-light){ width="1701" }
+![The test schematic pin-3_shared_rail](../../assets/schematics/pin-3_shared_rail-dark.svg#only-dark){ width="1701" }
+</div>
+
 ```text
   warning    PIN-3 #09v     J1.1 (Pin_1) and J2.1 (Pin_1) hand +3V3 out to the connectors directly: a short there pulls down the rail U2 run from
                             net +3V3, pin J1.1, pin J2.1

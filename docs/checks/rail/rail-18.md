@@ -53,6 +53,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `rail-18_external_vcc`
 
+<div class="berc-sheet" markdown>
+![The test schematic rail-18_external_vcc](../../assets/schematics/rail-18_external_vcc.svg#only-light){ width="1783" }
+![The test schematic rail-18_external_vcc](../../assets/schematics/rail-18_external_vcc-dark.svg#only-dark){ width="1783" }
+</div>
+
 ```text
   error      RAIL-18 #n9s   the outputs of U3 and U4 all drive +3V3: parallel regulators fight, the higher one takes the load
                             net +3V3, part U3, part U4
@@ -60,6 +65,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ```
 
 ### `rail-18_internal_supply_low`
+
+<div class="berc-sheet" markdown>
+![The test schematic rail-18_internal_supply_low](../../assets/schematics/rail-18_internal_supply_low.svg#only-light){ width="1714" }
+![The test schematic rail-18_internal_supply_low](../../assets/schematics/rail-18_internal_supply_low-dark.svg#only-dark){ width="1714" }
+</div>
 
 ```text
   error      RAIL-18 #w8t   the internal supply of U3 is on +3V3, which U2 drives: it is at 3.3 V, below what such a supply makes, so the pin feeds the whole rail

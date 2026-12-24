@@ -100,6 +100,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `dec-7_regulator_terminals`
 
+<div class="berc-sheet" markdown>
+![The test schematic dec-7_regulator_terminals](../../assets/schematics/dec-7_regulator_terminals.svg#only-light){ width="1735" }
+![The test schematic dec-7_regulator_terminals](../../assets/schematics/dec-7_regulator_terminals-dark.svg#only-dark){ width="1735" }
+</div>
+
 ```text
   warning    DEC-7 #g6j     +1V8 has 1 capacitor of at most 1 µF for the 4 power pins of 2 parts: 3 missing, at U3 and U4
                             net +1V8, part U3, part U4

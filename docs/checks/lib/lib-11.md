@@ -72,6 +72,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lib-11_swapped_names`
 
+<div class="berc-sheet" markdown>
+![The test schematic lib-11_swapped_names](../../assets/schematics/lib-11_swapped_names.svg#only-light){ width="1402" }
+![The test schematic lib-11_swapped_names](../../assets/schematics/lib-11_swapped_names-dark.svg#only-dark){ width="1402" }
+</div>
+
 ```text
   error      LIB-11 #wkc    D3 and D4 on footprint Fixture:D_SOD-523: the cathode bar on the silkscreen is at pad 1, which is the anode in the symbol
                             part D3, part D4

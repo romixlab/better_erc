@@ -32,6 +32,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `lvl-7_supplies_without_signals`
 
+<div class="berc-sheet" markdown>
+![The test schematic lvl-7_supplies_without_signals](../../assets/schematics/lvl-7_supplies_without_signals.svg#only-light){ width="1736" }
+![The test schematic lvl-7_supplies_without_signals](../../assets/schematics/lvl-7_supplies_without_signals-dark.svg#only-dark){ width="1736" }
+</div>
+
 ```text
   warning    LVL-7 #d71     U2 is supplied from 2 rails (+1V8, +3V3) and nothing says which supply its signal pins follow
                             net +1V8, net +3V3, part U2

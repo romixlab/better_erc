@@ -62,6 +62,11 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 
 ### `logic-7_flags_and_coils`
 
+<div class="berc-sheet" markdown>
+![The test schematic logic-7_flags_and_coils](../../assets/schematics/logic-7_flags_and_coils.svg#only-light){ width="1714" }
+![The test schematic logic-7_flags_and_coils](../../assets/schematics/logic-7_flags_and_coils-dark.svg#only-dark){ width="1714" }
+</div>
+
 ```text
   error      LOGIC-7 #51x   /LEVEL is driven only by open-emitter output U4.1 and has no pull-down: it floats when released
                             net /LEVEL, part U4
