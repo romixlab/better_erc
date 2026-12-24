@@ -919,7 +919,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-54 Canvas for large drawings](features/view/VIEW-54-drawing-canvas.md): The crate paint_canvas shows display lists in egui on its own GPU device, with pan, zoom and fit.
 - 🚧 [VIEW-55 Provisions for editing sheets](features/view/VIEW-55-sheet-editing-provisions.md): Tools, operations with their inverse, undo and snapping for sheets, as an API without egui; the app moves fields in a .kicad_sch when a setting allows it.
 - 🚧 [VIEW-56 Changes since an older revision on the sheet](features/view/VIEW-56-changes-on-the-sheet.md): The Sheets page marks what is new, changed or gone since the revision chosen on the Compare page, and the tree counts it per sheet.
-- 🚧 [VIEW-57 States page](features/view/VIEW-57-states-page.md): States page: the switches of the product, what each takes down, every rail in the state now, and the states side by side.
+- ✅ [VIEW-57 States page](features/view/VIEW-57-states-page.md): States page: the switches of the product, what each takes down, every rail in the state now, and the states side by side.
 
 ## App (`APP`)
 
@@ -931,7 +931,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [APP-6 Desktop launcher](features/app/APP-6-desktop-launcher.md): Desktop launcher entries and icon of the two apps, installed by `just install`.
 - ✅ [APP-7 Brand strip](features/app/APP-7-brand-strip.md): Brand strip at the start of the top bar, with the app menu.
 - 🚧 [APP-8 Shared selection and hover](features/app/APP-8-shared-selection.md): One selection and one hover for all views: a name lights the same item everywhere, and a click selects it.
-- 🚧 [APP-9 State selector](features/app/APP-9-power-state-picker.md): The state of each project, shown and changed in the bottom bar, applies to every view.
+- ✅ [APP-9 State selector](features/app/APP-9-power-state-picker.md): The state of each project, shown and changed in the bottom bar, applies to every view.
 - ✅ [APP-10 Edits from the app](features/app/APP-10-edits-from-the-app.md): The project file changed from the app: net voltages, waivers, power states and links between open projects.
 - 🚧 [APP-11 Agent page](features/app/APP-11-agent-page.md): Claude Code, Codex, a shell or a typed command in a terminal of the app, in the folder of the design in front.
 - 🚧 [APP-12 The open design for agents](features/app/APP-12-design-for-agents.md): An MCP server through which an agent started by the app reads the open design and selects, scopes and shows pages.

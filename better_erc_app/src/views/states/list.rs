@@ -8,7 +8,7 @@ use crate::session::{Focus, Request, StateChange};
 use better_erc::workspace::ProjectName;
 use better_erc::workspace::query::Named;
 use better_erc::workspace::states::{ALL_ON, NamedState, OFF, ProjectState, SwitchKind};
-use egui::{Align, Button, CollapsingHeader, Layout, Response, Ui};
+use egui::{Align, Button, CollapsingHeader, Layout, Response, Ui, WidgetInfo, WidgetType};
 use egui_extras::{Column, TableBuilder};
 use ve_theme::props::Switch;
 use ve_theme::{Tone, UiExt};
@@ -132,11 +132,24 @@ pub(super) fn none_of(kind: SwitchKind) -> &'static str {
     }
 }
 
-/// A switch to turn, with its position in a word
+/// A switch to turn, with its name and its position in a word
 pub(super) fn toggle(
     ui: &mut Ui,
     project: &ProjectName,
     row: &Row,
+    out: &mut Vec<Request>,
+) -> Response {
+    let response = turn(ui, project, row, &row.label, out);
+    position(ui, row);
+    response
+}
+
+/// The switch alone, with the text drawn beside it; a screen reader always hears its name
+fn turn(
+    ui: &mut Ui,
+    project: &ProjectName,
+    row: &Row,
+    text: &str,
     out: &mut Vec<Request>,
 ) -> Response {
     let mut is_usual = !row.is_changed;
@@ -146,11 +159,19 @@ pub(super) fn toggle(
         words::changed(&row.key)
     };
     let does = format!("Click: {turned}. The other switches stay.");
-    let response = ui.add(Switch::new(&mut is_usual, &row.label).tooltip(does));
+    let response = ui.add(Switch::new(&mut is_usual, text).tooltip(does));
+    response.widget_info(|| {
+        WidgetInfo::selected(WidgetType::Checkbox, ui.is_enabled(), is_usual, &row.label)
+    });
     if response.changed() {
         let change = StateChange::Toggle(row.key.clone());
         out.push(Request::State(project.clone(), change));
     }
+    response
+}
+
+/// The position of a switch in a word, and whether it has an effect
+fn position(ui: &mut Ui, row: &Row) {
     let position = if row.is_changed {
         row.key.kind.changed()
     } else {
@@ -165,7 +186,6 @@ pub(super) fn toggle(
             format!("{by}: that took its supply away already"),
         );
     }
-    response
 }
 
 /// The switches of a project in their groups, each with what it takes down
@@ -189,8 +209,14 @@ pub(super) fn switches(
         for row in rows {
             ui.push_id(row.key.to_string(), |ui| {
                 ui.horizontal_wrapped(|ui| {
+                    // An item with the switch's own name is its label, so the name shows once
+                    if row.label == row.item.name {
+                        turn(ui, &of.project, row, "", out);
+                        draw::name(ui, focus, &row.item, &[], out);
+                        position(ui, row);
+                        return;
+                    }
                     toggle(ui, &of.project, row, out);
-                    // A board or a source is its own label; what drives a supply is not
                     if kind == SwitchKind::Supply {
                         ui.muted_label("by");
                     }
