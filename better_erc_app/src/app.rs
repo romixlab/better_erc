@@ -91,6 +91,9 @@ pub struct BetterErcApp {
 impl BetterErcApp {
     /// Sets up the window and opens the projects of the last session, then those of the options
     pub fn new(cc: &eframe::CreationContext<'_>, options: AppOptions) -> BetterErcApp {
+        if let Some(state) = &cc.wgpu_render_state {
+            paint_canvas::install(&cc.egui_ctx, state);
+        }
         let mut shell_options = options.shell;
         let panels = shell_options.shell.slot_panels;
         if let Some(icon) = ve_basics::load_icon(&cc.egui_ctx, "app-icon", crate::ICON_PNG) {
@@ -215,12 +218,13 @@ impl eframe::App for BetterErcApp {
         let tabs = ProjectTabs::of(session);
         let mut closed = None;
         let mut asked = Vec::new();
-        let mut slots =
-            Slots::new()
-                .documents(tabs.strip())
-                .top_right(PICKER, PICKER_WIDTH, |ui| {
-                    self.power_states.show(ui, session);
-                });
+        let ctx = ui.ctx().clone();
+        let mut slots = Slots::new()
+            .settings(|s| crate::views::sheets::settings(s, &ctx))
+            .documents(tabs.strip())
+            .top_right(PICKER, PICKER_WIDTH, |ui| {
+                self.power_states.show(ui, session);
+            });
         if self.panels[0] {
             let places = pages::places(session, self.shell.page(), |page| {
                 self.shell.is_page_empty(page)

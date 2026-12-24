@@ -43,6 +43,7 @@ mod snapshot;
 mod watch;
 
 pub use event::{Event, Events, Stage};
+pub use inputs::{Hash as FileHash, hash as file_hash};
 pub use item::{Item, ItemRef, ItemRefError, Nth};
 pub use query::{FindingFilter, GroupBy, Scope, Selection, SelectionKey};
 pub(crate) use snapshot::circuits_of;

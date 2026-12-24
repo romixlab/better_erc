@@ -4,9 +4,11 @@ use crate::session::{Query, Request, Session};
 use crate::summary::{count, counts_in_words, worst};
 use crate::views::{
     AgentView, BoardsView, BusesView, CalcView, CompareView, FindingsView, McuView, NetsView,
-    PartsView, PowerView, ReviewView, TraceView,
+    PartsView, PowerView, ReviewView, SheetsView, TraceView,
 };
-use crate::views::{boards, buses, compare, findings, mcu, nets, parts, power, review, trace};
+use crate::views::{
+    boards, buses, compare, findings, mcu, nets, parts, power, review, sheets, trace,
+};
 use better_erc::workspace::query::FindingCounts;
 use better_erc::workspace::{FindingFilter, GroupBy, Selection};
 use egui::Ui;
@@ -43,6 +45,7 @@ pub enum Page {
     Power,
     Boards,
     Buses,
+    Sheets,
     Trace,
     Mcu,
     Calc,
@@ -65,13 +68,14 @@ struct About {
 
 impl Page {
     /// Every page in the panel's order; the first shows in a fresh layout
-    pub const ALL: [Page; 12] = [
+    pub const ALL: [Page; 13] = [
         Page::Findings,
         Page::Parts,
         Page::Nets,
         Page::Power,
         Page::Boards,
         Page::Buses,
+        Page::Sheets,
         Page::Trace,
         Page::Mcu,
         Page::Calc,
@@ -129,6 +133,14 @@ impl Page {
                 summary: "I2C buses with their addresses and pull-ups, and the other interfaces",
                 action: "page.buses",
                 keys: &["Ctrl+6"],
+            },
+            Page::Sheets => About {
+                key: "sheets",
+                title: "Sheets",
+                icon: ph::CIRCUITRY,
+                summary: "The schematic sheets as drawn",
+                action: "page.sheets",
+                keys: &[],
             },
             Page::Trace => About {
                 key: "trace",
@@ -205,6 +217,7 @@ impl Page {
             Page::Power => Box::<PowerView>::default(),
             Page::Boards => Box::<BoardsView>::default(),
             Page::Buses => Box::<BusesView>::default(),
+            Page::Sheets => Box::<SheetsView>::default(),
             Page::Trace => Box::<TraceView>::default(),
             Page::Mcu => Box::<McuView>::default(),
             Page::Calc => Box::<CalcView>::default(),
@@ -223,6 +236,7 @@ impl Page {
             Page::Power => Some(power::panel::panel),
             Page::Boards => Some(boards::panel::panel),
             Page::Buses => Some(buses::panel::panel),
+            Page::Sheets => Some(sheets::panel::panel),
             Page::Mcu => Some(mcu::panel::panel),
             Page::Compare => Some(compare::panel::panel),
             Page::Review => Some(review::panel::panel),

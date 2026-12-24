@@ -250,7 +250,10 @@ pub fn read(root: &Sexp, lines: &Lines, notes: &mut Notes) -> SchFile {
                 };
                 let fields = item
                     .children("property")
-                    .filter_map(|p| Some((p.arg(0)?.to_string(), p.arg(1)?.to_string())))
+                    .filter_map(|p| {
+                        let (name, text) = p.property();
+                        Some((name?.to_string(), text?.to_string()))
+                    })
                     .collect();
                 f.labels.push(SchLabel {
                     kind,
@@ -370,8 +373,8 @@ fn lib_symbol(s: &Sexp, notes: &mut Notes) -> LibSymbol {
                 })
             }
             Some("property") => {
-                let k = item.arg(0).unwrap_or("");
-                let v = item.arg(1).unwrap_or("");
+                let (k, v) = item.property();
+                let (k, v) = (k.unwrap_or(""), v.unwrap_or(""));
                 match k {
                     "ki_description" | "Description" => ls.description = v.into(),
                     "ki_keywords" => ls.keywords = v.into(),
@@ -510,10 +513,13 @@ fn symbol(s: &Sexp, notes: &mut Notes) -> SchSymbol {
     let ctx = format!("symbol {}", sym.uuid);
     for item in s.args() {
         match item.head() {
-            Some("property") => sym.properties.push((
-                item.arg(0).unwrap_or("").to_string(),
-                item.arg(1).unwrap_or("").to_string(),
-            )),
+            Some("property") => {
+                let (name, text) = item.property();
+                sym.properties.push((
+                    name.unwrap_or("").to_string(),
+                    text.unwrap_or("").to_string(),
+                ));
+            }
             Some("pin") => {
                 if let (Some(n), Some(alt)) = (item.arg(0), item.value("alternate")) {
                     sym.alternates.insert(n.to_string(), alt.to_string());
@@ -588,16 +594,17 @@ fn sheet(s: &Sexp, notes: &mut Notes) -> SchSheet {
     };
     for item in s.args() {
         match item.head() {
-            Some("property") => match item.arg(0) {
-                // KiCad 7 and later; "Sheet name" / "Sheet file" before
-                Some("Sheetname" | "Sheet name") => sh.name = item.arg(1).unwrap_or("").into(),
-                Some("Sheetfile" | "Sheet file") => sh.file = item.arg(1).unwrap_or("").into(),
-                Some(name) => {
-                    let value = item.arg(1).unwrap_or("");
-                    sh.fields.push((name.into(), value.into()));
+            Some("property") => {
+                let (name, value) = item.property();
+                let value = value.unwrap_or("");
+                match name {
+                    // KiCad 7 and later; "Sheet name" / "Sheet file" before
+                    Some("Sheetname" | "Sheet name") => sh.name = value.into(),
+                    Some("Sheetfile" | "Sheet file") => sh.file = value.into(),
+                    Some(name) => sh.fields.push((name.into(), value.into())),
+                    None => {}
                 }
-                None => {}
-            },
+            }
             Some("pin") => {
                 if let Some(at) = pt(item.child("at")) {
                     sh.pins.push(SheetPin {

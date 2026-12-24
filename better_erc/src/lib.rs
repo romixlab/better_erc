@@ -7,6 +7,7 @@
 //! - [`analysis`] ([`erc_analysis`]): part classes, values, graph queries, the power structure, I2C buses.
 //! - [`checks`] ([`erc_checks`]): the check engine, the catalogue, findings and reports (JSON, SARIF, Markdown).
 //! - [`diff`]: comparisons of two designs on disk, the library side of `berc diff`.
+//! - [`edit`]: editing a schematic: tools, typed operations with their inverse, undo and redo, snapping.
 //! - [`step`] ([`erc_step`]): STEP models into parts, faces and edges in mm, and measurements on them.
 //! - [`fp`]: footprint review hashes of library footprints and board copies, their 3D models against them, the
 //!   library side of `berc fp`.
@@ -50,6 +51,7 @@ pub use erc_step as step;
 pub mod arrange;
 pub mod calc;
 pub mod diff;
+pub mod edit;
 pub mod fields;
 pub mod fp;
 pub mod lookup;

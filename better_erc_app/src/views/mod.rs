@@ -11,6 +11,7 @@ pub(crate) mod nets;
 pub(crate) mod parts;
 pub(crate) mod power;
 pub(crate) mod review;
+pub(crate) mod sheets;
 pub(crate) mod trace;
 
 pub use agent::AgentView;
@@ -25,4 +26,5 @@ pub(crate) use parts::sheet;
 pub use parts::{PartsFilter, PartsQuery, PartsView};
 pub use power::{PowerFilter, PowerView};
 pub use review::{ReviewFilter, ReviewQuery, ReviewRow, ReviewView, Reviewed};
+pub use sheets::{SheetsFilter, SheetsQuery, SheetsView};
 pub use trace::{TraceFilter, TraceQuery, TraceView};

@@ -67,7 +67,11 @@ pub struct Item {
     pub text: Option<Rect>,
     /// The index of the symbol or sheet symbol it belongs to, in the scene's geometry
     pub owner: Option<usize>,
-    /// The tie a wire, a pin or a label is on
+    /// The index of the pin among the owner's pins, for a pin and its texts
+    pub pin: Option<usize>,
+    /// The name of the symbol's field (`Reference`, `Value`), for an [`ItemKind::Field`]
+    pub field: Option<String>,
+    /// The tie a wire, a pin, a sheet pin or a label is on
     pub tie: Option<usize>,
     /// The UUID of the file's item, to match against groups
     pub uuid: String,
@@ -125,7 +129,8 @@ impl<'a> Scene<'a> {
             .collect()
     }
 
-    fn of(board: &Board, g: &'a SheetGeometry) -> Scene<'a> {
+    /// One sheet file of a board as the checks see it
+    pub fn of(board: &Board, g: &'a SheetGeometry) -> Scene<'a> {
         let sheet = board
             .sheets
             .iter()
@@ -145,6 +150,8 @@ impl<'a> Scene<'a> {
                 shapes: Vec::new(),
                 text: None,
                 owner: None,
+                pin: None,
+                field: None,
                 tie: Some(of_wire[i]),
                 uuid: w.uuid.clone(),
                 line: w.line,
@@ -158,6 +165,8 @@ impl<'a> Scene<'a> {
                 shapes: Vec::new(),
                 text: None,
                 owner: None,
+                pin: None,
+                field: None,
                 tie: None,
                 uuid: b.uuid.clone(),
                 line: b.line,
@@ -171,6 +180,8 @@ impl<'a> Scene<'a> {
                 shapes: Vec::new(),
                 text: None,
                 owner: None,
+                pin: None,
+                field: None,
                 tie: Some(of_label[i]),
                 uuid: l.uuid.clone(),
                 line: l.line,
@@ -183,6 +194,8 @@ impl<'a> Scene<'a> {
             shapes: Vec::new(),
             text: None,
             owner: None,
+            pin: None,
+            field: None,
             tie: None,
             uuid: uuid.to_string(),
             line,
@@ -217,6 +230,8 @@ impl<'a> Scene<'a> {
                 shapes: Vec::new(),
                 text: None,
                 owner: Some(i),
+                pin: None,
+                field: None,
                 tie: None,
                 uuid: s.uuid.clone(),
                 line: None,
@@ -226,9 +241,14 @@ impl<'a> Scene<'a> {
                 format!("sheet {}", s.name),
                 s.rect,
             ));
-            for p in &s.pins {
+            for (pin, p) in s.pins.iter().enumerate() {
                 let name = format!("sheet {} pin {}", s.name, p.name);
-                items.push(sheet_item(ItemKind::SheetPin, name, p.text.bbox));
+                let tie = SheetPinRef { sheet: i, pin };
+                items.push(Item {
+                    pin: Some(pin),
+                    tie: ties.iter().position(|t| t.sheet_pins.contains(&tie)),
+                    ..sheet_item(ItemKind::SheetPin, name, p.text.bbox)
+                });
             }
             for f in s
                 .fields
@@ -330,6 +350,8 @@ fn symbol_items(
         shapes: Vec::new(),
         text: None,
         owner: Some(index),
+        pin: None,
+        field: None,
         tie,
         uuid: s.uuid.clone(),
         line: s.line,
@@ -374,17 +396,22 @@ fn symbol_items(
             })
             .copied();
         let name = format!("{}.{}", s.reference, p.number);
-        items.push(item(
+        let mut push = |kind, name, rect| {
+            items.push(Item {
+                pin: Some(i),
+                ..item(kind, name, rect, tie)
+            });
+        };
+        push(
             ItemKind::Pin,
             format!("{name} pin"),
             Rect::of(p.root(), p.at),
-            tie,
-        ));
+        );
         if let Some(r) = p.name_box {
-            items.push(item(ItemKind::PinName, format!("{name} name"), r, tie));
+            push(ItemKind::PinName, format!("{name} name"), r);
         }
         if let Some(r) = p.number_box {
-            items.push(item(ItemKind::PinNumber, format!("{name} number"), r, tie));
+            push(ItemKind::PinNumber, format!("{name} number"), r);
         }
     }
     for f in s
@@ -393,7 +420,10 @@ fn symbol_items(
         .filter(|f| !f.hidden && !f.text.text.is_empty())
     {
         let name = format!("{} {}", s.reference, f.name);
-        items.push(item(ItemKind::Field, name, f.text.bbox, None));
+        items.push(Item {
+            field: Some(f.name.clone()),
+            ..item(ItemKind::Field, name, f.text.bbox, None)
+        });
     }
 }
 

@@ -29,6 +29,7 @@ pub(crate) use saved::{load, load_page_panel, save, save_page_panel};
 
 use crate::agent::{AgentOptions, Agents};
 use crate::pages::Page;
+use crate::views::sheets::SheetFiles;
 use better_erc::OpenOptions;
 use better_erc::diff::revision::Revision;
 use better_erc::workspace::{Events, OpenSpec, ProjectName, Scope, Workspace, WorkspaceOptions};
@@ -79,6 +80,8 @@ struct Inner {
     opened: Mutex<BTreeMap<ProjectName, Opened>>,
     focus: Mutex<focus::State>,
     answers: answers::Answers,
+    /// The sheet files that are changed, with their undo lists
+    sheet_files: SheetFiles,
     agents: Agents,
     trace: Mutex<trace::State>,
     /// A view asked for the dialog that opens files
@@ -122,6 +125,7 @@ impl Session {
             opened: Mutex::default(),
             focus: Mutex::default(),
             answers: answers::Answers::new(options.answers),
+            sheet_files: SheetFiles::default(),
             agents: Agents::new(options.agent),
             trace: Mutex::default(),
             open_files: Mutex::default(),
@@ -216,8 +220,14 @@ impl Session {
         }
     }
 
-    /// Closes a project; its program on the Agent page ends
+    /// What writes changes into sheet files
+    pub(crate) fn sheet_files(&self) -> &SheetFiles {
+        &self.0.sheet_files
+    }
+
+    /// Closes a project, after the change of a sheet that is being written; its program on the Agent page ends
     pub fn close(&self, project: &ProjectName) {
+        self.0.sheet_files.wait();
         let projects = self.0.workspace.projects();
         let at = projects.iter().position(|p| p.name == *project);
         // The tab after it, else the one before
@@ -252,10 +262,11 @@ impl Session {
         }
     }
 
-    /// Takes the window's jobs and messages back from the threads, closes the projects and waits for the
-    /// thread of the events. The app calls it on the UI thread when it closes. A load or a query under way still ends
-    /// by itself, but has nothing of the window left to free.
+    /// Waits for the change of a sheet that is being written, takes the window's jobs and messages back from the
+    /// threads, closes the projects and waits for the thread of the events. The app calls it on the UI thread when it
+    /// closes. A load or a query under way still ends by itself, but has nothing of the window left to free.
     pub(crate) fn end(&self) {
+        self.0.sheet_files.wait();
         let bridge = lock(&self.0.bridge).take();
         drop(bridge);
         // The event of a closed project wakes the reader, which ends without a bridge. With no project open it may

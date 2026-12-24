@@ -1,0 +1,18 @@
+[package]
+name = "paint_list"
+description = "A display list for drawings: layers of paths, glyph runs, clips and shared fragments in world units, with levels of detail"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version = "1.96" # parley
+license.workspace = true
+include.workspace = true
+publish = false
+
+[dependencies]
+# Paths, transforms, colours and fonts, as the Vello renderers take them
+kurbo = { version = "0.13", default-features = false, features = ["std"] }
+peniko = { version = "0.6", default-features = false, features = ["std"] }
+# Shapes the text; without the system's fonts, so that a picture is the same on every PC
+parley = { version = "0.14", default-features = false, features = ["std"] }
+rstar = "0.14"

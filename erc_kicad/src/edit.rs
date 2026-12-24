@@ -178,6 +178,22 @@ impl<'a> Tree<'a> {
         items(n).get(i + 1).and_then(|a| self.value(a))
     }
 
+    /// The name and the text of a `(property ...)`. KiCad 9 and later write the word `private` before the name of a
+    /// private field.
+    pub fn property<'t>(&self, n: &'t Node) -> (Option<&'t Node>, Option<&'t Node>) {
+        let args = items(n).get(1..).unwrap_or_default();
+        let is_private = args
+            .first()
+            .is_some_and(|a| a.kind == Kind::Atom && self.source(a) == "private");
+        let name = usize::from(is_private);
+        (args.get(name), args.get(name + 1))
+    }
+
+    /// The name of a `(property ...)`, as [`Tree::property`] finds it
+    pub fn property_name(&self, n: &Node) -> Option<Cow<'a, str>> {
+        self.property(n).0.and_then(|name| self.value(name))
+    }
+
     /// Child lists with this head
     pub fn children<'t>(
         &'t self,

@@ -31,6 +31,9 @@ members = [
     "erc_parts",
     "erc_step",
     "erc_fake_mx3",
+    "paint_canvas",
+    "paint_list",
+    "paint_vello",
     "test_schematics/cases",
     "test_schematics/generate_netlists",
 ]

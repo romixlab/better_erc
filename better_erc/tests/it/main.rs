@@ -2,6 +2,7 @@
 
 mod clearance;
 mod docs;
+mod edit_kicad;
 mod fields_sync;
 mod fonts;
 mod model;
@@ -12,4 +13,5 @@ mod probe_parts;
 mod project_file;
 mod review;
 mod revision;
+mod sheets;
 mod workspace;

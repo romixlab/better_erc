@@ -7,13 +7,16 @@ use egui::{
     Button, CornerRadius, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui, WidgetInfo,
     WidgetText, WidgetType, pos2, vec2,
 };
-use ve_theme::UiExt;
 use ve_theme::icons::{Icon, IconImage, ph};
+use ve_theme::{Tokens, UiExt};
 
 /// The height of a group's row, points
 const ROW_HEIGHT: f32 = 24.0;
 /// The side of a group's icon, points
 const ICON: f32 = 16.0;
+
+/// How far a row stands in from the one it is under, points
+const INDENT: f32 = 14.0;
 
 /// The number at the right of a group's row
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -65,7 +68,15 @@ impl<F: GroupFilter> Filtered<'_, F> {
             GroupCount::Text(text) => text.clone(),
             GroupCount::Unknown(_) => "—".to_owned(),
         };
-        let response = paint(ui, group.icon, (&label, &count), (is_on, is_current));
+        let row = PanelRow {
+            icon: group.icon,
+            label: &label,
+            count: &count,
+            depth: 0,
+            is_on,
+            is_current,
+        };
+        let response = row.show(ui);
         if response.clicked() {
             let page = group.filter.clone().into().page();
             out.push(match is_current {
@@ -117,60 +128,80 @@ impl<F: GroupFilter> Filtered<'_, F> {
     }
 }
 
-/// The row: the icon, the name cut to the room it has, the count at the right
-pub(super) fn paint(
-    ui: &mut Ui,
-    icon: Icon,
-    (label, count): (&str, &str),
-    (is_on, is_current): (bool, bool),
-) -> Response {
-    let sense = match is_on {
-        true => Sense::click(),
-        false => Sense::hover(),
-    };
-    let size = vec2(ui.available_width(), ROW_HEIGHT);
-    let response = ui.add_enabled_ui(is_on, |ui| ui.allocate_response(size, sense));
-    let response = response.inner;
-    response.widget_info(|| {
-        WidgetInfo::selected(WidgetType::SelectableLabel, is_on, is_current, label)
-    });
-    let rect = response.rect;
-    if !ui.is_rect_visible(rect) {
-        return response;
+/// A row of a panel: the icon, the name cut to the room it has, the count at the right
+pub struct PanelRow<'a> {
+    pub icon: Icon,
+    pub label: &'a str,
+    pub count: &'a str,
+    /// How many rows it is under, in a tree
+    pub depth: usize,
+    /// Whether it takes a click
+    pub is_on: bool,
+    /// Whether the page shows it now
+    pub is_current: bool,
+}
+
+impl PanelRow<'_> {
+    /// Draws the row
+    pub fn show(self, ui: &mut Ui) -> Response {
+        let PanelRow {
+            is_on, is_current, ..
+        } = self;
+        let sense = match is_on {
+            true => Sense::click(),
+            false => Sense::hover(),
+        };
+        let size = vec2(ui.available_width(), ROW_HEIGHT);
+        let response = ui.add_enabled_ui(is_on, |ui| ui.allocate_response(size, sense));
+        let response = response.inner;
+        response.widget_info(|| {
+            WidgetInfo::selected(WidgetType::SelectableLabel, is_on, is_current, self.label)
+        });
+        if ui.is_rect_visible(response.rect) {
+            self.paint(ui, &response);
+        }
+        response
     }
-    let t = ui.tokens();
-    let radius = CornerRadius::same(t.radius.s);
-    if is_current {
-        ui.painter().rect_filled(rect, radius, t.colors.selection);
-        let end = pos2(rect.left() + t.stroke.thick, rect.bottom());
-        let bar = Rect::from_min_max(rect.min, end);
-        ui.painter().rect_filled(bar, radius, t.colors.primary);
-    } else if is_on && (response.hovered() || response.has_focus()) {
-        ui.painter().rect_filled(rect, radius, t.colors.hover);
+
+    fn paint(self, ui: &Ui, response: &Response) {
+        let PanelRow {
+            is_on, is_current, ..
+        } = self;
+        let rect = response.rect;
+        let t = Tokens::of_ui(ui);
+        let radius = CornerRadius::same(t.radius.s);
+        if is_current {
+            ui.painter().rect_filled(rect, radius, t.colors.selection);
+            let end = pos2(rect.left() + t.stroke.thick, rect.bottom());
+            let bar = Rect::from_min_max(rect.min, end);
+            ui.painter().rect_filled(bar, radius, t.colors.primary);
+        } else if is_on && (response.hovered() || response.has_focus()) {
+            ui.painter().rect_filled(rect, radius, t.colors.hover);
+        }
+        let ink = match (is_on, is_current) {
+            (false, _) => t.colors.text_muted,
+            (true, true) => t.legible(t.colors.text, t.colors.selection),
+            (true, false) => t.colors.text,
+        };
+        let middle = rect.center().y;
+        let left = rect.left() + t.space.m + self.depth as f32 * INDENT;
+        let place = Rect::from_min_size(pos2(left, middle - ICON / 2.0), vec2(ICON, ICON));
+        IconImage::new(self.icon)
+            .size(ICON)
+            .ink(ink)
+            .paint(ui.painter(), &t, place);
+        let muted = RichText::new(self.count).color(t.colors.text_muted);
+        let extend = Some(TextWrapMode::Extend);
+        let count =
+            WidgetText::from(muted).into_galley(ui, extend, f32::INFINITY, TextStyle::Small);
+        let right = rect.right() - t.space.m - count.size().x;
+        let at = pos2(right, middle - count.size().y / 2.0);
+        ui.painter().galley(at, count, t.colors.text_muted);
+        let from = place.right() + t.space.m;
+        let room = (right - t.space.m - from).max(0.0);
+        let name = WidgetText::from(RichText::new(self.label).color(ink));
+        let name = name.into_galley(ui, Some(TextWrapMode::Truncate), room, TextStyle::Body);
+        let at = pos2(from, middle - name.size().y / 2.0);
+        ui.painter().galley(at, name, ink);
     }
-    let ink = match (is_on, is_current) {
-        (false, _) => t.colors.text_muted,
-        (true, true) => t.legible(t.colors.text, t.colors.selection),
-        (true, false) => t.colors.text,
-    };
-    let middle = rect.center().y;
-    let left = rect.left() + t.space.m;
-    let place = Rect::from_min_size(pos2(left, middle - ICON / 2.0), vec2(ICON, ICON));
-    IconImage::new(icon)
-        .size(ICON)
-        .ink(ink)
-        .paint(ui.painter(), &t, place);
-    let muted = RichText::new(count).color(t.colors.text_muted);
-    let extend = Some(TextWrapMode::Extend);
-    let count = WidgetText::from(muted).into_galley(ui, extend, f32::INFINITY, TextStyle::Small);
-    let right = rect.right() - t.space.m - count.size().x;
-    let at = pos2(right, middle - count.size().y / 2.0);
-    ui.painter().galley(at, count, t.colors.text_muted);
-    let from = place.right() + t.space.m;
-    let room = (right - t.space.m - from).max(0.0);
-    let name = WidgetText::from(RichText::new(label).color(ink));
-    let name = name.into_galley(ui, Some(TextWrapMode::Truncate), room, TextStyle::Body);
-    let at = pos2(from, middle - name.size().y / 2.0);
-    ui.painter().galley(at, name, ink);
-    response
 }

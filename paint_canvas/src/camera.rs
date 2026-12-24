@@ -1,0 +1,348 @@
+//! The camera: pan by drag, zoom to the pointer, fit, and the way between the drawing and the screen.
+
+use crate::compositor::Showing;
+use crate::meter::keep_sight;
+use egui::emath::GuiRounding;
+use egui::{Id, Painter, PointerButton, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
+use paint_list::kurbo::{self, Affine, Point};
+use paint_list::{Color, Layer, View};
+use std::ops::RangeInclusive;
+use std::sync::Arc;
+
+/// The room around the drawing when it is fitted, screen points
+const FIT_MARGIN: f32 = 24.0;
+/// The turn of the wheel that zooms by `e`, screen points
+const SCROLL: f32 = 200.0;
+
+/// Which drags move the drawing
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum PanWith {
+    /// The first button and the middle one
+    #[default]
+    AnyDrag,
+    /// The middle button only, while a tool uses the first
+    MiddleDrag,
+}
+
+/// Where a canvas looks, kept between frames
+#[derive(Clone, Debug)]
+pub struct Canvas {
+    /// World units in a screen point at zoom 1
+    unit: f64,
+    zooms: RangeInclusive<f64>,
+    centre: Point,
+    zoom: f64,
+    /// Shows the whole drawing, also when the canvas or the drawing gets another size
+    is_fitted: bool,
+}
+
+impl Canvas {
+    /// A canvas that shows its whole drawing. At zoom 1 a screen point has `unit` world units; the person can zoom
+    /// within `zooms`.
+    pub fn new(unit: f64, zooms: RangeInclusive<f64>) -> Canvas {
+        Canvas {
+            unit,
+            zooms,
+            centre: Point::ZERO,
+            zoom: 1.0,
+            is_fitted: true,
+        }
+    }
+
+    pub fn zoom(&self) -> f64 {
+        self.zoom
+    }
+
+    /// Shows the whole drawing until the person pans or zooms
+    pub fn fit(&mut self) {
+        self.is_fitted = true;
+    }
+
+    /// Brings a box of the drawing into the middle, at the zoom it is at or smaller when the box needs it. `bounds` is
+    /// the whole drawing, `size` the canvas's on the screen.
+    pub fn reveal(&mut self, target: kurbo::Rect, bounds: kurbo::Rect, size: Vec2) {
+        let (_, zoom) = self.place(bounds, size);
+        self.zoom = zoom
+            .min(self.zoom_for(target, size))
+            .max(*self.zooms.start());
+        self.centre = target.center();
+        self.is_fitted = false;
+    }
+
+    /// Whether all of a box of the drawing is on the canvas. `bounds` is the whole drawing, `size` the canvas's on
+    /// the screen.
+    pub fn shows(&self, target: kurbo::Rect, bounds: kurbo::Rect, size: Vec2) -> bool {
+        let (centre, zoom) = self.place(bounds, size);
+        let half = kurbo::Vec2::new(size.x.into(), size.y.into()) * (self.unit / zoom / 2.0);
+        kurbo::Rect::from_points(centre - half, centre + half).contains_rect(target)
+    }
+
+    /// Moves the camera by what the person did to `response`, and looks. `bounds` is the whole drawing.
+    pub fn look(
+        &mut self,
+        ui: &Ui,
+        response: &Response,
+        bounds: kurbo::Rect,
+        pan_with: PanWith,
+    ) -> Sight {
+        let pixels_per_point = ui.ctx().pixels_per_point();
+        let rect = response.rect.round_to_pixels(pixels_per_point);
+        self.zoom_by_wheel(ui, response, rect);
+        let is_panned = response.dragged_by(PointerButton::Middle)
+            || (pan_with == PanWith::AnyDrag && response.dragged_by(PointerButton::Primary));
+        if is_panned {
+            let by = response.drag_delta();
+            self.centre -= kurbo::Vec2::new(by.x.into(), by.y.into()) * self.points();
+            self.is_fitted = false;
+        }
+        (self.centre, self.zoom) = self.place(bounds, rect.size());
+        let sight = Sight {
+            id: response.id,
+            rect,
+            centre: self.centre,
+            world_per_point: self.points(),
+            pixels_per_point,
+            pass: ui.ctx().cumulative_pass_nr(),
+        };
+        keep_sight(ui.ctx(), sight);
+        sight
+    }
+
+    fn zoom_by_wheel(&mut self, ui: &Ui, response: &Response, rect: Rect) {
+        if !response.hovered() {
+            return;
+        }
+        let (scroll, pinch, at) =
+            ui.input(|i| (i.smooth_scroll_delta, i.zoom_delta(), i.pointer.hover_pos()));
+        let factor = f64::from(pinch * (scroll.y / SCROLL).exp());
+        if let Some(at) = at.filter(|_| (factor - 1.0).abs() > 1e-4) {
+            self.zoom_at(at - rect.center(), factor);
+            ui.ctx().input_mut(|i| i.smooth_scroll_delta = Vec2::ZERO);
+        }
+    }
+
+    /// Zooms so that what is `at` this far from the middle of the canvas stays there
+    fn zoom_at(&mut self, at: Vec2, factor: f64) {
+        let at = kurbo::Vec2::new(at.x.into(), at.y.into());
+        let fixed = self.centre + at * self.points();
+        self.zoom = (self.zoom * factor).clamp(*self.zooms.start(), *self.zooms.end());
+        self.centre = fixed - at * self.points();
+        self.is_fitted = false;
+    }
+
+    /// The centre and the zoom on a canvas of this size. A fitted canvas keeps its own only when it looks, which it may
+    /// not have done yet, or not at this size.
+    fn place(&self, bounds: kurbo::Rect, size: Vec2) -> (Point, f64) {
+        match self.is_fitted && bounds.area() > 0.0 {
+            true => (bounds.center(), self.zoom_for(bounds, size)),
+            false => (self.centre, self.zoom),
+        }
+    }
+
+    /// World units in a screen point now
+    fn points(&self) -> f64 {
+        self.unit / self.zoom
+    }
+
+    /// The largest zoom that shows all of a box
+    fn zoom_for(&self, bounds: kurbo::Rect, size: Vec2) -> f64 {
+        let room = (size - Vec2::splat(2.0 * FIT_MARGIN)).max(Vec2::splat(1.0));
+        let across = f64::from(room.x) * self.unit / bounds.width().max(self.unit);
+        let down = f64::from(room.y) * self.unit / bounds.height().max(self.unit);
+        across
+            .min(down)
+            .clamp(*self.zooms.start(), *self.zooms.end())
+    }
+}
+
+/// A canvas in one frame: where it is on the screen and what it looks at
+#[derive(Clone, Copy, Debug)]
+pub struct Sight {
+    id: Id,
+    /// On whole pixels
+    rect: Rect,
+    centre: Point,
+    world_per_point: f64,
+    pixels_per_point: f32,
+    pass: u64,
+}
+
+impl Sight {
+    /// The canvas on the screen
+    pub fn rect(&self) -> Rect {
+        self.rect
+    }
+
+    /// The screen position of a place on the drawing
+    pub fn to_screen(&self, p: Point) -> Pos2 {
+        let from_centre = (p - self.centre) / self.world_per_point;
+        self.rect.center() + vec2(from_centre.x as f32, from_centre.y as f32)
+    }
+
+    /// The place on the drawing under a screen position
+    pub fn to_world(&self, p: Pos2) -> Point {
+        let from_centre = p - self.rect.center();
+        let from_centre = kurbo::Vec2::new(from_centre.x.into(), from_centre.y.into());
+        self.centre + from_centre * self.world_per_point
+    }
+
+    /// The screen rectangle of a box on the drawing
+    pub fn rect_to_screen(&self, r: kurbo::Rect) -> Rect {
+        let (min, max) = (Point::new(r.x0, r.y0), Point::new(r.x1, r.y1));
+        Rect::from_min_max(self.to_screen(min), self.to_screen(max))
+    }
+
+    /// World units in a screen point
+    pub fn world_per_point(&self) -> f64 {
+        self.world_per_point
+    }
+
+    /// What a layer is drawn with
+    pub fn view(&self) -> View {
+        let scale = f64::from(self.pixels_per_point) / self.world_per_point;
+        let size = self.rect.size() * self.pixels_per_point;
+        let middle = kurbo::Vec2::new(f64::from(size.x) / 2.0, f64::from(size.y) / 2.0);
+        let transform = Affine::translate(middle)
+            * Affine::scale(scale)
+            * Affine::translate(-self.centre.to_vec2());
+        // No screen has more pixels than the type holds
+        let pixels = |points: f32| points.round().clamp(1.0, f32::from(u16::MAX)) as u16;
+        View::new((pixels(size.x), pixels(size.y)), transform)
+    }
+
+    /// Puts a layer into the picture, over what the painter has already. `name` is the layer's place in this canvas:
+    /// it keeps its texture under it from frame to frame. Give the lowest layer the canvas's ground and the others
+    /// [`Color::TRANSPARENT`].
+    pub fn paint(
+        &self,
+        painter: &Painter,
+        name: &'static str,
+        layer: &Arc<Layer>,
+        background: Color,
+    ) {
+        if layer.items().is_empty() && background == Color::TRANSPARENT {
+            return;
+        }
+        let origin = pos2(self.rect.min.x, self.rect.min.y) * self.pixels_per_point;
+        let showing = Showing {
+            key: (self.id, name),
+            layer: Arc::clone(layer),
+            view: self.view(),
+            background,
+            origin: [origin.x.round() as i32, origin.y.round() as i32],
+            pass: self.pass,
+        };
+        let callback = egui_wgpu::Callback::new_paint_callback(self.rect, showing);
+        painter
+            .with_clip_rect(self.rect.intersect(painter.clip_rect()))
+            .add(callback);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A thousand units a point
+    fn canvas() -> Canvas {
+        Canvas::new(1000.0, 0.05..=40.0)
+    }
+
+    fn sight(canvas: &Canvas) -> Sight {
+        Sight {
+            id: Id::NULL,
+            rect: Rect::from_min_size(pos2(200.0, 100.0), vec2(1000.0, 700.0)),
+            centre: canvas.centre,
+            world_per_point: canvas.points(),
+            pixels_per_point: 2.0,
+            pass: 0,
+        }
+    }
+
+    const PAPER: kurbo::Rect = kurbo::Rect::new(0.0, 0.0, 297_000.0, 210_000.0);
+    /// Fits a canvas of 1000 by 700 points at zoom 1
+    const WIDE: kurbo::Rect = kurbo::Rect::new(0.0, 0.0, 952_000.0, 652_000.0);
+
+    #[test]
+    fn a_place_goes_to_the_screen_and_back() {
+        let mut canvas = canvas();
+        canvas.reveal(PAPER, PAPER, vec2(1000.0, 700.0));
+        let sight = sight(&canvas);
+        let place = Point::new(81_280.0, 50_800.0);
+        let back = sight.to_world(sight.to_screen(place));
+        assert!(back.distance(place) < 1.0, "{back:?}");
+    }
+
+    #[test]
+    fn the_view_has_the_pixels_where_the_points_are() {
+        let sight = sight(&canvas());
+        let view = sight.view();
+        assert_eq!((view.width, view.height), (2000, 1400));
+        let place = Point::new(-3000.0, 7000.0);
+        let on_screen = (sight.to_screen(place) - sight.rect.min) * 2.0;
+        let pixel = view.transform * place;
+        assert_eq!((pixel.x as f32, pixel.y as f32), (on_screen.x, on_screen.y));
+    }
+
+    #[test]
+    fn a_zoom_keeps_the_place_under_the_pointer() {
+        let mut canvas = canvas();
+        let pointer = pos2(450.0, 320.0);
+        let before = sight(&canvas).to_world(pointer);
+        canvas.zoom_at(pointer - sight(&canvas).rect.center(), 3.0);
+        assert_eq!(canvas.zoom(), 3.0);
+        assert!(sight(&canvas).to_world(pointer).distance(before) < 1e-6);
+    }
+
+    #[test]
+    fn the_zoom_stays_in_its_range() {
+        let mut canvas = canvas();
+        canvas.zoom_at(Vec2::ZERO, 1e6);
+        assert_eq!(canvas.zoom(), 40.0);
+        canvas.zoom_at(Vec2::ZERO, 1e-9);
+        assert_eq!(canvas.zoom(), 0.05);
+    }
+
+    #[test]
+    fn a_reveal_shows_the_box_and_does_not_zoom_in() {
+        let mut canvas = canvas();
+        let size = vec2(1000.0, 700.0);
+        let small = kurbo::Rect::new(5000.0, 5000.0, 6000.0, 6000.0);
+        canvas.reveal(small, WIDE, size);
+        assert_eq!(canvas.zoom(), 1.0);
+        let large = PAPER.scale_from_origin(10.0);
+        canvas.reveal(large, WIDE, size);
+        let sight = sight(&canvas);
+        assert!(sight.rect.contains_rect(sight.rect_to_screen(large)));
+    }
+
+    #[test]
+    fn a_reveal_on_a_fitted_canvas_starts_from_the_fitted_zoom() {
+        let size = vec2(1000.0, 700.0);
+        let drawing = WIDE.scale_from_origin(4.0);
+        let beside = kurbo::Rect::new(-9000.0, 0.0, -8000.0, 1000.0);
+        let mut canvas = canvas();
+        // It has not looked yet
+        canvas.reveal(beside, drawing, size);
+        assert_eq!(canvas.zoom(), 0.25);
+        assert!(canvas.shows(beside, drawing, size));
+        // It looked at another size: half as large, it fits at half the zoom or less
+        canvas.fit();
+        canvas.reveal(beside, drawing, size / 2.0);
+        assert!(canvas.zoom() < 0.125);
+    }
+
+    #[test]
+    fn a_box_shows_when_all_of_it_is_on_the_canvas() {
+        let mut canvas = canvas();
+        let size = vec2(1000.0, 700.0);
+        let corner = kurbo::Rect::new(0.0, 0.0, 9000.0, 9000.0);
+        assert!(canvas.shows(corner, PAPER, size), "a new canvas is fitted");
+        assert!(!canvas.shows(corner - kurbo::Vec2::new(1e6, 0.0), PAPER, size));
+        canvas.reveal(corner + kurbo::Vec2::new(1e6, 0.0), WIDE, size);
+        assert!(!canvas.shows(corner, PAPER, size));
+        // Half of it is beyond the edge
+        canvas.reveal(corner + kurbo::Vec2::new(500_000.0, 0.0), WIDE, size);
+        assert!(!canvas.shows(corner, PAPER, size));
+    }
+}

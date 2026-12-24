@@ -1,6 +1,6 @@
 //! The first row of a page's panel: everything on the page, the current one while no filter is set.
 
-use super::group::{Filtered, paint};
+use super::group::{Filtered, PanelRow};
 use crate::session::{FilteredPage, GroupFilter, Request};
 use egui::{Response, Ui};
 use ve_theme::UiExt;
@@ -26,7 +26,15 @@ impl<F: GroupFilter> Filtered<'_, F> {
     pub fn all(&self, ui: &mut Ui, all: All<'_>, out: &mut Vec<Request>) -> Response {
         let is_current = self.current.is_none();
         let count = all.count.to_string();
-        let response = paint(ui, all.icon, (ALL, &count), (true, is_current));
+        let row = PanelRow {
+            icon: all.icon,
+            label: ALL,
+            count: &count,
+            depth: 0,
+            is_on: true,
+            is_current,
+        };
+        let response = row.show(ui);
         if response.clicked() && !is_current {
             out.push(Request::ClearFilter(self.scope.clone(), all.page));
         }

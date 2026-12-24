@@ -22,6 +22,7 @@ mod power;
 mod power_states;
 mod projects;
 mod review;
+mod sheets;
 mod support;
 mod trace;
 mod trace_panel;

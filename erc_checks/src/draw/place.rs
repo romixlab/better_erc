@@ -509,6 +509,8 @@ fn no_connect(at: Pt) -> Item {
         shapes: Vec::new(),
         text: None,
         owner: None,
+        pin: None,
+        field: None,
         tie: None,
         uuid: String::new(),
         line: None,

@@ -11,7 +11,7 @@
 use super::{Session, lock};
 use crate::views::{
     BoardsFilter, BusesFilter, CompareFilter, FindingsFilter, McuFilter, NetsFilter, PartsFilter,
-    PowerFilter, ReviewFilter, TraceFilter,
+    PowerFilter, ReviewFilter, SheetsFilter, TraceFilter,
 };
 use better_erc::workspace::Scope;
 use serde::{Deserialize, Serialize};
@@ -89,6 +89,7 @@ page_filters! {
     mcu: Mcu(McuFilter),
     compare: Compare(CompareFilter),
     review: Review(ReviewFilter),
+    sheets: Sheets(SheetsFilter),
     trace: Trace(TraceFilter),
 }
 

@@ -9,6 +9,7 @@
 //! | Power | [`Selection::power`] |
 //! | I2C | [`Selection::i2c`] |
 //! | Calculations | [`Selection::calculate`] |
+//! | Sheets | [`Selection::sheets`], one as drawn: [`Selection::sheet`] |
 //!
 //! Linked boards are asked as one circuit: a net that runs over a connector is one row with its members, and a level
 //! is that of the project's chosen power state. Every item comes as a [`Named`] or an [`ItemRef`] of its own board.
@@ -22,6 +23,8 @@ mod links;
 mod nets;
 mod parts;
 mod power;
+mod sheet_items;
+mod sheets;
 mod supply;
 
 pub use calc::CalcItem;
@@ -35,7 +38,8 @@ pub use parts::{FindingCounts, PartDetail, PartPin, PartRow};
 pub use power::{
     ConverterRow, FeedControl, FeedRow, PowerGraph, PowerSourceRow, PowerStateRow, RailRow,
 };
-
+pub use sheet_items::SheetItem;
+pub use sheets::{SheetDrawing, SheetRow, SheetTree};
 pub use supply::{Supply, SwitchOff};
 
 use super::{Circuit, ItemRef, ProjectName, Snapshot};

@@ -870,7 +870,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [VIEW-10 Board-to-board diagram](features/view/VIEW-10-board-to-board-diagram.md): Boards view: the linked boards with their connectors, each link with the pins that meet, their nets and what clashes.
 - 🚧 [VIEW-11 Flipped insertion visualiser](features/view/VIEW-11-flipped-insertion-visualiser.md): Reverse or flipped insertion visualiser: which net lands where, and what then clashes.
 - 🚧 [VIEW-12 Interface list](features/view/VIEW-12-interface-list.md): Buses view, Other interfaces page: SPI, UART, CAN, USB, SWD and more, each with its parts, nets and what told it.
-- 📋 [VIEW-13 Schematic viewer](features/view/VIEW-13-schematic-viewer.md): Schematic viewer from the netlist, or on top of the imported schematic.
+- 🚧 [VIEW-13 Schematic viewer](features/view/VIEW-13-schematic-viewer.md): The Sheets page of the app draws each sheet of a schematic from its geometry, with the tree of sheets in its panel.
 - 🚧 [VIEW-14 Power state view](features/view/VIEW-14-power-state-view.md): Power state view: a click on a switch shows a state, what goes down is grey with the reason on hover.
 - 📋 [VIEW-15 Parasitics](features/view/VIEW-15-parasitics.md): Parasitics and internal circuitry (transformers, transistors, passives, IC pins).
 - 📋 [VIEW-16 Alterations](features/view/VIEW-16-alterations.md): Alterations: parts recognised as MCUs, pins converted to tristate, changes from config files.
@@ -908,6 +908,9 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-49 MCU pins panel](features/view/VIEW-49-mcu-panel.md): Panel of the MCU pins page: the controllers with the number of their conflicts.
 - ✅ [VIEW-50 Compare page](features/view/VIEW-50-compare-page.md): Two revisions of a design compared: the changed nets, parts and BOM lines, grouped.
 - ✅ [VIEW-52 Calculations view](features/view/VIEW-52-calculations.md): Calculations page: the circuits that each calculation finds, with their figures, tables, curves, notes and inputs ([docs/calculations.md](docs/calculations.md)).
+- ✅ [VIEW-53 Display list for drawings](features/view/VIEW-53-display-list.md): The crate paint_list describes a drawing as shapes, texts and placed fragments; paint_vello draws it on the GPU or the CPU.
+- ✅ [VIEW-54 Canvas for large drawings](features/view/VIEW-54-drawing-canvas.md): The crate paint_canvas shows display lists in egui on its own GPU device, with pan, zoom and fit.
+- 🚧 [VIEW-55 Provisions for editing sheets](features/view/VIEW-55-sheet-editing-provisions.md): Tools, operations with their inverse, undo and snapping for sheets, as an API without egui; the app moves fields in a .kicad_sch when a setting allows it.
 
 ## App (`APP`)
 

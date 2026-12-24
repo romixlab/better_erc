@@ -38,6 +38,7 @@ nav = [
     ] },
     { "Inside better_erc" = [
         { "Adding a view to the app" = "app-views.md" },
+        { "Schematic view notes" = "schematic-view-notes.md" },
         { "The check engine" = "engine.md" },
         { "The board model" = "model.md" },
         { "The importers" = "importers.md" },

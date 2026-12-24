@@ -1,0 +1,34 @@
+[package]
+name = "paint_vello"
+description = "Draws a paint_list with Vello: on the GPU for the screen, on the CPU for pictures and tests"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version = "1.96" # parley, through paint_list
+license.workspace = true
+include.workspace = true
+publish = false
+
+[features]
+# Pictures without a GPU
+cpu = ["dep:vello_cpu", "dep:glifo"]
+# Into a wgpu texture
+gpu = ["dep:vello_gpu", "dep:wgpu", "dep:glifo"]
+
+[dependencies]
+# Both renderers take its glyph, and vello_gpu does not export it. The version is theirs.
+glifo = { version = "0.6", default-features = false, optional = true }
+paint_list = { path = "../paint_list" }
+# The f32 pipeline is the exact one: its pictures are compared in tests
+vello_cpu = { version = "0.5", default-features = false, features = ["std", "text", "f32_pipeline"], optional = true }
+vello_gpu = { version = "0.5", default-features = false, features = ["std", "wgpu", "text"], optional = true }
+wgpu = { version = "30", default-features = false, features = ["std"], optional = true }
+
+[dev-dependencies]
+# A GPU, or a software one, for the test of the screen's backend
+wgpu = { version = "30", default-features = false, features = ["std", "vulkan", "metal", "dx12"] }
+pollster = "1"
+
+[[test]]
+name = "backends"
+required-features = ["cpu", "gpu"]
