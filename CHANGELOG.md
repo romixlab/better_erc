@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.22.2] - 2026-12-24
+
 ### Fixed
 
 - `TOOL-30`: `just install` works again: Cargo.lock has the new dependencies, and `just lint` checks it.
