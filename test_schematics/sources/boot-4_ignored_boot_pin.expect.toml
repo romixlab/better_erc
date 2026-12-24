@@ -133,10 +133,6 @@ check = "PIN-4"
 subjects = ["net /+3V3", "pin J3.1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board boot-4_ignored_boot_pin"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net /+3V3"]
 

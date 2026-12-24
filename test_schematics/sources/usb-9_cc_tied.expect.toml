@@ -37,10 +37,6 @@ check = "RAIL-1"
 subjects = ["net +3V3", "part U1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board usb-9_cc_tied"]
-
-[[finding]]
 check = "TEST-1"
 subjects = ["part U1", "pin U1.1", "pin U1.3", "pin U1.4"]
 

@@ -172,10 +172,6 @@ subjects = ["net /SUP_5", "part U5"]
 confidence = "estimate"
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board seq-6_hard_turn_on"]
-
-[[finding]]
 check = "SEQ-6"
 subjects = ["net /LOAD_1", "part Q1"]
 confidence = "estimate"

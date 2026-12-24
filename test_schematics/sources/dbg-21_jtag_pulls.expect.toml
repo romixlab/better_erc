@@ -139,10 +139,6 @@ check = "PIN-4"
 subjects = ["net /+3V3", "pin J4.1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board dbg-21_jtag_pulls"]
-
-[[finding]]
 check = "TEST-1"
 subjects = ["part U4", "pin U4.7"]
 

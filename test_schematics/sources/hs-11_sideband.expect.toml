@@ -255,10 +255,6 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J5.12"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board hs-11_sideband"]
-
-[[finding]]
 check = "TEST-1"
 subjects = ["part U3", "pin U3.4"]
 

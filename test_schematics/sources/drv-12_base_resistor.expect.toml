@@ -53,10 +53,6 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J1.2"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board drv-12_base_resistor"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

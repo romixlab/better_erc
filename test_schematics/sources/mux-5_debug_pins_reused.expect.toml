@@ -129,10 +129,6 @@ check = "PIN-4"
 subjects = ["net /+3V3", "pin J4.1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board mux-5_debug_pins_reused"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net /+3V3"]
 

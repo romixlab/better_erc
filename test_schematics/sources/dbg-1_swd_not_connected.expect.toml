@@ -49,10 +49,6 @@ check = "PIN-4"
 subjects = ["net +3V3", "pin J2.1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board dbg-1_swd_not_connected"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 

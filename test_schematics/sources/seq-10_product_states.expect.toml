@@ -6,7 +6,23 @@ subjects = ["part BT1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board seq-10_product_states"]
+subjects = ["part BT1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
 
 [[finding]]
 check = "DBG-3"
@@ -15,10 +31,6 @@ subjects = ["part U2"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_SENS"]
 
 [[finding]]
 check = "DBG-4"

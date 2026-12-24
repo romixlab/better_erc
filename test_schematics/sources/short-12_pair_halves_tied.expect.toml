@@ -84,10 +84,6 @@ subjects = ["net +3V3"]
 also = ["RAIL-1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board short-12_pair_halves_tied"]
-
-[[finding]]
 check = "SHORT-12"
 subjects = ["net /ETH_TX_N"]
 

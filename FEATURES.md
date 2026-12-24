@@ -65,6 +65,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [NET-26 Drawing geometry](features/net/NET-26-drawing-geometry.md): Drawing geometry: sheets, wires, fields, text, symbol bodies and pin sides; read by the `DRAW` checks.
 - ✅ [NET-27 Signal-level database](features/net/NET-27-signal-level-database.md): Signal-level database: logic families, buses and differential standards, each value with its source.
 - 🚧 [NET-28 Interface recogniser](features/net/NET-28-interface-recogniser.md): Interfaces such as SPI, UART, CAN and USB recognised from pin functions and the circuit, not only from the names of nets.
+- ✅ [NET-29 States of the product](features/net/NET-29-product-states.md): States as sets of switches: linked boards detached, sources absent, supplies off; the checks run in the listed ones.
+- ✅ [NET-31 Links from a linked board](features/net/NET-31-links-from-a-linked-board.md): [parts."adapter/J1"] in the host's project file links the board behind a linked board, to any depth.
 
 ## Checks and diagnostics (`DIAG`)
 
@@ -174,6 +176,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [SEQ-7 Supply order of a multi-rail part not enforced](features/seq/SEQ-7-multi-rail-part-whose-datasheet.md): Multi-rail part whose datasheet orders its supplies, with nothing on the board enforcing the order.
 - ✅ [SEQ-8 Reset of a multi-rail part released by an RC alone](features/seq/SEQ-8-reset-of-a-multi-rail.md): Reset of a multi-rail part released by an RC alone.
 - 🚧 [SEQ-9 Rail not discharged at power-off for a part that needs it](features/seq/SEQ-9-output-capacitors-not-discharged-at.md): Rail not discharged at power-off for a part that needs it.
+- ✅ [SEQ-10 Switch that no listed state changes](features/seq/SEQ-10-switch-without-a-state.md): One suggestion per board names the linked boards, sources and supplies that no listed state changes.
 
 ## Checks: Grounds and isolation (`GND`)
 
@@ -874,7 +877,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [VIEW-11 Flipped insertion visualiser](features/view/VIEW-11-flipped-insertion-visualiser.md): Reverse or flipped insertion visualiser: which net lands where, and what then clashes.
 - 🚧 [VIEW-12 Interface list](features/view/VIEW-12-interface-list.md): Buses view, Other interfaces page: SPI, UART, CAN, USB, SWD and more, each with its parts, nets and what told it.
 - 🚧 [VIEW-13 Schematic viewer](features/view/VIEW-13-schematic-viewer.md): The Sheets page of the app draws each sheet of a schematic from its geometry, with the tree of sheets in its panel.
-- 🚧 [VIEW-14 Power state view](features/view/VIEW-14-power-state-view.md): Power state view: a click on a switch shows a state, what goes down is grey with the reason on hover.
+- ✅ [VIEW-14 Power state view](features/view/VIEW-14-power-state-view.md): Power state view: a click turns a switch, what goes down is grey with the reason on hover.
 - 📋 [VIEW-15 Parasitics](features/view/VIEW-15-parasitics.md): Parasitics and internal circuitry (transformers, transistors, passives, IC pins).
 - 📋 [VIEW-16 Alterations](features/view/VIEW-16-alterations.md): Alterations: parts recognised as MCUs, pins converted to tristate, changes from config files.
 - 🚧 [VIEW-17 Pedantic review mode](features/view/VIEW-17-pedantic-review-mode.md): Pedantic review mode: each net with its interface, approve or reject, comments by audience.
@@ -915,6 +918,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-54 Canvas for large drawings](features/view/VIEW-54-drawing-canvas.md): The crate paint_canvas shows display lists in egui on its own GPU device, with pan, zoom and fit.
 - 🚧 [VIEW-55 Provisions for editing sheets](features/view/VIEW-55-sheet-editing-provisions.md): Tools, operations with their inverse, undo and snapping for sheets, as an API without egui; the app moves fields in a .kicad_sch when a setting allows it.
 - 🚧 [VIEW-56 Changes since an older revision on the sheet](features/view/VIEW-56-changes-on-the-sheet.md): The Sheets page marks what is new, changed or gone since the revision chosen on the Compare page, and the tree counts it per sheet.
+- 🚧 [VIEW-57 States page](features/view/VIEW-57-states-page.md): States page: the switches of the product, what each takes down, every rail in the state now, and the states side by side.
 
 ## App (`APP`)
 
@@ -926,7 +930,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [APP-6 Desktop launcher](features/app/APP-6-desktop-launcher.md): Desktop launcher entries and icon of the two apps, installed by `just install`.
 - ✅ [APP-7 Brand strip](features/app/APP-7-brand-strip.md): Brand strip at the start of the top bar, with the app menu.
 - 🚧 [APP-8 Shared selection and hover](features/app/APP-8-shared-selection.md): One selection and one hover for all views: a name lights the same item everywhere, and a click selects it.
-- ✅ [APP-9 Power state picker](features/app/APP-9-power-state-picker.md): The power state of each project, picked in the top bar, applies to every view.
+- 🚧 [APP-9 State selector](features/app/APP-9-power-state-picker.md): The state of each project, shown and changed in the bottom bar, applies to every view.
 - ✅ [APP-10 Edits from the app](features/app/APP-10-edits-from-the-app.md): The project file changed from the app: net voltages, waivers, power states and links between open projects.
 - 🚧 [APP-11 Agent page](features/app/APP-11-agent-page.md): Claude Code, Codex, a shell or a typed command in a terminal of the app, in the folder of the design in front.
 - 🚧 [APP-12 The open design for agents](features/app/APP-12-design-for-agents.md): An MCP server through which an agent started by the app reads the open design and selects, scopes and shows pages.

@@ -69,10 +69,6 @@ check = "RAIL-18"
 subjects = ["net /3V3_EXT", "part J3", "part U1"]
 
 [[finding]]
-check = "SEQ-10"
-subjects = ["board rail-18_bluepill_regulator"]
-
-[[finding]]
 check = "TEST-4"
 subjects = ["net +3V3"]
 
