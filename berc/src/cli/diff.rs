@@ -14,12 +14,9 @@ use std::process::ExitCode;
 
 /// Exit codes and examples of `berc diff`, under its --help
 pub const DIFF_AFTER_HELP: &str = "Exit codes: 0 the same, 1 different, 2 usage or import error, or a linked board \
-that could not be compared.\n\nExamples:\n  berc diff hw/board HEAD              what is not committed yet\n  \
-berc diff hw/board v1.0 v1.1         two revisions of a design\n  \
-berc diff hw/board v1.0 --format md  a revision report for a release or a pull request\n  \
-berc diff old/board new/board --bom  the BOM lines of two designs\n  \
-berc diff --findings old.json new.json  two reports of `berc check --format json`, nothing is checked again\n  \
-berc diff --pnp board.kicad_pcb pos.csv";
+that could not be compared.\n\nExamples:\n  berc diff hw/board HEAD\n  \
+berc diff hw/board v1.0 v1.1\n  berc diff hw/board v1.0 --format md\n  berc diff old/board new/board --bom\n  \
+berc diff --findings old.json new.json\n  berc diff --pnp board.kicad_pcb pos.csv";
 
 /// What `berc diff` takes
 #[derive(clap::Args)]

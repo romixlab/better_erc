@@ -181,3 +181,18 @@ fn an_unknown_revision_is_named() {
         assert_eq!(error, unknown);
     }
 }
+
+/// No side lacks a board that the other has, so that no board can say that the links are not known
+#[test]
+fn a_project_file_that_no_side_can_read_is_told() {
+    let main = repository("report-broken-settings", "rail-1_unpowered_pins", &[]);
+    let root = main.parent().unwrap();
+    std::fs::write(root.join("berc.toml"), "[links").unwrap();
+    commit(root, "broken settings");
+    git(root, &["tag", "v3"]);
+    let report = compare(&main, &tag("v3"), &tag("v3"), BOARDS).unwrap();
+    assert!(!report.is_complete(), "{report:?}");
+    let text = report.to_text();
+    assert!(text.contains("the linked boards: "), "{text}");
+    assert!(text.contains("berc.toml"), "{text}");
+}

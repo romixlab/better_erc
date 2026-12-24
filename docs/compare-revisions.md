@@ -17,6 +17,8 @@ An existing file or directory is always taken as a design. If a branch has the s
 
 Git is only read: your checkout, your index, and your uncommitted changes stay as they are. The boards linked in [the project file](project-file.md) are compared too, each under its name.
 
+Two designs with `--nets` alone are the exception, in text and JSON: only the nets of their own boards are compared, by their pins. This also works for designs from different programs, such as a schematic and a Smart PDF.
+
 By default all four sections are compared. Name one or more to get only those: `--findings`, `--nets`, `--parts`, and `--bom`. Findings take the longest, because both states are checked.
 
 ## Read the result

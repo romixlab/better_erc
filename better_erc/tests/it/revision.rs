@@ -5,6 +5,7 @@ use better_erc::diff::revision::{
     BomChange, DesignDiff, FieldChange, PartChange, PartChangeKind, Revision, RevisionError,
     compare,
 };
+use better_erc::diff::{DiffError, nets};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -323,6 +324,15 @@ fn a_sheet_that_no_commit_has_is_unknown_not_added() {
         panic!("{refused:?}");
     };
     assert_eq!(named, sheet);
+    // The same of two designs on disk whose nets are compared
+    let alone = dir("sheet-alone").join(format!("{name}.kicad_sch"));
+    std::fs::copy(&main, &alone).unwrap();
+    let refused = nets(&alone, &main);
+    assert!(
+        matches!(refused, Err(DiffError::NotWhole(_))),
+        "{refused:?}"
+    );
+    assert!(nets(&main, &main).unwrap().is_empty());
 
     git(&root, &["add", "."]);
     git(&root, &["commit", "--quiet", "-m", "with the sheet"]);

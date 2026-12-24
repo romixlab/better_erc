@@ -59,6 +59,8 @@ pub enum DiffError {
     NoLayout(PathBuf),
     /// One side has no nets (a PnP file)
     NoNets(PathBuf),
+    /// One side has a sheet that could not be read, so its nets are not all known
+    NotWhole(revision::RevisionError),
 }
 
 impl DiffError {
@@ -79,6 +81,7 @@ impl fmt::Display for DiffError {
                 "{}: no nets (a schematic, a netlist or a Smart PDF; a PnP file has none)",
                 p.display()
             ),
+            DiffError::NotWhole(e) => e.fmt(f),
         }
     }
 }
@@ -87,6 +90,7 @@ impl std::error::Error for DiffError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             DiffError::Open(e) => Some(e),
+            DiffError::NotWhole(e) => Some(e),
             DiffError::NoLayout(_) | DiffError::NoNets(_) => None,
         }
     }
@@ -152,7 +156,11 @@ pub fn nets(a: &Path, b: &Path) -> Result<NetsDiff, DiffError> {
     let open = |path: &Path| -> Result<Project, DiffError> {
         let p = Project::open(path).map_err(DiffError::Open)?;
         match netted(&p) {
-            Some(_) => Ok(p),
+            Some(board) => {
+                let name = path.display().to_string();
+                revision::whole_board(board, &name).map_err(DiffError::NotWhole)?;
+                Ok(p)
+            }
             None => Err(DiffError::NoNets(path.to_path_buf())),
         }
     };

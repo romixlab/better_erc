@@ -165,28 +165,43 @@ What it works out:
 
 <!-- berc:from command diff -->
 
-Compare two designs: their placements (--pnp) or their nets (--nets).
+Compare two revisions of a design, or two designs: findings, nets, parts and BOM lines.
+
+`berc diff DESIGN REVISION` tells what changed since a git revision, `berc diff DESIGN OLD NEW` what changed between two, `berc diff A B` what changed from design A to design B. --findings, --nets, --parts and --bom choose; without them all four are compared, with the linked boards. Git is only read: no checkout changes. A change is said once: the pins of a new part are listed with the part, not as changes of its nets.
+
+--nets alone with two designs takes any with nets (a KiCad project or schematic, a netlist, Altium EDIF or WireList, OrCAD, an Altium Smart PDF). Each net is the set of pins it connects: nets match by their pins whatever their names, so a schematic and a PDF of the same board compare even where the PDF names nets per sheet.
 
 --pnp: A and B are PnP files (KiCad, Altium, Allegro CSV), board files (.kicad_pcb) or KiCad projects with their board. A board compared with a PnP file is brought into the PnP file's frame first: from --origin, y up, without the footprints excluded from position files, and with --exclude-dnp and --exclude-from-bom also without those. The summary line of a side says how many were left out.
 
---nets: A and B are any designs with nets (a KiCad project or schematic, a netlist, Altium EDIF or WireList, OrCAD, an Altium Smart PDF). Each net is the set of pins it connects: nets match by their pins whatever their names, so a schematic and a PDF of the same board compare even where the PDF names nets per sheet.
-
 ```sh
-berc diff [OPTIONS] <--pnp|--nets> <A> <B>
+berc diff [OPTIONS] <DESIGN> <REVISION|DESIGN> [REVISION]
 ```
 
-- `<A>`: The first design: a file or a directory
-- `<B>`: The second design
-- `--pnp`: Compare the placements: each footprint's position, rotation, side, value and package by reference
+- `<DESIGN>`: The design: a file or a directory; with another design as the second argument the older of the two
+- `<REVISION|DESIGN>`: The git revision to compare the design with (a commit, a branch or a tag), or another design, the newer one. An existing file or directory is taken as a design: name a branch called like one `refs/heads/NAME`
+- `[REVISION]`: A second, newer git revision: compares the two and not the files on disk
+- `--findings`: Compare what the checks find: both sides are checked by this berc, each with its own project file. Two JSON reports of `berc check` compare as they are
 - `--nets`: Compare the nets: each net as the pins it connects; renamed, removed and added nets and net class changes
-- `--origin <ORIGIN>`: The origin the PnP file was exported from, for a board compared with one (`page`, `aux`); default `page`
-- `--exclude-dnp`: Leave the board's do-not-populate footprints out, as `kicad-cli pcb export pos --exclude-dnp` does
-- `--exclude-from-bom`: Leave the board's footprints marked exclude_from_bom out, for a fab output without them
-- `--tolerance <MM>`: Largest difference in x or y that counts as the same position, in mm; default `0`
-- `--rotation-tolerance <DEG>`: Largest difference in rotation that counts as the same, in degrees; default `0`
-- `--format <FORMAT>` (`text`, `json`); default `text`
+- `--parts`: Compare the parts: new and gone ones with their pins, and changed fields
+- `--bom`: Compare the BOM lines: how many fitted parts are on each
+- `--pnp`: Compare the placements only: each footprint's position, rotation, side, value and package by reference
+- `--origin <ORIGIN>`: With --pnp: the origin the PnP file was exported from, for a board compared with one (`page`, `aux`); default `page`
+- `--exclude-dnp`: With --pnp: leave the board's do-not-populate footprints out, as `kicad-cli pcb export pos --exclude-dnp` does
+- `--exclude-from-bom`: With --pnp: leave the board's footprints marked exclude_from_bom out, for a fab output without them
+- `--tolerance <MM>`: With --pnp: largest difference in x or y that counts as the same position, in mm; default `0`
+- `--rotation-tolerance <DEG>`: With --pnp: largest difference in rotation that counts as the same, in degrees; default `0`
+- `--format <FORMAT>` (`text`, `json`, `md`); default `text`
 
-Exit codes: 0 the same, 1 different, 2 usage or import error.
+Exit codes: 0 the same, 1 different, 2 usage or import error, or a linked board that could not be compared.
+
+```sh
+berc diff hw/board HEAD              what is not committed yet
+berc diff hw/board v1.0 v1.1         two revisions of a design
+berc diff hw/board v1.0 --format md  a revision report for a release or a pull request
+berc diff old/board new/board --bom  the BOM lines of two designs
+berc diff --findings old.json new.json  two reports of `berc check --format json`, nothing is checked again
+berc diff --pnp board.kicad_pcb pos.csv
+```
 
 <!-- berc:from-end -->
 
@@ -288,4 +303,4 @@ berc usage
 - [references/calculations.md](references/calculations.md): each calculation and its inputs
 - [references/probe-access.md](references/probe-access.md): what counts as access, the JSON
 
-<!-- berc:covers TOOL-1 TOOL-3 TOOL-15 TOOL-16 TOOL-26 TOOL-27 TOOL-29 -->
+<!-- berc:covers RPT-16 RPT-17 RPT-18 RPT-30 TOOL-1 TOOL-3 TOOL-15 TOOL-16 TOOL-26 TOOL-27 TOOL-29 -->

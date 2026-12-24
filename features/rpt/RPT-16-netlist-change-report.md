@@ -18,4 +18,4 @@ A change is one line: a net with another name; pins that went from one net to an
 gone with them; a new net; a net that is gone; a net with other pins or another class.
 
 `berc diff --nets A B` in text or JSON compares two designs from different programs too, such as a schematic and a Smart
-PDF: the nets match by their pins, and each is listed whole.
+PDF: the nets match by their pins, and each is listed whole. Linked boards are left out there.

@@ -87,7 +87,7 @@ impl NetChanges {
                 .collect()
         };
         let (was, now) = (without(&diff.only_a, gone), without(&diff.only_b, new));
-        let nets = Nets::new(&was, &now);
+        let nets = Nets::new(diff, &was, &now);
         let mut out = NetChanges::default();
         let mut add = |change: Option<NetChange>, silent: bool| match change {
             Some(change) => out.changes.push(change),
@@ -128,6 +128,8 @@ type Side = Vec<(String, PinSet)>;
 
 /// The nets that do not have the same pins in both, and what became of each
 struct Nets<'a> {
+    /// What it is about, for the net classes
+    diff: &'a NetDiff,
     was: &'a Side,
     now: &'a Side,
     /// For each net of `was` the one of `now` that it became, `None` for one that is gone
@@ -153,8 +155,9 @@ fn net_of(nets: &Side) -> HashMap<&str, Option<usize>> {
 }
 
 impl<'a> Nets<'a> {
-    fn new(was: &'a Side, now: &'a Side) -> Nets<'a> {
+    fn new(diff: &'a NetDiff, was: &'a Side, now: &'a Side) -> Nets<'a> {
         let mut nets = Nets {
+            diff,
             was,
             now,
             to: vec![None; was.len()],
@@ -251,13 +254,19 @@ impl<'a> Nets<'a> {
         self.from[now].is_none() && moved == self.now[now].1.len()
     }
 
+    /// The net class before and now of a net that both have, when both state one and they differ
+    fn class(&self, was: &str, now: &str) -> Option<(String, String)> {
+        let (was, now) = (self.diff.class_a.get(was)?, self.diff.class_b.get(now)?);
+        (was != now).then(|| (was.clone(), now.clone()))
+    }
+
     /// A net that both have; `None` when moves or parts say all that changed
     fn kept(&self, was: usize, now: usize) -> Option<NetChange> {
         let ((old_name, old), (name, new)) = (&self.was[was], &self.now[now]);
         let with = NetEdit {
             pins_gone: self.lost(was, new),
             pins_new: self.gained(now, old),
-            class: None,
+            class: self.class(old_name, name),
         };
         if old_name != name {
             return Some(NetChange::Renamed {
@@ -556,6 +565,29 @@ mod tests {
         };
         let net = "SDA".to_owned();
         assert_eq!(nets.changes, [NetChange::Changed { net, with }]);
+    }
+
+    /// A net that only a new part came to is told when its class changed, and only then
+    #[test]
+    fn a_net_with_other_pins_tells_its_class_too() {
+        let classes = |class: &str| [("SDA".to_owned(), class.to_owned())].into();
+        let diff = |now: &str| NetDiff {
+            only_a: side(&[("SDA", &["R1.1"])]),
+            only_b: side(&[("SDA", &["R1.1", "R5.1"])]),
+            class_a: classes("Default"),
+            class_b: classes(now),
+            ..NetDiff::default()
+        };
+        let nets = NetChanges::of(&diff("Fast"), &PinSet::new(), &set(&["R5.1"]));
+        let with = NetEdit {
+            class: Some(("Default".to_owned(), "Fast".to_owned())),
+            ..NetEdit::default()
+        };
+        let net = "SDA".to_owned();
+        assert_eq!(nets.changes, [NetChange::Changed { net, with }]);
+        assert_eq!(nets.by_parts, 0);
+        let same = NetChanges::of(&diff("Default"), &PinSet::new(), &set(&["R5.1"]));
+        assert_eq!((same.changes.len(), same.by_parts), (0, 1));
     }
 
     #[test]

@@ -313,7 +313,7 @@ fn whole<'a>(design: &'a Design, name: &str) -> Result<&'a Board, RevisionError>
 }
 
 /// Whether all parts and nets of the board called `name` were read
-fn whole_board(board: &Board, name: &str) -> Result<(), RevisionError> {
+pub(super) fn whole_board(board: &Board, name: &str) -> Result<(), RevisionError> {
     if board.layout.is_some() && board.sheets.is_empty() && board.parts.is_empty() {
         return Err(RevisionError::NoParts(name.to_owned()));
     }

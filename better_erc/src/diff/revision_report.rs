@@ -71,7 +71,7 @@ pub struct RevisionReport {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BoardReport {
     /// The board's name in the newer revision; several for the instances of a linked board that changed alike
-    /// (`io@A`, `io@B`)
+    /// (`io@A`, `io@B`). Empty: the linked boards of a revision whose project file does not read, which are not known
     pub boards: Vec<String>,
     #[serde(flatten)]
     pub state: BoardState,
@@ -263,6 +263,18 @@ fn boards(
                 boards: vec![name],
                 state,
             }),
+        }
+    }
+    // A board that one side lacks has said so already. One that both lack, or none, has not.
+    for error in [was.unread.file, now.unread.file].into_iter().flatten() {
+        let state = BoardState::NotCompared {
+            why: error.to_string(),
+        };
+        if !out.iter().any(|board| board.state == state) {
+            out.push(BoardReport {
+                boards: Vec::new(),
+                state,
+            });
         }
     }
     Ok(out)

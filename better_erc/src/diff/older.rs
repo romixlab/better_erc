@@ -21,7 +21,7 @@ pub(super) struct Older {
 #[derive(Default)]
 pub(super) struct Unread {
     /// The project file does not read: no link is known
-    file: Option<RevisionError>,
+    pub(super) file: Option<RevisionError>,
     /// By the link's name (`bluepill`)
     pub(super) links: BTreeMap<String, RevisionError>,
 }
