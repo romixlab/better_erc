@@ -180,6 +180,7 @@ Of the 651 checks in the catalogue, better_erc runs 631. By status: 411 done, 22
 - <a id="seq-7" class="berc-in-progress"></a>⚠️ `SEQ-7` Supply order of a multi-rail part not enforced · impl: hard (NET-8, NET-7) · [📖](checks/seq/seq-7.md) <!-- 21 Oct 2026 -->
 - <a id="seq-8" class="berc-done"></a>⚠️ `SEQ-8` Reset of a multi-rail part released by an RC alone · impl: mid (NET-7) · [📖](checks/seq/seq-8.md) <!-- 21 Oct 2026 -->
 - <a id="seq-9" class="berc-in-progress"></a>💡 `SEQ-9` Rail not discharged at power-off for a part that needs it · impl: judgement (NET-8) · [📖](checks/seq/seq-9.md) <!-- 21 Oct 2026 -->
+- <a id="seq-10" class="berc-done"></a>💡 `SEQ-10` Switch that no listed state changes · impl: hard (NET-29) · [📖](checks/seq/seq-10.md) <!-- 24 Dec 2026 -->
 
 ### 🌐 GND - Grounds and isolation
 - <a id="gnd-1" class="berc-done"></a>⚠️ `GND-1` Split grounds without an isolated circuit · impl: mid (NET-5, NET-7) · [📖](checks/gnd/gnd-1.md) <!-- CHK-60 -->

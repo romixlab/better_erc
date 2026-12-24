@@ -1,6 +1,6 @@
 ---
 name: berc-check-design
-description: Use when running `berc check` on a design, reading its findings, getting a "not run" check to run, tuning the berc.toml project file, waiving findings, linking boards, or setting up CI with a baseline. Not for drawing style (berc-schematic-drawing) or parts.lock.toml (berc-parts-footprints).
+description: Use when running `berc check` on a design, reading its findings, getting a "not run" check to run, listing the states of a product with `berc states`, tuning the berc.toml project file, waiving findings, linking boards, or setting up CI with a baseline. Not for drawing style (berc-schematic-drawing) or parts.lock.toml (berc-parts-footprints).
 ---
 # Check a design with berc
 
@@ -24,6 +24,26 @@ Do not add a baseline, raise a threshold or turn a check off only to pass.
 - A stale waiver is judged again, not renewed.
 - Give the design its missing data before turning a check off.
 - A finding id such as `#ttq` is for the next command only. Store the fingerprint from the JSON report instead.
+
+## List the states of the product first
+
+The checks look at the product only in its listed states: Off, All on, and those in the project file. A board that sleeps, runs from its battery or works without a module has faults that show in no other state. So before the findings are read:
+
+1. Run `berc states`. It lists the switches, the states, and the switches that no state changes yet (`SEQ-10`).
+2. Find out from the design documents and the firmware which combinations the product is really used in. Ask when they do not say.
+3. Write each with `berc states set`, with a `--description` that says when the product is in it.
+4. Do not add every combination, and do not add one that never happens only to silence `SEQ-10`: waive that with the reason.
+
+<!-- berc:from command states -->
+<!-- berc:from-end -->
+
+<!-- berc:from command states set -->
+<!-- berc:from-end -->
+
+<!-- berc:from command states remove -->
+<!-- berc:from-end -->
+
+`--state` of `berc check` and `berc calc` tries a combination without writing it: `--state source:J1 --state supply:+3V3_SENS`.
 
 ## Run the checks
 

@@ -13,7 +13,7 @@ berc calc hw/board --only divider
 ```
 
 ```text
-Power state: everything on
+State: All on
 
 Voltage dividers
 
@@ -32,7 +32,7 @@ These options choose what you see:
 | `--part R12` | shows only the circuits with this part |
 | `--net VBUS_SENSE` | shows only the circuits with this net |
 | `--all` | shows the entries without a known figure too, instead of only their number and what they lack |
-| `--state NAME` | takes the voltages of a power state from the [project file](project-file.md) |
+| `--state NAME` | gives the figures in a [state of the product](project-file.md#states-of-the-product); takes switches such as `source:J1` too, repeat it for more |
 | `--variant NAME` | counts the parts that this variant fits |
 | `--set KEY=VALUE` | gives an input to the one calculation in `--only` |
 | `--format text`, `json`, or `md` | selects text for the terminal, JSON for a program, or Markdown for a design document |
@@ -327,7 +327,7 @@ The input `rail` picks one supply by any of its nets. The input `low` sets the v
 
 ## Consumption
 
-This calculation adds up the current that each supply gives in the chosen power state. The entry `+3V3 current` lists the consumers on `+3V3`: resistors down to a ground or a lower supply, LEDs, converters with the load on their output, and integrated circuits.
+This calculation adds up the current that each supply gives in the chosen state. The entry `+3V3 current` lists the consumers on `+3V3`: resistors down to a ground or a lower supply, LEDs, converters with the load on their output, and integrated circuits.
 
 What an integrated circuit draws comes from its part file: `supply_current` while it runs, `supply_current_sleep` while it sleeps. The input `mode` picks one of the two for all parts: `run`, which counts without it, or `sleep`. The sources of a figure name the datasheet with its conditions, and say whether the value is typical or the highest.
 
