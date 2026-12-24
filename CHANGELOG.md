@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-24
+
 ### Changed
 
 - `TOOL-30`: The agent skills also cover `berc usage`, the Python prototypes and the nextest test run (#4).
