@@ -401,8 +401,11 @@ impl Reader<'_> {
     }
 
     fn board_defaults(&mut self) {
-        // The defaults are of the chip parts: a polarized capacitor is none
-        if self.is_polarized() {
+        // The defaults are of the chip parts: a polarized capacitor is none, nor is one on the footprint of a can
+        let usual = Package::of(self.sources.view.board, self.part)
+            .filter(|_| self.kind == PassiveKind::Capacitor)
+            .and_then(|package| self.usual_capacitor(&package));
+        if self.is_polarized() || usual.is_some_and(|(t, _)| t != Technology::Mlcc) {
             return;
         }
         for (kind, var, param) in DEFAULTS {
