@@ -18,7 +18,7 @@ mod switch;
 
 pub(super) use switch::Switch;
 
-use crate::session::{Query, Session};
+use crate::session::{Query, Reply, Session};
 use better_erc::diff::revision::{Revision, older};
 use better_erc::model::Pt;
 use better_erc::model::geometry::{Rect, Segment, SheetGeometry};
@@ -59,6 +59,13 @@ impl Place {
             Self::Along(line) => line.distance_to(at) <= reach as f64,
         }
     }
+
+    fn touches(self, other: Rect) -> bool {
+        match self {
+            Self::Around(r) => r.touches(other),
+            Self::Along(line) => line.bbox().touches(other),
+        }
+    }
 }
 
 /// One thing that is not the same in both revisions, on one sheet
@@ -80,10 +87,13 @@ impl Change {
         format!("{}: {}", self.kind.word(), self.name)
     }
 
-    fn is_near(&self, at: Pt, reach: i64) -> bool {
+    fn is_near(&self, (at, reach): (Pt, i64), under: &[Rect]) -> bool {
         let around = self.around.iter().map(|r| Place::Around(*r));
         let mut places = self.places.iter().copied().chain(around);
-        places.any(|p| p.is_near(at, reach))
+        places.any(|p| {
+            let is_of_these = under.is_empty() || under.iter().any(|item| p.touches(*item));
+            is_of_these && p.is_near(at, reach)
+        })
     }
 }
 
@@ -98,9 +108,15 @@ pub(super) struct SheetMarks {
 }
 
 impl SheetMarks {
-    /// The changes no further than `reach` nanometres from a point
-    pub(super) fn at(&self, at: Pt, reach: i64) -> impl Iterator<Item = &Change> {
-        self.changes.iter().filter(move |c| c.is_near(at, reach))
+    /// The changes no further than `reach` nanometres from a point. `under` has the boxes of the items the point is on:
+    /// then only the changes at these count, not one of the label beside it.
+    pub(super) fn at(
+        &self,
+        (at, reach): (Pt, i64),
+        under: &[Rect],
+    ) -> impl Iterator<Item = &Change> {
+        let changes = self.changes.iter();
+        changes.filter(move |c| c.is_near((at, reach), under))
     }
 }
 
@@ -127,13 +143,25 @@ const NO_CLASSES: &str = "Net classes are not compared: only one of the two revi
 pub(super) enum Known {
     /// No revision is chosen to compare with
     NotChosen,
-    /// The older revision is being read for the first time
+    /// The comparison with the open design as it is now is not ready: marks of another state of it would lie at the wrong
+    /// places
     Reading(Revision),
     Failed(Revision, String),
     Sheets(Revision, Arc<SheetChanges>),
 }
 
 impl Known {
+    fn of(old: Revision, reply: Reply<Compared>) -> Self {
+        match (reply.error, reply.value.filter(|_| !reply.pending)) {
+            (Some(why), _) => Self::Failed(old, why),
+            (None, None) => Self::Reading(old),
+            (None, Some(answer)) => match &*answer {
+                Ok(changes) => Self::Sheets(old, Arc::clone(changes)),
+                Err(why) => Self::Failed(old, why.clone()),
+            },
+        }
+    }
+
     /// The changes on a sheet; `None` while they are not known
     pub(super) fn marks(&self, sheet: &ItemRef) -> Option<&Arc<SheetMarks>> {
         match self {
@@ -154,7 +182,7 @@ impl Known {
     pub(super) fn about(&self, sheet: &ItemRef) -> Vec<String> {
         match self {
             Self::NotChosen => Vec::new(),
-            Self::Reading(old) => vec![format!("Reading {old}")],
+            Self::Reading(old) => vec![format!("Comparing with {old}")],
             Self::Failed(..) => self.failure().into_iter().collect(),
             Self::Sheets(old, changes) => match changes.of(sheet) {
                 None => vec![NOT_COMPARED.to_owned()],
@@ -185,15 +213,11 @@ pub(super) fn known(session: &Session, project: &ProjectName) -> Known {
         return Known::NotChosen;
     };
     let reply = session.ask(&scope, &ChangesQuery { old: old.clone() });
-    match (reply.error, reply.value) {
-        (Some(why), _) => Known::Failed(old, why),
-        (None, None) => Known::Reading(old),
-        (None, Some(answer)) => match &*answer {
-            Ok(changes) => Known::Sheets(old, Arc::clone(changes)),
-            Err(why) => Known::Failed(old, why.clone()),
-        },
-    }
+    Known::of(old, reply)
 }
+
+/// The changes, or why the revisions cannot be compared
+type Compared = Result<Arc<SheetChanges>, String>;
 
 /// The changes on every sheet of a project. The tree, the layer and the tooltip ask this one, so the older design is
 /// read once for all of them, on a worker thread.
@@ -203,7 +227,7 @@ struct ChangesQuery {
 }
 
 impl Query for ChangesQuery {
-    type Answer = Result<Arc<SheetChanges>, String>;
+    type Answer = Compared;
 
     fn run(&self, on: &Selection) -> Self::Answer {
         let Some(selected) = on.projects.first() else {
@@ -244,5 +268,45 @@ fn partner<'a>(was: &'a [Board], now: &Board, is_own: bool) -> Option<&'a Board>
     match is_own {
         true => Some(own),
         false => linked.iter().find(|b| b.name == now.name),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_changes_of_the_design_as_it_was_are_not_shown() {
+        let reply = |pending| Reply {
+            value: Some(Arc::new(Ok(Arc::default()))),
+            pending,
+            error: None,
+        };
+        let old = Revision::Git("v1".to_owned());
+        assert!(matches!(
+            Known::of(old.clone(), reply(false)),
+            Known::Sheets(..)
+        ));
+        assert!(matches!(Known::of(old, reply(true)), Known::Reading(_)));
+    }
+
+    #[test]
+    fn a_mark_beside_the_item_under_the_point_is_not_named() {
+        let label = |y: i64| Rect::of(Pt::new(0, y), Pt::new(100, y + 10));
+        let (marked, beside) = (label(0), label(20));
+        let marks = SheetMarks {
+            changes: vec![model::plain(
+                Kind::New,
+                "label A".to_owned(),
+                [Place::Around(marked)],
+            )],
+            ..SheetMarks::default()
+        };
+        let named = |y: i64, under: &[Rect]| marks.at((Pt::new(50, y), 30), under).count();
+        assert_eq!(named(25, &[beside]), 0);
+        assert_eq!(named(5, &[marked]), 1);
+        // On no item the reach decides
+        assert_eq!(named(25, &[]), 1);
+        assert_eq!(named(45, &[]), 0);
     }
 }

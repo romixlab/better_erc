@@ -117,24 +117,32 @@ impl Both<'_> {
             return;
         };
         let old_units: BTreeSet<u32> = units(self.was, old);
-        let is_kept = |s: &usize| old_units.contains(&drawn[*s].unit);
+        // A netlist gives a part of one unit the unit 0
+        let is_kept = |s: &usize| old_units.contains(&drawn[*s].unit) || old_units.contains(&0);
         let (kept, new): (Vec<usize>, Vec<usize>) = symbols.iter().copied().partition(is_kept);
         changes.extend(new.iter().map(|s| {
             let symbol = &drawn[*s];
             framed(Kind::New, unit_name(name, symbol), [symbol])
         }));
         let mut what = self.fields(old, part);
-        let mut places: Vec<Place> = match what.is_empty() {
-            true => Vec::new(),
-            false => kept
-                .iter()
-                .map(|s| Place::Around(drawn[*s].outline()))
-                .collect(),
-        };
+        let is_framed = !what.is_empty();
+        let mut places = Vec::new();
         for symbol in &kept {
-            for (pin, line) in self.pins(on, (old, *symbol)) {
+            let gone = self.gone_pins((old, part), drawn[*symbol].unit);
+            // A pin that is gone has no place in the open drawing
+            if is_framed || !gone.is_empty() {
+                places.push(Place::Around(drawn[*symbol].outline()));
+            }
+            let changed = self.pins(on, (old, *symbol)).into_iter();
+            let changed = changed.map(|(pin, line)| {
                 places.push(at_pin(&drawn[*symbol].pins[pin]));
-                what.push(line);
+                line
+            });
+            // Once for a number that is drawn several times, such as the mounting pins of a connector
+            for line in gone.into_iter().chain(changed) {
+                if !what.contains(&line) {
+                    what.push(line);
+                }
             }
         }
         if !what.is_empty() {
@@ -163,22 +171,48 @@ impl Both<'_> {
             .collect()
     }
 
-    /// The drawn pins of a symbol that are on another net, each with the line that says so
+    /// The drawn pins of a symbol that are new or on another net, each with the line that says so
     fn pins(&self, on: &Drawn<'_>, (old, symbol): (PartId, usize)) -> Vec<(usize, String)> {
         let pins = 0..on.geometry.symbols[symbol].pins.len();
         let changed = pins.filter_map(|pin| {
             let known = on.pins(PinRef { symbol, pin }).into_iter();
             let mut lines = known.filter_map(|now| {
                 let number = self.now.pin(now).number.as_str();
-                let mut same = self.was.pins_by_number(old, number);
-                // Of several pins with one number none can be told from the others
-                let was = same.next().filter(|_| same.next().is_none())?;
-                let nets = self.net_change((self.was.pin(was).net, self.now.pin(now).net))?;
-                Some(format!("Pin {number}: {nets}"))
+                let net = self.now.pin(now).net;
+                let older: Vec<_> = self.was.pins_by_number(old, number).collect();
+                if older.is_empty() {
+                    return Some(format!("Pin {number}: new, on {}", net_name(self.now, net)));
+                }
+                // A drawing gives a number one net, a netlist can have it on several
+                let nets = older
+                    .iter()
+                    .map(|p| connected(self.was, self.was.pin(*p).net));
+                let nets: BTreeSet<NetId> = nets.flatten().collect();
+                if nets.len() > 1 {
+                    let names: Vec<&str> =
+                        nets.iter().map(|n| net_name(self.was, Some(*n))).collect();
+                    let names = names.join(" and ");
+                    return Some(format!("Pin {number}: change not known, it was on {names}"));
+                }
+                let change = self.net_change((nets.first().copied(), net))?;
+                Some(format!("Pin {number}: {change}"))
             });
             Some((pin, lines.next()?))
         });
         changed.collect()
+    }
+
+    /// The pins of a unit whose numbers the open part does not have, a line each
+    fn gone_pins(&self, (was, now): (PartId, PartId), unit: u32) -> Vec<String> {
+        let pins = self.was.part(was).pins.iter().map(|p| self.was.pin(*p));
+        // A netlist does not know the unit
+        let of_unit = pins.filter(|p| p.unit == unit || p.unit == 0);
+        let gone = of_unit.filter(|p| self.now.pins_by_number(now, &p.number).next().is_none());
+        gone.map(|p| {
+            let net = net_name(self.was, p.net);
+            format!("Pin {}: gone, was on {net}", p.number)
+        })
+        .collect()
     }
 
     /// `/A to /B` when the open net is not what the older one became
@@ -189,10 +223,7 @@ impl Both<'_> {
             (Some(was), Some(now)) => self.nets.links.was[now.index()] == Some(was.index()),
             _ => false,
         };
-        let name = |b: &Board, net: Option<NetId>| {
-            net.map_or_else(|| NOWHERE.to_owned(), |n| b.net(n).name.clone())
-        };
-        (!is_same).then(|| format!("{} to {}", name(self.was, was), name(self.now, now)))
+        (!is_same).then(|| format!("{} to {}", net_name(self.was, was), net_name(self.now, now)))
     }
 
     pub(super) fn all_ends(&self, on: Option<&Drawn<'_>>) -> BTreeSet<Ends> {
@@ -486,6 +517,11 @@ fn has_symbol(tie: &Tie, symbol: usize) -> bool {
 /// The net of a pin, `None` for the one of a pin that is connected to nothing
 pub(super) fn connected(b: &Board, net: Option<NetId>) -> Option<NetId> {
     net.filter(|n| b.net(*n).kind != NetKind::Unconnected)
+}
+
+/// The name of the net a pin is on
+fn net_name(b: &Board, net: Option<NetId>) -> &str {
+    connected(b, net).map_or(NOWHERE, |n| b.net(n).name.as_str())
 }
 
 fn units(b: &Board, part: PartId) -> BTreeSet<u32> {

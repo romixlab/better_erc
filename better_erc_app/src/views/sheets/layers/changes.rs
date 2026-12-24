@@ -20,6 +20,11 @@ const FAINT: f32 = 0.5;
 const OVER: f32 = 0.5;
 /// The width of the line along a wire or a pin, nanometres
 const ALONG: f64 = 800_000.0;
+/// The dashes of a changed and the dots of a gone thing with their gaps, in line widths
+type Dashes = [[f64; 2]; 2];
+const FRAME: Dashes = [[4.0, 2.0], [1.0, 1.5]];
+/// Short enough for the stub of a pin, 2.54 mm or half of it
+const STUB: Dashes = [[0.9, 0.5], [0.3, 0.4]];
 /// Half the size of a sign, nanometres
 const SIGN: f64 = 800_000.0;
 
@@ -88,7 +93,7 @@ fn mark(change: &Change, inks: &Inks) -> Vec<Item> {
         match place {
             Place::Around(r) => {
                 let r = boxed(*r).inflate(AROUND, AROUND);
-                let line = line(change.kind, AROUND / 2.0);
+                let line = line(change.kind, AROUND / 2.0, FRAME);
                 items.push(Item::stroke(rounded(r), line, paint(ink)));
                 // The marks of findings are at the other corner
                 signs.push(r.origin());
@@ -96,7 +101,7 @@ fn mark(change: &Change, inks: &Inks) -> Vec<Item> {
             Place::Along(piece) => {
                 let ink = paint(ink.gamma_multiply(OVER));
                 let along = polyline(&[piece.a, piece.b]);
-                items.push(Item::stroke(along, line(change.kind, ALONG), ink));
+                items.push(Item::stroke(along, line(change.kind, ALONG, STUB), ink));
                 if longest.is_none_or(|l| l.len() < piece.len()) {
                     longest = Some(*piece);
                 }
@@ -112,12 +117,12 @@ fn mark(change: &Change, inks: &Inks) -> Vec<Item> {
     items
 }
 
-fn line(kind: Kind, width: f64) -> Stroke {
+fn line(kind: Kind, width: f64, [changed, gone]: Dashes) -> Stroke {
     let line = Stroke::new(width);
     match kind {
         Kind::New => line,
-        Kind::Changed => line.dashed([4.0, 2.0]),
-        Kind::Gone => line.dashed([1.0, 1.5]),
+        Kind::Changed => line.dashed(changed),
+        Kind::Gone => line.dashed(gone),
     }
 }
 
@@ -187,6 +192,26 @@ mod tests {
         let [new, changed, gone] = [Kind::New, Kind::Changed, Kind::Gone].map(look);
         assert!(new.0 != changed.0 && changed.0 != gone.0 && new.0 != gone.0);
         assert!(new.1 != gone.1 && changed.1 != gone.1);
+    }
+
+    #[test]
+    fn a_short_pin_shows_the_dashes_of_its_kind() {
+        let stub = Segment::new(Pt::new(0, 0), Pt::new(1_270_000, 0));
+        let gaps = |kind| {
+            let items = mark(
+                &change(kind, vec![Place::Along(stub)]),
+                &inks(egui::Theme::Dark),
+            );
+            let Op::Stroke { stroke, .. } = items[0].op() else {
+                panic!("the line comes first");
+            };
+            let period = stroke.width * stroke.dashes.iter().sum::<f64>();
+            match stroke.dashes.is_empty() {
+                true => 0,
+                false => (stub.len() as f64 / period) as usize,
+            }
+        };
+        assert_eq!([Kind::New, Kind::Changed, Kind::Gone].map(gaps), [0, 1, 2]);
     }
 
     #[test]

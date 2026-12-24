@@ -72,8 +72,11 @@ fn at(h: &App, x: f64, y: f64) -> Pos2 {
         .center()
 }
 
-/// Rests the pointer on a sheet of the tree
+/// Rests the pointer on a sheet of the tree. A tooltip that is still open may have the sheet's name too, so it closes
+/// first.
 fn rest_on_row(h: &mut App, sheet: &str) {
+    h.remove_cursor();
+    settle(h);
     let at = h.get_by_label(sheet).rect().center();
     rest(h, at);
 }
@@ -132,6 +135,114 @@ fn a_value_and_a_net_are_marked_and_say_what_changed() {
 }
 
 #[test]
+fn a_part_with_a_changed_pin_is_named_all_over_its_symbol() {
+    let path = copy(BUS, "sheets-changes-inside", "");
+    let label = |l: &str| format!(r#"(label "{l}" (at 297.18 127 0)"#);
+    edit(&path, &[(&label("A_SCL"), &label("A_SDA"), 1)]);
+    let mut h = compared(path, schematic(BUS));
+    // Far from pin 4 and from the texts of the part
+    let inside = at(&h, 301.0, 120.65);
+    rest(&mut h, inside);
+    assert_says(&h, &["Changed: U5", "Pin 4: /A_SCL to /A_SDA"]);
+    let beside = at(&h, 285.0, 120.0);
+    rest(&mut h, beside);
+    assert_eq!(named(&h), [""; 0]);
+}
+
+#[test]
+fn a_pin_that_only_one_library_symbol_has_is_told() {
+    let without = copy(BUS, "sheets-changes-library-pin", "");
+    let pin = r#"(pin input line (at -7.62 -10.16 0) (length 2.54) (name "ADDR""#;
+    cut(&without, pin, "\n");
+    for (now, was, line) in [
+        (without.clone(), schematic(BUS), "Pin 6: gone, was on GND"),
+        (schematic(BUS), without, "Pin 6: new, on GND"),
+    ] {
+        let mut h = compared(now, was);
+        let part = place(&h, BUS, (ItemKind::Field, "U5"));
+        rest(&mut h, part);
+        assert_says(&h, &["Changed: U5", line]);
+        let part = place(&h, BUS, (ItemKind::Field, "U4"));
+        rest(&mut h, part);
+        assert_eq!(named(&h), [""; 0]);
+    }
+}
+
+/// Connectors with a mounting pin; that of J4 has a label
+const SHELL: &str = "conn-16_floating_shell";
+
+#[test]
+fn a_mounting_pin_drawn_twice_on_another_net_is_told_at_both_places() {
+    let with_net = |scratch: &str, net: &str| {
+        let path = copy(SHELL, scratch, "");
+        let label = |l: &str| format!(r#"(label "{l}" (at 214.38 27.46 0)"#);
+        let pin = |y: &str| format!("(pin passive line (at -7.62 {y} 0) (length 1.27)");
+        let texts = r#"(name "MountPin" (effects (font (size 1.27 1.27)))) (number "MP" (effects (font (size 1.27 1.27)))))"#;
+        let first = format!("{} {texts}", pin("2.54"));
+        let both = format!("{first}\n{} {texts}", pin("0"));
+        edit(
+            &path,
+            &[(&label("SHELL_J4"), &label(net), 1), (&first, &both, 1)],
+        );
+        let second = format!(
+            r#"(label "{net}" (at 214.38 30 0) (effects (font (size 1.27 1.27))) (uuid "68dd9701-0000-4000-8000-000000000099"))"#
+        );
+        add(&path, &second);
+        path
+    };
+    let was = with_net("sheets-changes-shell-was", "SHELL_J4");
+    let now = with_net("sheets-changes-shell-now", "S4");
+    let mut h = compared(now, was);
+    for y in [27.46, 30.0] {
+        let pin = at(&h, 215.0, y);
+        rest(&mut h, pin);
+        let line = "Pin MP: /SHELL_J4 to /S4";
+        assert_says(&h, &["Changed: J4", line]);
+        assert_eq!(texts(&h).iter().filter(|t| *t == line).count(), 1);
+    }
+    // The mounting pin of J1 is on nothing in both
+    let other = at(&h, 71.0, 30.0);
+    rest(&mut h, other);
+    assert_eq!(named(&h), [""; 0]);
+}
+
+#[test]
+fn a_number_on_two_nets_of_an_older_netlist_is_not_known() {
+    let now = copy(SHELL, "sheets-changes-netlist", "");
+    let was = now.with_file_name("older.net");
+    let nets = [
+        ("/S4", "1"),
+        ("GND", "2"),
+        ("/SHELL_A", "MP"),
+        ("/SHELL_B", "MP"),
+    ];
+    let nets = nets.map(|(net, pin)| {
+        format!(r#"(net (name "{net}") (node (ref "J4") (pin "{pin}") (pintype "passive")))"#)
+    });
+    let part = r#"(comp (ref "J4") (value "Conn_01x02_MountingPin") (sheetpath (names "/") (tstamps "/")) (tstamps "68dd9701-0000-4000-8000-000000000049"))"#;
+    let sheet = r#"(sheet (number "1") (name "/") (tstamps "/"))"#;
+    let netlist = format!(
+        r#"(export (version "E") (design {sheet}) (components {part}) (nets {}))"#,
+        nets.concat()
+    );
+    std::fs::write(&was, netlist).unwrap();
+    let mut h = compared(now, was);
+    let pin = at(&h, 215.0, 27.46);
+    rest(&mut h, pin);
+    let line = "Pin MP: change not known, it was on /SHELL_A and /SHELL_B";
+    assert_says(&h, &["Changed: J4", line]);
+    // The other pins are on the nets they were on
+    let texts = texts(&h);
+    let others = ["Pin 1:", "Pin 2:", "New: J4"];
+    assert!(
+        !texts
+            .iter()
+            .any(|t| others.iter().any(|o| t.starts_with(o))),
+        "{texts:?}"
+    );
+}
+
+#[test]
 fn without_a_revision_nothing_is_marked_and_the_switch_says_why() {
     let mut h = page(schematic(BUS));
     assert!(is_off(&h));
@@ -157,7 +268,8 @@ fn the_switch_hides_the_marks_and_the_tree_keeps_the_count() {
     settle(&mut h);
     let part = place(&h, BUS, (ItemKind::Field, "R2"));
     rest(&mut h, part);
-    assert_says(&h, &["R2", "3 changes"]);
+    // The text is within reach of the pin, the smaller item
+    assert_says(&h, &["R2.1", "3 changes"]);
     assert_eq!(named(&h), [""; 0]);
 
     h.get_by_label(SWITCH).click();
@@ -424,6 +536,8 @@ fn a_junction_is_marked_only_where_it_joins_two_nets() {
     // Two nets that cross
     let crossed = |scratch: &str, junction: &str| {
         let path = copy(BUS, scratch, "");
+        // In a file of KiCad 8 a junction joins only what ends at it
+        edit(&path, &[("(version 20231120)", "(version 20250114)", 1)]);
         let items = [
             "(wire (pts (xy 101.6 125.73) (xy 101.6 139.7)) (stroke (width 0) (type default)))",
             "(wire (pts (xy 91.44 134.62) (xy 111.76 134.62)) (stroke (width 0) (type default)))",

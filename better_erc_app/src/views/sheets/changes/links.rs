@@ -47,19 +47,25 @@ impl Links {
         now: impl Fn(usize) -> Option<K>,
     ) {
         let mut left: BTreeMap<K, VecDeque<usize>> = BTreeMap::new();
-        for i in 0..self.now.len() {
-            if let Some(key) = was(i).filter(|_| self.now[i].is_none()) {
+        for i in without_partner(&self.now) {
+            if let Some(key) = was(i) {
                 left.entry(key).or_default().push_back(i);
             }
         }
-        for i in 0..self.was.len() {
-            let key = now(i).filter(|_| self.was[i].is_none());
-            let same = key.and_then(|key| left.get_mut(&key)?.pop_front());
+        for i in without_partner(&self.was) {
+            let same = now(i).and_then(|key| left.get_mut(&key)?.pop_front());
             if let Some(was) = same {
                 self.join(was, i);
             }
         }
     }
+}
+
+/// The places of those left
+fn without_partner(partners: &[Option<usize>]) -> Vec<usize> {
+    let places = partners.iter().enumerate();
+    let left = places.filter(|(_, partner)| partner.is_none());
+    left.map(|(i, _)| i).collect()
 }
 
 /// The place of each key among those without a partner, `None` when several have it
@@ -68,7 +74,7 @@ fn single<K: Ord>(
     key: impl Fn(usize) -> Option<K>,
 ) -> BTreeMap<K, Option<usize>> {
     let mut places = BTreeMap::new();
-    let left = (0..partners.len()).filter(|i| partners[*i].is_none());
+    let left = without_partner(partners).into_iter();
     for (key, i) in left.filter_map(|i| Some((key(i)?, i))) {
         places
             .entry(key)
