@@ -150,7 +150,7 @@ mod tests {
     use super::*;
     use crate::views::sheets::support::{PARTS, scene};
     use better_erc::workspace::query::SwitchOff;
-    use better_erc::workspace::{OpenSpec, Workspace, WorkspaceOptions};
+    use better_erc::workspace::{OpenSpec, ProjectName, Workspace, WorkspaceOptions};
     use paint_list::kurbo::{Affine, Rect};
     use paint_list::{Layer, Op, View};
     use paint_vello::Cpu;
@@ -164,16 +164,22 @@ mod tests {
     /// The MCU on the root sheet switches +3V3_SENS, which supplies some of the parts on the sheet `Sensors`
     const SENSORS: &str = "i2c-11_sensors_on_second_sheet/i2c-11_sensors_on_second_sheet";
 
-    /// The answer for the sensors design in the state that takes away +3V3_SENS and the fewest other rails
-    fn without_sensors() -> Unpowered {
+    /// A workspace with one test schematic
+    fn opened(design: &str) -> (Workspace, ProjectName) {
         let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
         let (workspace, _events) = Workspace::new(WorkspaceOptions {
             watch: false,
             ..WorkspaceOptions::default()
         });
-        let path = sources.join(format!("{SENSORS}.kicad_sch"));
+        let path = sources.join(format!("{design}.kicad_sch"));
         let project = workspace.open(OpenSpec::new(path));
         assert!(workspace.wait_idle(HANG), "a load hangs");
+        (workspace, project)
+    }
+
+    /// The answer for the sensors design in the state that takes away +3V3_SENS and the fewest other rails
+    fn without_sensors() -> Unpowered {
+        let (workspace, project) = opened(SENSORS);
         let graphs = workspace.select(&Scope::default()).power();
         let mut rails = graphs.iter().flat_map(|g| &g.rails);
         let rail = rails.find(|r| r.net.name == "+3V3_SENS").unwrap();
@@ -238,6 +244,21 @@ mod tests {
         assert_eq!(covered(&layer, &sensors), ["R3", "R4", "U4", "U5", "U6"]);
         let root = scene(SENSORS, "i2c-11_sensors_on_second_sheet", egui::Theme::Dark);
         assert_eq!(covered(&Power::build(&shown, &root), &root), [""; 0]);
+    }
+
+    #[test]
+    fn a_part_on_a_rail_of_unknown_supply_is_in_doubt_and_not_off() {
+        // What switches +3V3_SW, the supply of U6 and U7, is not known
+        let (workspace, _project) = opened("rail-5_unsourced_rail");
+        let parts = UnpoweredQuery.run(&workspace.select(&Scope::default()));
+        let has = |of: &BTreeSet<ItemRef>, name: &str| {
+            let end = format!("/{name}");
+            of.iter().any(|i| i.to_string().ends_with(&end))
+        };
+        for name in ["U6", "U7"] {
+            assert!(has(&parts.unknown, name), "{name}: {parts:?}");
+            assert!(!has(&parts.off, name), "{name}: {parts:?}");
+        }
     }
 
     #[test]
