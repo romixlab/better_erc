@@ -3,7 +3,7 @@
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::power::{NameRole, read_name};
-use erc_model::EcadPinType;
+use erc_model::{EcadPinType, PartId};
 
 pub struct Lib15;
 
@@ -27,13 +27,43 @@ fn power_pin(name: &str, etype: EcadPinType) -> bool {
         )
 }
 
+/// Words of a coupler whose input is an LED, or acts as one, without the spaces and hyphens between them
+const COUPLERS: &[&str] = &[
+    "optocoupler",
+    "optoisolator",
+    "optoemulator",
+    "photocoupler",
+    "photorelay",
+];
+
+/// An optocoupler, photorelay or opto-emulator of four pins: two are the LED's and two the output's, so it has no
+/// supply to draw. One with a logic output has more pins, and a supply.
+fn bare_coupler(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    let p = b.part(part);
+    let symbol = p.symbol.map(|s| &b.symbols[s.index()]);
+    let pins = symbol.map_or(p.pins.len(), |s| s.pins.len());
+    let text = [
+        Some(p.lib_id.as_str()),
+        cx.view().field(part, "Description"),
+        symbol.map(|s| s.description.as_str()),
+    ];
+    pins == 4
+        && text.into_iter().flatten().any(|t| {
+            let mut plain = t.replace(|c: char| !c.is_ascii_alphanumeric(), "");
+            plain.make_ascii_lowercase();
+            COUPLERS.iter().any(|word| plain.contains(word))
+        })
+}
+
 impl Check for Lib15 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
     /// Fitted active parts (ICs, oscillators) whose symbol, over all its units, has no pin typed power and none
-    /// named like a supply or ground; a part without a library symbol (a netlist) is judged by its pins
+    /// named like a supply or ground; a part without a library symbol (a netlist) is judged by its pins. An
+    /// optocoupler of four pins is left out: it has no supply.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -56,7 +86,7 @@ impl Check for Lib15 {
                     )
                 }),
             };
-            if has_power || part.pins.is_empty() {
+            if has_power || part.pins.is_empty() || bare_coupler(cx, p) {
                 continue;
             }
             let class = classes.fact(p);
@@ -84,10 +114,11 @@ inventory::submit!(Registered(&Lib15));
 mod tests {
     #[test]
     fn no_power_pins() {
-        // U2 has VCC and GND typed power, U3 VDD and GND by name, U4 hidden power pins; R1 is passive
+        // U2 has VCC and GND typed power, U3 VDD and GND by name, U4 hidden power pins; R1 is passive. U5 is an
+        // optocoupler of LED and transistor, U6 one with a logic output that lacks its supply pins.
         assert_eq!(
             crate::testing::fingerprints(&super::Lib15, "lib-15_no_power_pins"),
-            ["LIB-15:part U1"]
+            ["LIB-15:part U1", "LIB-15:part U6"]
         );
     }
 }
