@@ -35,7 +35,11 @@ fn checks(ids: &[&str]) -> Vec<&'static dyn Check> {
 
 /// The case's options with `text` as the project file of the linked board `entry`
 fn linked_file(case: &str, entry: &str, text: &str) -> RunOptions {
-    let mut opts = with_project(case);
+    linked_text(with_project(case), entry, text)
+}
+
+/// `opts` with `text` as the project file of the linked board `entry`
+fn linked_text(mut opts: RunOptions, entry: &str, text: &str) -> RunOptions {
     let file = ProjectFile::parse("own.berc.toml", text).expect("a project file");
     let def = opts.config.linked.get_mut(entry).expect("in the case");
     def.project = Arc::new(LinkedProject {
@@ -294,6 +298,146 @@ fn a_waiver_of_the_linked_board_hides_nothing_of_the_joint() {
     let report = waived(run(MODULE, &["TEST-4"], &opts), &[], &opts);
     let f = find(&report, "TEST-4:net /3V3_SENSOR");
     assert!(f.waiver.is_none() && !f.linked_own);
+}
+
+// A ground crosses every link
+
+/// The host and a display joined by J1, each with a part between two nets
+fn grounds(host: [&str; 2], display: [&str; 2]) -> Design {
+    let board = |name: &str, [signal, ground]: [&str; 2]| {
+        let node = |net: &str, pin: usize| {
+            let parts = ["J1", "U1"].map(|part| format!(r#"(node (ref "{part}") (pin "{pin}"))"#));
+            format!(
+                r#"(net (code "{pin}") (name "{net}") {} {})"#,
+                parts[0], parts[1]
+            )
+        };
+        let comp = |part: &str, lib: &str, symbol: &str| {
+            format!(
+                r#"(comp (ref "{part}") (value "{symbol}") (libsource (lib "{lib}") (part "{symbol}") (description ""))
+                (sheetpath (names "/") (tstamps "/")) (tstamps "{part}"))"#
+            )
+        };
+        let text = format!(
+            r#"(export (version "E") (design (source "t.kicad_sch") (tool "Eeschema 8.0.9"))
+            (components {} {}) (libparts) (nets {} {}))"#,
+            comp("J1", "Connector_Generic", "Conn_01x02"),
+            comp("U1", "Test", "Chip"),
+            node(signal, 1),
+            node(ground, 2)
+        );
+        let mut board = erc_kicad::netlist::read(&text, "t.net")
+            .expect("a netlist")
+            .0;
+        board.name = name.to_owned();
+        board
+    };
+    let boards = vec![board("host", host), board("display", display)];
+    let end = |id: usize| {
+        let part = boards[id].part_by_designator("J1").expect("a connector");
+        (BoardId::from_index(id), part)
+    };
+    let link = erc_model::BoardLink {
+        a: end(0),
+        b: end(1),
+        map: erc_model::LinkMap::ByNumber,
+        source: erc_model::Provenance::Datasheet {
+            doc: "test".to_owned(),
+        },
+    };
+    Design {
+        links: vec![link],
+        boards,
+    }
+}
+
+/// A finding of the joined boards on `net` and U1 of `board`, as [`names::map_back`] leaves it
+fn mapped(design: &Design, net: &str, board: &str) -> Finding {
+    let sys = erc_model::system::flatten(design);
+    let config = crate::Config::default();
+    let cx = Ctx::new(&sys.design, BoardId(0), None, &config);
+    let flat = &sys.design.boards[0];
+    let id = |name: &str| {
+        let at = flat.nets.iter().position(|n| n.name == name);
+        erc_model::NetId::from_index(at.unwrap_or_else(|| panic!("no {name}")))
+    };
+    let part = flat.part_by_designator(board).expect("a part");
+    let meta = checks(&["SHORT-6"])[0].meta();
+    let mut f = cx
+        .finding(meta)
+        .net(id(net))
+        .part(part)
+        .message("test")
+        .build();
+    let ids = (0..design.boards.len()).map(BoardId::from_index);
+    let each: Vec<Ctx> = ids.map(|id| Ctx::new(design, id, None, &config)).collect();
+    let boards = names::Boards {
+        design,
+        config: &config,
+        each: &each,
+    };
+    names::map_back(&mut f, &sys.map, &boards);
+    f
+}
+
+#[test]
+fn a_shared_ground_is_of_the_board_the_finding_is_on() {
+    let design = grounds(["/OUT", "GND"], ["/IN", "GND"]);
+    let f = mapped(&design, "GND = display/GND", "display/U1");
+    assert_eq!(f.board, "display");
+    assert_eq!(f.fingerprint, "SHORT-6:net GND|part display/U1");
+    let net = f.subjects.iter().find(|s| s.kind == "net").expect("a net");
+    assert_eq!(net.subject.board(), BoardId(1));
+    // Known to a waiver written while the finding was the host's
+    for board in ["display", "host"] {
+        assert!(
+            names::means(&f, "SHORT-6:net GND|part display/U1", Some(board)),
+            "{board}"
+        );
+    }
+    let of_host = mapped(&design, "GND = display/GND", "U1");
+    assert_eq!(of_host.board, "host");
+}
+
+#[test]
+fn a_signal_or_a_ground_of_one_side_stays_of_the_joint() {
+    let design = grounds(["/OUT", "GND"], ["/IN", "GND"]);
+    let signal = mapped(&design, "/OUT = display/IN", "display/U1");
+    assert_eq!(signal.board, "host");
+    let design = grounds(["/OUT", "GND"], ["/IN", "/RETURN"]);
+    let half = mapped(&design, "GND = display/RETURN", "display/U1");
+    assert_eq!(half.board, "host");
+}
+
+#[test]
+fn what_a_linked_board_has_on_a_shared_ground_is_its_own() {
+    let entry = "short-6_power_controller";
+    let design = crate::testing::linked("drv-9_relay_flyback", entry);
+    let by_itself = "SHORT-6:net GND|part U1|pin U1.4";
+    let opts = |text: &str| {
+        let mut opts = with_project(MODULE);
+        let mut def = opts
+            .config
+            .linked
+            .remove(MODULE_ENTRY)
+            .expect("in the case");
+        def.board = Some(Arc::new(crate::testing::design(entry).boards.remove(0)));
+        opts.config.linked.insert(entry.to_owned(), def);
+        linked_text(opts, entry, text)
+    };
+    let joined = format!("SHORT-6:net GND|part {entry}/U1|pin {entry}/U1.4");
+    let run = |opts: &RunOptions| run_with(&checks(&["SHORT-6"]), &design, opts).expect("it runs");
+    let report = run(&opts(""));
+    let f = find(&report, &joined);
+    assert!(f.linked_own);
+    assert_eq!(f.board, entry);
+    // So a waiver of that board holds, and one for another pin does not
+    let opts_waived = opts(&waives(by_itself));
+    let report = waived(run(&opts_waived), &[], &opts_waived);
+    assert!(find(&report, &joined).waiver.is_some());
+    let opts_other = opts(&waives("SHORT-6:net GND|part U1|pin U1.5"));
+    let report = waived(run(&opts_other), &[], &opts_other);
+    assert!(find(&report, &joined).waiver.is_none());
 }
 
 /// The board of a linked entry as a design of its own

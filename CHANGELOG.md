@@ -28,6 +28,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `[states.NAME]` in the project file replaces `[power_states.NAME]`, which is refused with the new form (NET-29).
 - A fingerprint keeps the board's own net name when a link joins the net; older waivers and baselines still match (CFG-14).
 - JSON reports use schema 2: a finding lists the states it holds in (NET-29).
+- A linked board's finding on a ground shared by all its boards counts as that board's own (CFG-14).
 - `DRV-9`: a relay whose coil pins are not known gets one warning instead of an error per switched contact.
 
 ### Fixed

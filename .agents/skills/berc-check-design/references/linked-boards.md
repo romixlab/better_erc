@@ -139,7 +139,7 @@ A linked board often has findings of its own that have nothing to do with the ho
 sensor: 6 errors, 40 warnings of its own; check it by itself
 ```
 
-The report lists the rest: every finding with a part or net of the host, every finding on a net that crosses a link, and every finding that the linked board does not have by itself. An open input of the sensor board that only the host leaves open is one of those.
+The report lists the rest: every finding with a part or net of the host, every finding on a net that crosses a link, and every finding that the linked board does not have by itself. An open input of the sensor board that only the host leaves open is one of those. A ground that is a ground on every board it joins does not count as crossing a link: a sensor pin wrongly tied to it is the sensor board's own fault.
 
 The findings of a linked board by itself do not fail the run, are not new against a baseline, and are not in the totals of the summary. `berc check --linked` lists them too. The JSON report always has them, marked with `linked_own`, and the counts are in the summary of the board. On the Findings page of the app, "Linked boards" in the toolbar shows them.
 

@@ -18,7 +18,7 @@ How "by itself" is known: each linked board is checked alone, with its own files
 
 A finding of the joined boards counts as the linked board's own only when all of this holds:
 
-- All its subjects are on that board, on nets that cross no link.
+- All its subjects are on that board, on nets that cross no link. A net that is a ground on every board it joins does not count as crossing one.
 - The run alone has the same fingerprint, the same states, and the same confidence.
 - It is not of a worse severity than alone, unless a project file sets the severity.
 

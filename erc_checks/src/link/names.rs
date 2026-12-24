@@ -3,18 +3,65 @@
 //! A joined net goes by the names of all its members (`GND = sensor/GND`), so each link renames it. A fingerprint
 //! takes the name the net has on the host, else on the linked board that names it: it stays the same whatever is
 //! linked, and so do waivers, baselines and short ids. The message and the subjects keep the full name.
+//!
+//! A net that is a ground on each of its boards does not make a finding one of the joint: every link joins grounds. The
+//! finding is of the board its other subjects are on.
 
 use super::LinkedDef;
 use super::settings::def_of;
-use crate::ctx::Config;
+use crate::ctx::{Config, Ctx};
 use crate::finding::{Finding, subject_ref};
 use erc_model::system::{JOIN, SystemMap, net_name};
-use erc_model::{BoardId, Design, Subject};
+use erc_model::{BoardId, Design, NetId, Subject};
 use std::borrow::Cow;
+
+/// The boards of a system, for what a finding on them joined is called
+pub(crate) struct Boards<'a, 'c> {
+    pub design: &'a Design,
+    pub config: &'a Config,
+    /// Each board by itself, in the design's order
+    pub each: &'a [Ctx<'c>],
+}
+
+impl Boards<'_, '_> {
+    /// Whether a net of the joined boards crosses a link as a ground of every board it is on
+    fn is_shared_ground(&self, members: &[(BoardId, NetId)]) -> bool {
+        let is_ground = |(b, n): &(BoardId, NetId)| self.each[b.index()].power().is_ground(*n);
+        members.len() > 1 && members.iter().all(is_ground)
+    }
+
+    /// The board that all subjects of the finding lie on but the shared grounds, and has each of these as one net.
+    /// `None` without a shared ground among the subjects, and for a finding on grounds alone.
+    fn beside_grounds(&self, f: &Finding, map: &SystemMap) -> Option<BoardId> {
+        let (mut home, mut grounds) = (None, Vec::new());
+        for s in &f.subjects {
+            if let Subject::Net(_, net) = s.subject
+                && let members = map.members(net)
+                && self.is_shared_ground(members)
+            {
+                grounds.push(members);
+                continue;
+            }
+            let on = map.subject(s.subject).board();
+            if *home.get_or_insert(on) != on {
+                return None;
+            }
+        }
+        let home = home.filter(|_| !grounds.is_empty())?;
+        let here =
+            |members: &&[(BoardId, NetId)]| members.iter().filter(|(b, _)| *b == home).count();
+        grounds
+            .iter()
+            .all(|members| here(members) == 1)
+            .then_some(home)
+    }
+}
 
 /// Points a finding on the joined boards back at the boards' own items, and names it by them. It is reported under
 /// the board all its subjects are on, else under the host.
-pub(crate) fn map_back(f: &mut Finding, map: &SystemMap, design: &Design, config: &Config) {
+pub(crate) fn map_back(f: &mut Finding, map: &SystemMap, boards: &Boards) {
+    let Boards { design, config, .. } = *boards;
+    let home = boards.beside_grounds(f, map);
     let was = f.fingerprint.clone();
     let mut names: Vec<String> = Vec::with_capacity(f.subjects.len());
     let (mut is_renamed, mut is_joint) = (false, false);
@@ -25,7 +72,7 @@ pub(crate) fn map_back(f: &mut Finding, map: &SystemMap, design: &Design, config
             && let members = map.members(net)
             && members.len() > 1
         {
-            is_joint = true;
+            is_joint |= home.is_none() || !boards.is_shared_ground(members);
             let (board, own) = named_by(members);
             let b = design.board(board);
             name = format!(
@@ -49,7 +96,10 @@ pub(crate) fn map_back(f: &mut Finding, map: &SystemMap, design: &Design, config
     let own: Vec<Subject> = named
         .map(|s| match s.subject {
             Subject::Net(_, net) => {
-                let (board, net) = named_by(map.members(net));
+                let members = map.members(net);
+                let of_home = home.filter(|_| boards.is_shared_ground(members));
+                let of_home = of_home.and_then(|home| members.iter().find(|(b, _)| *b == home));
+                let (board, net) = *of_home.unwrap_or(&named_by(members));
                 Subject::Net(board, net)
             }
             other => map.subject(other),
@@ -70,14 +120,12 @@ pub(crate) fn map_back(f: &mut Finding, map: &SystemMap, design: &Design, config
     if let Some(board) = on {
         design.board(board).name.clone_into(&mut f.board);
     }
-    if is_renamed {
-        let board = match before.split_first() {
-            Some((first, rest)) if rest.iter().all(|b| b == first) => {
-                design.board(*first).name.clone()
-            }
-            _ => flat,
-        };
-        f.identity.earlier = Some((board, was));
+    let earlier = match before.split_first() {
+        Some((first, rest)) if rest.iter().all(|b| b == first) => design.board(*first).name.clone(),
+        _ => flat,
+    };
+    if is_renamed || earlier != f.board {
+        f.identity.earlier = Some((earlier, was));
     }
     if let Some(board) = on
         && !is_joint
@@ -88,7 +136,7 @@ pub(crate) fn map_back(f: &mut Finding, map: &SystemMap, design: &Design, config
 }
 
 /// The member that a joined net is known by: the host's, else the one that names it
-fn named_by(members: &[(BoardId, erc_model::NetId)]) -> (BoardId, erc_model::NetId) {
+fn named_by(members: &[(BoardId, NetId)]) -> (BoardId, NetId) {
     let host = members.iter().find(|(board, _)| board.index() == 0);
     *host.unwrap_or(&members[0])
 }

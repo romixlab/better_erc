@@ -611,9 +611,14 @@ fn run_boards(
             .copied()
             .filter(|c| !on_each_board(c.meta()) && !on_links(c.meta()))
             .collect();
-        let mut found = flat_pass(&here, sys, cx, design, opts, outcomes, notes);
-        add_orientations(&here, design, settings, opts, &mut found);
-        add_detached(&here, design, cx, settings, opts, &mut found);
+        let boards = names::Boards {
+            design,
+            config: &opts.config,
+            each: &analysed.boards,
+        };
+        let mut found = flat_pass(&here, sys, cx, &boards, outcomes, notes);
+        add_orientations(&here, &boards, settings, opts, &mut found);
+        add_detached(&here, &boards, cx, settings, opts, &mut found);
         for (_, findings, _) in &mut found {
             alone.mark(findings);
         }
@@ -626,15 +631,14 @@ fn flat_pass(
     checks: &[&'static dyn Check],
     sys: &System,
     cx: &Ctx,
-    design: &Design,
-    opts: &RunOptions,
+    boards: &names::Boards,
     outcomes: &mut BTreeMap<&'static str, Outcome>,
     notes: &mut Vec<Note>,
 ) -> Found {
     let mut found = pass(cx, checks, &cx.board().name, outcomes, notes);
     for (_, findings, _) in &mut found {
         for f in findings {
-            names::map_back(f, &sys.map, design, &opts.config);
+            names::map_back(f, &sys.map, boards);
         }
     }
     found
@@ -645,11 +649,12 @@ fn flat_pass(
 /// not have them; their message names the orientation
 fn add_orientations(
     checks: &[&'static dyn Check],
-    design: &Design,
+    boards: &names::Boards,
     settings: &Settings,
     opts: &RunOptions,
     found: &mut Found,
 ) {
+    let design = boards.design;
     let key = |id: &str, f: &Finding| {
         let subjects: Vec<_> = f.subjects.iter().map(|s| s.subject).collect();
         (id.to_owned(), subjects)
@@ -671,7 +676,7 @@ fn add_orientations(
             let joint = settings.joint(&sys.map, opts);
             let cx = system_context(&sys, &joint, LinkedBoards::attached(design), opts);
             let notes = &mut Vec::new();
-            let turned = flat_pass(checks, &sys, &cx, design, opts, &mut scratch, notes);
+            let turned = flat_pass(checks, &sys, &cx, boards, &mut scratch, notes);
             let host = crate::link::name_of(design, link.a);
             let name = link.orientation_name(o).unwrap_or_default();
             for (id, findings, micros) in turned {
@@ -699,7 +704,7 @@ fn add_orientations(
 /// the system with every board has too gets the states on top, and one that holds with everything on stays as it is
 fn add_detached(
     checks: &[&'static dyn Check],
-    design: &Design,
+    boards: &names::Boards,
     cx: &Ctx,
     settings: &Settings,
     opts: &RunOptions,
@@ -708,6 +713,7 @@ fn add_detached(
     if opts.config.states.is_empty() {
         return;
     }
+    let design = boards.design;
     let of_circuit = checks.iter().copied().filter(|c| !on_the_whole(c.meta()));
     let checks: Vec<&'static dyn Check> = of_circuit.collect();
     let switches = cx.switchboard();
@@ -727,7 +733,7 @@ fn add_detached(
             .map(|c| (c.meta().id, Outcome::default()))
             .collect();
         let notes = &mut Vec::new();
-        let more = flat_pass(&checks, &sys, &cx, design, opts, &mut scratch, notes);
+        let more = flat_pass(&checks, &sys, &cx, boards, &mut scratch, notes);
         for (id, findings, micros) in more {
             let Some(slot) = found.iter_mut().find(|(i, _, _)| *i == id) else {
                 continue;
