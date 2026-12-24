@@ -30,7 +30,7 @@ static META: CheckMeta = CheckMeta {
 
 /// Parts nobody buys by MPN: test points, fiducials, mounting holes, net ties, the pads of a Tag-Connect cable; and
 /// those that say `DNP` in the value, whose missing flag is `DRAW-23`'s
-fn exempt(cx: &Ctx, part: PartId) -> bool {
+pub(super) fn never_bought(cx: &Ctx, part: PartId) -> bool {
     let class = cx.classes().get(part);
     class.is_mechanical()
         || matches!(class, PartClass::TestPoint | PartClass::NetTie)
@@ -53,7 +53,7 @@ impl Check for Bom14 {
         let classes = cx.classes();
         let bought: Vec<PartId> = view
             .fitted_components()
-            .filter(|p| view.in_bom(*p) && !exempt(cx, *p))
+            .filter(|p| view.in_bom(*p) && !never_bought(cx, *p))
             .collect();
         let mut missing: BTreeMap<(String, &str), Vec<PartId>> = BTreeMap::new();
         for &p in bought.iter().filter(|p| mpns(view, **p).is_empty()) {
