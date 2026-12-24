@@ -271,6 +271,14 @@ fn partner<'a>(was: &'a [Board], now: &Board, is_own: bool) -> Option<&'a Board>
     }
 }
 
+/// The marks of a sheet of the first project of `on` since the design at `old`, for a picture of them
+#[cfg(test)]
+pub(super) fn since(on: &Selection, sheet: &ItemRef, old: std::path::PathBuf) -> Arc<SheetMarks> {
+    let old = Revision::Path(old);
+    let changes = ChangesQuery { old }.run(on).expect("both are read");
+    Arc::clone(changes.of(sheet).expect("the sheet was compared"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
