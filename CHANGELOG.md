@@ -11,6 +11,30 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `CFG-5`: part data for STM32H753, STM32G071, TCAN1042, TCAN1044A-Q1 and ADG7421F; names for the pads of symbols without pin names.
+- `CFG-7`: bias curves of 14 Samsung ceramics and self-resonant frequencies of the Bourns SRP1265CC inductors.
+- `IO-15`: part data states whether an output is push-pull or open-drain; the LED pins of the LAN8740A need no pull-up.
+
+### Changed
+
+- `RPT-32`: one drawing fault shows once per sheet with its places; false WIRE, NAME and DRAW findings on boards fixed.
+- `RAIL-5`, `DEC-7`, `PIN-3`: supply checks follow power through selectors, bridges and on-chip supplies, and report one finding per cause.
+- `BOM-12`, `NET-24`: BOM, LIB and LAY checks list one cause once and read missing part facts from the order code.
+- `MEM-1`: missing SD and eMMC pull-ups are one finding with all lines.
+- `IO-11`: a MOSFET gate held on by a resistor is a suggestion to confirm the default.
+
+### Fixed
+
+- `NET-5`: charge-pump pins, open pins, bridge inputs and power-button signals are no longer taken as rails.
+- `SHORT-3`, `SHORT-11`, `DRV-9`, `ANA-26`, `GND-7`: relays, buttons, shared outputs, divided signals and shields no longer give false findings.
+- `DRV-5`, `DRV-7`, `SHORT-6`, `SHORT-7`, `CONN-2`, `DBG-4`, `DBG-7`: snubber, tied IO, card socket, enable and LED findings only where they matter.
+- `MUX-1`: transceiver and PHY pins are read by direction; swappable USB pairs of a hub are one warning.
+- `CLK-5`, `CLK-7`: regulator RUN pins and flash data lines are no resets, and pull-ups inside known parts count.
+- `LVL-7`: only supplies that signal lines can follow count as levels of a part.
+- `LVL-9`: P-channel switches in I2C lines are no level shifters.
+
 ## [0.24.0] - 2026-12-24
 
 ### Added
