@@ -11,7 +11,7 @@ mod order;
 mod page;
 pub(crate) mod panel;
 mod query;
-mod sign;
+pub(crate) mod sign;
 mod toolbar;
 mod waive;
 
