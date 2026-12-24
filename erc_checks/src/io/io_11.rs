@@ -128,7 +128,7 @@ impl Check for Io11 {
     /// [`source_levels`], for P-channel a rail at or above them), unless a push-pull output of an IC that is no
     /// MCU (a gate driver, a logic gate) drives them: an MCU GPIO, a connector or an open-drain output is high-Z
     /// at times. A gate pulled to the on level ([`fully_on`]) does not float: it is on by default, a suggestion to
-    /// confirm
+    /// confirm for a P-channel supply switch, a warning for an N-channel one, whose load then runs from power-up
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -237,9 +237,14 @@ impl Check for Io11 {
                 .related_pins(gate_pin.iter().copied())
                 .related_parts(named);
             if held_on {
+                let severity = if channel == Some(Channel::P) {
+                    Severity::Suggestion
+                } else {
+                    Severity::Warning
+                };
                 out.push(
                     finding
-                        .severity(Severity::Suggestion)
+                        .severity(severity)
                         .message(format!(
                             "{} gate {} on {} is held on by {}: it conducts while its driver is in reset, high-Z or unpowered",
                             b.part(fet).designator,
@@ -318,9 +323,27 @@ mod tests {
         );
     }
 
+    /// R16 holds the N-channel low-side switch Q8 on, so its load runs before any firmware does
+    #[test]
+    fn a_low_side_switch_held_on_is_a_warning() {
+        let report = crate::testing::report_with(
+            &super::Io11,
+            "io-11_line_switches",
+            &crate::RunOptions::default(),
+        );
+        let warnings: Vec<&str> = report
+            .findings
+            .iter()
+            .filter(|f| f.severity() == crate::meta::Severity::Warning)
+            .map(|f| f.fingerprint_names())
+            .collect();
+        assert_eq!(warnings, ["IO-11:net /GATE_G|part Q8"]);
+    }
+
     /// Quiet: Q1 and Q4 switch signal lines pulled up to 5 V at most (Q4's pull-up is itself switched), and their
     /// gates are pulled to 5 V. Q2's gate is pulled below its line; Q3 is N-channel, its pull is towards on. The
     /// lines of Q6 and Q7 are pulled up to 3.3 V at the source and to 5 V at the drain: only Q7's gate is at 5 V.
+    /// Q8 is a low-side switch held on.
     #[test]
     fn switches_in_signal_lines() {
         let found = crate::testing::fingerprints(&super::Io11, "io-11_line_switches");
@@ -329,7 +352,8 @@ mod tests {
             [
                 "IO-11:net /GATE_B|part Q2",
                 "IO-11:net /GATE_C|part Q3",
-                "IO-11:net /GATE_E|part Q6"
+                "IO-11:net /GATE_E|part Q6",
+                "IO-11:net /GATE_G|part Q8"
             ],
             "{found:?}"
         );
