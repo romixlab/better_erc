@@ -58,6 +58,9 @@ fn a_selection_made_elsewhere_opens_its_sheet_once() {
     open(&mut h, "Clamp A");
     h.get_by_label("Sheet Clamp A");
     assert!(selected(&h)[0].ends_with("/R601"));
+    // The same part selected again is a new wish to see it
+    select_elsewhere(&mut h, "R601");
+    h.get_by_label("Sheet Clamp B");
 }
 
 /// The sheet symbol stands for a sheet that is not the shown one

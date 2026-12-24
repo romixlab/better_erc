@@ -58,9 +58,10 @@ pub struct SheetsView {
     scope: ViewScope,
     #[serde(skip)]
     canvas: Canvas,
-    /// The selection that needs no other sheet: made here, or its sheet is already open
+    /// The selection that needs no other sheet, by [`Focus::selected`](crate::session::Focus::selected): made here, or
+    /// its sheet is already open
     #[serde(skip)]
-    settled: Arc<BTreeSet<ItemRef>>,
+    settled: u64,
 }
 
 #[typetag::serde(name = "sheets")]
@@ -105,7 +106,7 @@ impl Widget for SheetsView {
         let is_own = out.iter().any(is_own);
         session.apply(out);
         if is_own {
-            self.settled = session.focus().selection;
+            self.settled = session.focus().selected;
         }
     }
 
@@ -127,15 +128,15 @@ impl SheetsView {
         (scope, trees): (&Scope, &[SheetTree]),
         out: &mut Vec<Request>,
     ) {
-        let selection = session.focus().selection;
-        if self.settled == selection {
+        let selected = session.focus().selected;
+        if self.settled == selected {
             return;
         }
         let showing = tree_marks::showing(session, scope);
         if showing.pending {
             return;
         }
-        self.settled = selection;
+        self.settled = selected;
         let Some(showing) = showing.value else {
             return;
         };

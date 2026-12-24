@@ -69,7 +69,8 @@ impl From<&SheetItem> for Hit {
 
 /// Finds what is at a place of the sheet that is shown
 pub trait HitTest {
-    /// What is no farther than `reach` nanometres from a point: a finding's mark first, then the smallest item
+    /// What is at a point: the mark of a finding when the point is on it, else the smallest item no farther than `reach`
+    /// nanometres away
     fn hit(&self, at: Pt, reach: i64) -> Option<Hit>;
 
     /// Everything that lies whole inside a box, for a selection by a frame

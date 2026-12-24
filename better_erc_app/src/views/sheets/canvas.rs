@@ -11,10 +11,10 @@ use super::snaps::SheetSnaps;
 use super::toolbar::Toolbar;
 use super::{SheetsFilter, follow, marks, tooltip};
 use crate::session::{Focus, Request, Session};
-use better_erc::edit::tools::SelectTool;
+use better_erc::edit::tools::{MoveTool, SelectTool};
 use better_erc::edit::{Effect, Event, Grid, HitTest, Surroundings, Tool};
 use better_erc::workspace::{ItemRef, Scope};
-use egui::{Sense, Ui, WidgetInfo, WidgetType};
+use egui::{PointerButton, Sense, Ui, WidgetInfo, WidgetType};
 use paint_canvas::PanWith;
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -80,6 +80,11 @@ impl Canvas {
             scene,
             marks: &marks,
         };
+        // Another button or Escape ends a drag too, and the tool gets no end then
+        if uses_drag && response.drag_stopped() && !response.drag_stopped_by(PointerButton::Primary)
+        {
+            self.toolbar.tool().cancel();
+        }
         for event in events::of(ui, &response, &sight, self.toolbar.tool()) {
             self.event(event, (session, scope, &focus), on, out);
         }
@@ -131,9 +136,12 @@ impl Canvas {
         on: SheetHits<'_>,
         out: &mut Vec<Request>,
     ) {
-        // A double click is a wire's end or a second label to the other tools
+        // A double click is a wire's end or a second label to the other tools, and one with Ctrl or Shift is two
+        // changes of the selection
+        let opens = [SelectTool.name(), MoveTool::default().name()];
         if let Event::DoubleClick(p) = event
-            && self.toolbar.tool().name() == SelectTool.name()
+            && opens.contains(&self.toolbar.tool().name())
+            && !(p.modifiers.ctrl || p.modifiers.shift)
             && let Some(hit) = on.hit(p.at, p.reach)
         {
             if let Some((sheet, items)) = follow::linked(session, scope, (on.scene, &hit)) {

@@ -13,6 +13,9 @@ pub struct Focus {
     pub scope: Scope,
     /// What the inspector shows
     pub selection: Arc<BTreeSet<ItemRef>>,
+    /// Counts the selections made, also one of the same items again. It is no part of a query's or a layer's key, else
+    /// each click would ask and draw again.
+    pub selected: u64,
     /// What is under the pointer: every view outlines it
     pub hover: Arc<BTreeSet<ItemRef>>,
 }
@@ -51,6 +54,7 @@ pub(super) struct State {
 impl State {
     pub(super) fn select(&mut self, items: Vec<ItemRef>) {
         self.now.selection = Arc::new(items.into_iter().collect());
+        self.now.selected += 1;
     }
 
     /// Takes `items` out of the selection when all are in it, else adds them
@@ -63,6 +67,7 @@ impl State {
         } else {
             selection.extend(items);
         }
+        self.now.selected += 1;
     }
 
     pub(super) fn hover(&mut self, items: Vec<ItemRef>) {
@@ -153,6 +158,16 @@ mod tests {
         assert!(state.now.selection.is_empty());
         assert_eq!(state.now.scope, Scope::System(next.clone()));
         state.forget(&next, None);
-        assert_eq!(state.now, Focus::default());
+        assert_eq!(state.now.scope, Scope::default());
+    }
+
+    #[test]
+    fn a_selection_of_the_same_items_counts_again() {
+        let mut state = State::default();
+        state.select(items(&["U1"]));
+        let first = state.now.clone();
+        state.select(items(&["U1"]));
+        assert_eq!(state.now.selection, first.selection);
+        assert_ne!(state.now.selected, first.selected);
     }
 }
