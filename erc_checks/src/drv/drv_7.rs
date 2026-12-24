@@ -3,7 +3,8 @@
 use super::{DRAIN, SOURCE, designators, pin_named};
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_analysis::graph::{net_pins, series_paths};
+use erc_analysis::graph::{net_pins, part_nets, series_paths};
+use erc_model::class::DiodeKind;
 use erc_model::{NetId, PartClass, PartId};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -29,7 +30,7 @@ impl Check for Drv7 {
     /// N-channel low side with its source on a ground, a second MOSFET from the node to a rail); each must have a
     /// resistor and a capacitor in series from it to a ground or a rail, fitted or as a DNP footprint. A converter
     /// with its switches inside keeps its loop short by itself: a suggestion, and nothing on an MCU's own
-    /// core converter.
+    /// core converter. A MOSFET or a rectifier outside ([`rectifies`]) makes the loop a long one.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -79,11 +80,11 @@ impl Check for Drv7 {
         for (node, parts) in nodes {
             let core_converter =
                 !parts.is_empty() && parts.iter().all(|p| cx.classes().get(*p).is_programmable());
-            // An external MOSFET on the node makes the loop a long one, whoever drives it
             let external = discrete.contains(&node)
                 || net_pins(b, node).any(|p| {
                     let part = b.pin(p).part;
-                    cx.fitted(part) && cx.classes().get(part).is_mosfet()
+                    cx.fitted(part)
+                        && (cx.classes().get(part).is_mosfet() || rectifies(cx, part, node))
                 });
             if core_converter && !external {
                 continue;
@@ -128,6 +129,19 @@ impl Check for Drv7 {
     }
 }
 
+/// Whether `part` is the catch or output diode of a converter: a diode, no TVS, Zener or LED, from the switching node
+/// to a ground or a rail
+fn rectifies(cx: &Ctx, part: PartId, node: NetId) -> bool {
+    matches!(
+        cx.classes().get(part),
+        PartClass::Diode {
+            kind: None | Some(DiodeKind::Rectifier | DiodeKind::Schottky)
+        }
+    ) && part_nets(cx.board(), part)
+        .into_iter()
+        .any(|n| n != node && cx.power().is_power_net(n))
+}
+
 inventory::submit!(Registered(&Drv7));
 
 #[cfg(test)]
@@ -147,7 +161,8 @@ mod tests {
 
     #[test]
     fn switches_inside_the_converter() {
-        // U1 switches inside, U2 drives Q1 and Q2. Right: U3 is an MCU with its own core converter
+        // U1 switches inside, U2 drives Q1 and Q2, U4 has the catch diode D1 outside.
+        // Right: U3 is an MCU with its own core converter
         let report = crate::testing::report_with(
             &super::Drv7,
             "drv-7_integrated_switches",
@@ -163,6 +178,7 @@ mod tests {
             found,
             [
                 ("net /SW_BIG".to_owned(), crate::Severity::Warning),
+                ("net /SW_DIODE".to_owned(), crate::Severity::Warning),
                 ("net /SW_SMALL".to_owned(), crate::Severity::Suggestion),
             ]
         );
