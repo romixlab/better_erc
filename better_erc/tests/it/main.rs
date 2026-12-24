@@ -13,5 +13,6 @@ mod probe_parts;
 mod project_file;
 mod review;
 mod revision;
+mod revision_findings;
 mod sheets;
 mod workspace;

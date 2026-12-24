@@ -8,13 +8,13 @@ use better_erc::diff::revision::{
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-fn schematic(name: &str) -> String {
+pub(crate) fn schematic(name: &str) -> String {
     let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
     std::fs::read_to_string(sources.join(name).with_extension("kicad_sch")).unwrap()
 }
 
 /// A fresh directory
-fn dir(test: &str) -> PathBuf {
+pub(crate) fn dir(test: &str) -> PathBuf {
     let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("revision-{test}"));
     // Left by an earlier run
     std::fs::remove_dir_all(&dir).ok();
@@ -191,7 +191,7 @@ fn nets_are_compared_by_their_pins() {
 }
 
 /// Runs git in `dir`, away from the repository a hook that runs the tests may name
-fn git(dir: &Path, args: &[&str]) {
+pub(crate) fn git(dir: &Path, args: &[&str]) {
     let out = Command::new("git")
         .args(["-c", "user.name=test", "-c", "user.email=test@example.com"])
         .args([

@@ -31,7 +31,7 @@ impl FindingsChange {
     /// The change from the report `old` to `new`. Findings match by board and fingerprint, one found twice needs two
     /// matches; the own boards are the same board whatever their names. A finding of a check that did not run for
     /// `new` is not gone, and is left out.
-    pub fn between(old: &Report, new: &Report) -> FindingsChange {
+    pub fn between<'n>(old: &'n Report, new: &'n Report) -> FindingsChange {
         let ran: BTreeSet<&str> = new
             .checks
             .iter()
@@ -43,7 +43,7 @@ impl FindingsChange {
         for (i, finding) in old.findings.iter().enumerate() {
             left.entry(key(old, finding)).or_default().push(i);
         }
-        let mut take = |finding: &Finding, fits: &dyn Fn(&Finding) -> bool| {
+        let mut take = |finding: &'n Finding, fits: &dyn Fn(&Finding) -> bool| {
             let candidates = left.get_mut(&key(new, finding))?;
             let at = candidates.iter().position(|i| fits(&old.findings[*i]))?;
             Some(&old.findings[candidates.remove(at)])
@@ -99,7 +99,8 @@ fn key<'r>(report: &'r Report, finding: &'r Finding) -> (&'r str, &'r str) {
 }
 
 /// Checks the older revision `old` of the design with the main file `main`, in the variant `new` was checked in, and
-/// compares its findings with those of `new`. It reads files, runs all checks and may run git: not for the thread of
+/// compares its findings with those of `new`. `opts` is what the open design was opened with: KiCad's font and the
+/// caller's settings are the same on both sides. It reads files, runs all checks and may run git: not for the thread of
 /// a UI.
 ///
 /// # Errors
@@ -110,12 +111,13 @@ pub fn compare_findings(
     new: &Report,
     main: &Path,
     old: &Revision,
+    opts: &OpenOptions,
 ) -> Result<FindingsChange, RevisionError> {
-    let older = check_older(main, old, new.summary.variant.as_deref())?;
+    let older = check_older(main, old, new.summary.variant.as_deref(), opts)?;
     Ok(FindingsChange::between(&older, new))
 }
 
-/// The report of the older revision `old` in `variant`, by its own project file
+/// The report of the older revision `old` in `variant`, by its own project file under the settings of `opts`
 ///
 /// # Errors
 ///
@@ -124,6 +126,7 @@ pub fn check_older(
     main: &Path,
     old: &Revision,
     variant: Option<&str>,
+    opts: &OpenOptions,
 ) -> Result<Report, RevisionError> {
     let place = Place::of(main, old, Wanted::Check)?;
     let file = project_file::find(&place.dir, &place.main)
@@ -135,8 +138,9 @@ pub fn check_older(
         return Err(error);
     }
     let opts = OpenOptions {
-        kicad_font: erc_kicad::settings::default_font(),
-        ..OpenOptions::default()
+        // Kept imports are of the files on disk, a commit's are gone after this
+        boards: None,
+        ..opts.clone()
     };
     let main = place.dir.join(&place.main);
     let opened = Project::open_with(&main, &opts, &mut |_| {});
@@ -144,6 +148,7 @@ pub fn check_older(
     let options = CheckOptions {
         run: RunOptions {
             variant: variant.map(str::to_owned),
+            config: opts.config.clone(),
             ..RunOptions::default()
         },
         ..CheckOptions::default()
