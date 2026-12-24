@@ -39,6 +39,22 @@ net unconnected-(U4-B-Pad2) class = Default @ sch lib-15_no_power_pins.kicad_sch
 net unconnected-(U4-B-Pad2) kind unconnected
 net unconnected-(U4-Y-Pad4) class = Default @ sch lib-15_no_power_pins.kicad_sch note "effective net class"
 net unconnected-(U4-Y-Pad4) kind unconnected
+net unconnected-(U5-Pad1) class = Default @ sch lib-15_no_power_pins.kicad_sch note "effective net class"
+net unconnected-(U5-Pad1) kind unconnected
+net unconnected-(U5-Pad2) class = Default @ sch lib-15_no_power_pins.kicad_sch note "effective net class"
+net unconnected-(U5-Pad2) kind unconnected
+net unconnected-(U5-Pad3) class = Default @ sch lib-15_no_power_pins.kicad_sch note "effective net class"
+net unconnected-(U5-Pad3) kind unconnected
+net unconnected-(U5-Pad4) class = Default @ sch lib-15_no_power_pins.kicad_sch note "effective net class"
+net unconnected-(U5-Pad4) kind unconnected
+net unconnected-(U6-A-Pad1) class = Default @ sch lib-15_no_power_pins.kicad_sch note "effective net class"
+net unconnected-(U6-A-Pad1) kind unconnected
+net unconnected-(U6-C-Pad3) class = Default @ sch lib-15_no_power_pins.kicad_sch note "effective net class"
+net unconnected-(U6-C-Pad3) kind unconnected
+net unconnected-(U6-EN-Pad5) class = Default @ sch lib-15_no_power_pins.kicad_sch note "effective net class"
+net unconnected-(U6-EN-Pad5) kind unconnected
+net unconnected-(U6-VO-Pad4) class = Default @ sch lib-15_no_power_pins.kicad_sch note "effective net class"
+net unconnected-(U6-VO-Pad4) kind unconnected
 part R1 field Description = Resistor @ sch lib-15_no_power_pins.kicad_sch
 part R1 field Value = 10k @ sch lib-15_no_power_pins.kicad_sch
 part R1 flag dnp = no @ sch lib-15_no_power_pins.kicad_sch
@@ -46,7 +62,7 @@ part R1 flag exclude_from_sim = no @ sch lib-15_no_power_pins.kicad_sch
 part R1 flag in_bom = yes @ sch lib-15_no_power_pins.kicad_sch
 part R1 flag on_board = yes @ sch lib-15_no_power_pins.kicad_sch
 part R1 lib Fixture:R sheet / symbol Fixture:R
-part R1 unit 1 sheet / uuid l1500017-0000-4000-8000-000000000000 line 121 at 40,100 rot 0
+part R1 unit 1 sheet / uuid l1500017-0000-4000-8000-000000000000 line 147 at 40,100 rot 0
 part R1 value = text 10k @ sch lib-15_no_power_pins.kicad_sch note "from the Value field"
 part U1 field Description = "Single 2-input NAND gate" @ sch lib-15_no_power_pins.kicad_sch
 part U1 field Value = 74LVC1G00 @ sch lib-15_no_power_pins.kicad_sch
@@ -55,7 +71,7 @@ part U1 flag exclude_from_sim = no @ sch lib-15_no_power_pins.kicad_sch
 part U1 flag in_bom = yes @ sch lib-15_no_power_pins.kicad_sch
 part U1 flag on_board = yes @ sch lib-15_no_power_pins.kicad_sch
 part U1 lib 74xGxx:GATE_NOPWR sheet / symbol 74xGxx:GATE_NOPWR
-part U1 unit 1 sheet / uuid l1500001-0000-4000-8000-000000000000 line 71 at 40,50 rot 0
+part U1 unit 1 sheet / uuid l1500001-0000-4000-8000-000000000000 line 97 at 40,50 rot 0
 part U1 value = text 74LVC1G00 @ sch lib-15_no_power_pins.kicad_sch note "from the Value field"
 part U2 field Description = "Single 2-input NAND gate" @ sch lib-15_no_power_pins.kicad_sch
 part U2 field Value = 74LVC1G00 @ sch lib-15_no_power_pins.kicad_sch
@@ -64,7 +80,7 @@ part U2 flag exclude_from_sim = no @ sch lib-15_no_power_pins.kicad_sch
 part U2 flag in_bom = yes @ sch lib-15_no_power_pins.kicad_sch
 part U2 flag on_board = yes @ sch lib-15_no_power_pins.kicad_sch
 part U2 lib 74xGxx:GATE_PWR sheet / symbol 74xGxx:GATE_PWR
-part U2 unit 1 sheet / uuid l1500005-0000-4000-8000-000000000000 line 82 at 80,50 rot 0
+part U2 unit 1 sheet / uuid l1500005-0000-4000-8000-000000000000 line 108 at 80,50 rot 0
 part U2 value = text 74LVC1G00 @ sch lib-15_no_power_pins.kicad_sch note "from the Value field"
 part U3 field Description = "Single 2-input NAND gate" @ sch lib-15_no_power_pins.kicad_sch
 part U3 field Value = 74LVC1G00 @ sch lib-15_no_power_pins.kicad_sch
@@ -73,7 +89,7 @@ part U3 flag exclude_from_sim = no @ sch lib-15_no_power_pins.kicad_sch
 part U3 flag in_bom = yes @ sch lib-15_no_power_pins.kicad_sch
 part U3 flag on_board = yes @ sch lib-15_no_power_pins.kicad_sch
 part U3 lib 74xGxx:GATE_NAMED sheet / symbol 74xGxx:GATE_NAMED
-part U3 unit 1 sheet / uuid l150000b-0000-4000-8000-000000000000 line 95 at 120,50 rot 0
+part U3 unit 1 sheet / uuid l150000b-0000-4000-8000-000000000000 line 121 at 120,50 rot 0
 part U3 value = text 74LVC1G00 @ sch lib-15_no_power_pins.kicad_sch note "from the Value field"
 part U4 field Description = "Single 2-input NAND gate" @ sch lib-15_no_power_pins.kicad_sch
 part U4 field Value = 74LVC1G00 @ sch lib-15_no_power_pins.kicad_sch
@@ -82,8 +98,26 @@ part U4 flag exclude_from_sim = no @ sch lib-15_no_power_pins.kicad_sch
 part U4 flag in_bom = yes @ sch lib-15_no_power_pins.kicad_sch
 part U4 flag on_board = yes @ sch lib-15_no_power_pins.kicad_sch
 part U4 lib 74xGxx:GATE_HIDDEN sheet / symbol 74xGxx:GATE_HIDDEN
-part U4 unit 1 sheet / uuid l1500011-0000-4000-8000-000000000000 line 108 at 160,50 rot 0
+part U4 unit 1 sheet / uuid l1500011-0000-4000-8000-000000000000 line 134 at 160,50 rot 0
 part U4 value = text 74LVC1G00 @ sch lib-15_no_power_pins.kicad_sch note "from the Value field"
+part U5 field Description = "DC Optocoupler, Vce 35V, DIP-4" @ sch lib-15_no_power_pins.kicad_sch
+part U5 field Value = OPTO_TRANSISTOR @ sch lib-15_no_power_pins.kicad_sch
+part U5 flag dnp = no @ sch lib-15_no_power_pins.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lib-15_no_power_pins.kicad_sch
+part U5 flag in_bom = yes @ sch lib-15_no_power_pins.kicad_sch
+part U5 flag on_board = yes @ sch lib-15_no_power_pins.kicad_sch
+part U5 lib Isolator:OPTO_TRANSISTOR sheet / symbol Isolator:OPTO_TRANSISTOR
+part U5 unit 1 sheet / uuid 57150001-0000-4000-8000-000000000000 line 157 at 80,100 rot 0
+part U5 value = text OPTO_TRANSISTOR @ sch lib-15_no_power_pins.kicad_sch note "from the Value field"
+part U6 field Description = "High speed optocoupler, logic output, SO-5" @ sch lib-15_no_power_pins.kicad_sch
+part U6 field Value = OPTO_LOGIC @ sch lib-15_no_power_pins.kicad_sch
+part U6 flag dnp = no @ sch lib-15_no_power_pins.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lib-15_no_power_pins.kicad_sch
+part U6 flag in_bom = yes @ sch lib-15_no_power_pins.kicad_sch
+part U6 flag on_board = yes @ sch lib-15_no_power_pins.kicad_sch
+part U6 lib Isolator:OPTO_LOGIC sheet / symbol Isolator:OPTO_LOGIC
+part U6 unit 1 sheet / uuid 57160001-0000-4000-8000-000000000000 line 169 at 120,100 rot 0
+part U6 value = text OPTO_LOGIC @ sch lib-15_no_power_pins.kicad_sch note "from the Value field"
 pin R1 1 name "" unit 1 net unconnected-(R1-Pad1)
 pin R1 1 type = passive @ sch lib-15_no_power_pins.kicad_sch
 pin R1 2 name "" unit 1 net unconnected-(R1-Pad2)
@@ -124,6 +158,22 @@ pin U4 4 name Y unit 1 net unconnected-(U4-Y-Pad4)
 pin U4 4 type = output @ sch lib-15_no_power_pins.kicad_sch
 pin U4 5 name VCC unit 1 hidden net VCC
 pin U4 5 type = power_in @ sch lib-15_no_power_pins.kicad_sch
+pin U5 1 name "" unit 1 net unconnected-(U5-Pad1)
+pin U5 1 type = passive @ sch lib-15_no_power_pins.kicad_sch
+pin U5 2 name "" unit 1 net unconnected-(U5-Pad2)
+pin U5 2 type = passive @ sch lib-15_no_power_pins.kicad_sch
+pin U5 3 name "" unit 1 net unconnected-(U5-Pad3)
+pin U5 3 type = passive @ sch lib-15_no_power_pins.kicad_sch
+pin U5 4 name "" unit 1 net unconnected-(U5-Pad4)
+pin U5 4 type = passive @ sch lib-15_no_power_pins.kicad_sch
+pin U6 1 name A unit 1 net unconnected-(U6-A-Pad1)
+pin U6 1 type = passive @ sch lib-15_no_power_pins.kicad_sch
+pin U6 3 name C unit 1 net unconnected-(U6-C-Pad3)
+pin U6 3 type = passive @ sch lib-15_no_power_pins.kicad_sch
+pin U6 4 name VO unit 1 net unconnected-(U6-VO-Pad4)
+pin U6 4 type = output @ sch lib-15_no_power_pins.kicad_sch
+pin U6 5 name EN unit 1 net unconnected-(U6-EN-Pad5)
+pin U6 5 type = input @ sch lib-15_no_power_pins.kicad_sch
 sheet / name "" file lib-15_no_power_pins.kicad_sch uuid /
 source file lib-15_no_power_pins.kicad_sch
 source tool kicad
@@ -178,3 +228,23 @@ symbol Fixture:R hash 448da3f7f9000746
 symbol Fixture:R pin 1 unit 1 body 1 name "" type passive style line
 symbol Fixture:R pin 2 unit 1 body 1 name "" type passive style line
 symbol Fixture:R units 1
+symbol Isolator:OPTO_LOGIC description "High speed optocoupler, logic output, SO-5"
+symbol Isolator:OPTO_LOGIC field Description "High speed optocoupler, logic output, SO-5"
+symbol Isolator:OPTO_LOGIC field Reference U
+symbol Isolator:OPTO_LOGIC field Value OPTO_LOGIC
+symbol Isolator:OPTO_LOGIC hash 30db1de9bd2fbd58
+symbol Isolator:OPTO_LOGIC pin 1 unit 1 body 1 name A type passive style line
+symbol Isolator:OPTO_LOGIC pin 3 unit 1 body 1 name C type passive style line
+symbol Isolator:OPTO_LOGIC pin 4 unit 1 body 1 name VO type output style line
+symbol Isolator:OPTO_LOGIC pin 5 unit 1 body 1 name EN type input style line
+symbol Isolator:OPTO_LOGIC units 1
+symbol Isolator:OPTO_TRANSISTOR description "DC Optocoupler, Vce 35V, DIP-4"
+symbol Isolator:OPTO_TRANSISTOR field Description "DC Optocoupler, Vce 35V, DIP-4"
+symbol Isolator:OPTO_TRANSISTOR field Reference U
+symbol Isolator:OPTO_TRANSISTOR field Value OPTO_TRANSISTOR
+symbol Isolator:OPTO_TRANSISTOR hash e710423324cec7b8
+symbol Isolator:OPTO_TRANSISTOR pin 1 unit 1 body 1 name "" type passive style line
+symbol Isolator:OPTO_TRANSISTOR pin 2 unit 1 body 1 name "" type passive style line
+symbol Isolator:OPTO_TRANSISTOR pin 3 unit 1 body 1 name "" type passive style line
+symbol Isolator:OPTO_TRANSISTOR pin 4 unit 1 body 1 name "" type passive style line
+symbol Isolator:OPTO_TRANSISTOR units 1

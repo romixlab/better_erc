@@ -1,0 +1,626 @@
+board io-11_line_switches
+label / local GATE_A at 22.86,30.48 net /GATE_A
+label / local GATE_A at 22.86,182.88 net /GATE_A
+label / local GATE_A at 76.2,85.09 net /GATE_A
+label / local GATE_B at 22.86,185.42 net /GATE_B
+label / local GATE_B at 68.58,30.48 net /GATE_B
+label / local GATE_B at 167.64,85.09 net /GATE_B
+label / local GATE_C at 22.86,187.96 net /GATE_C
+label / local GATE_C at 30.48,135.89 net /GATE_C
+label / local GATE_C at 114.3,30.48 net /GATE_C
+label / local GATE_D at 22.86,190.5 net /GATE_D
+label / local GATE_D at 121.92,135.89 net /GATE_D
+label / local GATE_D at 160.02,30.48 net /GATE_D
+label / local GATE_E at 30.48,237.49 net /GATE_E
+label / local GATE_E at 68.58,182.88 net /GATE_E
+label / local GATE_E at 205.74,238.76 net /GATE_E
+label / local GATE_F at 114.3,182.88 net /GATE_F
+label / local GATE_F at 167.64,237.49 net /GATE_F
+label / local GATE_F at 205.74,246.38 net /GATE_F
+label / local GATE_G at 22.86,284.48 net /GATE_G
+label / local GATE_G at 76.2,288.29 net /GATE_G
+label / local GATE_G at 114.3,289.56 net /GATE_G
+label / local LINE_A at 22.86,33.02 net /LINE_A
+label / local LINE_A at 30.48,85.09 net /LINE_A
+label / local LINE_A at 205.74,132.08 net /LINE_A
+label / local LINE_B at 68.58,33.02 net /LINE_B
+label / local LINE_B at 121.92,85.09 net /LINE_B
+label / local LINE_B at 205.74,134.62 net /LINE_B
+label / local LINE_C at 114.3,33.02 net /LINE_C
+label / local LINE_C at 205.74,137.16 net /LINE_C
+label / local LINE_C at 213.36,85.09 net /LINE_C
+label / local LINE_D at 76.2,135.89 net /LINE_D
+label / local LINE_D at 160.02,33.02 net /LINE_D
+label / local LINE_D at 205.74,139.7 net /LINE_D
+label / local LINE_E at 68.58,185.42 net /LINE_E
+label / local LINE_E at 167.64,186.69 net /LINE_E
+label / local LINE_E at 205.74,233.68 net /LINE_E
+label / local LINE_F at 76.2,237.49 net /LINE_F
+label / local LINE_F at 114.3,185.42 net /LINE_F
+label / local LINE_F at 205.74,241.3 net /LINE_F
+label / local LOAD_G at 22.86,289.56 net /LOAD_G
+label / local LOAD_G at 114.3,284.48 net /LOAD_G
+label / local OUT_A at 22.86,35.56 net /OUT_A
+label / local OUT_A at 205.74,142.24 net /OUT_A
+label / local OUT_B at 68.58,35.56 net /OUT_B
+label / local OUT_B at 205.74,144.78 net /OUT_B
+label / local OUT_C at 114.3,35.56 net /OUT_C
+label / local OUT_C at 205.74,147.32 net /OUT_C
+label / local OUT_D at 160.02,35.56 net /OUT_D
+label / local OUT_D at 205.74,149.86 net /OUT_D
+label / local OUT_E at 68.58,187.96 net /OUT_E
+label / local OUT_E at 205.74,236.22 net /OUT_E
+label / local OUT_E at 213.36,186.69 net /OUT_E
+label / local OUT_F at 114.3,187.96 net /OUT_F
+label / local OUT_F at 121.92,237.49 net /OUT_F
+label / local OUT_F at 205.74,243.84 net /OUT_F
+label / local PU_D at 76.2,128.27 net /PU_D
+label / local PU_D at 205.74,35.56 net /PU_D
+label / local PU_EN at 22.86,193.04 net /PU_EN
+label / local PU_EN at 167.64,135.89 net /PU_EN
+label / local PU_EN at 205.74,30.48 net /PU_EN
+label / power +3V3 at 22.86,195.58 net +3V3
+label / power +3V3 at 30.48,77.47 net +3V3
+label / power +3V3 at 30.48,229.87 net +3V3
+label / power +3V3 at 76.2,229.87 net +3V3
+label / power +3V3 at 76.2,280.67 net +3V3
+label / power +3V3 at 167.64,77.47 net +3V3
+label / power +3V3 at 167.64,179.07 net +3V3
+label / power +3V3 at 213.36,77.47 net +3V3
+label / power +5V at 30.48,128.27 net +5V
+label / power +5V at 76.2,77.47 net +5V
+label / power +5V at 114.3,287.02 net +5V
+label / power +5V at 121.92,77.47 net +5V
+label / power +5V at 121.92,128.27 net +5V
+label / power +5V at 121.92,229.87 net +5V
+label / power +5V at 167.64,128.27 net +5V
+label / power +5V at 167.64,229.87 net +5V
+label / power +5V at 205.74,33.02 net +5V
+label / power +5V at 205.74,152.4 net +5V
+label / power +5V at 213.36,179.07 net +5V
+label / power GND at 22.86,198.12 net GND
+label / power GND at 22.86,287.02 net GND
+label / power GND at 114.3,292.1 net GND
+label / power GND at 205.74,154.94 net GND
+net +3V3 class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net +5V kind power
+net /GATE_A class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /GATE_A kind named
+net /GATE_B class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /GATE_B kind named
+net /GATE_C class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /GATE_C kind named
+net /GATE_D class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /GATE_D kind named
+net /GATE_E class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /GATE_E kind named
+net /GATE_F class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /GATE_F kind named
+net /GATE_G class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /GATE_G kind named
+net /LINE_A class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /LINE_A kind named
+net /LINE_B class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /LINE_B kind named
+net /LINE_C class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /LINE_C kind named
+net /LINE_D class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /LINE_D kind named
+net /LINE_E class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /LINE_E kind named
+net /LINE_F class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /LINE_F kind named
+net /LOAD_G class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /LOAD_G kind named
+net /OUT_A class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /OUT_A kind named
+net /OUT_B class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /OUT_B kind named
+net /OUT_C class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /OUT_C kind named
+net /OUT_D class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /OUT_D kind named
+net /OUT_E class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /OUT_E kind named
+net /OUT_F class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /OUT_F kind named
+net /PU_D class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /PU_D kind named
+net /PU_EN class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net /PU_EN kind named
+net GND class = Default @ sch io-11_line_switches.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = Conn_01x10 @ sch io-11_line_switches.kicad_sch
+part J1 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part J1 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part J1 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part J1 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part J1 lib Connector_Generic:Conn_01x10 sheet / symbol Connector_Generic:Conn_01x10
+part J1 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000090 line 338 at 213.36,132.08 rot 0
+part J1 value = text Conn_01x10 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part J2 field Value = Conn_01x07 @ sch io-11_line_switches.kicad_sch
+part J2 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part J2 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part J2 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part J2 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part J2 lib Connector_Generic:Conn_01x07 sheet / symbol Connector_Generic:Conn_01x07
+part J2 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000113 line 376 at 30.48,182.88 rot 0
+part J2 value = text Conn_01x07 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part J3 field Value = Conn_01x06 @ sch io-11_line_switches.kicad_sch
+part J3 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part J3 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part J3 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part J3 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part J3 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J3 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000180 line 528 at 213.36,233.68 rot 0
+part J3 value = text Conn_01x06 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part J4 field Value = Conn_01x04 @ sch io-11_line_switches.kicad_sch
+part J4 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part J4 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part J4 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part J4 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part J4 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J4 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000207 line 580 at 121.92,284.48 rot 0
+part J4 value = text Conn_01x04 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part Q1 field Value = AO3401A @ sch io-11_line_switches.kicad_sch
+part Q1 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part Q1 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part Q1 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part Q1 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q1 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000001 line 134 at 30.48,30.48 rot 0
+part Q1 value = text AO3401A @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part Q2 field Value = AO3401A @ sch io-11_line_switches.kicad_sch
+part Q2 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part Q2 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part Q2 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part Q2 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q2 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000008 line 146 at 76.2,30.48 rot 0
+part Q2 value = text AO3401A @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part Q3 field Value = 2N7002 @ sch io-11_line_switches.kicad_sch
+part Q3 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part Q3 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part Q3 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part Q3 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q3 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000015 line 158 at 121.92,30.48 rot 0
+part Q3 value = text 2N7002 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part Q4 field Value = AO3401A @ sch io-11_line_switches.kicad_sch
+part Q4 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part Q4 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part Q4 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part Q4 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q4 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000022 line 170 at 167.64,30.48 rot 0
+part Q4 value = text AO3401A @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part Q5 field Value = AO3401A @ sch io-11_line_switches.kicad_sch
+part Q5 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part Q5 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part Q5 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part Q5 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q5 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000029 line 182 at 213.36,30.48 rot 0
+part Q5 value = text AO3401A @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part Q6 field Value = AO3401A @ sch io-11_line_switches.kicad_sch
+part Q6 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part Q6 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part Q6 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part Q6 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part Q6 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q6 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000130 line 408 at 76.2,182.88 rot 0
+part Q6 value = text AO3401A @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part Q7 field Value = AO3401A @ sch io-11_line_switches.kicad_sch
+part Q7 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part Q7 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part Q7 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part Q7 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part Q7 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q7 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000137 line 420 at 121.92,182.88 rot 0
+part Q7 value = text AO3401A @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part Q8 field Value = 2N7002 @ sch io-11_line_switches.kicad_sch
+part Q8 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part Q8 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part Q8 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part Q8 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part Q8 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q8 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000193 line 546 at 30.48,284.48 rot 0
+part Q8 value = text 2N7002 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R1 field Value = 4k7 @ sch io-11_line_switches.kicad_sch
+part R1 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R1 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R1 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R1 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000037 line 200 at 30.48,81.28 rot 0
+part R1 value = text 4k7 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch io-11_line_switches.kicad_sch
+part R2 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R2 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R2 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R2 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000043 line 216 at 76.2,81.28 rot 0
+part R2 value = text 10k @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R3 field Value = 4k7 @ sch io-11_line_switches.kicad_sch
+part R3 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R3 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R3 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R3 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000049 line 232 at 121.92,81.28 rot 0
+part R3 value = text 4k7 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch io-11_line_switches.kicad_sch
+part R4 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R4 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R4 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R4 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000055 line 248 at 167.64,81.28 rot 0
+part R4 value = text 10k @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R5 field Value = 4k7 @ sch io-11_line_switches.kicad_sch
+part R5 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R5 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R5 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R5 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000061 line 264 at 213.36,81.28 rot 0
+part R5 value = text 4k7 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R6 field Value = 10k @ sch io-11_line_switches.kicad_sch
+part R6 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R6 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R6 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R6 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000067 line 280 at 30.48,132.08 rot 0
+part R6 value = text 10k @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R7 field Value = 3k3 @ sch io-11_line_switches.kicad_sch
+part R7 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R7 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R7 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R7 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000073 line 296 at 76.2,132.08 rot 0
+part R7 value = text 3k3 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R8 field Value = 10k @ sch io-11_line_switches.kicad_sch
+part R8 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R8 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R8 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R8 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000078 line 306 at 121.92,132.08 rot 0
+part R8 value = text 10k @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R9 field Value = 10k @ sch io-11_line_switches.kicad_sch
+part R9 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R9 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R9 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R9 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000084 line 322 at 167.64,132.08 rot 0
+part R9 value = text 10k @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R10 field Value = 4k7 @ sch io-11_line_switches.kicad_sch
+part R10 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R10 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R10 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R10 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000144 line 432 at 167.64,182.88 rot 0
+part R10 value = text 4k7 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R11 field Value = 4k7 @ sch io-11_line_switches.kicad_sch
+part R11 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R11 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R11 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R11 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000150 line 448 at 213.36,182.88 rot 0
+part R11 value = text 4k7 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R12 field Value = 10k @ sch io-11_line_switches.kicad_sch
+part R12 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R12 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R12 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R12 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000156 line 464 at 30.48,233.68 rot 0
+part R12 value = text 10k @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R13 field Value = 4k7 @ sch io-11_line_switches.kicad_sch
+part R13 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R13 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R13 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R13 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000162 line 480 at 76.2,233.68 rot 0
+part R13 value = text 4k7 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R14 field Value = 4k7 @ sch io-11_line_switches.kicad_sch
+part R14 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R14 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R14 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R14 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000168 line 496 at 121.92,233.68 rot 0
+part R14 value = text 4k7 @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R15 field Value = 10k @ sch io-11_line_switches.kicad_sch
+part R15 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R15 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R15 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R15 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R15 lib Device:R sheet / symbol Device:R
+part R15 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000174 line 512 at 167.64,233.68 rot 0
+part R15 value = text 10k @ sch io-11_line_switches.kicad_sch note "from the Value field"
+part R16 field Value = 10k @ sch io-11_line_switches.kicad_sch
+part R16 flag dnp = no @ sch io-11_line_switches.kicad_sch
+part R16 flag exclude_from_sim = no @ sch io-11_line_switches.kicad_sch
+part R16 flag in_bom = yes @ sch io-11_line_switches.kicad_sch
+part R16 flag on_board = yes @ sch io-11_line_switches.kicad_sch
+part R16 lib Device:R sheet / symbol Device:R
+part R16 unit 1 sheet / uuid 10110004-0000-4000-8000-000000000201 line 564 at 76.2,284.48 rot 0
+part R16 value = text 10k @ sch io-11_line_switches.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net /LINE_A
+pin J1 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /LINE_B
+pin J1 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /LINE_C
+pin J1 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /LINE_D
+pin J1 4 type = passive @ sch io-11_line_switches.kicad_sch
+pin J1 5 name Pin_5 unit 1 net /OUT_A
+pin J1 5 type = passive @ sch io-11_line_switches.kicad_sch
+pin J1 6 name Pin_6 unit 1 net /OUT_B
+pin J1 6 type = passive @ sch io-11_line_switches.kicad_sch
+pin J1 7 name Pin_7 unit 1 net /OUT_C
+pin J1 7 type = passive @ sch io-11_line_switches.kicad_sch
+pin J1 8 name Pin_8 unit 1 net /OUT_D
+pin J1 8 type = passive @ sch io-11_line_switches.kicad_sch
+pin J1 9 name Pin_9 unit 1 net +5V
+pin J1 9 type = passive @ sch io-11_line_switches.kicad_sch
+pin J1 10 name Pin_10 unit 1 net GND
+pin J1 10 type = passive @ sch io-11_line_switches.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /GATE_A
+pin J2 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /GATE_B
+pin J2 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /GATE_C
+pin J2 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /GATE_D
+pin J2 4 type = passive @ sch io-11_line_switches.kicad_sch
+pin J2 5 name Pin_5 unit 1 net /PU_EN
+pin J2 5 type = passive @ sch io-11_line_switches.kicad_sch
+pin J2 6 name Pin_6 unit 1 net +3V3
+pin J2 6 type = passive @ sch io-11_line_switches.kicad_sch
+pin J2 7 name Pin_7 unit 1 net GND
+pin J2 7 type = passive @ sch io-11_line_switches.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /LINE_E
+pin J3 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /OUT_E
+pin J3 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /GATE_E
+pin J3 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin J3 4 name Pin_4 unit 1 net /LINE_F
+pin J3 4 type = passive @ sch io-11_line_switches.kicad_sch
+pin J3 5 name Pin_5 unit 1 net /OUT_F
+pin J3 5 type = passive @ sch io-11_line_switches.kicad_sch
+pin J3 6 name Pin_6 unit 1 net /GATE_F
+pin J3 6 type = passive @ sch io-11_line_switches.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /LOAD_G
+pin J4 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin J4 2 name Pin_2 unit 1 net +5V
+pin J4 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin J4 3 name Pin_3 unit 1 net /GATE_G
+pin J4 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin J4 4 name Pin_4 unit 1 net GND
+pin J4 4 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q1 1 name G unit 1 net /GATE_A
+pin Q1 1 type = input @ sch io-11_line_switches.kicad_sch
+pin Q1 2 name S unit 1 net /LINE_A
+pin Q1 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q1 3 name D unit 1 net /OUT_A
+pin Q1 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q2 1 name G unit 1 net /GATE_B
+pin Q2 1 type = input @ sch io-11_line_switches.kicad_sch
+pin Q2 2 name S unit 1 net /LINE_B
+pin Q2 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q2 3 name D unit 1 net /OUT_B
+pin Q2 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q3 1 name G unit 1 net /GATE_C
+pin Q3 1 type = input @ sch io-11_line_switches.kicad_sch
+pin Q3 2 name S unit 1 net /LINE_C
+pin Q3 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q3 3 name D unit 1 net /OUT_C
+pin Q3 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q4 1 name G unit 1 net /GATE_D
+pin Q4 1 type = input @ sch io-11_line_switches.kicad_sch
+pin Q4 2 name S unit 1 net /LINE_D
+pin Q4 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q4 3 name D unit 1 net /OUT_D
+pin Q4 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q5 1 name G unit 1 net /PU_EN
+pin Q5 1 type = input @ sch io-11_line_switches.kicad_sch
+pin Q5 2 name S unit 1 net +5V
+pin Q5 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q5 3 name D unit 1 net /PU_D
+pin Q5 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q6 1 name G unit 1 net /GATE_E
+pin Q6 1 type = input @ sch io-11_line_switches.kicad_sch
+pin Q6 2 name S unit 1 net /LINE_E
+pin Q6 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q6 3 name D unit 1 net /OUT_E
+pin Q6 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q7 1 name G unit 1 net /GATE_F
+pin Q7 1 type = input @ sch io-11_line_switches.kicad_sch
+pin Q7 2 name S unit 1 net /LINE_F
+pin Q7 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q7 3 name D unit 1 net /OUT_F
+pin Q7 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q8 1 name G unit 1 net /GATE_G
+pin Q8 1 type = input @ sch io-11_line_switches.kicad_sch
+pin Q8 2 name S unit 1 net GND
+pin Q8 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin Q8 3 name D unit 1 net /LOAD_G
+pin Q8 3 type = passive @ sch io-11_line_switches.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R1 2 name "" unit 1 net /LINE_A
+pin R1 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R2 1 name "" unit 1 net +5V
+pin R2 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R2 2 name "" unit 1 net /GATE_A
+pin R2 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R3 1 name "" unit 1 net +5V
+pin R3 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R3 2 name "" unit 1 net /LINE_B
+pin R3 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R4 2 name "" unit 1 net /GATE_B
+pin R4 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R5 1 name "" unit 1 net +3V3
+pin R5 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R5 2 name "" unit 1 net /LINE_C
+pin R5 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R6 1 name "" unit 1 net +5V
+pin R6 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R6 2 name "" unit 1 net /GATE_C
+pin R6 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R7 1 name "" unit 1 net /PU_D
+pin R7 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R7 2 name "" unit 1 net /LINE_D
+pin R7 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R8 1 name "" unit 1 net +5V
+pin R8 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R8 2 name "" unit 1 net /GATE_D
+pin R8 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R9 1 name "" unit 1 net +5V
+pin R9 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R9 2 name "" unit 1 net /PU_EN
+pin R9 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R10 1 name "" unit 1 net +3V3
+pin R10 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R10 2 name "" unit 1 net /LINE_E
+pin R10 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R11 1 name "" unit 1 net +5V
+pin R11 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R11 2 name "" unit 1 net /OUT_E
+pin R11 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R12 1 name "" unit 1 net +3V3
+pin R12 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R12 2 name "" unit 1 net /GATE_E
+pin R12 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R13 1 name "" unit 1 net +3V3
+pin R13 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R13 2 name "" unit 1 net /LINE_F
+pin R13 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R14 1 name "" unit 1 net +5V
+pin R14 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R14 2 name "" unit 1 net /OUT_F
+pin R14 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R15 1 name "" unit 1 net +5V
+pin R15 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R15 2 name "" unit 1 net /GATE_F
+pin R15 2 type = passive @ sch io-11_line_switches.kicad_sch
+pin R16 1 name "" unit 1 net +3V3
+pin R16 1 type = passive @ sch io-11_line_switches.kicad_sch
+pin R16 2 name "" unit 1 net /GATE_G
+pin R16 2 type = passive @ sch io-11_line_switches.kicad_sch
+sheet / name "" file io-11_line_switches.kicad_sch uuid /
+source file io-11_line_switches.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x04 description "Fixture Conn_01x04"
+symbol Connector_Generic:Conn_01x04 field Description "Fixture Conn_01x04"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 2c6f0ba0bf1298dd
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Connector_Generic:Conn_01x06 description "Fixture Conn_01x06"
+symbol Connector_Generic:Conn_01x06 field Description "Fixture Conn_01x06"
+symbol Connector_Generic:Conn_01x06 field Reference J
+symbol Connector_Generic:Conn_01x06 field Value Conn_01x06
+symbol Connector_Generic:Conn_01x06 hash 4fad3cd6a29e479d
+symbol Connector_Generic:Conn_01x06 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x06 units 1
+symbol Connector_Generic:Conn_01x07 description "Fixture Conn_01x07"
+symbol Connector_Generic:Conn_01x07 field Description "Fixture Conn_01x07"
+symbol Connector_Generic:Conn_01x07 field Reference J
+symbol Connector_Generic:Conn_01x07 field Value Conn_01x07
+symbol Connector_Generic:Conn_01x07 hash 300a822a2e9c4cd8
+symbol Connector_Generic:Conn_01x07 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 7 unit 1 body 1 name Pin_7 type passive style line
+symbol Connector_Generic:Conn_01x07 units 1
+symbol Connector_Generic:Conn_01x10 description "Fixture Conn_01x10"
+symbol Connector_Generic:Conn_01x10 field Description "Fixture Conn_01x10"
+symbol Connector_Generic:Conn_01x10 field Reference J
+symbol Connector_Generic:Conn_01x10 field Value Conn_01x10
+symbol Connector_Generic:Conn_01x10 hash 325bdf3ed0c576a3
+symbol Connector_Generic:Conn_01x10 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x10 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x10 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x10 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x10 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x10 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x10 pin 7 unit 1 body 1 name Pin_7 type passive style line
+symbol Connector_Generic:Conn_01x10 pin 8 unit 1 body 1 name Pin_8 type passive style line
+symbol Connector_Generic:Conn_01x10 pin 9 unit 1 body 1 name Pin_9 type passive style line
+symbol Connector_Generic:Conn_01x10 pin 10 unit 1 body 1 name Pin_10 type passive style line
+symbol Connector_Generic:Conn_01x10 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Transistor_FET:2N7002 description "N-Channel MOSFET"
+symbol Transistor_FET:2N7002 field Description "N-Channel MOSFET"
+symbol Transistor_FET:2N7002 field Reference Q
+symbol Transistor_FET:2N7002 field Value 2N7002
+symbol Transistor_FET:2N7002 hash 0b195f5c7b3abb7f
+symbol Transistor_FET:2N7002 pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:2N7002 pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:2N7002 pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:2N7002 units 1
+symbol Transistor_FET:AO3401A description "P-Channel MOSFET"
+symbol Transistor_FET:AO3401A field Description "P-Channel MOSFET"
+symbol Transistor_FET:AO3401A field Reference Q
+symbol Transistor_FET:AO3401A field Value AO3401A
+symbol Transistor_FET:AO3401A hash e18d2c7f6902670d
+symbol Transistor_FET:AO3401A pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:AO3401A pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:AO3401A pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:AO3401A units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

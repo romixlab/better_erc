@@ -1,0 +1,61 @@
+board short-3_no_rails
+label / local FILT_IN at 50.8,46.99 net /FILT_IN
+label / local FILT_IN at 99.06,46.99 net /FILT_IN
+label / local FILT_OUT at 50.8,54.61 net /FILT_OUT
+label / local FILT_OUT at 99.06,54.61 net /FILT_OUT
+label / local FILT_OUT at 147.32,46.99 net /FILT_OUT
+label / local LOAD at 147.32,54.61 net /LOAD
+net /FILT_IN class = Default @ sch short-3_no_rails.kicad_sch note "effective net class"
+net /FILT_IN kind named
+net /FILT_OUT class = Default @ sch short-3_no_rails.kicad_sch note "effective net class"
+net /FILT_OUT kind named
+net /LOAD class = Default @ sch short-3_no_rails.kicad_sch note "effective net class"
+net /LOAD kind named
+part R1 field Value = 1k @ sch short-3_no_rails.kicad_sch
+part R1 flag dnp = no @ sch short-3_no_rails.kicad_sch
+part R1 flag exclude_from_sim = no @ sch short-3_no_rails.kicad_sch
+part R1 flag in_bom = yes @ sch short-3_no_rails.kicad_sch
+part R1 flag on_board = yes @ sch short-3_no_rails.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 50030005-0000-4000-8000-000000000001 line 17 at 50.8,50.8 rot 0
+part R1 value = text 1k @ sch short-3_no_rails.kicad_sch note "from the Value field"
+part R2 field Value = 0 @ sch short-3_no_rails.kicad_sch
+part R2 flag dnp = no @ sch short-3_no_rails.kicad_sch
+part R2 flag exclude_from_sim = no @ sch short-3_no_rails.kicad_sch
+part R2 flag in_bom = yes @ sch short-3_no_rails.kicad_sch
+part R2 flag on_board = yes @ sch short-3_no_rails.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 50030005-0000-4000-8000-000000000006 line 27 at 99.06,50.8 rot 0
+part R2 value = text 0 @ sch short-3_no_rails.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch short-3_no_rails.kicad_sch
+part R3 flag dnp = no @ sch short-3_no_rails.kicad_sch
+part R3 flag exclude_from_sim = no @ sch short-3_no_rails.kicad_sch
+part R3 flag in_bom = yes @ sch short-3_no_rails.kicad_sch
+part R3 flag on_board = yes @ sch short-3_no_rails.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 50030005-0000-4000-8000-000000000011 line 37 at 147.32,50.8 rot 0
+part R3 value = text 10k @ sch short-3_no_rails.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net /FILT_IN
+pin R1 1 type = passive @ sch short-3_no_rails.kicad_sch
+pin R1 2 name "" unit 1 net /FILT_OUT
+pin R1 2 type = passive @ sch short-3_no_rails.kicad_sch
+pin R2 1 name "" unit 1 net /FILT_IN
+pin R2 1 type = passive @ sch short-3_no_rails.kicad_sch
+pin R2 2 name "" unit 1 net /FILT_OUT
+pin R2 2 type = passive @ sch short-3_no_rails.kicad_sch
+pin R3 1 name "" unit 1 net /FILT_OUT
+pin R3 1 type = passive @ sch short-3_no_rails.kicad_sch
+pin R3 2 name "" unit 1 net /LOAD
+pin R3 2 type = passive @ sch short-3_no_rails.kicad_sch
+sheet / name "" file short-3_no_rails.kicad_sch uuid /
+source file short-3_no_rails.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1

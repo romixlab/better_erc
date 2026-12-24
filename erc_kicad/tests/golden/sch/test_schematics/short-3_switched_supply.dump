@@ -1,0 +1,208 @@
+board short-3_switched_supply
+label / local SW_OFF at 139.7,48.26 net /SW_OFF
+label / local SW_OFF at 292.1,54.61 net /SW_OFF
+label / local SW_OFF at 332.74,50.8 net /SW_OFF
+label / local VLOAD at 195.58,54.61 net /VLOAD
+label / local VLOAD at 243.84,54.61 net /VLOAD
+label / local VLOAD at 332.74,48.26 net /VLOAD
+label / power +5V at 43.18,50.8 net +5V
+label / power +5V at 139.7,50.8 net +5V
+label / power +5V at 292.1,46.99 net +5V
+label / power +5V_A at 139.7,53.34 net +5V_A
+label / power +5V_A at 195.58,46.99 net +5V_A
+label / power +5V_B at 91.44,53.34 net +5V_B
+label / power +5V_B at 243.84,46.99 net +5V_B
+label / power +12V at 43.18,48.26 net +12V
+label / power +12V at 91.44,50.8 net +12V
+label / power GND at 43.18,53.34 net GND
+label / power GND at 91.44,48.26 net GND
+label / power GND at 332.74,53.34 net GND
+net +5V class = Default @ sch short-3_switched_supply.kicad_sch note "effective net class"
+net +5V kind power
+net +5V_A class = Default @ sch short-3_switched_supply.kicad_sch note "effective net class"
+net +5V_A kind power
+net +5V_B class = Default @ sch short-3_switched_supply.kicad_sch note "effective net class"
+net +5V_B kind power
+net +12V class = Default @ sch short-3_switched_supply.kicad_sch note "effective net class"
+net +12V kind power
+net /SW_OFF class = Default @ sch short-3_switched_supply.kicad_sch note "effective net class"
+net /SW_OFF kind named
+net /VLOAD class = Default @ sch short-3_switched_supply.kicad_sch note "effective net class"
+net /VLOAD kind named
+net GND class = Default @ sch short-3_switched_supply.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = PWR @ sch short-3_switched_supply.kicad_sch
+part J1 flag dnp = no @ sch short-3_switched_supply.kicad_sch
+part J1 flag exclude_from_sim = no @ sch short-3_switched_supply.kicad_sch
+part J1 flag in_bom = yes @ sch short-3_switched_supply.kicad_sch
+part J1 flag on_board = yes @ sch short-3_switched_supply.kicad_sch
+part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J1 unit 1 sheet / uuid 50030003-0000-4000-8000-000000000001 line 115 at 50.8,50.8 rot 0
+part J1 value = text PWR @ sch short-3_switched_supply.kicad_sch note "from the Value field"
+part Q1 field Value = AO3401A @ sch short-3_switched_supply.kicad_sch
+part Q1 flag dnp = no @ sch short-3_switched_supply.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch short-3_switched_supply.kicad_sch
+part Q1 flag in_bom = yes @ sch short-3_switched_supply.kicad_sch
+part Q1 flag on_board = yes @ sch short-3_switched_supply.kicad_sch
+part Q1 lib Device:Q_PMOS_GSD sheet / symbol Device:Q_PMOS_GSD
+part Q1 unit 1 sheet / uuid 50030003-0000-4000-8000-000000000021 line 175 at 147.32,50.8 rot 0
+part Q1 value = text AO3401A @ sch short-3_switched_supply.kicad_sch note "from the Value field"
+part R1 field Value = 0 @ sch short-3_switched_supply.kicad_sch
+part R1 flag dnp = no @ sch short-3_switched_supply.kicad_sch
+part R1 flag exclude_from_sim = no @ sch short-3_switched_supply.kicad_sch
+part R1 flag in_bom = yes @ sch short-3_switched_supply.kicad_sch
+part R1 flag on_board = yes @ sch short-3_switched_supply.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 50030003-0000-4000-8000-000000000030 line 199 at 195.58,50.8 rot 0
+part R1 value = text 0 @ sch short-3_switched_supply.kicad_sch note "from the Value field"
+part R2 field Value = 0 @ sch short-3_switched_supply.kicad_sch
+part R2 flag dnp = no @ sch short-3_switched_supply.kicad_sch
+part R2 flag exclude_from_sim = no @ sch short-3_switched_supply.kicad_sch
+part R2 flag in_bom = yes @ sch short-3_switched_supply.kicad_sch
+part R2 flag on_board = yes @ sch short-3_switched_supply.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 50030003-0000-4000-8000-000000000036 line 215 at 243.84,50.8 rot 0
+part R2 value = text 0 @ sch short-3_switched_supply.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch short-3_switched_supply.kicad_sch
+part R3 flag dnp = no @ sch short-3_switched_supply.kicad_sch
+part R3 flag exclude_from_sim = no @ sch short-3_switched_supply.kicad_sch
+part R3 flag in_bom = yes @ sch short-3_switched_supply.kicad_sch
+part R3 flag on_board = yes @ sch short-3_switched_supply.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 50030003-0000-4000-8000-000000000042 line 231 at 292.1,50.8 rot 0
+part R3 value = text 10k @ sch short-3_switched_supply.kicad_sch note "from the Value field"
+part U1 field Value = AP2127K @ sch short-3_switched_supply.kicad_sch
+part U1 flag dnp = no @ sch short-3_switched_supply.kicad_sch
+part U1 flag exclude_from_sim = no @ sch short-3_switched_supply.kicad_sch
+part U1 flag in_bom = yes @ sch short-3_switched_supply.kicad_sch
+part U1 flag on_board = yes @ sch short-3_switched_supply.kicad_sch
+part U1 lib Regulator_Linear:AP2127K sheet / symbol Regulator_Linear:AP2127K
+part U1 unit 1 sheet / uuid 50030003-0000-4000-8000-000000000011 line 145 at 99.06,50.8 rot 0
+part U1 value = text AP2127K @ sch short-3_switched_supply.kicad_sch note "from the Value field"
+part U2 field Value = ATmega328P @ sch short-3_switched_supply.kicad_sch
+part U2 flag dnp = no @ sch short-3_switched_supply.kicad_sch
+part U2 flag exclude_from_sim = no @ sch short-3_switched_supply.kicad_sch
+part U2 flag in_bom = yes @ sch short-3_switched_supply.kicad_sch
+part U2 flag on_board = yes @ sch short-3_switched_supply.kicad_sch
+part U2 lib MCU_Test:Controller_5V sheet / symbol MCU_Test:Controller_5V
+part U2 unit 1 sheet / uuid 50030003-0000-4000-8000-000000000048 line 247 at 340.36,50.8 rot 0
+part U2 value = text ATmega328P @ sch short-3_switched_supply.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +12V
+pin J1 1 type = passive @ sch short-3_switched_supply.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +5V
+pin J1 2 type = passive @ sch short-3_switched_supply.kicad_sch
+pin J1 3 name Pin_3 unit 1 net GND
+pin J1 3 type = passive @ sch short-3_switched_supply.kicad_sch
+pin Q1 1 name G unit 1 net /SW_OFF
+pin Q1 1 type = input @ sch short-3_switched_supply.kicad_sch
+pin Q1 2 name S unit 1 net +5V
+pin Q1 2 type = passive @ sch short-3_switched_supply.kicad_sch
+pin Q1 3 name D unit 1 net +5V_A
+pin Q1 3 type = passive @ sch short-3_switched_supply.kicad_sch
+pin R1 1 name "" unit 1 net +5V_A
+pin R1 1 type = passive @ sch short-3_switched_supply.kicad_sch
+pin R1 2 name "" unit 1 net /VLOAD
+pin R1 2 type = passive @ sch short-3_switched_supply.kicad_sch
+pin R2 1 name "" unit 1 net +5V_B
+pin R2 1 type = passive @ sch short-3_switched_supply.kicad_sch
+pin R2 2 name "" unit 1 net /VLOAD
+pin R2 2 type = passive @ sch short-3_switched_supply.kicad_sch
+pin R3 1 name "" unit 1 net +5V
+pin R3 1 type = passive @ sch short-3_switched_supply.kicad_sch
+pin R3 2 name "" unit 1 net /SW_OFF
+pin R3 2 type = passive @ sch short-3_switched_supply.kicad_sch
+pin U1 1 name GND unit 1 net GND
+pin U1 1 type = power_in @ sch short-3_switched_supply.kicad_sch
+pin U1 2 name VIN unit 1 net +12V
+pin U1 2 type = power_in @ sch short-3_switched_supply.kicad_sch
+pin U1 3 name VOUT unit 1 net +5V_B
+pin U1 3 type = power_out @ sch short-3_switched_supply.kicad_sch
+pin U2 1 name VCC unit 1 net /VLOAD
+pin U2 1 type = power_in @ sch short-3_switched_supply.kicad_sch
+pin U2 2 name PB0 unit 1 net /SW_OFF
+pin U2 2 type = bidirectional @ sch short-3_switched_supply.kicad_sch
+pin U2 3 name GND unit 1 net GND
+pin U2 3 type = power_in @ sch short-3_switched_supply.kicad_sch
+sheet / name "" file short-3_switched_supply.kicad_sch uuid /
+source file short-3_switched_supply.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x03 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash a7ec9647f5161425
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Device:Q_PMOS_GSD description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Description "P-MOSFET transistor, gate/source/drain"
+symbol Device:Q_PMOS_GSD field Reference Q
+symbol Device:Q_PMOS_GSD field Value Q_PMOS_GSD
+symbol Device:Q_PMOS_GSD hash 41c7ea549151bc17
+symbol Device:Q_PMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_PMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_PMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_PMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Test:Controller_5V description "8-bit AVR microcontroller"
+symbol MCU_Test:Controller_5V field Description "8-bit AVR microcontroller"
+symbol MCU_Test:Controller_5V field Reference U
+symbol MCU_Test:Controller_5V field Value Controller_5V
+symbol MCU_Test:Controller_5V hash 4f843471fefbe486
+symbol MCU_Test:Controller_5V pin 1 unit 1 body 1 name VCC type power_in style line
+symbol MCU_Test:Controller_5V pin 2 unit 1 body 1 name PB0 type bidirectional style line
+symbol MCU_Test:Controller_5V pin 3 unit 1 body 1 name GND type power_in style line
+symbol MCU_Test:Controller_5V units 1
+symbol Regulator_Linear:AP2127K description "LDO linear regulator"
+symbol Regulator_Linear:AP2127K field Description "LDO linear regulator"
+symbol Regulator_Linear:AP2127K field Reference U
+symbol Regulator_Linear:AP2127K field Value AP2127K
+symbol Regulator_Linear:AP2127K hash 6a6903d9b98063cd
+symbol Regulator_Linear:AP2127K pin 1 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:AP2127K pin 2 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:AP2127K pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:AP2127K units 1
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+5V_A description "Power symbol +5V_A"
+symbol power:+5V_A field Description "Power symbol +5V_A"
+symbol power:+5V_A field Reference "#PWR"
+symbol power:+5V_A field Value +5V_A
+symbol power:+5V_A hash 5e83fa91a5d57efa
+symbol power:+5V_A pin 1 unit 1 body 1 name +5V_A type power_in style line
+symbol power:+5V_A units 1 power global
+symbol power:+5V_B description "Power symbol +5V_B"
+symbol power:+5V_B field Description "Power symbol +5V_B"
+symbol power:+5V_B field Reference "#PWR"
+symbol power:+5V_B field Value +5V_B
+symbol power:+5V_B hash f27c62048212a979
+symbol power:+5V_B pin 1 unit 1 body 1 name +5V_B type power_in style line
+symbol power:+5V_B units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -1,0 +1,105 @@
+board dbg-7_supervisor_switch
+label / local PDR_ON at 43.18,50.8 net /PDR_ON
+label / local PDR_ON at 99.06,54.61 net /PDR_ON
+label / local VOUT_LDO at 139.7,53.34 net /VOUT_LDO
+label / power +3V3 at 43.18,48.26 net +3V3
+label / power +3V3 at 99.06,46.99 net +3V3
+label / power +3V3 at 139.7,45.72 net +3V3
+label / power +3V3 at 139.7,50.8 net +3V3
+label / power GND at 43.18,53.34 net GND
+label / power GND at 139.7,48.26 net GND
+net +3V3 class = Default @ sch dbg-7_supervisor_switch.kicad_sch note "effective net class"
+net +3V3 kind power
+net /PDR_ON class = Default @ sch dbg-7_supervisor_switch.kicad_sch note "effective net class"
+net /PDR_ON kind named
+net /VOUT_LDO class = Default @ sch dbg-7_supervisor_switch.kicad_sch note "effective net class"
+net /VOUT_LDO kind named
+net GND class = Default @ sch dbg-7_supervisor_switch.kicad_sch note "effective net class"
+net GND kind power
+part R1 field Value = 10k @ sch dbg-7_supervisor_switch.kicad_sch
+part R1 flag dnp = no @ sch dbg-7_supervisor_switch.kicad_sch
+part R1 flag exclude_from_sim = no @ sch dbg-7_supervisor_switch.kicad_sch
+part R1 flag in_bom = yes @ sch dbg-7_supervisor_switch.kicad_sch
+part R1 flag on_board = yes @ sch dbg-7_supervisor_switch.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid db070002-0000-4000-8000-000000000010 line 86 at 99.06,50.8 rot 0
+part R1 value = text 10k @ sch dbg-7_supervisor_switch.kicad_sch note "from the Value field"
+part U1 field Value = STM32H743 @ sch dbg-7_supervisor_switch.kicad_sch
+part U1 flag dnp = no @ sch dbg-7_supervisor_switch.kicad_sch
+part U1 flag exclude_from_sim = no @ sch dbg-7_supervisor_switch.kicad_sch
+part U1 flag in_bom = yes @ sch dbg-7_supervisor_switch.kicad_sch
+part U1 flag on_board = yes @ sch dbg-7_supervisor_switch.kicad_sch
+part U1 lib MCU_Test:Controller_X sheet / symbol MCU_Test:Controller_X
+part U1 unit 1 sheet / uuid db070002-0000-4000-8000-000000000001 line 62 at 50.8,50.8 rot 0
+part U1 value = text STM32H743 @ sch dbg-7_supervisor_switch.kicad_sch note "from the Value field"
+part U2 field Value = TLV75718 @ sch dbg-7_supervisor_switch.kicad_sch
+part U2 flag dnp = no @ sch dbg-7_supervisor_switch.kicad_sch
+part U2 flag exclude_from_sim = no @ sch dbg-7_supervisor_switch.kicad_sch
+part U2 flag in_bom = yes @ sch dbg-7_supervisor_switch.kicad_sch
+part U2 flag on_board = yes @ sch dbg-7_supervisor_switch.kicad_sch
+part U2 lib Regulator_Linear:LDO_EN sheet / symbol Regulator_Linear:LDO_EN
+part U2 unit 1 sheet / uuid db070002-0000-4000-8000-000000000016 line 102 at 147.32,50.8 rot 0
+part U2 value = text TLV75718 @ sch dbg-7_supervisor_switch.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch dbg-7_supervisor_switch.kicad_sch
+pin R1 2 name "" unit 1 net /PDR_ON
+pin R1 2 type = passive @ sch dbg-7_supervisor_switch.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch dbg-7_supervisor_switch.kicad_sch
+pin U1 2 name PDR_ON unit 1 net /PDR_ON
+pin U1 2 type = input @ sch dbg-7_supervisor_switch.kicad_sch
+pin U1 3 name VSS unit 1 net GND
+pin U1 3 type = power_in @ sch dbg-7_supervisor_switch.kicad_sch
+pin U2 1 name IN unit 1 net +3V3
+pin U2 1 type = power_in @ sch dbg-7_supervisor_switch.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch dbg-7_supervisor_switch.kicad_sch
+pin U2 3 name EN unit 1 net +3V3
+pin U2 3 type = input @ sch dbg-7_supervisor_switch.kicad_sch
+pin U2 4 name OUT unit 1 net /VOUT_LDO
+pin U2 4 type = power_out @ sch dbg-7_supervisor_switch.kicad_sch
+sheet / name "" file dbg-7_supervisor_switch.kicad_sch uuid /
+source file dbg-7_supervisor_switch.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Test:Controller_X description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_X field Description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_X field Reference U
+symbol MCU_Test:Controller_X field Value Controller_X
+symbol MCU_Test:Controller_X hash 3586e8fe8e8a484a
+symbol MCU_Test:Controller_X pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Test:Controller_X pin 2 unit 1 body 1 name PDR_ON type input style line
+symbol MCU_Test:Controller_X pin 3 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Test:Controller_X units 1
+symbol Regulator_Linear:LDO_EN description "LDO linear regulator with enable"
+symbol Regulator_Linear:LDO_EN field Description "LDO linear regulator with enable"
+symbol Regulator_Linear:LDO_EN field Reference U
+symbol Regulator_Linear:LDO_EN field Value LDO_EN
+symbol Regulator_Linear:LDO_EN hash a1fe8e368000330a
+symbol Regulator_Linear:LDO_EN pin 1 unit 1 body 1 name IN type power_in style line
+symbol Regulator_Linear:LDO_EN pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_EN pin 3 unit 1 body 1 name EN type input style line
+symbol Regulator_Linear:LDO_EN pin 4 unit 1 body 1 name OUT type power_out style line
+symbol Regulator_Linear:LDO_EN units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

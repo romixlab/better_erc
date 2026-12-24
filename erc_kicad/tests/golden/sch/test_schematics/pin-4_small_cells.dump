@@ -1,0 +1,274 @@
+board pin-4_small_cells
+label / local +VCELL at 22.86,58.42 net /+VCELL
+label / local +VCELL at 220.98,26.67 net /+VCELL
+label / local +VCOIN at 68.58,26.67 net /+VCOIN
+label / local +VCOIN at 99.06,27.94 net /+VCOIN
+label / local +VHOLDER at 144.78,26.67 net /+VHOLDER
+label / local +VHOLDER at 175.26,27.94 net /+VHOLDER
+label / local +VIO_EXT at 137.16,58.42 net /+VIO_EXT
+label / local +VIO_EXT at 175.26,58.42 net /+VIO_EXT
+label / local +VMAIN at 68.58,57.15 net /+VMAIN
+label / local +VMAIN at 99.06,58.42 net /+VMAIN
+label / local A1 at 175.26,60.96 net /A1
+label / local B1 at 175.26,63.5 net /B1
+label / power +3V3 at 22.86,33.02 net +3V3
+label / power +3V3 at 22.86,60.96 net +3V3
+label / power +3V3 at 99.06,30.48 net +3V3
+label / power +3V3 at 175.26,30.48 net +3V3
+label / power +3V3 at 175.26,66.04 net +3V3
+label / power +12V at 22.86,27.94 net +12V
+label / power GND at 22.86,30.48 net GND
+label / power GND at 22.86,63.5 net GND
+label / power GND at 68.58,34.29 net GND
+label / power GND at 68.58,64.77 net GND
+label / power GND at 99.06,33.02 net GND
+label / power GND at 99.06,60.96 net GND
+label / power GND at 137.16,60.96 net GND
+label / power GND at 144.78,34.29 net GND
+label / power GND at 175.26,33.02 net GND
+label / power GND at 175.26,55.88 net GND
+label / power GND at 220.98,34.29 net GND
+net +3V3 class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net +3V3 kind power
+net +12V class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net +12V kind power
+net /+VCELL class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net /+VCELL kind named
+net /+VCOIN class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net /+VCOIN kind named
+net /+VHOLDER class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net /+VHOLDER kind named
+net /+VIO_EXT class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net /+VIO_EXT kind named
+net /+VMAIN class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net /+VMAIN kind named
+net /A1 class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net /A1 kind named
+net /B1 class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net /B1 kind named
+net GND class = Default @ sch pin-4_small_cells.kicad_sch note "effective net class"
+net GND kind power
+part BT1 field Value = CR2032 @ sch pin-4_small_cells.kicad_sch
+part BT1 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part BT1 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part BT1 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part BT1 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part BT1 lib Device:Battery_Cell sheet / symbol Device:Battery_Cell
+part BT1 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-00000000000d line 137 at 68.58,30.48 rot 0
+part BT1 value = text CR2032 @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part BT2 field Value = "Battery holder" @ sch pin-4_small_cells.kicad_sch
+part BT2 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part BT2 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part BT2 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part BT2 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part BT2 lib Device:Battery_Cell sheet / symbol Device:Battery_Cell
+part BT2 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-00000000001c line 177 at 144.78,30.48 rot 0
+part BT2 value = text "Battery holder" @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part BT3 field Value = 18650 @ sch pin-4_small_cells.kicad_sch
+part BT3 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part BT3 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part BT3 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part BT3 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part BT3 lib Device:Battery_Cell sheet / symbol Device:Battery_Cell
+part BT3 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-00000000002b line 217 at 220.98,30.48 rot 0
+part BT3 value = text 18650 @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part BT4 field Value = "Battery holder" @ sch pin-4_small_cells.kicad_sch
+part BT4 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part BT4 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part BT4 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part BT4 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part BT4 lib Device:Battery_Cell sheet / symbol Device:Battery_Cell
+part BT4 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-00000000003a line 257 at 68.58,60.96 rot 0
+part BT4 value = text "Battery holder" @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part J1 field Value = Reference @ sch pin-4_small_cells.kicad_sch
+part J1 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part J1 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part J1 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-000000000046 line 289 at 144.78,60.96 rot 0
+part J1 value = text Reference @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part U1 field Value = AMS1117-3.3 @ sch pin-4_small_cells.kicad_sch
+part U1 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part U1 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part U1 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part U1 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U1 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-000000000004 line 107 at 30.48,30.48 rot 0
+part U1 value = text AMS1117-3.3 @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part U2 field Value = MCU @ sch pin-4_small_cells.kicad_sch
+part U2 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part U2 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part U2 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part U2 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part U2 lib Test:RTC_Test sheet / symbol Test:RTC_Test
+part U2 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-000000000014 line 153 at 106.68,30.48 rot 0
+part U2 value = text MCU @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part U3 field Value = MCU @ sch pin-4_small_cells.kicad_sch
+part U3 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part U3 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part U3 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part U3 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part U3 lib Test:RTC_Test sheet / symbol Test:RTC_Test
+part U3 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-000000000023 line 193 at 182.88,30.48 rot 0
+part U3 value = text MCU @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part U4 field Value = MCU @ sch pin-4_small_cells.kicad_sch
+part U4 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part U4 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part U4 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part U4 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part U4 lib Test:RTC_Test sheet / symbol Test:RTC_Test
+part U4 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-000000000032 line 233 at 30.48,60.96 rot 0
+part U4 value = text MCU @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part U5 field Value = IC @ sch pin-4_small_cells.kicad_sch
+part U5 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part U5 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part U5 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part U5 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part U5 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U5 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-000000000040 line 273 at 106.68,60.96 rot 0
+part U5 value = text IC @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+part U6 field Value = Translator @ sch pin-4_small_cells.kicad_sch
+part U6 flag dnp = no @ sch pin-4_small_cells.kicad_sch
+part U6 flag exclude_from_sim = no @ sch pin-4_small_cells.kicad_sch
+part U6 flag in_bom = yes @ sch pin-4_small_cells.kicad_sch
+part U6 flag on_board = yes @ sch pin-4_small_cells.kicad_sch
+part U6 lib Logic_LevelTranslator:Translator_Test sheet / symbol Logic_LevelTranslator:Translator_Test
+part U6 unit 1 sheet / uuid 3400d1d1-0000-4000-8000-00000000004f line 305 at 182.88,60.96 rot 0
+part U6 value = text Translator @ sch pin-4_small_cells.kicad_sch note "from the Value field"
+pin BT1 1 name + unit 1 net /+VCOIN
+pin BT1 1 type = passive @ sch pin-4_small_cells.kicad_sch
+pin BT1 2 name - unit 1 net GND
+pin BT1 2 type = passive @ sch pin-4_small_cells.kicad_sch
+pin BT2 1 name + unit 1 net /+VHOLDER
+pin BT2 1 type = passive @ sch pin-4_small_cells.kicad_sch
+pin BT2 2 name - unit 1 net GND
+pin BT2 2 type = passive @ sch pin-4_small_cells.kicad_sch
+pin BT3 1 name + unit 1 net /+VCELL
+pin BT3 1 type = passive @ sch pin-4_small_cells.kicad_sch
+pin BT3 2 name - unit 1 net GND
+pin BT3 2 type = passive @ sch pin-4_small_cells.kicad_sch
+pin BT4 1 name + unit 1 net /+VMAIN
+pin BT4 1 type = passive @ sch pin-4_small_cells.kicad_sch
+pin BT4 2 name - unit 1 net GND
+pin BT4 2 type = passive @ sch pin-4_small_cells.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /+VIO_EXT
+pin J1 1 type = passive @ sch pin-4_small_cells.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pin-4_small_cells.kicad_sch
+pin U1 1 name VIN unit 1 net +12V
+pin U1 1 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U1 3 name VOUT unit 1 net +3V3
+pin U1 3 type = power_out @ sch pin-4_small_cells.kicad_sch
+pin U2 1 name VBAT unit 1 net /+VCOIN
+pin U2 1 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U2 2 name VDD unit 1 net +3V3
+pin U2 2 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U2 3 name VSS unit 1 net GND
+pin U2 3 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U3 1 name VBAT unit 1 net /+VHOLDER
+pin U3 1 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U3 2 name VDD unit 1 net +3V3
+pin U3 2 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U3 3 name VSS unit 1 net GND
+pin U3 3 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U4 1 name VBAT unit 1 net /+VCELL
+pin U4 1 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U4 2 name VDD unit 1 net +3V3
+pin U4 2 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U4 3 name VSS unit 1 net GND
+pin U4 3 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U5 1 name VCC unit 1 net /+VMAIN
+pin U5 1 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U6 1 name GND unit 1 net GND
+pin U6 1 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U6 2 name VREF_A unit 1 net /+VIO_EXT
+pin U6 2 type = power_in @ sch pin-4_small_cells.kicad_sch
+pin U6 3 name A1 unit 1 net /A1
+pin U6 3 type = bidirectional @ sch pin-4_small_cells.kicad_sch
+pin U6 4 name B1 unit 1 net /B1
+pin U6 4 type = bidirectional @ sch pin-4_small_cells.kicad_sch
+pin U6 5 name VREF_B unit 1 net +3V3
+pin U6 5 type = power_in @ sch pin-4_small_cells.kicad_sch
+sheet / name "" file pin-4_small_cells.kicad_sch uuid /
+source file pin-4_small_cells.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ed260e46fd0fd1bb
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:Battery_Cell description "Single-cell battery"
+symbol Device:Battery_Cell field Description "Single-cell battery"
+symbol Device:Battery_Cell field Reference BT
+symbol Device:Battery_Cell field Value Battery_Cell
+symbol Device:Battery_Cell hash dc8745f430c99df8
+symbol Device:Battery_Cell pin 1 unit 1 body 1 name + type passive style line
+symbol Device:Battery_Cell pin 2 unit 1 body 1 name - type passive style line
+symbol Device:Battery_Cell units 1
+symbol Logic_LevelTranslator:Translator_Test description "Bidirectional voltage-level translator, test symbol"
+symbol Logic_LevelTranslator:Translator_Test field Description "Bidirectional voltage-level translator, test symbol"
+symbol Logic_LevelTranslator:Translator_Test field Reference U
+symbol Logic_LevelTranslator:Translator_Test field Value Translator_Test
+symbol Logic_LevelTranslator:Translator_Test hash 54cb51c3e3ed9467
+symbol Logic_LevelTranslator:Translator_Test pin 1 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:Translator_Test pin 2 unit 1 body 1 name VREF_A type power_in style line
+symbol Logic_LevelTranslator:Translator_Test pin 3 unit 1 body 1 name A1 type bidirectional style line
+symbol Logic_LevelTranslator:Translator_Test pin 4 unit 1 body 1 name B1 type bidirectional style line
+symbol Logic_LevelTranslator:Translator_Test pin 5 unit 1 body 1 name VREF_B type power_in style line
+symbol Logic_LevelTranslator:Translator_Test units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol Test:IC_Test description "Integrated circuit, test symbol"
+symbol Test:IC_Test field Description "Integrated circuit, test symbol"
+symbol Test:IC_Test field Reference U
+symbol Test:IC_Test field Value IC_Test
+symbol Test:IC_Test hash 2676b83f8fa45a19
+symbol Test:IC_Test pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Test:IC_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Test:IC_Test units 1
+symbol Test:RTC_Test description "Microcontroller with a backup domain, test symbol"
+symbol Test:RTC_Test field Description "Microcontroller with a backup domain, test symbol"
+symbol Test:RTC_Test field Reference U
+symbol Test:RTC_Test field Value RTC_Test
+symbol Test:RTC_Test hash 156b5b71458d5da4
+symbol Test:RTC_Test pin 1 unit 1 body 1 name VBAT type power_in style line
+symbol Test:RTC_Test pin 2 unit 1 body 1 name VDD type power_in style line
+symbol Test:RTC_Test pin 3 unit 1 body 1 name VSS type power_in style line
+symbol Test:RTC_Test units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

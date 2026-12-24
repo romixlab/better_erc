@@ -1,0 +1,300 @@
+board io-16_outside_supply
+label / local MODE_STRAP at 30.48,85.09 net /MODE_STRAP
+label / local MODE_STRAP at 76.2,77.47 net /MODE_STRAP
+label / local MODE_STRAP at 114.3,30.48 net /MODE_STRAP
+label / local VIN_LEVEL at 68.58,30.48 net /VIN_LEVEL
+label / local VIN_LEVEL at 167.64,34.29 net /VIN_LEVEL
+label / local VIN_LEVEL at 213.36,26.67 net /VIN_LEVEL
+label / local X_STRAP at 30.48,135.89 net /X_STRAP
+label / local X_STRAP at 76.2,128.27 net /X_STRAP
+label / local X_STRAP at 205.74,81.28 net /X_STRAP
+label / power +3V3 at 68.58,33.02 net +3V3
+label / power +3V3 at 114.3,33.02 net +3V3
+label / power +3V3_B at 167.64,85.09 net +3V3_B
+label / power +3V3_B at 205.74,83.82 net +3V3_B
+label / power +VIN_EXT at 22.86,30.48 net +VIN_EXT
+label / power +VIN_EXT at 167.64,26.67 net +VIN_EXT
+label / power +VIN_X at 30.48,128.27 net +VIN_X
+label / power +VIN_X at 114.3,81.28 net +VIN_X
+label / power +VIN_X at 167.64,77.47 net +VIN_X
+label / power +VIO_EXT at 22.86,35.56 net +VIO_EXT
+label / power +VIO_EXT at 30.48,77.47 net +VIO_EXT
+label / power +VIO_EXT at 114.3,35.56 net +VIO_EXT
+label / power GND at 22.86,33.02 net GND
+label / power GND at 68.58,35.56 net GND
+label / power GND at 76.2,85.09 net GND
+label / power GND at 76.2,135.89 net GND
+label / power GND at 114.3,38.1 net GND
+label / power GND at 114.3,83.82 net GND
+label / power GND at 205.74,86.36 net GND
+label / power GND at 213.36,34.29 net GND
+net +3V3 class = Default @ sch io-16_outside_supply.kicad_sch note "effective net class"
+net +3V3 kind power
+net +3V3_B class = Default @ sch io-16_outside_supply.kicad_sch note "effective net class"
+net +3V3_B kind power
+net +VIN_EXT class = Default @ sch io-16_outside_supply.kicad_sch note "effective net class"
+net +VIN_EXT kind power
+net +VIN_X class = Default @ sch io-16_outside_supply.kicad_sch note "effective net class"
+net +VIN_X kind power
+net +VIO_EXT class = Default @ sch io-16_outside_supply.kicad_sch note "effective net class"
+net +VIO_EXT kind power
+net /MODE_STRAP class = Default @ sch io-16_outside_supply.kicad_sch note "effective net class"
+net /MODE_STRAP kind named
+net /VIN_LEVEL class = Default @ sch io-16_outside_supply.kicad_sch note "effective net class"
+net /VIN_LEVEL kind named
+net /X_STRAP class = Default @ sch io-16_outside_supply.kicad_sch note "effective net class"
+net /X_STRAP kind named
+net GND class = Default @ sch io-16_outside_supply.kicad_sch note "effective net class"
+net GND kind power
+part FB1 field Value = 600R @ sch io-16_outside_supply.kicad_sch
+part FB1 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part FB1 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part FB1 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part FB1 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part FB1 lib Device:FerriteBead sheet / symbol Device:FerriteBead
+part FB1 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000063 line 308 at 167.64,81.28 rot 0
+part FB1 value = qty 600 ohm @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part J1 field Value = Conn_01x03 @ sch io-16_outside_supply.kicad_sch
+part J1 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part J1 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part J1 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part J1 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J1 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000001 line 136 at 30.48,30.48 rot 0
+part J1 value = text Conn_01x03 @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part J2 field Value = Conn_01x02 @ sch io-16_outside_supply.kicad_sch
+part J2 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part J2 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part J2 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part J2 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000056 line 286 at 121.92,81.28 rot 0
+part J2 value = text Conn_01x02 @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part R1 field Value = 39k @ sch io-16_outside_supply.kicad_sch
+part R1 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part R1 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part R1 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part R1 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000032 line 222 at 167.64,30.48 rot 0
+part R1 value = text 39k @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part R2 field Value = 1k8 @ sch io-16_outside_supply.kicad_sch
+part R2 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part R2 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part R2 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part R2 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000038 line 238 at 213.36,30.48 rot 0
+part R2 value = text 1k8 @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch io-16_outside_supply.kicad_sch
+part R3 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part R3 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part R3 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part R3 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000044 line 254 at 30.48,81.28 rot 0
+part R3 value = text 10k @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch io-16_outside_supply.kicad_sch
+part R4 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part R4 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part R4 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part R4 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000050 line 270 at 76.2,81.28 rot 0
+part R4 value = text 10k @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part R5 field Value = 10k @ sch io-16_outside_supply.kicad_sch
+part R5 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part R5 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part R5 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part R5 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000079 line 354 at 30.48,132.08 rot 0
+part R5 value = text 10k @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part R6 field Value = 10k @ sch io-16_outside_supply.kicad_sch
+part R6 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part R6 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part R6 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part R6 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000085 line 370 at 76.2,132.08 rot 0
+part R6 value = text 10k @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part U1 field Value = MCU_X @ sch io-16_outside_supply.kicad_sch
+part U1 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part U1 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part U1 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part U1 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part U1 lib MCU_Fixture:MCU_X sheet / symbol MCU_Fixture:MCU_X
+part U1 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000011 line 166 at 76.2,30.48 rot 0
+part U1 value = text MCU_X @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part U2 field Value = MCU_IO @ sch io-16_outside_supply.kicad_sch
+part U2 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part U2 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part U2 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part U2 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part U2 lib MCU_Fixture:MCU_IO sheet / symbol MCU_Fixture:MCU_IO
+part U2 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000020 line 190 at 121.92,30.48 rot 0
+part U2 value = text MCU_IO @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+part U3 field Value = MCU_X @ sch io-16_outside_supply.kicad_sch
+part U3 flag dnp = no @ sch io-16_outside_supply.kicad_sch
+part U3 flag exclude_from_sim = no @ sch io-16_outside_supply.kicad_sch
+part U3 flag in_bom = yes @ sch io-16_outside_supply.kicad_sch
+part U3 flag on_board = yes @ sch io-16_outside_supply.kicad_sch
+part U3 lib MCU_Fixture:MCU_X sheet / symbol MCU_Fixture:MCU_X
+part U3 unit 1 sheet / uuid 16160001-0000-4000-8000-000000000070 line 330 at 213.36,81.28 rot 0
+part U3 value = text MCU_X @ sch io-16_outside_supply.kicad_sch note "from the Value field"
+pin FB1 1 name "" unit 1 net +VIN_X
+pin FB1 1 type = passive @ sch io-16_outside_supply.kicad_sch
+pin FB1 2 name "" unit 1 net +3V3_B
+pin FB1 2 type = passive @ sch io-16_outside_supply.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +VIN_EXT
+pin J1 1 type = passive @ sch io-16_outside_supply.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch io-16_outside_supply.kicad_sch
+pin J1 3 name Pin_3 unit 1 net +VIO_EXT
+pin J1 3 type = passive @ sch io-16_outside_supply.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +VIN_X
+pin J2 1 type = passive @ sch io-16_outside_supply.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R1 1 name "" unit 1 net +VIN_EXT
+pin R1 1 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R1 2 name "" unit 1 net /VIN_LEVEL
+pin R1 2 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R2 1 name "" unit 1 net /VIN_LEVEL
+pin R2 1 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R2 2 name "" unit 1 net GND
+pin R2 2 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R3 1 name "" unit 1 net +VIO_EXT
+pin R3 1 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R3 2 name "" unit 1 net /MODE_STRAP
+pin R3 2 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R4 1 name "" unit 1 net /MODE_STRAP
+pin R4 1 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R4 2 name "" unit 1 net GND
+pin R4 2 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R5 1 name "" unit 1 net +VIN_X
+pin R5 1 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R5 2 name "" unit 1 net /X_STRAP
+pin R5 2 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R6 1 name "" unit 1 net /X_STRAP
+pin R6 1 type = passive @ sch io-16_outside_supply.kicad_sch
+pin R6 2 name "" unit 1 net GND
+pin R6 2 type = passive @ sch io-16_outside_supply.kicad_sch
+pin U1 1 name PA0 unit 1 net /VIN_LEVEL
+pin U1 1 type = bidirectional @ sch io-16_outside_supply.kicad_sch
+pin U1 2 name VDD unit 1 net +3V3
+pin U1 2 type = power_in @ sch io-16_outside_supply.kicad_sch
+pin U1 3 name VSS unit 1 net GND
+pin U1 3 type = power_in @ sch io-16_outside_supply.kicad_sch
+pin U2 1 name PA1 unit 1 net /MODE_STRAP
+pin U2 1 type = bidirectional @ sch io-16_outside_supply.kicad_sch
+pin U2 2 name VDD unit 1 net +3V3
+pin U2 2 type = power_in @ sch io-16_outside_supply.kicad_sch
+pin U2 3 name VDDIO unit 1 net +VIO_EXT
+pin U2 3 type = power_in @ sch io-16_outside_supply.kicad_sch
+pin U2 4 name VSS unit 1 net GND
+pin U2 4 type = power_in @ sch io-16_outside_supply.kicad_sch
+pin U3 1 name PA0 unit 1 net /X_STRAP
+pin U3 1 type = bidirectional @ sch io-16_outside_supply.kicad_sch
+pin U3 2 name VDD unit 1 net +3V3_B
+pin U3 2 type = power_in @ sch io-16_outside_supply.kicad_sch
+pin U3 3 name VSS unit 1 net GND
+pin U3 3 type = power_in @ sch io-16_outside_supply.kicad_sch
+sheet / name "" file io-16_outside_supply.kicad_sch uuid /
+source file io-16_outside_supply.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Fixture Conn_01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Fixture Conn_01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5208ced5eee945d1
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Generic:Conn_01x03 description "Fixture Conn_01x03"
+symbol Connector_Generic:Conn_01x03 field Description "Fixture Conn_01x03"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash 06f1c23fc16ddc9b
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Device:FerriteBead description Device:FerriteBead
+symbol Device:FerriteBead field Description Device:FerriteBead
+symbol Device:FerriteBead field Reference FB
+symbol Device:FerriteBead field Value FerriteBead
+symbol Device:FerriteBead hash c36015b3056be6d2
+symbol Device:FerriteBead pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:FerriteBead pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:FerriteBead units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol MCU_Fixture:MCU_IO description "Fixture MCU_IO"
+symbol MCU_Fixture:MCU_IO field Description "Fixture MCU_IO"
+symbol MCU_Fixture:MCU_IO field Reference U
+symbol MCU_Fixture:MCU_IO field Value MCU_IO
+symbol MCU_Fixture:MCU_IO hash 78be53c196e96aec
+symbol MCU_Fixture:MCU_IO pin 1 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO pin 2 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO pin 3 unit 1 body 1 name VDDIO type power_in style line
+symbol MCU_Fixture:MCU_IO pin 4 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO units 1
+symbol MCU_Fixture:MCU_X description "Fixture MCU_X"
+symbol MCU_Fixture:MCU_X field Description "Fixture MCU_X"
+symbol MCU_Fixture:MCU_X field Reference U
+symbol MCU_Fixture:MCU_X field Value MCU_X
+symbol MCU_Fixture:MCU_X hash 982a9c1ad2940929
+symbol MCU_Fixture:MCU_X pin 1 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_X pin 2 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_X pin 3 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_X units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+3V3_B description "Power symbol +3V3_B"
+symbol power:+3V3_B field Description "Power symbol +3V3_B"
+symbol power:+3V3_B field Reference "#PWR"
+symbol power:+3V3_B field Value +3V3_B
+symbol power:+3V3_B hash 9c6019b51f184efc
+symbol power:+3V3_B pin 1 unit 1 body 1 name +3V3_B type power_in style line
+symbol power:+3V3_B units 1 power global
+symbol power:+VIN_EXT description "Power symbol +VIN_EXT"
+symbol power:+VIN_EXT field Description "Power symbol +VIN_EXT"
+symbol power:+VIN_EXT field Reference "#PWR"
+symbol power:+VIN_EXT field Value +VIN_EXT
+symbol power:+VIN_EXT hash 0826097cc0584a3a
+symbol power:+VIN_EXT pin 1 unit 1 body 1 name +VIN_EXT type power_in style line
+symbol power:+VIN_EXT units 1 power global
+symbol power:+VIN_X description "Power symbol +VIN_X"
+symbol power:+VIN_X field Description "Power symbol +VIN_X"
+symbol power:+VIN_X field Reference "#PWR"
+symbol power:+VIN_X field Value +VIN_X
+symbol power:+VIN_X hash 50e51a3c7318fa23
+symbol power:+VIN_X pin 1 unit 1 body 1 name +VIN_X type power_in style line
+symbol power:+VIN_X units 1 power global
+symbol power:+VIO_EXT description "Power symbol +VIO_EXT"
+symbol power:+VIO_EXT field Description "Power symbol +VIO_EXT"
+symbol power:+VIO_EXT field Reference "#PWR"
+symbol power:+VIO_EXT field Value +VIO_EXT
+symbol power:+VIO_EXT hash 41d4b138bbb12aa3
+symbol power:+VIO_EXT pin 1 unit 1 body 1 name +VIO_EXT type power_in style line
+symbol power:+VIO_EXT units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

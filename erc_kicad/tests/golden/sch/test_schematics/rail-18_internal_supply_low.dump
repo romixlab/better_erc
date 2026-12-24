@@ -1,0 +1,380 @@
+board rail-18_internal_supply_low
+label / local +VAUX at 30.48,57.15 net /+VAUX
+label / local +VAUX at 175.26,33.02 net /+VAUX
+label / local +VAUX at 213.36,35.56 net /+VAUX
+label / local +VCC_OWN at 60.96,96.52 net /+VCC_OWN
+label / local +VCC_OWN at 106.68,87.63 net /+VCC_OWN
+label / local +VCC_TIED at 60.96,66.04 net /+VCC_TIED
+label / local +VCC_TIED at 99.06,66.04 net /+VCC_TIED
+label / local +VCC_TIED at 144.78,57.15 net /+VCC_TIED
+label / local FB_U3 at 99.06,33.02 net /FB_U3
+label / local FB_U5 at 213.36,33.02 net /FB_U5
+label / local FB_U6 at 60.96,63.5 net /FB_U6
+label / local FB_U7 at 99.06,63.5 net /FB_U7
+label / local FB_U9 at 213.36,63.5 net /FB_U9
+label / local FB_U10 at 60.96,93.98 net /FB_U10
+label / local SW_U3 at 99.06,30.48 net /SW_U3
+label / local SW_U5 at 213.36,30.48 net /SW_U5
+label / local SW_U6 at 60.96,60.96 net /SW_U6
+label / local SW_U7 at 99.06,60.96 net /SW_U7
+label / local SW_U9 at 213.36,60.96 net /SW_U9
+label / local SW_U10 at 60.96,91.44 net /SW_U10
+label / power +3V3 at 60.96,33.02 net +3V3
+label / power +3V3 at 99.06,35.56 net +3V3
+label / power +3V3 at 144.78,26.67 net +3V3
+label / power +5V at 30.48,87.63 net +5V
+label / power +5V at 175.26,63.5 net +5V
+label / power +5V at 213.36,66.04 net +5V
+label / power +12V at 22.86,27.94 net +12V
+label / power +12V at 60.96,27.94 net +12V
+label / power +12V at 60.96,55.88 net +12V
+label / power +12V at 60.96,86.36 net +12V
+label / power +12V at 99.06,25.4 net +12V
+label / power +12V at 99.06,55.88 net +12V
+label / power +12V at 175.26,27.94 net +12V
+label / power +12V at 175.26,58.42 net +12V
+label / power +12V at 213.36,25.4 net +12V
+label / power +12V at 213.36,55.88 net +12V
+label / power GND at 22.86,30.48 net GND
+label / power GND at 30.48,64.77 net GND
+label / power GND at 30.48,95.25 net GND
+label / power GND at 60.96,30.48 net GND
+label / power GND at 60.96,58.42 net GND
+label / power GND at 60.96,88.9 net GND
+label / power GND at 99.06,27.94 net GND
+label / power GND at 99.06,58.42 net GND
+label / power GND at 106.68,95.25 net GND
+label / power GND at 144.78,34.29 net GND
+label / power GND at 144.78,64.77 net GND
+label / power GND at 175.26,30.48 net GND
+label / power GND at 175.26,60.96 net GND
+label / power GND at 213.36,27.94 net GND
+label / power GND at 213.36,58.42 net GND
+net +3V3 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net +5V kind power
+net +12V class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net +12V kind power
+net /+VAUX class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /+VAUX kind named
+net /+VCC_OWN class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /+VCC_OWN kind named
+net /+VCC_TIED class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /+VCC_TIED kind named
+net /FB_U3 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /FB_U3 kind named
+net /FB_U5 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /FB_U5 kind named
+net /FB_U6 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /FB_U6 kind named
+net /FB_U7 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /FB_U7 kind named
+net /FB_U9 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /FB_U9 kind named
+net /FB_U10 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /FB_U10 kind named
+net /SW_U3 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /SW_U3 kind named
+net /SW_U5 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /SW_U5 kind named
+net /SW_U6 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /SW_U6 kind named
+net /SW_U7 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /SW_U7 kind named
+net /SW_U9 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /SW_U9 kind named
+net /SW_U10 class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net /SW_U10 kind named
+net GND class = Default @ sch rail-18_internal_supply_low.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 1u @ sch rail-18_internal_supply_low.kicad_sch
+part C1 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part C1 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part C1 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C1 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000022 line 180 at 144.78,30.48 rot 0
+part C1 value = text 1u @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part C2 field Value = 1u @ sch rail-18_internal_supply_low.kicad_sch
+part C2 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part C2 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part C2 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C2 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-00000000003f line 254 at 30.48,60.96 rot 0
+part C2 value = text 1u @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part C3 field Value = 1u @ sch rail-18_internal_supply_low.kicad_sch
+part C3 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part C3 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part C3 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C3 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-00000000005f line 326 at 144.78,60.96 rot 0
+part C3 value = text 1u @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part C4 field Value = 1u @ sch rail-18_internal_supply_low.kicad_sch
+part C4 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part C4 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part C4 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C4 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-00000000007d line 406 at 30.48,91.44 rot 0
+part C4 value = text 1u @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part C5 field Value = 1u @ sch rail-18_internal_supply_low.kicad_sch
+part C5 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part C5 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part C5 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C5 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000091 line 456 at 106.68,91.44 rot 0
+part C5 value = text 1u @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part J1 field Value = "12 V in" @ sch rail-18_internal_supply_low.kicad_sch
+part J1 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part J1 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part J1 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part J1 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000003 line 94 at 30.48,30.48 rot 0
+part J1 value = qty 12 V @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part U2 field Value = AMS1117-3.3 @ sch rail-18_internal_supply_low.kicad_sch
+part U2 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part U2 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part U2 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U2 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U2 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U2 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-00000000000b line 116 at 68.58,30.48 rot 0
+part U2 value = text AMS1117-3.3 @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part U3 field Value = Buck @ sch rail-18_internal_supply_low.kicad_sch
+part U3 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part U3 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part U3 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U3 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U3 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U3 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000017 line 146 at 106.68,30.48 rot 0
+part U3 value = text Buck @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part U4 field Value = AMS1117-ADJ @ sch rail-18_internal_supply_low.kicad_sch
+part U4 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part U4 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part U4 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U4 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U4 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U4 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-00000000002a line 202 at 182.88,30.48 rot 0
+part U4 value = text AMS1117-ADJ @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part U5 field Value = Buck @ sch rail-18_internal_supply_low.kicad_sch
+part U5 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part U5 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part U5 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U5 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U5 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U5 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000035 line 226 at 220.98,30.48 rot 0
+part U5 value = text Buck @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part U6 field Value = Buck @ sch rail-18_internal_supply_low.kicad_sch
+part U6 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part U6 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part U6 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U6 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U6 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U6 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000048 line 270 at 68.58,60.96 rot 0
+part U6 value = text Buck @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part U7 field Value = Buck @ sch rail-18_internal_supply_low.kicad_sch
+part U7 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part U7 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part U7 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U7 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U7 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U7 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000055 line 298 at 106.68,60.96 rot 0
+part U7 value = text Buck @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part U8 field Value = AMS1117-5.0 @ sch rail-18_internal_supply_low.kicad_sch
+part U8 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part U8 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part U8 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U8 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U8 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U8 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000066 line 342 at 182.88,60.96 rot 0
+part U8 value = text AMS1117-5.0 @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part U9 field Value = Buck @ sch rail-18_internal_supply_low.kicad_sch
+part U9 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part U9 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part U9 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U9 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U9 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U9 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000072 line 372 at 220.98,60.96 rot 0
+part U9 value = text Buck @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+part U10 field Value = Buck @ sch rail-18_internal_supply_low.kicad_sch
+part U10 flag dnp = no @ sch rail-18_internal_supply_low.kicad_sch
+part U10 flag exclude_from_sim = no @ sch rail-18_internal_supply_low.kicad_sch
+part U10 flag in_bom = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U10 flag on_board = yes @ sch rail-18_internal_supply_low.kicad_sch
+part U10 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U10 unit 1 sheet / uuid 1800d2d2-0000-4000-8000-000000000087 line 428 at 68.58,91.44 rot 0
+part U10 value = text Buck @ sch rail-18_internal_supply_low.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +3V3
+pin C1 1 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin C2 1 name "" unit 1 net /+VAUX
+pin C2 1 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin C3 1 name "" unit 1 net /+VCC_TIED
+pin C3 1 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin C4 1 name "" unit 1 net +5V
+pin C4 1 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin C5 1 name "" unit 1 net /+VCC_OWN
+pin C5 1 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +12V
+pin J1 1 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch rail-18_internal_supply_low.kicad_sch
+pin U2 1 name VIN unit 1 net +12V
+pin U2 1 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U2 3 name VOUT unit 1 net +3V3
+pin U2 3 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U3 1 name VIN unit 1 net +12V
+pin U3 1 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U3 3 name SW unit 1 net /SW_U3
+pin U3 3 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U3 4 name FB unit 1 net /FB_U3
+pin U3 4 type = input @ sch rail-18_internal_supply_low.kicad_sch
+pin U3 5 name VCC unit 1 net +3V3
+pin U3 5 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U4 1 name VIN unit 1 net +12V
+pin U4 1 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U4 3 name VOUT unit 1 net /+VAUX
+pin U4 3 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U5 1 name VIN unit 1 net +12V
+pin U5 1 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U5 3 name SW unit 1 net /SW_U5
+pin U5 3 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U5 4 name FB unit 1 net /FB_U5
+pin U5 4 type = input @ sch rail-18_internal_supply_low.kicad_sch
+pin U5 5 name VCC unit 1 net /+VAUX
+pin U5 5 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U6 1 name VIN unit 1 net +12V
+pin U6 1 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U6 3 name SW unit 1 net /SW_U6
+pin U6 3 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U6 4 name FB unit 1 net /FB_U6
+pin U6 4 type = input @ sch rail-18_internal_supply_low.kicad_sch
+pin U6 5 name VCC unit 1 net /+VCC_TIED
+pin U6 5 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U7 1 name VIN unit 1 net +12V
+pin U7 1 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U7 3 name SW unit 1 net /SW_U7
+pin U7 3 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U7 4 name FB unit 1 net /FB_U7
+pin U7 4 type = input @ sch rail-18_internal_supply_low.kicad_sch
+pin U7 5 name VCC unit 1 net /+VCC_TIED
+pin U7 5 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U8 1 name VIN unit 1 net +12V
+pin U8 1 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U8 2 name GND unit 1 net GND
+pin U8 2 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U8 3 name VOUT unit 1 net +5V
+pin U8 3 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U9 1 name VIN unit 1 net +12V
+pin U9 1 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U9 2 name GND unit 1 net GND
+pin U9 2 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U9 3 name SW unit 1 net /SW_U9
+pin U9 3 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U9 4 name FB unit 1 net /FB_U9
+pin U9 4 type = input @ sch rail-18_internal_supply_low.kicad_sch
+pin U9 5 name VCC unit 1 net +5V
+pin U9 5 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U10 1 name VIN unit 1 net +12V
+pin U10 1 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U10 2 name GND unit 1 net GND
+pin U10 2 type = power_in @ sch rail-18_internal_supply_low.kicad_sch
+pin U10 3 name SW unit 1 net /SW_U10
+pin U10 3 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+pin U10 4 name FB unit 1 net /FB_U10
+pin U10 4 type = input @ sch rail-18_internal_supply_low.kicad_sch
+pin U10 5 name VCC unit 1 net /+VCC_OWN
+pin U10 5 type = power_out @ sch rail-18_internal_supply_low.kicad_sch
+sheet / name "" file rail-18_internal_supply_low.kicad_sch uuid /
+source file rail-18_internal_supply_low.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ed260e46fd0fd1bb
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol Regulator_Switching:Buck_Test description "Buck converter with an internal VCC regulator, test symbol"
+symbol Regulator_Switching:Buck_Test field Description "Buck converter with an internal VCC regulator, test symbol"
+symbol Regulator_Switching:Buck_Test field Reference U
+symbol Regulator_Switching:Buck_Test field Value Buck_Test
+symbol Regulator_Switching:Buck_Test hash c6c15309e17fc379
+symbol Regulator_Switching:Buck_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Test pin 3 unit 1 body 1 name SW type power_out style line
+symbol Regulator_Switching:Buck_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Test pin 5 unit 1 body 1 name VCC type power_out style line
+symbol Regulator_Switching:Buck_Test units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

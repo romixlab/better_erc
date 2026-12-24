@@ -1,0 +1,71 @@
+board short-11_no_rails
+label / local BUS at 50.8,54.61 net /BUS
+label / local BUS at 99.06,54.61 net /BUS
+label / local BUS at 147.32,46.99 net /BUS
+label / local LOAD at 147.32,54.61 net /LOAD
+label / local SIG_A at 50.8,46.99 net /SIG_A
+label / local SIG_B at 99.06,46.99 net /SIG_B
+net /BUS class = Default @ sch short-11_no_rails.kicad_sch note "effective net class"
+net /BUS kind named
+net /LOAD class = Default @ sch short-11_no_rails.kicad_sch note "effective net class"
+net /LOAD kind named
+net /SIG_A class = Default @ sch short-11_no_rails.kicad_sch note "effective net class"
+net /SIG_A kind named
+net /SIG_B class = Default @ sch short-11_no_rails.kicad_sch note "effective net class"
+net /SIG_B kind named
+part R1 field Value = 1k @ sch short-11_no_rails.kicad_sch
+part R1 flag dnp = no @ sch short-11_no_rails.kicad_sch
+part R1 flag exclude_from_sim = no @ sch short-11_no_rails.kicad_sch
+part R1 flag in_bom = yes @ sch short-11_no_rails.kicad_sch
+part R1 flag on_board = yes @ sch short-11_no_rails.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 51100003-0000-4000-8000-000000000011 line 48 at 147.32,50.8 rot 0
+part R1 value = text 1k @ sch short-11_no_rails.kicad_sch note "from the Value field"
+part U1 field Value = INV @ sch short-11_no_rails.kicad_sch
+part U1 flag dnp = no @ sch short-11_no_rails.kicad_sch
+part U1 flag exclude_from_sim = no @ sch short-11_no_rails.kicad_sch
+part U1 flag in_bom = yes @ sch short-11_no_rails.kicad_sch
+part U1 flag on_board = yes @ sch short-11_no_rails.kicad_sch
+part U1 lib Logic_Test:Inverter sheet / symbol Logic_Test:Inverter
+part U1 unit 1 sheet / uuid 51100003-0000-4000-8000-000000000001 line 28 at 50.8,50.8 rot 0
+part U1 value = text INV @ sch short-11_no_rails.kicad_sch note "from the Value field"
+part U2 field Value = INV @ sch short-11_no_rails.kicad_sch
+part U2 flag dnp = no @ sch short-11_no_rails.kicad_sch
+part U2 flag exclude_from_sim = no @ sch short-11_no_rails.kicad_sch
+part U2 flag in_bom = yes @ sch short-11_no_rails.kicad_sch
+part U2 flag on_board = yes @ sch short-11_no_rails.kicad_sch
+part U2 lib Logic_Test:Inverter sheet / symbol Logic_Test:Inverter
+part U2 unit 1 sheet / uuid 51100003-0000-4000-8000-000000000006 line 38 at 99.06,50.8 rot 0
+part U2 value = text INV @ sch short-11_no_rails.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net /BUS
+pin R1 1 type = passive @ sch short-11_no_rails.kicad_sch
+pin R1 2 name "" unit 1 net /LOAD
+pin R1 2 type = passive @ sch short-11_no_rails.kicad_sch
+pin U1 1 name A unit 1 net /SIG_A
+pin U1 1 type = input @ sch short-11_no_rails.kicad_sch
+pin U1 2 name Y unit 1 net /BUS
+pin U1 2 type = output @ sch short-11_no_rails.kicad_sch
+pin U2 1 name A unit 1 net /SIG_B
+pin U2 1 type = input @ sch short-11_no_rails.kicad_sch
+pin U2 2 name Y unit 1 net /BUS
+pin U2 2 type = output @ sch short-11_no_rails.kicad_sch
+sheet / name "" file short-11_no_rails.kicad_sch uuid /
+source file short-11_no_rails.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Logic_Test:Inverter description Inverter
+symbol Logic_Test:Inverter field Description Inverter
+symbol Logic_Test:Inverter field Reference U
+symbol Logic_Test:Inverter field Value Inverter
+symbol Logic_Test:Inverter hash 8119035c25024d1f
+symbol Logic_Test:Inverter pin 1 unit 1 body 1 name A type input style line
+symbol Logic_Test:Inverter pin 2 unit 1 body 1 name Y type output style line
+symbol Logic_Test:Inverter units 1

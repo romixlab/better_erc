@@ -99,7 +99,7 @@ part C3 unit 1 sheet / uuid b0120000-0029-4000-8000-000000000000 line 123 at 230
 part C3 value = text 1u @ sch bom-12_mpn_vs_fields.kicad_sch note "from the Value field"
 part C4 field Description = "Unpolarized capacitor" @ sch bom-12_mpn_vs_fields.kicad_sch
 part C4 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch bom-12_mpn_vs_fields.kicad_sch
-part C4 field Mpn1 = CL05A104KA5NNNC @ sch bom-12_mpn_vs_fields.kicad_sch
+part C4 field Mpn1 = CAP-0402-100N @ sch bom-12_mpn_vs_fields.kicad_sch
 part C4 field Value = 100n @ sch bom-12_mpn_vs_fields.kicad_sch
 part C4 flag dnp = no @ sch bom-12_mpn_vs_fields.kicad_sch
 part C4 flag exclude_from_sim = no @ sch bom-12_mpn_vs_fields.kicad_sch

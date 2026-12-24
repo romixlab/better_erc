@@ -1,0 +1,137 @@
+board io-10_internal_pulls
+label / local DEBUG_CLK at 68.58,30.48 net /DEBUG_CLK
+label / local DEBUG_CLK at 160.02,33.02 net /DEBUG_CLK
+label / local HPD_A at 22.86,30.48 net /HPD_A
+label / local HPD_A at 160.02,30.48 net /HPD_A
+label / local HPD_X at 114.3,30.48 net /HPD_X
+label / local HPD_X at 160.02,35.56 net /HPD_X
+label / power +3V3 at 22.86,33.02 net +3V3
+label / power +3V3 at 68.58,33.02 net +3V3
+label / power +3V3 at 114.3,33.02 net +3V3
+label / power GND at 22.86,35.56 net GND
+label / power GND at 68.58,35.56 net GND
+label / power GND at 114.3,35.56 net GND
+label / power GND at 160.02,38.1 net GND
+net +3V3 class = Default @ sch io-10_internal_pulls.kicad_sch note "effective net class"
+net +3V3 kind power
+net /DEBUG_CLK class = Default @ sch io-10_internal_pulls.kicad_sch note "effective net class"
+net /DEBUG_CLK kind named
+net /HPD_A class = Default @ sch io-10_internal_pulls.kicad_sch note "effective net class"
+net /HPD_A kind named
+net /HPD_X class = Default @ sch io-10_internal_pulls.kicad_sch note "effective net class"
+net /HPD_X kind named
+net GND class = Default @ sch io-10_internal_pulls.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = Conn_01x04 @ sch io-10_internal_pulls.kicad_sch
+part J1 flag dnp = no @ sch io-10_internal_pulls.kicad_sch
+part J1 flag exclude_from_sim = no @ sch io-10_internal_pulls.kicad_sch
+part J1 flag in_bom = yes @ sch io-10_internal_pulls.kicad_sch
+part J1 flag on_board = yes @ sch io-10_internal_pulls.kicad_sch
+part J1 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J1 unit 1 sheet / uuid 10100004-0000-4000-8000-000000000028 line 147 at 167.64,30.48 rot 0
+part J1 value = text Conn_01x04 @ sch io-10_internal_pulls.kicad_sch note "from the Value field"
+part U1 field Value = TPD12S016PW @ sch io-10_internal_pulls.kicad_sch
+part U1 flag dnp = no @ sch io-10_internal_pulls.kicad_sch
+part U1 flag exclude_from_sim = no @ sch io-10_internal_pulls.kicad_sch
+part U1 flag in_bom = yes @ sch io-10_internal_pulls.kicad_sch
+part U1 flag on_board = yes @ sch io-10_internal_pulls.kicad_sch
+part U1 lib Interface_HDMI:TPD12S016PW sheet / symbol Interface_HDMI:TPD12S016PW
+part U1 unit 1 sheet / uuid 10100004-0000-4000-8000-000000000001 line 75 at 30.48,30.48 rot 0
+part U1 value = text TPD12S016PW @ sch io-10_internal_pulls.kicad_sch note "from the Value field"
+part U2 field Value = RP2350B @ sch io-10_internal_pulls.kicad_sch
+part U2 flag dnp = no @ sch io-10_internal_pulls.kicad_sch
+part U2 flag exclude_from_sim = no @ sch io-10_internal_pulls.kicad_sch
+part U2 flag in_bom = yes @ sch io-10_internal_pulls.kicad_sch
+part U2 flag on_board = yes @ sch io-10_internal_pulls.kicad_sch
+part U2 lib MCU_RaspberryPi:RP2350B sheet / symbol MCU_RaspberryPi:RP2350B
+part U2 unit 1 sheet / uuid 10100004-0000-4000-8000-000000000010 line 99 at 76.2,30.48 rot 0
+part U2 value = text RP2350B @ sch io-10_internal_pulls.kicad_sch note "from the Value field"
+part U3 field Value = HDMI_Companion @ sch io-10_internal_pulls.kicad_sch
+part U3 flag dnp = no @ sch io-10_internal_pulls.kicad_sch
+part U3 flag exclude_from_sim = no @ sch io-10_internal_pulls.kicad_sch
+part U3 flag in_bom = yes @ sch io-10_internal_pulls.kicad_sch
+part U3 flag on_board = yes @ sch io-10_internal_pulls.kicad_sch
+part U3 lib Interface_HDMI:HDMI_Companion sheet / symbol Interface_HDMI:HDMI_Companion
+part U3 unit 1 sheet / uuid 10100004-0000-4000-8000-000000000019 line 123 at 121.92,30.48 rot 0
+part U3 value = text HDMI_Companion @ sch io-10_internal_pulls.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net /HPD_A
+pin J1 1 type = passive @ sch io-10_internal_pulls.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /DEBUG_CLK
+pin J1 2 type = passive @ sch io-10_internal_pulls.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /HPD_X
+pin J1 3 type = passive @ sch io-10_internal_pulls.kicad_sch
+pin J1 4 name Pin_4 unit 1 net GND
+pin J1 4 type = passive @ sch io-10_internal_pulls.kicad_sch
+pin U1 1 name HPD_B unit 1 net /HPD_A
+pin U1 1 type = input @ sch io-10_internal_pulls.kicad_sch
+pin U1 2 name VCC unit 1 net +3V3
+pin U1 2 type = power_in @ sch io-10_internal_pulls.kicad_sch
+pin U1 3 name GND unit 1 net GND
+pin U1 3 type = power_in @ sch io-10_internal_pulls.kicad_sch
+pin U2 1 name SWCLK unit 1 net /DEBUG_CLK
+pin U2 1 type = input @ sch io-10_internal_pulls.kicad_sch
+pin U2 2 name VCC unit 1 net +3V3
+pin U2 2 type = power_in @ sch io-10_internal_pulls.kicad_sch
+pin U2 3 name GND unit 1 net GND
+pin U2 3 type = power_in @ sch io-10_internal_pulls.kicad_sch
+pin U3 1 name HPD_B unit 1 net /HPD_X
+pin U3 1 type = input @ sch io-10_internal_pulls.kicad_sch
+pin U3 2 name VCC unit 1 net +3V3
+pin U3 2 type = power_in @ sch io-10_internal_pulls.kicad_sch
+pin U3 3 name GND unit 1 net GND
+pin U3 3 type = power_in @ sch io-10_internal_pulls.kicad_sch
+sheet / name "" file io-10_internal_pulls.kicad_sch uuid /
+source file io-10_internal_pulls.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x04 description "Fixture Conn_01x04"
+symbol Connector_Generic:Conn_01x04 field Description "Fixture Conn_01x04"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 2c6f0ba0bf1298dd
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Interface_HDMI:HDMI_Companion description "HDMI companion chip"
+symbol Interface_HDMI:HDMI_Companion field Description "HDMI companion chip"
+symbol Interface_HDMI:HDMI_Companion field Reference U
+symbol Interface_HDMI:HDMI_Companion field Value HDMI_Companion
+symbol Interface_HDMI:HDMI_Companion hash 148ad6fde035ace8
+symbol Interface_HDMI:HDMI_Companion pin 1 unit 1 body 1 name HPD_B type input style line
+symbol Interface_HDMI:HDMI_Companion pin 2 unit 1 body 1 name VCC type power_in style line
+symbol Interface_HDMI:HDMI_Companion pin 3 unit 1 body 1 name GND type power_in style line
+symbol Interface_HDMI:HDMI_Companion units 1
+symbol Interface_HDMI:TPD12S016PW description "HDMI companion chip"
+symbol Interface_HDMI:TPD12S016PW field Description "HDMI companion chip"
+symbol Interface_HDMI:TPD12S016PW field Reference U
+symbol Interface_HDMI:TPD12S016PW field Value TPD12S016PW
+symbol Interface_HDMI:TPD12S016PW hash c7e0ca071745a2e9
+symbol Interface_HDMI:TPD12S016PW pin 1 unit 1 body 1 name HPD_B type input style line
+symbol Interface_HDMI:TPD12S016PW pin 2 unit 1 body 1 name VCC type power_in style line
+symbol Interface_HDMI:TPD12S016PW pin 3 unit 1 body 1 name GND type power_in style line
+symbol Interface_HDMI:TPD12S016PW units 1
+symbol MCU_RaspberryPi:RP2350B description Microcontroller
+symbol MCU_RaspberryPi:RP2350B field Description Microcontroller
+symbol MCU_RaspberryPi:RP2350B field Reference U
+symbol MCU_RaspberryPi:RP2350B field Value RP2350B
+symbol MCU_RaspberryPi:RP2350B hash daf7cf8196bcfb35
+symbol MCU_RaspberryPi:RP2350B pin 1 unit 1 body 1 name SWCLK type input style line
+symbol MCU_RaspberryPi:RP2350B pin 2 unit 1 body 1 name VCC type power_in style line
+symbol MCU_RaspberryPi:RP2350B pin 3 unit 1 body 1 name GND type power_in style line
+symbol MCU_RaspberryPi:RP2350B units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -1,0 +1,155 @@
+board short-6_power_controller
+label / local SCL at 187.96,48.26 net /SCL
+label / local SDA at 187.96,50.8 net /SDA
+label / local VCORE at 187.96,45.72 net /VCORE
+label / local VOUT_SW at 43.18,50.8 net /VOUT_SW
+label / local VOUT_SW at 139.7,50.8 net /VOUT_SW
+label / power +3V3 at 43.18,45.72 net +3V3
+label / power +3V3 at 43.18,48.26 net +3V3
+label / power +3V3 at 91.44,48.26 net +3V3
+label / power +3V3 at 139.7,48.26 net +3V3
+label / power +3V3 at 187.96,43.18 net +3V3
+label / power +3V3 at 187.96,53.34 net +3V3
+label / power GND at 43.18,53.34 net GND
+label / power GND at 43.18,55.88 net GND
+label / power GND at 91.44,50.8 net GND
+label / power GND at 91.44,53.34 net GND
+label / power GND at 139.7,53.34 net GND
+label / power GND at 187.96,55.88 net GND
+net +3V3 class = Default @ sch short-6_power_controller.kicad_sch note "effective net class"
+net +3V3 kind power
+net /SCL class = Default @ sch short-6_power_controller.kicad_sch note "effective net class"
+net /SCL kind named
+net /SDA class = Default @ sch short-6_power_controller.kicad_sch note "effective net class"
+net /SDA kind named
+net /VCORE class = Default @ sch short-6_power_controller.kicad_sch note "effective net class"
+net /VCORE kind named
+net /VOUT_SW class = Default @ sch short-6_power_controller.kicad_sch note "effective net class"
+net /VOUT_SW kind named
+net GND class = Default @ sch short-6_power_controller.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = HEADER @ sch short-6_power_controller.kicad_sch
+part J1 flag dnp = no @ sch short-6_power_controller.kicad_sch
+part J1 flag exclude_from_sim = no @ sch short-6_power_controller.kicad_sch
+part J1 flag in_bom = yes @ sch short-6_power_controller.kicad_sch
+part J1 flag on_board = yes @ sch short-6_power_controller.kicad_sch
+part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J1 unit 1 sheet / uuid 50060003-0000-4000-8000-000000000026 line 149 at 147.32,50.8 rot 0
+part J1 value = text HEADER @ sch short-6_power_controller.kicad_sch note "from the Value field"
+part U1 field Value = TPS22919 @ sch short-6_power_controller.kicad_sch
+part U1 flag dnp = no @ sch short-6_power_controller.kicad_sch
+part U1 flag exclude_from_sim = no @ sch short-6_power_controller.kicad_sch
+part U1 flag in_bom = yes @ sch short-6_power_controller.kicad_sch
+part U1 flag on_board = yes @ sch short-6_power_controller.kicad_sch
+part U1 lib Power_Test:LoadSwitch_Mode sheet / symbol Power_Test:LoadSwitch_Mode
+part U1 unit 1 sheet / uuid 50060003-0000-4000-8000-000000000001 line 79 at 50.8,50.8 rot 0
+part U1 value = text TPS22919 @ sch short-6_power_controller.kicad_sch note "from the Value field"
+part U2 field Value = STM32G0B1 @ sch short-6_power_controller.kicad_sch
+part U2 flag dnp = no @ sch short-6_power_controller.kicad_sch
+part U2 flag exclude_from_sim = no @ sch short-6_power_controller.kicad_sch
+part U2 flag in_bom = yes @ sch short-6_power_controller.kicad_sch
+part U2 flag on_board = yes @ sch short-6_power_controller.kicad_sch
+part U2 lib MCU_Test:Controller_X sheet / symbol MCU_Test:Controller_X
+part U2 unit 1 sheet / uuid 50060003-0000-4000-8000-000000000016 line 119 at 99.06,50.8 rot 0
+part U2 value = text STM32G0B1 @ sch short-6_power_controller.kicad_sch note "from the Value field"
+part U3 field Value = PMIC @ sch short-6_power_controller.kicad_sch
+part U3 flag dnp = no @ sch short-6_power_controller.kicad_sch
+part U3 flag exclude_from_sim = no @ sch short-6_power_controller.kicad_sch
+part U3 flag in_bom = yes @ sch short-6_power_controller.kicad_sch
+part U3 flag on_board = yes @ sch short-6_power_controller.kicad_sch
+part U3 lib Regulator_Test:Pmic_I2C sheet / symbol Regulator_Test:Pmic_I2C
+part U3 unit 1 sheet / uuid 50060003-0000-4000-8000-000000000035 line 173 at 195.58,50.8 rot 0
+part U3 value = text PMIC @ sch short-6_power_controller.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch short-6_power_controller.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /VOUT_SW
+pin J1 2 type = passive @ sch short-6_power_controller.kicad_sch
+pin J1 3 name Pin_3 unit 1 net GND
+pin J1 3 type = passive @ sch short-6_power_controller.kicad_sch
+pin U1 1 name VIN unit 1 net +3V3
+pin U1 1 type = power_in @ sch short-6_power_controller.kicad_sch
+pin U1 2 name ON unit 1 net +3V3
+pin U1 2 type = input @ sch short-6_power_controller.kicad_sch
+pin U1 3 name VOUT unit 1 net /VOUT_SW
+pin U1 3 type = power_out @ sch short-6_power_controller.kicad_sch
+pin U1 4 name MODE unit 1 net GND
+pin U1 4 type = bidirectional @ sch short-6_power_controller.kicad_sch
+pin U1 5 name GND unit 1 net GND
+pin U1 5 type = power_in @ sch short-6_power_controller.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3
+pin U2 1 type = power_in @ sch short-6_power_controller.kicad_sch
+pin U2 2 name PA0 unit 1 net GND
+pin U2 2 type = bidirectional @ sch short-6_power_controller.kicad_sch
+pin U2 3 name VSS unit 1 net GND
+pin U2 3 type = power_in @ sch short-6_power_controller.kicad_sch
+pin U3 1 name VIN unit 1 net +3V3
+pin U3 1 type = power_in @ sch short-6_power_controller.kicad_sch
+pin U3 2 name VOUT unit 1 net /VCORE
+pin U3 2 type = power_out @ sch short-6_power_controller.kicad_sch
+pin U3 3 name SCL unit 1 net /SCL
+pin U3 3 type = input @ sch short-6_power_controller.kicad_sch
+pin U3 4 name SDA unit 1 net /SDA
+pin U3 4 type = bidirectional @ sch short-6_power_controller.kicad_sch
+pin U3 5 name GPIO1 unit 1 net +3V3
+pin U3 5 type = bidirectional @ sch short-6_power_controller.kicad_sch
+pin U3 6 name GND unit 1 net GND
+pin U3 6 type = power_in @ sch short-6_power_controller.kicad_sch
+sheet / name "" file short-6_power_controller.kicad_sch uuid /
+source file short-6_power_controller.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x03 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash a7ec9647f5161425
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol MCU_Test:Controller_X description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_X field Description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_X field Reference U
+symbol MCU_Test:Controller_X field Value Controller_X
+symbol MCU_Test:Controller_X hash 2084e361def33704
+symbol MCU_Test:Controller_X pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Test:Controller_X pin 2 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Test:Controller_X pin 3 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Test:Controller_X units 1
+symbol Power_Test:LoadSwitch_Mode description "2.5 A load switch with reverse current blocking"
+symbol Power_Test:LoadSwitch_Mode field Description "2.5 A load switch with reverse current blocking"
+symbol Power_Test:LoadSwitch_Mode field Reference U
+symbol Power_Test:LoadSwitch_Mode field Value LoadSwitch_Mode
+symbol Power_Test:LoadSwitch_Mode hash 8260bb6459410618
+symbol Power_Test:LoadSwitch_Mode pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Power_Test:LoadSwitch_Mode pin 2 unit 1 body 1 name ON type input style line
+symbol Power_Test:LoadSwitch_Mode pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Power_Test:LoadSwitch_Mode pin 4 unit 1 body 1 name MODE type bidirectional style line
+symbol Power_Test:LoadSwitch_Mode pin 5 unit 1 body 1 name GND type power_in style line
+symbol Power_Test:LoadSwitch_Mode units 1
+symbol Regulator_Test:Pmic_I2C description "Buck converter with I2C control and GPIOs"
+symbol Regulator_Test:Pmic_I2C field Description "Buck converter with I2C control and GPIOs"
+symbol Regulator_Test:Pmic_I2C field Reference U
+symbol Regulator_Test:Pmic_I2C field Value Pmic_I2C
+symbol Regulator_Test:Pmic_I2C hash 00cd35562a072d76
+symbol Regulator_Test:Pmic_I2C pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Test:Pmic_I2C pin 2 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Test:Pmic_I2C pin 3 unit 1 body 1 name SCL type input style line
+symbol Regulator_Test:Pmic_I2C pin 4 unit 1 body 1 name SDA type bidirectional style line
+symbol Regulator_Test:Pmic_I2C pin 5 unit 1 body 1 name GPIO1 type bidirectional style line
+symbol Regulator_Test:Pmic_I2C pin 6 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Test:Pmic_I2C units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

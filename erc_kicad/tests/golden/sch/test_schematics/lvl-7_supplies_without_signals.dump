@@ -1,0 +1,325 @@
+board lvl-7_supplies_without_signals
+label / local A0 at 22.86,45.72 net /A0
+label / local A0 at 68.58,38.1 net /A0
+label / local A1 at 114.3,38.1 net /A1
+label / local A1 at 160.02,38.1 net /A1
+label / local U5_TXD at 68.58,81.28 net /U5_TXD
+label / local U5_TXD at 205.74,40.64 net /U5_TXD
+label / local U6_TXD at 22.86,91.44 net /U6_TXD
+label / local U6_TXD at 68.58,83.82 net /U6_TXD
+label / power +1V1 at 114.3,33.02 net +1V1
+label / power +1V2_CORE at 22.86,38.1 net +1V2_CORE
+label / power +1V2_CORE at 22.86,40.64 net +1V2_CORE
+label / power +1V8 at 68.58,33.02 net +1V8
+label / power +1V8 at 160.02,30.48 net +1V8
+label / power +1V8_INT at 22.86,83.82 net +1V8_INT
+label / power +1V8_INT at 22.86,86.36 net +1V8_INT
+label / power +3V0_BAT at 22.86,35.56 net +3V0_BAT
+label / power +3V3 at 22.86,30.48 net +3V3
+label / power +3V3 at 68.58,30.48 net +3V3
+label / power +3V3 at 114.3,30.48 net +3V3
+label / power +3V3 at 160.02,33.02 net +3V3
+label / power +3V3_A at 22.86,33.02 net +3V3_A
+label / power +3V3_USB at 205.74,33.02 net +3V3_USB
+label / power +3V3_USB at 205.74,35.56 net +3V3_USB
+label / power +5V at 22.86,81.28 net +5V
+label / power +5V at 205.74,30.48 net +5V
+label / power GND at 22.86,43.18 net GND
+label / power GND at 22.86,88.9 net GND
+label / power GND at 68.58,35.56 net GND
+label / power GND at 114.3,35.56 net GND
+label / power GND at 160.02,35.56 net GND
+label / power GND at 205.74,38.1 net GND
+net +1V1 class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net +1V1 kind power
+net +1V2_CORE class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net +1V2_CORE kind power
+net +1V8 class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net +1V8 kind power
+net +1V8_INT class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net +1V8_INT kind power
+net +3V0_BAT class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net +3V0_BAT kind power
+net +3V3 class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net +3V3 kind power
+net +3V3_A class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net +3V3_A kind power
+net +3V3_USB class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net +3V3_USB kind power
+net +5V class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net +5V kind power
+net /A0 class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net /A0 kind named
+net /A1 class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net /A1 kind named
+net /U5_TXD class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net /U5_TXD kind named
+net /U6_TXD class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net /U6_TXD kind named
+net GND class = Default @ sch lvl-7_supplies_without_signals.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = Conn_01x02 @ sch lvl-7_supplies_without_signals.kicad_sch
+part J1 flag dnp = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part J1 flag in_bom = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part J1 flag on_board = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 17070001-0000-4000-8000-000000000088 line 432 at 76.2,81.28 rot 0
+part J1 value = text Conn_01x02 @ sch lvl-7_supplies_without_signals.kicad_sch note "from the Value field"
+part U1 field Value = MCU_H7 @ sch lvl-7_supplies_without_signals.kicad_sch
+part U1 flag dnp = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U1 flag in_bom = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U1 flag on_board = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U1 lib MCU_Fixture:MCU_H7 sheet / symbol MCU_Fixture:MCU_H7
+part U1 unit 1 sheet / uuid 17070001-0000-4000-8000-000000000001 line 200 at 30.48,30.48 rot 0
+part U1 value = text MCU_H7 @ sch lvl-7_supplies_without_signals.kicad_sch note "from the Value field"
+part U2 field Value = MCU_IO2 @ sch lvl-7_supplies_without_signals.kicad_sch
+part U2 flag dnp = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U2 flag in_bom = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U2 flag on_board = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U2 lib MCU_Fixture:MCU_IO2 sheet / symbol MCU_Fixture:MCU_IO2
+part U2 unit 1 sheet / uuid 17070001-0000-4000-8000-000000000022 line 256 at 76.2,30.48 rot 0
+part U2 value = text MCU_IO2 @ sch lvl-7_supplies_without_signals.kicad_sch note "from the Value field"
+part U3 field Value = RP_Fixture @ sch lvl-7_supplies_without_signals.kicad_sch
+part U3 flag dnp = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U3 flag in_bom = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U3 flag on_board = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U3 lib MCU_Fixture:RP_Fixture sheet / symbol MCU_Fixture:RP_Fixture
+part U3 unit 1 sheet / uuid 17070001-0000-4000-8000-000000000034 line 288 at 121.92,30.48 rot 0
+part U3 value = text RP_Fixture @ sch lvl-7_supplies_without_signals.kicad_sch note "from the Value field"
+part U4 field Value = ADC_Fixture @ sch lvl-7_supplies_without_signals.kicad_sch
+part U4 flag dnp = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U4 flag in_bom = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U4 flag on_board = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U4 lib Sensor:ADC_Fixture sheet / symbol Sensor:ADC_Fixture
+part U4 unit 1 sheet / uuid 17070001-0000-4000-8000-000000000046 line 320 at 167.64,30.48 rot 0
+part U4 value = text ADC_Fixture @ sch lvl-7_supplies_without_signals.kicad_sch note "from the Value field"
+part U5 field Value = USB_UART_U5 @ sch lvl-7_supplies_without_signals.kicad_sch
+part U5 flag dnp = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U5 flag in_bom = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U5 flag on_board = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U5 lib Interface_USB:USB_UART_U5 sheet / symbol Interface_USB:USB_UART_U5
+part U5 unit 1 sheet / uuid 17070001-0000-4000-8000-000000000058 line 352 at 213.36,30.48 rot 0
+part U5 value = text USB_UART_U5 @ sch lvl-7_supplies_without_signals.kicad_sch note "from the Value field"
+part U6 field Value = USB_UART_U6 @ sch lvl-7_supplies_without_signals.kicad_sch
+part U6 flag dnp = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lvl-7_supplies_without_signals.kicad_sch
+part U6 flag in_bom = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U6 flag on_board = yes @ sch lvl-7_supplies_without_signals.kicad_sch
+part U6 lib Interface_USB:USB_UART_U6 sheet / symbol Interface_USB:USB_UART_U6
+part U6 unit 1 sheet / uuid 17070001-0000-4000-8000-000000000073 line 392 at 30.48,81.28 rot 0
+part U6 value = text USB_UART_U6 @ sch lvl-7_supplies_without_signals.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net /U5_TXD
+pin J1 1 type = passive @ sch lvl-7_supplies_without_signals.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /U6_TXD
+pin J1 2 type = passive @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U1 2 name VDDA unit 1 net +3V3_A
+pin U1 2 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U1 3 name VBAT unit 1 net +3V0_BAT
+pin U1 3 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U1 4 name VDDLDO unit 1 net +1V2_CORE
+pin U1 4 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U1 5 name VCAP unit 1 net +1V2_CORE
+pin U1 5 type = power_out @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U1 6 name VSS unit 1 net GND
+pin U1 6 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U1 7 name PA0 unit 1 net /A0
+pin U1 7 type = bidirectional @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3
+pin U2 1 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U2 2 name VDDIO2 unit 1 net +1V8
+pin U2 2 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U2 3 name VSS unit 1 net GND
+pin U2 3 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U2 4 name PB0 unit 1 net /A0
+pin U2 4 type = bidirectional @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U3 1 name IOVDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U3 2 name DVDD unit 1 net +1V1
+pin U3 2 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U3 3 name VSS unit 1 net GND
+pin U3 3 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U3 4 name GPIO0 unit 1 net /A1
+pin U3 4 type = bidirectional @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U4 1 name DVDD unit 1 net +1V8
+pin U4 1 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U4 2 name VCC unit 1 net +3V3
+pin U4 2 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U4 3 name GND unit 1 net GND
+pin U4 3 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U4 4 name DOUT unit 1 net /A1
+pin U4 4 type = output @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U5 1 name VCC unit 1 net +5V
+pin U5 1 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U5 2 name 3V3OUT unit 1 net +3V3_USB
+pin U5 2 type = power_out @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U5 3 name VCCIO unit 1 net +3V3_USB
+pin U5 3 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U5 4 name GND unit 1 net GND
+pin U5 4 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U5 5 name TXD unit 1 net /U5_TXD
+pin U5 5 type = output @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U6 1 name VCC unit 1 net +5V
+pin U6 1 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U6 2 name VOUT unit 1 net +1V8_INT
+pin U6 2 type = power_out @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U6 3 name VDDC unit 1 net +1V8_INT
+pin U6 3 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U6 4 name GND unit 1 net GND
+pin U6 4 type = power_in @ sch lvl-7_supplies_without_signals.kicad_sch
+pin U6 5 name TXD unit 1 net /U6_TXD
+pin U6 5 type = output @ sch lvl-7_supplies_without_signals.kicad_sch
+sheet / name "" file lvl-7_supplies_without_signals.kicad_sch uuid /
+source file lvl-7_supplies_without_signals.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Fixture Conn_01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Fixture Conn_01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5208ced5eee945d1
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Interface_USB:USB_UART_U5 description "USB to serial interface"
+symbol Interface_USB:USB_UART_U5 field Description "USB to serial interface"
+symbol Interface_USB:USB_UART_U5 field Reference U
+symbol Interface_USB:USB_UART_U5 field Value USB_UART_U5
+symbol Interface_USB:USB_UART_U5 hash b1b07c97c6bcb978
+symbol Interface_USB:USB_UART_U5 pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Interface_USB:USB_UART_U5 pin 2 unit 1 body 1 name 3V3OUT type power_out style line
+symbol Interface_USB:USB_UART_U5 pin 3 unit 1 body 1 name VCCIO type power_in style line
+symbol Interface_USB:USB_UART_U5 pin 4 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:USB_UART_U5 pin 5 unit 1 body 1 name TXD type output style line
+symbol Interface_USB:USB_UART_U5 units 1
+symbol Interface_USB:USB_UART_U6 description "USB to serial interface"
+symbol Interface_USB:USB_UART_U6 field Description "USB to serial interface"
+symbol Interface_USB:USB_UART_U6 field Reference U
+symbol Interface_USB:USB_UART_U6 field Value USB_UART_U6
+symbol Interface_USB:USB_UART_U6 hash 1b6a8e8982d02d00
+symbol Interface_USB:USB_UART_U6 pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Interface_USB:USB_UART_U6 pin 2 unit 1 body 1 name VOUT type power_out style line
+symbol Interface_USB:USB_UART_U6 pin 3 unit 1 body 1 name VDDC type power_in style line
+symbol Interface_USB:USB_UART_U6 pin 4 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:USB_UART_U6 pin 5 unit 1 body 1 name TXD type output style line
+symbol Interface_USB:USB_UART_U6 units 1
+symbol MCU_Fixture:MCU_H7 description "Fixture MCU_H7"
+symbol MCU_Fixture:MCU_H7 field Description "Fixture MCU_H7"
+symbol MCU_Fixture:MCU_H7 field Reference U
+symbol MCU_Fixture:MCU_H7 field Value MCU_H7
+symbol MCU_Fixture:MCU_H7 hash ad146f52e6f6b43c
+symbol MCU_Fixture:MCU_H7 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_H7 pin 2 unit 1 body 1 name VDDA type power_in style line
+symbol MCU_Fixture:MCU_H7 pin 3 unit 1 body 1 name VBAT type power_in style line
+symbol MCU_Fixture:MCU_H7 pin 4 unit 1 body 1 name VDDLDO type power_in style line
+symbol MCU_Fixture:MCU_H7 pin 5 unit 1 body 1 name VCAP type power_out style line
+symbol MCU_Fixture:MCU_H7 pin 6 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_H7 pin 7 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_H7 units 1
+symbol MCU_Fixture:MCU_IO2 description "Fixture MCU_IO2"
+symbol MCU_Fixture:MCU_IO2 field Description "Fixture MCU_IO2"
+symbol MCU_Fixture:MCU_IO2 field Reference U
+symbol MCU_Fixture:MCU_IO2 field Value MCU_IO2
+symbol MCU_Fixture:MCU_IO2 hash 5b1505958d287c14
+symbol MCU_Fixture:MCU_IO2 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO2 pin 2 unit 1 body 1 name VDDIO2 type power_in style line
+symbol MCU_Fixture:MCU_IO2 pin 3 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO2 pin 4 unit 1 body 1 name PB0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO2 units 1
+symbol MCU_Fixture:RP_Fixture description "Fixture RP_Fixture"
+symbol MCU_Fixture:RP_Fixture field Description "Fixture RP_Fixture"
+symbol MCU_Fixture:RP_Fixture field Reference U
+symbol MCU_Fixture:RP_Fixture field Value RP_Fixture
+symbol MCU_Fixture:RP_Fixture hash 25f650fe1380c665
+symbol MCU_Fixture:RP_Fixture pin 1 unit 1 body 1 name IOVDD type power_in style line
+symbol MCU_Fixture:RP_Fixture pin 2 unit 1 body 1 name DVDD type power_in style line
+symbol MCU_Fixture:RP_Fixture pin 3 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:RP_Fixture pin 4 unit 1 body 1 name GPIO0 type bidirectional style line
+symbol MCU_Fixture:RP_Fixture units 1
+symbol Sensor:ADC_Fixture description Sensor
+symbol Sensor:ADC_Fixture field Description Sensor
+symbol Sensor:ADC_Fixture field Reference U
+symbol Sensor:ADC_Fixture field Value ADC_Fixture
+symbol Sensor:ADC_Fixture hash a9daec0c1d76d1e9
+symbol Sensor:ADC_Fixture pin 1 unit 1 body 1 name DVDD type power_in style line
+symbol Sensor:ADC_Fixture pin 2 unit 1 body 1 name VCC type power_in style line
+symbol Sensor:ADC_Fixture pin 3 unit 1 body 1 name GND type power_in style line
+symbol Sensor:ADC_Fixture pin 4 unit 1 body 1 name DOUT type output style line
+symbol Sensor:ADC_Fixture units 1
+symbol power:+1V1 description "Power symbol +1V1"
+symbol power:+1V1 field Description "Power symbol +1V1"
+symbol power:+1V1 field Reference "#PWR"
+symbol power:+1V1 field Value +1V1
+symbol power:+1V1 hash ed1a22bfa5dbcafb
+symbol power:+1V1 pin 1 unit 1 body 1 name +1V1 type power_in style line
+symbol power:+1V1 units 1 power global
+symbol power:+1V2_CORE description "Power symbol +1V2_CORE"
+symbol power:+1V2_CORE field Description "Power symbol +1V2_CORE"
+symbol power:+1V2_CORE field Reference "#PWR"
+symbol power:+1V2_CORE field Value +1V2_CORE
+symbol power:+1V2_CORE hash e9bf2db1da531e6a
+symbol power:+1V2_CORE pin 1 unit 1 body 1 name +1V2_CORE type power_in style line
+symbol power:+1V2_CORE units 1 power global
+symbol power:+1V8 description "Power symbol +1V8"
+symbol power:+1V8 field Description "Power symbol +1V8"
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash a241c49db20b5bea
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+1V8_INT description "Power symbol +1V8_INT"
+symbol power:+1V8_INT field Description "Power symbol +1V8_INT"
+symbol power:+1V8_INT field Reference "#PWR"
+symbol power:+1V8_INT field Value +1V8_INT
+symbol power:+1V8_INT hash 12d8b74e7d9f6e00
+symbol power:+1V8_INT pin 1 unit 1 body 1 name +1V8_INT type power_in style line
+symbol power:+1V8_INT units 1 power global
+symbol power:+3V0_BAT description "Power symbol +3V0_BAT"
+symbol power:+3V0_BAT field Description "Power symbol +3V0_BAT"
+symbol power:+3V0_BAT field Reference "#PWR"
+symbol power:+3V0_BAT field Value +3V0_BAT
+symbol power:+3V0_BAT hash 0320f766a3cf5c28
+symbol power:+3V0_BAT pin 1 unit 1 body 1 name +3V0_BAT type power_in style line
+symbol power:+3V0_BAT units 1 power global
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+3V3_A description "Power symbol +3V3_A"
+symbol power:+3V3_A field Description "Power symbol +3V3_A"
+symbol power:+3V3_A field Reference "#PWR"
+symbol power:+3V3_A field Value +3V3_A
+symbol power:+3V3_A hash cac8e9b52d0bdb07
+symbol power:+3V3_A pin 1 unit 1 body 1 name +3V3_A type power_in style line
+symbol power:+3V3_A units 1 power global
+symbol power:+3V3_USB description "Power symbol +3V3_USB"
+symbol power:+3V3_USB field Description "Power symbol +3V3_USB"
+symbol power:+3V3_USB field Reference "#PWR"
+symbol power:+3V3_USB field Value +3V3_USB
+symbol power:+3V3_USB hash 3cdb38d6a989ddd0
+symbol power:+3V3_USB pin 1 unit 1 body 1 name +3V3_USB type power_in style line
+symbol power:+3V3_USB units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

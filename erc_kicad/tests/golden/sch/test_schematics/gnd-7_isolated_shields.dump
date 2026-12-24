@@ -1,0 +1,142 @@
+board gnd-7_isolated_shields
+label / local CANH_A at 43.18,48.26 net /CANH_A
+label / local CANH_B at 91.44,48.26 net /CANH_B
+label / local CAN_SHLD_A at 43.18,53.34 net /CAN_SHLD_A
+label / local CAN_SHLD_A at 147.32,46.99 net /CAN_SHLD_A
+label / local CAN_SHLD_B at 91.44,53.34 net /CAN_SHLD_B
+label / local CAN_SHLD_B at 195.58,46.99 net /CAN_SHLD_B
+label / local GND_ISO at 43.18,50.8 net /GND_ISO
+label / local GND_ISO at 91.44,50.8 net /GND_ISO
+label / local GND_ISO at 243.84,54.61 net /GND_ISO
+label / local GND_ISO at 292.1,54.61 net /GND_ISO
+label / local SHELL_A at 147.32,54.61 net /SHELL_A
+label / local SHELL_A at 243.84,46.99 net /SHELL_A
+label / local SHELL_B at 195.58,54.61 net /SHELL_B
+label / local SHELL_B at 292.1,46.99 net /SHELL_B
+net /CANH_A class = Default @ sch gnd-7_isolated_shields.kicad_sch note "effective net class"
+net /CANH_A kind named
+net /CANH_B class = Default @ sch gnd-7_isolated_shields.kicad_sch note "effective net class"
+net /CANH_B kind named
+net /CAN_SHLD_A class = Default @ sch gnd-7_isolated_shields.kicad_sch note "effective net class"
+net /CAN_SHLD_A kind named
+net /CAN_SHLD_B class = Default @ sch gnd-7_isolated_shields.kicad_sch note "effective net class"
+net /CAN_SHLD_B kind named
+net /GND_ISO class = Default @ sch gnd-7_isolated_shields.kicad_sch note "effective net class"
+net /GND_ISO kind named
+net /SHELL_A class = Default @ sch gnd-7_isolated_shields.kicad_sch note "effective net class"
+net /SHELL_A kind named
+net /SHELL_B class = Default @ sch gnd-7_isolated_shields.kicad_sch note "effective net class"
+net /SHELL_B kind named
+part C1 field Value = 1nF @ sch gnd-7_isolated_shields.kicad_sch
+part C1 flag dnp = no @ sch gnd-7_isolated_shields.kicad_sch
+part C1 flag exclude_from_sim = no @ sch gnd-7_isolated_shields.kicad_sch
+part C1 flag in_bom = yes @ sch gnd-7_isolated_shields.kicad_sch
+part C1 flag on_board = yes @ sch gnd-7_isolated_shields.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 60070003-0000-4000-8000-000000000025 line 95 at 243.84,50.8 rot 0
+part C1 value = qty 0.000000001 F @ sch gnd-7_isolated_shields.kicad_sch note "from the Value field"
+part C2 field Value = 1nF @ sch gnd-7_isolated_shields.kicad_sch
+part C2 flag dnp = no @ sch gnd-7_isolated_shields.kicad_sch
+part C2 flag exclude_from_sim = no @ sch gnd-7_isolated_shields.kicad_sch
+part C2 flag in_bom = yes @ sch gnd-7_isolated_shields.kicad_sch
+part C2 flag on_board = yes @ sch gnd-7_isolated_shields.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 60070003-0000-4000-8000-000000000030 line 105 at 292.1,50.8 rot 0
+part C2 value = qty 0.000000001 F @ sch gnd-7_isolated_shields.kicad_sch note "from the Value field"
+part J1 field Value = "CAN A" @ sch gnd-7_isolated_shields.kicad_sch
+part J1 flag dnp = no @ sch gnd-7_isolated_shields.kicad_sch
+part J1 flag exclude_from_sim = no @ sch gnd-7_isolated_shields.kicad_sch
+part J1 flag in_bom = yes @ sch gnd-7_isolated_shields.kicad_sch
+part J1 flag on_board = yes @ sch gnd-7_isolated_shields.kicad_sch
+part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J1 unit 1 sheet / uuid 60070003-0000-4000-8000-000000000001 line 51 at 50.8,50.8 rot 0
+part J1 value = text "CAN A" @ sch gnd-7_isolated_shields.kicad_sch note "from the Value field"
+part J2 field Value = "CAN B" @ sch gnd-7_isolated_shields.kicad_sch
+part J2 flag dnp = no @ sch gnd-7_isolated_shields.kicad_sch
+part J2 flag exclude_from_sim = no @ sch gnd-7_isolated_shields.kicad_sch
+part J2 flag in_bom = yes @ sch gnd-7_isolated_shields.kicad_sch
+part J2 flag on_board = yes @ sch gnd-7_isolated_shields.kicad_sch
+part J2 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J2 unit 1 sheet / uuid 60070003-0000-4000-8000-000000000008 line 63 at 99.06,50.8 rot 0
+part J2 value = text "CAN B" @ sch gnd-7_isolated_shields.kicad_sch note "from the Value field"
+part JP1 field Value = SolderJumper_2_Bridged @ sch gnd-7_isolated_shields.kicad_sch
+part JP1 flag dnp = no @ sch gnd-7_isolated_shields.kicad_sch
+part JP1 flag exclude_from_sim = no @ sch gnd-7_isolated_shields.kicad_sch
+part JP1 flag in_bom = yes @ sch gnd-7_isolated_shields.kicad_sch
+part JP1 flag on_board = yes @ sch gnd-7_isolated_shields.kicad_sch
+part JP1 lib Jumper:SolderJumper_2_Bridged sheet / symbol Jumper:SolderJumper_2_Bridged
+part JP1 unit 1 sheet / uuid 60070003-0000-4000-8000-000000000015 line 75 at 147.32,50.8 rot 0
+part JP1 value = text SolderJumper_2_Bridged @ sch gnd-7_isolated_shields.kicad_sch note "from the Value field"
+part JP2 field Value = SolderJumper_2_Open @ sch gnd-7_isolated_shields.kicad_sch
+part JP2 flag dnp = no @ sch gnd-7_isolated_shields.kicad_sch
+part JP2 flag exclude_from_sim = no @ sch gnd-7_isolated_shields.kicad_sch
+part JP2 flag in_bom = yes @ sch gnd-7_isolated_shields.kicad_sch
+part JP2 flag on_board = yes @ sch gnd-7_isolated_shields.kicad_sch
+part JP2 lib Jumper:SolderJumper_2_Open sheet / symbol Jumper:SolderJumper_2_Open
+part JP2 unit 1 sheet / uuid 60070003-0000-4000-8000-000000000020 line 85 at 195.58,50.8 rot 0
+part JP2 value = text SolderJumper_2_Open @ sch gnd-7_isolated_shields.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /SHELL_A
+pin C1 1 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin C1 2 name "" unit 1 net /GND_ISO
+pin C1 2 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin C2 1 name "" unit 1 net /SHELL_B
+pin C2 1 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin C2 2 name "" unit 1 net /GND_ISO
+pin C2 2 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /CANH_A
+pin J1 1 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND_ISO
+pin J1 2 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /CAN_SHLD_A
+pin J1 3 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /CANH_B
+pin J2 1 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /GND_ISO
+pin J2 2 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /CAN_SHLD_B
+pin J2 3 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin JP1 1 name A unit 1 net /CAN_SHLD_A
+pin JP1 1 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin JP1 2 name B unit 1 net /SHELL_A
+pin JP1 2 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin JP2 1 name A unit 1 net /CAN_SHLD_B
+pin JP2 1 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+pin JP2 2 name B unit 1 net /SHELL_B
+pin JP2 2 type = passive @ sch gnd-7_isolated_shields.kicad_sch
+sheet / name "" file gnd-7_isolated_shields.kicad_sch uuid /
+source file gnd-7_isolated_shields.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x03 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash a7ec9647f5161425
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Jumper:SolderJumper_2_Bridged description "Solder jumper, 2-pole, closed/bridged"
+symbol Jumper:SolderJumper_2_Bridged field Description "Solder jumper, 2-pole, closed/bridged"
+symbol Jumper:SolderJumper_2_Bridged field Reference JP
+symbol Jumper:SolderJumper_2_Bridged field Value SolderJumper_2_Bridged
+symbol Jumper:SolderJumper_2_Bridged hash b1646e20159d54ee
+symbol Jumper:SolderJumper_2_Bridged pin 1 unit 1 body 1 name A type passive style line
+symbol Jumper:SolderJumper_2_Bridged pin 2 unit 1 body 1 name B type passive style line
+symbol Jumper:SolderJumper_2_Bridged units 1
+symbol Jumper:SolderJumper_2_Open description "Solder jumper, 2-pole, open"
+symbol Jumper:SolderJumper_2_Open field Description "Solder jumper, 2-pole, open"
+symbol Jumper:SolderJumper_2_Open field Reference JP
+symbol Jumper:SolderJumper_2_Open field Value SolderJumper_2_Open
+symbol Jumper:SolderJumper_2_Open hash a392432a85fa9f8f
+symbol Jumper:SolderJumper_2_Open pin 1 unit 1 body 1 name A type passive style line
+symbol Jumper:SolderJumper_2_Open pin 2 unit 1 body 1 name B type passive style line
+symbol Jumper:SolderJumper_2_Open units 1

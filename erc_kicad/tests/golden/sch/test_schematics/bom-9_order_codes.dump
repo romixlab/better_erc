@@ -1,0 +1,129 @@
+board bom-9_order_codes
+net unconnected-(Q1-Pad1) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q1-Pad1) kind unconnected
+net unconnected-(Q1-Pad2) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q1-Pad2) kind unconnected
+net unconnected-(Q2-Pad1) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q2-Pad1) kind unconnected
+net unconnected-(Q2-Pad2) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q2-Pad2) kind unconnected
+net unconnected-(Q3-Pad1) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q3-Pad1) kind unconnected
+net unconnected-(Q3-Pad2) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q3-Pad2) kind unconnected
+net unconnected-(Q4-Pad1) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q4-Pad1) kind unconnected
+net unconnected-(Q4-Pad2) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q4-Pad2) kind unconnected
+net unconnected-(Q5-Pad1) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q5-Pad1) kind unconnected
+net unconnected-(Q5-Pad2) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(Q5-Pad2) kind unconnected
+net unconnected-(R1-Pad1) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(R1-Pad1) kind unconnected
+net unconnected-(R1-Pad2) class = Default @ sch bom-9_order_codes.kicad_sch note "effective net class"
+net unconnected-(R1-Pad2) kind unconnected
+part Q1 field Description = "P-channel MOSFET" @ sch bom-9_order_codes.kicad_sch
+part Q1 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch bom-9_order_codes.kicad_sch
+part Q1 field Mpn1 = CSD23382F4 @ sch bom-9_order_codes.kicad_sch
+part Q1 flag dnp = no @ sch bom-9_order_codes.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch bom-9_order_codes.kicad_sch
+part Q1 flag in_bom = yes @ sch bom-9_order_codes.kicad_sch
+part Q1 flag on_board = yes @ sch bom-9_order_codes.kicad_sch
+part Q1 lib Fixture:Q sheet / symbol Fixture:Q
+part Q1 unit 1 sheet / uuid b0900001-0000-4000-8000-000000000000 line 28 at 30,40 rot 0
+part Q1 value = text "" @ sch bom-9_order_codes.kicad_sch note "from the Value field"
+part Q2 field Description = "P-channel MOSFET" @ sch bom-9_order_codes.kicad_sch
+part Q2 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch bom-9_order_codes.kicad_sch
+part Q2 field Mpn1 = CSD23382F4 @ sch bom-9_order_codes.kicad_sch
+part Q2 flag dnp = no @ sch bom-9_order_codes.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch bom-9_order_codes.kicad_sch
+part Q2 flag in_bom = yes @ sch bom-9_order_codes.kicad_sch
+part Q2 flag on_board = yes @ sch bom-9_order_codes.kicad_sch
+part Q2 lib Fixture:Q sheet / symbol Fixture:Q
+part Q2 unit 1 sheet / uuid b0900004-0000-4000-8000-000000000000 line 39 at 50,40 rot 0
+part Q2 value = text "" @ sch bom-9_order_codes.kicad_sch note "from the Value field"
+part Q3 field Description = "P-channel MOSFET" @ sch bom-9_order_codes.kicad_sch
+part Q3 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch bom-9_order_codes.kicad_sch
+part Q3 flag dnp = no @ sch bom-9_order_codes.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch bom-9_order_codes.kicad_sch
+part Q3 flag in_bom = yes @ sch bom-9_order_codes.kicad_sch
+part Q3 flag on_board = yes @ sch bom-9_order_codes.kicad_sch
+part Q3 lib Fixture:Q sheet / symbol Fixture:Q
+part Q3 unit 1 sheet / uuid b090000a-0000-4000-8000-000000000000 line 61 at 90,40 rot 0
+part Q3 value = text "" @ sch bom-9_order_codes.kicad_sch note "from the Value field"
+part Q4 field Description = "P-channel MOSFET" @ sch bom-9_order_codes.kicad_sch
+part Q4 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch bom-9_order_codes.kicad_sch
+part Q4 field Mpn1 = CSD23382F4 @ sch bom-9_order_codes.kicad_sch
+part Q4 field Value = CSD23382F4 @ sch bom-9_order_codes.kicad_sch
+part Q4 flag dnp = no @ sch bom-9_order_codes.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch bom-9_order_codes.kicad_sch
+part Q4 flag in_bom = yes @ sch bom-9_order_codes.kicad_sch
+part Q4 flag on_board = yes @ sch bom-9_order_codes.kicad_sch
+part Q4 lib Fixture:Q sheet / symbol Fixture:Q
+part Q4 unit 1 sheet / uuid b090000d-0000-4000-8000-000000000000 line 71 at 110,40 rot 0
+part Q4 value = text CSD23382F4 @ sch bom-9_order_codes.kicad_sch note "from the Value field"
+part Q5 field Description = "P-channel MOSFET" @ sch bom-9_order_codes.kicad_sch
+part Q5 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch bom-9_order_codes.kicad_sch
+part Q5 field Mpn1 = TBD @ sch bom-9_order_codes.kicad_sch
+part Q5 flag dnp = no @ sch bom-9_order_codes.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch bom-9_order_codes.kicad_sch
+part Q5 flag in_bom = yes @ sch bom-9_order_codes.kicad_sch
+part Q5 flag on_board = yes @ sch bom-9_order_codes.kicad_sch
+part Q5 lib Fixture:Q sheet / symbol Fixture:Q
+part Q5 unit 1 sheet / uuid b0900100-0000-4000-8000-000000000000 line 82 at 130,40 rot 0
+part Q5 value = text "" @ sch bom-9_order_codes.kicad_sch note "from the Value field"
+part R1 field Description = Resistor @ sch bom-9_order_codes.kicad_sch
+part R1 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-9_order_codes.kicad_sch
+part R1 field Mpn1 = RC0402FR-0710KL @ sch bom-9_order_codes.kicad_sch
+part R1 flag dnp = no @ sch bom-9_order_codes.kicad_sch
+part R1 flag exclude_from_sim = no @ sch bom-9_order_codes.kicad_sch
+part R1 flag in_bom = yes @ sch bom-9_order_codes.kicad_sch
+part R1 flag on_board = yes @ sch bom-9_order_codes.kicad_sch
+part R1 lib Fixture:R sheet / symbol Fixture:R
+part R1 unit 1 sheet / uuid b0900007-0000-4000-8000-000000000000 line 50 at 70,40 rot 0
+part R1 value = text "" @ sch bom-9_order_codes.kicad_sch note "from the Value field"
+pin Q1 1 name "" unit 1 net unconnected-(Q1-Pad1)
+pin Q1 1 type = passive @ sch bom-9_order_codes.kicad_sch
+pin Q1 2 name "" unit 1 net unconnected-(Q1-Pad2)
+pin Q1 2 type = passive @ sch bom-9_order_codes.kicad_sch
+pin Q2 1 name "" unit 1 net unconnected-(Q2-Pad1)
+pin Q2 1 type = passive @ sch bom-9_order_codes.kicad_sch
+pin Q2 2 name "" unit 1 net unconnected-(Q2-Pad2)
+pin Q2 2 type = passive @ sch bom-9_order_codes.kicad_sch
+pin Q3 1 name "" unit 1 net unconnected-(Q3-Pad1)
+pin Q3 1 type = passive @ sch bom-9_order_codes.kicad_sch
+pin Q3 2 name "" unit 1 net unconnected-(Q3-Pad2)
+pin Q3 2 type = passive @ sch bom-9_order_codes.kicad_sch
+pin Q4 1 name "" unit 1 net unconnected-(Q4-Pad1)
+pin Q4 1 type = passive @ sch bom-9_order_codes.kicad_sch
+pin Q4 2 name "" unit 1 net unconnected-(Q4-Pad2)
+pin Q4 2 type = passive @ sch bom-9_order_codes.kicad_sch
+pin Q5 1 name "" unit 1 net unconnected-(Q5-Pad1)
+pin Q5 1 type = passive @ sch bom-9_order_codes.kicad_sch
+pin Q5 2 name "" unit 1 net unconnected-(Q5-Pad2)
+pin Q5 2 type = passive @ sch bom-9_order_codes.kicad_sch
+pin R1 1 name "" unit 1 net unconnected-(R1-Pad1)
+pin R1 1 type = passive @ sch bom-9_order_codes.kicad_sch
+pin R1 2 name "" unit 1 net unconnected-(R1-Pad2)
+pin R1 2 type = passive @ sch bom-9_order_codes.kicad_sch
+sheet / name "" file bom-9_order_codes.kicad_sch uuid /
+source file bom-9_order_codes.kicad_sch
+source tool kicad
+source version 8.0
+symbol Fixture:Q description "P-channel MOSFET"
+symbol Fixture:Q field Description "P-channel MOSFET"
+symbol Fixture:Q field Reference Q
+symbol Fixture:Q field Value Q
+symbol Fixture:Q hash fe485ba95d1d440d
+symbol Fixture:Q pin 1 unit 1 body 1 name "" type passive style line
+symbol Fixture:Q pin 2 unit 1 body 1 name "" type passive style line
+symbol Fixture:Q units 1
+symbol Fixture:R description Resistor
+symbol Fixture:R field Description Resistor
+symbol Fixture:R field Reference R
+symbol Fixture:R field Value R
+symbol Fixture:R hash 448da3f7f9000746
+symbol Fixture:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Fixture:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Fixture:R units 1

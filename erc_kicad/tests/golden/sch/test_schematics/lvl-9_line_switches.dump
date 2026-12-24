@@ -1,0 +1,705 @@
+board lvl-9_line_switches
+label / local CTL_A at 76.2,280.67 net /CTL_A
+label / local CTL_A at 114.3,284.48 net /CTL_A
+label / local CTL_A at 205.74,233.68 net /CTL_A
+label / local EN_B at 114.3,287.02 net /EN_B
+label / local EN_B at 160.02,81.28 net /EN_B
+label / local EN_B at 205.74,81.28 net /EN_B
+label / local OFF_A at 22.86,30.48 net /OFF_A
+label / local OFF_A at 30.48,288.29 net /OFF_A
+label / local OFF_A at 68.58,30.48 net /OFF_A
+label / local OFF_A at 205.74,238.76 net /OFF_A
+label / local SCL_A at 22.86,33.02 net /SCL_A
+label / local SCL_A at 114.3,35.56 net /SCL_A
+label / local SCL_A at 213.36,34.29 net /SCL_A
+label / local SCL_A_FAR at 22.86,35.56 net /SCL_A_FAR
+label / local SCL_A_FAR at 76.2,85.09 net /SCL_A_FAR
+label / local SCL_A_FAR at 160.02,35.56 net /SCL_A_FAR
+label / local SCL_B at 22.86,137.16 net /SCL_B
+label / local SCL_B at 121.92,135.89 net /SCL_B
+label / local SCL_B at 160.02,83.82 net /SCL_B
+label / local SCL_B_FAR at 68.58,137.16 net /SCL_B_FAR
+label / local SCL_B_FAR at 160.02,86.36 net /SCL_B_FAR
+label / local SCL_B_FAR at 213.36,135.89 net /SCL_B_FAR
+label / local SCL_C at 30.48,237.49 net /SCL_C
+label / local SCL_C at 68.58,185.42 net /SCL_C
+label / local SCL_C at 160.02,187.96 net /SCL_C
+label / local SCL_C_FAR at 68.58,187.96 net /SCL_C_FAR
+label / local SCL_C_FAR at 121.92,237.49 net /SCL_C_FAR
+label / local SCL_C_FAR at 205.74,187.96 net /SCL_C_FAR
+label / local SCL_D at 22.86,340.36 net /SCL_D
+label / local SCL_D at 121.92,339.09 net /SCL_D
+label / local SCL_D at 160.02,287.02 net /SCL_D
+label / local SCL_D_FAR at 68.58,340.36 net /SCL_D_FAR
+label / local SCL_D_FAR at 160.02,289.56 net /SCL_D_FAR
+label / local SCL_D_FAR at 213.36,339.09 net /SCL_D_FAR
+label / local SDA_A at 30.48,85.09 net /SDA_A
+label / local SDA_A at 68.58,33.02 net /SDA_A
+label / local SDA_A at 114.3,38.1 net /SDA_A
+label / local SDA_A_FAR at 68.58,35.56 net /SDA_A_FAR
+label / local SDA_A_FAR at 121.92,85.09 net /SDA_A_FAR
+label / local SDA_A_FAR at 160.02,38.1 net /SDA_A_FAR
+label / local SDA_B at 22.86,139.7 net /SDA_B
+label / local SDA_B at 167.64,135.89 net /SDA_B
+label / local SDA_B at 205.74,83.82 net /SDA_B
+label / local SDA_B_FAR at 30.48,186.69 net /SDA_B_FAR
+label / local SDA_B_FAR at 68.58,139.7 net /SDA_B_FAR
+label / local SDA_B_FAR at 205.74,86.36 net /SDA_B_FAR
+label / local SDA_C at 76.2,237.49 net /SDA_C
+label / local SDA_C at 114.3,185.42 net /SDA_C
+label / local SDA_C at 160.02,190.5 net /SDA_C
+label / local SDA_C_FAR at 114.3,187.96 net /SDA_C_FAR
+label / local SDA_C_FAR at 167.64,237.49 net /SDA_C_FAR
+label / local SDA_C_FAR at 205.74,190.5 net /SDA_C_FAR
+label / local SDA_D at 22.86,342.9 net /SDA_D
+label / local SDA_D at 167.64,339.09 net /SDA_D
+label / local SDA_D at 205.74,287.02 net /SDA_D
+label / local SDA_D_FAR at 30.48,389.89 net /SDA_D_FAR
+label / local SDA_D_FAR at 68.58,342.9 net /SDA_D_FAR
+label / local SDA_D_FAR at 205.74,289.56 net /SDA_D_FAR
+label / power +3V3 at 22.86,132.08 net +3V3
+label / power +3V3 at 22.86,335.28 net +3V3
+label / power +3V3 at 30.48,77.47 net +3V3
+label / power +3V3 at 30.48,179.07 net +3V3
+label / power +3V3 at 30.48,229.87 net +3V3
+label / power +3V3 at 30.48,280.67 net +3V3
+label / power +3V3 at 30.48,382.27 net +3V3
+label / power +3V3 at 68.58,132.08 net +3V3
+label / power +3V3 at 68.58,335.28 net +3V3
+label / power +3V3 at 76.2,77.47 net +3V3
+label / power +3V3 at 76.2,229.87 net +3V3
+label / power +3V3 at 114.3,30.48 net +3V3
+label / power +3V3 at 114.3,289.56 net +3V3
+label / power +3V3 at 121.92,77.47 net +3V3
+label / power +3V3 at 121.92,128.27 net +3V3
+label / power +3V3 at 121.92,229.87 net +3V3
+label / power +3V3 at 121.92,331.47 net +3V3
+label / power +3V3 at 160.02,30.48 net +3V3
+label / power +3V3 at 160.02,182.88 net +3V3
+label / power +3V3 at 167.64,128.27 net +3V3
+label / power +3V3 at 167.64,229.87 net +3V3
+label / power +3V3 at 167.64,331.47 net +3V3
+label / power +3V3 at 205.74,182.88 net +3V3
+label / power +3V3 at 213.36,26.67 net +3V3
+label / power +3V3 at 213.36,128.27 net +3V3
+label / power +3V3 at 213.36,331.47 net +3V3
+label / power +5V at 68.58,182.88 net +5V
+label / power +5V at 114.3,182.88 net +5V
+label / power +5V at 114.3,292.1 net +5V
+label / power GND at 22.86,134.62 net GND
+label / power GND at 22.86,337.82 net GND
+label / power GND at 68.58,134.62 net GND
+label / power GND at 68.58,337.82 net GND
+label / power GND at 76.2,288.29 net GND
+label / power GND at 114.3,33.02 net GND
+label / power GND at 114.3,294.64 net GND
+label / power GND at 160.02,33.02 net GND
+label / power GND at 160.02,185.42 net GND
+label / power GND at 160.02,284.48 net GND
+label / power GND at 205.74,185.42 net GND
+label / power GND at 205.74,236.22 net GND
+label / power GND at 205.74,284.48 net GND
+net +3V3 class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net +5V kind power
+net /CTL_A class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /CTL_A kind named
+net /EN_B class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /EN_B kind named
+net /OFF_A class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /OFF_A kind named
+net /SCL_A class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SCL_A kind named
+net /SCL_A_FAR class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SCL_A_FAR kind named
+net /SCL_B class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SCL_B kind named
+net /SCL_B_FAR class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SCL_B_FAR kind named
+net /SCL_C class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SCL_C kind named
+net /SCL_C_FAR class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SCL_C_FAR kind named
+net /SCL_D class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SCL_D kind named
+net /SCL_D_FAR class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SCL_D_FAR kind named
+net /SDA_A class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SDA_A kind named
+net /SDA_A_FAR class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SDA_A_FAR kind named
+net /SDA_B class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SDA_B kind named
+net /SDA_B_FAR class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SDA_B_FAR kind named
+net /SDA_C class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SDA_C kind named
+net /SDA_C_FAR class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SDA_C_FAR kind named
+net /SDA_D class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SDA_D kind named
+net /SDA_D_FAR class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net /SDA_D_FAR kind named
+net GND class = Default @ sch lvl-9_line_switches.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = Conn_01x05 @ sch lvl-9_line_switches.kicad_sch
+part J1 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part J1 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part J1 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part J1 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J1 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000203 line 580 at 121.92,284.48 rot 0
+part J1 value = text Conn_01x05 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part Q1 field Value = AO3401A @ sch lvl-9_line_switches.kicad_sch
+part Q1 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part Q1 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part Q1 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part Q1 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q1 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000001 line 98 at 30.48,30.48 rot 0
+part Q1 value = text AO3401A @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part Q2 field Value = AO3401A @ sch lvl-9_line_switches.kicad_sch
+part Q2 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part Q2 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part Q2 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part Q2 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q2 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000008 line 110 at 76.2,30.48 rot 0
+part Q2 value = text AO3401A @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part Q3 field Value = 2N7002 @ sch lvl-9_line_switches.kicad_sch
+part Q3 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part Q3 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part Q3 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part Q3 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q3 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000183 line 530 at 213.36,233.68 rot 0
+part Q3 value = text 2N7002 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part Q4 field Value = 2N7002 @ sch lvl-9_line_switches.kicad_sch
+part Q4 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part Q4 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part Q4 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part Q4 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q4 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000061 line 238 at 167.64,81.28 rot 0
+part Q4 value = text 2N7002 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part Q5 field Value = 2N7002 @ sch lvl-9_line_switches.kicad_sch
+part Q5 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part Q5 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part Q5 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part Q5 lib Transistor_FET:2N7002 sheet / symbol Transistor_FET:2N7002
+part Q5 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000068 line 250 at 213.36,81.28 rot 0
+part Q5 value = text 2N7002 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part Q6 field Value = AO3401A @ sch lvl-9_line_switches.kicad_sch
+part Q6 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part Q6 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part Q6 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part Q6 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part Q6 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q6 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000121 line 378 at 76.2,182.88 rot 0
+part Q6 value = text AO3401A @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part Q7 field Value = AO3401A @ sch lvl-9_line_switches.kicad_sch
+part Q7 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part Q7 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part Q7 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part Q7 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part Q7 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q7 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000129 line 396 at 121.92,182.88 rot 0
+part Q7 value = text AO3401A @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part Q8 field Value = AO3401A @ sch lvl-9_line_switches.kicad_sch
+part Q8 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part Q8 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part Q8 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part Q8 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part Q8 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q8 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000217 line 614 at 167.64,284.48 rot 0
+part Q8 value = text AO3401A @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part Q9 field Value = AO3401A @ sch lvl-9_line_switches.kicad_sch
+part Q9 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part Q9 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part Q9 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part Q9 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part Q9 lib Transistor_FET:AO3401A sheet / symbol Transistor_FET:AO3401A
+part Q9 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000225 line 632 at 213.36,284.48 rot 0
+part Q9 value = text AO3401A @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R1 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R1 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R1 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R1 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000037 line 174 at 213.36,30.48 rot 0
+part R1 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R2 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R2 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R2 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R2 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000043 line 190 at 30.48,81.28 rot 0
+part R2 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R3 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R3 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R3 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R3 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R3 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000049 line 206 at 76.2,81.28 rot 0
+part R3 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R4 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R4 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R4 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R4 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R4 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000055 line 222 at 121.92,81.28 rot 0
+part R4 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R5 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R5 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R5 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R5 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R5 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000097 line 314 at 121.92,132.08 rot 0
+part R5 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R6 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R6 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R6 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R6 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R6 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000103 line 330 at 167.64,132.08 rot 0
+part R6 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R7 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R7 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R7 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R7 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R7 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000109 line 346 at 213.36,132.08 rot 0
+part R7 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R8 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R8 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R8 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R8 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R8 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000115 line 362 at 30.48,182.88 rot 0
+part R8 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R9 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R9 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R9 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R9 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R9 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000159 line 466 at 30.48,233.68 rot 0
+part R9 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R10 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R10 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R10 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R10 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R10 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000165 line 482 at 76.2,233.68 rot 0
+part R10 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R11 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R11 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R11 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R11 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R11 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000171 line 498 at 121.92,233.68 rot 0
+part R11 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R12 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R12 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R12 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R12 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R12 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000177 line 514 at 167.64,233.68 rot 0
+part R12 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R13 field Value = 10k @ sch lvl-9_line_switches.kicad_sch
+part R13 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R13 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R13 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R13 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R13 lib Device:R sheet / symbol Device:R
+part R13 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000191 line 548 at 30.48,284.48 rot 0
+part R13 value = text 10k @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R14 field Value = 10k @ sch lvl-9_line_switches.kicad_sch
+part R14 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R14 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R14 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R14 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R14 lib Device:R sheet / symbol Device:R
+part R14 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000197 line 564 at 76.2,284.48 rot 0
+part R14 value = text 10k @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R15 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R15 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R15 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R15 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R15 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R15 lib Device:R sheet / symbol Device:R
+part R15 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000255 line 702 at 121.92,335.28 rot 0
+part R15 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R16 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R16 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R16 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R16 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R16 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R16 lib Device:R sheet / symbol Device:R
+part R16 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000261 line 718 at 167.64,335.28 rot 0
+part R16 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R17 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R17 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R17 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R17 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R17 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R17 lib Device:R sheet / symbol Device:R
+part R17 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000267 line 734 at 213.36,335.28 rot 0
+part R17 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part R18 field Value = 4k7 @ sch lvl-9_line_switches.kicad_sch
+part R18 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part R18 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part R18 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part R18 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part R18 lib Device:R sheet / symbol Device:R
+part R18 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000273 line 750 at 30.48,386.08 rot 0
+part R18 value = text 4k7 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part U1 field Value = SHT40 @ sch lvl-9_line_switches.kicad_sch
+part U1 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part U1 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part U1 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part U1 lib Sensor:I2C_Sensor_Test sheet / symbol Sensor:I2C_Sensor_Test
+part U1 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000015 line 122 at 121.92,30.48 rot 0
+part U1 value = text SHT40 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part U2 field Value = SHT40 @ sch lvl-9_line_switches.kicad_sch
+part U2 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part U2 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part U2 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part U2 lib Sensor:I2C_Sensor_Test sheet / symbol Sensor:I2C_Sensor_Test
+part U2 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000026 line 148 at 167.64,30.48 rot 0
+part U2 value = text SHT40 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part U3 field Value = SHT40 @ sch lvl-9_line_switches.kicad_sch
+part U3 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part U3 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part U3 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part U3 lib Sensor:I2C_Sensor_Test sheet / symbol Sensor:I2C_Sensor_Test
+part U3 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000075 line 262 at 30.48,132.08 rot 0
+part U3 value = text SHT40 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part U4 field Value = SHT40 @ sch lvl-9_line_switches.kicad_sch
+part U4 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part U4 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part U4 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part U4 lib Sensor:I2C_Sensor_Test sheet / symbol Sensor:I2C_Sensor_Test
+part U4 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000086 line 288 at 76.2,132.08 rot 0
+part U4 value = text SHT40 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part U5 field Value = SHT40 @ sch lvl-9_line_switches.kicad_sch
+part U5 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part U5 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part U5 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part U5 lib Sensor:I2C_Sensor_Test sheet / symbol Sensor:I2C_Sensor_Test
+part U5 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000137 line 414 at 167.64,182.88 rot 0
+part U5 value = text SHT40 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part U6 field Value = SHT40 @ sch lvl-9_line_switches.kicad_sch
+part U6 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part U6 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part U6 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part U6 lib Sensor:I2C_Sensor_Test sheet / symbol Sensor:I2C_Sensor_Test
+part U6 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000148 line 440 at 213.36,182.88 rot 0
+part U6 value = text SHT40 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part U7 field Value = SHT40 @ sch lvl-9_line_switches.kicad_sch
+part U7 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part U7 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part U7 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part U7 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part U7 lib Sensor:I2C_Sensor_Test sheet / symbol Sensor:I2C_Sensor_Test
+part U7 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000233 line 650 at 30.48,335.28 rot 0
+part U7 value = text SHT40 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+part U8 field Value = SHT40 @ sch lvl-9_line_switches.kicad_sch
+part U8 flag dnp = no @ sch lvl-9_line_switches.kicad_sch
+part U8 flag exclude_from_sim = no @ sch lvl-9_line_switches.kicad_sch
+part U8 flag in_bom = yes @ sch lvl-9_line_switches.kicad_sch
+part U8 flag on_board = yes @ sch lvl-9_line_switches.kicad_sch
+part U8 lib Sensor:I2C_Sensor_Test sheet / symbol Sensor:I2C_Sensor_Test
+part U8 unit 1 sheet / uuid 12090002-0000-4000-8000-000000000244 line 676 at 76.2,335.28 rot 0
+part U8 value = text SHT40 @ sch lvl-9_line_switches.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net /CTL_A
+pin J1 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /EN_B
+pin J1 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin J1 3 name Pin_3 unit 1 net +3V3
+pin J1 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin J1 4 name Pin_4 unit 1 net +5V
+pin J1 4 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin J1 5 name Pin_5 unit 1 net GND
+pin J1 5 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q1 1 name G unit 1 net /OFF_A
+pin Q1 1 type = input @ sch lvl-9_line_switches.kicad_sch
+pin Q1 2 name S unit 1 net /SCL_A
+pin Q1 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q1 3 name D unit 1 net /SCL_A_FAR
+pin Q1 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q2 1 name G unit 1 net /OFF_A
+pin Q2 1 type = input @ sch lvl-9_line_switches.kicad_sch
+pin Q2 2 name S unit 1 net /SDA_A
+pin Q2 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q2 3 name D unit 1 net /SDA_A_FAR
+pin Q2 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q3 1 name G unit 1 net /CTL_A
+pin Q3 1 type = input @ sch lvl-9_line_switches.kicad_sch
+pin Q3 2 name S unit 1 net GND
+pin Q3 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q3 3 name D unit 1 net /OFF_A
+pin Q3 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q4 1 name G unit 1 net /EN_B
+pin Q4 1 type = input @ sch lvl-9_line_switches.kicad_sch
+pin Q4 2 name S unit 1 net /SCL_B
+pin Q4 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q4 3 name D unit 1 net /SCL_B_FAR
+pin Q4 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q5 1 name G unit 1 net /EN_B
+pin Q5 1 type = input @ sch lvl-9_line_switches.kicad_sch
+pin Q5 2 name S unit 1 net /SDA_B
+pin Q5 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q5 3 name D unit 1 net /SDA_B_FAR
+pin Q5 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q6 1 name G unit 1 net +5V
+pin Q6 1 type = input @ sch lvl-9_line_switches.kicad_sch
+pin Q6 2 name S unit 1 net /SCL_C
+pin Q6 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q6 3 name D unit 1 net /SCL_C_FAR
+pin Q6 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q7 1 name G unit 1 net +5V
+pin Q7 1 type = input @ sch lvl-9_line_switches.kicad_sch
+pin Q7 2 name S unit 1 net /SDA_C
+pin Q7 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q7 3 name D unit 1 net /SDA_C_FAR
+pin Q7 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q8 1 name G unit 1 net GND
+pin Q8 1 type = input @ sch lvl-9_line_switches.kicad_sch
+pin Q8 2 name S unit 1 net /SCL_D
+pin Q8 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q8 3 name D unit 1 net /SCL_D_FAR
+pin Q8 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q9 1 name G unit 1 net GND
+pin Q9 1 type = input @ sch lvl-9_line_switches.kicad_sch
+pin Q9 2 name S unit 1 net /SDA_D
+pin Q9 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin Q9 3 name D unit 1 net /SDA_D_FAR
+pin Q9 3 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R1 2 name "" unit 1 net /SCL_A
+pin R1 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R2 2 name "" unit 1 net /SDA_A
+pin R2 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R3 2 name "" unit 1 net /SCL_A_FAR
+pin R3 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R4 2 name "" unit 1 net /SDA_A_FAR
+pin R4 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R5 1 name "" unit 1 net +3V3
+pin R5 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R5 2 name "" unit 1 net /SCL_B
+pin R5 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R6 1 name "" unit 1 net +3V3
+pin R6 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R6 2 name "" unit 1 net /SDA_B
+pin R6 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R7 1 name "" unit 1 net +3V3
+pin R7 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R7 2 name "" unit 1 net /SCL_B_FAR
+pin R7 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R8 1 name "" unit 1 net +3V3
+pin R8 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R8 2 name "" unit 1 net /SDA_B_FAR
+pin R8 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R9 1 name "" unit 1 net +3V3
+pin R9 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R9 2 name "" unit 1 net /SCL_C
+pin R9 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R10 1 name "" unit 1 net +3V3
+pin R10 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R10 2 name "" unit 1 net /SDA_C
+pin R10 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R11 1 name "" unit 1 net +3V3
+pin R11 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R11 2 name "" unit 1 net /SCL_C_FAR
+pin R11 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R12 1 name "" unit 1 net +3V3
+pin R12 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R12 2 name "" unit 1 net /SDA_C_FAR
+pin R12 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R13 1 name "" unit 1 net +3V3
+pin R13 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R13 2 name "" unit 1 net /OFF_A
+pin R13 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R14 1 name "" unit 1 net /CTL_A
+pin R14 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R14 2 name "" unit 1 net GND
+pin R14 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R15 1 name "" unit 1 net +3V3
+pin R15 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R15 2 name "" unit 1 net /SCL_D
+pin R15 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R16 1 name "" unit 1 net +3V3
+pin R16 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R16 2 name "" unit 1 net /SDA_D
+pin R16 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R17 1 name "" unit 1 net +3V3
+pin R17 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R17 2 name "" unit 1 net /SCL_D_FAR
+pin R17 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R18 1 name "" unit 1 net +3V3
+pin R18 1 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin R18 2 name "" unit 1 net /SDA_D_FAR
+pin R18 2 type = passive @ sch lvl-9_line_switches.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U1 3 name SCL unit 1 net /SCL_A
+pin U1 3 type = input @ sch lvl-9_line_switches.kicad_sch
+pin U1 4 name SDA unit 1 net /SDA_A
+pin U1 4 type = bidirectional @ sch lvl-9_line_switches.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3
+pin U2 1 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U2 3 name SCL unit 1 net /SCL_A_FAR
+pin U2 3 type = input @ sch lvl-9_line_switches.kicad_sch
+pin U2 4 name SDA unit 1 net /SDA_A_FAR
+pin U2 4 type = bidirectional @ sch lvl-9_line_switches.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U3 3 name SCL unit 1 net /SCL_B
+pin U3 3 type = input @ sch lvl-9_line_switches.kicad_sch
+pin U3 4 name SDA unit 1 net /SDA_B
+pin U3 4 type = bidirectional @ sch lvl-9_line_switches.kicad_sch
+pin U4 1 name VDD unit 1 net +3V3
+pin U4 1 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U4 3 name SCL unit 1 net /SCL_B_FAR
+pin U4 3 type = input @ sch lvl-9_line_switches.kicad_sch
+pin U4 4 name SDA unit 1 net /SDA_B_FAR
+pin U4 4 type = bidirectional @ sch lvl-9_line_switches.kicad_sch
+pin U5 1 name VDD unit 1 net +3V3
+pin U5 1 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U5 3 name SCL unit 1 net /SCL_C
+pin U5 3 type = input @ sch lvl-9_line_switches.kicad_sch
+pin U5 4 name SDA unit 1 net /SDA_C
+pin U5 4 type = bidirectional @ sch lvl-9_line_switches.kicad_sch
+pin U6 1 name VDD unit 1 net +3V3
+pin U6 1 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U6 3 name SCL unit 1 net /SCL_C_FAR
+pin U6 3 type = input @ sch lvl-9_line_switches.kicad_sch
+pin U6 4 name SDA unit 1 net /SDA_C_FAR
+pin U6 4 type = bidirectional @ sch lvl-9_line_switches.kicad_sch
+pin U7 1 name VDD unit 1 net +3V3
+pin U7 1 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U7 3 name SCL unit 1 net /SCL_D
+pin U7 3 type = input @ sch lvl-9_line_switches.kicad_sch
+pin U7 4 name SDA unit 1 net /SDA_D
+pin U7 4 type = bidirectional @ sch lvl-9_line_switches.kicad_sch
+pin U8 1 name VDD unit 1 net +3V3
+pin U8 1 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U8 2 name GND unit 1 net GND
+pin U8 2 type = power_in @ sch lvl-9_line_switches.kicad_sch
+pin U8 3 name SCL unit 1 net /SCL_D_FAR
+pin U8 3 type = input @ sch lvl-9_line_switches.kicad_sch
+pin U8 4 name SDA unit 1 net /SDA_D_FAR
+pin U8 4 type = bidirectional @ sch lvl-9_line_switches.kicad_sch
+sheet / name "" file lvl-9_line_switches.kicad_sch uuid /
+source file lvl-9_line_switches.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x05 description "Fixture Conn_01x05"
+symbol Connector_Generic:Conn_01x05 field Description "Fixture Conn_01x05"
+symbol Connector_Generic:Conn_01x05 field Reference J
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 4549566d1efd4f4c
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Sensor:I2C_Sensor_Test description "I2C humidity sensor"
+symbol Sensor:I2C_Sensor_Test field Description "I2C humidity sensor"
+symbol Sensor:I2C_Sensor_Test field Reference U
+symbol Sensor:I2C_Sensor_Test field Value I2C_Sensor_Test
+symbol Sensor:I2C_Sensor_Test hash 2cc8363f985489ab
+symbol Sensor:I2C_Sensor_Test pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Sensor:I2C_Sensor_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Sensor:I2C_Sensor_Test pin 3 unit 1 body 1 name SCL type input style line
+symbol Sensor:I2C_Sensor_Test pin 4 unit 1 body 1 name SDA type bidirectional style line
+symbol Sensor:I2C_Sensor_Test units 1
+symbol Transistor_FET:2N7002 description "N-Channel MOSFET"
+symbol Transistor_FET:2N7002 field Description "N-Channel MOSFET"
+symbol Transistor_FET:2N7002 field Reference Q
+symbol Transistor_FET:2N7002 field Value 2N7002
+symbol Transistor_FET:2N7002 hash 0b195f5c7b3abb7f
+symbol Transistor_FET:2N7002 pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:2N7002 pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:2N7002 pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:2N7002 units 1
+symbol Transistor_FET:AO3401A description "P-Channel MOSFET"
+symbol Transistor_FET:AO3401A field Description "P-Channel MOSFET"
+symbol Transistor_FET:AO3401A field Reference Q
+symbol Transistor_FET:AO3401A field Value AO3401A
+symbol Transistor_FET:AO3401A hash e18d2c7f6902670d
+symbol Transistor_FET:AO3401A pin 1 unit 1 body 1 name G type input style line
+symbol Transistor_FET:AO3401A pin 2 unit 1 body 1 name S type passive style line
+symbol Transistor_FET:AO3401A pin 3 unit 1 body 1 name D type passive style line
+symbol Transistor_FET:AO3401A units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

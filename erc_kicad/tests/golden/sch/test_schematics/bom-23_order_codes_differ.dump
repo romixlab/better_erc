@@ -15,6 +15,14 @@ net unconnected-(D4-A-Pad2) class = Default @ sch bom-23_order_codes_differ.kica
 net unconnected-(D4-A-Pad2) kind unconnected
 net unconnected-(D4-K-Pad1) class = Default @ sch bom-23_order_codes_differ.kicad_sch note "effective net class"
 net unconnected-(D4-K-Pad1) kind unconnected
+net unconnected-(D5-A1-Pad1) class = Default @ sch bom-23_order_codes_differ.kicad_sch note "effective net class"
+net unconnected-(D5-A1-Pad1) kind unconnected
+net unconnected-(D5-A2-Pad2) class = Default @ sch bom-23_order_codes_differ.kicad_sch note "effective net class"
+net unconnected-(D5-A2-Pad2) kind unconnected
+net unconnected-(D6-A1-Pad1) class = Default @ sch bom-23_order_codes_differ.kicad_sch note "effective net class"
+net unconnected-(D6-A1-Pad1) kind unconnected
+net unconnected-(D6-A2-Pad2) class = Default @ sch bom-23_order_codes_differ.kicad_sch note "effective net class"
+net unconnected-(D6-A2-Pad2) kind unconnected
 net unconnected-(U1-EN-Pad3) class = Default @ sch bom-23_order_codes_differ.kicad_sch note "effective net class"
 net unconnected-(U1-EN-Pad3) kind unconnected
 net unconnected-(U1-GND-Pad2) class = Default @ sch bom-23_order_codes_differ.kicad_sch note "effective net class"
@@ -135,6 +143,26 @@ part D4 flag on_board = yes @ sch bom-23_order_codes_differ.kicad_sch
 part D4 lib Fixture:ZENER sheet / symbol Fixture:ZENER
 part D4 unit 1 sheet / uuid b0230000-0000-4000-8000-000000000037 line 149 at 203.2,101.6 rot 0
 part D4 value = qty 5.6 V @ sch bom-23_order_codes_differ.kicad_sch note "from the Value field"
+part D5 field Mpn1 = SMAJ58CA @ sch bom-23_order_codes_differ.kicad_sch
+part D5 field Mpn2 = SMAJ36CA @ sch bom-23_order_codes_differ.kicad_sch
+part D5 field Value = "high: SMAJ58CA; low: SMAJ36CA" @ sch bom-23_order_codes_differ.kicad_sch
+part D5 flag dnp = no @ sch bom-23_order_codes_differ.kicad_sch
+part D5 flag exclude_from_sim = no @ sch bom-23_order_codes_differ.kicad_sch
+part D5 flag in_bom = yes @ sch bom-23_order_codes_differ.kicad_sch
+part D5 flag on_board = yes @ sch bom-23_order_codes_differ.kicad_sch
+part D5 lib Fixture:TVS sheet / symbol Fixture:TVS
+part D5 unit 1 sheet / uuid b0230001-0000-4000-8000-000000000000 line 195 at 50.8,203.2 rot 0
+part D5 value = text "high: SMAJ58CA; low: SMAJ36CA" @ sch bom-23_order_codes_differ.kicad_sch note "from the Value field"
+part D6 field Mpn1 = SMAJ58CA @ sch bom-23_order_codes_differ.kicad_sch
+part D6 field Mpn2 = SMAJ36CA @ sch bom-23_order_codes_differ.kicad_sch
+part D6 field Value = "SMAJ58CA, SMAJ36CA" @ sch bom-23_order_codes_differ.kicad_sch
+part D6 flag dnp = no @ sch bom-23_order_codes_differ.kicad_sch
+part D6 flag exclude_from_sim = no @ sch bom-23_order_codes_differ.kicad_sch
+part D6 flag in_bom = yes @ sch bom-23_order_codes_differ.kicad_sch
+part D6 flag on_board = yes @ sch bom-23_order_codes_differ.kicad_sch
+part D6 lib Fixture:TVS sheet / symbol Fixture:TVS
+part D6 unit 1 sheet / uuid b0230100-0000-4000-8000-000000000000 line 207 at 101.6,203.2 rot 0
+part D6 value = text "SMAJ58CA, SMAJ36CA" @ sch bom-23_order_codes_differ.kicad_sch note "from the Value field"
 part U1 field Footprint = Package_TO_SOT_SMD:SOT-23-5 @ sch bom-23_order_codes_differ.kicad_sch
 part U1 field Mpn1 = TLV70233DBVR @ sch bom-23_order_codes_differ.kicad_sch
 part U1 field Mpn2 = TLV70218DBVR @ sch bom-23_order_codes_differ.kicad_sch
@@ -227,6 +255,14 @@ pin D4 1 name K unit 1 net unconnected-(D4-K-Pad1)
 pin D4 1 type = passive @ sch bom-23_order_codes_differ.kicad_sch
 pin D4 2 name A unit 1 net unconnected-(D4-A-Pad2)
 pin D4 2 type = passive @ sch bom-23_order_codes_differ.kicad_sch
+pin D5 1 name A1 unit 1 net unconnected-(D5-A1-Pad1)
+pin D5 1 type = passive @ sch bom-23_order_codes_differ.kicad_sch
+pin D5 2 name A2 unit 1 net unconnected-(D5-A2-Pad2)
+pin D5 2 type = passive @ sch bom-23_order_codes_differ.kicad_sch
+pin D6 1 name A1 unit 1 net unconnected-(D6-A1-Pad1)
+pin D6 1 type = passive @ sch bom-23_order_codes_differ.kicad_sch
+pin D6 2 name A2 unit 1 net unconnected-(D6-A2-Pad2)
+pin D6 2 type = passive @ sch bom-23_order_codes_differ.kicad_sch
 pin U1 1 name IN unit 1 net unconnected-(U1-IN-Pad1)
 pin U1 1 type = power_in @ sch bom-23_order_codes_differ.kicad_sch
 pin U1 2 name GND unit 1 net unconnected-(U1-GND-Pad2)
