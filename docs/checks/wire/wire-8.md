@@ -18,7 +18,7 @@
 
 **Example.** The second VDD pin of an MCU in LQFP48, placed at the far side of a large symbol and never wired: the pin is open, there is no flag, and the core runs from one supply pin until it browns out under load.
 
-**How to check.** Pins on auto-named nets that reach no other pin, without a flag. Pins stacked at one point of the symbol count as one pin. Pins of type "unconnected" and "free" leave nothing to decide and are left out.
+**How to check.** Pins on auto-named nets that reach no other pin, without a flag. Pins stacked at one point of the symbol count as one pin. Pins of type "unconnected" and "free", and pins named `NC`, `N.C.` or `DNC`, leave nothing to decide and are left out. On a switch or relay with a `COM` or `NO` pin, `NC` is a contact and is reported.
 
 Neighbouring checks own the rest: an open input is `IO-1`, which reports it as floating; a pin alone on a named net is `WIRE-1`; the pins of a unit never placed are `LIB-14`. `TEST-1` lists the open pins of ICs as places no test point can reach; on the pins this check reports, its finding folds into this one. A flag settles all of them but `LIB-14`.
 
