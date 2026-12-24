@@ -123,7 +123,7 @@ mod tests {
         assert_eq!(supplies("VBR_P", "VBR_N"), [other]);
         assert_eq!(
             supplies("VBR", "VBR_N"),
-            ["NAME-11:net VBR_N|pin U1.4", other]
+            [other, "NAME-11:net VBR_N|pin U1.4"]
         );
     }
 }

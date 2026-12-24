@@ -197,12 +197,14 @@ mod tests {
         let sheet = include_str!(
             "../../../test_schematics/sources/wire-14_ground_pin_not_ground.kicad_sch"
         );
+        // Renames the input of the inverting buck U3 too, which then no longer reads as one
         let sheet = sheet.replace("(name \"VIN\"", "(name \"GND\"");
         let found = crate::testing::fingerprints_of(&super::Wire14, &sheet);
         assert_eq!(
             found,
             [
                 "WIRE-14:net +5V|part U1|part U2|part U3|pin U1.3|pin U2.3|pin U3.1",
+                "WIRE-14:net -12V|part U3|pin U3.2",
                 "WIRE-14:net /SW|part U1|pin U1.2",
             ]
         );
