@@ -56,7 +56,7 @@ impl Overlay for Changes {
             return Vec::new();
         };
         let gone = faint(&marks.gone, &scene.inks);
-        let marks = marks.changes.iter().flat_map(|c| mark(c, &scene.inks));
+        let marks = marks_of(&marks.changes, &scene.inks);
         gone.into_iter().chain(marks).collect()
     }
 }
@@ -79,42 +79,85 @@ fn faint(gone: &SheetGeometry, inks: &Inks) -> Option<Item> {
     }))
 }
 
-/// The frames and lines of a change, with a sign at each frame, else one at its longest line
-fn mark(change: &Change, inks: &Inks) -> Vec<Item> {
-    let ink = match change.kind {
-        Kind::New => inks.added,
-        Kind::Changed => inks.changed,
-        Kind::Gone => inks.gone,
-    };
+/// The frames and lines of the changes. A change has a sign at each of its frames, else one beside its longest line.
+/// The signs are over all lines.
+fn marks_of(changes: &[Change], inks: &Inks) -> Vec<Item> {
     let mut items = Vec::new();
     let mut signs = Vec::new();
-    let mut longest: Option<Segment> = None;
-    for place in &change.places {
-        match place {
-            Place::Around(r) => {
-                let r = boxed(*r).inflate(AROUND, AROUND);
-                let line = line(change.kind, AROUND / 2.0, FRAME);
-                items.push(Item::stroke(rounded(r), line, paint(ink)));
-                // The marks of findings are at the other corner
-                signs.push(r.origin());
-            }
-            Place::Along(piece) => {
-                let ink = paint(ink.gamma_multiply(OVER));
-                let along = polyline(&[piece.a, piece.b]);
-                items.push(Item::stroke(along, line(change.kind, ALONG, STUB), ink));
-                if longest.is_none_or(|l| l.len() < piece.len()) {
-                    longest = Some(*piece);
+    // What the sign of a line must not cover
+    let mut taken = Vec::new();
+    let mut lines = Vec::new();
+    for change in changes {
+        let mut is_framed = false;
+        let mut longest: Option<Segment> = None;
+        for place in &change.places {
+            match place {
+                Place::Around(r) => {
+                    let r = boxed(*r).inflate(AROUND, AROUND);
+                    let line = line(change.kind, AROUND / 2.0, FRAME);
+                    let ink = paint(ink(change.kind, inks));
+                    items.push(Item::stroke(rounded(r), line, ink));
+                    // The marks of findings are at the other corner. It stays out of the box, or it would cover the
+                    // first letter of a label.
+                    let at = r.origin() + Vec2::new(1.0, 1.0) * (AROUND - SIGN);
+                    taken.extend([r, square(at)]);
+                    signs.push((change.kind, at));
+                    is_framed = true;
+                }
+                Place::Along(piece) => {
+                    let ink = paint(ink(change.kind, inks).gamma_multiply(OVER));
+                    let along = polyline(&[piece.a, piece.b]);
+                    items.push(Item::stroke(along, line(change.kind, ALONG, STUB), ink));
+                    if longest.is_none_or(|l| l.len() < piece.len()) {
+                        longest = Some(*piece);
+                    }
                 }
             }
         }
+        lines.extend(longest.filter(|_| !is_framed).map(|l| (change.kind, l)));
     }
-    if let Some(piece) = longest.filter(|_| signs.is_empty()) {
-        // Beside the line, away from a finding's mark
-        signs.push(point(piece.a).midpoint(point(piece.b)) + Vec2::new(-SIGN, SIGN));
+    for (kind, line) in lines {
+        let at = beside(line, &taken);
+        taken.push(square(at));
+        signs.push((kind, at));
     }
     let signs = signs.into_iter();
-    items.extend(signs.flat_map(|at| sign(change.kind, at, (ink, inks.paper))));
+    items.extend(signs.flat_map(|(kind, at)| sign(kind, at, (ink(kind, inks), inks.paper))));
     items
+}
+
+fn ink(kind: Kind, inks: &Inks) -> Color32 {
+    match kind {
+        Kind::New => inks.added,
+        Kind::Changed => inks.changed,
+        Kind::Gone => inks.gone,
+    }
+}
+
+/// The middle of a sign beside a line: left of it or below, near its middle, or the next such place that is free
+fn beside(line: Segment, taken: &[Rect]) -> Point {
+    let (a, b) = (point(line.a), point(line.b));
+    let off = if line.a.y == line.b.y {
+        Vec2::new(0.0, SIGN + ALONG / 2.0)
+    } else {
+        Vec2::new(-SIGN - ALONG / 2.0, 0.0)
+    };
+    let places = [0.5, 0.25, 0.75].map(|part| a.lerp(b, part));
+    let mut free = places.into_iter().flat_map(|at| [at + off, at - off]);
+    let is_free = |at: &Point| {
+        let own = square(*at);
+        !taken.iter().any(|t| {
+            let common = own.intersect(*t);
+            common.width() > 0.0 && common.height() > 0.0
+        })
+    };
+    // On a sheet so full that no place is free a sign over another is better than none
+    free.find(is_free).unwrap_or(places[0] + off)
+}
+
+/// The ground of a sign
+fn square(centre: Point) -> Rect {
+    Rect::from_center_size(centre, (2.0 * SIGN, 2.0 * SIGN))
 }
 
 fn line(kind: Kind, width: f64, [changed, gone]: Dashes) -> Stroke {
@@ -129,7 +172,6 @@ fn line(kind: Kind, width: f64, [changed, gone]: Dashes) -> Stroke {
 /// A filled square with the sign of a kind in the paper's colour
 fn sign(kind: Kind, centre: Point, (ink, paper): (Color32, Color32)) -> Vec<Item> {
     let at = |x: f64, y: f64| centre + Vec2::new(x, y) * SIGN;
-    let square = Rect::from_center_size(centre, (2.0 * SIGN, 2.0 * SIGN));
     let mut path = BezPath::new();
     let mut draw = |points: &[Point]| {
         path.move_to(points[0]);
@@ -147,7 +189,7 @@ fn sign(kind: Kind, centre: Point, (ink, paper): (Color32, Color32)) -> Vec<Item
         Kind::Gone => draw(&across),
     }
     vec![
-        Item::fill(square, paint(ink)),
+        Item::fill(square(centre), paint(ink)),
         Item::stroke(path, Stroke::new(0.25 * SIGN), paint(paper)),
     ]
 }
@@ -155,9 +197,13 @@ fn sign(kind: Kind, centre: Point, (ink, paper): (Color32, Color32)) -> Vec<Item
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::views::sheets::support::inks;
+    use crate::views::sheets::changes::since;
+    use crate::views::sheets::support::{inks, of_sheet};
     use better_erc::model::Pt;
     use better_erc::model::geometry::Rect as Frame;
+    use paint_list::{Layer, View};
+    use paint_vello::Cpu;
+    use std::path::Path;
 
     fn change(kind: Kind, places: Vec<Place>) -> Change {
         Change {
@@ -173,7 +219,7 @@ mod tests {
     fn look(kind: Kind) -> (Vec<f64>, usize) {
         let frame = Frame::of(Pt::new(0, 0), Pt::new(5_000_000, 5_000_000));
         let change = change(kind, vec![Place::Around(frame)]);
-        let items = mark(&change, &inks(egui::Theme::Dark));
+        let items = marks_of(&[change], &inks(egui::Theme::Dark));
         let strokes: Vec<_> = items
             .iter()
             .filter_map(|i| match i.op() {
@@ -194,12 +240,57 @@ mod tests {
         assert!(new.1 != gone.1 && changed.1 != gone.1);
     }
 
+    /// A value, a pin and a net class that changed, a part with its wires that is new and one that is gone, beside a
+    /// part that is as it was
+    #[test]
+    fn the_marks_of_each_kind_in_both_themes() {
+        let fixtures = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/sheet_changes");
+        let was = Path::new(fixtures).join("was.kicad_sch");
+        let (drawing, marks) = of_sheet(&format!("{fixtures}/now"), "now", |on, sheet| {
+            (on.sheet(sheet).unwrap(), since(on, sheet, was))
+        });
+        let mut names: Vec<_> = marks.changes.iter().map(Change::title).collect();
+        names.sort_unstable();
+        let expected = [
+            "Changed: R2",
+            "Changed: U1",
+            "Changed: label VAL_B",
+            "Changed: net /CLK",
+            "Gone: R4",
+            "Gone: label OLD_A",
+            "Gone: label OLD_B",
+            "Gone: wire of /OLD_A",
+            "Gone: wire of /OLD_B",
+            "New: R3",
+            "New: label NEW_A",
+            "New: label NEW_B",
+            "New: wire of /NEW_A",
+            "New: wire of /NEW_B",
+        ];
+        assert_eq!(names, expected);
+        for theme in [egui::Theme::Dark, egui::Theme::Light] {
+            let scene = SheetScene::new(drawing.clone(), inks(theme));
+            let over = Layer::new(Changes::build(&Key(Some(Arc::clone(&marks))), &scene));
+            let shown = scene.bounds();
+            let size = (1430, 1100);
+            let to_px = Affine::scale(f64::from(size.0) / shown.width())
+                * Affine::translate(-shown.origin().to_vec2());
+            let view = View::new(size, to_px);
+            let ground = paint(scene.inks.ground);
+            let drawn = Cpu::new().picture(&view, ground, &[&scene.picture, &over]);
+            let pixels = drawn.unwrap().rgba;
+            let picture = image::RgbaImage::from_raw(size.0.into(), size.1.into(), pixels);
+            let name = format!("sheet_changes_{theme:?}").to_lowercase();
+            egui_kittest::image_snapshot(&picture.unwrap(), name);
+        }
+    }
+
     #[test]
     fn a_short_pin_shows_the_dashes_of_its_kind() {
         let stub = Segment::new(Pt::new(0, 0), Pt::new(1_270_000, 0));
         let gaps = |kind| {
-            let items = mark(
-                &change(kind, vec![Place::Along(stub)]),
+            let items = marks_of(
+                &[change(kind, vec![Place::Along(stub)])],
                 &inks(egui::Theme::Dark),
             );
             let Op::Stroke { stroke, .. } = items[0].op() else {
@@ -215,10 +306,24 @@ mod tests {
     }
 
     #[test]
+    fn the_sign_of_a_line_leaves_the_other_marks_free() {
+        let line = Segment::new(Pt::new(0, 0), Pt::new(0, 8_000_000));
+        let first = beside(line, &[]);
+        assert_eq!(first, Point::new(-SIGN - ALONG / 2.0, 4_000_000.0));
+        let far = square(Point::new(20_000_000.0, 0.0));
+        assert_eq!(beside(line, &[far]), first);
+        let moved = beside(line, &[square(first)]);
+        assert_eq!(moved, Point::new(-first.x, first.y));
+        // No place is free
+        let all = Rect::new(-1e9, -1e9, 1e9, 1e9);
+        assert_eq!(beside(line, &[all]), first);
+    }
+
+    #[test]
     fn lines_get_one_sign_and_nothing_gone_draws_nothing() {
         let line = |x: i64| Place::Along(Segment::new(Pt::new(0, 0), Pt::new(x, 0)));
         let inks = inks(egui::Theme::Dark);
-        let items = mark(&change(Kind::New, vec![line(10), line(20)]), &inks);
+        let items = marks_of(&[change(Kind::New, vec![line(10), line(20)])], &inks);
         let fills = items.iter().filter(|i| matches!(i.op(), Op::Fill { .. }));
         assert_eq!(fills.count(), 1);
         assert!(faint(&SheetGeometry::default(), &inks).is_none());

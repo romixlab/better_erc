@@ -1,0 +1,10 @@
+{
+  "meta": { "version": 3 },
+  "net_settings": {
+    "classes": [
+      { "name": "Default", "priority": 2147483647 },
+      { "name": "Fast", "priority": 0 }
+    ],
+    "netclass_patterns": [{ "netclass": "Fast", "pattern": "/CLK" }]
+  }
+}
