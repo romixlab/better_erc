@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="266.58mm" height="17.01mm" viewBox="3365 4195 26658 1701" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A;text-anchor:end}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}.f{fill:#1A1A1A}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-44" y="63" class="b">A</text>
+<text x="55" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">Pin_1</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="c">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="f">Pin_2</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="d">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M19558 5334v127M4572 5334h-254m10414 0v127M9398 5334h-254m20066 0v127M24384 5334v127"/>
+<use href="#a" x="19558" y="4826"/>
+<use href="#b" x="4572" y="4826"/>
+<use href="#c" x="4572" y="5080"/>
+<use href="#a" x="14732" y="4826"/>
+<use href="#b" x="9398" y="4826"/>
+<use href="#c" x="9398" y="5080"/>
+<use href="#d" x="29210" y="4826"/>
+<use href="#d" x="24384" y="4826"/>
+<g transform="scale(1.15 1)">
+<text x="17231" y="5044" class="d">JP2</text>
+<text x="17983" y="5244" textLength="1822" lengthAdjust="spacingAndGlyphs" class="e">SolderJumper_2_Open</text>
+<text x="4020" y="5398" class="f">Pin_3</text>
+<text x="3865" y="5298" class="c">3</text>
+<text x="4587" y="5044" class="d">J1</text>
+<text x="4742" y="5244" class="e">CAN A</text>
+<text x="13035" y="5044" class="d">JP1</text>
+<text x="13895" y="5244" textLength="2037" lengthAdjust="spacingAndGlyphs" class="e">SolderJumper_2_Bridged</text>
+<text x="8217" y="5398" class="f">Pin_3</text>
+<text x="8062" y="5298" class="c">3</text>
+<text x="8783" y="5044" class="d">J2</text>
+<text x="8946" y="5244" class="e">CAN B</text>
+<text x="25583" y="5044" class="d">C2</text>
+<text x="25624" y="5244" class="e">1nF</text>
+<text x="21386" y="5044" class="d">C1</text>
+<text x="21428" y="5244" class="e">1nF</text>
+<text x="21203" y="5490" class="d">GND_ISO</text>
+<text x="17007" y="5490" class="d">SHELL_B</text>
+<text x="17007" y="4728" textLength="1038" lengthAdjust="spacingAndGlyphs" class="d">CAN_SHLD_B</text>
+<text x="12810" y="4728" textLength="1022" lengthAdjust="spacingAndGlyphs" class="d">CAN_SHLD_A</text>
+<text x="12810" y="5490" class="d">SHELL_A</text>
+<text x="25400" y="4728" class="d">SHELL_B</text>
+<text x="7951" y="5363" textLength="1038" lengthAdjust="spacingAndGlyphs" class="d">CAN_SHLD_B</text>
+<text x="21203" y="4728" class="d">SHELL_A</text>
+<text x="25400" y="5490" class="d">GND_ISO</text>
+<text x="7951" y="5109" class="d">GND_ISO</text>
+<text x="7951" y="4855" class="d">CANH_B</text>
+<text x="3755" y="5363" textLength="1022" lengthAdjust="spacingAndGlyphs" class="d">CAN_SHLD_A</text>
+<text x="3755" y="5109" class="d">GND_ISO</text>
+<text x="3755" y="4855" class="d">CANH_A</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-4594" y="19622" class="f">B</text>
+<text x="-4694" y="19522" class="c">2</text>
+<text x="-4594" y="14796" class="f">B</text>
+<text x="-4694" y="14696" class="c">2</text>
+<text x="-4694" y="29174" class="c">2</text>
+<text x="-4694" y="24348" class="c">2</text>
+</g>
+</svg>
