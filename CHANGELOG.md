@@ -11,6 +11,21 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `CFG-13`: the project file states what a pin does, by reference or part number, over the automatic reading.
+- `RPT-2`, `RPT-8`, `RPT-10`: part files state supply current, op-amp offset and gain-bandwidth, and diode leakage.
+
+### Changed
+
+- `DIAG-5`: every check has a title of at most 60 characters that names the fault; its page holds the details.
+- `DRAW-56`: large sheets are checked much faster: 2000 symbols on one sheet take about 2 s.
+
+### Fixed
+
+- `TOOL-9`, `TOOL-13`, `TOOL-14`: `fp accept`, `place-fields`, and `fields sync` write nothing while KiCad has a file open.
+- `RAIL-26`: reports a non-synchronous buck wired as an inverting converter without a diode to its negative output.
+
 ## [0.23.0] - 2026-12-24
 
 ### Added
@@ -40,7 +55,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Changed
 
 - `VIEW-54`: building the app needs Rust 1.96; the `berc` command line tool still builds with 1.92.
-- `DRAW-56`: checks of large sheets are much faster: 2000 symbols on one sheet take about 2 s.
 
 ### Fixed
 
