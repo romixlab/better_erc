@@ -1,7 +1,7 @@
 //! What the pointer is on: lit over the sheet, and in words.
 
-use super::{App, PARTS, canvas, drawing, drawn, page, place, sheet, texts};
-use crate::support::{app, options, schematic, settle};
+use super::{App, PARTS, canvas, drawing, drawn, page, place, texts};
+use crate::support::{app, copy, options, schematic, settle};
 use better_erc::analysis::scene::ItemKind;
 use better_erc_app::views::{PartsView, SheetsView};
 use egui::{Pos2, vec2};
@@ -61,40 +61,34 @@ fn a_drag_closes_the_tooltip() {
 }
 
 #[test]
-fn a_part_that_is_off_or_in_doubt_says_why() {
-    // +1V8, which R3 is on, waits for an enable loop that never starts
-    const LOOPS: &str = "seq-2_enable_loops";
-    let is_said = |h: &App| {
-        let texts = texts(h);
-        let mut lines = texts.iter().filter(|t| t.starts_with("Off: "));
-        lines.any(|t| t.ends_with("which is off"))
+fn a_part_that_is_off_or_in_doubt_says_why_and_one_with_its_supply_nothing() {
+    // R501 is on VCC_3V3, Q504 on VCC_1V8
+    const SLEEP: &str =
+        "[power_states.sleep]\noff = [\"VCC_1V8\"]\nvoltages = { \"VCC_3V3\" = 3.3 }\n";
+    let mut h = page(copy(PARTS, "sheets-tooltip-power", SLEEP));
+    // What the tooltip of a part says, sorted
+    let said = |h: &mut App, part: &str| {
+        let corner = canvas(h, SHEET).left_bottom() + vec2(3.0, -3.0);
+        rest(h, corner);
+        let before = texts(h);
+        let at = place(h, SHEET, (ItemKind::Body, part));
+        rest(h, at);
+        let mut said = texts(h);
+        said.retain(|t| !before.contains(t));
+        said.sort();
+        said
     };
-    let mut h = page(schematic(LOOPS));
-    assert!(!is_said(&h), "only the tooltip says it");
-    let at = place(&h, LOOPS, (ItemKind::Body, "R3"));
-    rest(&mut h, at);
-    assert!(says(&h, "R3") && is_said(&h), "{:?}", texts(&h));
+    // With everything on no source of the rails is known
+    let doubt = "berc cannot tell whether it is on: no source is known to feed it";
+    assert_eq!(said(&mut h, "R501"), ["Part", "R501", doubt]);
 
-    // Nothing in this design feeds VCC_3V3
-    let mut h = page(schematic(PARTS));
-    let why = "berc cannot tell whether it is on: no source is known to feed it";
-    assert!(!says(&h, why), "only the tooltip says it");
-    let at = place(&h, SHEET, (ItemKind::Body, "R501"));
-    rest(&mut h, at);
-    assert!(says(&h, "R501") && says(&h, why), "{:?}", texts(&h));
-}
-
-#[test]
-fn a_part_with_its_supply_says_no_reason() {
-    let sensors = "i2c-11_sensors_on_second_sheet/i2c-11_sensors_on_second_sheet";
-    let mut h = sheet(sensors, "Sensors");
-    let before = texts(&h);
-    let at = place(&h, "Sensors", (ItemKind::Body, "R4"));
-    rest(&mut h, at);
-    let mut said = texts(&h);
-    said.retain(|t| !before.contains(t));
-    said.sort();
-    assert_eq!(said, ["Part", "R4"]);
+    let project = drawing(&h, SHEET).sheet.item.project.clone();
+    let workspace = h.state().session().workspace();
+    workspace.set_power_state(&project, Some("sleep")).unwrap();
+    settle(&mut h);
+    let off = "Off: the project file has it off in the state `sleep`";
+    assert_eq!(said(&mut h, "Q504"), [off, "Part", "Q504"]);
+    assert_eq!(said(&mut h, "R501"), ["Part", "R501"]);
 }
 
 #[test]
