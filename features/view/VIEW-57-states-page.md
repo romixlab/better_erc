@@ -1,7 +1,7 @@
 ---
 id: VIEW-57
 title: States page
-status: wip
+status: done
 summary: "States page: the switches of the product, what each takes down, every rail in the state now, and the states side by side."
 code:
   - better_erc_app/src/views/states
@@ -21,5 +21,3 @@ source absent, and All on, with nothing changed. Neither can be removed.
 - The checks run in these states only, and the page says so. The switches are for looking until they are saved as a state.
 - The switches as they are now are saved as a named state, with a name and a description. A named state is changed and
   removed in the same dialog. The project file keeps it as `[states.NAME]`.
-
-Missing: until the first full check of the change.
