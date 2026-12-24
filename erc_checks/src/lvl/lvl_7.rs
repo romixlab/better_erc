@@ -53,14 +53,20 @@ fn is_line(what: Option<PinUse>) -> bool {
     )
 }
 
+/// Whether a supply pin's name (in [`plain`] form) says that it feeds I/O: `VCCIO`, `VDDIO2`, `IOVDD`, `VIO`
+fn feeds_io(name: &str) -> bool {
+    name == "VIO"
+        || ["IOVDD", "VDDIO", "VCCIO"]
+            .iter()
+            .any(|io| name.contains(io))
+}
+
 /// Whether no digital line follows a supply pin, by its use and its name among the part's `supplies` (all in
 /// [`plain`] form): references, analog and PLL supplies, the backup battery beside `VDD`, a regulator's input, a
 /// display's panel drive and charge pump, a core supply beside a supply for the I/O
 fn feeds_no_lines(what: Option<PinUse>, name: &str, supplies: &[String], fpga: bool) -> bool {
     let has = |other: &str| supplies.iter().any(|s| s == other);
-    let has_io = supplies
-        .iter()
-        .any(|s| ["IOVDD", "VDDIO", "VCCIO"].iter().any(|io| s.contains(io)));
+    let has_io = supplies.iter().any(|s| s != "VIO" && feeds_io(s));
     let numbered = |stem: &str, end: &str| {
         name.strip_prefix(stem)
             .and_then(|rest| rest.strip_suffix(end))
@@ -87,7 +93,8 @@ fn feeds_no_lines(what: Option<PinUse>, name: &str, supplies: &[String], fpga: b
 }
 
 /// The rails among a part's `supplies` (pin and rail) that its lines may follow: without the pins of
-/// [`feeds_no_lines`] and those the part feeds from an output of its own. A part with no other supply keeps all
+/// [`feeds_no_lines`] and those the part feeds from an output of its own, unless an I/O supply sits on that output (a
+/// USB bridge's `VCCIO` on its `3V3OUT`). A part with no other supply keeps all
 fn line_rails(cx: &Ctx, part: PartId, supplies: &[(PinId, NetId)]) -> BTreeSet<NetId> {
     let b = cx.board();
     let names: Vec<String> = supplies
@@ -105,7 +112,8 @@ fn line_rails(cx: &Ctx, part: PartId, supplies: &[(PinId, NetId)]) -> BTreeSet<N
         .iter()
         .zip(&names)
         .filter(|((pin, net), name)| {
-            !own_output(*net) && !feeds_no_lines(cx.pins().what(*pin), name, &names, fpga)
+            (feeds_io(name) || !own_output(*net))
+                && !feeds_no_lines(cx.pins().what(*pin), name, &names, fpga)
         })
         .map(|((_, net), _)| *net)
         .collect();
@@ -219,13 +227,15 @@ mod tests {
     #[test]
     fn supplies_no_line_follows() {
         // Quiet: U1 has one VDD beside VDDA, VBAT and its core supply, U3 has IOVDD beside its core's DVDD. U2 has
-        // VDDIO2, and U4 has VCC and DVDD with no supply named for its I/O
+        // VDDIO2, and U4 has VCC and DVDD with no supply named for its I/O. U5 feeds its VCCIO from its own 3V3OUT;
+        // U6 feeds a core supply only
         let found = fingerprints(&Lvl7, "lvl-7_supplies_without_signals");
         assert_eq!(
             found,
             [
                 "LVL-7:net +1V8|net +3V3|part U2",
-                "LVL-7:net +1V8|net +3V3|part U4"
+                "LVL-7:net +1V8|net +3V3|part U4",
+                "LVL-7:net +3V3_USB|net +5V|part U5"
             ],
             "{found:?}"
         );
