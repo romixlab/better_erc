@@ -75,6 +75,21 @@ fn below(low: Option<f64>, high: Option<f64>) -> bool {
     matches!((low, high), (Some(l), Some(h)) if l <= h + 1e-6)
 }
 
+/// Whether a pull to `to` turns a FET of this channel on with its driver high-Z: for N-channel a rail above every
+/// level its source sits at, for P-channel ground with the source on rails
+fn fully_on(cx: &Ctx, channel: Option<Channel>, levels: &[NetId], to: NetId) -> bool {
+    let power = cx.power();
+    !levels.is_empty()
+        && levels.iter().all(|x| match channel {
+            Some(Channel::N) => {
+                let above = matches!((volts_max(cx, *x), volts_min(cx, to)), (Some(s), Some(g)) if g > s + 1e-6);
+                power.is_rail(to) && (power.is_ground(*x) || above)
+            }
+            Some(Channel::P) => power.is_ground(to) && power.is_rail(*x),
+            None => false,
+        })
+}
+
 impl Check for Io11 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -84,7 +99,8 @@ impl Check for Io11 {
     /// need a fitted resistor to the source net or to the off level (for N-channel a power net at or below the
     /// [`source_levels`], for P-channel a rail at or above them), unless a push-pull output of an IC that is no
     /// MCU (a gate driver, a logic gate) drives them: an MCU GPIO, a connector or an open-drain output is high-Z
-    /// at times
+    /// at times. A gate pulled to the on level ([`fully_on`]) does not float: it is on by default, a suggestion to
+    /// confirm
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -133,12 +149,14 @@ impl Check for Io11 {
             };
             let mut pulls_on: Vec<PartId> = Vec::new();
             let mut pulled_off = false;
+            let mut held_on = false;
             for net in &group {
                 let p = net_pulls(cx, *net);
                 for r in p.up.iter().chain(&p.down) {
                     if off(r.to) {
                         pulled_off = true;
                     } else {
+                        held_on |= fully_on(cx, channel, &levels, r.to);
                         pulls_on.push(r.part);
                     }
                 }
@@ -184,6 +202,28 @@ impl Check for Io11 {
                 .filter(|p| b.pin(*p).net == Some(gate))
                 .collect();
             let named = pulls_on.clone();
+            let finding = cx
+                .finding(&META)
+                .part(fet)
+                .net(gate)
+                .related_pins(gate_pin.iter().copied())
+                .related_parts(named);
+            if held_on {
+                out.push(
+                    finding
+                        .severity(Severity::Suggestion)
+                        .message(format!(
+                            "{} gate {} on {} is held on by {}: it conducts while its driver is in reset, high-Z or unpowered",
+                            b.part(fet).designator,
+                            pin_list(cx, &gate_pin),
+                            b.net(gate).name,
+                            designators(cx, pulls_on)
+                        ))
+                        .fix("confirm that on is the wanted default, or pull the gate to its source")
+                        .build(),
+                );
+                continue;
+            }
             let how = if pulls_on.is_empty() {
                 "no resistor to its source".to_string()
             } else {
@@ -193,11 +233,7 @@ impl Check for Io11 {
                 )
             };
             out.push(
-                cx.finding(&META)
-                    .part(fet)
-                    .net(gate)
-                    .related_pins(gate_pin.iter().copied())
-                    .related_parts(named)
+                finding
                     .message(format!(
                         "{} gate {} on {}: {how}; it floats while its driver is in reset, high-Z or unpowered",
                         b.part(fet).designator,
@@ -227,6 +263,30 @@ mod tests {
                 "IO-11:net /GATE7|part Q7"
             ],
             "{found:?}"
+        );
+    }
+
+    /// Q7's R6 holds the P-channel switch on: a default to confirm. Q1 and Q6 have no pull to a level that counts.
+    #[test]
+    fn a_gate_held_on_is_a_suggestion() {
+        let report = crate::testing::report_with(
+            &super::Io11,
+            "io-11_gate_pulls",
+            &crate::RunOptions::default(),
+        );
+        let mut found: Vec<(String, crate::meta::Severity)> = report
+            .findings
+            .iter()
+            .map(|f| (f.message.chars().take(2).collect(), f.severity()))
+            .collect();
+        found.sort();
+        assert_eq!(
+            found,
+            [
+                ("Q1".to_owned(), crate::meta::Severity::Error),
+                ("Q6".to_owned(), crate::meta::Severity::Error),
+                ("Q7".to_owned(), crate::meta::Severity::Suggestion)
+            ]
         );
     }
 

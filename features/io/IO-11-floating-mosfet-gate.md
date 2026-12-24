@@ -6,3 +6,5 @@ summary: MOSFET gate with no pull to the off level.
 code:
   - erc_checks/src/io/io_11.rs
 ---
+
+A gate that a resistor holds at the on level is a suggestion: the switch is on by default.
