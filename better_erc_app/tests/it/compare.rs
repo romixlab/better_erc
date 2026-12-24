@@ -546,9 +546,11 @@ fn a_change_on_a_linked_board_stands_under_its_name() {
     h.get_by_label("Fold BOM lines of sensor: 2");
     // The project's own board has no change, and says so
     let same = h.get_by_label("no net, part or BOM line changed").rect();
-    let own = h.query_all_by_label("i2c-1_pull_ups_on_linked_board");
-    let mut in_its_row = own.filter(|node| same.y_range().contains(node.rect().center().y));
-    assert!(in_its_row.next().is_some());
+    // The open tab has the board's name too
+    let is_in_its_row = h
+        .query_all_by_label("i2c-1_pull_ups_on_linked_board")
+        .any(|node| same.y_range().contains(node.rect().center().y));
+    assert!(is_in_its_row, "the board's name stands beside");
     assert!(!is_there(
         &h,
         "Fold Parts of i2c-1_pull_ups_on_linked_board: 1"
