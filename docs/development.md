@@ -12,6 +12,8 @@ just lint       # clippy with warnings as errors, the format check, the book's c
 just run        # start the desktop app from this checkout
 ```
 
+The tests need [cargo-nextest](https://nexte.st) (`cargo install cargo-nextest --locked`). It runs each test in a process of its own: tests of the apps on parallel threads crash the Vulkan loader, so `cargo test` does not replace it for the whole workspace. The Python prototypes in `proto/` are uv projects of their own, tested with `uv run pytest` inside each; `just test` does not run them.
+
 `just jobs=N RECIPE` caps build and test parallelism for that run; without it the tools use every CPU.
 
 The recipes, by what they are for:

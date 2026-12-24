@@ -268,6 +268,20 @@ berc probe-access hw/board --passive-size-min 0603 --part-pitch-min 1.27
 
 <!-- berc:from-end -->
 
+## Which commands ran on this PC
+
+<!-- berc:from command usage -->
+
+How often each command ran on this PC, from the local usage record.
+
+Every run appends a line to $BERC_USAGE_FILE, else $XDG_STATE_HOME/berc/usage.tsv, else ~/.local/state/berc/usage.tsv; nothing is sent anywhere. BERC_USAGE=off records nothing. Commands never run show 0, so unused ones stand out.
+
+```sh
+berc usage
+```
+
+<!-- berc:from-end -->
+
 ## More
 
 - [references/net-lookup.md](references/net-lookup.md): how to read the answers of `berc net` and `berc part`
