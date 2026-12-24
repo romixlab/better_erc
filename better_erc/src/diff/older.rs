@@ -4,12 +4,11 @@ use super::git::{self, Checkout, Commit, Wanted};
 use super::revision::{Revision, RevisionError};
 use crate::{CheckError, Config};
 use erc_checks::project::{design_of, pick_main};
-use erc_checks::{engine, link, project_file};
+use erc_checks::{engine, project_file};
 use erc_import::Registry;
 use erc_model::{Design, DirFiles, ImportError, ImportOptions, Source};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
 
 /// An older design with its linked boards
 pub(super) struct Older {
@@ -137,17 +136,16 @@ impl Place {
                 return (Config::default(), unread);
             }
         };
+        let host = config.file.clone();
         for (name, def) in &mut config.linked {
-            let board = match self.outside(&def.path) {
+            let read = match self.outside(&def.path) {
                 Some(error) => Err(error),
-                None => link::read(&self.dir, def, &ImportOptions::default(), None)
+                None => def
+                    .read(&self.dir, host.as_deref(), &ImportOptions::default(), None)
                     .map_err(|e| self.error(&format!("{}: {e}", def.path))),
             };
-            match board {
-                Ok(board) => def.board = Some(Arc::new(board)),
-                Err(error) => {
-                    unread.links.insert(name.clone(), error);
-                }
+            if let Err(error) = read {
+                unread.links.insert(name.clone(), error);
             }
         }
         if let Err(message) = config.read_part_files(&self.dir) {

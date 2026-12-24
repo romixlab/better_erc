@@ -765,7 +765,7 @@ fn font(opts: &OpenOptions, file: Option<&ProjectFile>) -> Option<String> {
 }
 
 /// The parts snapshot `name` among the design's files, when it is there
-fn read_lock(files: &dyn Files, name: &str) -> Result<Option<PartsLock>, LockError> {
+pub(crate) fn read_lock(files: &dyn Files, name: &str) -> Result<Option<PartsLock>, LockError> {
     let Some(bytes) = files.read(name) else {
         return Ok(None);
     };
