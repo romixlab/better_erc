@@ -1,6 +1,6 @@
 ---
 id: DBG-19
-title: Debug header VTref not wired straight to the target rail; a header VCC pin that back-powers the board
+title: Debug header VTref not straight on the target rail
 status: done
 summary: Debug header VTref not wired to the target rail, or a header supply pin that back-powers the board.
 code:

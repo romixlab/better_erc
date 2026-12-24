@@ -1,8 +1,8 @@
 ---
 id: DRV-4
-title: "Several gates on one driver: charge-pump capacity"
+title: Too many gates for one driver's charge pump
 status: wip
-summary: "Several gates on one driver: charge-pump capacity."
+summary: Too many gates for one driver's charge pump.
 code:
   - erc_checks/src/drv/drv_4.rs
 ---

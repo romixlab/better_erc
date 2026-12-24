@@ -1,8 +1,8 @@
 ---
 id: NAME-3
-title: Power net names without voltage when it's clearly fixed
+title: Fixed-voltage power net without its voltage in the name
 status: done
-summary: Power net names without voltage when it's clearly fixed.
+summary: Fixed-voltage power net without its voltage in the name.
 code:
   - erc_checks/src/name/name_3.rs
 ---

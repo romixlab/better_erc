@@ -1,6 +1,6 @@
 ---
 id: NAME-2
-title: Mixed pair naming
+title: Differential pairs named in several notations
 status: done
 summary: Differential pairs in several naming styles.
 code:

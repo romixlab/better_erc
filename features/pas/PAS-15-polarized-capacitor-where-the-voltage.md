@@ -1,6 +1,6 @@
 ---
 id: PAS-15
-title: Polarized capacitor where the voltage across it can reverse or is AC
+title: Polarized capacitor on a reversing or AC voltage
 status: wip
 summary: Polarized capacitor between two nets that can swap order.
 code:

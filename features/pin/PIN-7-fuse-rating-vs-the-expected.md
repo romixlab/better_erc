@@ -1,8 +1,8 @@
 ---
 id: PIN-7
-title: Fuse rating vs the expected current
+title: Fuse rating does not fit the expected current
 status: wip
-summary: Fuse rating vs the expected current.
+summary: Fuse rating does not fit the expected current.
 code:
   - erc_checks/src/pin/pin_7.rs
 ---

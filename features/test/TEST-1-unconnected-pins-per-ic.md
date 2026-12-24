@@ -1,6 +1,6 @@
 ---
 id: TEST-1
-title: Unconnected pins per IC
+title: Unconnected pin without a test point
 status: done
 summary: Report table per IC of the pins that connect to nothing.
 code:

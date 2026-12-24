@@ -1,6 +1,6 @@
 ---
 id: USB-4
-title: Shell bonding
+title: USB shield not connected, or reaching no ground
 status: done
 summary: USB shell unconnected or badly bonded.
 code:

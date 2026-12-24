@@ -1,6 +1,6 @@
 ---
 id: BOM-14
-title: Missing MPN
+title: Mounted part without an MPN
 status: done
 summary: Fitted part without an MPN.
 code:

@@ -1,6 +1,6 @@
 ---
 id: DBG-8
-title: Open drain without a pull-up footprint
+title: No unfitted pull-up on an open-drain pin
 status: done
 summary: Open-drain output with no pull-up footprint.
 code:

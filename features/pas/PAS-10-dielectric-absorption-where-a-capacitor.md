@@ -1,8 +1,8 @@
 ---
 id: PAS-10
-title: Dielectric absorption where a capacitor must forget its past voltage
+title: Dielectric absorption in a sampling or reset capacitor
 status: wip
-summary: Dielectric absorption where a capacitor must forget its past voltage.
+summary: Dielectric absorption in a sampling or reset capacitor.
 code:
   - erc_checks/src/pas/pas_10.rs
 ---

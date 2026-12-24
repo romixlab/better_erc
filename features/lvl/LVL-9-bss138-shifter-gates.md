@@ -1,6 +1,6 @@
 ---
 id: LVL-9
-title: BSS138 shifter gates
+title: Discrete translator with a wrong gate reference
 status: done
 summary: BSS138-pair shifter gates on no rail or above the low side.
 code:

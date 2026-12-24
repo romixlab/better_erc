@@ -1,8 +1,8 @@
 ---
 id: PAS-22
-title: Precision resistor whose drift over temperature and life exceeds its role's budget
+title: Precision resistor drifts beyond its role's budget
 status: wip
-summary: Precision resistor whose drift over temperature and life exceeds its role's budget.
+summary: Precision resistor drifts beyond its role's budget.
 code:
   - erc_checks/src/pas/pas_22.rs
 ---

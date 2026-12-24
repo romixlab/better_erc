@@ -1,6 +1,6 @@
 ---
 id: PAS-4
-title: Hold-up or backup capacitor whose own leakage drains what it holds
+title: Hold-up capacitor whose own leakage drains it
 status: wip
 summary: Hold-up or backup capacitor whose own leakage is comparable to the load it holds.
 code:

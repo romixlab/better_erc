@@ -1,6 +1,6 @@
 ---
 id: RATE-28
-title: Inductor RMS current above its thermal rating, or temperature rise beyond its maximum
+title: Inductor RMS current above its thermal rating
 status: wip
 summary: Inductor current above its heating (Irms) rating, or an inductor hotter than it may get.
 code:

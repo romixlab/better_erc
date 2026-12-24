@@ -1,6 +1,6 @@
 ---
 id: NAME-11
-title: Negative rail without a sign
+title: Negative rail named without its sign
 status: wip
 summary: Negative rail named without a clear sign.
 code:

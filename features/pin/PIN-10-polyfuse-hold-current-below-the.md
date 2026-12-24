@@ -1,8 +1,8 @@
 ---
 id: PIN-10
-title: Polyfuse hold current below the load, or its resistance in an accurate supply
+title: Polyfuse holds less than the load, or drops an accurate rail
 status: wip
-summary: Polyfuse hold current below the load, or its resistance in an accurate supply.
+summary: Polyfuse holds less than the load, or drops an accurate rail.
 code:
   - erc_checks/src/pin/pin_10.rs
 ---

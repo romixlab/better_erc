@@ -1,6 +1,6 @@
 ---
 id: GND-7
-title: Chassis ground
+title: Connector shield or case not bonded to the right ground
 status: done
 summary: Chassis ground floating, or shell pins straight on signal ground.
 code:

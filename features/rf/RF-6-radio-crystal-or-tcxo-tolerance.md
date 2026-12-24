@@ -1,8 +1,8 @@
 ---
 id: RF-6
-title: Radio crystal or TCXO tolerance looser than the radio requires
+title: Crystal or TCXO tolerance too loose for the radio
 status: done
-summary: Radio crystal or TCXO tolerance looser than the radio requires.
+summary: Crystal or TCXO tolerance too loose for the radio.
 code:
   - erc_checks/src/rf/rf_6.rs
 ---

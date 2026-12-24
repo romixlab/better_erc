@@ -1,6 +1,6 @@
 ---
 id: ANA-4
-title: Shunt Kelvin sensing
+title: Current sense resistor straight to ground or power
 status: done
 summary: "Shunt end on a rail or ground: suggest a net tie for Kelvin sensing."
 code:

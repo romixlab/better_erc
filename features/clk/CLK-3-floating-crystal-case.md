@@ -1,6 +1,6 @@
 ---
 id: CLK-3
-title: Floating crystal case
+title: Crystal NC pin not on ground
 status: done
 summary: Crystal case pads left unconnected.
 code:

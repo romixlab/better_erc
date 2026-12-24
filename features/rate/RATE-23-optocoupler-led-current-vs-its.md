@@ -1,8 +1,8 @@
 ---
 id: RATE-23
-title: Optocoupler LED current vs its CTR at the load
+title: Optocoupler LED current too low for its CTR, or too high
 status: wip
-summary: Optocoupler LED current vs its CTR at the load.
+summary: Optocoupler LED current too low for its CTR, or too high.
 code:
   - erc_checks/src/rate/rate_23.rs
 ---

@@ -1,6 +1,6 @@
 ---
 id: DEC-4
-title: Ferrite resonance
+title: Ferrite bead in series with a supply
 status: done
 summary: Ferrite between two rails, with the LC resonance (an estimate).
 code:

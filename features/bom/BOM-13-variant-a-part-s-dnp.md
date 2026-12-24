@@ -1,8 +1,8 @@
 ---
 id: BOM-13
-title: "Variant: a part's DNP flag disagrees with its per-variant fields"
+title: DNP flag disagrees with the per-variant fields
 status: wip
-summary: "Variant: a part's DNP flag disagrees with its per-variant fields."
+summary: DNP flag disagrees with the per-variant fields.
 code:
   - erc_checks/src/bom/bom_13.rs
 ---

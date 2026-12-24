@@ -1,6 +1,6 @@
 ---
 id: LIB-15
-title: IC without power pins
+title: Symbol without power pins
 status: done
 summary: IC symbol without power pins.
 code:

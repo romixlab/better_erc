@@ -1,8 +1,8 @@
 ---
 id: CONN-5
-title: "High speed on a connector: a ground for each pair"
+title: High-speed pairs on a connector without a ground each
 status: wip
-summary: "High speed on a connector: a ground for each pair."
+summary: High-speed pairs on a connector without a ground each.
 code:
   - erc_checks/src/conn/conn_5.rs
 ---

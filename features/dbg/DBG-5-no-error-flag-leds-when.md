@@ -1,8 +1,8 @@
 ---
 id: DBG-5
-title: No error flag LEDs when flags aren't routed to IOs
+title: No LED on an error flag that reaches no IO
 status: done
-summary: No error flag LEDs when flags aren't routed to IOs.
+summary: No LED on an error flag that reaches no IO.
 code:
   - erc_checks/src/dbg/dbg_5.rs
 ---

@@ -1,8 +1,8 @@
 ---
 id: PAS-28
-title: NTC thermistor biased so its self-heating exceeds the measurement's accuracy
+title: NTC thermistor self-heating exceeds the accuracy
 status: wip
-summary: NTC thermistor biased so its self-heating exceeds the measurement's accuracy.
+summary: NTC thermistor self-heating exceeds the accuracy.
 code:
   - erc_checks/src/pas/pas_28.rs
 ---

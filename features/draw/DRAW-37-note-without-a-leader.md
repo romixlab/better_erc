@@ -1,6 +1,6 @@
 ---
 id: DRAW-37
-title: Note without a leader
+title: Note box about a part without a leader to it
 status: wip
 summary: Note box naming a part with no leader to it (candidates only).
 ---

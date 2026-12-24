@@ -1,8 +1,8 @@
 ---
 id: RATE-22
-title: Zener power at the maximum current its series resistor allows
+title: Zener power above its rating
 status: done
-summary: Zener power at the maximum current its series resistor allows.
+summary: Zener power above its rating.
 code:
   - erc_checks/src/rate/rate_22.rs
 ---

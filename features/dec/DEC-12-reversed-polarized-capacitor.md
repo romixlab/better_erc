@@ -1,6 +1,6 @@
 ---
 id: DEC-12
-title: Reversed polarized capacitor
+title: Polarized capacitor connected the wrong way round
 status: done
 summary: Polarized capacitor reversed.
 code:

@@ -1,6 +1,6 @@
 ---
 id: LVL-11
-title: Edge-accelerated auto-direction shifter driving push-pull signals into a load
+title: Auto-direction shifter drives push-pull signals into a load
 status: done
 summary: Edge-accelerated auto-direction shifter on push-pull signals into a load.
 code:

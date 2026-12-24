@@ -1,6 +1,6 @@
 ---
 id: PIN-6
-title: Power input without a filter
+title: No input filter on a power input
 status: done
 summary: Power input to a switching regulator with no input filter.
 code:

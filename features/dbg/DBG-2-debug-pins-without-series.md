@@ -1,6 +1,6 @@
 ---
 id: DBG-2
-title: Debug pins without series resistors
+title: No series resistors on a debug header
 status: done
 summary: SWD or JTAG pins with no series resistor to the connector.
 code:

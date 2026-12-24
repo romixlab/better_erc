@@ -1,6 +1,6 @@
 ---
 id: DBG-4
-title: Rail without a power LED
+title: No LED on a power rail
 status: done
 summary: Rail with no power LED.
 code:

@@ -1,6 +1,6 @@
 ---
 id: LOGIC-3
-title: High fan-out
+title: High fan-out signal without a buffer
 status: done
 summary: High fan-out on a driver or clock.
 code:

@@ -1,6 +1,6 @@
 ---
 id: CONN-10
-title: Too few grounds
+title: Many pins and few grounds on a connector
 status: done
 summary: Connector with too few grounds for its signals.
 code:

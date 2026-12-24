@@ -1,8 +1,8 @@
 ---
 id: PAS-31
-title: Inductor core loss at the converter's switching frequency and ripple
+title: Inductor core loss too high at the switching frequency
 status: wip
-summary: Inductor core loss at the converter's switching frequency and ripple.
+summary: Inductor core loss too high at the switching frequency.
 code:
   - erc_checks/src/pas/pas_31.rs
 ---

@@ -1,8 +1,8 @@
 ---
 id: BOOT-3
-title: Strapping pin pulled to a mode the design does not want
+title: Strapping pin pulled to an unwanted mode
 status: wip
-summary: Strapping pin pulled to a mode the design does not want.
+summary: Strapping pin pulled to an unwanted mode.
 code:
   - erc_checks/src/boot/boot_3.rs
 ---

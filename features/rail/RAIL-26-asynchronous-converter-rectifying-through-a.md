@@ -1,8 +1,8 @@
 ---
 id: RAIL-26
-title: Asynchronous converter rectifying through a slow diode or a body diode
+title: Asynchronous converter without a Schottky rectifier
 status: done
-summary: Asynchronous converter rectifying through a slow diode or a body diode.
+summary: Asynchronous converter without a Schottky rectifier.
 code:
   - erc_checks/src/rail/rail_26.rs
 ---

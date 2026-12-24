@@ -1,8 +1,8 @@
 ---
 id: RAIL-2
-title: Regulator output from its divider vs the net it feeds
+title: Feedback divider gives another voltage than the net states
 status: done
-summary: Regulator output from its divider vs the net it feeds.
+summary: Feedback divider gives another voltage than the net states.
 code:
   - erc_checks/src/rail/rail_2.rs
 ---

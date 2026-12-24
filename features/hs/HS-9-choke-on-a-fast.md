@@ -1,6 +1,6 @@
 ---
 id: HS-9
-title: Choke on a fast lane
+title: Common-mode choke on USB 3 or PCIe lanes
 status: done
 summary: Common-mode choke on a multi-gigabit lane.
 code:

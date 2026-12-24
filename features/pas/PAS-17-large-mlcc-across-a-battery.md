@@ -1,6 +1,6 @@
 ---
 id: PAS-17
-title: Large MLCC across a battery or unfused high-energy input with standard termination
+title: Large MLCC across a battery without flex-safe termination
 status: wip
 summary: Large ceramic capacitor with stiff terminations across a battery or an unfused input.
 code:

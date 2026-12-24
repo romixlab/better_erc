@@ -1,8 +1,8 @@
 ---
 id: DRV-3
-title: PWM from MCU or SoC pins driving transistors directly
+title: PWM from an MCU or SoC pin drives a transistor directly
 status: done
-summary: PWM from MCU or SoC pins driving transistors directly.
+summary: PWM from an MCU or SoC pin drives a transistor directly.
 code:
   - erc_checks/src/drv/drv_3.rs
 ---

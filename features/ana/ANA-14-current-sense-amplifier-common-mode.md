@@ -1,8 +1,8 @@
 ---
 id: ANA-14
-title: Current sense amplifier common-mode rating below the bus
+title: Current sense amplifier rated below its bus voltage
 status: done
-summary: Current sense amplifier common-mode rating below the bus it sits on.
+summary: Current sense amplifier rated below its bus voltage.
 code:
   - erc_checks/src/ana/ana_14.rs
 ---

@@ -1,6 +1,6 @@
 ---
 id: HS-5
-title: Series resistors on USB D+/D-
+title: USB D+/D- series resistors missing or not wanted
 status: done
 summary: Series resistors on USB D+ and D- that the transceiver does not ask for, or without the one it asks for.
 code:

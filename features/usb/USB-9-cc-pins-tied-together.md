@@ -1,6 +1,6 @@
 ---
 id: USB-9
-title: CC pins tied together
+title: CC1 and CC2 tied together on a receptacle
 status: done
 summary: Type-C CC1 and CC2 tied together.
 code:

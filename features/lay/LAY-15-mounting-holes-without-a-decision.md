@@ -1,6 +1,6 @@
 ---
 id: LAY-15
-title: Mounting holes without a decision
+title: Mounting hole without a ground or isolation decision
 status: wip
 summary: Mounting holes without a decision, or without clearance for the screw head and washer.
 code:

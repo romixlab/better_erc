@@ -1,8 +1,8 @@
 ---
 id: LEAK-3
-title: "NC pins: set them to analog or pull them"
+title: Unconnected pin that floats as an input after reset
 status: wip
-summary: "NC pins: set them to analog or pull them."
+summary: Unconnected pin that floats as an input after reset.
 code:
   - erc_checks/src/leak/leak_3.rs
 ---

@@ -1,6 +1,6 @@
 ---
 id: MEM-8
-title: DRAM ZQ resistor
+title: DDR ZQ pin without its 240 Ω to VSS
 status: done
 summary: DRAM ZQ resistor missing, wrong or shared.
 code:

@@ -1,8 +1,8 @@
 ---
 id: GND-6
-title: Isolation rating vs the voltage the barrier must hold
+title: Isolation rating below the voltage across the barrier
 status: wip
-summary: Isolation rating vs the voltage the barrier must hold.
+summary: Isolation rating below the voltage across the barrier.
 code:
   - erc_checks/src/gnd/gnd_6.rs
 ---

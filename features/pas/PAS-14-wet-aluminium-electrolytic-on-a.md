@@ -1,8 +1,8 @@
 ---
 id: PAS-14
-title: Wet aluminium electrolytic on a product rated for the cold
+title: Wet aluminium electrolytic in a cold environment
 status: wip
-summary: Wet aluminium electrolytic on a product rated for the cold.
+summary: Wet aluminium electrolytic in a cold environment.
 code:
   - erc_checks/src/pas/pas_14.rs
 ---

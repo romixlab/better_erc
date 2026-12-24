@@ -1,6 +1,6 @@
 ---
 id: TEST-2
-title: Several test points on a net
+title: Several test points on one net
 status: done
 summary: Two or more test points on one net.
 code:

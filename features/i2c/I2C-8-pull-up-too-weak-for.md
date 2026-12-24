@@ -1,8 +1,8 @@
 ---
 id: I2C-8
-title: Pull-up too weak for the bus speed
+title: I2C pull-up too weak for the bus speed
 status: done
-summary: Pull-up too weak for the bus speed.
+summary: I2C pull-up too weak for the bus speed.
 code:
   - erc_checks/src/i2c/i2c_8.rs
   - erc_analysis/src/i2c_capacitance.rs

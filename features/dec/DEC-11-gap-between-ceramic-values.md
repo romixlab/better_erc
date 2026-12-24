@@ -1,6 +1,6 @@
 ---
 id: DEC-11
-title: Gap between ceramic values
+title: Parallel ceramic capacitors a decade apart
 status: done
 summary: Ceramics on one rail 10 times apart with no value in between.
 code:

@@ -1,6 +1,6 @@
 ---
 id: RATE-2
-title: Resistor power rating
+title: Resistor power above its rating
 status: done
 summary: MPN power rating of a resistor against the derated working value.
 code:

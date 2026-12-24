@@ -1,8 +1,8 @@
 ---
 id: SEQ-9
-title: Output capacitors not discharged at power-off for a part that needs a full power-on reset
+title: Rail not discharged at power-off for a part that needs it
 status: wip
-summary: Output capacitors not discharged at power-off for a part that needs a full power-on reset.
+summary: Rail not discharged at power-off for a part that needs it.
 code:
   - erc_checks/src/seq/seq_9.rs
 ---

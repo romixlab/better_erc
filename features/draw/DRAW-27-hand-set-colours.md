@@ -1,6 +1,6 @@
 ---
 id: DRAW-27
-title: Hand-set colours
+title: Colour set by hand on a wire, label or text
 status: done
 summary: Colour set by hand on wires, labels or text (off by default).
 ---

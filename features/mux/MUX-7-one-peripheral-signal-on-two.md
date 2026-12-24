@@ -1,6 +1,6 @@
 ---
 id: MUX-7
-title: One peripheral signal on two pins, or two uses of a shared peripheral
+title: Signal on two pins, or a shared peripheral used twice
 status: wip
 summary: One peripheral signal on two pins, or two peripherals in use that exclude each other.
 code:

@@ -1,6 +1,6 @@
 ---
 id: ETH-10
-title: PoE PD without isolation or classification resistor
+title: PoE device without isolation or a classification resistor
 status: wip
 summary: PoE powered device without isolation or without its classification or detection resistor.
 code:

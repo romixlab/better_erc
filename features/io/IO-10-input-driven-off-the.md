@@ -1,6 +1,6 @@
 ---
 id: IO-10
-title: Input driven off the board
+title: Input driven only from a connector
 status: done
 summary: Input driven only from off the board.
 code:

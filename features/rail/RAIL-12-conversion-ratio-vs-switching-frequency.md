@@ -1,8 +1,8 @@
 ---
 id: RAIL-12
-title: Conversion ratio vs switching frequency
+title: Conversion ratio out of reach at the switching frequency
 status: done
-summary: Conversion ratio vs switching frequency.
+summary: Conversion ratio out of reach at the switching frequency.
 code:
   - erc_checks/src/rail/rail_12.rs
 ---

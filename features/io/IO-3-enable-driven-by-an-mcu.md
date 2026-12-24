@@ -1,6 +1,6 @@
 ---
 id: IO-3
-title: Enable driven by an MCU or SoC GPIO without a pull
+title: Enable driven by a GPIO without a pull
 status: done
 summary: "Enable driven by an MCU or SoC GPIO without a pull: undefined during reset and boot."
 code:

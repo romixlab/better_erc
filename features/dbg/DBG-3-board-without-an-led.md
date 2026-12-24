@@ -1,6 +1,6 @@
 ---
 id: DBG-3
-title: Board without an LED
+title: No LED on the board
 status: done
 summary: Board with an MCU, SoC or FPGA and no LED.
 code:

@@ -1,8 +1,8 @@
 ---
 id: RATE-26
-title: Electrolytic capacitor lifetime at the board's temperature below the product's life
+title: Electrolytic capacitor life below the product's life
 status: wip
-summary: Electrolytic capacitor lifetime at the board's temperature below the product's life.
+summary: Electrolytic capacitor life below the product's life.
 code:
   - erc_checks/src/rate/rate_26.rs
 ---

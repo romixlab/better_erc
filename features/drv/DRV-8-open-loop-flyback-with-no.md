@@ -1,8 +1,8 @@
 ---
 id: DRV-8
-title: Open-loop flyback with no minimum load on its output
+title: Open-loop flyback without a minimum load
 status: wip
-summary: Flyback without feedback and no resistive or zener load on output.
+summary: Open-loop flyback without a minimum load.
 code:
   - erc_checks/src/drv/drv_8.rs
 ---

@@ -1,8 +1,8 @@
 ---
 id: ANA-23
-title: Sense path through copper or a high-TCR part, or not from Kelvin points
+title: Shunt sensed through copper or not at Kelvin points
 status: wip
-summary: Sense path through copper or a high-TCR part, or not from Kelvin points.
+summary: Shunt sensed through copper or not at Kelvin points.
 code:
   - erc_checks/src/ana/ana_23.rs
 ---

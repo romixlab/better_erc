@@ -1,6 +1,6 @@
 ---
 id: RAIL-5
-title: Rail without a source
+title: Power net with loads but no source
 status: done
 summary: Rail with power-input pins and no source.
 code:

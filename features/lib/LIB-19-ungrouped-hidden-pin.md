@@ -1,6 +1,6 @@
 ---
 id: LIB-19
-title: Ungrouped hidden pin
+title: Hidden pin not grouped with a pin of the same meaning
 status: done
 summary: Hidden pin not grouped with a visible pin of the same meaning.
 code:

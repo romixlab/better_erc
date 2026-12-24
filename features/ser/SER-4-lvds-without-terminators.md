@@ -1,8 +1,8 @@
 ---
 id: SER-4
-title: LVDS without terminators
+title: LVDS without a terminator
 status: wip
-summary: LVDS without terminators.
+summary: LVDS without a terminator.
 code:
   - erc_checks/src/ser/ser_4.rs
 ---

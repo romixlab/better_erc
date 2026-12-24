@@ -1,6 +1,6 @@
 ---
 id: CONN-2
-title: Bare logic pin on a connector
+title: GPIO straight to a connector without series protection
 status: done
 summary: Connector pin straight on a logic pin with nothing in series.
 code:

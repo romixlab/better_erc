@@ -1,6 +1,6 @@
 ---
 id: PAS-21
-title: Capacitor across mains or an isolation barrier that is not safety rated
+title: Mains or barrier capacitor without a safety rating
 status: wip
 summary: Capacitor across the mains or an isolation barrier that is not safety rated.
 code:

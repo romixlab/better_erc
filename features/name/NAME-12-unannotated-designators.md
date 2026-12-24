@@ -1,6 +1,6 @@
 ---
 id: NAME-12
-title: Unannotated designators
+title: Unannotated or duplicate reference designator
 status: done
 summary: Unannotated or duplicate designators.
 code:

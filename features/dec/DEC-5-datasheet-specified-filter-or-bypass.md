@@ -1,6 +1,6 @@
 ---
 id: DEC-5
-title: Datasheet-specified filter or bypass capacitors missing or off value
+title: Datasheet filter or bypass capacitor missing or off value
 status: done
 summary: Datasheet-specified filter or bypass capacitors missing or at a different value than the datasheet gives.
 code:

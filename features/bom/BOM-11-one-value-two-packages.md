@@ -1,6 +1,6 @@
 ---
 id: BOM-11
-title: One value, two packages
+title: Same value in two packages
 status: done
 summary: One value in two packages.
 code:

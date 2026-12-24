@@ -1,8 +1,8 @@
 ---
 id: WIRE-4
-title: Hierarchical sheet pin without a matching label
+title: Sheet pin without a label inside, or unconnected outside
 status: done
-summary: Hierarchical sheet pin without a matching label inside the sheet, or unconnected on the parent.
+summary: Sheet pin without a label inside, or unconnected outside.
 code:
   - erc_checks/src/wire/wire_4.rs
 ---

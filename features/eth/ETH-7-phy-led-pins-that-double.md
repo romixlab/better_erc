@@ -1,8 +1,8 @@
 ---
 id: ETH-7
-title: PHY LED pins that double as straps
+title: PHY LED pulls its strap pin to the wrong level
 status: done
-summary: PHY LED pins that double as straps.
+summary: PHY LED pulls its strap pin to the wrong level.
 code:
   - erc_checks/src/eth/eth_7.rs
 ---

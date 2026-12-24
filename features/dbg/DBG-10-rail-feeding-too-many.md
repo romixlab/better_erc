@@ -1,6 +1,6 @@
 ---
 id: DBG-10
-title: Rail feeding too many parts
+title: Many loads on one power net without 0R links
 status: done
 summary: Rail feeding too many parts directly.
 code:

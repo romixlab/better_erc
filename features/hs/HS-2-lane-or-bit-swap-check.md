@@ -1,6 +1,6 @@
 ---
 id: HS-2
-title: "Lane or bit swap: check that both ends support it"
+title: Lane or bit swap that both ends must support
 status: wip
 summary: Lanes in another order at the far end of a link, and pairs whose two lines are exchanged where a part may undo it.
 code:

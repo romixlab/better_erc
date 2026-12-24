@@ -1,6 +1,6 @@
 ---
 id: CLK-4
-title: "Crystal pins used as IO: warn about low drive strength"
+title: Crystal pin used as IO
 status: done
 summary: Load on a crystal pin used as an IO that is more than the pin gives.
 code:

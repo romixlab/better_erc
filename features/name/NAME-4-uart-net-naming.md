@@ -1,6 +1,6 @@
 ---
 id: NAME-4
-title: UART net naming
+title: UART nets not named by both ends
 status: wip
 summary: UART nets named by one end, or joining two TX or two RX pins.
 code:

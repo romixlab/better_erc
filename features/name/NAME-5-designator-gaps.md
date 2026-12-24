@@ -1,6 +1,6 @@
 ---
 id: NAME-5
-title: Designator gaps
+title: Gap in a designator series
 status: wip
 summary: Gaps in designator series on a first revision.
 code:

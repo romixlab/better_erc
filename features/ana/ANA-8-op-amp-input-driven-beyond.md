@@ -1,8 +1,8 @@
 ---
 id: ANA-8
-title: Op-amp input driven beyond its supply with no series resistance
+title: Op-amp input beyond its supply without series resistance
 status: wip
-summary: Op-amp input driven beyond its supply with no series resistance.
+summary: Op-amp input beyond its supply without series resistance.
 code:
   - erc_checks/src/ana/ana_8.rs
 ---

@@ -1,6 +1,6 @@
 ---
 id: USB-20
-title: UCPD dead-battery pins
+title: STM32 UCPD dead-battery pins wired against the port role
 status: done
 summary: STM32 UCPD dead-battery pins wired against the port role.
 code:

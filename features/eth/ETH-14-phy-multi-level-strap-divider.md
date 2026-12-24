@@ -1,6 +1,6 @@
 ---
 id: ETH-14
-title: PHY multi-level strap divider computed wrongly
+title: PHY multi-level strap divider computed wrong
 status: wip
 summary: Multi-level strap dividers that leave their window, needed straps without a resistor, and capacitors on multi-level straps.
 code:

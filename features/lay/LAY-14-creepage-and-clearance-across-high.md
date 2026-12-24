@@ -1,8 +1,8 @@
 ---
 id: LAY-14
-title: Creepage and clearance across high voltage and isolation barriers
+title: Creepage or clearance too small across high voltage
 status: wip
-summary: Creepage and clearance below the requirement across high voltage and isolation barriers.
+summary: Creepage or clearance too small across high voltage.
 code:
   - erc_checks/src/lay/lay_14.rs
 ---

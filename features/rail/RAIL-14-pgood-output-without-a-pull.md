@@ -1,8 +1,8 @@
 ---
 id: RAIL-14
-title: PGOOD output without a pull-up, or pulled to a rail that is not up
+title: PGOOD output without a pull-up to a rail that is up
 status: wip
-summary: PGOOD output without a pull-up, or pulled to a rail that is not up.
+summary: PGOOD output without a pull-up to a rail that is up.
 code:
   - erc_checks/src/rail/rail_14.rs
 ---

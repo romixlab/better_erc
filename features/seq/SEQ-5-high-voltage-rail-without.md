@@ -1,6 +1,6 @@
 ---
 id: SEQ-5
-title: High-voltage rail without a bleeder
+title: High-voltage net without a discharge resistor
 status: done
 summary: High-voltage rail with capacitors and no bleeder.
 code:

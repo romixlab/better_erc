@@ -1,6 +1,6 @@
 ---
 id: RAIL-19
-title: Unfiltered analog supply
+title: Analog supply on the digital rail without a filter
 status: done
 summary: Analog supply pin on the digital supply net with no filter.
 code:

@@ -1,6 +1,6 @@
 ---
 id: DEC-10
-title: Unpowered decoupled net
+title: Bypass capacitor on the IC's power pin but not on the rail
 status: done
 summary: Net of power pins and capacitors that nothing powers.
 code:

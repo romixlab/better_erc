@@ -1,6 +1,6 @@
 ---
 id: BOM-15
-title: MPN not recommended for new designs, obsolete or single-source
+title: MPN obsolete, not for new designs, or single-source
 status: wip
 summary: MPN not recommended for new designs, on its last order or obsolete.
 code:

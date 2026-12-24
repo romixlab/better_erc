@@ -1,8 +1,8 @@
 ---
 id: SER-12
-title: RS-485 A/B or CAN H/L swapped against the connector's pinout
+title: RS-485 A/B or CAN H/L swapped at the connector
 status: wip
-summary: RS-485 A/B or CAN H/L swapped against the connector's documented pinout.
+summary: RS-485 A/B or CAN H/L swapped at the connector.
 code:
   - erc_checks/src/ser/ser_12.rs
 ---

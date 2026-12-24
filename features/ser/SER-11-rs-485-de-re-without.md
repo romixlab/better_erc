@@ -1,8 +1,8 @@
 ---
 id: SER-11
-title: RS-485 DE / ~RE without a pull to the receive state
+title: RS-485 driver enable without a pull to receive
 status: done
-summary: RS-485 DE / ~RE without a pull to the receive state.
+summary: RS-485 driver enable without a pull to receive.
 code:
   - erc_checks/src/ser/ser_11.rs
 ---

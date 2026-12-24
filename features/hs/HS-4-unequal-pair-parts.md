@@ -1,6 +1,6 @@
 ---
 id: HS-4
-title: Unequal pair parts
+title: Differential pair asymmetry
 status: done
 summary: Differential pair with different parts on its two lines.
 code:

@@ -1,8 +1,8 @@
 ---
 id: DBG-9
-title: Suggest DNM 0R bypasses on power switches
+title: No unfitted 0R bypass on a power switch
 status: done
-summary: Suggest DNM 0R bypasses on power switches.
+summary: No unfitted 0R bypass on a power switch.
 code:
   - erc_checks/src/dbg/dbg_9.rs
 ---

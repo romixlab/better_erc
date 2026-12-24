@@ -1,8 +1,8 @@
 ---
 id: LIB-1
-title: Pin names differ from the same part elsewhere
+title: Symbol pin names differ from the same part elsewhere
 status: wip
-summary: Symbol pin names differ from the same part elsewhere in the database.
+summary: Symbol pin names differ from the same part elsewhere.
 code:
   - erc_checks/src/lib/lib_1.rs
 ---

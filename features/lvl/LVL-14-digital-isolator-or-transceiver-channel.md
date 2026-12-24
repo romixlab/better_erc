@@ -1,8 +1,8 @@
 ---
 id: LVL-14
-title: Digital isolator or transceiver channel direction against the signal
+title: Isolator or transceiver channel against the signal direction
 status: done
-summary: Digital isolator or transceiver channel direction against the signal.
+summary: Isolator or transceiver channel against the signal direction.
 code:
   - erc_checks/src/lvl/lvl_14.rs
 ---

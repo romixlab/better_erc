@@ -1,6 +1,6 @@
 ---
 id: LIB-29
-title: Leftover ki_ field
+title: Placed symbol carrying a `ki_` field
 status: done
 summary: Placed symbol carrying a `ki_` field.
 code:

@@ -1,6 +1,6 @@
 ---
 id: BKF-9
-title: Connector pins an external device can drive while the board is unpowered
+title: Connector pin can feed an unpowered board
 status: wip
 summary: Connector pins through which a device with its own supply feeds this board while it is off.
 code:

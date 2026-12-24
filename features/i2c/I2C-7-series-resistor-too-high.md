@@ -1,6 +1,6 @@
 ---
 id: I2C-7
-title: Series resistor too high
+title: Series resistor on an I2C line too high
 status: done
 summary: Series tie resistor too high.
 code:

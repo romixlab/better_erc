@@ -1,6 +1,6 @@
 ---
 id: HS-1
-title: AC coupling caps on PCIe and DP lanes
+title: PCIe, USB 3 or DP lane with wrong AC coupling capacitors
 status: wip
 summary: "PCIe, USB 3 and DisplayPort lanes: AC coupling capacitors missing, on the wrong side or twice."
 code:

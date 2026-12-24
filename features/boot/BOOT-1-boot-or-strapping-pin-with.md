@@ -1,8 +1,8 @@
 ---
 id: BOOT-1
-title: Boot or strapping pin with no defined level at reset
+title: Boot or strapping pin without a defined level at reset
 status: wip
-summary: Boot or strapping pin with no defined level at reset.
+summary: Boot or strapping pin without a defined level at reset.
 code:
   - erc_checks/src/boot/boot_1.rs
 ---

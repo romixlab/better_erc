@@ -1,6 +1,6 @@
 ---
 id: DEC-13
-title: Datasheet-specified bias or set resistors missing, off value, or too loose
+title: Datasheet bias or set resistor missing, off or too loose
 status: done
 summary: Datasheet-specified bias or set resistors missing, off value, or looser than the tolerance asked.
 code:

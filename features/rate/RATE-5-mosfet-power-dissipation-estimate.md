@@ -1,6 +1,6 @@
 ---
 id: RATE-5
-title: MOSFET power dissipation estimate
+title: MOSFET dissipation too high
 status: wip
 summary: Heat in a MOSFET that carries a stated current.
 code:

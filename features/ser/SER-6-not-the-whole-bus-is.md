@@ -1,8 +1,8 @@
 ---
 id: SER-6
-title: Not the whole bus is connected to a device
+title: Device not connected to the whole bus
 status: done
-summary: Not the whole bus is connected to a device.
+summary: Device not connected to the whole bus.
 code:
   - erc_checks/src/ser/ser_6.rs
 ---

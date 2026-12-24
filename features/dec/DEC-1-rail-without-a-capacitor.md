@@ -1,6 +1,6 @@
 ---
 id: DEC-1
-title: Rail without a capacitor
+title: No decoupling capacitor on a power net
 status: done
 summary: Rail feeding power pins with no capacitor to ground.
 code:

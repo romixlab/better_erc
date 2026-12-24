@@ -1,6 +1,6 @@
 ---
 id: SHORT-5
-title: Supply pin on a ground
+title: Supply pin shorted to ground, or ground pin to a rail
 status: done
 summary: Supply pin on a ground, or ground pin on a positive rail.
 code:

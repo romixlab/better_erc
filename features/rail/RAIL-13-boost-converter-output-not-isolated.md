@@ -1,8 +1,8 @@
 ---
 id: RAIL-13
-title: Boost converter output not isolated when disabled
+title: Boost converter passes its input through when disabled
 status: wip
-summary: Boost converter output not isolated when disabled.
+summary: Boost converter passes its input through when disabled.
 code:
   - erc_checks/src/rail/rail_13.rs
 ---

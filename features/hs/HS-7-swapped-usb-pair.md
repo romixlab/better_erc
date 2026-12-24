@@ -1,6 +1,6 @@
 ---
 id: HS-7
-title: Swapped USB pair
+title: USB D+ and D- swapped
 status: wip
 summary: USB D+ and D- swapped.
 code:

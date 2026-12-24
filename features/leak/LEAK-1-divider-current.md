@@ -1,6 +1,6 @@
 ---
 id: LEAK-1
-title: Divider current
+title: Resistor divider straight on a power rail
 status: done
 summary: Resistor divider from a rail to ground drawing too much current.
 code:

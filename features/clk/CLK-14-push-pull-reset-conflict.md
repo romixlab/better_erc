@@ -1,6 +1,6 @@
 ---
 id: CLK-14
-title: Push-pull reset conflict
+title: Reset input driven by a push-pull output
 status: done
 summary: Reset net with a push-pull output and another driver.
 code:

@@ -1,8 +1,8 @@
 ---
 id: LOGIC-8
-title: Polarity mismatch
+title: Active-low signal wired to an active-high pin or reverse
 status: done
-summary: Polarity mismatch by name.
+summary: Active-low signal wired to an active-high pin or reverse.
 code:
   - erc_checks/src/logic/logic_8.rs
 ---

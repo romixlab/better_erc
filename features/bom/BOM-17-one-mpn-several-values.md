@@ -1,6 +1,6 @@
 ---
 id: BOM-17
-title: One MPN, several values
+title: One MPN with two different values (a copy-paste part)
 status: done
 summary: One MPN with different values.
 code:

@@ -1,6 +1,6 @@
 ---
 id: LVL-5
-title: Bidirectional level shifter used for unidirectional signals
+title: Bidirectional level shifter on unidirectional signals
 status: wip
 summary: Auto-direction level shifter on signals that go one way.
 code:

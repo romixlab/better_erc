@@ -1,6 +1,6 @@
 ---
 id: NAME-9
-title: Net family out of order
+title: IO numbering out of order against the part's pins
 status: done
 summary: Numbered net family out of order against an IC's GPIO numbers.
 code:

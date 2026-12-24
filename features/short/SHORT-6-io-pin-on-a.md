@@ -1,6 +1,6 @@
 ---
 id: SHORT-6
-title: IO pin on a rail
+title: Input shorted to ground or power without a resistor
 status: wip
 summary: Bidirectional or tri-state IC pin straight on a rail or ground.
 code:

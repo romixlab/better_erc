@@ -1,6 +1,6 @@
 ---
 id: USB-10
-title: Plug with two pull-downs
+title: Plug or captive cable with Rd on both CC pins
 status: done
 summary: Type-C plug with pull-downs on both CC and VCONN.
 code:

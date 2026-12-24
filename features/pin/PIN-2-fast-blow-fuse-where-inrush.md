@@ -1,6 +1,6 @@
 ---
 id: PIN-2
-title: Fast blow fuse where inrush is expected
+title: Fast-blow fuse where inrush is expected
 status: wip
 summary: Fuse that the inrush into the capacitors behind it melts or wears out.
 code:

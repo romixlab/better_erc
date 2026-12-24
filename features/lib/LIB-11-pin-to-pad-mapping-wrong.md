@@ -1,8 +1,8 @@
 ---
 id: LIB-11
-title: Pin to pad mapping wrong on a polarized part
+title: Symbol pins mapped to wrong pads on a polarized part
 status: wip
-summary: Footprint pad to symbol pin mapping wrong for a polarized part.
+summary: Symbol pins mapped to wrong pads on a polarized part.
 code:
   - erc_checks/src/lib/lib_11.rs
 ---

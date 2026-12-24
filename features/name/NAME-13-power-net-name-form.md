@@ -1,6 +1,6 @@
 ---
 id: NAME-13
-title: Power net name form
+title: Power net name without its source or group
 status: done
 summary: Power net name not in the `+<voltage>_<source>` form.
 code:

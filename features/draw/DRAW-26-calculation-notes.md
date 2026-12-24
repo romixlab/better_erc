@@ -1,6 +1,6 @@
 ---
 id: DRAW-26
-title: Calculation notes
+title: Calculated part without a note that gives the calculation
 status: wip
 summary: Calculated parts without a note giving the calculation (candidates only).
 ---

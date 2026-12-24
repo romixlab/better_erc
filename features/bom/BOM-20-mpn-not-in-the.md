@@ -1,6 +1,6 @@
 ---
 id: BOM-20
-title: MPN not in the snapshot
+title: MPN on the board but not in the parts snapshot
 status: done
 summary: MPN not in the parts snapshot.
 code:

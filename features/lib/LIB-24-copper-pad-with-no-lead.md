@@ -1,8 +1,8 @@
 ---
 id: LIB-24
-title: Copper pad with no lead of the 3D model over it
+title: Copper pad without a lead of the 3D model on it
 status: wip
-summary: Copper pad with no lead of the 3D model over it.
+summary: Copper pad without a lead of the 3D model on it.
 code:
   - erc_checks/src/lib/lib_24.rs
 ---

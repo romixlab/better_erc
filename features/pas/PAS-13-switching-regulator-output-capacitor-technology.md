@@ -1,8 +1,8 @@
 ---
 id: PAS-13
-title: Switching regulator output capacitor technology not what its compensation assumes
+title: Output capacitor type wrong for the compensation
 status: wip
-summary: Switching regulator output capacitor technology not what its compensation assumes.
+summary: Output capacitor type wrong for the compensation.
 code:
   - erc_checks/src/pas/pas_13.rs
 ---

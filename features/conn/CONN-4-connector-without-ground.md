@@ -1,6 +1,6 @@
 ---
 id: CONN-4
-title: Connector without ground
+title: Connector without a ground pin
 status: done
 summary: Fitted connector with no ground pin.
 code:

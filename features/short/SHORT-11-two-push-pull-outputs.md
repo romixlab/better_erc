@@ -1,6 +1,6 @@
 ---
 id: SHORT-11
-title: Two push-pull outputs
+title: Two push-pull outputs on one net
 status: done
 summary: Two push-pull outputs on one net.
 code:

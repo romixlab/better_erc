@@ -1,6 +1,6 @@
 ---
 id: MEM-10
-title: DDR reset pull-down
+title: DDR RESET_n or CKE without a defined level at power-up
 status: wip
 summary: DDR RESET or CKE line with no pull-down.
 code:

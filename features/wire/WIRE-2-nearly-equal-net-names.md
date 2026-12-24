@@ -1,6 +1,6 @@
 ---
 id: WIRE-2
-title: Nearly equal net names
+title: Net names that differ only in case, separator or suffix
 status: done
 summary: Net names equal after normalising case, separators and markers.
 code:

@@ -1,8 +1,8 @@
 ---
 id: MEM-2
-title: DDR pin swap across bytes and other errors
+title: DDR pins swapped across bytes, or wired wrong
 status: wip
-summary: DDR pin swap across bytes and other errors.
+summary: DDR pins swapped across bytes, or wired wrong.
 code:
   - erc_checks/src/mem/mem_2.rs
 ---

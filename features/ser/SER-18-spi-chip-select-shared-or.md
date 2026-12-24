@@ -1,6 +1,6 @@
 ---
 id: SER-18
-title: SPI chip select shared, or a MISO that does not tri-state
+title: SPI chip select shared, or MISO that does not tri-state
 status: wip
 summary: SPI chip select shared by two slaves, or a slave whose MISO does not tri-state on a shared MISO.
 code:

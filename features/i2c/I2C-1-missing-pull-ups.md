@@ -1,6 +1,6 @@
 ---
 id: I2C-1
-title: Missing pull-ups
+title: No pull-ups on an I2C bus
 status: done
 summary: No pull-ups on a direct bus segment.
 code:

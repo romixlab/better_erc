@@ -1,8 +1,8 @@
 ---
 id: CLK-12
-title: Active oscillator output into a crystal pin without bypass mode or attenuation
+title: Oscillator into a crystal pin without bypass or attenuation
 status: done
-summary: Active oscillator output into a crystal pin without bypass mode or attenuation.
+summary: Oscillator into a crystal pin without bypass or attenuation.
 code:
   - erc_checks/src/clk/clk_12.rs
 ---

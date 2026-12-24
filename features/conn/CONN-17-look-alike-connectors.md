@@ -1,6 +1,6 @@
 ---
 id: CONN-17
-title: Look-alike connectors
+title: Two identical connectors with incompatible pinouts
 status: done
 summary: Look-alike connectors with clashing pinouts.
 code:

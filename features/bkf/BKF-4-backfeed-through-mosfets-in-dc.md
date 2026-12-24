@@ -1,8 +1,8 @@
 ---
 id: BKF-4
-title: Backfeed through MOSFETs in DC-DC converters
+title: Backfeed through the MOSFETs of a DC-DC converter
 status: wip
-summary: Backfeed through MOSFETs in DC-DC converters.
+summary: Backfeed through the MOSFETs of a DC-DC converter.
 code:
   - erc_checks/src/bkf/bkf_4.rs
   - erc_checks/src/bkf/bkf_4_power_path.rs

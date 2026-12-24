@@ -1,6 +1,6 @@
 ---
 id: LOGIC-4
-title: Total IO current per IC or bank
+title: Total IO current of an IC or bank too high
 status: wip
 summary: Sum of the pin currents above the total an MCU allows.
 code:

@@ -1,8 +1,8 @@
 ---
 id: LIB-7
-title: Pin name hides a shared special function
+title: Symbol pin name hides a shared special function
 status: wip
-summary: Pin name hides a shared special function.
+summary: Symbol pin name hides a shared special function.
 code:
   - erc_checks/src/lib/lib_7.rs
 ---

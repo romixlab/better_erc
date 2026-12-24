@@ -1,8 +1,8 @@
 ---
 id: DRV-15
-title: Half bridge driven by one signal and its inverter, no dead time
+title: Half bridge driven without dead time
 status: wip
-summary: Half bridge driven by one signal and its inverter with no dead time.
+summary: Half bridge driven without dead time.
 code:
   - erc_checks/src/drv/drv_15.rs
 ---

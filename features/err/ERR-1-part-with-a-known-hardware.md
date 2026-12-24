@@ -1,8 +1,8 @@
 ---
 id: ERR-1
-title: Part with a known hardware erratum that touches this circuit
+title: Known hardware erratum touches this circuit
 status: wip
-summary: Part with a known hardware erratum that touches this circuit.
+summary: Known hardware erratum touches this circuit.
 code:
   - erc_checks/src/err/err_1.rs
 ---

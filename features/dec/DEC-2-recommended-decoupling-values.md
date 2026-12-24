@@ -1,6 +1,6 @@
 ---
 id: DEC-2
-title: Recommended decoupling values
+title: Decoupling values differ from the recommended ones
 status: done
 summary: Less capacitance on a rail than the datasheets of its parts ask for.
 code:

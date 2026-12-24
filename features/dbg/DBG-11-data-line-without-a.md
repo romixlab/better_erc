@@ -1,6 +1,6 @@
 ---
 id: DBG-11
-title: Data line without a series resistor
+title: No 0R in series with UART or SPI lines
 status: done
 summary: UART or SPI data line with no series resistor.
 code:

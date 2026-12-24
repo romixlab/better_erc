@@ -1,6 +1,6 @@
 ---
 id: CONN-21
-title: Swapped mated signals
+title: Mating pair joins two different signals
 status: done
 summary: Mated pins of linked boards that join two different signals of one interface, or a signal and ground beside its own pin.
 code:

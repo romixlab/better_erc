@@ -1,6 +1,6 @@
 ---
 id: IO-11
-title: Floating MOSFET gate
+title: MOSFET gate without a pull
 status: done
 summary: MOSFET gate with no pull to the off level.
 code:

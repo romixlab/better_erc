@@ -1,6 +1,6 @@
 ---
 id: DRV-9
-title: Relay without flyback protection
+title: Relay without a flyback diode
 status: done
 summary: Relay coil with no flyback protection.
 code:

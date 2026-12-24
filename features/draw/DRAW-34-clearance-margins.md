@@ -1,6 +1,6 @@
 ---
 id: DRAW-34
-title: Clearance margins
+title: Items closer than their clearance margins
 status: done
 summary: Items closer than their clearance margins.
 ---

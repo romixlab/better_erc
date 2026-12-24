@@ -1,6 +1,6 @@
 ---
 id: NAME-1
-title: Mixed active-low markers
+title: Inverted signals named in several notations
 status: done
 summary: Active-low net names in several marker styles.
 code:

@@ -1,6 +1,6 @@
 ---
 id: WIRE-13
-title: Output without an input
+title: Output pin whose net reaches no input
 status: done
 summary: Output whose net reaches no input.
 code:

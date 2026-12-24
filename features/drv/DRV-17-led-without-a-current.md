@@ -1,6 +1,6 @@
 ---
 id: DRV-17
-title: LED without a current limit
+title: LED without a series resistor or current limit
 status: done
 summary: LED with no resistor or current limit.
 code:

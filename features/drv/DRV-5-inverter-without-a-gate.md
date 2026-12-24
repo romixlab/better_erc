@@ -1,6 +1,6 @@
 ---
 id: DRV-5
-title: Inverter without a gate resistor
+title: MOSFET inverter without a gate resistor
 status: done
 summary: FET inverter gate on an IC output with no gate resistor.
 code:

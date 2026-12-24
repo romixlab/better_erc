@@ -1,6 +1,6 @@
 ---
 id: SEQ-4
-title: Soft-start circuit with a MOSFET or resistor as load
+title: Soft start too fast for its load, or too slow for its MOSFET
 status: wip
 summary: "Soft start of a MOSFET switch: too fast for its supply, or too slow for the MOSFET."
 code:

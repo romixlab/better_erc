@@ -1,6 +1,6 @@
 ---
 id: IO-1
-title: Floating input
+title: Input pin without a drive source
 status: done
 summary: Input pins on a net nothing drives.
 code:

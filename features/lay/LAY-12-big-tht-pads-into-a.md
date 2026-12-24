@@ -1,8 +1,8 @@
 ---
 id: LAY-12
-title: Big THT pads into a plane without thermal relief
+title: Big through-hole pad in a plane without thermal relief
 status: wip
-summary: Big THT pads or connector pins into a plane without thermal relief.
+summary: Big through-hole pad in a plane without thermal relief.
 code:
   - erc_checks/src/lay/lay_12.rs
 ---
