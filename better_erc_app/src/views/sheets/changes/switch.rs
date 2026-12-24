@@ -7,7 +7,11 @@ use std::sync::Arc;
 
 /// What the marks are and how to tell them apart
 const HELP: &str = "Mark what is new (solid, plus), changed (dashed, zigzag) and gone (dotted, minus) since the \
-                    revision chosen on the Compare page. A move alone is no change.";
+                    revision chosen on the Compare page: parts, wires, buses, labels, junctions, no-connect flags, sheets \
+                    and net classes.";
+/// What a place without a mark does not say
+const NOT_MARKED: &str = "Not marked, and not counted in the tree: a thing that only moved, texts and graphics, the title \
+                          block, and the rules of a net class.";
 const NOT_CHOSEN: &str =
     "No revision is chosen. Choose one on the Compare page to see here what changed since then.";
 
@@ -47,6 +51,7 @@ impl Switch<'_> {
             None => button.on_hover_ui(|ui| {
                 ui.set_max_width(ui.spacing().tooltip_width);
                 ui.label(HELP);
+                ui.label(NOT_MARKED);
                 for line in self.known.about(self.sheet) {
                     ui.label(line);
                 }
