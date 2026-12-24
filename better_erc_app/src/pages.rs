@@ -3,8 +3,8 @@
 use crate::session::{Query, Request, Session};
 use crate::summary::{count, counts_in_words, worst};
 use crate::views::{
-    BoardsView, BusesView, CalcView, CompareView, FindingsView, McuView, NetsView, PartsView,
-    PowerView, ReviewView, TraceView,
+    AgentView, BoardsView, BusesView, CalcView, CompareView, FindingsView, McuView, NetsView,
+    PartsView, PowerView, ReviewView, TraceView,
 };
 use crate::views::{boards, buses, compare, findings, mcu, nets, parts, power, review};
 use better_erc::workspace::query::FindingCounts;
@@ -47,6 +47,7 @@ pub enum Page {
     Calc,
     Compare,
     Review,
+    Agent,
 }
 
 /// What the app shows of a page
@@ -63,7 +64,7 @@ struct About {
 
 impl Page {
     /// Every page in the panel's order; the first shows in a fresh layout
-    pub const ALL: [Page; 11] = [
+    pub const ALL: [Page; 12] = [
         Page::Findings,
         Page::Parts,
         Page::Nets,
@@ -75,6 +76,7 @@ impl Page {
         Page::Calc,
         Page::Compare,
         Page::Review,
+        Page::Agent,
     ];
 
     const fn about(self) -> About {
@@ -167,6 +169,14 @@ impl Page {
                 action: "page.review",
                 keys: &[],
             },
+            Page::Agent => About {
+                key: "agent",
+                title: "Agent",
+                icon: ph::ROBOT,
+                summary: "Claude, Codex, a shell or a command in the folder of the design",
+                action: "page.agent",
+                keys: &[],
+            },
         }
     }
 
@@ -199,6 +209,7 @@ impl Page {
             Page::Calc => Box::<CalcView>::default(),
             Page::Compare => Box::<CompareView>::default(),
             Page::Review => Box::<ReviewView>::default(),
+            Page::Agent => Box::<AgentView>::default(),
         }
     }
 
@@ -214,7 +225,7 @@ impl Page {
             Page::Mcu => Some(mcu::panel::panel),
             Page::Compare => Some(compare::panel::panel),
             Page::Review => Some(review::panel::panel),
-            Page::Calc | Page::Trace => None,
+            Page::Agent | Page::Calc | Page::Trace => None,
         }
     }
 

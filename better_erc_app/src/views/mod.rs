@@ -1,5 +1,6 @@
 //! The views, one module each. A view registers itself with the shell's menus.
 
+mod agent;
 pub(crate) mod boards;
 pub(crate) mod buses;
 mod calc;
@@ -12,6 +13,7 @@ pub(crate) mod power;
 pub(crate) mod review;
 mod trace;
 
+pub use agent::AgentView;
 pub use boards::{BoardsFilter, BoardsQuery, BoardsView};
 pub use buses::{BusesFilter, BusesQuery, BusesView};
 pub use calc::{CalcQuery, CalcView};

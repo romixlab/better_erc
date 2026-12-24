@@ -1,5 +1,6 @@
 //! The app through egui_kittest, on the test schematics.
 
+mod agent;
 mod boards;
 mod buses;
 mod calc;

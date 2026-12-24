@@ -3,6 +3,7 @@
 
 #![warn(clippy::all, rust_2018_idioms)]
 
+pub mod agent;
 mod app;
 pub mod draw;
 mod item_findings;

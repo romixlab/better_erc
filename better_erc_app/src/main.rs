@@ -59,7 +59,7 @@ fn main() -> eframe::Result {
         guard: Some(guard),
         ..AppOptions::default()
     };
-    eframe::run_native(
+    ve_native::run_native(
         STORAGE_NAME,
         native_options,
         Box::new(move |cc| Ok(Box::new(BetterErcApp::new(cc, options)))),

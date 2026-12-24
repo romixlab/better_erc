@@ -43,7 +43,7 @@ pub enum Request {
     OpenFiles,
     /// Read a project again
     Reload(ProjectName),
-    /// Close a project
+    /// Close a project, after a question when its program on the Agent page works
     Close(ProjectName),
 }
 
@@ -76,6 +76,9 @@ impl Session {
                 Request::OpenFiles => *lock(&self.0.open_files) = true,
                 Request::Reload(project) => {
                     self.workspace().reload(&project);
+                }
+                Request::Close(project) if self.agents().works(&project) => {
+                    self.agents().question(|question| question.add(project));
                 }
                 Request::Close(project) => self.close(&project),
             }

@@ -921,6 +921,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [APP-8 Shared selection and hover](features/app/APP-8-shared-selection.md): One selection and one hover for all views: a name lights the same item everywhere, and a click selects it.
 - ✅ [APP-9 Power state picker](features/app/APP-9-power-state-picker.md): The power state of each project, picked in the top bar, applies to every view.
 - ✅ [APP-10 Edits from the app](features/app/APP-10-edits-from-the-app.md): The project file changed from the app: net voltages, waivers, power states and links between open projects.
+- 🚧 [APP-11 Agent page](features/app/APP-11-agent-page.md): Claude Code, Codex, a shell or a typed command in a terminal of the app, in the folder of the design in front.
+- 📋 [APP-12 The open design for agents](features/app/APP-12-design-for-agents.md): An MCP server through which an agent started by the app reads the open design and selects, scopes and shows pages.
 
 ## Tools (`TOOL`)
 
