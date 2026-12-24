@@ -1,6 +1,6 @@
 //! The marks of the findings.
 
-use super::{App, PARTS, canvas, click, item, open, page, selected, sheet, texts};
+use super::{App, PARTS, canvas, click, item, page, selected, sheet, texts};
 use crate::support::{copy, settle};
 use better_erc::Severity;
 use better_erc::analysis::scene::ItemKind;
