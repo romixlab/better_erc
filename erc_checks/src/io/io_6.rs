@@ -81,4 +81,11 @@ mod tests {
             "{found:?}"
         );
     }
+
+    /// The ID pin of the USB3315 is pulled up inside (datasheet p. 29); the same pin of an unknown PHY floats
+    #[test]
+    fn internal_pull_up_holds_the_input() {
+        let found = crate::testing::fingerprints(&super::Io6, "io-6_internal_pull_up");
+        assert_eq!(found, ["IO-6:net /ID_B|pin U2.1"], "{found:?}");
+    }
 }

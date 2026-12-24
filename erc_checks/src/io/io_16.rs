@@ -8,6 +8,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::access::series_neighbours;
 use erc_analysis::analog::is_analog_input;
 use erc_analysis::connector::{TypeCPin, type_c_pins};
+use erc_analysis::feed::SourceKind;
 use erc_analysis::graph::{net_pins, net_pins_with_mated};
 use erc_analysis::pull::{Pull, Pulls};
 use erc_analysis::value::format_si;
@@ -36,7 +37,7 @@ impl Check for Io16 {
     /// away reaches an analog input by name or by the alternate chosen on the placed symbol (`FB`, `ADC`, `VREF`,
     /// `PA5/ADC1_IN5`, amplifier inputs), a pin of an op-amp, comparator, regulator or load switch (feedback, enable
     /// and UVLO thresholds are dividers on purpose), a [`sense_divider`], a divider whose pull-ups all come from
-    /// rails above the supplies of its readers ([`above_readers`]), a CC line between two boards
+    /// rails above the supplies of its readers or from outside the board ([`above_readers`]), a CC line between two boards
     /// ([`cc_of_two_boards`]), or a pull-up or pull-down that is a thermistor ([`thermistor_divider`]): a temperature
     /// sensor divider, made on purpose; with the divided voltage where values and the rail's voltage are known
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
@@ -158,7 +159,9 @@ fn sense_divider(cx: &Ctx, net: NetId, ups: &[Pull]) -> bool {
 /// with a pin on `reach`, two-terminal passives and the pulls left out, each with a pin on a rail of known voltage
 /// (an IC's supply, a module header's 3.3 V pin). Such a pull-up alone would drive the input past its supply, so
 /// the pull-down is what makes it work: the pair scales a higher rail down to be measured (12 V into an ADC), not a
-/// logic level. A reader with no rail of known voltage leaves the IO voltage unknown, and the check stays.
+/// logic level. A rail of unknown voltage counts when only connectors bring it and no reader is supplied from it: an
+/// input supply or VBUS being measured. A reader with no rail of known voltage leaves the IO voltage unknown, and the
+/// check stays.
 fn above_readers(cx: &Ctx, reach: &[NetId], p: &Pulls) -> bool {
     let b = cx.board();
     let power = cx.power();
@@ -193,10 +196,17 @@ fn above_readers(cx: &Ctx, reach: &[NetId], p: &Pulls) -> bool {
     else {
         return false;
     };
+    let measured_from_outside = |rail: NetId| {
+        let sources = cx.feeds().sources_on(rail);
+        !sources.is_empty()
+            && sources.iter().all(|s| s.kind == SourceKind::Connector)
+            && !net_pins(b, rail).any(|pin| readers.contains(&b.pin(pin).part))
+    };
     !readers.is_empty()
-        && p.up
-            .iter()
-            .all(|u| power.volts(u.to).is_some_and(|v| v > io + 1e-6))
+        && p.up.iter().all(|u| match power.volts(u.to) {
+            Some(v) => v > io + 1e-6,
+            None => measured_from_outside(u.to),
+        })
 }
 
 /// Whether a pull-up or pull-down of the divider is a thermistor (NTC or PTC): the divider measures temperature on
@@ -252,6 +262,17 @@ mod tests {
     fn divider_from_a_rail_above_its_reader() {
         let found = crate::testing::fingerprints(&super::Io16, "io-16_high_rail_divider");
         assert_eq!(found, ["IO-16:net /BOOT_SEL|part R3|part R4"], "{found:?}");
+    }
+
+    /// U1 measures a supply of unknown voltage from J1; U2 runs its IO from the rail its strap is pulled to
+    #[test]
+    fn divider_from_a_supply_outside() {
+        let found = crate::testing::fingerprints(&super::Io16, "io-16_outside_supply");
+        assert_eq!(
+            found,
+            ["IO-16:net /MODE_STRAP|part R3|part R4"],
+            "{found:?}"
+        );
     }
 
     #[test]

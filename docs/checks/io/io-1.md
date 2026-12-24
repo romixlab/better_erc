@@ -18,7 +18,7 @@
 
 **Example.** A comparator's output stage removed in a revision while the MCU's `~ALERT` input stays on the net with nothing else: the IRQ fires at random and the low-power mode never holds.
 
-**How to check.** From KiCad pin types (`IMP-1`), list nets whose pins are all inputs (and passives). A resistor counts as a source when its far end is a rail or a driven net, and so does a thermistor, an element of an array, a shunt's sense pin, an inductor, a ferrite or a fuse; a FET or switch counts when its other side is (`NET-10`); a connector alone does not (`IO-10`). A regulator's bootstrap pin (`CB`, `BST`, `BOOT`) with a capacitor on its net is left out: the regulator drives that node from its switching node through the capacitor. An antenna is left out: KiCad types the pin of its symbol as an input.
+**How to check.** From KiCad pin types (`IMP-1`), list nets whose pins are all inputs (and passives). A resistor counts as a source when its far end is a rail or a driven net, and so does a thermistor, an element of an array, a shunt's sense pin, an inductor, a ferrite or a fuse; a FET or switch counts when its other side is (`NET-10`); a connector alone does not (`IO-10`). A regulator's bootstrap pin (`CB`, `BST`, `BOOT`) with a capacitor on its net is left out: the regulator drives that node from its switching node through the capacitor. A net with a pull inside a part is left out too: by part data, part internals (`CFG-11`), or the known-parts table (`erc_analysis/src/internal_pull.rs`, with the document and page of each entry). An antenna is left out: KiCad types the pin of its symbol as an input.
 
 **Fix.** A driver or a pull to the safe level.
 
