@@ -52,6 +52,14 @@ When a waiver has expired, or when what the check judged has changed, the open f
 
 In a design with linked boards the waiver names its board.
 
+## Waivers and linked boards
+
+A link does not change the fingerprint of a finding on the host. A joined net keeps the host's own name in it: the finding on `+3V3 = sensor/+3V3` has the fingerprint of `+3V3`. A waiver written before the board was linked therefore still applies, and so does a waiver or a baseline with the joined name of an older version.
+
+The waivers in a linked board's own project file apply to what lies inside that board: findings that it has by itself, on nets that do not cross a link. They never cover a finding with a part or net of the host, or one that only the joined boards have. Waive such a finding in the host's file.
+
+In the host's file, a waiver of a finding on a linked board needs its `board`, because the same designator can be on both boards. `berc waive` writes it.
+
 ## Causes and consequences
 
 A finding shown [under its cause](start.md#when-one-mistake-causes-several-findings) has a fingerprint and an id of its own, and is waived like any other. It then stays under its cause and no longer raises the severity.
@@ -99,7 +107,7 @@ The JSON report lists every waiver with what it matched (`waivers`). Each waived
 | `reason` | yes | why it holds on this design |
 | `input_hash` | no | the finding's input hash when it was judged |
 | `expires` | no | the last day it applies |
-| `board` | no | only on this board, for a design with several |
+| `board` | no | only on this board, for a design with several; a finding on a linked board needs it |
 
 ### berc waive
 

@@ -15,6 +15,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - A state of the product is a set of switches: linked boards detached, sources absent, supplies off, in any combination (NET-29).
 - A linked board links on from its own connector, to any depth; a circle of links is an error (NET-31).
+- A linked board brings its own project file, waivers and parts snapshot; the host's file wins (CFG-14).
+- Findings a linked board has by itself are counted per board; `berc check --linked` lists them (CFG-14).
 - `berc states` lists the switches and states of a product, and adds, changes and removes states (NET-29).
 - `berc check --state` and `berc calc --state` take a state by name or its switches (NET-29).
 - `SEQ-10`: names the switches that no listed state changes, with the rails they take down and the command.
@@ -24,6 +26,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - The checks run in the listed states only: Off, All on, and those the project file names (NET-29).
 - `[states.NAME]` in the project file replaces `[power_states.NAME]`, which is refused with the new form (NET-29).
+- A fingerprint keeps the board's own net name when a link joins the net; older waivers and baselines still match (CFG-14).
 - JSON reports use schema 2: a finding lists the states it holds in (NET-29).
 
 ## [0.25.0] - 2026-12-24
