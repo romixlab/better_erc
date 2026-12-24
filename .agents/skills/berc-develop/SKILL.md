@@ -10,38 +10,41 @@ Read `AGENTS.md` first: the rules for `features/`, CHANGELOG.md and versions.
 
 Commits use Conventional Commits with the crate or category as scope and the feature or check ID, such as `feat(usb): flag UCPD dead-battery straps (USB-20)`.
 
-## Recipes
+## Build and test
 
-<!-- berc:from recipes -->
+<!-- berc:from section development.md#building-and-testing -->
+
+Every common task is a `just` recipe. A first session in a fresh clone:
+
+```sh
+just test       # every test in the workspace
+just lint       # clippy with warnings as errors, the format check, the book's check pages up to date
+just run        # start the desktop app from this checkout
+```
+
+The tests need [cargo-nextest](https://nexte.st) (`cargo install cargo-nextest --locked`). It runs each test in a process of its own: tests of the apps on parallel threads crash the Vulkan loader, so `cargo test` does not replace it for the whole workspace. The Python prototypes in `proto/` are uv projects of their own, tested with `uv run pytest` inside each; `just test` does not run them.
+
+`just jobs=N RECIPE` caps build and test parallelism for that run; without it the tools use every CPU.
+
+The recipes, by what they are for:
 
 | Recipe | What it does |
 |---|---|
-| `just default` | Bare `just` only lists the recipes |
-| `just test *flags` | The tests. `just test`: all of them (test-all), the same run the landing gate does. `just test --changed`: only the workspace crates changed against main and the crates that depend on them, a quick local check before landing. Both run the crates with the `mx3` feature (the mx3 part source against a fake mx3) a second time. |
-| `just test-all` | Run every test in the workspace, then erc_parts and berc with the mx3 part source; the hw differential compares a sample of the boards (BERC_HW_FULL: all), the linked-board split a sample of the schematics (BERC_LINKED_FULL: all) |
-| `just test-full` | Run every test with the full hw differential, for CI and before landing |
-| `just lint` | Clippy with warnings as errors, the format check, and that the book's check pages and the agent skills are current |
-| `just fmt` | Format all code |
-| `just run` | Start the better_erc app from this checkout |
-| `just check` | Run berc check on the test schematics, against test_schematics/berc-baseline.json |
-| `just check-baseline` | Write the baseline `just check` compares with, after a change in what the checks find |
-| `just netlists` | Export the test schematics to netlists and SVG pictures with kicad-cli, the pictures in the light and dark KiCad themes of test_schematics/themes |
-| `just skills` | Link the agent skills of .agents/skills into the global skill folders: ~/.agents, ~/.claude, ~/.hermes |
-| `just install` | Build the better_erc app, the footprint review and the berc command line tool and install them on this PC through binkeep (the sets of deploy/binkeep.toml), the two apps with launcher entry and icon, and link the agent skills |
-| `just deploy` | Bring this PC up to main: pull --ff-only, install, check both --versions against main (works without the release tool) |
-| `just netlist-fixtures` | Export the netlist fixtures again with kicad-cli 8, 9 and 10 from KiCad's container images (podman) |
-| `just footprint-fixture` | Place the test footprints on a board again with KiCad 10's Python API (podman) |
-| `just kicad-fixtures` | Export erc_kicad's fixture netlists again with kicad-cli 8, 9 and 10 from KiCad's container images (podman) |
-| `just book` | The book's check pages (docs/checks/<category>/) and the checks' nav in zensical.toml (pictures: just netlists), from the catalogue, the checks' metadata and a run of every test schematic (erc_book) |
-| `just skills-text` | The agent skills in .agents/skills alone, from the code and the book: quick, as no test schematic is run |
-| `just docs` | Serve the book at http://localhost:8000 |
-| `just docs-build` | Build the book strict into site/ |
-| `just docs-assets` | What the book needs beside its pages, none of it in git: the logo files in docs/assets/logo, the book kit's assets (the code colours) and the footer's build stamp with the script that shows its age |
-| `just logo` | Export the logo from assets/logo/logo.typ: SVG of each variant, the PNG files, favicon.ico. Needs typst 0.13 or newer, ImageMagick and Montserrat (SIL OFL, not in the repo) |
-| `just logo-marks` | The mark alone: light, dark, one colour (currentColor) |
-| `just logo-lockups` | The mark with the wordmark, horizontal and stacked, each light, dark and one colour |
-| `just logo-icons` | The icons: the tile icon, the small one, its PNG sizes and favicon.ico |
-| `just logo-png` | The large PNG files: apple-touch and app icons, the lockups, the social card |
+| `test` | every test, then the crates with the `mx3` part source against a fake mx3 backend; `just test --changed` tests only the crates changed against main and their dependents |
+| `test-full` | the same with the full KiCad differential over every hardware board, for CI and before landing |
+| `lint` | clippy with `-D warnings`, `cargo fmt --check`, and `erc_book --check` |
+| `fmt` | formats all code |
+| `run` | starts the app (`better_erc_app`) in release mode |
+| `check` | `berc check` on the test schematics against `test_schematics/berc-baseline.json` |
+| `check-baseline` | rewrites that baseline after a change in what the checks find |
+| `netlists` | exports the test schematics to netlists and to light and dark SVG pictures with kicad-cli, cached by content hash |
+| `book` | writes the check pages and the checks' nav of the book from the catalogue and a run of every test schematic |
+| `skills-text` | writes the agent skills alone, which takes a second |
+| `docs`, `docs-build` | serves the book at `http://localhost:8000`, or builds it strict into `site/` |
+| `kicad-fixtures`, `netlist-fixtures` | exports the KiCad test fixtures again with kicad-cli 8, 9 and 10 from KiCad's container images (podman) |
+| `install`, `deploy` | builds and installs `berc` and the two apps on this PC; `deploy` first pulls main |
+
+`just` alone lists every recipe with its description.
 
 <!-- berc:from-end -->
 

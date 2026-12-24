@@ -11,13 +11,12 @@
 //! | `checks DRAW WIRE` | the checks of these categories that berc runs, with their titles |
 //! | `settings drawing.` | the shared settings under this prefix, with their defaults |
 //! | `guidance` | how an agent is to take the findings, as `berc check` says it |
-//! | `recipes` | the recipes of the justfile |
 //! | `features RPT-6 RPT-9` | what these features do |
 //!
 //! A line `<!-- berc:covers TOOL-4 TOOL-5 -->` names features that the skill explains without a list of them.
 //!
-//! Links lead to the published book, as a skill is read far from this repository. Every berc command and every finished
-//! feature of [`AREAS`] must be in some skill, or be left out here with a reason.
+//! Links lead to the published book, as a skill is read far from this repository. Every berc command must be in
+//! some skill, and every finished feature of [`AREAS`] too, or be left out here with a reason.
 
 use crate::page::default;
 use erc_checks::ctx::shared_prefix;
@@ -33,10 +32,6 @@ const REPOSITORY: &str = "https://github.com/romixlab/better_erc/blob/main/";
 
 /// The areas of `features/` whose finished features an agent can use through berc
 const AREAS: &[&str] = &["CFG", "IMP", "RPT", "TOOL"];
-
-/// Commands no skill covers, with the reason
-const COMMANDS_LEFT_OUT: &[(&str, &str)] =
-    &[("usage", "a record for the person, of no use to a design")];
 
 /// Finished features no skill covers, with the reason
 const FEATURES_LEFT_OUT: &[(&str, &str)] = &[
@@ -55,7 +50,6 @@ const FEATURES_LEFT_OUT: &[(&str, &str)] = &[
 
 /// Where the blocks come from
 struct Skills<'a> {
-    root: &'a Path,
     docs: &'a Path,
     features: BTreeMap<String, Feature>,
     command: clap::Command,
@@ -78,7 +72,6 @@ pub fn files(
     let mut command = berc::cli::command();
     command.build();
     let mut skills = Skills {
-        root,
         docs,
         features: features.iter().filter_map(|t| feature(t)).collect(),
         command,
@@ -158,7 +151,6 @@ impl Skills<'_> {
             "checks" => checks(arguments),
             "settings" => settings(arguments),
             "guidance" => Ok(berc::cli::GUIDANCE.to_owned()),
-            "recipes" => Ok(recipes(&crate::read(&self.root.join("justfile"))?)),
             "features" => self.features(arguments),
             _ => Err(format!("no kind `{kind}`")),
         }
@@ -260,19 +252,19 @@ impl Skills<'_> {
 
     /// The commands and finished features that are in no skill
     fn missing(&self) -> Vec<String> {
-        let left_out = |list: &[(&str, &str)], name: &str| list.iter().any(|(n, _)| *n == name);
+        let left_out = |id: &str| FEATURES_LEFT_OUT.iter().any(|(n, _)| *n == id);
         let mut commands = Vec::new();
         leaves(&self.command, "", &mut commands);
         let commands = commands
             .into_iter()
-            .filter(|c| !self.commands_used.contains(c) && !left_out(COMMANDS_LEFT_OUT, c))
+            .filter(|c| !self.commands_used.contains(c))
             .map(|c| format!("berc {c}"));
         let features = self.features.iter().filter_map(|(id, f)| {
             let area = id.split_once('-')?.0;
             let wanted = f.done
                 && AREAS.contains(&area)
                 && !self.features_used.contains(id)
-                && !left_out(FEATURES_LEFT_OUT, id);
+                && !left_out(id);
             wanted.then(|| format!("{id} {}", f.title))
         });
         commands.chain(features).collect()
@@ -538,34 +530,6 @@ fn settings(prefix: &str) -> Result<String, String> {
     Ok(out)
 }
 
-/// Each public recipe with the comment above it
-fn recipes(justfile: &str) -> String {
-    let mut out = String::from("| Recipe | What it does |\n|---|---|\n");
-    let mut comment: Vec<&str> = Vec::new();
-    for line in justfile.lines() {
-        if let Some(c) = line.strip_prefix("# ") {
-            comment.push(c);
-            continue;
-        }
-        // An attribute such as `[linux]` is between the comment and its recipe
-        if line.starts_with('[') {
-            continue;
-        }
-        let said = std::mem::take(&mut comment).join(" ");
-        let Some((head, _)) = line.split_once(':').filter(|_| !line.contains(":=")) else {
-            continue;
-        };
-        let name = head.split(' ').next().unwrap_or_default();
-        let is_recipe = name.starts_with(|c: char| c.is_ascii_alphabetic())
-            && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-');
-        if is_recipe && !said.is_empty() {
-            let head = head.trim();
-            writeln!(out, "| `just {head}` | {} |", said.replace('|', "\\|")).unwrap();
-        }
-    }
-    out
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -639,20 +603,9 @@ mod tests {
     }
 
     #[test]
-    fn recipes_have_the_comment_above_them() {
-        let text = "x := \"1\"\n\n# Why.\n\n# Run it,\n# all\n[linux]\ntest *args:\n    cargo test\n\n_hidden:\n    true\n";
-        assert_eq!(
-            recipes(text),
-            "| Recipe | What it does |\n|---|---|\n| `just test *args` | Run it, all |\n"
-        );
-    }
-
-    #[test]
     fn an_open_block_is_refused() {
-        let root = Path::new("");
         let mut s = Skills {
-            root,
-            docs: root,
+            docs: Path::new(""),
             features: BTreeMap::new(),
             command: berc::cli::command(),
             commands_used: BTreeSet::new(),

@@ -160,6 +160,7 @@ berc arrange hw/board --format json --set drawing.arrange.starts=16
 - [references/drawing-guide.md](references/drawing-guide.md): every rule with its measures
 - [references/settings.md](references/settings.md): the settings of the drawing checks
 - [references/place-fields.md](references/place-fields.md): how `berc place-fields` chooses a layout, its settings
+- [references/arrange.md](references/arrange.md): what makes a block and a bus for `berc arrange`, its settings
 - [references/kicad-tips.md](references/kicad-tips.md): the KiCad commands for the rules
 
 <!-- berc:covers TOOL-13 TOOL-22 -->
