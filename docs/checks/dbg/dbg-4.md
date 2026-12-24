@@ -18,7 +18,7 @@
 
 **Example.** A board with a USB input, a 3.3 V buck and a switched 5 V output: with a single LED on 3.3 V, a blown input fuse and a buck that does not start look the same. One LED on VBUS tells them apart.
 
-**How to check.** For each rail of the power structure, look for an LED (with its resistor) between the rail and a ground net. An IC's regulator filter pin is left out: a rail by its name alone whose only parts are that IC and capacitors (`CRFILT`, `PLLFILT`, `VCAP` of an internal regulator), which an LED would load. So is a reference (`VREF`, `AREF` in its name): the current of an LED would pull it off its value.
+**How to check.** For each rail of the power structure, look for an LED (with its resistor) between the rail and a ground net. Rails that a ferrite, 0 Ω, net tie or closed jumper joins carry one voltage: one LED shows them all, and without one they make one finding. An IC's regulator filter pin is left out: a rail by its name alone whose only parts are that IC and capacitors (`CRFILT`, `PLLFILT`, `VCAP` of an internal regulator), which an LED would load. So is a reference (`VREF`, `AREF` in its name): the current of an LED would pull it off its value.
 
 **Fix.** An LED on the input and on the main rail, optionally on switched rails; take the current into the sleep budget (`RPT-2`), or put a DNP option on battery boards.
 
