@@ -1,0 +1,40 @@
+# Schematic view: measurements and gaps
+
+What the Sheets page of the app costs in a frame, and what the geometry of a sheet does not say yet.
+
+## Frame times
+
+`cargo run --release -p better_erc_app --example sheet_frames` measures them. The table is for the test schematic `test-4_forty_rails` in a window of 1600 x 1000 points, in milliseconds, median and longest of 60 frames. The PC has no GPU: llvmpipe draws on 10 CPU cores, so the last column is not that of a graphics card.
+
+| Frame | egui | the sheet's layer, CPU part | all, with the copy of the picture back |
+|---|---|---|---|
+| nothing moves | 0.6, 0.9 | not drawn | 12.1, 15.8 |
+| hover | 0.6, 2.7 | not drawn | 12.1, 18.4 |
+| zoom | 1.0, 1.3 | 0.5, 2.5 | 14.8, 20.0 |
+| pan | 0.7, 1.0 | 0.5, 1.0 | 14.2, 15.5 |
+
+- A pan or a zoom costs 2 to 3 ms more than a frame where nothing moves, also without a GPU.
+- A hover does not draw the sheet again.
+- Not measured: a real graphics card, and a sheet larger than those of the test schematics.
+
+## Text
+
+Vello draws the texts as glyphs of the app's font, fitted to the box measured for KiCad's font. The picture `sheet_text_sizes` of the tests has one line at 6 to 48 pixels. The line at 8 pixels can be read without effort. The one at 6 pixels is at the limit. A text whose font is below 4 pixels is left out. Up to 12 pixels an upright text stands on a whole pixel row, so its strokes do not blur; a turned text is not hinted.
+
+## What the geometry lacks
+
+- The shapes of a library symbol have no width and no fill. The view fills closed shapes and gives all lines one width.
+- A Bezier curve of a library symbol has only its box.
+- The bar over a name such as `~{RESET}` is lost in the markup.
+- A pin's name and number have a box, and no size or alignment of the font.
+- The shapes come as placed, once for each symbol and not once for each library symbol. The view finds those that look alike itself.
+- The geometry of a file has one reference for each symbol. A file placed twice gets its references from the parts.
+- The items of a bus have no link to the nets in it.
+- A pin of a sheet symbol has no UUID, so an editing tool cannot name it.
+
+## What is awkward to click
+
+- A symbol without shapes has no body. Its texts and pins take the click, and the room between them does not.
+- A wire takes a click within 4 points of its line. Where the end of a pin lies on it, the pin wins.
+- A click on a net's label selects the net. The label has no selection of its own.
+- The tree of the sheets does not fold, which makes it long for a design with many sheets.
