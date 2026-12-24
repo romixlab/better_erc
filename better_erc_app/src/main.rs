@@ -30,12 +30,25 @@ struct Cli {
     /// Designs to open: a .kicad_pro, .kicad_sch, .kicad_pcb or netlist, or a directory with one design in it
     #[arg(value_name = "PATH", value_hint = ValueHint::AnyPath)]
     paths: Vec<PathBuf>,
+
+    /// The stdio server that an agent of the Agent page starts; only the app itself uses it
+    #[cfg(unix)]
+    #[arg(long, hide = true, conflicts_with = "paths")]
+    agent_bridge: bool,
 }
 
 fn main() -> eframe::Result {
     clap_complete::CompleteEnv::with_factory(Cli::command).complete();
     let cli = Cli::parse();
     env_logger::init(); // Log to stderr (if you run with `RUST_LOG=debug`).
+    #[cfg(unix)]
+    if cli.agent_bridge {
+        if let Err(e) = better_erc_app::agent::bridge() {
+            eprintln!("better_erc: {e}");
+            std::process::exit(1);
+        }
+        return Ok(());
+    }
 
     let dir = eframe::storage_dir(STORAGE_NAME);
     // A start that died before its first frame moves the saved state aside
@@ -59,7 +72,7 @@ fn main() -> eframe::Result {
         guard: Some(guard),
         ..AppOptions::default()
     };
-    eframe::run_native(
+    ve_native::run_native(
         STORAGE_NAME,
         native_options,
         Box::new(move |cc| Ok(Box::new(BetterErcApp::new(cc, options)))),

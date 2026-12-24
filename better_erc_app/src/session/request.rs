@@ -1,6 +1,7 @@
 //! What a drawing function asks for: it changes nothing itself, its view hands the requests to [`Session::apply`].
 
 use super::{FilteredPage, PageFilter, Session, lock};
+use crate::pages::Page;
 use better_erc::checks::project_file::edit::Edit;
 use better_erc::diff::revision::Revision;
 use better_erc::review::ReviewEdit;
@@ -44,11 +45,13 @@ pub enum Request {
     Review(ProjectName, Vec<ReviewEdit>),
     /// Tell the person why what they typed was not taken
     Refuse(String),
+    /// Show a page
+    ShowPage(Page),
     /// Show the dialog that opens design files
     OpenFiles,
     /// Read a project again
     Reload(ProjectName),
-    /// Close a project
+    /// Close a project, after a question when its program on the Agent page works
     Close(ProjectName),
 }
 
@@ -85,9 +88,13 @@ impl Session {
                 Request::Edit(project, edits) => self.edit(&project, edits),
                 Request::Review(project, edits) => self.review(&project, edits),
                 Request::Refuse(why) => self.say(Message::new(Tone::Warn, why)),
+                Request::ShowPage(page) => *lock(&self.0.page) = Some(page),
                 Request::OpenFiles => *lock(&self.0.open_files) = true,
                 Request::Reload(project) => {
                     self.workspace().reload(&project);
+                }
+                Request::Close(project) if self.agents().works(&project) => {
+                    self.agents().question(|question| question.add(project));
                 }
                 Request::Close(project) => self.close(&project),
             }
@@ -97,6 +104,11 @@ impl Session {
     /// Whether a view asked for the dialog that opens files since the last call
     pub(crate) fn take_open_files(&self) -> bool {
         std::mem::take(&mut *lock(&self.0.open_files))
+    }
+
+    /// The page that was asked for since the last call
+    pub(crate) fn take_page(&self) -> Option<Page> {
+        lock(&self.0.page).take()
     }
 
     fn set_power_state(&self, project: &ProjectName, state: Option<&str>) {

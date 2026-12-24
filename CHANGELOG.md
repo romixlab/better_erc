@@ -13,6 +13,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `APP-11`: The Agent page runs Claude Code, Codex, a shell or a command in the folder of the design.
+- `APP-12`: Claude and Codex started in the app read the open design over MCP, select items and show pages.
 - `VIEW-5`: The panel of the Nets page starts with *All*, which counts every net and clears the page's filter.
 - `VIEW-6`: The Trace page has a panel with every net, filtered by name and group, to start a trace from.
 - `VIEW-6`: A trace from a rail shows its sources and converters, the rails made from it, and its loads by kind.

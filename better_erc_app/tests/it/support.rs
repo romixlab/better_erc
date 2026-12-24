@@ -2,12 +2,13 @@
 
 use better_erc::OpenOptions;
 use better_erc::workspace::WorkspaceOptions;
+use better_erc_app::agent::AgentOptions;
 use better_erc_app::session::{AnswerOptions, SessionOptions};
 use better_erc_app::views::NetsView;
 use better_erc_app::{AppOptions, BetterErcApp, shell_options};
 use egui::{Context, FontFamily, FontId, Galley, Shape};
 use egui_kittest::Harness;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -103,6 +104,12 @@ pub fn options(paths: Vec<PathBuf>, layout: fn() -> Layout) -> AppOptions {
             },
             open: OpenOptions::default(),
             answers: AnswerOptions::default(),
+            // Neither the login shell nor the folders of this PC
+            agent: AgentOptions {
+                env: Some(HashMap::new()),
+                installers: Vec::new(),
+                ..AgentOptions::default()
+            },
         },
         paths,
         guard: None,

@@ -27,6 +27,8 @@ pub use request::Request;
 pub use saved::SavedProject;
 pub(crate) use saved::{load, load_page_panel, save, save_page_panel};
 
+use crate::agent::{AgentOptions, Agents};
+use crate::pages::Page;
 use better_erc::OpenOptions;
 use better_erc::diff::revision::Revision;
 use better_erc::workspace::{Events, OpenSpec, ProjectName, Scope, Workspace, WorkspaceOptions};
@@ -47,6 +49,8 @@ pub struct SessionOptions {
     pub open: OpenOptions,
     /// How the views' queries are answered
     pub answers: AnswerOptions,
+    /// How the Agent page finds and starts programs
+    pub agent: AgentOptions,
 }
 
 impl Default for SessionOptions {
@@ -59,6 +63,7 @@ impl Default for SessionOptions {
                 ..OpenOptions::default()
             },
             answers: AnswerOptions::default(),
+            agent: AgentOptions::default(),
         }
     }
 }
@@ -74,9 +79,12 @@ struct Inner {
     opened: Mutex<BTreeMap<ProjectName, Opened>>,
     focus: Mutex<focus::State>,
     answers: answers::Answers,
+    agents: Agents,
     trace: Mutex<trace::State>,
     /// A view asked for the dialog that opens files
     open_files: Mutex<bool>,
+    /// The page an agent asked for
+    page: Mutex<Option<Page>>,
     /// A page with a panel shows it, not the list of pages
     page_panel: Mutex<bool>,
     /// Wakes the window, once there is one; the shell keeps its context
@@ -114,8 +122,10 @@ impl Session {
             opened: Mutex::default(),
             focus: Mutex::default(),
             answers: answers::Answers::new(options.answers),
+            agents: Agents::new(options.agent),
             trace: Mutex::default(),
             open_files: Mutex::default(),
+            page: Mutex::default(),
             page_panel: Mutex::new(true),
             repainter: OnceLock::new(),
             bridge: Arc::default(),
@@ -144,6 +154,11 @@ impl Session {
     /// The open projects, their snapshots and queries
     pub fn workspace(&self) -> &Workspace {
         &self.0.workspace
+    }
+
+    /// The programs of the Agent page
+    pub(crate) fn agents(&self) -> &Agents {
+        &self.0.agents
     }
 
     /// Opens the design at `path`, with the `others` of a design whose files were picked one by one; it loads on the
@@ -201,7 +216,7 @@ impl Session {
         }
     }
 
-    /// Closes a project
+    /// Closes a project; its program on the Agent page ends
     pub fn close(&self, project: &ProjectName) {
         let projects = self.0.workspace.projects();
         let at = projects.iter().position(|p| p.name == *project);
@@ -211,6 +226,7 @@ impl Session {
                 .get(at + 1)
                 .or_else(|| projects.get(at.checked_sub(1)?))
         });
+        self.0.agents.clear(project);
         self.0.workspace.close(project);
         lock(&self.0.opened).remove(project);
         lock(&self.0.focus).forget(project, next.map(|p| p.name.clone()));
@@ -255,6 +271,7 @@ impl Session {
         {
             log::error!("the thread of the workspace's events panicked");
         }
+        self.0.agents.end();
     }
 
     /// The open projects, for the next session
@@ -290,7 +307,8 @@ impl Session {
             .map_err(|e| format!("{project}: {e}"))
     }
 
-    fn downgrade(&self) -> WeakSession {
+    /// The session for a thread or a program that does not keep it alive
+    pub(crate) fn downgrade(&self) -> WeakSession {
         WeakSession(Arc::downgrade(&self.0))
     }
 }
@@ -315,10 +333,11 @@ impl Speaker {
 }
 
 /// A session that does not keep the workspace alive, for a thread that ends with it
-struct WeakSession(Weak<Inner>);
+#[derive(Clone, Default)]
+pub(crate) struct WeakSession(Weak<Inner>);
 
 impl WeakSession {
-    fn upgrade(&self) -> Option<Session> {
+    pub(crate) fn upgrade(&self) -> Option<Session> {
         self.0.upgrade().map(Session)
     }
 }

@@ -3,8 +3,8 @@
 use crate::session::{Query, Request, Session};
 use crate::summary::{count, counts_in_words, worst};
 use crate::views::{
-    BoardsView, BusesView, CalcView, CompareView, FindingsView, McuView, NetsView, PartsView,
-    PowerView, ReviewView, TraceView,
+    AgentView, BoardsView, BusesView, CalcView, CompareView, FindingsView, McuView, NetsView,
+    PartsView, PowerView, ReviewView, TraceView,
 };
 use crate::views::{boards, buses, compare, findings, mcu, nets, parts, power, review, trace};
 use better_erc::workspace::query::FindingCounts;
@@ -34,7 +34,8 @@ const PANEL_ORDER: i32 = 19;
 type DrawPanel = fn(&mut Ui, &Session, &mut Vec<Request>);
 
 /// A page of the left panel
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Deserialize, schemars::JsonSchema)]
+#[serde(rename_all = "snake_case")]
 pub enum Page {
     Findings,
     Parts,
@@ -47,6 +48,7 @@ pub enum Page {
     Calc,
     Compare,
     Review,
+    Agent,
 }
 
 /// What the app shows of a page
@@ -63,7 +65,7 @@ struct About {
 
 impl Page {
     /// Every page in the panel's order; the first shows in a fresh layout
-    pub const ALL: [Page; 11] = [
+    pub const ALL: [Page; 12] = [
         Page::Findings,
         Page::Parts,
         Page::Nets,
@@ -75,6 +77,7 @@ impl Page {
         Page::Calc,
         Page::Compare,
         Page::Review,
+        Page::Agent,
     ];
 
     const fn about(self) -> About {
@@ -167,6 +170,14 @@ impl Page {
                 action: "page.review",
                 keys: &[],
             },
+            Page::Agent => About {
+                key: "agent",
+                title: "Agent",
+                icon: ph::ROBOT,
+                summary: "Claude, Codex, a shell or a command in the folder of the design",
+                action: "page.agent",
+                keys: &[],
+            },
         }
     }
 
@@ -199,6 +210,7 @@ impl Page {
             Page::Calc => Box::<CalcView>::default(),
             Page::Compare => Box::<CompareView>::default(),
             Page::Review => Box::<ReviewView>::default(),
+            Page::Agent => Box::<AgentView>::default(),
         }
     }
 
@@ -215,7 +227,7 @@ impl Page {
             Page::Compare => Some(compare::panel::panel),
             Page::Review => Some(review::panel::panel),
             Page::Trace => Some(trace::panel::panel),
-            Page::Calc => None,
+            Page::Agent | Page::Calc => None,
         }
     }
 
