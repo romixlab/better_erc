@@ -1,8 +1,9 @@
 //! The panel of the Compare page (VIEW-50): the changes by kind. The pattern is the panel of the Parts page
-//! (`views/parts/panel.rs`); the counts are those of the view's own query.
+//! (`views/parts/panel.rs`); the counts are those of the view's own queries.
 
-use super::query::changes;
-use super::{WHAT, open_project, without_project};
+use super::findings::Findings;
+use super::query::compared;
+use super::{WHAT, boards_apart, open_project, without_project};
 use crate::draw::{Filtered, Group, GroupCount, content};
 use crate::session::{GroupFilter, Request, Session};
 use egui::Ui;
@@ -19,14 +20,16 @@ pub enum CompareFilter {
     Parts,
     /// The BOM lines
     Bom,
+    Findings,
 }
 
 impl CompareFilter {
     /// Every kind in the order of the page
-    pub(super) const ALL: [CompareFilter; 3] = [
+    pub(super) const ALL: [CompareFilter; 4] = [
         CompareFilter::Nets,
         CompareFilter::Parts,
         CompareFilter::Bom,
+        CompareFilter::Findings,
     ];
 
     pub(super) fn title(self) -> &'static str {
@@ -34,14 +37,20 @@ impl CompareFilter {
             CompareFilter::Nets => "Nets",
             CompareFilter::Parts => "Parts",
             CompareFilter::Bom => "BOM lines",
+            CompareFilter::Findings => "Findings",
         }
     }
 
     pub(super) fn help(self) -> &'static str {
         match self {
-            CompareFilter::Nets => "The nets with other pins, another name or another net class",
+            CompareFilter::Nets => {
+                "The nets with another name, pins that moved, came or went, or another net class"
+            }
             CompareFilter::Parts => "The parts that came, went, or have another field or flag",
             CompareFilter::Bom => "What is ordered in another number than before",
+            CompareFilter::Findings => {
+                "What the checks find now and did not find in the older revision, and the other way round"
+            }
         }
     }
 
@@ -50,6 +59,7 @@ impl CompareFilter {
             CompareFilter::Nets => ph::GRAPH.into(),
             CompareFilter::Parts => ph::PUZZLE_PIECE.into(),
             CompareFilter::Bom => ph::LIST_BULLETS.into(),
+            CompareFilter::Findings => ph::LIST_CHECKS.into(),
         }
     }
 }
@@ -76,19 +86,24 @@ pub(crate) fn panel(ui: &mut Ui, session: &Session, out: &mut Vec<Request>) {
         ui.muted_label("Choose on the page what the design is compared with.");
         return show(ui, page, |_| unknown(NO_REVISION), out);
     };
-    let changes = changes(session, project, old);
+    let compared = compared(session, project, old);
+    let findings = Findings::of(&compared.findings);
     content(
         ui,
         (&projects, &scope),
-        (WHAT, &changes),
+        (WHAT, &compared.changes),
         out,
         |ui, changes, out| {
-            let count = |kind| match &**changes {
-                Some(Ok(changes)) => GroupCount::Known(changes.count(kind)),
-                Some(Err(why)) => unknown(why),
-                None => unknown("no project is selected"),
+            let count = |kind| match (kind, &**changes) {
+                (_, Some(Err(why))) => unknown(why),
+                (_, None) => unknown("no project is selected"),
+                (CompareFilter::Findings, _) => findings.count(),
+                (_, Some(Ok(changes))) => GroupCount::Known(changes.count(kind)),
             };
             show(ui, page, count, out);
+            if let Some(Ok(changes)) = &**changes {
+                boards_apart(ui, changes);
+            }
         },
     );
 }

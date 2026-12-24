@@ -1,25 +1,33 @@
-//! What changed between two revisions of a design (VIEW-50): nets, parts and BOM lines. This file has the widget and
-//! what it keeps, `toolbar.rs` the choice of the revision, `panel.rs` the page's panel and its filter, `query.rs` what
-//! both ask, `rows.rs` the changes as rows, `table.rs` how they are drawn.
+//! What changed between two revisions of a design (VIEW-50): nets, parts, BOM lines and findings. This file has the
+//! widget and what it keeps, `toolbar.rs` the choice of the revision, `panel.rs` the page's panel and its filter,
+//! `query.rs` what both ask, `rows.rs` the changes as rows, `nets.rs` those of the nets, `findings.rs` those of the
+//! findings, `open.rs` the items of the open design they name, `table.rs` how they are drawn.
 
+mod findings;
+mod nets;
+mod open;
 pub(crate) mod panel;
 mod query;
 mod rows;
 mod table;
 mod toolbar;
 
+pub use findings::FindingRows;
 pub use panel::CompareFilter;
-pub use query::CompareQuery;
+pub use query::{CompareFindingsQuery, CompareQuery};
+pub use rows::Change as RowChange;
 
 use crate::draw::{self, Filtered};
 use crate::session::{Reply, Request, Session, ViewScope};
 use better_erc::diff::revision::Revision;
 use better_erc::workspace::{ProjectInfo, ProjectName, Scope};
-use rows::Changes;
+use findings::Findings;
+use rows::{Changes, Why};
 use table::Table;
 use toolbar::Choice;
 use ve_app::prelude::*;
-use ve_theme::{EmptyAction, EmptyState};
+use ve_theme::props::notice;
+use ve_theme::{EmptyAction, EmptyState, Tone};
 
 /// What the rows are called in the texts of the empty and loading states
 const WHAT: &str = "changes";
@@ -96,7 +104,8 @@ impl Widget for CompareView {
         let project = open_project(scope, &projects);
         let old = session.compared_with(scope);
         let asked = project.zip(old.clone());
-        let reply = asked.map(|(project, old)| query::changes(&session, project, old));
+        let compared = asked.map(|(project, old)| query::compared(&session, project, old));
+        let findings = compared.as_ref().map(|c| Findings::of(&c.findings));
 
         let filter = session.filters(scope).compare;
         let page = Filtered {
@@ -112,11 +121,8 @@ impl Widget for CompareView {
                 toolbar::revision(ui, &session, from, &mut self.choice, &mut out);
             });
             ui.horizontal_wrapped(|ui| {
-                let answer = reply.as_ref().and_then(|r| r.value.as_deref());
-                let total = match answer {
-                    Some(Some(Ok(changes))) if !changes.rows.is_empty() => Some(changes.rows.len()),
-                    _ => None,
-                };
+                let changes = compared.as_ref().and_then(|c| c.changes.value.as_deref());
+                let total = findings::total(changes, findings);
                 self.table.filter(ui, &mut self.text, total);
                 page.chip(ui, &mut out);
                 draw::scope_picker(ui, &mut self.scope, &session);
@@ -125,18 +131,24 @@ impl Widget for CompareView {
             let Some(project) = project else {
                 return without_project(ui, about, &mut out);
             };
-            let (Some(old), Some(reply)) = (&old, &reply) else {
+            let (Some(old), Some(compared), Some(findings)) = (&old, &compared, findings) else {
                 return choose_one(ui, project, &mut out);
             };
             draw::content(
                 ui,
                 about,
-                (WHAT, reply),
+                (WHAT, &compared.changes),
                 &mut out,
                 |ui, answer, out| match &**answer {
-                    Some(Ok(changes)) if changes.rows.is_empty() => same(ui, old, changes),
                     Some(Ok(changes)) => {
-                        let from = (answer, changes);
+                        boards_apart(ui, changes);
+                        if let Findings::Known { found, .. } = findings
+                            && changes.rows.is_empty()
+                            && found.rows.is_empty()
+                        {
+                            return same(ui, old, (changes, found.same));
+                        }
+                        let from = (answer, changes, findings);
                         (self.table).show(ui, (&focus, page), from, &mut self.text, out);
                     }
                     Some(Err(why)) => failed(ui, project, (old, &why.to_string()), out),
@@ -150,8 +162,9 @@ impl Widget for CompareView {
 
     fn frame_spec(&self) -> FrameSpec {
         FrameSpec {
-            about: "The nets, parts and BOM lines that changed from an older revision to the open design: a commit, \
-                    branch or tag of its git repository, or another file or folder."
+            about: "The nets, parts and BOM lines that changed from an older revision to the open design, and the \
+                    findings that are new or gone. The older revision is a commit, branch or tag of the design's git \
+                    repository, or another file or folder."
                 .into(),
             ..FrameSpec::default()
         }
@@ -167,8 +180,8 @@ fn choose_one(ui: &mut Ui, project: &ProjectName, out: &mut Vec<Request>) {
     );
     let shown = EmptyState::new(format!("Compare {project} with another revision"))
         .text(
-            "The nets, parts and BOM lines that changed show here. Above, type a commit, branch or tag of the \
-             design's git repository, or pick another file or folder.",
+            "The nets, parts, BOM lines and findings that changed show here. Above, type a commit, branch or tag of \
+             the design's git repository, or pick another file or folder.",
         )
         .action(last)
         .show(ui);
@@ -178,17 +191,43 @@ fn choose_one(ui: &mut Ui, project: &ProjectName, out: &mut Vec<Request>) {
     }
 }
 
-/// Both revisions are the same in what is compared
-fn same(ui: &mut Ui, old: &Revision, changes: &Changes) {
-    let _nothing_to_click = EmptyState::new(format!(
-        "Nothing changed since {}",
-        revision_name(old)
-    ))
-    .text(format!(
-        "Nets with the same pins, name and class: {}. No part and no BOM line is different.",
-        changes.same_nets
-    ))
-    .show(ui);
+/// Says which linked boards have no rows, and why
+fn boards_apart(ui: &mut Ui, changes: &Changes) {
+    for apart in &changes.apart {
+        let board = &apart.board;
+        let (tone, text) = match &apart.why {
+            Why::New => (
+                Tone::Accent,
+                format!("{board} is a new linked board: the older revision does not have it."),
+            ),
+            Why::Gone => (
+                Tone::Warn,
+                format!("{board} is not linked any more: only the older revision has it."),
+            ),
+            Why::Failed(why) => (Tone::Crit, format!("{board} cannot be compared. {why}")),
+        };
+        notice(ui, tone, text);
+    }
+}
+
+/// Both revisions are the same in what is compared: `findings` both have
+fn same(ui: &mut Ui, old: &Revision, (changes, findings): (&Changes, usize)) {
+    let old = revision_name(old);
+    let title = match changes.apart.is_empty() {
+        true => format!("Nothing changed since {old}"),
+        false => format!("Nothing changed on the boards that both have since {old}"),
+    };
+    let boards = match changes.boards.as_slice() {
+        [] | [_] => String::new(),
+        boards => format!(" Boards compared: {}.", boards.join(", ")),
+    };
+    let _nothing_to_click = EmptyState::new(title)
+        .text(format!(
+            "Nets with the same pins, name and class: {}. No part and no BOM line is different. Findings in both: \
+             {findings}, none new and none gone.{boards}",
+            changes.same_nets
+        ))
+        .show(ui);
 }
 
 /// The revisions could not be compared
