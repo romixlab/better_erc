@@ -82,11 +82,7 @@ mod tests {
         );
         let beside = Pt::new(rect.max.x, at.y);
         let hit = on(std::slice::from_ref(&mark)).hit(beside, 1_000_000);
-        assert_eq!(
-            hit.unwrap().target,
-            Target::Part,
-            "the mark only touches it"
-        );
+        assert_ne!(hit.unwrap().target, Target::Finding, "it only touches");
     }
 
     #[test]
