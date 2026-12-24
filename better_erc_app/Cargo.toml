@@ -54,11 +54,23 @@ ve_graph = { git = "https://github.com/vhrdtech/vhrd_egui" }
 # The window options: no vsync on Wayland, where a hidden window would block the event loop
 ve_native = { git = "https://github.com/vhrdtech/vhrd_egui", default-features = false, features = ["wgpu"] }
 ve_theme = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["serde"] }
+# The agent's terminal: the program in a pseudoterminal, and its screen
+ve_pty = { git = "https://github.com/vhrdtech/vhrd_egui" }
+ve_terminal = { git = "https://github.com/vhrdtech/vhrd_egui" }
+# The arguments of the agents' commands as JSON schemas, with their doc comments as the descriptions
+schemars = { version = "1", default-features = false, features = ["derive"] }
+# The ids of agents' conversations and their tokens
+getrandom = "0.3"
+
+# Ends the login shell with its children when it takes too long
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
 
 [dev-dependencies]
 # The pictures of sheets that tests compare, drawn without a GPU
 paint_vello = { path = "../paint_vello", features = ["cpu"] }
 image = { version = "0.25", default-features = false }
+tempfile = "3"
 egui_kittest = { version = "0.36", features = ["eframe", "snapshot", "wgpu"] }
 ve_basics = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["test-support"] }
 ve_os = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["fakes"] }

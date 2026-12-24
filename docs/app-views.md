@@ -63,7 +63,7 @@ An `Edit` is refused when the project file is not the one the person saw. The pr
 | where a value comes from, in words | `source` |
 | whether a net has its supply | `supply` |
 | a voltage | `volts`, `net_volts` |
-| the groups of a page's panel, and its filter in a toolbar | `Filtered`, `Group` |
+| the groups of a page's panel, and its filter in a toolbar | `Filtered`, `Group`, `All` |
 | a text that may be missing | `text_or_dash` |
 | a filter that does not run in every frame | `Shown` |
 | to scroll to what another view selected | `Follow` |

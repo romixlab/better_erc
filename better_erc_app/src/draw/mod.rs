@@ -13,10 +13,12 @@
 //! | Which boards a view shows | [`scope_picker`] |
 //! | A group of a page's panel | [`Filtered::row`] |
 //! | A row of a panel that is a tree | [`PanelRow`] |
+//! | The row of a page's panel that shows everything | [`Filtered::all`] |
 //! | The page's filter in a view's toolbar | [`Filtered::chip`] |
 //! | The rows a filter leaves, without filtering in every frame | [`Shown`] |
 //! | To scroll to what another view selected | [`Follow`] |
 
+mod all;
 mod content;
 mod group;
 mod list;
@@ -27,6 +29,7 @@ mod sign;
 mod source;
 mod supply;
 
+pub use all::{ALL, All};
 pub use content::content;
 pub use group::{Filtered, Group, GroupCount, PanelRow};
 pub use list::{Follow, Shown};

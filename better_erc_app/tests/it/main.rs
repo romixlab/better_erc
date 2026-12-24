@@ -1,5 +1,7 @@
 //! The app through egui_kittest, on the test schematics.
 
+mod agent;
+mod agent_door;
 mod boards;
 mod buses;
 mod calc;
@@ -23,4 +25,5 @@ mod review;
 mod sheets;
 mod support;
 mod trace;
+mod trace_panel;
 mod waive;

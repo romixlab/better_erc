@@ -862,8 +862,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 ## Views (`VIEW`)
 
 - 🚧 [VIEW-1 Nets view](features/view/VIEW-1-nets-tab.md): Nets view: every net with its voltage, supply, pins and class, filtered by text or to the power nets.
-- ✅ [VIEW-5 One-pin and unnamed nets](features/view/VIEW-5-one-pin-and-unnamed.md): Panel of the Nets page: the nets by class, the rails, the one-pin nets and the unnamed ones, click to see where they go.
-- 🚧 [VIEW-6 Signal tracing](features/view/VIEW-6-signal-tracing.md): Signal trace: a net or pin, found by name or selected, followed through series parts, switches, translators and connectors to its ends, across linked boards.
+- ✅ [VIEW-5 One-pin and unnamed nets](features/view/VIEW-5-one-pin-and-unnamed.md): Panel of the Nets page: all nets, the nets by class, the rails, the one-pin nets and the unnamed ones, click to see where they go.
+- 🚧 [VIEW-6 Signal tracing](features/view/VIEW-6-signal-tracing.md): Signal trace: a net or pin, found by name or selected, followed through series parts, switches, translators and connectors to its ends, across linked boards; from a rail, back to its sources and on to its loads.
 - 🚧 [VIEW-7 Power diagram](features/view/VIEW-7-power-diagram.md): Power diagram: sources, converters, switches, rails and loads across linked boards, with backfeed paths and SVG export.
 - 🚧 [VIEW-8 I2C device map](features/view/VIEW-8-i2c-device-map.md): Buses view, I2C page: a diagram of one bus tree and a table of all buses, with addresses, pull-ups, multiplexers and linked boards.
 - 📋 [VIEW-9 Block diagram](features/view/VIEW-9-block-diagram.md): Block diagram: collapse sections into black boxes, virtual harnesses.
@@ -924,6 +924,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [APP-8 Shared selection and hover](features/app/APP-8-shared-selection.md): One selection and one hover for all views: a name lights the same item everywhere, and a click selects it.
 - ✅ [APP-9 Power state picker](features/app/APP-9-power-state-picker.md): The power state of each project, picked in the top bar, applies to every view.
 - ✅ [APP-10 Edits from the app](features/app/APP-10-edits-from-the-app.md): The project file changed from the app: net voltages, waivers, power states and links between open projects.
+- 🚧 [APP-11 Agent page](features/app/APP-11-agent-page.md): Claude Code, Codex, a shell or a typed command in a terminal of the app, in the folder of the design in front.
+- 🚧 [APP-12 The open design for agents](features/app/APP-12-design-for-agents.md): An MCP server through which an agent started by the app reads the open design and selects, scopes and shows pages.
 
 ## Tools (`TOOL`)
 

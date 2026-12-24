@@ -6,6 +6,7 @@
 
 use better_erc::OpenOptions;
 use better_erc::workspace::WorkspaceOptions;
+use better_erc_app::agent::AgentOptions;
 use better_erc_app::session::{AnswerOptions, SessionOptions};
 use better_erc_app::views::SheetsView;
 use better_erc_app::{AppOptions, BetterErcApp, shell_options};
@@ -61,6 +62,7 @@ fn app(file: PathBuf) -> App {
             },
             open: OpenOptions::default(),
             answers: AnswerOptions::default(),
+            agent: AgentOptions::default(),
         },
         paths: vec![file],
         guard: None,

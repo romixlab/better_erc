@@ -1,5 +1,6 @@
 //! The window: `ve_app`'s shell with the app's menus and the session behind the views.
 
+use crate::agent;
 use crate::open_dialog::Picker;
 use crate::pages::{self, Page};
 use crate::panels::{Inspector, PICKER, PICKER_WIDTH, PowerStates, ProjectTabs};
@@ -185,7 +186,7 @@ impl BetterErcApp {
             (CLOSE, Some(key)) => {
                 let projects = self.session.workspace().projects();
                 if let Some(p) = projects.iter().find(|p| p.name.to_string() == *key) {
-                    self.session.close(&p.name);
+                    self.session.apply([Request::Close(p.name.clone())]);
                 }
             }
             (pages::PANEL, _) => {
@@ -249,10 +250,14 @@ impl eframe::App for BetterErcApp {
         if let Some(project) = out.bottom.action.as_deref().and_then(session::reload_asked) {
             self.session.workspace().reload(&project);
         }
+        if let Some(page) = self.session.take_page() {
+            self.shell.chrome_mut().pick_place(page.key());
+        }
         if self.session.take_open_files() {
             self.picker.open_files();
         }
         self.picker.show(ui.ctx());
+        agent::show_question(ui.ctx(), &self.session);
         if self.session.end_frame() {
             ui.ctx().request_repaint();
         }

@@ -29,6 +29,7 @@ A part or net that you select on one page is selected on all of them. The inspec
 | Calculations | the figures of circuits, as [Calculations](calculations.md) describes them | none |
 | Compare | what changed since an older revision | nets, parts, and BOM lines |
 | Review | the nets and parts that a person has approved or rejected | the verdicts |
+| Agent | a coding agent, a shell, or a command in the folder of the design | none |
 
 A finding about several sheets counts on each of them. The panel does not count waived findings, but a line under the groups says how many there are.
 
@@ -43,6 +44,28 @@ Similar findings are one entry that names every part and net concerned. A click 
 The group of nets with one pin counts pins over all linked boards. It has the pins that are left open and the nets that go nowhere. The unnamed nets are those that no label and no power symbol names.
 
 In the panel of the MCU pins page, a conflict is a finding about the boot pins or about the function of a pin. A click on a controller shows its pins, also when it has no conflicts. When a reload takes that controller away, the page says so, and "Clear the filter" shows the first controller again.
+
+## Run a coding agent beside the design
+
+The Agent page runs Claude Code, Codex, your shell, or a command that you type. The program runs in a terminal, in the folder of the project in front. The page shows that folder before anything starts.
+
+A program that the app cannot find stays in the list, and the page names the folders searched. After an install, choose "Search again".
+
+The program goes on while you look at another page or project. When you close its project or the app, the app asks first. Then it hangs up, as closing a terminal does, and kills the program after 3 seconds if it still runs.
+
+When a program has ended, its text stays on the page. "Resume" goes on with the agent's last conversation, and "Start again" begins a new one. After a restart of the app, "Resume Claude…" and "Resume Codex…" show the agent's own list of conversations.
+
+The app saves nothing of a program: not its command line, its environment, or its text. It does not change what an agent may do. The agent itself asks for your permission, as it does in any terminal.
+
+### What the agent sees of the open design
+
+Claude Code and Codex can ask the app about the open projects: their findings, parts, nets, power tree, and calculations, and what you have selected. They can also select items, show a page, and set the scope or the power state. So you can ask "what is wrong with the net I selected?" or "show me the converter that feeds this part".
+
+The agent cannot change the design, the project file, waivers, or reviews through the app. When it edits the files in the folder, the app reads them again.
+
+Only an agent that the app started gets this access, and only while it runs. A shell or a command that you type gets none. The access is local to your computer, and other users of the computer cannot use it. Programs that the agent starts can use it too.
+
+This access does not work on Windows yet. The agent runs there without it.
 
 ## Choose a power state
 
@@ -83,7 +106,7 @@ A group of nets with too few lines for an interface, such as a lone reference cl
 
 ## Follow a signal
 
-The Signal trace page shows the way of a signal from a net or a pin through resistors, switches, level translators, and connectors to the pins at its ends, also on linked boards.
+The Signal trace page shows the way of a signal from a net or a pin through resistors, switches, level translators, and connectors to the pins at its ends, also on linked boards. Its panel lists every net, by name and group: a click starts the trace there.
 
 The field "Find a net or a pin" starts a trace. It searches every open design as you type:
 
@@ -91,9 +114,11 @@ The field "Find a net or a pin" starts a trace. It searches every open design as
 - A part, such as `U3`, for all its pins
 - A pin by its number or its name, such as `U3.14` or `sda`; several words narrow the list, as in `u3 sda`
 
-Signals come first. Supplies and unconnected pins are at the end and cannot be chosen, and their hover text says why. A net or pin that you select on another page starts a trace too.
+Grounds and unconnected pins are at the end and cannot be chosen, and their hover text says why. A net or pin that you select on another page starts a trace too.
 
 In the diagram, a click selects a net or a pin, and a double click starts the trace there. "Back" returns to the trace before.
+
+A trace from a supply shows where its power comes from and what it feeds. It goes back through ferrites, fuses, switches, and converters to the connectors and batteries, and forward to the supplies made from it. The loads of each supply are in boxes by kind: ICs, connectors, pull-ups, and others. The capacitors are in one box with their total capacitance. A click on the fold mark of a box lists its parts. The page draws a supply that is off in the chosen power state as the Power page does. To start this trace from the trace of a signal, double-click a line that names the supply.
 
 ## Compare with an older revision
 

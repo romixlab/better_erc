@@ -3,6 +3,7 @@
 use crate::support::{app, nets_view, options, schematic, settle};
 use better_erc_app::BetterErcApp;
 use better_erc_app::pages::Page;
+use better_erc_app::session::Request;
 use egui::{Key, Modifiers};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -47,6 +48,16 @@ fn a_page_shows_its_view() {
 }
 
 #[test]
+fn a_page_shows_when_a_request_asks_for_it() {
+    let mut h = with_panels();
+    for page in [Page::Power, Page::Parts] {
+        h.state().session().apply([Request::ShowPage(page)]);
+        settle(&mut h);
+        assert_eq!(h.state().shell().page(), page.key());
+    }
+}
+
+#[test]
 fn the_names_of_the_pages_show_in_place_of_the_panel() {
     let mut h = with_panels();
     let session = h.state().session().clone();
@@ -60,7 +71,7 @@ fn the_names_of_the_pages_show_in_place_of_the_panel() {
     settle(&mut h);
     assert!(!named(&h) && session.shows_page_panel());
     // A page without a panel has nothing to stand beside the rail
-    h.key_press_modifiers(Modifiers::COMMAND, Key::Num7);
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Num9);
     settle(&mut h);
     assert!(named(&h) && session.shows_page_panel());
 }
