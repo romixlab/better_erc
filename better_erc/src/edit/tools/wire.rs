@@ -418,11 +418,11 @@ mod tests {
     fn a_wire_does_not_run_back_over_itself() {
         let mut tool = WireTool::default();
         does(&mut tool, &[click(0, 0), click(300, 0)]);
-        does(&mut tool, &[Event::Move(pointer(100, 200))]);
+        does(&mut tool, &[Event::Move(pointer(100, 300))]);
         let around = [
             wire((0, 0), (300, 0)),
-            wire((300, 0), (300, 200)),
-            wire((300, 200), (100, 200)),
+            wire((300, 0), (300, 300)),
+            wire((300, 300), (100, 300)),
         ];
         assert_eq!(tool.preview().wires, around);
         let back = does(&mut tool, &[click(100, 0)]);
