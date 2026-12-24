@@ -91,4 +91,17 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Clk5, "clk-5_known_parts");
         assert_eq!(found, ["CLK-5:net /NRST_X|pin U3.1"], "{found:?}");
     }
+
+    /// Quiet: `ITH/RUN` of the converter U1 and the flash U2, whose `HOLD/RESET/IO3` goes to the MCU as a data line.
+    /// The MCU drives the reset of U3, and `HOLD/RESET/IO3` of U4 reaches a test point only
+    #[test]
+    fn pins_with_another_job() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Clk5, "clk-5_other_functions"),
+            [
+                "CLK-5:net /FLASH_HOLD|pin U4.5",
+                "CLK-5:net /FLASH_RST|pin U3.5"
+            ]
+        );
+    }
 }

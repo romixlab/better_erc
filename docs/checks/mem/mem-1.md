@@ -18,7 +18,7 @@
 
 **Example.** A micro-SD socket connects `SDMMC_CMD` and `SDMMC_D0`-`D3` straight to an STM32H7 with nothing else on the nets: each is a two-pin net. The board then relies on the MCU's internal pulls. External 10 kΩ pull-ups on CMD and D0-D3 remove that dependence.
 
-**How to check.** Find the card side by pin function (CMD, DAT0-DAT7 on the socket or eMMC symbol), walk each line through series resistors, and look for a resistor to a rail (`NET-5`). Accept 10-100 kΩ; a host whose internal pull-ups the project declares as enough turns it into a note.
+**How to check.** Find the card side by pin function (CMD, DAT0-DAT7 on the socket or eMMC symbol), walk each line through series resistors, and look for a resistor to a rail (`NET-5`). Accept 10-100 kΩ; a host whose internal pull-ups the project declares as enough turns it into a note. All lines of one socket or eMMC are one finding.
 
 **Fix.** 10 kΩ (up to 47 kΩ) from CMD and every DAT line to the card's VDD (SD) or VCCQ (eMMC), placed near the socket.
 
