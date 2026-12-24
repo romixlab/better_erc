@@ -158,7 +158,7 @@ doc = "ES0392 section 2.2.30 p. 18"
 [[part.rom_interface]]
 name = "USART1"
 pins = ["PA9", "PA10"]
-doc = "AN2606 table 145 p. 342, TX an input until a host is detected"
+doc = "AN2606 table 145 p. 342, TX an input until a host is detected from bootloader 0x91 on, push-pull with a pull-up before"
 
 [[part.rom_interface]]
 name = "USART1"
@@ -169,12 +169,12 @@ doc = "AN2606 table 145 p. 342, TX push-pull with a pull-up"
 [[part.rom_interface]]
 name = "USART2"
 pins = ["PA2", "PA3"]
-doc = "AN2606 table 145 p. 343, TX an input until a host is detected"
+doc = "AN2606 table 145 p. 343, TX an input until a host is detected from bootloader 0x91 on, push-pull with a pull-up before"
 
 [[part.rom_interface]]
 name = "USART3"
 pins = ["PB10", "PB11"]
-doc = "AN2606 table 145 p. 343, TX an input until a host is detected"
+doc = "AN2606 table 145 p. 343, TX an input until a host is detected from bootloader 0x91 on, push-pull with a pull-up before"
 
 [[part.rom_interface]]
 name = "I2C1"

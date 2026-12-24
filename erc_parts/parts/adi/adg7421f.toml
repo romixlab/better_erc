@@ -30,11 +30,12 @@ supply = "VDD"
 abs_max = { volts = 6.0 }
 vih = { volts = 1.3 }
 vil = { volts = 0.5 }
-doc = "ADG7421F table 7 p. 12, table 1 p. 3, table 2 p. 5, the strictest over the supply range"
+doc = "ADG7421F table 7 p. 12, table 2 p. 3, table 3 p. 5, the strictest over the supply range"
 
 [[part.pin]]
 names = ["FF"]
 abs_max = { volts = 6.0 }
 sink_current = 2e-3
 fault_output = true
-doc = "ADG7421F table 7 p. 12, 0.4 V at 2 mA table 1 p. 4, table 10 p. 13"
+output = "open_drain"
+doc = "ADG7421F table 7 p. 12, 0.4 V at 2 mA table 2 p. 4, table 10 p. 13"

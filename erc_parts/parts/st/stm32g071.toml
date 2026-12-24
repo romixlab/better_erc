@@ -37,8 +37,9 @@ doc = "DS12232 table 32 p. 65"
 
 [[part.pin]]
 names = ["VREF+"]
-abs_max = { volts = 4.0 }
-doc = "DS12232 table 18 p. 55"
+supply = "VDD"
+abs_max = { above_supply = 0.4 }
+doc = "DS12232 table 18 p. 55, 4.0 V at most"
 
 [[part.pin]]
 names = [
@@ -94,7 +95,7 @@ abs_max = { volts = 5.5 }
 leakage = 2e-6
 sink_current = 2e-3
 current_max = 15e-3
-doc = "DS12232 table 19 p. 55, table 51 p. 81, table 52 p. 83, table 18 p. 55, pinout table 12 p. 42 to 48"
+doc = "DS12232 table 19 p. 55, table 51 p. 81, table 52 p. 83, table 18 p. 55, pinout table 12 p. 42 to 48; note 4 p. 48: a pull-down may be on after reset, by the level on PA9 or PC6, PA10 or PB0, PD1, PD3"
 
 [[part.pin]]
 names = ["PA9", "PA10", "PD1", "PD3"]

@@ -2,7 +2,7 @@
 
 use super::{Fields, Part, design, schematic};
 use erc_model::View;
-use erc_model::part_data::PartData;
+use erc_model::part_data::{Level, OutputType, PartData};
 use erc_parts::db::{BoardParts, ProjectParts};
 use std::collections::BTreeMap;
 
@@ -152,6 +152,21 @@ fn pads_of_a_gate_follow_its_package() {
     assert_eq!(pads("SN74LVC1G08DBVR")["1"], "A");
     assert_eq!(pads("SN74LVC1G08DPWR")["1"], "B");
     assert_eq!(pads("SN74LVC125APWR").len(), 14);
+}
+
+/// The reference pin of the STM32G071 follows VDD, and the fault flag of the ADG7421F only pulls low
+#[test]
+fn limits_and_outputs_of_single_pins() {
+    let pin = |number: &str, name: &str| {
+        let pins = data(number).pins;
+        let found = pins.into_iter().find(|p| p.names.iter().any(|n| n == name));
+        found.expect("the pin")
+    };
+    let vref = pin("STM32G071CBT6", "VREF+");
+    assert_eq!(vref.abs_max, Some(Level::AboveSupply(0.4)));
+    assert_eq!(vref.supply.as_deref(), Some("VDD"));
+    let flag = pin("ADG7421FBCPZ", "FF");
+    assert_eq!(flag.output, Some(OutputType::OpenDrain));
 }
 
 #[test]
