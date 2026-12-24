@@ -7,9 +7,10 @@ use better_erc::analysis::feed::SourceKind;
 use better_erc::analysis::power_tree::ConverterKind;
 use better_erc::model::{BoardId, NetId, PartClass, PartId, PinId, Subject};
 use better_erc::workspace::query::{
-    ConverterRow, FeedControl, FeedRow, Named, PowerGraph, PowerSourceRow, PowerStateRow, RailRow,
-    Supply, SwitchOff,
+    ConverterRow, FeedControl, FeedRow, Named, PowerGraph, PowerSourceRow, RailRow, Supply,
+    SwitchOff,
 };
+use better_erc::workspace::states::{ProjectState, SwitchKey, SwitchRow};
 use better_erc::workspace::{Circuit, Item, ItemRef, ProjectName, Selection, Snapshot};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
@@ -32,6 +33,7 @@ impl Query for PowerQuery {
 
 /// The supplies of each selected circuit, without their backfeeds
 pub(in crate::views) fn maps(on: &Selection) -> Vec<(PowerMap, &Circuit, &Snapshot)> {
+    let switches: BTreeMap<ProjectName, Vec<SwitchRow>> = on.switches().into_iter().collect();
     let maps = on.power().into_iter().filter_map(|graph| {
         let mut projects = on.projects.iter();
         let selected = projects.find(|s| s.snapshot.project == graph.project)?;
@@ -43,6 +45,7 @@ pub(in crate::views) fn maps(on: &Selection) -> Vec<(PowerMap, &Circuit, &Snapsh
             snapshot,
             circuit,
             graph: &graph,
+            switches: switches.get(&graph.project).map_or(&[][..], Vec::as_slice),
         };
         Some((maker.map(), circuit, snapshot))
     });
@@ -57,9 +60,9 @@ pub(in crate::views) type At = (usize, usize);
 pub struct PowerMap {
     pub(in crate::views) project: ProjectName,
     pub(in crate::views) name: String,
-    /// The state shown; `None`: everything on
-    pub(in crate::views) state: Option<String>,
-    pub(in crate::views) states: Vec<StateRow>,
+    /// The state shown
+    pub(in crate::views) state: ProjectState,
+    pub(in crate::views) switches: Vec<Takes>,
     /// The boards with a rail on them
     pub(in crate::views) boards: Vec<Named>,
     pub(in crate::views) sources: Vec<Source>,
@@ -68,11 +71,11 @@ pub struct PowerMap {
     pub(in crate::views) backfeeds: Vec<Backfeed>,
 }
 
-/// A power state, and the rails it takes away
+/// A switch of the project, and the rails it takes down
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(in crate::views) struct StateRow {
-    pub(in crate::views) name: String,
-    pub(in crate::views) off: Vec<String>,
+pub(in crate::views) struct Takes {
+    pub(in crate::views) key: SwitchKey,
+    pub(in crate::views) rails: Vec<String>,
 }
 
 /// A connector or battery that brings power
@@ -139,9 +142,10 @@ pub(in crate::views) enum Position {
 /// What a click on a switch asks for
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(in crate::views) enum Click {
-    /// One of these power states, the best first; never empty
-    States(Vec<String>),
-    EverythingOn,
+    /// To turn one of these switches; never empty
+    Turn(Vec<SwitchKey>),
+    /// To put all of these back in their usual position: together they hold the rail off
+    PutBack(BTreeSet<SwitchKey>),
     /// Nothing, and why
     Nothing(String),
 }
@@ -218,10 +222,33 @@ fn reason(text: &str) -> &str {
     text.split_once(' ').map_or(text, |(_, rest)| rest)
 }
 
+/// What a click on the switch of a rail asks for: to turn `own`, the switch it stands for, if there is one
+pub(super) fn click(rail: &RailRow, own: Option<&SwitchKey>) -> Click {
+    if let Some(own) = own {
+        return Click::Turn(vec![own.clone()]);
+    }
+    match (&rail.supply, &rail.switch_off) {
+        (Supply::Off { by, .. }, _) if !by.is_empty() => {
+            Click::PutBack(by.iter().cloned().collect())
+        }
+        (_, SwitchOff::Possible { switches }) => Click::Turn(switches.clone()),
+        (_, SwitchOff::Impossible { reason }) => Click::Nothing(reason.clone()),
+    }
+}
+
+fn takes(row: &SwitchRow) -> Takes {
+    let rails = row.switch.rails.iter().map(|r| r.name.clone());
+    Takes {
+        key: row.switch.key.clone(),
+        rails: rails.collect(),
+    }
+}
+
 struct Maker<'a> {
     snapshot: &'a Snapshot,
     circuit: &'a Circuit,
     graph: &'a PowerGraph,
+    switches: &'a [SwitchRow],
 }
 
 impl Maker<'_> {
@@ -230,8 +257,8 @@ impl Maker<'_> {
         let mut map = PowerMap {
             project: graph.project.clone(),
             name: graph.name.clone(),
-            state: self.chosen().map(|s| s.name.clone()),
-            states: self.states(),
+            state: graph.state.clone(),
+            switches: self.switches.iter().map(takes).collect(),
             boards: Vec::new(),
             sources: Vec::new(),
             parts: Vec::new(),
@@ -246,36 +273,9 @@ impl Maker<'_> {
         map
     }
 
-    /// The state shown when it is not that with everything on
-    fn chosen(&self) -> Option<&PowerStateRow> {
-        let name = self.graph.state.as_ref()?;
-        let others = self.graph.states.get(1..).unwrap_or_default();
-        others.iter().find(|s| s.name == *name)
-    }
-
-    /// Whether the state shown is one of the project file: that says which rails are off, not which switches are open
-    fn is_given(&self) -> bool {
-        let state = self.circuit.state(self.graph.state.as_deref());
-        state.is_some_and(|s| s.source.is_some())
-    }
-
-    fn states(&self) -> Vec<StateRow> {
-        let Some((all_on, others)) = self.circuit.states().split_first() else {
-            return Vec::new();
-        };
-        let rails = &self.circuit.analyses.power.rails;
-        let row = |state: &better_erc::analysis::power_states::PowerState| {
-            let off = rails
-                .keys()
-                .filter(|n| state.is_off(**n) && !all_on.is_off(**n));
-            StateRow {
-                name: state.name.clone(),
-                off: off
-                    .map(|n| self.circuit.on().net(*n).name.clone())
-                    .collect(),
-            }
-        };
-        others.iter().map(row).collect()
+    /// Whether a switch is out of its usual position in the state shown
+    fn is_changed(&self, switch: Option<&SwitchKey>) -> bool {
+        switch.is_some_and(|key| self.graph.state.changed.contains(key))
     }
 
     fn rail(&self, row: &RailRow) -> Rail {
@@ -354,16 +354,15 @@ impl Maker<'_> {
     }
 
     fn source(&self, map: &PowerMap, row: &PowerSourceRow) -> Source {
-        let is_out = self.chosen().is_some_and(|s| s.absent.contains(&row.part));
+        let is_out = self.is_changed(row.switch.as_ref());
         let wires = row.rails.iter().filter_map(|net| {
             let at = self.at(map, net, &row.part)?;
-            let position = match self.is_given() {
-                true => self.given_position(None, net, &row.part),
-                false if is_out => Position::Open,
-                false => Position::Closed,
+            let position = if is_out {
+                Position::Open
+            } else {
+                Position::Closed
             };
-            let opens = |s: &PowerStateRow| s.absent.contains(&row.part);
-            let click = self.click(map, at, position, opens);
+            let click = click(&map.rail(at).row, row.switch.as_ref());
             Some((at, Switch { position, click }))
         });
         Source {
@@ -371,28 +370,6 @@ impl Maker<'_> {
             part: row.part.clone(),
             kind: row.kind,
             value: self.value(&row.part),
-        }
-    }
-
-    /// The states that open a switch; those that take its rail away some other way when none does
-    fn click(
-        &self,
-        map: &PowerMap,
-        to: At,
-        position: Position,
-        opens: impl Fn(&PowerStateRow) -> bool,
-    ) -> Click {
-        if position == Position::Open && self.chosen().is_some() {
-            return Click::EverythingOn;
-        }
-        match &map.rail(to).row.switch_off {
-            SwitchOff::Impossible { reason } => Click::Nothing(reason.clone()),
-            SwitchOff::Possible { states } => {
-                let row = |name: &String| self.graph.states.iter().find(|s| s.name == *name);
-                let own = states.iter().filter(|s| row(s).is_some_and(&opens));
-                let own: Vec<String> = own.cloned().collect();
-                Click::States(if own.is_empty() { states.clone() } else { own })
-            }
         }
     }
 
@@ -575,12 +552,7 @@ impl Maker<'_> {
                 "berc cannot tell when it closes: {}",
                 reason(&feed.because)
             )),
-            control => self.click(map, to, position, |s| match control {
-                FeedControl::High { driver } | FeedControl::Low { driver } => {
-                    s.switched_off.contains(driver)
-                }
-                _ => s.unclear.contains(&feed.part),
-            }),
+            _ => click(&map.rail(to).row, feed.switch.as_ref()),
         };
         Some(Switch { position, click })
     }
@@ -604,13 +576,8 @@ impl Maker<'_> {
             FeedControl::RailsOff { rails } => {
                 position(rails.iter().any(is_off), rails.iter().all(is_on))
             }
-            FeedControl::High { .. } | FeedControl::Low { .. } if self.is_given() => {
-                self.given_position(Some(&feed.from), &feed.to, &feed.part)
-            }
-            FeedControl::High { driver } | FeedControl::Low { driver } => {
-                let opened = self
-                    .chosen()
-                    .is_some_and(|s| s.switched_off.contains(driver));
+            FeedControl::High { .. } | FeedControl::Low { .. } => {
+                let opened = self.is_changed(feed.switch.as_ref());
                 // Off behind a rail that is on: whatever drives it lets go
                 if opened || (is_on(&feed.from) && is_off(&feed.to)) {
                     Position::Open
@@ -628,24 +595,6 @@ impl Maker<'_> {
         let mut rails = self.graph.rails.iter();
         let rail = rails.find(|r| r.net.item == net.item);
         rail.map(|r| &r.supply)
-    }
-
-    /// The position of a switch of `part` in a state of the project file, as far as the rails tell it: `from` is the
-    /// rail in front, `None` for a source
-    fn given_position(&self, from: Option<&Named>, to: &Named, part: &Named) -> Position {
-        if from.is_some_and(|f| !matches!(self.supply(f), Some(Supply::On))) {
-            return Position::Unknown;
-        }
-        let sources = self.graph.sources.iter();
-        let mut sources = sources.filter(|s| s.rails.iter().any(|r| r.item == to.item));
-        let mut feeds = self.graph.feeds.iter().filter(|f| f.to.item == to.item);
-        let has_other =
-            sources.any(|s| s.part.item != part.item) || feeds.any(|f| f.part.item != part.item);
-        match self.supply(to) {
-            Some(Supply::Off { .. }) => Position::Open,
-            Some(Supply::On) if !has_other => Position::Closed,
-            _ => Position::Unknown,
-        }
     }
 
     /// Finds the pins at which each rail goes from board to board, from the board that feeds it on

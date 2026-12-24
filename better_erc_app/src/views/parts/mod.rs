@@ -73,7 +73,7 @@ impl Widget for PartsView {
     fn frame_spec(&self) -> FrameSpec {
         FrameSpec {
             about: "The parts of the open designs, each with its class, value, order code, footprint and sheet, \
-                    whether it has its supply in the chosen power state, whether it is fitted, and its findings."
+                    whether it has its supply in the state now, whether it is fitted, and its findings."
                 .into(),
             ..FrameSpec::default()
         }

@@ -61,7 +61,7 @@ The app saves nothing of a program: not its command line, its environment, or it
 
 ### What the agent sees of the open design
 
-Claude Code and Codex can ask the app about the open projects: their findings, parts, nets, power tree, and calculations, and what you have selected. They can also select items, show a page, and set the scope or the power state. So you can ask "what is wrong with the net I selected?" or "show me the converter that feeds this part".
+Claude Code and Codex can ask the app about the open projects: their findings, parts, nets, power tree, and calculations, and what you have selected. They can also select items, show a page, and set the scope or the state. So you can ask "what is wrong with the net I selected?" or "show me the converter that feeds this part".
 
 The agent cannot change the design, the project file, waivers, or reviews through the app. When it edits the files in the folder, the app reads them again.
 
@@ -69,11 +69,23 @@ Only an agent that the app started gets this access, and only while it runs. A s
 
 This access does not work on Windows yet. The agent runs there without it.
 
-## Choose a power state
+## Choose a state
 
-A **power state** says which rails are on. "Everything on" is one state, and "the battery is unplugged" can be another. The list at the right of the top bar chooses the state of each project, and all pages follow it.
+A **state** says which switches of the product are not in their usual position. Every project has two states: "Off", where every source is absent, and "All on", where nothing is changed. There are three kinds of switch:
 
-The app finds some states in the schematic, such as a switch that is off. To name one of your own, choose "New state…". Tick the rails that are off, and type the voltage of those that differ. The app writes the state to the [project file](project-file.md), where you can also edit it. The "Edit" button beside such a state changes or removes it.
+- A **board** that is linked can be attached or detached.
+- A **source**, such as a connector or a battery, can be present or absent.
+- A **supply** can be on or off. One switch turns all rails that go together: those that one signal switches, and those that a switched rail feeds through converters without an enable of their own.
+
+You can change any switches together. The bottom bar shows the state of the project, and all pages follow it. Click it to turn a switch, to choose a named state, or to go back to "All on".
+
+The **States** page shows more: what each switch takes down, and every rail with the reason why it is off. Below them, a table compares the rails in "Off", in "All on", and in each named state.
+
+The checks run only in "Off", in "All on", and in the named states. The switches are for looking: a combination comes to the checks when you save it as a state.
+
+To name a state, set the switches, and choose "Save as a state…" on the States page. In the dialog you can also state a rail that firmware switches off, or a voltage that differs, for example in sleep. The app writes the state to the [project file](project-file.md), where you can also edit it. The button "Edit" with the name of a state changes or removes that state. "Off" and "All on" cannot be changed or removed.
+
+A click on a switch in the Power page turns that switch too, and the other switches stay as they are.
 
 ## Change the project file from the app
 
@@ -81,7 +93,7 @@ The app never changes the schematic. Some of its controls write to the project f
 
 - The inspector sets the voltage of a net.
 - The Findings page [waives a finding](waivers.md#waive-a-finding-in-the-app).
-- The top bar names a power state.
+- The States page names a state.
 - The panel of the Boards page links a connector to one of another open project.
 
 When the project file changed on the disk in the meantime, the app writes nothing and says so. It then reads the file again.
@@ -120,7 +132,7 @@ Grounds and unconnected pins are at the end and cannot be chosen, and their hove
 
 In the diagram, a click selects a net or a pin, and a double click starts the trace there. "Back" returns to the trace before.
 
-A trace from a supply shows where its power comes from and what it feeds. It goes back through ferrites, fuses, switches, and converters to the connectors and batteries, and forward to the supplies made from it. The loads of each supply are in boxes by kind: ICs, connectors, pull-ups, and others. The capacitors are in one box with their total capacitance. A click on the fold mark of a box lists its parts. The page draws a supply that is off in the chosen power state as the Power page does. To start this trace from the trace of a signal, double-click a line that names the supply.
+A trace from a supply shows where its power comes from and what it feeds. It goes back through ferrites, fuses, switches, and converters to the connectors and batteries, and forward to the supplies made from it. The loads of each supply are in boxes by kind: ICs, connectors, pull-ups, and others. The capacitors are in one box with their total capacitance. A click on the fold mark of a box lists its parts. The page draws a supply that is off in the state now as the Power page does. To start this trace from the trace of a signal, double-click a line that names the supply.
 
 ## Look at a schematic sheet
 
@@ -129,7 +141,7 @@ The Sheets page draws each sheet as it is in the schematic. Its panel lists the 
 A click selects a part, a pin, a net, or a label. A selected net is lit on every sheet, and the tree marks the sheets that show the selection. A part, pin, or net that you select on another page comes into view on its sheet.
 
 - Each finding has a mark at the items it is about. The text shows under the pointer, and a click selects the items.
-- A part without power in the chosen power state is grey. A part for which the app cannot tell has a dotted frame. The text under the pointer gives the reason.
+- A part without power in the state now is grey. A part for which the app cannot tell has a dotted frame. The text under the pointer gives the reason.
 - A double click on a pin of a linked connector opens the other board with the paired pin selected.
 
 The Move tool moves the fields of a symbol, such as its reference, in the `.kicad_sch` file. It is off until you turn on "Tools that change sheets" in the settings. Each change is written at once, and "Undo" takes it back. The app does not write a sheet while KiCad has it open.

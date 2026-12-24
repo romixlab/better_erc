@@ -60,7 +60,7 @@ const COLUMNS: [(By, &str, &str, f32); 9] = [
     (
         By::Supply,
         "Supply",
-        "Whether the rails of the part are on in the chosen power state",
+        "Whether the rails of the part are on in the state now",
         70.0,
     ),
     (

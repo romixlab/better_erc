@@ -3,8 +3,9 @@
 use crate::agent;
 use crate::open_dialog::Picker;
 use crate::pages::{self, Page};
-use crate::panels::{Inspector, PICKER, PICKER_WIDTH, PowerStates, ProjectTabs};
+use crate::panels::{Inspector, ProjectTabs};
 use crate::session::{self, Request, Session, SessionOptions};
+use crate::views::states::{self, SELECTOR, Selector};
 use std::path::PathBuf;
 use ve_app::{Shell, ShellOptions, Slots};
 use ve_basics::StartupGuard;
@@ -84,7 +85,7 @@ pub struct BetterErcApp {
     /// Whether the left and the right panel are there
     panels: [bool; 2],
     inspector: Inspector,
-    power_states: PowerStates,
+    selector: Selector,
     guard: Option<StartupGuard>,
 }
 
@@ -137,7 +138,7 @@ impl BetterErcApp {
             picker,
             panels,
             inspector: Inspector::default(),
-            power_states: PowerStates::default(),
+            selector: Selector::default(),
             guard: options.guard,
         }
     }
@@ -218,13 +219,17 @@ impl eframe::App for BetterErcApp {
         let tabs = ProjectTabs::of(session);
         let mut closed = None;
         let mut asked = Vec::new();
+        let mut switched = Vec::new();
         let ctx = ui.ctx().clone();
         let mut slots = Slots::new()
             .settings(|s| crate::views::sheets::settings(s, &ctx))
             .documents(tabs.strip())
-            .top_right(PICKER, PICKER_WIDTH, |ui| {
-                self.power_states.show(ui, session);
+            .bottom_content(SELECTOR, |ui| {
+                self.selector.show(ui, session, &mut switched);
             });
+        for item in states::selector_items(session) {
+            slots = slots.bottom_left(item);
+        }
         if self.panels[0] {
             let places = pages::places(session, self.shell.page(), |page| {
                 self.shell.is_page_empty(page)
@@ -241,6 +246,7 @@ impl eframe::App for BetterErcApp {
         let out = self.shell.show(ui, slots);
         session.apply(tabs.requests(&out.documents));
         session.apply(asked);
+        session.apply(switched);
         if let Some(page) = closed {
             self.shell.open_widget(page.view());
         }

@@ -19,13 +19,13 @@ Add the module and the widget type to `views/mod.rs`.
 1. **Register the widget.** `#[typetag::serde(name = "nets")]` on the `Widget` implementation names it in saved layouts, so the name stays for good. `inventory::submit!(WidgetInfo { … })` puts it into the menus. Fill in `about` of the `FrameSpec`: one sentence on what the view shows.
 2. **Keep the scope.** A `ViewScope` field lets each copy of the view follow the workspace panel or show boards of its own. `draw::scope_picker` changes it.
 3. **Ask with a `Query`.** `run` gets the selected boards and returns plain data. It runs on a worker thread, so it may take its time. The value of the query says everything the answer depends on beside the boards, such as an item. A filter that only hides rows is no part of it.
-4. **Call `Session::ask` in every frame.** A kept answer comes back at once, until the boards or the power state change. The old answer stays while the new one is worked out. When the query's own value changes, `Reply::or_last` keeps the last answer on screen.
+4. **Call `Session::ask` in every frame.** A kept answer comes back at once, until the boards or the state of the product change. The old answer stays while the new one is worked out. When the query's own value changes, `Reply::or_last` keeps the last answer on screen.
 5. **Draw inside `draw::content`.** It shows what stands in for the rows when no project is open, a load runs or a load failed. The view draws only the rows, and says so when there are none.
 6. **Return requests.** The drawing changes nothing shared: it adds `Request`s, and the widget hands them to `Session::apply`.
 
 ## Around the views
 
-`better_erc_app/src/panels/` holds the inspector on the right, and the project tabs and the power state picker in the top bar. They are built like views: a query, a drawing, requests. The tabs and the picker set what `Session::ask` answers for, so a view does nothing for them. The inspector shows the selection of any view: the details of one item, or a list to pick from when there are several.
+`better_erc_app/src/panels/` holds the inspector on the right, and the project tabs in the top bar. They are built like views: a query, a drawing, requests. So is the state selector in the bottom bar (`better_erc_app/src/views/states/selector.rs`). The tabs and the selector set what `Session::ask` answers for, so a view does nothing for them. The inspector shows the selection of any view: the details of one item, or a list to pick from when there are several.
 
 `better_erc_app/src/pages.rs` lists the pages of the left panel, one per view. A new view gets a page there: its key, name, icon, what it answers and its menu action.
 

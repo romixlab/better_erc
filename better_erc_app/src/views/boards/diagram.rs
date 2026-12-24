@@ -84,11 +84,11 @@ fn node(board: &BoardBox, links: &[Link]) -> Node {
     node = match &board.power {
         Some(Supply::On) => node.flow(Flow::Live).row(power(
             "on",
-            "A rail of the board has its supply in the chosen power state",
+            "A rail of the board has its supply in the state now",
         )),
         Some(Supply::Off { reason, .. }) => node.flow(Flow::Idle).row(power(
             "off",
-            &format!("No rail of the board has its supply in the chosen power state: {reason}"),
+            &format!("No rail of the board has its supply in the state now: {reason}"),
         )),
         Some(Supply::Unknown { reason, .. }) => {
             let why = format!("berc cannot tell whether the board has power: {reason}");

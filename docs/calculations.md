@@ -47,7 +47,7 @@ berc calc --only divider --set top=5.25
 
 The Calculations page (Ctrl+9) has the same figures. The list on the left groups the entries by calculation. A click on an entry shows it on the right and selects its parts and nets in every other view. The names on the right work in the same way, one part or net at a time.
 
-A click on the title of a calculation shows its inputs. Type a value and press Enter. An input that takes a net or a part can also use the one that is selected in another view. The figures hold in the power state chosen in the top bar.
+A click on the title of a calculation shows its inputs. Type a value and press Enter. An input that takes a net or a part can also use the one that is selected in another view. The figures hold in the state that the bottom bar shows.
 
 ## How to read a figure
 

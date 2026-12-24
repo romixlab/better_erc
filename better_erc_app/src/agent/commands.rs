@@ -9,7 +9,7 @@ use serde_json::{Map, Value};
 use std::fmt;
 
 /// The commands that change what the app shows; the others only read
-const ACTS: [&str; 4] = ["select", "show_page", "set_scope", "set_power_state"];
+const ACTS: [&str; 4] = ["select", "show_page", "set_scope", "set_state"];
 
 /// A command with its arguments.
 ///
@@ -22,7 +22,7 @@ const ACTS: [&str; 4] = ["select", "show_page", "set_scope", "set_power_state"];
     deny_unknown_fields
 )]
 pub(crate) enum Command {
-    /// The open projects: name, path, load state, generation, power states and which one is chosen. `is_yours` marks the
+    /// The open projects: name, path, load state, generation, the state of the product now, its switches and its named states. `is_yours` marks the
     /// project this agent was started for; the other commands take it when no project is named. The generation grows each
     /// time the app has read the files again.
     Projects {},
@@ -88,7 +88,7 @@ pub(crate) enum Command {
         /// The net, as `nets` names it in `item`
         item: String,
     },
-    /// The power tree of a project and the boards linked to it, in the power state chosen: one kind of rows at a time.
+    /// The power tree of a project and the boards linked to it, in the state now: one kind of rows at a time.
     Power {
         /// A project by its name; without it, yours
         #[serde(default)]
@@ -128,14 +128,20 @@ pub(crate) enum Command {
         #[serde(default)]
         project: Option<String>,
     },
-    /// Shows a project in one of its power states. The findings do not change: each says the state it was found in.
-    SetPowerState {
+    /// Shows a project in a named state, or with the switches given changed and the others in their usual position. Without
+    /// both, All on. The findings do not change: the checks run in Off, All on and the project's named states only, and
+    /// each finding says the states it was found in.
+    SetState {
         /// A project by its name; without it, yours
         #[serde(default)]
         project: Option<String>,
-        /// The state, as `projects` lists it; without it, everything on
+        /// A named state, as `projects` lists it. Not together with `switches`.
         #[serde(default)]
         state: Option<String>,
+        /// The switches to change, by their keys as `projects` lists them, such as `source:J1`: a board is detached, a source
+        /// absent, a supply off
+        #[serde(default)]
+        switches: Vec<String>,
     },
 }
 
@@ -173,8 +179,8 @@ pub(crate) enum PowerRows {
     Converters,
     /// What brings one net up from another: converters, switches, diodes and passive links
     Feeds,
-    /// The power states and what sets each apart from everything on
-    States,
+    /// The boards, sources and supplies to switch: whether each is changed now, and what it takes down
+    Switches,
 }
 
 /// Which boards the views show

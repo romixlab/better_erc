@@ -1,9 +1,10 @@
 //! The signal trace on test schematics.
 
 use crate::support::{app, copy, options, schematic, settle};
+use better_erc::workspace::states::SwitchKey;
 use better_erc::workspace::{Item, ItemRef};
 use better_erc_app::BetterErcApp;
-use better_erc_app::session::Request;
+use better_erc_app::session::{Request, StateChange};
 use better_erc_app::views::TraceView;
 use egui::Key;
 use egui::accesskit::Role;
@@ -368,12 +369,12 @@ fn a_rail_is_followed_to_its_sources_and_loads() {
 }
 
 #[test]
-fn what_is_off_in_the_power_state_is_drawn_off() {
+fn what_is_off_in_the_state_is_drawn_off() {
     let mut h = trace(POWER, "net:+3V3_SW", trace_view);
     let session = h.state().session();
     let project = session.workspace().projects()[0].name.clone();
-    let state = Some("J3 absent".to_owned());
-    session.apply([Request::PowerState { project, state }]);
+    let absent = StateChange::Toggle(SwitchKey::source("J3"));
+    session.apply([Request::State(project, absent)]);
     settle(&mut h);
     h.snapshot("trace_rail_off");
 }

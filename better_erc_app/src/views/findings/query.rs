@@ -141,7 +141,7 @@ pub struct Key {
     project: ProjectName,
     board: String,
     fingerprint: String,
-    power_state: Option<String>,
+    states: Vec<String>,
 }
 
 impl Key {
@@ -150,7 +150,7 @@ impl Key {
             project: found.project.clone(),
             board: found.board.clone(),
             fingerprint: found.fingerprint.clone(),
-            power_state: found.power_state.clone(),
+            states: found.states.clone(),
         }
     }
 }
@@ -235,7 +235,7 @@ impl Query for FindingsQuery {
                     project: project.clone(),
                     board: f.board.clone(),
                     fingerprint: f.fingerprint.clone(),
-                    power_state: f.state.clone(),
+                    states: f.states.clone(),
                 };
                 sources.entry(key).or_default().push_back(Source {
                     selected,

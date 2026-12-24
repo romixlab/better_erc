@@ -8,7 +8,7 @@ code:
 related: [VIEW-44, VIEW-7]
 ---
 
-Each circuit has a heading with the number of its rails that are on in the chosen power state. A row shows the rail's
+Each circuit has a heading with the number of its rails that are on in the state now. A row shows the rail's
 name, its nominal voltage and `on` or `off`. A voltage or state that is not known is a dash, with the reason on hover.
 
 A click selects the rail in the diagram and brings it into sight; the other rails stay. A second click lets go of it. A

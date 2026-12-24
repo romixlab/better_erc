@@ -262,7 +262,7 @@ impl Query for McuQuery {
         for selected in &on.projects {
             let snapshot = &selected.snapshot;
             let mut found: Vec<Controller> = Vec::new();
-            for circuit in &snapshot.circuits {
+            for circuit in snapshot.circuits.iter() {
                 if !selected.boards.iter().any(|b| circuit.has(*b)) {
                     continue;
                 }

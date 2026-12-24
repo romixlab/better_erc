@@ -196,8 +196,9 @@ fn place(ui: &mut Ui, row: &Row) {
     Facts::new("where").show(ui, |facts| {
         facts.fact("Project", found.project.to_string(), "");
         facts.fact("Board", &found.board, "");
-        if let Some(state) = &found.power_state {
-            facts.fact("Power state", state, "It shows only in this state");
+        if !found.states.is_empty() {
+            let help = "It shows only in these states, not in All on";
+            facts.fact("States", found.states.join("; "), help);
         }
         if let Some(variant) = &row.variant {
             facts.fact("Variant", variant, "");

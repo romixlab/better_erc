@@ -30,7 +30,7 @@ pub struct Boards {
 pub struct BoardBox {
     pub board: Named,
     pub parts: usize,
-    /// Whether one of its rails has its supply in the chosen power state; `None` for a board without rails
+    /// Whether one of its rails has its supply in the state now; `None` for a board without rails
     pub power: Option<Supply>,
     /// The connectors that name one of a linked board (`J2 (sensor:J9)`) and have no link
     pub not_linked: Vec<String>,
@@ -117,7 +117,7 @@ pub struct Net {
     pub net: Named,
     /// The same net on every board it runs over
     pub members: Vec<ItemRef>,
-    /// Whether it has its supply in the chosen power state
+    /// Whether it has its supply in the state now
     pub supply: Option<Supply>,
 }
 

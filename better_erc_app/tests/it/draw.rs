@@ -1,6 +1,7 @@
 //! The parts the views draw with, on data made up here.
 
 use better_erc::workspace::query::{Named, Supply};
+use better_erc::workspace::states::ProjectState;
 use better_erc::workspace::{ItemRef, LoadState, ProjectInfo, ProjectName, Scope};
 use better_erc_app::draw;
 use better_erc_app::session::{Focus, Reply, Request};
@@ -26,7 +27,7 @@ fn project(state: LoadState, generation: Option<u64>) -> ProjectInfo {
         state,
         error: None,
         generation,
-        power_state: None,
+        product_state: ProjectState::default(),
     }
 }
 
@@ -134,6 +135,7 @@ fn parts(ui: &mut egui::Ui) {
     let off = Supply::Off {
         reason: why(),
         causes: Vec::new(),
+        by: Vec::new(),
     };
     let unknown = Supply::Unknown {
         reason: why(),

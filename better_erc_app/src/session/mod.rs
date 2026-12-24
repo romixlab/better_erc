@@ -16,6 +16,7 @@ mod focus;
 mod page_filters;
 mod request;
 mod saved;
+mod state;
 mod trace;
 
 pub use answers::{AnswerOptions, Query, Reply};
@@ -26,12 +27,14 @@ pub use page_filters::{FilteredPage, GroupFilter, PageFilter, PageFilters};
 pub use request::Request;
 pub use saved::SavedProject;
 pub(crate) use saved::{load, load_page_panel, save, save_page_panel};
+pub use state::StateChange;
 
 use crate::agent::{AgentOptions, Agents};
 use crate::pages::Page;
 use crate::views::sheets::SheetFiles;
 use better_erc::OpenOptions;
 use better_erc::diff::revision::Revision;
+use better_erc::workspace::states::ProjectState;
 use better_erc::workspace::{Events, OpenSpec, ProjectName, Scope, Workspace, WorkspaceOptions};
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -102,8 +105,8 @@ struct Inner {
 #[derive(Clone, Debug, Default)]
 struct Opened {
     others: Vec<PathBuf>,
-    /// The power state of the last session, until the project is loaded and can take it
-    power_state: Option<String>,
+    /// The state of the last session, until the project is loaded and can take it
+    state: ProjectState,
     /// What its pages are filtered by
     filters: PageFilters,
     /// What the Compare page compares it with
@@ -172,7 +175,7 @@ impl Session {
             path,
             others,
             name: None,
-            power_state: None,
+            state: ProjectState::default(),
             filters: PageFilters::default(),
             older: None,
             in_front: true,
@@ -195,7 +198,7 @@ impl Session {
         let name = self.0.workspace.open(spec);
         opened.entry(name.clone()).or_insert(Opened {
             others,
-            power_state: saved.power_state,
+            state: saved.state,
             filters: saved.filters,
             older: saved.older,
         });
@@ -293,29 +296,23 @@ impl Session {
         projects
             .map(|p| {
                 let known = opened.get(&p.name).cloned().unwrap_or_default();
+                // Not loaded yet: it still waits for the state of the last session
+                let state = if p.product_state.is_everything_on() {
+                    known.state
+                } else {
+                    p.product_state
+                };
                 SavedProject {
                     in_front: scope.project() == Some(&p.name),
                     path: p.path,
                     others: known.others,
                     name: Some(p.name),
-                    power_state: p.power_state.or(known.power_state),
+                    state,
                     filters: known.filters,
                     older: known.older,
                 }
             })
             .collect()
-    }
-
-    /// Gives a project that is loaded now the power state it had in the last session; why it cannot have it
-    fn restore_power_state(&self, project: &ProjectName) -> Result<(), String> {
-        let state = lock(&self.0.opened)
-            .get_mut(project)
-            .and_then(|o| o.power_state.take());
-        let Some(state) = state else { return Ok(()) };
-        let workspace = &self.0.workspace;
-        workspace
-            .set_power_state(project, Some(&state))
-            .map_err(|e| format!("{project}: {e}"))
     }
 
     /// The session for a thread or a program that does not keep it alive

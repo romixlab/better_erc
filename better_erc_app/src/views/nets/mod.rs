@@ -71,8 +71,8 @@ impl Widget for NetsView {
 
     fn frame_spec(&self) -> FrameSpec {
         FrameSpec {
-            about: "The nets of the open designs, each with its voltage, whether it has its supply in the chosen \
-                    power state, its net class and its pins."
+            about: "The nets of the open designs, each with its voltage, whether it has its supply in the state \
+                    now, its net class and its pins."
                 .into(),
             ..FrameSpec::default()
         }

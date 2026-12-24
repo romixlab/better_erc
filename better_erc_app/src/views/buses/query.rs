@@ -82,7 +82,7 @@ pub struct BusPart {
     pub value: Option<String>,
     /// The class in words
     pub class: Option<String>,
-    /// Whether it has its supply in the chosen power state; `None` when no rail of it is known
+    /// Whether it has its supply in the state now; `None` when no rail of it is known
     pub supply: Option<Supply>,
     /// Whether it runs firmware, so that it can be the bus's controller
     pub is_controller: bool,

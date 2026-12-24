@@ -199,7 +199,7 @@ impl Marks {
         let mut projects = BTreeMap::new();
         for selected in &on.projects {
             let mut marks: BTreeMap<Subject, Vec<OnInterface>> = BTreeMap::new();
-            for circuit in &selected.snapshot.circuits {
+            for circuit in selected.snapshot.circuits.iter() {
                 for found in found(circuit) {
                     found.mark(circuit.board, &mut marks);
                 }

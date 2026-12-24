@@ -23,10 +23,7 @@ const COLUMNS: [(&str, &str); 5] = [
         "The net's name; one that runs over a link names both ends",
     ),
     ("Voltage", "The nominal voltage of a rail or ground"),
-    (
-        "Supply",
-        "Whether the net has its supply in the chosen power state",
-    ),
+    ("Supply", "Whether the net has its supply in the state now"),
     ("Pins", "How many component pins are on the net"),
     ("Class", "The net class in the board tool"),
 ];

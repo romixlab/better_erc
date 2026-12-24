@@ -34,7 +34,7 @@ const COLUMNS: [(&str, &str); 9] = [
     ("Net", "The net on the pin's own board"),
     (
         "Carries",
-        "What the net carries on its own board; a supply shows whether it is on in the chosen power state",
+        "What the net carries on its own board; a supply shows whether it is on in the state now",
     ),
     ("Meets", "The pin of the other board that touches it"),
     ("Function", "The other pin's name in its symbol"),
