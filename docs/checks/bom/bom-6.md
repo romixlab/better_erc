@@ -18,7 +18,7 @@
 
 **Example.** A divider resistor `??` mounted in the base variant: the first article comes back with a 0 Ω, the rail it sets comes up at the regulator's reference voltage.
 
-**How to check.** `BOM-5` findings filtered by the part's DNP flag (and its per-variant flags, `BOM-13`), one per text (`erc_checks/src/bom/bom_6.rs`). A part with an order code is a warning: the board is built with that part, and only the sheet still says that the value is open.
+**How to check.** `BOM-5` findings filtered by the part's DNP flag (and its per-variant flags, `BOM-13`), one per text (`erc_checks/src/bom/bom_6.rs`). A part with an order code is a warning: the board is built with that part, and only the sheet still says that the value is open. A placeholder as the order code (`TBD`) does not count as one.
 
 **Fix.** Decide the value, or make the part DNP.
 

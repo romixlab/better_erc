@@ -1,6 +1,6 @@
 //! `BOM-9` Part without a value
 
-use super::mpns;
+use super::order_codes;
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
@@ -38,7 +38,7 @@ impl Check for Bom9 {
             .filter(|p| view.flag(*p, "in_bom") != Some(false))
             .filter(|p| value_text(view, *p).is_none_or(|t| t.fact.value.trim().is_empty()));
         for p in empty {
-            let codes: Vec<&str> = mpns(view, p).into_iter().map(|(_, mpn)| mpn).collect();
+            let codes = order_codes(view, p);
             if codes.is_empty() {
                 out.push(
                     cx.finding(&META)
@@ -97,8 +97,8 @@ mod tests {
         );
     }
 
-    /// Q1 and Q2 with one order code can be bought; R1 too, but no check knows its resistance; Q3 has neither. The
-    /// value of Q4 is its order code.
+    /// Q1 and Q2 with one order code can be bought; R1 too, but no check knows its resistance; Q3 has neither, and
+    /// Q5 only `TBD`. The value of Q4 is its order code.
     #[test]
     fn an_order_code_can_be_bought() {
         use crate::meta::Severity;
@@ -107,6 +107,7 @@ mod tests {
             [
                 ("BOM-9:part Q1|part Q2".to_owned(), Severity::Suggestion),
                 ("BOM-9:part Q3".to_owned(), Severity::Error),
+                ("BOM-9:part Q5".to_owned(), Severity::Error),
                 ("BOM-9:part R1".to_owned(), Severity::Warning),
             ]
         );

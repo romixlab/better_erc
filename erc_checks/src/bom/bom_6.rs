@@ -75,7 +75,7 @@ mod tests {
             super::super::judged(&super::Bom6, "bom-6_open_values"),
             [
                 ("BOM-6:part R1|part R2".to_owned(), Severity::Warning),
-                ("BOM-6:part R3".to_owned(), Severity::Error),
+                ("BOM-6:part R3|part R7".to_owned(), Severity::Error),
             ]
         );
     }
@@ -100,7 +100,7 @@ mod tests {
             [
                 "BOM-5:part R4|part R5",
                 "BOM-6:part R1|part R2",
-                "BOM-6:part R3"
+                "BOM-6:part R3|part R7"
             ]
         );
     }

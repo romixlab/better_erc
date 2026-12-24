@@ -1,6 +1,6 @@
 //! `BOM-10` Value that does not parse or is not a standard one
 
-use super::mpns;
+use super::order_codes;
 use super::written_value::{is_expression, is_name, is_not_fitted};
 use crate::meta::*;
 use crate::placeholder::placeholder;
@@ -82,8 +82,8 @@ impl Bom10 {
             if is_expression(text) {
                 return Some(Odd::Expression);
             }
-            let codes = mpns(cx.view(), part);
-            let by_code = codes.iter().any(|(_, mpn)| text.eq_ignore_ascii_case(mpn))
+            let codes = order_codes(cx.view(), part);
+            let by_code = codes.iter().any(|mpn| text.eq_ignore_ascii_case(mpn))
                 || (is_name(text) && !codes.is_empty());
             return (!by_code)
                 .then(|| Odd::Written(format!("does not read as {}", quantity_name(unit))));
