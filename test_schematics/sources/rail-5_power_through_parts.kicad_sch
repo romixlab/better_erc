@@ -133,7 +133,7 @@
 			(property "Value" "Switch_Test" (at 0 0 0) (effects (font (size 1.27 1.27))))
 			(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 			(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-			(property "Description" "Bidirectional switch with reverse blocking, test symbol" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+			(property "Description" "Bidirectional switch with reverse blocking, test symbol, latch-off" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 			(symbol "Switch_Test_1_1"
 				(pin power_in line (at -7.62 5.08 0) (length 2.54) (name "VBUS" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 				(pin power_in line (at -7.62 2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
