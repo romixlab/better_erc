@@ -124,7 +124,10 @@ impl Canvas {
                 .hover_pos()
                 .map(|p| super::shapes::place(sight.to_world(p)));
             let hit = at.and_then(|at| on.hit(at, events::reach(&sight)));
-            tooltip::show(&response, hit.as_ref());
+            let why = hit
+                .as_ref()
+                .and_then(|h| super::layers::reason(session, scope, &h.items));
+            tooltip::show(&response, hit.as_ref(), why.as_deref());
         }
     }
 
