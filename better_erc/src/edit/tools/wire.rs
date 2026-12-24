@@ -2,7 +2,7 @@
 
 use crate::edit::{
     Addition, Effect, Event, ItemId, Key, Operation, Pointer, Preview, SnapKind, SnapPoint,
-    Surroundings, Tool, snap,
+    SnapSource, Surroundings, Tool, snap,
 };
 use erc_model::Pt;
 use erc_model::geometry::Segment;
@@ -10,29 +10,21 @@ use std::collections::BTreeSet;
 
 /// Draws wires from click to click, right-angled, and adds them all at once with Enter or a double click.
 ///
-/// - A junction is added with them where one ends in the middle of another wire: without it the two do not connect.
+/// - Junctions are added with them where a wire or a pin ends in the middle of a wire: without one they do not connect.
+///   What is on the sheet is looked at when the wires are added, so it may have changed since the clicks.
 /// - `R` puts the corner on the other side.
 /// - Backspace takes the last click back.
 /// - Escape drops the wires in hand; with none in hand the tool is done.
 #[derive(Clone, Debug, Default)]
 pub struct WireTool {
     /// The first click
-    start: Option<SnapPoint>,
-    /// What each further click added
-    legs: Vec<Leg>,
+    start: Option<Pt>,
+    /// What each further click added: one wire, or two with a corner between them
+    legs: Vec<Vec<Segment>>,
     /// Where the next click would be
     pointer: Option<SnapPoint>,
     /// Which way a leg leaves the last click
     first: Axis,
-}
-
-/// The wires from one click to the next
-#[derive(Clone, Debug)]
-struct Leg {
-    /// One wire, or two with a corner between them
-    wires: Vec<Segment>,
-    /// The click it ends at
-    to: SnapPoint,
 }
 
 /// The way of the first wire of a leg
@@ -64,31 +56,28 @@ impl Axis {
 
 impl WireTool {
     fn drawn(&self) -> impl Iterator<Item = Segment> + '_ {
-        self.legs.iter().flat_map(|l| l.wires.iter().copied())
+        self.legs.iter().flatten().copied()
     }
 
     /// The last click
     fn end(&self) -> Option<Pt> {
-        self.clicks().last().map(|c| c.at)
+        self.drawn().last().map(|w| w.b).or(self.start)
     }
 
-    fn clicks(&self) -> impl Iterator<Item = SnapPoint> + '_ {
-        self.start.into_iter().chain(self.legs.iter().map(|l| l.to))
-    }
-
-    /// Where the wires in hand need a junction: in the middle of a wire, and where more than two ends meet. Of a wire
-    /// end on the sheet it is not known how many wires end there, so it counts as one.
-    fn junctions(&self) -> BTreeSet<Pt> {
-        let on_sheet = |kind: SnapKind, at: Pt| self.clicks().any(|c| c.kind == kind && c.at == at);
+    /// Where the wires in hand need a junction: where something ends in the middle of a wire, and where more than two
+    /// wires end
+    fn junctions(&self, sheet: &dyn SnapSource) -> BTreeSet<Pt> {
+        let ends = self.drawn().flat_map(|w| [w.a, w.b]);
+        let passed = self.drawn().flat_map(|w| ends_on(w, sheet));
         let is_needed = |at: &Pt| {
-            let ends = self.drawn().flat_map(|w| [w.a, w.b]);
-            let ends = ends.filter(|end| end == at).count();
-            let ends = ends + usize::from(on_sheet(SnapKind::WireEnd, *at));
-            let is_inside = |w: Segment| w.contains(*at) && w.a != *at && w.b != *at;
-            on_sheet(SnapKind::Wire, *at) || ends > 2 || self.drawn().any(is_inside)
+            let there = Meeting::on(sheet, *at);
+            let own = self.drawn().filter(|w| w.contains(*at));
+            let (ending, through): (Vec<_>, Vec<_>) = own.partition(|w| w.a == *at || w.b == *at);
+            let ends = there.ends + ending.len();
+            let is_through = there.through + through.len() > 0;
+            ends > 2 || (is_through && ends + there.pins > 0)
         };
-        let places = self.drawn().flat_map(|w| [w.a, w.b]);
-        places.filter(is_needed).collect()
+        ends.chain(passed).filter(is_needed).collect()
     }
 
     /// The wires from the last click to a place. The corner changes its side where they would else lie on a wire in
@@ -109,12 +98,12 @@ impl WireTool {
             return Vec::new();
         }
         let Some(from) = self.end() else {
-            self.start = Some(to);
+            self.start = Some(to.at);
             return Vec::new();
         };
         match self.leg(from, to.at) {
-            Some(wires) => {
-                self.legs.push(Leg { wires, to });
+            Some(leg) => {
+                self.legs.push(leg);
                 Vec::new()
             }
             None => vec![Effect::Refuse(
@@ -124,7 +113,7 @@ impl WireTool {
     }
 
     /// Adds the wires in hand; the next click starts anew
-    fn add(&mut self) -> Vec<Effect> {
+    fn add(&mut self, sheet: &dyn SnapSource) -> Vec<Effect> {
         let wire = |s: Segment| Addition::Wire {
             id: ItemId::random(),
             a: s.a,
@@ -134,7 +123,7 @@ impl WireTool {
             id: ItemId::random(),
             at,
         };
-        let junctions = self.junctions().into_iter().map(junction);
+        let junctions = self.junctions(sheet).into_iter().map(junction);
         let items: Vec<Addition> = self.drawn().map(wire).chain(junctions).collect();
         if items.is_empty() {
             return Vec::new();
@@ -151,12 +140,12 @@ impl WireTool {
         self.legs.clear();
     }
 
-    fn key(&mut self, key: Key) -> Vec<Effect> {
+    fn key(&mut self, key: Key, sheet: &dyn SnapSource) -> Vec<Effect> {
         match key {
             Key::Enter if self.start.is_some() && self.legs.is_empty() => {
                 vec![Effect::Refuse("Click where the wire ends first".into())]
             }
-            Key::Enter => self.add(),
+            Key::Enter => self.add(sheet),
             Key::Escape if self.start.is_none() => vec![Effect::Finish],
             Key::Escape => {
                 self.drop_wires();
@@ -198,8 +187,8 @@ impl Tool for WireTool {
                 self.pointer = Some(to);
                 self.click(to)
             }
-            Event::DoubleClick(_) => self.add(),
-            Event::Key(key, _) => self.key(key),
+            Event::DoubleClick(_) => self.add(on.snaps),
+            Event::Key(key, _) => self.key(key, on.snaps),
             Event::Typed(_) | Event::DragStart(_) | Event::Drag(_) | Event::DragEnd(_) => {
                 Vec::new()
             }
@@ -221,6 +210,46 @@ impl Tool for WireTool {
     }
 }
 
+/// What of the sheet meets at a place
+struct Meeting {
+    pins: usize,
+    /// Wires that end there
+    ends: usize,
+    /// Wires that run through
+    through: usize,
+}
+
+impl Meeting {
+    fn on(sheet: &dyn SnapSource, at: Pt) -> Meeting {
+        // 1 nm, as the distance to a slanted wire is rounded
+        let near = sheet.near(at, 1);
+        let count = |is: &dyn Fn(&SnapPoint) -> bool| near.iter().filter(|p| is(p)).count();
+        let ends = count(&|p| p.kind == SnapKind::WireEnd && p.at == at);
+        // The place a wire gives is on the grid and can be another one. A wire that ends here gives one too.
+        let wires = count(&|p| p.kind == SnapKind::Wire);
+        Meeting {
+            pins: count(&|p| matches!(p.kind, SnapKind::Pin | SnapKind::SheetPin) && p.at == at),
+            ends,
+            through: wires.saturating_sub(ends),
+        }
+    }
+}
+
+/// The pins and the ends of wires of the sheet that lie on a new wire
+fn ends_on(wire: Segment, sheet: &dyn SnapSource) -> Vec<Pt> {
+    let half = |a: i64, b: i64| a + (b - a) / 2;
+    let middle = Pt::new(half(wire.a.x, wire.b.x), half(wire.a.y, wire.b.y));
+    let near = sheet.near(middle, wire.len() / 2 + 1).into_iter();
+    let ends = near.filter(|p| {
+        let is_end = matches!(
+            p.kind,
+            SnapKind::Pin | SnapKind::SheetPin | SnapKind::WireEnd
+        );
+        is_end && wire.contains(p.at)
+    });
+    ends.map(|p| p.at).collect()
+}
+
 /// Whether two right-angled wires share more than a point
 fn overlap(a: Segment, b: Segment) -> bool {
     let (a, b) = (a.bbox(), b.bbox());
@@ -233,22 +262,41 @@ fn overlap(a: Segment, b: Segment) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::edit::{Grid, Hit, HitTest, Modifiers, SnapSource};
+    use crate::edit::{Grid, Hit, HitTest, Modifiers};
     use erc_model::geometry::Rect;
     use std::collections::{BTreeSet, HashSet};
 
-    /// A sheet with nothing on it but places to snap to
-    struct Places(Vec<SnapPoint>);
+    const GRID: Grid = Grid(100);
 
-    impl SnapSource for Places {
+    /// A sheet with pins, and wires that are level or upright
+    #[derive(Default)]
+    struct Sheet {
+        pins: Vec<Pt>,
+        wires: Vec<Segment>,
+    }
+
+    impl SnapSource for Sheet {
         fn near(&self, at: Pt, reach: i64) -> Vec<SnapPoint> {
-            let near =
-                |p: &&SnapPoint| (p.at.x - at.x).abs() <= reach && (p.at.y - at.y).abs() <= reach;
-            self.0.iter().filter(near).copied().collect()
+            let is_near = |p: &Pt| Segment::new(*p, *p).distance_to(at) <= reach as f64;
+            let of_kind = |kind| move |at| SnapPoint { at, kind };
+            let pins = self.pins.iter().copied().filter(is_near);
+            let ends = self.wires.iter().flat_map(|w| [w.a, w.b]).filter(is_near);
+            let wires = self.wires.iter().map(|w| (w.distance_to(at), w.bbox()));
+            let wires = wires.filter(|(distance, _)| *distance <= reach as f64);
+            // The point of the grid on the wire, as the sheets of the app give it
+            let on_wires = wires.map(|(_, r)| {
+                let nearest = GRID.nearest(at);
+                let x = nearest.x.clamp(r.min.x, r.max.x);
+                Pt::new(x, nearest.y.clamp(r.min.y, r.max.y))
+            });
+            let mut found: Vec<SnapPoint> = pins.map(of_kind(SnapKind::Pin)).collect();
+            found.extend(ends.map(of_kind(SnapKind::WireEnd)));
+            found.extend(on_wires.map(of_kind(SnapKind::Wire)));
+            found
         }
     }
 
-    impl HitTest for Places {
+    impl HitTest for Sheet {
         fn hit(&self, _at: Pt, _reach: i64) -> Option<Hit> {
             None
         }
@@ -258,17 +306,12 @@ mod tests {
         }
     }
 
-    /// Two pins off the grid of 100, and a place on a wire
-    fn places() -> Places {
-        let place = |x, y, kind| SnapPoint {
-            at: Pt::new(x, y),
-            kind,
-        };
-        Places(vec![
-            place(103, 204, SnapKind::Pin),
-            place(507, 408, SnapKind::Pin),
-            place(900, 900, SnapKind::Wire),
-        ])
+    /// Two pins off the grid of 100, and a level wire
+    fn places() -> Sheet {
+        Sheet {
+            pins: vec![Pt::new(103, 204), Pt::new(507, 408)],
+            wires: vec![wire((700, 900), (1000, 900))],
+        }
     }
 
     fn pointer(x: i64, y: i64) -> Pointer {
@@ -281,11 +324,14 @@ mod tests {
 
     /// Gives the events to the tool, in their order; what it answers to all of them
     fn does(tool: &mut WireTool, events: &[Event]) -> Vec<Effect> {
-        let places = places();
+        does_on(&places(), tool, events)
+    }
+
+    fn does_on(sheet: &Sheet, tool: &mut WireTool, events: &[Event]) -> Vec<Effect> {
         let on = Surroundings {
-            hits: &places,
-            snaps: &places,
-            grid: Grid(100),
+            hits: sheet,
+            snaps: sheet,
+            grid: GRID,
             selection: &BTreeSet::new(),
         };
         let answers = events.iter().flat_map(|e| tool.event(*e, &on));
@@ -418,11 +464,11 @@ mod tests {
     fn a_wire_does_not_run_back_over_itself() {
         let mut tool = WireTool::default();
         does(&mut tool, &[click(0, 0), click(300, 0)]);
-        does(&mut tool, &[Event::Move(pointer(100, 200))]);
+        does(&mut tool, &[Event::Move(pointer(100, 300))]);
         let around = [
             wire((0, 0), (300, 0)),
-            wire((300, 0), (300, 200)),
-            wire((300, 200), (100, 200)),
+            wire((300, 0), (300, 300)),
+            wire((300, 300), (100, 300)),
         ];
         assert_eq!(tool.preview().wires, around);
         let back = does(&mut tool, &[click(100, 0)]);
@@ -451,6 +497,60 @@ mod tests {
             press(Key::Enter),
         ];
         assert_eq!(junctions(&does(&mut tool, &taken_back)), []);
+    }
+
+    /// The junctions of a wire from click to click on a sheet with these wires and pins
+    fn joined(
+        wires: &[Segment],
+        pins: &[(i64, i64)],
+        from: (i64, i64),
+        to: (i64, i64),
+    ) -> Vec<(i64, i64)> {
+        let sheet = Sheet {
+            pins: pins.iter().map(|p| Pt::new(p.0, p.1)).collect(),
+            wires: wires.to_vec(),
+        };
+        let events = [click(from.0, from.1), click(to.0, to.1), press(Key::Enter)];
+        junctions(&does_on(&sheet, &mut WireTool::default(), &events))
+    }
+
+    #[test]
+    fn what_ends_in_the_middle_of_a_new_wire_gets_a_junction() {
+        let upright = [wire((1000, 0), (1000, 1000))];
+        let (from, to) = ((0, 1000), (2000, 1000));
+        assert_eq!(joined(&upright, &[], from, to), [(1000, 1000)]);
+        assert_eq!(joined(&[], &[(630, 1000)], from, to), [(630, 1000)]);
+        let crossing = [wire((1000, 0), (1000, 2000))];
+        assert_eq!(joined(&crossing, &[], from, to), [], "it only crosses");
+    }
+
+    #[test]
+    fn a_corner_on_a_wire_gets_a_junction() {
+        let level = [wire((0, 1000), (2000, 1000))];
+        let found = joined(&level, &[], (-500, 1500), (1000, 1000));
+        assert_eq!(found, [(1000, 1000)], "a click");
+        let upright = [wire((1000, 0), (1000, 2000))];
+        let found = joined(&upright, &[], (0, 1000), (1000, 1500));
+        assert!(found.contains(&(1000, 1000)), "{found:?}");
+    }
+
+    #[test]
+    fn a_junction_is_where_more_than_two_wires_end() {
+        let one = [wire((0, 0), (1000, 0))];
+        // The end is out of reach, and the wire gives it all the same
+        assert_eq!(joined(&one, &[], (960, 0), (1000, 500)), []);
+        let two = [one[0], wire((1000, 0), (2000, 0))];
+        let found = joined(&two, &[], (1000, 0), (1000, 500));
+        assert_eq!(found, [(1000, 0)]);
+    }
+
+    #[test]
+    fn a_wire_that_moved_away_since_the_click_gets_no_junction() {
+        let mut tool = WireTool::default();
+        does(&mut tool, &[click(900, 900), click(900, 700)]);
+        let moved = Sheet::default();
+        let effects = does_on(&moved, &mut tool, &[press(Key::Enter)]);
+        assert_eq!(junctions(&effects), []);
     }
 
     #[test]
