@@ -56,6 +56,9 @@ The core is a chain of crates, each building on the one before: the model, the r
 | `better_erc_app` | the egui desktop app, binary `better_erc` |
 | `better_erc_review` | the footprint review app, binary `berc-footprints`: a footprint drawn over its datasheet, with its 3D model |
 | `better_erc_cxx` | the C++ bridge that the KiCad fork's schematic editor calls |
+| `paint_list` | a drawing as data: shapes, texts and placed fragments, and the index to find them; it knows nothing of electronics |
+| `paint_vello` | draws a `paint_list` with Vello, on the GPU or on the CPU |
+| `paint_canvas` | the egui widget that shows a `paint_list`, with pan, zoom and fit |
 | `erc_book` | writes the book's check pages, and the [agent skills](#agent-skills) |
 | `erc_fake_mx3` | a fake mx3 backend for the tests of the mx3 part source |
 | `erc_cases`, `generate_netlists` | the test schematics as test cases, and their export (in `test_schematics/`) |

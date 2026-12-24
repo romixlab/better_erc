@@ -4,7 +4,7 @@ description = "The better_erc GUI (egui); the binary is `better_erc`"
 authors.workspace = true
 edition.workspace = true
 version.workspace = true
-rust-version.workspace = true
+rust-version = "1.96" # parley, through paint_list
 license.workspace = true
 include.workspace = true
 build = "build.rs"
@@ -37,6 +37,9 @@ serde = { version = "1.0.219", features = ["derive"] }
 serde_json = "1"
 
 better_erc = { path = "../better_erc", features = ["mx3"] }
+# The drawing of the sheets: the display list, and the widget that shows it on the GPU
+paint_canvas = { path = "../paint_canvas" }
+paint_list = { path = "../paint_list" }
 
 # The shell: bars, side panels, tiles of registered widgets, the settings, about and debug windows
 ve_app = { git = "https://github.com/vhrdtech/vhrd_egui" }
@@ -46,11 +49,16 @@ ve_dash = { git = "https://github.com/vhrdtech/vhrd_egui" }
 ve_diagram = { git = "https://github.com/vhrdtech/vhrd_egui" }
 # The parts of a device panel: values with units, and one look per state
 ve_device = { git = "https://github.com/vhrdtech/vhrd_egui" }
+# The pan and zoom of a canvas
+ve_graph = { git = "https://github.com/vhrdtech/vhrd_egui" }
 # The window options: no vsync on Wayland, where a hidden window would block the event loop
 ve_native = { git = "https://github.com/vhrdtech/vhrd_egui", default-features = false, features = ["wgpu"] }
 ve_theme = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["serde"] }
 
 [dev-dependencies]
+# The pictures of sheets that tests compare, drawn without a GPU
+paint_vello = { path = "../paint_vello", features = ["cpu"] }
+image = { version = "0.25", default-features = false }
 egui_kittest = { version = "0.36", features = ["eframe", "snapshot", "wgpu"] }
 ve_basics = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["test-support"] }
 ve_os = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["fakes"] }

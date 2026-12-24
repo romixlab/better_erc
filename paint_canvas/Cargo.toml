@@ -1,0 +1,18 @@
+[package]
+name = "paint_canvas"
+description = "An egui widget that shows the layers of a paint_list with Vello on eframe's own GPU device, with pan, zoom and fit"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version = "1.96" # parley, through paint_list
+license.workspace = true
+include.workspace = true
+publish = false
+
+[dependencies]
+egui = { version = "0.36", default-features = false }
+egui-wgpu = { version = "0.36", default-features = false }
+log = "0.4"
+paint_list = { path = "../paint_list" }
+paint_vello = { path = "../paint_vello", features = ["gpu"] }
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl"] }

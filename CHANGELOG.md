@@ -11,6 +11,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `VIEW-53`: the crates paint_list and paint_vello describe a drawing and draw it with Vello, on GPU or CPU.
+- `VIEW-54`: the crate paint_canvas shows large drawings in egui, and draws again only what changed.
+
 ## [0.22.2] - 2026-12-24
 
 ### Fixed

@@ -908,6 +908,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-49 MCU pins panel](features/view/VIEW-49-mcu-panel.md): Panel of the MCU pins page: the controllers with the number of their conflicts.
 - ✅ [VIEW-50 Compare page](features/view/VIEW-50-compare-page.md): Two revisions of a design compared: the changed nets, parts and BOM lines, grouped.
 - ✅ [VIEW-52 Calculations view](features/view/VIEW-52-calculations.md): Calculations page: the circuits that each calculation finds, with their figures, tables, curves, notes and inputs ([docs/calculations.md](docs/calculations.md)).
+- ✅ [VIEW-53 Display list for drawings](features/view/VIEW-53-display-list.md): The crate paint_list describes a drawing as shapes, texts and placed fragments; paint_vello draws it on the GPU or the CPU.
+- ✅ [VIEW-54 Canvas for large drawings](features/view/VIEW-54-drawing-canvas.md): The crate paint_canvas shows display lists in egui on its own GPU device, with pan, zoom and fit.
 
 ## App (`APP`)
 
