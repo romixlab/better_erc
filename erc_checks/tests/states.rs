@@ -1,10 +1,13 @@
 //! The states of a product (NET-29) through the engine: linked boards taken off, switches that hide one another, and
 //! what a run for one state keeps. The boards are netlists written here.
 
+use erc_analysis::PartClass;
 use erc_analysis::power_states::OffWhile;
 use erc_checks::project_file::ProjectFile;
-use erc_checks::{Check, Config, Ctx, Finding, Report, RunError, RunOptions, registered, run_with};
-use erc_model::{Board, BoardId, BoardLink, Design, LinkMap, NetId, Provenance};
+use erc_checks::{
+    Check, CheckMeta, Config, Ctx, Finding, Report, RunError, RunOptions, registered, run_with,
+};
+use erc_model::{Board, BoardId, BoardLink, Design, LinkMap, NetId, PartId, Provenance};
 use std::collections::BTreeMap;
 
 const PASSIVE: &str = "passive";
@@ -244,6 +247,43 @@ fn a_pull_that_leaves_with_its_board_is_missed() {
     let [gate] = found("IO-11", &design, BARE).try_into().unwrap();
     assert_eq!(gate.states, ["bare"]);
     assert!(gate.message.contains("Q1"), "{}", gate.message);
+}
+
+/// One finding on all resistors, as checks do that name every part of one cause
+struct AllResistors;
+
+impl Check for AllResistors {
+    fn meta(&self) -> &'static CheckMeta {
+        check("IO-11").meta()
+    }
+
+    fn run(&self, cx: &Ctx) -> Vec<Finding> {
+        let parts = (0..cx.board().parts.len()).map(PartId::from_index);
+        let resistors = parts.filter(|p| cx.classes().get(*p) == PartClass::Resistor);
+        let f = cx.finding(self.meta()).message("resistors");
+        vec![resistors.fold(f, |f, p| f.part(p)).build()]
+    }
+}
+
+#[test]
+fn a_cause_with_fewer_parts_on_the_boards_left_is_not_new() {
+    let nets = ["+3V3", "GATE", "GND"];
+    let host = [
+        usb("J1", "+3V3"),
+        header("J9", nets),
+        resistor("R1", ["GATE", "GND"]),
+        resistor("R2", ["GATE", "GND"]),
+    ];
+    let display = [header("J9", nets), resistor("R3", ["GATE", "GND"])];
+    let design = with_display(&host, &display);
+    let opts = RunOptions {
+        config: ProjectFile::parse("t.berc.toml", BARE).unwrap().config,
+        ..RunOptions::default()
+    };
+    let found = run_with(&[&AllResistors], &design, &opts).unwrap().findings;
+    let [one] = found.try_into().unwrap();
+    assert_eq!(one.subjects.len(), 3);
+    assert!(one.states.is_empty(), "{:?}", one.states);
 }
 
 #[test]

@@ -338,6 +338,15 @@ mod tests {
     }
 
     #[test]
+    fn a_fault_of_another_state_is_no_repeat() {
+        let mut f = crossings();
+        f[0].states = vec!["sleep".to_owned()];
+        fold(&mut f);
+        assert!(f[0].folded_into.is_none(), "only this one holds in sleep");
+        assert_eq!(f[2].folded_into, Some(FindingRef::to(&f[1])));
+    }
+
+    #[test]
     fn a_repeat_hides_no_error_and_no_other_check() {
         let mut f = crossings();
         f[0].severity = Error;
