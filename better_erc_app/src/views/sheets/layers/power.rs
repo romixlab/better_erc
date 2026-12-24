@@ -1,11 +1,11 @@
 //! Parts without power in the shown power state (VIEW-14): grey when off, in a dotted frame when berc cannot tell.
+//! With everything on there are such parts too: one held off for good, one on a rail whose source is not known.
 
 use super::{AROUND, Overlay, Showing, rounded};
 use crate::session::{Query, Session};
 use crate::views::sheets::inks::paint;
 use crate::views::sheets::scene::SheetScene;
 use crate::views::sheets::shapes::{LINE, boxed};
-use better_erc::analysis::power_states::EVERYTHING_ON;
 use better_erc::analysis::scene::ItemKind;
 use better_erc::workspace::query::{SheetItem, Supply};
 use better_erc::workspace::{ItemRef, Scope, Selection};
@@ -55,7 +55,7 @@ impl Query for UnpoweredQuery {
 /// What the layer shows
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) enum Shown {
-    /// Everything is on, or the first answer is on its way
+    /// The first answer is on its way
     Nothing,
     Parts(Arc<Unpowered>),
     /// The query failed: it is known of no part whether it has power
@@ -67,11 +67,6 @@ impl Overlay for Power {
     type Key = Shown;
 
     fn key(on: &Showing<'_>) -> Shown {
-        let project = &on.scene.drawing.sheet.item.project;
-        let state = on.session.workspace().power_state(project);
-        if state.is_none_or(|s| s == EVERYTHING_ON) {
-            return Shown::Nothing;
-        }
         let reply = on.session.ask(on.scope, &UnpoweredQuery);
         match (reply.error, reply.value) {
             (Some(_), _) => Shown::NoAnswer,
@@ -96,12 +91,8 @@ impl Overlay for Power {
     }
 }
 
-/// Why it is not known which parts have power; `None` when it is, or when the state has everything on
-pub(super) fn failure(session: &Session, scope: &Scope, sheet: &ItemRef) -> Option<String> {
-    let state = session.workspace().power_state(&sheet.project);
-    if state.is_none_or(|s| s == EVERYTHING_ON) {
-        return None;
-    }
+/// Why it is not known which parts have power; `None` when it is
+pub(super) fn failure(session: &Session, scope: &Scope) -> Option<String> {
     session.ask(scope, &UnpoweredQuery).error
 }
 
@@ -246,19 +237,32 @@ mod tests {
         assert_eq!(covered(&Power::build(&shown, &root), &root), [""; 0]);
     }
 
-    #[test]
-    fn a_part_on_a_rail_of_unknown_supply_is_in_doubt_and_not_off() {
-        // What switches +3V3_SW, the supply of U6 and U7, is not known
-        let (workspace, _project) = opened("rail-5_unsourced_rail");
+    /// The names of the parts that are off and of those in doubt, with no state chosen
+    fn with_everything_on(design: &str) -> [Vec<String>; 2] {
+        let (workspace, _project) = opened(design);
         let parts = UnpoweredQuery.run(&workspace.select(&Scope::default()));
-        let has = |of: &BTreeSet<ItemRef>, name: &str| {
-            let end = format!("/{name}");
-            of.iter().any(|i| i.to_string().ends_with(&end))
-        };
-        for name in ["U6", "U7"] {
-            assert!(has(&parts.unknown, name), "{name}: {parts:?}");
-            assert!(!has(&parts.off, name), "{name}: {parts:?}");
+        [parts.off, parts.unknown].map(|of| {
+            let names = of.iter().map(ToString::to_string);
+            let names = names.map(|n| n.rsplit('/').next().unwrap().to_owned());
+            names.collect()
+        })
+    }
+
+    #[test]
+    fn with_everything_on_a_part_may_be_off_or_in_doubt() {
+        // Its supply +1V8 comes from an enable loop, which never starts
+        let [off, unknown] = with_everything_on("seq-2_enable_loops");
+        let r3 = "R3".to_owned();
+        assert!(off.contains(&r3), "{off:?}");
+        assert!(!unknown.contains(&r3), "{unknown:?}");
+        // What switches their supply +3V3_SW is not known
+        let [off, unknown] = with_everything_on("rail-5_unsourced_rail");
+        for name in ["U6", "U7"].map(str::to_owned) {
+            assert!(unknown.contains(&name), "{name}: {unknown:?}");
+            assert!(!off.contains(&name), "{name}: {off:?}");
         }
+        let nothing: [Vec<String>; 2] = Default::default();
+        assert_eq!(with_everything_on(SENSORS), nothing, "each rail is on");
     }
 
     #[test]
@@ -336,7 +340,7 @@ mod tests {
     }
 
     #[test]
-    fn with_everything_on_the_layer_is_empty() {
+    fn with_every_part_on_the_layer_is_empty() {
         let scene = scene(PARTS, PARTS, egui::Theme::Dark);
         assert!(Power::build(&Shown::Nothing, &scene).is_empty());
         let all_on = Shown::Parts(Arc::default());

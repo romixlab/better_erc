@@ -1,7 +1,7 @@
 //! Parts without power (VIEW-14): from the power state chosen in the bar to the layer over the sheet.
 
 use super::{App, PARTS, canvas, drawn, open, page, place, zoom};
-use crate::support::{copy, settle};
+use crate::support::{copy, schematic, settle};
 use better_erc::analysis::scene::ItemKind;
 use egui::{Event, Modifiers, MouseWheelUnit, TouchPhase, vec2};
 use egui_kittest::kittest::Queryable;
@@ -58,8 +58,11 @@ fn zoom_at(h: &mut App, part: &str) {
 #[test]
 fn a_state_that_switches_a_rail_off_greys_its_parts() {
     let mut h = page(copy(PARTS, "sheets-power-off", NO_1V8));
-    assert_eq!(drawn(&mut h, "power"), 0, "everything is on");
+    // With everything on its rails have no known source, so its parts are in doubt
+    let in_doubt = drawn(&mut h, "power");
+    assert!(in_doubt > 0);
     choose(&mut h, "Everything on", "sleep");
+    assert!(drawn(&mut h, "power") > in_doubt, "the state changes it");
     let whole = zoom(&h);
     // Between the parts of both rails: U502 on the left stays on, U506 on the right is off
     zoom_at(&mut h, "Q504");
@@ -77,6 +80,7 @@ fn a_state_that_switches_a_rail_off_greys_its_parts() {
 #[test]
 fn with_everything_on_again_the_layer_is_empty() {
     let mut h = sensors("sheets-power-on");
+    assert_eq!(drawn(&mut h, "power"), 0, "every rail is on");
     choose(&mut h, "Everything on", "sleep");
     assert!(drawn(&mut h, "power") > 0);
     choose(&mut h, "sleep", "Everything on");
@@ -84,4 +88,12 @@ fn with_everything_on_again_the_layer_is_empty() {
     pan(&mut h);
     assert!(drawn(&mut h, "sheet") > sheet, "the sheet moved");
     assert_eq!(drawn(&mut h, "power"), power, "there is nothing to draw");
+}
+
+#[test]
+fn with_everything_on_parts_that_are_off_or_in_doubt_show() {
+    for design in ["seq-2_enable_loops", "rail-5_unsourced_rail"] {
+        let mut h = page(schematic(design));
+        assert!(drawn(&mut h, "power") > 0, "{design}");
+    }
 }
