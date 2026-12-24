@@ -1,5 +1,6 @@
 //! `DRAW-7` Wire running through a symbol body, a field or a label
 
+use super::near::Index;
 use super::overlap::{bare, finding};
 use crate::meta::*;
 use crate::{Ctx, Finding};
@@ -26,7 +27,7 @@ impl Check for Draw7 {
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for scene in cx.scenes() {
-            for (a, b, _) in bare(scene, true) {
+            for (a, b, _) in bare(&Index::new(scene), true) {
                 let fix = "route the wire around it";
                 out.push(finding(cx, &META, scene, a, b, "runs through".into(), fix));
             }

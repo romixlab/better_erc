@@ -73,9 +73,12 @@ mod draw_9;
 mod drawn_nets;
 mod links;
 mod moving;
+mod near;
 mod overlap;
 pub mod place;
 mod repeat;
+#[cfg(test)]
+mod scale;
 mod section;
 mod sheet_frame;
 mod wire_drawn;
@@ -338,12 +341,6 @@ fn one<'c, 'a>(
         .subject(sheet)
         .scene_item(sheet, item)
         .location(location(scene, item, p))
-}
-
-/// The body item of a symbol of the scene
-fn body_of<'s>(scene: &'s Scene, symbol: usize) -> Option<&'s Item> {
-    let mut own = scene.items.iter().filter(|i| i.owner == Some(symbol));
-    own.find(|i| i.kind == erc_analysis::scene::ItemKind::Body)
 }
 
 /// A point of the box to name for the item: its centre, or the part of a wire next to `near`

@@ -1,5 +1,6 @@
 //! `DRAW-36` Near-miss alignment
 
+use super::near::{self, Grid, Index, TiedPin};
 use super::section::{Section, sections};
 use super::{
     ALIGN_REACH, ALIGN_SNAP, ALIGN_WINDOW, HEADING_SIZE, SECTION_REACH, location, nm, sheet_subject,
@@ -127,19 +128,59 @@ fn miss(axis: Axis, a: &Liner, b: &Liner, snap: i64) -> Option<Miss> {
 type Side<'l, 's> = (&'l Liner<'s>, i64, bool);
 
 /// Whether a liner other than a part is already in line with a neighbour of its class within `window`: moving it
-/// onto another line would only trade one line for the other
-fn in_line(axis: Axis, liners: &[Liner], l: &Liner, window: i64) -> bool {
-    l.class != Class::Part
-        && liners.iter().any(|o| {
+/// onto another line would only trade one line for the other. `places` has each liner's box with its marks.
+fn in_line(axis: Axis, liners: &[Liner], places: &Grid, l: &Liner, window: i64) -> bool {
+    let beside = |(k, p): &Mark| {
+        // The stretch of the mark's line a neighbour's box reaches
+        let r = l.item.rect.grown(window.max(0));
+        let on = match axis {
+            Axis::X => Rect::of(Pt::new(p.x, r.min.y), Pt::new(p.x, r.max.y)),
+            Axis::Y => Rect::of(Pt::new(r.min.x, p.y), Pt::new(r.max.x, p.y)),
+        };
+        let near = places.near(on).into_iter().map(|i| &liners[i]);
+        let mut like = near.filter(|o| o.class == l.class && o.item.name != l.item.name);
+        like.any(|o| {
             let apart = axis.apart(l.item.rect, o.item.rect);
-            let near =
-                o.class == l.class && o.item.name != l.item.name && (0..=window).contains(&apart);
-            near && l.lines.iter().any(|(k, p)| {
-                o.lines
-                    .iter()
-                    .any(|(ko, po)| ko == k && axis.of(*po) == axis.of(*p))
-            })
+            let mut lines = o.lines.iter();
+            (0..=window).contains(&apart)
+                && lines.any(|(ko, po)| ko == k && axis.of(*po) == axis.of(*p))
         })
+    };
+    l.class != Class::Part && l.lines.iter().any(beside)
+}
+
+/// The pairs of liners of one class with lines of one kind that can miss, more than 0 and less than `snap` apart:
+/// for each liner the later ones, in ascending order
+fn near_lines(axis: Axis, liners: &[Liner], snap: i64) -> Vec<Vec<usize>> {
+    let mut classes: Vec<Class> = Vec::new();
+    let mut class_of = Vec::new();
+    for l in liners {
+        let at = classes.iter().position(|c| *c == l.class);
+        class_of.push(at.unwrap_or(classes.len()));
+        if at.is_none() {
+            classes.push(l.class);
+        }
+    }
+    let marks = |i: usize| liners[i].lines.iter().filter(|(k, _)| *k != PIN_LINE);
+    let mut on: BTreeMap<(usize, u8, i64), Vec<usize>> = BTreeMap::new();
+    for (i, class) in class_of.iter().enumerate() {
+        for (k, p) in marks(i) {
+            on.entry((*class, *k, axis.of(*p))).or_default().push(i);
+        }
+    }
+    let snap = snap.max(1);
+    let later = |(i, class): (usize, &usize)| {
+        let near = marks(i).flat_map(|(k, p)| {
+            let at = axis.of(*p);
+            let lines = on.range((*class, *k, at - snap + 1)..(*class, *k, at + snap));
+            lines.filter(move |((_, _, v), _)| *v != at)
+        });
+        let found: BTreeSet<usize> = near
+            .flat_map(|(_, there)| there.iter().copied().filter(|j| *j > i))
+            .collect();
+        found.into_iter().collect()
+    };
+    class_of.iter().enumerate().map(later).collect()
 }
 
 /// Two liners that miss each other, by how much
@@ -201,7 +242,7 @@ fn would_join(scene: &Scene, axis: Axis, a: &Liner, b: &Liner) -> bool {
 /// moves the part), touch or cross another tie, run wire over a pin, meet three others at one point (a four-way
 /// junction), or put a new wire or a label it carries over another tie's text, symbol, sheet or wire ([`blocked`]).
 /// Parts are not moved.
-fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
+fn movable(scene: &Index, axis: Axis, l: &Liner, d: i64) -> bool {
     let g = scene.geometry;
     if l.class == Class::Part {
         return true;
@@ -210,7 +251,7 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
         return false;
     };
     let moving = match l.class {
-        Class::Wire => g.wires.iter().position(|w| w.uuid == l.item.uuid),
+        Class::Wire => scene.wire(&l.item.uuid),
         _ => None,
     };
     let seg = |i: &usize| g.wires[*i].segment();
@@ -220,7 +261,7 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
         .filter(|i| Some(**i) != moving)
         .map(seg)
         .collect();
-    let pins_at = |p: Pt| scene.pins().filter(|(_, pin)| pin.at == p).count();
+    let pins_at = |p: Pt| scene.pins_at(p).count();
     // The new wire drawn and, at each place the move ends on, the wire ends and pins it brings there
     let mut pieces = Vec::new();
     let mut ends = Vec::new();
@@ -230,10 +271,8 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
     if let Some(i) = moving {
         let w = seg(&i);
         let fixed = |p: Pt| {
-            let part_pin = scene
-                .pins()
-                .any(|(r, pin)| pin.at == p && !g.symbols[r.symbol].power);
-            part_pin || g.sheets.iter().flat_map(|s| &s.pins).any(|sp| sp.at == p)
+            let part_pin = |q: TiedPin| !g.symbols[q.pin.symbol].power;
+            scene.pins_at(p).any(part_pin) || scene.sheet_pins_near(near::point(p)).next().is_some()
         };
         if fixed(w.a) || fixed(w.b) {
             return false;
@@ -251,8 +290,8 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
         }
         let labels = tie.labels.iter().map(|i| &g.labels[*i]);
         for lb in labels.filter(|lb| w.contains(lb.at)) {
-            let mut items = scene.items.iter();
-            let item = items.find(|it| it.kind == K::Label && it.uuid == lb.uuid);
+            let mut items = scene.named(&lb.uuid).iter().map(|i| &scene.items[*i]);
+            let item = items.find(|it| it.kind == K::Label);
             carried.extend(item.map(|it| shift(it.rect)));
         }
     } else {
@@ -284,26 +323,27 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
             return false;
         }
     }
-    let own_wire = |i: usize| tie.wires.contains(&i);
+    let own = l.item.tie.expect("a tie, looked up above");
     // Another tie's pin anywhere on it, its own pin anywhere but at an end, or wire over a pin's stub
     let over_pin = |piece: Segment| {
-        let mut pins = scene.pins();
-        pins.any(|(r, pin)| {
+        let mut pins = scene.stubs_near(piece.bbox());
+        pins.any(|TiedPin { pin: r, tie, .. }| {
+            let pin = &g.symbols[r.symbol].pins[r.pin];
             let (sx, sy) = pin.outward.step();
             let back = |k: i64| Pt::new(pin.at.x - sx * k, pin.at.y - sy * k);
             let end = pin.at == piece.a || pin.at == piece.b;
-            let point = piece.contains(pin.at) && (!end || !tie.pins.contains(&r));
+            let point = piece.contains(pin.at) && (!end || tie != own);
             point || (pin.length > 1 && piece.touches(Segment::new(back(1), back(pin.length))))
         })
     };
     let other_label = |piece: Segment| {
-        let mut labels = g.labels.iter().enumerate();
-        labels.any(|(i, lb)| !tie.labels.contains(&i) && piece.contains(lb.at))
+        let mut labels = scene.labels_near(piece.bbox());
+        labels.any(|(lb, on)| on != Some(own) && piece.contains(lb.at))
     };
-    let own = l.item.tie.expect("a tie, looked up above");
     let clear = pieces.into_iter().all(|piece| {
-        let mut wires = g.wires.iter().enumerate();
-        let crosses = wires.any(|(i, w)| !own_wire(i) && piece.touches(w.segment()));
+        let wires = scene.wires_near(piece.bbox()).into_iter();
+        let mut others = wires.filter(|i| scene.wire_tie(*i) != Some(own));
+        let crosses = others.any(|i| piece.touches(seg(&i)));
         !crosses && !over_pin(piece) && !other_label(piece) && !blocked(scene, own, piece.bbox())
     });
     clear && carried.into_iter().all(|r| !blocked(scene, own, r))
@@ -311,8 +351,9 @@ fn movable(scene: &Scene, axis: Axis, l: &Liner, d: i64) -> bool {
 
 /// Whether `r` shares area with something not on the tie `own`: a text (a note box by its text), a part's body or
 /// pin, a power symbol, a sheet box, a wire
-fn blocked(scene: &Scene, own: usize, r: Rect) -> bool {
-    scene.items.iter().any(|i| {
+fn blocked(scene: &Index, own: usize, r: Rect) -> bool {
+    let near = scene.items_near(r).into_iter();
+    near.map(|i| &scene.items[i]).any(|i| {
         let rect = match i.kind {
             _ if i.tie == Some(own) => None,
             K::TextBox => i.text,
@@ -340,7 +381,7 @@ fn one_symbol(scene: &Scene, a: &Item, b: &Item) -> bool {
 
 /// Whether two parts are worth lining up: of one size across the axis, or wired to each other by a signal (a net
 /// without a power symbol). Unrelated parts of different sizes only happen to stand near each other.
-fn akin(scene: &Scene, axis: Axis, a: &Liner, b: &Liner) -> bool {
+fn akin(scene: &Index, axis: Axis, a: &Liner, b: &Liner) -> bool {
     let span = |l: &Liner| match axis {
         Axis::X => l.item.rect.width(),
         Axis::Y => l.item.rect.height(),
@@ -352,9 +393,9 @@ fn akin(scene: &Scene, axis: Axis, a: &Liner, b: &Liner) -> bool {
     let (Some(pa), Some(pb)) = (a.item.owner, b.item.owner) else {
         return false;
     };
-    scene.ties.iter().any(|t| {
-        let has = |s: usize| t.pins.iter().any(|p| p.symbol == s);
-        has(pa) && has(pb) && !t.pins.iter().any(|p| g.symbols[p.symbol].power)
+    let mut ties = scene.ties_of(pa).iter().map(|t| &scene.ties[*t]);
+    ties.any(|t| {
+        t.pins.iter().any(|p| p.symbol == pb) && !t.pins.iter().any(|p| g.symbols[p.symbol].power)
     })
 }
 
@@ -395,7 +436,7 @@ struct Ladder<'s> {
 }
 
 /// The ports and symbols of a section by what they are
-fn ladders<'s>(scene: &'s Scene, section: &Section<'s>) -> [Ladder<'s>; 4] {
+fn ladders<'s>(scene: &'s Index, section: &Section<'s>) -> [Ladder<'s>; 4] {
     let g = scene.geometry;
     let ladder = |what, axis, low_wins| Ladder {
         what,
@@ -409,7 +450,8 @@ fn ladders<'s>(scene: &'s Scene, section: &Section<'s>) -> [Ladder<'s>; 4] {
         ladder("input ports", Axis::X, true),
         ladder("output ports", Axis::X, false),
     ];
-    let labels: Vec<&Item> = scene.items.iter().filter(|i| i.kind == K::Label).collect();
+    let labels = scene.items.iter().filter(|i| i.kind == K::Label);
+    let labels: Vec<*const Item> = labels.map(std::ptr::from_ref).collect();
     for item in &section.items {
         match item.kind {
             K::Power => {
@@ -421,8 +463,9 @@ fn ladders<'s>(scene: &'s Scene, section: &Section<'s>) -> [Ladder<'s>; 4] {
                 out[usize::from(!ground)].members.push((at.y, *item));
             }
             K::Label => {
-                let i = labels.iter().position(|l| std::ptr::eq(*l, *item));
-                let Some(l) = i.map(|i| &g.labels[i]) else {
+                // They lie in one list, in its order
+                let i = labels.binary_search_by_key(&std::ptr::from_ref(*item), |l| *l);
+                let Some(l) = i.ok().map(|i| &g.labels[i]) else {
                     continue;
                 };
                 let rail = matches!(read_name(&l.text.text, false).role, NameRole::Rail(_));
@@ -443,11 +486,9 @@ fn ladders<'s>(scene: &'s Scene, section: &Section<'s>) -> [Ladder<'s>; 4] {
 
 /// Whether a vertical wire meets the point: a rail label there tops a riser, on a horizontal stub alone it is a
 /// port, as on a connector's pin
-fn rises(scene: &Scene, at: Pt) -> bool {
+fn rises(scene: &Index, at: Pt) -> bool {
     let wires = &scene.geometry.wires;
-    wires
-        .iter()
-        .any(|w| w.a.x == w.b.x && w.segment().contains(at))
+    scene.wires_at(at).any(|w| wires[w].a.x == wires[w].b.x)
 }
 
 /// Whether the label's wires run from an output of one part back into the same part and nowhere else, as an
@@ -707,18 +748,25 @@ impl Check for Draw36 {
         let share = cx.param(&META, ALIGN_REACH.name);
         let mut out = Vec::new();
         for scene in cx.scenes() {
+            let scene = &Index::new(scene);
             let (w, h) = scene.geometry.paper_size;
             let reach = (w.max(h) as f64 * share).round() as i64;
             for axis in [Axis::X, Axis::Y] {
                 let liners = liners(scene, axis);
+                let place = |l: &Liner| {
+                    let marks = l.lines.iter().map(|(_, p)| near::point(*p));
+                    marks.fold(l.item.rect, Rect::union)
+                };
+                let places = Grid::new(liners.iter().map(place).collect());
                 let lined: Vec<bool> = liners
                     .iter()
-                    .map(|l| in_line(axis, &liners, l, window))
+                    .map(|l| in_line(axis, &liners, &places, l, window))
                     .collect();
+                let later = near_lines(axis, &liners, snap);
                 let mut found: BTreeMap<(ItemKey, ItemKey), Missed> = BTreeMap::new();
                 for (i, a) in liners.iter().enumerate() {
-                    for (j, b) in liners.iter().enumerate().skip(i + 1) {
-                        if a.class != b.class || a.item.name == b.item.name {
+                    for (j, b) in later[i].iter().map(|j| (*j, &liners[*j])) {
+                        if a.item.name == b.item.name {
                             continue;
                         }
                         let apart = axis.apart(a.item.rect, b.item.rect);

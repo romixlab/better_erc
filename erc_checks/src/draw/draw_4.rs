@@ -1,5 +1,6 @@
 //! `DRAW-4` Wire meets another wire without a junction
 
+use super::near::Index;
 use super::wire_drawn::{drawn_wires, shared_run, sheet_pin_item};
 use super::{one, sheet_subject};
 use crate::meta::*;
@@ -30,7 +31,10 @@ struct End<'s> {
 }
 
 /// What ends at each point of the sheet. A wire of no length (`DRAW-6`) and an N.C. pin end nowhere
-fn ends<'s>(scene: &'s Scene, wires: &[(&'s DrawnWire, &'s Item)]) -> BTreeMap<Pt, Vec<End<'s>>> {
+fn ends<'s>(
+    scene: &Index<'s, '_>,
+    wires: &[(&'s DrawnWire, &'s Item)],
+) -> BTreeMap<Pt, Vec<End<'s>>> {
     let mut at: BTreeMap<Pt, Vec<End>> = BTreeMap::new();
     for &(w, item) in wires.iter().filter(|(w, _)| !w.segment().is_empty()) {
         for p in [w.a, w.b] {
@@ -52,7 +56,7 @@ fn ends<'s>(scene: &'s Scene, wires: &[(&'s DrawnWire, &'s Item)]) -> BTreeMap<P
     }
     for r in scene.ties.iter().flat_map(|t| &t.sheet_pins) {
         let p = &scene.geometry.sheets[r.sheet].pins[r.pin];
-        pin(p.at, sheet_pin_item(scene, *r));
+        pin(p.at, sheet_pin_item(scene.scene(), *r));
     }
     at
 }
@@ -71,15 +75,16 @@ impl Check for Draw4 {
             let wires = drawn_wires(scene);
             let labels = g.labels.iter().map(|l| l.at);
             let joined: BTreeSet<Pt> = g.junctions.iter().copied().chain(labels).collect();
-            for (p, ends) in ends(scene, &wires) {
+            let index = Index::new(scene);
+            for (p, ends) in ends(&index, &wires) {
                 if joined.contains(&p) {
                     continue;
                 }
                 let mut through: Vec<&Item> = Vec::new();
                 let mut tees: Vec<&End> = Vec::new();
-                for &(w, item) in &wires {
+                for (w, item) in index.wires_at(p).map(|w| wires[w]) {
                     let line = w.segment();
-                    if p == w.a || p == w.b || !line.contains(p) {
+                    if p == w.a || p == w.b {
                         continue;
                     }
                     let across = |e: &&End| {

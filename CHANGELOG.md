@@ -40,6 +40,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Changed
 
 - `VIEW-54`: building the app needs Rust 1.96; the `berc` command line tool still builds with 1.92.
+- `DRAW-56`: checks of large sheets are much faster: 2000 symbols on one sheet take about 2 s.
 
 ### Fixed
 

@@ -34,7 +34,7 @@ pub enum End {
 
 impl End {
     /// The box the end covers
-    fn bbox(self) -> Rect {
+    pub fn bbox(self) -> Rect {
         match self {
             End::Point(p, _) => Rect::of(p, p),
             End::On(s) => s.bbox(),
@@ -417,6 +417,17 @@ impl Map {
                 .unwrap_or(0);
             d as f64 * per_nm
         };
+        // The estimate is never more than what is left to pay, so a state past the limit with it leads nowhere. The
+        // sums are rounded: the last digits do not count.
+        let bound = limit + limit.abs() * 1e-9;
+        let begin: Vec<(usize, Option<Dir>)> = starts
+            .iter()
+            .flat_map(|s| self.cells(*s))
+            .filter(|(c, _)| estimate(self.at(*c)) <= bound)
+            .collect();
+        if begin.is_empty() {
+            return None;
+        }
         let mut goal_at: Vec<Option<Option<Dir>>> = vec![None; n];
         for (c, d) in goals.iter().flat_map(|g| self.cells(*g)) {
             goal_at[c] = Some(d);
@@ -426,7 +437,7 @@ impl Map {
         let mut from: Vec<Option<State>> = vec![None; n * 5];
         let mut heap = BinaryHeap::new();
         let mut leave: Vec<Option<Dir>> = vec![None; n];
-        for (c, d) in starts.iter().flat_map(|s| self.cells(*s)) {
+        for (c, d) in begin {
             leave[c] = d;
             best[index((c, 4))] = 0.0;
             heap.push(Open {
@@ -480,11 +491,14 @@ impl Map {
                 if cost < best[index(st)] && cost <= limit {
                     best[index(st)] = cost;
                     from[index(st)] = Some(state);
-                    heap.push(Open {
-                        f: cost + estimate(self.at(to)),
-                        g: cost,
-                        state: st,
-                    });
+                    let f = cost + estimate(self.at(to));
+                    if f <= bound {
+                        heap.push(Open {
+                            f,
+                            g: cost,
+                            state: st,
+                        });
+                    }
                 }
             }
         }
@@ -708,6 +722,61 @@ mod tests {
         let start = [End::Point(p(10, 50), None)];
         assert!(map().route(&W, &start, &goal, 4.0).is_none());
         assert!(map().route(&W, &start, &goal, 5.0).is_some());
+    }
+
+    #[test]
+    fn the_limit_leaves_the_route_as_it_is() {
+        let mut m = map();
+        m.block(Rect::of(p(30, 20), p(40, 70)));
+        m.wire(Segment::new(p(50, 0), p(50, 100)));
+        let route = |limit| {
+            let start = End::Point(p(10, 50), Some(Dir::Right));
+            m.route(&W, &[start], &[End::Point(p(60, 50), None)], limit)
+        };
+        let open = route(f64::INFINITY).expect("room around the box");
+        // At the very cost it is found, a little below it is not
+        assert_eq!(route(open.score.cost), Some(open.clone()));
+        assert_eq!(route(open.score.cost - 0.1), None);
+    }
+
+    #[test]
+    fn a_limited_search_finds_the_route_of_an_open_one() {
+        // Maps of boxes, wires and marks in a fixed mix. Without a limit nothing is cut off the search.
+        let mut found = 0;
+        let mut cut = 0;
+        for seed in 1..=300i64 {
+            let mix = |k: i64, range: i64| (seed * 7919 + k * 104_729 + seed * k * 31) % range;
+            let at = |k: i64| p(mix(k, 21) * 5, mix(k + 50, 21) * 5);
+            let mut m = map();
+            for k in 0..mix(1, 8) {
+                let c = at(100 + k);
+                m.block(Rect::of(
+                    c,
+                    p(c.x + 5 + mix(k, 30), c.y + 5 + mix(k + 9, 30)),
+                ));
+            }
+            for k in 0..mix(2, 6) {
+                let c = at(200 + k);
+                let end = if k % 2 == 0 { p(c.x, 95) } else { p(95, c.y) };
+                m.wire(Segment::new(c, end));
+                m.mark(end, 10);
+            }
+            let way = DIRS[mix(3, 4) as usize];
+            let starts = [End::Point(at(300), Some(way)), End::Point(at(301), None)];
+            let bar = at(303);
+            let goals = [
+                End::Point(at(302), None),
+                End::On(Segment::new(bar, p(bar.x, 100))),
+            ];
+            let open = m.route(&W, &starts, &goals, f64::INFINITY);
+            for limit in [0.0, 1.0, 2.5, 4.0, 6.0, 9.0, 15.0, 40.0] {
+                let want = open.clone().filter(|r| r.score.cost <= limit);
+                found += usize::from(want.is_some());
+                cut += usize::from(want.is_none() && open.is_some());
+                assert_eq!(m.route(&W, &starts, &goals, limit), want, "{seed}, {limit}");
+            }
+        }
+        assert!(found > 100 && cut > 100, "{found} found, {cut} cut");
     }
 
     #[test]

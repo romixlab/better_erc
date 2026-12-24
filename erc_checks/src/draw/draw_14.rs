@@ -1,7 +1,8 @@
 //! `DRAW-14` Connector drawn in the middle of the circuit
 
 use super::drawn_nets::drawn_pins;
-use super::links::{Placed, placed, symbol_item};
+use super::links::{Placed, placed};
+use super::near::Index;
 use super::{location, nm, sheet_subject};
 use crate::conn::protect::clamps_on;
 use crate::meta::*;
@@ -175,13 +176,13 @@ fn far_protection(
 
 fn behind_finding(
     cx: &Ctx,
-    scene: &Scene,
+    scene: &Index,
     me: &Placed,
     side: Dir,
     parts: Vec<PartId>,
 ) -> Option<Finding> {
     let sheet = sheet_subject(cx, scene);
-    let item = symbol_item(scene, me.symbol)?;
+    let item = scene.symbol_item(me.symbol)?;
     let stand = if parts.len() == 1 { "stands" } else { "stand" };
     Some(
         cx.finding(&META)
@@ -234,6 +235,7 @@ impl Check for Draw14 {
         let max = nm(cx, &META, &PROTECTION_MAX);
         let mut out = Vec::new();
         for scene in cx.scenes() {
+            let scene = &Index::new(scene);
             let parts = placed(cx, scene);
             for me in &parts {
                 if !cx.classes().get(me.part).is_connector() {
