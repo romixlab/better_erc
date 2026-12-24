@@ -9,8 +9,8 @@ use super::links::{self, Links, Nets, Side, older_part};
 use super::{Change, Kind, Place, SheetMarks};
 use better_erc::analysis::scene::{PinRef, Tie};
 use better_erc::diff::revision::{FieldChange, part_fields};
-use better_erc::model::geometry::{DrawnPin, DrawnSymbol, DrawnWire, Rect, Segment};
-use better_erc::model::{Board, NetId, NetKind, PartId, Pt, SheetId};
+use better_erc::model::geometry::{DrawnLabel, DrawnPin, DrawnSymbol, DrawnWire, Rect, Segment};
+use better_erc::model::{Board, LabelKind, NetId, NetKind, PartId, Pt, SheetId};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The name of the field that has the designator
@@ -61,12 +61,12 @@ fn drawn(board: &Board, side: Side) -> Result<Vec<Option<Drawn<'_>>>, Unread> {
 }
 
 /// The two boards with what they have in common
-struct Both<'a> {
-    was: &'a Board,
-    now: &'a Board,
-    sheets: Links,
-    parts: Links,
-    nets: Nets,
+pub(super) struct Both<'a> {
+    pub(super) was: &'a Board,
+    pub(super) now: &'a Board,
+    pub(super) sheets: Links,
+    pub(super) parts: Links,
+    pub(super) nets: Nets,
     /// The older sheets
     older: Vec<Option<Drawn<'a>>>,
 }
@@ -80,12 +80,17 @@ impl Both<'_> {
         self.new_wires(now, was, &mut marks.changes);
         let named = Named::new(now, was);
         self.named_now(now, (was, &named), &mut marks.changes);
-        self.sheet_symbols_now(now, was, &mut marks.changes);
+        self.sheet_symbols_now(now, &mut marks);
+        self.flags(now, was, &mut marks);
+        self.buses(now, was, &mut marks);
+        self.bus_entries(now, was, &mut marks);
+        self.net_classes(now, &mut marks.changes);
         if let Some(was) = was {
             self.gone_parts(was, &mut marks);
             self.gone_wires(was, now, &mut marks);
             self.gone_named(was, (now, &named), &mut marks);
             self.gone_sheets(was, &mut marks);
+            self.junctions(now, was, &mut marks);
         }
         marks
     }
@@ -156,28 +161,32 @@ impl Both<'_> {
                 let mut same = self.was.pins_by_number(old, number);
                 // Of several pins with one number none can be told from the others
                 let was = same.next().filter(|_| same.next().is_none())?;
-                let was = connected(self.was, self.was.pin(was).net);
-                let now = connected(self.now, self.now.pin(now).net);
-                let is_same = match (was, now) {
-                    (None, None) => true,
-                    (Some(was), Some(now)) => self.nets.links.was[now.index()] == Some(was.index()),
-                    _ => false,
-                };
-                let name = |b: &Board, net: Option<NetId>| {
-                    net.map_or_else(|| NOWHERE.to_owned(), |n| b.net(n).name.clone())
-                };
-                let (from, to) = (name(self.was, was), name(self.now, now));
-                (!is_same).then(|| format!("Pin {number}: {from} to {to}"))
+                let nets = self.net_change((self.was.pin(was).net, self.now.pin(now).net))?;
+                Some(format!("Pin {number}: {nets}"))
             });
             Some((pin, lines.next()?))
         });
         changed.collect()
     }
 
-    fn all_ends(&self, on: Option<&Drawn<'_>>) -> BTreeSet<Ends> {
+    /// `/A to /B` when the open net is not what the older one became
+    pub(super) fn net_change(&self, (was, now): (Option<NetId>, Option<NetId>)) -> Option<String> {
+        let (was, now) = (connected(self.was, was), connected(self.now, now));
+        let is_same = match (was, now) {
+            (None, None) => true,
+            (Some(was), Some(now)) => self.nets.links.was[now.index()] == Some(was.index()),
+            _ => false,
+        };
+        let name = |b: &Board, net: Option<NetId>| {
+            net.map_or_else(|| NOWHERE.to_owned(), |n| b.net(n).name.clone())
+        };
+        (!is_same).then(|| format!("{} to {}", name(self.was, was), name(self.now, now)))
+    }
+
+    pub(super) fn all_ends(&self, on: Option<&Drawn<'_>>) -> BTreeSet<Ends> {
         let ties = on.into_iter().flat_map(|on| {
             let ties = on.ties().iter();
-            ties.map(move |tie| on.ends(tie, &self.parts))
+            ties.map(move |tie| on.ends(tie, (&self.parts, &self.sheets)))
         });
         ties.collect()
     }
@@ -228,10 +237,11 @@ impl Both<'_> {
 
     /// Whether what is joined at `tie` differs: its net connects other pins or has another name, and nothing on the
     /// other side joins the same
-    fn is_other(&self, on: &Drawn<'_>, tie: &Tie, known: &BTreeSet<Ends>) -> bool {
+    pub(super) fn is_other(&self, on: &Drawn<'_>, tie: &Tie, known: &BTreeSet<Ends>) -> bool {
         let both = (self.was, self.now);
         let is_untouched = |n| self.nets.is_untouched(both, n, on.side);
-        !on.net(tie).is_some_and(is_untouched) && !known.contains(&on.ends(tie, &self.parts))
+        !on.net(tie).is_some_and(is_untouched)
+            && !known.contains(&on.ends(tie, (&self.parts, &self.sheets)))
     }
 
     /// The labels and power symbols that are new or have another text
@@ -243,17 +253,18 @@ impl Both<'_> {
     ) {
         let known = self.all_ends(was);
         for (i, label) in now.geometry.labels.iter().enumerate() {
-            let text = &label.text.text;
             let place = [Place::Around(label.bbox)];
-            let old = named.labels.was[i].zip(was);
-            if let Some((old, was)) = old {
-                let old = &was.geometry.labels[old].text.text;
-                if old != text {
-                    let name = format!("label {text}");
-                    changes.push(renamed(name, (old, text), place));
+            let name = label_name(label);
+            if let Some((old, was)) = named.labels.was[i].zip(was) {
+                let what = label_lines(&was.geometry.labels[old], label);
+                if !what.is_empty() {
+                    changes.push(Change {
+                        what,
+                        ..plain(Kind::Changed, name, place)
+                    });
                 }
-            } else if self.is_new_name(now, |tie| tie.labels.contains(&i), &known) {
-                changes.push(plain(Kind::New, format!("label {text}"), place));
+            } else if self.is_new_label(now, i, &known) {
+                changes.push(plain(Kind::New, name, place));
             }
         }
         for (i, symbol) in now.geometry.symbols.iter().enumerate() {
@@ -283,6 +294,17 @@ impl Both<'_> {
         ties.any(|tie| self.is_other(on, tie, known))
     }
 
+    /// Whether a label without a partner matters. A net class flag says something of its own, also on a net with the
+    /// same pins and name.
+    fn is_new_label(&self, on: &Drawn<'_>, label: usize, known: &BTreeSet<Ends>) -> bool {
+        let is_flag = on.geometry.labels[label].kind == LabelKind::Directive;
+        let mut ties = on.ties().iter().filter(|tie| tie.labels.contains(&label));
+        ties.any(|tie| {
+            let is_unknown = || !known.contains(&on.ends(tie, (&self.parts, &self.sheets)));
+            self.is_other(on, tie, known) || (is_flag && is_unknown())
+        })
+    }
+
     fn gone_named(
         &self,
         was: &Drawn<'_>,
@@ -292,10 +314,11 @@ impl Both<'_> {
         let known = self.all_ends(Some(now));
         for (i, label) in was.geometry.labels.iter().enumerate() {
             let is_left = named.labels.now[i].is_none();
-            if is_left && self.is_new_name(was, |tie| tie.labels.contains(&i), &known) {
-                let name = format!("label {}", label.text.text);
+            if is_left && self.is_new_label(was, i, &known) {
                 let place = [Place::Around(label.bbox)];
-                marks.changes.push(plain(Kind::Gone, name, place));
+                marks
+                    .changes
+                    .push(plain(Kind::Gone, label_name(label), place));
                 marks.gone.labels.push(label.clone());
             }
         }
@@ -339,13 +362,8 @@ impl Both<'_> {
         }
     }
 
-    /// The sheet symbols that are new, or have another name or file
-    fn sheet_symbols_now(
-        &self,
-        now: &Drawn<'_>,
-        was: Option<&Drawn<'_>>,
-        changes: &mut Vec<Change>,
-    ) {
+    /// The sheet symbols that are new, or have another name, file or pin
+    fn sheet_symbols_now(&self, now: &Drawn<'_>, marks: &mut SheetMarks) {
         for symbol in &now.geometry.sheets {
             let Some(child) = now.child(symbol) else {
                 continue;
@@ -353,14 +371,15 @@ impl Both<'_> {
             let name = format!("sheet {}", symbol.name);
             let place = [Place::Around(symbol.rect)];
             let Some(old) = self.sheets.was[child.index()] else {
-                changes.push(plain(Kind::New, name, place));
+                marks.changes.push(plain(Kind::New, name, place));
                 continue;
             };
             let old = SheetId::from_index(old);
-            // One that stands on another sheet now moved with all that is on it
-            let mut drawn = was.into_iter().flat_map(|was| &was.geometry.sheets);
-            let old = drawn.find(|s| was.and_then(|was| was.child(s)) == Some(old));
-            let Some(old) = old else { continue };
+            // It may have stood on another sheet
+            let older = self.older.iter().flatten();
+            let mut older = older.flat_map(|was| was.geometry.sheets.iter().map(move |s| (was, s)));
+            let old = older.find(|(was, s)| was.child(s) == Some(old));
+            let Some((was, old)) = old else { continue };
             let what: Vec<String> = [
                 ("Name", &old.name, &symbol.name),
                 ("File", &old.file, &symbol.file),
@@ -370,11 +389,12 @@ impl Both<'_> {
             .map(|(what, from, to)| format!("{what}: {from} to {to}"))
             .collect();
             if !what.is_empty() {
-                changes.push(Change {
+                marks.changes.push(Change {
                     what,
                     ..plain(Kind::Changed, name, place)
                 });
             }
+            self.sheet_pins((now, symbol), (was, old), marks);
         }
     }
 
@@ -452,7 +472,7 @@ fn has_symbol(tie: &Tie, symbol: usize) -> bool {
 }
 
 /// The net of a pin, `None` for the one of a pin that is connected to nothing
-fn connected(b: &Board, net: Option<NetId>) -> Option<NetId> {
+pub(super) fn connected(b: &Board, net: Option<NetId>) -> Option<NetId> {
     net.filter(|n| b.net(*n).kind != NetKind::Unconnected)
 }
 
@@ -468,6 +488,25 @@ fn power_name(symbol: &DrawnSymbol) -> String {
     format!("power symbol {}", symbol.value)
 }
 
+fn label_name(label: &DrawnLabel) -> String {
+    match label.kind {
+        LabelKind::Directive => format!("net class flag {}", label.text.text),
+        _ => format!("label {}", label.text.text),
+    }
+}
+
+/// What a label says otherwise than before
+fn label_lines(was: &DrawnLabel, now: &DrawnLabel) -> Vec<String> {
+    let shape = |label: &DrawnLabel| label.shape.clone().unwrap_or_default();
+    let said = [
+        ("Name", was.text.text.clone(), now.text.text.clone()),
+        ("Type", shape(was), shape(now)),
+    ];
+    let said = said.into_iter().filter(|(_, from, to)| from != to);
+    said.map(|(what, from, to)| format!("{what}: {from} to {to}"))
+        .collect()
+}
+
 fn field_line(change: &FieldChange) -> String {
     let field = &change.field;
     match (&change.was, &change.now) {
@@ -479,7 +518,7 @@ fn field_line(change: &FieldChange) -> String {
 }
 
 /// A change with nothing more to say of it
-fn plain(kind: Kind, name: String, places: impl IntoIterator<Item = Place>) -> Change {
+pub(super) fn plain(kind: Kind, name: String, places: impl IntoIterator<Item = Place>) -> Change {
     Change {
         kind,
         name,
@@ -517,15 +556,18 @@ fn wire_change(
 }
 
 /// Along the stub of a pin, around the place of one without a length
-fn at_pin(pin: &DrawnPin) -> Place {
+pub(super) fn at_pin(pin: &DrawnPin) -> Place {
     let stub = Segment::new(pin.at, pin.root());
     match pin.hidden || stub.is_empty() {
-        true => {
-            let corner = |by: i64| Pt::new(pin.at.x + by, pin.at.y + by);
-            Place::Around(Rect::of(corner(-PIN), corner(PIN)))
-        }
+        true => Place::Around(around(pin.at, PIN)),
         false => Place::Along(stub),
     }
+}
+
+/// The box around a point, `half` nanometres to each side
+pub(super) fn around(at: Pt, half: i64) -> Rect {
+    let corner = |by: i64| Pt::new(at.x + by, at.y + by);
+    Rect::of(corner(-half), corner(half))
 }
 
 /// The symbol with the designator of its own part: a file placed twice has that of its first place

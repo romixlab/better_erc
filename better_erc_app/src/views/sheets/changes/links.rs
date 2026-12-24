@@ -1,7 +1,7 @@
 //! Which sheets, parts and nets of an older board are those of the open one.
 
 use better_erc::model::{Board, NetId, PartId, SheetId};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 /// Pairs of an older and an open list, by place
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -20,7 +20,7 @@ impl Links {
         }
     }
 
-    fn join(&mut self, was: usize, now: usize) {
+    pub(super) fn join(&mut self, was: usize, now: usize) {
         self.was[now] = Some(was);
         self.now[was] = Some(now);
     }
@@ -36,6 +36,27 @@ impl Links {
         for (key, i) in of_now {
             if let (Some(now), Some(Some(was))) = (i, of_was.get(&key)) {
                 self.join(*was, now);
+            }
+        }
+    }
+
+    /// Pairs those left that have the same key, the first of one side with the first of the other
+    pub(super) fn pair_each<K: Ord>(
+        &mut self,
+        was: impl Fn(usize) -> Option<K>,
+        now: impl Fn(usize) -> Option<K>,
+    ) {
+        let mut left: BTreeMap<K, VecDeque<usize>> = BTreeMap::new();
+        for i in 0..self.now.len() {
+            if let Some(key) = was(i).filter(|_| self.now[i].is_none()) {
+                left.entry(key).or_default().push_back(i);
+            }
+        }
+        for i in 0..self.was.len() {
+            let key = now(i).filter(|_| self.was[i].is_none());
+            let same = key.and_then(|key| left.get_mut(&key)?.pop_front());
+            if let Some(was) = same {
+                self.join(was, i);
             }
         }
     }
@@ -235,6 +256,18 @@ mod tests {
         );
         assert_eq!(paired(&["a", "a", "b"], &["a", "b"]), [None, Some(2)]);
         assert_eq!(paired(&["a"], &["a", "a"]), [None, None]);
+    }
+
+    #[test]
+    fn keys_that_several_have_pair_in_their_order() {
+        let mut links = Links::new(2, 3);
+        links.pair_each(|_| Some("a"), |i| Some(["a", "b", "a"][i]));
+        assert_eq!(links.was, [Some(0), None, Some(1)]);
+        assert_eq!(links.now, [Some(0), Some(2)]);
+        // Fewer than before leave the last one over
+        let mut links = Links::new(2, 1);
+        links.pair_each(|_| Some("a"), |_| Some("a"));
+        assert_eq!(links.now, [Some(0), None]);
     }
 
     #[test]

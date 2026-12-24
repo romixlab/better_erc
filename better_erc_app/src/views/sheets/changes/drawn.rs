@@ -1,8 +1,8 @@
 //! A sheet of one of the two designs: what is drawn, and the part, net and connections behind it.
 
 use super::links::{Links, Side, is_real};
-use better_erc::analysis::scene::{PinRef, Scene, Tie};
-use better_erc::model::geometry::{DrawnSheet, Segment, SheetGeometry};
+use better_erc::analysis::scene::{PinRef, Scene, SheetPinRef, Tie};
+use better_erc::model::geometry::{DrawnSheet, DrawnWire, Segment, SheetGeometry};
 use better_erc::model::{Board, LabelKind, NetId, PartId, PinId, Pt, SheetId};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -23,11 +23,21 @@ pub(super) enum End {
     Pin(Side, usize, String),
     Power(String),
     Label(LabelKind, String),
-    SheetPin(String, String),
+    /// By the sheet of the open design, else of one that only the older has
+    SheetPin(Option<(Side, usize)>, String),
+    /// A bus entry, by what the wire on it joins
+    Entry(BTreeSet<Self>),
 }
 
 /// All that one tie joins
 pub(super) type Ends = BTreeSet<End>;
+
+/// Bus lines that are joined, with what they join
+pub(super) struct Bus {
+    /// By index into the geometry's buses
+    pub(super) lines: Vec<usize>,
+    pub(super) ends: Ends,
+}
 
 impl<'a> Drawn<'a> {
     /// `None` for a sheet without a drawing
@@ -97,7 +107,7 @@ impl<'a> Drawn<'a> {
     }
 
     /// What is joined, in names that both designs share
-    pub(super) fn ends(&self, tie: &Tie, parts: &Links) -> Ends {
+    pub(super) fn ends(&self, tie: &Tie, (parts, sheets): (&Links, &Links)) -> Ends {
         let g = self.geometry;
         let pin = |p: &PinRef| {
             let symbol = &g.symbols[p.symbol];
@@ -115,14 +125,98 @@ impl<'a> Drawn<'a> {
             let label = &g.labels[*l];
             End::Label(label.kind, label.text.text.clone())
         };
-        let sheet_pins = tie.sheet_pins.iter().map(|p| {
-            let sheet = &g.sheets[p.sheet];
-            End::SheetPin(sheet.name.clone(), sheet.pins[p.pin].name.clone())
-        });
+        let sheet_pins = tie.sheet_pins.iter();
+        let sheet_pins = sheet_pins.map(|p| self.sheet_pin(*p, sheets));
         let pins = tie.pins.iter().filter_map(pin);
         pins.chain(tie.labels.iter().map(label))
             .chain(sheet_pins)
             .collect()
+    }
+
+    fn sheet_pin(&self, at: SheetPinRef, sheets: &Links) -> End {
+        let symbol = &self.geometry.sheets[at.sheet];
+        let child = self.child(symbol).map(|child| match self.side {
+            Side::Now => (Side::Now, child.index()),
+            Side::Was => match sheets.now[child.index()] {
+                Some(now) => (Side::Now, now),
+                None => (Side::Was, child.index()),
+            },
+        });
+        End::SheetPin(child, symbol.pins[at.pin].name.clone())
+    }
+
+    /// What is joined at a place, by a wire, a pin, a label or a sheet pin there
+    pub(super) fn tie_at(&self, at: Pt) -> Option<&Tie> {
+        let g = self.geometry;
+        self.ties.iter().find(|tie| {
+            let mut wires = tie.wires.iter().map(|w| g.wires[*w].segment());
+            let mut pins = tie.pins.iter().map(|p| g.symbols[p.symbol].pins[p.pin].at);
+            let mut labels = tie.labels.iter().map(|l| g.labels[*l].at);
+            let sheet_pins = tie.sheet_pins.iter();
+            let mut sheet_pins = sheet_pins.map(|p| g.sheets[p.sheet].pins[p.pin].at);
+            wires.any(|w| w.contains(at))
+                || pins.any(|p| p == at)
+                || labels.any(|l| l == at)
+                || sheet_pins.any(|p| p == at)
+        })
+    }
+
+    /// The net that the design has at a label or a sheet pin
+    pub(super) fn net_at(&self, at: Pt) -> Option<NetId> {
+        self.nets_at.get(&at).copied()
+    }
+
+    /// The buses: lines whose ends meet, or that a junction, a label or a sheet pin joins
+    pub(super) fn buses(&self, (parts, sheets): (&Links, &Links)) -> Vec<Bus> {
+        let g = self.geometry;
+        let lines: Vec<Segment> = g.buses.iter().map(DrawnWire::segment).collect();
+        let mut group: Vec<usize> = (0..lines.len()).collect();
+        let mut join = |is_on: &dyn Fn(&Segment) -> bool| {
+            let mut on = (0..lines.len()).filter(|i| is_on(&lines[*i]));
+            let Some(first) = on.next() else { return };
+            for other in on {
+                let (to, from) = (group[first], group[other]);
+                for g in group.iter_mut().filter(|g| **g == from) {
+                    *g = to;
+                }
+            }
+        };
+        for end in lines.iter().flat_map(|l| [l.a, l.b]) {
+            join(&|l| l.a == end || l.b == end);
+        }
+        let sheet_pins = g.sheets.iter().enumerate();
+        let sheet_pins = sheet_pins.flat_map(|(sheet, s)| {
+            let pins = s.pins.iter().enumerate();
+            pins.map(move |(pin, p)| (SheetPinRef { sheet, pin }, p.at))
+        });
+        let sheet_pins: Vec<(SheetPinRef, Pt)> = sheet_pins.collect();
+        let at_labels = g.labels.iter().map(|l| l.at);
+        let at_sheet_pins = sheet_pins.iter().map(|(_, at)| *at);
+        for at in at_labels.chain(at_sheet_pins).chain(g.junctions.clone()) {
+            join(&|l| l.contains(at));
+        }
+        let mut buses: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+        for (line, group) in group.iter().enumerate() {
+            buses.entry(*group).or_default().push(line);
+        }
+        let bus = |own: Vec<usize>| {
+            let is_on = |at: Pt| own.iter().any(|l| lines[*l].contains(at));
+            let labels = g.labels.iter().filter(|l| is_on(l.at));
+            let labels = labels.map(|l| End::Label(l.kind, l.text.text.clone()));
+            let pins = sheet_pins.iter().filter(|(_, at)| is_on(*at));
+            let pins = pins.map(|(pin, _)| self.sheet_pin(*pin, sheets));
+            let entries = g.bus_entries.iter();
+            let entries = entries.filter(|e| is_on(e.a) || is_on(e.b)).map(|e| {
+                let tie = [e.a, e.b].into_iter().find_map(|at| self.tie_at(at));
+                End::Entry(
+                    tie.map(|t| self.ends(t, (parts, sheets)))
+                        .unwrap_or_default(),
+                )
+            });
+            let ends = labels.chain(pins).chain(entries).collect();
+            Bus { lines: own, ends }
+        };
+        buses.into_values().map(bus).collect()
     }
 
     /// Everything that is joined on the sheet

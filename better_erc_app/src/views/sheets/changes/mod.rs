@@ -4,10 +4,14 @@
 //! |---|---|
 //! | Which sheets, parts and nets of the two designs are the same | `links.rs` |
 //! | A sheet of one design with the nets of its wires | `drawn.rs` |
-//! | The marks of a sheet, and what is gone from it | `model.rs` |
+//! | The marks of a sheet, and what is gone from it | `model.rs`: parts, wires, labels, sheets |
+//! | Those of flags, junctions, sheet pins, net classes | `joints.rs` |
+//! | Those of buses and their entries | `buses.rs` |
 //! | The switch over the sheet that shows the marks | `switch.rs` |
 
+mod buses;
 mod drawn;
+mod joints;
 mod links;
 mod model;
 mod switch;
