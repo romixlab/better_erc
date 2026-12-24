@@ -33,6 +33,10 @@ pub(super) struct Inks {
     /// What is selected, and what the pointer is on
     pub(super) selected: Color32,
     pub(super) hovered: Color32,
+    /// What is new, changed or gone since the older revision
+    pub(super) added: Color32,
+    pub(super) changed: Color32,
+    pub(super) gone: Color32,
     is_dark: bool,
 }
 
@@ -62,6 +66,9 @@ impl Inks {
                 .map(|tone| on_paper(tone.ink(t))),
             selected: on_paper(c.accent),
             hovered: c.focus,
+            added: on_paper(Tone::Good.ink(t)),
+            changed: on_paper(Tone::Warn.ink(t)),
+            gone: on_paper(Tone::Crit.ink(t)),
             is_dark,
         }
     }
