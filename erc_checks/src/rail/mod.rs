@@ -38,7 +38,7 @@ use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS};
 use erc_analysis::power::{NameRole, is_bootstrap_pin, read_name};
 use erc_model::{NetId, PartId, PinId};
 
-pub(crate) use fed::{bridges, fed};
+pub(crate) use fed::{bridges, fed, fed_from_outside};
 
 pub(crate) use crate::text::{designators, pin_list};
 

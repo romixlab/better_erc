@@ -5,7 +5,9 @@ use crate::bat::lithium::{names_any, texts, words};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::feed::LinkKind;
+use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
+use erc_model::class::RegulatorKind;
 use erc_model::{EcadPinType, NetId, PartClass, PartId, PinId};
 use std::collections::BTreeSet;
 
@@ -87,7 +89,7 @@ impl Check for Pin4 {
 }
 
 /// Whether a port is a battery whose own resistance limits its current: a coin cell by its texts, or a cell of no
-/// stated type that keeps only backup domains alive
+/// stated type, with no charger on its net, that keeps only backup domains alive
 fn self_limited(cx: &Ctx, port: &Port, loads: &[PinId]) -> bool {
     if cx.classes().get(port.part) != PartClass::Battery {
         return false;
@@ -97,7 +99,9 @@ fn self_limited(cx: &Ctx, port: &Port, loads: &[PinId]) -> bool {
         .map(|(text, _)| text.to_uppercase())
         .collect();
     texts.iter().any(|t| coin_cell(t))
-        || !texts.iter().any(|t| large_cell(t)) && loads.iter().all(|p| backup_pin(cx, *p))
+        || !texts.iter().any(|t| large_cell(t))
+            && !charged(cx, port.net)
+            && loads.iter().all(|p| backup_pin(cx, *p))
 }
 
 /// Whether an upper-case text names a coin cell: `CR2032`, `BR1632A`, `LIR2450`, `coin cell`. `CR123A` and `CR17345`
@@ -137,13 +141,33 @@ fn large_cell(text: &str) -> bool {
         )
 }
 
-/// Whether a load is the backup supply of a chip that runs from another supply: `VBAT` beside a `VDD` or `VCC` on
-/// another net
+/// Whether a fitted charger is on a battery's net: the cell is large enough to be worth charging
+fn charged(cx: &Ctx, net: NetId) -> bool {
+    let b = cx.board();
+    let charger = PartClass::Regulator {
+        kind: Some(RegulatorKind::Charger),
+    };
+    net_pins(b, net)
+        .map(|p| b.pin(p).part)
+        .any(|part| cx.fitted(part) && cx.classes().get(part) == charger)
+}
+
+/// Whether a part is a real-time clock by its texts
+fn real_time_clock(cx: &Ctx, part: PartId) -> bool {
+    texts(cx, part).into_iter().any(|(text, _)| {
+        let text = text.to_uppercase();
+        let words: Vec<&str> = words(&text).collect();
+        words.contains(&"RTC") || names_any(&words, &["REALTIMECLOCK"])
+    })
+}
+
+/// Whether a load is the backup supply of a programmable part or a clock that runs from another supply: `VBAT`
+/// beside a `VDD` or `VCC` on another net. The `VBAT` of other parts can be the main supply (a display's pump input).
 fn backup_pin(cx: &Ctx, pin: PinId) -> bool {
     let b = cx.board();
     let p = b.pin(pin);
     p.name == "VBAT"
-        && !cx.classes().get(p.part).is_regulator()
+        && (cx.classes().get(p.part).is_programmable() || real_time_clock(cx, p.part))
         && b.part(p.part).pins.iter().map(|q| b.pin(*q)).any(|q| {
             matches!(q.name.as_str(), "VDD" | "VCC")
                 && q.etype.get() == Some(&EcadPinType::PowerIn)
@@ -182,6 +206,20 @@ mod tests {
         assert_eq!(
             found,
             ["PIN-4:net +12V_IN|pin J1.1", "PIN-4:net /VBAT|pin BT1.1"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn cells_that_run_the_board() {
+        // Reported: a cell on the pump input of a display, a cell with a charger. Quiet: a cell behind a clock chip
+        let found = crate::testing::fingerprints(&super::Pin4, "pin-4_main_cells");
+        assert_eq!(
+            found,
+            [
+                "PIN-4:net /+VCHARGED|pin BT2.1",
+                "PIN-4:net /+VDISP|pin BT1.1"
+            ],
             "{found:?}"
         );
     }

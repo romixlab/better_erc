@@ -22,7 +22,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PassiveRoles,
     ],
     overlaps: &[],
     params: &[MAX_FEED],
@@ -109,6 +108,26 @@ mod tests {
     fn island_of_pins_and_caps() {
         let found = crate::testing::fingerprints(&super::Dec10, "dec-10_unsourced_bypass");
         assert_eq!(found, ["DEC-10:net +5V0_FLT"], "{found:?}");
+    }
+
+    #[test]
+    fn needs_no_passive_role() {
+        assert!(!super::META.needs.contains(&crate::meta::Need::PassiveRoles));
+    }
+
+    #[test]
+    fn own_supply_that_does_not_run() {
+        // The core regulators of U2 and U4 are strapped off, U3's runs; display U6 has a flying capacitor not fitted
+        let found = crate::testing::fingerprints(&super::Dec10, "rail-5_own_supply_off");
+        assert_eq!(
+            found,
+            [
+                "DEC-10:net /+VCORE_A",
+                "DEC-10:net /+VCORE_C",
+                "DEC-10:net /+VPANEL_HALF",
+            ],
+            "{found:?}"
+        );
     }
 
     #[test]

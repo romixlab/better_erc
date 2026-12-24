@@ -18,7 +18,7 @@
 
 **Example.** Two TLV70233 in parallel "for 600 mA": the one with the higher output takes nearly all the load and current-limits, the other idles. The LT3080 is built for paralleling: SET pins tied together and a few milliohms of trace as ballast to share the current.
 
-**How to check.** Count power-output pins (regulator OUT/VOUT/SW-after-inductor) per rail (`NET-5`); more than one is a finding unless the part data marks the part as parallel-capable and ballast is present. The pin of a regulator's own internal supply (`VCC`, `INTVCC`) is no output: many regulators take an external 5 V there to run cooler.
+**How to check.** Count power-output pins (regulator OUT/VOUT/SW-after-inductor) per rail (`NET-5`); more than one is a finding unless the part data marks the part as parallel-capable and ballast is present. The pin of a regulator's own internal supply (`VCC`, `INTVCC`) is no output on a rail of `internal_supply` or more: many regulators take an external 5 V there to run cooler. On a lower rail that another regulator drives, the pin feeds the whole rail, which is a finding; where the rail's voltage is not known it is a warning. Two such pins tied together with no other source on the net are a finding too.
 
 **Fix.** One regulator of the needed current, a part made for paralleling with ballast, or ORing diodes / ideal-diode controllers when two sources are intended (`PIN-12`).
 

@@ -18,7 +18,7 @@
 
 **Example.** A board running from a 2S Li-ion pack through a buck regulator, no fuse: a cracked 1206 input capacitor shorts the pack through a 0.3 mm trace, which glows and lifts before anything else stops the current.
 
-**How to check.** Walk from each input pin (`NET-5`) to the first load; a part of class fuse (`F` designator, library class) or an IC the library marks as eFuse or current-limited switch must be on the way. Inputs from a source that limits by itself (a USB host port, a project setting) may be exempted. A coin cell (`CR2032`) limits its own current and is left out, and so is a cell of no stated type that only keeps `VBAT` domains alive. A reference input (`VREF_A` of a translator) is no load.
+**How to check.** Walk from each input pin (`NET-5`) to the first load; a part of class fuse (`F` designator, library class) or an IC the library marks as eFuse or current-limited switch must be on the way. Inputs from a source that limits by itself (a USB host port, a project setting) may be exempted. A coin cell (`CR2032`) limits its own current and is left out, and so is a cell of no stated type, with no charger on its net, that only keeps the `VBAT` domains of microcontrollers, FPGAs and real-time clocks alive. A reference input (`VREF_A` of a translator) is no load.
 
 **Fix.** A fuse or polyfuse sized per `PIN-7`, `PIN-10`, `PIN-15`, or an eFuse that also covers inrush and overvoltage.
 
