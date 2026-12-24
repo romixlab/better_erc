@@ -35,9 +35,9 @@ test-full:
     cargo nextest run -p erc_parts -p berc --features erc_parts/mx3,berc/mx3 --no-fail-fast
     cargo test --workspace --doc
 
-# Clippy with warnings as errors, the format check, and that the book's check pages and the agent skills are current
+# Clippy with warnings as errors and Cargo.lock up to date, the format check, and that the book's check pages and the agent skills are current
 lint:
-    cargo clippy --workspace --all-targets -- -D warnings
+    cargo clippy --locked --workspace --all-targets -- -D warnings
     cargo clippy -p erc_parts -p berc --all-targets --features erc_parts/mx3,berc/mx3 -- -D warnings
     cargo fmt --all --check
     cargo run -q -p erc_book -- docs --check
