@@ -5,11 +5,13 @@
 //! | The tree of the sheets, and which one shows | `panel.rs`, `query.rs`, `tree_marks.rs` |
 //! | A sheet as a display list | `scene.rs`, `picture.rs` with `shapes.rs`, `words.rs`, `inks.rs` |
 //! | Pan, zoom, fit, and what is drawn in a frame | `canvas.rs` |
+//! | What changed since an older revision (VIEW-56) | `changes/` |
 //! | What lies over the sheet | `layers/`, a file each; `marks.rs` places the findings |
 //! | What the pointer does | `events.rs`, `hit.rs`, `snaps.rs`, `toolbar.rs`, and the tools of `better_erc::edit` |
 //! | Selections made elsewhere, links, tooltips, operations | `reveal.rs`, `follow.rs`, `tooltip.rs`, `editing.rs` |
 
 mod canvas;
+mod changes;
 mod editing;
 mod events;
 mod follow;
@@ -40,6 +42,7 @@ use crate::session::{Request, Session, ViewScope};
 use better_erc::workspace::Scope;
 use better_erc::workspace::query::SheetTree;
 use canvas::Canvas;
+use changes::Switch;
 use inks::Inks;
 use scene::SceneQuery;
 use ve_app::prelude::*;
@@ -56,6 +59,8 @@ pub struct SheetsView {
     scope: ViewScope,
     #[serde(skip)]
     canvas: Canvas,
+    /// Whether the marks of what changed since the older revision are off
+    hides_changes: bool,
     /// [`Focus::selected`](crate::session::Focus::selected) of the selection that needs no other sheet: made here, or a
     /// sheet of it was opened
     #[serde(skip)]
@@ -176,6 +181,10 @@ impl SheetsView {
         if let Some(why) = layers::failure(session, scope) {
             notice(ui, Tone::Crit, why);
         }
+        let known = changes::known(session, &sheet.sheet.item.project);
+        if let Some(why) = known.failure().filter(|_| !self.hides_changes) {
+            notice(ui, Tone::Crit, why);
+        }
         let projects = session.workspace().projects();
         draw::content(
             ui,
@@ -184,7 +193,13 @@ impl SheetsView {
             out,
             |ui, scene, out| {
                 if let Some(scene) = scene.as_ref() {
-                    self.canvas.show(ui, (session, scope), scene, out);
+                    let changes = Switch {
+                        known: &known,
+                        sheet: &sheet.sheet.item,
+                        is_off: &mut self.hides_changes,
+                    };
+                    self.canvas
+                        .show(ui, (session, scope), (scene, changes), out);
                 }
             },
         );

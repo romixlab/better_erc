@@ -1,5 +1,6 @@
 //! The panel of the Sheets page (VIEW-13): the tree of the sheets. A click shows the sheet.
 
+use super::changes::{self, Known};
 use super::query::{SheetsQuery, shown};
 use super::tree_marks;
 use crate::draw::{PanelRow, content};
@@ -46,7 +47,12 @@ pub(crate) fn panel(ui: &mut Ui, session: &Session, out: &mut Vec<Request>) {
         |ui, trees, out| {
             let marked = tree_marks::showing(session, &scope).value;
             let marked = marked.unwrap_or_default();
-            show(ui, &scope, (trees, chosen.as_ref(), &marked), out);
+            let changes: Vec<Known> = trees
+                .iter()
+                .map(|tree| changes::known(session, &tree.board.item.project))
+                .collect();
+            let chosen = chosen.as_ref();
+            show(ui, &scope, (trees, chosen, &marked, &changes), out);
         },
     );
 }
@@ -54,11 +60,16 @@ pub(crate) fn panel(ui: &mut Ui, session: &Session, out: &mut Vec<Request>) {
 fn show(
     ui: &mut Ui,
     scope: &Scope,
-    (trees, chosen, marked): (&[SheetTree], Option<&SheetsFilter>, &BTreeSet<ItemRef>),
+    (trees, chosen, marked, changes): (
+        &[SheetTree],
+        Option<&SheetsFilter>,
+        &BTreeSet<ItemRef>,
+        &[Known],
+    ),
     out: &mut Vec<Request>,
 ) {
     let current = shown(trees, chosen).map(|s| &s.sheet.item);
-    for (at, tree) in trees.iter().enumerate() {
+    for (at, (tree, changes)) in trees.iter().zip(changes).enumerate() {
         if at > 0 {
             let gap = ui.tokens().space.m;
             ui.add_space(gap);
@@ -69,7 +80,7 @@ fn show(
         for sheet in &tree.sheets {
             let item = &sheet.sheet.item;
             let is = (current == Some(item), marked.contains(item));
-            row(ui, scope, sheet, is, out);
+            row(ui, scope, (sheet, changes), is, out);
         }
     }
 }
@@ -77,18 +88,26 @@ fn show(
 fn row(
     ui: &mut Ui,
     scope: &Scope,
-    sheet: &SheetRow,
+    (sheet, changes): (&SheetRow, &Known),
     (is_current, is_marked): (bool, bool),
     out: &mut Vec<Request>,
 ) {
     let name = &sheet.sheet.name;
+    let page = sheet.page.as_deref().unwrap_or_default();
+    let marks = changes.marks(&sheet.sheet.item);
+    let changed = marks.map_or(0, |marks| marks.changes.len());
+    let count = match (changed, page) {
+        (0, page) => page.to_owned(),
+        (n, "") => changes::count(n),
+        (n, page) => format!("{} · {page}", changes::count(n)),
+    };
     let row = PanelRow {
         icon: match is_marked {
             true => tree_marks::ICON,
             false => ph::FILE_TEXT.into(),
         },
         label: name,
-        count: sheet.page.as_deref().unwrap_or_default(),
+        count: &count,
         depth: sheet.depth,
         is_on: sheet.is_drawn,
         is_current,
@@ -100,6 +119,9 @@ fn row(
             ui.label(&sheet.file);
             if let Some(page) = &sheet.page {
                 ui.label(format!("Page {page}"));
+            }
+            for line in changes.about(&sheet.sheet.item) {
+                ui.label(line);
             }
             ui.muted_label("Click: show the sheet");
         })

@@ -16,6 +16,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `CFG-5`: part data for STM32H753, STM32G071, TCAN1042, TCAN1044A-Q1 and ADG7421F; names for the pads of symbols without pin names.
 - `CFG-7`: bias curves of 14 Samsung ceramics and self-resonant frequencies of the Bourns SRP1265CC inductors.
 - `IO-15`: part data states whether an output is push-pull or open-drain; the LED pins of the LAN8740A need no pull-up.
+- `berc diff DESIGN REVISION [NEWER]` compares git revisions of a design: findings, nets, parts and BOM lines (RPT-16, RPT-17).
+- `berc diff --format md` writes a revision report for a release or a pull request (RPT-18).
+- `berc diff --findings` tells new and gone findings between revisions, or between two saved reports (RPT-30).
+- Compare page: linked boards, findings new and gone, and moved pins as one row (VIEW-50).
+- The Sheets page marks what is new, changed or gone since the revision chosen on the Compare page (VIEW-56).
 
 ### Changed
 

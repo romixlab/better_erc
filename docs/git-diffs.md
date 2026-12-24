@@ -2,6 +2,8 @@
 
 A `git diff` of a KiCad file is mostly noise: UUIDs, instance paths, coordinates, items written in a new order on every save. `berc textconv` turns a KiCad file into sorted, line-oriented text, one fact per line, and git diffs that text instead. Set it up once, and `git diff`, `git log -p`, `git show` and lazygit all show which parts, values, nets and settings changed.
 
+To see what changed in the circuit instead, such as nets, parts, and findings between two commits, use [`berc diff`](compare-revisions.md).
+
 ## Set it up
 
 1. Tell git how to convert KiCad files, once per computer:

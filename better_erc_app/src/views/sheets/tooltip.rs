@@ -1,5 +1,6 @@
 //! What the pointer is on, in words.
 
+use super::changes::Change;
 use better_erc::edit::{Hit, Target};
 use egui::{Label, Response};
 use ve_theme::UiExt;
@@ -8,18 +9,32 @@ use ve_theme::UiExt;
 /// a button is held: an open tooltip would follow a drag and name all it passes.
 ///
 /// `power` is why the part is off, or why berc cannot tell; `None` for one that has its supply.
-pub(super) fn show(response: &Response, hit: Option<&Hit>, power: Option<&str>) {
-    let Some(hit) = hit.filter(|_| !response.is_pointer_button_down_on()) else {
+/// `changes` are those since the older revision that are marked there, also where only the older sheet had something.
+pub(super) fn show(
+    response: &Response,
+    hit: Option<&Hit>,
+    power: Option<&str>,
+    changes: &[&Change],
+) {
+    if response.is_pointer_button_down_on() || (hit.is_none() && changes.is_empty()) {
         return;
-    };
+    }
     response.clone().on_hover_ui_at_pointer(|ui| {
         ui.set_max_width(ui.spacing().tooltip_width);
-        ui.label(&hit.name);
-        if let Some(about) = about(hit) {
-            ui.muted_label(about);
+        if let Some(hit) = hit {
+            ui.label(&hit.name);
+            if let Some(about) = about(hit) {
+                ui.muted_label(about);
+            }
+            if let Some(why) = power.filter(|_| hit.target == Target::Part) {
+                ui.add(Label::new(why).wrap());
+            }
         }
-        if let Some(why) = power.filter(|_| hit.target == Target::Part) {
-            ui.add(Label::new(why).wrap());
+        for change in changes {
+            ui.add(Label::new(change.title()).wrap());
+            for what in &change.what {
+                ui.add(Label::new(what).wrap());
+            }
         }
     });
 }

@@ -1,25 +1,23 @@
 //! Two revisions of a design compared (VIEW-50): the open one against an older one, by nets, parts and BOM lines. The
 //! Compare page draws a [`DesignDiff`].
 //!
-//! [`compare`] looks at the first board of each design, the one its own files draw, as the base design mounts it. A
-//! variant's overrides are fields of the part (`Value (variant Lite)`). Virtual parts (`#PWR01`) are left out.
+//! [`compare`] looks at the first board of each design, the one its own files draw, as the base design mounts it;
+//! [`compare_boards`] at the linked ones too. A variant's overrides are fields of the part (`Value (variant Lite)`). Virtual parts (`#PWR01`) are left out.
 
-use crate::Project;
-use erc_import::Registry;
+use super::older::{self, Unread};
 use erc_model::netcmp::{self, NetDiff};
-use erc_model::{
-    Board, Design, Files, ImportError, ImportOptions, PartFlags, PartId, Source, View, natural_cmp,
-};
+use erc_model::{Board, Design, ImportError, PartFlags, PartId, View, natural_cmp};
 use erc_parts::mpn::mpns;
 use serde::{Deserialize, Serialize};
-use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
 
 /// The largest file read from a git revision
 pub const REVISION_FILE_SIZE_BYTES_MAX: u64 = 256 << 20;
+
+/// The most read from one git revision, all files together
+pub const REVISION_SIZE_BYTES_MAX: u64 = 1 << 30;
 
 /// Where the older revision of a design is
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -38,6 +36,12 @@ impl fmt::Display for Revision {
             Revision::Git(rev) => f.write_str(rev),
         }
     }
+}
+
+/// The branches and tags of the git repository that the design at `path` is in, each with the subject of its commit or
+/// tag: the newest first, for a list to pick a [`Revision::Git`] from. Empty where there is no repository.
+pub fn names(path: &Path) -> Vec<(String, String)> {
+    older::names(path)
 }
 
 /// What changed from the older revision to the open design
@@ -143,44 +147,182 @@ impl std::error::Error for RevisionError {
     }
 }
 
-/// Compares the design `new`, read from the main file `main`, with an older revision of it. It reads files and may
-/// run git: not for the thread of a UI.
+/// How a board of the design changed: the own one, or a linked one
+#[derive(Clone, Debug, PartialEq)]
+pub struct BoardDiff {
+    /// The board's name in the open design, in the older one when it is gone (`sensor`, `bluepill@A`)
+    pub board: String,
+    pub change: BoardChange,
+}
+
+/// What became of a board
+#[derive(Clone, Debug, PartialEq)]
+pub enum BoardChange {
+    Added,
+    Removed,
+    /// In both, with what differs
+    Compared(DesignDiff),
+    /// One side of it cannot be read
+    Failed(RevisionError),
+}
+
+/// The older design with its drawing, as the checks see it: the own board first, then the linked ones by instance.
+/// The project file beside it says which boards are linked. A linked board that cannot be read is left out;
+/// [`compare_boards`] names it. It reads files and may run git: not for the thread of a UI.
+///
+/// # Errors
+///
+/// The older revision cannot be read, or the parts and nets of its own board are not all known.
+pub fn older(main: &Path, old: &Revision) -> Result<Design, RevisionError> {
+    let older = older::read(main, old)?;
+    whole(&older.design, &old.to_string())?;
+    Ok(older.design)
+}
+
+/// Compares the own board of the design `new`, read from the main file `main`, with an older revision of it. It reads
+/// files and may run git: not for the thread of a UI.
 ///
 /// # Errors
 ///
 /// The older revision cannot be read, or the parts and nets of one side are not all known.
 pub fn compare(new: &Design, main: &Path, old: &Revision) -> Result<DesignDiff, RevisionError> {
-    let older = match old {
-        Revision::Path(path) => {
-            Project::open_without_parts(path)
-                .map_err(|e| RevisionError::Open(e.to_string()))?
-                .imported
-                .design
-        }
-        Revision::Git(revision) => at_revision(main, revision)?,
-    };
+    let older = older(main, old)?;
     let was = whole(&older, &old.to_string())?;
     let now = whole(new, &main.display().to_string())?;
-    Ok(DesignDiff {
+    Ok(compare_read(was, now))
+}
+
+/// [`compare`] for every board of `new`, which has its linked boards beside its own as [`older`] has: the own board
+/// first, then the linked ones in natural order. The own boards are a pair whatever their names; linked boards pair
+/// by name.
+///
+/// # Errors
+///
+/// Those of [`compare`]; a linked board that cannot be compared is its own [`BoardChange::Failed`].
+pub fn compare_boards(
+    new: &Design,
+    main: &Path,
+    old: &Revision,
+) -> Result<Vec<BoardDiff>, RevisionError> {
+    let older = older::read(main, old)?;
+    let (old, main) = (old.to_string(), main.display().to_string());
+    let unread = Unread::default();
+    let pairs = pairs((&older.design, &older.unread, &old), (new, &unread, &main))?;
+    Ok(pairs
+        .into_iter()
+        .map(|(board, pair)| BoardDiff {
+            board,
+            change: match pair {
+                Pair::Added => BoardChange::Added,
+                Pair::Removed => BoardChange::Removed,
+                Pair::Both(was, now) => BoardChange::Compared(compare_read(was, now)),
+                Pair::Failed(error) => BoardChange::Failed(error),
+            },
+        })
+        .collect())
+}
+
+/// A board as two revisions of a design have it
+pub(super) enum Pair<'a> {
+    /// Only the newer one has it
+    Added,
+    /// Only the older one
+    Removed,
+    /// The older, then the newer
+    Both(&'a Board, &'a Board),
+    /// One side of it cannot be read
+    Failed(RevisionError),
+}
+
+/// A design with the links that were not read, and what an error calls it
+type Read<'a> = (&'a Design, &'a Unread, &'a str);
+
+/// The boards of two revisions by name: the own ones, a pair whatever their names, then the linked ones in natural
+/// order
+pub(super) fn pairs<'a>(
+    was: Read<'a>,
+    now: Read<'a>,
+) -> Result<Vec<(String, Pair<'a>)>, RevisionError> {
+    let (own_was, own_now) = (whole(was.0, was.2)?, whole(now.0, now.2)?);
+    let mut out = vec![(own_now.name.clone(), Pair::Both(own_was, own_now))];
+    let (boards_was, boards_now) = (linked(was.0), linked(now.0));
+    let names: BTreeSet<&str> = boards_was
+        .keys()
+        .chain(boards_now.keys())
+        .copied()
+        .collect();
+    // An unread link with no board on the other side is named by itself
+    let unread: BTreeSet<&str> = was
+        .1
+        .links
+        .keys()
+        .chain(now.1.links.keys())
+        .map(String::as_str)
+        .filter(|link| !names.iter().any(|name| older::link_name(name) == *link))
+        .collect();
+    let mut all: Vec<&str> = names.into_iter().chain(unread).collect();
+    all.sort_by(|a, b| natural_cmp(a, b));
+    out.extend(all.into_iter().map(|name| {
+        let pair = match (boards_was.get(name), boards_now.get(name)) {
+            (Some(old), Some(new)) => both(old, new, name, was.2),
+            (Some(_), None) => now.1.why(name).map_or(Pair::Removed, Pair::Failed),
+            (None, Some(_)) => was.1.why(name).map_or(Pair::Added, Pair::Failed),
+            (None, None) => {
+                let why = was.1.why(name).or_else(|| now.1.why(name));
+                why.map_or(Pair::Removed, Pair::Failed)
+            }
+        };
+        (name.to_owned(), pair)
+    }));
+    Ok(out)
+}
+
+/// The linked boards of a design by name
+fn linked(design: &Design) -> BTreeMap<&str, &Board> {
+    let boards = design.boards.iter().skip(1);
+    boards.map(|board| (board.name.as_str(), board)).collect()
+}
+
+fn both<'a>(was: &'a Board, now: &'a Board, name: &str, old: &str) -> Pair<'a> {
+    let whole = whole_board(was, &format!("{name} in {old}")).and_then(|()| whole_board(now, name));
+    match whole {
+        Ok(()) => Pair::Both(was, now),
+        Err(error) => Pair::Failed(error),
+    }
+}
+
+/// Compares two boards that are read: nets, parts and BOM lines
+pub fn compare_read(was: &Board, now: &Board) -> DesignDiff {
+    DesignDiff {
         nets: netcmp::compare(was, now),
         parts: part_changes(was, now),
         bom: bom_changes(was, now),
-    })
+    }
+}
+
+/// The fields that differ between two parts, whatever their designators
+pub fn part_fields(was: (&Board, PartId), now: (&Board, PartId)) -> Vec<FieldChange> {
+    field_changes(&stated(was.0, was.1), &stated(now.0, now.1))
 }
 
 /// The own board of the design called `name`, when all its parts and nets were read
 fn whole<'a>(design: &'a Design, name: &str) -> Result<&'a Board, RevisionError> {
-    let no_parts = || RevisionError::NoParts(name.to_owned());
-    let board = design.boards.first().ok_or_else(no_parts)?;
+    let board = design.boards.first();
+    let board = board.ok_or_else(|| RevisionError::NoParts(name.to_owned()))?;
+    whole_board(board, name).map(|()| board)
+}
+
+/// Whether all parts and nets of the board called `name` were read
+pub(super) fn whole_board(board: &Board, name: &str) -> Result<(), RevisionError> {
     if board.layout.is_some() && board.sheets.is_empty() && board.parts.is_empty() {
-        return Err(no_parts());
+        return Err(RevisionError::NoParts(name.to_owned()));
     }
     match unread_sheet(board) {
         Some(sheet) => Err(RevisionError::SheetNotRead {
             design: name.to_owned(),
             sheet: sheet.to_owned(),
         }),
-        None => Ok(board),
+        None => Ok(()),
     }
 }
 
@@ -200,7 +342,7 @@ fn unread_sheet(board: &Board) -> Option<&str> {
 }
 
 /// The parts that are drawn as such, without the virtual ones
-fn parts(board: &Board) -> impl Iterator<Item = PartId> + '_ {
+pub(super) fn parts(board: &Board) -> impl Iterator<Item = PartId> + '_ {
     (0..board.parts.len())
         .map(PartId::from_index)
         .filter(move |p| !board.part(*p).designator.starts_with('#'))
@@ -338,7 +480,7 @@ fn part_changes(was: &Board, now: &Board) -> Vec<PartChange> {
 }
 
 /// The BOM line a part is on: its first order code, else its value with the footprint's name, else its symbol
-fn bom_line(view: View<'_>, id: PartId) -> String {
+pub(super) fn bom_line(view: View<'_>, id: PartId) -> String {
     if let Some((_, code)) = mpns(view, id).first() {
         return (*code).to_owned();
     }
@@ -382,203 +524,4 @@ fn bom_changes(was: &Board, now: &Board) -> Vec<BomChange> {
         .collect();
     out.sort_by(|a, b| natural_cmp(&a.line, &b.line));
     out
-}
-
-/// The design with the main file `main` as `revision` of its repository has it
-fn at_revision(main: &Path, revision: &str) -> Result<Design, RevisionError> {
-    let dir = match main.parent() {
-        Some(dir) if !dir.as_os_str().is_empty() => dir,
-        _ => Path::new("."),
-    };
-    let name = main.file_name().unwrap_or_default().to_string_lossy();
-    let files = GitFiles::open(dir, revision)?;
-    // A project file or a board added later: the schematic it belongs to is the older design
-    let schematic = [".kicad_pro", ".kicad_pcb"]
-        .iter()
-        .find_map(|end| name.strip_suffix(end))
-        .map(|stem| format!("{stem}.kicad_sch"));
-    let found = std::iter::once(name.to_string())
-        .chain(schematic)
-        .find(|file| files.read(file).is_some());
-    files.failure()?;
-    let found = found.ok_or_else(|| RevisionError::NotInRevision {
-        file: name.to_string(),
-        revision: revision.to_owned(),
-    })?;
-    let source = Source::new(found, &files);
-    let imported = Registry::default().import(&source, &ImportOptions::default());
-    // A file git could not give is missing to the importer: the cause comes first
-    files.failure()?;
-    match imported {
-        Ok(imported) => Ok(imported.design),
-        Err(error) => Err(RevisionError::Import {
-            revision: revision.to_owned(),
-            error,
-        }),
-    }
-}
-
-/// The files of a directory as a commit has them, read from git's objects: the working tree is not touched
-struct GitFiles<'a> {
-    dir: &'a Path,
-    revision: &'a str,
-    /// The object name of the commit
-    commit: String,
-    /// What was read: importers look at a file several times
-    read: RefCell<BTreeMap<String, Option<Vec<u8>>>>,
-    /// The first file that is there and could not be read
-    failed: RefCell<Option<RevisionError>>,
-}
-
-/// A file in a commit
-struct Entry {
-    path: String,
-    symlink: bool,
-    object: String,
-    size_bytes: u64,
-}
-
-impl<'a> GitFiles<'a> {
-    fn open(dir: &'a Path, revision: &'a str) -> Result<GitFiles<'a>, RevisionError> {
-        let unknown = || RevisionError::NoSuchRevision(revision.to_owned());
-        // No revision starts with a dash, and git would take it as an option
-        if revision.starts_with('-') {
-            return Err(unknown());
-        }
-        let commit = format!("{revision}^{{commit}}");
-        let out = git(dir, &["rev-parse", "--verify", "--quiet", &commit])?;
-        if !out.status.success() {
-            // Quiet about a name it does not know, not about a repository it cannot use
-            return Err(if out.stderr.trim_ascii().is_empty() {
-                unknown()
-            } else {
-                refusal(&out)
-            });
-        }
-        Ok(GitFiles {
-            dir,
-            revision,
-            commit: String::from_utf8_lossy(&out.stdout).trim().to_owned(),
-            read: RefCell::default(),
-            failed: RefCell::default(),
-        })
-    }
-
-    /// Why a file that is there could not be read
-    fn failure(&self) -> Result<(), RevisionError> {
-        self.failed.borrow().clone().map_or(Ok(()), Err)
-    }
-
-    /// The files in the directory, or the one at `path`
-    fn entries(&self, path: Option<&str>) -> Result<Vec<Entry>, RevisionError> {
-        let path = path.map(|p| format!("./{p}"));
-        let mut args = vec!["ls-tree", "-z", "-l", self.commit.as_str()];
-        if let Some(path) = &path {
-            args.extend(["--", path.as_str()]);
-        }
-        let out = git(self.dir, &args)?;
-        if !out.status.success() {
-            return Err(refusal(&out));
-        }
-        let text = String::from_utf8_lossy(&out.stdout);
-        Ok(text.split('\0').filter_map(Entry::parse).collect())
-    }
-
-    fn load(&self, path: &str) -> Result<Option<Vec<u8>>, RevisionError> {
-        let entries = self.entries(Some(path))?;
-        let Some(entry) = entries.first() else {
-            return Ok(None);
-        };
-        let refused = |why: String| {
-            let revision = self.revision;
-            Err(RevisionError::Git(format!("{path} in {revision} {why}")))
-        };
-        if entry.symlink {
-            return refused("is a symbolic link, which is not followed".to_owned());
-        }
-        if entry.size_bytes > REVISION_FILE_SIZE_BYTES_MAX {
-            return refused(format!(
-                "has {} bytes, at most {REVISION_FILE_SIZE_BYTES_MAX} are read",
-                entry.size_bytes
-            ));
-        }
-        // Not `git show`: it converts a file by the repository's `diff` attributes
-        let out = git(self.dir, &["cat-file", "blob", &entry.object])?;
-        if out.status.success() {
-            Ok(Some(out.stdout))
-        } else {
-            Err(refusal(&out))
-        }
-    }
-
-    /// Keeps the first failure for [`GitFiles::failure`]
-    fn kept<T: Default>(&self, result: Result<T, RevisionError>) -> T {
-        result.unwrap_or_else(|error| {
-            self.failed.borrow_mut().get_or_insert(error);
-            T::default()
-        })
-    }
-}
-
-impl Entry {
-    /// A record of `git ls-tree -l`: `mode type object size<TAB>path`; `None` for a directory or a submodule
-    fn parse(record: &str) -> Option<Entry> {
-        let (head, path) = record.split_once('\t')?;
-        let mut head = head.split_whitespace();
-        let (mode, kind, object, size) = (head.next()?, head.next()?, head.next()?, head.next()?);
-        (kind == "blob").then_some(())?;
-        Some(Entry {
-            path: path.to_owned(),
-            symlink: mode == "120000",
-            object: object.to_owned(),
-            size_bytes: size.parse().ok()?,
-        })
-    }
-}
-
-impl Files for GitFiles<'_> {
-    fn read(&self, path: &str) -> Option<Vec<u8>> {
-        if let Some(known) = self.read.borrow().get(path) {
-            return known.clone();
-        }
-        let contents = self.kept(self.load(path));
-        self.read
-            .borrow_mut()
-            .insert(path.to_owned(), contents.clone());
-        contents
-    }
-
-    fn list(&self) -> Vec<String> {
-        let entries = self.kept(self.entries(None));
-        let files = entries.into_iter().filter(|e| !e.symlink);
-        let mut out: Vec<String> = files.map(|e| e.path).collect();
-        out.sort();
-        out
-    }
-}
-
-/// Runs git in `dir`, on the repository `dir` is in. It asks nothing and fetches nothing: a partial clone could
-/// start a program its configuration names.
-fn git(dir: &Path, args: &[&str]) -> Result<std::process::Output, RevisionError> {
-    Command::new("git")
-        .args(args)
-        .current_dir(dir)
-        .env_remove("GIT_DIR")
-        .env_remove("GIT_WORK_TREE")
-        .env("GIT_NO_LAZY_FETCH", "1")
-        .env("GIT_TERMINAL_PROMPT", "0")
-        .stdin(Stdio::null())
-        .output()
-        .map_err(|e| RevisionError::Git(format!("cannot be started in {}: {e}", dir.display())))
-}
-
-/// What git said when it failed
-fn refusal(out: &std::process::Output) -> RevisionError {
-    let text = String::from_utf8_lossy(&out.stderr);
-    let text = text.trim();
-    RevisionError::Git(if text.is_empty() {
-        format!("failed without a message ({})", out.status)
-    } else {
-        text.strip_prefix("fatal: ").unwrap_or(text).to_owned()
-    })
 }

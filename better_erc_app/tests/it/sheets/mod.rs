@@ -1,6 +1,7 @@
 //! The Sheets page on the test schematics: a file for each thing it does. This one has what they share.
 
 mod canvas;
+mod changes;
 mod editing;
 mod findings;
 mod follow;
@@ -125,6 +126,12 @@ fn zoom(h: &App) -> f32 {
         .iter()
         .find_map(|t| t.strip_suffix(" %")?.parse().ok());
     zoom.unwrap_or_else(|| panic!("no zoom in {texts:?}"))
+}
+
+/// Rests the pointer at a place until the tooltip is there
+fn rest(h: &mut App, at: Pos2) {
+    h.hover_at(at);
+    settle(h);
 }
 
 /// Presses and lets go of the left button at a place

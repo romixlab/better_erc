@@ -845,9 +845,9 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [RPT-13 Programmer report](features/rpt/RPT-13-programmer-report.md): Programmer report: a controller's pins, conflicts, free pins, I2C addresses, limits and alternate functions as Markdown.
 - 🚧 [RPT-14 Logic truth tables](features/rpt/RPT-14-logic-truth-tables.md): Logic ICs: truth tables across several ICs.
 - 📋 [RPT-15 Test point coverage](features/rpt/RPT-15-test-point-coverage.md): Test points vs nets: power nets and buses without a test point.
-- 🚧 [RPT-16 Netlist change report](features/rpt/RPT-16-netlist-change-report.md): Netlist change report: `berc diff --nets A B` between two files.
-- 📋 [RPT-17 BOM change report](features/rpt/RPT-17-bom-change-report.md): BOM change report.
-- 📋 [RPT-18 Revision page](features/rpt/RPT-18-revision-page.md): Revision page: group net changes, add descriptions.
+- ✅ [RPT-16 Netlist change report](features/rpt/RPT-16-netlist-change-report.md): The changed nets between two git revisions or two designs: `berc diff --nets`.
+- ✅ [RPT-17 BOM change report](features/rpt/RPT-17-bom-change-report.md): The BOM lines and parts that changed between two git revisions or two designs: `berc diff --bom`, `--parts`.
+- ✅ [RPT-18 Revision report](features/rpt/RPT-18-revision-page.md): `berc diff --format md`: what changed between two revisions of a design as one Markdown page.
 - ✅ [RPT-19 Revision resistors](features/rpt/RPT-19-revision-resistors.md): Revision resistor calculator (table to alpha or numeric value).
 - 🚧 [RPT-20 Batch mode](features/rpt/RPT-20-batch-mode.md): Batch mode: `berc check PROJECT` with formats, baseline and exit codes.
 - 📋 [RPT-21 Origin of a finding](features/rpt/RPT-21-origin-of-a-finding.md): Mark findings as found by hand-written rules or by AI.
@@ -859,6 +859,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [RPT-27 Short finding ids](features/rpt/RPT-27-short-finding-ids.md): Short finding ids (`BOM-14 #2s5`), unique in a run and stable while the finding stays.
 - ✅ [RPT-28 Similar findings as one block](features/rpt/RPT-28-merged-repeats.md): Findings of one check that say the same are one block in text, Markdown and the app, every one named.
 - ✅ [RPT-29 Consequences under their cause](features/rpt/RPT-29-consequences-under-their-cause.md): A finding that follows from another check's finding is shown under it, and raises its severity.
+- ✅ [RPT-30 Findings between revisions](features/rpt/RPT-30-findings-between-revisions.md): The findings that are new and gone between two revisions of a design, or two saved reports: `berc diff --findings`.
 
 ## Views (`VIEW`)
 
@@ -907,11 +908,12 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-47 Boards panel](features/view/VIEW-47-boards-panel.md): Panel of the Boards page: the boards with the number of their links; a click shows the links of one.
 - ✅ [VIEW-48 Buses panel](features/view/VIEW-48-buses-panel.md): Panel of the Buses page: the I2C buses by name and the other interfaces by kind.
 - ✅ [VIEW-49 MCU pins panel](features/view/VIEW-49-mcu-panel.md): Panel of the MCU pins page: the controllers with the number of their conflicts.
-- ✅ [VIEW-50 Compare page](features/view/VIEW-50-compare-page.md): Two revisions of a design compared: the changed nets, parts and BOM lines, grouped.
+- ✅ [VIEW-50 Compare page](features/view/VIEW-50-compare-page.md): Two revisions of a design and its linked boards compared: the changed nets, parts, BOM lines and findings, grouped.
 - ✅ [VIEW-52 Calculations view](features/view/VIEW-52-calculations.md): Calculations page: the circuits that each calculation finds, with their figures, tables, curves, notes and inputs ([docs/calculations.md](docs/calculations.md)).
 - ✅ [VIEW-53 Display list for drawings](features/view/VIEW-53-display-list.md): The crate paint_list describes a drawing as shapes, texts and placed fragments; paint_vello draws it on the GPU or the CPU.
 - ✅ [VIEW-54 Canvas for large drawings](features/view/VIEW-54-drawing-canvas.md): The crate paint_canvas shows display lists in egui on its own GPU device, with pan, zoom and fit.
 - 🚧 [VIEW-55 Provisions for editing sheets](features/view/VIEW-55-sheet-editing-provisions.md): Tools, operations with their inverse, undo and snapping for sheets, as an API without egui; the app moves fields in a .kicad_sch when a setting allows it.
+- 🚧 [VIEW-56 Changes since an older revision on the sheet](features/view/VIEW-56-changes-on-the-sheet.md): The Sheets page marks what is new, changed or gone since the revision chosen on the Compare page, and the tree counts it per sheet.
 
 ## App (`APP`)
 

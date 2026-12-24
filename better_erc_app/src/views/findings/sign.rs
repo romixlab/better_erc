@@ -5,10 +5,10 @@ use egui::{Painter, Pos2, Rect, Sense, Shape, Stroke, Ui, pos2, vec2};
 use ve_theme::{Tone, UiExt};
 
 /// Width and height of a sign, points
-pub(super) const SIZE: f32 = 14.0;
+pub(crate) const SIZE: f32 = 14.0;
 
 /// The colour of a severity
-pub(super) fn tone(severity: Severity) -> Tone {
+pub(crate) fn tone(severity: Severity) -> Tone {
     match severity {
         Severity::Error => Tone::Crit,
         Severity::Warning => Tone::Warn,
@@ -18,7 +18,7 @@ pub(super) fn tone(severity: Severity) -> Tone {
 }
 
 /// How severe a finding of `severity` is, for a hover text
-pub(super) fn help(severity: Severity) -> &'static str {
+pub(crate) fn help(severity: Severity) -> &'static str {
     match severity {
         Severity::Error => "Error: the board does not work, or gets damaged",
         Severity::Warning => "Warning: likely wrong, or it works only under some conditions",
@@ -28,7 +28,7 @@ pub(super) fn help(severity: Severity) -> &'static str {
 }
 
 /// Draws the sign in the room of a letter
-pub(super) fn sign(ui: &mut Ui, severity: Severity) {
+pub(crate) fn sign(ui: &mut Ui, severity: Severity) {
     let (rect, _) = ui.allocate_exact_size(vec2(SIZE, SIZE), Sense::hover());
     let t = ui.tokens();
     let ink = tone(severity).ink(&t);
