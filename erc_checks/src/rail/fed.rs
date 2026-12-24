@@ -99,6 +99,17 @@ fn from_rails(cx: &Ctx) -> Vec<(NetId, Vec<PartId>)> {
         .collect()
 }
 
+/// Whether a source other than a chip's own internal supply is on a net, or behind a ferrite or a tie
+pub(crate) fn fed_from_outside(cx: &Ctx, net: NetId) -> bool {
+    let feeds = cx.feeds();
+    let tied = |l: &Link| l.transparent() || l.kind == LinkKind::Ferrite;
+    feeds
+        .region([net], &tied)
+        .keys()
+        .flat_map(|n| feeds.sources_on(*n))
+        .any(|s| cx.pins().what(s.pin) != Some(PinUse::InternalSupply))
+}
+
 /// Whether a strap turns a part's internal regulator off, so its supply has to come from outside: `REGOFF` of a
 /// LAN8720A, `BYPASS_REG` of an STM32, on a rail or with a pull-up alone. An open strap leaves the regulator on.
 fn regulator_off(cx: &Ctx, part: PartId) -> bool {
