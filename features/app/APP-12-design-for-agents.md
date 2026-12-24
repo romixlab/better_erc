@@ -13,7 +13,7 @@ related: [APP-11, TOOL-30]
 
 Claude and Codex, started on the Agent page (APP-11), get the MCP server `better_erc`. It reads the open projects, the
 selection, findings, parts, nets, power and calculations. It selects items, shows a page, and sets the scope and the
-power state. One typed list has the commands (`commands.rs`): the doc comment of each command and argument is the text
+state of the product, by its name or its switches. One typed list has the commands (`commands.rs`): the doc comment of each command and argument is the text
 the agent reads.
 
 Who gets in:
