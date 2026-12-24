@@ -5,6 +5,7 @@ use crate::meta::*;
 use crate::text::{and_list, pin_list};
 use crate::{Ctx, Finding};
 use erc_analysis::access::is_zero_ohm;
+use erc_analysis::conduction::Element;
 use erc_analysis::connector::is_shell_pin;
 use erc_analysis::power::{GroundKind, Joint};
 use erc_model::{NetId, PartClass, PartId, PinId};
@@ -27,7 +28,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::Rails,
+        Need::Conduction,
+    ],
     overlaps: &[],
     params: &[ENCLOSURE],
 };
@@ -57,8 +64,8 @@ impl Check for Gnd7 {
         &META
     }
 
-    /// A chassis or earth net that no fitted part joins to a signal ground (floating), and with `metal_chassis`
-    /// one joined at more than one point ([`bonds`]); then each connector shell
+    /// A chassis or earth net that no fitted part joins to a signal ground (floating; see [`meets_ground`]), and
+    /// with `metal_chassis` one joined at more than one point ([`bonds`]); then each connector shell
     /// pin, and with a metal case each mounting-hole pad on a net, that does not reach its ground directly:
     /// `GND` for `none` and `metal_ground`, the chassis net for `metal_chassis`. A net tie, jumper or 0 Ω is
     /// direct; a resistor, capacitor, inductor or ferrite in series is a finding, which a project that wants one
@@ -99,7 +106,7 @@ impl Check for Gnd7 {
                         .build(),
                 );
             }
-            if !bonds.is_empty() {
+            if !bonds.is_empty() || meets_ground(cx, *net) {
                 continue;
             }
             out.push(
@@ -189,6 +196,39 @@ fn bonds(cx: &Ctx, net: NetId) -> Vec<Vec<PartId>> {
         }
     }
     by_pair.into_values().collect()
+}
+
+/// Whether a chassis or earth net meets a ground of the circuit: over net ties, closed jumpers and 0 Ω, then through
+/// at most one resistor, capacitor, inductor or ferrite. The shield of an isolated port goes to the isolated ground,
+/// so that one counts.
+fn meets_ground(cx: &Ctx, net: NetId) -> bool {
+    let power = cx.power();
+    let circuit_ground = |n: NetId| {
+        power
+            .grounds
+            .get(&n)
+            .is_some_and(|g| !matches!(g.kind, GroundKind::Chassis | GroundKind::Earth))
+    };
+    let mut joined = BTreeSet::from([net]);
+    let mut open = vec![net];
+    while let Some(n) = open.pop() {
+        for edge in cx.conduction().edges_at(n) {
+            let far = edge.far(n);
+            let short = match edge.element {
+                Element::Short => true,
+                Element::Resistor(ohms) => ohms == Some(0.0),
+                Element::Capacitor(_) | Element::Inductor | Element::Ferrite => false,
+                _ => continue,
+            };
+            if circuit_ground(far) {
+                return true;
+            }
+            if short && joined.insert(far) {
+                open.push(far);
+            }
+        }
+    }
+    false
 }
 
 /// How `net` reaches the ground it must go to: a chassis or earth net when `chassis`, else a signal ground
@@ -294,6 +334,15 @@ mod tests {
             crate::testing::fingerprints(&super::Gnd7, "gnd-7_two_bonds"),
             Vec::<String>::new(),
             "only metal_chassis counts bonds"
+        );
+    }
+
+    #[test]
+    fn shields_of_isolated_ports() {
+        // CAN_SHLD_B stops at the open jumper JP2. Right: CAN_SHLD_A goes over the closed JP1 and C1 to GND_ISO
+        assert_eq!(
+            crate::testing::fingerprints(&super::Gnd7, "gnd-7_isolated_shields"),
+            ["GND-7:net /CAN_SHLD_B"]
         );
     }
 
