@@ -23,6 +23,7 @@ mod bom_8;
 mod bom_9;
 mod bom_precision;
 mod open_value;
+mod written_value;
 
 pub(crate) use bom_12::rounding_max_pct;
 pub(crate) use erc_parts::mpn::mpns;

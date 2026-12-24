@@ -1,10 +1,12 @@
 //! `BOM-17` One MPN with two different values (a copy-paste part)
 
 use super::mpns;
+use super::written_value::{is_expression, is_name, names_code};
 use crate::meta::*;
+use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_model::{PartId, natural_cmp};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Bom17;
 
@@ -19,17 +21,71 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+/// One value of an MPN: as written first, with its parts
+struct Side {
+    text: String,
+    parts: BTreeSet<PartId>,
+}
+
+/// MPNs that carry the same different values, by the key of [`value_key`]
+struct Conflict {
+    mpns: Vec<String>,
+    values: BTreeMap<String, Side>,
+}
+
+impl Conflict {
+    /// Whether another MPN with these values comes from the same edited part: the values are the same, and a part
+    /// carries both MPNs
+    fn same_edit(&self, values: &BTreeMap<String, Side>) -> bool {
+        self.values.keys().eq(values.keys())
+            && self
+                .values
+                .values()
+                .zip(values.values())
+                .any(|(a, b)| !a.parts.is_disjoint(&b.parts))
+    }
+
+    fn add(&mut self, mpn: String, values: BTreeMap<String, Side>) {
+        self.mpns.push(mpn);
+        for (key, side) in values {
+            if let Some(mine) = self.values.get_mut(&key) {
+                mine.parts.extend(side.parts);
+            }
+        }
+    }
+}
+
+/// What a part's value is compared as: the quantity, else the text. A value that has the MPN as a word agrees with
+/// every other that has it (a part with an order code per variant). `None` for a value that is a name (`RID_BOM`)
+/// or an expression: the order codes are the value then, and may be those of any other part.
+fn value_key(cx: &Ctx, part: PartId, mpn: &str) -> Option<String> {
+    let v = cx.values().get(part);
+    if let Some(q) = v.quantity() {
+        return Some(format!("{:.6e} {}", q.value, q.unit.name()));
+    }
+    if names_code(&v.text, mpn) {
+        return Some(mpn.to_uppercase());
+    }
+    (!(is_name(&v.text) || is_expression(&v.text))).then(|| {
+        v.text
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ")
+            .to_uppercase()
+    })
+}
+
 impl Check for Bom17 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
     /// Parts grouped by every MPN they carry (`Mpn1`, `Mpn2`, ...); a group whose values differ once read (`4k7`
-    /// and `4.7k` are one value) is a finding. DNP parts count: another variant may fit them.
+    /// and `4.7k` are one value) is a finding. DNP parts count: another variant may fit them. The MPNs of one edited
+    /// part that stand against the same values are one finding.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let view = cx.view();
-        let values = cx.values();
         let mut by_mpn: BTreeMap<String, (String, Vec<PartId>)> = BTreeMap::new();
         for p in cx.components() {
             for (_, mpn) in mpns(view, p) {
@@ -41,37 +97,42 @@ impl Check for Bom17 {
                 }
             }
         }
-        let mut out = Vec::new();
+        let mut conflicts: Vec<Conflict> = Vec::new();
         for (mpn, parts) in by_mpn.into_values() {
-            // value key -> (as written first, parts)
-            let mut by_value: BTreeMap<String, (String, Vec<PartId>)> = BTreeMap::new();
-            for p in &parts {
-                let v = values.get(*p);
-                let key = match v.quantity() {
-                    Some(q) => format!("{:.6e} {}", q.value, q.unit.name()),
-                    None => v
-                        .text
-                        .split_whitespace()
-                        .collect::<Vec<_>>()
-                        .join(" ")
-                        .to_uppercase(),
-                };
-                by_value
-                    .entry(key)
-                    .or_insert_with(|| (v.text.trim().to_string(), Vec::new()))
-                    .1
-                    .push(*p);
+            let mut values: BTreeMap<String, Side> = BTreeMap::new();
+            for p in parts {
+                let text = cx.values().get(p).text.trim();
+                if let Some(key) = value_key(cx, p, &mpn) {
+                    let side = values.entry(key).or_insert_with(|| Side {
+                        text: text.to_owned(),
+                        parts: BTreeSet::new(),
+                    });
+                    side.parts.insert(p);
+                }
             }
-            if by_value.len() < 2 {
+            if values.len() < 2 {
                 continue;
             }
-            let mut groups: Vec<(String, Vec<PartId>)> = by_value.into_values().collect();
-            for (_, ps) in &mut groups {
+            match conflicts.iter_mut().find(|c| c.same_edit(&values)) {
+                Some(c) => c.add(mpn, values),
+                None => conflicts.push(Conflict {
+                    mpns: vec![mpn],
+                    values,
+                }),
+            }
+        }
+        let mut out = Vec::new();
+        for Conflict { mpns, values } in conflicts {
+            let mut sides: Vec<(String, Vec<PartId>)> = values
+                .into_values()
+                .map(|s| (s.text, s.parts.into_iter().collect()))
+                .collect();
+            for (_, ps) in &mut sides {
                 ps.sort_by(|a, c| natural_cmp(&b.part(*a).designator, &b.part(*c).designator));
             }
             // The most used value first: the one the MPN was most likely chosen for
-            groups.sort_by_key(|g| std::cmp::Reverse(g.1.len()));
-            let shown: Vec<String> = groups
+            sides.sort_by_key(|g| std::cmp::Reverse(g.1.len()));
+            let shown: Vec<String> = sides
                 .iter()
                 .map(|(text, ps)| {
                     let names: Vec<&str> =
@@ -80,24 +141,27 @@ impl Check for Bom17 {
                     format!("{text} on {}", names.join(", "))
                 })
                 .collect();
+            let who = if let [one] = mpns.as_slice() {
+                format!("MPN {one} carries")
+            } else {
+                format!("MPNs {} carry", and_list(&mpns))
+            };
             let mut f = cx
                 .finding(&META)
-                .parts(groups.iter().flat_map(|(_, ps)| ps.iter().copied()))
+                .parts(sides.iter().flat_map(|(_, ps)| ps.iter().copied()))
                 .message(format!(
-                    "MPN {mpn} carries {} different values: {}",
-                    groups.len(),
+                    "{who} {} different values: {}",
+                    sides.len(),
                     shown.join("; ")
                 ))
                 .fix("correct the MPN on the parts whose value was edited");
-            for (_, ps) in &groups {
-                for p in ps {
-                    if let Some(fact) = view.field_fact(*p, "Value") {
-                        f = f.fact(
-                            format!("{} Value", b.part(*p).designator),
-                            &fact.value,
-                            fact.source.clone(),
-                        );
-                    }
+            for p in sides.iter().flat_map(|(_, ps)| ps) {
+                if let Some(fact) = view.field_fact(*p, "Value") {
+                    f = f.fact(
+                        format!("{} Value", b.part(*p).designator),
+                        &fact.value,
+                        fact.source.clone(),
+                    );
                 }
             }
             out.push(f.build());
@@ -116,6 +180,17 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Bom17, "bom-17_mpn_values"),
             ["BOM-17:part R1|part R2|part R3"]
+        );
+    }
+
+    /// R3 and R4 have names for the values that their order codes give, and R6 an expression: neither stands against
+    /// R1, R2 and R5. D2 names the order code of each variant, so it agrees with D1 and D3. C3 is a copy of C1 and C2
+    /// with its value edited: one finding for its three order codes. D5 says other than D4 with the same code.
+    #[test]
+    fn names_and_order_codes_as_values() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Bom17, "bom-17_order_codes"),
+            ["BOM-17:part C1|part C2|part C3", "BOM-17:part D4|part D5"]
         );
     }
 }
