@@ -16,7 +16,7 @@
 
 - a standard recovery diode (1N400x, S1x)
 - the body diode of a MOSFET whose gate is tied to its source
-- nothing: a buck converter without a low-side switch of its own, and no diode from ground to the switching node
+- nothing: a buck converter without a low-side switch of its own, and no diode from ground to the switching node, or from the negative output when it is wired as an inverting converter
 
 **Why it matters.** The rectifier carries the full inductor current every cycle. A standard diode takes microseconds to stop conducting backwards, so each time the switch turns on, it shorts the input through the diode: current spikes, heat and EMI on the switching node. At 500 kHz such a diode barely blocks at all. Its forward drop of 0.7 V to 1 V costs efficiency too. With no rectifier at all, the inductor drives the switching node far below ground and destroys the switch.
 
@@ -26,7 +26,7 @@
 
 A diode is reported when its `reverse_recovery` is above `max_recovery`. Without that figure, it is reported when its symbol or its Description field calls it a general purpose or standard recovery rectifier. The check says nothing about a Schottky diode without that figure, a diode of unknown speed, a fast silicon diode such as a 1N4148 (whose only cost is its forward drop), or the diode of a transformer winding. The limit is a chosen value, twice the 50 ns of an ultrafast diode.
 
-A missing diode is reported only if the part data says that the converter needs one, and only inductors, capacitors and resistors are on the switching node.
+A missing diode is reported only if the part data says that the converter needs one, and only inductors, capacitors and resistors are on the switching node. The converter must be a buck, or an inverting one: its inductor leads from the switching node to ground, and its own ground pin is on the negative output. A synchronous converter needs no diode. With an inductor to ground but no negative output found, as in a Zeta converter, the check says nothing about a missing diode.
 
 **Fix.** A Schottky with forward current above the output current and a voltage rating above Vin (boost: Vout); or a synchronous part.
 
@@ -49,11 +49,16 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `rail-26_slow_rectifiers`
 
 <div class="berc-sheet" markdown>
-![The test schematic rail-26_slow_rectifiers](../../assets/schematics/rail-26_slow_rectifiers.svg#only-light){ width="2817" }
-![The test schematic rail-26_slow_rectifiers](../../assets/schematics/rail-26_slow_rectifiers-dark.svg#only-dark){ width="2817" }
+![The test schematic rail-26_slow_rectifiers](../../assets/schematics/rail-26_slow_rectifiers.svg#only-light){ width="2823" }
+![The test schematic rail-26_slow_rectifiers](../../assets/schematics/rail-26_slow_rectifiers-dark.svg#only-dark){ width="2823" }
 </div>
 
 ```text
+  warning    RAIL-26 #5kj   U10 (LM2596S-5.0) has no low-side switch of its own, and no diode leads from -5V_K to /SW10: the inductor current has no path when the switch turns off
+                            net /SW10, part U10
+                            related: net -5V_K
+                            U10 rectifier = outside the part (datasheet SNVS124G section 9.1.4 p. 18)
+                            fix: a Schottky diode from -5V_K to the switching node, close to the part
   warning    RAIL-26 #2cy   D1 (S1M-E3/61T) rectifies for U1 on /SW1 and takes 1800 ns to recover: it still conducts backwards when the switch turns on
                             net /SW1, part D1, part U1
                             D1 reverse recovery time = 1800 ns (datasheet 88711 electrical characteristics p. 2, 0.5 A to 1 A reverse)
