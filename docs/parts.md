@@ -85,7 +85,7 @@ C4 Voltage: left alone, Mpn1 CL05A104KA5NNNC has no rated_voltage
 Dry run: 0 fields set, 1 added, 4 removed in 1 files; 1 left alone; --write edits the files.
 ```
 
-Run `berc parts refresh` first, since the fields follow the snapshot. Close the schematic in KiCad, then run again with `--write` to edit the `.kicad_sch` files in place; every other byte stays. A run after `--write` finds nothing to do, and the [BOM-12](checks/bom/bom-12.md) findings on these fields are gone.
+Run `berc parts refresh` first, since the fields follow the snapshot. Close the schematic in KiCad, then run again with `--write` to edit the `.kicad_sch` files in place; every other byte stays. While KiCad has one of the sheets or their root schematic open, no file is written. A run after `--write` finds nothing to do, and the [BOM-12](checks/bom/bom-12.md) findings on these fields are gone.
 
 ### What each field states
 

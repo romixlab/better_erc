@@ -42,6 +42,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - `VIEW-13`: the sheets of a linked board in another folder have their drawings.
+- `TOOL-13`, `TOOL-14`, `TOOL-9`: `place-fields`, `fields sync` and `fp accept --footprint` write nothing while KiCad has a file open.
 
 ## [0.22.2] - 2026-12-24
 

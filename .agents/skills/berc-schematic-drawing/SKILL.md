@@ -114,9 +114,9 @@ berc place-fields [OPTIONS] [PROJECT]
 - `--write`: Edit the .kicad_sch files in place; without it nothing is written
 - `--set <NAME=VALUE>`: A setting over its default, repeatable: `drawing.clearance.text=0.5`, `drawing.clearance.spacing=sparse`, `drawing.fields.pitch=2.54`
 
-Exit codes: 0 planned (or written), 2 usage, read or write error; nothing is written when any file fails to edit.
+Exit codes: 0 planned (or written), 2 usage, read or write error; nothing is written when any file fails to edit or is open in KiCad.
 
-A written file differs only in the moved fields' (at ...) and justify, the hidden fields' (hide yes), and its moved symbols lose (fields_autoplaced yes), so KiCad keeps the new places. Close the schematic in KiCad before --write.
+A written file differs only in the moved fields' (at ...) and justify, the hidden fields' (hide yes), and its moved symbols lose (fields_autoplaced yes), so KiCad keeps the new places. Close the schematic in KiCad before --write: a sheet that KiCad has open, by its own lock file or that of the root schematic, is refused.
 
 ```sh
 berc place-fields

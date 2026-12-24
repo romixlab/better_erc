@@ -2,6 +2,7 @@
 //! of [`erc_checks::place`] on every board of a design, written into the schematic files by
 //! [`erc_kicad::fields`], and the `DRAW-9` and `DRAW-34` counts before and after.
 
+use crate::kicad_write::{SheetTexts, WriteError};
 use erc_checks::place::{
     FieldPlan, OverlapCount, StyleError, count_overlaps, plan_default_hides, plan_fields,
 };
@@ -46,13 +47,15 @@ pub struct Placed {
 pub enum PlaceFieldsError {
     /// The design could not be read, before or after the edit
     Open(CheckError),
-    /// A sheet file could not be read or written
+    /// A sheet file could not be read
     Io {
         file: PathBuf,
         error: std::io::Error,
     },
     /// A sheet file could not be edited
     Edit { file: PathBuf, error: PlaceError },
+    /// The edited sheets could not be written, as when KiCad has one of them open
+    Write(WriteError),
     /// `--sheet` names no sheet of the design
     NoSheet(String),
     /// A `drawing.fields.*` setting is out of its range
@@ -65,6 +68,7 @@ impl fmt::Display for PlaceFieldsError {
             PlaceFieldsError::Open(e) => e.fmt(f),
             PlaceFieldsError::Io { file, error } => write!(f, "{}: {error}", file.display()),
             PlaceFieldsError::Edit { file, error } => write!(f, "{}: {error}", file.display()),
+            PlaceFieldsError::Write(e) => e.fmt(f),
             PlaceFieldsError::NoSheet(s) => write!(f, "no sheet {s}"),
             PlaceFieldsError::Style(e) => e.fmt(f),
         }
@@ -77,6 +81,7 @@ impl std::error::Error for PlaceFieldsError {
             PlaceFieldsError::Open(e) => Some(e),
             PlaceFieldsError::Io { error, .. } => Some(error),
             PlaceFieldsError::Edit { error, .. } => Some(error),
+            PlaceFieldsError::Write(e) => Some(e),
             PlaceFieldsError::NoSheet(_) => None,
             PlaceFieldsError::Style(e) => Some(e),
         }
@@ -84,7 +89,8 @@ impl std::error::Error for PlaceFieldsError {
 }
 
 /// Plans the fields of the design at `path` (a directory or a `.kicad_pro`, as [`Project::open`] takes it) and,
-/// with [`PlaceOptions::write`], writes them. Nothing is written when any file fails to edit.
+/// with [`PlaceOptions::write`], writes them. Nothing is written when any file fails to edit or is
+/// open in KiCad.
 pub fn place(path: &Path, opts: &PlaceOptions) -> Result<Placed, PlaceFieldsError> {
     let open = crate::OpenOptions {
         config: opts.config.clone(),
@@ -111,13 +117,14 @@ pub fn place(path: &Path, opts: &PlaceOptions) -> Result<Placed, PlaceFieldsErro
     let before = count(design, &config, sheet);
     // drawing.fields.hide_defaults = always: the default ratings go first, then the placer sees the design without them
     let hides = plan_all(design, &config, sheet, plan_default_hides)?;
-    let hidden = edit(&project.dir, &hides, &BTreeMap::new())?;
-    let hidden_project = if hidden.is_empty() {
+    let mut sheets = SheetTexts::new(&project);
+    edit(&mut sheets, &hides)?;
+    let hidden_project = if sheets.edited.is_empty() {
         None
     } else {
         Some(
             project
-                .reopen_with(&hidden)
+                .reopen_with(&sheets.edited)
                 .map_err(PlaceFieldsError::Open)?,
         )
     };
@@ -125,25 +132,16 @@ pub fn place(path: &Path, opts: &PlaceOptions) -> Result<Placed, PlaceFieldsErro
         .as_ref()
         .map_or(design, |p| &p.imported.design);
     let moves = plan_all(placing, &config, sheet, plan_fields)?;
-    let mut edited = hidden;
-    let moved = edit(&project.dir, &moves, &edited)?;
-    edited.extend(moved);
+    edit(&mut sheets, &moves)?;
     let plan = merge(hides, moves);
     let after_project = project
-        .reopen_with(&edited)
+        .reopen_with(&sheets.edited)
         .map_err(PlaceFieldsError::Open)?;
     let after = count(&after_project.imported.design, &config, sheet);
-    let mut written = Vec::new();
-    if opts.write {
-        for (file, text) in &edited {
-            let path = project.dir.join(file);
-            std::fs::write(&path, text).map_err(|error| PlaceFieldsError::Io {
-                file: path.clone(),
-                error,
-            })?;
-            written.push(path);
-        }
-    }
+    let written = match opts.write {
+        true => sheets.write().map_err(PlaceFieldsError::Write)?,
+        false => Vec::new(),
+    };
     Ok(Placed {
         plan,
         before,
@@ -208,13 +206,8 @@ fn count(design: &Design, config: &Config, sheet: Option<&str>) -> OverlapCount 
     total
 }
 
-/// The text of every sheet file with a moved field, edited, by file relative to `dir`: from its text in `base`
-/// when an earlier edit made one, else from the file
-pub(crate) fn edit(
-    dir: &Path,
-    plan: &FieldPlan,
-    base: &BTreeMap<String, Vec<u8>>,
-) -> Result<BTreeMap<String, Vec<u8>>, PlaceFieldsError> {
+/// Edits the text of every sheet file with a moved field, over the edits made in `sheets` before
+pub(crate) fn edit(sheets: &mut SheetTexts, plan: &FieldPlan) -> Result<(), PlaceFieldsError> {
     let mut by_file: BTreeMap<&str, Vec<FieldPlace>> = BTreeMap::new();
     for s in &plan.symbols {
         let moves = s.moves.iter().map(|m| {
@@ -234,23 +227,18 @@ pub(crate) fn edit(
             });
         }
     }
-    let mut out = BTreeMap::new();
     for (file, places) in by_file {
-        let path = dir.join(file);
-        let text = match base.get(file) {
-            Some(b) => {
-                String::from_utf8(b.clone()).expect("an earlier edit wrote this text from a String")
-            }
-            None => std::fs::read_to_string(&path).map_err(|error| PlaceFieldsError::Io {
-                file: path.clone(),
-                error,
-            })?,
-        };
-        let edited = place_fields(&text, &places)
-            .map_err(|error| PlaceFieldsError::Edit { file: path, error })?;
-        out.insert(file.to_owned(), edited.into_bytes());
+        let text = sheets.text(file).map_err(|error| PlaceFieldsError::Io {
+            file: sheets.path(file),
+            error,
+        })?;
+        let edited = place_fields(&text, &places).map_err(|error| PlaceFieldsError::Edit {
+            file: sheets.path(file),
+            error,
+        })?;
+        sheets.put(file, edited);
     }
-    Ok(out)
+    Ok(())
 }
 
 /// The plan as text: each symbol with the side its fields go to and what they still overlap, then the counts

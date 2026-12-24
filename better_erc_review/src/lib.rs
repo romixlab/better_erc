@@ -20,8 +20,8 @@
 
 use crate::settings::{BlendMode, FootprintReviewSettings, Keys, LayerColors, Rgb, Settings};
 use better_erc::fp::{
-    AcceptRun, AcceptWhat, FootprintSource, LibCheckOptions, LibrarySearch, Sourced, SymbolEntry,
-    SymbolLibraries, SymbolStatus, TodoEntry, TodoStatus, Written,
+    AcceptRun, AcceptWhat, FootprintSource, LibCheckOptions, LibrarySearch, Sourced, SymbolEdit,
+    SymbolEntry, SymbolLibraries, SymbolStatus, TodoEntry, TodoStatus, Written,
 };
 use better_erc::kicad::libtable::FootprintLibraries;
 use better_erc::kicad::lock;
@@ -404,7 +404,7 @@ struct Confirm {
     write_footprint: bool,
     /// The files the symbol's `Footprint` would be written into, from a dry run
     footprint_files: Vec<Written>,
-    /// Why KiCad may overwrite the `Footprint` write on its next save, one line each
+    /// Why the `Footprint` can't be written now, one line each
     warnings: Vec<String>,
     /// The row's MPNs: which the datasheet covers, alone or by family
     mpns: Vec<MpnChoice>,
@@ -417,7 +417,7 @@ struct Accepted {
     footprint: Vec<Written>,
 }
 
-/// Why KiCad may overwrite what is `written`: a file it would change is open in KiCad, by its lock file (see
+/// Why what is `written` would be refused: a file it would change is open in KiCad, by its lock file (see
 /// [`lock::held`]), one line each naming the lock file. A KiCad running without a lock beside the file is no warning.
 fn kicad_warnings(written: &[Written], running: bool) -> Vec<String> {
     let host = lock::this_host();
@@ -427,8 +427,8 @@ fn kicad_warnings(written: &[Written], running: bool) -> Vec<String> {
         .filter_map(|w| {
             let lock = lock::held(&w.file, host.as_deref(), running)?;
             Some(format!(
-                "{} is open in KiCad (its lock file {}{}): KiCad's next save of it overwrites the change; close it \
-                 there first",
+                "{} is open in KiCad (its lock file {}{}): nothing can be recorded with the Footprint while it is; \
+                 close it there first",
                 file_name(&w.file),
                 file_name(&lock.path),
                 lock.owner.map(|o| format!(", {o}")).unwrap_or_default(),
@@ -923,11 +923,15 @@ impl FootprintReview {
         c.run = self.record(&c.target, &c.new, &covers, true);
         c.footprint_files = match (&c.footprint, c.write_footprint) {
             (Some(fp), true) => self
-                .write_footprint(&c.target, fp, true)
+                .write_footprint(&c.target, fp, SymbolEdit::Plan)
                 .unwrap_or_default(),
             _ => Vec::new(),
         };
         c.warnings = kicad_warnings(&c.footprint_files, (self.rt.kicad_running)());
+        if c.warnings.is_empty() {
+            // A sheet is open with its design too, when only the root schematic has a lock
+            c.warnings.extend(self.footprint_refused(&c).err());
+        }
         self.rt.confirm = Some(c);
     }
 
@@ -1943,17 +1947,19 @@ impl FootprintReview {
         }
         let covers = recorded::covers_of(&c.mpns);
         let written = self
-            .record(&c.target, &c.new, &covers, false)
+            .footprint_refused(&c)
+            .map_err(|e| format!("nothing recorded, the symbol's Footprint can't be written: {e}"))
+            .and_then(|()| self.record(&c.target, &c.new, &covers, false))
             .and_then(|run| {
                 let footprint = match (&c.footprint, c.write_footprint) {
-                    (Some(fp), true) => {
-                        self.write_footprint(&c.target, fp, false).map_err(|e| {
+                    (Some(fp), true) => self
+                        .write_footprint(&c.target, fp, SymbolEdit::Write)
+                        .map_err(|e| {
                             format!(
                                 "review #{} recorded, the symbol's Footprint not written: {e}",
                                 review_id(&run)
                             )
-                        })?
-                    }
+                        })?,
                     _ => Vec::new(),
                 };
                 Ok(Accepted { run, footprint })
@@ -2052,13 +2058,23 @@ impl FootprintReview {
             .map_err(|e| e.to_string())
     }
 
+    /// Refuses when the `Footprint` is to be written with the review and can't be, as while KiCad has a file open
+    fn footprint_refused(&self, c: &Confirm) -> Result<(), String> {
+        match (&c.footprint, c.write_footprint) {
+            (Some(fp), true) => self
+                .write_footprint(&c.target, fp, SymbolEdit::Check)
+                .map(drop),
+            _ => Ok(()),
+        }
+    }
+
     /// Sets the `Footprint` of the symbol of the row under review to `footprint`, in its library and the
-    /// schematic's copies; `dry_run` says where it would
+    /// schematic's copies, as far as `edit` says; gives the files
     fn write_footprint(
         &self,
         t: &Target,
         footprint: &str,
-        dry_run: bool,
+        edit: SymbolEdit,
     ) -> Result<Vec<Written>, String> {
         let SymbolsFrom::Project(p) = &t.from else {
             return Err("only a board places a footprint other than its symbol's".into());
@@ -2074,7 +2090,7 @@ impl FootprintReview {
         let mut out = Vec::new();
         for sym in symbols {
             out.extend(
-                better_erc::fp::set_symbol_footprint(&mut syms, &sheets, &sym, footprint, dry_run)
+                better_erc::fp::set_symbol_footprint(&mut syms, &sheets, &sym, footprint, edit)
                     .map_err(|e| e.to_string())?,
             );
         }

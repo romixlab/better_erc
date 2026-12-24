@@ -1192,6 +1192,43 @@ fn accept_footprint_sets_the_symbol_footprint() {
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
+/// KiCad has the schematic or the library open: `--footprint` writes into neither, and no review is recorded
+#[test]
+fn accept_footprint_records_nothing_while_kicad_has_a_file_open() {
+    let dir = scratch("accept-footprint-locked");
+    project(&dir, &SYMBOLS[..2]);
+    refresh(&dir);
+    rename_footprint(&dir, "U1", "Asym_SOT", "VHRD_Test:Asym_SOT");
+    let files = [
+        "Rev.kicad_sym",
+        "fpcheck.kicad_sch",
+        PARTS,
+        "parts.lock.toml",
+    ];
+    let texts = || files.map(|f| std::fs::read_to_string(dir.join(f)).unwrap());
+    let before = texts();
+    for locked in &files[..2] {
+        let lock = dir.join(format!("~{locked}.lck"));
+        // From another computer: whether KiCad runs on this one does not matter
+        let held = r#"{"username": "someone", "hostname": "not-this-computer.invalid"}"#;
+        std::fs::write(&lock, held).unwrap();
+        let out = fp_accept(&dir, &["U1", "--footprint", "VHRD_Test:Asym_SOT"]);
+        assert_eq!(out.status.code(), Some(2), "{out:?}");
+        let err = String::from_utf8_lossy(&out.stderr);
+        assert!(
+            err.contains(&format!("{locked} is open in KiCad by someone@")),
+            "{err}"
+        );
+        assert!(texts() == before, "{locked}");
+        std::fs::remove_file(&lock).unwrap();
+    }
+    let out = fp_accept(&dir, &["U1", "--footprint", "VHRD_Test:Asym_SOT"]);
+    assert!(out.status.success(), "{out:?}");
+    let after = texts();
+    assert!(after.iter().zip(&before).all(|(a, b)| a != b));
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
 #[test]
 fn accept_references_complete_from_the_project() {
     let dir = scratch("complete");
