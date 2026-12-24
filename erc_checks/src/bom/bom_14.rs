@@ -1,6 +1,6 @@
 //! `BOM-14` Mounted part without an MPN
 
-use super::mpns;
+use super::order_codes;
 use super::written_value::is_not_fitted;
 use crate::meta::*;
 use crate::text::designators;
@@ -94,7 +94,7 @@ impl Check for Bom14 {
         &META
     }
 
-    /// Fitted parts in the BOM without an MPN, one finding per value of a class; when more than `most` of the
+    /// Fitted parts in the BOM without an MPN (a placeholder such as `TBD` is none), one finding per value of a class; when more than `most` of the
     /// passives have none, those are one finding for the board
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let view = cx.view();
@@ -105,7 +105,7 @@ impl Check for Bom14 {
             .collect();
         let mut missing: BTreeMap<(String, &str), Vec<PartId>> = BTreeMap::new();
         let mut passives: BTreeMap<(String, &str), Vec<PartId>> = BTreeMap::new();
-        for &p in bought.iter().filter(|p| mpns(view, **p).is_empty()) {
+        for &p in bought.iter().filter(|p| order_codes(view, **p).is_empty()) {
             let class = classes.get(p);
             // The value of a connector is its label (`+3V3 in`), not what to buy
             let value = if matches!(class, PartClass::Connector { .. }) {
@@ -164,6 +164,16 @@ mod tests {
             crate::testing::fingerprints(&super::Bom14, "bom-14_groups"),
             ["BOM-14:part R1|part R2", "BOM-14:part R3"]
         );
+    }
+
+    /// An MPN field that says `TBD` is no MPN: R4 is reported as before it was filled in
+    #[test]
+    fn a_placeholder_is_no_mpn() {
+        let sheet = include_str!("../../../test_schematics/sources/bom-14_groups.kicad_sch");
+        let sheet = sheet.replacen("RC0402FR-0733KL", "TBD", 1);
+        let found = crate::testing::fingerprints_of(&super::Bom14, &sheet);
+        let expected = ["BOM-14:part R1|part R2", "BOM-14:part R3", "BOM-14:part R4"];
+        assert_eq!(found, expected, "{found:?}");
     }
 
     /// Three of four passives have none: one finding, which names each of them. The IC U1 is a finding of its own.

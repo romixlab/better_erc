@@ -4,6 +4,7 @@ use super::{button_sides, net_pulls, switches, switches_resistor};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
+use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pin_name::{PinFunction, functions};
 use erc_model::{EcadPinType, NetId, PinId};
@@ -22,12 +23,30 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+/// Whether a fitted diode passes the pull of the net behind it on to `net`: up through a diode with its cathode on
+/// `net`, down through one with its anode there (a power button that pulls several enables low through diodes)
+fn pulled_through_diode(cx: &Ctx, net: NetId, up: bool) -> bool {
+    cx.conduction().edges_at(net).any(|e| {
+        let (near, far) = if up { (e.b, e.a) } else { (e.a, e.b) };
+        let behind = || net_pulls(cx, far);
+        e.element == Element::Diode
+            && near == net
+            && cx.fitted(e.part)
+            && if up {
+                behind().pulled_up()
+            } else {
+                !behind().down.is_empty()
+            }
+    })
+}
+
 impl Check for Io8 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
-    /// A switch to a rail or ground with no fitted pull to the other level on its signal side, and an
+    /// A switch to a rail or ground with no fitted pull to the other level on its signal side, also none behind a
+    /// diode ([`pulled_through_diode`]), and an
     /// open-drain output (pin type) that is no interrupt, fault or power-good flag (IO-15) and no I2C line
     /// (I2C-1) on a net with an MCU pin and no pull-up: the firmware must enable an internal pull. A controller's
     /// own open-drain pin that reaches no logic input needs no pull ([`switches_resistor`]). Errata that
@@ -44,7 +63,7 @@ impl Check for Io8 {
             for net in signals {
                 let p = net_pulls(cx, net);
                 let opposite = if to_ground { &p.up } else { &p.down };
-                if !opposite.is_empty() {
+                if !opposite.is_empty() || pulled_through_diode(cx, net, to_ground) {
                     continue;
                 }
                 let (pull, level) = if to_ground {
@@ -130,6 +149,13 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    /// Quiet: SW1, pulled up through D1. D2 of SW2 is the other way round and holds nothing up
+    #[test]
+    fn pull_up_behind_a_diode() {
+        let found = crate::testing::fingerprints(&super::Io8, "io-8_pull_behind_diode");
+        assert_eq!(found, ["IO-8:net /KEY_B|part SW2"], "{found:?}");
     }
 
     #[test]
