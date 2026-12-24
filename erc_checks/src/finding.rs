@@ -371,6 +371,16 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
         self
     }
 
+    /// A part of the context's board, which is one of several linked: a subject under the name the joined boards give
+    /// it (`sensor/J1`)
+    pub(crate) fn linked_part(mut self, part: erc_model::PartId) -> Self {
+        let id = self.cx.board_id;
+        self.items.push(part_ref(self.cx.design, (id, part)));
+        let at = locations(self.cx.board(), Subject::Part(id, part));
+        self.locations.extend(at);
+        self
+    }
+
     /// A drawn item of a sheet's scene: [`FindingBuilder::item`] by its name, told apart from another of the same
     /// name (two labels `SDA` on one sheet) by its file UUID
     pub fn scene_item(self, sheet: Subject, item: &erc_analysis::scene::Item) -> Self {
@@ -624,6 +634,18 @@ pub fn subject_ref(board: &Board, s: Subject) -> SubjectRef {
         subject: s,
         kind: kind.to_string(),
         name,
+    }
+}
+
+/// A part of any board of a linked design, named as the joined boards name it (`J1`, `sensor/J1`)
+pub(crate) fn part_ref(
+    design: &erc_model::Design,
+    part: (erc_model::BoardId, erc_model::PartId),
+) -> SubjectRef {
+    SubjectRef {
+        subject: Subject::Part(part.0, part.1),
+        kind: "part".to_owned(),
+        name: crate::link::name_of(design, part),
     }
 }
 

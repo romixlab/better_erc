@@ -219,16 +219,11 @@ fn claimed(cx: &Ctx, part: PartId) -> Option<Claim> {
     let b = cx.board();
     let p = b.part(part);
     let host = cx.board_id.index() == 0;
-    if host
-        && cx
-            .config()
-            .parts
-            .get(&p.designator)
-            .is_some_and(|s| !s.pins.is_empty())
-    {
+    let settings = cx.config().part_settings(b, host, &p.designator);
+    if settings.is_some_and(|s| !s.pins.is_empty()) {
         return None;
     }
-    if let Some((text, origin)) = named(p, cx.config(), host) {
+    if let Some((text, origin)) = named(b, host, p, cx.config()) {
         let spec = Spec::parse(&text)?;
         let standard = BY_ENTRY.iter().copied().find(|s| s.entry == spec.name)?;
         return Some(Claim {

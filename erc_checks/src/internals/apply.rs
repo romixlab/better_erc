@@ -5,9 +5,10 @@
 use super::def::PinDef;
 use super::{FIELD, InternalsDef, Spec, builtin};
 use crate::ctx::Config;
+use crate::project_file::nets::toml_key;
 use erc_model::{
-    Board, Design, EcadPinType, Fact, Facts, Internals, Join, PartId, PinId, PinRole, Provenance,
-    RoleKind,
+    Board, Design, EcadPinType, Fact, Facts, Internals, Join, Part, PartId, PinId, PinRole,
+    Provenance, RoleKind,
 };
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
@@ -40,38 +41,27 @@ fn lookup<'c>(config: &'c Config, name: &str) -> Option<&'c InternalsDef> {
 /// when some part names internals or the project file sets pin roles.
 pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<String>) {
     let mut notes = Vec::new();
-    // The project file's parts are the host's: a linked board has its own project file (NET-13)
-    let host = &design.boards[..design.boards.len().min(1)];
     for (designator, s) in &config.parts {
-        let found: Vec<&Board> = host
-            .iter()
-            .filter(|b| b.part_by_designator(designator).is_some())
-            .collect();
-        if found.is_empty() {
-            notes.push(format!(
-                "project file parts.{designator}: no board has a part {designator}"
-            ));
-        }
-        for b in found {
-            let Some(part) = b.part_by_designator(designator).map(|p| b.part(p)) else {
-                continue;
-            };
-            for (key, was) in [("value", &s.value), ("footprint", &s.footprint)] {
-                let field = if key == "value" { "Value" } else { "Footprint" };
-                let now = part.field(field).unwrap_or("");
-                if let Some(was) = was
-                    && was != now
-                {
-                    notes.push(format!(
-                        "project file parts.{designator}.{key}: {designator} is now {now:?}, not {was:?}: check that its pin roles still fit"
-                    ));
-                }
+        let table = format!("project file parts.{}", toml_key(designator));
+        let Some(part) = part_named(design, designator) else {
+            notes.push(format!("{table}: no board has a part {designator}"));
+            continue;
+        };
+        for (key, was) in [("value", &s.value), ("footprint", &s.footprint)] {
+            let field = if key == "value" { "Value" } else { "Footprint" };
+            let now = part.field(field).unwrap_or("");
+            if let Some(was) = was
+                && was != now
+            {
+                notes.push(format!(
+                    "{table}.{key}: {designator} is now {now:?}, not {was:?}: check that its pin roles still fit"
+                ));
             }
         }
     }
     let wanted = |bi: usize, b: &Board| {
         b.parts.iter().any(|p| {
-            p.field(FIELD).is_some() || (bi == 0 && config.parts.contains_key(&p.designator))
+            p.field(FIELD).is_some() || config.part_settings(b, bi == 0, &p.designator).is_some()
         })
     };
     if !design
@@ -89,6 +79,16 @@ pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<S
         }
     }
     (Cow::Owned(out), notes)
+}
+
+/// The part a `[parts.REF]` key means: the host's `J5`, or `adapter/J1` of the linked board `adapter`
+fn part_named<'d>(design: &'d Design, key: &str) -> Option<&'d Part> {
+    let (host, linked) = design.boards.split_first()?;
+    let on = |b: &'d Board, designator: &str| b.part_by_designator(designator).map(|p| b.part(p));
+    on(host, key).or_else(|| {
+        let (name, designator) = key.rsplit_once('/')?;
+        on(linked.iter().find(|b| b.name == name)?, designator)
+    })
 }
 
 /// The facts collected for one board
@@ -117,16 +117,16 @@ impl Collect {
     }
 }
 
-/// Fills one board's internals; the project file's `[parts.REF]` only on the host
-fn fill(b: &mut Board, config: &Config, host: bool, notes: &mut Vec<String>) {
+/// Fills one board's internals
+fn fill(b: &mut Board, config: &Config, is_host: bool, notes: &mut Vec<String>) {
     let file = config.file.clone().unwrap_or_default();
     let mut c = Collect::default();
     let mut headers: BTreeMap<(String, String), PartId> = BTreeMap::new();
     for (i, part) in b.parts.iter().enumerate() {
         let id = PartId::from_index(i);
-        let own = host.then(|| config.parts.get(&part.designator)).flatten();
+        let own = config.part_settings(b, is_host, &part.designator);
         // An entry's roles rank as internals wherever the name came from, under the project file's own pin roles
-        if let Some((text, origin)) = super::named(part, config, host) {
+        if let Some((text, origin)) = super::named(b, is_host, part, config) {
             let Some(spec) = Spec::parse(&text) else {
                 notes.push(format!(
                     "{origin}: {text:?} is not name[@instance][:header], ignored"
@@ -199,6 +199,8 @@ fn fill(b: &mut Board, config: &Config, host: bool, notes: &mut Vec<String>) {
             }
         }
         if let Some(own) = own {
+            let name = erc_model::system::designator(&b.name, is_host, &part.designator);
+            let table = format!("parts.{}.pins", toml_key(&name));
             for (number, pd) in &own.pins {
                 let mut found = false;
                 for pin in part
@@ -209,14 +211,13 @@ fn fill(b: &mut Board, config: &Config, host: bool, notes: &mut Vec<String>) {
                     found = true;
                     let source = Provenance::ProjectFile {
                         file: file.clone(),
-                        key: format!("parts.{}.pins.\"{number}\"", part.designator),
+                        key: format!("{table}.\"{number}\""),
                     };
                     c.add(*pin, pd, &part.designator, Fact::new((), source));
                 }
                 if !found {
                     notes.push(format!(
-                        "project file parts.{}.pins.\"{number}\": {} has no pin {number}",
-                        part.designator, part.designator
+                        "project file {table}.\"{number}\": {name} has no pin {number}"
                     ));
                 }
             }

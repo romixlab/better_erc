@@ -65,11 +65,18 @@ impl<'c> Patterns<'c> {
     }
 }
 
-/// The table of `[parts.REF.functions]`, which speaks of the host board alone
-fn by_reference<'c>(config: &'c Config, designator: &str) -> Option<Table<'c>> {
-    let pins = &config.parts.get(designator)?.functions;
+/// The table of `[parts.REF.functions]` for a part of `board`
+fn by_reference<'c>(
+    config: &'c Config,
+    board: &Board,
+    is_host: bool,
+    designator: &str,
+) -> Option<Table<'c>> {
+    let stated = config.part_settings(board, is_host, designator)?;
+    let pins = &stated.functions;
+    let name = erc_model::system::designator(&board.name, is_host, designator);
     (!pins.is_empty()).then(|| Table {
-        key: format!("parts.{}.functions", toml_key(designator)),
+        key: format!("parts.{}.functions", toml_key(&name)),
         rank: usize::MAX,
         pins,
     })
@@ -187,7 +194,7 @@ pub fn misfits(design: &Design, config: &Config) -> Vec<Misfit> {
     if let Some(host) = design.boards.first() {
         for designator in config.parts.keys() {
             if let (Some(table), Some(part)) = (
-                by_reference(config, designator),
+                by_reference(config, host, true, designator),
                 host.part_by_designator(designator),
             ) {
                 unknown_pins(&table, &[(host, part)], &mut out);
@@ -197,9 +204,7 @@ pub fn misfits(design: &Design, config: &Config) -> Vec<Misfit> {
     let mut matched: BTreeMap<String, Vec<(&Board, PartId)>> = BTreeMap::new();
     for (i, board) in design.boards.iter().enumerate() {
         for part in board.view(None).components() {
-            let own = (i == 0)
-                .then(|| by_reference(config, &board.part(part).designator))
-                .flatten();
+            let own = by_reference(config, board, i == 0, &board.part(part).designator);
             for variant in variants(board) {
                 let mut tables: Vec<&Table> = patterns.matching(board, variant, part).collect();
                 for table in &tables {
@@ -242,9 +247,7 @@ pub fn apply<'d>(
         let variant = variant.and_then(|v| board.variant_by_name(v));
         let mut found = BTreeMap::new();
         for part in board.view(variant).components() {
-            let own = (i == 0)
-                .then(|| by_reference(config, &board.part(part).designator))
-                .flatten();
+            let own = by_reference(config, board, i == 0, &board.part(part).designator);
             let mut tables: Vec<&Table> = patterns.matching(board, variant, part).collect();
             unused.retain(|key| tables.iter().all(|t| t.key != *key));
             tables.extend(&own);

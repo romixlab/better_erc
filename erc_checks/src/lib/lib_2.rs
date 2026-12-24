@@ -85,7 +85,7 @@ fn stated(cx: &Ctx, part: PartId) -> Option<Pinout> {
         return None;
     }
     let host = cx.board_id.index() == 0;
-    let entry = named(b.part(part), cx.config(), host).and_then(|(text, _)| Spec::parse(&text));
+    let entry = named(b, host, b.part(part), cx.config()).and_then(|(text, _)| Spec::parse(&text));
     if entry
         .as_ref()
         .is_some_and(|spec| DEBUG_HEADERS.contains(&spec.name.as_str()))

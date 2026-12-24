@@ -336,6 +336,16 @@ impl ProjectFile {
                 _ => r.unknown(key),
             }
         }
+        if let Some((part, boards)) = crate::link::circle(&config) {
+            let path = format!("parts.{}.internals", toml_key(part));
+            let boards = boards.join(" to ");
+            return Err(r.err(
+                &path,
+                format!(
+                    "the linked boards go round in a circle, {boards}: take one of these links out"
+                ),
+            ));
+        }
         Ok(ProjectFile {
             file: file.to_owned(),
             seen: Seen::file(file, text),

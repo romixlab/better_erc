@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Compare page: linked boards, findings new and gone, and moved pins as one row (VIEW-50).
 - The Sheets page marks what is new, changed or gone since the revision chosen on the Compare page (VIEW-56).
 - A state of the product is a set of switches: linked boards detached, sources absent, supplies off, in any combination (NET-29).
+- A linked board links on from its own connector, to any depth; a circle of links is an error (NET-31).
 - `berc states` lists the switches and states of a product, and adds, changes and removes states (NET-29).
 - `berc check --state` and `berc calc --state` take a state by name or its switches (NET-29).
 - `SEQ-10`: names the switches that no listed state changes, with the rails they take down and the command.

@@ -581,7 +581,7 @@ fn add_orientations(
                 .collect();
             let cx = system_context(&sys, LinkedBoards::attached(design), opts);
             let turned = flat_pass(checks, &sys, &cx, design, &mut scratch, &mut Vec::new());
-            let host = &design.board(link.a.0).part(link.a.1).designator;
+            let host = crate::link::name_of(design, link.a);
             let name = link.orientation_name(o).unwrap_or_default();
             for (id, findings, micros) in turned {
                 let Some(slot) = found.iter_mut().find(|(i, _, _)| *i == id) else {
@@ -591,10 +591,7 @@ fn add_orientations(
                 for mut f in findings {
                     if seen.insert(key(id, &f)) {
                         f.message = format!("{} ({host}: {name})", f.message);
-                        let part = crate::finding::subject_ref(
-                            design.board(link.a.0),
-                            erc_model::Subject::Part(link.a.0, link.a.1),
-                        );
+                        let part = crate::finding::part_ref(design, link.a);
                         if !f.subjects.iter().chain(&f.related).any(|s| *s == part) {
                             f.related.push(part);
                         }

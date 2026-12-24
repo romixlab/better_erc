@@ -97,6 +97,21 @@ pub struct Config {
 }
 
 impl Config {
+    /// What the project states about a part: `[parts.J5]` for the host's, `[parts."adapter/J1"]` for one of the linked
+    /// board `adapter` (NET-31)
+    pub fn part_settings(
+        &self,
+        board: &Board,
+        is_host: bool,
+        designator: &str,
+    ) -> Option<&crate::internals::PartSettings> {
+        if is_host || self.parts.is_empty() {
+            return self.parts.get(designator);
+        }
+        let name = erc_model::system::designator(&board.name, false, designator);
+        self.parts.get(&name)
+    }
+
     /// Whether the project sets `key`: a section (`nets`, `connectors`, `intent`), an entry (`nets.+3V3`,
     /// `connectors.J1`), its fact (`nets.+3V3.voltage`, `intent.ambient`), or that fact of any entry
     /// (`nets.voltage`, `connectors.cable_length`)

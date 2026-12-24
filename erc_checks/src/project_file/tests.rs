@@ -415,6 +415,25 @@ cable = { type = "opposite-side", contacts = ["top", "top"], sides = ["top", "bo
 }
 
 #[test]
+fn linked_boards_in_a_circle_are_refused() {
+    let boards = "[internals.a]\nproject = \"a\"\n[internals.b]\nproject = \"b\"\n";
+    let circle = format!(
+        "{boards}[parts.J1]\ninternals = \"a:J1\"\n[parts.\"a/J2\"]\ninternals = \"b@X:J1\"\n[parts.\"b@X/J2\"]\ninternals = \"a:J3\"\n"
+    );
+    assert_eq!(
+        err(&circle),
+        "b.berc.toml: parts.\"b@X/J2\".internals: the linked boards go round in a circle, a to b@X to a: take one of these links out"
+    );
+    let own = format!("{boards}[parts.\"a/J2\"]\ninternals = \"a:J1\"\n");
+    assert!(err(&own).contains("a to a"), "{}", err(&own));
+    // Two ways to one board, and a chain through another instance, are none
+    let two_ways = format!(
+        "{boards}[parts.J1]\ninternals = \"a@1:J1\"\n[parts.J2]\ninternals = \"a@2:J1\"\n[parts.\"a@1/J2\"]\ninternals = \"b@X:J1\"\n[parts.\"a@2/J2\"]\ninternals = \"b@X:J2\"\n[parts.\"b@X/J3\"]\ninternals = \"a@3:J1\"\n"
+    );
+    ProjectFile::parse("b.berc.toml", &two_ways).unwrap();
+}
+
+#[test]
 fn position_links() {
     use crate::needles::{Origin, PositionDef};
     use erc_model::layout::Side;

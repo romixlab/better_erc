@@ -231,3 +231,170 @@ fn a_subject_that_links_the_board_gets_the_marker() {
         assert_eq!(whats, [format!("linked board mezz through {designator}")]);
     }
 }
+
+const FIXTURE: &str = "short-5_fixture_short";
+
+/// The design of [`FIXTURE`] and its config with these `[parts]` naming internals: `dut` has the connectors J1 and J2,
+/// `probe` has J1
+fn onward(internals: &[(&str, &str)]) -> (Design, Config) {
+    let mut config = with_project(FIXTURE).config;
+    config.parts.clear();
+    for (part, text) in internals {
+        let settings = PartSettings {
+            internals: Some((*text).to_owned()),
+            ..PartSettings::default()
+        };
+        config.parts.insert((*part).to_owned(), settings);
+    }
+    (design(FIXTURE), config)
+}
+
+/// The links as `near part - far part`
+fn ends(linked: &Design) -> Vec<String> {
+    let links = linked.links.iter();
+    links
+        .map(|l| format!("{} - {}", name_of(linked, l.a), name_of(linked, l.b)))
+        .collect()
+}
+
+#[test]
+fn two_adapters_that_name_one_instance_hold_one_board() {
+    let (design, config) = onward(&[
+        ("J1", "probe@A:J1"),
+        ("J2", "probe@B:J1"),
+        ("probe@A/R1", "dut@X:J1"),
+        ("probe@B/R1", "dut@X:J2"),
+    ]);
+    let (linked, notes) = apply(&design, &config);
+    assert!(notes.is_empty(), "{notes:?}");
+    let names: Vec<&str> = linked.boards.iter().map(|b| b.name.as_str()).collect();
+    assert_eq!(names, [FIXTURE, "probe@A", "probe@B", "dut@X"]);
+    assert_eq!(
+        ends(&linked),
+        [
+            "J1 - probe@A/J1",
+            "J2 - probe@B/J1",
+            "probe@A/R1 - dut@X/J1",
+            "probe@B/R1 - dut@X/J2",
+        ]
+    );
+    // The board goes only when no adapter holds it
+    let gone = |names: &[&str]| -> Vec<&str> {
+        let ids = erc_model::system::gone_with(&linked, &names.iter().copied().collect());
+        ids.iter().map(|b| linked.board(*b).name.as_str()).collect()
+    };
+    assert_eq!(gone(&["probe@A"]), ["probe@A"]);
+    assert_eq!(gone(&["dut@X"]), ["dut@X"]);
+    assert_eq!(
+        gone(&["probe@A", "probe@B"]),
+        ["probe@A", "probe@B", "dut@X"]
+    );
+}
+
+#[test]
+fn a_chain_goes_on_board_by_board() {
+    let (design, config) = onward(&[
+        ("J1", "dut@A:J1"),
+        ("J2", "probe@Z:J1"),
+        ("dut@A/J2", "dut@B:J1"),
+        ("dut@B/J2", "probe:J1"),
+    ]);
+    let (linked, notes) = apply(&design, &config);
+    assert!(notes.is_empty(), "{notes:?}");
+    assert_eq!(
+        ends(&linked),
+        [
+            "J1 - dut@A/J1",
+            "J2 - probe@Z/J1",
+            "dut@A/J2 - dut@B/J1",
+            "dut@B/J2 - probe/J1",
+        ]
+    );
+}
+
+#[test]
+fn a_header_named_twice_through_two_boards_says_how_to_name_one() {
+    let (design, config) = onward(&[
+        ("J1", "probe@A:J1"),
+        ("J2", "probe@B:J1"),
+        ("probe@A/R1", "dut:J1"),
+        ("probe@B/R1", "dut:J1"),
+    ]);
+    let (linked, notes) = apply(&design, &config);
+    assert_eq!(linked.links.len(), 3);
+    assert_eq!(
+        notes,
+        [
+            "project file parts.\"probe@B/R1\".internals: probe@A/R1 is also dut:J1; name the instances (dut@A:J1, dut@B:J1), not linked"
+        ]
+    );
+}
+
+/// The `Internals` field of a linked board's part speaks of that board's own project
+#[test]
+fn a_field_on_a_linked_board_links_nothing() {
+    let (design, mut config) = onward(&[("J1", "dut:J1"), ("J2", "")]);
+    config.parts.remove("J2");
+    let dut = config.linked.get_mut("dut").expect("in the case");
+    let mut board = Board::clone(dut.board.as_ref().expect("was read"));
+    let j2 = board.part_by_designator("J2").expect("in the case");
+    let field = design.boards[0]
+        .part_by_designator("J2")
+        .map(|p| design.boards[0].part(p).fields.clone())
+        .expect("names probe:J1");
+    board.parts[j2.index()].fields = field;
+    dut.board = Some(Arc::new(board));
+    let (linked, notes) = apply(&design, &config);
+    assert!(notes.is_empty(), "{notes:?}");
+    assert_eq!(ends(&linked), ["J1 - dut/J1", "J2 - probe/J1"]);
+}
+
+/// The report of a check on the fixture whose dut links on from J2
+fn behind_the_dut(id: &str, settings: PartSettings) -> crate::Report {
+    let mut opts = with_project(FIXTURE);
+    opts.config.parts.insert("dut/J2".to_owned(), settings);
+    report_with(registered(id), FIXTURE, &opts)
+}
+
+#[test]
+fn a_clash_behind_a_linked_board_names_the_connector_and_its_table() {
+    let probe = |map| PartSettings {
+        internals: Some("probe@B:J1".to_owned()),
+        map,
+        ..PartSettings::default()
+    };
+    let report = behind_the_dut("CONN-13", probe(None));
+    let found = report
+        .findings
+        .iter()
+        .find(|f| f.fingerprint == "CONN-13:part dut/J2")
+        .unwrap_or_else(|| panic!("{:#?}", report.findings));
+    assert!(
+        found.message.starts_with("dut/J2 mates probe@B/J1: "),
+        "{}",
+        found.message
+    );
+    assert_eq!(found.board, "dut");
+    let whats: Vec<&str> = found.locations.iter().map(|l| l.what.as_str()).collect();
+    assert!(whats.contains(&"linked board dut through J1"), "{whats:?}");
+    assert!(
+        whats.contains(&"linked board probe@B through J1"),
+        "{whats:?}"
+    );
+}
+
+#[test]
+fn roles_and_facts_reach_the_parts_of_a_linked_board() {
+    let (design, mut config) = onward(&[("J1", "dut:J1"), ("dut/J2", "pc-fan-4pin")]);
+    config
+        .parts
+        .insert("dut/J77".to_owned(), PartSettings::default());
+    let (linked, _) = apply(&design, &config);
+    let (filled, notes) = crate::internals::apply(&linked, &config);
+    let dut = filled.boards.iter().find(|b| b.name == "dut");
+    assert!(!dut.expect("linked").internals.roles.is_empty());
+    assert_eq!(
+        notes,
+        ["project file parts.\"dut/J77\": no board has a part dut/J77"]
+    );
+}

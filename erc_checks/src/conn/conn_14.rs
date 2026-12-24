@@ -32,20 +32,15 @@ impl Check for Conn14 {
         let boards = Boards::new(cx);
         let mut out = Vec::new();
         for link in &cx.design.links {
-            let host = cx.board().part(link.a.1);
-            let Some(cable) = cx
-                .config()
-                .parts
-                .get(&host.designator)
-                .and_then(|s| s.cable.as_ref())
-            else {
+            let Some(cable) = boards.settings(link).and_then(|s| s.cable.as_ref()) else {
                 continue;
             };
             let m = mating(&boards, link, 0);
             if m.clashes.is_empty() {
                 continue;
             }
-            let order = cable.order(cx.board(), link.a.1, cx.design.board(link.b.0), link.b.1);
+            let near = cx.design.board(link.a.0);
+            let order = cable.order(near, link.a.1, cx.design.board(link.b.0), link.b.1);
             let (a, b) = (boards.end(link.a), boards.end(link.b));
             let other = mating(
                 &boards,
@@ -59,12 +54,11 @@ impl Check for Conn14 {
                 },
                 0,
             );
-            let last = cx
-                .board()
+            let last = near
                 .part(link.a.1)
                 .pins
                 .iter()
-                .filter_map(|p| cx.board().pin(*p).number.parse::<u32>().ok())
+                .filter_map(|p| near.pin(*p).number.parse::<u32>().ok())
                 .max()
                 .unwrap_or(1);
             let mut message = format!(
@@ -77,19 +71,14 @@ impl Check for Conn14 {
             if other.clashes.is_empty() && other.agreeing > 0 {
                 message.push_str("; in the other order no pins clash");
             }
-            let finding = cx
-                .finding(&META)
-                .part(link.a.1)
-                .message(message)
-                .fix(format!(
-                    "each of these turns the pin order: {}, the other contact side on one connector, one connector on the other side of its board; write the cable into both schematics and the BOM",
-                    match cable.other_kind() {
-                        CableKind::SameSide => "a same-side cable",
-                        CableKind::OppositeSide => "an opposite-side cable",
-                    }
-                ))
-                .build();
-            out.push(boards.relate_far(finding, link));
+            let fix = format!(
+                "each of these turns the pin order: {}, the other contact side on one connector, one connector on the other side of its board; write the cable into both schematics and the BOM",
+                match cable.other_kind() {
+                    CableKind::SameSide => "a same-side cable",
+                    CableKind::OppositeSide => "an opposite-side cable",
+                }
+            );
+            out.push(boards.finding(&META, link, message, fix));
         }
         out
     }
