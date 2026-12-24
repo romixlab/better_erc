@@ -4,6 +4,7 @@ use crate::io::{pulled_inside, switches_resistor};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
+use erc_analysis::pin_name::functions;
 use erc_model::part_data::PullSide;
 use erc_model::{EcadPinType, NetId, PartClass, PinId};
 use std::collections::BTreeSet;
@@ -65,18 +66,37 @@ fn pulled(cx: &Ctx, start: NetId, hops: usize, target: &dyn Fn(NetId) -> bool) -
     false
 }
 
+/// Whether an output typed open emitter is a flag by its name (power good, fault, interrupt). Such an output pulls
+/// low: the type stands for open drain in the symbol.
+fn is_open_drain_flag(cx: &Ctx, pin: PinId) -> bool {
+    let p = cx.board().pin(pin);
+    p.etype.get() == Some(&EcadPinType::OpenEmitter)
+        && functions(p.function_text())
+            .iter()
+            .any(|f| f.function.is_flag())
+}
+
+/// Whether a part has no use for a logic level on its pins: a test point, or a coil that is the load of the output
+fn reads_no_level(class: PartClass) -> bool {
+    matches!(
+        class,
+        PartClass::TestPoint | PartClass::Relay | PartClass::Motor | PartClass::Solenoid
+    )
+}
+
 impl Check for Logic7 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
     /// Signal nets whose output-capable pins on fitted parts are all open collector (open drain) or all open emitter
-    /// (KiCad pin types), with a pin of another part to receive, and no resistor (or LED and resistor) up to a rail for
+    /// (KiCad pin types), with a pin of another part to receive (no test point and no coil, [`reads_no_level`]), and no resistor (or LED and resistor) up to a rail for
     /// open collectors, down to ground for open emitters. A bidirectional pin is not counted as a driver: its
     /// direction (and internal pull) needs pin roles (`NET-7`). A controller's open-drain pin that reaches no logic
     /// input switches a resistor or leaves the board, and is left out ([`switches_resistor`]). Part internals
     /// (CFG-11) type a connector's pins (a fan's tach is open collector). A pull inside a part on the net counts
-    /// ([`pulled_inside`]: a hub's over-current input, a fan's PWM input).
+    /// ([`pulled_inside`]: a hub's over-current input, a fan's PWM input). A flag typed open emitter is judged as open
+    /// drain ([`is_open_drain_flag`]).
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -90,10 +110,18 @@ impl Check for Logic7 {
                 .filter(|p| cx.fitted(b.pin(*p).part))
                 .collect();
             let ty = |p: &PinId| b.pin(*p).etype.get().copied();
-            let of = |t: EcadPinType| -> Vec<PinId> {
-                pins.iter().copied().filter(|p| ty(p) == Some(t)).collect()
-            };
-            let (oc, oe) = (of(EcadPinType::OpenCollector), of(EcadPinType::OpenEmitter));
+            let (oc, oe): (Vec<PinId>, Vec<PinId>) = pins
+                .iter()
+                .copied()
+                .filter(|p| {
+                    matches!(
+                        ty(p),
+                        Some(EcadPinType::OpenCollector | EcadPinType::OpenEmitter)
+                    )
+                })
+                .partition(|p| {
+                    ty(p) == Some(EcadPinType::OpenCollector) || is_open_drain_flag(cx, *p)
+                });
             let push_pull = pins.iter().any(|p| {
                 matches!(
                     ty(p),
@@ -109,9 +137,10 @@ impl Check for Logic7 {
                 (oc, true)
             };
             let driver_parts: BTreeSet<_> = drivers.iter().map(|p| b.pin(*p).part).collect();
-            let receivers = pins
-                .iter()
-                .any(|p| !driver_parts.contains(&b.pin(*p).part) && !drivers.contains(p));
+            let receivers = pins.iter().any(|p| {
+                let part = b.pin(*p).part;
+                !driver_parts.contains(&part) && !reads_no_level(cx.classes().get(part))
+            });
             if !receivers || switches_resistor(cx, n, &drivers) {
                 continue;
             }
@@ -195,6 +224,22 @@ mod tests {
                 "LOGIC-7:net /TACH1|part J1",
                 "LOGIC-7:net /TACH2|part J2",
                 "LOGIC-7:net /TACH4|part J4"
+            ],
+            "{found:?}"
+        );
+    }
+
+    /// PG typed open emitter: U1's with a pull-up, U2's without. U3 switches the coil of K1 and drives an input of U5
+    /// that nothing pulls up. U4's open-emitter output has a pull-up where it needs a pull-down.
+    #[test]
+    fn flags_typed_open_emitter_and_coils() {
+        let found = crate::testing::fingerprints(&super::Logic7, "logic-7_flags_and_coils");
+        assert_eq!(
+            found,
+            [
+                "LOGIC-7:net /LEVEL|part U4",
+                "LOGIC-7:net /PG_B|part U2",
+                "LOGIC-7:net /SENSE|part U3"
             ],
             "{found:?}"
         );
