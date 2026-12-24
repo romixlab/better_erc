@@ -933,11 +933,14 @@ fn on_each_board(meta: &crate::meta::CheckMeta) -> bool {
 }
 
 /// Whether a check judges the product as it is drawn and probed, with every board attached: a net that ends at the
-/// connector of a detached board is no drawing fault, and test points are for the whole product (NET-29). All other
-/// checks run with boards detached too, those of connectors as well: a line may lose its protection with a board.
+/// connector of a detached board is no drawing fault, and test points, debug headers and LEDs are for the whole product (NET-29). All
+/// other checks run with boards detached too, those of connectors as well: a line may lose its protection with a
+/// board, and a debug input its pull.
 fn on_the_whole(meta: &crate::meta::CheckMeta) -> bool {
-    const CATEGORIES: [&str; 2] = ["WIRE", "TEST"];
-    CATEGORIES.contains(&meta.category)
+    const CATEGORIES: [&str; 3] = ["WIRE", "TEST", "DBG"];
+    // The DBG checks on floating inputs: noise clocks the port once the pull has left with its board
+    const FLOATING_INPUTS: [&str; 2] = ["DBG-21", "DBG-22"];
+    CATEGORIES.contains(&meta.category) && !FLOATING_INPUTS.contains(&meta.id)
 }
 
 /// Whether a check reads the links between boards themselves, and so runs once on the boards as linked, never on
