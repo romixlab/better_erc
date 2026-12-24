@@ -6,7 +6,7 @@ use crate::Ctx;
 use crate::meta::CheckMeta;
 use erc_analysis::conduction::Element;
 use erc_analysis::feed::{Link, LinkKind, SourceKind};
-use erc_analysis::passive_role::PassiveRole;
+use erc_analysis::graph::{net_pins, part_nets};
 use erc_analysis::pins::PinUse;
 use erc_model::{NetId, PartClass, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
@@ -98,7 +98,7 @@ fn from_rails(cx: &Ctx) -> Vec<(NetId, Vec<PartId>)> {
         .collect()
 }
 
-/// The nets on a supply a fitted chip makes itself, and those of its flying capacitors
+/// The nets on a supply a fitted chip makes itself
 fn made_inside(cx: &Ctx) -> Vec<(NetId, Vec<PartId>)> {
     let b = cx.board();
     let internal = cx.view().fitted_components().flat_map(|part| {
@@ -108,21 +108,7 @@ fn made_inside(cx: &Ctx) -> Vec<(NetId, Vec<PartId>)> {
             .map(move |net| (net, vec![part]))
     });
     internal
-        .chain(flying_nets(cx).into_iter().map(|net| (net, Vec::new())))
         .filter(|(net, _)| !cx.power().is_ground(*net))
-        .collect()
-}
-
-/// The nets of the fitted flying capacitors of charge pumps: some symbols type the pins as power inputs, yet the
-/// nets are no rails
-pub(crate) fn flying_nets(cx: &Ctx) -> BTreeSet<NetId> {
-    let b = cx.board();
-    cx.passive_roles()
-        .with_role(PassiveRole::FlyingCap)
-        .filter(|(part, _)| cx.fitted(*part))
-        .flat_map(|(_, f)| [f.value.pins.0, f.value.pins.1])
-        .filter_map(|p| b.pin(p).net)
-        .filter(|n| !cx.power().is_ground(*n))
         .collect()
 }
 
@@ -260,11 +246,17 @@ fn fed_by_another(cx: &Ctx, pass: &dyn Fn(&Link) -> bool, p: &Passage) -> bool {
 /// The panel supplies (`VCC`) that display controllers pump up from a fed `VBAT` with their flying capacitors fitted:
 /// the pin then needs a capacitor only (SSD1306, "charge pump regulator")
 fn pumped(cx: &Ctx, fed: &Reached) -> Vec<(NetId, Vec<PartId>)> {
+    let b = cx.board();
+    let flying = &cx.power().flying_nodes;
     let pumps: BTreeSet<PartId> = cx
-        .passive_roles()
-        .with_role(PassiveRole::FlyingCap)
-        .filter(|(part, _)| cx.fitted(*part))
-        .filter_map(|(_, f)| f.value.part)
+        .view()
+        .fitted_components()
+        .filter(|part| cx.classes().get(*part).is_capacitor())
+        .map(|part| part_nets(b, part))
+        .filter(|nets| nets.len() == 2 && nets.is_subset(flying))
+        .flatten()
+        .flat_map(|net| net_pins(b, net).map(move |p| b.pin(p).part))
+        .filter(|part| cx.fitted(*part) && !cx.classes().get(*part).is_capacitor())
         .collect();
     pumps
         .into_iter()
