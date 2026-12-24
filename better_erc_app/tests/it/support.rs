@@ -128,14 +128,28 @@ pub fn app(options: AppOptions) -> Harness<'static, BetterErcApp> {
 
 /// Waits for the loads, then draws until nothing changes
 pub fn settle(h: &mut Harness<'static, BetterErcApp>) {
+    settle_within(h, PATIENCE);
+}
+
+/// [`settle`], and how long the drawing may take to come to rest. A thread that still works, such as the write of an
+/// edit, can start a load after the wait for the loads. Each of its events asks for a frame, more of them than one
+/// `run` takes, so the waits start again.
+fn settle_within(h: &mut Harness<'static, BetterErcApp>, patience: Duration) {
     let session = h.state().session().clone();
-    assert!(session.workspace().wait_idle(PATIENCE), "a load hangs");
-    // An answer can lead to the next question: a table's selection to the inspector's
-    for _ in 0..3 {
-        h.run_steps(2);
-        assert!(session.wait_answers(PATIENCE), "a query hangs");
+    let start = Instant::now();
+    loop {
+        assert!(session.workspace().wait_idle(PATIENCE), "a load hangs");
+        // An answer can lead to the next question: a table's selection to the inspector's
+        for _ in 0..3 {
+            h.run_steps(2);
+            assert!(session.wait_answers(PATIENCE), "a query hangs");
+        }
+        let Err(why) = h.try_run() else { return };
+        assert!(
+            start.elapsed() < patience,
+            "the drawing does not come to rest: {why}"
+        );
     }
-    h.run();
 }
 
 /// Draws until `is_done`, for what a thread does that [`settle`] does not wait for: the write of an edit
@@ -148,7 +162,7 @@ pub fn settle_until(
     while !is_done(h) {
         assert!(start.elapsed() < PATIENCE, "{what} does not happen");
         std::thread::sleep(Duration::from_millis(5));
-        // Not `settle`: the thread asks for frames when it ends, so the drawing need not come to rest yet
+        // Not `settle`: it waits for the drawing to rest, and `is_done` may hold before
         h.run_steps(2);
     }
     settle(h);
@@ -210,4 +224,31 @@ pub fn wrong_icons(h: &mut Harness<'static, BetterErcApp>) -> BTreeSet<String> {
     }
     h.step();
     wrong
+}
+
+/// Asks for a frame after each of the next `count`
+fn ask_for_frames(h: &Harness<'static, BetterErcApp>, count: u64) {
+    let last = h.ctx.cumulative_pass_nr().saturating_add(count);
+    let ask = move |ui: &mut egui::Ui| {
+        if ui.ctx().cumulative_pass_nr() < last {
+            ui.ctx().request_repaint();
+        }
+    };
+    h.ctx.on_end_pass("ask for frames", Arc::new(ask));
+}
+
+#[test]
+fn settle_goes_on_while_frames_are_asked_for() {
+    let mut h = app(options(Vec::new(), no_views));
+    ask_for_frames(&h, 20);
+    settle(&mut h);
+    assert!(h.try_run().is_ok_and(|frames| frames == 1), "not at rest");
+}
+
+#[test]
+#[should_panic(expected = "the drawing does not come to rest")]
+fn settle_fails_when_the_drawing_never_rests() {
+    let mut h = app(options(Vec::new(), no_views));
+    ask_for_frames(&h, u64::MAX);
+    settle_within(&mut h, Duration::ZERO);
 }
