@@ -6,7 +6,7 @@ use crate::states::{SwitchKey, SwitchKind, SwitchSet, Switchboard};
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::power_states::{ALL_ON, Cause, PowerState};
-use erc_model::{NetId, Subject, natural_cmp};
+use erc_model::{NetId, PartId, Subject, natural_cmp};
 use std::collections::BTreeMap;
 
 pub struct Seq10;
@@ -89,12 +89,89 @@ fn untouched(cx: &Ctx) -> Vec<Untouched> {
     shown.collect()
 }
 
-/// The rails that a part without a known control may switch, in words, with what the words name
-fn unclear(cx: &Ctx) -> Vec<(String, Vec<Subject>)> {
+/// Sources that only together take rails down
+struct Together {
+    sources: SwitchSet,
+    rails: Vec<NetId>,
+}
+
+impl Together {
+    /// `J1 + J4 absent together (takes down +VIN)`
+    fn words(&self, cx: &Ctx) -> String {
+        let names: Vec<&str> = self.sources.iter().map(|k| k.name.as_str()).collect();
+        let rails: Vec<&str> = self.rails.iter().map(|n| net_name(cx, *n)).collect();
+        let changed = SwitchKind::Source.changed();
+        let (names, rails) = (names.join(" + "), rails.join(", "));
+        format!("{names} {changed} together (takes down {rails})")
+    }
+}
+
+/// The sources that each keep a rail on alone, where no listed state has all of them absent and another rail stays on
+/// without them. One set per rail, never a search over combinations.
+fn together(cx: &Ctx) -> Vec<Together> {
+    let switches = cx.switchboard();
+    let volts = BTreeMap::new();
+    let state = |set: &SwitchSet| switches.state(String::new(), set, &volts);
+    let rails = (0..cx.board().nets.len()).map(NetId::from_index);
+    let rails: Vec<NetId> = rails.filter(|net| cx.power().is_rail(*net)).collect();
+    let every = switches.off();
+    let alone = every.iter().map(|source| {
+        let mut others = every.clone();
+        others.remove(source);
+        (source, state(&others))
+    });
+    let alone: Vec<(&SwitchKey, PowerState)> = alone.collect();
+    let mut sets: BTreeMap<SwitchSet, Vec<NetId>> = BTreeMap::new();
+    for rail in &rails {
+        let feeds = alone.iter().filter(|(_, only)| only.is_on(*rail));
+        let feeds: SwitchSet = feeds.map(|(source, _)| (*source).clone()).collect();
+        if feeds.len() > 1 {
+            sets.entry(feeds).or_default().push(*rail);
+        }
+    }
+    let named = states::named(cx.config(), &switches);
+    let shown = sets.into_iter().filter_map(|(sources, mut fed)| {
+        if named.iter().any(|s| sources.is_subset(&s.changed)) {
+            return None;
+        }
+        let without = state(&sources);
+        fed.retain(|rail| without.is_off(*rail));
+        fed.sort_by(|a, b| natural_cmp(net_name(cx, *a), net_name(cx, *b)));
+        let stays = rails.iter().any(|rail| without.is_on(*rail));
+        (stays && !fed.is_empty()).then_some(Together {
+            sources,
+            rails: fed,
+        })
+    });
+    shown.collect()
+}
+
+/// Rails behind a part without a known control
+struct Unclear {
+    words: String,
+    /// The keys that turn them off
+    keys: Vec<SwitchKey>,
+    /// What the words name
+    items: Vec<Subject>,
+}
+
+/// Whether a rail reaches anything but `part` and capacitors. The core supply a chip makes for itself does not: no
+/// state of the product turns it off by itself.
+fn leaves(cx: &Ctx, net: NetId, part: PartId) -> bool {
+    let mut pins = cx.board().net(net).pins.iter();
+    pins.any(|pin| {
+        let other = cx.board().pin(*pin).part;
+        other != part && !cx.classes().get(other).is_capacitor()
+    })
+}
+
+/// The rails that a part without a known control may switch
+fn unclear(cx: &Ctx) -> Vec<Unclear> {
     let b = cx.board();
     let parts = cx.power_states().unclear_switches().into_iter();
     let shown = parts.filter_map(|(part, nets)| {
-        let nets = nets.into_iter().filter(|net| cx.power().is_rail(*net));
+        let is_shown = |net: &NetId| cx.power().is_rail(*net) && leaves(cx, *net, part);
+        let nets = nets.into_iter().filter(is_shown);
         let nets: Vec<NetId> = nets.collect();
         let mut rails: Vec<&str> = nets.iter().map(|n| b.net(*n).name.as_str()).collect();
         rails.sort_by(|a, b| natural_cmp(a, b));
@@ -103,9 +180,14 @@ fn unclear(cx: &Ctx) -> Vec<(String, Vec<Subject>)> {
             and_list(&rails),
             b.part(part).designator
         );
+        let keys = rails.iter().map(|rail| SwitchKey::supply(*rail)).collect();
         let nets = nets.iter().map(|net| Subject::Net(cx.board_id, *net));
         let items = std::iter::once(Subject::Part(cx.board_id, part)).chain(nets);
-        (!rails.is_empty()).then(|| (words, items.collect()))
+        (!rails.is_empty()).then(|| Unclear {
+            words,
+            keys,
+            items: items.collect(),
+        })
     });
     shown.collect()
 }
@@ -146,8 +228,9 @@ impl Check for Seq10 {
     /// listed state but Off, so no check has looked at the product without them
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let left = untouched(cx);
+        let together = together(cx);
         let unclear = unclear(cx);
-        if left.is_empty() && unclear.is_empty() {
+        if left.is_empty() && together.is_empty() && unclear.is_empty() {
             return Vec::new();
         }
         let switches = cx.switchboard();
@@ -159,17 +242,34 @@ impl Check for Seq10 {
             let named = items(cx, &switches, key).into_iter().chain(rails);
             f = named.fold(f, |f, s| f.related(s));
         }
-        for (rails, items) in unclear {
-            f = f.input("switch", &rails);
-            f = items.into_iter().fold(f, |f, s| f.related(s));
-            words.push(rails);
+        let mut keys: Vec<SwitchKey> = left.iter().map(|s| s.key.clone()).collect();
+        for group in &together {
+            let said = group.words(cx);
+            f = f.input("switch", &said);
+            let sources = group
+                .sources
+                .iter()
+                .flat_map(|key| items(cx, &switches, key));
+            let rails = group
+                .rails
+                .iter()
+                .map(|net| Subject::Net(cx.board_id, *net));
+            f = sources.chain(rails).fold(f, |f, s| f.related(s));
+            words.push(said);
+            let more = group.sources.iter().filter(|key| !keys.contains(key));
+            let more: Vec<SwitchKey> = more.cloned().collect();
+            keys.extend(more);
+        }
+        for rails in unclear {
+            f = f.input("switch", &rails.words);
+            f = rails.items.into_iter().fold(f, |f, s| f.related(s));
+            words.push(rails.words);
+            keys.extend(rails.keys);
         }
         let words: Vec<&str> = words.iter().map(String::as_str).collect();
-        let keys: Vec<String> = left.iter().map(|s| s.key.to_string()).collect();
-        let (keys, line) = match left.first() {
-            Some(first) => (keys.join(" "), example(&first.key)),
-            None => ("supply:RAIL".to_owned(), "off = [\"RAIL\"]".to_owned()),
-        };
+        let line = keys.first().map(example).unwrap_or_default();
+        let keys: Vec<String> = keys.iter().map(SwitchKey::to_string).collect();
+        let keys = keys.join(" ");
         vec![
             f.message(format!(
                 "no listed state has {}: no check looks at the product like that",
@@ -231,6 +331,34 @@ mod tests {
         let message = &report.findings[0].message;
         assert!(message.contains("J1 absent"), "{message}");
         assert!(!message.contains("J2"), "{message}");
+    }
+
+    #[test]
+    fn a_rail_that_leaves_its_chip_is_named_with_its_key() {
+        let mut design = design("pin-3_unprotected_outputs");
+        let run = |design: &erc_model::Design| {
+            let opts = crate::RunOptions::default();
+            crate::run_with(&[&Seq10], design, &opts).unwrap().findings
+        };
+        let found = run(&design);
+        assert!(found[0].message.contains("+3V3_EXT behind U3 off"));
+        let fix = found[0].fix.as_deref().unwrap_or_default();
+        assert!(fix.contains("supply:+3V3_EXT"), "{fix}");
+
+        // Without its connector the rail ends at the chip that makes it
+        let b = &mut design.boards[0];
+        let net = b.nets.iter().position(|n| n.name == "+3V3_EXT").unwrap();
+        let (own, others) = b.nets[net]
+            .pins
+            .iter()
+            .partition(|p| b.part(b.pin(**p).part).designator == "U3");
+        b.nets[net].pins = own;
+        let others: Vec<erc_model::PinId> = others;
+        for pin in others {
+            b.pins[pin.index()].net = None;
+        }
+        let found = run(&design);
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]
