@@ -1,6 +1,7 @@
 //! `DRAW-35` Capacitor between a rail and ground drawn horizontal
 
-use super::{at, body_of, one};
+use super::near::Index;
+use super::{at, one};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_model::NetId;
@@ -53,6 +54,7 @@ impl Check for Draw35 {
         let max = cx.param(&META, MAX_PINS.name) as usize;
         let mut out = Vec::new();
         for scene in cx.scenes() {
+            let scene = &Index::new(scene);
             for (i, s) in scene.geometry.symbols.iter().enumerate() {
                 let pins: Vec<&DrawnPin> = s.pins.iter().filter(|p| !p.hidden).collect();
                 let small = (2..=max).contains(&pins.len());
@@ -71,7 +73,7 @@ impl Check for Draw35 {
                     .iter()
                     .zip(&nets)
                     .find(|(p, n)| on_power(n) && p.outward.is_horizontal());
-                let Some(((p, _), item)) = lying.zip(body_of(scene, i)) else {
+                let Some(((p, _), item)) = lying.zip(scene.body(i)) else {
                     continue;
                 };
                 out.push(

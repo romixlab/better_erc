@@ -1,5 +1,6 @@
 //! `DRAW-34` Items closer than their clearance margins (symbol bodies, power symbols, fields, labels, note boxes)
 
+use super::near::Index;
 use super::overlap::{close, finding};
 use super::{
     CLEARANCE_PACKED, CLEARANCE_PART, CLEARANCE_POWER, CLEARANCE_SPACING, CLEARANCE_TEXT,
@@ -45,7 +46,7 @@ impl Check for Draw34 {
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for scene in cx.scenes() {
-            for (a, b, short) in close(cx, &META, scene) {
+            for (a, b, short) in close(cx, &META, &Index::new(scene)) {
                 let what = format!("is {} short of its margin to", cx.units().len(short));
                 let fix = "give them room: move one, or set the drawing.clearance margins";
                 out.push(finding(cx, &META, scene, a, b, what, fix));

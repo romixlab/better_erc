@@ -1,5 +1,6 @@
 //! The pairs of items that matter to `DRAW-7`, `DRAW-9` and `DRAW-34`, with what each check exempts
 
+use super::near::Index;
 use super::{
     CLEARANCE_PACKED, CLEARANCE_PART, CLEARANCE_POWER, CLEARANCE_SPACING, CLEARANCE_TEXT, at,
     location, near_point, nm, sheet_subject,
@@ -8,14 +9,14 @@ use crate::meta::CheckMeta;
 use crate::{Ctx, Finding};
 use draw_check::{overlap_area, shortfall, sweep};
 use erc_analysis::scene::{Item, ItemKind as K, Scene};
-use erc_model::geometry::{DrawnWire, Shape};
+use erc_model::geometry::{DrawnWire, Rect, Shape};
 use std::borrow::Cow;
 
 /// Whether a pair can never be a finding: two wires, two pins, two things of one symbol as the library drew them,
 /// a wire on the thing it connects to (a part's pin, a sheet's pin; not the body of a one-pin symbol, whose wire
 /// should end at the pin's tip), a label along its own wire or on its own pin, two
 /// things grouped on purpose (a note heading and its box)
-pub(super) fn exempt(scene: &Scene, a: &Item, b: &Item) -> bool {
+pub(super) fn exempt(scene: &Index, a: &Item, b: &Item) -> bool {
     if (a.kind.is_wire() && b.kind.is_wire()) || (a.kind == K::Pin && b.kind == K::Pin) {
         return true;
     }
@@ -55,13 +56,15 @@ fn one_pin(scene: &Scene, body: &Item) -> bool {
 
 /// Whether the wire `w` ends on a pin of the sheet box `sheet` and stays outside the box: it comes in from the pin's
 /// side
-fn on_sheet_pin(scene: &Scene, w: &Item, sheet: &Item) -> bool {
+fn on_sheet_pin(scene: &Index, w: &Item, sheet: &Item) -> bool {
     let Some(s) = sheet.owner.and_then(|i| scene.geometry.sheets.get(i)) else {
         return false;
     };
-    let wires = scene.geometry.wires.iter();
+    let g = scene.geometry;
+    let wires = scene.wires_near(w.rect).into_iter().map(|i| &g.wires[i]);
+    let buses = scene.buses_near(w.rect).into_iter().map(|i| &g.buses[i]);
     let Some(seg) = wires
-        .chain(&scene.geometry.buses)
+        .chain(buses)
         .find(|g| g.uuid == w.uuid && g.bbox() == w.rect)
     else {
         return false;
@@ -87,18 +90,15 @@ fn tied(scene: &Scene, a: &Item, b: &Item) -> bool {
 }
 
 /// Whether the label names the bus the line `w` is a piece of: its anchor lies on a line joined to `w`
-fn names_bus(scene: &Scene, w: &Item, label: &Item) -> bool {
-    let labels = &scene.geometry.labels;
-    let Some(at) = labels.iter().find(|l| l.uuid == label.uuid).map(|l| l.at) else {
+fn names_bus(scene: &Index, w: &Item, label: &Item) -> bool {
+    let Some(at) = scene.labels(&label.uuid).next().map(|l| l.at) else {
         return false;
     };
-    let (mut joined, mut rest): (Vec<&DrawnWire>, Vec<&DrawnWire>) = scene
-        .geometry
-        .buses
-        .iter()
-        .partition(|b| b.segment().contains(at));
+    let buses = &scene.geometry.buses;
+    let mut joined = scene.buses_near(Rect::of(at, at));
+    joined.retain(|b| buses[*b].segment().contains(at));
     let mut next = 0;
-    while let Some(&line) = joined.get(next) {
+    while let Some(line) = joined.get(next).map(|b| &buses[*b]) {
         if line.uuid == w.uuid && line.bbox() == w.rect {
             return true;
         }
@@ -106,20 +106,21 @@ fn names_bus(scene: &Scene, w: &Item, label: &Item) -> bool {
             let (s, t) = (b.segment(), line.segment());
             s.contains(line.a) || s.contains(line.b) || t.contains(b.a) || t.contains(b.b)
         };
-        let (more, left) = rest.into_iter().partition(touching);
-        joined.extend::<Vec<_>>(more);
-        rest = left;
+        let near = scene.buses_near(line.bbox()).into_iter();
+        let more: Vec<usize> = near
+            .filter(|b| touching(&&buses[*b]) && !joined.contains(b))
+            .collect();
+        joined.extend(more);
         next += 1;
     }
     false
 }
 
 /// Whether the wire `w` runs the way the label's text does
-fn along(scene: &Scene, w: &Item, label: &Item) -> bool {
-    let labels = &scene.geometry.labels;
+fn along(scene: &Index, w: &Item, label: &Item) -> bool {
+    let mut labels = scene.labels(&label.uuid);
     labels
-        .iter()
-        .find(|l| l.uuid == label.uuid)
+        .next()
         .is_some_and(|l| l.runs.is_horizontal() == (w.rect.height() == 0))
 }
 
@@ -157,13 +158,14 @@ fn one_unit(a: &Item, b: &Item) -> bool {
     a.kind == K::TextBox && b.kind == K::TextBox && a.rect.touches(b.rect)
 }
 
-/// Pairs of items by a test, each pair of things once; the wires of one tie count as one wire, keeping the piece
-/// with the largest overlap
+/// Pairs of items by a test that no two items farther apart than `reach` pass, each pair of things once; the wires of
+/// one tie count as one wire, keeping the piece with the largest overlap
 fn pairs<'s>(
-    scene: &'s Scene<'_>,
+    scene: &Index<'s, '_>,
+    reach: i64,
     mut hit: impl FnMut(&Item, &Item) -> Option<i64>,
 ) -> Vec<(&'s Item, &'s Item, i64)> {
-    let items = &scene.items;
+    let items = &scene.scene().items;
     let group = |i: usize| {
         if items[i].kind == K::Wire {
             // Past every item index, one group per tie
@@ -172,8 +174,12 @@ fn pairs<'s>(
             i
         }
     };
+    let near = |a: usize| {
+        let around = scene.items_near(items[a].rect.grown(reach)).into_iter();
+        around.filter(move |b| *b > a).map(move |b| (a, b))
+    };
     let hits = sweep(
-        items.len(),
+        (0..items.len()).flat_map(near),
         group,
         |a, b| exempt(scene, &items[a], &items[b]),
         |a, b| hit(&items[a], &items[b]),
@@ -184,8 +190,11 @@ fn pairs<'s>(
 }
 
 /// `DRAW-7`: a wire through a body, a power symbol or a pin stub it is not on. `DRAW-9`: every other bare overlap
-pub(super) fn bare<'s>(scene: &'s Scene, wire_through: bool) -> Vec<(&'s Item, &'s Item, i64)> {
-    pairs(scene, |a, b| bare_hit(a, b, wire_through))
+pub(super) fn bare<'s>(
+    scene: &Index<'s, '_>,
+    wire_through: bool,
+) -> Vec<(&'s Item, &'s Item, i64)> {
+    pairs(scene, 0, |a, b| bare_hit(a, b, wire_through))
 }
 
 /// What of `a` counts against `b`: a text box wholly around `b`, or against a wire, only its text (the border marks
@@ -273,6 +282,16 @@ impl Margins {
         }
     }
 
+    /// The farthest apart two items can be and still fall short of their margins
+    fn reach(self) -> i64 {
+        2 * self
+            .part
+            .max(self.power)
+            .max(self.text)
+            .max(self.packed)
+            .max(0)
+    }
+
     fn around(self, i: &Item) -> i64 {
         match i.kind {
             K::Body | K::Pin | K::Sheet => self.part,
@@ -287,20 +306,20 @@ impl Margins {
 pub(super) fn close<'s>(
     cx: &Ctx,
     meta: &CheckMeta,
-    scene: &'s Scene,
+    scene: &Index<'s, '_>,
 ) -> Vec<(&'s Item, &'s Item, i64)> {
     close_with(scene, Margins::of(cx, meta))
 }
 
 /// [`close`] with the margins given
-pub(super) fn close_with<'s>(scene: &'s Scene, m: Margins) -> Vec<(&'s Item, &'s Item, i64)> {
-    let mut found = pairs(scene, |a, b| close_hit(scene, m, a, b));
+pub(super) fn close_with<'s>(scene: &Index<'s, '_>, m: Margins) -> Vec<(&'s Item, &'s Item, i64)> {
+    let mut found = pairs(scene, m.reach(), |a, b| close_hit(scene, m, a, b));
     found.sort_by_key(|p| std::cmp::Reverse(p.2));
     found
 }
 
 /// How far a pair that is not exempt falls short of its margins, when the boxes stay apart bare
-pub(super) fn close_hit(scene: &Scene, m: Margins, a: &Item, b: &Item) -> Option<i64> {
+pub(super) fn close_hit(scene: &Index, m: Margins, a: &Item, b: &Item) -> Option<i64> {
     if own(a, b) || tied(scene, a, b) || one_unit(a, b) || own_net(scene, a, b) {
         return None;
     }
@@ -313,7 +332,7 @@ pub(super) fn close_hit(scene: &Scene, m: Margins, a: &Item, b: &Item) -> Option
 /// A label beside a wire or bus of its own net: it names that line, closeness says nothing wrong. Not a wire of its
 /// net that runs past a local label's text at its start or end, as at a tee under the label: the text keeps its
 /// margin from that wire on its sides
-fn own_net(scene: &Scene, a: &Item, b: &Item) -> bool {
+fn own_net(scene: &Index, a: &Item, b: &Item) -> bool {
     let names = |l: &Item, w: &Item| match (l.kind, w.kind) {
         (K::Label, K::Wire) => l.tie.is_some() && l.tie == w.tie && !passes_text(scene, w, l),
         (K::Label, K::Bus) => names_bus(scene, w, l),
@@ -325,9 +344,8 @@ fn own_net(scene: &Scene, a: &Item, b: &Item) -> bool {
 /// Whether the wire `w` runs across a local label's text and beside it, overlapping the band the text stands in,
 /// as a wire through the anchor or one that ends there from the text's side does; a wire that comes to the anchor
 /// from the other side and turns along the label only meets the text's baseline
-fn passes_text(scene: &Scene, w: &Item, label: &Item) -> bool {
-    let labels = &scene.geometry.labels;
-    let Some(l) = labels.iter().find(|l| l.uuid == label.uuid) else {
+fn passes_text(scene: &Index, w: &Item, label: &Item) -> bool {
+    let Some(l) = scene.labels(&label.uuid).next() else {
         return false;
     };
     let (r, t) = (w.rect, l.bbox);

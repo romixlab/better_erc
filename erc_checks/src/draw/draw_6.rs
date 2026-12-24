@@ -1,5 +1,6 @@
 //! `DRAW-6` Wire drawn on top of another wire, or of zero length (left over after a drag)
 
+use super::near::Index;
 use super::wire_drawn::{drawn_wires, shared_run};
 use super::{at, location, one, sheet_subject};
 use crate::meta::*;
@@ -30,6 +31,7 @@ impl Check for Draw6 {
         for scene in cx.scenes() {
             let sheet = sheet_subject(cx, scene);
             let wires = drawn_wires(scene);
+            let index = Index::new(scene);
             for (i, (w, item)) in wires.iter().enumerate() {
                 if w.segment().is_empty() {
                     out.push(
@@ -40,7 +42,8 @@ impl Check for Draw6 {
                     );
                     continue;
                 }
-                for (other, under) in &wires[i + 1..] {
+                let near = index.wires_near(w.bbox()).into_iter();
+                for (other, under) in near.filter(|j| *j > i).map(|j| wires[j]) {
                     let Some(run) = shared_run(w.segment(), other.segment()) else {
                         continue;
                     };

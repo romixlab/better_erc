@@ -1,10 +1,11 @@
 //! `DRAW-10` Labels stacked next to each other but not aligned: anchors a grid step or two apart
 
+use super::near::Index;
 use super::{ALIGN_SNAP, location, nm, sheet_subject};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use draw_check::line_up;
-use erc_analysis::scene::{Item, ItemKind as K, Scene};
+use erc_analysis::scene::{Item, ItemKind as K};
 use erc_model::LabelKind;
 use erc_model::geometry::{Dir, DrawnLabel};
 
@@ -38,7 +39,7 @@ static META: CheckMeta = CheckMeta {
 };
 
 /// Whether a label can slide along its wire: it names a net and a wire runs through its anchor the way its text does
-fn slides(scene: &Scene, l: &DrawnLabel) -> bool {
+fn slides(scene: &Index, l: &DrawnLabel) -> bool {
     let names = matches!(
         l.kind,
         LabelKind::Local | LabelKind::Global | LabelKind::Hierarchical
@@ -50,16 +51,14 @@ fn slides(scene: &Scene, l: &DrawnLabel) -> bool {
 /// Whether a label is the next one down in a column: of the column's kind and justification, below its last label by
 /// no more than `row`, its anchor less than `snap` off every other
 fn continues(labels: &[DrawnLabel], column: &[usize], l: &DrawnLabel, row: i64, snap: i64) -> bool {
-    let alike = column
-        .iter()
-        .map(|i| &labels[*i])
-        .all(|o| o.kind == l.kind && o.runs == l.runs && (o.at.x - l.at.x).abs() < snap);
     let below = column.last().map(|i| l.at.y - labels[*i].at.y);
-    alike && below.is_some_and(|d| d > 0 && d <= row)
+    let mut above = column.iter().map(|i| &labels[*i]);
+    below.is_some_and(|d| d > 0 && d <= row)
+        && above.all(|o| o.kind == l.kind && o.runs == l.runs && (o.at.x - l.at.x).abs() < snap)
 }
 
 /// The columns of a sheet's labels, each from top to bottom, by index into the geometry's labels
-fn columns(scene: &Scene, row: i64, snap: i64) -> Vec<Vec<usize>> {
+fn columns(scene: &Index, row: i64, snap: i64) -> Vec<Vec<usize>> {
     let labels = &scene.geometry.labels;
     let mut order: Vec<usize> = (0..labels.len())
         .filter(|i| slides(scene, &labels[*i]))
@@ -82,11 +81,11 @@ fn columns(scene: &Scene, row: i64, snap: i64) -> Vec<Vec<usize>> {
 
 /// Whether a label can move along its wire to `x`: the wire reaches it, or has an open end to draw on. A wire that
 /// bends or meets a pin before `x` holds the label where it is.
-fn reaches(scene: &Scene, l: &DrawnLabel, x: i64) -> bool {
+fn reaches(scene: &Index, l: &DrawnLabel, x: i64) -> bool {
     let dir = if x < l.at.x { Dir::Left } else { Dir::Right };
     let end = scene.run_end(l.at, dir);
     let there = if x < l.at.x { end.x <= x } else { end.x >= x };
-    there || !scene.bends_at(end, dir) && scene.pins().all(|(_, p)| p.at != end)
+    there || !scene.bends_at(end, dir) && scene.pins_at(end).next().is_none()
 }
 
 /// The labels of a column that slipped off the x most of its labels share: that x, and each label alone on its own x.
@@ -131,11 +130,12 @@ impl Check for Draw10 {
             let sheet = sheet_subject(cx, scene);
             let labels = &scene.geometry.labels;
             let items: Vec<&Item> = scene.items.iter().filter(|i| i.kind == K::Label).collect();
-            for column in columns(scene, row, snap) {
+            let index = Index::new(scene);
+            for column in columns(&index, row, snap) {
                 let Some((x, mut slips)) = slipped(labels, &column, snap, aligned_min) else {
                     continue;
                 };
-                slips.retain(|i| reaches(scene, &labels[*i], x));
+                slips.retain(|i| reaches(&index, &labels[*i], x));
                 if slips.is_empty() {
                     continue;
                 }

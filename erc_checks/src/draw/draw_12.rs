@@ -1,6 +1,7 @@
 //! `DRAW-12` Symbol placed so its inputs face right and its outputs left, against the sheet's left-to-right flow
 
-use super::{at, body_of, one};
+use super::near::Index;
+use super::{at, one};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_model::EcadPinType as T;
@@ -108,11 +109,12 @@ impl Check for Draw12 {
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for scene in cx.scenes() {
+            let scene = &Index::new(scene);
             for (i, s) in scene.geometry.symbols.iter().enumerate() {
                 if s.power {
                     continue;
                 }
-                let Some(((ins, outs), item)) = backwards(s).zip(body_of(scene, i)) else {
+                let Some(((ins, outs), item)) = backwards(s).zip(scene.body(i)) else {
                     continue;
                 };
                 let placed = match (s.mirror, s.rotation.rem_euclid(360)) {

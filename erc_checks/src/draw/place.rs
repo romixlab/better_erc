@@ -3,6 +3,7 @@
 //! the column hits nothing, judged by the same pair tests the two checks use. The layout follows one style, the
 //! `drawing.fields.*` settings: a column that overlaps nothing but strays from it is placed again.
 
+use super::near::Index;
 use super::overlap::{Margins, bare_hit, close_hit, exempt};
 use super::{
     FIELDS_BODY_GAP, FIELDS_ENDS_RAISE, FIELDS_GAP_MAX, FIELDS_HIDE_DEFAULTS, FIELDS_PITCH,
@@ -267,11 +268,12 @@ pub fn count_overlaps(cx: &Ctx, sheet: Option<&str>) -> OverlapCount {
     let mut out = OverlapCount::default();
     for scene in cx.scenes().iter().filter(|s| on_sheet(cx, s, sheet)) {
         let field = |a: &Item, b: &Item| a.kind == K::Field || b.kind == K::Field;
-        for (a, b, _) in super::overlap::bare(scene, false) {
+        let index = Index::new(scene);
+        for (a, b, _) in super::overlap::bare(&index, false) {
             out.draw_9 += 1;
             out.draw_9_fields += usize::from(field(a, b));
         }
-        for (a, b, _) in super::overlap::close_with(scene, m) {
+        for (a, b, _) in super::overlap::close_with(&index, m) {
             out.draw_34 += 1;
             out.draw_34_fields += usize::from(field(a, b));
         }
@@ -347,7 +349,7 @@ struct Hit {
 
 /// A sheet as the placer changes it: the scene's items, the fields of moved symbols at their new places
 struct Board<'s, 'a> {
-    scene: &'s Scene<'a>,
+    scene: &'s Index<'s, 'a>,
     items: Vec<Item>,
     /// Items no longer drawn: fields hidden
     gone: Vec<bool>,
@@ -528,6 +530,7 @@ fn plan_scene(
     defaults: &FieldDefaults,
     out: &mut Vec<SymbolPlan>,
 ) {
+    let index = Index::new(scene);
     let g = scene.geometry;
     let (w, h) = g.paper_size;
     let frame = (w > 2 * FRAME && h > 2 * FRAME)
@@ -535,7 +538,7 @@ fn plan_scene(
     let mut items = scene.items.clone();
     items.extend(g.no_connects.iter().map(|p| no_connect(*p)));
     let mut board = Board {
-        scene,
+        scene: &index,
         gone: vec![false; items.len()],
         items,
         pending: vec![false; g.symbols.len()],

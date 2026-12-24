@@ -2,6 +2,7 @@
 
 use super::branch::{better, branches};
 use super::moving::{Limits, Placed, placements};
+use super::near::{Index, point};
 use super::wiring::Wiring;
 use super::{
     ALIGN_REACH, ALIGN_SNAP, ALIGN_WINDOW, CLEARANCE_PART, CLEARANCE_POWER, CLEARANCE_TEXT,
@@ -161,6 +162,12 @@ impl Weights {
         }
     }
 
+    /// The widest clearance margin of any kind
+    fn clearance_max(&self) -> i64 {
+        let widest = self.clearance_part.max(self.clearance_power);
+        widest.max(self.clearance_text).max(0)
+    }
+
     /// The weights for a tie of this rail, `None` for a signal: its class's bends and detours count more
     fn of_class(&self, rail: Option<&str>) -> Weights {
         let k = match rail.map(|r| read_name(r, false).role) {
@@ -178,7 +185,7 @@ impl Weights {
 
 /// Whether `item` is the tie itself (its own wires, pins, power symbol or labels) or a part it reaches: a
 /// candidate's wire touching its own part is never blocked by that part's body or pin stubs
-fn own_tie(scene: &Scene, tie: usize, item: &Item) -> bool {
+fn own_tie(scene: &Index, tie: usize, item: &Item) -> bool {
     item.tie == Some(tie)
         || item
             .owner
@@ -206,8 +213,9 @@ fn shift(r: Rect, dx: i64, dy: i64) -> Rect {
 /// Whether a box this big at `rect`, with its own margin `own`, falls short of its margin to anything else already
 /// drawn, outside the tie: `DRAW-34`'s own test, which also catches a literal overlap (`DRAW-7`, `DRAW-9`) as a gap
 /// of zero or less. Wires skip other wires: a crossing is scored, not blocked, and is tested by [`Site::blocked`]
-fn crowds(scene: &Scene, tie: usize, w: &Weights, rect: Rect, own: i64, skip_wires: bool) -> bool {
-    scene.items.iter().any(|item| {
+fn crowds(scene: &Index, tie: usize, w: &Weights, rect: Rect, own: i64, skip_wires: bool) -> bool {
+    let near = scene.items_near(rect.grown(own + w.clearance_max()));
+    near.into_iter().map(|i| &scene.items[i]).any(|item| {
         if own_tie(scene, tie, item) || (skip_wires && item.kind.is_wire()) {
             return false;
         }
@@ -217,9 +225,9 @@ fn crowds(scene: &Scene, tie: usize, w: &Weights, rect: Rect, own: i64, skip_wir
 }
 
 /// How far a power symbol with its pin at `at` (box `rect`) sits off the rows and columns of the other power symbols
-/// near it, the way `DRAW-36` compares two of them: neighbours within the alignment window, or tied to a side of a
-/// part this tie also reaches, never farther apart than the reach
-fn offsets(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> Vec<i64> {
+/// near it, up to the snap distance, the way `DRAW-36` compares two of them: neighbours within the alignment window,
+/// or tied to a side of a part this tie also reaches, never farther apart than the reach
+fn offsets(scene: &Index, tie: usize, w: &Weights, rect: Rect, at: Pt) -> Vec<i64> {
     let g = scene.geometry;
     let (page_w, page_h) = g.paper_size;
     let reach = (page_w.max(page_h) as f64 * w.align_reach).round() as i64;
@@ -232,33 +240,44 @@ fn offsets(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> Vec<i6
             .collect()
     };
     let my_sides = sides_of(tie);
+    let snap = w.align_snap.max(0);
     let mut out = Vec::new();
-    for item in &scene.items {
-        if item.kind != ItemKind::Power || own_tie(scene, tie, item) {
-            continue;
-        }
-        let other_at = item
-            .owner
-            .and_then(|o| g.symbols[o].pins.first())
-            .map_or(item.rect.center(), |p| p.at);
-        let same_side = item
-            .tie
-            .is_some_and(|t| sides_of(t).iter().any(|s| my_sides.contains(s)));
-        for axis_y in [true, false] {
-            let (av, bv) = if axis_y {
-                (at.y, other_at.y)
+    for axis_y in [true, false] {
+        // The row, or the column, through `at`
+        let band = if axis_y {
+            Rect::of(
+                Pt::new(rect.min.x.min(at.x) - reach, at.y - snap),
+                Pt::new(rect.max.x.max(at.x) + reach, at.y + snap),
+            )
+        } else {
+            Rect::of(
+                Pt::new(at.x - snap, rect.min.y.min(at.y) - reach),
+                Pt::new(at.x + snap, rect.max.y.max(at.y) + reach),
+            )
+        };
+        for (i, other_at) in scene.powers_near(band) {
+            let item = &scene.items[i];
+            let off = if axis_y {
+                (at.y - other_at.y).abs()
             } else {
-                (at.x, other_at.x)
+                (at.x - other_at.x).abs()
             };
+            if off > snap || own_tie(scene, tie, item) {
+                continue;
+            }
             let apart = if axis_y {
                 (rect.min.x - item.rect.max.x).max(item.rect.min.x - rect.max.x)
             } else {
                 (rect.min.y - item.rect.max.y).max(item.rect.min.y - rect.max.y)
             };
-            if apart < 0 || apart > reach || (apart > w.align_window && !same_side) {
+            let same_side = || {
+                let mut sides = item.tie.into_iter().flat_map(sides_of);
+                sides.any(|s| my_sides.contains(&s))
+            };
+            if apart < 0 || apart > reach || (apart > w.align_window && !same_side()) {
                 continue;
             }
-            out.push((av - bv).abs());
+            out.push(off);
         }
     }
     out
@@ -266,14 +285,14 @@ fn offsets(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> Vec<i6
 
 /// Whether a power symbol placed with its pin at `at` (box `rect`) would read as a near miss (`DRAW-36`) against
 /// another one already on the sheet: off its row or column by more than zero and less than the snap distance
-fn near_miss(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> bool {
+fn near_miss(scene: &Index, tie: usize, w: &Weights, rect: Rect, at: Pt) -> bool {
     let off = offsets(scene, tie, w, rect, at);
     off.into_iter().any(|o| o > 0 && o < w.align_snap)
 }
 
 /// Whether a power symbol with its pin at `at` (box `rect`) shares a row or a column with another power symbol near
 /// it: wire that only brings it onto that line is no detour, so a redraw keeps the symbol where it is
-fn lined_up(scene: &Scene, tie: usize, w: &Weights, rect: Rect, at: Pt) -> bool {
+fn lined_up(scene: &Index, tie: usize, w: &Weights, rect: Rect, at: Pt) -> bool {
     offsets(scene, tie, w, rect, at).contains(&0)
 }
 
@@ -286,19 +305,21 @@ fn length(segs: &[Seg]) -> i64 {
 }
 
 /// What crossing the wires of other ties costs a drawing that belongs to tie `own`
-fn crossings(scene: &Scene, w: &Weights, own: usize, segs: &[Seg]) -> f64 {
+fn crossings(scene: &Index, w: &Weights, own: usize, segs: &[Seg]) -> f64 {
     let g = scene.geometry;
-    let tied = |i: usize| scene.ties[own].wires.contains(&i);
-    let others = g.wires.iter().enumerate().filter(|(i, _)| !tied(*i));
+    let extent = Rect::around(segs.iter().flat_map(|(a, b)| [*a, *b]));
+    let wires = extent.map_or(Vec::new(), |r| scene.wires_near(r));
+    let others = wires
+        .into_iter()
+        .filter(|i| scene.wire_tie(*i) != Some(own));
     let mut cost = 0.0;
-    for (_, o) in others {
+    for o in others.map(|i| &g.wires[i]) {
         for s in segs {
             let Some(p) = crossing(*s, (o.a, o.b)) else {
                 continue;
             };
             let close = |q: Pt| (q.x - p.x).abs() + (q.y - p.y).abs() <= w.step;
-            let pins = g.symbols.iter().flat_map(|s| &s.pins).map(|p| p.at);
-            let near = pins.chain(g.junctions.iter().copied()).any(close);
+            let near = scene.joints_near(point(p).grown(w.step)).any(close);
             cost += if near { w.near } else { w.cross };
         }
     }
@@ -451,8 +472,8 @@ struct Redraw {
 }
 
 /// What a candidate is scored against
-struct Site<'r, 's> {
-    scene: &'r Scene<'s>,
+struct Site<'r, 's, 'a> {
+    scene: &'r Index<'s, 'a>,
     w: &'r Weights,
     tie: usize,
     /// The Manhattan length of the tie
@@ -461,23 +482,19 @@ struct Site<'r, 's> {
     units: Units,
 }
 
-impl Site<'_, '_> {
+impl Site<'_, '_, '_> {
     /// Whether a piece would land on another net's wire: a crossing is fine, a shared point joins the nets
     fn blocked(&self, segs: &[Seg]) -> bool {
         let g = self.scene.geometry;
-        let tied = &self.scene.ties[self.tie].wires;
-        let others = g
-            .wires
-            .iter()
-            .enumerate()
-            .filter(|(i, _)| !tied.contains(i));
         let on = |(a, b): Seg, p: Pt| {
             let r = Rect::of(a, b);
             r.contains(p) && (r.width() == 0 || r.height() == 0)
         };
-        others.into_iter().any(|(_, o)| {
-            segs.iter()
-                .any(|s| on((o.a, o.b), s.0) || on((o.a, o.b), s.1) || on(*s, o.a) || on(*s, o.b))
+        segs.iter().any(|s| {
+            let near = self.scene.wires_near(Rect::of(s.0, s.1)).into_iter();
+            let others = near.filter(|i| self.scene.wire_tie(*i) != Some(self.tie));
+            let mut others = others.map(|i| (g.wires[i].a, g.wires[i].b));
+            others.any(|o| on(o, s.0) || on(o, s.1) || on(*s, o.0) || on(*s, o.1))
         })
     }
 
@@ -665,7 +682,7 @@ fn routed_wires(scene: &Scene, tie: &Tie) -> Vec<usize> {
 /// The tie's scored drawing and its cheapest candidate, when the tie is one this check reads: wires between pins
 /// and a power symbol, or pins of one part tied together. A tie with a label goes on elsewhere and has no known end.
 /// Power and ground ties are looked at with any bend, a signal only past the detour limit: signals may bend more.
-fn judge(scene: &Scene, w: &Weights, t: usize, units: Units) -> Option<Judged> {
+fn judge(scene: &Index, w: &Weights, t: usize, units: Units) -> Option<Judged> {
     let g = scene.geometry;
     let tie = &scene.ties[t];
     let powers: Vec<usize> = tie
@@ -780,6 +797,7 @@ impl Check for Draw40 {
         wiring.weights.bend *= w.k_signal;
         let mut out = Vec::new();
         for scene in cx.scenes() {
+            let scene = &Index::new(scene);
             let sheet = sheet_subject(cx, scene);
             // The ties already reported: a part's wires drawn again where it stands say nothing new on them
             let mut said: BTreeSet<usize> = BTreeSet::new();
@@ -796,11 +814,9 @@ impl Check for Draw40 {
                 };
                 said.insert(t);
                 let wire = scene.ties[t].wires[0];
-                let item = scene
-                    .items
-                    .iter()
-                    .find(|i| i.uuid == scene.geometry.wires[wire].uuid);
-                let Some(item) = item else { continue };
+                let Some(item) = scene.item(&scene.geometry.wires[wire].uuid) else {
+                    continue;
+                };
                 let pins = groups(scene, &scene.ties[t]);
                 let names: Vec<String> = pins.iter().map(Group::name).collect();
                 let at = scene.geometry.wires[wire].a;
@@ -839,13 +855,10 @@ impl Check for Draw40 {
 
 /// A part put elsewhere, in words: "R1 at x 50.8 y 45.72 has 4 bends, 1 crossing and 66.04 mm of wire on its nets;
 /// turned 90° clockwise and moved to x 55.88 y 50.8, it takes 2 bends, 1 crossing and 50.8 mm"
-fn placed(cx: &Ctx, scene: &Scene, p: &Placed) -> Option<Finding> {
+fn placed(cx: &Ctx, scene: &Index, p: &Placed) -> Option<Finding> {
     let units = cx.units();
     let s = &scene.geometry.symbols[p.symbol];
-    let body = scene
-        .items
-        .iter()
-        .find(|i| i.owner == Some(p.symbol) && i.kind == ItemKind::Body)?;
+    let body = scene.body(p.symbol)?;
     let sheet = sheet_subject(cx, scene);
     let mut how: Vec<String> = Vec::new();
     // Mirrored left to right and turned half round is mirrored top to bottom
@@ -924,7 +937,7 @@ fn is_signal(scene: &Scene, t: usize) -> bool {
 /// The signal tie's branches that the router draws cheaper, a finding each
 fn signal_branches(
     cx: &Ctx,
-    scene: &Scene,
+    scene: &Index,
     wiring: &Wiring,
     w: &Weights,
     t: usize,
@@ -938,7 +951,7 @@ fn signal_branches(
             continue;
         };
         let wire = &g.wires[b.first];
-        let Some(item) = scene.items.iter().find(|i| i.uuid == wire.uuid) else {
+        let Some(item) = scene.item(&wire.uuid) else {
             continue;
         };
         let s = &g.symbols[b.pin.symbol];

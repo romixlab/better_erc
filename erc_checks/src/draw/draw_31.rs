@@ -3,6 +3,7 @@
 use super::block::is_cost;
 use super::draw_32::GROUP_HEADING_SIZE;
 use super::draw_44::SECTION_GAP;
+use super::near::Grid;
 use super::{location, nm, sheet_subject};
 use crate::meta::*;
 use crate::{Ctx, Finding};
@@ -58,17 +59,23 @@ fn prefix(reference: &str) -> &str {
 
 /// The groups of what is drawn less than `gap` apart, by index
 fn groups(items: &[&Item], gap: i64) -> Vec<Vec<usize>> {
-    let mut left: Vec<usize> = (0..items.len()).collect();
+    let places = Grid::new(items.iter().map(|i| i.rect).collect());
+    let mut left = vec![true; items.len()];
     let mut out = Vec::new();
-    while let Some(seed) = left.pop() {
+    for seed in 0..items.len() {
+        if !std::mem::take(&mut left[seed]) {
+            continue;
+        }
         let mut group = vec![seed];
         let mut next = 0;
         while let Some(at) = group.get(next).copied() {
             next += 1;
-            let near = |i: &usize| items[*i].rect.gap(items[at].rect) < gap;
-            let (joined, apart): (Vec<usize>, Vec<usize>) = left.into_iter().partition(near);
-            group.extend(joined);
-            left = apart;
+            for i in places.near(items[at].rect.grown(gap)) {
+                if left[i] && items[i].rect.gap(items[at].rect) < gap {
+                    left[i] = false;
+                    group.push(i);
+                }
+            }
         }
         group.sort_unstable();
         out.push(group);

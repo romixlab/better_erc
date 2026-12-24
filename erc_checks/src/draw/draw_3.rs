@@ -1,7 +1,8 @@
 //! `DRAW-3` Symbol pin, wire end, label anchor or sheet pin off the 1.27 mm connection grid
 
+use super::near::Index;
 use super::wire_drawn::{drawn_wires, sheet_pin_item};
-use super::{body_of, nm, one};
+use super::{nm, one};
 use crate::finding::FindingBuilder;
 use crate::meta::*;
 use crate::{Ctx, Finding};
@@ -45,7 +46,7 @@ impl Check for Draw3 {
         }
         let mut out = Vec::new();
         for scene in cx.scenes() {
-            symbols(cx, scene, grid, &mut out);
+            symbols(cx, &Index::new(scene), grid, &mut out);
             ties(cx, scene, grid, &mut out);
         }
         out
@@ -65,14 +66,14 @@ fn pin_off(p: &DrawnPin, grid: i64) -> bool {
 }
 
 /// The symbols with pins off the grid
-fn symbols(cx: &Ctx, scene: &Scene, grid: i64, out: &mut Vec<Finding>) {
+fn symbols(cx: &Ctx, scene: &Index, grid: i64, out: &mut Vec<Finding>) {
     let mut off: BTreeMap<usize, Vec<(PinRef, Pt)>> = BTreeMap::new();
     for (r, p) in scene.pins().filter(|(_, p)| pin_off(p, grid)) {
         off.entry(r.symbol).or_default().push((r, p.at));
     }
     for (symbol, pins) in off {
         let (first, at) = pins[0];
-        let Some(item) = body_of(scene, symbol).or_else(|| scene.pin_item(first)) else {
+        let Some(item) = scene.body(symbol).or_else(|| scene.pin_item(first)) else {
             continue;
         };
         // The message names the part, and an item of a pin alone does not

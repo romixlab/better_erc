@@ -1,4 +1,4 @@
-//! The pair sweep: every pair of items a test scores, with an exemption predicate, and the two tests most layout
+//! The pair sweep: the pairs of items a test scores, with an exemption predicate, and the two tests most layout
 //! checks use: shared area and room short of a margin
 
 use crate::geom::Rect;
@@ -14,29 +14,28 @@ pub struct Hit {
     pub score: i64,
 }
 
-/// Every pair of `n` items that `exempt` lets through and `hit` scores. Items of one `group` count as one item: of
+/// The `pairs` of items, lower index first, that `exempt` lets through and `hit` scores: every pair there is, or only
+/// those the caller knows to be near enough, in ascending order. Items of one `group` count as one item: of
 /// the pairs between two groups the highest score is kept, the first on a tie. Hits come in the order of their
 /// groups.
 pub fn sweep(
-    n: usize,
+    pairs: impl IntoIterator<Item = (usize, usize)>,
     group: impl Fn(usize) -> usize,
     mut exempt: impl FnMut(usize, usize) -> bool,
     mut hit: impl FnMut(usize, usize) -> Option<i64>,
 ) -> Vec<Hit> {
     let mut found: BTreeMap<(usize, usize), Hit> = BTreeMap::new();
-    for a in 0..n {
-        for b in a + 1..n {
-            if exempt(a, b) {
-                continue;
-            }
-            let Some(score) = hit(a, b) else { continue };
-            let (ga, gb) = (group(a), group(b));
-            let e = found
-                .entry((ga.min(gb), ga.max(gb)))
-                .or_insert(Hit { a, b, score });
-            if score > e.score {
-                *e = Hit { a, b, score };
-            }
+    for (a, b) in pairs {
+        if exempt(a, b) {
+            continue;
+        }
+        let Some(score) = hit(a, b) else { continue };
+        let (ga, gb) = (group(a), group(b));
+        let e = found
+            .entry((ga.min(gb), ga.max(gb)))
+            .or_insert(Hit { a, b, score });
+        if score > e.score {
+            *e = Hit { a, b, score };
         }
     }
     found.into_values().collect()
@@ -74,7 +73,7 @@ mod tests {
         let group = |i: usize| if i == 1 { 0 } else { i };
         let scores = [[0, 0, 5, 0], [0, 0, 7, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
         let hits = sweep(
-            4,
+            (0..4).flat_map(|a| (a + 1..4).map(move |b| (a, b))),
             group,
             |a, b| a == 3 || b == 3,
             |a, b| (scores[a][b] > 0).then_some(scores[a][b]),
