@@ -1,7 +1,8 @@
 //! `BOM-5` TODO or "calculate later" value left
 
+use super::open_value::{self, Use};
 use crate::meta::*;
-use crate::placeholder::placeholder;
+use crate::text::designators;
 use crate::{Ctx, Finding};
 
 pub struct Bom5;
@@ -22,24 +23,31 @@ impl Check for Bom5 {
         &META
     }
 
+    /// One finding per placeholder text and what is done with the parts: fitted or not, with an order code or not
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let b = cx.board();
-        cx.components()
-            .filter_map(|p| {
-                let t = erc_analysis::value::value_text(cx.view(), p)?;
-                let fact = t.fact;
-                placeholder(&fact.value).then(|| {
-                    cx.finding(&META)
-                        .part(p)
-                        .message(format!(
-                            "{} has the placeholder value `{}`",
-                            b.part(p).designator,
-                            fact.value
-                        ))
-                        .fact(t.label(), &fact.value, fact.source.clone())
-                        .fix("decide the value; if it stays open, mark the part DNP and say so on the sheet")
-                        .build()
-                })
+        open_value::groups(cx)
+            .into_iter()
+            .map(|g| {
+                let refs = designators(cx, g.parts.iter().copied());
+                let (has, unused) = match (g.parts.len() > 1, g.used) {
+                    (true, Use::Never) => ("have", ", and are fitted in no variant"),
+                    (false, Use::Never) => ("has", ", and is fitted in no variant"),
+                    (true, _) => ("have", ""),
+                    (false, _) => ("has", ""),
+                };
+                let mut f = cx
+                    .finding(&META)
+                    .parts(g.parts)
+                    .severity(g.used.severity())
+                    .message(format!(
+                        "{refs} {has} the placeholder value `{}`{unused}",
+                        g.text
+                    ))
+                    .fix("decide the value; if it stays open, mark the part DNP and say so on the sheet");
+                for (label, source) in g.sources {
+                    f = f.fact(label, &g.text, source);
+                }
+                f.build()
             })
             .collect()
     }
@@ -90,5 +98,19 @@ mod tests {
             .find(|f| f.fingerprint == "BOM-5:part R3")
             .expect("still found");
         assert_eq!(r3.facts[0].name, "Value (from Comment)");
+    }
+
+    /// One finding per text and use: R1 and R2 have an order code, R3 has none, R4 and R5 are fitted in no variant.
+    #[test]
+    fn grouped_by_what_is_done_with_the_part() {
+        use crate::meta::Severity;
+        assert_eq!(
+            super::super::judged(&super::Bom5, "bom-6_open_values"),
+            [
+                ("BOM-5:part R1|part R2".to_owned(), Severity::Warning),
+                ("BOM-5:part R3".to_owned(), Severity::Error),
+                ("BOM-5:part R4|part R5".to_owned(), Severity::Suggestion),
+            ]
+        );
     }
 }
