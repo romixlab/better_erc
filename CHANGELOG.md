@@ -30,7 +30,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `VIEW-13`: findings are marked on the items they are about; hover shows them, a click selects their items.
 - `VIEW-13`: a double click on a linked connector pin opens the other board with the paired pin selected.
 - `VIEW-14`: on the Sheets page, parts without power in the chosen state are grey, parts in doubt have a dotted frame.
-- `VIEW-55`: Wire and Label tools draw right-angled wires with junctions and place labels; sheet files stay unchanged.
+- `VIEW-55`: better_erc has tools that draw wires with junctions and place labels; both are off in the app.
 - `VIEW-55`: tools snap to pins, labels, and wires; a move tool drags parts and fields with a preview.
 - `VIEW-55`: fields of symbols can be moved in a `.kicad_sch` through the edit API, with an exact undo.
 - `VIEW-55`: the Sheets page moves fields in the `.kicad_sch`, with undo; off until turned on in Settings.

@@ -120,6 +120,18 @@ In the diagram, a click selects a net or a pin, and a double click starts the tr
 
 A trace from a supply shows where its power comes from and what it feeds. It goes back through ferrites, fuses, switches, and converters to the connectors and batteries, and forward to the supplies made from it. The loads of each supply are in boxes by kind: ICs, connectors, pull-ups, and others. The capacitors are in one box with their total capacitance. A click on the fold mark of a box lists its parts. The page draws a supply that is off in the chosen power state as the Power page does. To start this trace from the trace of a signal, double-click a line that names the supply.
 
+## Look at a schematic sheet
+
+The Sheets page draws each sheet as it is in the schematic. Its panel lists the sheets as a tree. Drag to move the sheet, turn the wheel to zoom at the pointer, and choose "Fit" to see all of it. A double click on a sheet symbol opens that sheet.
+
+A click selects a part, a pin, a net, or a label. A selected net is lit on every sheet, and the tree marks the sheets that show the selection. A part, pin, or net that you select on another page comes into view on its sheet.
+
+- Each finding has a mark at the items it is about. The text shows under the pointer, and a click selects the items.
+- A part without power in the chosen power state is grey. A part for which the app cannot tell has a dotted frame. The text under the pointer gives the reason.
+- A double click on a pin of a linked connector opens the other board with the paired pin selected.
+
+The Move tool moves the fields of a symbol, such as its reference, in the `.kicad_sch` file. It is off until you turn on "Tools that change sheets" in the settings. Each change is written at once, and "Undo" takes it back. The app does not write a sheet while KiCad has it open.
+
 ## Compare with an older revision
 
 The Compare page shows what changed in the design since another revision: the nets, the parts, and the lines of the bill of materials (BOM). Use it before you order boards again, to see that only the intended changes are in.
