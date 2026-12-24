@@ -97,6 +97,8 @@ impl Consequence {
     fn holds(&self, f: &Finding, cause: &Finding) -> bool {
         f.board == cause.board
             && f.variant == cause.variant
+            // What the host's report lists never hides under what it only counts (CFG-14)
+            && f.linked_own == cause.linked_own
             && (cause.states.is_empty()
                 || (!f.states.is_empty() && f.states.iter().all(|s| cause.states.contains(s))))
             && self.every.iter().all(|kind| {
@@ -203,11 +205,14 @@ mod tests {
             short_id: String::new(),
             own_severity: None,
             folded_into: None,
+            linked_own: false,
+            identity: crate::link::Identity::default(),
         }
     }
 
     fn waive(f: &mut Finding) {
         f.waiver = Some(FindingWaiver {
+            linked: None,
             status: WaiverStatus::Applied,
             who: "someone".to_owned(),
             date: Time(0),

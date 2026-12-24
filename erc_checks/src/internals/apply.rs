@@ -5,10 +5,12 @@
 use super::def::PinDef;
 use super::{FIELD, InternalsDef, Spec, builtin};
 use crate::ctx::Config;
+use crate::link::LinkedDef;
+use crate::link::settings::of_board;
 use crate::project_file::nets::toml_key;
 use erc_model::{
-    Board, Design, EcadPinType, Fact, Facts, Internals, Join, Part, PartId, PinId, PinRole,
-    Provenance, RoleKind,
+    Board, BoardId, Design, EcadPinType, Fact, Facts, Internals, Join, Part, PartId, PinId,
+    PinRole, Provenance, RoleKind,
 };
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
@@ -59,9 +61,12 @@ pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<S
             }
         }
     }
+    let ids = (0..design.boards.len()).map(BoardId::from_index);
+    let configs: Vec<Cow<Config>> = ids.map(|id| of_board(config, design, id)).collect();
     let wanted = |bi: usize, b: &Board| {
         b.parts.iter().any(|p| {
-            p.field(FIELD).is_some() || config.part_settings(b, bi == 0, &p.designator).is_some()
+            let own = || configs[bi].part_settings(b, bi == 0, &p.designator);
+            p.field(FIELD).is_some() || own().is_some()
         })
     };
     if !design
@@ -75,7 +80,16 @@ pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<S
     let mut out = design.clone();
     for (bi, b) in out.boards.iter_mut().enumerate() {
         if wanted(bi, b) {
-            fill(b, config, bi == 0, &mut notes);
+            let mut found = Vec::new();
+            fill(b, &configs[bi], bi == 0, &config.linked, &mut found);
+            // What a linked board's own project says wrong of it is for a check of that board
+            let stated = |n: &String| {
+                let mut parts = config.parts.keys().filter(|k| k.contains('/'));
+                parts.any(|k| n.contains(&toml_key(k)) || n.contains(k.as_str()))
+            };
+            let is_linked = matches!(configs[bi], Cow::Owned(_));
+            found.retain(|n| !is_linked || stated(n));
+            notes.append(&mut found);
         }
     }
     (Cow::Owned(out), notes)
@@ -118,8 +132,13 @@ impl Collect {
 }
 
 /// Fills one board's internals
-fn fill(b: &mut Board, config: &Config, is_host: bool, notes: &mut Vec<String>) {
-    let file = config.file.clone().unwrap_or_default();
+fn fill(
+    b: &mut Board,
+    config: &Config,
+    is_host: bool,
+    linked: &BTreeMap<String, LinkedDef>,
+    notes: &mut Vec<String>,
+) {
     let mut c = Collect::default();
     let mut headers: BTreeMap<(String, String), PartId> = BTreeMap::new();
     for (i, part) in b.parts.iter().enumerate() {
@@ -134,7 +153,7 @@ fn fill(b: &mut Board, config: &Config, is_host: bool, notes: &mut Vec<String>) 
                 continue;
             };
             // A linked board brings its own parts (NET-13): [`crate::link`] joins it
-            if config.linked.contains_key(&spec.name) {
+            if linked.contains_key(&spec.name) {
                 continue;
             }
             let Some(def) = lookup(config, &spec.name) else {
@@ -209,10 +228,7 @@ fn fill(b: &mut Board, config: &Config, is_host: bool, notes: &mut Vec<String>) 
                     .filter(|p| b.pins[p.index()].number == *number)
                 {
                     found = true;
-                    let source = Provenance::ProjectFile {
-                        file: file.clone(),
-                        key: format!("{table}.\"{number}\""),
-                    };
+                    let source = config.source(&format!("{table}.\"{number}\""));
                     c.add(*pin, pd, &part.designator, Fact::new((), source));
                 }
                 if !found {

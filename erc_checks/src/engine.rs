@@ -7,9 +7,12 @@ use crate::cause;
 use crate::ctx::{Availability, Config, Ctx};
 use crate::finding::{Confidence, Finding, NotRun, sorted_names};
 use crate::libraries::Libraries;
+use crate::link::names;
+use crate::link::own::{self, Alone};
+use crate::link::settings::{Joint, Settings};
 use crate::meta::{Check, Need, Scope, Severity, registered};
 use crate::project_file::{StateDef, states};
-use crate::report::{BoardSummary, CheckStatus, Note, Report, Status, Summary, Timing};
+use crate::report::{BoardSummary, CheckStatus, Note, OwnCounts, Report, Status, Summary, Timing};
 use crate::short_id;
 use crate::states::{ALL_ON, LinkedBoards, Named, OFF, SwitchKeyError, SwitchSet, describe};
 use erc_model::system::{self, System, SystemMap};
@@ -166,21 +169,25 @@ impl<'d> Analysed<'d> {
         design: &'d Design,
         system: Option<&'d System>,
         own_boards: usize,
+        settings: &'d Settings<'d>,
+        joint: Option<&'d Joint>,
         opts: &'d RunOptions,
     ) -> Self {
         let boards = design.boards.iter().enumerate().map(|(bi, board)| {
             let variant = opts.variant.as_ref().and_then(|v| board.variant_by_name(v));
-            Ctx::new(design, BoardId::from_index(bi), variant, &opts.config)
-                .with_parts(opts.parts.as_deref())
+            let own = &settings.boards[bi];
+            Ctx::new(design, BoardId::from_index(bi), variant, &own.config)
+                .with_parts(own.parts.as_deref())
+                .with_boards(&settings.boards)
                 // A linked board has a project directory, and libraries, of its own
                 .with_libraries(opts.libraries.as_deref().filter(|_| bi < own_boards))
         });
         Self {
             design,
             boards: boards.collect(),
-            system: system.map(|sys| {
+            system: system.zip(joint).map(|(sys, joint)| {
                 let linked = LinkedBoards::attached(design);
-                (&sys.map, system_context(sys, linked, opts))
+                (&sys.map, system_context(sys, joint, linked, opts))
             }),
             opts,
         }
@@ -188,11 +195,17 @@ impl<'d> Analysed<'d> {
 }
 
 /// The context of the linked boards as one
-fn system_context<'d>(sys: &'d System, linked: LinkedBoards<'d>, opts: &'d RunOptions) -> Ctx<'d> {
+fn system_context<'d>(
+    sys: &'d System,
+    joint: &'d Joint,
+    linked: LinkedBoards<'d>,
+    opts: &RunOptions,
+) -> Ctx<'d> {
     let flat = &sys.design.boards[0];
     let variant = opts.variant.as_ref().and_then(|v| flat.variant_by_name(v));
-    Ctx::new(&sys.design, BoardId(0), variant, &opts.config)
-        .with_parts(opts.parts.as_deref())
+    Ctx::new(&sys.design, BoardId(0), variant, &joint.config)
+        .with_parts(joint.parts.as_deref())
+        .with_part_data(joint.part_data.clone())
         .with_linked(linked)
 }
 
@@ -205,7 +218,12 @@ pub fn analyse_without<T>(
     keep: impl FnOnce(&SystemMap, &Ctx) -> T,
 ) -> T {
     let sys = without(design, gone);
-    keep(&sys.map, &detached_context(&sys, design, gone, opts))
+    let settings = Settings::new(design, Some(&sys.map), opts);
+    let joint = settings.joint(&sys.map, opts);
+    keep(
+        &sys.map,
+        &detached_context(&sys, &joint, design, gone, opts),
+    )
 }
 
 fn without(design: &Design, gone: &BTreeSet<String>) -> System {
@@ -216,15 +234,16 @@ fn without(design: &Design, gone: &BTreeSet<String>) -> System {
 /// The context of `sys`, which is `design` [`without`] the boards of `gone`
 fn detached_context<'d>(
     sys: &'d System,
+    joint: &'d Joint,
     design: &'d Design,
     gone: &BTreeSet<String>,
-    opts: &'d RunOptions,
+    opts: &RunOptions,
 ) -> Ctx<'d> {
     let linked = LinkedBoards {
         design,
         detached: gone.clone(),
     };
-    system_context(sys, linked, opts)
+    system_context(sys, joint, linked, opts)
 }
 
 /// Boards joined through connectors: the electrical checks run once on the system as one board (NET-13)
@@ -315,7 +334,17 @@ pub fn run_analysed<T>(
 pub fn analyse<T>(design: &Design, opts: &RunOptions, keep: impl FnOnce(&Analysed) -> T) -> T {
     let (applied, _) = applied(design, &opts.config, opts.variant.as_deref());
     let system = joined(&applied);
-    let analysed = Analysed::new(&applied, system.as_ref(), design.boards.len(), opts);
+    let map = system.as_ref().map(|sys| &sys.map);
+    let settings = Settings::new(&applied, map, opts);
+    let joint = map.map(|map| settings.joint(map, opts));
+    let analysed = Analysed::new(
+        &applied,
+        system.as_ref(),
+        design.boards.len(),
+        &settings,
+        joint.as_ref(),
+        opts,
+    );
     keep(&analysed)
 }
 
@@ -374,11 +403,28 @@ fn run_keeping<T>(
         .collect();
     let checks_start = Instant::now();
     let system = joined(design);
-    let analysed = Analysed::new(design, system.as_ref(), own_boards, opts);
+    let map = system.as_ref().map(|sys| &sys.map);
+    let settings = Settings::new(design, map, opts);
+    let joint = map.map(|map| settings.joint(map, opts));
+    let stated = joint.iter().flat_map(|joint| &joint.notes);
+    notes.extend(stated.map(|message| Note {
+        kind: "link".to_owned(),
+        at: String::new(),
+        message: message.clone(),
+    }));
+    let analysed = Analysed::new(
+        design,
+        system.as_ref(),
+        own_boards,
+        &settings,
+        joint.as_ref(),
+        opts,
+    );
     run_boards(
         &selected,
         &analysed,
         system.as_ref(),
+        &settings,
         opts,
         &mut outcomes,
         &mut notes,
@@ -460,7 +506,7 @@ fn run_keeping<T>(
     for s in &mut statuses {
         if let Status::Ran { findings: n, .. } = &mut s.status {
             let all = findings.iter().chain(&candidates);
-            *n = all.filter(|f| f.check == s.id).count();
+            *n = all.filter(|f| f.check == s.id && !f.linked_own).count();
         }
     }
     sort(&mut candidates);
@@ -469,7 +515,7 @@ fn run_keeping<T>(
     let summary = Summary {
         boards: design.boards.iter().map(board_summary).collect(),
         variant: opts.variant.clone(),
-        candidates: candidates.len(),
+        candidates: candidates.iter().filter(|f| !f.linked_own).count(),
         ran: count(|s| matches!(s, Status::Ran { .. })),
         not_run: count(|s| matches!(s, Status::NotRun(_))),
         planned: count(|s| matches!(s, Status::Planned)),
@@ -504,16 +550,20 @@ pub(crate) fn settle(report: &mut Report) {
     let count = |s: Severity| {
         let shown = findings
             .iter()
-            .filter(|f| !f.waived() && f.folded_into.is_none());
+            .filter(|f| !f.linked_own && !f.waived() && f.folded_into.is_none());
         shown.filter(|f| f.severity == s).count()
     };
     let s = &mut report.summary;
+    for board in &mut s.boards {
+        board.own = OwnCounts::of(findings.iter().filter(|f| f.board == board.name));
+    }
     s.errors = count(Severity::Error);
     s.warnings = count(Severity::Warning);
     s.suggestions = count(Severity::Suggestion);
     s.infos = count(Severity::Info);
-    s.waived = findings.iter().filter(|f| f.waived()).count();
-    let folded = findings.iter().filter(|f| f.folded_into.is_some());
+    let of_host = || findings.iter().filter(|f| !f.linked_own);
+    s.waived = of_host().filter(|f| f.waived()).count();
+    let folded = of_host().filter(|f| f.folded_into.is_some());
     s.folded = folded.filter(|f| !f.waived()).count();
 }
 
@@ -523,11 +573,13 @@ fn run_boards(
     selected: &[&'static dyn Check],
     analysed: &Analysed,
     system: Option<&System>,
+    settings: &Settings,
     opts: &RunOptions,
     outcomes: &mut BTreeMap<&'static str, Outcome>,
     notes: &mut Vec<Note>,
 ) {
     let design = analysed.design;
+    let alone = Alone::run(selected, design, opts);
     for (bi, cx) in analysed.boards.iter().enumerate() {
         // A system check runs once, on the first board's context
         let here: Vec<&'static dyn Check> = selected
@@ -538,7 +590,13 @@ fn run_boards(
                 None => c.meta().scope == Scope::Board || bi == 0,
             })
             .collect();
-        let found = pass(cx, &here, &cx.board().name, outcomes, notes);
+        let mut found = pass(cx, &here, &cx.board().name, outcomes, notes);
+        for (_, findings, _) in &mut found {
+            for f in findings.iter_mut() {
+                own::identify(f, design, cx.board_id, opts);
+            }
+            alone.mark(findings);
+        }
         add(outcomes, found);
     }
     if let (Some(sys), Some((_, cx))) = (system, &analysed.system) {
@@ -547,9 +605,12 @@ fn run_boards(
             .copied()
             .filter(|c| !on_each_board(c.meta()) && !on_links(c.meta()))
             .collect();
-        let mut found = flat_pass(&here, sys, cx, design, outcomes, notes);
-        add_orientations(&here, design, opts, &mut found);
-        add_detached(&here, design, cx, opts, &mut found);
+        let mut found = flat_pass(&here, sys, cx, design, opts, outcomes, notes);
+        add_orientations(&here, design, settings, opts, &mut found);
+        add_detached(&here, design, cx, settings, opts, &mut found);
+        for (_, findings, _) in &mut found {
+            alone.mark(findings);
+        }
         add(outcomes, found);
     }
 }
@@ -560,13 +621,14 @@ fn flat_pass(
     sys: &System,
     cx: &Ctx,
     design: &Design,
+    opts: &RunOptions,
     outcomes: &mut BTreeMap<&'static str, Outcome>,
     notes: &mut Vec<Note>,
 ) -> Found {
     let mut found = pass(cx, checks, &cx.board().name, outcomes, notes);
     for (_, findings, _) in &mut found {
         for f in findings {
-            map_back(f, sys, design);
+            names::map_back(f, &sys.map, design, &opts.config);
         }
     }
     found
@@ -578,6 +640,7 @@ fn flat_pass(
 fn add_orientations(
     checks: &[&'static dyn Check],
     design: &Design,
+    settings: &Settings,
     opts: &RunOptions,
     found: &mut Found,
 ) {
@@ -599,8 +662,10 @@ fn add_orientations(
                 .iter()
                 .map(|c| (c.meta().id, Outcome::default()))
                 .collect();
-            let cx = system_context(&sys, LinkedBoards::attached(design), opts);
-            let turned = flat_pass(checks, &sys, &cx, design, &mut scratch, &mut Vec::new());
+            let joint = settings.joint(&sys.map, opts);
+            let cx = system_context(&sys, &joint, LinkedBoards::attached(design), opts);
+            let notes = &mut Vec::new();
+            let turned = flat_pass(checks, &sys, &cx, design, opts, &mut scratch, notes);
             let host = crate::link::name_of(design, link.a);
             let name = link.orientation_name(o).unwrap_or_default();
             for (id, findings, micros) in turned {
@@ -630,6 +695,7 @@ fn add_detached(
     checks: &[&'static dyn Check],
     design: &Design,
     cx: &Ctx,
+    settings: &Settings,
     opts: &RunOptions,
     found: &mut Found,
 ) {
@@ -646,12 +712,14 @@ fn add_detached(
     }
     for (gone, names) in sets {
         let sys = without(design, &gone);
-        let cx = detached_context(&sys, design, &gone, opts);
+        let joint = settings.joint(&sys.map, opts);
+        let cx = detached_context(&sys, &joint, design, &gone, opts);
         let mut scratch = checks
             .iter()
             .map(|c| (c.meta().id, Outcome::default()))
             .collect();
-        let more = flat_pass(checks, &sys, &cx, design, &mut scratch, &mut Vec::new());
+        let notes = &mut Vec::new();
+        let more = flat_pass(checks, &sys, &cx, design, opts, &mut scratch, notes);
         for (id, findings, micros) in more {
             let Some(slot) = found.iter_mut().find(|(i, _, _)| *i == id) else {
                 continue;
@@ -713,6 +781,7 @@ fn board_summary(b: &erc_model::Board) -> BoardSummary {
         nets: b.nets.len(),
         variants: b.variants.iter().map(|v| v.name.clone()).collect(),
         layout: b.layout.is_some(),
+        own: OwnCounts::default(),
     }
 }
 
@@ -785,6 +854,16 @@ fn pass(
     found
 }
 
+/// What `checks` find in one context, without the coverage
+pub(crate) fn findings_of(cx: &Ctx, checks: &[&'static dyn Check]) -> Vec<Finding> {
+    let mut scratch = checks
+        .iter()
+        .map(|c| (c.meta().id, Outcome::default()))
+        .collect();
+    let found = pass(cx, checks, "", &mut scratch, &mut Vec::new());
+    found.into_iter().flat_map(|(_, fs, _)| fs).collect()
+}
+
 /// What a pass found, added to the checks' outcomes
 fn add(outcomes: &mut BTreeMap<&'static str, Outcome>, found: Found) {
     for (id, findings, micros) in found {
@@ -820,21 +899,6 @@ fn on_each_board(meta: &crate::meta::CheckMeta) -> bool {
 /// the boards joined into one, where a link's two sides are one net (CONN-13, CONN-14)
 fn on_links(meta: &crate::meta::CheckMeta) -> bool {
     meta.scope == Scope::System && meta.needs.contains(&Need::MultiBoard)
-}
-
-/// A finding on the flattened system pointed back at the boards' own items; it is reported under the board all its
-/// subjects are on, else under the host
-fn map_back(f: &mut Finding, sys: &System, design: &Design) {
-    let covered = f.covers.iter_mut().flatten();
-    for s in f.subjects.iter_mut().chain(&mut f.related).chain(covered) {
-        s.subject = sys.map.subject(s.subject);
-    }
-    let mut boards = f.subjects.iter().map(|s| s.subject.board());
-    if let Some(first) = boards.next()
-        && boards.all(|b| b == first)
-    {
-        design.board(first).name.clone_into(&mut f.board);
-    }
 }
 
 /// The checks `opts` selects: all but the disabled ones, or the ids and categories of `only`
@@ -909,7 +973,7 @@ fn fold_overlaps(checks: &[&'static dyn Check], mut all: Vec<Finding>) -> Vec<Fi
     for (i, (check, subjects)) in keys.iter().enumerate() {
         for other in overlaps(check) {
             for (j, (c2, s2)) in keys.iter().enumerate() {
-                if !drop[j] && c2 == other && s2 == subjects && all[i].board == all[j].board {
+                if !drop[j] && c2 == other && s2 == subjects && is_beside(&all[i], &all[j]) {
                     drop[j] = true;
                     all[i].severity = all[i].severity.min(all[j].severity);
                     add_also(&mut all[i], other);
@@ -931,7 +995,7 @@ fn fold_overlaps(checks: &[&'static dyn Check], mut all: Vec<Finding>) -> Vec<Fi
                 if !drop[j]
                     && c2 == other
                     && covers.contains(s2)
-                    && all[i].board == all[j].board
+                    && is_beside(&all[i], &all[j])
                     && all[i].severity <= all[j].severity
                 {
                     drop[j] = true;
@@ -945,6 +1009,12 @@ fn fold_overlaps(checks: &[&'static dyn Check], mut all: Vec<Finding>) -> Vec<Fi
         .filter(|(_, d)| !d)
         .map(|(f, _)| f)
         .collect()
+}
+
+/// Whether two findings are of one board and stand in one place of the report: a finding that is listed never goes
+/// into one that is only counted for its linked board (CFG-14)
+fn is_beside(a: &Finding, b: &Finding) -> bool {
+    a.board == b.board && a.linked_own == b.linked_own
 }
 
 fn add_also(f: &mut Finding, check: &str) {

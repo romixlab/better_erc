@@ -71,6 +71,16 @@ impl SystemMap {
         }
     }
 
+    /// The nets of the flattened board
+    pub fn nets(&self) -> impl Iterator<Item = NetId> + use<> {
+        (0..self.nets.len()).map(NetId::from_index)
+    }
+
+    /// The parts of the flattened board
+    pub fn parts(&self) -> impl Iterator<Item = PartId> + use<> {
+        (0..self.parts.len()).map(PartId::from_index)
+    }
+
     /// The boards' nets that a net of the flattened board joins: the one that names it, then the others by board
     pub fn members(&self, net: NetId) -> &[(BoardId, NetId)] {
         &self.nets[net.index()]

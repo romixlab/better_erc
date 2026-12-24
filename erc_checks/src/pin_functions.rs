@@ -3,10 +3,11 @@
 //! pattern with more literal characters before the other, and both before what a pin's name says.
 
 use crate::ctx::Config;
+use crate::link::settings::of_board;
 use crate::project_file::functions::PinFunctions;
 use crate::project_file::nets::toml_key;
 use erc_model::{
-    Board, Design, Fact, PartId, PinId, Provenance, StatedFunction, VariantId, natural_cmp,
+    Board, BoardId, Design, Fact, PartId, PinId, StatedFunction, VariantId, natural_cmp,
 };
 use erc_parts::db::{Pattern, part_numbers};
 use std::borrow::Cow;
@@ -233,17 +234,29 @@ pub fn apply<'d>(
     config: &Config,
     variant: Option<&str>,
 ) -> (Cow<'d, Design>, Vec<String>) {
-    let by_part = config.parts.values().any(|s| !s.functions.is_empty());
-    if config.functions.is_empty() && !by_part {
+    let ids = (0..design.boards.len()).map(BoardId::from_index);
+    let configs: Vec<Cow<Config>> = ids.map(|id| of_board(config, design, id)).collect();
+    let is_empty = |config: &Cow<Config>| {
+        let by_part = config.parts.values().any(|s| !s.functions.is_empty());
+        config.functions.is_empty() && !by_part
+    };
+    if configs.iter().all(is_empty) {
         return (Cow::Borrowed(design), Vec::new());
     }
     let patterns = Patterns::of(config);
-    let file = config.file.clone().unwrap_or_default();
     let mut unused: Vec<&str> = patterns.0.iter().map(|(_, t)| t.key.as_str()).collect();
     // `misfits` refuses these for the design's own boards; of a linked board the first statement holds
     let mut misfits = Vec::new();
     let mut out = design.clone();
     for (i, board) in out.boards.iter_mut().enumerate() {
+        let config = &*configs[i];
+        let patterns = Patterns::of(config);
+        // What a linked board's own project says wrong of it is for a check of that board
+        let mut of_linked = Vec::new();
+        let misfits = match configs[i] {
+            Cow::Borrowed(_) => &mut misfits,
+            Cow::Owned(_) => &mut of_linked,
+        };
         let variant = variant.and_then(|v| board.variant_by_name(v));
         let mut found = BTreeMap::new();
         for part in board.view(variant).components() {
@@ -251,13 +264,10 @@ pub fn apply<'d>(
             let mut tables: Vec<&Table> = patterns.matching(board, variant, part).collect();
             unused.retain(|key| tables.iter().all(|t| t.key != *key));
             tables.extend(&own);
-            found.extend(stated(board, part, tables, &mut misfits));
+            found.extend(stated(board, part, tables, misfits));
         }
         for (pin, (function, key)) in found {
-            let source = Provenance::ProjectFile {
-                file: file.clone(),
-                key,
-            };
+            let source = config.source(&key);
             board.pins[pin.index()].function = Some(Fact::new(function, source));
         }
     }

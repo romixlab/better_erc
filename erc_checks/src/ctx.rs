@@ -5,6 +5,7 @@
 use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
 use crate::libraries::{FootprintModels, Libraries};
+use crate::link::settings::BoardSettings;
 use crate::meta::{COLOUR, CheckMeta, Need, PATHS, Severity, TEXT};
 use crate::project_file::derating::Derating;
 use crate::project_file::intent::{ConnectorFacts, Intent};
@@ -94,6 +95,17 @@ pub struct Config {
     /// Boards placed on a breakout's needles by position, by link name (NET-13)
     #[serde(default)]
     pub positions: BTreeMap<String, crate::needles::PositionDef>,
+    /// The keys that another file than [`Config::file`] states, or under another name (CFG-14): in the settings of
+    /// linked boards. A key stands for those below it too.
+    #[serde(skip)]
+    pub origins: BTreeMap<String, Stated>,
+}
+
+/// Where a project file states something
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Stated {
+    pub file: String,
+    pub key: String,
 }
 
 impl Config {
@@ -110,6 +122,27 @@ impl Config {
         }
         let name = erc_model::system::designator(&board.name, false, designator);
         self.parts.get(&name)
+    }
+
+    /// Where the value of `key` was stated
+    pub fn source(&self, key: &str) -> Provenance {
+        let mut at = key;
+        while !self.origins.is_empty() {
+            if let Some(from) = self.origins.get(at) {
+                return Provenance::ProjectFile {
+                    file: from.file.clone(),
+                    key: format!("{}{}", from.key, &key[at.len()..]),
+                };
+            }
+            let Some((above, _)) = at.rsplit_once('.') else {
+                break;
+            };
+            at = above;
+        }
+        Provenance::ProjectFile {
+            file: self.file.clone().unwrap_or_default(),
+            key: key.to_owned(),
+        }
     }
 
     /// Whether the project sets `key`: a section (`nets`, `connectors`, `intent`), an entry (`nets.+3V3`,
@@ -634,6 +667,7 @@ pub struct Ctx<'a> {
     parts: Option<&'a PartsLock>,
     libraries: Option<&'a dyn Libraries>,
     linked: LinkedBoards<'a>,
+    boards: &'a [BoardSettings],
     footprint_models: OnceLock<Vec<FootprintModels>>,
     classes: OnceLock<PartClasses>,
     values: OnceLock<Values>,
@@ -671,6 +705,7 @@ impl<'a> Ctx<'a> {
             parts: None,
             libraries: None,
             linked: LinkedBoards::attached(design),
+            boards: &[],
             footprint_models: OnceLock::new(),
             classes: OnceLock::new(),
             values: OnceLock::new(),
@@ -721,6 +756,18 @@ impl<'a> Ctx<'a> {
         self
     }
 
+    /// The context with the settings of each board of the design, where they differ
+    pub(crate) fn with_boards(mut self, boards: &'a [BoardSettings]) -> Ctx<'a> {
+        self.boards = boards;
+        self
+    }
+
+    /// The context with the part data already read
+    pub(crate) fn with_part_data(mut self, data: BoardParts) -> Ctx<'a> {
+        self.part_data = OnceLock::from(data);
+        self
+    }
+
     /// The boards of the product and which of them are detached (NET-29)
     pub fn linked(&self) -> &LinkedBoards<'a> {
         &self.linked
@@ -741,10 +788,16 @@ impl<'a> Ctx<'a> {
             })
     }
 
-    /// A context of another board of the design, with the same project settings and parts snapshot: what a check of
-    /// the links between boards reads the far board through (CONN-13). The base design, no variant.
+    /// A context of another board of the design, with that board's settings and parts snapshot: what a check of the
+    /// links between boards reads the far board through (CONN-13). The base design, no variant.
     pub(crate) fn on_board(&self, board_id: BoardId) -> Ctx<'a> {
-        Ctx::new(self.design, board_id, None, self.config).with_parts(self.parts)
+        let (config, parts) = match self.boards.get(board_id.index()) {
+            Some(own) => (&own.config, own.parts.as_deref()),
+            None => (self.config, self.parts),
+        };
+        Ctx::new(self.design, board_id, None, config)
+            .with_parts(parts)
+            .with_boards(self.boards)
     }
 
     /// The parts snapshot beside the project (Need::PartsLock)

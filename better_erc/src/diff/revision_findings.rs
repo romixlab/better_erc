@@ -31,7 +31,8 @@ pub struct FindingsChange {
 impl FindingsChange {
     /// The change from the report `old` to `new`. Findings match by board and fingerprint, one found twice needs two
     /// matches; the own boards are the same board whatever their names. A finding of a check that did not run for
-    /// `new` is not gone, and is left out.
+    /// `new` is not gone, and is left out. So is what a linked board has by itself (CFG-14): it is no change of this
+    /// design.
     pub fn between<'n>(old: &'n Report, new: &'n Report) -> FindingsChange {
         let ran: BTreeSet<&str> = new
             .checks
@@ -50,17 +51,22 @@ impl FindingsChange {
             Some(&old.findings[candidates.remove(at)])
         };
         let mut out = FindingsChange::default();
+        for finding in new.findings.iter().filter(|f| f.linked_own) {
+            take(finding, &|_| true);
+        }
         // Those waived alike pair first
         let mut unmatched = Vec::new();
-        for finding in &new.findings {
-            match take(finding, &|was| was.waived() == finding.waived()) {
+        for finding in new.findings.iter().filter(|f| !f.linked_own) {
+            match take(finding, &|was| {
+                !was.linked_own && was.waived() == finding.waived()
+            }) {
                 Some(_) if finding.waived() => {}
                 Some(_) => out.same += 1,
                 None => unmatched.push(finding),
             }
         }
         for finding in unmatched {
-            match take(finding, &|_| true) {
+            match take(finding, &|was| !was.linked_own) {
                 Some(_) if finding.waived() => out.gone.push(finding.clone()),
                 Some(was) => out.added.push(Finding {
                     waiver: was.waiver.clone(),
@@ -72,7 +78,7 @@ impl FindingsChange {
         }
         let left: BTreeSet<usize> = left.into_values().flatten().collect();
         let left = left.into_iter().map(|i| &old.findings[i]);
-        let gone = left.filter(|f| !f.waived() && ran.contains(f.check.as_str()));
+        let gone = left.filter(|f| !f.waived() && !f.linked_own && ran.contains(f.check.as_str()));
         out.gone.extend(gone.cloned());
         out
     }

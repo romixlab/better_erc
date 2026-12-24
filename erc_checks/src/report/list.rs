@@ -71,8 +71,12 @@ pub(crate) fn split_style(lines: Vec<Lines<'_>>) -> (Vec<Lines<'_>>, StyleGroup<
 
 /// `findings` as a list shows them. A consequence whose cause is not in the list stands on its own. Without `merge`
 /// every finding is by itself.
-pub(crate) fn lines(findings: &[Finding], merge: bool) -> Vec<Lines<'_>> {
-    let shown = nested(findings);
+pub(crate) fn lines<'a>(
+    findings: impl IntoIterator<Item = &'a Finding>,
+    merge: bool,
+) -> Vec<Lines<'a>> {
+    let findings: Vec<&Finding> = findings.into_iter().collect();
+    let shown = nested(&findings);
     if !merge {
         let alone = shown.into_iter().map(|s| Lines {
             message: s.finding.message.clone(),
@@ -112,14 +116,14 @@ fn names(f: &Finding) -> impl Iterator<Item = &str> {
     f.subjects.iter().chain(&f.related).map(|s| s.name.as_str())
 }
 
-fn nested(findings: &[Finding]) -> Vec<Shown<'_>> {
+fn nested<'a>(findings: &[&'a Finding]) -> Vec<Shown<'a>> {
     let key = |f: &'_ Finding, fingerprint: &str| {
         (f.board.clone(), f.variant.clone(), fingerprint.to_owned())
     };
     let mut out: Vec<Shown> = Vec::new();
     let mut places = BTreeMap::new();
     let mut folded = Vec::new();
-    for finding in findings {
+    for &finding in findings {
         if finding.folded_into.is_some() {
             folded.push(finding);
             continue;
@@ -147,7 +151,7 @@ fn nested(findings: &[Finding]) -> Vec<Shown<'_>> {
         }
     }
     if alone {
-        let place = |s: &Shown| findings.iter().position(|f| std::ptr::eq(f, s.finding));
+        let place = |s: &Shown| findings.iter().position(|f| std::ptr::eq(*f, s.finding));
         out.sort_by_cached_key(place);
     }
     out

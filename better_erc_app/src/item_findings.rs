@@ -223,6 +223,7 @@ mod tests {
             fingerprint: net.to_owned(),
             short_id: net.to_owned(),
             waived: false,
+            linked_own: false,
             baseline: None,
         }
     }

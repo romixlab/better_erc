@@ -214,6 +214,7 @@ impl Query for FindingsQuery {
     fn run(&self, on: &Selection) -> Findings {
         let every = FindingFilter {
             waived: Waived::Show,
+            linked_own: true,
             ..FindingFilter::default()
         };
         let mut sources: BTreeMap<Key, VecDeque<Source<'_>>> = BTreeMap::new();
@@ -332,10 +333,10 @@ impl Row {
 
 /// Takes the waiver that `f` met out of the project file, by the board the file gives it
 fn take_back(snapshot: &Snapshot, f: &Finding) -> Option<Edit> {
-    let met = f.waiver.as_ref()?;
+    // One of the linked board's own project file is not this project's to take back
+    let met = f.waiver.as_ref().filter(|met| met.linked.is_none())?;
     let is_it = |w: &&waiver::Waiver| {
-        w.fingerprint == f.fingerprint
-            && w.board.as_ref().is_none_or(|board| *board == f.board)
+        w.is_for(f)
             && (&w.who, w.date, &w.reason, w.expires)
                 == (&met.who, met.date, &met.reason, met.expires)
     };

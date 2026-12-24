@@ -56,7 +56,8 @@ impl FindingsFilter {
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 struct GroupsQuery;
 
-/// The groups of a scope, without the waived findings, which the page hides at first, and without the consequences
+/// The groups of a scope, without the waived findings and those of linked boards by themselves, which
+/// the page hides at first, and without the consequences
 /// that stand under their cause
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 struct Groups {
@@ -67,6 +68,8 @@ struct Groups {
     /// By path, only sheets with a finding
     sheets: Vec<(Named, usize)>,
     waived: usize,
+    /// What the linked boards have by themselves
+    linked_own: usize,
     /// Of each project whose checks could not run, why nothing is known of it: no count is complete then
     not_known: Vec<String>,
 }
@@ -98,6 +101,10 @@ impl Groups {
             let found = &row.found;
             if found.waived {
                 groups.waived += 1;
+                continue;
+            }
+            if found.linked_own {
+                groups.linked_own += 1;
                 continue;
             }
             // The page shows it under its cause
@@ -285,6 +292,15 @@ fn show(ui: &mut Ui, page: Filtered<'_, FindingsFilter>, groups: &Groups, out: &
         };
         page.row(ui, group, out);
     }
+    if groups.linked_own > 0 {
+        let note = match groups.linked_own {
+            1 => "1 finding of a linked board by itself is not counted".to_owned(),
+            count => format!("{count} findings of linked boards by themselves are not counted"),
+        };
+        ui.add_space(gap);
+        ui.muted_label(note)
+            .on_hover_text("\"Linked boards\" over the list shows them.");
+    }
     if groups.waived > 0 {
         let note = match groups.waived {
             1 => "1 waived finding is not counted".to_owned(),
@@ -293,7 +309,8 @@ fn show(ui: &mut Ui, page: Filtered<'_, FindingsFilter>, groups: &Groups, out: &
         ui.add_space(gap);
         ui.muted_label(note)
             .on_hover_text("The project file accepts them. \"All\" over the list shows them.");
-    } else if groups.severities.is_empty() && groups.not_known.is_empty() {
+    } else if groups.severities.is_empty() && groups.not_known.is_empty() && groups.linked_own == 0
+    {
         ui.add_space(gap);
         ui.muted_label("The checks that ran found nothing");
     }
@@ -394,6 +411,17 @@ mod tests {
         let checks = groups.checks(Some(&current));
         let kept = checks.iter().find(|c| c.id == "I2C-11");
         assert_eq!(kept.map(|c| c.count), Some(0));
+    }
+
+    #[test]
+    fn a_finding_of_a_linked_board_by_itself_is_not_counted() {
+        let mut findings = findings("i2c-11_device_off_on_live_bus");
+        for row in &mut findings.rows {
+            row.found.linked_own = row.found.check == "I2C-11";
+        }
+        let groups = Groups::of(&findings);
+        assert_eq!((groups.linked_own, groups.waived), (1, 0));
+        assert_eq!(count(&groups, "I2C-11"), None);
     }
 
     #[test]

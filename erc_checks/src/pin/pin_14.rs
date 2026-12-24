@@ -90,7 +90,9 @@ pub(super) fn cable_length(cx: &Ctx, part: PartId) -> Option<f64> {
     let facts = cx
         .config()
         .connectors
-        .get(&cx.board().part(part).designator)?;
+        .get(&crate::project_file::nets::toml_key(
+            &cx.board().part(part).designator,
+        ))?;
     facts.cable_length
 }
 
@@ -98,7 +100,10 @@ pub(super) fn cable_length(cx: &Ctx, part: PartId) -> Option<f64> {
 pub(super) fn stated(cx: &Ctx, part: PartId, key: &str) -> Provenance {
     Provenance::ProjectFile {
         file: cx.config().file.clone().unwrap_or_default(),
-        key: format!("connectors.{}.{key}", cx.board().part(part).designator),
+        key: format!(
+            "connectors.{}.{key}",
+            crate::project_file::nets::toml_key(&cx.board().part(part).designator)
+        ),
     }
 }
 

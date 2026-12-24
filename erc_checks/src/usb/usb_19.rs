@@ -119,7 +119,10 @@ impl Check for Usb19 {
             let listed = listed.join(", ");
             let source = Provenance::ProjectFile {
                 file: cx.config().file.clone().unwrap_or_default(),
-                key: format!("connectors.{reference}.usb_uses"),
+                key: format!(
+                    "connectors.{}.usb_uses",
+                    crate::project_file::nets::toml_key(reference)
+                ),
             };
             out.push(
                 cx.finding(&META)

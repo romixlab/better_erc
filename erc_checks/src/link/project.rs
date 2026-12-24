@@ -3,6 +3,7 @@
 //! that board is the host of.
 
 use crate::ctx::Config;
+use crate::internals::Spec;
 use crate::project::read_lock;
 use crate::project_file::waiver::Waiver;
 use crate::project_file::{self, ProjectFile};
@@ -52,7 +53,14 @@ impl LinkedProject {
             ..
         } = file.unwrap_or_default();
         config.read_paths(place.dir)?;
-        config.linked.clear();
+        // A part that stands for a board of its links is a plain connector here
+        let linked = std::mem::take(&mut config.linked);
+        for part in config.parts.values_mut() {
+            let entry = part.internals.as_deref().and_then(Spec::parse);
+            if entry.is_some_and(|spec| linked.contains_key(&spec.name)) {
+                part.internals = None;
+            }
+        }
         config.states.clear();
         config.positions.clear();
         if !place.prefix.is_empty() {

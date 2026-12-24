@@ -687,6 +687,9 @@ struct CheckArgs {
     /// Show every finding in full in text and Markdown; JSON and SARIF always have every finding
     #[arg(long, overrides_with = "merge")]
     no_merge: bool,
+    /// List what the linked boards have by themselves too, not only its count per board; JSON always has it
+    #[arg(long)]
+    linked: bool,
 }
 
 #[derive(clap::Args)]
@@ -1251,12 +1254,16 @@ fn check(args: CheckArgs) -> ExitCode {
             color: true,
             related: !args.no_related,
             merge: !args.no_merge,
+            linked: args.linked,
         },
     );
     if matches!(args.format, Format::Text) {
         // anstream drops the colours on a pipe and with NO_COLOR
         let _ = anstream::stdout().lock().write_all(out.as_bytes());
-        guidance::print(run.report.findings.iter().any(|f| !f.waived()));
+        guidance::print({
+            let mut findings = run.report.findings.iter();
+            findings.any(|f| !f.waived() && !f.linked_own)
+        });
     } else {
         let _ = std::io::stdout().lock().write_all(out.as_bytes());
     }

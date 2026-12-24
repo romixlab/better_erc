@@ -128,6 +128,43 @@ impl PartSettings {
     pub fn sets(&self, key: &str) -> bool {
         key == "rgmii_delay" && self.rgmii_delay.is_some()
     }
+
+    /// Every key it states, a pin's with the pin: `value`, `pins."3"`
+    pub(crate) fn stated(&self) -> Vec<String> {
+        let one = [
+            ("internals", self.internals.is_some()),
+            ("value", self.value.is_some()),
+            ("footprint", self.footprint.is_some()),
+            ("map", self.map.is_some()),
+            ("cable", self.cable.is_some()),
+            ("rgmii_delay", self.rgmii_delay.is_some()),
+        ];
+        let one = one.into_iter().filter(|(_, is_stated)| *is_stated);
+        let pins = self.pins.keys().map(|n| format!("pins.\"{n}\""));
+        let functions = self.functions.keys();
+        let functions = functions.map(|n| format!("functions.{}", toml_key(n)));
+        let one = one.map(|(key, _)| key.to_owned());
+        one.chain(pins).chain(functions).collect()
+    }
+
+    /// `other` over this: what it states wins, pin by pin
+    pub(crate) fn overlay(&mut self, other: &PartSettings) {
+        fn over<T: Clone>(this: &mut Option<T>, other: Option<&T>) {
+            if let Some(stated) = other {
+                *this = Some(stated.clone());
+            }
+        }
+        over(&mut self.internals, other.internals.as_ref());
+        over(&mut self.value, other.value.as_ref());
+        over(&mut self.footprint, other.footprint.as_ref());
+        over(&mut self.map, other.map.as_ref());
+        over(&mut self.cable, other.cable.as_ref());
+        over(&mut self.rgmii_delay, other.rgmii_delay.as_ref());
+        self.pins
+            .extend(other.pins.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.functions
+            .extend(other.functions.iter().map(|(k, v)| (k.clone(), *v)));
+    }
 }
 
 /// The internals a part of `board` names and where the name came from (`project file parts.J5.internals`, `J5 field

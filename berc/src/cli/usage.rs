@@ -24,6 +24,7 @@ const MEANINGFUL_FLAGS: &[&str] = &[
     "footprints",
     "symbols",
     "no_related",
+    "linked",
     "state",
 ];
 

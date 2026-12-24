@@ -1,7 +1,7 @@
 //! Which findings show and in which groups, worked out only when the answer or the choice changes.
 //!
 //! A cause and its consequences are one entry (RPT-29). The filters judge the cause, and the text may be in any of
-//! them; only what is waived is judged for each finding. The counts are of entries.
+//! them; only what is waived and what a linked board has by itself is judged for each finding. The counts are of entries.
 
 use super::panel::FindingsFilter;
 use super::query::{Findings, Row};
@@ -28,6 +28,8 @@ pub(super) struct Choice {
     pub hidden_severities: BTreeSet<Severity>,
     pub hidden_confidences: BTreeSet<Confidence>,
     pub waived: Waived,
+    /// Shows what the linked boards have by themselves too (CFG-14)
+    pub linked_own: bool,
     pub text: String,
 }
 
@@ -37,26 +39,29 @@ impl Choice {
         *self = Choice {
             by: self.by,
             waived: Waived::Show,
+            linked_own: true,
             ..Choice::default()
         };
     }
 
-    fn passes_waived(&self, row: &Row) -> bool {
-        match self.waived {
+    /// What is judged for each finding, a consequence too
+    fn passes(&self, row: &Row) -> bool {
+        let waived = match self.waived {
             Waived::Hide => !row.found.waived,
             Waived::Show => true,
             Waived::Only => row.found.waived,
-        }
+        };
+        waived && (self.linked_own || !row.found.linked_own)
     }
 }
 
-/// The findings that pass the filter of waived ones, each under the one it shows with: its cause when that passes
+/// The findings that pass the filters of waived ones and of linked boards, each under the one it shows with: its cause when that passes
 /// too, else itself
 fn entries(rows: &[Row], choice: &Choice) -> BTreeMap<usize, Vec<usize>> {
     let mut entries: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     for (at, row) in rows.iter().enumerate() {
-        if choice.passes_waived(row) {
-            let cause = row.cause.filter(|c| choice.passes_waived(&rows[*c]));
+        if choice.passes(row) {
+            let cause = row.cause.filter(|c| choice.passes(&rows[*c]));
             entries.entry(cause.unwrap_or(at)).or_default().push(at);
         }
     }
@@ -396,5 +401,21 @@ mod tests {
         let only = order(findings, &only);
         assert_eq!(told(&only.0, &only.1, "TEST-5"), ["# TEST-5"]);
         assert_eq!(only.1.len(), 1);
+    }
+
+    #[test]
+    fn what_a_linked_board_has_by_itself_shows_on_request() {
+        let mut findings = answer(DESIGN, &FindingsQuery);
+        let row = findings.rows.iter_mut().find(|r| r.found.check == "I2C-11");
+        row.unwrap().found.linked_own = true;
+        let hidden = order(findings.clone(), &Choice::default());
+        assert!(told(&hidden.0, &hidden.1, "I2C-11").is_empty());
+        let shown = Choice {
+            linked_own: true,
+            ..Choice::default()
+        };
+        let shown = order(findings, &shown);
+        assert_eq!(told(&shown.0, &shown.1, "I2C-11"), ["# I2C-11"]);
+        assert_eq!(shown.1.len(), hidden.1.len() + 1);
     }
 }

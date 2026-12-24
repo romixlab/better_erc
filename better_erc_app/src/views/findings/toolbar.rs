@@ -87,6 +87,13 @@ pub(super) fn show(
             )
             .id_salt("waived")
             .show(ui);
+        let own = findings.map_or(0, |f| f.rows.iter().filter(|r| r.found.linked_own).count());
+        if own > 0 {
+            let chip = ToggleChip::new(&mut choice.linked_own, format!("Linked boards {own}"));
+            let help = "What the linked boards have by themselves, whatever they are linked to. Open such a board by \
+                        itself to work on it.\nClick: show or hide it";
+            ui.add(chip.tooltip(help));
+        }
     });
     ui.horizontal_wrapped(|ui| {
         // The label comes first and is lower than what follows it

@@ -176,7 +176,7 @@ fn check(
         .report
         .findings
         .iter()
-        .filter(|f| !f.waived())
+        .filter(|f| !f.waived() && !f.linked_own)
         .map(violation)
         .collect())
 }

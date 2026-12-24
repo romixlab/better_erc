@@ -49,6 +49,9 @@ pub(crate) enum Command {
         /// The waived findings too
         #[serde(default)]
         waived: bool,
+        /// Also what the linked boards have by themselves, whatever they are linked to
+        #[serde(default)]
+        linked_own: bool,
         /// Leave out this many: the `next` of the answer before
         #[serde(default)]
         skip: usize,

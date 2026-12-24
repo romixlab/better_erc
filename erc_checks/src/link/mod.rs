@@ -26,10 +26,14 @@ use std::sync::Arc;
 
 pub mod cable;
 pub(crate) mod locate;
+pub(crate) mod names;
+pub(crate) mod own;
 mod project;
+pub(crate) mod settings;
 #[cfg(test)]
 mod tests;
 
+pub use own::Identity;
 pub use project::LinkedProject;
 use project::Place;
 
