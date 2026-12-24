@@ -1,10 +1,11 @@
 //! `LOGIC-7` Open-drain output alone on a net without a pull-up
 
-use crate::io::switches_resistor;
+use crate::io::{pulled_inside, switches_resistor};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
-use erc_model::{EcadPinType, NetId, PartClass, PinId, Pull};
+use erc_model::part_data::PullSide;
+use erc_model::{EcadPinType, NetId, PartClass, PinId};
 use std::collections::BTreeSet;
 
 pub struct Logic7;
@@ -74,7 +75,8 @@ impl Check for Logic7 {
     /// open collectors, down to ground for open emitters. A bidirectional pin is not counted as a driver: its
     /// direction (and internal pull) needs pin roles (`NET-7`). A controller's open-drain pin that reaches no logic
     /// input switches a resistor or leaves the board, and is left out ([`switches_resistor`]). Part internals
-    /// (CFG-11) type a connector's pins (a fan's tach is open collector) and count a pull inside the mated thing.
+    /// (CFG-11) type a connector's pins (a fan's tach is open collector). A pull inside a part on the net counts
+    /// ([`pulled_inside`]: a hub's over-current input, a fan's PWM input).
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -120,14 +122,8 @@ impl Check for Logic7 {
                     power.is_ground(m)
                 }
             };
-            // A pin on the net whose internals pull it (CFG-11: a 4-wire fan's PWM input, a module's EN)
-            let own_pull = if up { Pull::Up } else { Pull::Down };
-            let pulled_inside = pins.iter().any(|p| {
-                b.internals
-                    .role(*p)
-                    .is_some_and(|r| r.pull == Some(own_pull))
-            });
-            if pulled_inside || pulled(cx, n, hops, &target) {
+            let side = if up { PullSide::Up } else { PullSide::Down };
+            if pulled_inside(cx, n, side) || pulled(cx, n, hops, &target) {
                 continue;
             }
             let shown: Vec<String> = drivers.iter().map(|p| b.pin_name(*p)).collect();
@@ -202,5 +198,16 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn pulled_up_inside_the_receiver() {
+        // The hub U1 pulls its over-current input up (DS00001692 p. 4); nothing is known of the hub U3
+        let found = crate::testing::fingerprints(&super::Logic7, "io-15_internal_pull_ups");
+        assert!(
+            found.contains(&"LOGIC-7:net /USB_FLT_B|part U4".to_owned()),
+            "{found:?}"
+        );
+        assert!(!found.iter().any(|f| f.contains("/USB_FLT_A")), "{found:?}");
     }
 }

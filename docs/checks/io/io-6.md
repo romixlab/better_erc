@@ -18,7 +18,7 @@
 
 **Example.** A header pin `EXT_TRIG` wired straight to an MCU input with only a 100 Ω series resistor: with no cable plugged, a finger near the header triggers acquisitions.
 
-**How to check.** `IO-1` nets that reach a connector, test point or switch part (`IMP-1` part classes), directly or over one series resistor, ferrite, jumper or sense pin of a shunt (`NET-10`).
+**How to check.** `IO-1` nets that reach a connector, test point or switch part (`IMP-1` part classes), directly or over one series resistor, ferrite, jumper or sense pin of a shunt (`NET-10`). A net that a pull inside a part holds (part data, or the known-parts table) is left out, as in `IO-1`.
 
 **Fix.** A pull (10-100 kΩ) on the board side, and ESD protection if it leaves the enclosure.
 

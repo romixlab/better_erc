@@ -1,12 +1,13 @@
 //! `IO-15` Open-drain interrupt or fault output without a pull-up
 
-use super::net_pulls;
+use super::{net_pulls, pulled_inside};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pin_name::functions;
-use erc_model::{EcadPinType, NetId, PinId};
+use erc_model::part_data::PullSide;
+use erc_model::{EcadPinType, NetId, PartClass, PinId};
 use std::collections::BTreeMap;
 
 pub struct Io15;
@@ -29,8 +30,9 @@ impl Check for Io15 {
 
     /// An interrupt, fault or power-good output (`INT`, `ALERT`, `FAULT`, `PGOOD` by name) of a fitted part that
     /// is open-drain: typed open collector or open emitter, or a pin of an IC other than an MCU whose type does
-    /// not say push-pull; on a net with no fitted pull-up and no push-pull driver. A pin with a no-connect flag is
-    /// left out.
+    /// not say push-pull; on a net with no fitted pull-up, no push-pull driver and no pull-up inside a part on it
+    /// ([`pulled_inside`]). A pin with a no-connect flag is left out, and so is a net that only test points share: no
+    /// input reads it.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -76,7 +78,12 @@ impl Check for Io15 {
                         Some(EcadPinType::Output | EcadPinType::PowerOut)
                     )
             });
-            if push_pull || net_pulls(cx, net).pulled_up() {
+            let unread = only_test_points(cx, net, &pins);
+            if push_pull
+                || unread
+                || net_pulls(cx, net).pulled_up()
+                || pulled_inside(cx, net, PullSide::Up)
+            {
                 continue;
             }
             out.push(
@@ -93,6 +100,14 @@ impl Check for Io15 {
         }
         out
     }
+}
+
+/// Whether a net joins the flag outputs `pins` to test points and to nothing else
+fn only_test_points(cx: &Ctx, net: NetId, pins: &[PinId]) -> bool {
+    let b = cx.board();
+    let mut others = net_pins(b, net).filter(|p| !pins.contains(p)).peekable();
+    others.peek().is_some()
+        && others.all(|p| cx.classes().get(b.pin(p).part) == PartClass::TestPoint)
 }
 
 inventory::submit!(Registered(&Io15));
@@ -116,5 +131,13 @@ mod tests {
     fn no_connect_flag_left_open() {
         let found = crate::testing::fingerprints(&super::Io15, "io-15_no_connect_flag");
         assert_eq!(found, ["IO-15:net /PMIC2_INT|pin U3.3"], "{found:?}");
+    }
+
+    /// The hub's over-current inputs pull FLT of U2 up (DS00001692 p. 4); a hub the table does not know leaves U4's
+    /// floating. PGOOD of U5 goes to a test point alone.
+    #[test]
+    fn pulled_up_inside_or_unread() {
+        let found = crate::testing::fingerprints(&super::Io15, "io-15_internal_pull_ups");
+        assert_eq!(found, ["IO-15:net /USB_FLT_B|pin U4.3"], "{found:?}");
     }
 }

@@ -1,12 +1,12 @@
 //! `CLK-5` No pull-up on a reset input
 
 use super::{active_low_reset_nets, push_pull_outputs};
+use crate::io::{net_pulls, pulled_inside};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
-use erc_analysis::internal_pull::{PullDirection, internal_pull};
-use erc_analysis::pull::pulls;
+use erc_model::part_data::PullSide;
 
 pub struct Clk5;
 
@@ -27,35 +27,24 @@ impl Check for Clk5 {
     }
 
     /// An active-low reset net (reset inputs by name, [`super::is_active_low`]) with no fitted pull-up and no
-    /// push-pull output holding it. A pin the known-parts table gives a permanent internal pull-up
-    /// ([`erc_analysis::internal_pull`], STM32G0B1 NRST) holds the net: no finding. Other internal pulls are part
-    /// data (NET-7, CFG-5) not read yet: the message names them, the severity stays. A pull-down on a line that a
+    /// push-pull output holding it. A pull-up inside a part on the net ([`pulled_inside`]: part data, or a known part
+    /// such as the STM32G0B1) holds it: no finding. A pull-down on a line that a
     /// controller has a pin on holds the part in reset on purpose: no finding.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
         for (net, pins) in active_low_reset_nets(cx) {
-            let p = pulls(
-                cx.view(),
-                cx.classes(),
-                cx.values(),
-                cx.power(),
-                cx.feeds(),
-                net,
-            );
-            if !p.up.is_empty() || !push_pull_outputs(cx, net).is_empty() {
+            let p = net_pulls(cx, net);
+            if !p.up.is_empty()
+                || !push_pull_outputs(cx, net).is_empty()
+                || pulled_inside(cx, net, PullSide::Up)
+            {
                 continue;
             }
             // Held in reset on purpose until the controller releases it (IO-13, ETH-12)
             let controlled =
                 net_pins(b, net).any(|pin| cx.classes().get(b.pin(pin).part).is_programmable());
             if !p.down.is_empty() && controlled {
-                continue;
-            }
-            if pins
-                .iter()
-                .any(|pin| internal_pull(b, *pin).is_some_and(|i| i.direction == PullDirection::Up))
-            {
                 continue;
             }
             out.push(
@@ -94,5 +83,12 @@ mod tests {
     fn internal_pull_up_holds_reset() {
         let found = crate::testing::fingerprints(&super::Clk5, "clk-5_internal_pull");
         assert_eq!(found, ["CLK-5:net /NRST_FIX|pin U2.1"], "{found:?}");
+    }
+
+    /// NRST of the STM32H743 and STM32H725 is pulled up inside (DS12110 p. 144, RM0468 p. 312)
+    #[test]
+    fn known_parts_hold_their_reset() {
+        let found = crate::testing::fingerprints(&super::Clk5, "clk-5_known_parts");
+        assert_eq!(found, ["CLK-5:net /NRST_X|pin U3.1"], "{found:?}");
     }
 }

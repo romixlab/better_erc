@@ -23,6 +23,7 @@ pub struct InternalPull {
 
 /// How the pin name of a table row is matched, case-insensitively
 enum PinMatch {
+    Exact(&'static str),
     Prefix(&'static str),
     Contains(&'static str),
 }
@@ -32,6 +33,16 @@ struct Row {
     parts: &'static [&'static str],
     pin: PinMatch,
     pull: InternalPull,
+}
+
+/// A pull whose resistance the datasheet does not state
+const fn unsized_pull(direction: PullDirection, source: &'static str) -> InternalPull {
+    InternalPull {
+        direction,
+        kohm_min: 0.0,
+        kohm_max: f64::INFINITY,
+        source,
+    }
 }
 
 static TABLE: &[Row] = &[
@@ -48,12 +59,77 @@ static TABLE: &[Row] = &[
     Row {
         parts: &["USB2514"],
         pin: PinMatch::Prefix("PRTPWR"),
-        pull: InternalPull {
-            direction: PullDirection::Down,
-            kohm_min: 0.0,
-            kohm_max: f64::INFINITY,
-            source: "USB2514B datasheet: PRTPWR/BC_EN has an internal pull-down",
-        },
+        pull: unsized_pull(
+            PullDirection::Down,
+            "USB2514B datasheet: PRTPWR/BC_EN has an internal pull-down",
+        ),
+    },
+    Row {
+        parts: &["STM32H742", "STM32H743", "STM32H753"],
+        pin: PinMatch::Contains("NRST"),
+        pull: unsized_pull(
+            PullDirection::Up,
+            "DS12110 rev 11 p. 144, permanent pull-up on NRST",
+        ),
+    },
+    Row {
+        parts: &[
+            "STM32H723",
+            "STM32H725",
+            "STM32H730",
+            "STM32H733",
+            "STM32H735",
+        ],
+        pin: PinMatch::Contains("NRST"),
+        pull: unsized_pull(PullDirection::Up, "RM0468 p. 312, RPU on NRST"),
+    },
+    Row {
+        parts: &["USB2512", "USB2513", "USB2514"],
+        pin: PinMatch::Prefix("OCS_N"),
+        pull: unsized_pull(
+            PullDirection::Up,
+            "DS00001692 p. 4 and 12, OCS_N is of type IPU",
+        ),
+    },
+    Row {
+        parts: &["USB3315"],
+        pin: PinMatch::Exact("ID"),
+        pull: unsized_pull(
+            PullDirection::Up,
+            "USB3315 datasheet p. 29, integrated weak pull-up on ID",
+        ),
+    },
+    Row {
+        parts: &["Raspberry_Pi_CM4", "CM4"],
+        pin: PinMatch::Prefix("GLOBAL_EN"),
+        pull: unsized_pull(
+            PullDirection::Up,
+            "RP-008168-DS-4 p. 27, GLOBAL_EN is pulled up on the module",
+        ),
+    },
+    Row {
+        parts: &["Raspberry_Pi_CM4", "CM4"],
+        pin: PinMatch::Prefix("EEPROM_"),
+        pull: unsized_pull(
+            PullDirection::Up,
+            "RP-008168-DS-4 p. 17, EEPROM_nWP is pulled up on the module",
+        ),
+    },
+    Row {
+        parts: &["TPD12S016"],
+        pin: PinMatch::Prefix("SCL"),
+        pull: unsized_pull(
+            PullDirection::Up,
+            "SLLSE96F p. 15 and 16, internal pull-ups of the DDC lines",
+        ),
+    },
+    Row {
+        parts: &["TPD12S016"],
+        pin: PinMatch::Prefix("SDA"),
+        pull: unsized_pull(
+            PullDirection::Up,
+            "SLLSE96F p. 15 and 16, internal pull-ups of the DDC lines",
+        ),
     },
 ];
 
@@ -75,6 +151,7 @@ pub fn internal_pull(board: &Board, pin: PinId) -> Option<InternalPull> {
                 .iter()
                 .any(|prefix| starts(symbol, prefix) || starts(value, prefix))
                 && match r.pin {
+                    PinMatch::Exact(s) => name == s,
                     PinMatch::Prefix(s) => name.starts_with(s),
                     PinMatch::Contains(s) => name.contains(s),
                 }

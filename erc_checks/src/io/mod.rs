@@ -27,6 +27,7 @@ use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
 use erc_analysis::pull::{Pulls, pulls};
+use erc_model::part_data::PullSide;
 use erc_model::{EcadPinType, NetId, PartClass, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -40,6 +41,15 @@ pub(crate) fn net_pulls(cx: &Ctx, net: NetId) -> Pulls {
         cx.feeds(),
         net,
     )
+}
+
+/// Whether a pin of a fitted part on `net` has a pull inside the part to `side`: by the part data, the part's
+/// internals (CFG-11) or the table of known parts ([`erc_analysis::internal_pull`])
+pub(crate) fn pulled_inside(cx: &Ctx, net: NetId, side: PullSide) -> bool {
+    net_pins(cx.board(), net).any(|p| {
+        let pull = cx.pins().get(p).and_then(|pin| pin.pull.as_ref());
+        pull.is_some_and(|pull| pull.value.side == side)
+    })
 }
 
 /// A pin that can set its net's level: an output, bidirectional, tri-state, power or open-drain pin of a fitted
@@ -174,7 +184,8 @@ pub(crate) fn outside_pins(cx: &Ctx, net: NetId) -> Vec<PinId> {
 /// The input pins (pin type `input`) of fitted parts on nets nothing drives, by net; a pin with a no-connect flag
 /// is left out (the designer says so on purpose), and so are pins the part itself drives through what is fitted
 /// there: a regulator's bootstrap pin with a capacitor, and a soft-start, compensation, setting or internal
-/// supply pin with a capacitor or resistor. An antenna is no input, though KiCad types its pin as one.
+/// supply pin with a capacitor or resistor. A net that a pull inside a part holds ([`pulled_inside`]) does not float.
+/// An antenna is no input, though KiCad types its pin as one.
 pub(crate) fn undriven_inputs(cx: &Ctx) -> BTreeMap<NetId, Vec<PinId>> {
     let b = cx.board();
     let driven = driven_nets(cx);
@@ -213,6 +224,8 @@ pub(crate) fn undriven_inputs(cx: &Ctx) -> BTreeMap<NetId, Vec<PinId>> {
             }
             if let Some(net) = p.net
                 && !driven.contains(&net)
+                && !pulled_inside(cx, net, PullSide::Up)
+                && !pulled_inside(cx, net, PullSide::Down)
             {
                 out.entry(net).or_default().push(*pin);
             }
