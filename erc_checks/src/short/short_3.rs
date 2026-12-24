@@ -17,13 +17,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::PartClasses,
-        Need::Values,
-        Need::Rails,
-        Need::Variant,
-    ],
+    needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Variant],
     overlaps: &[],
     params: &[],
 };
@@ -189,6 +183,14 @@ mod tests {
                 "SHORT-3:net +3V3|net +5V|net /SEL|part R5|part R6",
                 "SHORT-3:net /FILT_IN|net /FILT_OUT|part R1|part R2",
             ]
+        );
+    }
+
+    #[test]
+    fn a_design_without_rails() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short3, "short-3_no_rails"),
+            ["SHORT-3:net /FILT_IN|net /FILT_OUT|part R1|part R2"]
         );
     }
 

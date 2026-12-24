@@ -15,13 +15,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::PartClasses,
-        Need::Rails,
-        Need::PinRoles,
-        Need::Variant,
-    ],
+    needs: &[Need::Graph, Need::PartClasses, Need::Variant],
     overlaps: &[],
     params: &[],
 };
@@ -82,8 +76,12 @@ struct Release {
 
 /// Whether at most one of the outputs drives at a time: each part has an output enable or chip select that
 /// something switches, and no two parts are turned on by the same level of the same net. Whether firmware or a
-/// decoder keeps to one at a time is not on the drawing.
+/// decoder keeps to one at a time is not on the drawing. Without a known rail or ground an enable tied active does
+/// not show, so no outputs take turns then.
 fn take_turns(cx: &Ctx, outputs: &[PinId]) -> bool {
+    if cx.power().rails.is_empty() && cx.power().grounds.is_empty() {
+        return false;
+    }
     let releases: Vec<Vec<Release>> = outputs.iter().map(|q| releases(cx, *q)).collect();
     releases.iter().enumerate().all(|(i, of_one)| {
         !of_one.is_empty()
@@ -204,6 +202,14 @@ mod tests {
                 "SHORT-11:net /BUS_Z|part U6|part U9|pin U6.4|pin U9.4",
                 "SHORT-11:net /MISO_2|part U4|part U5|pin U4.4|pin U5.4",
             ]
+        );
+    }
+
+    #[test]
+    fn a_design_without_rails() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short11, "short-11_no_rails"),
+            ["SHORT-11:net /BUS|part U1|part U2|pin U1.2|pin U2.2"]
         );
     }
 }

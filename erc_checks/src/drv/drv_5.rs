@@ -20,7 +20,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Rails],
+    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
     overlaps: &[],
     params: &[],
 };
@@ -184,6 +184,14 @@ mod tests {
             found,
             ["DRV-5:net /INV_A|part Q2", "DRV-5:net /INV_B|part Q3"],
             "{found:?}"
+        );
+    }
+
+    #[test]
+    fn a_design_without_values() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Drv5, "drv-5_no_values"),
+            ["DRV-5:net /OFF|part Q1"]
         );
     }
 }
