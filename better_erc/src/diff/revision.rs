@@ -1,16 +1,12 @@
 //! Two revisions of a design compared (VIEW-50): the open one against an older one, by nets, parts and BOM lines. The
 //! Compare page draws a [`DesignDiff`].
 //!
-//! [`compare`] looks at the first board of each design, the one its own files draw, as the base design mounts it. A
-//! variant's overrides are fields of the part (`Value (variant Lite)`). Virtual parts (`#PWR01`) are left out.
+//! [`compare`] looks at the first board of each design, the one its own files draw, as the base design mounts it;
+//! [`compare_boards`] at the linked ones too. A variant's overrides are fields of the part (`Value (variant Lite)`). Virtual parts (`#PWR01`) are left out.
 
-use super::git::GitFiles;
-use crate::Project;
-use erc_import::Registry;
+use super::older;
 use erc_model::netcmp::{self, NetDiff};
-use erc_model::{
-    Board, Design, Files, ImportError, ImportOptions, PartFlags, PartId, Source, View, natural_cmp,
-};
+use erc_model::{Board, Design, ImportError, PartFlags, PartId, View, natural_cmp};
 use erc_parts::mpn::mpns;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -19,6 +15,9 @@ use std::path::{Path, PathBuf};
 
 /// The largest file read from a git revision
 pub const REVISION_FILE_SIZE_BYTES_MAX: u64 = 256 << 20;
+
+/// The most read from one git revision, all files together
+pub const REVISION_SIZE_BYTES_MAX: u64 = 1 << 30;
 
 /// Where the older revision of a design is
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -142,44 +141,139 @@ impl std::error::Error for RevisionError {
     }
 }
 
-/// Compares the design `new`, read from the main file `main`, with an older revision of it. It reads files and may
-/// run git: not for the thread of a UI.
+/// How a board of the design changed: the own one, or a linked one
+#[derive(Clone, Debug, PartialEq)]
+pub struct BoardDiff {
+    /// The board's name in the open design, in the older one when it is gone (`sensor`, `bluepill@A`)
+    pub board: String,
+    pub change: BoardChange,
+}
+
+/// What became of a board
+#[derive(Clone, Debug, PartialEq)]
+pub enum BoardChange {
+    Added,
+    Removed,
+    /// In both, with what differs
+    Compared(DesignDiff),
+    /// One side of it cannot be read
+    Failed(RevisionError),
+}
+
+/// The older design with its drawing, as the checks see it: the own board first, then the linked ones by instance.
+/// The project file beside it says which boards are linked. A linked board that cannot be read is left out;
+/// [`compare_boards`] names it. It reads files and may run git: not for the thread of a UI.
+///
+/// # Errors
+///
+/// The older revision cannot be read, or the parts and nets of its own board are not all known.
+pub fn older(main: &Path, old: &Revision) -> Result<Design, RevisionError> {
+    let older = older::read(main, old)?;
+    whole(&older.design, &old.to_string())?;
+    Ok(older.design)
+}
+
+/// Compares the own board of the design `new`, read from the main file `main`, with an older revision of it. It reads
+/// files and may run git: not for the thread of a UI.
 ///
 /// # Errors
 ///
 /// The older revision cannot be read, or the parts and nets of one side are not all known.
 pub fn compare(new: &Design, main: &Path, old: &Revision) -> Result<DesignDiff, RevisionError> {
-    let older = match old {
-        Revision::Path(path) => {
-            Project::open_without_parts(path)
-                .map_err(|e| RevisionError::Open(e.to_string()))?
-                .imported
-                .design
-        }
-        Revision::Git(revision) => at_revision(main, revision)?,
-    };
+    let older = older(main, old)?;
     let was = whole(&older, &old.to_string())?;
     let now = whole(new, &main.display().to_string())?;
-    Ok(DesignDiff {
+    Ok(compare_read(was, now))
+}
+
+/// [`compare`] for every board of `new`, which has its linked boards beside its own as [`older`] has: the own board
+/// first, then the linked ones in natural order. The own boards are a pair whatever their names; linked boards pair
+/// by name.
+///
+/// # Errors
+///
+/// Those of [`compare`]; a linked board that cannot be compared is its own [`BoardChange::Failed`].
+pub fn compare_boards(
+    new: &Design,
+    main: &Path,
+    old: &Revision,
+) -> Result<Vec<BoardDiff>, RevisionError> {
+    let older = older::read(main, old)?;
+    let was = whole(&older.design, &old.to_string())?;
+    let now = whole(new, &main.display().to_string())?;
+    let mut out = vec![BoardDiff {
+        board: now.name.clone(),
+        change: BoardChange::Compared(compare_read(was, now)),
+    }];
+    let (was, now) = (linked(&older.design), linked(new));
+    let names: BTreeSet<&str> = was.keys().chain(now.keys()).copied().collect();
+    let unread = older.unread.links.keys().map(String::as_str);
+    // An unread link with no board in the open design is named by itself
+    let unread = unread.filter(|link| !names.iter().any(|name| older::link_name(name) == *link));
+    let mut all: Vec<&str> = names.iter().copied().chain(unread).collect();
+    all.sort_by(|a, b| natural_cmp(a, b));
+    out.extend(all.into_iter().map(|name| {
+        BoardDiff {
+            board: name.to_owned(),
+            change: match (was.get(name), now.get(name)) {
+                (Some(was), Some(now)) => compared(was, now, name, old),
+                (Some(_), None) => BoardChange::Removed,
+                (None, _) => older
+                    .unread
+                    .why(name)
+                    .map_or(BoardChange::Added, BoardChange::Failed),
+            },
+        }
+    }));
+    Ok(out)
+}
+
+/// The linked boards of a design by name
+fn linked(design: &Design) -> BTreeMap<&str, &Board> {
+    let boards = design.boards.iter().skip(1);
+    boards.map(|board| (board.name.as_str(), board)).collect()
+}
+
+fn compared(was: &Board, now: &Board, name: &str, old: &Revision) -> BoardChange {
+    let both = whole_board(was, &format!("{name} in {old}")).and_then(|()| whole_board(now, name));
+    match both {
+        Ok(()) => BoardChange::Compared(compare_read(was, now)),
+        Err(error) => BoardChange::Failed(error),
+    }
+}
+
+/// Compares two boards that are read: nets, parts and BOM lines
+pub fn compare_read(was: &Board, now: &Board) -> DesignDiff {
+    DesignDiff {
         nets: netcmp::compare(was, now),
         parts: part_changes(was, now),
         bom: bom_changes(was, now),
-    })
+    }
+}
+
+/// The fields that differ between two parts, whatever their designators
+pub fn part_fields(was: (&Board, PartId), now: (&Board, PartId)) -> Vec<FieldChange> {
+    field_changes(&stated(was.0, was.1), &stated(now.0, now.1))
 }
 
 /// The own board of the design called `name`, when all its parts and nets were read
 fn whole<'a>(design: &'a Design, name: &str) -> Result<&'a Board, RevisionError> {
-    let no_parts = || RevisionError::NoParts(name.to_owned());
-    let board = design.boards.first().ok_or_else(no_parts)?;
+    let board = design.boards.first();
+    let board = board.ok_or_else(|| RevisionError::NoParts(name.to_owned()))?;
+    whole_board(board, name).map(|()| board)
+}
+
+/// Whether all parts and nets of the board called `name` were read
+fn whole_board(board: &Board, name: &str) -> Result<(), RevisionError> {
     if board.layout.is_some() && board.sheets.is_empty() && board.parts.is_empty() {
-        return Err(no_parts());
+        return Err(RevisionError::NoParts(name.to_owned()));
     }
     match unread_sheet(board) {
         Some(sheet) => Err(RevisionError::SheetNotRead {
             design: name.to_owned(),
             sheet: sheet.to_owned(),
         }),
-        None => Ok(board),
+        None => Ok(()),
     }
 }
 
@@ -381,38 +475,4 @@ fn bom_changes(was: &Board, now: &Board) -> Vec<BomChange> {
         .collect();
     out.sort_by(|a, b| natural_cmp(&a.line, &b.line));
     out
-}
-
-/// The design with the main file `main` as `revision` of its repository has it
-fn at_revision(main: &Path, revision: &str) -> Result<Design, RevisionError> {
-    let dir = match main.parent() {
-        Some(dir) if !dir.as_os_str().is_empty() => dir,
-        _ => Path::new("."),
-    };
-    let name = main.file_name().unwrap_or_default().to_string_lossy();
-    let files = GitFiles::open(dir, revision)?;
-    // A project file or a board added later: the schematic it belongs to is the older design
-    let schematic = [".kicad_pro", ".kicad_pcb"]
-        .iter()
-        .find_map(|end| name.strip_suffix(end))
-        .map(|stem| format!("{stem}.kicad_sch"));
-    let found = std::iter::once(name.to_string())
-        .chain(schematic)
-        .find(|file| files.read(file).is_some());
-    files.failure()?;
-    let found = found.ok_or_else(|| RevisionError::NotInRevision {
-        file: name.to_string(),
-        revision: revision.to_owned(),
-    })?;
-    let source = Source::new(found, &files);
-    let imported = Registry::default().import(&source, &ImportOptions::default());
-    // A file git could not give is missing to the importer: the cause comes first
-    files.failure()?;
-    match imported {
-        Ok(imported) => Ok(imported.design),
-        Err(error) => Err(RevisionError::Import {
-            revision: revision.to_owned(),
-            error,
-        }),
-    }
 }
