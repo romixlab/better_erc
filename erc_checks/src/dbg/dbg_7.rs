@@ -29,9 +29,10 @@ impl Check for Dbg7 {
     }
 
     /// An enable pin of a fitted IC (`EN`, `ON`, `SHDN` by name) without resistor footprints, fitted or not,
-    /// to both a rail and a ground: tied to a rail, driven from one place, or pulled one way only. A pin left open
-    /// with a known internal pull ([`erc_analysis::internal_pull`], USB2514B PRTPWR/BC_EN) is not reported. For
-    /// an inverting buck the ground is its negative output.
+    /// to both a rail and a ground: tied to a rail, driven from one place, or pulled one way only. The `PDR_ON` of an
+    /// STM32 turns its power-down reset on, not the part. A pin left open with a known internal pull
+    /// ([`erc_analysis::internal_pull`], USB2514B PRTPWR/BC_EN) is not reported. For an inverting buck the ground is
+    /// its negative output.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -43,7 +44,8 @@ impl Check for Dbg7 {
             let own_ground = inverted_output(cx, part);
             let mut seen = Vec::new();
             for (pin, f) in named_pins(cx, part) {
-                if f.function != PinFunction::Enable || seen.contains(&pin) {
+                let supervisor = b.pin(pin).name.to_uppercase().contains("PDR_ON");
+                if f.function != PinFunction::Enable || supervisor || seen.contains(&pin) {
                     continue;
                 }
                 seen.push(pin);
@@ -148,6 +150,15 @@ mod tests {
                 "DBG-7:net /EN_U3|pin U3.4"
             ],
             "{found:?}"
+        );
+    }
+
+    #[test]
+    fn supervisor_switch_is_no_enable() {
+        // Right: U1's PDR_ON behind R1; U2's EN is tied to the rail
+        assert_eq!(
+            crate::testing::fingerprints(&super::Dbg7, "dbg-7_supervisor_switch"),
+            ["DBG-7:net +3V3|pin U2.3"]
         );
     }
 

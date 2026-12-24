@@ -2,51 +2,7 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C13"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C14"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C15"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C16"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C6"]
+subjects = ["board pin-2_fuse_inrush"]
 
 [[finding]]
 check = "BOM-14"
@@ -54,15 +10,7 @@ subjects = ["part F6"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
+subjects = ["part J1", "part J2", "part J3", "part J5", "part J6"]
 
 [[finding]]
 check = "BOM-14"
@@ -70,39 +18,7 @@ subjects = ["part J4"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U6"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
 
 [[finding]]
 check = "DBG-4"

@@ -252,7 +252,7 @@ fn joined(design: &Design) -> Option<System> {
 }
 
 /// The design as the checks see it in `variant`: with the linked boards, the internals and the pin functions the
-/// project file states; and the notes on what of them could not be used
+/// project file states, and the pin names only the part database has; and the notes on what of them could not be used
 pub fn applied<'d>(
     design: &'d Design,
     config: &Config,
@@ -274,6 +274,9 @@ pub fn applied<'d>(
     note("internals", messages);
     let (design, messages) = then(design, |d| crate::pin_functions::apply(d, config, variant));
     note("functions", messages);
+    let (design, _) = then(design, |d| {
+        (crate::pin_names::apply(d, config, variant), Vec::new())
+    });
     (design, notes)
 }
 
@@ -564,7 +567,10 @@ pub(crate) fn settle(report: &mut Report) {
     let of_host = || findings.iter().filter(|f| !f.linked_own);
     s.waived = of_host().filter(|f| f.waived()).count();
     let folded = of_host().filter(|f| f.folded_into.is_some());
-    s.folded = folded.filter(|f| !f.waived()).count();
+    let (repeats, consequences): (Vec<_>, Vec<_>) =
+        folded.filter(|f| !f.waived()).partition(|f| f.repeats());
+    s.repeats = repeats.len();
+    s.folded = consequences.len();
 }
 
 /// Runs `selected` on each board; with boards joined through connectors, the electrical checks run once on `system`,

@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board io-7_button_pulls"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2", "part SW3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 
@@ -30,14 +38,6 @@ also = ["IO-8"]
 check = "RAIL-5"
 subjects = ["net +3V3"]
 also = ["RAIL-1"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +3V3", "net /BTN_B", "part R2", "part SW2"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net /BTN_A", "net GND", "part R1", "part SW1"]
 
 [[finding]]
 check = "TEST-4"

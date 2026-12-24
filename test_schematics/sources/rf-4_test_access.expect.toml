@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board rf-4_test_access"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part AE1", "part AE2", "part AE3", "part AE4", "part AE5", "part AE6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

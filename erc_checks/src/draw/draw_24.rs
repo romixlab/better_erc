@@ -52,7 +52,7 @@ impl<'s> Shown<'s> {
 
     /// A pin name is one line, so its box across the reading direction is the character height
     fn pin_name(p: &DrawnPin) -> Option<Shown<'s>> {
-        let b = p.name_box.filter(|_| !p.hidden && p.name != "~")?;
+        let b = p.name_box.filter(|_| !p.hidden)?;
         Some(Shown {
             what: "pin name",
             size: if p.outward.is_horizontal() {

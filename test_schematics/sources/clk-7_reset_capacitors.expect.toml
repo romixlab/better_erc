@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board clk-7_reset_capacitors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
 check = "CLK-7"
 subjects = ["net /NRST", "pin U1.3"]
 

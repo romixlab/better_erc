@@ -10,6 +10,8 @@ use std::collections::BTreeMap;
 pub(crate) struct Shown<'a> {
     pub finding: &'a Finding,
     pub consequences: Vec<&'a Finding>,
+    /// The other places of the same fault on its sheet
+    pub repeats: Vec<&'a Finding>,
 }
 
 /// Findings shown together: one in full, or several that say the same
@@ -42,7 +44,7 @@ impl Lines<'_> {
     fn count(&self) -> usize {
         self.shown
             .iter()
-            .map(|(s, _)| 1 + s.consequences.len())
+            .map(|(s, _)| 1 + s.consequences.len() + s.repeats.len())
             .sum()
     }
 }
@@ -134,6 +136,7 @@ fn nested<'a>(findings: &[&'a Finding]) -> Vec<Shown<'a>> {
         out.push(Shown {
             finding,
             consequences: Vec::new(),
+            repeats: Vec::new(),
         });
     }
     let mut alone = false;
@@ -141,12 +144,17 @@ fn nested<'a>(findings: &[&'a Finding]) -> Vec<Shown<'a>> {
         let cause = finding.folded_into.as_ref();
         let cause = cause.and_then(|c| places.get(&key(finding, &c.fingerprint)));
         if let Some(at) = cause {
-            out[*at].consequences.push(finding);
+            if finding.repeats() {
+                out[*at].repeats.push(finding);
+            } else {
+                out[*at].consequences.push(finding);
+            }
         } else {
             alone = true;
             out.push(Shown {
                 finding,
                 consequences: Vec::new(),
+                repeats: Vec::new(),
             });
         }
     }

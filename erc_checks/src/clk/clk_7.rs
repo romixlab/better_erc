@@ -62,4 +62,19 @@ mod tests {
             "{found:?}"
         );
     }
+
+    /// Quiet: `ITH/RUN` of the converter U1 and the flash U2, whose `HOLD/RESET/IO3` goes to the MCU as a data line
+    /// beside IO2. The MCU drives the reset of U3 and `HOLD/RESET/IO3` of U6, whose IO2 is tied to its supply. The one
+    /// of U4 reaches a test point only
+    #[test]
+    fn pins_with_another_job() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Clk7, "clk-5_other_functions"),
+            [
+                "CLK-7:net /FLASH_HOLD|pin U4.5",
+                "CLK-7:net /FLASH_RST|pin U3.5",
+                "CLK-7:net /SPI_HOLD|pin U6.5"
+            ]
+        );
+    }
 }

@@ -13,16 +13,32 @@ check = "BOM-14"
 subjects = ["board usb-6_host_bulk"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U81", "part U91"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part J8"]
 
 [[finding]]
 check = "CONN-1"
 subjects = ["part J9"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_6"]
 
 [[finding]]
 check = "DBG-4"
@@ -130,27 +146,7 @@ subjects = ["net /5V_4"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net /5V_1", "part U1"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net /5V_5", "part U5"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net /5V_7", "part U7"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net /5V_8", "part U8"]
-
-[[finding]]
-check = "DEC-7"
 subjects = ["net /5V_8", "part U81"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net /5V_9", "part U9"]
 
 [[finding]]
 check = "DEC-7"

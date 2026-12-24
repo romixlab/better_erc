@@ -605,7 +605,7 @@ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
 name = "berc"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "anstream",
  "anstyle",
@@ -619,7 +619,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "anstyle",
  "erc_analysis",
@@ -641,7 +641,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc_app"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "better_erc",
  "clap",
@@ -680,7 +680,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc_cxx"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "cxx",
  "erc_checks",
@@ -688,7 +688,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc_review"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "better_erc",
  "bytemuck",
@@ -1495,7 +1495,7 @@ checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 
 [[package]]
 name = "draw_check"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "serde",
 ]
@@ -1873,7 +1873,7 @@ dependencies = [
 
 [[package]]
 name = "erc_analysis"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "erc_kicad",
  "erc_model",
@@ -1884,7 +1884,7 @@ dependencies = [
 
 [[package]]
 name = "erc_book"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "berc",
  "clap",
@@ -1894,7 +1894,7 @@ dependencies = [
 
 [[package]]
 name = "erc_calc"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "erc_analysis",
  "erc_calc",
@@ -1906,7 +1906,7 @@ dependencies = [
 
 [[package]]
 name = "erc_cases"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "erc_checks",
  "erc_kicad",
@@ -1918,7 +1918,7 @@ dependencies = [
 
 [[package]]
 name = "erc_checks"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "anstyle",
  "draw_check",
@@ -1939,7 +1939,7 @@ dependencies = [
 
 [[package]]
 name = "erc_fake_mx3"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "chrono",
  "mx3_api_lab",
@@ -1949,7 +1949,7 @@ dependencies = [
 
 [[package]]
 name = "erc_import"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "chardetng",
  "csv",
@@ -1964,7 +1964,7 @@ dependencies = [
 
 [[package]]
 name = "erc_kicad"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "draw_check",
  "erc_model",
@@ -1978,7 +1978,7 @@ dependencies = [
 
 [[package]]
 name = "erc_levels"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "exact_units",
  "serde",
@@ -1987,7 +1987,7 @@ dependencies = [
 
 [[package]]
 name = "erc_model"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "draw_check",
  "serde",
@@ -1996,7 +1996,7 @@ dependencies = [
 
 [[package]]
 name = "erc_parts"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "anyhow",
  "erc_fake_mx3",
@@ -2012,7 +2012,7 @@ dependencies = [
 
 [[package]]
 name = "erc_step"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "ruststep",
  "truck-geotrait",
@@ -2365,7 +2365,7 @@ dependencies = [
 
 [[package]]
 name = "generate_netlists"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "hex",
  "sha2",
@@ -3198,11 +3198,12 @@ dependencies = [
 [[package]]
 name = "im_promise"
 version = "0.1.0"
-source = "git+https://github.com/romixlab/im_promise#cca8f8cd0a8449e268887b438c915ccce6af5bf2"
+source = "git+https://github.com/romixlab/im_promise#b3822eafcf430554ac92509f2456e74b1dabcf3b"
 dependencies = [
  "egui",
  "futures-core",
  "gloo-timers",
+ "send_wrapper",
  "wasm-bindgen-futures",
  "web-time",
 ]
@@ -4130,7 +4131,7 @@ version = "0.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8"
 dependencies = [
- "proc-macro-crate 3.5.0",
+ "proc-macro-crate 1.3.1",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -4481,15 +4482,6 @@ dependencies = [
 
 [[package]]
 name = "ordered-float"
-version = "4.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bb71e1b3fa6ca1c61f383464aaf2bb0e2f8e772a1f01d486832464de363b951"
-dependencies = [
- "num-traits",
-]
-
-[[package]]
-name = "ordered-float"
 version = "5.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f59006ce1e204c30956638535b74d317bca99477b9356dfaec54c37f6f600ab"
@@ -4509,7 +4501,7 @@ dependencies = [
 
 [[package]]
 name = "paint_canvas"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "egui",
  "egui-wgpu",
@@ -4521,7 +4513,7 @@ dependencies = [
 
 [[package]]
 name = "paint_list"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "kurbo 0.13.1",
  "parley",
@@ -4531,7 +4523,7 @@ dependencies = [
 
 [[package]]
 name = "paint_vello"
-version = "0.24.0"
+version = "0.25.0"
 dependencies = [
  "glifo 0.6.0",
  "paint_list",
@@ -5498,7 +5490,7 @@ checksum = "d95c33d01e9acee7be3363f99e9ef88b1a587186e81e03843fbe39d77d9a0c1f"
 dependencies = [
  "heapless",
  "num-traits",
- "ordered-float 5.5.1",
+ "ordered-float",
  "smallvec",
 ]
 
@@ -5713,6 +5705,12 @@ name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+
+[[package]]
+name = "send_wrapper"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd0b0ec5f1c1ca621c432a25813d8d60c88abe6d3e08a3eb9cf37d97a0fe3d73"
 
 [[package]]
 name = "serde"
@@ -6870,12 +6868,12 @@ dependencies = [
 [[package]]
 name = "ve_alloc_count"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 
 [[package]]
 name = "ve_app"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "eframe",
  "egui",
@@ -6898,7 +6896,7 @@ dependencies = [
 [[package]]
 name = "ve_backdrop"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "ve_theme",
@@ -6907,7 +6905,7 @@ dependencies = [
 [[package]]
 name = "ve_basics"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "im_promise",
@@ -6923,7 +6921,7 @@ dependencies = [
 [[package]]
 name = "ve_dash"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "exact_units",
@@ -6936,7 +6934,7 @@ dependencies = [
 [[package]]
 name = "ve_device"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "exact_units",
@@ -6950,7 +6948,7 @@ dependencies = [
 [[package]]
 name = "ve_diagram"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "ve_device",
@@ -6962,7 +6960,7 @@ dependencies = [
 [[package]]
 name = "ve_frame"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "serde",
@@ -6976,7 +6974,7 @@ dependencies = [
 [[package]]
 name = "ve_gpu"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "bytemuck",
  "egui",
@@ -6990,7 +6988,7 @@ dependencies = [
 [[package]]
 name = "ve_graph"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "ve_basics",
@@ -7000,7 +6998,7 @@ dependencies = [
 [[package]]
 name = "ve_i18n"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "fluent-bundle",
  "intl_pluralrules",
@@ -7013,7 +7011,7 @@ dependencies = [
 [[package]]
 name = "ve_i18n_ftl"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "fluent-syntax",
 ]
@@ -7021,7 +7019,7 @@ dependencies = [
 [[package]]
 name = "ve_i18n_macros"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7032,7 +7030,7 @@ dependencies = [
 [[package]]
 name = "ve_macro"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7041,7 +7039,7 @@ dependencies = [
 [[package]]
 name = "ve_native"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "eframe",
  "egui",
@@ -7055,7 +7053,7 @@ dependencies = [
 [[package]]
 name = "ve_os"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "rustix 1.1.5",
@@ -7067,7 +7065,7 @@ dependencies = [
 [[package]]
 name = "ve_picture"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
 ]
@@ -7075,7 +7073,7 @@ dependencies = [
 [[package]]
 name = "ve_pinch"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "log",
@@ -7090,7 +7088,7 @@ dependencies = [
 [[package]]
 name = "ve_pty"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "alacritty_terminal",
  "polling",
@@ -7100,7 +7098,7 @@ dependencies = [
 [[package]]
 name = "ve_shell"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "im_promise",
@@ -7119,7 +7117,7 @@ dependencies = [
 [[package]]
 name = "ve_spacemouse"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "log",
@@ -7132,7 +7130,7 @@ dependencies = [
 [[package]]
 name = "ve_terminal"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "alacritty_terminal",
  "base64 0.22.1",
@@ -7145,7 +7143,7 @@ dependencies = [
 [[package]]
 name = "ve_theme"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "egui-phosphor",
@@ -7160,7 +7158,7 @@ dependencies = [
 [[package]]
 name = "ve_view3d"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "bytemuck",
  "egui",
@@ -7175,7 +7173,7 @@ dependencies = [
 [[package]]
 name = "ve_widget"
 version = "0.82.0"
-source = "git+https://github.com/vhrdtech/vhrd_egui#d0975e0eefe5adbbb83839bc9ae02abce6a75acf"
+source = "git+https://github.com/vhrdtech/vhrd_egui#f0ebd7687296cc58e07e928f998a6cb828903f3c"
 dependencies = [
  "egui",
  "erased-serde",
@@ -7762,7 +7760,7 @@ dependencies = [
  "objc2-metal 0.3.2",
  "objc2-quartz-core 0.3.2",
  "once_cell",
- "ordered-float 4.6.0",
+ "ordered-float",
  "parking_lot 0.12.5",
  "portable-atomic",
  "portable-atomic-util",

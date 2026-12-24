@@ -152,8 +152,50 @@ impl Said {
     }
 }
 
-/// `leads to error RAIL-9 #x4t: message` for each consequence, whole without `render.merge`
+/// `and 2 more on this sheet: #x4t R1 body, R2 body; #k3f ...` for the repeats of a finding, each whole without
+/// `render.merge`
+fn write_repeats(out: &mut String, shown: &Shown, st: &Styles, render: Render) {
+    if !render.merge {
+        for f in &shown.repeats {
+            writeln!(
+                out,
+                "{INDENT}also #{}: {}{}",
+                f.short_id,
+                f.message,
+                tags(f, st)
+            )
+            .unwrap();
+            write_details(out, f, st, render.related);
+        }
+    } else if !shown.repeats.is_empty() {
+        let places = shown.repeats.iter();
+        let places: Vec<String> = places
+            .map(|f| format!("#{} {}{}", f.short_id, place(f), tags(f, st)))
+            .collect();
+        writeln!(
+            out,
+            "{INDENT}and {} more on this sheet: {}",
+            places.len(),
+            places.join("; ")
+        )
+        .unwrap();
+    }
+}
+
+/// What a repeat is about, without the sheet that the finding above names
+pub(super) fn place(f: &Finding) -> String {
+    let items = f.subjects.iter().filter(|s| s.kind != "sheet");
+    let items: Vec<&str> = items.map(|s| s.name.as_str()).collect();
+    if items.is_empty() {
+        f.message.clone()
+    } else {
+        items.join(", ")
+    }
+}
+
+/// `leads to error RAIL-9 #x4t: message` for each consequence, whole without `render.merge`; the repeats before them
 fn write_consequences(out: &mut String, shown: &Shown, st: &Styles, render: Render) {
+    write_repeats(out, shown, st, render);
     for f in &shown.consequences {
         let sev = st.severity(f.severity);
         writeln!(

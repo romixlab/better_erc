@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board io-2_switch_selects"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U5", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J2"]
 

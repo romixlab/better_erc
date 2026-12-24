@@ -17,6 +17,26 @@ check = "BOM-14"
 subjects = ["board bat-7_gauge_sense_leg"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part BT1", "part BT2", "part BT3", "part BT4", "part BT5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U12", "part U13", "part U14", "part U15"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U5"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net /BAT1"]
 

@@ -10,15 +10,35 @@ subjects = ["net +3V3_SENS", "net /INT_N"]
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part R1", "part R10", "part R11", "part R2", "part R5", "part R6", "part R7", "part R8"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R1", "part R2", "part R9"]
+subjects = ["part R1", "part R10", "part R11", "part R2", "part R5", "part R6", "part R7", "part R8", "part R9"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board bkf-12_pull_ups_to_switched_rail"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11", "part U4", "part U5", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
 
 [[finding]]
 check = "DBG-10"

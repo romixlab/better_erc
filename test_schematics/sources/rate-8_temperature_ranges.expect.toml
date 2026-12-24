@@ -2,31 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
+subjects = ["board rate-8_temperature_ranges"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
+subjects = ["part J1", "part J2"]
 
 [[finding]]
 check = "BOM-14"

@@ -5,20 +5,20 @@ check = "BOM-14"
 subjects = ["board pas-8_vibration"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3_A"]
 
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3_B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_D"]
 
 [[finding]]
 check = "DBG-4"

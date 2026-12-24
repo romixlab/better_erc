@@ -6,19 +6,7 @@ subjects = ["part R41", "part R42"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C10"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C20"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C30"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C50"]
+subjects = ["board pas-3_soft_start_leakage"]
 
 [[finding]]
 check = "BOM-14"
@@ -26,47 +14,15 @@ subjects = ["part D4"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
+subjects = ["part J1", "part J2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R41"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R42"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R43"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
+subjects = ["part U1", "part U2", "part U3", "part U5"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
 
 [[finding]]
 check = "BOM-16"

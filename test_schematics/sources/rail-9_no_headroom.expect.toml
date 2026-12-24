@@ -2,31 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board rail-9_no_headroom"]
+subjects = ["part D1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_A"]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_B"]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_D"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_E"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_F"]
+check = "BOM-14"
+subjects = ["part U6"]
 
 [[finding]]
 check = "DBG-4"

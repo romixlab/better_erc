@@ -1,0 +1,121 @@
+# What better_erc finds on logic-7_flags_and_coils.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board logic-7_flags_and_coils"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /COIL", "pin U3.5"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /PG_B", "pin U2.3"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /SENSE", "pin U3.6"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "IO-15"
+subjects = ["net /PG_B", "pin U2.3"]
+
+[[finding]]
+check = "IO-8"
+subjects = ["net /SENSE", "pin U3.6"]
+cause = "LOGIC-7"
+
+[[finding]]
+check = "LOGIC-7"
+subjects = ["net /LEVEL", "part U4"]
+
+[[finding]]
+check = "LOGIC-7"
+subjects = ["net /PG_B", "part U2"]
+cause = "IO-15"
+
+[[finding]]
+check = "LOGIC-7"
+subjects = ["net /SENSE", "part U3"]
+
+[[finding]]
+check = "RAIL-14"
+subjects = ["net /PG_B", "pin U2.3"]
+confidence = "estimate"
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +5V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /PG_A"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /PG_B"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD_A", "net /LOAD_B", "pin K1.3", "pin K1.4"]

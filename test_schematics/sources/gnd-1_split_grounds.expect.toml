@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board gnd-1_split_grounds"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /SCL", "net /SDA"]
 
@@ -30,11 +46,7 @@ subjects = ["net +5V_ISO"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U3"]
+subjects = ["net +3V3", "part U2", "part U3"]
 
 [[finding]]
 check = "GND-1"

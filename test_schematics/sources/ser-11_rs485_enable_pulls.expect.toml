@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board ser-11_rs485_enable_pulls"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11", "part U14", "part U15"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12", "part U13"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 
@@ -18,55 +30,7 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U10"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U11"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U12"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U13"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U14"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U15"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U4"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U5"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U6"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U7"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U8"]
+subjects = ["net +3V3", "part U10", "part U11", "part U12", "part U13", "part U14", "part U15", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8"]
 
 [[finding]]
 check = "IO-1"
@@ -222,19 +186,11 @@ subjects = ["net GND"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /A7", "pin U7.6"]
+subjects = ["net /A7", "net /B7", "net /RO7", "pin U7.1", "pin U7.6", "pin U7.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /A8", "pin U8.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /B7", "pin U7.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /B8", "pin U8.7"]
+subjects = ["net /A8", "net /B8", "net /RO8", "pin U8.1", "pin U8.6", "pin U8.7"]
 
 [[finding]]
 check = "WIRE-1"
@@ -254,107 +210,35 @@ subjects = ["net /DI8", "pin U8.4"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /N12", "pin U12.7"]
+subjects = ["net /N12", "net /P12", "net /RO12", "pin U12.1", "pin U12.6", "pin U12.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /N13", "pin U13.7"]
+subjects = ["net /N13", "net /P13", "net /RO13", "pin U13.1", "pin U13.6", "pin U13.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /P12", "pin U12.6"]
+subjects = ["net /RS1_A", "net /RS1_B", "net /RX1", "pin U1.1", "pin U1.6", "pin U1.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /P13", "pin U13.6"]
+subjects = ["net /RS2_A", "net /RS2_B", "net /RX2", "pin U2.1", "pin U2.6", "pin U2.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /RO12", "pin U12.1"]
+subjects = ["net /RS3_A", "net /RS3_B", "net /RX3", "pin U3.1", "pin U3.6", "pin U3.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /RO13", "pin U13.1"]
+subjects = ["net /RS4_A", "net /RS4_B", "net /RX4", "pin U4.1", "pin U4.6", "pin U4.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /RO7", "pin U7.1"]
+subjects = ["net /RS5_A", "net /RS5_B", "net /RX5", "pin U5.1", "pin U5.6", "pin U5.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /RO8", "pin U8.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS1_A", "pin U1.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS1_B", "pin U1.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS2_A", "pin U2.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS2_B", "pin U2.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS3_A", "pin U3.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS3_B", "pin U3.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS4_A", "pin U4.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS4_B", "pin U4.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS5_A", "pin U5.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS5_B", "pin U5.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS6_A", "pin U6.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RS6_B", "pin U6.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RX1", "pin U1.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RX2", "pin U2.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RX3", "pin U3.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RX4", "pin U4.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RX5", "pin U5.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /RX6", "pin U6.1"]
+subjects = ["net /RS6_A", "net /RS6_B", "net /RX6", "pin U6.1", "pin U6.6", "pin U6.7"]
 
 [[finding]]
 check = "WIRE-1"

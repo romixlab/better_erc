@@ -9,12 +9,16 @@ check = "BOM-14"
 subjects = ["board usb-9_cc_tied"]
 
 [[finding]]
-check = "DBG-3"
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part U1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
+check = "DBG-3"
+subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-4"
@@ -62,11 +66,7 @@ subjects = ["net /CC_J1", "part J1", "pin J1.A5", "pin J1.B5"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /USB_DM", "pin U1.3"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /USB_DP", "pin U1.4"]
+subjects = ["net /USB_DM", "net /USB_DP", "pin U1.3", "pin U1.4"]
 
 [[finding]]
 check = "WIRE-8"

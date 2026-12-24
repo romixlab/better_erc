@@ -14,7 +14,7 @@ subjects = ["part R2", "part R3", "part R5"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C21"]
+subjects = ["board pas-5_megohm_dividers"]
 
 [[finding]]
 check = "BOM-14"
@@ -22,19 +22,7 @@ subjects = ["part D2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L2"]
+subjects = ["part J1", "part J2", "part J3"]
 
 [[finding]]
 check = "BOM-14"
@@ -42,47 +30,11 @@ subjects = ["part Q1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R21"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
+subjects = ["part U1", "part U3"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
 
 [[finding]]
 check = "BOM-16"

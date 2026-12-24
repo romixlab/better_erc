@@ -2,7 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board draw-58_labels_between_blocks"]
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "DRAW-19"

@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board usb-12_battery_devices"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part BT1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U5"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R2"]
 confidence = "estimate"
@@ -59,19 +79,11 @@ subjects = ["net /VBUS_3"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U1"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
+subjects = ["net +3V3", "part U1", "part U2"]
 
 [[finding]]
 check = "DEC-7"
 subjects = ["net /VDD_3V3_USB", "part U3"]
-
-[[finding]]
-check = "IO-16"
-subjects = ["net /VBUS_SENSE", "part R1", "part R2"]
 
 [[finding]]
 check = "NAME-13"

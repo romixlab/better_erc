@@ -65,6 +65,30 @@ check = "BOM-14"
 subjects = ["board ana-15_shunt_range"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R2", "part R3", "part R4", "part R6", "part R7"]
 

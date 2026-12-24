@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board rf-2_pi_network"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part AE1", "part AE2", "part AE3", "part AE4", "part AE5", "part AE6", "part AE7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U11", "part U2", "part U3", "part U5", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U7", "part U8"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

@@ -150,6 +150,41 @@ fn cluster(placed: &[(PartId, Pt)], spread_nm: f64) -> Vec<PartId> {
 /// share (none: in series)
 type Group = (String, String, Vec<PartId>, Option<NetId>);
 
+/// Resistors that arrays could replace
+struct Candidates {
+    resistors: Vec<PartId>,
+    hosts: Vec<PartId>,
+    far: Option<NetId>,
+}
+
+impl Candidates {
+    /// `(R1, R2, R3, R4) between U1 and /+3V3`
+    fn place(&self, cx: &Ctx) -> String {
+        let b = cx.board();
+        let mut names: Vec<&str> = self
+            .resistors
+            .iter()
+            .map(|p| b.part(*p).designator.as_str())
+            .collect();
+        names.sort_by(|x, y| natural_cmp(x, y));
+        let mut hosts: Vec<&str> = self
+            .hosts
+            .iter()
+            .map(|p| b.part(*p).designator.as_str())
+            .collect();
+        hosts.sort_by(|x, y| natural_cmp(x, y));
+        let other = match self.far {
+            Some(n) => format!("and {}", b.net(n).name),
+            None => "in series".to_owned(),
+        };
+        format!(
+            "({}) between {} {other}",
+            names.join(", "),
+            hosts.join(" and ")
+        )
+    }
+}
+
 /// A resistor's place in a group: the net of its end on the shared part, the net of its other end
 struct Member {
     resistor: PartId,
@@ -162,10 +197,10 @@ impl Check for Bom4 {
         &META
     }
 
-    /// Fitted two-pin resistors of one value and package whose one end is on pins of the same IC or connector
-    /// (each on its own net) and whose other ends share a net (pull-ups to a rail) or are all apart (series
-    /// resistors); a group of `min_group` or more is a finding, once per set of resistors, when a common array
-    /// ([`ARRAYS`]) holds its case size and value. With a layout, only the resistors within `spread_max` of each
+    /// Fitted two-pin resistors of one value and package whose one end is on pins of the same IC or connector (each
+    /// on its own net) and whose other ends share a net (pull-ups to a rail) or are all apart (series resistors); a
+    /// group of `min_group` or more counts when a common array ([`ARRAYS`]) holds its case size and value. One
+    /// finding lists the groups of a value and package. With a layout, only the resistors within `spread_max` of each
     /// other count; without one, the finding says placement was not checked.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -264,7 +299,9 @@ impl Check for Bom4 {
             }
         }
         let keys: Vec<Vec<PartId>> = sets.keys().cloned().collect();
-        let mut out = Vec::new();
+        // Value, package and what is known of the placement -> the groups an array could replace
+        let mut by_kind: BTreeMap<(String, String, String), (&'static ArrayKind, Vec<Candidates>)> =
+            BTreeMap::new();
         for (rs, (value, pkg, hosts, far)) in sets {
             // A group inside a bigger one is the bigger one's finding
             let set: BTreeSet<PartId> = rs.iter().copied().collect();
@@ -295,51 +332,61 @@ impl Check for Bom4 {
             if rs.len() < min {
                 continue;
             }
-            let mut names: Vec<&str> = rs.iter().map(|p| b.part(*p).designator.as_str()).collect();
-            names.sort_by(|x, y| natural_cmp(x, y));
-            let mut host_names: Vec<&str> = hosts
-                .iter()
-                .map(|p| b.part(*p).designator.as_str())
-                .collect();
-            host_names.sort_by(|x, y| natural_cmp(x, y));
-            let other = match far {
-                Some(n) => format!("and {}", b.net(n).name),
-                None => "in series".to_string(),
-            };
-            let pkg = if pkg.is_empty() {
-                String::new()
-            } else {
-                format!(" {pkg}")
-            };
-            let mut f = cx
-                .finding(&META)
-                .parts(rs.iter().copied())
-                .related_parts(hosts.iter().copied())
-                .message(format!(
-                    "{} × {}{pkg} ({}) between {} {other}{placement}: {} instead of {} placements",
-                    rs.len(),
-                    shown_value[&value],
-                    names.join(", "),
-                    host_names.join(" and "),
-                    arrays_for(kind, rs.len()),
-                    rs.len()
-                ))
-                .fact("min_group", min, cx.param_source(&META, "min_group"))
-                .fact(
-                    "spread_max",
-                    format!("{spread_mm} mm"),
-                    cx.param_source(&META, "spread_max"),
-                )
-                .fix(format!(
-                    "{} isolated resistor arrays (Panasonic EXB class) where the routing allows; keep discrete parts where rework or precision matters",
-                    kind.element
-                ));
-            if let Some(n) = far {
-                f = f.net(n);
-            }
-            out.push(f.build());
+            by_kind
+                .entry((value, pkg, placement))
+                .or_insert_with(|| (kind, Vec::new()))
+                .1
+                .push(Candidates {
+                    resistors: rs,
+                    hosts,
+                    far,
+                });
         }
-        out
+        by_kind
+            .into_iter()
+            .map(|((value, pkg, placement), (kind, groups))| {
+                let what = format!("{} {pkg}", shown_value[&value]);
+                let message = match groups.as_slice() {
+                    [one] => format!(
+                        "{} × {what} {}{placement}: {} instead of {} placements",
+                        one.resistors.len(),
+                        one.place(cx),
+                        arrays_for(kind, one.resistors.len()),
+                        one.resistors.len()
+                    ),
+                    _ => {
+                        let listed: Vec<String> = groups
+                            .iter()
+                            .map(|g| {
+                                let n = g.resistors.len();
+                                format!("{n} {}: {}", g.place(cx), arrays_for(kind, n))
+                            })
+                            .collect();
+                        format!(
+                            "{} groups of {what} resistors could be arrays{placement}: {}",
+                            groups.len(),
+                            listed.join("; ")
+                        )
+                    }
+                };
+                cx.finding(&META)
+                    .parts(groups.iter().flat_map(|g| &g.resistors).copied())
+                    .nets(groups.iter().filter_map(|g| g.far))
+                    .related_parts(groups.iter().flat_map(|g| &g.hosts).copied())
+                    .message(message)
+                    .fact("min_group", min, cx.param_source(&META, "min_group"))
+                    .fact(
+                        "spread_max",
+                        format!("{spread_mm} mm"),
+                        cx.param_source(&META, "spread_max"),
+                    )
+                    .fix(format!(
+                        "{} isolated resistor arrays (Panasonic EXB class) where the routing allows; keep discrete parts where rework or precision matters",
+                        kind.element
+                    ))
+                    .build()
+            })
+            .collect()
     }
 }
 
@@ -364,6 +411,23 @@ mod tests {
         assert!(
             message.ends_with("placement not checked (no layout): 1 × 4-element 0402 array instead of 4 placements"),
             "{message}"
+        );
+    }
+
+    #[test]
+    fn groups_of_one_value() {
+        // R1..R4 from U1 and R5..R8 from U2, all 10k 0402 to +3V3
+        let sch = "bom-4_two_groups";
+        assert_eq!(
+            crate::testing::fingerprints(&super::Bom4, sch),
+            ["BOM-4:net /+3V3|part R1|part R2|part R3|part R4|part R5|part R6|part R7|part R8"]
+        );
+        let report = crate::testing::report_with(&super::Bom4, sch, &crate::RunOptions::default());
+        assert_eq!(
+            report.findings[0].message,
+            "2 groups of 10 kΩ 0402 resistors could be arrays; placement not checked (no layout): \
+             4 (R1, R2, R3, R4) between U1 and /+3V3: 1 × 4-element 0402 array; \
+             4 (R5, R6, R7, R8) between U2 and /+3V3: 1 × 4-element 0402 array"
         );
     }
 

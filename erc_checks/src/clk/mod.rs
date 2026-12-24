@@ -25,11 +25,12 @@ mod clk_parts;
 
 use crate::Ctx;
 use erc_analysis::pin_name::{PinFunction, active_low, states};
-use erc_model::{EcadPinType, NetId, PinId};
-use std::collections::BTreeMap;
+use erc_model::{EcadPinType, NetId, PartId, PinId};
+use std::collections::{BTreeMap, BTreeSet};
 
 /// A reset input: a pin of a fitted IC, MCU, SoC or FPGA whose name states reset, of a type that is no output or
-/// supply (a supervisor's `RESET` output and a header's `nRESET` are sources, not inputs)
+/// supply (a supervisor's `RESET` output and a header's `nRESET` are sources, not inputs), and used as a reset
+/// ([`used_otherwise`])
 pub(crate) fn is_reset_input(cx: &Ctx, pin: PinId) -> bool {
     let b = cx.board();
     let p = b.pin(pin);
@@ -49,6 +50,53 @@ pub(crate) fn is_reset_input(cx: &Ctx, pin: PinId) -> bool {
             )
         )
         && states(p.function_text(), PinFunction::Reset)
+        && !used_otherwise(cx, pin)
+}
+
+/// Whether a pin whose name states reset does another job: a converter's `RUN`, which enables it (`ITH/RUN`), or a
+/// flash's `HOLD/RESET/IO3` wired to a controller as the data line. That takes the flash's IO2 on the same controller:
+/// with it elsewhere the bus has one or two data lines, and a spare pin of the controller drives the reset
+fn used_otherwise(cx: &Ctx, pin: PinId) -> bool {
+    let b = cx.board();
+    let p = b.pin(pin);
+    let class = cx.classes().get(p.part);
+    let names = || p.function_text().split('/');
+    if class.is_regulator() {
+        return names()
+            .filter(|name| states(name, PinFunction::Reset))
+            .all(|name| name.to_uppercase().contains("RUN"));
+    }
+    let controllers = |pin: PinId| -> BTreeSet<PartId> {
+        b.pin(pin)
+            .net
+            .filter(|net| !cx.power().is_rail(*net) && !cx.power().is_ground(*net))
+            .into_iter()
+            .flat_map(|net| erc_analysis::graph::net_pins(b, net))
+            .map(|q| b.pin(q).part)
+            .filter(|part| cx.fitted(*part) && cx.classes().get(*part).is_programmable())
+            .collect()
+    };
+    let is_io2 = |pin: PinId| {
+        let mut names = b.pin(pin).function_text().split('/');
+        names.any(|name| data_line(name) == Some('2'))
+    };
+    if class.is_programmable() || !names().any(|name| data_line(name).is_some()) {
+        return false;
+    }
+    let own = controllers(pin);
+    let mut io2 = b.part(p.part).pins.iter().filter(|q| is_io2(**q));
+    io2.any(|q| !own.is_disjoint(&controllers(*q)))
+}
+
+/// The number of a quad or octal flash's data line that one of a pin's names gives: `IO3`, `IO_{3}`, `SIO3`, `DQ3`
+fn data_line(name: &str) -> Option<char> {
+    let plain: String = name.chars().filter(char::is_ascii_alphanumeric).collect();
+    let number = ["SIO", "IO", "DQ"]
+        .iter()
+        .find_map(|stem| plain.strip_prefix(stem))?;
+    let mut digits = number.chars();
+    let digit = digits.next().filter(char::is_ascii_digit)?;
+    digits.next().is_none().then_some(digit)
 }
 
 /// Whether a reset input is active low: its name says so (`NRST`, `~{RESET}`, `RUN`, `CHIP_PU`), or it is an
@@ -102,4 +150,19 @@ pub(crate) fn push_pull_outputs(cx: &Ctx, net: NetId) -> Vec<PinId> {
             cx.fitted(pin.part) && pin.etype.get() == Some(&EcadPinType::Output)
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::data_line;
+
+    #[test]
+    fn data_lines_by_name() {
+        for name in ["IO3", "IO_{3}", "SIO3", "DQ3"] {
+            assert_eq!(data_line(name), Some('3'), "{name}");
+        }
+        for name in ["~{RESET}", "~{HOLD}", "GPIO3", "IO", "IO13"] {
+            assert_eq!(data_line(name), None, "{name}");
+        }
+    }
 }

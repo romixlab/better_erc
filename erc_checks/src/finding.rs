@@ -226,6 +226,13 @@ impl Finding {
         })
     }
 
+    /// Whether it is folded under another finding of its own check, as one more place of the same fault
+    pub fn repeats(&self) -> bool {
+        self.folded_into
+            .as_ref()
+            .is_some_and(|r| r.check == self.check)
+    }
+
     /// Makes it the finding its own check reported, not folded and at its own severity
     pub fn unfold(&mut self) {
         self.folded_into = None;

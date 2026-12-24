@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board logic-5_waiting_controllers"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U3", "part U4", "part U5", "part U6", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12", "part U7"]
+
+[[finding]]
 check = "CLK-7"
 subjects = ["net /RST3", "pin U3.3"]
 

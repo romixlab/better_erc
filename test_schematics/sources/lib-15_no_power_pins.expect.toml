@@ -2,23 +2,27 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lib-15_no_power_pins"]
+subjects = ["part R1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net VCC"]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U2-VCC-Pad5)"]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net unconnected-(U6-EN-Pad5)", "pin U6.5"]
 
 [[finding]]
 check = "DEC-1"
 subjects = ["net VCC"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U2-VCC-Pad5)"]
 
 [[finding]]
 check = "IO-1"
@@ -53,8 +57,16 @@ check = "IO-1"
 subjects = ["net unconnected-(U4-B-Pad2)", "pin U4.2"]
 
 [[finding]]
+check = "IO-1"
+subjects = ["net unconnected-(U6-EN-Pad5)", "pin U6.5"]
+
+[[finding]]
 check = "LIB-15"
 subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-15"
+subjects = ["part U6"]
 
 [[finding]]
 check = "NAME-7"
@@ -85,16 +97,16 @@ check = "TEST-1"
 subjects = ["part U4", "pin U4.1", "pin U4.2", "pin U4.3", "pin U4.5"]
 
 [[finding]]
+check = "TEST-1"
+subjects = ["part U6", "pin U6.5"]
+
+[[finding]]
 check = "TEST-4"
 subjects = ["net GND"]
 
 [[finding]]
 check = "TEST-4"
 subjects = ["net VCC"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U2-VCC-Pad5)"]
 
 [[finding]]
 check = "WIRE-10"
@@ -128,4 +140,14 @@ also = ["TEST-1"]
 [[finding]]
 check = "WIRE-8"
 subjects = ["part U4", "pin U4.4"]
+also = ["TEST-1"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U5", "pin U5.1", "pin U5.2", "pin U5.3", "pin U5.4"]
+also = ["TEST-1"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U6", "pin U6.1", "pin U6.3", "pin U6.4"]
 also = ["TEST-1"]

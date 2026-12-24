@@ -5,12 +5,28 @@ check = "BOM-14"
 subjects = ["board io-11_gate_pulls"]
 
 [[finding]]
-check = "DBG-3"
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q4", "part Q5", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q3", "part Q7"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part U1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-4"

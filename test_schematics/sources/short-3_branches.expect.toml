@@ -1,0 +1,129 @@
+# What better_erc finds on short-3_branches.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board short-3_branches"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3", "net /VBAT", "net /VDDA"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VOUT_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VOUT_B"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VBAT"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /VDDA"]
+
+[[finding]]
+check = "IO-8"
+subjects = ["net /BOOT", "part SW2"]
+
+[[finding]]
+check = "IO-8"
+subjects = ["net /NRST", "part SW1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-3"
+subjects = ["net /VBAT", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net /VCORE_SEL", "part U4"]
+
+[[finding]]
+check = "RAIL-19"
+subjects = ["net /VBAT", "net /VDDA", "part R3", "part R4", "pin U4.2"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net /BOOT", "net GND", "part JP1", "part SW2"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net /VCORE_SEL", "net /VOUT_A", "net /VOUT_B", "part R1", "part R2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBAT"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VDDA"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VOUT_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VOUT_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /NRST"]

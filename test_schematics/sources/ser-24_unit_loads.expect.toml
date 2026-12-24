@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board ser-24_unit_loads"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +5V"]
 
@@ -23,23 +39,7 @@ cause = "RAIL-5"
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +5V", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U4"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U5"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U6"]
+subjects = ["net +5V", "part U2", "part U3", "part U4", "part U5", "part U6"]
 
 [[finding]]
 check = "IO-1"

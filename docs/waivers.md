@@ -58,6 +58,8 @@ A finding shown [under its cause](start.md#when-one-mistake-causes-several-findi
 
 Waiving the cause does not waive its consequences. They appear as findings of their own, since accepting a rail's name does not accept a regulator without headroom.
 
+Repeats of one drawing fault on one sheet are folded the same way: one finding stands for the sheet and lists the other places. Waiving it leaves the other places, folded under the next one; errors and waived findings are never folded as repeats.
+
 ## Pick a finding without its id
 
 The finding id is the shortest way to name a finding, but there are two others:

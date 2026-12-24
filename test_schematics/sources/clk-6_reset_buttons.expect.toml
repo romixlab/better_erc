@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board clk-6_reset_buttons"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2", "part SW3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
 check = "CLK-6"
 subjects = ["net /PHY_RESET", "pin U3.3"]
 
@@ -29,10 +41,6 @@ subjects = ["net +3V3"]
 check = "RAIL-5"
 subjects = ["net +3V3"]
 also = ["RAIL-1"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net /NRST2", "net GND", "part C1", "part SW2"]
 
 [[finding]]
 check = "TEST-4"

@@ -9,6 +9,30 @@ check = "BOM-14"
 subjects = ["board dbg-6_unmeasured_rails"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R2", "part R3", "part R6", "part R7"]
 confidence = "estimate"
@@ -96,10 +120,6 @@ subjects = ["net /+VIN_A"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net /+VIN_B"]
-
-[[finding]]
-check = "IO-16"
-subjects = ["net /VINB_S", "part R2", "part R3"]
 
 [[finding]]
 check = "IO-2"

@@ -13,6 +13,10 @@ check = "BOM-14"
 subjects = ["board draw-57_cells_in_a_row"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part Q11", "part Q21", "part Q31"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 

@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board drv-14_fan_connector"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part M2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J1"]
 

@@ -1,7 +1,7 @@
 //! `TEST-1` Unconnected pin without a test point
 
 use crate::meta::*;
-use crate::wire::undecided_pins;
+use crate::wire::{names_no_connect, undecided_pins};
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_degree;
 use erc_model::{EcadPinType, PartId, PinId};
@@ -75,8 +75,8 @@ impl Check for Test1 {
     }
 
     /// Per fitted IC, the pins that connect to nothing (no net or a net of their own), so no test point can reach
-    /// them: outputs first, then by pin. Pins typed no-connect and pins with a no-connect flag are left out: the flag
-    /// is the decision the check asks for. The pins WIRE-8 reports are a finding of their own, which folds into
+    /// them: outputs first, then by pin. Pins typed or named no-connect (`NC`, `DNC`) and pins with a no-connect
+    /// flag are left out: the flag is the decision the check asks for. The pins WIRE-8 reports are a finding of their own, which folds into
     /// WIRE-8's; the rest (inputs that IO-1 reports, pins alone on a named net) are another.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -97,6 +97,7 @@ impl Check for Test1 {
                     let pin = b.pin(*p);
                     pin.etype.get() != Some(&EcadPinType::NoConnect)
                         && !pin.no_connect
+                        && !names_no_connect(b, *p)
                         && pin.net.is_none_or(|n| net_degree(b, n) <= 1)
                         && !open.contains(p)
                 })
@@ -123,5 +124,17 @@ mod tests {
             ["TEST-1:part U2|pin U2.4", "TEST-1:part U2|pin U2.6"],
             "{found:?}"
         );
+    }
+
+    /// The pin named `NC` of U1 has nothing to probe, whatever its pin type
+    #[test]
+    fn a_pin_named_not_connected_needs_no_test_point() {
+        let sheet = include_str!("../../../test_schematics/sources/wire-8_open_pins.kicad_sch");
+        let typed = "(pin no_connect line (at 7.62 -2.54 180)";
+        assert!(sheet.contains(typed));
+        let sheet = sheet.replace(typed, "(pin passive line (at 7.62 -2.54 180)");
+        let found = crate::testing::fingerprints_of(&super::Test1, &sheet);
+        assert!(!found.is_empty(), "the other open pins of U1");
+        assert!(found.iter().all(|f| !f.contains("U1.5")), "{found:?}");
     }
 }

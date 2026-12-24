@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board dbg-23_spare_gpios"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D10", "part D2", "part D3", "part D4", "part D5", "part D6", "part D7", "part D8", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

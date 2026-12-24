@@ -1,0 +1,169 @@
+# What better_erc finds on pin-4_small_cells.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BAT-1"
+subjects = ["part BT3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT2", "part BT4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCELL"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCOIN"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VHOLDER"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VIO_EXT"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VMAIN"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+VCELL"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+VCOIN"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+VHOLDER"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+VIO_EXT"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+VMAIN"]
+
+[[finding]]
+check = "LVL-7"
+subjects = ["net +3V3", "net /+VIO_EXT", "part U6"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+VCELL", "pin BT3.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+VCOIN", "pin BT1.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+VHOLDER", "pin BT2.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+VMAIN", "pin BT4.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+VCELL", "pin BT3.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+VMAIN", "pin BT4.1"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net +12V", "part U1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U6", "pin U6.3", "pin U6.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCELL"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCOIN"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VHOLDER"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VIO_EXT"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VMAIN"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /A1", "net /B1", "pin U6.3", "pin U6.4"]

@@ -5,40 +5,32 @@ check = "BOM-14"
 subjects = ["board hs-3_buffered_clock"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U5", "part U6", "part U7"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part J1"]
 
 [[finding]]
 check = "CONN-1"
 subjects = ["part J2"]
-
-[[finding]]
-check = "CONN-2"
-subjects = ["net /S1_CLK", "pin J1.5", "pin U1.26"]
-
-[[finding]]
-check = "CONN-2"
-subjects = ["net /S1_CMD", "pin J1.3", "pin U1.25"]
-
-[[finding]]
-check = "CONN-2"
-subjects = ["net /S1_DAT0", "pin J1.7", "pin U1.27"]
-
-[[finding]]
-check = "CONN-2"
-subjects = ["net /S1_DAT1", "pin J1.8", "pin U1.28"]
-
-[[finding]]
-check = "CONN-2"
-subjects = ["net /S1_DAT2", "pin J1.1", "pin U1.23"]
-
-[[finding]]
-check = "CONN-2"
-subjects = ["net /S1_DAT3", "pin J1.2", "pin U1.24"]
-
-[[finding]]
-check = "CONN-2"
-subjects = ["net /S2_CLK", "pin J2.5", "pin U1.32"]
 
 [[finding]]
 check = "DBG-10"
@@ -62,19 +54,7 @@ subjects = ["net +1V8", "part U8"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U10"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U7"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U8"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U9"]
+subjects = ["net +3V3", "part U10", "part U7", "part U8", "part U9"]
 
 [[finding]]
 check = "HS-3"
@@ -118,23 +98,7 @@ subjects = ["part U8"]
 
 [[finding]]
 check = "MEM-1"
-subjects = ["net /S2_CMD_B", "part J2", "pin J2.3"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["net /S2_DAT0_B", "part J2", "pin J2.7"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["net /S2_DAT1_B", "part J2", "pin J2.8"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["net /S2_DAT2_B", "part J2", "pin J2.1"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["net /S2_DAT3_B", "part J2", "pin J2.2"]
+subjects = ["net /S2_CMD_B", "net /S2_DAT0_B", "net /S2_DAT1_B", "net /S2_DAT2_B", "net /S2_DAT3_B", "part J2", "pin J2.1", "pin J2.2", "pin J2.3", "pin J2.7", "pin J2.8"]
 
 [[finding]]
 check = "NAME-10"

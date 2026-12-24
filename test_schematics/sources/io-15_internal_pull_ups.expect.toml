@@ -1,0 +1,119 @@
+# What better_erc finds on io-15_internal_pull_ups.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /PG_TP", "pin U5.3"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /USB_FLT_A", "pin U2.3"]
+
+[[finding]]
+check = "DBG-8"
+subjects = ["net /USB_FLT_B", "pin U4.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "IO-15"
+subjects = ["net /USB_FLT_B", "pin U4.3"]
+
+[[finding]]
+check = "LOGIC-7"
+subjects = ["net /USB_FLT_B", "part U4"]
+cause = "IO-15"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /USB_FLT_A", "pin U2.3"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /USB_FLT_B", "pin U4.3"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +5V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.2"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U4", "pin U4.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OCS_NC", "pin U1.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /VBUS_A", "pin U2.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /VBUS_B", "pin U4.4"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /PG_TP", "pin U5.3"]

@@ -2,47 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part FB1"]
+subjects = ["board rail-3_wrong_voltage_names"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
+subjects = ["part J1", "part J8"]
 
 [[finding]]
 check = "BOM-14"
@@ -70,19 +34,11 @@ subjects = ["part U4"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U5"]
+subjects = ["part U5", "part U6"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U9"]
+subjects = ["part U8", "part U9"]
 
 [[finding]]
 check = "BOM-16"
@@ -94,19 +50,7 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +1V2"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net +1V25_REF"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V8"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V8_A"]
 
 [[finding]]
 check = "DBG-4"
@@ -114,23 +58,7 @@ subjects = ["net +1V8_LDO"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +1V8_M"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V8_N"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V8_P"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net +24V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +2V5"]
 
 [[finding]]
 check = "DBG-4"
@@ -146,15 +74,7 @@ subjects = ["net +3V3_BUCK"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_M"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V0_M"]
 
 [[finding]]
 check = "DEC-1"

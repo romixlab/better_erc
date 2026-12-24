@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board pas-32_stray_fields"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y2", "part Y3"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net /+12V"]
 
@@ -46,15 +62,7 @@ subjects = ["net /+5V_2"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net /+12V", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net /+12V", "part U3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net /+12V", "part U4"]
+subjects = ["net /+12V", "part U2", "part U3", "part U4"]
 
 [[finding]]
 check = "DRV-7"
@@ -146,24 +154,12 @@ subjects = ["net /FIELD", "pin U5.3"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /XIN_1", "pin Y1.1"]
+subjects = ["net /XIN_1", "net /XOUT_1", "pin Y1.1", "pin Y1.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /XIN_3", "pin Y2.1"]
+subjects = ["net /XIN_3", "net /XOUT_3", "pin Y2.1", "pin Y2.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /XIN_4", "pin Y3.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /XOUT_1", "pin Y1.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /XOUT_3", "pin Y2.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /XOUT_4", "pin Y3.2"]
+subjects = ["net /XIN_4", "net /XOUT_4", "pin Y3.1", "pin Y3.2"]

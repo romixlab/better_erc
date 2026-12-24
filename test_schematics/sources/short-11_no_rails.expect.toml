@@ -1,0 +1,47 @@
+# What better_erc finds on short-11_no_rails.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "LIB-15"
+subjects = ["part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "LIB-15"
+subjects = ["part U2"]
+confidence = "estimate"
+
+[[finding]]
+check = "SHORT-11"
+subjects = ["net /BUS", "part U1", "part U2", "pin U1.2", "pin U2.2"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD", "pin R1.2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG_A", "pin U1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG_B", "pin U2.1"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /BUS", "pin U1.2", "pin U2.2"]

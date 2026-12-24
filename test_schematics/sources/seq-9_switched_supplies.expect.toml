@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board seq-9_switched_supplies"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J20"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /I2C1_SCL", "net /I2C1_SDA"]
 
@@ -62,15 +90,7 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U1"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U5"]
+subjects = ["net +3V3", "part U1", "part U3", "part U5"]
 
 [[finding]]
 check = "DEC-7"
@@ -82,83 +102,19 @@ subjects = ["net /I2C1_SCL", "net /I2C1_SDA"]
 
 [[finding]]
 check = "MEM-1"
-subjects = ["part J1", "pin J1.1"]
+subjects = ["part J1", "pin J1.1", "pin J1.2", "pin J1.3", "pin J1.7", "pin J1.8"]
 
 [[finding]]
 check = "MEM-1"
-subjects = ["part J1", "pin J1.2"]
+subjects = ["part J3", "pin J3.1", "pin J3.2", "pin J3.3", "pin J3.7", "pin J3.8"]
 
 [[finding]]
 check = "MEM-1"
-subjects = ["part J1", "pin J1.3"]
+subjects = ["part J4", "pin J4.1", "pin J4.2", "pin J4.3", "pin J4.7", "pin J4.8"]
 
 [[finding]]
 check = "MEM-1"
-subjects = ["part J1", "pin J1.7"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J1", "pin J1.8"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J3", "pin J3.1"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J3", "pin J3.2"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J3", "pin J3.3"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J3", "pin J3.7"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J3", "pin J3.8"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J4", "pin J4.1"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J4", "pin J4.2"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J4", "pin J4.3"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J4", "pin J4.7"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J4", "pin J4.8"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J5", "pin J5.1"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J5", "pin J5.2"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J5", "pin J5.3"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J5", "pin J5.7"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J5", "pin J5.8"]
+subjects = ["part J5", "pin J5.1", "pin J5.2", "pin J5.3", "pin J5.7", "pin J5.8"]
 
 [[finding]]
 check = "NAME-5"

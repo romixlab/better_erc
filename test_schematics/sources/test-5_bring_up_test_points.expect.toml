@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board test-5_bring_up_test_points"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /CON_RX", "pin J2.2", "pin U1.6"]
 
@@ -87,8 +99,4 @@ subjects = ["net /UART_RX"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /SWCLK", "pin U1.8"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /UART_RX", "pin U1.4"]
+subjects = ["net /SWCLK", "net /UART_RX", "pin U1.4", "pin U1.8"]

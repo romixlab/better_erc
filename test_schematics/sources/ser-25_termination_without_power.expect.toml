@@ -5,6 +5,46 @@ check = "BOM-14"
 subjects = ["board ser-25_termination_without_power"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9", "part J90", "part J91"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K1", "part K10", "part K7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K2", "part K6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U2", "part U3", "part U4", "part U5", "part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U9"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 
@@ -22,79 +62,11 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U10"]
+subjects = ["net +3V3", "part U10", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U4"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U5"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U6"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U7"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U8"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U9"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U10"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U4"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U5"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U7"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +5V", "part U8"]
-
-[[finding]]
-check = "DRV-9"
-subjects = ["net /CAN10_L", "part K10"]
-
-[[finding]]
-check = "DRV-9"
-subjects = ["net /CAN1_L", "part K1"]
-
-[[finding]]
-check = "DRV-9"
-subjects = ["net /CAN2_L", "part K2"]
+subjects = ["net +5V", "part U10", "part U2", "part U3", "part U4", "part U5", "part U7", "part U8"]
 
 [[finding]]
 check = "DRV-9"
@@ -110,15 +82,7 @@ subjects = ["net /CAN5_L", "part K5"]
 
 [[finding]]
 check = "DRV-9"
-subjects = ["net /CAN7_L", "part K7"]
-
-[[finding]]
-check = "DRV-9"
 subjects = ["net /CAN8_L", "part K8"]
-
-[[finding]]
-check = "DRV-9"
-subjects = ["net /RS6_B", "part K6"]
 
 [[finding]]
 check = "HS-4"
@@ -160,46 +124,6 @@ cause = "WIRE-1"
 [[finding]]
 check = "IO-1"
 subjects = ["net /TX9", "pin U9.4"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /TXD1", "pin U1.1"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /TXD10", "pin U10.1"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /TXD2", "pin U2.1"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /TXD3", "pin U3.1"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /TXD4", "pin U4.1"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /TXD5", "pin U5.1"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /TXD7", "pin U7.1"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /TXD8", "pin U8.1"]
 cause = "WIRE-1"
 
 [[finding]]

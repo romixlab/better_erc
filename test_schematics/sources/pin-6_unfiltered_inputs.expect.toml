@@ -2,15 +2,35 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C1", "part C2", "part C3", "part C4", "part C6", "part C8", "part C9"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C1", "part C3", "part C7", "part C8"]
+subjects = ["part C1", "part C2", "part C3", "part C4", "part C6", "part C7", "part C8", "part C9"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board pin-6_unfiltered_inputs"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
 
 [[finding]]
 check = "DBG-4"
@@ -38,7 +58,7 @@ subjects = ["net +5V_D"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +5V_F"]
+subjects = ["net +5V_F", "net +5V_USB2"]
 
 [[finding]]
 check = "DBG-4"
@@ -47,10 +67,6 @@ subjects = ["net +5V_IN"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V_USB"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_USB2"]
 
 [[finding]]
 check = "DBG-4"

@@ -61,14 +61,15 @@ A run that cannot start returns a `CheckError` instead, which is exit code 2. It
 
 ## How a run goes
 
-The engine runs board by board, in six steps:
+The engine runs board by board, in seven steps:
 
 1. **Availability.** For every [need](#needs-the-data-a-check-requires) of the checks, the engine works out what this board has: available, partial (known for some parts, with how many), or missing, with the reason.
 2. **Checks.** Every check whose needs are all there runs, in parallel, on one shared context, `Ctx`. The context builds each analysis the first time a check asks for it and keeps it, so a check pays only for what it uses and nothing is computed twice.
 3. **Not run.** A check with a missing need is reported as `NotRun { check, need, hint }`. The hint says why the data is missing and what would provide it, followed by the "Looks at" text of the check's page.
 4. **Overlaps.** A check that overlaps another (the catalogue's `≈`) supersedes that check's finding on the same subjects. The other finding is dropped and named in `also`, shown as `(also RAIL-1)`. A finding on a group also folds in the overlapping check's findings on its members, when it lists their subjects with `covers`: `LOGIC-2` reports two controllers once and covers `SHORT-7` on each line between them. It never covers a finding more severe than itself. What it covers is not part of its fingerprint.
 5. **Causes.** A finding that follows from another check's finding is folded under it: `RAIL-9` (no headroom) under `RAIL-3` (a wrong regulator). The table `erc_checks::cause::CONSEQUENCES` lists the pairs of checks and which subjects their findings must share; a pair belongs there only when correcting the cause always settles the consequence. Unlike an overlap, a consequence says something else, so it stays in the report, marked with `folded_into`. The cause takes the highest severity of its consequences and keeps its own in `own_severity`. A waived cause, or one whose check is off or not selected, folds nothing.
-6. **Order.** Findings come worst first, then in catalogue order of category and number.
+6. **Repeats.** The findings of one `DRAW` check on one sheet are folded under one of them, also through `folded_into`, so that a sheet gives one finding per fault with all its places. Each keeps its fingerprint, waiver and baseline state. An error is never folded as a repeat.
+7. **Order.** Findings come worst first, then in catalogue order of category and number.
 
 Below the path entry, `erc_checks::run_imported` runs the engine on a design that is already imported, and `run` on a bare `Design`:
 
@@ -91,7 +92,7 @@ Every check reports the same `Finding` type. The fields a caller reads most are 
 | `check` | the catalogue id (`I2C-1`) |
 | `severity` | `error`, `warning`, `suggestion` or `info`: the catalogue's, or the project's override; raised to that of its worst consequence |
 | `own_severity` | what its own check gave it, when a consequence raised it |
-| `folded_into` | the check, fingerprint and id of the finding that names its cause |
+| `folded_into` | the check, fingerprint and id of the finding that names its cause, or of the one of the same check that stands for its sheet |
 | `confidence` | `certain`, `estimate` or `candidate` (see [How certain a finding is](#how-certain-a-finding-is)) |
 | `board`, `subjects` | the board, and the nets, parts, pins, sheets, labels or pads it is about, each with its id and name (`net /SDA`, `part R3`) |
 | `related` | what else the message names, such as the pull-downs beside a bus's pull-ups |

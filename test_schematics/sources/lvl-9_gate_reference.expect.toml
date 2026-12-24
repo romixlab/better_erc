@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board lvl-9_gate_reference"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /SCL_1V8", "net /SDA_1V8"]
 

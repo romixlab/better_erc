@@ -6,7 +6,51 @@ subjects = ["part BT2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board pin-12_joined_sources"]
+subjects = ["part BT1", "part BT3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J3", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
 
 [[finding]]
 check = "DBG-4"
@@ -19,30 +63,6 @@ subjects = ["net +12V_D"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +24V_E"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_A"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_D"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_E"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_F"]
 
 [[finding]]
 check = "DBG-4"

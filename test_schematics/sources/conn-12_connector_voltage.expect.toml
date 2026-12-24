@@ -2,19 +2,7 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J5"]
+subjects = ["part J1", "part J2", "part J3", "part J5"]
 
 [[finding]]
 check = "CONN-12"
@@ -23,10 +11,6 @@ subjects = ["net +48V", "part J1"]
 [[finding]]
 check = "CONN-12"
 subjects = ["net +48V", "part J4"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +24V"]
 
 [[finding]]
 check = "DBG-4"

@@ -5,20 +5,20 @@ check = "BOM-14"
 subjects = ["board rate-12_regulator_input"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +12V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_A"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_C"]
 
 [[finding]]
 check = "DBG-4"
@@ -27,14 +27,6 @@ subjects = ["net +48V"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net -15V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net VBUS"]
 
 [[finding]]
 check = "DEC-1"

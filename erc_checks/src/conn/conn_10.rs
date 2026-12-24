@@ -46,7 +46,8 @@ impl Check for Conn10 {
 
     /// A connector with at least `min_signals` signal pins (on a net that is no rail or ground) and some ground
     /// pins (none is `CONN-4`): more than `max_signals_per_ground` signals per ground, or, where pins are numbered,
-    /// a signal pin more than `max_distance` pins from the nearest ground
+    /// a signal pin more than `max_distance` pins from the nearest ground. A jack with its magnetics inside (part data)
+    /// is left out: the windings isolate its pairs, which return in each other and not in a ground
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -55,6 +56,10 @@ impl Check for Conn10 {
         let max_distance = cx.param(&META, "max_distance");
         let mut out = Vec::new();
         for part in connectors(cx) {
+            let entry = cx.part_data().get(part);
+            if entry.is_some_and(|e| e.data.magnetics.is_some()) {
+                continue;
+            }
             let pins = contacts(cx, part);
             let grounds: Vec<_> = pins
                 .iter()
@@ -124,6 +129,17 @@ inventory::submit!(Registered(&Conn10));
 
 #[cfg(test)]
 mod tests {
+    /// The same contacts as a network jack with its transformers inside
+    #[test]
+    fn magnetics_inside() {
+        let sheet = include_str!("../../../test_schematics/sources/conn-10_few_grounds.kicad_sch");
+        let value = "\"Value\" \"Conn_01x20\"";
+        assert!(sheet.contains(value));
+        let sheet = sheet.replace(value, "\"Value\" \"ARJM11D7-114-AB-EW2\"");
+        let found = crate::testing::fingerprints_of(&super::Conn10, &sheet);
+        assert_eq!(found, ["CONN-10:part J2"], "{found:?}");
+    }
+
     #[test]
     fn few_grounds() {
         let found = crate::testing::fingerprints(&super::Conn10, "conn-10_few_grounds");

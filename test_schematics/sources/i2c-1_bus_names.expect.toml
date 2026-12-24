@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board i2c-1_bus_names"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7", "part U8", "part U9"]
+
+[[finding]]
 check = "BOOT-1"
 subjects = ["pin U2.1"]
 

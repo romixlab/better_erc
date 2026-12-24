@@ -6,10 +6,6 @@ subjects = ["board draw-44_left_of_heading"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net +5V"]
 
 [[finding]]

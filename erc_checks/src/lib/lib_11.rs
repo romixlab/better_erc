@@ -5,9 +5,10 @@ use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::pins::PinUse;
+use erc_analysis::power::read_name;
 use erc_model::class::DiodeKind;
 use erc_model::layout::{FootprintId, Geom, Layout, Pt};
-use erc_model::{LocalFootprint, PartClass, PartId, PinId};
+use erc_model::{LocalFootprint, NetId, PartClass, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lib11;
@@ -232,6 +233,29 @@ fn barred_pad(f: &LocalFootprint, offset: f64) -> Option<String> {
     }
 }
 
+/// Whether the net is known to go below ground: by its voltage, by the range the project states, or by the name of a
+/// rail without a voltage (`VEE`)
+fn below_ground(cx: &Ctx, net: NetId) -> bool {
+    let Some(rail) = cx.power().rails.get(&net) else {
+        return false;
+    };
+    rail.range.as_ref().is_some_and(|r| r.value.0 < 0.0)
+        || rail.volts().map_or_else(
+            || read_name(&cx.board().net(net).name, false).negative,
+            |v| v < 0.0,
+        )
+}
+
+/// Whether the diode as it is mounted, with its cathode at the bar, blocks from a net to ground, as a clamp or a flyback
+/// diode does: then only the symbol names its pins the wrong way round. On a net below ground it conducts. A board
+/// whose nets tell no ground gets the error, so the check does not ask for `Need::Rails`.
+fn blocks_as_mounted(cx: &Ctx, d: &Diode) -> bool {
+    let net = |pin: PinId| cx.board().pin(pin).net;
+    // The symbol's cathode is the anode of the part
+    net(d.cathode).is_some_and(|n| cx.power().is_ground(n))
+        && net(d.anode).is_some_and(|n| !cx.power().is_ground(n) && !below_ground(cx, n))
+}
+
 /// The placed footprint of each part
 fn placed(layout: &Layout) -> BTreeMap<PartId, FootprintId> {
     let mut out = BTreeMap::new();
@@ -243,16 +267,17 @@ fn placed(layout: &Layout) -> BTreeMap<PartId, FootprintId> {
     out
 }
 
-/// The diodes whose symbol has the anode at the pad with the footprint's cathode bar, by footprint and that pad
+/// The diodes whose symbol has the anode at the pad with the footprint's cathode bar, by footprint, that pad and
+/// whether the part is mounted right all the same
 fn against_the_bar<'d>(
     cx: &Ctx,
     layout: &Layout,
     diodes: &'d [Diode],
-) -> BTreeMap<(String, String), Vec<&'d Diode>> {
+) -> BTreeMap<(String, String, bool), Vec<&'d Diode>> {
     let b = cx.board();
     let offset = cx.param(&META, "bar_offset");
     let placed = placed(layout);
-    let mut out: BTreeMap<(String, String), Vec<&Diode>> = BTreeMap::new();
+    let mut out: BTreeMap<(String, String, bool), Vec<&Diode>> = BTreeMap::new();
     for d in diodes {
         let Some(id) = placed.get(&d.part) else {
             continue;
@@ -261,7 +286,9 @@ fn against_the_bar<'d>(
             && b.pin(d.anode).number == pad
         {
             let lib_id = layout.footprint(*id).lib_id.clone();
-            out.entry((lib_id, pad)).or_default().push(d);
+            out.entry((lib_id, pad, blocks_as_mounted(cx, d)))
+                .or_default()
+                .push(d);
         }
     }
     out
@@ -308,14 +335,23 @@ impl Check for Lib11 {
         let diodes = diodes(cx);
         let mut out = Vec::new();
         if let Some(layout) = b.layout.as_ref() {
-            for ((lib_id, pad), group) in against_the_bar(cx, layout, &diodes) {
+            for ((lib_id, pad, blocks), group) in against_the_bar(cx, layout, &diodes) {
                 let parts: BTreeSet<PartId> = group.iter().map(|d| d.part).collect();
+                let (severity, mounted) = if blocks {
+                    (
+                        Severity::Warning,
+                        "; the part itself blocks to ground, as mounted: the symbol names its pins the wrong way round",
+                    )
+                } else {
+                    (Severity::Error, "")
+                };
                 out.push(
                     cx.finding(&META)
                         .parts(parts.iter().copied())
+                        .severity(severity)
                         .message(format!(
                             "{} on footprint {lib_id}: the cathode bar on the silkscreen is at pad {pad}, which is \
-                             the anode in the symbol",
+                             the anode in the symbol{mounted}",
                             designators(cx, parts)
                         ))
                         .fact("cathode bar", format!("pad {pad}"), board_file(cx))
@@ -370,6 +406,31 @@ mod tests {
                 "LIB-11:part D2|part D3",
                 "LIB-11:part D7",
                 "LIB-11:part D9"
+            ]
+        );
+    }
+
+    /// The anode of each symbol is at the bar. D1 and D2 as mounted block from their signals to ground: only the pin
+    /// names are swapped. D3 as mounted conducts from its signal to ground, and D4 from ground to -12 V.
+    #[test]
+    fn swapped_names_on_a_part_mounted_right() {
+        use crate::meta::Severity;
+        let report = crate::testing::report_with(
+            &super::Lib11,
+            "lib-11_swapped_names",
+            &crate::RunOptions::default(),
+        );
+        let mut found: Vec<(&str, Severity)> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint.as_str(), f.severity()))
+            .collect();
+        found.sort_unstable();
+        assert_eq!(
+            found,
+            [
+                ("LIB-11:part D1|part D2", Severity::Warning),
+                ("LIB-11:part D3|part D4", Severity::Error),
             ]
         );
     }

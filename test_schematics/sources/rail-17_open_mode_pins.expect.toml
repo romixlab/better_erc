@@ -2,7 +2,27 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board rail-17_open_mode_pins"]
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
 
 [[finding]]
 check = "DBG-10"
@@ -15,10 +35,6 @@ subjects = ["part U8"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /VO7"]
 
 [[finding]]
 check = "DBG-7"

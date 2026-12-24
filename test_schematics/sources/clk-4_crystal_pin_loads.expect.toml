@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board clk-4_crystal_pin_loads"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1"]
+
+[[finding]]
 check = "CLK-4"
 subjects = ["part D1", "pin U1.2"]
 

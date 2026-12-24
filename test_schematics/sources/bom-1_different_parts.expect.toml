@@ -14,11 +14,7 @@ subjects = ["board bom-1_different_parts"]
 
 [[finding]]
 check = "BOM-3"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part R7", "part R8"]
+subjects = ["part R2", "part R7", "part R8"]
 
 [[finding]]
 check = "WIRE-8"

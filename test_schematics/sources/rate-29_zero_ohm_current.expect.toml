@@ -6,31 +6,11 @@ subjects = ["part R1", "part R2", "part R3", "part R4", "part R5", "part R6", "p
 
 [[finding]]
 check = "BOM-14"
+subjects = ["board rate-29_zero_ohm_current"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R8"]
 
 [[finding]]
 check = "BOM-14"
@@ -38,31 +18,7 @@ subjects = ["part U1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U13"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U14"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U15"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U16"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U17"]
+subjects = ["part U11", "part U12", "part U13", "part U14", "part U15", "part U16", "part U17"]
 
 [[finding]]
 check = "BOM-3"
@@ -74,35 +30,7 @@ subjects = ["net +12V"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_A"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_D"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_E"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_F"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_G"]
+subjects = ["net +5V", "net +5V_A", "net +5V_B", "net +5V_C", "net +5V_D", "net +5V_E", "net +5V_F", "net +5V_G"]
 
 [[finding]]
 check = "DEC-1"
@@ -184,114 +112,6 @@ subjects = ["part R2"]
 [[finding]]
 check = "RATE-9"
 subjects = ["part R6"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_A", "net +5V_B", "part R1", "part R2"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_A", "net +5V_C", "part R1", "part R3"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_A", "net +5V_D", "part R1", "part R4"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_A", "net +5V_E", "part R1", "part R5"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_A", "net +5V_F", "part R1", "part R6"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_A", "net +5V_G", "part R1", "part R7"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_A", "net +5V_G", "part R1", "part R8"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_B", "net +5V_C", "part R2", "part R3"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_B", "net +5V_D", "part R2", "part R4"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_B", "net +5V_E", "part R2", "part R5"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_B", "net +5V_F", "part R2", "part R6"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_B", "net +5V_G", "part R2", "part R7"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_B", "net +5V_G", "part R2", "part R8"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_C", "net +5V_D", "part R3", "part R4"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_C", "net +5V_E", "part R3", "part R5"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_C", "net +5V_F", "part R3", "part R6"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_C", "net +5V_G", "part R3", "part R7"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_C", "net +5V_G", "part R3", "part R8"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_D", "net +5V_E", "part R4", "part R5"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_D", "net +5V_F", "part R4", "part R6"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_D", "net +5V_G", "part R4", "part R7"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_D", "net +5V_G", "part R4", "part R8"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_E", "net +5V_F", "part R5", "part R6"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_E", "net +5V_G", "part R5", "part R7"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_E", "net +5V_G", "part R5", "part R8"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_F", "net +5V_G", "part R6", "part R7"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net +5V", "net +5V_F", "net +5V_G", "part R6", "part R8"]
 
 [[finding]]
 check = "SHORT-3"

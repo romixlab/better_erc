@@ -18,7 +18,7 @@
 
 **Example.** An LM393 comparator output into an MCU input, no pull-up, the MCU's internal pull-up never enabled: the input reads low most of the time and "high" when a finger is near.
 
-**How to check.** Nets whose output-capable pins are all `open_collector` / `open_emitter` (KiCad pin types, `IMP-1`) or open-drain by part data (`NET-7`), with no resistor to a rail. `IO-15` is the same check narrowed to interrupt and fault outputs. better_erc (`erc_checks/src/logic/logic_7.rs`) takes the KiCad pin types of the fitted parts: a signal net with open-collector (or open-emitter) pins, no output, tri-state or power output pin, and a pin of another part to receive, is a finding when no fitted resistor, diode or ferrite chain (`max_hops` = 2: an LED and its resistor count) leads up to a rail (down to ground for open emitters). A bidirectional pin (an MCU GPIO) is not counted as a driver: its mode and internal pull-up need pin roles (`NET-7`), and so does open drain by part data. An MCU, SoC or FPGA pin set open drain (its symbol type, or a chosen alternate such as `PA1/OD`) whose net reaches no logic input is left out: no pin of another fitted part other than resistors, capacitors, inductors, ferrites, diodes, links, connectors, test points and passive pins of unclassified parts sits on the net or behind one series resistor. Such a pin switches a resistor (a USB-C Rd on CC) or leaves the board through a header, and floating when released is its purpose. The same pin driving another IC, directly or through a series resistor, is still a finding.
+**How to check.** Nets whose output-capable pins are all `open_collector` / `open_emitter` (KiCad pin types, `IMP-1`) or open-drain by part data (`NET-7`), with no resistor to a rail. `IO-15` is the same check narrowed to interrupt and fault outputs. better_erc (`erc_checks/src/logic/logic_7.rs`) takes the KiCad pin types of the fitted parts: a signal net with open-collector (or open-emitter) pins, no output, tri-state or power output pin, and a pin of another part to receive, is a finding when no fitted resistor, diode or ferrite chain (`max_hops` = 2: an LED and its resistor count) leads up to a rail (down to ground for open emitters). A bidirectional pin (an MCU GPIO) is not counted as a driver: its mode and internal pull-up need pin roles (`NET-7`), and so does open drain by part data. A pull inside a part on the net counts: by part data, part internals (`CFG-11`) or the known-parts table, such as the over-current inputs of a USB2514B. A power-good, fault or interrupt output typed open emitter is judged as open drain: it pulls low. A test point receives nothing, and neither does the coil of a relay, motor or solenoid, which is the load of the output. An MCU, SoC or FPGA pin set open drain (its symbol type, or a chosen alternate such as `PA1/OD`) whose net reaches no logic input is left out: no pin of another fitted part other than resistors, capacitors, inductors, ferrites, diodes, links, connectors, test points and passive pins of unclassified parts sits on the net or behind one series resistor. Such a pin switches a resistor (a USB-C Rd on CC) or leaves the board through a header, and floating when released is its purpose. The same pin driving another IC, directly or through a series resistor, is still a finding.
 
 **Fix.** A pull-up to the receiver's rail, sized per `IO-17`.
 
@@ -60,6 +60,28 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a pull-up to the receiver's rail, sized per IO-17
 ```
 
+### `logic-7_flags_and_coils`
+
+<div class="berc-sheet" markdown>
+![The test schematic logic-7_flags_and_coils](../../assets/schematics/logic-7_flags_and_coils.svg#only-light){ width="1714" }
+![The test schematic logic-7_flags_and_coils](../../assets/schematics/logic-7_flags_and_coils-dark.svg#only-dark){ width="1714" }
+</div>
+
+```text
+  error      LOGIC-7 #51x   /LEVEL is driven only by open-emitter output U4.1 and has no pull-down: it floats when released
+                            net /LEVEL, part U4
+                            related: pin U4.1
+                            fix: a pull-down to ground
+  error      LOGIC-7 #9fm   /PG_B is driven only by open-collector (open-drain) output U2.3 and has no pull-up: it floats when released
+                            net /PG_B, part U2
+                            related: pin U2.3
+                            fix: a pull-up to the receiver's rail, sized per IO-17
+  error      LOGIC-7 #9k7   /SENSE is driven only by open-collector (open-drain) output U3.6 and has no pull-up: it floats when released
+                            net /SENSE, part U3
+                            related: pin U3.6
+                            fix: a pull-up to the receiver's rail, sized per IO-17
+```
+
 ### `logic-7_mcu_open_drain_receiver`
 
 <div class="berc-sheet" markdown>
@@ -92,6 +114,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a pull-up to the receiver's rail, sized per IO-17
 ```
 
-LOGIC-7 also fires on the test schematics of other checks: `conn-15_debug_pinouts`, `conn-19_high_voltage_next_to_logic`, `dbg-5_silent_flags`, `dbg-8_open_drain_pull_ups`, `drv-9_relay_flyback`, `io-13_pulled_into_reset`, `io-15_no_connect_flag`, `io-15_open_drain_flags`, `io-8_fet_switched_pull`, `io-8_internal_pulls`, `io-8_switched_pull`, `rail-14_power_good_pull_ups`, `rate-18_load_current`.
+LOGIC-7 also fires on the test schematics of other checks: `conn-15_debug_pinouts`, `conn-19_high_voltage_next_to_logic`, `dbg-8_open_drain_pull_ups`, `io-13_pulled_into_reset`, `io-15_internal_pull_ups`, `io-15_no_connect_flag`, `io-15_open_drain_flags`, `io-8_fet_switched_pull`, `io-8_internal_pulls`, `io-8_switched_pull`, `rail-14_power_good_pull_ups`.
 
 <!-- berc:generated-end -->

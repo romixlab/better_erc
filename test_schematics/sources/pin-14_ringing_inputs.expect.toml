@@ -13,6 +13,26 @@ check = "BOM-14"
 subjects = ["board pin-14_ringing_inputs"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J10", "part J11", "part J3", "part J4", "part J5", "part J6", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U101", "part U111", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R11", "part R12", "part R21", "part R22", "part R31", "part R32", "part R41", "part R42", "part R51", "part R52", "part R61", "part R62", "part R71", "part R72", "part R81", "part R82", "part R91", "part R92"]
 

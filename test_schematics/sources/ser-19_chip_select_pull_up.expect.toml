@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board ser-19_chip_select_pull_up"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U5", "part U6"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

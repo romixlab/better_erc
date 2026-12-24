@@ -17,16 +17,20 @@ check = "BOM-14"
 subjects = ["board ana-17_ratiometric_sensors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +2V5"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +2V5A"]
+subjects = ["net +2V5", "net +2V5A"]
 
 [[finding]]
 check = "DBG-4"

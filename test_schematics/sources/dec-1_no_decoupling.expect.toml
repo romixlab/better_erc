@@ -5,20 +5,21 @@ check = "BOM-14"
 subjects = ["board dec-1_no_decoupling"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_IO"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net +3V3_IO"]
+subjects = ["net +3V3", "net +3V3_IO"]
 
 [[finding]]
 check = "DEC-8"
 subjects = ["net +3V3_IO", "part R1"]
+also = ["DEC-1"]
 
 [[finding]]
 check = "IO-1"

@@ -23,7 +23,7 @@ static META: CheckMeta = CheckMeta {
 /// Words that end in a full stop inside a sentence
 pub(super) const ABBREVIATIONS: &[&str] = &[
     "e.g.", "i.e.", "vs.", "approx.", "etc.", "max.", "min.", "typ.", "cf.", "ca.", "no.", "nom.",
-    "fig.", "ref.", "incl.", "excl.",
+    "fig.", "ref.", "incl.", "excl.", "aux.", "dev.",
 ];
 
 /// The words of a sheet that keep their case wherever they stand: its nets and parts
@@ -39,13 +39,14 @@ fn known(scene: &Scene) -> BTreeSet<String> {
     labels.chain(parts).chain(values).collect()
 }
 
-/// Whether the word at the start of a sentence stays lower case: code, a parameter, a unit or value
+/// Whether the word at the start of a sentence stays lower case: code, a parameter, a unit or value, a name with a
+/// capital inside (`microSD`)
 fn exempt(word: &str, next: Option<&str>, known: &BTreeSet<String>) -> bool {
     let bare = word.trim_end_matches([',', ':', ';', '.']);
     let mut chars = bare.chars();
     let first = chars.next();
     !first.is_some_and(char::is_lowercase)
-        || chars.next().is_some_and(char::is_uppercase)
+        || chars.any(char::is_uppercase)
         || word.contains(['(', '=', '/'])
         || word.ends_with(':')
         || next.is_some_and(|n| n.starts_with(['=', ':']))
@@ -71,8 +72,10 @@ fn lower_starts(text: &str, known: &BTreeSet<String>) -> Vec<String> {
             if start && !exempt(w, words.get(i + 1).copied(), known) {
                 out.push(w.to_string());
             }
-            start =
-                w.ends_with(['.', '!', '?']) && !ABBREVIATIONS.contains(&w.to_lowercase().as_str());
+            // A mark that stands alone (`! check`) ends no sentence
+            start = w.ends_with(['.', '!', '?'])
+                && w.contains(char::is_alphanumeric)
+                && !ABBREVIATIONS.contains(&w.to_lowercase().as_str());
         }
     }
     out
@@ -145,6 +148,7 @@ mod tests {
         assert_eq!(lower("Ends here.\nnext one"), ["next"]);
         assert_eq!(lower("One\n\nanother paragraph"), ["another"]);
         assert_eq!(lower("- first in a list"), ["first"]);
+        assert_eq!(lower("Stop! then go"), ["then"]);
     }
 
     #[test]
@@ -156,6 +160,9 @@ mod tests {
             "vout rises",
             "tau = 3 ms",
             "gain: 20",
+            "microSD card slot",
+            "Board dev. date",
+            "! sync?",
             "e.g. this",
         ] {
             let got = lower(t);

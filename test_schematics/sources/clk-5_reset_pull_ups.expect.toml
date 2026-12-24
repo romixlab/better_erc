@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board clk-5_reset_pull_ups"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "CLK-5"
 subjects = ["net /ESP_EN", "pin U3.3"]
 

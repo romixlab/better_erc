@@ -9,6 +9,22 @@ check = "BOM-14"
 subjects = ["board lib-17_stale_links"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "LIB-15"
 subjects = ["part U1"]
 confidence = "estimate"

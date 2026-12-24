@@ -1,0 +1,70 @@
+# What better_erc finds on drv-5_held_drain.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board drv-5_held_drain"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /BIAS_A", "pin U2.2"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /BIAS_B", "pin U3.2"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DRV-5"
+subjects = ["net /OFF_B", "part Q2"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /OFF_A", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /OFF_B", "part Q2"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /BIAS_A"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /BIAS_B"]

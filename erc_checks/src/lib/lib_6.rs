@@ -61,6 +61,13 @@ impl Check for Lib6 {
             }
             let target = match (size, &stated) {
                 (Some(size), _) => Some((size.to_owned(), "the footprint")),
+                // A can or a tantalum block has no EIA case: the board's default is for the chips
+                (None, Some(s))
+                    if !s.from.eq_ignore_ascii_case("Package")
+                        && component::is_other_capacitor(cx, p) =>
+                {
+                    None
+                }
                 (None, Some(s)) => Some((component::case_code(&s.text), "Package")),
                 (None, None) => None,
             };
@@ -107,3 +114,24 @@ fn footprint_source(cx: &Ctx, p: erc_model::PartId) -> erc_model::Provenance {
 }
 
 inventory::submit!(Registered(&Lib6));
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::testing::{report_with, with_lock};
+
+    // The snapshot has no case of any part. C3 is an electrolytic can that DEFAULT_C_PACKAGE says nothing about; C4 is
+    // a ceramic chip without a footprint, which it does.
+    #[test]
+    fn the_default_case_is_for_chips() {
+        let sch = "bom-12_order_codes";
+        let report = report_with(&Lib6, sch, &with_lock(sch));
+        let mut parts: Vec<&str> = report
+            .findings
+            .iter()
+            .filter_map(|f| f.message.split(':').next())
+            .collect();
+        parts.sort_unstable();
+        assert_eq!(parts, ["C1", "C2", "C4", "R1", "R2"]);
+    }
+}

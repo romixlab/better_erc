@@ -1,0 +1,82 @@
+# What the analyses find on net-5_power_pins_without_a_rail.kicad_sch (erc_analysis/tests/analyses.rs; BLESS=1 rewrites it)
+
+ground_groups = ["GND"]
+labels = [
+    "/ local `AC_A`: sheet /, net /AC_A",
+    "/ local `AC_A`: sheet /, net /AC_A",
+    "/ local `AC_B`: sheet /, net /AC_B",
+    "/ local `AC_B`: sheet /, net /AC_B",
+    "/ local `BR_N`: sheet /, net /BR_N",
+    "/ local `BR_N`: sheet /, net /BR_N",
+    "/ local `BR_P`: sheet /, net /BR_P",
+    "/ local `BR_P`: sheet /, net /BR_P",
+    "/ local `FEED`: sheet /, net /FEED",
+    "/ local `FEED`: sheet /, net /FEED",
+    "/ local `LONE_N`: sheet /, net /LONE_N",
+    "/ local `LONE_N`: sheet /, net /LONE_N",
+    "/ local `LONE_P`: sheet /, net /LONE_P",
+    "/ local `LONE_P`: sheet /, net /LONE_P",
+    "/ local `OFF_REQ`: sheet /, net /OFF_REQ",
+    "/ local `PUMP_N`: sheet /, net /PUMP_N",
+    "/ local `PUMP_N`: sheet /, net /PUMP_N",
+    "/ local `PUMP_P`: sheet /, net /PUMP_P",
+    "/ local `PUMP_P`: sheet /, net /PUMP_P",
+    "/ local `PWR_SWITCH`: sheet /, net /PWR_SWITCH",
+    "/ local `PWR_SWITCH`: sheet /, net /PWR_SWITCH",
+    "/ local `PWR_SW`: sheet /, net /PWR_SW",
+    "/ power `+3V3`: global, net +3V3",
+    "/ power `+3V3`: global, net +3V3",
+    "/ power `+3V3`: global, net +3V3",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+    "/ power `GND`: global, net GND",
+]
+no_connects = ["/ on U2.3"]
+
+[classes]
+C1 = "capacitor (derived class from the library symbol)"
+C2 = "capacitor (derived class from the library symbol)"
+C3 = "capacitor (derived class from the library symbol)"
+C4 = "capacitor (derived class from the library symbol)"
+D1 = "rectifier diode (derived class from the library symbol)"
+D2 = "diode (derived class from the library symbol)"
+J1 = "connector (derived class from the symbol's description and keywords)"
+J2 = "connector (derived class from the symbol's description and keywords)"
+M1 = "motor (assumed class from the designator prefix)"
+SW1 = "momentary switch (derived class from the library symbol)"
+U1 = "IC (assumed class from the designator prefix)"
+U2 = "IC (assumed class from the designator prefix)"
+U3 = "IC (assumed class from the designator prefix)"
+U4 = "IC (assumed class from the designator prefix)"
+
+[values]
+C1 = "1u = 1 µF E3"
+C2 = "1u = 1 µF E3"
+C3 = "1u = 1 µF E3"
+C4 = "1u = 1 µF E3"
+D1 = "Bridge (text)"
+D2 = "BAT54 (text)"
+J1 = "Jack (text)"
+J2 = "Jack (text)"
+M1 = "OLED module (text)"
+SW1 = "Power (text)"
+U1 = "IC (text)"
+U2 = "IC (text)"
+U3 = "IC (text)"
+U4 = "IC (text)"
+
+[rails]
+"+3V3" = "3.3 V (derived voltage from the net name), Supply, by Name PowerSymbol PowerPin"
+"/FEED" = "no voltage, Supply, by PowerPin"
+"/LONE_N" = "no voltage, Supply, by PowerPin"
+"/LONE_P" = "no voltage, Supply, by PowerPin"
+"/PWR_SW" = "no voltage, Supply, by Name PowerPin"
+
+[grounds]
+GND = "Signal, by Name PowerSymbol GroundPin"

@@ -71,8 +71,13 @@ fn actual(report: &Report) -> Expect {
             }
             .into(),
             also: f.also.clone(),
-            cause: f.folded_into.as_ref().map(|c| c.check.clone()),
             linked_own: f.linked_own,
+            // Repeats on a sheet are no consequence
+            cause: f
+                .folded_into
+                .as_ref()
+                .filter(|_| !f.repeats())
+                .map(|c| c.check.clone()),
         })
         .collect();
     findings.sort();

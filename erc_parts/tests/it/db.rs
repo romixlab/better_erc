@@ -2,6 +2,7 @@
 
 use super::{Fields, Part, design, schematic};
 use erc_model::View;
+use erc_model::part_data::{Level, OutputType, PartData};
 use erc_parts::db::{BoardParts, ProjectParts};
 use std::collections::BTreeMap;
 
@@ -93,4 +94,92 @@ figures.vim = { max = 5.5, doc = "DS1 p. 1" }
     );
     assert_eq!(entries, owned(&[("R1", "EX100")]));
     assert_eq!(errors, ["own.toml: part.EX200.figures.vim: unknown figure"]);
+}
+
+#[test]
+fn can_transceivers_apart_by_grade_and_suffix() {
+    let (entries, errors) = entries(
+        &[
+            part("R1", &[("Mpn1", "TCAN1042HGVDR")]),
+            part("R2", &[("Mpn1", "TCAN1042HGVDRQ1")]),
+            part("R3", &[("Mpn1", "TCAN1042DRBT")]),
+            part("R4", &[("Mpn1", "TCAN1044AVDDFRQ1")]),
+            part("R5", &[("Mpn1", "TCAN1044ADRQ1")]),
+        ],
+        &ProjectParts::default(),
+    );
+    assert_eq!(errors, Vec::<String>::new());
+    let automotive = entries["R2"].clone();
+    assert!(automotive.ends_with("Q1"), "{automotive}");
+    assert_eq!(
+        entries,
+        owned(&[
+            ("R1", "TCAN1042HV"),
+            ("R2", &automotive),
+            ("R3", "TCAN1042"),
+            ("R4", "TCAN1044AV-Q1"),
+            ("R5", "TCAN1044A-Q1"),
+        ])
+    );
+}
+
+/// The data of the only part of a design with this part number
+fn data(number: &str) -> PartData {
+    let design = design(&schematic(&[part("R1", &[("Mpn1", number)])]));
+    let found = BoardParts::of(View::base(&design.boards[0]), &ProjectParts::default());
+    let entry = found.entries.into_values().next();
+    entry.unwrap_or_else(|| panic!("no entry of {number}")).data
+}
+
+#[test]
+fn the_fast_can_transceivers_have_a_rate_of_their_own() {
+    let rate = |number: &str| data(number).figures["data_rate_max"].max;
+    assert_eq!(rate("TCAN1042HVDR"), Some(2e6));
+    assert_eq!(rate("TCAN1042HGVDR"), Some(5e6));
+}
+
+#[test]
+fn an_erratum_of_some_packages() {
+    let errata = |number: &str| data(number).errata.len();
+    assert_eq!(errata("STM32H753VIT6"), 1);
+    assert_eq!(errata("STM32H753VIH6"), 0, "a ball grid array");
+    assert_eq!(errata("STM32G071CBT6"), 1);
+}
+
+#[test]
+fn pads_of_a_gate_follow_its_package() {
+    let pads = |number: &str| data(number).pads.expect("pad names").names;
+    assert_eq!(pads("SN74LVC1G08DBVR")["1"], "A");
+    assert_eq!(pads("SN74LVC1G08DPWR")["1"], "B");
+    assert_eq!(pads("SN74LVC125APWR").len(), 14);
+}
+
+/// The reference pin of the STM32G071 follows VDD, and the fault flag of the ADG7421F only pulls low
+#[test]
+fn limits_and_outputs_of_single_pins() {
+    let pin = |number: &str, name: &str| {
+        let pins = data(number).pins;
+        let found = pins.into_iter().find(|p| p.names.iter().any(|n| n == name));
+        found.expect("the pin")
+    };
+    let vref = pin("STM32G071CBT6", "VREF+");
+    assert_eq!(vref.abs_max, Some(Level::AboveSupply(0.4)));
+    assert_eq!(vref.supply.as_deref(), Some("VDD"));
+    let flag = pin("ADG7421FBCPZ", "FF");
+    assert_eq!(flag.output, Some(OutputType::OpenDrain));
+}
+
+#[test]
+fn a_hub_without_mode_pins() {
+    let hub = data("TUSB8041RGCR").usb_hub.expect("a hub");
+    assert_eq!(hub.ports.len(), 4);
+    assert_eq!((hub.mode.len(), hub.straps_when_low), (0, None));
+}
+
+#[test]
+fn figures_of_passives_by_order_code() {
+    let curve = data("CL21B106KPQNNNE").bias.expect("a bias curve").left;
+    assert!(curve.contains(&[10.0, 0.22]), "{curve:?}");
+    let inductor = data("SRP1265CC-6R8M");
+    assert_eq!(inductor.passive["srf"].is.number(), Some(13e6));
 }

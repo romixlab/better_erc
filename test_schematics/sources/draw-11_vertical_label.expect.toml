@@ -5,10 +5,6 @@ check = "BOM-14"
 subjects = ["board draw-11_vertical_label"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
 check = "DRAW-11"
 subjects = ["item label NET_A", "sheet /"]
 

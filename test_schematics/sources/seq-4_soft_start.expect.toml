@@ -2,19 +2,7 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C1", "part C11", "part C13", "part C16", "part C22", "part C3", "part C6"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C1", "part C12", "part C22", "part C3", "part C6"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C11", "part C13", "part C16", "part C2", "part C4", "part C5"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C2", "part C21", "part C23", "part C26", "part C4", "part C5"]
+subjects = ["part C1", "part C11", "part C12", "part C13", "part C16", "part C2", "part C21", "part C22", "part C23", "part C26", "part C3", "part C4", "part C5", "part C6"]
 
 [[finding]]
 check = "BOM-1"
@@ -23,6 +11,34 @@ subjects = ["part R11", "part R13", "part R16", "part R2", "part R4", "part R5"]
 [[finding]]
 check = "BOM-14"
 subjects = ["board seq-4_soft_start"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4", "part Q5", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q11", "part Q12", "part Q13", "part Q14", "part Q15", "part Q16"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12", "part U14", "part U15"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
 
 [[finding]]
 check = "DBG-4"

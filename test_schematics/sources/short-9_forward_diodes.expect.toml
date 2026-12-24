@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board short-9_forward_diodes"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D7", "part D8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D5", "part D6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +12V"]
 

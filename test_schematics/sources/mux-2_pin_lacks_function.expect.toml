@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board mux-2_pin_lacks_function"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U12", "part U13"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net /+3V3"]
 
@@ -97,10 +117,6 @@ check = "MUX-7"
 subjects = ["net /CAN1_TXD", "net /CAN2_TXD", "part U1"]
 
 [[finding]]
-check = "NAME-2"
-subjects = ["net /USB1_D+", "net /USB1_D-", "net /USB2_D+", "net /USB2_D-"]
-
-[[finding]]
 check = "NAME-5"
 subjects = ["part U10", "part U5"]
 
@@ -169,27 +185,15 @@ cause = "DBG-18"
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN1_H", "pin U2.7"]
+subjects = ["net /CAN1_H", "net /CAN1_L", "pin U2.6", "pin U2.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN1_L", "pin U2.6"]
+subjects = ["net /CAN2_H", "net /CAN2_L", "pin U3.6", "pin U3.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN2_H", "pin U3.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CAN2_L", "pin U3.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CAN3_H", "pin U4.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CAN3_L", "pin U4.6"]
+subjects = ["net /CAN3_H", "net /CAN3_L", "pin U4.6", "pin U4.7"]
 
 [[finding]]
 check = "WIRE-1"

@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board hs-11_sideband"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U4", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11", "part U6", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U5"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /B_CLKREQ", "pin J2.9", "pin U3.2"]
 

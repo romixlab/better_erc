@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board drv-10_gate_rating"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q3", "part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2", "part Q4", "part Q6", "part Q9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q7", "part Q8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

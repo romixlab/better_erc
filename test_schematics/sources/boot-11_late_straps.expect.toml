@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board boot-11_late_straps"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2", "part SW3", "part SW4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "BOOT-11"
 subjects = ["pin U1.45"]
 
@@ -27,10 +43,6 @@ subjects = ["net /STRAP4", "pin U4.45"]
 [[finding]]
 check = "BOOT-4"
 subjects = ["pin U7.25"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net /NRST2", "pin U2.7"]
 
 [[finding]]
 check = "DBG-10"
@@ -60,14 +72,6 @@ subjects = ["part C12", "part C8"]
 check = "RAIL-5"
 subjects = ["net +3V3"]
 also = ["RAIL-1"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net /GATE5", "net GND", "part C5", "part SW2"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net /GATE7", "net GND", "part C7", "part SW4"]
 
 [[finding]]
 check = "TEST-4"

@@ -11,11 +11,23 @@ confidence = "estimate"
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board bkf-5_ldo_live_output"]
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D5", "part D6"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +1V8"]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
 
 [[finding]]
 check = "DBG-4"

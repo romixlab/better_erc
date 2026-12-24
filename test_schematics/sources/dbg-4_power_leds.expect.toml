@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board dbg-4_power_leds"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
 

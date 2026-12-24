@@ -9,6 +9,46 @@ check = "BOM-14"
 subjects = ["board hs-8_line_capacitance"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D4", "part D5", "part D6", "part D7", "part D8", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D10", "part D11", "part D12", "part D13", "part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J5", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part J5"]
 
@@ -103,14 +143,6 @@ subjects = ["net /A_DM", "net /A_DP", "net /B_DM", "net /B_DP", "net /C_DM", "ne
 [[finding]]
 check = "NAME-3"
 subjects = ["net VBUS", "part J1"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /F_RX_N", "pin J6.B10"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /F_TX_N", "pin J6.A3"]
 
 [[finding]]
 check = "PIN-5"

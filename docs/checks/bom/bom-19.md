@@ -12,7 +12,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Two kinds of blocks. First, resistors or capacitors of one value and one job on one sheet: from rails of the same voltage to ground, or between a rail or ground and the signals of one IC. They are compared by case size, mount type, dielectric (capacitors) and tolerance (resistors). Second, feedback, reference and ADC input dividers and gain networks: the tolerances of their resistors.
+**Looks at.** Two kinds of blocks. First, resistors or capacitors of one value and one job on one sheet: from rails of the same voltage to ground, or between a rail or ground and the signals of one IC. They are compared by case size, mount type, dielectric (capacitors) and tolerance (resistors); these two come from the part numbers, else from the fields, the value or the board's default. Second, feedback, reference and ADC input dividers and gain networks: the tolerances of their resistors.
 
 **What it catches.** The one part that differs from all of its siblings, when there are at least `siblings_min` (2) of them and they are all alike: a 0402 among 0603 capacitors, a through-hole part among SMD ones, one X5R among X7R capacitors, one 0.1 % pull-up among 1 % ones. In a divider or gain network, the one resistor whose tolerance is more than `tolerance_ratio_max` (3) times wider or tighter than that of the others. The finding says what the difference costs. Not reported: a resistor larger than its siblings, which is chosen for its power or voltage; capacitors on rails of different voltage, which have different jobs; and a tolerance too wide for its role, which is `BOM-16`.
 

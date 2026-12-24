@@ -81,7 +81,7 @@ fn states_protection(text: &str) -> bool {
 
 /// Whether the words of a text spell one of `phrases`, written without spaces: `LI-ION` spells `LIION`, `CLIP-ON`
 /// spells no `LIPO`. In a word with a digit (`3V7LIPO`) the phrase may start anywhere.
-pub(super) fn names_any(words: &[&str], phrases: &[&str]) -> bool {
+pub(crate) fn names_any(words: &[&str], phrases: &[&str]) -> bool {
     (0..words.len()).any(|i| {
         let rest = words[i..].concat();
         let coded = words[i].contains(|c: char| c.is_ascii_digit());
@@ -91,13 +91,13 @@ pub(super) fn names_any(words: &[&str], phrases: &[&str]) -> bool {
     })
 }
 
-pub(super) fn words(text: &str) -> impl Iterator<Item = &str> {
+pub(crate) fn words(text: &str) -> impl Iterator<Item = &str> {
     text.split(|c: char| !c.is_ascii_alphanumeric())
         .filter(|w| !w.is_empty())
 }
 
 /// The texts that say what a part is, each with its source: its value, description, part numbers and library symbol
-fn texts(cx: &Ctx, part: PartId) -> Vec<(String, Provenance)> {
+pub(crate) fn texts(cx: &Ctx, part: PartId) -> Vec<(String, Provenance)> {
     let view = cx.view();
     let numbers = mpns(view, part).into_iter().map(|(field, _)| field);
     let mut out: Vec<(String, Provenance)> = ["Value", "Description"]

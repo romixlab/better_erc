@@ -1,0 +1,290 @@
+# What better_erc finds on rail-5_power_through_parts.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rail-5_power_through_parts"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12", "part U13", "part U14"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U15", "part U17"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U16", "part U18", "part U3", "part U5", "part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J2"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VBUS_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VBUS_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCOMH_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCOMH_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCORE_PHY"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VINT_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VPANEL_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VPANEL_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VPORT_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VPORT_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VTHROW"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /-VPORT_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /-VPORT_B"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U15.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U17.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+VPORT_B"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /-VPORT_B"]
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net /+VBUS_B"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net /+VPANEL_B"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net /+VREF_B"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +3V3", "part U10", "part U11", "part U4", "part U6", "part U9"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+VBUS_A", "part U16"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+VBUS_B", "part U18"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+VPANEL_A", "part U10"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+VPANEL_B", "part U11"]
+
+[[finding]]
+check = "PIN-3"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VBUS_B"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VPANEL_B"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VPORT_B"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VREF_B"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VTHROW"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /-VPORT_B"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "SEQ-2"
+subjects = ["net +12V", "part U15"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U4", "pin U4.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VBUS_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VBUS_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCOMH_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCOMH_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCORE_PHY"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VINT_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VOFF"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VPANEL_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VPANEL_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VPORT_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VPORT_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VREF_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VREF_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VREF_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VTHROW"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /-VPORT_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /-VPORT_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /+VOFF", "pin U4.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /AC3", "net /AC4", "pin D2.2", "pin D2.4"]

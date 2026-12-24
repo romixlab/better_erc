@@ -9,6 +9,34 @@ check = "BOM-14"
 subjects = ["board usb-1_no_rd"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part J1"]
 
@@ -61,10 +89,6 @@ check = "DBG-4"
 subjects = ["net VBUS_1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U5-VBAT-Pad4)"]
-
-[[finding]]
 check = "DBG-5"
 subjects = ["part U6", "pin U6.11"]
 
@@ -73,16 +97,8 @@ check = "DEC-1"
 subjects = ["net +3V3"]
 
 [[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U5-VBAT-Pad4)"]
-
-[[finding]]
 check = "IO-1"
 subjects = ["net unconnected-(U5-VREF+-Pad5)", "pin U5.5"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net unconnected-(U5-VBAT-Pad4)", "part U5"]
 
 [[finding]]
 check = "NAME-3"
@@ -149,10 +165,6 @@ check = "TEST-4"
 subjects = ["net VBUS_1"]
 
 [[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U5-VBAT-Pad4)"]
-
-[[finding]]
 check = "USB-1"
 subjects = ["net /CC1_7", "part J7", "pin J7.A5"]
 
@@ -175,19 +187,11 @@ confidence = "estimate"
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CC1_6S", "pin U6.3"]
+subjects = ["net /CC1_6S", "net /CC2_6S", "pin U6.1", "pin U6.3"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CC1_7S", "pin U7.8"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CC2_6S", "pin U6.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CC2_7S", "pin U7.7"]
+subjects = ["net /CC1_7S", "net /CC2_7S", "pin U7.7", "pin U7.8"]
 
 [[finding]]
 check = "WIRE-8"

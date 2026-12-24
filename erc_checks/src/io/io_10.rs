@@ -76,6 +76,13 @@ mod tests {
         );
     }
 
+    /// Quiet: the hot-plug input of U1 and the debug clock of U2 are pulled inside the part. U3 has no known pull
+    #[test]
+    fn inputs_pulled_inside() {
+        let found = crate::testing::fingerprints(&super::Io10, "io-10_internal_pulls");
+        assert_eq!(found, ["IO-10:net /HPD_X|pin U3.1"], "{found:?}");
+    }
+
     /// The connector is on the current pins of a shunt, the inputs on its sense pins
     #[test]
     fn connector_behind_sense_terminals() {

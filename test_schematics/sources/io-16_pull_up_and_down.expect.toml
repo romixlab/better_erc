@@ -9,6 +9,14 @@ check = "BOM-14"
 subjects = ["board io-16_pull_up_and_down"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R5", "part R6"]
 
@@ -19,10 +27,6 @@ subjects = ["part U1"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V"]
 
 [[finding]]
 check = "DEC-1"

@@ -2,14 +2,14 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board leak-3_spare_pins"]
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U5"]
 
 [[finding]]
 check = "CLK-15"
-subjects = ["net /NRST", "pin U1.7", "pin U2.7", "pin U3.7", "pin U5.7"]
-
-[[finding]]
-check = "CLK-5"
 subjects = ["net /NRST", "pin U1.7", "pin U2.7", "pin U3.7", "pin U5.7"]
 
 [[finding]]

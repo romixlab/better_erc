@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board test-3_harness_pins"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "DBG-11"
 subjects = ["net /CAN_RX", "pin U1.6", "pin U2.4"]
 

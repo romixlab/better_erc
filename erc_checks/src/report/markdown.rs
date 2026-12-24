@@ -2,7 +2,7 @@
 //! the findings worst first, and the style checks' findings, fixed findings, candidates, not-run checks and notes folded away.
 
 use super::list::{self, Lines, Shown};
-use super::text::Said;
+use super::text::{Said, place};
 use super::{Render, Report, of_host, plural};
 use crate::finding::{BaselineState, Confidence, Finding};
 use crate::meta::Severity;
@@ -27,7 +27,10 @@ impl Report {
                 plural(s.errors, "error"),
                 plural(s.warnings, "warning"),
                 plural(s.suggestions, "suggestion")
-            ) + &match s.folded {
+            ) + &match s.repeats {
+                0 => String::new(),
+                n => format!(", {n} repeated on a sheet"),
+            } + &match s.folded {
                 0 => String::new(),
                 n => format!(", {n} under their cause"),
             }
@@ -195,6 +198,19 @@ fn member(shown: &Shown, values: &[String], of: &Lines, render: Render) -> Strin
 /// The findings folded under one
 fn consequences(shown: &Shown) -> String {
     let mut out = String::new();
+    if !shown.repeats.is_empty() {
+        let places = shown.repeats.iter();
+        let places: Vec<String> = places
+            .map(|f| format!("`#{}` {}{}", f.short_id, cell(&place(f)), marks(f)))
+            .collect();
+        write!(
+            out,
+            "<br>And {} more on this sheet: {}",
+            places.len(),
+            places.join("; ")
+        )
+        .unwrap();
+    }
     for f in &shown.consequences {
         write!(
             out,

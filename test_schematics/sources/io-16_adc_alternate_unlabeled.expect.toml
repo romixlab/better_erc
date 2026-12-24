@@ -2,15 +2,15 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board io-16_adc_alternate_unlabeled"]
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
 
 [[finding]]
 check = "DEC-1"

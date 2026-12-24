@@ -9,6 +9,18 @@ check = "BOM-14"
 subjects = ["board i2c-4_pull_up_to_signal"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4"]
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /SCL1", "net /SDA1"]
 
@@ -34,15 +46,7 @@ subjects = ["net 3V3"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U4"]
+subjects = ["net +3V3", "part U2", "part U3", "part U4"]
 
 [[finding]]
 check = "I2C-4"

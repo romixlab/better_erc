@@ -335,6 +335,11 @@ impl FindingFilter {
 }
 
 impl FindingRow {
+    /// Whether it is one more place of the fault its [`FindingRow::cause`] names, by the same check
+    pub fn repeats(&self) -> bool {
+        self.cause.as_ref().is_some_and(|c| c.check == self.check)
+    }
+
     /// Whether `text`, in lower case, is in what a row shows
     fn contains(&self, text: &str) -> bool {
         let names = self.subjects.iter().chain(&self.related).map(|n| &n.name);

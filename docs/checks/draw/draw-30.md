@@ -16,7 +16,7 @@
 
 **Why it matters.** A row of identical ground symbols under one IC is noise; wiring the pins together says "all ground pins to ground" once.
 
-**How to check.** Walk from each power symbol along its wires to the pins it reaches; count, per part and net, the symbols whose wire reaches only that part. Decoupling capacitors and other two-pin parts are not counted against the IC (they keep their own symbols).
+**How to check.** Walk from each power symbol along its wires to the pins it reaches; count, per part and net, the symbols whose wire reaches only that part. Decoupling capacitors and other two-pin parts are not counted against the IC (they keep their own symbols). A connector's shell or shield pins and its ground contacts are two groups, also next to each other: a symbol each shows that they are joined on purpose.
 
 **Scope.** At most `DRAW-30.max_symbols_per_rail` (default 1) symbols of one rail per pin group of a part.
 

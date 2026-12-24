@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board dec-7_regulator_caps"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U3"]
 
@@ -23,14 +31,6 @@ subjects = ["net +3V3"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net -20V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /SW1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /SW2"]
 
 [[finding]]
 check = "DEC-10"

@@ -159,7 +159,7 @@ fn groups_fold() {
     let mut h = findings(DESIGN);
     h.get_by_label("BOM-14 Mounted part without an MPN").click();
     settle(&mut h);
-    assert!(h.query_by_label_contains("no part has an MPN").is_none());
+    assert!(h.query_by_label_contains("no passive has an MPN").is_none());
     h.get_by_label("Fold all").click();
     settle(&mut h);
     assert!(h.query_by_label_contains(I2C_11).is_none());
@@ -192,7 +192,7 @@ fn a_hidden_severity_leaves_the_others() {
     h.get_by_label("Errors 3").click();
     settle(&mut h);
     assert!(h.query_by_label_contains(I2C_11).is_none());
-    h.get_by_label("148 of 151");
+    h.get_by_label("35 of 38");
 }
 
 #[test]
@@ -203,7 +203,7 @@ fn a_filter_that_hides_all_can_be_cleared() {
     h.snapshot("findings_filtered_out");
     h.get_by_label("Clear the filters").click();
     settle(&mut h);
-    h.get_by_label("151 of 151");
+    h.get_by_label("38 of 38");
 }
 
 #[test]
@@ -251,7 +251,7 @@ fn nothing_open_is_no_empty_list() {
 fn a_block_names_each_finding_and_what_it_leads_to() {
     let mut h = findings(DESIGN);
     filter(&mut h, "DBG-18");
-    h.get_by_label("2 of 151");
+    h.get_by_label("2 of 38");
     h.get_by_label("2 findings");
     assert_eq!(h.query_all_by_label("leads to").count(), 4);
     h.snapshot("findings_block");
@@ -290,7 +290,7 @@ fn a_waived_cause_brings_its_consequences_back() {
     h.get_by_label("1 waived finding is not counted");
     // The two lines of the bus count on their own again
     click_group(&mut h, "TEST-5");
-    h.get_by_label("2 of 153");
+    h.get_by_label("2 of 40");
     assert!(h.query_by_label("leads to").is_none());
 }
 
@@ -339,12 +339,12 @@ fn a_severity_of_the_panel_leaves_its_findings() {
     let mut h = with_panel(vec![schematic(DESIGN)], view);
     h.set_size(egui::vec2(1300.0, 800.0));
     settle(&mut h);
-    h.get_by_label("151 of 151");
+    h.get_by_label("38 of 38");
     click_group(&mut h, "Errors");
-    h.get_by_label("3 of 151");
+    h.get_by_label("3 of 38");
     h.snapshot("findings_panel");
     click_group(&mut h, "Errors");
-    h.get_by_label("151 of 151");
+    h.get_by_label("38 of 38");
     // No finding is an info: the group takes no click
     click_group(&mut h, "Infos");
     assert_eq!(page_filter(&h), None);
@@ -354,12 +354,12 @@ fn a_severity_of_the_panel_leaves_its_findings() {
 fn a_check_of_the_panel_leaves_its_findings() {
     let mut h = with_panel(vec![schematic(DESIGN)], view);
     click_group(&mut h, "DEC-1");
-    h.get_by_label("3 of 151");
+    h.get_by_label("3 of 38");
     let check = FindingsFilter::Check("DEC-1".to_owned());
     assert_eq!(page_filter(&h), Some(check));
     // Another group takes its place
     click_group(&mut h, "I2C-5");
-    h.get_by_label("1 of 151");
+    h.get_by_label("1 of 38");
 }
 
 #[test]

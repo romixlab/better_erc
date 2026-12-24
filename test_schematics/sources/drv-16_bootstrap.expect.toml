@@ -5,6 +5,42 @@ check = "BOM-14"
 subjects = ["board drv-16_bootstrap"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q10", "part Q11", "part Q12", "part Q13", "part Q14", "part Q16", "part Q17", "part Q18", "part Q19", "part Q2", "part Q20", "part Q21", "part Q22", "part Q23", "part Q24", "part Q3", "part Q4", "part Q5", "part Q6", "part Q7", "part Q8", "part Q9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net /+12V"]
 

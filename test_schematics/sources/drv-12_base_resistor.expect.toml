@@ -13,6 +13,22 @@ check = "BOM-14"
 subjects = ["board drv-12_base_resistor"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

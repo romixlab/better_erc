@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154.04mm" height="15.62mm" viewBox="2421 3219 15404 1562" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#6E6E6E;text-anchor:middle}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="b">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M9000 4254v127m2000-127v127m2000-127v127m2000-127v127M3000 4254v127M5000 4254v127M7000 4254v127M17000 4254v127"/>
+<use href="#a" x="9000" y="3746"/>
+<use href="#a" x="11000" y="3746"/>
+<use href="#a" x="13000" y="3746"/>
+<use href="#a" x="15000" y="3746"/>
+<use href="#a" x="3000" y="3746"/>
+<use href="#a" x="5000" y="3746"/>
+<use href="#a" x="7000" y="3746"/>
+<use href="#a" x="17000" y="3746"/>
+<g transform="scale(1.15 1)">
+<text x="8009" y="3964" class="c">R2</text>
+<text x="8256" y="4164" class="d">RID_BOM</text>
+<text x="9748" y="3964" class="c">R3</text>
+<text x="9737" y="4164" class="d">5k</text>
+<text x="11487" y="3964" class="c">R4</text>
+<text x="11477" y="4164" class="d">5k</text>
+<text x="13226" y="3964" class="c">R5</text>
+<text x="13277" y="4164" class="d">250</text>
+<text x="2781" y="3964" class="c">L1</text>
+<text x="3454" y="4164" class="d">LQM21PN2R2MC0D</text>
+<text x="4520" y="3964" class="c">L2</text>
+<text x="5193" y="4164" class="d">LQM21PN2R2MC0D</text>
+<text x="6270" y="3964" class="c">R1</text>
+<text x="6517" y="4164" class="d">RID_BOM</text>
+<text x="14965" y="3964" class="c">R6</text>
+<text x="15016" y="4164" class="d">250</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-3755" y="8964" class="b">2</text>
+<text x="-3755" y="10964" class="b">2</text>
+<text x="-3755" y="12964" class="b">2</text>
+<text x="-3755" y="14964" class="b">2</text>
+<text x="-3755" y="2964" class="b">2</text>
+<text x="-3755" y="4964" class="b">2</text>
+<text x="-3755" y="6964" class="b">2</text>
+<text x="-3755" y="16964" class="b">2</text>
+</g>
+</svg>

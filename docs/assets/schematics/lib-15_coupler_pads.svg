@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="87.37mm" height="17.99mm" viewBox="4838 4913 8737 1799" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">A</text>
+<text x="-55" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">K</text>
+<text x="-55" y="-36" class="c">3</text>
+</g>
+</g>
+<g id="c">
+<path class="a" d="M0 0h-127"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VO</text>
+<text x="-55" y="-36" class="c">6</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M5365 6254h-127m6127 0h-127"/>
+<use href="#a" x="5365" y="5492"/>
+<use href="#b" x="5365" y="5746"/>
+<use href="#c" x="5365" y="6000"/>
+<use href="#a" x="11365" y="5492"/>
+<use href="#b" x="11365" y="5746"/>
+<use href="#c" x="11365" y="6000"/>
+<g transform="scale(1.15 1)">
+<text x="4710" y="6318" class="b">EN</text>
+<text x="4610" y="6218" class="c">7</text>
+<text x="5403" y="5964" class="d">U1</text>
+<text x="5779" y="6164" textLength="990" lengthAdjust="spacingAndGlyphs" class="e">OPTO_PLAIN</text>
+<text x="9927" y="6318" class="b">EN</text>
+<text x="9828" y="6218" class="c">7</text>
+<text x="10620" y="5964" class="d">U2</text>
+<text x="10997" y="6164" textLength="990" lengthAdjust="spacingAndGlyphs" class="e">OPTO_PLAIN</text>
+</g>
+</svg>

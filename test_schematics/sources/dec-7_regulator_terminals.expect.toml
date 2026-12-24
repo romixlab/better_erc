@@ -1,0 +1,185 @@
+# What better_erc finds on dec-7_regulator_terminals.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part C3", "part C4", "part C6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board dec-7_regulator_terminals"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part M1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VLDO"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VSMPS_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VSMPS_B"]
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net +1V8"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net +3V3"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net +5V"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net /+VLDO"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net /+VSMPS_A"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net /+VSMPS_B"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +1V8", "part U3", "part U4"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+VSMPS_B", "part U2"]
+
+[[finding]]
+check = "GND-2"
+subjects = ["net /GND_ISO", "net GND"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net unconnected-(U2-VDD-Pad1)", "part U2"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net unconnected-(U2-VDD-Pad2)", "part U2"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net unconnected-(U2-VDDLDO-Pad3)", "part U2"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net unconnected-(U2-VDDLDO-Pad4)", "part U2"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +1V8"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +5V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VLDO"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VSMPS_A"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VSMPS_B"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part M1", "pin M1.7", "pin M1.8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+5V0_ISO"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VLDO"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VSMPS_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VSMPS_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND_ISO"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /+5V0_ISO", "net /GND_ISO", "pin M1.7", "pin M1.8"]

@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board draw-22_hidden_reference"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part LOGO1"]
+
+[[finding]]
 check = "DRAW-16"
 subjects = ["sheet /"]
 

@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | easy, depends on NET-5 |
 
-**Data it needs:** graph, part classes, rails.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following.
 
 <!-- berc:facts-end -->
 
@@ -18,7 +18,7 @@
 
 **Example.** A quad op-amp drawn as four units A-D with the power pins in unit E, which nobody placed: V+ and V− exist only in the library, the netlist has them on auto-named single-pin nets.
 
-**How to check.** For each power-input pin, its net must be a rail of the power structure (`NET-5`); report single-pin nets and nets without a source (`RAIL-5`) separately so the message says which. A regulator's bootstrap pin (`BST`, `CBOOT`) is left out: some libraries type it a power input, yet its net is no rail.
+**How to check.** For each power-input pin, its net must be a rail of the power structure (`NET-5`); report single-pin nets and nets without a source (`RAIL-5`) separately so the message says which. A regulator's bootstrap pin (`BST`, `CBOOT`) is left out: some libraries type it a power input, yet its net is no rail. The pins of a charge pump's flying capacitor (`C1P`, `C1N`) are left out for the same reason. A net that `RAIL-5` finds a source for through a selector, a bridge or a chip's own supply is powered here too.
 
 **Fix.** Wire the pin to its rail; place the power unit; make hidden power pins visible in the library.
 
@@ -60,6 +60,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: wire the pin to its rail; place the power unit of a multi-unit symbol; make hidden power pins visible in the library
 ```
 
-RAIL-1 also fires on the test schematics of other checks: `ana-26_switch_supply`, `ana-6_common_mode_range`, `ana-7_output_swing`, `ana-8_input_beyond_supply`, `bkf-11_vbus_on_rail`, `bom-15_lifecycle`, `bom-23_order_codes_differ`, `conn-1_bare_lines`, `conn-9_two_way_on_logic`, `dec-13_set_resistors`, `draw-12_right_to_left`, `draw-24_small_text`, `draw-26_calculation_noted`, `draw-26_no_calculation`, `draw-40_signal_branch`, `drv-18_led_forward_voltage`, `drv-19_gate_resistor`, `drv-3_pwm_gate`, `hs-10_pair_polarity`, `hs-13_source_side`, `io-11_gate_pulls`, `io-16_adc_alternate_unlabeled`, `io-16_pull_up_and_down`, `io-6_touch_inputs`, `lib-13_units_disagree`, `lib-14_unplaced_units`, `lib-15_no_power_pins`, `lib-16_pins_and_pads`, `lib-18_mirrored_footprint`, `lib-19_hidden_pins`, `lib-1_pin_names`, `lib-31_mount_attribute`, `lvl-10_high_output_levels`, `lvl-2_low_output_levels`, `mem-7_uhs_on_fixed_supply`, `name-11_negative_rail_names`, `pas-12_snubbers`, `rate-11_supply_range`, `rate-12_regulator_input`, `rate-22_zener_power`, `ser-17_logic_supply`, `ser-1_uart_not_crossed`, `short-6_sense_nets`, `usb-10_plug_rd`, `usb-16_vbus_gnd_pins`, `usb-1_no_rd`, `usb-4_shield`, `usb-6_host_bulk`, `usb-9_cc_tied`, `wire-10_hidden_power_pins`, `wire-11_unnamed_nets`, `wire-13_passive_loads`, `wire-1_single_pin_nets`, `wire-5_stacked_pin`, `wire-9_flagged_required_pins`.
+RAIL-1 also fires on the test schematics of other checks: `ana-26_switch_supply`, `ana-6_common_mode_range`, `ana-7_output_swing`, `ana-8_input_beyond_supply`, `bkf-11_vbus_on_rail`, `clk-5_other_functions`, `conn-1_bare_lines`, `conn-9_two_way_on_logic`, `dec-11_one_habit`, `dec-13_set_resistors`, `dec-7_regulator_terminals`, `draw-12_right_to_left`, `draw-24_small_text`, `draw-26_calculation_noted`, `draw-26_no_calculation`, `draw-40_signal_branch`, `drv-18_led_forward_voltage`, `drv-19_gate_resistor`, `drv-3_pwm_gate`, `hs-10_pair_polarity`, `hs-13_source_side`, `io-11_gate_pulls`, `io-16_adc_alternate_unlabeled`, `io-16_pull_up_and_down`, `io-6_touch_inputs`, `lib-15_no_power_pins`, `lib-16_pins_and_pads`, `lib-19_hidden_pins`, `lvl-10_high_output_levels`, `lvl-2_low_output_levels`, `lvl-7_supplies_without_signals`, `mem-7_uhs_on_fixed_supply`, `name-11_negative_rail_names`, `pas-12_snubbers`, `pin-4_small_cells`, `rate-11_supply_range`, `rate-12_regulator_input`, `rate-22_zener_power`, `ser-17_logic_supply`, `ser-1_uart_not_crossed`, `short-3_branches`, `short-3_closed_buttons`, `short-6_sense_nets`, `usb-10_plug_rd`, `usb-16_vbus_gnd_pins`, `usb-1_no_rd`, `usb-4_shield`, `usb-6_host_bulk`, `usb-9_cc_tied`, `wire-10_hidden_power_pins`, `wire-11_unnamed_nets`, `wire-13_passive_loads`, `wire-1_single_pin_nets`, `wire-5_stacked_pin`, `wire-9_flagged_required_pins`.
 
 <!-- berc:generated-end -->

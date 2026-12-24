@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
 
-**Data it needs:** schematic drawing.
+**Data it needs:** schematic drawing, part classes.
 
 <!-- berc:facts-end -->
 
@@ -19,6 +19,8 @@
 **Example.** A motor driver sheet used twice (`MOTOR_L`, `MOTOR_R`) whose inner label was renamed from `FAULT` to `nFAULT`: both sheet symbols still show `FAULT`, the MCU never sees either driver's fault output.
 
 **How to check.** Match sheet pins against hierarchical labels per sheet symbol by exact name; check that something touches each sheet pin on the parent: a wire, a bus, a label, another pin. A no-connect flag on the sheet pin says it is left open on purpose. A hierarchical label on a root sheet has no symbol to match and is left out, and the names inside a sheet file that could not be read are not judged. A sheet symbol in a parent that is itself used several times is reported once.
+
+A sheet pin left open on the parent is not reported when all it carries is a spare I/O: one IC pin inside, of a type that may stay open (output, bidirectional, open collector). `WIRE-1` lists that net as a warning. An input, a supply pin or a net with more parts on it is still an error here.
 
 **Fix.** Sync the sheet pins with the child's labels (KiCad: "Sync Sheet Pins") and wire them; delete stale ones.
 

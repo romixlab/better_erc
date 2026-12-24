@@ -2,7 +2,7 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lay-20_connector_orientation"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9"]
 
 [[finding]]
 check = "LAY-20"

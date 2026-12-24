@@ -2,7 +2,47 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board test-4_forty_rails"]
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11", "part U12", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U13", "part U14", "part U15", "part U16", "part U17", "part U18", "part U19", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20", "part U21", "part U22", "part U23", "part U24", "part U25", "part U26"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U27", "part U28", "part U29", "part U30", "part U31", "part U32", "part U33", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U34", "part U35", "part U36", "part U37", "part U38", "part U39"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U40"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U41", "part U42", "part U43", "part U44", "part U45", "part U46", "part U47", "part U48", "part U49", "part U50", "part U51", "part U52", "part U53", "part U54", "part U55", "part U56", "part U57", "part U58", "part U59", "part U60", "part U61", "part U62", "part U63", "part U64", "part U65", "part U66", "part U67", "part U68", "part U69", "part U70", "part U71", "part U72", "part U73", "part U74"]
 
 [[finding]]
 check = "DBG-10"

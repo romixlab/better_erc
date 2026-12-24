@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board pas-15_capacitors_that_reverse"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U7"]
+
+[[finding]]
 check = "DBG-11"
 subjects = ["net /CAN_RX", "pin U1.5", "pin U4.4"]
 

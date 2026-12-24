@@ -5,6 +5,58 @@ check = "BOM-14"
 subjects = ["board conn-3_one_way_on_bus"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D10", "part D11", "part D12", "part D13", "part D3", "part D4", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D14", "part D8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D5", "part D6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "CONN-3"
 subjects = ["part D1", "part D2", "part U1"]
 
@@ -72,10 +124,6 @@ subjects = ["net +5V"]
 check = "IO-1"
 subjects = ["net /DI", "pin U2.4"]
 cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /DIR", "pin U2.2", "pin U2.3"]
 
 [[finding]]
 check = "IO-10"

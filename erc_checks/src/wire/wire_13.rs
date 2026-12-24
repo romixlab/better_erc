@@ -4,7 +4,7 @@ use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::analog::is_setting_pin;
 use erc_analysis::graph::{net_pins, part_nets};
-use erc_model::{EcadPinType, NetId, PartClass, PinId};
+use erc_model::{EcadPinType, NetId, NetKind, PartClass, PinId};
 
 pub struct Wire13;
 
@@ -62,7 +62,7 @@ impl Check for Wire13 {
     /// type but output, a connector, a diode or a transistor is a load. So is an inductor or ferrite bead into a
     /// rail (a switch node feeding its output), and a resistor or capacitor on a driver named as a setting pin
     /// (`REF`, `ISET`, `COMP`), whose value the part sets. A pin alone on its net is an unused output, not this
-    /// check's (WIRE-8).
+    /// check's (WIRE-8), and so is one that only a test point is on, without a label.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -83,6 +83,13 @@ impl Check for Wire13 {
                 .filter(|q| output(b.pin(*q).etype.get()))
                 .collect();
             if drivers.is_empty() || pins.len() < 2 {
+                continue;
+            }
+            // Nobody named the net and only test points are on it: a spare output brought out to be measured
+            let probed = |q: &PinId| {
+                drivers.contains(q) || classes.get(b.pin(*q).part) == PartClass::TestPoint
+            };
+            if b.net(net).kind == NetKind::Auto && drivers.len() == 1 && pins.iter().all(probed) {
                 continue;
             }
             let setting = drivers
@@ -176,6 +183,25 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Wire13, "wire-13_passive_loads"),
             ["WIRE-13:net /LED|pin U2.4", "WIRE-13:net /REF_TP|pin U3.1"]
+        );
+    }
+
+    #[test]
+    fn a_probed_output_without_a_name_is_spare() {
+        // The test point moves onto the end of the reference pin, and the label that named the net goes
+        let sheet =
+            include_str!("../../../test_schematics/sources/wire-13_passive_loads.kicad_sch");
+        let sheet = sheet.replace(
+            "(at 132.08 60.96 0) (unit 1)",
+            "(at 91.44 60.96 0) (unit 1)",
+        );
+        let sheet: String = sheet
+            .split_inclusive('\n')
+            .filter(|line| !line.contains("(label \"REF_TP\""))
+            .collect();
+        assert_eq!(
+            crate::testing::fingerprints_of(&super::Wire13, &sheet),
+            ["WIRE-13:net /LED|pin U2.4"]
         );
     }
 }

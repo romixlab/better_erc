@@ -4,7 +4,7 @@ use super::{drives, programmable};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
-use erc_model::{EcadPinType, NetId, PinId};
+use erc_model::{Board, EcadPinType, NetId, PartId, PinId};
 use std::collections::BTreeSet;
 
 pub struct Short7;
@@ -26,7 +26,8 @@ impl Check for Short7 {
     }
 
     /// Signal nets with two or more IO pins (bidirectional, tri-state) of fitted MCUs, SoCs or FPGAs and no other
-    /// driver; I2C lines (open drain by design) are left out
+    /// driver; I2C lines (open drain by design) are left out, and so is a Type-C dead-battery strap
+    /// ([`dead_battery_strap`]). A line between two parts is how they talk to each other: a suggestion.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -61,15 +62,22 @@ impl Check for Short7 {
             let other_driver = pins
                 .iter()
                 .any(|q| !io.contains(q) && drives(b.pin(*q).etype.get()));
-            if io.len() < 2 || other_driver {
+            if io.len() < 2 || other_driver || dead_battery_strap(b, &io) {
                 continue;
             }
             let names: Vec<String> = io
                 .iter()
                 .map(|q| format!("{} ({})", b.pin_name(*q), b.pin(*q).name))
                 .collect();
+            let parts: BTreeSet<PartId> = io.iter().map(|q| b.pin(*q).part).collect();
+            let severity = if parts.len() == io.len() {
+                Severity::Suggestion
+            } else {
+                META.severity
+            };
             out.push(
                 cx.finding(&META)
+                    .severity(severity)
                     .net(net)
                     .pins(io.iter().copied())
                     .message(format!(
@@ -85,6 +93,26 @@ impl Check for Short7 {
     }
 }
 
+/// Whether the pins are a CC pin of an STM32 UCPD and its own dead-battery pin (`UCPD1_CC2`, `UCPD1_DBCC2`), which a
+/// sink ties together to show Rd while it has no supply
+fn dead_battery_strap(b: &Board, io: &[PinId]) -> bool {
+    let [one, other] = io else { return false };
+    let functions = |pin: PinId| -> Vec<String> {
+        b.pin(pin)
+            .name
+            .split('/')
+            .map(|n| n.trim().to_uppercase())
+            .filter(|n| n.starts_with("UCPD"))
+            .collect()
+    };
+    let straps = |cc: PinId, dead_battery: PinId| {
+        functions(dead_battery)
+            .iter()
+            .any(|f| f.contains("_DBCC") && functions(cc).contains(&f.replace("_DBCC", "_CC")))
+    };
+    b.pin(*one).part == b.pin(*other).part && (straps(*one, *other) || straps(*other, *one))
+}
+
 inventory::submit!(Registered(&Short7));
 
 #[cfg(test)]
@@ -94,6 +122,31 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Short7, "short-7_shorted_ios"),
             ["SHORT-7:net /SPI_SCK|pin U1.3|pin U2.3"]
+        );
+    }
+
+    #[test]
+    fn one_part_warns_and_straps_are_quiet() {
+        // Two IOs of U1 on /TWO_PINS, a line from U1 to U2 on /LINK, U1's CC2 on DBCC1 of the other line. Right: CC1
+        // on its own DBCC1
+        let report = crate::testing::report_with(
+            &super::Short7,
+            "short-7_linked_parts",
+            &crate::RunOptions::default(),
+        );
+        let mut found: Vec<_> = report
+            .findings
+            .iter()
+            .map(|f| (f.subject_names()[0].clone(), f.severity()))
+            .collect();
+        found.sort();
+        assert_eq!(
+            found,
+            [
+                ("net /CC_CROSSED".to_owned(), crate::Severity::Warning),
+                ("net /LINK".to_owned(), crate::Severity::Suggestion),
+                ("net /TWO_PINS".to_owned(), crate::Severity::Warning),
+            ]
         );
     }
 }

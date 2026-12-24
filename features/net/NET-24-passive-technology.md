@@ -8,4 +8,4 @@ code:
   - erc_model/src/passive.rs
 ---
 
-Missing: the `Vworking` and `Iworking` fields; `BOM-12`, `BOM-19`, `RATE-1` and `RATE-17` still read values and dielectrics by themselves.
+Missing: the `Vworking` and `Iworking` fields; `RATE-1` and `RATE-17` still read values and dielectrics by themselves.

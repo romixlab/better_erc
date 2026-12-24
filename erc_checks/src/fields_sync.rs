@@ -125,7 +125,7 @@ enum Worst {
 }
 
 fn worst(cx: &Ctx, p: PartId, name: &str) -> Worst {
-    let cands = component::candidates(cx, p);
+    let cands = component::read_candidates(cx, p);
     if cands.is_empty() {
         return Worst::None;
     }

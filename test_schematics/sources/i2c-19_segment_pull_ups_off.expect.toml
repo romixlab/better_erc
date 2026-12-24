@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board i2c-19_segment_pull_ups_off"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U6", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /A_SCL", "net /A_SDA"]
 

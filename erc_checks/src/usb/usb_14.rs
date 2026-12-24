@@ -119,7 +119,8 @@ impl Hub<'_> {
 
     /// The hub configures itself from its straps
     fn reads_straps(&self, cx: &Ctx) -> bool {
-        self.reads(cx, &self.data.straps_when_low) == Some(false)
+        let selects = self.data.straps_when_low.as_ref();
+        selects.is_some_and(|pin| self.reads(cx, pin) == Some(false))
     }
 
     fn reached(&self, cx: &Ctx, lines: &[String]) -> Reached {

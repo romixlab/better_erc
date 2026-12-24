@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board dbg-11_uart_spi_resistors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
 check = "DBG-11"
 subjects = ["net /GPS_TX", "pin U1.3", "pin U2.2"]
 

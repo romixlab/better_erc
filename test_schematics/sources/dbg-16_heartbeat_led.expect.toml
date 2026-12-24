@@ -9,6 +9,18 @@ check = "BOM-14"
 subjects = ["board dbg-16_heartbeat_led"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-16"
 subjects = ["part D1", "part D2"]
 
@@ -38,8 +50,4 @@ subjects = ["net GND"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /IO0", "pin U1.3"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /IO1", "pin U1.4"]
+subjects = ["net /IO0", "net /IO1", "pin U1.3", "pin U1.4"]

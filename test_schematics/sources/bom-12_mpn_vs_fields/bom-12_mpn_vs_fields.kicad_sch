@@ -139,7 +139,7 @@
 		(property "Value" "100n" (at 255.75 40.75 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 255 40 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Unpolarized capacitor" (at 255 40 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Mpn1" "CL05A104KA5NNNC" (at 255 40 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Mpn1" "CAP-0402-100N" (at 255 40 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "b0120000-002f-4000-8000-000000000000"))
 		(pin "2" (uuid "b0120000-0030-4000-8000-000000000000"))
 		(instances (project "test_schematics" (path "/b0120000-0000-4000-8000-000000000000" (reference "C4") (unit 1)))))

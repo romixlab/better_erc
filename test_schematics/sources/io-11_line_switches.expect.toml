@@ -1,0 +1,65 @@
+# What better_erc finds on io-11_line_switches.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-3"
+subjects = ["net +3V3", "net +5V"]
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R10", "part R11", "part R12", "part R13", "part R14", "part R15", "part R16", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board io-11_line_switches"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q4", "part Q5", "part Q6", "part Q7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q3", "part Q8"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE_B", "part Q2"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE_C", "part Q3"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE_E", "part Q6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE_G", "part Q8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

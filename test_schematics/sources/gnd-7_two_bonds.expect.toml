@@ -5,8 +5,8 @@ check = "BOM-14"
 subjects = ["board gnd-7_two_bonds"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net VBUS"]
+check = "BOM-14"
+subjects = ["part J1"]
 
 [[finding]]
 check = "GND-3"

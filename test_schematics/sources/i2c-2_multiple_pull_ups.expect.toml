@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board i2c-2_multiple_pull_ups"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part Q503", "part Q504"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U501"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U502", "part U503", "part U506"]
+
+[[finding]]
 check = "BOOT-1"
 subjects = ["pin U501.1"]
 

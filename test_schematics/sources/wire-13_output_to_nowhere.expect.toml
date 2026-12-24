@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board wire-13_output_to_nowhere"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U2"]
 

@@ -3,6 +3,7 @@
 use super::{location, sheet_subject};
 use crate::meta::*;
 use crate::{Ctx, Finding};
+use erc_analysis::connector::is_shell_pin;
 use erc_analysis::scene::{PinRef, Scene};
 use erc_model::geometry::{Dir, DrawnSymbol};
 use std::collections::BTreeSet;
@@ -112,12 +113,29 @@ fn runs<'s>(
         };
         let same = |r: &&Option<(&str, Vec<usize>)>| r.as_ref().is_some_and(|(n, _)| n == rail);
         let end = i + rails[i..].iter().take_while(same).count();
-        let power = rails[i..end].iter().flatten();
-        let power = power.flat_map(|(_, s)| s.iter().copied()).collect();
-        out.push((i, end, *rail, power));
+        out.push((i, end, *rail, symbols_of(&rails[i..end])));
         i = end;
     }
     out
+}
+
+/// The power symbols these pins reach
+fn symbols_of(rails: &[Option<(&str, Vec<usize>)>]) -> BTreeSet<usize> {
+    let reached = rails.iter().flatten();
+    reached.flat_map(|(_, s)| s.iter().copied()).collect()
+}
+
+/// Whether each pin is a shell or shield pin of the part
+fn shells(cx: &Ctx, s: &DrawnSymbol, pins: &[usize]) -> Vec<bool> {
+    let board = cx.board();
+    let part = board.part_by_designator(&s.reference);
+    let of_part = || part.iter().flat_map(|p| &board.part(*p).pins);
+    let shell = |p: &usize| {
+        let number = &s.pins[*p].number;
+        let mut same = of_part().map(|q| board.pin(*q));
+        same.any(|q| q.number == *number && is_shell_pin(q))
+    };
+    pins.iter().map(shell).collect()
 }
 
 impl Check for Draw30 {
@@ -126,7 +144,8 @@ impl Check for Draw30 {
     }
 
     /// Runs of next-door pins of one side on one rail, each pin reaching it by a tie of this part alone. Parts of
-    /// two pins are left out: a decoupling capacitor keeps its own symbols.
+    /// two pins are left out: a decoupling capacitor keeps its own symbols. A connector's shell and its ground
+    /// contacts are two groups: a symbol each keeps their connection visible apart.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let max = cx.param(&META, MAX_PER_GROUP.name) as usize;
         let mut out = Vec::new();
@@ -140,8 +159,17 @@ impl Check for Draw30 {
                     let rail = |p: &usize| rail_of(scene, PinRef { symbol, pin: *p });
                     let rails: Vec<_> = pins.iter().map(rail).collect();
                     for (start, end, rail, power) in runs(&rails) {
-                        if power.len() > max {
-                            out.extend(finding(cx, scene, symbol, &pins[start..end], rail, &power));
+                        if power.len() <= max {
+                            continue;
+                        }
+                        let mut at = start;
+                        for same in shells(cx, s, &pins[start..end]).chunk_by(|a, b| a == b) {
+                            let group = at..at + same.len();
+                            at = group.end;
+                            let power = symbols_of(&rails[group.clone()]);
+                            if power.len() > max {
+                                out.extend(finding(cx, scene, symbol, &pins[group], rail, &power));
+                            }
                         }
                     }
                 }
@@ -155,6 +183,65 @@ inventory::submit!(Registered(&Draw30));
 
 #[cfg(test)]
 mod tests {
+    /// A connector with these pins, number and name each, down its left side, every one but VBUS on a ground symbol of its own
+    fn grounded(pins: &[(&str, &str)]) -> String {
+        let font = "(effects (font (size 1.27 1.27)))";
+        let property = |name: &str, value: &str| {
+            format!("(property \"{name}\" \"{value}\" (at 0 0 0) {font})")
+        };
+        let fields = |reference: &str, value: &str| {
+            property("Reference", reference) + &property("Value", value)
+        };
+        let row = |i: usize| 2.54 * i as f64;
+        let drawn: String = (0..pins.len())
+            .map(|i| {
+                let (number, name) = pins[i];
+                let y = -row(i);
+                format!(
+                    "(pin passive line (at -7.62 {y} 0) (length 2.54) (name \"{name}\" {font}) (number \"{number}\" {font}))"
+                )
+            })
+            .collect();
+        let placed = |lib: &str, reference: &str, x: f64, y: f64, n: usize| {
+            format!(
+                "(symbol (lib_id \"Test:{lib}\") (at {x} {y} 0) (unit 1) (in_bom yes) (on_board yes) \
+                 (uuid \"eb000000-0000-4000-8000-0000000001{n:02}\") {} (instances (project \"t\" \
+                 (path \"/eb000000-0000-4000-8000-000000000000\" (reference \"{reference}\") (unit 1)))))",
+                fields(reference, lib)
+            )
+        };
+        let grounds: String = (0..pins.len())
+            .filter(|i| pins[*i].1 != "VBUS")
+            .map(|i| placed("GND", &format!("#PWR0{i}"), 43.18, 50.8 + row(i), i + 1))
+            .collect();
+        format!(
+            "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\") \
+             (uuid \"eb000000-0000-4000-8000-000000000000\") (paper \"A4\") (lib_symbols \
+             (symbol \"Test:Conn\" {} (symbol \"Conn_1_1\" (rectangle (start -5.08 2.54) (end 5.08 -12.7) \
+             (stroke (width 0.254) (type default)) (fill (type none))) {drawn})) \
+             (symbol \"Test:GND\" (power) (pin_names (offset 0)) {} (symbol \"GND_1_1\" \
+             (pin power_in line (at 0 0 270) (length 0) (name \"GND\" {font}) (number \"1\" {font}))))) \
+             {} {grounds} (sheet_instances (path \"/\" (page \"1\"))))",
+            fields("J", "Conn"),
+            fields("#PWR", "GND"),
+            placed("Conn", "J1", 50.8, 50.8, 0),
+        )
+    }
+
+    #[test]
+    fn a_shell_pin_keeps_its_own_ground_symbol() {
+        let found = |pins: &[(&str, &str)]| {
+            crate::testing::fingerprints_of(&super::Draw30, &grounded(pins))
+        };
+        let apart = [("SH", "SHIELD"), ("A1", "GND"), ("A4", "VBUS")];
+        assert_eq!(found(&apart), Vec::<String>::new());
+        // Two contacts, and two shell pins, still share one
+        let contacts = [("SH", "SHIELD"), ("A1", "GND"), ("A12", "GND")];
+        assert_eq!(found(&contacts), ["DRAW-30:item J1 pins A1, A12|sheet /"]);
+        let shells = [("S1", "SHIELD"), ("S2", "SHIELD"), ("A1", "GND")];
+        assert_eq!(found(&shells), ["DRAW-30:item J1 pins S1, S2|sheet /"]);
+    }
+
     #[test]
     fn fires_on_its_sheet() {
         assert_eq!(

@@ -2,7 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board name-11_negative_rail_names"]
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
 
 [[finding]]
 check = "CONN-4"
@@ -11,22 +15,6 @@ subjects = ["part J1"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +12V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V0"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net -12V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net 5V0_NEG"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net VAUX"]
 
 [[finding]]
 check = "DEC-1"

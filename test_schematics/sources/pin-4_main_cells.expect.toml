@@ -1,0 +1,146 @@
+# What better_erc finds on pin-4_main_cells.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BAT-3"
+subjects = ["net /+VCHARGED", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pin-4_main_cells"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT1", "part BT2", "part BT3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCHARGED"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCLOCK"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCOMH"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VDISP"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VPANEL"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+VCHARGED"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+VCLOCK"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+VDISP"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+VPANEL", "part U1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+VCHARGED", "pin BT2.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+VCLOCK", "pin BT3.1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+VDISP", "pin BT1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+VCHARGED", "pin BT2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+VDISP", "pin BT1.1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +5V"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCHARGED"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCLOCK"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCOMH"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VDISP"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VPANEL"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

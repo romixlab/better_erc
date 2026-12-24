@@ -1,0 +1,151 @@
+# What better_erc finds on pin-6_two_inputs.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pin-6_two_inputs"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VIN"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VIN_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VIN_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VIN_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VCC1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VCC2"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /FB1", "pin U1.4"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /FB2", "pin U2.4"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board pin-6_two_inputs"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net /+VIN_C", "pin J3.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+VIN_A", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+VIN_B", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+VIN_C", "pin J3.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /+VIN_A", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /+VIN_B", "pin J2.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net /+VIN_C", "pin J3.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net /+VIN_A", "net /+VIN_B", "part J1", "part J2", "part U1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net /+VIN_C", "part J3", "part U2"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.3", "pin U1.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.3", "pin U2.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VIN"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VIN_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VIN_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VIN_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /SW1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /SW2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VCC1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VCC2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /FB1", "pin U1.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /FB2", "pin U2.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SW1", "pin U1.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SW2", "pin U2.3"]

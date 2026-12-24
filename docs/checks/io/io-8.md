@@ -73,6 +73,20 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: an external pull-up to the reader's IO rail, or the internal one in the firmware's pin setup and the programmer report
 ```
 
+### `io-8_pull_behind_diode`
+
+<div class="berc-sheet" markdown>
+![The test schematic io-8_pull_behind_diode](../../assets/schematics/io-8_pull_behind_diode.svg#only-light){ width="1076" }
+![The test schematic io-8_pull_behind_diode](../../assets/schematics/io-8_pull_behind_diode-dark.svg#only-dark){ width="1076" }
+</div>
+
+```text
+  suggestion IO-8 #9wf      SW2 pulls /KEY_B to GND with no external pull-up: the reader needs an internal pull-up to see it high while released
+                            net /KEY_B, part SW2
+                            related: net GND
+                            fix: an external pull-up, or the internal one enabled in the firmware's pin setup and noted in the programmer report
+```
+
 ### `io-8_series_pull`
 
 <div class="berc-sheet" markdown>
@@ -99,6 +113,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: an external pull-up to the reader's IO rail, or the internal one in the firmware's pin setup and the programmer report
 ```
 
-IO-8 also fires on the test schematics of other checks: `boot-10_fpga_configuration_pins`, `boot-1_floating_boot_pin`, `conn-15_debug_pinouts`, `conn-19_high_voltage_next_to_logic`, `err-1_errata_in_the_circuit`, `io-13_pulled_into_reset`, `io-1_drive_sources`, `logic-7_mcu_open_drain_receiver`, `logic-7_open_drain`, `mux-4_reset_pin_as_gpio`, `test-6_bring_up_nets`.
+IO-8 also fires on the test schematics of other checks: `boot-10_fpga_configuration_pins`, `boot-1_floating_boot_pin`, `conn-15_debug_pinouts`, `conn-19_high_voltage_next_to_logic`, `err-1_errata_in_the_circuit`, `io-13_pulled_into_reset`, `io-1_drive_sources`, `logic-7_flags_and_coils`, `logic-7_mcu_open_drain_receiver`, `logic-7_open_drain`, `mux-4_reset_pin_as_gpio`, `short-3_branches`, `short-3_closed_buttons`, `test-6_bring_up_nets`.
 
 <!-- berc:generated-end -->
