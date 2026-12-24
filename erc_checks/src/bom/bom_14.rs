@@ -94,7 +94,8 @@ impl Check for Bom14 {
         &META
     }
 
-    /// Fitted parts in the BOM without an MPN (a placeholder such as `TBD` is none), one finding per value of a class; when more than `most` of the
+    /// Fitted parts in the BOM without an MPN (a placeholder such as `TBD` is none), one finding per value of a class;
+    /// when more than `most` of the
     /// passives have none, those are one finding for the board
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let view = cx.view();
@@ -166,14 +167,13 @@ mod tests {
         );
     }
 
-    /// An MPN field that says `TBD` is no MPN: R4 is reported as before it was filled in
+    /// An MPN field that says `TBD` is no MPN: with it in the MPN of R4, most passives have none
     #[test]
     fn a_placeholder_is_no_mpn() {
         let sheet = include_str!("../../../test_schematics/sources/bom-14_groups.kicad_sch");
-        let sheet = sheet.replacen("RC0402FR-0733KL", "TBD", 1);
+        let sheet = sheet.replace("RC0402FR-0733KL", "TBD");
         let found = crate::testing::fingerprints_of(&super::Bom14, &sheet);
-        let expected = ["BOM-14:part R1|part R2", "BOM-14:part R3", "BOM-14:part R4"];
-        assert_eq!(found, expected, "{found:?}");
+        assert_eq!(found, ["BOM-14:board sheet"], "{found:?}");
     }
 
     /// Three of four passives have none: one finding, which names each of them. The IC U1 is a finding of its own.
