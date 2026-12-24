@@ -18,7 +18,7 @@
 
 **Example.** A 2 MHz buck on a 1 m USB cable with only its 10 µF input ceramic: the input ripple current flows in the cable, and a conducted-emission scan of the board shows the switching frequency and its harmonics on the supply lines.
 
-**How to check.** On each input up to the first switching regulator (`NET-5`, switching nodes `NET-6`): is there a capacitor beyond the regulator's own, or a ferrite or inductor in series? Report as a suggestion; the filter that is needed depends on the emission limits.
+**How to check.** On each input up to the first switching regulator (`NET-5`, switching nodes `NET-6`): is there a capacitor beyond the regulator's own, or a ferrite or inductor in series? Report as a suggestion; the filter that is needed depends on the emission limits. The inputs that reach the same regulators are one finding.
 
 **Fix.** A ferrite or small inductor with a bulk capacitor, damped so the LC does not ring (an electrolytic or a series R), sized so its output impedance stays below the regulator's negative input impedance.
 

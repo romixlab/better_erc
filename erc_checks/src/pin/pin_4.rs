@@ -1,10 +1,12 @@
 //! `PIN-4` No overcurrent protection on a power input
 
-use super::{Way, designators, loads_on, pin_list, ports, power_path};
+use super::{Port, Way, designators, loads_on, pin_list, ports, power_path};
+use crate::bat::lithium::{names_any, texts, words};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::feed::LinkKind;
-use erc_model::{NetId, PartClass, PartId};
+use erc_analysis::pins::PinUse;
+use erc_model::{EcadPinType, NetId, PartClass, PartId, PinId};
 use std::collections::BTreeSet;
 
 pub struct Pin4;
@@ -15,7 +17,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Conduction,
+        Need::PinRoles,
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -26,7 +34,8 @@ impl Check for Pin4 {
     }
 
     /// A connector or battery pin that brings power in and reaches the power pins of a part (a regulator's input,
-    /// an IC) with no fuse on the way; a load switch or eFuse is the protection, not a load. Self-limiting
+    /// an IC) with no fuse on the way; a load switch or eFuse is the protection, not a load, and
+    /// a reference input draws no supply current. A coin cell limits its own current ([`self_limited`]). Self-limiting
     /// sources (a USB host port) are reported too until the project file can exempt them (CFG-2).
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -39,9 +48,12 @@ impl Check for Pin4 {
             let reached = feeds.reach([port.net], &|l| power_path(l) && l.kind != LinkKind::Fuse);
             let loads: Vec<_> = loads_on(cx, reached.keys().copied())
                 .into_iter()
-                .filter(|p| cx.classes().get(b.pin(*p).part) != PartClass::LoadSwitch)
+                .filter(|p| {
+                    cx.classes().get(b.pin(*p).part) != PartClass::LoadSwitch
+                        && cx.pins().what(*p) != Some(PinUse::Reference)
+                })
                 .collect();
-            if loads.is_empty() {
+            if loads.is_empty() || self_limited(cx, &port, &loads) {
                 continue;
             }
             let load_nets: BTreeSet<NetId> = loads.iter().filter_map(|p| b.pin(*p).net).collect();
@@ -74,16 +86,113 @@ impl Check for Pin4 {
     }
 }
 
+/// Whether a port is a battery whose own resistance limits its current: a coin cell by its texts, or a cell of no
+/// stated type that keeps only backup domains alive
+fn self_limited(cx: &Ctx, port: &Port, loads: &[PinId]) -> bool {
+    if cx.classes().get(port.part) != PartClass::Battery {
+        return false;
+    }
+    let texts: Vec<String> = texts(cx, port.part)
+        .into_iter()
+        .map(|(text, _)| text.to_uppercase())
+        .collect();
+    texts.iter().any(|t| coin_cell(t))
+        || !texts.iter().any(|t| large_cell(t)) && loads.iter().all(|p| backup_pin(cx, *p))
+}
+
+/// Whether an upper-case text names a coin cell: `CR2032`, `BR1632A`, `LIR2450`, `coin cell`. `CR123A` and `CR17345`
+/// are cylinders that give amperes.
+fn coin_cell(text: &str) -> bool {
+    let words: Vec<&str> = words(text).collect();
+    let sized = |word: &str| {
+        ["CR", "BR", "LIR", "ML", "VL"].iter().any(|code| {
+            word.strip_prefix(code).is_some_and(|rest| {
+                let suffix = rest.trim_start_matches(|c: char| c.is_ascii_digit());
+                rest.len() - suffix.len() == 4
+                    && suffix.len() <= 3
+                    && suffix.chars().all(|c| c.is_ascii_alphabetic())
+            })
+        })
+    };
+    words.iter().any(|w| sized(w)) || names_any(&words, &["COINCELL", "BUTTONCELL"])
+}
+
+/// Whether an upper-case text names a cell that gives amperes into a short
+fn large_cell(text: &str) -> bool {
+    let words: Vec<&str> = words(text).collect();
+    ["CR123", "14500", "18650", "21700"]
+        .iter()
+        .any(|size| words.iter().any(|w| w.contains(size)))
+        || names_any(
+            &words,
+            &[
+                "LIION",
+                "LITHIUMION",
+                "LIPO",
+                "LIFEPO",
+                "NIMH",
+                "NICD",
+                "ALKALINE",
+            ],
+        )
+}
+
+/// Whether a load is the backup supply of a chip that runs from another supply: `VBAT` beside a `VDD` or `VCC` on
+/// another net
+fn backup_pin(cx: &Ctx, pin: PinId) -> bool {
+    let b = cx.board();
+    let p = b.pin(pin);
+    p.name == "VBAT"
+        && !cx.classes().get(p.part).is_regulator()
+        && b.part(p.part).pins.iter().map(|q| b.pin(*q)).any(|q| {
+            matches!(q.name.as_str(), "VDD" | "VCC")
+                && q.etype.get() == Some(&EcadPinType::PowerIn)
+                && q.net.is_some()
+                && q.net != p.net
+        })
+}
+
 inventory::submit!(Registered(&Pin4));
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn cells_by_their_texts() {
+        for text in [
+            "CR2032",
+            "BR1632A",
+            "LIR2450",
+            "HOLDER FOR A COIN CELL",
+            "COIN-CELL",
+        ] {
+            assert!(super::coin_cell(text), "{text}");
+        }
+        for text in ["CR123A", "CR17345", "18650", "LI-ION", "BATTERY CELL"] {
+            assert!(!super::coin_cell(text), "{text}");
+        }
+        for text in ["CR123A", "INR18650-35E", "LI-ION", "2X AA ALKALINE"] {
+            assert!(super::large_cell(text), "{text}");
+        }
+        assert!(!super::large_cell("BATTERY HOLDER"));
+    }
+
     #[test]
     fn unfused_inputs() {
         let found = crate::testing::fingerprints(&super::Pin4, "pin-4_unfused_inputs");
         assert_eq!(
             found,
             ["PIN-4:net +12V_IN|pin J1.1", "PIN-4:net /VBAT|pin BT1.1"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn coin_cells_and_references() {
+        // Quiet: a CR2032, a holder that only backs up VBAT, a reference input. Reported: an 18650, a cell that runs U5
+        let found = crate::testing::fingerprints(&super::Pin4, "pin-4_small_cells");
+        assert_eq!(
+            found,
+            ["PIN-4:net /+VCELL|pin BT3.1", "PIN-4:net /+VMAIN|pin BT4.1",],
             "{found:?}"
         );
     }
