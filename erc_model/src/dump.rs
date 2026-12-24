@@ -251,21 +251,34 @@ fn keyed<'a>(names: impl Iterator<Item = &'a str>) -> Vec<String> {
         .collect()
 }
 
+fn part_keys(b: &Board) -> Vec<String> {
+    keyed(b.parts.iter().map(|p| p.designator.as_str()))
+}
+
+fn net_keys(b: &Board) -> Vec<String> {
+    keyed(b.nets.iter().map(|n| n.name.as_str()))
+}
+
+fn pin_keys(b: &Board, part: &[String]) -> Vec<String> {
+    let mut pin = Vec::with_capacity(b.pins.len());
+    let mut seen: HashMap<(PartId, &str), usize> = HashMap::new();
+    for p in &b.pins {
+        let k = seen.entry((p.part, p.number.as_str())).or_insert(0);
+        *k += 1;
+        let mut s = format!("{} {}", part[p.part.index()], tok(&p.number));
+        if let Some(d) = dup(*k) {
+            s += &format!(" {d}");
+        }
+        pin.push(s);
+    }
+    pin
+}
+
 impl Keys {
     fn new(b: &Board) -> Keys {
-        let part = keyed(b.parts.iter().map(|p| p.designator.as_str()));
-        let net = keyed(b.nets.iter().map(|n| n.name.as_str()));
-        let mut pin = Vec::with_capacity(b.pins.len());
-        let mut seen: HashMap<(PartId, &str), usize> = HashMap::new();
-        for p in &b.pins {
-            let k = seen.entry((p.part, p.number.as_str())).or_insert(0);
-            *k += 1;
-            let mut s = format!("{} {}", part[p.part.index()], tok(&p.number));
-            if let Some(d) = dup(*k) {
-                s += &format!(" {d}");
-            }
-            pin.push(s);
-        }
+        let part = part_keys(b);
+        let net = net_keys(b);
+        let pin = pin_keys(b, &part);
         let (fp, pad) = match &b.layout {
             Some(l) => {
                 let fp = keyed(l.footprints.iter().map(|f| f.reference.as_str()));
@@ -548,10 +561,13 @@ fn flag_lines(out: &mut Vec<String>, head: &str, flags: &PartFlags) {
     }
 }
 
-/// The dump line of a label (also its canonical sort key)
-pub fn label_line(b: &Board, l: &Label) -> String {
-    let keys = keyed(b.nets.iter().map(|n| n.name.as_str()));
-    label_line_keys(b, l, &keys)
+/// The dump line of every label (also their canonical sort key), in the order of the arena
+pub fn label_lines(b: &Board) -> Vec<String> {
+    let keys = net_keys(b);
+    b.labels
+        .iter()
+        .map(|l| label_line_keys(b, l, &keys))
+        .collect()
 }
 
 fn label_line_keys(b: &Board, l: &Label, net_keys: &[String]) -> String {
@@ -582,34 +598,19 @@ fn label_line_keys(b: &Board, l: &Label, net_keys: &[String]) -> String {
     line
 }
 
-/// The dump line of a no-connect flag (also its canonical sort key)
-pub fn nc_line(b: &Board, n: &NoConnect) -> String {
-    let parts = keyed(b.parts.iter().map(|p| p.designator.as_str()));
-    let pin = n.pin.map(|p| {
-        let pin = b.pin(p);
-        let same = b
-            .part(pin.part)
-            .pins
-            .iter()
-            .filter(|q| b.pin(**q).number == pin.number && **q < p)
-            .count();
-        let mut s = format!("{} {}", parts[pin.part.index()], tok(&pin.number));
-        if let Some(d) = dup(same + 1) {
-            s += &format!(" {d}");
-        }
-        s
-    });
-    nc_line_with(b, n, pin)
+/// The dump line of every no-connect flag (also their canonical sort key), in the order of the arena
+pub fn nc_lines(b: &Board) -> Vec<String> {
+    let keys = pin_keys(b, &part_keys(b));
+    b.no_connects
+        .iter()
+        .map(|n| nc_line_keys(b, n, &keys))
+        .collect()
 }
 
 fn nc_line_keys(b: &Board, n: &NoConnect, pin_keys: &[String]) -> String {
-    nc_line_with(b, n, n.pin.map(|p| pin_keys[p.index()].clone()))
-}
-
-fn nc_line_with(b: &Board, n: &NoConnect, pin: Option<String>) -> String {
     let mut line = format!("nc {} at {}", tok(&b.sheet_path(n.sheet)), MmPt(n.at));
-    if let Some(p) = pin {
-        line += &format!(" pin {p}");
+    if let Some(p) = n.pin {
+        line += &format!(" pin {}", pin_keys[p.index()]);
     }
     line
 }
