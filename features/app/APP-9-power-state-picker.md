@@ -9,10 +9,10 @@ code:
 related: [NET-5, NET-29, VIEW-57]
 ---
 
-The bottom bar says the state now in a few words: `Everything on`, the name of a named state, or what is switched, such
-as `sensor detached, 2 supplies off`. It is marked when it is not Everything on.
+The bottom bar says the state now in a few words: `All on`, the name of a named state, or what is switched, such
+as `sensor detached, 2 supplies off`. It is marked when it is not All on.
 
-A click opens Everything on, the named states, then the switches in their three groups, each to turn. A long list has a
+A click opens Off and All on, the named states, then the switches in their three groups, each to turn. A long list has a
 filter. A combination is never an entry of its own. The last line opens the States page.
 
 There is one state for each project. Every page follows it, and it opens again with the project.

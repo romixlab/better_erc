@@ -71,17 +71,19 @@ This access does not work on Windows yet. The agent runs there without it.
 
 ## Choose a state
 
-A **state** says which switches of the product are not in their usual position. "Everything on" is the state with none of them changed. There are three kinds of switch:
+A **state** says which switches of the product are not in their usual position. Every project has two states: "Off", where every source is absent, and "All on", where nothing is changed. There are three kinds of switch:
 
 - A **board** that is linked can be attached or detached.
 - A **source**, such as a connector or a battery, can be present or absent.
-- A **supply** can be on or off. One switch turns all rails that the same driver controls.
+- A **supply** can be on or off. One switch turns all rails that go together: those that one signal switches, and those that a switched rail feeds through converters without an enable of their own.
 
-You can change any switches together. The bottom bar shows the state of the project, and all pages follow it. Click it to turn a switch, to choose a named state, or to go back to "Everything on".
+You can change any switches together. The bottom bar shows the state of the project, and all pages follow it. Click it to turn a switch, to choose a named state, or to go back to "All on".
 
-The **States** page shows more: what each switch takes down, and every rail with the reason why it is off. Below them, a table compares the rails in "Everything on" and in each named state.
+The **States** page shows more: what each switch takes down, and every rail with the reason why it is off. Below them, a table compares the rails in "Off", in "All on", and in each named state.
 
-To name a state, set the switches, and choose "Save as a state…" on the States page. In the dialog you can also state a rail that firmware switches off, or a voltage that differs, for example in sleep. The app writes the state to the [project file](project-file.md), where you can also edit it. The "Edit" button beside a named state changes or removes it.
+The checks run only in "Off", in "All on", and in the named states. The switches are for looking: a combination comes to the checks when you save it as a state.
+
+To name a state, set the switches, and choose "Save as a state…" on the States page. In the dialog you can also state a rail that firmware switches off, or a voltage that differs, for example in sleep. The app writes the state to the [project file](project-file.md), where you can also edit it. The button "Edit" with the name of a state changes or removes that state. "Off" and "All on" cannot be changed or removed.
 
 A click on a switch in the Power page turns that switch too, and the other switches stay as they are.
 
@@ -130,7 +132,7 @@ Grounds and unconnected pins are at the end and cannot be chosen, and their hove
 
 In the diagram, a click selects a net or a pin, and a double click starts the trace there. "Back" returns to the trace before.
 
-A trace from a supply shows where its power comes from and what it feeds. It goes back through ferrites, fuses, switches, and converters to the connectors and batteries, and forward to the supplies made from it. The loads of each supply are in boxes by kind: ICs, connectors, pull-ups, and others. The capacitors are in one box with their total capacitance. A click on the fold mark of a box lists its parts. The page draws a supply that is off in the chosen power state as the Power page does. To start this trace from the trace of a signal, double-click a line that names the supply.
+A trace from a supply shows where its power comes from and what it feeds. It goes back through ferrites, fuses, switches, and converters to the connectors and batteries, and forward to the supplies made from it. The loads of each supply are in boxes by kind: ICs, connectors, pull-ups, and others. The capacitors are in one box with their total capacitance. A click on the fold mark of a box lists its parts. The page draws a supply that is off in the state now as the Power page does. To start this trace from the trace of a signal, double-click a line that names the supply.
 
 ## Look at a schematic sheet
 
@@ -139,7 +141,7 @@ The Sheets page draws each sheet as it is in the schematic. Its panel lists the 
 A click selects a part, a pin, a net, or a label. A selected net is lit on every sheet, and the tree marks the sheets that show the selection. A part, pin, or net that you select on another page comes into view on its sheet.
 
 - Each finding has a mark at the items it is about. The text shows under the pointer, and a click selects the items.
-- A part without power in the chosen power state is grey. A part for which the app cannot tell has a dotted frame. The text under the pointer gives the reason.
+- A part without power in the state now is grey. A part for which the app cannot tell has a dotted frame. The text under the pointer gives the reason.
 - A double click on a pin of a linked connector opens the other board with the paired pin selected.
 
 The Move tool moves the fields of a symbol, such as its reference, in the `.kicad_sch` file. It is off until you turn on "Tools that change sheets" in the settings. Each change is written at once, and "Undo" takes it back. The app does not write a sheet while KiCad has it open.

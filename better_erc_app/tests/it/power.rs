@@ -1,8 +1,9 @@
 //! The Power view on test schematics.
 
 use crate::support::{app, copy, options, schematic, settle};
+use better_erc::workspace::states::SwitchKey;
 use better_erc_app::BetterErcApp;
-use better_erc_app::session::Request;
+use better_erc_app::session::{Request, StateChange};
 use better_erc_app::views::PowerView;
 use egui::{Key, Modifiers};
 use egui_kittest::Harness;
@@ -21,17 +22,19 @@ fn power(design: &str) -> Harness<'static, BetterErcApp> {
     app(options(vec![schematic(design)], power_view))
 }
 
-/// The power state the only open project is shown in
-fn state(h: &Harness<'static, BetterErcApp>) -> Option<String> {
+/// The switches the only open project is shown with out of their usual position
+fn changed(h: &Harness<'static, BetterErcApp>) -> Vec<String> {
     let projects = h.state().session().workspace().projects();
-    projects[0].power_state.clone()
+    let changed = projects[0].product_state.changed.iter();
+    changed.map(SwitchKey::to_string).collect()
 }
 
-fn show_state(h: &mut Harness<'static, BetterErcApp>, state: &str) {
+const NONE: [&str; 0] = [];
+
+fn show_state(h: &mut Harness<'static, BetterErcApp>, change: StateChange) {
     let session = h.state().session();
     let project = session.workspace().projects()[0].name.clone();
-    let state = Some(state.to_owned());
-    session.apply(vec![Request::PowerState { project, state }]);
+    session.apply([Request::State(project, change)]);
     settle(h);
 }
 
@@ -63,7 +66,7 @@ fn the_supplies_show_with_their_backfeeds() {
 #[test]
 fn what_a_state_switches_off_is_grey() {
     let mut h = power(DESIGN);
-    show_state(&mut h, "J3 absent");
+    show_state(&mut h, StateChange::Toggle(SwitchKey::source("J3")));
     h.snapshot("view_power_state");
 }
 
@@ -124,38 +127,47 @@ fn a_line_under_the_pointer_lights_its_node() {
 fn a_switch_opens_and_closes_again() {
     let mut h = power("bkf-1_switched_domain");
     click(&mut h, &["Switch in U3", "+3V3_A in"]);
-    assert_eq!(state(&h).as_deref(), Some("+3V3_A off"));
+    assert_eq!(changed(&h), ["supply:+3V3_A"]);
     click(&mut h, &["Switch in U3", "+3V3_A in"]);
-    assert_eq!(state(&h), None);
+    assert_eq!(changed(&h), NONE);
 }
 
 #[test]
-fn a_switch_of_several_states_asks_which() {
+fn a_switch_keeps_the_others() {
+    let mut h = power("bkf-1_switched_domain");
+    show_state(&mut h, StateChange::Toggle(SwitchKey::supply("+3V3_C")));
+    click(&mut h, &["Switch in U3", "+3V3_A in"]);
+    assert_eq!(changed(&h), ["supply:+3V3_A", "supply:+3V3_C"]);
+    click(&mut h, &["Switch in U3", "+3V3_A in"]);
+    assert_eq!(changed(&h), ["supply:+3V3_C"]);
+}
+
+#[test]
+fn a_source_is_switched_at_once() {
     let mut h = power(DESIGN);
     click(&mut h, &["Switch in J3", "+3V3_IN in"]);
-    assert_eq!(state(&h), None);
-    h.snapshot("view_power_menu");
-    click(&mut h, &["J3 absent"]);
-    assert_eq!(state(&h).as_deref(), Some("J3 absent"));
-    click(&mut h, &["Everything on"]);
-    assert_eq!(state(&h), None);
+    assert_eq!(changed(&h), ["source:J3"]);
+    click(&mut h, &["All on"]);
+    assert_eq!(changed(&h), NONE);
 }
 
 #[test]
-fn the_switch_of_a_line_asks_for_a_state() {
+fn a_line_whose_rail_several_switches_take_down_asks_which() {
     let mut h = power("bkf-1_switched_domain");
     click(&mut h, &["+3V3_C supply"]);
+    assert_eq!(changed(&h), NONE);
+    h.snapshot("view_power_menu");
     click(&mut h, &["+3V3_C off"]);
-    assert_eq!(state(&h).as_deref(), Some("+3V3_C off"));
+    assert_eq!(changed(&h), ["supply:+3V3_C"]);
     click(&mut h, &["+3V3_C supply"]);
-    assert_eq!(state(&h), None);
+    assert_eq!(changed(&h), NONE);
 }
 
 #[test]
 fn a_rail_that_nothing_switches_says_so() {
     let mut h = power("rail-15_enable_levels");
     click(&mut h, &["Switch in U9", "/OUT9 in"]);
-    assert_eq!(state(&h), None);
+    assert_eq!(changed(&h), NONE);
     let line = h.get_by_label("/OUT9 supply");
     assert!(line.accesskit_node().is_disabled());
 }
@@ -295,16 +307,17 @@ fn the_panel_of_a_board_without_supplies_says_so() {
 }
 
 #[test]
-fn a_state_of_the_project_file_leaves_switches_unknown() {
-    let shelf = "[power_states.shelf]\noff = [\"+3V3_A\"]\n";
+fn a_state_of_the_project_file_keeps_the_other_switches_closed() {
+    let shelf = "[states.shelf]\noff = [\"+3V3_A\"]\n";
     let path = copy("bkf-1_switched_domain", "power-given", shelf);
     let mut h = app(options(vec![path], power_view));
-    let switches = |h: &Harness<'static, BetterErcApp>| -> Vec<Option<String>> {
+    let closed = |h: &Harness<'static, BetterErcApp>| {
         let nodes = h.get_all_by_label_contains("Switch in ");
-        nodes.map(|n| n.accesskit_node().value()).collect()
+        let values = nodes.map(|n| n.accesskit_node().value());
+        values.filter(|v| v.as_deref() == Some("closed")).count()
     };
-    assert_eq!(switches(&h), vec![Some("closed".to_owned()); 3]);
-    // The file does not say whether the plug is in, nor what the rails in front of the regulators carry
-    show_state(&mut h, "shelf");
-    assert_eq!(switches(&h), vec![Some("not known".to_owned()); 3]);
+    assert_eq!(closed(&h), 3);
+    show_state(&mut h, StateChange::Named("shelf".to_owned()));
+    assert_eq!(changed(&h), ["supply:+3V3_A"]);
+    assert_eq!(closed(&h), 2);
 }
