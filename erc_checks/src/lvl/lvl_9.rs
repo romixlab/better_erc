@@ -26,8 +26,9 @@ impl Check for Lvl9 {
 
     /// The gates of a BSS138-pair shifter must be on the low side's rail: the supply of the devices on the FETs'
     /// source side when they share one, else the source side's pull-up rail, else the lower of the two pull-up
-    /// rails. A P-channel pair with its gates on no rail is a switch in the lines and is left out. A gate on no rail, on a rail of a higher voltage than that, or (voltages unknown) on another rail is
-    /// the finding.
+    /// rails. A P-channel pair with its gates on signals is a switch in the lines and is left out; with its gates on
+    /// ground it always conducts. A gate on no rail, on a rail of a higher voltage than that, or (voltages unknown)
+    /// on another rail is the finding.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -42,7 +43,7 @@ impl Check for Lvl9 {
                     }
                 )
             });
-            if p_channel && s.gates.iter().flatten().all(|g| !power.is_rail(*g)) {
+            if p_channel && s.gates.iter().flatten().all(|g| !power.is_power_net(*g)) {
                 continue;
             }
             let pull = |bus: usize| i2c.buses[bus].pull_up.map(|p| p.rail);
@@ -124,7 +125,7 @@ mod tests {
     }
 
     /// Quiet: Q1 and Q2 are P-channel and a transistor drives their gates. Q4 and Q5 are N-channel with their gates
-    /// on a signal; Q6 and Q7 are P-channel with their gates on a rail
+    /// on a signal; Q6 and Q7 are P-channel with their gates on a rail, Q8 and Q9 with their gates on ground
     #[test]
     fn a_p_channel_switch_is_no_shifter() {
         let found = crate::testing::fingerprints(&super::Lvl9, "lvl-9_line_switches");
@@ -132,7 +133,8 @@ mod tests {
             found,
             [
                 "LVL-9:net +5V|part Q6|part Q7",
-                "LVL-9:net /EN_B|part Q4|part Q5"
+                "LVL-9:net /EN_B|part Q4|part Q5",
+                "LVL-9:net GND|part Q8|part Q9"
             ],
             "{found:?}"
         );

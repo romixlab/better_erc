@@ -7,4 +7,5 @@ code:
   - erc_checks/src/lvl/lvl_9.rs
 ---
 
-A P-channel pair with its gates on a signal is a switch in the lines and is left out.
+A P-channel pair with its gates on a signal is a switch in the lines and is left out; with its gates
+on ground it is reported.
