@@ -90,6 +90,9 @@ pub struct BetterErcApp {
 impl BetterErcApp {
     /// Sets up the window and opens the projects of the last session, then those of the options
     pub fn new(cc: &eframe::CreationContext<'_>, options: AppOptions) -> BetterErcApp {
+        if let Some(state) = &cc.wgpu_render_state {
+            paint_canvas::install(&cc.egui_ctx, state);
+        }
         let mut shell_options = options.shell;
         let panels = shell_options.shell.slot_panels;
         if let Some(icon) = ve_basics::load_icon(&cc.egui_ctx, "app-icon", crate::ICON_PNG) {

@@ -13,6 +13,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `VIEW-13`: the app's Sheets page draws the schematic sheets, with the tree of sheets, pan, zoom, and fit.
+- `VIEW-13`: a click on a sheet selects the part, pin, net, or sheet symbol; a double click opens a sheet symbol.
 - `VIEW-53`: the crates paint_list and paint_vello describe a drawing and draw it with Vello, on GPU or CPU.
 - `VIEW-54`: the crate paint_canvas shows large drawings in egui, and draws again only what changed.
 - `VIEW-55`: better_erc has the types for editing sheets: tools, operations, undo, and snapping.

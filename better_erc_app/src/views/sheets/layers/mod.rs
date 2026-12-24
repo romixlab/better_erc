@@ -1,0 +1,120 @@
+//! What lies over a sheet, a layer and a file each. The sheet's own picture is not drawn again when one of them
+//! changes.
+//!
+//! The order from the back to the front is that of [`Layers::paint`]: what has no power, the selected net, the findings,
+//! the selection, the hover, and what the tool in use is about to do.
+
+mod findings;
+mod hover;
+mod net;
+mod power;
+mod preview;
+mod selection;
+
+use super::marks::Mark;
+use super::scene::SheetScene;
+use crate::session::{Focus, Session};
+use better_erc::edit::Preview;
+use better_erc::workspace::Scope;
+use better_erc::workspace::query::SheetItem;
+use egui::{Color32, Painter};
+use paint_canvas::Sight;
+use paint_list::kurbo::{Rect, Shape};
+use paint_list::{Color, Item, Layer, Stroke};
+use std::sync::Arc;
+
+/// What the layers are made of in this frame
+pub(super) struct Showing<'a> {
+    /// To ask for what a layer needs beside the rest: an answer goes into the layer's key
+    pub(super) session: &'a Session,
+    pub(super) scope: &'a Scope,
+    pub(super) scene: &'a Arc<SheetScene>,
+    pub(super) focus: &'a Focus,
+    pub(super) marks: &'a Arc<[Mark]>,
+    pub(super) preview: &'a Preview,
+}
+
+/// A layer over the sheet
+trait Overlay {
+    /// Its texture's name, its own among the layers of a canvas
+    const NAME: &'static str;
+    /// All it is made of beside the scene. While the key is equal the layer is not built again, so it must be cheap to
+    /// make and to compare: it is made in every frame.
+    type Key: PartialEq;
+
+    fn key(on: &Showing<'_>) -> Self::Key;
+
+    /// The layer in nanometres on the sheet, in the colours of [`SheetScene::inks`]; empty where there is nothing to
+    /// show, which costs no texture
+    fn build(key: &Self::Key, scene: &SheetScene) -> Vec<Item>;
+}
+
+/// A layer kept while its scene and its key stay
+struct Kept<O: Overlay>(Option<(Arc<SheetScene>, O::Key, Arc<Layer>)>);
+
+impl<O: Overlay> Default for Kept<O> {
+    fn default() -> Self {
+        Kept(None)
+    }
+}
+
+impl<O: Overlay> Kept<O> {
+    fn paint(&mut self, painter: &Painter, sight: &Sight, on: &Showing<'_>) {
+        let key = O::key(on);
+        let kept = self.0.take();
+        let kept = kept.filter(|(scene, k, _)| Arc::ptr_eq(scene, on.scene) && *k == key);
+        let (_, _, layer) = self.0.insert(kept.unwrap_or_else(|| {
+            let layer = Arc::new(Layer::new(O::build(&key, on.scene)));
+            (Arc::clone(on.scene), key, layer)
+        }));
+        sight.paint(painter, O::NAME, layer, Color::TRANSPARENT);
+    }
+}
+
+/// All the layers over a sheet
+#[derive(Default)]
+pub(super) struct Layers {
+    power: Kept<power::Power>,
+    net: Kept<net::SelectedNet>,
+    findings: Kept<findings::Findings>,
+    selection: Kept<selection::Selection>,
+    hover: Kept<hover::Hover>,
+    preview: Kept<preview::ToolPreview>,
+}
+
+impl Layers {
+    pub(super) fn paint(&mut self, painter: &Painter, sight: &Sight, on: &Showing<'_>) {
+        self.power.paint(painter, sight, on);
+        self.net.paint(painter, sight, on);
+        self.findings.paint(painter, sight, on);
+        self.selection.paint(painter, sight, on);
+        self.hover.paint(painter, sight, on);
+        self.preview.paint(painter, sight, on);
+    }
+}
+
+/// How far the outline of an item is from it, nanometres
+const AROUND: f64 = 400_000.0;
+
+/// An item lit: a line along a wire or a pin, a box around anything else. The line is at least `px` pixels wide.
+fn lit(item: &SheetItem, px: f64, colour: Color32) -> Item {
+    let width = Stroke {
+        px_min: px,
+        ..Stroke::new(AROUND)
+    };
+    let ink = super::inks::paint(colour);
+    match item.line {
+        Some(line) => {
+            let ends = [line.a, line.b];
+            Item::stroke(super::shapes::polyline(&ends), width, ink)
+        }
+        None => {
+            let around = super::shapes::boxed(item.rect).inflate(AROUND, AROUND);
+            Item::stroke(rounded(around), width, ink)
+        }
+    }
+}
+
+fn rounded(r: Rect) -> impl Shape {
+    r.to_rounded_rect(AROUND)
+}

@@ -12,6 +12,7 @@
 //! | An icon beside a text in one label or button | [`with_icon`] |
 //! | Which boards a view shows | [`scope_picker`] |
 //! | A group of a page's panel | [`Filtered::row`] |
+//! | A row of a panel that is a tree | [`PanelRow`] |
 //! | The page's filter in a view's toolbar | [`Filtered::chip`] |
 //! | The rows a filter leaves, without filtering in every frame | [`Shown`] |
 //! | To scroll to what another view selected | [`Follow`] |
@@ -27,7 +28,7 @@ mod source;
 mod supply;
 
 pub use content::content;
-pub use group::{Filtered, Group, GroupCount};
+pub use group::{Filtered, Group, GroupCount, PanelRow};
 pub use list::{Follow, Shown};
 pub use name::{name, name_width, names, net_name};
 pub use part_icon::{part_icon, part_type};

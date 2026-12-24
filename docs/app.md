@@ -24,6 +24,7 @@ A part or net that you select on one page is selected on all of them. The inspec
 | Power | sources, converters, rails, and loads as a diagram | the rails with their voltage and state |
 | Boards | the boards and how their connectors join | the boards with the number of their links |
 | Buses | I2C buses and other interfaces | the I2C buses by name, the other interfaces by kind |
+| Sheets | each schematic sheet as a drawing | the tree of sheets with their page numbers |
 | MCU pins | each pin of a controller with its function and its conflicts | the controllers with the number of their conflicts |
 | Calculations | the figures of circuits, as [Calculations](calculations.md) describes them | none |
 | Compare | what changed since an older revision | nets, parts, and BOM lines |
