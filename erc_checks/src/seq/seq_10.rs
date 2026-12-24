@@ -362,6 +362,35 @@ mod tests {
     }
 
     #[test]
+    fn sources_that_only_together_take_a_rail_are_named_as_one() {
+        // Either connector keeps +5V on, and other connectors +3V3
+        let run = |states: &str| {
+            let file = ProjectFile::parse("t.berc.toml", states).unwrap();
+            let opts = crate::RunOptions {
+                config: file.config,
+                ..crate::RunOptions::default()
+            };
+            report_with(&Seq10, "conn-15_debug_pinouts", &opts).findings
+        };
+        let found = run("");
+        assert_eq!(found.len(), 1, "{found:?}");
+        let message = &found[0].message;
+        let group = "J10 + J11 absent together (takes down +5V)";
+        assert!(message.contains(group), "{message}");
+        let fix = found[0].fix.as_deref().unwrap_or_default();
+        assert!(fix.contains("source:J10 source:J11"), "{fix}");
+        let found = run("[states.target_only]\nabsent = [\"J10\", \"J11\"]\n");
+        assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
+    fn two_sources_whose_loss_is_off_are_quiet() {
+        let name = "boot-1_floating_boot_pin";
+        let report = report_with(&Seq10, name, &crate::RunOptions::default());
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
+    }
+
+    #[test]
     fn a_board_with_all_its_states_is_quiet() {
         let states = "[states.sleep]\noff = [\"+3V3_SENS\"]\nabsent = [\"J1\"]\n\
                       [states.bench]\nabsent = [\"BT1\"]\n";
