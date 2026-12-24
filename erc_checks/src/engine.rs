@@ -101,7 +101,7 @@ fn joined(design: &Design) -> Option<System> {
 }
 
 /// The design as the checks see it in `variant`: with the linked boards, the internals and the pin functions the
-/// project file states; and the notes on what of them could not be used
+/// project file states, and the pin names only the part database has; and the notes on what of them could not be used
 pub fn applied<'d>(
     design: &'d Design,
     config: &Config,
@@ -123,6 +123,9 @@ pub fn applied<'d>(
     note("internals", messages);
     let (design, messages) = then(design, |d| crate::pin_functions::apply(d, config, variant));
     note("functions", messages);
+    let (design, _) = then(design, |d| {
+        (crate::pin_names::apply(d, config, variant), Vec::new())
+    });
     (design, notes)
 }
 
