@@ -1,6 +1,8 @@
 //! The Compare page (VIEW-50): the open design against another revision of it.
 
-use crate::support::{app, copy, options, schematic, settle, wrong_icons};
+use crate::support::{
+    SENSORS_OFF, app, copy, options, schematic, sensors_off_and, settle, wrong_icons,
+};
 use better_erc::Severity;
 use better_erc::diff::revision::Revision;
 use better_erc::workspace::Scope;
@@ -44,7 +46,7 @@ fn view() -> Layout {
 
 /// A copy of the design with one label and one value changed
 fn changed(scratch: &str) -> PathBuf {
-    let path = copy(DESIGN, scratch, "");
+    let path = copy(DESIGN, scratch, SENSORS_OFF);
     let edits = [
         (
             r#"(label "B_SDA" (at 203.2 125.73 0)"#,
@@ -294,7 +296,10 @@ fn a_filter_that_leaves_nothing_can_be_cleared() {
 #[test]
 fn the_same_design_has_no_changes() {
     let mut h = app(options(vec![schematic(DESIGN)], view));
-    compare_with(&mut h, Revision::Path(copy(DESIGN, "compare-same", "")));
+    compare_with(
+        &mut h,
+        Revision::Path(copy(DESIGN, "compare-same", SENSORS_OFF)),
+    );
     h.get_by_label(&format!("Nothing changed since {DESIGN}.kicad_sch"));
 }
 
@@ -362,7 +367,7 @@ fn nothing_open_says_so_and_turns_the_choice_off() {
 #[test]
 fn read_again_notices_that_the_older_file_changed() {
     let mut h = app(options(vec![schematic(DESIGN)], view));
-    let old = copy(DESIGN, "compare-again", "");
+    let old = copy(DESIGN, "compare-again", SENSORS_OFF);
     compare_with(&mut h, Revision::Path(old.clone()));
     let nothing = format!("Nothing changed since {DESIGN}.kicad_sch");
     h.get_by_label(&nothing);
@@ -481,7 +486,7 @@ fn a_click_on_a_finding_selects_all_it_is_about() {
 
 #[test]
 fn a_waiver_alone_is_told_as_one() {
-    let waived = copy(DESIGN, "compare-waived", WAIVER);
+    let waived = copy(DESIGN, "compare-waived", &sensors_off_and(WAIVER));
     let old = Revision::Path(schematic(DESIGN));
     let mut h = app(options(vec![waived.clone()], view));
     compare_with(&mut h, old.clone());

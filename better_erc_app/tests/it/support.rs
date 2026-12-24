@@ -45,10 +45,22 @@ pub fn copy(name: &str, scratch: &str, project_file: &str) -> PathBuf {
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::copy(from, &to).unwrap();
     }
+    let file = to.with_extension("berc.toml");
     if !project_file.is_empty() {
-        std::fs::write(to.with_extension("berc.toml"), project_file).unwrap();
+        std::fs::write(file, project_file).unwrap();
+    } else if file.exists() {
+        // The one that came with its directory
+        std::fs::remove_file(file).unwrap();
     }
     to
+}
+
+/// The project file of the design with sensors on a live bus: the state in which its bus check looks at them
+pub const SENSORS_OFF: &str = "[states.3v3_sens_off]\noff = [\"+3V3_SENS\"]\n";
+
+/// [`SENSORS_OFF`] with `more` of a project file
+pub fn sensors_off_and(more: &str) -> String {
+    format!("{SENSORS_OFF}\n{more}")
 }
 
 fn copy_dir(from: &Path, to: &Path) {

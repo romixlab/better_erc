@@ -9,7 +9,7 @@
 
 use erc_cases::{Case, cases, sources};
 use erc_checks::{Check, CheckMeta, Config, Finding, Need, Report, registered, run_with};
-use erc_model::system::net_name;
+use erc_model::system::{designator, net_name};
 use erc_model::{
     Board, BoardId, BoardLink, Design, EcadPinType, Fact, Facts, Field, LabelId, LinkMap, Net,
     NetId, Part, PartFlags, PartId, PinId, PinInst, Provenance, SheetId, Subject,
@@ -322,8 +322,8 @@ fn halves(whole: &Board, split: Split, config: &Config) -> Option<([Half; 2], De
     Some((halves, design))
 }
 
-/// The project's facts with each net that is only on the second board under its name in the system
-fn rename_nets(config: &mut Config, halves: &[Half; 2]) {
+/// The project's facts with each net and source that is only on the second board under its name in the system
+fn rename_items(config: &mut Config, halves: &[Half; 2]) {
     let [first, second] = halves.each_ref().map(|h| {
         h.board
             .nets
@@ -340,7 +340,19 @@ fn rename_nets(config: &mut Config, halves: &[Half; 2]) {
     };
     let nets = std::mem::take(&mut config.nets);
     config.nets = nets.into_iter().map(|(n, f)| (renamed(n), f)).collect();
+    let sources: BTreeSet<&str> = halves[1]
+        .board
+        .parts
+        .iter()
+        .map(|p| p.designator.as_str())
+        .collect();
     for state in config.states.values_mut() {
+        let absent = std::mem::take(&mut state.absent).into_iter();
+        let named = absent.map(|part| match sources.contains(part.as_str()) {
+            true => designator(SECOND, false, &part),
+            false => part,
+        });
+        state.absent = named.collect();
         let off = std::mem::take(&mut state.off);
         state.off = off.into_iter().map(renamed).collect();
         let voltages = std::mem::take(&mut state.voltages);
@@ -430,7 +442,7 @@ fn lost(job: &Job, split: Split) -> Option<Vec<(String, String)>> {
     let (halves, design) = halves(whole, split, &opts.config)?;
     let single =
         run_with(&job.checks, &imported.design, &opts).unwrap_or_else(|e| panic!("{name}: {e}"));
-    rename_nets(&mut opts.config, &halves);
+    rename_items(&mut opts.config, &halves);
     let linked =
         run_with(&job.checks, &design, &opts).unwrap_or_else(|e| panic!("{name}, split: {e}"));
     let told = told(&linked, |s| whole_subject(&halves, s));

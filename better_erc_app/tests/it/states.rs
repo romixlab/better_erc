@@ -428,7 +428,7 @@ fn an_empty_design_has_no_rail_to_state() {
     std::fs::write(&path, text).unwrap();
     let mut h = open(vec![path]);
     h.get_by_label("No linked board");
-    click(&mut h, "New state…");
+    click(&mut h, SAVE_AS);
     h.get_by_label("The design has no rail: name a net below.");
     assert!(h.get_by_label("Save").accesskit_node().is_disabled());
 }

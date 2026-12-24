@@ -1,6 +1,6 @@
 //! The review on a test schematic: 16 nets and 12 parts, so 28 items to review.
 
-use crate::support::{app, copy, options, settle, settle_until, wrong_icons};
+use crate::support::{SENSORS_OFF, app, copy, options, settle, settle_until, wrong_icons};
 use better_erc::review::{ReviewEdit, Standing, Verdict, connections};
 use better_erc_app::BetterErcApp;
 use better_erc_app::pages::Page;
@@ -34,7 +34,7 @@ fn layout() -> Layout {
 }
 
 fn open(scratch: &str) -> App {
-    open_path(copy(DESIGN, scratch, ""))
+    open_path(copy(DESIGN, scratch, SENSORS_OFF))
 }
 
 fn open_path(path: PathBuf) -> App {
@@ -175,7 +175,7 @@ fn is_selected(h: &App, row: &ReviewRow) -> bool {
 
 #[test]
 fn the_groups_have_the_items_by_their_verdict() {
-    let path = copy(DESIGN, "review-groups", "");
+    let path = copy(DESIGN, "review-groups", SENSORS_OFF);
     let mut h = with_panel(path.clone());
     assert_eq!(rows(&h, Reviewed::Nets).len(), NETS);
     assert_eq!(rows(&h, Reviewed::Parts).len(), PARTS);
@@ -205,7 +205,7 @@ fn the_groups_have_the_items_by_their_verdict() {
 
 #[test]
 fn an_item_shows_with_its_verdict_interface_and_findings() {
-    let path = copy(DESIGN, "review-page", "");
+    let path = copy(DESIGN, "review-page", SENSORS_OFF);
     let mut h = open_path(path.clone());
     write_some(&mut h, &path);
     open_item(&mut h, "/A_SCL");
@@ -219,7 +219,7 @@ fn an_item_shows_with_its_verdict_interface_and_findings() {
 
 #[test]
 fn a_file_that_cannot_be_used_leaves_the_verdicts_unknown() {
-    let path = copy(DESIGN, "review-unknown", "");
+    let path = copy(DESIGN, "review-unknown", SENSORS_OFF);
     std::fs::write(review_file(&path), "review = 3").unwrap();
     let mut h = with_panel(path);
     h.get_by_label_contains("The verdicts of i2c-11_device_off_on_live_bus are not known");
@@ -271,7 +271,7 @@ fn a_verdict_goes_on_to_the_next_item() {
 
 #[test]
 fn a_double_click_gives_one_verdict() {
-    let options = options(vec![copy(DESIGN, "review-double", "")], layout);
+    let options = options(vec![copy(DESIGN, "review-double", SENSORS_OFF)], layout);
     // So short a step that both clicks are one double click, however long the write takes
     let mut h: App = Harness::builder()
         .with_size(egui::vec2(1300.0, 800.0))
@@ -439,7 +439,7 @@ fn a_ctrl_click_on_a_name_opens_nothing() {
 
 #[test]
 fn a_text_that_was_deleted_again_hides_no_comment_of_the_file() {
-    let path = copy(DESIGN, "review-emptied", "");
+    let path = copy(DESIGN, "review-emptied", SENSORS_OFF);
     let mut h = open_path(path.clone());
     open_item(&mut h, "/A_SCL");
     type_comment(&mut h, "x");
@@ -468,7 +468,7 @@ fn a_comment_needs_a_text_and_stays_on_the_item() {
 
 #[test]
 fn a_refused_verdict_says_why_and_keeps_the_text() {
-    let path = copy(DESIGN, "review-refused", "");
+    let path = copy(DESIGN, "review-refused", SENSORS_OFF);
     let mut h = open_path(path.clone());
     open_item(&mut h, "/A_SDA");
     type_comment(&mut h, "Too long");
@@ -492,7 +492,7 @@ fn a_refused_verdict_says_why_and_keeps_the_text() {
 #[test]
 fn the_buttons_come_back_after_a_refused_write() {
     use std::os::unix::fs::PermissionsExt;
-    let path = copy(DESIGN, "review-read-only", "");
+    let path = copy(DESIGN, "review-read-only", SENSORS_OFF);
     let mut h = open_path(path.clone());
     open_item(&mut h, "/A_SDA");
     let dir = path.parent().unwrap();
@@ -525,7 +525,7 @@ fn the_steps_go_through_the_list() {
 
 #[test]
 fn a_reviewed_kind_leads_to_the_other() {
-    let path = copy(DESIGN, "review-done", "");
+    let path = copy(DESIGN, "review-done", SENSORS_OFF);
     let mut h = open_path(path.clone());
     let entries = rows(&h, Reviewed::Nets).into_iter().map(|row| Entry {
         row,
@@ -548,7 +548,7 @@ fn a_reviewed_kind_leads_to_the_other() {
 
 #[test]
 fn a_changed_net_is_not_said_to_have_a_verdict() {
-    let path = copy(DESIGN, "review-changed", "");
+    let path = copy(DESIGN, "review-changed", SENSORS_OFF);
     let mut h = open_path(path.clone());
     let entries = rows(&h, Reviewed::Nets).into_iter().map(|row| Entry {
         is_changed: row.item.name == "/A_SCL",
@@ -571,7 +571,7 @@ fn a_changed_net_is_not_said_to_have_a_verdict() {
 
 #[test]
 fn an_empty_design_has_nothing_to_review() {
-    let path = copy(DESIGN, "review-empty", "");
+    let path = copy(DESIGN, "review-empty", SENSORS_OFF);
     std::fs::write(&path, EMPTY).unwrap();
     let mut h = with_panel(path);
     for group in ["To review", "Changed since", "Approved", "Rejected"] {
