@@ -17,7 +17,7 @@
 1. A hidden pin on the net of visible pins of the part that mean something else, such as an N.C. or a signal pin stacked under a GND pin.
 2. A hidden pin with no visible pin of the part on its net. It joins a net by its name alone, or connects to nothing.
 
-Pins of the same meaning may be grouped: extra GND pins and the exposed pad hidden under one visible GND pin pass. A hidden pin on no net passes when it is typed no-connect or its name says to leave it open (`NC`, `N.C.`, `DNC`, `DNU`, `RESERVED`, `RSVD`). The `strict` setting reports all of these too.
+Pins of the same meaning may be grouped: extra GND pins and the exposed pad hidden under one visible GND pin pass. A hidden pin on no net passes when it is typed no-connect or its name says to leave it open (`NC`, `N.C.`, `N/C`, `NIC`, `DNC`, `DNU`). A `RESERVED` pin does not pass: makers often want it tied to ground or a supply, and the sheet must show what is done with it. The `strict` setting reports all of these too.
 
 **Why it matters.** A hidden pin ties a function to a net that nobody sees on the sheet. When the hidden pin means the same as the visible one (another GND), nothing is lost. When it means something else, the symbol has made a design decision that the schematic never shows, and it breaks when a part with the same pinout is fitted in its place.
 
