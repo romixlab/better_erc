@@ -20,7 +20,7 @@
 
 **Example.** A board has two TS3USB221A USB 2.0 muxes, U1 and U2, on `+3V3`. Their channel nets carry USB data and Type-C SBU lines with no stated voltage, so the check reports nothing. A voltage for those nets in the project file would let the check judge them.
 
-**How to check.** Find the analog switches and multiplexers by part class: descriptions that say analog switch, analog multiplexer, bilateral switch, or a multiplexer that calls itself a switch; the KiCad `Analog_Switch` library. The supply span runs from the lowest supply voltage (at most 0 V) to the highest, taken from the nets on power-input pins or pins named VCC, VDD, V+, VSS, V-, VEE or GND. A switch with no supply rail of known voltage is skipped. Channel pins are found by name; input, output and power pins (select, enable) are left out. A channel net's voltage comes from the project file (CFG-2: one voltage or a range), else from a rail name, else from the far side of one fitted two-pin resistor. Following longer paths waits for NET-10. A part whose description says USB, tolerant, fault-protected or overvoltage is judged only below its lowest supply, until part data gives its absolute maximum. The `margin` parameter (0.3 V) sets how far beyond the supply a signal may go.
+**How to check.** Find the analog switches and multiplexers by part class: descriptions that say analog switch, analog multiplexer, bilateral switch, or a multiplexer that calls itself a switch; the KiCad `Analog_Switch` library. The supply span runs from the lowest supply voltage (at most 0 V) to the highest, taken from the nets on power-input pins or pins named VCC, VDD, V+, VSS, V-, VEE or GND. A switch with no supply rail of known voltage is skipped. Channel pins are found by name; input, output and power pins (select, enable) are left out. A channel net's voltage comes from the project file (CFG-2: one voltage or a range), else from a rail name, else from the fitted two-pin resistors on it: with resistors to a known voltage and to ground, the voltage they divide it to; with one resistor, the voltage at its far side. When another resistor goes to a connector of unknown voltage, the divider does not hold, and the check takes the known voltage as it is. Following longer paths waits for NET-10. A part whose description says USB, tolerant, fault-protected or overvoltage is judged only below its lowest supply, until part data gives its absolute maximum. The `margin` parameter (0.3 V) sets how far beyond the supply a signal may go.
 
 **Fix.** Keep the signal within the switch's supply. Use a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch.
 
@@ -39,6 +39,28 @@ Set them in the project file under `[checks."ANA-26"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only ANA-26` reports on it.
+
+### `ana-26_divided_signals`
+
+<div class="berc-sheet" markdown>
+![The test schematic ana-26_divided_signals](../../assets/schematics/ana-26_divided_signals.svg#only-light){ width="2508" }
+![The test schematic ana-26_divided_signals](../../assets/schematics/ana-26_divided_signals-dark.svg#only-dark){ width="2508" }
+</div>
+
+```text
+  error      ANA-26 #khv    U1.1 (NO) sees 6 V through R3 and R4 from +12V, GND, beyond U1's supply 0 V to 3.3 V (+3V3, GND): its ESD diode to the positive supply conducts, back-powers that rail and lets the signal leak into the other channels
+                            net /HALF, part U1, pin U1.1
+                            related: net +3V3, net +12V, net GND, part R3, part R4
+                            voltage of +12V = 12 V (derived voltage from the net name)
+                            margin = 300 mV (derived ANA-26 default)
+                            fix: keep the signal within the switch's supply: a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch
+  error      ANA-26 #7gt    U2.1 (NO) sees 12 V through R5 from +12V, beyond U2's supply 0 V to 3.3 V (+3V3, GND): its ESD diode to the positive supply conducts, back-powers that rail and lets the signal leak into the other channels
+                            net /TENTH_OPEN, part U2, pin U2.1
+                            related: net +3V3, net +12V, net GND, part R5
+                            voltage of +12V = 12 V (derived voltage from the net name)
+                            margin = 300 mV (derived ANA-26 default)
+                            fix: keep the signal within the switch's supply: a fault-protected switch, supplies that span the signal, or a clamp or divider before the switch
+```
 
 ### `ana-26_switch_supply`
 

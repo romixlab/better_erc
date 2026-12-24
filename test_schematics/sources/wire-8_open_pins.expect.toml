@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board wire-8_open_pins"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 
@@ -43,11 +47,7 @@ subjects = ["net /LONE", "pin R2.1"]
 
 [[finding]]
 check = "WIRE-14"
-subjects = ["net Net-(U1-GND-Pad1)", "part U1", "pin U1.1"]
-
-[[finding]]
-check = "WIRE-14"
-subjects = ["net Net-(U1-GND-Pad1)", "part U1", "pin U1.2"]
+subjects = ["net Net-(U1-GND-Pad1)", "part U1", "pin U1.1", "pin U1.2"]
 
 [[finding]]
 check = "WIRE-8"

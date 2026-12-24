@@ -111,6 +111,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `sink_current` | The highest current that the pin sinks with its low level still at 0.4 V or less, in amperes |
 | `current_max` | The absolute maximum of the pin's output current, in amperes, the lower of sink and source |
 | `current_source` | `false` if the datasheet says that the pin must not be used as a current source, such as for an LED |
+| `output` | How the pin drives its line: `"push_pull"` or `"open_drain"`. Give it where the symbol's pin type often says it wrong or not at all, such as an interrupt output that is push-pull |
 | `fault_output` | `true` for an output that tells of a fault of the part under a name that does not say so, such as `DIAG`. `false` for a pin whose name reads like a fault output and that is none |
 | `rf_dc` | What the datasheet says of DC at an RF pin: `"blocked"` if the part has the series capacitor inside, `"must_block"` if the pin needs one on the board, `"block_or_zero"` if it needs one or a line held at 0 V, `"supplied"` if the part takes its supply through the pin over a choke and needs a capacitor towards the next part |
 
@@ -137,7 +138,7 @@ When several pins set `rmii`, the part is in RMII mode if each of them is at its
 
 <!-- berc:from section part-database.md#variants -->
 
-A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
+A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
 
 <!-- berc:from-end -->
 

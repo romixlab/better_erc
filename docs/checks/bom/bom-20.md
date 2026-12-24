@@ -18,7 +18,7 @@
 
 **Example.** `Mpn2` of C1 set to `GRM155R60J105KE19D` after the last `berc parts refresh`: the rated voltage of the new candidate is never compared with the rail.
 
-**How to check.** Every MPN field (`Mpn1`, `MPN_2`, `Manufacturer_Part_Number`, ...) of each fitted part, against the snapshot's `[[part]]` entries by MPN as written. better_erc (`erc_checks/src/bom/bom_20.rs`) reports one finding per missing MPN on the parts carrying it. Without a snapshot the check does not run.
+**How to check.** Every MPN field (`Mpn1`, `MPN_2`, `Manufacturer_Part_Number`, ...) of each fitted part, against the snapshot's `[[part]]` entries by MPN as written. better_erc (`erc_checks/src/bom/bom_20.rs`) reports one finding for all missing MPNs of the same parts. Without a snapshot the check does not run.
 
 **Fix.** Run `berc parts refresh` and commit the new `parts.lock.toml` with the change.
 
@@ -43,6 +43,25 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: run `berc parts refresh` and commit parts.lock.toml
   warning    BOM-20 #1v8    MPN RC0402FR-071KL on R4 is not in the parts snapshot: its facts and footprint reviews are not checked
                             part R4
+                            fix: run `berc parts refresh` and commit parts.lock.toml
+```
+
+### `bom-20_second_sources`
+
+<div class="berc-sheet" markdown>
+![The test schematic bom-20_second_sources](../../assets/schematics/bom-20_second_sources.svg#only-light){ width="584" }
+![The test schematic bom-20_second_sources](../../assets/schematics/bom-20_second_sources-dark.svg#only-dark){ width="584" }
+</div>
+
+```text
+  warning    BOM-20 #8rn    MPNs CRCW040210K0FKED, ERJ-2RKF1002X and RC0402FR-0710KL on R1 are not in the parts snapshot: their facts and footprint reviews are not checked
+                            part R1
+                            fix: run `berc parts refresh` and commit parts.lock.toml
+  warning    BOM-20 #2kv    MPN ERJ-2RKF1001X on R2, R3 is not in the parts snapshot: its facts and footprint reviews are not checked
+                            part R2, part R3
+                            fix: run `berc parts refresh` and commit parts.lock.toml
+  warning    BOM-20 #yas    MPN RC0402FR-071KL on R2, R3, R4 is not in the parts snapshot: its facts and footprint reviews are not checked
+                            part R2, part R3, part R4
                             fix: run `berc parts refresh` and commit parts.lock.toml
 ```
 

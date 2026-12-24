@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board dec-3_stm32_vcap"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U2", "part U3", "part U4", "part U5", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 
@@ -14,11 +30,11 @@ subjects = ["part U1", "part U10", "part U2", "part U3", "part U4", "part U5", "
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +1V2"]
+subjects = ["net +1V2", "net /VCORE9"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3"]
+subjects = ["net +3V3", "net /VCAP8"]
 
 [[finding]]
 check = "DBG-4"
@@ -31,14 +47,6 @@ subjects = ["net /VCAP10A"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net /VCAP10B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /VCAP8"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /VCORE9"]
 
 [[finding]]
 check = "DBG-4"
@@ -67,10 +75,6 @@ subjects = ["net Net-(U7-VCAP_1)"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net Net-(U7-VCAP_2)"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U3-VCAP-Pad73)"]
 
 [[finding]]
 check = "DEC-1"
@@ -177,10 +181,6 @@ subjects = ["net Net-(U7-VCAP_1)"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net Net-(U7-VCAP_2)"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U3-VCAP-Pad73)"]
 
 [[finding]]
 check = "WIRE-8"

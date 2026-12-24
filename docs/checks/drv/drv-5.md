@@ -18,7 +18,7 @@
 
 **Example.** A BSS138 inverting an MCU reset output into an open-drain enable with a 100 kΩ pull-up: on the fast falling edge from the MCU the enable dips below ground and the downstream part sees an extra edge.
 
-**How to check.** N-channel FETs with source on a ground, a resistor from drain to a rail, gate on a net driven by a logic output with no series resistor, and the drain reaching an input: an IC pin that is not a power pin or an output, or a connector pin, on the drain or one resistor away. A drain with only a load to a rail (a bleed resistor, a switched load) has no input to disturb and is not reported.
+**How to check.** N-channel FETs with source on a ground, a resistor from drain to a rail, gate on a net driven by a logic output with no series resistor, and the drain reaching an input: an IC pin that is not a power pin or an output, or a connector pin, on the drain or one resistor away. A drain with only a load to a rail (a bleed resistor, a switched load) has no input to disturb and is not reported. Nor is a drain with 10 nF or more to ground, which the coupled charge moves by millivolts only.
 
 **Fix.** A gate series resistor (100 Ω to 1 kΩ) to slow the gate edge, a stronger pull-up, or a logic inverter.
 
@@ -48,6 +48,20 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a gate series resistor (100 Ω to 1 kΩ), a stronger pull-up, or a logic inverter
 ```
 
+### `drv-5_held_drain`
+
+<div class="berc-sheet" markdown>
+![The test schematic drv-5_held_drain](../../assets/schematics/drv-5_held_drain.svg#only-light){ width="2516" }
+![The test schematic drv-5_held_drain](../../assets/schematics/drv-5_held_drain-dark.svg#only-dark){ width="2516" }
+</div>
+
+```text
+  warning    DRV-5 #8mn     Q2 inverts with a pull-up on /BIAS_B, and its gate /OFF_B is driven straight by U1.3 (PA1): the gate edge couples through Cgd and drives the drain below ground
+                            net /OFF_B, part Q2
+                            related: net /BIAS_B, pin U1.3, pin U3.2
+                            fix: a gate series resistor (100 Ω to 1 kΩ), a stronger pull-up, or a logic inverter
+```
+
 ### `drv-5_inverter_gate_resistor`
 
 <div class="berc-sheet" markdown>
@@ -59,6 +73,20 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-5 #y3j     Q1 inverts with a pull-up on /EN_OUT, and its gate /RST_MCU is driven straight by U1.3 (PA0): the gate edge couples through Cgd and drives the drain below ground
                             net /RST_MCU, part Q1
                             related: net /EN_OUT, pin U1.3, pin U2.3
+                            fix: a gate series resistor (100 Ω to 1 kΩ), a stronger pull-up, or a logic inverter
+```
+
+### `drv-5_no_values`
+
+<div class="berc-sheet" markdown>
+![The test schematic drv-5_no_values](../../assets/schematics/drv-5_no_values.svg#only-light){ width="1326" }
+![The test schematic drv-5_no_values](../../assets/schematics/drv-5_no_values-dark.svg#only-dark){ width="1326" }
+</div>
+
+```text
+  warning    DRV-5 #j2b     Q1 inverts with a pull-up on /EN_LOW, and its gate /OFF is driven straight by U1.2 (PA0): the gate edge couples through Cgd and drives the drain below ground
+                            net /OFF, part Q1
+                            related: net /EN_LOW, pin U1.2, pin U2.2
                             fix: a gate series resistor (100 Ω to 1 kΩ), a stronger pull-up, or a logic inverter
 ```
 

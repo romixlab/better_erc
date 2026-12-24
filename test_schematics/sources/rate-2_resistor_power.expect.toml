@@ -50,11 +50,7 @@ subjects = ["net GND"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S1", "pin R3.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S2", "pin R3.2"]
+subjects = ["net /S1", "net /S2", "pin R3.1", "pin R3.2"]
 
 [[finding]]
 check = "WIRE-1"

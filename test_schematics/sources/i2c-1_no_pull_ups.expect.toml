@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board i2c-1_no_pull_ups"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U201"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U202", "part U203", "part U204"]
+
+[[finding]]
 check = "BOOT-1"
 subjects = ["pin U201.1"]
 
@@ -119,15 +127,11 @@ cause = "DBG-18"
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /I2C2_EN", "pin U201.7"]
+subjects = ["net /I2C2_EN", "net /I2C4_EN", "pin U201.6", "pin U201.7"]
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /I2C3_EN", "pin R205.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /I2C4_EN", "pin U201.6"]
 
 [[finding]]
 check = "WIRE-8"

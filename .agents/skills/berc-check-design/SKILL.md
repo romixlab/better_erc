@@ -133,7 +133,7 @@ The last line sums the run up:
 1 error, 7 warnings, 11 suggestions, 0 info, 0 candidates · checks: 160 ran, 14 not run, 458 planned · 3 ms
 ```
 
-Findings shown under their cause are not in the counts: the line says how many there are, as in `, 1 under their cause`. The exit code is 1 when any finding is an error by itself, and 0 otherwise. [Checks in CI](https://berc.vhrd.tech/ci/) shows how to change that threshold.
+Findings shown under their cause are not in the counts: the line says how many there are, as in `, 1 under their cause`. A drawing fault that a sheet has at several places is one finding with the places below it, and the line counts the others as `, 12 repeated on a sheet`. The exit code is 1 when any finding is an error by itself, and 0 otherwise. [Checks in CI](https://berc.vhrd.tech/ci/) shows how to change that threshold.
 
 <!-- berc:from-end -->
 
@@ -318,4 +318,4 @@ A waiver also stops applying after its `expires` day. A waiver that matches no f
 - [references/linked-boards.md](references/linked-boards.md): connectors, modules, and boards checked together
 - [references/part-files.md](references/part-files.md): a part's class, limits and pins stated in the project's `parts/` folder
 
-<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 CFG-13 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 TOOL-4 TOOL-5 TOOL-24 -->
+<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 CFG-13 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 RPT-32 TOOL-4 TOOL-5 TOOL-24 -->

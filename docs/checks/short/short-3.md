@@ -18,7 +18,9 @@
 
 **Example.** Two 0 Ω resistors bypass a TXS0102 level shifter as an assembly option and are DNP in every variant, but a BOM export that ignores variants lists them as fitted. Fitted, they short the shifter's A and B sides: a 1.8 V rail tied to 3.3 V MCU pins.
 
-**How to check.** For parts whose terminal sets are on the same pair of nets, count the ones fitted in the current variant; a 0 Ω, jumper or switch parallel to another fitted part is a finding.
+**How to check.** For parts whose terminal sets are on the same pair of nets, count the ones fitted in the current variant; a 0 Ω, jumper or switch parallel to another fitted part is a finding. A push button is left out: it shorts what it sits across only while it is pressed, as a reset button does with its capacitor. A button that conducts at rest is a finding: its symbol, value or description says push to open, normally closed, NC, latching or locking. So is a jumper across a button.
+
+Two fitted links from one net to two rails are a finding when the rails are two supplies: their stated voltages differ, or each has a source of its own, a supply behind a MOSFET switch included. Links from one supply to several nets, such as 0 Ω from `+3V3` to `VDDA` and to `VBAT`, are branches of it and select nothing.
 
 **Fix.** Mark the option DNP in every variant that does not use it, and generate BOMs from the variants, not from the base flags.
 
@@ -29,6 +31,38 @@
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only SHORT-3` reports on it.
+
+### `short-3_branches`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-3_branches](../../assets/schematics/short-3_branches.svg#only-light){ width="2589" }
+![The test schematic short-3_branches](../../assets/schematics/short-3_branches-dark.svg#only-dark){ width="2589" }
+</div>
+
+```text
+  error      SHORT-3 #hyb   JP1 (jumper) is fitted across SW2, which it shorts out (/BOOT to GND)
+                            net /BOOT, net GND, part JP1, part SW2
+                            fix: mark the option DNP in every variant that does not use it, and make BOMs from the variants
+  error      SHORT-3 #hqt   R1 and R2 are both fitted and join /VOUT_A and /VOUT_B through /VCORE_SEL
+                            net /VCORE_SEL, net /VOUT_A, net /VOUT_B, part R1, part R2
+                            fix: fit one of the two selector options per variant, mark the other DNP
+```
+
+### `short-3_closed_buttons`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-3_closed_buttons](../../assets/schematics/short-3_closed_buttons.svg#only-light){ width="2512" }
+![The test schematic short-3_closed_buttons](../../assets/schematics/short-3_closed_buttons-dark.svg#only-dark){ width="2512" }
+</div>
+
+```text
+  error      SHORT-3 #etn   SW2 (switch) is fitted across C2, which it shorts out (/BOOT to GND)
+                            net /BOOT, net GND, part C2, part SW2
+                            fix: mark the option DNP in every variant that does not use it, and make BOMs from the variants
+  error      SHORT-3 #24b   SW1 (switch) is fitted across C1, which it shorts out (/NRST to GND)
+                            net /NRST, net GND, part C1, part SW1
+                            fix: mark the option DNP in every variant that does not use it, and make BOMs from the variants
+```
 
 ### `short-3_fitted_options`
 
@@ -46,6 +80,32 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: mark the option DNP in every variant that does not use it, and make BOMs from the variants
 ```
 
-SHORT-3 also fires on the test schematics of other checks: `boot-11_late_straps`, `clk-6_reset_buttons`, `draw-56_whole_part`, `gnd-1_regulator_grounds`, `gnd-1_split_grounds`, `gnd-3_split_ground_joints`, `gnd-5_parts_across_barrier`, `io-18_button_debounce`, `io-7_button_pulls`, `lay-10_large_pad_paste`, `mux-4_reset_pin_as_gpio`, `rate-29_zero_ohm_current`, `short-4_low_resistance`.
+### `short-3_no_rails`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-3_no_rails](../../assets/schematics/short-3_no_rails.svg#only-light){ width="899" }
+![The test schematic short-3_no_rails](../../assets/schematics/short-3_no_rails-dark.svg#only-dark){ width="899" }
+</div>
+
+```text
+  error      SHORT-3 #ng2   R2 (0 Ω) is fitted across R1, which it shorts out (/FILT_IN to /FILT_OUT)
+                            net /FILT_IN, net /FILT_OUT, part R1, part R2
+                            fix: mark the option DNP in every variant that does not use it, and make BOMs from the variants
+```
+
+### `short-3_switched_supply`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-3_switched_supply](../../assets/schematics/short-3_switched_supply.svg#only-light){ width="2561" }
+![The test schematic short-3_switched_supply](../../assets/schematics/short-3_switched_supply-dark.svg#only-dark){ width="2561" }
+</div>
+
+```text
+  error      SHORT-3 #9z1   R1 and R2 are both fitted and join +5V_A and +5V_B through /VLOAD
+                            net +5V_A, net +5V_B, net /VLOAD, part R1, part R2
+                            fix: fit one of the two selector options per variant, mark the other DNP
+```
+
+SHORT-3 also fires on the test schematics of other checks: `draw-56_whole_part`, `gnd-1_regulator_grounds`, `gnd-1_split_grounds`, `gnd-3_split_ground_joints`, `gnd-5_parts_across_barrier`, `rate-29_zero_ohm_current`, `short-4_low_resistance`.
 
 <!-- berc:generated-end -->

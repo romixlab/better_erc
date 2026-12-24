@@ -75,6 +75,9 @@ pub struct Summary {
     /// Findings folded under the one that names their cause ([`crate::cause`]), out of the counts above
     #[serde(default)]
     pub folded: usize,
+    /// Findings folded under another of the same check on the same sheet, out of the counts above
+    #[serde(default)]
+    pub repeats: usize,
     pub candidates: usize,
     pub ran: usize,
     pub not_run: usize,
@@ -334,13 +337,18 @@ impl Report {
         } else {
             String::new()
         };
+        let repeats = if s.repeats > 0 {
+            format!(", {} repeated on a sheet", s.repeats)
+        } else {
+            String::new()
+        };
         let folded = if s.folded > 0 {
             format!(", {} under their cause", s.folded)
         } else {
             String::new()
         };
         format!(
-            "{}, {}, {}, {} info, {}{waived}{folded}{baseline} · checks: {} ran, {} not run, {} planned · {} ms",
+            "{}, {}, {}, {} info, {}{waived}{repeats}{folded}{baseline} · checks: {} ran, {} not run, {} planned · {} ms",
             plural(s.errors, "error"),
             plural(s.warnings, "warning"),
             plural(s.suggestions, "suggestion"),

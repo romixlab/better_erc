@@ -5,24 +5,32 @@ check = "BOM-14"
 subjects = ["board usb-8_cc_role"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J61"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_6"]
 
 [[finding]]
 check = "DBG-4"

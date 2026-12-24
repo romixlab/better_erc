@@ -65,6 +65,22 @@ check = "BOM-14"
 subjects = ["board ana-14_common_mode"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R2", "part R5", "part R6", "part R7", "part R9"]
 

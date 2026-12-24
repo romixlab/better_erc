@@ -5,26 +5,6 @@ check = "BOM-14"
 subjects = ["board draw-2_supply_direction"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +12V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V8"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net -5V"]
-
-[[finding]]
 check = "DRAW-16"
 subjects = ["sheet /"]
 

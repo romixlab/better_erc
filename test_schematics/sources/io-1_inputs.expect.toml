@@ -2,7 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board io-1_inputs"]
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "LIB-14"

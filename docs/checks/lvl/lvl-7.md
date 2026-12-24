@@ -18,7 +18,7 @@
 
 **Example.** A translator symbol with VCCA on `+1V8` and VCCB on `+3V3` whose signal pins are named `IO1` to `IO4`: `LVL-1` and `LVL-2` cannot tell which side each is on.
 
-**How to check.** Count distinct rails (`NET-5`) on the power pins of each part; with more than one and a signal pin whose supply is not known, report it, and report the level checks on its pins as not run (`DIAG-2`). The supply of a pin is known from the part data, or from its name on a part with VCCA and VCCB: `A1` follows VCCA and `B1` follows VCCB. Direction and enable pins are not asked. A part with an isolation barrier (an isolator, an isolated transceiver or gate driver) has a supply for each side by design, so it is reported only with more rails than sides: with VCC and VIO on its logic side next to the supply of its bus side. The sides are counted by its grounds, at least two.
+**How to check.** Count distinct rails (`NET-5`) on the power pins of each part; with more than one and a signal pin whose supply is not known, report it, and report the level checks on its pins as not run (`DIAG-2`). The supply of a pin is known from the part data, or from its name on a part with VCCA and VCCB: `A1` follows VCCA and `B1` follows VCCB. Direction and enable pins are not asked. Supplies that no digital line follows do not count: analog, PLL and reference supplies, the backup battery beside VDD, a regulator's input, a display's panel drive, a core supply beside one named for the I/O, and a rail the part makes itself. Such a rail does count when a supply named for the I/O is on it (`VCCIO`, `VDDIO`, `IOVDD`, `VIO`): a USB bridge's `VCCIO` on its own `3V3OUT`. A part with an isolation barrier (an isolator, an isolated transceiver or gate driver) has a supply for each side by design, so it is reported only with more rails than sides: with VCC and VIO on its logic side next to the supply of its bus side. The sides are counted by its grounds, at least two.
 
 **Fix.** Add bank data to the library part (a pin property, a units-per-bank symbol, or a pin file via `IMP-10`).
 
@@ -30,19 +30,25 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LVL-7` reports on it.
 
-### `lvl-7_several_rails`
+### `lvl-7_supplies_without_signals`
 
 <div class="berc-sheet" markdown>
-![The test schematic lvl-7_several_rails](../../assets/schematics/lvl-7_several_rails.svg#only-light){ width="2150" }
-![The test schematic lvl-7_several_rails](../../assets/schematics/lvl-7_several_rails-dark.svg#only-dark){ width="2150" }
+![The test schematic lvl-7_supplies_without_signals](../../assets/schematics/lvl-7_supplies_without_signals.svg#only-light){ width="1736" }
+![The test schematic lvl-7_supplies_without_signals](../../assets/schematics/lvl-7_supplies_without_signals-dark.svg#only-dark){ width="1736" }
 </div>
 
 ```text
-  warning    LVL-7 #fyv     U1 is supplied from 2 rails (+3V3, +3V3_A) and nothing says which supply its signal pins follow
-                            net +3V3, net +3V3_A, part U1
+  warning    LVL-7 #d71     U2 is supplied from 2 rails (+1V8, +3V3) and nothing says which supply its signal pins follow
+                            net +1V8, net +3V3, part U2
+                            fix: add bank data to the library part (a pin property, a unit per bank, or a pin file via IMP-10)
+  warning    LVL-7 #bg8     U4 is supplied from 2 rails (+1V8, +3V3) and nothing says which supply its signal pins follow
+                            net +1V8, net +3V3, part U4
+                            fix: add bank data to the library part (a pin property, a unit per bank, or a pin file via IMP-10)
+  warning    LVL-7 #gn5     U5 is supplied from 2 rails (+3V3_USB, +5V) and nothing says which supply its signal pins follow
+                            net +3V3_USB, net +5V, part U5
                             fix: add bank data to the library part (a pin property, a unit per bank, or a pin file via IMP-10)
 ```
 
-LVL-7 also fires on the test schematics of other checks: `clk-16_rtc_without_crystal`, `conn-1_bare_lines`, `conn-3_one_way_on_bus`, `conn-4_no_ground`, `conn-9_two_way_on_logic`, `dec-7_caps_per_sheet`, `drv-7_filter_inductors`, `hs-4_pair_asymmetry`, `i2c-14_push_pull_translator`, `i2c-18_isolated_segment`, `i2c-19_segment_pull_ups_off`, `i2c-22_several_masters`, `i2c-5_address_collision`, `i2c-7_segments`, `lib-13_units_disagree`, `lib-14_unplaced_units`, `lvl-3_dead_weight_translators`, `mem-1_sd_pull_ups`, `mem-6_emmc_supply_and_reset`, `name-11_negative_rail_names`, `pas-4_backup_leakage`, `rail-19_unfiltered_analog_supply`, `seq-8_reset_by_rc`, `ser-12_swapped_bus_lines`, `ser-13_can_termination_place`, `ser-14_can_split_termination`, `ser-15_can_mode_pins`, `ser-16_can_fd_data_rate`, `ser-17_logic_supply`, `ser-1_uart_not_crossed`, `ser-23_bus_ground`, `ser-25_termination_without_power`, `ser-3_can_termination_switch`, `short-2_name_collision`, `usb-1_no_rd`.
+LVL-7 also fires on the test schematics of other checks: `conn-1_bare_lines`, `conn-3_one_way_on_bus`, `conn-4_no_ground`, `conn-9_two_way_on_logic`, `dec-7_caps_per_sheet`, `hs-4_pair_asymmetry`, `i2c-14_push_pull_translator`, `i2c-18_internal_pull_ups`, `i2c-18_isolated_segment`, `i2c-18_weak_internal_pull_ups`, `i2c-19_segment_pull_ups_off`, `i2c-22_several_masters`, `i2c-5_address_collision`, `i2c-7_segments`, `io-16_outside_supply`, `lvl-3_dead_weight_translators`, `mem-1_sd_pull_ups`, `mem-6_emmc_supply_and_reset`, `name-11_negative_rail_names`, `pas-4_backup_leakage`, `pin-4_small_cells`, `ser-12_swapped_bus_lines`, `ser-13_can_termination_place`, `ser-14_can_split_termination`, `ser-15_can_mode_pins`, `ser-16_can_fd_data_rate`, `ser-17_logic_supply`, `ser-1_uart_not_crossed`, `ser-23_bus_ground`, `ser-25_termination_without_power`, `ser-3_can_termination_switch`, `short-2_name_collision`.
 
 <!-- berc:generated-end -->

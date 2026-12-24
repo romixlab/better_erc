@@ -9,6 +9,14 @@ check = "BOM-14"
 subjects = ["board conn-14_ffc_same_side"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
 check = "CONN-14"
 subjects = ["part J1"]
 

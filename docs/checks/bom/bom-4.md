@@ -18,7 +18,7 @@
 
 **Example.** Eight 10 kΩ pull-ups on a parallel bus next to an MCU: two Bourns CAT16-103J4LF arrays (4 isolated elements, 1206 size) replace them.
 
-**How to check.** Identical resistors whose one end goes to pins of the same part (or the same connector) and whose other end is shared (a rail) or free. better_erc (`erc_checks/src/bom/bom_4.rs`) looks at fitted two-pin resistors of one value and case whose one end is on signal pins of the same IC or connector (one resistor per net, not a supply net) and whose other ends share a net (pull-ups) or are all apart (series resistors). A group inside a bigger one is the bigger one's finding.
+**How to check.** Identical resistors whose one end goes to pins of the same part (or the same connector) and whose other end is shared (a rail) or free. better_erc (`erc_checks/src/bom/bom_4.rs`) looks at fitted two-pin resistors of one value and case whose one end is on signal pins of the same IC or connector (one resistor per net, not a supply net) and whose other ends share a net (pull-ups) or are all apart (series resistors). A group inside a bigger one is the bigger one's finding. All groups of one value and case are one finding that lists them.
 
 A group becomes a finding only when an array would really replace it, which takes three conditions:
 
@@ -89,6 +89,22 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   suggestion BOM-4 #6rv     4 × 10 kΩ 0402 (R1, R2, R3, R4) between U1 and /+3V3; placement not checked (no layout): 1 × 4-element 0402 array instead of 4 placements
                             net /+3V3, part R1, part R2, part R3, part R4
                             related: part U1
+                            min_group = 4 (derived BOM-4 default)
+                            spread_max = 10 mm (derived BOM-4 default)
+                            fix: 0402 isolated resistor arrays (Panasonic EXB class) where the routing allows; keep discrete parts where rework or precision matters
+```
+
+### `bom-4_two_groups`
+
+<div class="berc-sheet" markdown>
+![The test schematic bom-4_two_groups](../../assets/schematics/bom-4_two_groups.svg#only-light){ width="839" }
+![The test schematic bom-4_two_groups](../../assets/schematics/bom-4_two_groups-dark.svg#only-dark){ width="839" }
+</div>
+
+```text
+  suggestion BOM-4 #x2k     2 groups of 10 kΩ 0402 resistors could be arrays; placement not checked (no layout): 4 (R1, R2, R3, R4) between U1 and /+3V3: 1 × 4-element 0402 array; 4 (R5, R6, R7, R8) between U2 and /+3V3: 1 × 4-element 0402 array
+                            net /+3V3, part R1, part R2, part R3, part R4, part R5, part R6, part R7, part R8
+                            related: part U1, part U2
                             min_group = 4 (derived BOM-4 default)
                             spread_max = 10 mm (derived BOM-4 default)
                             fix: 0402 isolated resistor arrays (Panasonic EXB class) where the routing allows; keep discrete parts where rework or precision matters

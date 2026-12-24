@@ -9,16 +9,20 @@ check = "BOM-14"
 subjects = ["board usb-10_plug_rd"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part P1", "part P2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part P1"]
 
 [[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-4"

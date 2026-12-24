@@ -13,6 +13,7 @@ mod short_7;
 mod short_8;
 pub(crate) mod short_9;
 
+use crate::Ctx;
 use erc_model::{Board, EcadPinType, PartClass, PartId, PinId};
 
 /// The pins of a part whose name is one of `names` (any case)
@@ -23,6 +24,22 @@ pub(crate) fn pins_named(b: &Board, part: PartId, names: &[&str]) -> Vec<PinId> 
         .copied()
         .filter(|p| names.iter().any(|n| b.pin(*p).name.eq_ignore_ascii_case(n)))
         .collect()
+}
+
+/// What the drawing says a part is, in lower case: its symbol's name, its value, and the description and keywords
+pub(crate) fn described(cx: &Ctx, part: PartId) -> String {
+    let b = cx.board();
+    let p = b.part(part);
+    let symbol = p.symbol.map(|s| &b.symbols[s.index()]);
+    [
+        p.lib_id.as_str(),
+        cx.view().field(part, "Value").unwrap_or(""),
+        cx.view().field(part, "Description").unwrap_or(""),
+        symbol.map_or("", |s| s.description.as_str()),
+        symbol.map_or("", |s| s.keywords.as_str()),
+    ]
+    .join(" ; ")
+    .to_lowercase()
 }
 
 /// A part with two terminals that only passes current between them (R, C, L, ferrite, diode, fuse)

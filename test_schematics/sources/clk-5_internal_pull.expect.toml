@@ -2,7 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board clk-5_internal_pull"]
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
 
 [[finding]]
 check = "CLK-5"
@@ -21,17 +25,8 @@ check = "DBG-3"
 subjects = ["part U1", "part U2"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
 check = "IO-1"
 subjects = ["net /NRST_FIX", "pin U2.1"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /NRST_G0", "pin U1.1"]
 cause = "WIRE-1"
 
 [[finding]]

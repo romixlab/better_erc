@@ -18,7 +18,7 @@
 
 **Example.** An ESP32 module's EN pin routed to a header for an auto-reset circuit and nothing else: without the programmer attached, the module resets when the cable next to it moves.
 
-**How to check.** Reset-role pins (`IMP-1` names, part data `NET-7`) with no resistor to a rail; with a known internal pull-up, downgrade to a note. A net with a pin the known-parts table gives a permanent internal pull-up (`erc_analysis/src/internal_pull.rs`: STM32G0B1 and G0C1 NRST, 25-55 kΩ, DS13560 rev 6 Table 60) is not reported; the same pin on a part not in the table still is. Test schematic `clk-5_internal_pull` (U1, U2). A fitted pull-down on a line that a controller also has a pin on is not reported: it holds the part in reset on purpose until the firmware releases it (`IO-13`, `ETH-12`).
+**How to check.** Reset-role pins (`IMP-1` names, part data `NET-7`) with no resistor to a rail; with a known internal pull-up, downgrade to a note. A net pulled up inside a part on it is not reported: by part data, or by the known-parts table (`erc_analysis/src/internal_pull.rs`, with the document and page of each entry): NRST of the STM32G0B1, G0C1, H723 to H735, H742, H743 and H753. The same pin on a part not in the table still is. Test schematics `clk-5_internal_pull` and `clk-5_known_parts`. A fitted pull-down on a line that a controller also has a pin on is not reported: it holds the part in reset on purpose until the firmware releases it (`IO-13`, `ETH-12`). A pin that shares its name with a reset but does another job is left out: `RUN` of a converter, which enables it (`ITH/RUN`), and a flash's `HOLD/RESET/IO3` that goes to a controller as a data line. It is one only when the flash's IO2 goes to the same controller; with IO2 (`WP`) elsewhere, a spare pin of the controller drives the reset, and the check judges it.
 
 **Fix.** 10 kΩ pull-up to the part's IO rail (with `CLK-7`'s capacitor).
 
@@ -43,6 +43,38 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
 ```
 
+### `clk-5_known_parts`
+
+<div class="berc-sheet" markdown>
+![The test schematic clk-5_known_parts](../../assets/schematics/clk-5_known_parts.svg#only-light){ width="951" }
+![The test schematic clk-5_known_parts](../../assets/schematics/clk-5_known_parts-dark.svg#only-dark){ width="951" }
+</div>
+
+```text
+  warning    CLK-5 #sgx     U3.1 (NRST) on /NRST_X: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset
+                            net /NRST_X, pin U3.1
+                            fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
+```
+
+### `clk-5_other_functions`
+
+<div class="berc-sheet" markdown>
+![The test schematic clk-5_other_functions](../../assets/schematics/clk-5_other_functions.svg#only-light){ width="1720" }
+![The test schematic clk-5_other_functions](../../assets/schematics/clk-5_other_functions-dark.svg#only-dark){ width="1720" }
+</div>
+
+```text
+  warning    CLK-5 #637     U4.5 (~{HOLD}/~{RESET}/IO_{3}) on /FLASH_HOLD: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset
+                            net /FLASH_HOLD, pin U4.5
+                            fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
+  warning    CLK-5 #f3n     U3.5 (~{RESET}) on /FLASH_RST: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset
+                            net /FLASH_RST, pin U3.5
+                            fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
+  warning    CLK-5 #mds     U6.5 (~{HOLD}/~{RESET}/IO_{3}) on /SPI_HOLD: an active-low reset with no pull-up; only an internal pull (if the part has one) holds it out of reset
+                            net /SPI_HOLD, pin U6.5
+                            fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
+```
+
 ### `clk-5_reset_pull_ups`
 
 <div class="berc-sheet" markdown>
@@ -59,6 +91,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)
 ```
 
-CLK-5 also fires on the test schematics of other checks: `bkf-9_driven_while_off`, `boot-11_late_straps`, `boot-1_floating_boot_pin`, `boot-3_wrong_boot_level`, `boot-4_ignored_boot_pin`, `boot-5_no_bootloader_entry`, `boot-9_loaded_straps`, `clk-17_watchdog_wired_hard`, `conn-15_debug_pinouts`, `conn-18_supply_next_to_ground`, `conn-19_high_voltage_next_to_logic`, `dbg-17_swd_without_reset`, `dbg-20_stuck_bus`, `i2c-10_non_equal_pull_ups`, `i2c-1_bus_names`, `i2c-1_no_pull_ups`, `i2c-2_multiple_pull_ups`, `i2c-7_segments`, `i2c-9_non_standard_pull_ups`, `io-13_pulled_into_reset`, `leak-3_spare_pins`, `mem-4_flash_control_pins`, `mem-6_emmc_supply_and_reset`, `mux-4_reset_pin_as_gpio`, `pas-27_array_neighbours`, `test-6_bring_up_nets`.
+CLK-5 also fires on the test schematics of other checks: `bkf-9_driven_while_off`, `boot-3_wrong_boot_level`, `boot-5_no_bootloader_entry`, `clk-17_watchdog_wired_hard`, `conn-15_debug_pinouts`, `conn-18_supply_next_to_ground`, `conn-19_high_voltage_next_to_logic`, `dbg-17_swd_without_reset`, `dbg-20_stuck_bus`, `i2c-10_non_equal_pull_ups`, `i2c-1_bus_names`, `i2c-1_no_pull_ups`, `i2c-2_multiple_pull_ups`, `i2c-7_segments`, `i2c-9_non_standard_pull_ups`, `io-13_pulled_into_reset`, `mem-4_flash_control_pins`, `mem-6_emmc_supply_and_reset`, `pas-27_array_neighbours`, `test-6_bring_up_nets`.
 
 <!-- berc:generated-end -->

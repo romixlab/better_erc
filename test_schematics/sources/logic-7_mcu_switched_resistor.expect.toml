@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board logic-7_mcu_switched_resistor"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part E1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /CC2", "pin J2.1", "pin U1.6"]
 

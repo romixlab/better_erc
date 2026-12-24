@@ -2,7 +2,23 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lvl-7_several_rails"]
+subjects = ["part FB1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
 
 [[finding]]
 check = "DBG-3"
@@ -14,11 +30,7 @@ subjects = ["net +1V8"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_A"]
+subjects = ["net +3V3", "net +3V3_A"]
 
 [[finding]]
 check = "DBG-4"
@@ -48,10 +60,6 @@ subjects = ["net +3V3", "net +3V3_A", "part FB1"]
 check = "LVL-2"
 subjects = ["net /SDA_A", "part U1", "part U2"]
 confidence = "estimate"
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +3V3_A", "part U1"]
 
 [[finding]]
 check = "NAME-13"

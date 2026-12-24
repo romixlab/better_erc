@@ -1,0 +1,39 @@
+# What better_erc finds on bom-6_open_values.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board bom-6_open_values"]
+
+[[finding]]
+check = "BOM-5"
+subjects = ["part R4", "part R5"]
+
+[[finding]]
+check = "BOM-6"
+subjects = ["part R1", "part R2"]
+also = ["BOM-5"]
+
+[[finding]]
+check = "BOM-6"
+subjects = ["part R3", "part R7"]
+also = ["BOM-5"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R1", "pin R1.1", "pin R1.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R2", "pin R2.1", "pin R2.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R3", "pin R3.1", "pin R3.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R6", "pin R6.1", "pin R6.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R7", "pin R7.1", "pin R7.2"]

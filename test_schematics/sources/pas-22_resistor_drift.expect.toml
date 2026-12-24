@@ -9,6 +9,22 @@ check = "BOM-14"
 subjects = ["board pas-22_resistor_drift"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U6"]
 

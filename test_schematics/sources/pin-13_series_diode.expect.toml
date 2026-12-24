@@ -9,6 +9,30 @@ check = "BOM-14"
 subjects = ["board pin-13_series_diode"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D3", "part D4", "part D5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R2"]
 
@@ -39,26 +63,6 @@ subjects = ["net +12V_F"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +24V_F"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_A"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_D"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_E"]
 
 [[finding]]
 check = "DBG-4"

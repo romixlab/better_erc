@@ -2,7 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board name-9_io_order"]
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-3"

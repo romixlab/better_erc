@@ -269,7 +269,7 @@ pub fn known(word: &str, low: bool) -> Option<PinUse> {
         "COMP" | "VCOMP" | "ITH" => PinUse::Compensation,
         "BST" | "BTST" | "CBOOT" | "RBOOT" => PinUse::Bootstrap,
         "VCAP" | "INTVCC" | "REGOUT" | "VREGOUT" | "CRFILT" | "PLLFILT" | "REGCAP" | "DCAP"
-        | "VDDCR" => PinUse::InternalSupply,
+        | "VDDCR" | "VCOMH" => PinUse::InternalSupply,
         "REF" | "VREF" | "VREFP" | "VREFN" | "AREF" | "REFIN" | "REFOUT" | "VREF+" | "VREF-" => {
             PinUse::Reference
         }

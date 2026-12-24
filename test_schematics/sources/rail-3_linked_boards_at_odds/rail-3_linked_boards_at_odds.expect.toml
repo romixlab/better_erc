@@ -10,7 +10,15 @@ subjects = ["board pump"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board rail-3_linked_boards_at_odds"]
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
 
 [[finding]]
 check = "CONN-13"

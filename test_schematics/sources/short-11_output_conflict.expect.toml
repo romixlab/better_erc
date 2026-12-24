@@ -2,7 +2,15 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board short-11_output_conflict"]
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1"]
 
 [[finding]]
 check = "DBG-3"

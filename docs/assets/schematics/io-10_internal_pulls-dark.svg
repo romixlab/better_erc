@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="169.46mm" height="20.38mm" viewBox="1620 2357 16946 2038" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#E8C452;stroke-width:15.24}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:#ECECEC;text-anchor:middle}.e{fill:#D0D0D0;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_1</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_2</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="c">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">Pin_3</text>
+<text x="-110" y="-36" class="c">3</text>
+</g>
+</g>
+<g id="d">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">HPD_B</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="e">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VCC</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="f">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">SWCLK</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M16256 3810h-254M11684 3556h-254m-8890 0h-254m4826 0h-254m254 0h-254m-4318 0h-254m13970 254h-254M11684 3556h-254"/>
+<use href="#a" x="16256" y="3048"/>
+<use href="#b" x="16256" y="3302"/>
+<use href="#c" x="16256" y="3556"/>
+<use href="#d" x="11684" y="3048"/>
+<use href="#e" x="11684" y="3302"/>
+<use href="#d" x="2540" y="3048"/>
+<use href="#e" x="2540" y="3302"/>
+<use href="#f" x="7112" y="3048"/>
+<use href="#e" x="7112" y="3302"/>
+<use href="#f" x="7112" y="3048"/>
+<use href="#e" x="7112" y="3302"/>
+<use href="#d" x="2540" y="3048"/>
+<use href="#e" x="2540" y="3302"/>
+<use href="#a" x="16256" y="3048"/>
+<use href="#b" x="16256" y="3302"/>
+<use href="#c" x="16256" y="3556"/>
+<use href="#d" x="11684" y="3048"/>
+<use href="#e" x="11684" y="3302"/>
+<g transform="scale(1.15 1)">
+<text x="14180" y="3874" class="b">Pin_4</text>
+<text x="14025" y="3774" class="c">4</text>
+<text x="14903" y="2985" class="d">J1</text>
+<text x="15310" y="3239" class="e">Conn_01x04</text>
+<text x="10557" y="3492" class="d">#PWR006</text>
+<text x="10338" y="3747" class="e">GND</text>
+<text x="10204" y="3620" class="b">GND</text>
+<text x="10050" y="3520" class="c">3</text>
+<text x="10943" y="2985" class="d">U3</text>
+<text x="11531" y="3239" class="e">HDMI_Companion</text>
+<text x="10557" y="3239" class="d">#PWR005</text>
+<text x="10390" y="3492" class="e">+3V3</text>
+<text x="14532" y="3747" class="d">#PWR007</text>
+<text x="14314" y="4001" class="e">GND</text>
+<text x="6581" y="3492" class="d">#PWR004</text>
+<text x="6363" y="3747" class="e">GND</text>
+<text x="2605" y="3239" class="d">#PWR001</text>
+<text x="2439" y="3492" class="e">+3V3</text>
+<text x="2253" y="3620" class="b">GND</text>
+<text x="2098" y="3520" class="c">3</text>
+<text x="2991" y="2985" class="d">U1</text>
+<text x="3467" y="3239" class="e">TPD12S016PW</text>
+<text x="6581" y="3239" class="d">#PWR003</text>
+<text x="6415" y="3492" class="e">+3V3</text>
+<text x="6229" y="3620" class="b">GND</text>
+<text x="6074" y="3520" class="c">3</text>
+<text x="6967" y="2985" class="d">U2</text>
+<text x="7233" y="3239" class="e">RP2350B</text>
+<text x="2605" y="3492" class="d">#PWR002</text>
+<text x="2387" y="3747" class="e">GND</text>
+<text x="5963" y="3077" class="d">DEBUG_CLK</text>
+<text x="13915" y="3077" class="d">HPD_A</text>
+<text x="13915" y="3331" class="d">DEBUG_CLK</text>
+<text x="13915" y="3585" class="d">HPD_X</text>
+<text x="9939" y="3077" class="d">HPD_X</text>
+<text x="1988" y="3077" class="d">HPD_A</text>
+<text x="2605" y="3492" class="d">#PWR002</text>
+<text x="2387" y="3747" class="e">GND</text>
+<text x="6967" y="2985" class="d">U2</text>
+<text x="7233" y="3239" class="e">RP2350B</text>
+<text x="6229" y="3620" class="b">GND</text>
+<text x="6074" y="3520" class="c">3</text>
+<text x="6581" y="3239" class="d">#PWR003</text>
+<text x="6415" y="3492" class="e">+3V3</text>
+<text x="2991" y="2985" class="d">U1</text>
+<text x="3467" y="3239" class="e">TPD12S016PW</text>
+<text x="2253" y="3620" class="b">GND</text>
+<text x="2098" y="3520" class="c">3</text>
+<text x="2605" y="3239" class="d">#PWR001</text>
+<text x="2439" y="3492" class="e">+3V3</text>
+<text x="6581" y="3492" class="d">#PWR004</text>
+<text x="6363" y="3747" class="e">GND</text>
+<text x="14903" y="2985" class="d">J1</text>
+<text x="15310" y="3239" class="e">Conn_01x04</text>
+<text x="14180" y="3874" class="b">Pin_4</text>
+<text x="14025" y="3774" class="c">4</text>
+<text x="14532" y="3747" class="d">#PWR007</text>
+<text x="14314" y="4001" class="e">GND</text>
+<text x="10557" y="3239" class="d">#PWR005</text>
+<text x="10390" y="3492" class="e">+3V3</text>
+<text x="10943" y="2985" class="d">U3</text>
+<text x="11531" y="3239" class="e">HDMI_Companion</text>
+<text x="10204" y="3620" class="b">GND</text>
+<text x="10050" y="3520" class="c">3</text>
+<text x="10557" y="3492" class="d">#PWR006</text>
+<text x="10338" y="3747" class="e">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-3048" y="11494" class="b">GND</text>
+<text x="-3092" y="11394" class="c">1</text>
+<text x="-2827" y="11494" class="b">+3V3</text>
+<text x="-2871" y="11394" class="c">1</text>
+<text x="-3269" y="16066" class="b">GND</text>
+<text x="-3313" y="15966" class="c">1</text>
+<text x="-3048" y="6922" class="b">GND</text>
+<text x="-3092" y="6822" class="c">1</text>
+<text x="-2827" y="2350" class="b">+3V3</text>
+<text x="-2871" y="2250" class="c">1</text>
+<text x="-2827" y="6922" class="b">+3V3</text>
+<text x="-2871" y="6822" class="c">1</text>
+<text x="-3048" y="2350" class="b">GND</text>
+<text x="-3092" y="2250" class="c">1</text>
+<text x="-3048" y="2350" class="b">GND</text>
+<text x="-3092" y="2250" class="c">1</text>
+<text x="-2827" y="6922" class="b">+3V3</text>
+<text x="-2871" y="6822" class="c">1</text>
+<text x="-2827" y="2350" class="b">+3V3</text>
+<text x="-2871" y="2250" class="c">1</text>
+<text x="-3048" y="6922" class="b">GND</text>
+<text x="-3092" y="6822" class="c">1</text>
+<text x="-3269" y="16066" class="b">GND</text>
+<text x="-3313" y="15966" class="c">1</text>
+<text x="-2827" y="11494" class="b">+3V3</text>
+<text x="-2871" y="11394" class="c">1</text>
+<text x="-3048" y="11494" class="b">GND</text>
+<text x="-3092" y="11394" class="c">1</text>
+</g>
+</svg>

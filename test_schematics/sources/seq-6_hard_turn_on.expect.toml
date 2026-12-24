@@ -2,19 +2,27 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C1", "part C11", "part C13", "part C14", "part C15", "part C16", "part C4", "part C5", "part C6"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C11", "part C12", "part C13", "part C14", "part C15", "part C16"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C12", "part C21", "part C22", "part C23", "part C24", "part C25"]
+subjects = ["part C1", "part C11", "part C12", "part C13", "part C14", "part C15", "part C16", "part C21", "part C22", "part C23", "part C24", "part C25", "part C4", "part C5", "part C6"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board seq-6_hard_turn_on"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4", "part Q5", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q11", "part Q12", "part Q13", "part Q14", "part Q15", "part Q16"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
 
 [[finding]]
 check = "DBG-4"

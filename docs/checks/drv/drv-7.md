@@ -18,7 +18,7 @@
 
 **Example.** A 48 V motor half bridge built with 60 V FETs: a switch-node overshoot of 15-20 V at turn-off, ringing at around 100 MHz, already takes the FETs into avalanche. A snubber sized from the measured ring (AN11160: a capacitor of 1-2 times the node's parasitic capacitance, then the resistor tuned for the lowest peak) damps it to a single overshoot, provided the footprint is there.
 
-**How to check.** Switching nodes (`NET-6`) without a series RC to ground or to the opposite rail. A converter's switching node is the net between its switch pin (`SW`, `LX`, `PH`) and an inductor. A supply or signal pin behind a filter inductor or choke (`VPHY`, `CANH`) is none.
+**How to check.** Switching nodes (`NET-6`) without a series RC to ground or to the opposite rail. A converter's switching node is the net between its switch pin (`SW`, `LX`, `PH`) and an inductor. A supply or signal pin behind a filter inductor or choke (`VPHY`, `CANH`) is none. A node with MOSFETs outside the controller, or with a catch or output diode to ground or a rail, is a warning. A converter with its switches inside keeps that loop within its package, so a missing footprint is a suggestion there. The core converter of an MCU (`VLXSMPS`) is left out.
 
 **Fix.** Place a snubber footprint at each low-side FET (or across the high side); size it from the measured ring frequency (AN11160).
 
@@ -38,7 +38,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  warning    DRV-7 #etg     switching node /SW of U3 has no RC snubber to ground or a rail, not even a footprint
+  suggestion DRV-7 #etg     switching node /SW of U3 has no RC snubber to ground or a rail, not even a footprint
                             net /SW, part U3
                             fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
 ```
@@ -54,8 +54,27 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-7 #ssa     switching node /PHASE_A of Q1 and Q2 has no RC snubber to ground or a rail, not even a footprint
                             net /PHASE_A, part Q1, part Q2
                             fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
-  warning    DRV-7 #eet     switching node /SW1 of U1 has no RC snubber to ground or a rail, not even a footprint
+  suggestion DRV-7 #eet     switching node /SW1 of U1 has no RC snubber to ground or a rail, not even a footprint
                             net /SW1, part U1
+                            fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
+```
+
+### `drv-7_integrated_switches`
+
+<div class="berc-sheet" markdown>
+![The test schematic drv-7_integrated_switches](../../assets/schematics/drv-7_integrated_switches.svg#only-light){ width="2570" }
+![The test schematic drv-7_integrated_switches](../../assets/schematics/drv-7_integrated_switches-dark.svg#only-dark){ width="2570" }
+</div>
+
+```text
+  warning    DRV-7 #bk1     switching node /SW_BIG of Q1, Q2 and U2 has no RC snubber to ground or a rail, not even a footprint
+                            net /SW_BIG, part Q1, part Q2, part U2
+                            fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
+  warning    DRV-7 #36m     switching node /SW_DIODE of U4 has no RC snubber to ground or a rail, not even a footprint
+                            net /SW_DIODE, part U4
+                            fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
+  suggestion DRV-7 #9cb     switching node /SW_SMALL of U1 has no RC snubber to ground or a rail, not even a footprint
+                            net /SW_SMALL, part U1
                             fix: place a series RC footprint from the node to ground (across the low side); size it from the measured ring frequency (AN11160)
 ```
 

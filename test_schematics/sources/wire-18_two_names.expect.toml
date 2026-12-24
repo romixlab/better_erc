@@ -5,14 +5,6 @@ check = "BOM-14"
 subjects = ["board wire-18_two_names"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +12V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
 check = "LEAK-1"
 subjects = ["net +3V3", "part R3", "part R4", "part R5"]
 

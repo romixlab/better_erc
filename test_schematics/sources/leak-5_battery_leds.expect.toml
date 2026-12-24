@@ -13,12 +13,48 @@ check = "BOM-14"
 subjects = ["board leak-5_battery_leds"]
 
 [[finding]]
-check = "BOM-8"
-subjects = ["net +BATT", "net GND", "part D9"]
+check = "BOM-14"
+subjects = ["part BT1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +2V5"]
+check = "BOM-14"
+subjects = ["part BT10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D5", "part D6", "part D8", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "BOM-8"
+subjects = ["net +BATT", "net GND", "part D9"]
 
 [[finding]]
 check = "DEC-1"

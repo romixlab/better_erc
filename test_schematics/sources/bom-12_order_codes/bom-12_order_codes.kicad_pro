@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "filename": "bom-12_order_codes.kicad_pro",
+    "version": 1
+  },
+  "text_variables": {
+    "DEFAULT_C_DIELECTRIC": "X5R",
+    "DEFAULT_C_PACKAGE": "0402"
+  }
+}

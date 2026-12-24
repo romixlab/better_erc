@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board ser-5_incomplete_buses"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U7"]
+
+[[finding]]
 check = "CLK-7"
 subjects = ["net /FLASH_HOLD", "pin U5.7"]
 
@@ -162,15 +178,7 @@ cause = "DBG-18"
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /QSPI_IO2", "pin U1.17"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /QSPI_IO3", "pin U1.18"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /SPI_MISO", "pin U1.13"]
+subjects = ["net /QSPI_IO2", "net /QSPI_IO3", "net /SPI_MISO", "pin U1.13", "pin U1.17", "pin U1.18"]
 
 [[finding]]
 check = "WIRE-1"

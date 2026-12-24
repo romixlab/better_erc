@@ -5,16 +5,32 @@ check = "BOM-14"
 subjects = ["board rate-4_mosfet_vds"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q10", "part Q5", "part Q6", "part Q8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q3", "part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q7", "part Q9"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +12V"]
 
 [[finding]]
 check = "DBG-4"
 subjects = ["net +24V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +28V"]
 
 [[finding]]
 check = "DBG-4"

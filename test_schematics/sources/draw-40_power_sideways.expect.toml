@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board draw-40_power_sideways"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
 

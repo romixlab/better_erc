@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board drv-20_on_resistance"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K1", "part K2", "part K3", "part K4", "part K5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q3", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2", "part Q7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

@@ -2,15 +2,15 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C1", "part C3"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C1", "part C4"]
+subjects = ["part C1", "part C3", "part C4"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board seq-5_bleeder"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
 
 [[finding]]
 check = "DBG-4"

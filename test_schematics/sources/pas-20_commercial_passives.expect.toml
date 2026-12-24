@@ -6,11 +6,7 @@ subjects = ["part C4"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
+subjects = ["part J1", "part J2"]
 
 [[finding]]
 check = "CONN-4"
@@ -38,8 +34,4 @@ subjects = ["net GND"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /N3", "pin J2.3"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /N4", "pin J2.4"]
+subjects = ["net /N3", "net /N4", "pin J2.3", "pin J2.4"]

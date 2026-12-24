@@ -6,71 +6,15 @@ subjects = ["part R1", "part R10", "part R11", "part R2", "part R3", "part R5", 
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
+subjects = ["board rate-23_optocoupler_drive"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J5"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part Q1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R10"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R9"]
 
 [[finding]]
 check = "CONN-4"
@@ -103,26 +47,6 @@ subjects = ["net /DRV6", "part Q1"]
 [[finding]]
 check = "LIB-1"
 subjects = ["part U1"]
-
-[[finding]]
-check = "LIB-15"
-subjects = ["part U2"]
-
-[[finding]]
-check = "LIB-15"
-subjects = ["part U3"]
-
-[[finding]]
-check = "LIB-15"
-subjects = ["part U6"]
-
-[[finding]]
-check = "LIB-15"
-subjects = ["part U7"]
-
-[[finding]]
-check = "LIB-15"
-subjects = ["part U8"]
 
 [[finding]]
 check = "PIN-4"

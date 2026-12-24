@@ -52,6 +52,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:b895f58c28b6de78
 ```
 
-BAT-3 also fires on the test schematics of other checks: `bat-6_low_lockout`.
+BAT-3 also fires on the test schematics of other checks: `bat-6_low_lockout`, `pin-4_main_cells`.
 
 <!-- berc:generated-end -->

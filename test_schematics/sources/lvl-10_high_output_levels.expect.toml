@@ -2,19 +2,43 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part R1", "part R3"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R1", "part R5", "part R6"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R2", "part R3"]
+subjects = ["part R1", "part R2", "part R3", "part R5", "part R6"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board lvl-10_high_output_levels"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U15", "part U17", "part U3", "part U4", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U12", "part U14", "part U16", "part U18", "part U2", "part U6", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U13"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U19", "part U21", "part U23", "part U25"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20", "part U22", "part U24", "part U26"]
 
 [[finding]]
 check = "DBG-10"

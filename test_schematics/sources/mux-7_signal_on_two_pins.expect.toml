@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board mux-7_signal_on_two_pins"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11", "part U15"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12", "part U13", "part U14", "part U16"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U5"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /FAN1", "pin J2.1", "pin U4.30"]
 
@@ -69,10 +89,6 @@ check = "DBG-4"
 subjects = ["net /+3V3"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net /VBUS"]
-
-[[finding]]
 check = "DEC-1"
 subjects = ["net /+3V3"]
 
@@ -95,10 +111,6 @@ subjects = ["net /MAIN_RXD", "net /SPARE_RXD", "part U2"]
 [[finding]]
 check = "MUX-7"
 subjects = ["net /MAIN_TXD", "net /SPARE_TXD", "part U2"]
-
-[[finding]]
-check = "NAME-2"
-subjects = ["net /USB_D+", "net /USB_D-"]
 
 [[finding]]
 check = "NAME-4"
@@ -167,35 +179,19 @@ subjects = ["net /VBUS"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN3_H", "pin U14.7"]
+subjects = ["net /CAN3_H", "net /CAN3_L", "pin U14.6", "pin U14.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN3_L", "pin U14.6"]
+subjects = ["net /CAN5_H", "net /CAN5_L", "pin U16.6", "pin U16.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN5_H", "pin U16.7"]
+subjects = ["net /CANA_H", "net /CANA_L", "pin U12.6", "pin U12.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN5_L", "pin U16.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CANA_H", "pin U12.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CANA_L", "pin U12.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CANB_H", "pin U13.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CANB_L", "pin U13.6"]
+subjects = ["net /CANB_H", "net /CANB_L", "pin U13.6", "pin U13.7"]
 
 [[finding]]
 check = "WIRE-1"

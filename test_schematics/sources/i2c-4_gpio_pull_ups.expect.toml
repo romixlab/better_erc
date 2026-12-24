@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board i2c-4_gpio_pull_ups"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /I2C_SCL", "net /I2C_SDA"]
 

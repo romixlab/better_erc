@@ -9,6 +9,22 @@ check = "BOM-14"
 subjects = ["board i2c-17_address_straps"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U5", "part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

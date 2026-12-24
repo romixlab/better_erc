@@ -9,6 +9,18 @@ check = "BOM-14"
 subjects = ["board drv-7_half_bridge_snubber"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J2"]
 
@@ -26,11 +38,7 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +12V", "part U1"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +12V", "part U2"]
+subjects = ["net +12V", "part U1", "part U2"]
 
 [[finding]]
 check = "DRV-7"

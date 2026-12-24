@@ -5,6 +5,46 @@ check = "BOM-14"
 subjects = ["board dbg-9_switch_bypass"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U3", "part U4", "part U6", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U2", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U13"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U14"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U15"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

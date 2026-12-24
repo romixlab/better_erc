@@ -9,6 +9,22 @@ check = "BOM-14"
 subjects = ["board lvl-2_low_output_levels"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U13", "part U3", "part U5", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U12", "part U14", "part U2", "part U4", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

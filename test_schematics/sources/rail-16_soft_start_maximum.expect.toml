@@ -9,20 +9,12 @@ check = "BOM-14"
 subjects = ["board rail-16_soft_start_maximum"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT2"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT3"]
 
 [[finding]]
 check = "DEC-1"

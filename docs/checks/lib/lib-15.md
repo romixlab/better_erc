@@ -12,7 +12,7 @@
 
 **Looks at.** Pin types per symbol, part class.
 
-**What it catches.** An active part (IC, oscillator, module) whose symbol has no pin typed power input or power output, and no pin whose name says power or ground.
+**What it catches.** An active part (IC, oscillator, module) whose symbol has no pin typed power input or power output, and no pin whose name says power or ground. An optocoupler or photorelay of four pins has no supply (two pins are the LED, two the output) and passes. One with a logic output does not, also when its symbol draws only four pins: a pin typed input, output or tri-state, or a placed footprint with more than four pads, tells it.
 
 **Why it matters.** Without power pins in the netlist, the part has no supply as far as any tool knows. Every power check (rail present, voltage in range `RATE-11`, decoupling, power states) skips it, and if the symbol simply forgot the pins, the part has no supply on the board either. Old symbol libraries and some vendors' symbols hide power pins and connect them implicitly by name, which works until a project's ground is called `GNDD` instead of `GND`.
 
@@ -30,6 +30,20 @@
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only LIB-15` reports on it.
 
+### `lib-15_coupler_pads`
+
+<div class="berc-sheet" markdown>
+![The test schematic lib-15_coupler_pads](../../assets/schematics/lib-15_coupler_pads.svg#only-light){ width="699" }
+![The test schematic lib-15_coupler_pads](../../assets/schematics/lib-15_coupler_pads-dark.svg#only-dark){ width="699" }
+</div>
+
+```text
+  warning    LIB-15 #j26    U2 (Isolator:OPTO_PLAIN, isolator): the symbol has no power pins, so no check sees its supply
+                            part U2
+                            class = isolator (derived class from the library symbol)
+                            fix: draw the power pins, visible, in the symbol (or in a power unit, KLC S3.8)
+```
+
 ### `lib-15_no_power_pins`
 
 <div class="berc-sheet" markdown>
@@ -42,8 +56,12 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part U1
                             class = logic (derived class from the library symbol)
                             fix: draw the power pins, visible, in the symbol (or in a power unit, KLC S3.8)
+  warning    LIB-15 #0yd    U6 (Isolator:OPTO_LOGIC, isolator): the symbol has no power pins, so no check sees its supply
+                            part U6
+                            class = isolator (derived class from the library symbol)
+                            fix: draw the power pins, visible, in the symbol (or in a power unit, KLC S3.8)
 ```
 
-LIB-15 also fires on the test schematics of other checks: `clk-5_internal_pull`, `dbg-7_internal_pull`, `draw-30_symbols_per_pin_group`, `draw-36_loop_and_stub_labels`, `draw-39_bundle_as_labels`, `draw-40_bend_before_symbol`, `draw-40_lined_up`, `draw-40_power_sideways`, `draw-40_sideways_symbol`, `draw-40_stub_column`, `draw-40_tie_detour`, `draw-51_block_names`, `draw-58_labels_between_blocks`, `gnd-2_isolated_converters`, `gnd-6_barrier_ratings`, `io-1_inputs`, `lib-17_stale_links`, `lib-1_pin_names`, `lib-29_placed_ki_fields`, `name-10_active_low_unmarked`, `name-1_inverted_signal_styles`, `name-2_diff_pair_styles`, `name-4_uart_names`, `name-9_io_order`, `rate-23_optocoupler_drive`, `short-12_pair_halves_tied`.
+LIB-15 also fires on the test schematics of other checks: `clk-5_internal_pull`, `dbg-7_internal_pull`, `draw-30_symbols_per_pin_group`, `draw-36_loop_and_stub_labels`, `draw-39_bundle_as_labels`, `draw-40_bend_before_symbol`, `draw-40_lined_up`, `draw-40_power_sideways`, `draw-40_sideways_symbol`, `draw-40_stub_column`, `draw-40_tie_detour`, `draw-51_block_names`, `draw-58_labels_between_blocks`, `io-1_inputs`, `lib-17_stale_links`, `lib-1_pin_names`, `lib-29_placed_ki_fields`, `name-10_active_low_unmarked`, `name-1_inverted_signal_styles`, `name-2_diff_pair_styles`, `name-4_uart_names`, `name-9_io_order`, `short-11_no_rails`, `short-12_pair_halves_tied`.
 
 <!-- berc:generated-end -->

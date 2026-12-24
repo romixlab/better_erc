@@ -505,7 +505,7 @@ fn rows(cx: &Ctx, part: PartId) -> Option<BTreeMap<PinId, usize>> {
 
 /// The ground pins of a part's two sides, where their names tell the sides apart: `GND1` with `GND2`, `GND` with
 /// `GND_ISO` or `0V`, `VIN-` with `VOUT-`. `AGND`, `DGND` and `PGND` name no side.
-fn named_sides(cx: &Ctx, part: PartId) -> Option<[Vec<PinId>; 2]> {
+pub(crate) fn named_sides(cx: &Ctx, part: PartId) -> Option<[Vec<PinId>; 2]> {
     let b = cx.board();
     let (mut first, mut second, mut outputs) = (Vec::new(), Vec::new(), Vec::new());
     for pin in &b.part(part).pins {

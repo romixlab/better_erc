@@ -1,0 +1,38 @@
+# The parts snapshot of bom-12_order_codes.kicad_sch: it has the values, and lacks the rated voltage and the tolerances
+version = 1
+source = "file parts.toml"
+keys = ["capacitance", "power", "rated_voltage", "resistance", "tolerance"]
+unknown_keys = []
+
+[[part]]
+mpn = "CAN-100U-35V"
+match = "found"
+missing = ["tolerance"]
+facts = [
+    { key = "capacitance", value = 0.0001, unit = "F", source = "manual", rank = 100, at = "2026-11-25T00:00:00Z" },
+    { key = "rated_voltage", value = 35.0, unit = "V", source = "manual", rank = 100, at = "2026-11-25T00:00:00Z" },
+]
+
+[[part]]
+mpn = "CL05A104KA5NNNC"
+match = "found"
+missing = ["rated_voltage", "tolerance"]
+facts = [
+    { key = "capacitance", value = 1e-07, unit = "F", source = "manual", rank = 100, at = "2026-11-25T00:00:00Z" },
+]
+
+[[part]]
+mpn = "RT0603BRD07100KL"
+match = "found"
+missing = ["tolerance"]
+facts = [
+    { key = "resistance", value = 100000.0, unit = "Ω", source = "manual", rank = 100, at = "2026-11-25T00:00:00Z" },
+]
+
+[[part]]
+mpn = "RT0603FRE0710KL"
+match = "found"
+missing = ["tolerance"]
+facts = [
+    { key = "resistance", value = 10000.0, unit = "Ω", source = "manual", rank = 100, at = "2026-11-25T00:00:00Z" },
+]

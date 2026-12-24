@@ -1,5 +1,4 @@
 [docs]
-SLOS346K = "Texas Instruments SN65HVD230, SN65HVD231, SN65HVD232, SLOS346K, February 2011"
 SLOS346O = "Texas Instruments SN65HVD230, SN65HVD231, SN65HVD232, SLOS346O, April 2018"
 
 [[part]]
@@ -8,7 +7,21 @@ match = ["SN65HVD230*", "SN65HVD231*"]
 
 [part.figures]
 bus_short_current = { max = 0.25, doc = "SLOS346O driver electrical characteristics p. 7, -2 V and 7 V" }
-data_rate_max = { max = 1e6, doc = "SLOS346K description p. 2" }
+data_rate_max = { max = 1e6, doc = "SLOS346O features p. 1" }
+
+[[part.pin]]
+names = ["VCC"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 3.6 }
+doc = "SLOS346O section 8.1 p. 5, section 8.3 p. 6"
+
+[[part.pin]]
+names = ["D"]
+supply = "VCC"
+abs_max = { above_supply = 0.5 }
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+doc = "SLOS346O section 8.1 p. 5, section 8.3 p. 6"
 
 [[part.pin]]
 names = ["RS"]
@@ -16,4 +29,9 @@ supply = "VCC"
 operating_max = { of_supply = 1.0 }
 vih = { of_supply = 0.75 }
 vil = { volts = 1.0 }
-doc = "SLOS346K table 6 p. 3, recommended conditions p. 6"
+doc = "SLOS346O section 8.3 p. 6, high-speed mode below 1 V p. 9"
+
+[[part.pin]]
+names = ["CANH", "CANL"]
+abs_max = { volts = 16.0 }
+doc = "SLOS346O section 8.1 p. 5"

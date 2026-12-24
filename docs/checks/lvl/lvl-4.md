@@ -46,4 +46,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: each side's pull-ups to that side's IO rail; or a PCA9306 / TCA9406 class part whose pins name the sides
 ```
 
+LVL-4 also fires on the test schematics of other checks: `lvl-9_line_switches`.
+
 <!-- berc:generated-end -->

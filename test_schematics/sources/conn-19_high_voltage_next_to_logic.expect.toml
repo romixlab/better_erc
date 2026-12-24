@@ -2,7 +2,15 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board conn-19_high_voltage_next_to_logic"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "CLK-5"
@@ -51,10 +59,6 @@ subjects = ["net +12V"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V"]
 
 [[finding]]
 check = "DBG-8"
@@ -120,12 +124,4 @@ subjects = ["net /NRST", "pin U1.5"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /SWCLK", "pin U1.4"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /SWDIO", "pin U1.3"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /SWO", "pin U1.6"]
+subjects = ["net /SWCLK", "net /SWDIO", "net /SWO", "pin U1.3", "pin U1.4", "pin U1.6"]

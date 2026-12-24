@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board conn-20_floating_frames"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2", "part SW4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "CONN-20"
 subjects = ["part RV2", "pin RV2.MP1", "pin RV2.MP2"]
 confidence = "candidate"

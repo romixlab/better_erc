@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board usb-15_one_lane"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part J1"]
 
@@ -63,46 +75,6 @@ subjects = ["net /VBUS_3", "part J3"]
 [[finding]]
 check = "NAME-3"
 subjects = ["net /VBUS_4", "part J4"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /RX1_N_1", "pin J1.B10"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /RX1_N_2", "pin J2.B10"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /RX1_N_3", "pin J3.A10", "pin J3.B10"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /RX1_N_5", "pin J5.B10"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /RX2_N_2", "pin J2.A10"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /TX1_N_1", "pin J1.A3"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /TX1_N_2", "pin J2.A3"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /TX1_N_3", "pin J3.A3", "pin J3.B3"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /TX1_N_5", "pin J5.A3"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /TX2_N_2", "pin J2.B3"]
 
 [[finding]]
 check = "NAME-5"

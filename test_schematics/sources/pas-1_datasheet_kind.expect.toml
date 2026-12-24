@@ -6,35 +6,11 @@ subjects = ["part R41", "part R42", "part R61", "part R62"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
+subjects = ["board pas-1_datasheet_kind"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D6"]
+subjects = ["part D4", "part D6"]
 
 [[finding]]
 check = "BOM-14"
@@ -42,59 +18,11 @@ subjects = ["part J1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part L4"]
+subjects = ["part U1", "part U2", "part U3", "part U5"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part L6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R41"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R42"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R43"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R61"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R62"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R63"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U6"]
+subjects = ["part U4", "part U6"]
 
 [[finding]]
 check = "BOM-16"

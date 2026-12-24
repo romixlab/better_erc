@@ -6,67 +6,15 @@ subjects = ["part R11", "part R12", "part R3", "part R7"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C8"]
+subjects = ["board err-1_errata_in_the_circuit"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part Q4"]
+subjects = ["part Q4", "part Q6"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part Q6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part SW1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part SW2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part SW3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part SW4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part SW5"]
+subjects = ["part SW1", "part SW2", "part SW3", "part SW4", "part SW5"]
 
 [[finding]]
 check = "BOM-14"
@@ -78,11 +26,7 @@ subjects = ["part U10"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
+subjects = ["part U4", "part U5"]
 
 [[finding]]
 check = "BOM-14"
@@ -90,11 +34,7 @@ subjects = ["part U6"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U8"]
+subjects = ["part U7", "part U8"]
 
 [[finding]]
 check = "BOM-14"
@@ -102,15 +42,7 @@ subjects = ["part U9"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part Y4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part Y5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part Y6"]
+subjects = ["part Y4", "part Y5", "part Y6"]
 
 [[finding]]
 check = "CLK-7"

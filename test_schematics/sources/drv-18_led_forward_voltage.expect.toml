@@ -2,31 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part D1"]
+subjects = ["board drv-18_led_forward_voltage"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part D10"]
+subjects = ["part D1", "part D10"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part D2"]
+subjects = ["part D2", "part D3", "part D6"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part D3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D8"]
+subjects = ["part D7", "part D8"]
 
 [[finding]]
 check = "BOM-14"
@@ -34,43 +22,11 @@ subjects = ["part D9"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
-
-[[finding]]
-check = "BOM-14"
 subjects = ["part U1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +2V5"]
+subjects = ["part U2", "part U3"]
 
 [[finding]]
 check = "DBG-4"

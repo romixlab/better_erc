@@ -5,18 +5,6 @@ check = "BOM-14"
 subjects = ["board name-13_power_net_form"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_LDO"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V"]
-
-[[finding]]
 check = "NAME-13"
 subjects = ["net +3V3"]
 

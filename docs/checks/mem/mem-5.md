@@ -53,7 +53,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             J1 detect switch = closes to the shell (datasheet MEM2061 p. 1, card detect switch circuit and recommended PCB layout)
                             fix: every pad of the detect contact on the input with its pull-up, the shell on ground
                             input in1:339714ff0f301021
-  warning    MEM-5 #0qx     the switch of J3.9 (DET_B) and J3.10 (DET_A) closes to the shell, and J3.11 (SHIELD) is connected to nothing: the detect input reads the same with and without a card
+  warning    MEM-5 #0qxa    the switch of J3.9 (DET_B) and J3.10 (DET_A) closes to the shell, and J3.11 (SHIELD) is connected to nothing: the detect input reads the same with and without a card
                             net /DET3, part J3, pin J3.11
                             related: pin J3.9, pin J3.10
                             J3 detect switch = closes to the shell (datasheet MEM2061 p. 1, card detect switch circuit and recommended PCB layout)

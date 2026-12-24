@@ -17,6 +17,22 @@ check = "BOM-14"
 subjects = ["board ana-10_opamp_feedback"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J1"]
 

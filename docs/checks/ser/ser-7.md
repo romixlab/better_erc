@@ -48,6 +48,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: connect TX to TXD and RX to RXD: a CAN transceiver's TXD is an input
 ```
 
-SER-7 also fires on the test schematics of other checks: `lvl-14_channel_directions`.
+SER-7 also fires on the test schematics of other checks: `lvl-14_channel_directions`, `mux-1_transceivers_and_hubs`.
 
 <!-- berc:generated-end -->

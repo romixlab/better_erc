@@ -10,6 +10,18 @@ check = "BOM-14"
 subjects = ["board pas-27_array_neighbours"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
 check = "CLK-5"
 subjects = ["net /NRST", "pin U1.3"]
 
@@ -44,14 +56,6 @@ subjects = ["net +60V"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +60V_B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +60V_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +60V_D"]
 
 [[finding]]
 check = "DBG-6"

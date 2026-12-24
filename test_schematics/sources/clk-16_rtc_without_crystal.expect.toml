@@ -2,7 +2,31 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board clk-16_rtc_without_crystal"]
+subjects = ["part BT1", "part BT2", "part BT4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1"]
 
 [[finding]]
 check = "CLK-16"
@@ -89,22 +113,6 @@ check = "LEAK-3"
 subjects = ["part U6"]
 
 [[finding]]
-check = "LVL-7"
-subjects = ["net +3V6", "net /VBAT_OR", "part U6"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net /+3V0", "net /CELL", "part U3"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net /+3V3", "net /VBAT1", "part U1"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net /+3V3", "net /VBAT2", "part U2"]
-
-[[finding]]
 check = "PIN-1"
 subjects = ["net /CELL", "pin BT3.1"]
 
@@ -123,14 +131,6 @@ subjects = ["net +3V6", "pin J1.1"]
 [[finding]]
 check = "PIN-4"
 subjects = ["net /CELL", "pin BT3.1"]
-
-[[finding]]
-check = "PIN-4"
-subjects = ["net /VBAT1", "pin BT1.1"]
-
-[[finding]]
-check = "PIN-4"
-subjects = ["net /VBAT2", "pin BT2.1"]
 
 [[finding]]
 check = "RAIL-5"

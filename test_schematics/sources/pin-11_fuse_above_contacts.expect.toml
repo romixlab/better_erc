@@ -2,7 +2,31 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board pin-11_fuse_above_contacts"]
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F1", "part F4", "part F6", "part F7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F3", "part F8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "CONN-4"

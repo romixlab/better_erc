@@ -2,7 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board dbg-14_fine_pitch_console"]
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "CONN-2"

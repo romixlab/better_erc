@@ -81,10 +81,10 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 
 - ✅ [PIN-1 No reverse polarity protection on a power input](features/pin/PIN-1-no-reverse-polarity-protection-on.md): No reverse polarity protection on a power input.
 - 🚧 [PIN-2 Fast-blow fuse where inrush is expected](features/pin/PIN-2-fast-blow-fuse-where-inrush.md): Fuse that the inrush into the capacitors behind it melts or wears out.
-- ✅ [PIN-3 Connector power output without short or overload protection](features/pin/PIN-3-unswitched-rail-on-a.md): Connector handing out a rail with no load switch or eFuse.
-- ✅ [PIN-4 No overcurrent protection on a power input](features/pin/PIN-4-power-input-without-a.md): Power input reaching power pins with no fuse.
+- ✅ [PIN-3 Connector power output without short or overload protection](features/pin/PIN-3-unswitched-rail-on-a.md): Connectors handing out a rail with no load switch or eFuse; one finding per rail.
+- ✅ [PIN-4 No overcurrent protection on a power input](features/pin/PIN-4-power-input-without-a.md): Power input reaching power pins with no fuse; coin and backup cells do not count.
 - ✅ [PIN-5 No overvoltage protection on a power input](features/pin/PIN-5-no-overvoltage-protection-on-a.md): No overvoltage protection on a power input.
-- ✅ [PIN-6 No input filter on a power input](features/pin/PIN-6-power-input-without-a.md): Power input to a switching regulator with no input filter.
+- ✅ [PIN-6 No input filter on a power input](features/pin/PIN-6-power-input-without-a.md): Power inputs to a switching regulator with no input filter.
 - 🚧 [PIN-7 Fuse rating does not fit the expected current](features/pin/PIN-7-fuse-rating-vs-the-expected.md): Fuse rating does not fit the expected current.
 - ✅ [PIN-8 TVS standoff voltage below the input's operating maximum](features/pin/PIN-8-tvs-standoff-voltage-below-the.md): TVS standoff voltage below the input's operating maximum.
 - ✅ [PIN-9 TVS clamps above the absolute maximum of what it protects](features/pin/PIN-9-tvs-clamping-voltage-above-the.md): TVS clamps above the absolute maximum of what it protects.
@@ -103,7 +103,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [RAIL-2 Feedback divider gives another voltage than the net states](features/rail/RAIL-2-regulator-output-from-its-divider.md): Feedback divider gives another voltage than the net states.
 - ✅ [RAIL-3 Net name states a wrong voltage](features/rail/RAIL-3-net-name-carries-a-voltage.md): Net name states a wrong voltage.
 - 🚧 [RAIL-4 Fixed-output regulator gives another voltage than stated](features/rail/RAIL-4-fixed-output-regulator-whose-mpn.md): Fixed-output regulator whose output differs from the voltage of the net it feeds.
-- ✅ [RAIL-5 Power net with loads but no source](features/rail/RAIL-5-rail-without-a-source.md): Rail with power-input pins and no source.
+- ✅ [RAIL-5 Power net with loads but no source](features/rail/RAIL-5-rail-without-a-source.md): Rail with power pins and no source; selectors, bridges, charge pumps and internal regulators that run are sources.
 - 🚧 [RAIL-6 Current-limit resistor does not give the stated limit](features/rail/RAIL-6-current-limit-resistor-vs-the.md): Current-limit resistor against the datasheet's range, the current the project states and the contacts that the limit protects.
 - ✅ [RAIL-7 Feedback divider impedance outside the datasheet range](features/rail/RAIL-7-feedback-divider-impedance-outside-the.md): Feedback divider impedance outside the datasheet range.
 - ✅ [RAIL-8 LDO output capacitor outside what its stability needs](features/rail/RAIL-8-ldo-output-capacitor-not-what.md): LDO output capacitor outside what its stability needs.
@@ -116,7 +116,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [RAIL-15 Enable pin above its maximum or below its high threshold](features/rail/RAIL-15-enable-pin-tied-or-driven.md): Enable pin above its maximum or below its high threshold.
 - ✅ [RAIL-16 Soft-start, compensation or timing pin without its parts](features/rail/RAIL-16-soft-start-compensation-or-timing.md): Soft-start, compensation or timing pins without the parts the datasheet requires.
 - ✅ [RAIL-17 Regulator configuration pin floating](features/rail/RAIL-17-regulator-configuration-pins-floating-where.md): Regulator configuration pin floating.
-- ✅ [RAIL-18 Two regulator outputs tied together](features/rail/RAIL-18-rail-with-several-regulators.md): Rail driven by two or more regulators.
+- ✅ [RAIL-18 Two regulator outputs tied together](features/rail/RAIL-18-rail-with-several-regulators.md): Rail driven by two or more regulator outputs; internal supply pins count on a rail below them.
 - ✅ [RAIL-19 Analog supply on the digital rail without a filter](features/rail/RAIL-19-unfiltered-analog-supply.md): Analog supply pin on the digital supply net with no filter.
 - ✅ [RAIL-20 Reference input without decoupling, or from a noisy rail](features/rail/RAIL-20-reference-input-without-its-own.md): Reference input without decoupling, or from a noisy rail.
 - 🚧 [RAIL-21 Regulator output capacitance outside its range when derated](features/rail/RAIL-21-total-output-capacitance-outside-the.md): Total output capacitance outside the stable range after DC-bias derating, or more than soft start charges.
@@ -134,11 +134,11 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [DEC-4 Ferrite bead in series with a supply](features/dec/DEC-4-ferrite-resonance.md): Ferrite between two rails, with the LC resonance (an estimate).
 - ✅ [DEC-5 Datasheet filter or bypass capacitor missing or off value](features/dec/DEC-5-datasheet-specified-filter-or-bypass.md): Datasheet-specified filter or bypass capacitors missing or at a different value than the datasheet gives.
 - 🚧 [DEC-6 Bulk capacitance on a rail below what it needs](features/dec/DEC-6-bulk-capacitance-on-a-rail.md): Bulk capacitance on a rail below what it needs.
-- ✅ [DEC-7 Fewer decoupling capacitors than power pins](features/dec/DEC-7-too-few-small-capacitors.md): Fewer small capacitors than power pins.
+- ✅ [DEC-7 Fewer decoupling capacitors than power pins](features/dec/DEC-7-too-few-small-capacitors.md): Fewer small capacitors than power pins; one finding per rail.
 - ✅ [DEC-8 Decoupling only on the source side of a filter or resistor](features/dec/DEC-8-capacitors-on-the-source.md): Capacitors only on the source side of a series filter part.
 - ✅ [DEC-9 Ferrite bead in series with a high-current rail](features/dec/DEC-9-ferrite-bead-in-series-with.md): Ferrite bead in series with a high-current rail.
 - ✅ [DEC-10 Bypass capacitor on the IC's power pin but not on the rail](features/dec/DEC-10-unpowered-decoupled-net.md): Net of power pins and capacitors that nothing powers.
-- ✅ [DEC-11 Parallel ceramic capacitors a decade apart](features/dec/DEC-11-gap-between-ceramic-values.md): Ceramics on one rail 10 times apart with no value in between.
+- ✅ [DEC-11 Parallel ceramic capacitors a decade apart](features/dec/DEC-11-gap-between-ceramic-values.md): Ceramics on a rail 10 times apart; one finding per pair of values.
 - ✅ [DEC-12 Polarized capacitor connected the wrong way round](features/dec/DEC-12-reversed-polarized-capacitor.md): Polarized capacitor reversed.
 - ✅ [DEC-13 Datasheet bias or set resistor missing, off or too loose](features/dec/DEC-13-datasheet-specified-bias-or-set.md): Datasheet-specified bias or set resistors missing, off value, or looser than the tolerance asked.
 
@@ -183,7 +183,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [GND-4 Net crossing an isolation barrier](features/gnd/GND-4-net-crossing-an-isolation-barrier.md): Net crossing an isolation barrier.
 - ✅ [GND-5 Non-isolated part or structure spanning the barrier](features/gnd/GND-5-non-isolated-part-or-structure.md): Non-isolated part or structure spanning the isolation barrier.
 - 🚧 [GND-6 Isolation rating below the voltage across the barrier](features/gnd/GND-6-isolation-rating-vs-the-voltage.md): Isolation rating below the voltage across the barrier.
-- ✅ [GND-7 Connector shield or case not bonded to the right ground](features/gnd/GND-7-chassis-ground.md): Chassis ground floating, or shell pins straight on signal ground.
+- ✅ [GND-7 Connector shield or case not bonded to the right ground](features/gnd/GND-7-chassis-ground.md): Chassis ground that meets no ground of the circuit, or shell pins that miss the wanted ground.
 
 ## Checks: Passive selection (`PAS`)
 
@@ -232,9 +232,9 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [DRV-2 High-side MOSFET driven incorrectly](features/drv/DRV-2-high-side-mosfets-driven-incorrectly.md): High-side MOSFET driven incorrectly.
 - ✅ [DRV-3 PWM from an MCU or SoC pin drives a transistor directly](features/drv/DRV-3-pwm-from-mcu-or-soc.md): PWM from an MCU or SoC pin drives a transistor directly.
 - 🚧 [DRV-4 Too many gates for one driver's charge pump](features/drv/DRV-4-several-gates-on-one-driver.md): Too many gates for one driver's charge pump.
-- ✅ [DRV-5 MOSFET inverter without a gate resistor](features/drv/DRV-5-inverter-without-a-gate.md): FET inverter gate on an IC output with no gate resistor.
+- ✅ [DRV-5 MOSFET inverter without a gate resistor](features/drv/DRV-5-inverter-without-a-gate.md): MOSFET inverter without a gate resistor whose drain no capacitor holds.
 - ✅ [DRV-6 MOSFET pair not back to back](features/drv/DRV-6-back-to-back-mosfets.md): Back-to-back MOSFETs with body diodes the same way.
-- ✅ [DRV-7 No snubber on a half-bridge output](features/drv/DRV-7-switching-node-without-a.md): Switching node with no snubber footprint.
+- ✅ [DRV-7 No snubber on a half-bridge output](features/drv/DRV-7-switching-node-without-a.md): Switching node with no snubber footprint; a suggestion where the switches are inside the converter.
 - 🚧 [DRV-8 Open-loop flyback without a minimum load](features/drv/DRV-8-open-loop-flyback-with-no.md): Open-loop flyback without a minimum load.
 - ✅ [DRV-9 Relay without a flyback diode](features/drv/DRV-9-relay-without-flyback-protection.md): Relay coil with no flyback protection.
 - ✅ [DRV-10 Gate drive beyond Vgs(max)](features/drv/DRV-10-gate-drive-beyond-vgs-max.md): Gate drive beyond VGS(max).
@@ -254,15 +254,15 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 
 - ✅ [SHORT-1 Net shorts out a part](features/short/SHORT-1-shorted-part.md): Two-terminal part or transistor shorted by one net.
 - ✅ [SHORT-2 Accidental net name collision](features/short/SHORT-2-chain-back-to-its.md): Chain of passives back to its start; a translator's two sides on one net.
-- ✅ [SHORT-3 Mounted part shorts out another mounted part](features/short/SHORT-3-link-across-a-part.md): Fitted link across another fitted part, or two links from one net to two rails.
+- ✅ [SHORT-3 Mounted part shorts out another mounted part](features/short/SHORT-3-link-across-a-part.md): Fitted link across another fitted part, or two links from one net to two rails of different supplies.
 - 🚧 [SHORT-4 Power to ground through low-value resistors](features/short/SHORT-4-low-resistance-path-to.md): Low-resistance series path from a rail to ground.
 - ✅ [SHORT-5 Supply pin shorted to ground, or ground pin to a rail](features/short/SHORT-5-supply-pin-on-a.md): Supply pin on a ground, or ground pin on a positive rail.
-- 🚧 [SHORT-6 Input shorted to ground or power without a resistor](features/short/SHORT-6-io-pin-on-a.md): Bidirectional or tri-state IC pin straight on a rail or ground.
-- ✅ [SHORT-7 IO pins shorted together](features/short/SHORT-7-io-pins-tied-together.md): IO pins of MCUs, SoCs, FPGAs tied together.
+- 🚧 [SHORT-6 Input shorted to ground or power without a resistor](features/short/SHORT-6-io-pin-on-a.md): Bidirectional or tri-state IC pin straight on a rail or ground; a warning on a power IC.
+- ✅ [SHORT-7 IO pins shorted together](features/short/SHORT-7-io-pins-tied-together.md): IO pins of MCUs, SoCs, FPGAs tied together; a suggestion between two parts.
 - 🚧 [SHORT-8 Direct connection to a battery or other high-energy net](features/short/SHORT-8-direct-connections-to-battery-and.md): Direct connection to a battery or other high-energy net.
 - ✅ [SHORT-9 Power to ground through a forward-biased diode](features/short/SHORT-9-power-to-ground-through-a.md): Power to ground through a forward-biased diode.
 - ✅ [SHORT-10 Power to ground through a TVS or zener](features/short/SHORT-10-tvs-or-zener-with-standoff.md): Power to ground through a TVS or zener that conducts at the net's voltage.
-- ✅ [SHORT-11 Two push-pull outputs on one net](features/short/SHORT-11-two-push-pull-outputs.md): Two push-pull outputs on one net.
+- ✅ [SHORT-11 Two push-pull outputs on one net](features/short/SHORT-11-two-push-pull-outputs.md): Two push-pull outputs on one net that never release it in turns.
 - ✅ [SHORT-12 Differential pair with P tied to N](features/short/SHORT-12-shorted-differential-pair.md): Both halves of a differential pair on one net.
 
 ## Checks: Connectivity hygiene (`WIRE`)
@@ -536,7 +536,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 ## Checks: Connector protection and pinout (`CONN`)
 
 - ✅ [CONN-1 No protection on a line to a connector](features/conn/CONN-1-no-protection-on-lines-going.md): No protection on a line to a connector.
-- ✅ [CONN-2 GPIO straight to a connector without series protection](features/conn/CONN-2-bare-logic-pin-on.md): Connector pin straight on a logic pin with nothing in series.
+- ✅ [CONN-2 GPIO straight to a connector without series protection](features/conn/CONN-2-bare-logic-pin-on.md): Connector pin straight on a logic pin with nothing in series, memory card sockets left out.
 - ✅ [CONN-3 Unipolar protector on a bipolar signal](features/conn/CONN-3-unipolar-protector-on-a-bipolar.md): Unipolar protector on a bipolar signal.
 - ✅ [CONN-4 Connector without a ground pin](features/conn/CONN-4-connector-without-ground.md): Fitted connector with no ground pin.
 - 🚧 [CONN-5 High-speed pairs on a connector without a ground each](features/conn/CONN-5-high-speed-on-a-connector.md): High-speed pairs on a connector without a ground each.
@@ -623,7 +623,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [DBG-1 SWD/JTAG not connected](features/dbg/DBG-1-unreachable-debug-pins.md): MCU, SoC or FPGA whose SWD or JTAG pins reach no connector or test point.
 - ✅ [DBG-2 No series resistors on a debug header](features/dbg/DBG-2-debug-pins-without-series.md): SWD or JTAG pins with no series resistor to the connector.
 - ✅ [DBG-3 No LED on the board](features/dbg/DBG-3-board-without-an-led.md): Board with an MCU, SoC or FPGA and no LED.
-- ✅ [DBG-4 No LED on a power rail](features/dbg/DBG-4-rail-without-a-power.md): Rail with no power LED.
+- ✅ [DBG-4 No LED on a power rail](features/dbg/DBG-4-rail-without-a-power.md): Rail without an LED; rails joined by a ferrite or 0 Ω count as one.
 - ✅ [DBG-5 No LED on an error flag that reaches no IO](features/dbg/DBG-5-no-error-flag-leds-when.md): No LED on an error flag that reaches no IO.
 - 🚧 [DBG-6 Power rail not monitored by an ADC](features/dbg/DBG-6-power-rails-not-monitored-by.md): Power rail not monitored by an ADC.
 - ✅ [DBG-7 No unfitted pull-up or pull-down on an EN pin](features/dbg/DBG-7-enable-pin-options.md): Enable pin without resistor footprints to both levels.
@@ -659,23 +659,23 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [BOM-2 Capacitor with an odd voltage, size or dielectric](features/bom/BOM-2-capacitor-voltage-size-and-dielectric.md): Capacitors of one value and case in a second rating or dielectric that the usual one replaces.
 - ✅ [BOM-3 Mixed part sizes or mounting types on one board](features/bom/BOM-3-assembly-mixes.md): Assembly mixes: minority mount type, case size, connector family, board side.
 - ✅ [BOM-4 Identical resistors that could be a resistor network](features/bom/BOM-4-resistor-array-candidates.md): Identical resistors that could be an array.
-- ✅ [BOM-5 TODO or "calculate later" value left](features/bom/BOM-5-placeholder-values.md): Placeholder values (`?`, `TBD`, `calc`).
-- ✅ [BOM-6 "Calculate later" part mounted](features/bom/BOM-6-placeholder-on-a-fitted.md): Placeholder value on a fitted part.
+- ✅ [BOM-5 TODO or "calculate later" value left](features/bom/BOM-5-placeholder-values.md): Placeholder values (`?`, `TBD`, `calc`), grouped by what is done with the parts.
+- ✅ [BOM-6 "Calculate later" part mounted](features/bom/BOM-6-placeholder-on-a-fitted.md): Placeholder value on a fitted part; a warning when the part has an order code that is no placeholder.
 - ✅ [BOM-8 LED polarity swapped](features/bom/BOM-8-reversed-led.md): LED turned round.
-- ✅ [BOM-9 Part without a value](features/bom/BOM-9-missing-value.md): Part without a value.
+- ✅ [BOM-9 Part without a value](features/bom/BOM-9-missing-value.md): Part without a value; an error only when it has no order code either, or a placeholder as one.
 - ✅ [BOM-10 Value that does not parse or is not a standard one](features/bom/BOM-10-unreadable-or-odd-value.md): R, C or L value unreadable, oddly written or in no E series.
 - ✅ [BOM-11 Same value in two packages](features/bom/BOM-11-one-value-two-packages.md): One value in two packages.
 - ✅ [BOM-12 Value field disagrees with the MPN](features/bom/BOM-12-mpn-data-against-fields.md): MPN data from the parts snapshot against the value, tolerance and rating fields.
 - 🚧 [BOM-13 DNP flag disagrees with the per-variant fields](features/bom/BOM-13-variant-a-part-s-dnp.md): DNP flag disagrees with the per-variant fields.
-- ✅ [BOM-14 Mounted part without an MPN](features/bom/BOM-14-missing-mpn.md): Fitted part without an MPN.
+- ✅ [BOM-14 Mounted part without an MPN](features/bom/BOM-14-missing-mpn.md): Fitted parts without an MPN, one finding per value, or one for the passives of a board where most have none.
 - 🚧 [BOM-15 MPN obsolete, not for new designs, or single-source](features/bom/BOM-15-mpn-not-recommended-for-new.md): MPN not recommended for new designs, on its last order or obsolete.
 - 🚧 [BOM-16 Tolerance missing or loose on a part in a precision role](features/bom/BOM-16-tolerance-missing-or-loose-on.md): Tolerance missing or loose on a part in a precision role.
-- ✅ [BOM-17 One MPN with two different values (a copy-paste part)](features/bom/BOM-17-one-mpn-several-values.md): One MPN with different values.
+- ✅ [BOM-17 One MPN with two different values (a copy-paste part)](features/bom/BOM-17-one-mpn-several-values.md): One MPN with different values; names as values are compared for all parts but resistors, capacitors and inductors.
 - 🚧 [BOM-19 Odd one out within a circuit block](features/bom/BOM-19-odd-one-out-within-a.md): Odd one out within a circuit block.
 - ✅ [BOM-20 MPN on the board but not in the parts snapshot](features/bom/BOM-20-mpn-not-in-the.md): MPN not in the parts snapshot.
 - ✅ [BOM-21 MPN whose maker is not settled](features/bom/BOM-21-mpn-with-an-unsettled.md): MPN whose maker is not settled.
 - ✅ [BOM-22 Maker field without its MPN field](features/bom/BOM-22-maker-without-an-mpn.md): Maker field without its MPN field.
-- 🚧 [BOM-23 Order codes of one part that name different parts](features/bom/BOM-23-order-codes-of-one-part.md): Order codes of one part that name different parts.
+- 🚧 [BOM-23 Order codes of one part that name different parts](features/bom/BOM-23-order-codes-of-one-part.md): Order codes of one part that name different parts, unless the value labels each code.
 
 ## Checks: Naming and conventions (`NAME`)
 
@@ -770,11 +770,11 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [LIB-12 Footprint without a courtyard](features/lib/LIB-12-footprint-without-a-courtyard.md): Footprint without a courtyard.
 - ✅ [LIB-13 Units of one symbol disagree on footprint, value or power](features/lib/LIB-13-units-of-one-part-disagree.md): Units of one symbol disagree on footprint, value or power.
 - ✅ [LIB-14 Unit of a multi-unit part not placed](features/lib/LIB-14-unplaced-unit.md): Unit of a multi-unit part not placed.
-- ✅ [LIB-15 Symbol without power pins](features/lib/LIB-15-ic-without-power-pins.md): IC symbol without power pins.
+- ✅ [LIB-15 Symbol without power pins](features/lib/LIB-15-ic-without-power-pins.md): IC symbol without power pins; only an optocoupler of four passive pins needs none.
 - ✅ [LIB-16 Symbol pin without a pad, or pad without a pin](features/lib/LIB-16-pin-without-a-pad-pad.md): Symbol pin without a pad, or pad without a pin.
 - 🚧 [LIB-17 Symbol or footprint link out of date](features/lib/LIB-17-symbol-or-footprint-link-out.md): Symbol or footprint link out of date.
 - 🚧 [LIB-18 Footprint mirrored from a bottom view](features/lib/LIB-18-footprint-mirrored-from-a-bottom.md): Footprint mirrored from a bottom view.
-- ✅ [LIB-19 Hidden pin not grouped with a pin of the same meaning](features/lib/LIB-19-ungrouped-hidden-pin.md): Hidden pin not grouped with a visible pin of the same meaning.
+- ✅ [LIB-19 Hidden pin not grouped with a pin of the same meaning](features/lib/LIB-19-ungrouped-hidden-pin.md): Hidden pin not grouped with a visible pin of the same meaning; a hidden no-connect pin on no net passes.
 - ✅ [LIB-20 Placed footprint overrides the symbol's own `Footprint`](features/lib/LIB-20-placed-footprint-overrides-the-symbol.md): Board places a footprint other than the one its symbol's `Footprint` field names.
 - ✅ [LIB-21 Library outside the project's allowed set](features/lib/LIB-21-symbol-or-footprint-library-outside.md): Library outside the project's allowed set.
 - 🚧 [LIB-22 3D model file missing or unreadable](features/lib/LIB-22-3d-model-file-missing-or.md): 3D model file missing or unreadable.
@@ -860,6 +860,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [RPT-28 Similar findings as one block](features/rpt/RPT-28-merged-repeats.md): Findings of one check that say the same are one block in text, Markdown and the app, every one named.
 - ✅ [RPT-29 Consequences under their cause](features/rpt/RPT-29-consequences-under-their-cause.md): A finding that follows from another check's finding is shown under it, and raises its severity.
 - ✅ [RPT-30 Findings between revisions](features/rpt/RPT-30-findings-between-revisions.md): The findings that are new and gone between two revisions of a design, or two saved reports: `berc diff --findings`.
+- ✅ [RPT-32 One finding per drawing fault and sheet](features/rpt/RPT-32-one-drawing-fault-per-sheet.md): The findings of one drawing check on a sheet are shown as one finding that lists its places.
 
 ## Views (`VIEW`)
 

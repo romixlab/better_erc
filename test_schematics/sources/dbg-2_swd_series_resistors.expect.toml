@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board dbg-2_swd_series_resistors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /SWCLK", "pin J1.3", "pin U1.4"]
 

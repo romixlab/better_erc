@@ -9,6 +9,26 @@ check = "BOM-14"
 subjects = ["board usb-18_cc_protection"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D10", "part D11", "part D2", "part D3", "part D4", "part D5", "part D6", "part D7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D8", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 

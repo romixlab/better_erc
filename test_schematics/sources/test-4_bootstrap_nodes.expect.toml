@@ -9,6 +9,10 @@ check = "BOM-14"
 subjects = ["board test-4_bootstrap_nodes"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +12V"]
 

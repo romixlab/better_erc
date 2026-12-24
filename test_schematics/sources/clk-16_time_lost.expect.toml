@@ -2,7 +2,15 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board clk-16_time_lost"]
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
 
 [[finding]]
 check = "CLK-16"

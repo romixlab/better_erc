@@ -17,3 +17,7 @@ symbol, a supply pin, a converter output, a bulk capacitor to ground (4.7 µF or
 part that passes a rail on (a resistor up to 100 Ω, one channel of a high-side transistor; a jumper or switch only where
 the net goes to a connector and no IC). Else the voltage is kept as the level of the signal. A joined net of linked
 boards takes its voltage from the first member that names one, the host's first.
+
+`PWR` or `POWER` beside a switch's word (`PWR_SWITCH`, `POWER_BTN`) needs the same backing: it may be the signal of a button.
+A power pin alone makes no rail of a net without a power name where the pin is connected to nothing, is one of a charge
+pump's two pins on a flying capacitor, or is a connector's output into the AC input of a diode bridge.

@@ -17,13 +17,13 @@
 1. A hidden pin on the net of visible pins of the part that mean something else, such as an N.C. or a signal pin stacked under a GND pin.
 2. A hidden pin with no visible pin of the part on its net. It joins a net by its name alone, or connects to nothing.
 
-Pins of the same meaning may be grouped: extra GND pins and the exposed pad hidden under one visible GND pin pass. The `strict` setting reports those too, and hidden no-connect pins.
+Pins of the same meaning may be grouped: extra GND pins and the exposed pad hidden under one visible GND pin pass. A hidden pin on no net passes when it is typed no-connect or its name says to leave it open (`NC`, `N.C.`, `N/C`, `NIC`, `DNC`, `DNU`). A `RESERVED` pin does not pass: makers often want it tied to ground or a supply, and the sheet must show what is done with it. The `strict` setting reports all of these too.
 
 **Why it matters.** A hidden pin ties a function to a net that nobody sees on the sheet. When the hidden pin means the same as the visible one (another GND), nothing is lost. When it means something else, the symbol has made a design decision that the schematic never shows, and it breaks when a part with the same pinout is fitted in its place.
 
 **Example.** KiCad's stock TPD6S300A symbol hides pins 16 and 17 under GND. They are N.C. on the TPD6S300A, and the datasheet says to ground them. On the pin-to-pin TPD8S300A they are the D4 and D3 ESD channels. A board that fits the TPD8S300A grounds two ESD channels and nobody can see why on the sheet. (That symbol names the two pins `GND`, so the check cannot tell them from real grounds; it catches the same symbol with the pins named `NC`.)
 
-**How to check.** From the netlist: for each hidden pin of a fitted part, the visible pins of the same part on its net. A visible pin of the same name, or the hidden pin named as the pad (`EP`, `EPAD`, `PAD`, `TAB`, `PADDLE`, `THERMAL`), groups it. Visible pins of other names mean it is hidden under something else. No visible pin means it is alone. A hidden pin typed no-connect on no net is left alone. better_erc (`erc_checks/src/lib/lib_19.rs`) reports the mixed and the lone pins as warnings. With `strict` set to 1 (`checks.LIB-19.strict` in the project file) it also reports the grouped and the no-connect pins, as suggestions.
+**How to check.** From the netlist: for each hidden pin of a fitted part, the visible pins of the same part on its net. A visible pin of the same name, or the hidden pin named as the pad (`EP`, `EPAD`, `PAD`, `TAB`, `PADDLE`, `THERMAL`), groups it. Visible pins of other names mean it is hidden under something else. No visible pin means it is alone. A hidden pin on no net that is typed no-connect, or named as a pin to leave open, is left alone. better_erc (`erc_checks/src/lib/lib_19.rs`) reports the mixed and the lone pins as warnings. With `strict` set to 1 (`checks.LIB-19.strict` in the project file) it also reports the grouped and the no-connect pins, as suggestions.
 
 **Fix.** Draw the pin visibly in the symbol and wire it on the sheet. Pins that differ between alternate parts get a name that says both (`NC/D3`). Group only pins of the same meaning under one.
 
@@ -46,14 +46,20 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 ### `lib-19_hidden_pins`
 
 <div class="berc-sheet" markdown>
-![The test schematic lib-19_hidden_pins](../../assets/schematics/lib-19_hidden_pins.svg#only-light){ width="1176" }
-![The test schematic lib-19_hidden_pins](../../assets/schematics/lib-19_hidden_pins-dark.svg#only-dark){ width="1176" }
+![The test schematic lib-19_hidden_pins](../../assets/schematics/lib-19_hidden_pins.svg#only-light){ width="1490" }
+![The test schematic lib-19_hidden_pins](../../assets/schematics/lib-19_hidden_pins-dark.svg#only-dark){ width="1490" }
 </div>
 
 ```text
   warning    LIB-19 #yvd    U2 pin 1 (NC) is hidden on the net of pin 3 (GND), which means something else: the sheet never shows that this pin is tied there
                             part U2, pin U2.1, pin U2.3
                             fix: draw the pin visibly in the symbol and wire it on the sheet; only pins of the same meaning (the grounds, the pad) may be grouped under one
+  warning    LIB-19 #hnn    U5 pin 7 (RESERVED) is hidden and connects to nothing
+                            part U5, pin U5.7
+                            fix: draw the pin visibly in the symbol and wire it on the sheet
+  warning    LIB-19 #de2    U5 pin 8 (VREF_OUT) is hidden and connects to nothing
+                            part U5, pin U5.8
+                            fix: draw the pin visibly in the symbol and wire it on the sheet
 ```
 
 LIB-19 also fires on the test schematics of other checks: `wire-10_hidden_power_pins`.

@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board lay-6_hidden_marks"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "LAY-23"
 subjects = ["part U1"]
 

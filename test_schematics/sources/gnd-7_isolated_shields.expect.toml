@@ -1,0 +1,41 @@
+# What better_erc finds on gnd-7_isolated_shields.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board gnd-7_isolated_shields"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP2"]
+
+[[finding]]
+check = "GND-7"
+subjects = ["net /CAN_SHLD_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /CAN_SHLD_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /CAN_SHLD_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND_ISO"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CANH_A", "pin J1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CANH_B", "pin J2.1"]

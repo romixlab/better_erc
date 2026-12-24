@@ -2,111 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C51"]
+subjects = ["board pas-13_output_capacitors"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part D1"]
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D5"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part D2"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part D3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R61"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R62"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
 
 [[finding]]
 check = "BOM-14"

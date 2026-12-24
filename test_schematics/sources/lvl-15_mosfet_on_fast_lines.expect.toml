@@ -13,6 +13,42 @@ check = "BOM-14"
 subjects = ["board lvl-15_mosfet_on_fast_lines"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J90", "part J91", "part J92"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4", "part Q5", "part Q6", "part Q7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J92"]
 

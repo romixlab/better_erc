@@ -9,52 +9,16 @@ check = "BOM-14"
 subjects = ["part J1"]
 
 [[finding]]
-check = "BOM-3"
-subjects = ["part J1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /N1 = dut/+3V3"]
-
-[[finding]]
 check = "LAY-23"
 subjects = ["board dut"]
 
 [[finding]]
 check = "LAY-7"
-subjects = ["part TP1"]
+subjects = ["part TP1", "part TP2", "part TP3"]
 
 [[finding]]
 check = "LAY-7"
-subjects = ["part TP1"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP2"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP2"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP3"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP3"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP4"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP5"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP6"]
+subjects = ["part TP1", "part TP2", "part TP3", "part TP4", "part TP5", "part TP6"]
 
 [[finding]]
 check = "LIB-12"

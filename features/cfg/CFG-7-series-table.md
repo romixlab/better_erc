@@ -9,4 +9,7 @@ code:
   - erc_parts/schemes
 ---
 
-Missing: data for the series of more makers; bias curves of more ceramics; self-resonant frequencies.
+The part files state bias curves of the Taiyo Yuden and Samsung ceramics and self-resonant frequencies of the Bourns
+SRP1265CC.
+
+Missing: data for the series of more makers; bias curves of Murata and other ceramics; more self-resonant frequencies.

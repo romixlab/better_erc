@@ -2,55 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C14"]
+subjects = ["board eth-13_magnetics_ratings"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part D1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part D8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D5", "part D6", "part D7", "part D8"]
 
 [[finding]]
 check = "BOM-14"

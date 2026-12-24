@@ -2,31 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R1"]
+subjects = ["board eth-9_phy_crystal_tolerance"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
 
 [[finding]]
 check = "BOM-14"
@@ -38,11 +18,7 @@ subjects = ["part X2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part Y2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part Y3"]
+subjects = ["part Y2", "part Y3"]
 
 [[finding]]
 check = "DBG-10"

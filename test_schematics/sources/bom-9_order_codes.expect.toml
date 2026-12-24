@@ -1,0 +1,69 @@
+# What better_erc finds on bom-9_order_codes.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q3", "part Q5"]
+
+[[finding]]
+check = "BOM-17"
+subjects = ["part Q1", "part Q2", "part Q4"]
+
+[[finding]]
+check = "BOM-9"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-9"
+subjects = ["part Q3"]
+
+[[finding]]
+check = "BOM-9"
+subjects = ["part Q5"]
+
+[[finding]]
+check = "BOM-9"
+subjects = ["part R1"]
+
+[[finding]]
+check = "LIB-3"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "LIB-3"
+subjects = ["part Q2"]
+
+[[finding]]
+check = "LIB-3"
+subjects = ["part Q3"]
+
+[[finding]]
+check = "LIB-3"
+subjects = ["part Q4"]
+
+[[finding]]
+check = "LIB-3"
+subjects = ["part Q5"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part Q1", "pin Q1.1", "pin Q1.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part Q2", "pin Q2.1", "pin Q2.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part Q3", "pin Q3.1", "pin Q3.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part Q4", "pin Q4.1", "pin Q4.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part Q5", "pin Q5.1", "pin Q5.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R1", "pin R1.1", "pin R1.2"]

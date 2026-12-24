@@ -218,7 +218,7 @@ pub(super) fn link(
 }
 
 /// Whether the part data says a setting exchanges the pin with the other of its pair
-pub(super) fn can_swap(cx: &Ctx, pin: PinId) -> bool {
+pub(crate) fn can_swap(cx: &Ctx, pin: PinId) -> bool {
     let part = cx.board().pin(pin).part;
     cx.part_data().get(part).is_some_and(|entry| {
         entry.data.pins.iter().any(|data| {

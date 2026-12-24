@@ -2,47 +2,15 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
+subjects = ["board pas-26_wirewound"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C2"]
+subjects = ["part J1", "part J2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part Q1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part Q2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part Q3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
+subjects = ["part Q1", "part Q2", "part Q3"]
 
 [[finding]]
 check = "BOM-14"

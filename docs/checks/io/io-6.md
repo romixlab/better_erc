@@ -18,7 +18,7 @@
 
 **Example.** A header pin `EXT_TRIG` wired straight to an MCU input with only a 100 Ω series resistor: with no cable plugged, a finger near the header triggers acquisitions.
 
-**How to check.** `IO-1` nets that reach a connector, test point or switch part (`IMP-1` part classes), directly or over one series resistor, ferrite, jumper or sense pin of a shunt (`NET-10`).
+**How to check.** `IO-1` nets that reach a connector, test point or switch part (`IMP-1` part classes), directly or over one series resistor, ferrite, jumper or sense pin of a shunt (`NET-10`). A net that a pull inside a part holds (part data, or the known-parts table) is left out, as in `IO-1`.
 
 **Fix.** A pull (10-100 kΩ) on the board side, and ESD protection if it leaves the enclosure.
 
@@ -29,6 +29,20 @@
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only IO-6` reports on it.
+
+### `io-6_internal_pull_up`
+
+<div class="berc-sheet" markdown>
+![The test schematic io-6_internal_pull_up](../../assets/schematics/io-6_internal_pull_up.svg#only-light){ width="1326" }
+![The test schematic io-6_internal_pull_up](../../assets/schematics/io-6_internal_pull_up-dark.svg#only-dark){ width="1326" }
+</div>
+
+```text
+  warning    IO-6 #y25      U2.1 (ID) on /ID_B float and TP2 can touch the net: a touch sensor, it flips with a finger or ESD (also IO-1)
+                            net /ID_B, pin U2.1
+                            related: part TP2
+                            fix: a pull (10-100 kΩ) on the board side, and ESD protection where it leaves the enclosure
+```
 
 ### `io-6_touch_inputs`
 

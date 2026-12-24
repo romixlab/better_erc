@@ -5,8 +5,12 @@ check = "BOM-14"
 subjects = ["board draw-14_connector_inside"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
 
 [[finding]]
 check = "DRAW-14"

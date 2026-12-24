@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board clk-2_load_capacitors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y2", "part Y3", "part Y4"]
+
+[[finding]]
 check = "CLK-2"
 subjects = ["part C1", "part C2"]
 

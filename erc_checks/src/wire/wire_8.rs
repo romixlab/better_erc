@@ -1,5 +1,6 @@
 //! `WIRE-8` Unconnected pin without a no-connect flag
 
+use super::names_no_connect;
 use super::pin_point::stacked;
 use crate::meta::*;
 use crate::text::pin_list;
@@ -22,12 +23,14 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
-/// Whether a pin reaches no other pin and no name, and nobody said so: no flag, and no pin type that leaves nothing
-/// to decide. Pins stacked at one point are one pin here. A pin on a named net is WIRE-1's.
+/// Whether a pin reaches no other pin and no name, and nobody said so: no flag, and no pin type or name
+/// ([`names_no_connect`]) that leaves nothing to decide. Pins stacked at one point are one pin here. A pin on a
+/// named net is WIRE-1's.
 fn undecided(cx: &Ctx, pin: PinId) -> bool {
     let b = cx.board();
     let p = b.pin(pin);
     if p.no_connect
+        || names_no_connect(b, pin)
         || matches!(
             p.etype.get(),
             Some(EcadPinType::NoConnect | EcadPinType::Free)
@@ -129,5 +132,26 @@ mod tests {
                 "WIRE-8:part U1|pin U1.1|pin U1.2|pin U1.3",
             ]
         );
+    }
+
+    /// The open pins with the output of the driver named `name`
+    fn named(name: &str) -> Vec<String> {
+        let sheet = include_str!("../../../test_schematics/sources/wire-8_open_pins.kicad_sch");
+        let sheet = sheet.replace("(name \"OUT\"", &format!("(name \"{name}\""));
+        crate::testing::fingerprints_of(&super::Wire8, &sheet)
+    }
+
+    #[test]
+    fn a_pin_named_not_connected_decides_nothing() {
+        let quiet = [
+            "WIRE-8:part R1|pin R1.2",
+            "WIRE-8:part U1|pin U1.1|pin U1.2",
+        ];
+        for name in ["NC", "N.C.", "DNC", "NC2"] {
+            assert_eq!(named(name), quiet, "{name}");
+        }
+        for name in ["NCS", "NO", "SYNC"] {
+            assert_ne!(named(name), quiet, "{name}");
+        }
     }
 }

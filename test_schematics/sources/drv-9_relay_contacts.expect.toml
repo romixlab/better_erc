@@ -1,0 +1,122 @@
+# What better_erc finds on drv-9_relay_contacts.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4", "part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DRV-9"
+subjects = ["net /K1_RESET", "part K1"]
+
+[[finding]]
+check = "HS-4"
+subjects = ["net /CANH", "net /CANL", "part K1"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /K2_B", "pin Q4.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /K2_LB", "pin Q5.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /LOAD_B", "pin Q3.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /RESET_B", "pin Q2.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /SET_B", "pin Q1.1"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J1.1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.1", "pin U1.4", "pin U1.6"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CANH_A", "net /CANH_B", "net /LOAD_COM", "pin K1.10", "pin K1.2", "pin K1.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CANL", "net /CAN_RXD", "pin U1.4", "pin U1.6"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /CAN_TXD", "pin U1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /K2_B", "pin Q4.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /K2_LB", "pin Q5.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD_B", "pin Q3.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /RESET_B", "pin Q2.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SET_B", "pin Q1.1"]

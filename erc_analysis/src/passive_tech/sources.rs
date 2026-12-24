@@ -335,7 +335,7 @@ impl Reader<'_> {
             PassiveParam::Case => CaseSize::parse(text).map(|c| word(c.code())),
             PassiveParam::Power => number(text, Unit::Watt),
             PassiveParam::RatedVoltage => number(text, Unit::Volt),
-            PassiveParam::Tolerance => amount(text, &["%"], "%"),
+            PassiveParam::Tolerance => tolerance(self.kind, text),
             PassiveParam::Tcr => amount(text, &["ppm/K", "ppm/°C", "ppm/C", "ppm"], "ppm/K"),
             _ => None,
         };
@@ -401,8 +401,11 @@ impl Reader<'_> {
     }
 
     fn board_defaults(&mut self) {
-        // The defaults are of the chip parts: a polarized capacitor is none
-        if self.is_polarized() {
+        // The defaults are of the chip parts: a polarized capacitor is none, nor is one on the footprint of a can
+        let usual = Package::of(self.sources.view.board, self.part)
+            .filter(|_| self.kind == PassiveKind::Capacitor)
+            .and_then(|package| self.usual_capacitor(&package));
+        if self.is_polarized() || usual.is_some_and(|(t, _)| t != Technology::Mlcc) {
             return;
         }
         for (kind, var, param) in DEFAULTS {
@@ -583,6 +586,22 @@ fn number(text: &str, unit: Unit) -> Option<PassiveValue> {
     Some(PassiveValue::Number(Value::written(text, unit)?.value))
 }
 
+/// `1%`, `±5 %`, `0.1`, or the letter of an order code that means the same on every passive (`F`, `J`, `K`, `M`). `B`,
+/// `C` and `D` are percent on a resistor only: on a small capacitor they are picofarads.
+fn tolerance(kind: PassiveKind, text: &str) -> Option<PassiveValue> {
+    let percent = match text.trim() {
+        "B" if kind == PassiveKind::Resistor => 0.1,
+        "C" if kind == PassiveKind::Resistor => 0.25,
+        "D" if kind == PassiveKind::Resistor => 0.5,
+        "F" => 1.0,
+        "J" => 5.0,
+        "K" => 10.0,
+        "M" => 20.0,
+        other => return amount(other, &["%"], "%"),
+    };
+    Some(PassiveValue::Band(Band::symmetric(percent, "%")))
+}
+
 /// `±5 %`, `1%`, `0.1`, `100ppm/K` as a band in `unit`; `endings` are its spellings
 fn amount(text: &str, endings: &[&str], unit: &str) -> Option<PassiveValue> {
     let text = text.trim();
@@ -593,9 +612,14 @@ fn amount(text: &str, endings: &[&str], unit: &str) -> Option<PassiveValue> {
     let text = text
         .trim()
         .trim_start_matches("+/-")
-        .trim_start_matches(['±', '+', '-'])
+        .trim_start_matches("+-")
+        .trim_start_matches(['±', '+'])
         .trim();
-    let amount = text.parse::<f64>().ok()?;
+    // One side of a band, as `-20%`, is not the band
+    let amount = text
+        .parse::<f64>()
+        .ok()
+        .filter(|a| a.is_finite() && *a >= 0.0)?;
     Some(PassiveValue::Band(Band::symmetric(amount, unit)))
 }
 
@@ -613,6 +637,9 @@ mod tests {
             ("1%", Some("±1 %")),
             ("±5 %", Some("±5 %")),
             ("+/-0.1", Some("±0.1 %")),
+            ("+/- 0.5 %", Some("±0.5 %")),
+            ("+-1%", Some("±1 %")),
+            ("-1%", None),
             ("tight", None),
             ("", None),
         ] {
@@ -620,5 +647,31 @@ mod tests {
         }
         let tcr = band("±25ppm/°C", &["ppm/K", "ppm/°C"], "ppm/K");
         assert_eq!(tcr.as_deref(), Some("±25 ppm/K"));
+    }
+
+    #[test]
+    fn tolerance_letters() {
+        let read = |kind, text| tolerance(kind, text).map(|v| v.to_string());
+        for (letter, resistor, capacitor) in [
+            ("B", Some("±0.1 %"), None),
+            ("C", Some("±0.25 %"), None),
+            ("D", Some("±0.5 %"), None),
+            ("F", Some("±1 %"), Some("±1 %")),
+            ("J", Some("±5 %"), Some("±5 %")),
+            ("K", Some("±10 %"), Some("±10 %")),
+            ("M", Some("±20 %"), Some("±20 %")),
+            ("10M", None, None),
+        ] {
+            assert_eq!(
+                read(PassiveKind::Resistor, letter).as_deref(),
+                resistor,
+                "{letter}"
+            );
+            assert_eq!(
+                read(PassiveKind::Capacitor, letter).as_deref(),
+                capacitor,
+                "{letter}"
+            );
+        }
     }
 }

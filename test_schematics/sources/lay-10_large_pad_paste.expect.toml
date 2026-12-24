@@ -2,7 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lay-10_large_pad_paste"]
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
 
 [[finding]]
 check = "LAY-10"
@@ -107,10 +119,6 @@ subjects = ["part U3"]
 [[finding]]
 check = "LIB-28"
 subjects = ["part U4"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net /CELL_A", "net /CELL_B", "part J3", "part J4", "part SW1"]
 
 [[finding]]
 check = "WIRE-8"

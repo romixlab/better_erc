@@ -1,0 +1,91 @@
+# What better_erc finds on ana-26_divided_signals.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "ANA-26"
+subjects = ["net /HALF", "part U1", "pin U1.1"]
+
+[[finding]]
+check = "ANA-26"
+subjects = ["net /TENTH_OPEN", "part U2", "pin U2.1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board ana-26_divided_signals"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /SEL", "pin U1.6", "pin U2.6"]
+
+[[finding]]
+check = "IO-16"
+subjects = ["net /EXT", "part R5", "part R6", "part R7"]
+
+[[finding]]
+check = "IO-16"
+subjects = ["net /TENTH_OPEN", "part R5", "part R6"]
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +12V", "part R1", "part R2"]
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +12V", "part R3", "part R4"]
+
+[[finding]]
+check = "LEAK-1"
+subjects = ["net +12V", "part R5", "part R6"]
+cause = "IO-16"
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT", "pin U1.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /OUT_2", "pin U2.4"]

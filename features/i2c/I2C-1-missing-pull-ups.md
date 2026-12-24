@@ -8,3 +8,4 @@ code:
 ---
 
 Pull-ups switched line by line from one rail count, and those behind a tie that crosses SCL and SDA.
+Quiet on a segment whose lines a translator, buffer or device pulls up inside, by the rule of I2C-18.

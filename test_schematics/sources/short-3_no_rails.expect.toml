@@ -1,0 +1,17 @@
+# What better_erc finds on short-3_no_rails.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board short-3_no_rails"]
+
+[[finding]]
+check = "SHORT-2"
+subjects = ["net /FILT_OUT", "part R1", "part R2"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net /FILT_IN", "net /FILT_OUT", "part R1", "part R2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /LOAD", "pin R3.2"]

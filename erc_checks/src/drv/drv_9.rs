@@ -24,8 +24,8 @@ impl Check for Drv9 {
     }
 
     /// A fitted electromechanical relay with a pin switched by a transistor or an IC output and no diode, TVS or
-    /// RC across the coil or the switch. The coil is found by its switched pin (relay pins are mostly unnamed);
-    /// a relay no switch drives is not judged.
+    /// RC across the coil or the switch. The coil's pins are read from their names or the symbol's drawing; where
+    /// neither tells them apart, any switched pin counts. A relay no switch drives is not judged.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -62,5 +62,13 @@ mod tests {
     fn relay_without_flyback() {
         let found = crate::testing::fingerprints(&super::Drv9, "drv-9_relay_flyback");
         assert_eq!(found, ["DRV-9:net /K1_COIL|part K1"], "{found:?}");
+    }
+
+    #[test]
+    fn contacts_are_no_coil() {
+        // K1's set coil has a diode and its reset coil none; its contacts carry a transceiver's CAN lines and a load
+        // transistor. K2 has its coil on A1 and A2 with a diode, and a transistor on contact 14.
+        let found = crate::testing::fingerprints(&super::Drv9, "drv-9_relay_contacts");
+        assert_eq!(found, ["DRV-9:net /K1_RESET|part K1"], "{found:?}");
     }
 }

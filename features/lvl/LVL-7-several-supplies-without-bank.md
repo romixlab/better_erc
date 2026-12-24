@@ -10,3 +10,6 @@ code:
 Quiet on a part with an isolation barrier that has one supply per side.
 
 Missing: two supplies on one side of a barrier whose other side has none.
+
+Supplies that no digital line follows (analog, PLL, core, backup battery, regulator input) do not count as rails. A
+rail the part makes itself counts only when its I/O supply is on it.

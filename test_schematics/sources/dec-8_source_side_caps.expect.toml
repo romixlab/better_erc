@@ -5,20 +5,16 @@ check = "BOM-14"
 subjects = ["board dec-8_source_side_caps"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_DCDC"]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_PLL"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_VDDA"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net +3V3_VDDA"]
+subjects = ["net +3V3_DCDC", "net +3V3_PLL", "net +3V3_VDDA"]
 
 [[finding]]
 check = "DEC-4"
@@ -28,6 +24,7 @@ confidence = "estimate"
 [[finding]]
 check = "DEC-8"
 subjects = ["net +3V3_VDDA", "part R1"]
+also = ["DEC-1"]
 
 [[finding]]
 check = "IO-1"

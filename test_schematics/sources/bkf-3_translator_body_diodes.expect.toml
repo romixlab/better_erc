@@ -9,6 +9,22 @@ check = "BOM-14"
 subjects = ["board bkf-3_translator_body_diodes"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4", "part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U2"]
 

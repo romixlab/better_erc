@@ -9,6 +9,42 @@ check = "BOM-14"
 subjects = ["board rf-3_dc_blocks"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part AE1", "part AE2", "part AE3", "part AE4", "part AE5", "part AE6", "part AE7", "part AE8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11", "part U12", "part U13", "part U14", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7", "part U8"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 
@@ -43,10 +79,6 @@ subjects = ["net /PORT_G", "pin U3.2"]
 [[finding]]
 check = "IO-1"
 subjects = ["net /PORT_H", "pin U4.2"]
-
-[[finding]]
-check = "NAME-2"
-subjects = ["net /FEED_H", "net /FEED_L"]
 
 [[finding]]
 check = "PIN-4"

@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board drv-7_filter_inductors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R2"]
 
@@ -44,14 +60,6 @@ subjects = ["net /SW", "part U3"]
 check = "IO-1"
 subjects = ["net /CAN_TX", "pin U2.3"]
 cause = "WIRE-1"
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net /VPHY", "part U1"]
-
-[[finding]]
-check = "NAME-2"
-subjects = ["net /CANH", "net /CANL"]
 
 [[finding]]
 check = "PIN-1"
@@ -108,8 +116,4 @@ subjects = ["net /CAN_TX", "pin U2.3"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /HUB_DM", "pin U1.5"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /HUB_DP", "pin U1.4"]
+subjects = ["net /HUB_DM", "net /HUB_DP", "pin U1.4", "pin U1.5"]

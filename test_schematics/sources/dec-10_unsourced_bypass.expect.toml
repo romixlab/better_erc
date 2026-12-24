@@ -17,6 +17,14 @@ check = "BOM-14"
 subjects = ["board dec-10_unsourced_bypass"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +5V0_FLT"]
 

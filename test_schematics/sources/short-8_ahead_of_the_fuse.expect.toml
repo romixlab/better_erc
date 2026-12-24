@@ -13,6 +13,34 @@ check = "BOM-14"
 subjects = ["board short-8_ahead_of_the_fuse"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part BT1", "part BT2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F1", "part F3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net /BAT_A"]
 

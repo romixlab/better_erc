@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board bom-3_assembly_mix"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J5"]
+
+[[finding]]
 check = "BOM-3"
 subjects = ["part J4"]
 

@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board drv-21_gate_near_threshold"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q4", "part Q5", "part Q7", "part Q8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2", "part SW3", "part SW4", "part SW5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J4"]
 

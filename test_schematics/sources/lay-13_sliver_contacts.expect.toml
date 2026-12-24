@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board lay-13_sliver_contacts"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
 check = "BOM-3"
 subjects = ["part J1", "part J2"]
 

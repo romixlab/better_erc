@@ -9,6 +9,26 @@ check = "BOM-14"
 subjects = ["board boot-7_flash_on_second_select"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part SW1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U11", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U12", "part U2", "part U5", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "BOOT-3"
 subjects = ["net /CS_J", "pin U11.60"]
 

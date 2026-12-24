@@ -7,7 +7,7 @@ use erc_analysis::graph::{net_pins, part_nets};
 use erc_analysis::pins::PinUse;
 use erc_analysis::supply::power_in_by_part;
 use erc_analysis::value::format_si;
-use erc_model::{NetId, PartClass, PartId, PinId, SheetId, Unit, natural_cmp};
+use erc_model::{EcadPinType, NetId, PartClass, PartId, PinId, SheetId, Unit, natural_cmp};
 use std::collections::BTreeSet;
 
 pub struct Dec7;
@@ -18,7 +18,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails, Need::Values],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Values,
+        Need::PinRoles,
+    ],
     overlaps: &[],
     params: &[Param {
         name: "max_decoupling",
@@ -35,10 +41,10 @@ impl Check for Dec7 {
     }
 
     /// Per rail, the small capacitors on it are handed out one per supply pin ([`Load::of`]), first those on the
-    /// part's own sheet, the parts with the fewest pins first; a part left with fewer than it has pins is a finding.
-    /// A part first counts the capacitors across two of its power pins ([`across_caps`]), and a regulator next the
-    /// non-polarized capacitors above `max_decoupling`, which serve no other part. A rail with no capacitor at all
-    /// is DEC-1's.
+    /// part's own sheet, the parts with the fewest pins first. The parts left with fewer than they need
+    /// ([`wanted`]) are one finding per rail. A part first counts the capacitors across two of its power pins
+    /// ([`across_caps`]), and a regulator next the non-polarized capacitors above `max_decoupling`, which serve no
+    /// other part. A rail with no capacitor at all is DEC-1's.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let max = cx.param(&META, "max_decoupling");
         let mut out = Vec::new();
@@ -51,8 +57,11 @@ impl Check for Dec7 {
             else {
                 continue;
             };
-            for load in loads.iter().filter(|l| l.missing() > 0) {
-                out.push(finding(cx, *net, load, &loads, &small, &large, max));
+            let short: Vec<&Load> = loads.iter().filter(|l| l.missing() > 0).collect();
+            match short[..] {
+                [] => {}
+                [load] => out.push(finding(cx, *net, load, &loads, &small, &large, max)),
+                _ => out.push(shared_finding(cx, *net, &short, &loads, &small, max)),
             }
         }
         out
@@ -145,6 +154,9 @@ struct Load {
     part: PartId,
     /// Its supply pins on the rail
     pins: Vec<PinId>,
+    /// How many capacitors it needs ([`wanted`])
+    wanted: usize,
+    /// A regulator, a DC/DC module or the input of a chip's own regulator: large ceramics count for it
     regulator: bool,
     /// The sheets its units are on
     sheets: BTreeSet<SheetId>,
@@ -156,42 +168,99 @@ struct Load {
 
 impl Load {
     /// `None` without a supply pin on the rail: a power-input pin named as a reference (`VREF_A` of a translator) or
-    /// as a contact of an analog switch draws no supply current
+    /// as a contact of an analog switch draws no supply current, and one on a supply the chip makes itself (`VCAP`,
+    /// `VCOMH`) takes the capacitor its datasheet states
     fn of(cx: &Ctx, net: NetId, part: PartId, mut pins: Vec<PinId>, max: f64) -> Option<Load> {
         pins.retain(|p| {
             !matches!(
                 cx.pins().what(*p),
-                Some(PinUse::Reference | PinUse::Channel)
+                Some(PinUse::Reference | PinUse::Channel | PinUse::InternalSupply)
             )
         });
         if pins.is_empty() {
             return None;
         }
-        let p = cx.board().part(part);
+        let b = cx.board();
+        let p = b.part(part);
+        let regulator = pins.iter().all(|q| on_chip_regulator_input(cx, *q)) || converts(cx, part);
         Some(Load {
             part,
+            wanted: wanted(cx, part, &pins),
             pins,
-            regulator: cx.classes().get(part).is_regulator(),
+            regulator,
             sheets: p
                 .units
                 .iter()
                 .map(|u| u.sheet)
                 .chain(std::iter::once(p.sheet))
                 .collect(),
-            across: across_caps(cx, part, net, max),
+            across: across_caps(cx, part, net, max, regulator),
             given: Vec::new(),
         })
     }
 
     /// How many capacitors it still lacks
     fn missing(&self) -> usize {
-        self.pins
-            .len()
+        self.wanted
             .saturating_sub(self.across.len() + self.given.len())
     }
 }
 
-/// Hands the capacitors of a rail out to the loads `takes` accepts, one per pin: first those on a load's own sheet,
+/// The supply inputs of regulators inside an MCU. An STM32H7 asks 10 µF at `VDDSMPS`, and one 4.7 µF for all its
+/// `VDDLDO` pins joined together (AN5419 rev 2, power supply connection, p. 7).
+const ON_CHIP_REGULATOR_INPUTS: &[&str] = &["VDDLDO", "VDDSMPS"];
+
+fn on_chip_regulator_input(cx: &Ctx, pin: PinId) -> bool {
+    ON_CHIP_REGULATOR_INPUTS.contains(&cx.board().pin(pin).name.as_str())
+}
+
+/// Whether a part is a regulator or a DC/DC module: many modules are drawn with a designator (`M1`) that gives them
+/// another class, so a `VIN` input beside a power output tells them too
+fn converts(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    let takes = || {
+        b.part(part).pins.iter().map(|p| b.pin(*p)).any(|p| {
+            p.etype.get() == Some(&EcadPinType::PowerIn)
+                && p.name.trim_matches('+').eq_ignore_ascii_case("VIN")
+        })
+    };
+    let gives = || {
+        cx.pins()
+            .of_part(cx.view(), part, |u| u == PinUse::PowerOutput)
+            .any(|p| b.pin(p).etype.get() == Some(&EcadPinType::PowerOut))
+    };
+    cx.classes().get(part).is_regulator() || (takes() && gives())
+}
+
+/// How many capacitors a part needs on its supply pins of a rail: one per pin, but one per name on the inputs of an
+/// on-chip regulator, and one per terminal of a regulator, whose neighbouring pins of one name are one terminal (`VIN`
+/// on pins 13 and 14 of a module)
+fn wanted(cx: &Ctx, part: PartId, pins: &[PinId]) -> usize {
+    let b = cx.board();
+    if !converts(cx, part) {
+        let (own, others): (Vec<PinId>, Vec<PinId>) =
+            pins.iter().partition(|p| on_chip_regulator_input(cx, **p));
+        let names: BTreeSet<&str> = own.iter().map(|p| b.pin(*p).name.as_str()).collect();
+        return others.len() + names.len();
+    }
+    let numbered: BTreeSet<(&str, u32)> = pins
+        .iter()
+        .filter_map(|p| {
+            let pin = b.pin(*p);
+            Some((pin.name.as_str(), pin.number.parse().ok()?))
+        })
+        .collect();
+    let joined = numbered
+        .iter()
+        .filter(|(name, n)| {
+            n.checked_sub(1)
+                .is_some_and(|m| numbered.contains(&(*name, m)))
+        })
+        .count();
+    pins.len() - joined
+}
+
+/// Hands the capacitors of a rail out to the loads `takes` accepts, as many as each needs: first those on a load's own sheet,
 /// then what is left over, the loads in their order each time
 fn hand_out(cx: &Ctx, caps: &[PartId], loads: &mut [Load], takes: impl Fn(&Load) -> bool) {
     let mut left = caps.to_vec();
@@ -311,6 +380,42 @@ fn finding(
         .build()
 }
 
+/// The finding on a rail that leaves several parts with fewer capacitors than supply pins: one habit, one finding
+fn shared_finding(
+    cx: &Ctx,
+    net: NetId,
+    short: &[&Load],
+    loads: &[Load],
+    small: &[PartId],
+    max: f64,
+) -> Finding {
+    let parts = || short.iter().map(|l| l.part);
+    let pins: Vec<PinId> = short.iter().flat_map(|l| l.pins.iter().copied()).collect();
+    let missing: usize = short.iter().map(|l| l.missing()).sum();
+    let wanted: usize = loads.iter().map(|l| l.wanted).sum();
+    cx.finding(&META)
+        .parts(parts())
+        .net(net)
+        .related_pins(pins)
+        .related_parts(small.iter().copied())
+        .message(format!(
+            "{} has {} capacitor{} of at most {} for the {wanted} power pins of {} parts: {missing} missing, at {}",
+            cx.board().net(net).name,
+            small.len(),
+            if small.len() == 1 { "" } else { "s" },
+            format_si(max, Unit::Farad),
+            loads.len(),
+            designators(cx, parts()),
+        ))
+        .fact(
+            "max_decoupling",
+            format_si(max, Unit::Farad),
+            cx.param_source(&META, "max_decoupling"),
+        )
+        .fix("one capacitor per power pin, placed at the pin")
+        .build()
+}
+
 /// Whether a capacitor is not polarized: ceramic or film
 fn non_polarized(cx: &Ctx, c: PartId) -> bool {
     matches!(
@@ -322,10 +427,9 @@ fn non_polarized(cx: &Ctx, c: PartId) -> bool {
 /// The capacitors on `net` that only `part` counts: those from `net` to another net that holds a power pin of
 /// the part and is not a ground (the input capacitor of an inverting regulator, from VIN to its GND pin on the
 /// negative output). Of at most `max`, or for a regulator not polarized.
-fn across_caps(cx: &Ctx, part: PartId, net: NetId, max: f64) -> Vec<PartId> {
+fn across_caps(cx: &Ctx, part: PartId, net: NetId, max: f64, regulator: bool) -> Vec<PartId> {
     let b = cx.board();
     let power = cx.power();
-    let regulator = cx.classes().get(part).is_regulator();
     let others: Vec<NetId> = part_nets(b, part)
         .into_iter()
         .filter(|m| {
@@ -371,6 +475,21 @@ mod tests {
         assert_eq!(
             found,
             ["DEC-7:net +12V|part U2", "DEC-7:net +3V3|part U3"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn terminals_of_regulators() {
+        // Quiet: one 4.7 µF for both VDDLDO pins, 10 µF at VDDSMPS, one for the two VIN pins of module M1. U2 has only a
+        // polarized one; U3 and U4 share a capacitor and a finding.
+        let found = crate::testing::fingerprints(&super::Dec7, "dec-7_regulator_terminals");
+        assert_eq!(
+            found,
+            [
+                "DEC-7:net +1V8|part U3|part U4",
+                "DEC-7:net /+VSMPS_B|part U2",
+            ],
             "{found:?}"
         );
     }

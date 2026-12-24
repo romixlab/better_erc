@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board draw-15_distant_decoupling"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +1V8"]
 

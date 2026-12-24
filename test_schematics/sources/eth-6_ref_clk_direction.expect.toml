@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board eth-6_ref_clk_direction"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U5", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y2", "part Y3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y4", "part Y5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y6"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

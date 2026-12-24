@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board logic-7_fan_tach"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /PWM1", "pin J1.4", "pin U2.4"]
 
@@ -47,16 +59,6 @@ subjects = ["net /TACH4", "pin J4.3"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "IO-10"
-subjects = ["net /PWM3", "pin J3.4"]
-also = ["IO-6"]
-
-[[finding]]
-check = "IO-10"
-subjects = ["net /PWM4", "pin J4.4"]
-also = ["IO-6"]
 
 [[finding]]
 check = "LIB-1"

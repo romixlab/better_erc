@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board draw-56_whole_part"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J1"]
 
@@ -232,10 +240,6 @@ also = ["IO-6"]
 check = "IO-10"
 subjects = ["net /D_P", "pin U5.1"]
 also = ["IO-6"]
-
-[[finding]]
-check = "IO-16"
-subjects = ["net /VBUS_S", "part R3", "part R4"]
 
 [[finding]]
 check = "RAIL-5"

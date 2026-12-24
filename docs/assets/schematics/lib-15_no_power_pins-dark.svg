@@ -30,26 +30,19 @@
 </g>
 </g>
 </defs>
-<path class="a" d="M3365 4746h-127m4127 254h-127m4127 0h-127m4127-762h-127m127 254h-127m127 254h-127M4000 9746v-127m0 635v127"/>
+<path class="a" d="M11365 5000h-127m4127-762h-127m127 254h-127m127 254h-127M4000 9746v-127m0 635v127M7365 9238h-127m127 254h-127m127 254h-127m127 254h-127M3365 4746h-127m4127 254h-127m4127 4492h-127m127 254h-127m127 254h-127"/>
+<use href="#a" x="11365" y="4238"/>
+<use href="#b" x="11365" y="4492"/>
+<use href="#c" x="11365" y="5254"/>
+<use href="#d" x="11365" y="4746"/>
 <use href="#a" x="3365" y="4238"/>
 <use href="#b" x="3365" y="4492"/>
 <use href="#a" x="7365" y="4238"/>
 <use href="#b" x="7365" y="4492"/>
 <use href="#c" x="7365" y="5254"/>
 <use href="#d" x="7365" y="4746"/>
-<use href="#a" x="11365" y="4238"/>
-<use href="#b" x="11365" y="4492"/>
-<use href="#c" x="11365" y="5254"/>
-<use href="#d" x="11365" y="4746"/>
+<use href="#a" x="11365" y="9238"/>
 <g transform="scale(1.15 1)">
-<text x="2970" y="4810" class="b">Y</text>
-<text x="2871" y="4710" class="c">4</text>
-<text x="3663" y="4589" class="d">U1</text>
-<text x="4018" y="4789" class="e">74LVC1G00</text>
-<text x="6449" y="5064" class="b">VCC</text>
-<text x="6350" y="4964" class="c">5</text>
-<text x="7142" y="4714" class="d">U2</text>
-<text x="7497" y="4914" class="e">74LVC1G00</text>
 <text x="9927" y="5064" class="b">VDD</text>
 <text x="9828" y="4964" class="c">5</text>
 <text x="10620" y="4714" class="d">U3</text>
@@ -64,6 +57,28 @@
 <text x="14453" y="4789" class="e">74LVC1G00</text>
 <text x="3661" y="9964" class="d">R1</text>
 <text x="3703" y="10164" class="e">10k</text>
+<text x="6350" y="9202" class="c">1</text>
+<text x="6350" y="9456" class="c">2</text>
+<text x="6350" y="9710" class="c">3</text>
+<text x="6350" y="9964" class="c">4</text>
+<text x="7077" y="8864" class="d">U5</text>
+<text x="7710" y="9064" textLength="1506" lengthAdjust="spacingAndGlyphs" class="e">OPTO_TRANSISTOR</text>
+<text x="2970" y="4810" class="b">Y</text>
+<text x="2871" y="4710" class="c">4</text>
+<text x="3663" y="4589" class="d">U1</text>
+<text x="4018" y="4789" class="e">74LVC1G00</text>
+<text x="6449" y="5064" class="b">VCC</text>
+<text x="6350" y="4964" class="c">5</text>
+<text x="7142" y="4714" class="d">U2</text>
+<text x="7497" y="4914" class="e">74LVC1G00</text>
+<text x="9927" y="9556" class="b">C</text>
+<text x="9828" y="9456" class="c">3</text>
+<text x="9927" y="9810" class="b">VO</text>
+<text x="9828" y="9710" class="c">4</text>
+<text x="9927" y="10064" class="b">EN</text>
+<text x="9828" y="9964" class="c">5</text>
+<text x="10555" y="8864" class="d">U6</text>
+<text x="10939" y="9064" textLength="1006" lengthAdjust="spacingAndGlyphs" class="e">OPTO_LOGIC</text>
 </g>
 <g transform="rotate(-90) scale(1.15 1)">
 <text x="-8420" y="3964" class="c">1</text>
