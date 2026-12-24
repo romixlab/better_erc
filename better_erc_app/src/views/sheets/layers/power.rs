@@ -11,7 +11,7 @@ use better_erc::workspace::query::{SheetItem, Supply};
 use better_erc::workspace::{ItemRef, Scope, Selection};
 use paint_list::kurbo::{BezPath, Shape};
 use paint_list::{Item, Stroke};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 pub(super) struct Power;
@@ -22,12 +22,26 @@ const VEIL: f32 = 0.65;
 /// How far a box's path may be from the box, nanometres; its lines are straight, so it is exact
 const TOLERANCE: f64 = 1.0;
 
-/// The parts that are not known to have power
+/// The parts that are not known to have power, each with the reason
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(super) struct Unpowered {
-    off: BTreeSet<ItemRef>,
-    /// Parts for which berc cannot tell; the inspector says why
-    unknown: BTreeSet<ItemRef>,
+    off: BTreeMap<ItemRef, String>,
+    /// Parts for which berc cannot tell
+    unknown: BTreeMap<ItemRef, String>,
+}
+
+impl Unpowered {
+    /// The reason of the first of `items` that has one, in the words of the Power view
+    fn reason(&self, items: &[ItemRef]) -> Option<String> {
+        items.iter().find_map(|item| {
+            let off = self.off.get(item).map(|why| format!("Off: {why}"));
+            let in_doubt = || {
+                let why = self.unknown.get(item)?;
+                Some(format!("berc cannot tell whether it is on: {why}"))
+            };
+            off.or_else(in_doubt)
+        })
+    }
 }
 
 /// The parts of the boards that are not known to have power in the chosen state
@@ -40,13 +54,13 @@ impl Query for UnpoweredQuery {
     fn run(&self, on: &Selection) -> Unpowered {
         let mut out = Unpowered::default();
         for row in on.parts() {
-            let parts = match row.supply {
-                Some(Supply::Off { .. }) => &mut out.off,
-                Some(Supply::Unknown { .. }) => &mut out.unknown,
+            let (parts, reason) = match row.supply {
+                Some(Supply::Off { reason, .. }) => (&mut out.off, reason),
+                Some(Supply::Unknown { reason, .. }) => (&mut out.unknown, reason),
                 // A part on no rail has no supply to lose
                 Some(Supply::On) | None => continue,
             };
-            parts.insert(row.part.item);
+            parts.insert(row.part.item, reason);
         }
         out
     }
@@ -79,8 +93,8 @@ impl Overlay for Power {
         let (off, unknown) = match shown {
             Shown::Nothing => return Vec::new(),
             Shown::Parts(parts) => (
-                symbols(scene, |i| parts.off.contains(i)),
-                symbols(scene, |i| parts.unknown.contains(i)),
+                symbols(scene, |i| parts.off.contains_key(i)),
+                symbols(scene, |i| parts.unknown.contains_key(i)),
             ),
             Shown::NoAnswer => (BTreeSet::new(), symbols(scene, |_| true)),
         };
@@ -94,6 +108,14 @@ impl Overlay for Power {
 /// Why it is not known which parts have power; `None` when it is
 pub(super) fn failure(session: &Session, scope: &Scope) -> Option<String> {
     session.ask(scope, &UnpoweredQuery).error
+}
+
+/// Why the first of `items` that is off or in doubt is so, as a line for a tooltip; `None` when none is, and when the
+/// query failed, which [`failure`] tells
+pub(super) fn reason(session: &Session, scope: &Scope, items: &[ItemRef]) -> Option<String> {
+    let reply = session.ask(scope, &UnpoweredQuery);
+    let parts = reply.value.filter(|_| reply.error.is_none())?;
+    parts.reason(items)
 }
 
 /// The symbols of the parts that `is_meant` picks, by their place in the drawing: every unit of a part on the sheet
@@ -145,7 +167,6 @@ mod tests {
     use paint_list::kurbo::{Affine, Rect};
     use paint_list::{Layer, Op, View};
     use paint_vello::Cpu;
-    use std::collections::BTreeMap;
     use std::path::Path;
     use std::time::Duration;
 
@@ -187,6 +208,14 @@ mod tests {
         let mut items = scene.drawing.items().iter();
         let found = items.find(|i| i.kind == ItemKind::Body && i.name == name);
         found.unwrap_or_else(|| panic!("no body of {name}"))
+    }
+
+    /// The part of a body, with a reason
+    fn because(body: &SheetItem) -> BTreeMap<ItemRef, String> {
+        let items = body.items.iter();
+        items
+            .map(|i| (i.clone(), "J1 is absent".to_owned()))
+            .collect()
     }
 
     /// The parts of the sheet whose body and fields the layer covers, sorted. A symbol without graphics has no body.
@@ -242,7 +271,7 @@ mod tests {
         let (workspace, _project) = opened(design);
         let parts = UnpoweredQuery.run(&workspace.select(&Scope::default()));
         [parts.off, parts.unknown].map(|of| {
-            let names = of.iter().map(ToString::to_string);
+            let names = of.keys().map(ToString::to_string);
             let names = names.map(|n| n.rsplit('/').next().unwrap().to_owned());
             names.collect()
         })
@@ -266,12 +295,32 @@ mod tests {
     }
 
     #[test]
+    fn a_part_says_why_it_is_off_or_in_doubt() {
+        let reason = |design: &str, names: &[&str]| {
+            let (workspace, _project) = opened(design);
+            let items = names.iter().map(|n| format!("{design}:{design}/{n}"));
+            let items: Vec<ItemRef> = items.map(|i| i.parse().unwrap()).collect();
+            let parts = UnpoweredQuery.run(&workspace.select(&Scope::default()));
+            parts.reason(&items)
+        };
+        let off = reason("seq-2_enable_loops", &["R3"]).unwrap();
+        assert!(off.starts_with("Off: "), "{off}");
+        let doubt = "berc cannot tell whether it is on: what switches Q1 is not known: nothing sets Q1.1 (G)";
+        let unsourced = "rail-5_unsourced_rail";
+        assert_eq!(reason(unsourced, &["U6"]).as_deref(), Some(doubt));
+        // The first item has none
+        assert_eq!(reason(unsourced, &["U6.1", "U7"]).as_deref(), Some(doubt));
+        assert_eq!(reason(unsourced, &["U6.1"]), None);
+        assert_eq!(reason(unsourced, &[]), None);
+    }
+
+    #[test]
     fn a_grey_part_is_covered_with_its_pins_and_fields() {
         let scene = scene(PARTS, PARTS, egui::Theme::Dark);
         let part = body(&scene, "R501");
         let parts = Unpowered {
-            off: part.items.iter().cloned().collect(),
-            unknown: BTreeSet::new(),
+            off: because(part),
+            unknown: BTreeMap::new(),
         };
         let layer = Power::build(&Shown::Parts(Arc::new(parts)), &scene);
         let [veil] = layer.as_slice() else {
@@ -292,8 +341,8 @@ mod tests {
             let scene = scene(PARTS, PARTS, theme);
             let (off, on) = (body(&scene, "U506"), body(&scene, "U502"));
             let parts = Unpowered {
-                off: off.items.iter().cloned().collect(),
-                unknown: BTreeSet::new(),
+                off: because(off),
+                unknown: BTreeMap::new(),
             };
             let veil = Layer::new(Power::build(&Shown::Parts(Arc::new(parts)), &scene));
             let seen = |part: &SheetItem| {
@@ -317,8 +366,8 @@ mod tests {
         let scene = scene(PARTS, PARTS, egui::Theme::Dark);
         let part = body(&scene, "R501");
         let parts = Unpowered {
-            off: BTreeSet::new(),
-            unknown: part.items.iter().cloned().collect(),
+            off: BTreeMap::new(),
+            unknown: because(part),
         };
         let layer = Power::build(&Shown::Parts(Arc::new(parts)), &scene);
         let [frame] = layer.as_slice() else {
