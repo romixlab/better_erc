@@ -221,15 +221,19 @@ impl Recogniser<'_> {
             .filter(|name| name.split('/').any(named))
             .count();
         let current_sense = pins.iter().any(|id| {
-            let name = self.board.pin(*id).name.to_ascii_uppercase();
+            let name = self.board.pin(*id).function_text().to_ascii_uppercase();
             name.starts_with("CSP")
         });
         selects == 1 && !current_sense
     }
 
-    /// What the symbol says a pin is: the function chosen on it, else its name. A list of functions, on a
-    /// programmable part or behind the name of a port (`PB6/I2C1_SCL`), says only what the pin can be: `None`.
+    /// What the project file or the symbol says a pin is: the function stated or chosen for it, else its name. A list
+    /// of functions, on a programmable part or behind the name of a port (`PB6/I2C1_SCL`), says only what the pin
+    /// can be: `None`.
     fn stated<'p>(&self, pin: &'p PinInst) -> Option<&'p str> {
+        if let Some(function) = &pin.function {
+            return Some(function.value.text());
+        }
         match &pin.alt {
             Some(alt) => Some(alt),
             None if pin.name.contains('/')

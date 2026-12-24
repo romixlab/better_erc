@@ -129,7 +129,7 @@ impl<'a> Circuit<'a> {
                 .iter()
                 .any(|s| s.peripheral.starts_with("ADC") && s.signal.starts_with("IN"))
         });
-        let name = &self.view.board.pin(pin).name;
+        let name = self.view.board.pin(pin).function_text();
         match self.pins.what(pin) {
             Some(PinUse::AnalogInput) => true,
             Some(PinUse::Gpio) => can_be,

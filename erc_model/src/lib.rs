@@ -30,6 +30,7 @@ pub mod netcmp;
 pub mod part_data;
 pub mod passive;
 pub mod paste;
+pub mod pin_function;
 pub mod placecmp;
 pub mod system;
 pub mod value;
@@ -49,5 +50,6 @@ pub use import::{
 };
 pub use internals::{Internals, Join, PinRole, Pull, RoleKind};
 pub use layout::{Layout, MmPt, Nm, Pt, pt_mm};
+pub use pin_function::{FunctionKind, StatedFunction};
 pub use value::{ESeries, Quantity, Reading, Unit, Value, ValueWarning, Written};
 pub use view::View;

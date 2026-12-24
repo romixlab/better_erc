@@ -27,9 +27,12 @@ pub use net::{Branch, BranchRole, Divider, FarNet, NetName, NetReport, OnSheet, 
 pub use part::{PartPin, PartReport, part};
 pub use resolve::Target;
 
-use erc_checks::{CheckError, CheckOptions, Config, Ctx, Finding, Project, RunOptions};
-use erc_model::{Board, BoardId, Design, PartClass, PartId, PinId, natural_cmp};
+use erc_checks::{CheckError, CheckOptions, Config, Ctx, Finding, Project, RunOptions, engine};
+use erc_model::{
+    Board, BoardId, Design, PartClass, PartId, PinId, PinInst, StatedFunction, natural_cmp,
+};
 use serde::{Deserialize, Serialize};
+use std::borrow::Cow;
 use std::fmt;
 use std::path::Path;
 
@@ -233,6 +236,9 @@ pub struct PinEnd {
     /// The alternate function chosen on the symbol, `ADC1_IN5`
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub alt: Option<String>,
+    /// The function the project file states for it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stated: Option<StatedPin>,
     /// The electrical type, KiCad's name (`bidirectional`, `power_in`)
     pub etype: Option<String>,
     /// The unit of a part drawn in several units, as KiCad letters it (`A`, `B`)
@@ -261,6 +267,7 @@ impl PinEnd {
             pin: p.number.clone(),
             name: p.name.clone(),
             alt: p.alt.clone(),
+            stated: StatedPin::of(p),
             etype: p.etype.get().map(|t| t.name().to_owned()),
             unit: unit_letter(b, p.part, p.unit),
             sheet: b.sheet_path(pin_sheet(b, pin)),
@@ -284,8 +291,11 @@ impl PinEnd {
         format!("{}.{}", self.reference, self.pin)
     }
 
-    /// The pin's name with the chosen alternate, `PD2` or `PD2 (ADC1_IN5)`
+    /// The pin's name with the stated function or the chosen alternate, `PD2` or `PD2 (ADC1_IN5)`
     pub fn function(&self) -> String {
+        if let Some(stated) = &self.stated {
+            return format!("{} ({})", self.name, stated.words());
+        }
         match &self.alt {
             Some(a) if *a != self.name => format!("{} ({a})", self.name),
             _ => self.name.clone(),
@@ -365,22 +375,73 @@ impl FindingLine {
     }
 }
 
+/// The function the project file states for a pin
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatedPin {
+    /// Its word in the project file (`power_good`)
+    pub function: String,
+    /// `None` for a function without a level
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub active_low: Option<bool>,
+    /// The project file
+    pub file: String,
+    /// The key that states it (`parts.U4.functions.GPIO0`)
+    pub key: String,
+}
+
+impl StatedPin {
+    fn of(pin: &PinInst) -> Option<StatedPin> {
+        let fact = pin.function.as_ref()?;
+        let StatedFunction { kind, active_low } = fact.value;
+        let mut place = fact.source.args().into_iter();
+        Some(StatedPin {
+            function: kind.name().to_owned(),
+            active_low: kind.has_level().then_some(active_low),
+            file: place.next().unwrap_or_default().to_owned(),
+            key: place.next().unwrap_or_default().to_owned(),
+        })
+    }
+
+    /// `power good, active high`
+    pub fn words(&self) -> String {
+        let name = self.function.replace('_', " ");
+        match self.active_low {
+            None => name,
+            Some(true) => format!("{name}, active low"),
+            Some(false) => format!("{name}, active high"),
+        }
+    }
+}
+
 /// An opened design and the board and variant a lookup reads
 struct Opened {
     project: Project,
     config: Config,
+    /// The design as the checks see it; `None` when that is the design as drawn
+    applied: Option<Design>,
 }
 
 impl Opened {
-    fn open(path: &Path) -> Result<Opened, LookupError> {
+    fn open(path: &Path, opts: &LookupOptions) -> Result<Opened, LookupError> {
         let project = Project::open(path).map_err(LookupError::Check)?;
         let mut config = project.config(&Config::default());
         config
             .read_part_files(&project.dir)
             .map_err(|message| LookupError::Check(CheckError::Setting(message)))?;
-        Ok(Opened { project, config })
+        let (applied, _) =
+            engine::applied(&project.imported.design, &config, opts.variant.as_deref());
+        let applied = match applied {
+            Cow::Owned(design) => Some(design),
+            Cow::Borrowed(_) => None,
+        };
+        Ok(Opened {
+            project,
+            config,
+            applied,
+        })
     }
 
+    /// The design as drawn, without the boards linked to it
     fn design(&self) -> &Design {
         &self.project.imported.design
     }
@@ -398,7 +459,8 @@ impl Opened {
                     })?,
             ),
         };
-        Ok(Ctx::new(self.design(), board, variant, &self.config))
+        let design = self.applied.as_ref().unwrap_or(self.design());
+        Ok(Ctx::new(design, board, variant, &self.config))
     }
 
     /// The findings of a check run whose subjects or related subjects pass `names`; `None` without

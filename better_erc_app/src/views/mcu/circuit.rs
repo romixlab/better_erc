@@ -269,6 +269,7 @@ impl<'s> Wiring<'s> {
     fn end(&self, far: PinId, over: &[PartId]) -> End {
         let p = self.board().pin(far);
         let class = self.class(p.part);
+        let text = p.function_text();
         let name = |part: PartId| {
             let designator = &self.board().part(part).designator;
             match self.values.get(part).value {
@@ -284,8 +285,7 @@ impl<'s> Wiring<'s> {
             drive: self.pins.drive(far),
             shown: FarEnd {
                 pin: self.pin(far),
-                signal: (!matches!(p.name.as_str(), "" | "~") && p.name != p.number)
-                    .then(|| p.name.clone()),
+                signal: (!matches!(text, "" | "~") && text != p.number).then(|| text.to_owned()),
                 part: self
                     .value(p.part)
                     .or_else(|| (class != PartClass::Unknown).then(|| class.describe())),
@@ -298,6 +298,9 @@ impl<'s> Wiring<'s> {
         let p = self.board().pin(id);
         let roles = self.mcu.at_reset(id);
         let signals = self.mcu.pins.get(&id).map(|m| m.signals.as_slice());
+        if let Some(function) = &p.function {
+            return Told::known(plain(&function.value.words()), "Stated in the project file");
+        }
         if let Some(alt) = &p.alt {
             return Told::known(
                 chosen(alt, signals.unwrap_or_default()),

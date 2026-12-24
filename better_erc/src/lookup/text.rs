@@ -431,8 +431,9 @@ impl PartReport {
             .pins
             .iter()
             .map(|p| {
-                let function = match &p.alt {
-                    Some(a) if *a != p.name => format!("{} ({a})", p.name),
+                let function = match (&p.stated, &p.alt) {
+                    (Some(stated), _) => format!("{} ({})", p.name, stated.words()),
+                    (None, Some(a)) if *a != p.name => format!("{} ({a})", p.name),
                     _ => p.name.clone(),
                 };
                 let (net, style) = match (&p.net, p.no_connect) {
@@ -465,6 +466,26 @@ impl PartReport {
             })
             .collect();
         table(&mut out, "  ", &rows, colour);
+        let stated: Vec<Vec<Cell>> = self
+            .pins
+            .iter()
+            .filter_map(|p| {
+                let by = p.stated.as_ref()?;
+                Some(vec![
+                    plain(p.pin.clone()),
+                    plain(by.words()),
+                    plain(format!("{} {}", by.file, by.key)),
+                ])
+            })
+            .collect();
+        if !stated.is_empty() {
+            let _ = writeln!(
+                out,
+                "\nfunctions stated in the project file ({})",
+                stated.len()
+            );
+            table(&mut out, "  ", &stated, colour);
+        }
         findings(&mut out, self.findings.as_deref(), colour);
         out
     }

@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- `CFG-13`: the project file states what a pin does, by reference or part number, over the automatic reading.
 - `APP-11`: The Agent page runs Claude Code, Codex, a shell or a command in the folder of the design.
 - `APP-12`: Claude and Codex started in the app read the open design over MCP, select items and show pages.
 - `VIEW-5`: The panel of the Nets page starts with *All*, which counts every net and clears the page's filter.

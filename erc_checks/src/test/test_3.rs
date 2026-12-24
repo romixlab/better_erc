@@ -42,7 +42,7 @@ fn tests(cx: &Ctx, pin: PinId) -> bool {
     let p = cx.board().pin(pin);
     let class = cx.classes().get(p.part);
     let reset = || {
-        functions(&p.name)
+        functions(p.function_text())
             .iter()
             .any(|f| f.function == PinFunction::Reset)
     };

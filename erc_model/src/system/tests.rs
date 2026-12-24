@@ -53,6 +53,7 @@ fn board(name: &str, parts: &[(&str, [&str; 2])]) -> Board {
                 net,
                 no_connect: false,
                 alt: None,
+                function: None,
             });
             pins.push(pin);
         }

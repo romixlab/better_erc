@@ -135,7 +135,7 @@ fn is_flag(cx: &Ctx, pin: PinId) -> bool {
         return false;
     }
     let named = |words: &[&str]| {
-        words_of(&p.name)
+        words_of(p.function_text())
             .iter()
             .any(|w| words.contains(&w.as_str()))
     };

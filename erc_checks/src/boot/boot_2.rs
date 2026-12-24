@@ -137,7 +137,7 @@ fn drives(cx: &Ctx, pin: PinId, strapped: PartClass) -> Option<Provenance> {
     }
     let model = cx.pins().get(pin)?;
     let drive = model.drive.as_ref()?;
-    let left_out = functions(&cx.board().pin(pin).name)
+    let left_out = functions(cx.board().pin(pin).function_text())
         .iter()
         .any(|f| LEFT_OUT.contains(&f.function))
         || cx.pins().what(pin) == Some(PinUse::ClockOut);

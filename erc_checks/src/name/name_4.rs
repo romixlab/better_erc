@@ -37,7 +37,7 @@ impl Check for Name4 {
                 continue;
             }
             let pins: Vec<(PinId, Uart)> = net_pins(b, net)
-                .filter_map(|q| Some((q, uart_pin(&b.pin(q).name)?)))
+                .filter_map(|q| Some((q, uart_pin(b.pin(q).function_text())?)))
                 .collect();
             if pins.is_empty() {
                 continue;

@@ -243,7 +243,7 @@ impl<'b> Drawn<'b> {
         let power_pins = pins.iter().filter(|p| is_power_pin(p)).count();
         let ground_named = pins
             .iter()
-            .filter(|p| ground_pin_word(&p.name).is_some())
+            .filter(|p| ground_pin_word(p.function_text()).is_some())
             .count();
         let unconnected = net.kind == NetKind::Unconnected;
         Drawn {
@@ -289,7 +289,7 @@ fn read_net(
     if on
         .pins
         .iter()
-        .any(|p| is_regulator(p) && is_bootstrap_pin(&p.name))
+        .any(|p| is_regulator(p) && is_bootstrap_pin(p.function_text()))
     {
         return Reading::Signal;
     }
@@ -381,7 +381,7 @@ fn is_supply_pin(pin: &PinInst, class: PartClass) -> bool {
     if !makes && is_driver(pin) {
         return false;
     }
-    pin.name.split('/').any(|name| {
+    pin.function_text().split('/').any(|name| {
         if crate::feed::is_output_name(name) {
             return makes;
         }
@@ -782,11 +782,12 @@ fn switched_nets(board: &Board, part: PartId, class: PartClass) -> BTreeSet<NetI
                 p.etype.get(),
                 Some(EcadPinType::PowerIn | EcadPinType::Input)
             );
-            let nameless = p.name.is_empty() || p.name == "~" || p.name == p.number;
+            let text = p.function_text();
+            let nameless = text.is_empty() || text == "~" || text == p.number;
             // `PH3` of an MCU is a port
-            let port = class.is_programmable() && p.name.starts_with("PH");
-            is_switch_pin(&p.name) && !port
-                || switcher && !input && (nameless || crate::feed::is_output_name(&p.name))
+            let port = class.is_programmable() && text.starts_with("PH");
+            is_switch_pin(text) && !port
+                || switcher && !input && (nameless || crate::feed::is_output_name(text))
         })
         .filter_map(|p| p.net)
         .collect()
@@ -811,13 +812,15 @@ pub fn logic_driven(pins: &[&PinInst], classes: &PartClasses) -> bool {
         }
         let class = classes.get(p.part);
         // An open-drain pin of a regulator or load switch is a flag (`FLT`, `PG`), no output
-        if p.etype.get() == Some(&EcadPinType::OpenCollector) && !supply_output_name(&p.name) {
+        if p.etype.get() == Some(&EcadPinType::OpenCollector)
+            && !supply_output_name(p.function_text())
+        {
             logic |= class.is_ic();
             continue;
         }
         if class.is_regulator()
             || class == PartClass::LoadSwitch
-            || class == PartClass::Ic && supply_output_name(&p.name)
+            || class == PartClass::Ic && supply_output_name(p.function_text())
         {
             return false;
         }

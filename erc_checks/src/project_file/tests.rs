@@ -7,7 +7,7 @@ use super::*;
 use crate::finding::input_hash;
 use crate::{Availability, Ctx, Need};
 use erc_analysis::power::RailKind;
-use erc_model::{Board, BoardId, Design, Provenance};
+use erc_model::{Board, BoardId, Design, FunctionKind, Provenance, StatedFunction};
 use std::path::PathBuf;
 
 const FULL: &str = r#"
@@ -956,4 +956,62 @@ fn part_files_have_limits() {
     }
     let e = Config::default().read_paths(&dir.0).unwrap_err();
     assert!(e.ends_with("more than 256 part files"), "{e}");
+}
+
+#[test]
+fn pin_functions() {
+    let c = config(
+        "[parts.U4.functions]\nGPIO0 = \"power_good\"\n[functions.\"TPS6213*\"]\n7 = { function = \"enable\", active = \"low\" }\nFB = \"feedback\"\n",
+    );
+    let good = c.parts["U4"].functions["GPIO0"];
+    assert_eq!(good, StatedFunction::usual(FunctionKind::PowerGood));
+    let regulator = &c.functions["TPS6213*"];
+    let enable = regulator["7"];
+    assert_eq!(
+        (enable.kind, enable.active_low),
+        (FunctionKind::Enable, true)
+    );
+    assert_eq!(regulator["FB"].kind, FunctionKind::Feedback);
+}
+
+#[test]
+fn mistakes_in_pin_functions() {
+    let told = err("[parts.U4.functions]\n3 = \"rest\"\n");
+    let start = "b.berc.toml: parts.U4.functions.3: one of enable, output_enable, reset, ";
+    assert!(told.starts_with(start), "{told}");
+    assert!(told.ends_with(", not \"rest\""), "{told}");
+    for (value, start) in [
+        ("{ active = \"low\" }", "functions.LM317.3: a function"),
+        (
+            "{ function = \"feedback\", active = \"low\" }",
+            "functions.LM317.3.active: feedback has no active level",
+        ),
+        (
+            "{ function = \"reset\", active = true }",
+            "functions.LM317.3.active: low or high, not ",
+        ),
+    ] {
+        let told = err(&format!("[functions.LM317]\n3 = {value}\n"));
+        assert!(told.starts_with(&format!("b.berc.toml: {start}")), "{told}");
+    }
+    let told = err("[functions.\"*\"]\n3 = \"reset\"\n");
+    assert!(told.starts_with("b.berc.toml: functions.\"*\""), "{told}");
+}
+
+/// The table of function words in the docs lists all of them, each with its usual level
+#[test]
+fn the_docs_list_the_pin_functions() {
+    let page = include_str!("../../../docs/project-file.md");
+    for kind in FunctionKind::all() {
+        let level = match (kind.has_level(), StatedFunction::usual(kind).active_low) {
+            (false, _) => "none",
+            (true, true) => "low",
+            (true, false) => "high",
+        };
+        let row = page
+            .lines()
+            .find(|l| l.starts_with(&format!("| `{}` |", kind.name())))
+            .unwrap_or_else(|| panic!("docs/project-file.md lacks {}", kind.name()));
+        assert!(row.ends_with(&format!("| {level} |")), "{row}");
+    }
 }

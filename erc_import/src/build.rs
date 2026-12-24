@@ -168,6 +168,7 @@ impl Builder {
             net: None,
             no_connect: false,
             alt: None,
+            function: None,
         });
         self.pins.insert(key, id);
         id

@@ -109,7 +109,7 @@ pub(crate) fn driven_nets(cx: &Ctx) -> BTreeSet<NetId> {
                 .pins
                 .iter()
                 .map(|p| b.pin(*p))
-                .filter(|p| wanted(&p.name))
+                .filter(|p| wanted(p.function_text()))
                 .filter_map(|p| p.net)
                 .collect()
         };

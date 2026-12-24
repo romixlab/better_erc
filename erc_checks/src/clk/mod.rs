@@ -48,7 +48,7 @@ pub(crate) fn is_reset_input(cx: &Ctx, pin: PinId) -> bool {
                     | EcadPinType::NoConnect
             )
         )
-        && states(&p.name, PinFunction::Reset)
+        && states(p.function_text(), PinFunction::Reset)
 }
 
 /// Whether a reset input is active low: its name says so (`NRST`, `~{RESET}`, `RUN`, `CHIP_PU`), or it is an
@@ -56,7 +56,7 @@ pub(crate) fn is_reset_input(cx: &Ctx, pin: PinId) -> bool {
 pub(crate) fn is_active_low(cx: &Ctx, pin: PinId) -> bool {
     let b = cx.board();
     let p = b.pin(pin);
-    active_low(&p.name) || cx.classes().get(p.part).is_programmable()
+    active_low(p.function_text()) || cx.classes().get(p.part).is_programmable()
 }
 
 /// The reset inputs by the net they are on; nets that are a rail or a ground (a reset tied off) are left out
@@ -90,7 +90,7 @@ pub(crate) fn active_low_reset_nets(cx: &Ctx) -> BTreeMap<NetId, Vec<PinId>> {
 
 /// Whether a pin is also the part's own power-good output (`RUN_PG` of a compute module), which the part holds itself
 fn gives_power_good(cx: &Ctx, pin: PinId) -> bool {
-    states(&cx.board().pin(pin).name, PinFunction::PowerGood)
+    states(cx.board().pin(pin).function_text(), PinFunction::PowerGood)
 }
 
 /// The push-pull outputs (pin type `output`) of fitted parts on a net

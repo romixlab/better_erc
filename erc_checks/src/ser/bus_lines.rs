@@ -298,7 +298,7 @@ pub(crate) fn serial_ports(cx: &Ctx) -> Vec<Serial> {
                 .pins
                 .iter()
                 .copied()
-                .filter(|p| uart_pin(&b.pin(*p).name) == Some(wanted))
+                .filter(|p| uart_pin(b.pin(*p).function_text()) == Some(wanted))
                 .collect()
         };
         lines.insert(part, (of(Uart::Tx), of(Uart::Rx)));

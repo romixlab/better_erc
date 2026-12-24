@@ -100,8 +100,13 @@ fn joined(design: &Design) -> Option<System> {
     (!design.links.is_empty()).then(|| erc_model::system::flatten(design))
 }
 
-/// The design as the checks see it, with what its links, needles and internals leave to say
-fn applied<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<Note>) {
+/// The design as the checks see it in `variant`: with the linked boards, the internals and the pin functions the
+/// project file states; and the notes on what of them could not be used
+pub fn applied<'d>(
+    design: &'d Design,
+    config: &Config,
+    variant: Option<&str>,
+) -> (Cow<'d, Design>, Vec<Note>) {
     let mut notes = Vec::new();
     let mut note = |kind: &str, messages: Vec<String>| {
         notes.extend(messages.into_iter().map(|message| Note {
@@ -116,6 +121,8 @@ fn applied<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<Not
     note("link", messages);
     let (design, messages) = then(design, |d| crate::internals::apply(d, config));
     note("internals", messages);
+    let (design, messages) = then(design, |d| crate::pin_functions::apply(d, config, variant));
+    note("functions", messages);
     (design, notes)
 }
 
@@ -174,7 +181,7 @@ pub fn run_analysed<T>(
 
 /// What `keep` takes of the analyses of a design no check runs on; a variant that no board has is the base design
 pub fn analyse<T>(design: &Design, opts: &RunOptions, keep: impl FnOnce(&Analysed) -> T) -> T {
-    let (applied, _) = applied(design, &opts.config);
+    let (applied, _) = applied(design, &opts.config, opts.variant.as_deref());
     let system = joined(&applied);
     let analysed = Analysed::new(&applied, system.as_ref(), design.boards.len(), opts);
     keep(&analysed)
@@ -209,7 +216,7 @@ fn run_keeping<T>(
     let selected = select(checks, opts)?;
     // Boards linked to the design come after its own
     let own_boards = design.boards.len();
-    let (design, mut notes) = applied(design, &opts.config);
+    let (design, mut notes) = applied(design, &opts.config, opts.variant.as_deref());
     let design = &*design;
     if let Some(v) = &opts.variant
         && design.boards.iter().all(|b| b.variant_by_name(v).is_none())

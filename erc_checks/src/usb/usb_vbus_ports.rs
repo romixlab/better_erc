@@ -102,7 +102,7 @@ pub(super) fn is_ucpd_cc(cx: &Ctx, pin: PinId) -> bool {
             .split('/')
             .any(|f| f.starts_with("UCPD") && (f.ends_with("_CC1") || f.ends_with("_CC2")))
     };
-    if let Some(alternate) = b.pin(pin).alt.as_deref() {
+    if let Some(alternate) = b.pin(pin).chosen_alt() {
         return by_name(alternate);
     }
     match cx.mcu_pins().pins.get(&pin) {

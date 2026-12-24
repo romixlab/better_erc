@@ -283,7 +283,7 @@ fn regulator_output(cx: &Ctx, part: PartId, net: NetId, switched: bool) -> Optio
                 return None;
             }
             grounded = true;
-        } else if is_feedback_pin(&pin.name)
+        } else if is_feedback_pin(pin.function_text())
             && on != net
             && !is_ground(on)
             && b.net(on).kind != NetKind::Unconnected

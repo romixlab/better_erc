@@ -21,7 +21,7 @@ mod dbg_4;
 mod dbg_5;
 mod dbg_6;
 mod dbg_7;
-mod dbg_8;
+pub(crate) mod dbg_8;
 mod dbg_9;
 pub(crate) mod debug_pins;
 mod power_paths;
@@ -49,7 +49,11 @@ pub(crate) fn named_pins(cx: &Ctx, part: PartId) -> Vec<(PinId, NamedFunction)> 
     b.part(part)
         .pins
         .iter()
-        .flat_map(|p| functions(&b.pin(*p).name).into_iter().map(move |f| (*p, f)))
+        .flat_map(|p| {
+            functions(b.pin(*p).function_text())
+                .into_iter()
+                .map(move |f| (*p, f))
+        })
         .collect()
 }
 

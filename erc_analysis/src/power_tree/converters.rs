@@ -152,7 +152,7 @@ fn switching_outputs(src: Sources, roles: &Roles) -> Vec<Output> {
 fn add_output_pins(src: Sources, roles: &Roles, charger: bool, outputs: &mut Vec<Output>) {
     let b = src.view.board;
     let switching = outputs.len();
-    let named = |p: PinId| names_output(&b.pin(p).name);
+    let named = |p: PinId| names_output(b.pin(p).function_text());
     let every = charger || (switching == 0 && !roles.output.iter().any(|p| named(*p)));
     let mut pins: Vec<(NetId, Channel)> = Vec::new();
     for pin in roles.output.iter().copied().filter(|p| every || named(*p)) {
@@ -402,7 +402,7 @@ fn inputs(
     let power = |pins: &[PinId]| -> Vec<PinId> {
         pins.iter()
             .copied()
-            .filter(|p| names_power_input(&src.view.board.pin(*p).name))
+            .filter(|p| names_power_input(src.view.board.pin(*p).function_text()))
             .collect()
     };
     let carrying = [power(&own), power(&all), all.clone()]
@@ -426,7 +426,7 @@ fn feedback_pin(src: Sources, pins: &[PinId]) -> Option<PinId> {
     let divided: Vec<PinId> = pins
         .iter()
         .copied()
-        .filter(|p| is_feedback_pin(&src.view.board.pin(*p).name))
+        .filter(|p| is_feedback_pin(src.view.board.pin(*p).function_text()))
         .collect();
     one_pin(src, if divided.is_empty() { pins } else { &divided })
 }

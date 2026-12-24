@@ -51,7 +51,7 @@ impl Check for Logic8 {
             let known = |want: &dyn Fn(EcadPinType) -> bool| -> Vec<(PinId, Polarity)> {
                 pins.iter()
                     .filter(|p| b.pin(**p).etype.get().copied().is_some_and(want))
-                    .filter_map(|p| Some((*p, polarity(&b.pin(*p).name)?)))
+                    .filter_map(|p| Some((*p, polarity(b.pin(*p).function_text())?)))
                     .collect()
             };
             let drivers = known(&|t| {

@@ -298,7 +298,7 @@ impl<'c, 'a> Header<'c, 'a> {
                 .any(|pin| {
                     let sampled = |role: &ResetRole| !role.is_debug();
                     cx.mcu_pins().at_reset(pin).iter().any(sampled)
-                        || states_control(&b.pin(pin).name)
+                        || states_control(b.pin(pin).function_text())
                 })
     }
 

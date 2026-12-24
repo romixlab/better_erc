@@ -84,6 +84,9 @@ pub struct Config {
     /// What the project states about parts, by reference: internals and pin roles (CFG-11)
     #[serde(default)]
     pub parts: BTreeMap<String, crate::internals::PartSettings>,
+    /// What the pins of a part do, by part number pattern (CFG-13)
+    #[serde(default)]
+    pub functions: BTreeMap<String, crate::project_file::functions::PinFunctions>,
     /// Boards the project links to its parts, by entry name (NET-13)
     #[serde(default)]
     pub linked: BTreeMap<String, crate::link::LinkedDef>,
@@ -162,6 +165,8 @@ impl Config {
             .extend(other.internals.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.parts
             .extend(other.parts.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.functions
+            .extend(other.functions.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.linked
             .extend(other.linked.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.positions

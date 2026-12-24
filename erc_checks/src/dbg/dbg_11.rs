@@ -34,7 +34,7 @@ impl Check for Dbg11 {
         for part in cx.view().fitted_components() {
             for pin in &b.part(part).pins {
                 let p = b.pin(*pin);
-                let data = functions(&p.name).iter().any(|f| {
+                let data = functions(p.function_text()).iter().any(|f| {
                     matches!(
                         f.function,
                         UartTx | UartRx | UartRts | UartCts | SpiMosi | SpiMiso

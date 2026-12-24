@@ -5,7 +5,7 @@
 
 use super::bus_transceiver;
 use crate::meta::CheckMeta;
-use crate::mux::mux_pins::{functions, is_programmable_io, reached};
+use crate::mux::mux_pins::{self, is_programmable_io, reached};
 use crate::mux::pin_names;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
@@ -121,7 +121,7 @@ fn carried(signal: &PeripheralSignal, lines: Lines) -> Option<Flow> {
 fn named(cx: &Ctx, pin: PinId, lines: Lines) -> Option<(Flow, Provenance)> {
     let b = cx.board();
     let p = b.pin(pin);
-    let names = match p.alt.as_deref() {
+    let names = match p.chosen_alt() {
         Some(chosen) => vec![chosen],
         None => pin_names(b, pin),
     };
@@ -150,6 +150,14 @@ fn named(cx: &Ctx, pin: PinId, lines: Lines) -> Option<(Flow, Provenance)> {
             let rule = "a part names its UART pins from its own side".to_owned();
             Some((flow, Provenance::Assumed { rule }))
         }
+    }
+}
+
+/// The signals the vendor's data gives a pin, unless the project file states the one it has
+fn functions<'a>(cx: &'a Ctx, pin: PinId) -> Option<&'a [PeripheralSignal]> {
+    match cx.board().pin(pin).function {
+        Some(_) => None,
+        None => mux_pins::functions(cx, pin),
     }
 }
 

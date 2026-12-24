@@ -31,7 +31,8 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | `[checks]` | checks to skip, severities and thresholds |
 | `[drawing]`, `[grounds]`, `[i2c]`, `[libraries]` | settings shared by several checks and tools |
 | `[report]` | the units messages are written in |
-| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY |
+| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) |
+| `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
 | `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](https://berc.vhrd.tech/part-internals/) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
 
@@ -156,6 +157,79 @@ rgmii_delay = { tx = "mac", rx = "phy" }
 ```
 
 `tx` is the direction from the MAC to the PHY (`GTX_CLK`), `rx` the one from the PHY to the MAC (`RX_CLK`). Each is `mac`, `phy`, or `trace`; one word alone stands for both directions. On Linux, `phy-mode = "rgmii-id"` in the devicetree asks the PHY for both delays, `"rgmii-txid"` and `"rgmii-rxid"` for one. [ETH-2](https://berc.vhrd.tech/checks/eth/eth-2/) compares the answer with the straps of the PHY.
+
+## Say what a pin does
+
+The checks read what a pin of an IC does from its name, the alternate function chosen on the symbol, and the part data: `EN` is an enable input, and `~{RESET}` is a reset that is active low. A name such as `GPIO0` or `P3` says nothing, and a name can also mislead. State the function yourself for these pins. It goes before everything the checks read automatically, and every check, `berc part`, and the app use it.
+
+State it for one part under `[parts.REF.functions]`, or for every part of a part number under `[functions."PART NUMBER"]`:
+
+```toml
+[parts.U4.functions]
+GPIO0 = "power_good"
+12 = { function = "enable", active = "low" }
+
+[functions."TPS6213*"]
+PG = "power_good"
+```
+
+The key is the number or the name of the pin. A number goes first, and a name matches without regard to case and to the overbar, so `RESET` finds `~{RESET}`. A name that several pins share means all of them.
+
+The value is a function from the table below. Some functions have an active level: the level at which the pin does what its name says. Without `active`, the function has the usual level from the table, whatever the pin's name says. Write `active = "low"` or `active = "high"` for the other one.
+
+A part number is matched against the MPN of the part, or against its value when it has no MPN. A `*` stands for any run of characters and a `?` for one character; the part number starts with at least 3 characters written out. When several tables state a function for the same pin, the reference goes first, and then the part number with the most characters before the first `*` or `?`. Part numbers are also matched on the boards linked to this one; references are those of this board only.
+
+| Function | What the pin does | Usual active level |
+|---|---|---|
+| `enable` | turns the part or one of its outputs on | high |
+| `output_enable` | turns the outputs of a buffer or a logic part on | low |
+| `reset` | resets the part, or is the reset output of a supervisor | low |
+| `standby` | puts the part to sleep or shuts it down | low |
+| `chip_select` | selects the part on a shared bus | low |
+| `write_protect` | protects a memory from writes | low |
+| `hold` | pauses a transfer | low |
+| `power_good` | tells that a supply is within its limits | high |
+| `fault` | tells that something is wrong | low |
+| `interrupt` | asks the controller for attention | low |
+| `strap` | is read once at power-up to choose a setting | none |
+| `address` | chooses the address on a bus | none |
+| `mode` | chooses a mode of operation | none |
+| `direction` | sets the direction of a buffer or a transceiver | none |
+| `feedback` | senses the output voltage of a regulator | none |
+| `compensation` | takes the network that keeps a control loop stable | none |
+| `soft_start` | sets how fast an output rises | none |
+| `setting` | takes a resistor or a capacitor that sets a value, such as a current limit | none |
+| `reference` | carries a reference voltage | none |
+| `sense` | measures a voltage or a current | none |
+| `analog_input` | an analog input | none |
+| `analog_output` | an analog output | none |
+| `crystal_in` | the input of a crystal oscillator | none |
+| `crystal_out` | the output of a crystal oscillator | none |
+| `clock_in` | takes a clock signal | none |
+| `clock_out` | gives a clock signal | none |
+| `thermistor` | takes a thermistor | none |
+| `data` | a digital signal of no particular kind | none |
+| `gpio` | a general-purpose pin | none |
+| `swdio` | the data line of SWD, the two-wire debug port of Arm controllers | none |
+| `swclk` | the clock of SWD | none |
+| `swo` | the trace output of SWD | none |
+| `tck` | the clock of JTAG | none |
+| `tms` | the mode select of JTAG | none |
+| `tdi` | the data input of JTAG | none |
+| `tdo` | the data output of JTAG | none |
+| `uart_tx` | the transmit line of a UART, an output | none |
+| `uart_rx` | the receive line of a UART, an input | none |
+| `uart_rts` | the request-to-send line of a UART | none |
+| `uart_cts` | the clear-to-send line of a UART | none |
+| `spi_sck` | the clock of SPI | none |
+| `spi_mosi` | the data line from the controller of SPI | none |
+| `spi_miso` | the data line to the controller of SPI | none |
+| `i2c_scl` | the clock of I2C | none |
+| `i2c_sda` | the data line of I2C | none |
+
+A pin that the part does not have, a function that is not in the table, and two different functions for one pin are errors, and the message lists the pins or the functions there are. A part number that no part has is a note in the report.
+
+A finding about such a pin shows the function with the file and the key that states it. `berc part U4` and the part panel of the app show the same.
 
 ## Set the rating margins
 
@@ -348,6 +422,11 @@ lock = "parts.lock.toml"
 [parts.J5]
 internals = "pc-fan-3pin"
 value = "Conn_01x03"
+[parts.U4.functions]
+GPIO0 = "power_good"
+
+[functions."TPS6213*"]
+7 = { function = "enable", active = "high" }
 
 [[waiver]]
 fingerprint = "I2C-1:net /SDA|part R5"

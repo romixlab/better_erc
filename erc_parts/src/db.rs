@@ -12,6 +12,7 @@ use erc_model::PartId;
 use erc_model::part_data::PartEntry;
 use erc_model::view::View;
 use file::Entry;
+pub use pattern::Pattern;
 use std::collections::BTreeMap;
 use std::fmt;
 use std::sync::OnceLock;
@@ -815,7 +816,7 @@ fn by_value<'a>(database: &Database<'a>, value: &str, makers: &[&str]) -> Option
 /// The part numbers a part is looked up by, the best first: its MPN fields; without one its Value; without a Value
 /// that could be a part number its symbol's library name. A symbol is often drawn for another part than the one
 /// fitted, so its name never speaks against a number on the part.
-fn part_numbers<'a>(view: View<'a>, part: PartId) -> Vec<&'a str> {
+pub fn part_numbers<'a>(view: View<'a>, part: PartId) -> Vec<&'a str> {
     let mpns: Vec<&str> = mpns(view, part).into_iter().map(|(_, m)| m).collect();
     if !mpns.is_empty() {
         return mpns;

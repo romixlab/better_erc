@@ -826,6 +826,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [CFG-10 Position units](features/cfg/CFG-10-position-units.md): Units of positions in messages: mm, mil or in.
 - ✅ [CFG-11 Part internals](features/cfg/CFG-11-part-internals.md): Part internals: pin roles of connectors and modules from the `Internals` field, built-ins, `[parts.REF]` and pinouts of your own ([docs/part-internals.md](docs/part-internals.md)).
 - ✅ [CFG-12 Project file writer](features/cfg/CFG-12-project-file-writer.md): One writer of the project file that keeps comments, order and formatting: waivers, net voltages, power states, links.
+- ✅ [CFG-13 Pin functions](features/cfg/CFG-13-pin-functions.md): Pin functions: `[parts.REF.functions]` and `[functions."PART NUMBER"]` state what a pin does, over its name and the part data ([docs/project-file.md](docs/project-file.md#say-what-a-pin-does)).
 
 ## Reports and calculators (`RPT`)
 
