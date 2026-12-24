@@ -19,7 +19,8 @@ test *flags:
     {{ if flags == "--changed" { "changedtests run && changedtests run -- --features berc/mx3" } else { just_executable() + " test-all " + flags } }}
 
 # nextest runs each test in a process of its own: GUI harnesses on parallel threads crash the Vulkan loader. It runs
-# no doctests, so cargo test does
+# no doctests, so cargo test does.
+
 # Run every test in the workspace, then erc_parts and berc with the mx3 part source; the hw differential compares a sample of the boards (BERC_HW_FULL: all), the linked-board split a sample of the schematics (BERC_LINKED_FULL: all)
 test-all:
     cargo nextest run --workspace --no-fail-fast
@@ -34,7 +35,7 @@ test-full:
     cargo nextest run -p erc_parts -p berc --features erc_parts/mx3,berc/mx3 --no-fail-fast
     cargo test --workspace --doc
 
-# Clippy with warnings as errors, the format check, and that the book's check pages are current
+# Clippy with warnings as errors, the format check, and that the book's check pages and the agent skills are current
 lint:
     cargo clippy --workspace --all-targets -- -D warnings
     cargo clippy -p erc_parts -p berc --all-targets --features erc_parts/mx3,berc/mx3 -- -D warnings
@@ -161,6 +162,10 @@ kicad-fixtures:
 # The book's check pages (docs/checks/<category>/) and the checks' nav in zensical.toml (pictures: just netlists), from the catalogue, the checks' metadata and a run of every test schematic (erc_book)
 book:
     cargo run -q -p erc_book -- docs
+
+# The agent skills in .agents/skills alone, from the code and the book: quick, as no test schematic is run
+skills-text:
+    cargo run -q -p erc_book -- docs --skills
 
 # Serve the book at http://localhost:8000
 docs: book docs-assets

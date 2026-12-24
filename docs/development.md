@@ -27,6 +27,7 @@ The recipes, by what they are for:
 | `check-baseline` | rewrites that baseline after a change in what the checks find |
 | `netlists` | exports the test schematics to netlists and to light and dark SVG pictures with kicad-cli, cached by content hash |
 | `book` | writes the check pages and the checks' nav of the book from the catalogue and a run of every test schematic |
+| `skills-text` | writes the agent skills alone, which takes a second |
 | `docs`, `docs-build` | serves the book at `http://localhost:8000`, or builds it strict into `site/` |
 | `kicad-fixtures`, `netlist-fixtures` | exports the KiCad test fixtures again with kicad-cli 8, 9 and 10 from KiCad's container images (podman) |
 | `install`, `deploy` | builds and installs `berc` and the two apps on this PC; `deploy` first pulls main |
@@ -53,7 +54,7 @@ The core is a chain of crates, each building on the one before: the model, the r
 | `better_erc_app` | the egui desktop app, binary `better_erc` |
 | `better_erc_review` | the footprint review app, binary `berc-footprints`: a footprint drawn over its datasheet, with its 3D model |
 | `better_erc_cxx` | the C++ bridge that the KiCad fork's schematic editor calls |
-| `erc_book` | writes the book's check pages |
+| `erc_book` | writes the book's check pages, and the [agent skills](#agent-skills) |
 | `erc_fake_mx3` | a fake mx3 backend for the tests of the mx3 part source |
 | `erc_cases`, `generate_netlists` | the test schematics as test cases, and their export (in `test_schematics/`) |
 
@@ -181,7 +182,7 @@ A check is one Rust file with its catalogue entry, its page and its test schemat
 4. **Test schematic.** Draw `test_schematics/sources/<id>_<slug>.kicad_sch` with the failing and the correct case. Run the spec test with `BLESS=1` to write its `.expect.toml`, and add a `[[not_run]]` block by hand only where the page says the check must not run without a need.
 5. **Other schematics.** A new check usually fires on other test schematics too: review those new findings in the `BLESS=1` diff.
 6. **Pictures and page.** Run `just netlists` for the schematic's pictures and `just book` for the page's generated parts.
-7. **Records.** Add the check's file to `features/`, run `spl features index`, and add a line to CHANGELOG.md.
+7. **Records.** Add the check's file to `features/`, run `spl features index`, and add a line to CHANGELOG.md. When the findings on the test schematics changed, run `just check-baseline`.
 
 A complete check, `I2C-10`, which reports SCL and SDA pull-ups of different values:
 
@@ -260,3 +261,64 @@ mod tests {
 ```
 
 The `CheckMeta` must match the catalogue line: the catalogue test fails when the id, category, severity or tier differ. `needs` decides when the check runs, and `params` declares its [thresholds](engine.md#thresholds-and-settings). The unit test runs the check on its test schematic and compares fingerprints. A check that judges values also names its [inputs](engine.md#input-hashes-keeping-waivers-honest).
+
+## Writing a finding
+
+A finding is built from its subjects, a message, the facts it rests on and a fix:
+
+```rust
+cx.finding(&META)
+    .nets(lines(bus))
+    .parts([pu.scl, pu.sda])
+    .message(format!("I2C bus {}: ...", bus.name))
+    .fact("R601", shown(&value), source.clone())
+    .input("C4.Vworking", working_voltage)
+    .fix("the same value on both lines")
+    .build()
+```
+
+- **Subjects** form the fingerprint. The message names no net or part that is not a subject or related.
+- **Facts** are the values the verdict rests on, each with its source. A fact with `Provenance::Assumed` makes the finding an `estimate`.
+- **Inputs** are for checks that judge values: every value the verdict depends on, and no other. One input too many makes waivers go stale for nothing.
+- Values come from the model and the analyses (`cx.values()`, `Part::value`), never from a schematic field by its name.
+- What is fitted comes from `cx.view()`, so variants and DNP flags apply.
+
+## Working on one area
+
+### KiCad reader
+
+`erc_kicad` follows the behaviour of KiCad 10. `erc_kicad/tests/differential.rs` compares its connectivity with kicad-cli's netlist, net by net. A known difference of an older release is recorded in the test with the release and its bug. `BERC_DIFF_KICAD=8,9,10` compares with older versions through podman.
+
+The canonical dumps in `erc_kicad/tests/golden` are written again with `BLESS=1`. Two examples help to find a difference:
+
+```sh
+cargo run -p erc_kicad --example dump -- board.kicad_sch
+cargo run -p erc_kicad --example differential -- board.kicad_sch board.net 10
+```
+
+### Importers
+
+Each importer in `erc_import` implements the `Importer` trait of `erc_model` and is a cargo feature. Input it does not know becomes a note, never a panic or a failed file. The tests import every fixture against a committed dump, and feed truncated and garbled copies to every importer. A Smart PDF is untrusted: its walks are bounded and its scripts are read as text, never run.
+
+### Analyses
+
+The analyses in `erc_analysis` have test schematics in `test_schematics/analyses`, with one line per fact in each `.expect.toml`. Every derived fact carries `Provenance::Derived` with its rule, or `Assumed` for a guess.
+
+### Signal levels
+
+The data is `erc_levels/data/signal_levels.toml`. Each number is read from its document, with the PDF page in `loc`. `verified = true` is only for values read there. The [signal levels](signal-levels.md) page has the format.
+
+```sh
+cargo run -p erc_levels --example validate
+```
+
+### Agent skills
+
+The skills in `.agents/skills` teach coding agents to use berc. Each is a few sentences written by hand around blocks that `just skills-text` and `just book` write from the command definitions, the checks, the features and this book:
+
+```markdown
+<!-- berc:from section waivers.md#waive-a-finding -->
+<!-- berc:from-end -->
+```
+
+`erc_book/src/skills.rs` lists the kinds of blocks. To correct the text of a block, change its source and run `just skills-text`. A line `<!-- berc:covers TOOL-4 -->` names a feature that the skill explains without quoting it. `just lint` fails when a block is stale, and when a command or a finished feature of berc is in no skill.

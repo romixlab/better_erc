@@ -7,7 +7,8 @@ regenerate the index. IDs are never renumbered or reused; a dropped feature gets
 under `[Unreleased]`; work commits never touch the version, `tpm land` writes it. The check catalogue (IDs like `I2C-3`) lives in
 this repo: [docs/checks.md](docs/checks.md), with a condensed [schematic review checklist](docs/review-checklist.md)
 alongside it. New checks go there first, then get a file in `features/` when code exists.
-Agent skills for using berc and changing this repo live in [.agents/skills](.agents/skills) (`.claude/skills` links there).
+Agent skills for using berc and changing this repo live in [.agents/skills](.agents/skills) (`.claude/skills` links there); `just skills-text` writes
+their `berc:from` blocks from the code and the book, never edit those by hand.
 Python prototypes live in `proto/`, each a uv project tested with `uv run pytest` inside it; `just test` does not run them.
 
 ## Commands
@@ -21,6 +22,7 @@ just run               # start the better_erc app (crate better_erc_app)
 just check             # berc check on the test schematics against test_schematics/berc-baseline.json
 just netlists          # export test_schematics/sources to netlists and SVGs (cached by content hash)
 just book              # the book's check pages and checks nav from erc_book (committed; just lint checks them)
+just skills-text       # the agent skills from the code and the book (committed; just lint checks them)
 just docs              # serve the book (Zensical through uv); just docs-build builds it strict into site/
 just logo              # export assets/logo/logo.typ to SVG and PNG (typst, ImageMagick, Montserrat)
 just netlist-fixtures  # re-export the per-KiCad-version netlist fixtures with kicad-cli 8, 9, 10 (podman)

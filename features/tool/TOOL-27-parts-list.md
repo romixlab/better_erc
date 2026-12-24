@@ -5,7 +5,7 @@ status: done
 summary: "`berc parts list`: every part of one or more designs with its fields and pins, as JSON ([docs/net-lookup.md](docs/net-lookup.md))."
 code:
   - better_erc/src/lookup/list.rs
-  - berc/src/lookup.rs
+  - berc/src/cli/lookup.rs
 related: [TOOL-26]
 ---
 

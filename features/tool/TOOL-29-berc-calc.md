@@ -7,7 +7,7 @@ code:
   - better_erc/src/calc/mod.rs
   - better_erc/src/calc/text.rs
   - better_erc/src/calc/markdown.rs
-  - berc/src/calc.rs
+  - berc/src/cli/calc.rs
   - erc_calc/src/gaps.rs
 related: [RPT-6, VIEW-52]
 ---

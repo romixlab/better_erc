@@ -5,7 +5,7 @@ status: done
 summary: "`berc checks compare --against BERC`: findings gone and added per design and check between two berc versions ([docs/development.md](docs/development.md))."
 code:
   - better_erc/src/diff/findings.rs
-  - berc/src/compare.rs
+  - berc/src/cli/compare.rs
 related: [RPT-23]
 ---
 

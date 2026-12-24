@@ -1,6 +1,7 @@
 //! KiCad files as sorted, line-oriented text, for `git diff` through a textconv filter: one fact per line, no
 //! UUIDs, no coordinates unless asked for, so reordering and re-saving never show up as changes.
 
+pub mod cli;
 pub mod common;
 pub mod pcb;
 pub mod pro;

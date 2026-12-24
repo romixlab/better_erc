@@ -1,122 +1,298 @@
 ---
 name: berc-check-design
-description: Use when running `berc check` on a design, reading its findings, enabling "not run" checks, tuning the berc.toml project file, waiving findings, linking boards, or setting up CI with a baseline. Not for drawing style (berc-schematic-drawing) or parts.lock.toml (berc-parts-footprints).
+description: Use when running `berc check` on a design, reading its findings, getting a "not run" check to run, tuning the berc.toml project file, waiving findings, linking boards, or setting up CI with a baseline. Not for drawing style (berc-schematic-drawing) or parts.lock.toml (berc-parts-footprints).
 ---
-# Checking a design with berc
+# Check a design with berc
 
-`berc check` reads design itself (KiCad 8, 9, 10 need no KiCad install), runs every implemented catalogue check. Check lacking data never guesses: lands under "Not run" with step that enables it. Book: https://berc.vhrd.tech, built from `docs/` in this repo.
+<!-- Blocks between `berc:from` lines are written by `just skills-text` from the code and the book; edit their source, not this file. -->
 
-## Run it
+`berc check` reads the design files itself and runs every check of the catalogue that has its data. A check without its data never guesses: it is listed under "Not run" with what would enable it.
+
+## Rules
+
+<!-- berc:from guidance -->
+
+Every finding is work to do, whatever its severity: warnings and suggestions too,
+and the drawing ones (DRAW, WIRE, NAME) as much as the electrical ones.
+Fix its cause in the design (`berc explain ID` says how; `berc place-fields` moves crowded fields).
+Waive only what is right as it is, and say in the waiver why it is right.
+Do not add a baseline, raise a threshold or turn a check off only to pass.
+
+<!-- berc:from-end -->
+
+- Never invent the reason of a waiver, and never put a person's name on one they did not agree to. Ask when the design does not say why it is right.
+- A stale waiver is judged again, not renewed.
+- Give the design its missing data before turning a check off.
+- A finding id such as `#ttq` is for the next command only. Store the fingerprint from the JSON report instead.
+
+## Run the checks
+
+<!-- berc:from command check -->
+
+Run the checks on a design, for CI: text, JSON, SARIF or Markdown, exit code by severity.
+
+PROJECT (default: the current directory) is a directory with one design in it (its .kicad_pro) or a design file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a PnP file.
 
 ```sh
-berc check hw/board                  # dir with one design, a .kicad_pro, root .kicad_sch, netlist, EDIF, pstxnet, PnP or Smart PDF
-berc check                           # the design in the current directory
-berc check hw/board --only I2C,BOM-5 # categories and check IDs; '#k3f' keeps one finding
-berc check hw/board --no-merge       # every finding in full (text shows findings that say the same as one block)
-berc check hw/board --variant V      # a KiCad 10 variant, DNP flags and field overrides applied
-berc check hw/board --format json    # also sarif, md; JSON and SARIF always list every finding
-berc explain I2C-9                   # what a check catches, why, how to fix
-berc checks list --project hw/board --status not-run   # also: ran, planned; --tier easy|mid|hard|judgement
+berc check [OPTIONS] [PROJECT]
 ```
 
-`berc explain` prints page without generated parts. For check's settings and defaults, read `docs/checks/<cat>/<id>.md` (section "Settings") or same page in book.
+- `[PROJECT]`: The design: a directory or a file; default `.`
+- `--variant <V>`: Check this variant (DNP and field overrides applied) instead of the base design
+- `--state <S>`: Power state to check in: reserved, a project cannot name one yet (NET-8)
+- `--only <CAT,ID>`: Only these check ids and categories, comma-separated (`I2C,BOM-5`); a finding id (`#k3f`, as the report prints it after a finding) keeps only that finding
+- `--set <NAME=VALUE>`: A setting over its default, repeatable: `drawing.clearance.part=2`, `drawing.clearance.spacing=sparse`, `I2C-9.min_pull_up=1000`
+- `--theme <THEME.json>`: A KiCad colour theme (`colors/*.json`), repeatable: what `DRAW-42` looks at the sheets on
+- `--format <FORMAT>` (`text`, `json`, `sarif`, `md`); default `text`
+- `--baseline <REPORT.json>`: A previous JSON report (`--format json`): findings are marked new or unchanged, the fixed ones listed, and only new findings fail the run
+- `--fail-on <FAIL_ON>`: Findings of this severity or worse make the exit code 1 (`error`, `warning`, `suggestion`); default `error`
+- `--units <UNITS>`: Units of positions and lengths in messages, to match the editor's coordinate display; over the project file's `[report] units` (default mm)
+- `--require <NEED>`: Data that must be there on every board, else exit code 3 (repeat or comma-separate)
+- `--related`: List what a finding's message names besides its subjects (the default): a dim `related:` line in text, the subjects cell in Markdown, `relatedLocations` in SARIF
+- `--no-related`: Leave the related parts, pins and nets out of text, Markdown and SARIF; JSON always has them
+- `--merge`: Show findings of one check that say the same as one block, with every finding named in it (the default); text and Markdown only
+- `--no-merge`: Show every finding in full in text and Markdown; JSON and SARIF always have every finding
 
-## Read a finding
+Exit codes: 0 nothing at or above --fail-on, 1 findings at or above --fail-on (with --baseline: new ones only), 2 usage or import error, 3 a --require'd need is not available.
+
+Each finding carries its id (`#k3f`): the same while the finding is, unique in the run.
+
+Text and Markdown show findings of one check that say the same as one block: the message once, then every finding with its id and what differs. --no-merge shows each one in full.
+
+A finding that follows from another is under it, as `leads to`, and is not counted by itself; the finding above has the highest severity of both. The exit code judges every finding by its own severity.
+
+```sh
+berc check
+berc check hw/board --no-merge
+berc check hw/board --only '#k3f'
+berc check hw/board --format sarif --no-related
+```
+
+<!-- berc:from-end -->
+
+## Read the report
+
+<!-- berc:from section start.md#check-a-design -->
+
+Point `berc check` at a project directory, its `.kicad_pro` or its root `.kicad_sch`. better_erc reads the KiCad files itself, so KiCad does not need to be installed:
+
+```sh
+berc check hw/board
+```
+
+Without a path, `berc check` checks the design in the current directory.
+
+The report lists the findings worst first, grouped by category. Here is one finding from `board.kicad_sch`, a small test schematic with an I2C bus whose pull-ups are 1 kΩ:
 
 ```text
+I2C - I2C
   warning    I2C-9 #ttq     I2C bus /I2C: pull-up R301 1 kΩ, R302 1 kΩ outside 2.2 kΩ..10 kΩ
                             net /SCL, net /SDA, part R301, part R302
                             R301 = 1 kΩ (sch board.kicad_sch)
+                            R302 = 1 kΩ (sch board.kicad_sch)
                             window = 2.2 kΩ..10 kΩ (derived I2C-9 default)
-                            fix: pick a value inside the window ...
+                            fix: pick a value inside the window for the bus voltage and mode (TI SLVA689)
 ```
 
-Severity, check ID, finding id, message, subjects, facts with source, fix. Keep apart:
+A finding has these parts, top to bottom:
 
-- Finding id (`#ttq`) names finding in one run only. Use right away for `--only` or `berc waive`; never store.
-- Fingerprint (check ID plus sorted subject names, in JSON report) is durable. Waivers and baselines key on it. Moving parts keeps it; renaming subject changes it.
-- `confidence`: `estimate` = one fact assumed (part class from designator prefix, position-bound PDF property). `candidate` = list for person or LLM to judge, never fails run.
-- `(also RAIL-1)` = overlapping check's finding on same subjects folded in.
-- `leads to error RAIL-9 #326: ...` under a finding = consequence. Fix the cause first. `(warning by itself)` = severity raised by a consequence. JSON: `folded_into`, `own_severity`.
+- **Severity and check ID.** `warning` is the severity; `I2C-9` is the check that fired. The ID never changes, so a waiver or a CI rule that names it stays valid.
+- **Finding id.** `#ttq` names this one finding in this run. Use it to show only this finding (`--only '#ttq'`) or to waive it.
+- **Message.** What is wrong on this design, with the values it found.
+- **Subjects.** The nets and parts involved, as KiCad names them.
+- **Facts.** The values the verdict rests on and where each came from: the schematic file, or the check's default.
+- **Fix.** How to repair it.
 
-Exit codes: 0 clean, 1 findings at or above `--fail-on` (default `error`; with `--baseline`, new ones only), 2 usage or import error, 3 a `--require`d need missing (wins over 1).
+<!-- berc:from-end -->
 
-## Get a "not run" check to run
+<!-- berc:from section start.md#read-the-summary-line -->
 
-Each not-run line names need and hint. Usual fixes:
+The last line sums the run up:
 
-| Need | Give it |
+```text
+1 error, 7 warnings, 11 suggestions, 0 info, 0 candidates · checks: 160 ran, 14 not run, 458 planned · 3 ms
+```
+
+Findings shown under their cause are not in the counts: the line says how many there are, as in `, 1 under their cause`. The exit code is 1 when any finding is an error by itself, and 0 otherwise. [Checks in CI](https://berc.vhrd.tech/ci/) shows how to change that threshold.
+
+<!-- berc:from-end -->
+
+## Find out what a check is about
+
+<!-- berc:from command explain -->
+
+Explain a check of the catalogue (implemented or planned).
+
+```sh
+berc explain [OPTIONS] <ID>
+```
+
+- `<ID>`: The catalogue id (`I2C-3`)
+- `--format <FORMAT>` (`text`, `md`); default `text`
+
+<!-- berc:from-end -->
+
+<!-- berc:from command checks list -->
+
+Every check of the catalogue, implemented or planned; with --project what a run there does with each.
+
+```sh
+berc checks list [OPTIONS]
+```
+
+- `--tier <TIER>` (`easy`, `mid`, `hard`, `judgement`)
+- `--status <STATUS>`: ran and not-run need --project (`ran`, `not-run`, `planned`)
+- `--project <PROJECT>`: The design to tell ran from not run on
+- `--format <FORMAT>` (`text`, `json`); default `text`
+
+<!-- berc:from-end -->
+
+## Findings that belong together
+
+<!-- berc:from section start.md#when-one-mistake-causes-several-findings -->
+
+Several checks can report what one mistake does. A 3.3 V regulator on a rail named for 3.6 V is one mistake, and the regulator then also lacks headroom. The report shows the finding that names the cause, with what follows from it below:
+
+```text
+  error      RAIL-3 #mw8    +3V6_B is named for 3.6 V but U2 (TLV70233) makes 3.3 V (warning by itself)
+                            ...
+                            leads to error RAIL-9 #326: U2 makes 3.3 V from +3V5 at 3.5 V: that leaves 200 mV for its dropout of 375 mV at 300 mA (estimate)
+```
+
+The finding shown has the highest severity of all of them. `warning by itself` is the severity it would have without its consequences. Correct the cause first: the consequences go with it.
+
+<!-- berc:from-end -->
+
+<!-- berc:from section engine.md#how-certain-a-finding-is -->
+
+A finding is `certain` when every fact it rests on comes from the design or a stated source. It is an `estimate` when one fact is assumed, such as a part class taken from the designator prefix, or reconstructed, such as a Smart PDF property bound to its part by where its popup is drawn. A Smart PDF's netlist, read from its bookmarks, is as certain as a netlist file.
+
+A `candidate` is not a rule. It comes from a judgement check and is a list for a person or a language model to look at; it never counts as an error and never fails a run.
+
+<!-- berc:from-end -->
+
+## Get a check to run that lacks data
+
+<!-- berc:from needs -->
+
+| Need | Data | What to do |
+|---|---|---|
+| `rails` | power rails and grounds (NET-5) | name rails `+3V3`, `VDD_1V8`, grounds `GND`, or use power symbols and power pins |
+| `rail-voltages` | rail voltages with their sources (NET-5) | set them under `[nets]` in the project file |
+| `pin-roles` | what each pin is for (NET-7) | name the symbols' pins as the datasheet does, or set roles under `[parts.REF.pins]` in the project file |
+| `pin-thresholds` | input thresholds and output levels (NET-7) | name the symbols' pins as the datasheet does, or set roles under `[parts.REF.pins]` in the project file |
+| `pin-functions` | alternate and reset-time pin functions (NET-12) | give the MCU's full part number in its value or MPN field |
+| `passive-tech` | what each passive is made of, with its parameters (NET-24) | add MPN fields, or `Dielectric` fields on the capacitors |
+| `layout` | the board file | import the project with its .kicad_pcb |
+| `drawing` | labels, no-connect flags, sheet pins | import the .kicad_sch, not a netlist |
+| `geometry` | the sheets as drawn: symbol boxes, wires, text extents (NET-26) | import the .kicad_sch, not a netlist or a PDF |
+| `colour-theme` | KiCad colour themes, given with --theme | pass KiCad's colors/*.json with --theme |
+| `ecad-project` | the KiCad project file: ERC and DRC rule severities and exclusions | import the schematic with its .kicad_pro |
+| `part-db` | part data (CFG-5) | describe the part in a TOML file in `parts/` beside the project file |
+| `parts-lock` | the parts snapshot, parts.lock.toml (CFG-9) | `berc parts refresh` writes parts.lock.toml |
+| `libraries` | the KiCad libraries and 3D model files of this PC, read with --set libraries.read=yes | --set libraries.read=yes, or `read = "yes"` under `[libraries]` in the project file |
+| `multi-board` | several boards joined through connectors (NET-13) | join boards through connectors in the project file |
+| `project:KEY` | a key of the better_erc project file (CFG-2), or a setting given with --set | `--set KEY=VALUE`, or the key in the project file |
+
+<!-- berc:from-end -->
+
+## The project file
+
+<!-- berc:from section project-file.md#what-goes-in-it -->
+
+| Table | What it holds |
 |---|---|
-| `rail-voltages` | `[nets."NAME"] voltage = 3.3` (or `{ min, max, nominal }`) in project file, or name rail `+3V3_LDO` style |
-| `parts-lock` | `berc parts refresh` writes `parts.lock.toml`; see berc-parts-footprints skill |
-| `project:KEY` | `--set KEY=VALUE` for one run, or key in project file (`drawing.notes = "../doc/notes.md"`) |
-| `layout` | check project with its `.kicad_pcb` beside it |
-| `colour-theme` | `--theme vhrd.json` (repeatable) |
-| `drawing`, `geometry` | only KiCad schematics have them; netlist or PDF never will |
+| `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
+| `[power_states]` | states of the product that the schematic does not tell, such as sleep: the rails that are off and the voltages that differ |
+| `[intent]` | what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
+| `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
+| `[derating]` | how far below its rating a part must work |
+| `[checks]` | checks to skip, severities and thresholds |
+| `[drawing]`, `[grounds]`, `[i2c]`, `[libraries]` | settings shared by several checks and tools |
+| `[report]` | the units messages are written in |
+| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY |
+| `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](https://berc.vhrd.tech/part-internals/) |
+| `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
 
-`pin-roles`, `pin-thresholds`, `pin-functions`, `power-states`, `conduction` and `part-db` never available yet. Checks needing them stay not run; cover by hand with `docs/review-checklist.md`.
+Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project).
 
-## Tune with the project file
+The sections below take them one at a time.
 
-Project file is `<name>.berc.toml` beside `<name>.kicad_pro` (or `.kicad_sch`/netlist name without extension), else `berc.toml` in that directory. Commit with design. `--set NAME=VALUE` wins over it for one run.
+<!-- berc:from-end -->
+
+<!-- berc:from section project-file.md#change-how-a-check-runs -->
+
+The `[checks]` table turns checks off, changes their severity and sets their thresholds:
 
 ```toml
-[nets."+3V3"]
-voltage = 3.3
-[nets.VBAT]
-voltage = { min = 3.0, max = 4.2, nominal = 3.7 }
-
-[derating]                       # factors 1..10; defaults in docs/project-file.md
-ceramic_capacitor_v = 2.0
-
 [checks]
 disabled = ["NAME-5"]
 severity = { "I2C-3" = "warning" }
-[checks."I2C-9"]
-min_pull_up = 1000
 
-[report]
-units = "mil"                    # mm (default), mil, in
+[checks."I2C-9"]
+min_pull_up = 2200
 ```
 
-Other tables: `[drawing]` and `[grounds]` (shared settings, see berc-schematic-drawing), `[parts]` (snapshot path, pin roles by reference), `[internals]` (pinouts, modules, linked boards), `[[waiver]]`. Bad value stops run with exit 2 and names key; unknown key only warns in notes.
+- `disabled` lists check IDs not to run.
+- `severity` gives a check a severity over the catalogue's: `error`, `warning`, `suggestion` or `info`.
+- `[checks."ID"]` sets the check's thresholds by the names it declares. Each check's page lists them under **Settings**, with their defaults.
 
-Prefer giving design missing data over disabling check. Disable or re-grade check only when user asks or design states why.
+A threshold given on the command line with `--set ID.NAME=VALUE` wins over the file. A check ID the catalogue does not have is a warning in the report.
+
+<!-- berc:from-end -->
+
+Every table and key, with examples: [references/project-file.md](references/project-file.md).
 
 ## Waive a finding
 
-```sh
-berc waive hw/board '#ttq' --reason "Fast-mode Plus bus, 1 kΩ by design" --expires 2027-06-30
-berc waive hw/board I2C-1 R5                       # check ID plus subjects that pick one finding
-berc waive hw/board 'I2C-1:net /SDA|part R5'       # full fingerprint
-```
+<!-- berc:from command waive -->
 
-Appends `[[waiver]]` (fingerprint, who from `git config user.name`, date, reason, optional `input_hash`, `expires`, `board`), creates project file if needed. Several matches refused unless `--all`. Waived finding stays in report as `[waived]`, stops failing run.
+Accept a finding for this project: append a [[waiver]] to its project file.
 
-Rules for agents:
-
-- Fix design first. Waive only what holds on this design, with reason user gave or agreed to. Never invent reason.
-- Waiver with `input_hash` goes stale when any judged value changes (rail voltage, rating, derating). Report then says "is stale, the finding stands". Re-judge it; do not just re-waive.
-- Waiver matching nothing shows as note. Remove it.
-
-## CI and baselines
+FINDING is a finding id as the report prints it (`#k3f`), a check id with subject names that pick one finding (`I2C-1 R5`, `BOM-14 "part R9"`), or a full fingerprint as the JSON report gives it (`I2C-1:net /SDA|part R5`). The design is checked first; the waiver keeps the finding's input hash, so it goes stale when what was judged changes. Written to `<name>.berc.toml` beside the design, else `berc.toml`, created when neither exists.
 
 ```sh
-berc check hw/board --format json > hw/board/berc-baseline.json   # adopt: record today's findings, commit
-berc check hw/board --baseline hw/board/berc-baseline.json        # only new findings fail
-berc check hw/board --format sarif > berc.sarif                   # GitHub code scanning, run from repo root
-berc check hw/board --format md >> "$GITHUB_STEP_SUMMARY"
-berc check hw/board --fail-on warning --require layout
+berc waive [OPTIONS] --reason <REASON> <PROJECT> <FINDING> [SUBJECTS]...
 ```
 
-Full GitHub Actions job in `docs/ci.md`. In this repo, `just check` runs test schematics against `test_schematics/berc-baseline.json`; `just check-baseline` rewrites it.
+- `<PROJECT>`: The design: a directory or a file
+- `<FINDING>`: A finding id (`#k3f`), a check id, or a full fingerprint
+- `[SUBJECTS]...`: Subject names that pick the finding among the check's (`R5`, `/SDA`, `part R5`)
+- `--reason <REASON>`: Why the finding is acceptable on this design
+- `--who <WHO>`: Who accepts it; default: `git config user.name`
+- `--expires <DATE>`: The last day it applies (`2027-06-30`)
+- `--variant <V>`: The variant the finding is in
+- `--all`: Waive every finding that matches, not only one
 
-## Connectors, modules and linked boards
+Exit codes: 0 written, 1 no finding or several match (without --all), 2 usage, import or write error.
 
-For pin roles of headers and dev boards (`Internals` field), linking second board, mate families, flat cables or fixture needles, read [references/linked-boards.md](references/linked-boards.md).
+```sh
+berc waive hw/board I2C-1 R5 --reason "pull-up on the mating board"
+berc waive hw/board 'BOM-14:part R9' --reason "DNP in every variant" --expires 2027-06-30
+```
 
-## Where to read more
+<!-- berc:from-end -->
 
-- `docs/start.md`: first run, report layout, merging
-- `docs/project-file.md`, `docs/waivers.md`, `docs/ci.md`, `docs/part-internals.md`
-- `docs/checks.md`: catalogue; `docs/review-checklist.md`: manual pass for what does not run
+<!-- berc:from section waivers.md#when-a-waiver-stops-applying -->
+
+A waiver is keyed on the finding's fingerprint: the check ID and the sorted names of its subjects. The fingerprint does not change when a sheet is redrawn or parts move, only when the subjects change.
+
+So a waiver could outlive what it judged. A capacitor accepted at 6.3 V on a 3.3 V rail would stay accepted after the rail became 5 V. To prevent that, checks that judge values (ratings, part data against requirements) give their findings an input hash: a hash of every value the verdict rests on, written `in1:` and 16 hex digits. `berc waive` stores it in the waiver.
+
+A waiver with an input hash applies only while the finding's hash is the same. When any input changes, the waiver is stale, the finding counts again, and the report says so:
+
+```text
+project board.berc.toml: waiver of RATE-1:part C4 (Jane Doe, 2026-11-25) is stale, the finding stands: its inputs changed (in1:3f0c... then, in1:91aa... now)
+```
+
+A waiver also stops applying after its `expires` day. A waiver that matches no finding, because the finding was fixed or its subjects renamed, is listed as a note, so the file can be cleaned up. Only a check that ran can say so: a run with `--only` stays silent about the waivers of the other checks.
+
+<!-- berc:from-end -->
+
+## More
+
+- [references/ci.md](references/ci.md): a CI job, baselines, output formats, exit codes
+- [references/linked-boards.md](references/linked-boards.md): connectors, modules, and boards checked together
+- [references/part-files.md](references/part-files.md): a part's class, limits and pins stated in the project's `parts/` folder
+
+<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 TOOL-4 TOOL-5 TOOL-24 -->
