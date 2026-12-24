@@ -1,6 +1,6 @@
 //! The marks of the findings.
 
-use super::{App, PARTS, canvas, click, item, page, selected, sheet, texts};
+use super::{App, PARTS, REPEATED, canvas, click, item, page, selected, sheet, texts};
 use crate::support::{copy, settle};
 use better_erc::Severity;
 use better_erc::analysis::scene::ItemKind;
@@ -25,10 +25,15 @@ fn findings_on(h: &App, subject: &str) -> Vec<FindingRow> {
         .collect()
 }
 
+/// A place in the mark of a part of [`PARTS`]
+fn mark(h: &App, part: &str, at: (f64, f64)) -> Pos2 {
+    mark_on(h, PARTS, part, at)
+}
+
 /// A place in the mark of a part, 2 mm wide at the top right corner of its body. `x` and `y` are from the mark's
 /// middle, in halves of its size.
-fn mark(h: &App, part: &str, (x, y): (f64, f64)) -> Pos2 {
-    let body = item(h, PARTS, (ItemKind::Body, part));
+fn mark_on(h: &App, sheet: &str, part: &str, (x, y): (f64, f64)) -> Pos2 {
+    let body = item(h, sheet, (ItemKind::Body, part));
     let (right, top) = (body.max.x as f64, body.min.y as f64);
     let at = Point::new(right + (0.5 + x) * MM, top + (y - 0.5) * MM);
     let sight = paint_canvas::last_sight(&h.ctx).expect("a sheet was drawn");
@@ -133,4 +138,19 @@ fn a_waived_finding_has_no_mark() {
     // The other bus has its mark still
     let at = mark(&h, "R509", (0.0, 0.0));
     assert!(hovered(&mut h, at).contains(PULL_UPS));
+}
+
+#[test]
+fn a_mark_on_the_second_sheet_of_a_file_selects_the_part_of_that_sheet() {
+    let mut h = sheet(REPEATED, "Clamp B");
+    // The check names R502, which stands there on Clamp A
+    let at = mark_on(&h, "Clamp B", "R602", (0.0, 0.0));
+    let said = hovered(&mut h, at);
+    assert!(said.contains("DRAW-56: R502"), "{said}");
+    assert!(said.contains("as on /Clamp A/"), "{said}");
+    click(&mut h, at);
+    settle(&mut h);
+    let selected = selected(&h);
+    assert!(selected.iter().any(|i| i.ends_with("/R602")), "{selected:?}");
+    assert!(!selected.iter().any(|i| i.ends_with("/R502")), "{selected:?}");
 }
