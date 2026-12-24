@@ -10,7 +10,7 @@ subjects = ["board rail-26_slow_rectifiers"]
 
 [[finding]]
 check = "BOM-16"
-subjects = ["part R1", "part R2", "part R3", "part R4"]
+subjects = ["part R1", "part R2", "part R3", "part R4", "part R5", "part R6"]
 
 [[finding]]
 check = "DBG-10"
@@ -57,6 +57,22 @@ check = "DBG-4"
 subjects = ["net +5V_J"]
 
 [[finding]]
+check = "DBG-4"
+subjects = ["net +5V_N"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net -1V8_M"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net -5V_K"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net -5V_L"]
+
+[[finding]]
 check = "DBG-7"
 subjects = ["net +12V", "pin U7.3"]
 
@@ -66,11 +82,43 @@ subjects = ["net +12V"]
 
 [[finding]]
 check = "DEC-1"
+subjects = ["net +3V3_F"]
+
+[[finding]]
+check = "DEC-1"
 subjects = ["net +5V_B"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net -1V8_M"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net -5V_K"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net -5V_L"]
 
 [[finding]]
 check = "DRV-7"
 subjects = ["net /SW1", "part U1"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW10", "part U10"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW11", "part U11"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW12", "part U12"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW13", "part U13"]
 
 [[finding]]
 check = "DRV-7"
@@ -106,7 +154,7 @@ subjects = ["net /SW9", "part U9"]
 
 [[finding]]
 check = "NAME-5"
-subjects = ["part D2", "part D4", "part D7"]
+subjects = ["part D11", "part D13", "part D2", "part D4", "part D7", "part D9"]
 
 [[finding]]
 check = "PIN-1"
@@ -123,6 +171,10 @@ subjects = ["net +12V", "pin J1.1"]
 [[finding]]
 check = "RAIL-26"
 subjects = ["net /SW1", "part D1", "part U1"]
+
+[[finding]]
+check = "RAIL-26"
+subjects = ["net /SW10", "part U10"]
 
 [[finding]]
 check = "RAIL-26"
@@ -143,6 +195,10 @@ subjects = ["net /SW9", "part D9", "part U9"]
 [[finding]]
 check = "SHORT-1"
 subjects = ["net GND", "part Q5"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U10", "pin U10.2"]
 
 [[finding]]
 check = "TEST-4"
@@ -183,6 +239,22 @@ subjects = ["net +5V_H"]
 [[finding]]
 check = "TEST-4"
 subjects = ["net +5V_J"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_N"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net -1V8_M"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net -5V_K"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net -5V_L"]
 
 [[finding]]
 check = "TEST-4"

@@ -42,6 +42,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - `VIEW-13`: the sheets of a linked board in another folder have their drawings.
+- `RAIL-26`: reports a non-synchronous buck wired as an inverting converter without a diode to its negative output.
 
 ## [0.22.2] - 2026-12-24
 

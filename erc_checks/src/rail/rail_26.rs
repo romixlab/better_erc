@@ -228,6 +228,28 @@ fn never_on(cx: &Ctx, edge: &Edge) -> bool {
         })
 }
 
+/// The net the inductor current comes from while the switch of a step-down stage is off: ground for a buck converter,
+/// the negative rail for one that inverts, with its inductor from the switching node to ground. `None` for any other
+/// converter, and for an inductor to ground without a negative rail that the part itself sits on.
+fn freewheels_from(cx: &Ctx, c: &Converter, node: NetId) -> Option<Freewheel> {
+    match c.kind {
+        ConverterKind::Buck => Some(Freewheel::Ground),
+        ConverterKind::Switching => {
+            let inverts = cx.conduction().edges_at(node).any(|e| {
+                matches!(e.element, Element::Inductor) && cx.power().is_ground(e.far(node))
+            });
+            c.output.filter(|_| inverts).map(Freewheel::NegativeRail)
+        }
+        _ => None,
+    }
+}
+
+/// Where the anode of a missing rectifier belongs
+enum Freewheel {
+    Ground,
+    NegativeRail(NetId),
+}
+
 /// The finding on a converter whose datasheet asks for a diode, with only an inductor, capacitors and resistors on its
 /// switching node
 fn missing(cx: &Ctx, c: &Converter, node: NetId) -> Option<Finding> {
@@ -250,17 +272,22 @@ fn missing(cx: &Ctx, c: &Converter, node: NetId) -> Option<Finding> {
                     | PartClass::TestPoint
             )
         });
-    if !bare || !matches!(c.kind, ConverterKind::Buck) {
+    if !bare {
         return None;
     }
+    let (anode, rail) = match freewheels_from(cx, c, node)? {
+        Freewheel::Ground => ("ground", None),
+        Freewheel::NegativeRail(rail) => (b.net(rail).name.as_str(), Some(rail)),
+    };
     let who = &b.part(c.part).designator;
     let node_name = &b.net(node).name;
     Some(
         cx.finding(&META)
             .part(c.part)
             .net(node)
+            .related_nets(rail)
             .message(format!(
-                "{who} ({}) has no low-side switch of its own, and no diode leads from ground to {node_name}: the inductor current has no path when the switch turns off",
+                "{who} ({}) has no low-side switch of its own, and no diode leads from {anode} to {node_name}: the inductor current has no path when the switch turns off",
                 part_number(cx, c.part)
             ))
             .fact(
@@ -270,7 +297,9 @@ fn missing(cx: &Ctx, c: &Converter, node: NetId) -> Option<Finding> {
                     doc: needs.doc.clone(),
                 },
             )
-            .fix("a Schottky diode from ground to the switching node, close to the part")
+            .fix(format!(
+                "a Schottky diode from {anode} to the switching node, close to the part"
+            ))
             .build(),
     )
 }
@@ -286,11 +315,14 @@ mod tests {
     fn slow_and_missing_rectifiers() {
         // D1 recovers in 1.8 µs, as does D9, drawn with a Schottky symbol; U3 has no diode; Q5 has its gate on its
         // source; D7 is described as a general purpose rectifier, at the output of a boost converter. Right or not
-        // judged: D2 (Schottky), D4 (15 ns), U6 (synchronous) and D8 (a diode that nothing says more about)
+        // judged: D2 (Schottky), D4 (15 ns), U6 (synchronous) and D8 (a diode that nothing says more about).
+        // U10 makes a negative rail and has no diode. Right or not judged: U11 (inverting, with a Schottky diode), U12
+        // (inverting, synchronous) and U13 (its inductor to ground, but its diode behind a coupling capacitor)
         let found = fingerprints(&Rail26, "rail-26_slow_rectifiers");
         assert_eq!(
             found,
             [
+                "RAIL-26:net /SW10|part U10",
                 "RAIL-26:net /SW1|part D1|part U1",
                 "RAIL-26:net /SW3|part U3",
                 "RAIL-26:net /SW5|part Q5|part U5",

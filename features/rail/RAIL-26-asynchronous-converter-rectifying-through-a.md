@@ -6,3 +6,5 @@ summary: Asynchronous converter rectifying through a slow diode or a body diode.
 code:
   - erc_checks/src/rail/rail_26.rs
 ---
+
+Missing: a missing diode of a boost or Zeta converter.
