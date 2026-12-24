@@ -66,10 +66,13 @@ pub(super) struct Group {
     pub sources: Vec<(String, Provenance)>,
 }
 
+/// A part with what its value is called and where that stands
+type Placed = (PartId, String, Provenance);
+
 /// Every part with a placeholder value, grouped
 pub(super) fn groups(cx: &Ctx) -> Vec<Group> {
     let board = cx.board();
-    let mut found: BTreeMap<(Use, String), Vec<(PartId, String, Provenance)>> = BTreeMap::new();
+    let mut found: BTreeMap<(Use, String), Vec<Placed>> = BTreeMap::new();
     for part in cx.components() {
         let Some(value) = value_text(cx.view(), part) else {
             continue;
