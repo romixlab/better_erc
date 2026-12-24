@@ -143,7 +143,8 @@ fn two_supplies(cx: &Ctx, common: NetId, r: NetId, s: NetId) -> bool {
     })
 }
 
-/// What feeds `net` over ferrites, inductors, fuses, diodes, jumpers and small resistors, without passing `barred`
+/// What feeds `net` over ferrites, inductors, fuses, diodes, jumpers, small resistors and discrete transistors (a
+/// supply behind a MOSFET switch), without passing `barred`
 fn sources(cx: &Ctx, net: NetId, barred: &[NetId]) -> BTreeSet<SourceKind> {
     let feeds = cx.feeds();
     feeds
@@ -151,7 +152,6 @@ fn sources(cx: &Ctx, net: NetId, barred: &[NetId]) -> BTreeSet<SourceKind> {
             !barred.contains(&link.a)
                 && !barred.contains(&link.b)
                 && match link.kind {
-                    LinkKind::Transistor => false,
                     LinkKind::Resistor => link.ohms.is_some_and(|ohms| ohms <= MAX_FEED_OHMS),
                     _ => true,
                 }
@@ -183,6 +183,15 @@ mod tests {
                 "SHORT-3:net +3V3|net +5V|net /SEL|part R5|part R6",
                 "SHORT-3:net /FILT_IN|net /FILT_OUT|part R1|part R2",
             ]
+        );
+    }
+
+    #[test]
+    fn supply_behind_a_discrete_switch() {
+        // R1 and R2 join +5V_A, behind Q1, and +5V_B from U1
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short3, "short-3_switched_supply"),
+            ["SHORT-3:net +5V_A|net +5V_B|net /VLOAD|part R1|part R2"]
         );
     }
 
