@@ -25,7 +25,8 @@ impl Check for Short6 {
 
     /// IO pins (bidirectional or tri-state, as the symbol types them) of fitted ICs straight on a rail or a ground:
     /// a pin that can drive becomes a short when it drives the other level. Input pins of configurable parts wait
-    /// for pin roles (NET-7).
+    /// for pin roles (NET-7). On a regulator or load switch, whose pins no firmware sets, the symbol's type may be
+    /// all that is wrong: a warning.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -57,8 +58,15 @@ impl Check for Short6 {
                 } else {
                     "rail"
                 };
+                let severity =
+                    if matches!(class, PartClass::Regulator { .. } | PartClass::LoadSwitch) {
+                        Severity::Warning
+                    } else {
+                        META.severity
+                    };
                 out.push(
                     cx.finding(&META)
+                        .severity(severity)
                         .pin(*q)
                         .part(p)
                         .net(net)
@@ -87,6 +95,35 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Short6, "short-6_io_tied_to_rail"),
             ["SHORT-6:net GND|part U1|pin U1.3"]
+        );
+    }
+
+    #[test]
+    fn pins_of_a_power_controller_warn() {
+        // U1 is a load switch with its mode pin typed bidirectional on ground, U2 a controller with an IO there
+        let report = crate::testing::report_with(
+            &super::Short6,
+            "short-6_power_controller",
+            &crate::RunOptions::default(),
+        );
+        let mut found: Vec<_> = report
+            .findings
+            .iter()
+            .map(|f| (f.subject_names().join(" "), f.severity()))
+            .collect();
+        found.sort();
+        assert_eq!(
+            found,
+            [
+                (
+                    "net GND part U1 pin U1.4".to_owned(),
+                    crate::Severity::Warning
+                ),
+                (
+                    "net GND part U2 pin U2.2".to_owned(),
+                    crate::Severity::Error
+                ),
+            ]
         );
     }
 

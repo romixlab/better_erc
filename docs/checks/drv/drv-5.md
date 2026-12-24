@@ -18,7 +18,7 @@
 
 **Example.** A BSS138 inverting an MCU reset output into an open-drain enable with a 100 kΩ pull-up: on the fast falling edge from the MCU the enable dips below ground and the downstream part sees an extra edge.
 
-**How to check.** N-channel FETs with source on a ground, a resistor from drain to a rail, gate on a net driven by a logic output with no series resistor, and the drain reaching an input: an IC pin that is not a power pin or an output, or a connector pin, on the drain or one resistor away. A drain with only a load to a rail (a bleed resistor, a switched load) has no input to disturb and is not reported.
+**How to check.** N-channel FETs with source on a ground, a resistor from drain to a rail, gate on a net driven by a logic output with no series resistor, and the drain reaching an input: an IC pin that is not a power pin or an output, or a connector pin, on the drain or one resistor away. A drain with only a load to a rail (a bleed resistor, a switched load) has no input to disturb and is not reported. Nor is a drain with 10 nF or more to ground, which the coupled charge moves by millivolts only.
 
 **Fix.** A gate series resistor (100 Ω to 1 kΩ) to slow the gate edge, a stronger pull-up, or a logic inverter.
 

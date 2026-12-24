@@ -3,8 +3,10 @@
 use super::is_link;
 use crate::meta::*;
 use crate::{Ctx, Finding};
+use erc_analysis::feed::{LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::part_nets;
-use erc_model::{NetId, PartId};
+use erc_model::class::SwitchKind;
+use erc_model::{NetId, PartClass, PartId};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Short3;
@@ -15,7 +17,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Variant],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::Rails,
+        Need::Variant,
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -26,7 +34,9 @@ impl Check for Short3 {
     }
 
     /// In the variant checked: a fitted 0 Ω, jumper, net tie or switch in parallel with another fitted part (the
-    /// option collapses), and two fitted links from one net to two different rails (both selector options fitted)
+    /// option collapses), and two fitted links from one net to two supplies (both selector options fitted). A push
+    /// button shorts what it sits across only while it is pressed, and links that branch one supply out into
+    /// several nets select nothing: see [`two_supplies`].
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -48,7 +58,11 @@ impl Check for Short3 {
             if parts.len() < 2 {
                 continue;
             }
-            let Some(l) = parts.iter().copied().find(|p| link(*p)) else {
+            let Some(l) = parts
+                .iter()
+                .copied()
+                .find(|p| link(*p) && !momentary(cx, *p))
+            else {
                 continue;
             };
             let others: Vec<&str> = parts
@@ -79,7 +93,7 @@ impl Check for Short3 {
                 links.iter().filter(|(_, n)| power.is_rail(*n)).collect();
             for (i, (p, r)) in to_rails.iter().enumerate() {
                 for (q, s) in &to_rails[i + 1..] {
-                    if r == s || !seen.insert((*p, *q)) {
+                    if r == s || !two_supplies(cx, *common, *r, *s) || !seen.insert((*p, *q)) {
                         continue;
                     }
                     out.push(
@@ -104,6 +118,56 @@ impl Check for Short3 {
     }
 }
 
+/// A push button: open unless a person presses it
+fn momentary(cx: &Ctx, part: PartId) -> bool {
+    cx.classes().get(part)
+        == PartClass::Switch {
+            kind: Some(SwitchKind::Momentary),
+        }
+}
+
+/// Whether the rails `r` and `s`, each one link away from `common`, are two supplies: their stated voltages differ,
+/// or each has a source of its own. Else at most one of the three nets is fed, and the links are its branches.
+fn two_supplies(cx: &Ctx, common: NetId, r: NetId, s: NetId) -> bool {
+    let power = cx.power();
+    if power.is_ground(common) {
+        return true;
+    }
+    if let (Some(r_volts), Some(s_volts)) = (power.volts(r), power.volts(s))
+        && (r_volts - s_volts).abs() > 0.01
+    {
+        return true;
+    }
+    // A connector on a branch of a supply made on the board hands that supply out
+    let made_here = sources(cx, common, &[r, s])
+        .iter()
+        .any(|kind| *kind != SourceKind::Connector);
+    [r, s].into_iter().all(|rail| {
+        sources(cx, rail, &[common])
+            .iter()
+            .any(|kind| !(made_here && *kind == SourceKind::Connector))
+    })
+}
+
+/// What feeds `net` over ferrites, inductors, fuses, diodes, jumpers and small resistors, without passing `barred`
+fn sources(cx: &Ctx, net: NetId, barred: &[NetId]) -> BTreeSet<SourceKind> {
+    let feeds = cx.feeds();
+    feeds
+        .region([net], &|link| {
+            !barred.contains(&link.a)
+                && !barred.contains(&link.b)
+                && match link.kind {
+                    LinkKind::Transistor => false,
+                    LinkKind::Resistor => link.ohms.is_some_and(|ohms| ohms <= MAX_FEED_OHMS),
+                    _ => true,
+                }
+        })
+        .into_keys()
+        .flat_map(|n| feeds.sources_on(n))
+        .map(|source| source.kind)
+        .collect()
+}
+
 fn link_name(cx: &Ctx, p: PartId) -> String {
     let c = cx.classes().get(p);
     if c.is_resistor() {
@@ -124,6 +188,19 @@ mod tests {
             [
                 "SHORT-3:net +3V3|net +5V|net /SEL|part R5|part R6",
                 "SHORT-3:net /FILT_IN|net /FILT_OUT|part R1|part R2",
+            ]
+        );
+    }
+
+    #[test]
+    fn branches_and_buttons() {
+        // R1 and R2 join the outputs of two regulators of one voltage, JP1 shorts the button SW2. Right: R3 and R4
+        // branch the regulated +3V3 out to VDDA and to VBAT with its header pin, SW1 sits across C1
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short3, "short-3_branches"),
+            [
+                "SHORT-3:net /BOOT|net GND|part JP1|part SW2",
+                "SHORT-3:net /VCORE_SEL|net /VOUT_A|net /VOUT_B|part R1|part R2",
             ]
         );
     }

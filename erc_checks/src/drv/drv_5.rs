@@ -8,6 +8,10 @@ use erc_analysis::graph::{net_pins, part_nets};
 use erc_model::class::Channel;
 use erc_model::{EcadPinType, NetId, PartClass, PartId, PinId};
 
+/// A capacitor from the drain to a ground from here on holds the node: the charge that the Cgd of a small MOSFET
+/// (tens of pF) couples in moves it by millivolts
+const HOLDING_FARADS_MIN: f64 = 10e-9;
+
 pub struct Drv5;
 
 static META: CheckMeta = CheckMeta {
@@ -16,7 +20,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Rails],
     overlaps: &[],
     params: &[],
 };
@@ -29,7 +33,8 @@ impl Check for Drv5 {
     /// A fitted N-channel MOSFET with its source on a ground and a resistor from its drain to a rail (an
     /// inverter with a pull-up) whose gate is on the same net as an IC's output, bidirectional or tri-state pin:
     /// no series resistor slows the gate edge. Only when the drain reaches an input ([`inputs`]): a drain with
-    /// only a load to a rail (a bleed resistor) has nothing to disturb.
+    /// only a load to a rail (a bleed resistor) has nothing to disturb, and one with a capacitor to a ground
+    /// ([`held`]) does not move.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -63,7 +68,7 @@ impl Check for Drv5 {
                         .any(|n| power.is_rail(n))
             });
             let drivers = logic_drivers(cx, g);
-            if !pulled_up || drivers.is_empty() {
+            if !pulled_up || drivers.is_empty() || held(cx, d) {
                 continue;
             }
             let inputs = inputs(cx, d, q);
@@ -89,6 +94,22 @@ impl Check for Drv5 {
         }
         out
     }
+}
+
+/// Whether a capacitor of at least [`HOLDING_FARADS_MIN`] from `drain` to a ground holds the node
+fn held(cx: &Ctx, drain: NetId) -> bool {
+    let b = cx.board();
+    net_pins(b, drain).any(|p| {
+        let c = b.pin(p).part;
+        cx.fitted(c)
+            && cx.classes().get(c).is_capacitor()
+            && cx
+                .values()
+                .get(c)
+                .value
+                .is_some_and(|farads| farads >= HOLDING_FARADS_MIN)
+            && part_nets(b, c).into_iter().any(|n| cx.power().is_ground(n))
+    })
 }
 
 /// The pins on `drain`, or on a net one resistor away that is not a rail, that take a logic level: an IC pin
@@ -145,6 +166,15 @@ mod tests {
     fn inverter_without_gate_resistor() {
         let found = crate::testing::fingerprints(&super::Drv5, "drv-5_inverter_gate_resistor");
         assert_eq!(found, ["DRV-5:net /RST_MCU|part Q1"], "{found:?}");
+    }
+
+    #[test]
+    fn capacitor_holds_the_drain() {
+        // C2 on Q2's drain is only 100 pF. Right: C1, 100 nF, on Q1's
+        assert_eq!(
+            crate::testing::fingerprints(&super::Drv5, "drv-5_held_drain"),
+            ["DRV-5:net /OFF_B|part Q2"]
+        );
     }
 
     #[test]

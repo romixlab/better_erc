@@ -102,30 +102,56 @@ const TOLERANT: &[&str] = &[
     "over-voltage",
 ];
 
-/// What a channel net sees: its own voltage, or one fitted resistor away from a net with one
+/// What a channel net sees: its own voltage, or that behind the fitted resistors on it
 struct Seen {
     lo: f64,
     hi: f64,
-    /// The net the voltage is on
+    /// The nets the voltage comes from
+    from: Vec<NetId>,
+    /// The resistors between, when the voltage is one resistor away
+    via: Vec<PartId>,
+    /// The voltages it rests on
+    sources: Vec<Volts>,
+}
+
+/// The voltage of a net, lowest and highest, with its source
+struct Volts {
     net: NetId,
-    /// The resistor between, when the voltage is one resistor away
-    via: Option<PartId>,
+    lo: f64,
+    hi: f64,
     source: Provenance,
 }
 
-/// The voltages a channel net sees, on itself and one resistor away (following further waits for NET-10)
+/// A resistor on a channel net
+struct Arm {
+    part: PartId,
+    /// `None` when the value does not read
+    ohms: Option<f64>,
+    far: NetId,
+    /// `None` for a ground
+    volts: Option<Volts>,
+}
+
+/// The voltages a channel net sees: its own; else what the resistors from it to nets of known voltage and to
+/// grounds divide them to; without all their values, each net one resistor away (following further waits for
+/// NET-10)
 fn seen(cx: &Ctx, net: NetId) -> Vec<Seen> {
     if let Some((lo, hi, source)) = net_range(cx, net) {
         return vec![Seen {
             lo,
             hi,
-            net,
-            via: None,
-            source,
+            from: vec![net],
+            via: Vec::new(),
+            sources: vec![Volts {
+                net,
+                lo,
+                hi,
+                source,
+            }],
         }];
     }
     let b = cx.board();
-    let mut out = Vec::new();
+    let mut arms = Vec::new();
     for pin in net_pins(b, net) {
         let part = b.pin(pin).part;
         let pins = &b.part(part).pins;
@@ -135,17 +161,60 @@ fn seen(cx: &Ctx, net: NetId) -> Vec<Seen> {
         let Some(far) = pins.iter().find(|q| **q != pin).and_then(|q| b.pin(*q).net) else {
             continue;
         };
-        if let Some((lo, hi, source)) = net_range(cx, far) {
-            out.push(Seen {
-                lo,
-                hi,
-                net: far,
-                via: Some(part),
-                source,
+        let volts = net_range(cx, far).map(|(lo, hi, source)| Volts {
+            net: far,
+            lo,
+            hi,
+            source,
+        });
+        if volts.is_some() || cx.power().is_ground(far) {
+            arms.push(Arm {
+                part,
+                ohms: cx.values().get(part).value,
+                far,
+                volts,
             });
         }
     }
-    out
+    if let Some((lo, hi)) = divided(&arms) {
+        return vec![Seen {
+            lo,
+            hi,
+            from: arms.iter().map(|arm| arm.far).collect(),
+            via: arms.iter().map(|arm| arm.part).collect(),
+            sources: arms.into_iter().filter_map(|arm| arm.volts).collect(),
+        }];
+    }
+    arms.into_iter()
+        .filter_map(|arm| {
+            let volts = arm.volts?;
+            Some(Seen {
+                lo: volts.lo,
+                hi: volts.hi,
+                from: vec![arm.far],
+                via: vec![arm.part],
+                sources: vec![volts],
+            })
+        })
+        .collect()
+}
+
+/// The voltage, lowest and highest, where the resistors meet with no other load; `None` when a value does not read
+/// or is 0 Ω, or no net at their far ends has a voltage
+fn divided(arms: &[Arm]) -> Option<(f64, f64)> {
+    if arms.iter().all(|arm| arm.volts.is_none()) {
+        return None;
+    }
+    let (mut siemens, mut lo, mut hi) = (0.0, 0.0, 0.0);
+    for arm in arms {
+        let ohms = arm.ohms.filter(|ohms| *ohms > 0.0)?;
+        siemens += 1.0 / ohms;
+        if let Some(volts) = &arm.volts {
+            lo += volts.lo / ohms;
+            hi += volts.hi / ohms;
+        }
+    }
+    Some((lo / siemens, hi / siemens))
 }
 
 /// The supply span of a switch: (lowest, highest) supply voltage, with the supply nets; `None` without a rail of a
@@ -175,8 +244,8 @@ impl Check for Ana26 {
     }
 
     /// Each fitted analog switch or multiplexer with a supply of known voltage: a channel pin (COM, NO, NC, S, D,
-    /// Y, Z, D+) whose net, or a net one resistor away, carries a voltage beyond the lowest or highest supply by
-    /// more than `margin`; a tolerant part (see [`TOLERANT`]) only below its lowest supply
+    /// Y, Z, D+) that sees a voltage ([`seen`]) beyond the lowest or highest supply by more than `margin`;
+    /// a tolerant part (see [`TOLERANT`]) only below its lowest supply
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let margin = cx.param(&META, "margin");
@@ -220,13 +289,14 @@ impl Check for Ana26 {
                     if !over && !under {
                         continue;
                     }
-                    let way = match s.via {
-                        Some(r) => format!(
+                    let way = if s.via.is_empty() {
+                        String::new()
+                    } else {
+                        format!(
                             " through {} from {}",
-                            designators(cx, [r]),
-                            b.net(s.net).name
-                        ),
-                        None => String::new(),
+                            designators(cx, s.via.iter().copied()),
+                            net_names(cx, &s.from)
+                        )
                     };
                     let harm = match (over, under) {
                         (true, true) => {
@@ -252,12 +322,15 @@ impl Check for Ana26 {
                             "{} sees {}{way}, beyond {u}'s supply {supply_text}: {harm}",
                             pin_list(cx, &pins),
                             span_text(s.lo, s.hi),
-                        ))
-                        .fact(
-                            format!("voltage of {}", b.net(s.net).name),
-                            span_text(s.lo, s.hi),
-                            s.source.clone(),
-                        )
+                        ));
+                    for volts in s.sources {
+                        f = f.fact(
+                            format!("voltage of {}", b.net(volts.net).name),
+                            span_text(volts.lo, volts.hi),
+                            volts.source,
+                        );
+                    }
+                    f = f
                         .fact(
                             "margin",
                             format_si(margin, Unit::Volt),
@@ -267,8 +340,8 @@ impl Check for Ana26 {
                             "keep the signal within the switch's supply: a fault-protected switch, supplies that span \
                              the signal, or a clamp or divider before the switch",
                         );
-                    if let Some(r) = s.via {
-                        f = f.related_parts([r]).related_nets([s.net]);
+                    if !s.via.is_empty() {
+                        f = f.related_parts(s.via).related_nets(s.from);
                     }
                     out.push(f.build());
                 }
@@ -320,6 +393,15 @@ mod tests {
                 "ANA-26:net /NC_2|part U2|pin U2.6",
                 "ANA-26:net /NO_1|part U1|pin U1.5"
             ]
+        );
+    }
+
+    #[test]
+    fn divided_signals() {
+        // U1 NO behind R3 and R4 (12 V to 6 V). Right: U1 NC behind R1 and R2 (12 V to 1.1 V)
+        assert_eq!(
+            crate::testing::fingerprints(&super::Ana26, "ana-26_divided_signals"),
+            ["ANA-26:net /HALF|part U1|pin U1.1"]
         );
     }
 }

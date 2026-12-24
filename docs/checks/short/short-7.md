@@ -18,7 +18,7 @@
 
 **Example.** The SCK pins of two SPI peripherals of one MCU are on one net, so the second peripheral can listen to the bus the first one drives (an SPI monitor): fine while the second SCK pin stays an input, a short if that peripheral is ever set up as a master.
 
-**How to check.** Nets with two or more IO-type pins of programmable parts and nothing else driving; report them for a firmware note rather than as a fault.
+**How to check.** Nets with two or more IO-type pins of programmable parts and nothing else driving; report them for a firmware note rather than as a fault. Two pins of one part are a warning. A line between two parts is how they talk to each other, so it is a suggestion. An STM32 Type-C CC pin tied to its own dead-battery pin (`UCPD1_CC2` to `UCPD1_DBCC2`) is left out: the reference manual asks a sink for that strap.
 
 **Fix.** Note the rule on the schematic and in the firmware's pin map, or put a series resistor (≥ 330 Ω) so a conflict is a logic error, not a short.
 

@@ -18,7 +18,7 @@
 
 **Example.** A 1.8 V LDO whose EN is tied straight to its VIN: when the 1.8 V rail turns out shorted, the only way to tell whether the LDO or a load is at fault is lifting a pin.
 
-**How to check.** Pins named `EN`, `ON`, `SHDN` and similar whose net is a rail directly, or a single driver, with no second resistor footprint on it. A pin left open with a permanent internal pull in the known-parts table (`erc_analysis/src/internal_pull.rs`: USB2514B PRTPWR/BC_EN, internal pull-down) is not reported; a driven or rail-tied pin of such a part still is. A buck converter wired as an inverting one has its ground pins on the negative output, so EN on that net counts as EN on ground, and a resistor to it counts as the pull-down.
+**How to check.** Pins named `EN`, `ON`, `SHDN` and similar whose net is a rail directly, or a single driver, with no second resistor footprint on it. A pin left open with a permanent internal pull in the known-parts table (`erc_analysis/src/internal_pull.rs`: USB2514B PRTPWR/BC_EN, internal pull-down) is not reported; a driven or rail-tied pin of such a part still is. The `PDR_ON` pin of an STM32 is left out: it turns the power-down reset on, not the part. A buck converter wired as an inverting one has its ground pins on the negative output, so EN on that net counts as EN on ground, and a resistor to it counts as the pull-down.
 
 **Fix.** Drive EN through a resistor (or from a GPIO with a pull, `IO-3`) and add a DNM resistor to the other level.
 
