@@ -39,11 +39,7 @@ fn on_nets<'a>(selected: &BTreeSet<ItemRef>, items: &'a [SheetItem]) -> Vec<&'a 
     let is_lit = |kind| {
         matches!(
             kind,
-            ItemKind::Wire
-                | ItemKind::Label
-                | ItemKind::Power
-                | ItemKind::SheetPin
-                | ItemKind::Pin
+            ItemKind::Wire | ItemKind::Label | ItemKind::Power | ItemKind::SheetPin | ItemKind::Pin
         )
     };
     let on_one = |i: &&SheetItem| is_lit(i.kind) && i.net.iter().any(|n| nets.contains(n));

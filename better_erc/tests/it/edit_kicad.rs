@@ -197,9 +197,9 @@ fn the_inverse_gives_the_first_file_byte_for_byte() {
             history.undo(&mut sheet).unwrap();
             assert!(text(&sheet) == texts[i], "undo to {i}");
         }
-        for i in 1..=steps.len() {
+        for (i, step) in texts.iter().enumerate().skip(1) {
             history.redo(&mut sheet).unwrap();
-            assert!(text(&sheet) == texts[i], "redo to {i}");
+            assert!(text(&sheet) == *step, "redo to {i}");
         }
     }
 }

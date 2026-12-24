@@ -5,8 +5,8 @@ use better_erc::model::LabelKind;
 use better_erc::model::geometry::Colour;
 use egui::{Color32, Ui};
 use paint_list::Color;
-use ve_theme::{Tokens, Tone};
 use ve_theme::contrast::{AA_TEXT, ensure_contrast};
+use ve_theme::{Tokens, Tone};
 
 /// How much of a file's own fill colour shows on a dark ground: it was chosen for white paper
 const FILL_ON_DARK: f32 = 0.25;

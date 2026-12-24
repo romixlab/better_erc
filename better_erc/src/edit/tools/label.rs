@@ -227,7 +227,7 @@ mod tests {
         let mut tool = LabelTool::default();
         let why = Effect::Refuse("Type the text of the label first".into());
         let click = Event::Click(pointer());
-        assert_eq!(does(&mut tool, click), [why.clone()]);
+        assert_eq!(does(&mut tool, click), std::slice::from_ref(&why));
         types(&mut tool, " ");
         assert_eq!(does(&mut tool, click), [why]);
     }

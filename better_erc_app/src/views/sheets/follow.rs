@@ -194,9 +194,11 @@ mod tests {
         let links = links(true);
         let (host, far) = (item(&format!("{HOST}/J1.3")), item("sensor/J1.3"));
         for (from, to) in [(&host, &far), (&far, &host)] {
-            let (sheet, pins) = follow(&links, &pin(&[from.clone()])).unwrap().unwrap();
+            let (sheet, pins) = follow(&links, &pin(std::slice::from_ref(from)))
+                .unwrap()
+                .unwrap();
             assert_eq!(sheet.board, to.board);
-            assert_eq!(pins, [to.clone()]);
+            assert_eq!(pins, std::slice::from_ref(to));
         }
         let free = item(&format!("{HOST}/J2.3"));
         assert_eq!(follow(&links, &pin(&[free])), None);

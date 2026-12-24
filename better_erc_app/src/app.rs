@@ -218,13 +218,12 @@ impl eframe::App for BetterErcApp {
         let mut closed = None;
         let mut asked = Vec::new();
         let ctx = ui.ctx().clone();
-        let mut slots =
-            Slots::new()
-                .settings(|s| crate::views::sheets::settings(s, &ctx))
-                .documents(tabs.strip())
-                .top_right(PICKER, PICKER_WIDTH, |ui| {
-                    self.power_states.show(ui, session);
-                });
+        let mut slots = Slots::new()
+            .settings(|s| crate::views::sheets::settings(s, &ctx))
+            .documents(tabs.strip())
+            .top_right(PICKER, PICKER_WIDTH, |ui| {
+                self.power_states.show(ui, session);
+            });
         if self.panels[0] {
             let places = pages::places(session, self.shell.page(), |page| {
                 self.shell.is_page_empty(page)

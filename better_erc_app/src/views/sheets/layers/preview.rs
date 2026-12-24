@@ -118,10 +118,7 @@ impl Ghost<'_> {
         let words = Words {
             text,
             height: TEXT,
-            bbox: Rect::of(
-                Pt::new(at.x, bottom - TEXT),
-                Pt::new(at.x + width, bottom),
-            ),
+            bbox: Rect::of(Pt::new(at.x, bottom - TEXT), Pt::new(at.x + width, bottom)),
             vertical: false,
             halign: HAlign::Left,
             is_bold: false,

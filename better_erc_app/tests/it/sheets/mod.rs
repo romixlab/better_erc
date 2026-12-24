@@ -50,7 +50,10 @@ fn page(path: PathBuf) -> App {
 /// The page with a sheet of a test schematic open, by its name in the tree
 fn sheet(design: &str, name: &str) -> App {
     let mut h = page(schematic(design));
-    open(&mut h, name);
+    // The root is open already, and its project has the same name in the panel
+    if h.query_by_label(&format!("Sheet {name}")).is_none() {
+        open(&mut h, name);
+    }
     h
 }
 

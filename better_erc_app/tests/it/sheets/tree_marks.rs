@@ -48,7 +48,7 @@ fn marked<'a>(h: &App, sheets: &[&'a str]) -> Vec<&'a str> {
     let marks = marks(h);
     let is_marked = |sheet: &&&str| {
         // The name stands over the canvas too, where no mark is
-        let named = h.query_all_by_label(**sheet).map(|n| n.rect());
+        let named = h.query_all_by_label(sheet).map(|n| n.rect());
         let named: Vec<_> = named.collect();
         assert!(!named.is_empty(), "no row {sheet}");
         named.iter().any(|r| marks.iter().any(|m| r.contains(*m)))

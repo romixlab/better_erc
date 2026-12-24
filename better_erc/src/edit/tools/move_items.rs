@@ -2,8 +2,7 @@
 
 use super::SelectTool;
 use crate::edit::{
-    Effect, Event, Grid, Hit, ItemId, Key, Operation, Pointer, Preview, Surroundings,
-    Target, Tool,
+    Effect, Event, Grid, Hit, ItemId, Key, Operation, Pointer, Preview, Surroundings, Target, Tool,
 };
 use crate::workspace::ItemRef;
 use erc_model::Pt;
@@ -348,10 +347,7 @@ mod tests {
 
     #[test]
     fn a_selected_net_leaves_the_sheet_symbol_it_goes_to() {
-        assert_eq!(
-            dragged(4, &["p:b/net:GND"]),
-            [moved("Move GND", &["w1"])]
-        );
+        assert_eq!(dragged(4, &["p:b/net:GND"]), [moved("Move GND", &["w1"])]);
     }
 
     #[test]
