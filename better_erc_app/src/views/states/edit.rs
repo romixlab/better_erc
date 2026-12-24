@@ -2,13 +2,13 @@
 //! the sources that are absent, the rails that are off, and the voltages.
 
 use super::query::ProjectStates;
-use super::words::{self, EVERYTHING_ON};
+use super::words;
 use crate::session::Request;
 use better_erc::checks::project_file::StateDef;
 use better_erc::checks::project_file::edit::Edit;
 use better_erc::checks::project_file::nets::NetVoltage;
 use better_erc::workspace::ProjectName;
-use better_erc::workspace::states::{SwitchKey, SwitchKind};
+use better_erc::workspace::states::{ALL_ON, OFF, SwitchKey, SwitchKind};
 use egui::{Context, Grid, Id, Key, Modifiers, ScrollArea, Ui};
 use std::collections::BTreeSet;
 use ve_theme::props::{TextField, TextFieldResponse};
@@ -16,7 +16,7 @@ use ve_theme::{ActionButton, ConfirmButton, Dialog, DialogOutcome, Tone, UiExt};
 
 /// What a state says of the switches it does not name
 const OTHERS_USUAL: &str =
-    "What the state does not name is as in Everything on, unless what it names takes it down.";
+    "What the state does not name is as in All on, unless what it names takes it down.";
 
 const WIDTH: f32 = 460.0;
 const LIST_HEIGHT_MAX: f32 = 360.0;
@@ -356,8 +356,11 @@ fn name_problem(name: &str, known: &ProjectStates) -> Option<String> {
     if name.is_empty() {
         return Some("The state needs a name".to_owned());
     }
-    if name.eq_ignore_ascii_case(EVERYTHING_ON) {
-        return Some(format!("{EVERYTHING_ON} is the state every project has"));
+    if let Some(given) = [OFF, ALL_ON]
+        .into_iter()
+        .find(|g| name.eq_ignore_ascii_case(g))
+    {
+        return Some(format!("{given} is a state every project has"));
     }
     let is_taken = known.named.iter().any(|n| n.name == name);
     is_taken.then(|| format!("The project file has a state {name} already"))

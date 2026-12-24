@@ -197,7 +197,7 @@ fn place(ui: &mut Ui, row: &Row) {
         facts.fact("Project", found.project.to_string(), "");
         facts.fact("Board", &found.board, "");
         if !found.states.is_empty() {
-            let help = "It shows only in these states, not with everything on";
+            let help = "It shows only in these states, not in All on";
             facts.fact("States", found.states.join("; "), help);
         }
         if let Some(variant) = &row.variant {

@@ -204,7 +204,7 @@ fn why(net: &Named, supply: &Supply, rows: &[SwitchRow]) -> Option<String> {
     }
 }
 
-/// Asks for the rails in Everything on and in every named state. It works out each of these states, so only the page
+/// Asks for the rails in Off, in All on and in every named state. It works out each of these states, so only the page
 /// asks it.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub(super) struct TablesQuery;

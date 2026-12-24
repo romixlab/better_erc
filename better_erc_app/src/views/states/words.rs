@@ -2,11 +2,8 @@
 
 use better_erc::model::system::primary_name;
 use better_erc::workspace::query::Named;
-use better_erc::workspace::states::{ProjectState, Switch, SwitchKey, SwitchKind};
+use better_erc::workspace::states::{ALL_ON, ProjectState, Switch, SwitchKey, SwitchKind};
 use std::collections::{BTreeMap, BTreeSet};
-
-/// The state with every switch in its usual position
-pub(crate) const EVERYTHING_ON: &str = "Everything on";
 
 /// A state: its name, else what is switched, a kind with several switches as their number
 pub(crate) fn state(state: &ProjectState) -> String {
@@ -28,7 +25,7 @@ pub(crate) fn state(state: &ProjectState) -> String {
     });
     let kinds: Vec<String> = kinds.collect();
     if kinds.is_empty() {
-        EVERYTHING_ON.to_owned()
+        ALL_ON.to_owned()
     } else {
         kinds.join(", ")
     }
@@ -154,7 +151,7 @@ mod tests {
 
     #[test]
     fn a_state_is_said_in_a_few_words() {
-        assert_eq!(state(&ProjectState::default()), "Everything on");
+        assert_eq!(state(&ProjectState::default()), "All on");
         let some = of(&[
             SwitchKey::board("sensor@A"),
             SwitchKey::supply("+3V3_SD"),

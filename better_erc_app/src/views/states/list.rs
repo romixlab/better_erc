@@ -2,13 +2,13 @@
 //! states and switches with it too.
 
 use super::query::{ProjectStates, RailNow, Row, has};
-use super::words::{self, EVERYTHING_ON};
+use super::words;
 use crate::draw;
 use crate::session::{Focus, Request, StateChange};
 use better_erc::workspace::ProjectName;
 use better_erc::workspace::query::Named;
-use better_erc::workspace::states::{NamedState, ProjectState, SwitchKind};
-use egui::{Align, CollapsingHeader, Layout, Response, Ui};
+use better_erc::workspace::states::{ALL_ON, NamedState, OFF, ProjectState, SwitchKind};
+use egui::{Align, Button, CollapsingHeader, Layout, Response, Ui};
 use egui_extras::{Column, TableBuilder};
 use ve_theme::props::Switch;
 use ve_theme::{Tone, UiExt};
@@ -31,19 +31,30 @@ const COLUMNS: [(&str, &str, f32); 4] = [
     ),
 ];
 
-/// Everything on, to choose; whether it was clicked
-pub(super) fn everything_on(
-    ui: &mut Ui,
-    (project, state): (&ProjectName, &ProjectState),
-    out: &mut Vec<Request>,
-) -> bool {
-    let row = ui
-        .selectable_label(state.is_everything_on(), EVERYTHING_ON)
-        .on_hover_text("Every board attached, every source present, every supply on");
-    if row.clicked() {
-        out.push(Request::State(project.clone(), StateChange::EverythingOn));
+/// The two states every project has, to choose: Off, then All on; whether one was clicked
+pub(super) fn given(ui: &mut Ui, of: &ProjectStates, out: &mut Vec<Request>) -> bool {
+    let has_source = of.switches.iter().any(|r| r.key.kind == SwitchKind::Source);
+    let is_off = of.state.name.as_deref() == Some(OFF);
+    // An Off that is chosen stays readable, whatever the design lost meanwhile
+    let off = ui
+        .add_enabled(has_source || is_off, Button::selectable(is_off, OFF))
+        .on_hover_text("Every source absent, so no rail has power. Every project has this state.")
+        .on_disabled_hover_text(
+            "No connector or battery is known to bring power, so there is no source to take away",
+        );
+    if off.clicked() {
+        let change = StateChange::Named(OFF.to_owned());
+        out.push(Request::State(of.project.clone(), change));
     }
-    row.clicked()
+    let on = ui
+        .selectable_label(of.state.is_everything_on(), ALL_ON)
+        .on_hover_text(
+            "Every board attached, every source present, every supply on. Every project has this state.",
+        );
+    if on.clicked() {
+        out.push(Request::State(of.project.clone(), StateChange::AllOn));
+    }
+    off.clicked() || on.clicked()
 }
 
 /// A named state, to choose; whether it was clicked

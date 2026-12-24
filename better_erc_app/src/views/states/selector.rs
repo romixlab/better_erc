@@ -3,10 +3,10 @@
 
 use super::list;
 use super::query::{ProjectStates, StatesQuery};
-use super::words::{self, EVERYTHING_ON};
+use super::words;
 use crate::pages::Page;
 use crate::session::{Request, Session};
-use better_erc::workspace::states::SwitchKind;
+use better_erc::workspace::states::{ALL_ON, SwitchKind};
 use better_erc::workspace::{ProjectInfo, Scope};
 use egui::Ui;
 use std::sync::Arc;
@@ -30,7 +30,7 @@ pub(crate) struct Selector {
     filter: String,
 }
 
-/// The items of the bottom bar: the state now, after a mark when it is not everything on
+/// The items of the bottom bar: the state now, after a mark when it is not All on
 pub(crate) fn items(session: &Session) -> Vec<Item> {
     let projects = shown(session);
     let switched: Vec<&ProjectInfo> = projects
@@ -38,7 +38,7 @@ pub(crate) fn items(session: &Session) -> Vec<Item> {
         .filter(|p| !p.product_state.is_everything_on())
         .collect();
     let (text, about) = match switched.as_slice() {
-        [] => (EVERYTHING_ON.to_owned(), EVERYTHING_ON.to_owned()),
+        [] => (ALL_ON.to_owned(), ALL_ON.to_owned()),
         [one] => {
             let text = words::state(&one.product_state);
             let changed = words::all_changed(&one.product_state.changed);
@@ -127,7 +127,7 @@ impl Selector {
 
     fn project(&self, ui: &mut Ui, of: &ProjectStates, out: &mut Vec<Request>) {
         let now = (&of.project, &of.state);
-        let mut is_chosen = list::everything_on(ui, now, out);
+        let mut is_chosen = list::given(ui, of, out);
         for named in &of.named {
             is_chosen |= list::named(ui, now, named, out);
         }

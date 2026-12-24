@@ -328,7 +328,7 @@ fn select(session: &Session, own: &ProjectName, texts: &[String]) -> Result<Valu
 /// The state a call asks for
 fn change(state: Option<String>, switches: &[String]) -> Result<StateChange, String> {
     if switches.is_empty() {
-        return Ok(state.map_or(StateChange::EverythingOn, StateChange::Named));
+        return Ok(state.map_or(StateChange::AllOn, StateChange::Named));
     }
     if state.is_some() {
         return Err("give `state` or `switches`, not both".to_owned());

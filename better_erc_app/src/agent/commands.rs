@@ -129,7 +129,8 @@ pub(crate) enum Command {
         project: Option<String>,
     },
     /// Shows a project in a named state, or with the switches given changed and the others in their usual position. Without
-    /// both, everything on. The findings do not change: each says the states it was found in.
+    /// both, All on. The findings do not change: the checks run in Off, All on and the project's named states only, and
+    /// each finding says the states it was found in.
     SetState {
         /// A project by its name; without it, yours
         #[serde(default)]

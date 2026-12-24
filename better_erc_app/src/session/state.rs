@@ -10,7 +10,7 @@ use ve_theme::Tone;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum StateChange {
     /// Every switch back to its usual position
-    EverythingOn,
+    AllOn,
     /// The state of this name in the project file
     Named(String),
     /// Turn one switch and keep the others
@@ -36,7 +36,7 @@ impl Session {
     ) -> Result<ProjectState, StateError> {
         let workspace = self.workspace();
         match change {
-            StateChange::EverythingOn => workspace.clear_state(project),
+            StateChange::AllOn => workspace.clear_state(project),
             StateChange::Named(name) => workspace.choose_state(project, &name),
             StateChange::Toggle(key) => workspace.toggle_switch(project, &key),
             StateChange::Switches(switches) => workspace.set_state(project, switches),

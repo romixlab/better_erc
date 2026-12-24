@@ -14,6 +14,7 @@ pub use panel::PowerFilter;
 use crate::draw::{self, Filtered};
 use crate::session::{Focus, Request, Session, StateChange, ViewScope};
 use crate::views::states::words;
+use better_erc::workspace::states::ALL_ON;
 use diagram::Picture;
 use egui::Vec2;
 use query::{PowerMap, PowerQuery};
@@ -206,7 +207,7 @@ impl Canvas {
         {
             let at = ui.input(|i| i.pointer.interact_pos());
             let at = at.unwrap_or(shown.response.rect.center());
-            if let Some(refusal) = self.menu.ask((asked, maps), at, out) {
+            if let Some(refusal) = self.menu.ask((asked, maps.as_slice()), at, out) {
                 session.say(Message::new(Tone::Warn, refusal));
             }
         }
@@ -272,7 +273,7 @@ impl Canvas {
     }
 }
 
-/// The state each project is shown in, with the way back to everything on
+/// The state each project is shown in, with the way back to All on
 fn states_shown(ui: &mut Ui, maps: &[PowerMap], out: &mut Vec<Request>) {
     let switched = maps.iter().filter(|m| !m.state.is_everything_on());
     let mut projects = BTreeSet::new();
@@ -294,15 +295,9 @@ fn states_shown(ui: &mut Ui, maps: &[PowerMap], out: &mut Vec<Request>) {
                 words::all_changed(&map.state.changed)
             ),
         );
-        let back = ActionButton::new(
-            "Everything on",
-            "Put every switch back in its usual position",
-        );
+        let back = ActionButton::new(ALL_ON, "Put every switch back in its usual position");
         if ui.add(back).clicked() {
-            out.push(Request::State(
-                map.project.clone(),
-                StateChange::EverythingOn,
-            ));
+            out.push(Request::State(map.project.clone(), StateChange::AllOn));
         }
     }
 }

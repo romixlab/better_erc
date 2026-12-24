@@ -85,7 +85,7 @@ impl RailCanvas {
         {
             let at = ui.input(|i| i.pointer.interact_pos());
             let at = at.unwrap_or(shown.response.rect.center());
-            if let Some(refusal) = self.menu.ask((asked, &trace.maps), at, out) {
+            if let Some(refusal) = self.menu.ask((asked, trace.maps.as_slice()), at, out) {
                 session.say(Message::new(Tone::Warn, refusal));
             }
         }

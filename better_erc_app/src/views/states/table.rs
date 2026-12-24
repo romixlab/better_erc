@@ -1,4 +1,4 @@
-//! The rails in Everything on and in each named state, side by side.
+//! The rails in Off, in All on and in each named state, side by side.
 
 use super::query::has;
 use super::words;

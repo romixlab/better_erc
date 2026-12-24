@@ -24,6 +24,9 @@ use ve_theme::{ActionButton, UiExt};
 
 /// What the answers are called in the texts of the empty and loading states
 const WHAT: &str = "states";
+/// What the checks have of the states and switches below it
+const CHECKED: &str = "The checks run in these states only. The switches are for looking: \"Save as a state…\" brings them to \
+                       the checks.";
 const FILTER_WIDTH: f32 = 220.0;
 
 /// The switches, the named states and the rails of the scope's projects
@@ -138,8 +141,9 @@ fn project(
 ) -> Option<Draft> {
     ui.section_header(
         "States",
-        "Everything on, and the states the project file names",
+        "Off and All on, which every project has, then the states the project file names",
     );
+    ui.muted_label(CHECKED);
     let draft = named_states(ui, of, out);
     list::switches(ui, focus, (of, text), out);
     let now = words::state(&of.state);
@@ -150,12 +154,8 @@ fn project(
     list::rails(ui, focus, (of, text), out);
     ui.section_header(
         "States side by side",
-        "The rails in Everything on and in each named state",
+        "The rails in Off, in All on and in each named state",
     );
-    if of.named.is_empty() {
-        ui.muted_label("No named state to compare: set the switches, then \"Save as a state…\"");
-        return draft;
-    }
     if let Some(error) = &tables.error {
         ui.label(format!("The states cannot be compared: {error}"));
     }
@@ -177,7 +177,7 @@ fn project(
 
 fn named_states(ui: &mut Ui, of: &ProjectStates, out: &mut Vec<Request>) -> Option<Draft> {
     let mut draft = None;
-    list::everything_on(ui, (&of.project, &of.state), out);
+    list::given(ui, of, out);
     for named in &of.named {
         ui.horizontal_wrapped(|ui| {
             list::named(ui, (&of.project, &of.state), named, out);
