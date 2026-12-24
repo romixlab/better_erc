@@ -69,6 +69,7 @@ fn used_otherwise(cx: &Ctx, pin: PinId) -> bool {
     let controllers = |pin: PinId| -> BTreeSet<PartId> {
         b.pin(pin)
             .net
+            .filter(|net| !cx.power().is_rail(*net) && !cx.power().is_ground(*net))
             .into_iter()
             .flat_map(|net| erc_analysis::graph::net_pins(b, net))
             .map(|q| b.pin(q).part)
