@@ -1,7 +1,7 @@
 ---
 id: APP-9
 title: State selector
-status: wip
+status: done
 summary: "The state of each project, shown and changed in the bottom bar, applies to every view."
 code:
   - better_erc_app/src/views/states/selector.rs
@@ -16,5 +16,3 @@ A click opens Off and All on, the named states, then the switches in their three
 filter. A combination is never an entry of its own. The last line opens the States page.
 
 There is one state for each project. Every page follows it, and it opens again with the project.
-
-Missing: until the first full check of the change.

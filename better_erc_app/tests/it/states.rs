@@ -255,6 +255,35 @@ fn a_detached_board_takes_its_rails_with_it() {
 }
 
 #[test]
+fn a_switch_with_the_name_of_its_item_shows_it_once() {
+    let mut h = open(vec![schematic(SENSORS)]);
+    // The name stands between the switch and its position, and a click on it selects the connector
+    let position = h.get_by_label("present").rect();
+    let is_before = |n: &egui_kittest::Node<'_>| {
+        let at = n.rect();
+        n.accesskit_node().toggled().is_none()
+            && at.y_range().contains(position.center().y)
+            && at.right() <= position.left()
+    };
+    {
+        let mut names = h.query_all_by_label("J1").filter(is_before);
+        let name = names.next().expect("the name before the position");
+        assert!(names.next().is_none(), "the name shows once");
+        name.click();
+    }
+    settle(&mut h);
+    assert!(state(&h).is_everything_on(), "the name turns no switch");
+    choose(&mut h, "J1");
+    h.get_by_label("absent");
+}
+
+#[test]
+fn a_supply_names_what_drives_it_after_its_own_name() {
+    let h = open(vec![schematic(SENSORS)]);
+    assert!(h.query_all_by_label("by").count() > 0);
+}
+
+#[test]
 fn the_selector_turns_switches_and_keeps_the_others() {
     let mut h = open_elsewhere(vec![schematic(SENSORS)]);
     assert!(h.query_by_label("Switched").is_none());
