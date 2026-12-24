@@ -9,6 +9,7 @@ use erc_analysis::graph::net_pins;
 use erc_analysis::package::{CaseSize, Package};
 use erc_analysis::passive_role::PassiveRole;
 use erc_analysis::value::format_si;
+use erc_model::passive::PassiveParam;
 use erc_model::{NetId, PartId, SheetId};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -295,27 +296,16 @@ impl Difference {
     }
 }
 
-/// The dielectric a capacitor states, else the one all its part numbers have; codes that mean the same read the same
+/// The dielectric code of a capacitor, the same for every order code it names (NET-24)
 fn dielectric(cx: &Ctx, part: PartId) -> Option<String> {
-    let stated = component::field(cx, part, "Dielectric")
-        .map(|s| s.text)
-        .or_else(|| cx.values().get(part).dielectric.clone());
-    let code = stated.or_else(|| {
-        let candidates = component::candidates(cx, part);
-        let first = candidates.first()?.text("dielectric")?;
-        candidates
-            .iter()
-            .all(|c| {
-                c.text("dielectric")
-                    .is_some_and(|d| component::same_dielectric(d, first))
-            })
-            .then(|| first.to_owned())
-    })?;
-    Some(if component::same_dielectric(&code, "C0G") {
-        "C0G".to_owned()
-    } else {
-        code.to_uppercase()
-    })
+    let tech = cx.passive_tech().get(part)?;
+    let codes: Vec<&str> = tech
+        .each(PassiveParam::Dielectric)
+        .into_iter()
+        .map(|s| s?.value().word())
+        .collect::<Option<_>>()?;
+    let first = *codes.first()?;
+    codes.iter().all(|c| *c == first).then(|| first.to_owned())
 }
 
 fn percent(cx: &Ctx, part: PartId) -> Option<f64> {

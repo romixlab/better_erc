@@ -12,8 +12,10 @@ pub(crate) mod dielectric;
 use crate::Ctx;
 use crate::finding::Finding;
 use crate::meta::{CheckMeta, Param, Severity};
+use erc_analysis::passive_tech::{self, Passive, PassiveKind};
 use erc_analysis::power::{GroundKind, Power};
 use erc_analysis::value::format_si;
+use erc_model::passive::{PassiveParam, Technology};
 use erc_model::{PartId, natural_cmp};
 use erc_model::{Provenance, Subject, Unit, Value, Written};
 use erc_parts::lock::{FactValue, LockedPart, PartMatch};
@@ -38,6 +40,8 @@ pub(crate) struct Candidate<'a> {
     pub field: &'a str,
     pub mpn: &'a str,
     pub part: &'a LockedPart,
+    /// What NET-24 reads of the part, for the facts the snapshot lacks ([`read_candidates`])
+    tech: Option<&'a Passive>,
 }
 
 /// The MPNs of a fitted part that the snapshot lists, in field order, each the part of the maker named beside it
@@ -53,18 +57,39 @@ pub(crate) fn candidates<'a>(cx: &Ctx<'a>, p: PartId) -> Vec<Candidate<'a>> {
                 field: e.field,
                 mpn: e.mpn,
                 part,
+                tech: None,
             })
         })
         .collect()
 }
 
-impl Candidate<'_> {
+/// [`candidates`], where a fact that the snapshot lacks is the one the part files or the order code itself state
+/// (NET-24)
+pub(crate) fn read_candidates<'c>(cx: &'c Ctx<'_>, p: PartId) -> Vec<Candidate<'c>> {
+    let tech = cx.passive_tech().get(p);
+    let mut out: Vec<Candidate<'c>> = candidates(cx, p);
+    for c in &mut out {
+        c.tech = tech;
+    }
+    out
+}
+
+impl<'a> Candidate<'a> {
+    /// The statement of this order code that NET-24 trusts most, for a key the snapshot lacks
+    fn read(&self, key: &str) -> Option<&'a passive_tech::Stated> {
+        let param = PassiveParam::from_name(key)?;
+        self.tech?
+            .all(param)
+            .find(|s| s.mpn.as_deref() == Some(self.field))
+    }
+
     /// A number fact in its base unit; a range gives its maximum (a rated voltage `0..50 V` is 50 V)
     pub fn number(&self, key: &str) -> Option<f64> {
-        match &self.part.fact(key)?.value {
-            FactValue::Number { value, .. } => Some(*value),
-            FactValue::Range { max, .. } => Some(*max),
-            FactValue::Tolerance { .. } | FactValue::Text { .. } => None,
+        match self.part.fact(key).map(|f| &f.value) {
+            Some(FactValue::Number { value, .. }) => Some(*value),
+            Some(FactValue::Range { max, .. }) => Some(*max),
+            Some(FactValue::Tolerance { .. } | FactValue::Text { .. }) => None,
+            None => self.read(key)?.value().number(),
         }
     }
 
@@ -78,14 +103,18 @@ impl Candidate<'_> {
                 .decode
                 .as_ref()
                 .and_then(|d| d.segments.get(key))
-                .map(String::as_str),
+                .map(String::as_str)
+                .or_else(|| self.read(key)?.value().word()),
         }
     }
 
     /// The tolerance as the larger of its two sides in percent of `nominal`; an absolute one (`±0.25 pF`) is
     /// converted with it
     pub fn tolerance_pct(&self, nominal: Option<f64>) -> Option<f64> {
-        let FactValue::Tolerance { minus, plus, unit } = &self.part.fact("tolerance")?.value else {
+        let Some(fact) = self.part.fact("tolerance") else {
+            return self.read("tolerance")?.value().band()?.percent(nominal);
+        };
+        let FactValue::Tolerance { minus, plus, unit } = &fact.value else {
             return None;
         };
         let side = minus.abs().max(plus.abs());
@@ -98,6 +127,12 @@ impl Candidate<'_> {
 
     /// Where a fact of this MPN comes from, for a finding's facts
     pub fn source(&self, key: &str) -> Provenance {
+        let decoded = |d: &erc_parts::lock::Decode| d.segments.contains_key(key);
+        let in_snapshot =
+            self.part.fact(key).is_some() || self.part.decode.as_ref().is_some_and(decoded);
+        if !in_snapshot && let Some(stated) = self.read(key) {
+            return stated.fact.source.clone();
+        }
         let by = self
             .part
             .fact(key)
@@ -173,6 +208,15 @@ pub(crate) fn default_var(reference: &str, name: &str) -> Option<&'static str> {
         ("C", "Dielectric") => "DEFAULT_C_DIELECTRIC",
         ("C", "Voltage") => "DEFAULT_C_VOLTAGE",
         _ => return None,
+    })
+}
+
+/// Whether a part is a capacitor known to be no ceramic chip (NET-24): it has no EIA case or dielectric code, so the
+/// board's defaults for the chips say nothing about it
+pub(crate) fn is_other_capacitor(cx: &Ctx, p: PartId) -> bool {
+    cx.passive_tech().get(p).is_some_and(|tech| {
+        tech.kind == PassiveKind::Capacitor
+            && tech.technology().is_some_and(|t| t != Technology::Mlcc)
     })
 }
 
