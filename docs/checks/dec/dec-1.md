@@ -1,4 +1,4 @@
-# `DEC-1` No decoupling capacitors on power nets
+# `DEC-1` No decoupling capacitor on a power net
 
 <!-- berc:facts (written by `just book`) -->
 

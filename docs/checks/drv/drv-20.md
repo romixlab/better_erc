@@ -1,4 +1,4 @@
-# `DRV-20` RDS(on) only specified at a gate voltage above the drive available
+# `DRV-20` Rds(on) only specified above the available gate voltage
 
 <!-- berc:facts (written by `just book`) -->
 

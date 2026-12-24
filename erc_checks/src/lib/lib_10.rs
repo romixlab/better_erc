@@ -1,4 +1,4 @@
-//! `LIB-10` Exposed pad connected wrongly
+//! `LIB-10` Exposed pad not connected, or connected when it must float
 
 use crate::gnd::isolation::{Isolation, circuit_grounds, has_barrier};
 use crate::meta::*;

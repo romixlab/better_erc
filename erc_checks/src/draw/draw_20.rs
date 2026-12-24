@@ -1,4 +1,4 @@
-//! `DRAW-20` Sheets of one project with different revisions in their title blocks
+//! `DRAW-20` Sheets of one project with different revisions
 
 use super::sheet_frame::{Variables, most_common, odd_one, sheet_list};
 use crate::meta::*;

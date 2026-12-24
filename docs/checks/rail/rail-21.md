@@ -1,4 +1,4 @@
-# `RAIL-21` Total output capacitance outside the stable range after DC-bias derating
+# `RAIL-21` Regulator output capacitance outside its range when derated
 
 <!-- berc:facts (written by `just book`) -->
 

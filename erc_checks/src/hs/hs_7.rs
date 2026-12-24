@@ -1,4 +1,4 @@
-//! `HS-7` USB D+ and D- swapped (by pin name on the part vs the connector)
+//! `HS-7` USB D+ and D- swapped
 
 use crate::meta::*;
 use crate::text::pin_list;

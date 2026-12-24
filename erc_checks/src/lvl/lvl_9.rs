@@ -1,4 +1,4 @@
-//! `LVL-9` Discrete translator with a gate reference that gives the wrong threshold for one side
+//! `LVL-9` Discrete translator with a wrong gate reference
 
 use super::{device_rails, rail_text, shifters};
 use crate::meta::*;

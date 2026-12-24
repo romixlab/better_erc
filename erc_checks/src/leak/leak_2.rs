@@ -1,4 +1,4 @@
-//! `LEAK-2` The pins that must not be high while another power domain is off
+//! `LEAK-2` Pin that cannot be high in some power states
 
 use crate::bkf::bkf_lines::{by_holder, crossings, describe, fed_text, pins_text, reason};
 use crate::meta::*;

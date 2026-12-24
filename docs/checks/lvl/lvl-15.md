@@ -1,4 +1,4 @@
-# `LVL-15` Single-MOSFET open-drain shifter on a fast push-pull line
+# `LVL-15` Single-MOSFET shifter on a fast push-pull line
 
 <!-- berc:facts (written by `just book`) -->
 

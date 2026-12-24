@@ -1,4 +1,4 @@
-//! `ANA-15` Shunt and gain leave the output range unused at rated current, or clip below it
+//! `ANA-15` Current sense gain saturates or wastes the ADC range
 
 use super::analog_path::{SenseAmp, adc_inputs, joined, level, sense_amps, series_ohms};
 use super::{connected, shunts};

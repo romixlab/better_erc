@@ -1,4 +1,4 @@
-//! `BAT-5` Battery connector polarity vs the common convention
+//! `BAT-5` Battery connector polarity against the usual convention
 
 use crate::leak::battery::battery_rails;
 use crate::meta::*;

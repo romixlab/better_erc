@@ -1,4 +1,4 @@
-//! `LOGIC-5` Dependency loops in bring-up, update or recovery
+//! `LOGIC-5` Dependency loop in bring-up, update or recovery
 
 use crate::boot::boot_6_exit::{Exit, HeldOff, causes, exit, held_off};
 use crate::dbg::debug_pins::{DebugLine, DebugPort};

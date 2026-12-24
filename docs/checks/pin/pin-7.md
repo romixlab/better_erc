@@ -1,4 +1,4 @@
-# `PIN-7` Fuse rating vs the expected current
+# `PIN-7` Fuse rating does not fit the expected current
 
 <!-- berc:facts (written by `just book`) -->
 

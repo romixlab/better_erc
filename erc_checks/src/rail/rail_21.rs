@@ -1,4 +1,4 @@
-//! `RAIL-21` Total output capacitance outside the stable range after DC-bias derating, or more than soft start charges
+//! `RAIL-21` Regulator output capacitance outside its range when derated
 
 use crate::finding::FindingBuilder;
 use crate::losses::{about, datasheet};

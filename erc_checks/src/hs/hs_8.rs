@@ -1,4 +1,4 @@
-//! `HS-8` Protection part with too much capacitance for the line it is on
+//! `HS-8` Protection capacitance too high for the data rate
 
 use super::hs_12::{Bus, lane};
 use super::hs_hdmi::{HdmiContact, hdmi_contact};

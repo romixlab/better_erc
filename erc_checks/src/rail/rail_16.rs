@@ -1,4 +1,4 @@
-//! `RAIL-16` Soft-start, compensation or timing pins without the parts the datasheet requires
+//! `RAIL-16` Soft-start, compensation or timing pin without its parts
 
 use crate::meta::*;
 use crate::required::{Accepted, Owner, cases, find};

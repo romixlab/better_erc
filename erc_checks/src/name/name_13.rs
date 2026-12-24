@@ -1,4 +1,4 @@
-//! `NAME-13` Power net name not in the `+<voltage>_<source or group>` form, or `+<name>_ADJ` for an adjustable rail
+//! `NAME-13` Power net name without its source or group
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

@@ -1,4 +1,4 @@
-# `BKF-6` Backfeed through internal IC structure
+# `BKF-6` Backfeed through a structure inside an IC
 
 <!-- berc:facts (written by `just book`) -->
 

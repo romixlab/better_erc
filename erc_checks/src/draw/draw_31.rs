@@ -1,4 +1,4 @@
-//! `DRAW-31` Sheet of several sections with no heading at all
+//! `DRAW-31` Section of a sheet without a heading
 
 use super::block::is_cost;
 use super::draw_32::GROUP_HEADING_SIZE;

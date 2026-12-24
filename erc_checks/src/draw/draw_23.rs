@@ -1,4 +1,4 @@
-//! `DRAW-23` Value or a field says DNP while the part's DNP attribute is not set
+//! `DRAW-23` Field says not fitted, but the DNP attribute is not set
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

@@ -1,4 +1,4 @@
-# `DRAW-32` Free-standing text, or a note that is of no kind (TODO, Information, Caution, Debug, Critical, Layout, Cost, Ref, Spec) by its box colour or its prefix
+# `DRAW-32` Free-standing text, or a note of no known kind
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `SEQ-9` Output capacitors not discharged at power-off for a part that needs a full power-on reset
+//! `SEQ-9` Rail not discharged at power-off for a part that needs it
 
 use crate::mem::card_parts;
 use crate::mem::mem_12_supply::{card_supply, shared_supply};

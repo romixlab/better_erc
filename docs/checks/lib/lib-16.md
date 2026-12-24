@@ -1,4 +1,4 @@
-# `LIB-16` Pin without a pad, pad without a pin
+# `LIB-16` Symbol pin without a pad, or pad without a pin
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -18,18 +18,18 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`NAME-1` Inconsistent naming of inverted signals: suggest one notation](name-1.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`NAME-2` Inconsistent naming of differential pairs: suggest one notation](name-2.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`NAME-3` Power net names without voltage when it's clearly fixed (DC-DC or LDO output, USB 2, Type-C with 5k1)](name-3.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`NAME-4` UART: suggest `X_TX_Y_RX` style names](name-4.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`NAME-5` Gaps in designator series on rev A or standalone ≈ NAME-6](name-5.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`NAME-6` Suggest per page designators; highlight missing ones](name-6.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`NAME-7` No nets found in strict mode: suggest `+xVy` power names and non-strict mode](name-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`NAME-8` Fixed-voltage name on a net that is not fixed: a header `+5V` that is the receptacle VBUS, 5 to 20 V after PD ≈ RAIL-3](name-8.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`NAME-9` IO numbering out of order against the part's pins (IO1 on GPIO5 while IO2 is on GPIO4)](name-9.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`NAME-10` Active-low signal without a marker in its name (`_N`, `#`, `~`): reviewers and LOGIC-8 cannot see the polarity](name-10.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`NAME-11` Negative rail named without its sign (`5V_NEG` vs `-5V`), or with a sign the tool does not parse](name-11.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`NAME-12` Unannotated or duplicate reference designators](name-12.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`NAME-13` Power net name not in the `+<voltage>_<source or group>` form (`+3V3_LDO`, `+1V8_REF`) where the board has more than one rail of that voltage ≈ NAME-3](name-13.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-1` Inverted signals named in several notations](name-1.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-2` Differential pairs named in several notations](name-2.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-3` Fixed-voltage power net without its voltage in the name](name-3.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-4` UART nets not named by both ends](name-4.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`NAME-5` Gap in a designator series](name-5.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`NAME-6` Designators not numbered per page](name-6.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-7` No power net name that strict mode can read](name-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-8` Fixed-voltage name on a net that is not fixed](name-8.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`NAME-9` IO numbering out of order against the part's pins](name-9.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-10` Active-low signal without a marker in its name](name-10.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-11` Negative rail named without its sign](name-11.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`NAME-12` Unannotated or duplicate reference designator](name-12.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`NAME-13` Power net name without its source or group](name-13.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

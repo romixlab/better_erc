@@ -1,4 +1,4 @@
-//! `TEST-10` Two fixture needles land on one pad
+//! `TEST-10` Two fixture needles on one pad
 
 use super::needle::{finding, links, needle_name, pad_of, with_state};
 use crate::meta::*;

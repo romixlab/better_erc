@@ -1,4 +1,4 @@
-# `DRAW-39` Nets running together between blocks as single labels
+# `DRAW-39` Nets that run together drawn as single labels
 
 <!-- berc:facts (written by `just book`) -->
 

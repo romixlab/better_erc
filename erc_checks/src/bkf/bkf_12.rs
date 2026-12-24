@@ -1,4 +1,4 @@
-//! `BKF-12` Pull-up to a rail that can be off on a line that stays in use
+//! `BKF-12` Pull-up from a switched rail onto a bus that stays on
 
 use super::bkf_clamps::supply;
 use crate::i2c::offbus_devices::{off_while, on_meanwhile};

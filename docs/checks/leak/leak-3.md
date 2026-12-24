@@ -1,4 +1,4 @@
-# `LEAK-3` NC pins: set them to analog or pull them
+# `LEAK-3` Unconnected pin that floats as an input after reset
 
 <!-- berc:facts (written by `just book`) -->
 

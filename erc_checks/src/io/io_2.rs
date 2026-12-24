@@ -1,5 +1,4 @@
-//! `IO-2` Select inputs of an analog switch that only ports drive, with no pull: the path through the switch is
-//! undefined during reset
+//! `IO-2` IO drives an input without a pull-up or pull-down
 
 use super::io_levels::{control, control_pins, on_level, phase, reset_level};
 use crate::meta::*;

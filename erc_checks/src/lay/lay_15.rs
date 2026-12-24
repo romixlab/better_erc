@@ -1,4 +1,4 @@
-//! `LAY-15` Mounting holes without a decision, or without clearance for the screw head and washer
+//! `LAY-15` Mounting hole without a ground or isolation decision
 
 use super::copper::{Pour, pads, poured, pours, tracks, vias};
 use super::{NM_PER_MM, SIDES, prefix, side_name};

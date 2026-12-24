@@ -1,4 +1,4 @@
-//! `BKF-4` Backfeed through MOSFETs in DC-DC converters
+//! `BKF-4` Backfeed through the MOSFETs of a DC-DC converter
 
 use super::bkf_4_power_path::{Reversed, reversed};
 use super::bkf_4_reverse::{backfed, finding, stated};

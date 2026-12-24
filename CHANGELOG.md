@@ -37,6 +37,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- `DIAG-5`: Every check has a title of at most 60 characters that names the fault; its page holds the details.
 - `VIEW-54`: building the app needs Rust 1.96; the `berc` command line tool still builds with 1.92.
 
 ### Fixed

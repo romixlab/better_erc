@@ -1,4 +1,4 @@
-//! `SER-3` CAN or RS-485 terminator based on MOSFETs or SSRs
+//! `SER-3` CAN or RS-485 terminator switched by a MOSFET or SSR
 
 use super::bus_termination::{Bus, Ohms, SWITCHED, Way, buses, is_connector, unread, ways};
 use super::bus_transceiver::{can_lines, can_transceivers, rs485_lines, rs485_transceivers};

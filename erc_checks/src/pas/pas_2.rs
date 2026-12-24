@@ -1,4 +1,4 @@
-//! `PAS-2` Capacitor leakage on a current-set or reference pin shifts the output beyond its budget
+//! `PAS-2` Capacitor leakage on a current-set or reference pin
 
 use super::pas_leak::{Leaking, Node, capacitors, nodes};
 use crate::losses::{about, assumed};

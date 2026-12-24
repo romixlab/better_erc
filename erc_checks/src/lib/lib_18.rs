@@ -1,4 +1,4 @@
-//! `LIB-18` Footprint built from a bottom-view drawing: the pinout is mirrored
+//! `LIB-18` Footprint mirrored from a bottom view
 
 use super::model_entries::{board_file, groups_by_index};
 use crate::meta::*;

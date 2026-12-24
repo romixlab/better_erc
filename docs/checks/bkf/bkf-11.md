@@ -1,4 +1,4 @@
-# `BKF-11` USB VBUS joined to a system rail
+# `BKF-11` USB VBUS joined to a system rail without a switch
 
 <!-- berc:facts (written by `just book`) -->
 

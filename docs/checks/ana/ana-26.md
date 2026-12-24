@@ -1,4 +1,4 @@
-# `ANA-26` Signal on an analog switch or mux pin beyond the switch's supply
+# `ANA-26` Signal beyond the supply of an analog switch or mux
 
 <!-- berc:facts (written by `just book`) -->
 

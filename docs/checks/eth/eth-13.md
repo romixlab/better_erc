@@ -1,4 +1,4 @@
-# `ETH-13` Magnetics not rated for the design
+# `ETH-13` Ethernet magnetics not rated for the design
 
 <!-- berc:facts (written by `just book`) -->
 

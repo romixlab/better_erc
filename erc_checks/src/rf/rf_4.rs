@@ -1,4 +1,4 @@
-//! `RF-4` Suggest an inline RF test connector
+//! `RF-4` No inline RF test connector
 
 use super::rf_ports::{
     EndKind, FrontEnd, PARTS_MAX, SERIES_MAX, Walk, feeds, front_ends, radios, signal_nets,

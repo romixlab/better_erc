@@ -1,4 +1,4 @@
-//! `ANA-10` Op-amp with no feedback path, or feedback into the non-inverting input
+//! `ANA-10` Op-amp without feedback, or with positive feedback
 
 use super::{connected, units, walk};
 use crate::meta::*;

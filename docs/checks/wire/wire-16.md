@@ -1,4 +1,4 @@
-# `WIRE-16` Bus mismatch
+# `WIRE-16` Bus member, width or index mismatch
 
 <!-- berc:facts (written by `just book`) -->
 

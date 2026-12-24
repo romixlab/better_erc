@@ -1,4 +1,4 @@
-//! `IO-8` Mention a needed pull-up or down where it applies, e.g. buttons
+//! `IO-8` Pull-up or pull-down missing where one is needed
 
 use super::{button_sides, net_pulls, switches, switches_resistor};
 use crate::meta::*;

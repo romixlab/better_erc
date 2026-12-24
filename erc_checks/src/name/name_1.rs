@@ -1,4 +1,4 @@
-//! `NAME-1` Inconsistent naming of inverted signals
+//! `NAME-1` Inverted signals named in several notations
 
 use super::named_nets;
 use crate::meta::*;

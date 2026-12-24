@@ -1,4 +1,4 @@
-//! `HS-15` MIPI DSI / CSI lanes with series parts or protection in line
+//! `HS-15` Series part on a MIPI DSI or CSI lane
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

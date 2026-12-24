@@ -1,4 +1,4 @@
-//! `ANA-21` AC-coupled (or transformer-coupled) amplifier input with no DC return path for the bias current
+//! `ANA-21` AC-coupled input with no DC return path
 
 use super::{connected, units, walk};
 use crate::meta::*;

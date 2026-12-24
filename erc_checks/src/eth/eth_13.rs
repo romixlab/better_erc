@@ -1,4 +1,4 @@
-//! `ETH-13` Magnetics not rated for the design
+//! `ETH-13` Ethernet magnetics not rated for the design
 
 use super::eth_ports::{carries_supply, joined, pads};
 use super::eth_straps::datasheet;

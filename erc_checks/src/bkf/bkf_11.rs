@@ -1,4 +1,4 @@
-//! `BKF-11` USB VBUS joined to a system rail with a supply of its own
+//! `BKF-11` USB VBUS joined to a system rail without a switch
 
 use crate::lvl::level_links::Network;
 use crate::meta::*;

@@ -1,4 +1,4 @@
-//! `LAY-21` Silk without revision, date code or a blank for serial and assembly revision
+//! `LAY-21` Silk without revision, date code or serial blank
 
 use super::NM_PER_MM;
 use crate::meta::*;

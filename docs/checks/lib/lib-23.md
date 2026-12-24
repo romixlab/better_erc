@@ -1,4 +1,4 @@
-# `LIB-23` 3D model out of the courtyard
+# `LIB-23` 3D model reaches out of the courtyard
 
 <!-- berc:facts (written by `just book`) -->
 

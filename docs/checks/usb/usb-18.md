@@ -1,4 +1,4 @@
-# `USB-18` CC or SBU protection that clamps in range or adds too much capacitance
+# `USB-18` CC or SBU protection clamps in range or loads the line
 
 <!-- berc:facts (written by `just book`) -->
 

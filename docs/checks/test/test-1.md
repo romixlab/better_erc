@@ -1,4 +1,4 @@
-# `TEST-1` Unconnected pins without test points (optional report table)
+# `TEST-1` Unconnected pin without a test point
 
 <!-- berc:facts (written by `just book`) -->
 

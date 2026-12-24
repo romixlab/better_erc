@@ -1,4 +1,4 @@
-//! `MEM-4` SPI / QSPI flash WP#, HOLD# or RESET# floating
+//! `MEM-4` SPI flash WP#, HOLD# or RESET# floating
 
 use crate::meta::*;
 use crate::ser::spi_lines::{Holder, holder, must_be_set, open_facts, spi_slave};

@@ -1,4 +1,4 @@
-# `PAS-17` Large MLCC across a battery or unfused high-energy input with standard termination
+# `PAS-17` Large MLCC across a battery without flex-safe termination
 
 <!-- berc:facts (written by `just book`) -->
 

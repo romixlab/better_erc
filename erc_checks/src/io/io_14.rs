@@ -1,4 +1,4 @@
-//! `IO-14` Configuration, mode or address straps of a non-MCU part floating where the datasheet requires a level
+//! `IO-14` Configuration, mode or address strap floating
 
 use super::io_levels::{control, control_pins, on_i2c, when_open};
 use crate::meta::*;

@@ -1,4 +1,4 @@
-# `LIB-21` Symbol or footprint library outside the project's allowed set
+# `LIB-21` Library outside the project's allowed set
 
 <!-- berc:facts (written by `just book`) -->
 

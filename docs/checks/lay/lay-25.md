@@ -1,4 +1,4 @@
-# `LAY-25` Hot parts next to sensitive ones
+# `LAY-25` Hot part next to a sensitive one
 
 <!-- berc:facts (written by `just book`) -->
 

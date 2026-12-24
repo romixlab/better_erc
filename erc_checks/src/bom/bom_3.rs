@@ -1,4 +1,4 @@
-//! `BOM-3` Big and small connectors, big and small parts, SMT and THT mixed and similar
+//! `BOM-3` Mixed part sizes or mounting types on one board
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

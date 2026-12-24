@@ -1,4 +1,4 @@
-//! `WIRE-17` ERC or DRC rules silenced in the project file
+//! `WIRE-17` ERC or DRC rule silenced in the project file
 
 use crate::meta::*;
 use crate::{Ctx, Finding, Location};

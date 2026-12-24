@@ -1,4 +1,4 @@
-# `LAY-1` Schematic and layout match
+# `LAY-1` Schematic and layout do not match
 
 <!-- berc:facts (written by `just book`) -->
 

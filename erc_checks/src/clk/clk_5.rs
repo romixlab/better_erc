@@ -1,4 +1,4 @@
-//! `CLK-5` No pull-up on a reset_n input
+//! `CLK-5` No pull-up on a reset input
 
 use super::{active_low_reset_nets, push_pull_outputs};
 use crate::meta::*;

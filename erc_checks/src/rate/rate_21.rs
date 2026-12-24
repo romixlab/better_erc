@@ -1,4 +1,4 @@
-//! `RATE-21` Linear regulator dissipation vs its package
+//! `RATE-21` Linear regulator dissipation too high for its package
 
 use super::rate_11_supply::part_number;
 use crate::losses::{about, assumed, datasheet, hottest_ambient, output_current};

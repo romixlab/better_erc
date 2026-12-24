@@ -1,4 +1,4 @@
-# `RATE-29` Zero-ohm jumper or bridge carrying more than its current rating
+# `RATE-29` Zero-ohm jumper above its current rating
 
 <!-- berc:facts (written by `just book`) -->
 

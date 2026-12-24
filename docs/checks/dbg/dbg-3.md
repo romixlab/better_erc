@@ -1,4 +1,4 @@
-# `DBG-3` No LEDs on the board at all: suggest at least one for debug
+# `DBG-3` No LED on the board
 
 <!-- berc:facts (written by `just book`) -->
 

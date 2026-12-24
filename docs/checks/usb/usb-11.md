@@ -1,4 +1,4 @@
-# `USB-11` USB 2.0 wired to one orientation only
+# `USB-11` Type-C USB 2.0 wired to one orientation only
 
 <!-- berc:facts (written by `just book`) -->
 

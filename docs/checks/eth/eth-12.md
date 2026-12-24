@@ -1,4 +1,4 @@
-# `ETH-12` PHY reset released before its clock is stable
+# `ETH-12` PHY reset released early, or without a pull
 
 <!-- berc:facts (written by `just book`) -->
 

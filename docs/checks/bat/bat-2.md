@@ -1,4 +1,4 @@
-# `BAT-2` Charger thermistor pin floating or tied so it disables charging
+# `BAT-2` Charger thermistor pin floating or tied wrong
 
 <!-- berc:facts (written by `just book`) -->
 

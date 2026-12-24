@@ -1,4 +1,4 @@
-//! `LAY-4` Check stackup
+//! `LAY-4` Signal layer without a ground plane beside it
 
 use super::copper::stack;
 use super::distance;

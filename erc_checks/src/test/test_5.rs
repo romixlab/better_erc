@@ -1,4 +1,4 @@
-//! `TEST-5` Bring-up bus (UART, I2C, SPI, SWD) without test points
+//! `TEST-5` Bring-up bus without test points
 
 use crate::dbg::probe_points::{MIN_CONNECTOR_PITCH, PassedOver, note, probed, with_passed_over};
 use crate::dbg::{buses, named_pins, programmable};

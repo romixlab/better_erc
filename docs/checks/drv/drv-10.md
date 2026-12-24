@@ -1,4 +1,4 @@
-# `DRV-10` Gate drive beyond VGS(max)
+# `DRV-10` Gate drive beyond Vgs(max)
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `LIB-2` Connector pinout against its standard
+# `LIB-2` Connector pinout differs from its standard
 
 <!-- berc:facts (written by `just book`) -->
 

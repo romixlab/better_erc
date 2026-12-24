@@ -1,4 +1,4 @@
-//! `IO-11` MOSFET gate without a pull: floats while its driver is in reset or unpowered
+//! `IO-11` MOSFET gate without a pull
 
 use super::net_pulls;
 use crate::meta::*;

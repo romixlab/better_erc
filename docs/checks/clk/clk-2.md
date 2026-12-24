@@ -1,4 +1,4 @@
-# `CLK-2` HS crystal capacitors should be high frequency rated
+# `CLK-2` HS crystal capacitor not high-frequency rated
 
 <!-- berc:facts (written by `just book`) -->
 

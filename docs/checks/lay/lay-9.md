@@ -1,4 +1,4 @@
-# `LAY-9` No tooling holes or panel rails planned
+# `LAY-9` No tooling holes or panel rails
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `DRV-15` Half bridge driven by one signal and its inverter, no dead time
+# `DRV-15` Half bridge driven without dead time
 
 <!-- berc:facts (written by `just book`) -->
 

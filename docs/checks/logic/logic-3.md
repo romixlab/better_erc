@@ -1,4 +1,4 @@
-# `LOGIC-3` Suggest buffering high fan-out signals
+# `LOGIC-3` High fan-out signal without a buffer
 
 <!-- berc:facts (written by `just book`) -->
 

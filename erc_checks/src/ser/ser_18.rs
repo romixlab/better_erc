@@ -1,4 +1,4 @@
-//! `SER-18` SPI chip select shared by two slaves, or a slave whose MISO does not tri-state on a shared MISO
+//! `SER-18` SPI chip select shared, or MISO that does not tri-state
 
 use super::spi_lines::{SpiSlave, signal_lines, spi_slaves};
 use crate::meta::*;

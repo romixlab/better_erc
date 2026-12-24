@@ -1,4 +1,4 @@
-//! `MEM-2` DDR pin swap across bytes and other errors
+//! `MEM-2` DDR pins swapped across bytes, or wired wrong
 
 use super::line_nets;
 use super::mem_2_pins::{Role, Signal, address, drams, signal};

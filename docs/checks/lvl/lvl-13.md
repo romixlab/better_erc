@@ -1,4 +1,4 @@
-# `LVL-13` Level shifter output enable floating, or enabled before both of its rails are up
+# `LVL-13` Level shifter output enable floating or active too early
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `BOM-23` Order codes of one part that are not the same part
+# `BOM-23` Order codes of one part that name different parts
 
 <!-- berc:facts (written by `just book`) -->
 

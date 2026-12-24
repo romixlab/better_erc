@@ -1,4 +1,4 @@
-//! `DEC-11` Parallel ceramics a decade apart
+//! `DEC-11` Parallel ceramic capacitors a decade apart
 
 use super::{caps, designators};
 use crate::meta::*;

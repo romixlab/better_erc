@@ -1,4 +1,4 @@
-# `CLK-18` Clock output fanned out to several loads without a buffer or series termination
+# `CLK-18` Clock fanned out without a buffer or series termination
 
 <!-- berc:facts (written by `just book`) -->
 

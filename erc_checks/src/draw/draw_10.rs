@@ -1,4 +1,4 @@
-//! `DRAW-10` Labels stacked next to each other but not aligned: anchors a grid step or two apart
+//! `DRAW-10` Stacked labels not aligned
 
 use super::{ALIGN_SNAP, location, nm, sheet_subject};
 use crate::meta::*;

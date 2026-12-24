@@ -1,4 +1,4 @@
-//! `USB-2` No overvoltage protection on Type-C CC and SBU
+//! `USB-2` No overvoltage protection on Type-C CC or SBU
 
 use super::usb_vbus_ports::{PD_VBUS_MAX, PortVbus, VBUS_MAX, clamped, port_vbus};
 use super::{connected, type_c, vbus_nets};

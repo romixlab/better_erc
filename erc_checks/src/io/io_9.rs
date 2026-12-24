@@ -1,4 +1,4 @@
-//! `IO-9` Pins a part drives in its non-firmware modes: ROM bootloader outputs against the level the board holds
+//! `IO-9` Pull on a control input that the ROM bootloader overrides
 
 use crate::boot::boot_6_rom::{RomPort, rom_ports};
 use crate::boot::boot_pins::{Level, Tie, level};

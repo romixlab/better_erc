@@ -1,4 +1,4 @@
-# `HS-5` Series resistors on USB D+/D-
+# `HS-5` USB D+/D- series resistors missing or not wanted
 
 <!-- berc:facts (written by `just book`) -->
 

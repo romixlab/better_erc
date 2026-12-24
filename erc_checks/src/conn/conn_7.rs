@@ -1,4 +1,4 @@
-//! `CONN-7` Reverse or flipped insertion: a pinout without power shorts
+//! `CONN-7` Connector that shorts power when plugged in reversed
 
 use super::conn_18_rows::{Rows, is_unshrouded, own_pinout};
 use super::{connectors, contacts, position};

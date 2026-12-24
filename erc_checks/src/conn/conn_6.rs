@@ -1,4 +1,4 @@
-//! `CONN-6` Connectors with spare pins: spread power over more of them
+//! `CONN-6` Spare connector pins that could carry power
 
 use super::conn_11::{Load, loads};
 use super::conn_12_rating::connector_fact;

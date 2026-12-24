@@ -1,4 +1,4 @@
-# `NAME-13` Power net name not in the `+<voltage>_<source or group>` form
+# `NAME-13` Power net name without its source or group
 
 <!-- berc:facts (written by `just book`) -->
 

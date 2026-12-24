@@ -1,4 +1,4 @@
-# `DRV-1` MOSFET gate threshold vs driving level
+# `DRV-1` MOSFET gate threshold too high for its drive level
 
 <!-- berc:facts (written by `just book`) -->
 

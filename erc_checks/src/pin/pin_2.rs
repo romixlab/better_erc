@@ -1,4 +1,4 @@
-//! `PIN-2` Fuse that the inrush into the capacitors behind it melts or wears out
+//! `PIN-2` Fast-blow fuse where inrush is expected
 
 use super::power_input::{InputKind, PowerInput, power_inputs};
 use crate::conn::conn_12_rating::connector_fact;

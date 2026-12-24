@@ -1,4 +1,4 @@
-# `PAS-29` NTC inrush limiter without a bypass or on a supply that restarts quickly
+# `PAS-29` NTC inrush limiter without a bypass or time to cool
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `RAIL-1` Power input pins of parts not powered
+//! `RAIL-1` Power input pin not powered
 
 use super::{MAX_FEED, bootstrap, designators, fed, ground_named, one_part, pin_list};
 use crate::meta::*;

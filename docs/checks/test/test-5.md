@@ -1,4 +1,4 @@
-# `TEST-5` Bring-up bus (UART, I2C, SPI, SWD) without test points
+# `TEST-5` Bring-up bus without test points
 
 <!-- berc:facts (written by `just book`) -->
 

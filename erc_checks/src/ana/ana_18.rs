@@ -1,4 +1,4 @@
-//! `ANA-18` No low-pass filter between a long cable and an ADC
+//! `ANA-18` No anti-aliasing filter before an ADC
 
 use super::adc_levels::{may_be_analog, stated_analog};
 use super::analog_path::{adc_inputs, joined, series_ohms};

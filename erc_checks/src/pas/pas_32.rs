@@ -1,4 +1,4 @@
-//! `PAS-32` Unshielded or semi-shielded power inductor near circuits sensitive to magnetic fields
+//! `PAS-32` Unshielded inductor near a magnetically sensitive circuit
 
 use crate::ana::ana_23_taps::sensed_shunts;
 use crate::lay::copper::pads_gap;

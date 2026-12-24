@@ -1,4 +1,4 @@
-# `PAS-28` NTC thermistor biased so its self-heating exceeds the measurement's accuracy
+# `PAS-28` NTC thermistor self-heating exceeds the accuracy
 
 <!-- berc:facts (written by `just book`) -->
 

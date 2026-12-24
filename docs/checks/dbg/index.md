@@ -24,28 +24,28 @@ References used throughout:
 | Check | Severity | Status |
 |---|---|---|
 | [`DBG-1` SWD/JTAG not connected](dbg-1.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-2` No series resistors on an obvious debug header (e.g. SWD)](dbg-2.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-3` No LEDs on the board at all: suggest at least one for debug](dbg-3.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-4` No power rail LEDs](dbg-4.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-5` No error flag LEDs when flags aren't routed to IOs](dbg-5.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-6` Power rails not monitored by an ADC](dbg-6.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`DBG-7` Suggest DNM pull-up and down on EN pins](dbg-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-8` Suggest DNM pull-ups on open drain pins; test point detector should highlight those nets](dbg-8.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-9` Suggest DNM 0R bypasses on power switches](dbg-9.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-10` Many things on one power net: suggest splitting with a 0R before each power input](dbg-10.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-11` Suggest 0R on USART TX, RX, CTS, RTS and SPI MOSI, MISO, as they're often wrong](dbg-11.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-12` Spot potentially useful 0R series resistors (AI?)](dbg-12.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
-| [`DBG-13` No early power-fail signal on a board that writes storage (SD, eMMC, flash): a comparator on the input ahead of the rail lets firmware stop writing before the rail drops](dbg-13.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-2` No series resistors on a debug header](dbg-2.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-3` No LED on the board](dbg-3.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-4` No LED on a power rail](dbg-4.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-5` No LED on an error flag that reaches no IO](dbg-5.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-6` Power rail not monitored by an ADC](dbg-6.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DBG-7` No unfitted pull-up or pull-down on an EN pin](dbg-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-8` No unfitted pull-up on an open-drain pin](dbg-8.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-9` No unfitted 0R bypass on a power switch](dbg-9.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-10` Many loads on one power net without 0R links](dbg-10.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-11` No 0R in series with UART or SPI lines](dbg-11.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-12` No 0R series resistor where one would help debugging](dbg-12.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DBG-13` No early power-fail signal on a board that writes storage](dbg-13.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DBG-14` No UART console reachable on a header or test points](dbg-14.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-15` Board revision and variant not readable by firmware (ID resistor divider on an ADC pin, straps): the firmware cannot tell boards apart](dbg-15.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`DBG-16` No firmware-driven LED (heartbeat), only power LEDs ≈ DBG-3](dbg-16.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-17` SWD header without NRST (and SWO): the probe cannot reset a stuck target or trace](dbg-17.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-18` I2C or SPI buses not reachable at a header or test points for a bus analyser](dbg-18.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-19` Debug header VTref not wired straight to the target rail (a series resistor above 100 Ω, or not connected): the probe senses level and power through it; and a header VCC pin able to source current into the rail back-powers the board to a half-alive state](dbg-19.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-20` No hardware way to reset or power-cycle bus peripherals after an MCU-only reset: a stuck I2C slave stays stuck](dbg-20.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`DBG-21` JTAG pulls: TCK without a pull-down, TMS and TDI without pull-ups, nTRST floating where the header has no nTRST pin (the debug logic resets)](dbg-21.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`DBG-22` SWDIO without a pull-up or SWCLK without a pull-down (10k-100k): noise on an unplugged header enters the debug port ≈ DBG-2](dbg-22.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-23` Spare GPIOs not brought to pads or a header for bodges and debug](dbg-23.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`DBG-24` No non-volatile or backup storage for reset cause and crash logs (backup registers, FRAM, a few flash pages reserved)](dbg-24.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`DBG-15` Board revision and variant not readable by firmware](dbg-15.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DBG-16` No LED that firmware drives](dbg-16.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-17` SWD header without NRST or SWO](dbg-17.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-18` I2C or SPI bus not reachable for a bus analyser](dbg-18.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-19` Debug header VTref not straight on the target rail](dbg-19.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-20` Bus peripherals not reset by an MCU-only reset](dbg-20.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DBG-21` JTAG pull missing on TCK, TMS, TDI or nTRST](dbg-21.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`DBG-22` SWDIO without a pull-up or SWCLK without a pull-down](dbg-22.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-23` Spare GPIOs not brought to pads or a header](dbg-23.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`DBG-24` No storage for reset cause and crash logs](dbg-24.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
 
 <!-- berc:checks-end -->

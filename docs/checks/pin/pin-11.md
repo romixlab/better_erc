@@ -1,4 +1,4 @@
-# `PIN-11` Fuse or polyfuse rated above the connector, cable or trace it protects
+# `PIN-11` Fuse or polyfuse rated above the connector, cable or trace
 
 <!-- berc:facts (written by `just book`) -->
 

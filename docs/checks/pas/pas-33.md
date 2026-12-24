@@ -1,4 +1,4 @@
-# `PAS-33` Inductor self-resonant frequency at or below the frequencies it has to block
+# `PAS-33` Inductor self-resonance below the frequencies it blocks
 
 <!-- berc:facts (written by `just book`) -->
 

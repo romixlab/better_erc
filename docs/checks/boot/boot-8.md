@@ -1,4 +1,4 @@
-# `BOOT-8` Part strapped for a configuration that assumes a controller
+# `BOOT-8` Part strapped to wait for configuration by a controller
 
 <!-- berc:facts (written by `just book`) -->
 

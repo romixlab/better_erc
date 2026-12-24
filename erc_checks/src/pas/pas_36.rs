@@ -1,4 +1,4 @@
-//! `PAS-36` Common-mode choke whose leakage inductance is too much for the bit rate of its pair
+//! `PAS-36` Common-mode choke wrong for the interface it sits on
 
 use crate::conn::protect::joined;
 use crate::hs::is_choke;

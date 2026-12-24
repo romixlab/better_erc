@@ -1,4 +1,4 @@
-//! `DRAW-8` Reference or value reading vertically
+//! `DRAW-8` Reference or value reads vertically
 
 use super::{location, one, sheet_subject};
 use crate::meta::*;

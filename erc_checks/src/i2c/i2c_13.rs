@@ -1,4 +1,4 @@
-//! `I2C-13` Static-offset bus buffers in series or facing a device with a low VIL
+//! `I2C-13` I2C static-offset buffers in series, or facing a low VIL
 
 use super::i2c_address::{channel_segments, with_values};
 use super::lines;

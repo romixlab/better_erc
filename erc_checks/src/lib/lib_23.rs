@@ -1,4 +1,4 @@
-//! `LIB-23` 3D model out of the courtyard
+//! `LIB-23` 3D model reaches out of the courtyard
 
 use super::model_entries::{board_file, file_name, groups_by_index};
 use crate::libraries::{ModelFile, OVERHANG_MAX_MM, READ};

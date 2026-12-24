@@ -1,4 +1,4 @@
-# `BOOT-7` Boot memory on pins or a bus the ROM cannot boot from
+# `BOOT-7` Boot memory where the ROM cannot boot from
 
 <!-- berc:facts (written by `just book`) -->
 

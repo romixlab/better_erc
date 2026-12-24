@@ -1,4 +1,4 @@
-# `DRAW-33` Note laid out as a table in plain text (aligned columns, one `name: value` per line)
+# `DRAW-33` Note laid out as a table in plain text
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `MEM-7` SD host IO voltage vs card mode: a stated UHS-I speed on pins fixed at 3.3 V
+//! `MEM-7` SD host IO voltage does not allow the card mode
 
 use super::{card_parts, line_nets, sd_pins_of};
 use crate::lvl::level_links::{Rail, rail};

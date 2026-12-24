@@ -1,4 +1,4 @@
-//! `DRAW-27` Colour set by hand on wires, labels or text: it carries meaning a black and white print loses
+//! `DRAW-27` Colour set by hand on a wire, label or text
 
 use super::draw_32::legend_kind;
 use super::{location, sheet_subject};

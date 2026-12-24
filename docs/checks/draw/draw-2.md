@@ -1,4 +1,4 @@
-# `DRAW-2` Positive supply symbol not pointing up (negative rails pointing down are right)
+# `DRAW-2` Positive supply symbol not pointing up
 
 <!-- berc:facts (written by `just book`) -->
 

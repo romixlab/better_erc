@@ -1,4 +1,4 @@
-//! `CONN-5` High speed on a connector: a ground for each pair
+//! `CONN-5` High-speed pairs on a connector without a ground each
 
 use super::conn_18_rows::{Contact, Rows, own_pinout};
 use super::{connectors, contacts, position};

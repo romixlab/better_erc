@@ -1,4 +1,4 @@
-# `RATE-26` Electrolytic capacitor lifetime at the board's temperature below the product's life
+# `RATE-26` Electrolytic capacitor life below the product's life
 
 <!-- berc:facts (written by `just book`) -->
 

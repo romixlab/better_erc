@@ -1,4 +1,4 @@
-//! `PAS-27` Resistor array whose elements sit at very different potentials or mix power and precision
+//! `PAS-27` Resistor array with mixed potentials or roles
 
 use super::pasres_grade::Sourced;
 use super::pasres_volts::volts;

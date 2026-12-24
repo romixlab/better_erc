@@ -1,4 +1,4 @@
-//! `TEST-3` All harness connector pins self-testable
+//! `TEST-3` Harness connector pin that the board cannot test itself
 
 use crate::meta::*;
 use crate::project_file::nets::toml_key;

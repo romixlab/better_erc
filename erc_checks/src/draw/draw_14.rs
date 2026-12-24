@@ -1,4 +1,4 @@
-//! `DRAW-14` Connector with its own circuit drawn behind it, or its protection drawn far from it
+//! `DRAW-14` Connector drawn in the middle of the circuit
 
 use super::drawn_nets::drawn_pins;
 use super::links::{Placed, placed, symbol_item};

@@ -1,4 +1,4 @@
-# `CLK-4` Crystal pins used as IO: warn about low drive strength
+# `CLK-4` Crystal pin used as IO
 
 <!-- berc:facts (written by `just book`) -->
 

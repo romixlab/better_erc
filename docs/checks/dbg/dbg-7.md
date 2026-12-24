@@ -1,4 +1,4 @@
-# `DBG-7` Suggest DNM pull-up and down on EN pins
+# `DBG-7` No unfitted pull-up or pull-down on an EN pin
 
 <!-- berc:facts (written by `just book`) -->
 

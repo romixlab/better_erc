@@ -1,4 +1,4 @@
-//! `DBG-22` SWDIO without a pull-up or SWCLK without a pull-down (10k-100k)
+//! `DBG-22` SWDIO without a pull-up or SWCLK without a pull-down
 
 use super::debug_pins::{DebugLine, DebugPort, Held, floating_pins, floats_inside};
 use super::programmable;

@@ -1,4 +1,4 @@
-//! `CONN-17` Two identical connectors on one board with incompatible pinouts
+//! `CONN-17` Two identical connectors with incompatible pinouts
 
 use super::{connectors, contacts};
 use crate::meta::*;

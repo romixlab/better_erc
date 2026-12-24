@@ -1,4 +1,4 @@
-# `DBG-6` Power rails not monitored by an ADC
+# `DBG-6` Power rail not monitored by an ADC
 
 <!-- berc:facts (written by `just book`) -->
 

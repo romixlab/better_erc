@@ -1,4 +1,4 @@
-//! `LVL-11` Edge-accelerated auto-direction shifter on push-pull signals into a load
+//! `LVL-11` Auto-direction shifter drives push-pull signals into a load
 
 use super::auto_direction::{Channel, Hold, Side, channels, pulls};
 use crate::meta::*;

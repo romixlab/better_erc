@@ -1,4 +1,4 @@
-# `LVL-4` I2C discrete translator pull-up to the wrong voltage
+# `LVL-4` I2C translator pull-up to the wrong voltage
 
 <!-- berc:facts (written by `just book`) -->
 

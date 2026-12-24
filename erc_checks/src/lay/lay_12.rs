@@ -1,4 +1,4 @@
-//! `LAY-12` Big THT pads or connector pins into a plane without thermal relief
+//! `LAY-12` Big through-hole pad in a plane without thermal relief
 
 use super::NM_PER_MM;
 use crate::meta::*;

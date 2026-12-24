@@ -1,4 +1,4 @@
-//! `DRAW-47` Run-on note text: long sentences or chains of `;`, `:` and `(` in a note box
+//! `DRAW-47` Run-on note text
 
 use super::draw_43::ABBREVIATIONS;
 use super::{CLEARANCE_TEXT, is_directive, nm, one};

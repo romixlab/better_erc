@@ -1,4 +1,4 @@
-//! `DRAW-52` Label island: a small part, or a few parts wired to each other, joined to the sheet by labels only
+//! `DRAW-52` Parts joined to their sheet by labels alone
 
 use super::links::{Placed, groups, label_names, placed, symbol_item};
 use super::{location, sheet_subject};

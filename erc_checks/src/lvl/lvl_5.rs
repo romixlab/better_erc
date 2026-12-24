@@ -1,4 +1,4 @@
-//! `LVL-5` Auto-direction level shifter on signals that go one way
+//! `LVL-5` Bidirectional level shifter on unidirectional signals
 
 use super::auto_direction::{Channel, Hold, channels, pulls};
 use super::lvl_11;

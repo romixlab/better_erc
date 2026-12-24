@@ -1,4 +1,4 @@
-//! `RAIL-11` Feedback divider sensing the wrong node
+//! `RAIL-11` Feedback divider senses the wrong node
 
 use super::{MAX_FEED, designators, feeds_power, pin_list};
 use crate::meta::*;

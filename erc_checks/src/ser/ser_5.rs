@@ -1,4 +1,4 @@
-//! `SER-5` Not the whole bus is present, maybe nets shorted out
+//! `SER-5` Serial bus with a line missing or two lines shorted
 
 use super::bus_lines::{
     Device, End, Line, Missing, Serial, devices, end_of, is_joined, meant_fact, missing_lines,

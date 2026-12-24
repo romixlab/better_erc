@@ -1,4 +1,4 @@
-# `DRAW-22` Reference designator hidden on a placed part (power symbols, logos and mounting holes aside)
+# `DRAW-22` Reference designator hidden on a placed part
 
 <!-- berc:facts (written by `just book`) -->
 

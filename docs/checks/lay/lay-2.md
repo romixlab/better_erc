@@ -1,4 +1,4 @@
-# `LAY-2` Parts in their areas, nothing in forbidden ones
+# `LAY-2` Part or test point outside its area
 
 <!-- berc:facts (written by `just book`) -->
 

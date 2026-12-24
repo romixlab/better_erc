@@ -1,4 +1,4 @@
-//! `BKF-10` Translator whose own pull-ups feed a target that is off
+//! `BKF-10` Level shifter pull-ups feed an unpowered target
 
 use crate::io::io_levels::control;
 use crate::meta::*;

@@ -1,4 +1,4 @@
-//! `GND-5` Non-isolated part or structure spanning the isolation barrier
+//! `GND-5` Non-isolated part or structure spanning the barrier
 
 use super::designators;
 use super::isolation::{Isolation, is_circuit_ground};

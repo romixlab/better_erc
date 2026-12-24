@@ -1,4 +1,4 @@
-//! `ANA-22` Mid-rail bias divider without a capacitor to ground
+//! `ANA-22` Mid-rail bias divider without a capacitor
 
 use super::units;
 use crate::meta::*;

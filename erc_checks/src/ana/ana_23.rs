@@ -1,4 +1,4 @@
-//! `ANA-23` Sense path through copper or a high-TCR part, or not from Kelvin points
+//! `ANA-23` Shunt sensed through copper or not at Kelvin points
 
 use super::ana_23_taps::{SensedEnd, SensedShunt, current_pins, sensed_shunts};
 use crate::lay::lay_16_copper::{BoardCopper, NetCopper, Node};

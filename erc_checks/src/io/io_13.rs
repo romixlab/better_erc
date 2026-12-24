@@ -1,4 +1,4 @@
-//! `IO-13` Peripheral reset pin pulled into reset by default, driven by a controller that resets
+//! `IO-13` Peripheral reset asserted whenever its controller resets
 
 use super::io_levels::{control, level_name, phase};
 use super::net_pulls;

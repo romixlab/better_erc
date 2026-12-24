@@ -1,4 +1,4 @@
-# `RAIL-14` PGOOD output without a pull-up, or pulled to a rail that is not up
+# `RAIL-14` PGOOD output without a pull-up to a rail that is up
 
 <!-- berc:facts (written by `just book`) -->
 

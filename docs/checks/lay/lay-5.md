@@ -1,4 +1,4 @@
-# `LAY-5` Stitching vias
+# `LAY-5` Ground pours joined by too few stitching vias
 
 <!-- berc:facts (written by `just book`) -->
 

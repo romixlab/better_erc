@@ -1,4 +1,4 @@
-# `IO-3` Enable driven by an MCU or SoC GPIO without a pull
+# `IO-3` Enable driven by a GPIO without a pull
 
 <!-- berc:facts (written by `just book`) -->
 

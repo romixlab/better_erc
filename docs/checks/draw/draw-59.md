@@ -1,4 +1,4 @@
-# `DRAW-59` Bus broken out into net labels where wires would join the parts
+# `DRAW-59` Bus broken out into labels where wires would do
 
 <!-- berc:facts (written by `just book`) -->
 

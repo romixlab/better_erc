@@ -1,4 +1,4 @@
-# `USB-17` Micro-B or Mini-B ID pin floating on an OTG port, or wired on a device-only port
+# `USB-17` Micro-B or Mini-B ID pin wrong for the port's role
 
 <!-- berc:facts (written by `just book`) -->
 

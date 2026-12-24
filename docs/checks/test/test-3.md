@@ -1,4 +1,4 @@
-# `TEST-3` All harness connector pins self-testable
+# `TEST-3` Harness connector pin that the board cannot test itself
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `SER-17` Transceiver logic side on a different rail than the MCU pins
+# `SER-17` Transceiver VIO on another rail than the MCU pins
 
 <!-- berc:facts (written by `just book`) -->
 

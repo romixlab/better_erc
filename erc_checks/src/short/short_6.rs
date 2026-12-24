@@ -1,4 +1,4 @@
-//! `SHORT-6` Inputs shorted to ground or power without a resistor
+//! `SHORT-6` Input shorted to ground or power without a resistor
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

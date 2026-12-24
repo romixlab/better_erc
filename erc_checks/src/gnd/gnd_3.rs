@@ -1,4 +1,4 @@
-//! `GND-3` Analog and digital grounds joined at more than one point, or not at all
+//! `GND-3` Analog and digital ground joined more than once, or never
 
 use super::designators;
 use super::isolation::Isolation;

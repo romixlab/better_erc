@@ -1,4 +1,4 @@
-//! `DBG-23` Spare GPIOs not brought to pads or a header for bodges and debug
+//! `DBG-23` Spare GPIOs not brought to pads or a header
 
 use super::programmable;
 use crate::meta::*;

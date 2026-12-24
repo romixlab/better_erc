@@ -1,4 +1,4 @@
-# `RATE-2` Resistor power rating
+# `RATE-2` Resistor power above its rating
 
 <!-- berc:facts (written by `just book`) -->
 

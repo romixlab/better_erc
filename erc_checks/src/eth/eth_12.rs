@@ -1,4 +1,4 @@
-//! `ETH-12` PHY reset released before its clock is stable
+//! `ETH-12` PHY reset released early, or without a pull
 
 use super::eth_straps::pin_of;
 use crate::boot::boot_pins::{Level, level};

@@ -1,4 +1,4 @@
-//! `LIB-5` Pins missing or duplicated against the package
+//! `LIB-5` Symbol pins missing or duplicated against the package
 
 use super::lib_13_nets::repeated_pins;
 use crate::meta::*;

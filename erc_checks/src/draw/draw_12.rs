@@ -1,4 +1,4 @@
-//! `DRAW-12` Symbol placed so its inputs face right and its outputs left, against the sheet's left-to-right flow
+//! `DRAW-12` Symbol drawn against the left-to-right signal flow
 
 use super::{at, body_of, one};
 use crate::meta::*;

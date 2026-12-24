@@ -1,4 +1,4 @@
-//! `DRAW-25` Hierarchical sheet without a meaningful name, or two sheets with the same one
+//! `DRAW-25` Sheet without a meaningful name, or a title used twice
 
 use crate::meta::*;
 use crate::text::and_list;

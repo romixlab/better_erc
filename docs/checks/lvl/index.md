@@ -22,20 +22,20 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`LVL-1` Pull-up, divider or other circuitry to a different voltage level (needs IO bank voltage; easy for single supply parts)](lvl-1.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-2` 1V8 output to 3V3 input and similar: compare thresholds](lvl-2.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-3` I2C thresholds may allow skipping a translator, e.g. 1V8 into a 3V3 device with Vth 1.4 V](lvl-3.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LVL-4` I2C discrete translator pull-up to the wrong voltage](lvl-4.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-5` Bidirectional level shifter used for unidirectional signals (e.g. USART + boot mode)](lvl-5.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LVL-6` A better suited bank exists for the net voltage or target bank voltage](lvl-6.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
-| [`LVL-7` Several power rails on a part and no banks defined: warn](lvl-7.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-8` Signal not referenced to GND, e.g. an inverting buck and its enable signal](lvl-8.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LVL-9` Discrete translator (BSS138 pair) with a gate reference that gives the wrong threshold for one side](lvl-9.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-10` Higher-voltage output into a lower-voltage input above its absolute maximum (5 V into a 3.3 V pin that is not 5 V tolerant)](lvl-10.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-11` Edge-accelerated auto-direction shifter (TXS01xx class) driving push-pull signals into a pull-down, a long line or capacitance: the high is held only by its weak pull-up, so SWD, UART and SPI come out slow and low. Use a direction-controlled translator (2T45 class)](lvl-11.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-12` Level shifter direction pin (DIR) floating, or fixed against the signal's direction](lvl-12.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-13` Level shifter output enable floating, or enabled before both of its rails are up](lvl-13.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-14` Digital isolator or transceiver channel direction against the signal (TX into an input channel)](lvl-14.md) | error | <span class="berc-dot berc-done">●</span> done |
-| [`LVL-15` Single-MOSFET open-drain shifter (BSS138 pair) on a fast push-pull line (SPI over a few MHz, WS2812 data): too slow, use a buffer or a direction-controlled translator](lvl-15.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-1` Pull-up or divider to another voltage level](lvl-1.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-2` Output level misses the input's thresholds](lvl-2.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-3` I2C translator that the thresholds may make unnecessary](lvl-3.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LVL-4` I2C translator pull-up to the wrong voltage](lvl-4.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-5` Bidirectional level shifter on unidirectional signals](lvl-5.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LVL-6` Better suited IO bank free for the net's voltage](lvl-6.md) | suggestion | <span class="berc-dot berc-planned">○</span> planned |
+| [`LVL-7` Part with several power rails and no banks defined](lvl-7.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-8` Signal not referenced to GND](lvl-8.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LVL-9` Discrete translator with a wrong gate reference](lvl-9.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-10` Output above the absolute maximum of the input it drives](lvl-10.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-11` Auto-direction shifter drives push-pull signals into a load](lvl-11.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-12` Level shifter direction pin floating or set wrong](lvl-12.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-13` Level shifter output enable floating or active too early](lvl-13.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-14` Isolator or transceiver channel against the signal direction](lvl-14.md) | error | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-15` Single-MOSFET shifter on a fast push-pull line](lvl-15.md) | warning | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

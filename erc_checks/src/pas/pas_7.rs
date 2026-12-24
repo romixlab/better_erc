@@ -1,4 +1,4 @@
-//! `PAS-7` Class 2 ceramic in an audio or precision analog signal path
+//! `PAS-7` Class 2 ceramic in an audio or precision signal path
 
 use super::pas_6::setting_parts;
 use super::pasdiel::{Unfit, capacitors, finding, listed, network, op_amps, signal_ends, unfit};

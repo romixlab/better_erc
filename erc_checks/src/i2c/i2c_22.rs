@@ -1,4 +1,4 @@
-//! `I2C-22` Several masters on one bus
+//! `I2C-22` Several masters on one I2C bus
 
 use super::i2c_controllers::{bit_banged, controllers};
 use super::{lines, names};

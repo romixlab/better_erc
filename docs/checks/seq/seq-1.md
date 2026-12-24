@@ -1,4 +1,4 @@
-# `SEQ-1` Power sequencing: intermittent problems on power on or off
+# `SEQ-1` Power sequence that causes faults at power on or off
 
 <!-- berc:facts (written by `just book`) -->
 

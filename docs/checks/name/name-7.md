@@ -1,4 +1,4 @@
-# `NAME-7` No nets found in strict mode: suggest `+xVy` power names and non-strict mode
+# `NAME-7` No power net name that strict mode can read
 
 <!-- berc:facts (written by `just book`) -->
 

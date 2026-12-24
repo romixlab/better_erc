@@ -1,4 +1,4 @@
-# `TEST-7` Test points too small or too close for the probe or fixture they are meant for (layout)
+# `TEST-7` Test point too small or too close for its probe
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `DBG-18` I2C or SPI buses not reachable at a header or test points for a bus analyser
+//! `DBG-18` I2C or SPI bus not reachable for a bus analyser
 
 use super::buses;
 use super::probe_points::{MIN_CONNECTOR_PITCH, PassedOver, note, probed, with_passed_over};

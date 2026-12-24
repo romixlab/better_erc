@@ -1,4 +1,4 @@
-//! `LIB-31` Footprint's SMD or through-hole attribute disagrees with its pads
+//! `LIB-31` Footprint attribute disagrees with its pads
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

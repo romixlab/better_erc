@@ -1,4 +1,4 @@
-//! `MEM-10` DDR RESET_n without a pull-down and CKE without a defined level at power-up
+//! `MEM-10` DDR RESET_n or CKE without a defined level at power-up
 
 use super::line_pulls;
 use crate::meta::*;

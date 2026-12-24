@@ -947,7 +947,7 @@ fn explain_text_and_markdown() {
     assert_eq!(code(&out), 0);
     let text = stdout(&out);
     assert!(
-        text.starts_with("I2C-3 Pull-up from two series resistors to nowhere\n"),
+        text.starts_with("I2C-3 I2C pull-up from two series resistors to nowhere\n"),
         "{text}"
     );
     assert!(!text.contains("**"));

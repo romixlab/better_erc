@@ -1,4 +1,4 @@
-//! `I2C-9` Pull-up value outside the recommended range
+//! `I2C-9` I2C pull-up outside the recommended range
 
 use super::{lines, ohms, shown};
 use crate::meta::*;

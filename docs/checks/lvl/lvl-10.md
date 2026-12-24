@@ -1,4 +1,4 @@
-# `LVL-10` Higher-voltage output into a lower-voltage input above its absolute maximum
+# `LVL-10` Output above the absolute maximum of the input it drives
 
 <!-- berc:facts (written by `just book`) -->
 

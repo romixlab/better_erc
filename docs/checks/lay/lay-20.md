@@ -1,4 +1,4 @@
-# `LAY-20` Pin-1 orientation differs between connectors of one type
+# `LAY-20` Pin 1 turned differently on connectors of one type
 
 <!-- berc:facts (written by `just book`) -->
 

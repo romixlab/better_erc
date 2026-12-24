@@ -1,4 +1,4 @@
-//! `PIN-14` No bulk capacitance where a supply arrives through a long cable or is hot-plugged
+//! `PIN-14` No bulk capacitance on a cable-fed or hot-plugged input
 
 use super::pin_5::clamped;
 use super::power_input::{InputKind, PowerInput, loads, power_inputs};

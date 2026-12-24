@@ -1,4 +1,4 @@
-//! `DRAW-4` Wire end or pin on the middle of another wire without a junction: drawn as a T, not connected
+//! `DRAW-4` Wire meets another wire without a junction
 
 use super::wire_drawn::{drawn_wires, shared_run, sheet_pin_item};
 use super::{one, sheet_subject};

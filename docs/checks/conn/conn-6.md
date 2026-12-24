@@ -1,4 +1,4 @@
-# `CONN-6` Spare pins: spread power over more pins
+# `CONN-6` Spare connector pins that could carry power
 
 <!-- berc:facts (written by `just book`) -->
 

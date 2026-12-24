@@ -1,4 +1,4 @@
-//! `PIN-3` Power outputs on connectors from nets used on board
+//! `PIN-3` Connector power output without short or overload protection
 
 use super::{Port, Way, designators, input_kind, loads_on, pin_list, ports, power_path};
 use crate::meta::*;

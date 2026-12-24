@@ -1,4 +1,4 @@
-//! `TEST-9` A fixture needle lands within its tolerance of the pad's edge or of another pad
+//! `TEST-9` Fixture needle too close to its pad's edge or another pad
 
 use super::needle::{finding, links, needle_name, pad_of, with_state};
 use crate::meta::*;

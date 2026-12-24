@@ -1,4 +1,4 @@
-//! `DRAW-19` Title block without a title, revision or date, or with a text variable that does not resolve
+//! `DRAW-19` Title block without a title, revision or date
 
 use super::sheet_frame::Variables;
 use super::sheet_subject;

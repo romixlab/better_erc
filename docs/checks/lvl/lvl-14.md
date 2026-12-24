@@ -1,4 +1,4 @@
-# `LVL-14` Digital isolator or transceiver channel direction against the signal
+# `LVL-14` Isolator or transceiver channel against the signal direction
 
 <!-- berc:facts (written by `just book`) -->
 

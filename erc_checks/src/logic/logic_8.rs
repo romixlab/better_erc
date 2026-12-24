@@ -1,4 +1,4 @@
-//! `LOGIC-8` Polarity mismatch by name
+//! `LOGIC-8` Active-low signal wired to an active-high pin or reverse
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

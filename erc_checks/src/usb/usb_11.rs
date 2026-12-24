@@ -1,4 +1,4 @@
-//! `USB-11` USB 2.0 wired to one orientation only
+//! `USB-11` Type-C USB 2.0 wired to one orientation only
 
 use super::{connected, pin, type_c};
 use crate::meta::*;

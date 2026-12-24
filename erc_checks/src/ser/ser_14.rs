@@ -1,4 +1,4 @@
-//! `SER-14` CAN split termination (2 × 60 Ω) without the centre capacitor to ground
+//! `SER-14` CAN split termination without the centre capacitor
 
 use crate::mem::line_nets;
 use crate::meta::*;

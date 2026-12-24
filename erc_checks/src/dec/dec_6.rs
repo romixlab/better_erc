@@ -1,4 +1,4 @@
-//! `DEC-6` Bulk capacitance on a rail below what its regulator or load needs
+//! `DEC-6` Bulk capacitance on a rail below what it needs
 
 use crate::component::{self, SAME_REL, default_var, quantity};
 use crate::losses::{Stated, about, assumed, datasheet, output_current, rail_of};

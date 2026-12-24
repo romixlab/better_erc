@@ -1,4 +1,4 @@
-//! `CLK-11` 32.768 kHz crystal with a CL or ESR the low-power oscillator cannot drive
+//! `CLK-11` 32.768 kHz crystal beyond the low-power oscillator's drive
 
 use super::clk_10::low_speed;
 use super::clk_accuracy::{clocked, data_max, stated_field};

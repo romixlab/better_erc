@@ -1,4 +1,4 @@
-# `DBG-8` Suggest DNM pull-ups on open drain pins; test point detector should highlight those nets
+# `DBG-8` No unfitted pull-up on an open-drain pin
 
 <!-- berc:facts (written by `just book`) -->
 

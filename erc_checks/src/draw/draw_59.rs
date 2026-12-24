@@ -1,4 +1,4 @@
-//! `DRAW-59` Bus broken out into net labels on a sheet where wires would join the parts
+//! `DRAW-59` Bus broken out into labels where wires would do
 
 use super::{MM, sheet_subject};
 use crate::meta::*;

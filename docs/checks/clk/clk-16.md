@@ -1,4 +1,4 @@
-# `CLK-16` RTC in use with VBAT floating, no backup source, or no 32 kHz crystal
+# `CLK-16` RTC without a backup source or a 32 kHz crystal
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `BOM-7` Depopulate spare and debug parts for release
+# `BOM-7` Spare or debug part still fitted for release
 
 <!-- berc:facts (written by `just book`) -->
 

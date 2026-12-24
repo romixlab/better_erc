@@ -1,4 +1,4 @@
-//! `ANA-16` Gain or filter resistors far outside the sane range for the op-amp
+//! `ANA-16` Op-amp gain or filter resistor far out of range
 
 use super::{between, connected, units};
 use crate::meta::*;

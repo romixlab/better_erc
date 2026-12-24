@@ -1,4 +1,4 @@
-//! `BOM-12` Value field vs the MPN's parameters
+//! `BOM-12` Value field disagrees with the MPN
 
 use crate::component::{
     self, Candidate, Dielectrics, Judged, RATING_ROUNDING_MAX, Ratings, SAME_REL, Stated,

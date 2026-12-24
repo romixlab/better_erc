@@ -1,4 +1,4 @@
-# `SER-18` SPI chip select shared, or a MISO that does not tri-state
+# `SER-18` SPI chip select shared, or MISO that does not tri-state
 
 <!-- berc:facts (written by `just book`) -->
 

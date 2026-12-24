@@ -1,4 +1,4 @@
-//! `DRV-10` Gate drive beyond VGS(max)
+//! `DRV-10` Gate drive beyond Vgs(max)
 
 use super::drv_gate::{SAME_VOLTS, gate_drives, rated};
 use crate::meta::*;

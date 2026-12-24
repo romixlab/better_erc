@@ -1,4 +1,4 @@
-//! `WIRE-4` Hierarchical sheet pin without a matching label inside the sheet, or unconnected on the parent
+//! `WIRE-4` Sheet pin without a label inside, or unconnected outside
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

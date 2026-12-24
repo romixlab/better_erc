@@ -1,4 +1,4 @@
-# `SER-11` RS-485 DE / ~RE without a pull to the receive state
+# `SER-11` RS-485 driver enable without a pull to receive
 
 <!-- berc:facts (written by `just book`) -->
 

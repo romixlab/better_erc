@@ -1,4 +1,4 @@
-# `LIB-10` Exposed pad connected wrongly
+# `LIB-10` Exposed pad not connected, or connected when it must float
 
 <!-- berc:facts (written by `just book`) -->
 

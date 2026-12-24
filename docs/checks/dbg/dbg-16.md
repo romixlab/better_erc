@@ -1,4 +1,4 @@
-# `DBG-16` No firmware-driven LED (heartbeat), only power LEDs
+# `DBG-16` No LED that firmware drives
 
 <!-- berc:facts (written by `just book`) -->
 

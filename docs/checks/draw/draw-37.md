@@ -1,4 +1,4 @@
-# `DRAW-37` Note box that names a part or block and has no leader to it
+# `DRAW-37` Note box about a part without a leader to it
 
 <!-- berc:facts (written by `just book`) -->
 

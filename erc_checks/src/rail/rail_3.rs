@@ -1,4 +1,4 @@
-//! `RAIL-3` Net name carries a voltage that is wrong
+//! `RAIL-3` Net name states a wrong voltage
 
 use super::designators;
 use crate::meta::*;

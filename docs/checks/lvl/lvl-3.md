@@ -1,4 +1,4 @@
-# `LVL-3` I2C thresholds may allow skipping a translator
+# `LVL-3` I2C translator that the thresholds may make unnecessary
 
 <!-- berc:facts (written by `just book`) -->
 

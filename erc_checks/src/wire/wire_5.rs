@@ -1,4 +1,4 @@
-//! `WIRE-5` Power symbol and a signal label with the same name: the signal is silently on the rail
+//! `WIRE-5` Power symbol and a signal label with the same name
 
 use super::label_ties::{LabelTie, label_tie};
 use crate::meta::*;

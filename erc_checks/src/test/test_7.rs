@@ -1,4 +1,4 @@
-//! `TEST-7` Test points too small or too close for the probe or fixture they are meant for
+//! `TEST-7` Test point too small or too close for its probe
 
 use super::test_points;
 use crate::lay::copper::pads_gap;

@@ -1,4 +1,4 @@
-//! `IO-18` Button without a debounce capacitor where the firmware assumes an RC filter
+//! `IO-18` Button without a debounce capacitor
 
 use super::{button_sides, net_pulls, switches};
 use crate::meta::*;

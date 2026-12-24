@@ -1,4 +1,4 @@
-//! `ANA-14` Current sense amplifier common-mode rating below the bus it sits on
+//! `ANA-14` Current sense amplifier rated below its bus voltage
 
 use super::analog_path::{joined, sense_amps, series_ohms};
 use super::connected;

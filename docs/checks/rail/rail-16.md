@@ -1,4 +1,4 @@
-# `RAIL-16` Soft-start, compensation or timing pins without the required parts
+# `RAIL-16` Soft-start, compensation or timing pin without its parts
 
 <!-- berc:facts (written by `just book`) -->
 

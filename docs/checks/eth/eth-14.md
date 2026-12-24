@@ -1,4 +1,4 @@
-# `ETH-14` PHY multi-level strap divider computed wrongly
+# `ETH-14` PHY multi-level strap divider computed wrong
 
 <!-- berc:facts (written by `just book`) -->
 

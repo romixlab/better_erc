@@ -1,4 +1,4 @@
-# `PAS-5` Resistors above about 1 MΩ in a precision divider or bias network
+# `PAS-5` Resistor above 1 MΩ in a precision divider or bias network
 
 <!-- berc:facts (written by `just book`) -->
 

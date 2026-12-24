@@ -1,4 +1,4 @@
-//! `WIRE-16` Bus mismatch: a net that is no member of the bus it joins, buses joined whose members differ
+//! `WIRE-16` Bus member, width or index mismatch
 
 use super::bus_names::{BusName, Buses, NetName, buses, plain};
 use super::pin_point::pins_at;

@@ -1,4 +1,4 @@
-# `CONN-5` High speed on a connector: a ground for each pair
+# `CONN-5` High-speed pairs on a connector without a ground each
 
 <!-- berc:facts (written by `just book`) -->
 

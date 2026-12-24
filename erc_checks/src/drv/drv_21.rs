@@ -1,4 +1,4 @@
-//! `DRV-21` MOSFET gate held near its threshold in a steady state
+//! `DRV-21` MOSFET gate held near its threshold
 
 use super::drv_1::too_low;
 use super::drv_2::never_off;

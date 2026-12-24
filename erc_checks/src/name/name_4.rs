@@ -1,4 +1,4 @@
-//! `NAME-4` UART: suggest `X_TX_Y_RX` style names
+//! `NAME-4` UART nets not named by both ends
 
 use super::named_nets;
 use crate::meta::*;

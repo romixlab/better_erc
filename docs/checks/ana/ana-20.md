@@ -1,4 +1,4 @@
-# `ANA-20` Analog input above VDDA + 0.3 V, also on a 5 V-tolerant pin
+# `ANA-20` Analog input above VDDA + 0.3 V
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `DRAW-2` Positive supply symbol not pointing up (negative rails pointing down are right)
+//! `DRAW-2` Positive supply symbol not pointing up
 
 use super::draw_1::power_symbols;
 use super::{at, one};

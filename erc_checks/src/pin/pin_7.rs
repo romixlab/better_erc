@@ -1,4 +1,4 @@
-//! `PIN-7` Fuse rating vs the expected current
+//! `PIN-7` Fuse rating does not fit the expected current
 
 use crate::component::{self, SAME_REL, candidates};
 use crate::losses::{SeriesCurrent, about, series_current};

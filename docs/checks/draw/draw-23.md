@@ -1,4 +1,4 @@
-# `DRAW-23` Value or a field says DNP, NF or DNF while the part's DNP attribute is not set: the sheet, the BOM and the placement files disagree ≈ BOM-13
+# `DRAW-23` Field says not fitted, but the DNP attribute is not set
 
 <!-- berc:facts (written by `just book`) -->
 

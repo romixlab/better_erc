@@ -1,4 +1,4 @@
-//! `ETH-3` MDIO without a pull-up (1.5k-10k)
+//! `ETH-3` MDIO without a pull-up
 
 use crate::mem::line_pulls;
 use crate::meta::*;

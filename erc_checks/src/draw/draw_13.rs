@@ -1,4 +1,4 @@
-//! `DRAW-13` Hierarchical sheet symbol with input pins on its right side or output pins on its left
+//! `DRAW-13` Sheet symbol with inputs on the right or outputs left
 
 use super::{at, location, sheet_subject};
 use crate::meta::*;

@@ -1,4 +1,4 @@
-//! `DRAW-43` Sentence in a note, heading or table cell starting with a lower-case letter
+//! `DRAW-43` Sentence starting with a lower-case letter
 
 use super::one;
 use crate::meta::*;

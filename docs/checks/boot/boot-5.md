@@ -1,4 +1,4 @@
-# `BOOT-5` No way to force the ROM bootloader on a board updated in the field
+# `BOOT-5` No way to force the ROM bootloader
 
 <!-- berc:facts (written by `just book`) -->
 

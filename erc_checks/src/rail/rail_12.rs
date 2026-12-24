@@ -1,4 +1,4 @@
-//! `RAIL-12` Conversion ratio vs switching frequency
+//! `RAIL-12` Conversion ratio out of reach at the switching frequency
 
 use super::rail_input::{USB_PARAMS, low_end};
 use super::rail_switching::{Frequency, Ratio, datasheet};

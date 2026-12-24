@@ -1,4 +1,4 @@
-//! `IO-12` Output enable of a shift register, driver, mux or buffer without a pull to its disabled state
+//! `IO-12` Output enable without a pull to its disabled state
 
 use super::io_levels::{
     Control, control, control_pins, level_name, on_level, phase, reset_level, when_open,

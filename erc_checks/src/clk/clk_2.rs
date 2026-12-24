@@ -1,4 +1,4 @@
-//! `CLK-2` HS crystal capacitors should be high frequency rated
+//! `CLK-2` HS crystal capacitor not high-frequency rated
 
 use crate::meta::*;
 use crate::pas::pasdiel::{Body, Unfit, finding, listed, unfit_as};

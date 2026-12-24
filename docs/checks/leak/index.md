@@ -19,12 +19,12 @@ References used throughout:
 
 | Check | Severity | Status |
 |---|---|---|
-| [`LEAK-1` Resistor divider straight on a power rail, draining power all the time](leak-1.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`LEAK-2` Pins that can't be high in some power states (go to another domain): list them even if the warning is suppressed ≈ BKF-1, ≈ BKF-2](leak-2.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`LEAK-3` NC pins: suggest setting them to analog or pulling them to cut power draw](leak-3.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LEAK-4` Resistor divider or pull through a normally closed button or switch: current flows in the rest state](leak-4.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`LEAK-1` Resistor divider straight on a power rail](leak-1.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`LEAK-2` Pin that cannot be high in some power states](leak-2.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`LEAK-3` Unconnected pin that floats as an input after reset](leak-3.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LEAK-4` Divider or pull through a normally closed switch](leak-4.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`LEAK-5` Indicator LED permanently on a battery rail](leak-5.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
-| [`LEAK-6` Pull-up on a line that is held low in sleep (or pull-down on one held high): steady current in the low power state](leak-6.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LEAK-7` Battery measurement divider always connected: suggest a switched divider or a high-side switch ≈ LEAK-1](leak-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
+| [`LEAK-6` Pull-up on a line held low in sleep](leak-6.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LEAK-7` Battery measurement divider always connected](leak-7.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

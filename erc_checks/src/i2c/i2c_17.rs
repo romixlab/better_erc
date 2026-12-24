@@ -1,4 +1,4 @@
-//! `I2C-17` Address straps (A0-A2, ADDR, SA0) floating: the address is undefined
+//! `I2C-17` I2C address strap floating
 
 use crate::io::io_levels::{control, control_pins, on_i2c, when_open};
 use crate::meta::*;

@@ -1,4 +1,4 @@
-//! `PAS-3` Capacitor leakage comparable to the charge current of a soft-start, tracking or timing pin
+//! `PAS-3` Capacitor leakage stalls a soft-start or timing pin
 
 use super::pas_leak::{Leaking, Node, capacitors, nodes};
 use crate::losses::about;

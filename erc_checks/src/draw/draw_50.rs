@@ -1,4 +1,4 @@
-//! `DRAW-50` Note reference to a note the board's notes file does not have
+//! `DRAW-50` Note reference to a note the notes file does not have
 
 use super::one;
 use crate::meta::*;

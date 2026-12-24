@@ -1,4 +1,4 @@
-//! `RATE-15` Inductor saturation current below the converter's peak current
+//! `RATE-15` Inductor saturates below the converter's peak current
 
 use super::{field_stress, judge_rating};
 use crate::component;

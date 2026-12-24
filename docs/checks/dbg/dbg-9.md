@@ -1,4 +1,4 @@
-# `DBG-9` Suggest DNM 0R bypasses on power switches
+# `DBG-9` No unfitted 0R bypass on a power switch
 
 <!-- berc:facts (written by `just book`) -->
 

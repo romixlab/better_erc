@@ -1,4 +1,4 @@
-# `MUX-3` SLG* (GreenPAK): suggest using all pins
+# `MUX-3` GreenPAK with unused pins
 
 <!-- berc:facts (written by `just book`) -->
 

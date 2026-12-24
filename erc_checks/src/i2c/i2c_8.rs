@@ -1,4 +1,4 @@
-//! `I2C-8` Pull-up too weak for the bus speed
+//! `I2C-8` I2C pull-up too weak for the bus speed
 
 use super::i2c_capacitance::{
     BUS_SPEED, CABLE_CAPACITANCE, LOW_MAX, Mode, Network, PIN_CAPACITANCE, TRACE_CAPACITANCE,

@@ -1,4 +1,4 @@
-//! `CONN-10` Many pins and few grounds on a connector: suggest more
+//! `CONN-10` Many pins and few grounds on a connector
 
 use super::{connectors, contacts, position};
 use crate::meta::*;

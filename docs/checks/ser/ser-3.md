@@ -1,4 +1,4 @@
-# `SER-3` CAN or RS-485 terminator based on MOSFETs or SSRs
+# `SER-3` CAN or RS-485 terminator switched by a MOSFET or SSR
 
 <!-- berc:facts (written by `just book`) -->
 

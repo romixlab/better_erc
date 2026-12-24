@@ -1,4 +1,4 @@
-//! `BOOT-7` Boot memory on pins or a bus the ROM cannot boot from
+//! `BOOT-7` Boot memory where the ROM cannot boot from
 
 use super::boot_pins::level;
 use crate::mem::line_nets;

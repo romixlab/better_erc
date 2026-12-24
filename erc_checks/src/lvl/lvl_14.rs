@@ -1,4 +1,4 @@
-//! `LVL-14` Digital isolator or transceiver channel direction against the signal
+//! `LVL-14` Isolator or transceiver channel against the signal direction
 
 use super::control_pins::always_on;
 use super::signal_direction::{Wrong, against};

@@ -1,4 +1,4 @@
-//! `RATE-28` Inductor current above its heating (Irms) rating, or an inductor hotter than it may get
+//! `RATE-28` Inductor RMS current above its thermal rating
 
 use crate::component::{SAME_REL, fitted_sorted};
 use crate::losses::{Stated, about, hottest_ambient, output_current, series_current};

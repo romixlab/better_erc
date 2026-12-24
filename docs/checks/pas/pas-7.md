@@ -1,4 +1,4 @@
-# `PAS-7` Class 2 ceramic in an audio or precision analog signal path
+# `PAS-7` Class 2 ceramic in an audio or precision signal path
 
 <!-- berc:facts (written by `just book`) -->
 

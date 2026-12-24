@@ -1,4 +1,4 @@
-# `RATE-3` Shunt power ratings
+# `RATE-3` Shunt power above its rating
 
 <!-- berc:facts (written by `just book`) -->
 

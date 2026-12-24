@@ -1,4 +1,4 @@
-//! `SHORT-7` Shorted IOs
+//! `SHORT-7` IO pins shorted together
 
 use super::{drives, programmable};
 use crate::meta::*;

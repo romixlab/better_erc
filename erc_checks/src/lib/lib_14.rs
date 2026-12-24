@@ -1,4 +1,4 @@
-//! `LIB-14` Unit of a multi-unit symbol not placed
+//! `LIB-14` Unit of a multi-unit part not placed
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

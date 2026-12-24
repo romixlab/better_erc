@@ -1,4 +1,4 @@
-//! `DRAW-33` Note laid out as a table in plain text: columns padded with spaces, or one coded row per line
+//! `DRAW-33` Note laid out as a table in plain text
 
 use super::{is_directive, location, sheet_subject};
 use crate::meta::*;

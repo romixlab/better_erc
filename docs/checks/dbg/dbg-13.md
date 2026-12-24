@@ -1,4 +1,4 @@
-# `DBG-13` No early power-fail signal on a board that writes storage (SD, eMMC, flash)
+# `DBG-13` No early power-fail signal on a board that writes storage
 
 <!-- berc:facts (written by `just book`) -->
 

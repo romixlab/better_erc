@@ -1,4 +1,4 @@
-//! `LOGIC-2` IO going to two MCUs or SoCs
+//! `LOGIC-2` IO shared by two MCUs or SoCs
 
 use crate::meta::*;
 use crate::text::{designators, first_of, pin_list};

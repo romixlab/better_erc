@@ -1,4 +1,4 @@
-# `DRV-21` MOSFET gate held near its threshold in a steady state
+# `DRV-21` MOSFET gate held near its threshold
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-//! `RAIL-26` Asynchronous converter rectifying through a slow diode or a body diode
+//! `RAIL-26` Asynchronous converter without a Schottky rectifier
 
 use crate::losses::datasheet;
 use crate::meta::*;

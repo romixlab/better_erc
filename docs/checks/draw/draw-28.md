@@ -1,4 +1,4 @@
-# `DRAW-28` Label not lying on its wire: text hanging off the stub's end, or justified against its side
+# `DRAW-28` Label not lying on its wire
 
 <!-- berc:facts (written by `just book`) -->
 

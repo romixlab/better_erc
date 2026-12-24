@@ -1,4 +1,4 @@
-# `DRAW-1` Ground symbol not pointing down (rotated or mirrored)
+# `DRAW-1` Ground symbol not pointing down
 
 <!-- berc:facts (written by `just book`) -->
 

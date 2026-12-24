@@ -1,4 +1,4 @@
-# `SEQ-2` Feedback or bootstrap loops: EN from the device's own output
+# `SEQ-2` Regulator enabled by its own output never starts
 
 <!-- berc:facts (written by `just book`) -->
 

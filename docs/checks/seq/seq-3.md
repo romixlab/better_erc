@@ -1,4 +1,4 @@
-# `SEQ-3` SD card insertion inrush
+# `SEQ-3` SD card supply without inrush limiting
 
 <!-- berc:facts (written by `just book`) -->
 

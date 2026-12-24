@@ -1,4 +1,4 @@
-//! `CONN-19` High voltage and logic on adjacent pins of one connector
+//! `CONN-19` High voltage and logic on adjacent pins
 
 use super::conn_18_rows::{Rows, own_pinout};
 use super::{connectors, contacts};

@@ -1,4 +1,4 @@
-//! `CONN-14` FPC / FFC contact side and pin order vs the cable
+//! `CONN-14` FPC or FFC contact side does not give the pin order
 
 use super::mated::{Boards, describe, mating};
 use crate::link::cable::{CableKind, Order, SideSource, side_name};

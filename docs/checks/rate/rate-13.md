@@ -1,4 +1,4 @@
-# `RATE-13` Diode current or reverse voltage
+# `RATE-13` Diode current or reverse voltage above its rating
 
 <!-- berc:facts (written by `just book`) -->
 

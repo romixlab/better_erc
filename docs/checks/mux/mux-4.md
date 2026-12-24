@@ -1,4 +1,4 @@
-# `MUX-4` GPIO on a pin that is NRST, BOOT or another reset-time function by default
+# `MUX-4` GPIO on a reset, boot or other reset-time pin
 
 <!-- berc:facts (written by `just book`) -->
 

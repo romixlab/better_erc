@@ -1,4 +1,4 @@
-//! `ANA-11` Unused op-amp channel left floating: wire it as a buffer to mid-rail or ground
+//! `ANA-11` Unused op-amp channel left floating
 
 use super::{connected, units};
 use crate::meta::*;

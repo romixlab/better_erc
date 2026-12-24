@@ -1,4 +1,4 @@
-//! `DRV-15` Half bridge driven by one signal and its inverter with no dead time
+//! `DRV-15` Half bridge driven without dead time
 
 use super::drv_gate::{Fet, NETS_MAX, fet};
 use super::logic_drivers;

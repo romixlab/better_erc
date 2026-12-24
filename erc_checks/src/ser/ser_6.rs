@@ -1,4 +1,4 @@
-//! `SER-6` Not the whole bus is connected to a device
+//! `SER-6` Device not connected to the whole bus
 
 use super::bus_lines::{End, Line, devices, end_of, is_joined, meant_fact, missing_lines, ties};
 use crate::meta::*;

@@ -1,4 +1,4 @@
-//! `USB-8` CC resistors against the port's role
+//! `USB-8` CC resistor against the port role
 
 use super::usb_vbus::{cc_pulls, joined, load_switches, regulators};
 use super::{PortRole, port_role, two_way, type_c, vbus_nets};

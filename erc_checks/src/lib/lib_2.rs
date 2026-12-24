@@ -1,4 +1,4 @@
-//! `LIB-2` Connector pinout against its standard
+//! `LIB-2` Connector pinout differs from its standard
 
 use crate::conn::{connectors, contacts};
 use crate::internals::{InternalsDef, Spec, builtin, named};

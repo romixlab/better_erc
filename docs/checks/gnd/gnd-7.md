@@ -1,4 +1,4 @@
-# `GND-7` Connector shield or case bond not straight on the ground the enclosure asks for
+# `GND-7` Connector shield or case not bonded to the right ground
 
 <!-- berc:facts (written by `just book`) -->
 

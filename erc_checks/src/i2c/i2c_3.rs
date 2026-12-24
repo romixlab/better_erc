@@ -1,4 +1,4 @@
-//! `I2C-3` Pull-up from two series resistors to nowhere
+//! `I2C-3` I2C pull-up from two series resistors to nowhere
 
 use super::lines;
 use crate::meta::*;

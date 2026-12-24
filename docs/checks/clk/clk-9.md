@@ -1,4 +1,4 @@
-# `CLK-9` Crystal ESR and drive level vs the oscillator
+# `CLK-9` Crystal ESR or drive level wrong for the oscillator
 
 <!-- berc:facts (written by `just book`) -->
 

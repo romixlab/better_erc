@@ -1,4 +1,4 @@
-//! `RF-5` RF switch, LNA or PA control pins floating
+//! `RF-5` RF switch, LNA or PA control pin floating
 
 use super::rf_ports::front_ends;
 use crate::finding::FindingBuilder;

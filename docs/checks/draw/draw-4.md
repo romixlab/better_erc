@@ -1,4 +1,4 @@
-# `DRAW-4` Wire end or pin on the middle of another wire without a junction: drawn as a T, not connected ≈ WIRE-15
+# `DRAW-4` Wire meets another wire without a junction
 
 <!-- berc:facts (written by `just book`) -->
 

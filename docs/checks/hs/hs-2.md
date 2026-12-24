@@ -1,4 +1,4 @@
-# `HS-2` Lane or bit swap: check that both ends support it
+# `HS-2` Lane or bit swap that both ends must support
 
 <!-- berc:facts (written by `just book`) -->
 

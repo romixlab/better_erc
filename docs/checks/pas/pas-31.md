@@ -1,4 +1,4 @@
-# `PAS-31` Inductor core loss at the converter's switching frequency and ripple
+# `PAS-31` Inductor core loss too high at the switching frequency
 
 <!-- berc:facts (written by `just book`) -->
 

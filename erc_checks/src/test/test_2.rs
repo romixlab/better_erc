@@ -1,4 +1,4 @@
-//! `TEST-2` Several test points on one net (incl. through 0R), unless top and bottom
+//! `TEST-2` Several test points on one net
 
 use super::test_points;
 use crate::meta::*;

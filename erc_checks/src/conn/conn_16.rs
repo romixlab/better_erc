@@ -1,4 +1,4 @@
-//! `CONN-16` Connector shell or mounting pins left floating without a decision
+//! `CONN-16` Connector shell or mounting pins left floating
 
 use super::connectors;
 use crate::meta::*;

@@ -1,5 +1,4 @@
-//! `BAT-1` Rechargeable lithium cell without protection (overvoltage, undervoltage, overcurrent), on the pack or the
-//! board
+//! `BAT-1` Rechargeable lithium cell without protection
 
 use super::lithium::{Pack, Protection, packs};
 use crate::meta::*;

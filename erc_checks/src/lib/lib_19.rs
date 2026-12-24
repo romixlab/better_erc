@@ -1,4 +1,4 @@
-//! `LIB-19` Hidden symbol pin that is not grouped with a visible pin of the same meaning
+//! `LIB-19` Hidden pin not grouped with a pin of the same meaning
 
 use crate::meta::*;
 use crate::{Ctx, Finding};

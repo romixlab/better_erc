@@ -1,4 +1,4 @@
-//! `RAIL-13` Boost converter output not isolated when disabled
+//! `RAIL-13` Boost converter passes its input through when disabled
 
 use crate::bkf::bkf_4_reverse::{Backfed, backfed, stated};
 use crate::losses::rail_of;

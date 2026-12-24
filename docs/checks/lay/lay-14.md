@@ -1,4 +1,4 @@
-# `LAY-14` Creepage and clearance across high voltage and isolation barriers
+# `LAY-14` Creepage or clearance too small across high voltage
 
 <!-- berc:facts (written by `just book`) -->
 

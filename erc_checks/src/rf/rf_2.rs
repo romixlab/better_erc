@@ -1,4 +1,4 @@
-//! `RF-2` RF net to connector without PI network
+//! `RF-2` RF net to a connector without a PI network
 
 use super::rf_ports::{
     EndKind, Matching, PARTS_MAX, SERIES_MAX, Source, Walk, feeds, signal_nets, sources,

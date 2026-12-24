@@ -1,4 +1,4 @@
-//! `CLK-9` Crystal ESR and drive level vs the oscillator
+//! `CLK-9` Crystal ESR or drive level wrong for the oscillator
 
 use super::clk_10::low_speed;
 use super::clk_11::series_resistance;

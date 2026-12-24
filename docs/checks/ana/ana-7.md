@@ -1,4 +1,4 @@
-# `ANA-7` Op-amp output swing vs what the next stage needs
+# `ANA-7` Op-amp output swing short of what the next stage needs
 
 <!-- berc:facts (written by `just book`) -->
 

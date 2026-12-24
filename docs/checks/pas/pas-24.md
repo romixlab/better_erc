@@ -1,4 +1,4 @@
-# `PAS-24` Resistor whose current noise exceeds its share of the noise budget
+# `PAS-24` Resistor current noise above its share of the budget
 
 <!-- berc:facts (written by `just book`) -->
 

@@ -1,4 +1,4 @@
-# `SER-9` RS-485 bus without termination at both ends
+# `SER-9` RS-485 termination wrong for the node's place
 
 <!-- berc:facts (written by `just book`) -->
 

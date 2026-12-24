@@ -1,4 +1,4 @@
-# `DRAW-27` Colour set by hand on wires, labels or text: it carries meaning a black and white print loses
+# `DRAW-27` Colour set by hand on a wire, label or text
 
 <!-- berc:facts (written by `just book`) -->
 

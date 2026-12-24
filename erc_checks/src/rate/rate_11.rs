@@ -1,4 +1,4 @@
-//! `RATE-11` Supply pin voltage outside the part's operating range or above its absolute maximum
+//! `RATE-11` Supply pin voltage outside the part's range
 
 use super::rate_11_supply::{is_regulator, supplies};
 use crate::component::fitted_sorted;

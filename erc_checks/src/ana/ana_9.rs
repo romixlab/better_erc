@@ -1,4 +1,4 @@
-//! `ANA-9` Op-amp driving a capacitive load without an isolation resistor
+//! `ANA-9` Op-amp on a capacitive load without an isolation resistor
 
 use super::analog_path::{joined, series_ohms};
 use super::connected;

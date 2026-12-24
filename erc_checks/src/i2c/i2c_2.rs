@@ -1,4 +1,4 @@
-//! `I2C-2` I2C multiple pull-ups
+//! `I2C-2` More than one pair of pull-ups on an I2C bus
 
 use super::{lines, names};
 use crate::meta::*;

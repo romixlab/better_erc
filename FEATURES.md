@@ -72,7 +72,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [DIAG-2 Coverage of the catalogue](features/diag/DIAG-2-coverage-of-the-catalogue.md): Every catalogue check reported as ran, not run (with why) or planned.
 - ✅ [DIAG-3 One finding type](features/diag/DIAG-3-one-finding-type.md): One `Finding` type across checks; overlapping checks fold into one finding.
 - ✅ [DIAG-4 Finding order](features/diag/DIAG-4-finding-order.md): Findings sorted worst first and grouped by category.
-- ✅ [DIAG-5 Embedded catalogue](features/diag/DIAG-5-embedded-catalogue.md): The catalogue and its check pages embedded in the library, held to the registered checks by a test.
+- ✅ [DIAG-5 Embedded catalogue](features/diag/DIAG-5-embedded-catalogue.md): The catalogue and its check pages embedded in the library, held to the registered checks and to titles of at most 60 characters by a test.
 - ✅ [DIAG-6 Test schematics as the spec](features/diag/DIAG-6-test-schematics-as-the.md): Test schematics with `.expect.toml` files as the spec, run by one test.
 - 📋 [DIAG-7 Level checks](features/diag/DIAG-7-level-checks.md): Level checks `LVL-2`, `LVL-3` and `LVL-10` from the signal-level database (`NET-27`).
 - ✅ [DIAG-8 Catalogue status](features/diag/DIAG-8-catalogue-status.md): Catalogue status: each check done, in progress or planned, counted per tier against its release goal.

@@ -1,4 +1,4 @@
-//! `ANA-20` Analog input above what the pin stands while its analog path is on
+//! `ANA-20` Analog input above VDDA + 0.3 V
 
 use super::adc_levels::{Seen, seen};
 use crate::lvl::level_links::Limit;
