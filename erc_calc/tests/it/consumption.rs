@@ -26,6 +26,25 @@ match = ["BENCH-RTC"]
 names = ["VBAT"]
 backup_current = { typ = 2e-7, doc = "TEST p. 3" }
 doc = "TEST p. 3"
+
+[[part]]
+name = "BENCH-IC"
+match = ["BENCH-IC"]
+[part.figures]
+supply_current = { typ = 4e-3, max = 6e-3, doc = "TEST p. 4, 3.3 V, 16 MHz" }
+supply_current_sleep = { typ = 2e-6, doc = "TEST p. 5, stop mode, 25 °C" }
+
+[[part]]
+name = "BENCH-RUN"
+match = ["BENCH-RUN"]
+[part.figures]
+supply_current = { max = 1e-3, doc = "TEST p. 6" }
+
+[[part]]
+name = "BENCH-LEAST"
+match = ["BENCH-LEAST"]
+[part.figures]
+supply_current = { min = 1e-3, doc = "TEST p. 7" }
 "#;
 
 fn bench() -> Bench {
@@ -472,4 +491,106 @@ fn a_connector_on_a_made_rail_is_named() {
     close(found(&entry, "Total current"), [1e-3; 3]);
     let is_named = |n: &String| n.contains("J2") && n.contains("does not count");
     assert!(entry.notes.iter().any(is_named), "{:?}", entry.notes);
+}
+
+/// An MCU on +3V3 whose part data states both supply currents
+fn with_currents() -> Bench {
+    let bench = mcu(supplied("+3V3", 3.3), "U2", "+3V3", "/IO");
+    bench.field("U2", "MPN", "BENCH-IC")
+}
+
+#[test]
+fn part_data_gives_the_current_of_a_running_ic() {
+    let entry = entry(with_currents(), "+3V3 current", &[]);
+    let total = figure(&entry, "Total current");
+    close(numbers(&total.value), [4e-3, 4e-3, 6e-3]);
+    let from = total.inputs.iter().find(|i| i.name == "U2 supply current");
+    let from = from.unwrap_or_else(|| panic!("{:?}", total.inputs));
+    let source = format!("{:?}", from.source);
+    assert!(source.contains("TEST p. 4, 3.3 V, 16 MHz"), "{source}");
+}
+
+#[test]
+fn part_data_gives_the_current_of_a_sleeping_ic() {
+    let entry = entry(with_currents(), "+3V3 current", &[("mode", "sleep")]);
+    let total = figure(&entry, "Total current");
+    close(numbers(&total.value), [2e-6; 3]);
+    // Typical only, which the name of the source says
+    let names: Vec<&str> = total.inputs.iter().map(|i| i.name.as_str()).collect();
+    assert!(
+        names.contains(&"U2 supply current asleep, typical"),
+        "{names:?}"
+    );
+}
+
+#[test]
+fn a_running_current_says_nothing_of_sleep() {
+    let bench = mcu(supplied("+3V3", 3.3), "U2", "+3V3", "/IO")
+        .field("U2", "MPN", "BENCH-RUN")
+        .resistor("R1", "3k3", ["+3V3", "GND"])
+        .field("R1", "Tolerance", "0%");
+    let entry = entry(bench, "+3V3 current", &[("mode", "sleep")]);
+    close(found(&entry, "Counted current"), [1e-3; 3]);
+    assert!(reason(&figure(&entry, "Total current").value).contains("U2"));
+    let why = why_unknown(&entry, "Supply current");
+    assert!(why.contains("`supply_current_sleep`"), "{why}");
+}
+
+#[test]
+fn the_input_goes_before_the_part_data() {
+    for mode in ["run", "sleep"] {
+        let inputs = [("ic", "0.002"), ("mode", mode)];
+        let entry = entry(with_currents(), "+3V3 current", &inputs);
+        close(found(&entry, "Total current"), [2e-3; 3]);
+    }
+}
+
+#[test]
+fn the_own_current_of_a_regulator_comes_from_the_part_data() {
+    let bench =
+        regulator(supplied("+5V", 5.0))
+            .current("+3V3", 0.05)
+            .field("U1", "MPN", "BENCH-RUN");
+    // 50 mA and 1 mA of its own
+    let entry = entry(bench, "+5V current", &[]);
+    close(found(&entry, "Total current"), [0.051; 3]);
+}
+
+/// An MCU with currents on +3V3, and its second supply pin on another net
+fn on_two(second: &str) -> Bench {
+    let pins = [
+        Pin::power("1", "VDD", "+3V3"),
+        Pin::power("2", "VCORE", second),
+        Pin::power("3", "GND", "GND"),
+    ];
+    supplied("+3V3", 3.3)
+        .part("U2", "Test:MCU", "MCU", &pins)
+        .field("U2", "MPN", "BENCH-IC")
+        .resistor("R1", "3k3", ["+3V3", "GND"])
+        .field("R1", "Tolerance", "0%")
+}
+
+#[test]
+fn a_figure_of_all_supplies_is_not_shared_out() {
+    let entry = entry(on_two("+1V8").volts("+1V8", 1.8), "+3V3 current", &[]);
+    close(found(&entry, "Counted current"), [1e-3; 3]);
+    let why = why_unknown(&entry, "Supply current");
+    assert!(why.contains("several supplies"), "{why}");
+}
+
+#[test]
+fn the_pin_of_an_internal_regulator_is_no_second_supply() {
+    let bench = on_two("Net-(U2-VCORE)").capacitor("C1", "1u", ["Net-(U2-VCORE)", "GND"]);
+    let entry = entry(bench, "+3V3 current", &[]);
+    close(found(&entry, "Total current"), [5e-3, 5e-3, 7e-3]);
+}
+
+#[test]
+fn a_lowest_current_alone_leaves_the_current_unknown() {
+    let bench = mcu(supplied("+3V3", 3.3), "U2", "+3V3", "/IO")
+        .field("U2", "MPN", "BENCH-LEAST")
+        .resistor("R1", "3k3", ["+3V3", "GND"]);
+    let entry = entry(bench, "+3V3 current", &[]);
+    let why = why_unknown(&entry, "Supply current");
+    assert!(why.contains("`supply_current`"), "{why}");
 }

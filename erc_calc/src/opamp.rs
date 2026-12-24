@@ -16,6 +16,7 @@ use crate::entry::{Axis, Cell, Curve, Entry, Figure, Table, Value};
 use crate::input::{InputKind, InputSpec, Inputs};
 use crate::reading::{Known, Missing, Reading, Spread, compute};
 use crate::registry::{Answer, Calculation};
+use crate::sag::{stated, stated_limit};
 use crate::unit::Unit;
 use erc_analysis::analog::{AmpUnit, amp_supplies, amp_units};
 use erc_analysis::conduction::{Edge, Element};
@@ -68,7 +69,7 @@ const INPUTS: &[InputSpec] = &[
     InputSpec {
         key: "offset",
         title: "Offset voltage",
-        help: "The largest input offset voltage of the op-amp by its datasheet. Without it, the output offset is unknown.",
+        help: "The largest input offset voltage of the op-amp by its datasheet. Without it, `offset_voltage` in the part data counts.",
         kind: InputKind::Number {
             unit: Unit::Volt,
             default: None,
@@ -90,7 +91,7 @@ const INPUTS: &[InputSpec] = &[
     InputSpec {
         key: "gbw",
         title: "Gain-bandwidth product",
-        help: "The gain-bandwidth product of the op-amp by its datasheet. Without it, the bandwidth is unknown.",
+        help: "The gain-bandwidth product of the op-amp by its datasheet. Without it, `gain_bandwidth` in the part data counts.",
         kind: InputKind::Number {
             unit: Unit::Hertz,
             default: None,
@@ -936,16 +937,34 @@ impl<'a> Stage<'a> {
         }
         let has_dc_feedback = network.reach_dc(minus_node).contains(&OUT);
         let name = cx.part_name(unit.part);
-        let given = |key: &str, what: &str| {
-            let known = inputs.known(key, what);
-            known.ok_or_else(|| {
+        let capacitance = inputs
+            .known("capacitance", "Source capacitance")
+            .ok_or_else(|| {
                 Missing::new(format!(
-                    "No source states the {} of {name}: give it with the input `{key}`.",
+                    "No source states the source capacitance of {name}: give it with the input `capacitance`."
+                ))
+            });
+        // What a person gives goes before the part data
+        let stated_or = |key: &str, what: &str, figure: &str, from_data: Option<Known>| {
+            inputs.known(key, what).or(from_data).ok_or_else(|| {
+                Missing::new(format!(
+                    "No source states the {} of {name}: give it with the input `{key}`, or as `{figure}` in a part file for its MPN.",
                     what.to_lowercase()
                 ))
             })
         };
-        let capacitance = given("capacitance", "Source capacitance");
+        let offset = stated_or(
+            "offset",
+            "Offset voltage",
+            "offset_voltage",
+            stated_limit(&cx, unit.part, "offset_voltage", Unit::Volt),
+        );
+        let gbw = stated_or(
+            "gbw",
+            "Gain-bandwidth product",
+            "gain_bandwidth",
+            stated(&cx, unit.part, "gain_bandwidth", Unit::Hertz).ok(),
+        );
         if has_current && capacitance.is_ok() {
             network.load_minus(values.len());
             values.push(capacitance.clone());
@@ -978,12 +997,12 @@ impl<'a> Stage<'a> {
                 false => BTreeSet::new(),
             },
             amplifier: Amplifier {
-                offset: given("offset", "Offset voltage"),
+                offset,
                 currents: [current(plus.0), current(minus.0)],
                 gbw: match has_current {
                     // The source's capacitance and the feedback resistor slow the loop down
-                    true => capacitance.and_then(|_| given("gbw", "Gain-bandwidth product")),
-                    false => given("gbw", "Gain-bandwidth product"),
+                    true => capacitance.and(gbw),
+                    false => gbw,
                 },
             },
         })
@@ -1507,9 +1526,16 @@ impl Stage<'_> {
                     "The gain falls by 3 dB at no frequency up to 1 GHz.",
                 ));
             };
+            let nominal = known.spread.nominal;
             self.compute(Unit::Hertz, Band::Ac, &[gbw], |v, gbw| {
-                let moved = shape.moved(|hertz| size(v, hertz, Some(gbw[0])));
-                moved.and_then(|shape| shape.upper).unwrap_or(f64::NAN)
+                let size = |hertz: f64| size(v, hertz, Some(gbw[0]));
+                // The ends of a gain-bandwidth product can be far apart, and the shape moves as far
+                let is_near = (gbw[0] / nominal).log2().abs() <= REACH.log2() / 2.0;
+                let shape = match is_near {
+                    true => shape.moved(size),
+                    false => Shape::of(size),
+                };
+                shape.and_then(|shape| shape.upper).unwrap_or(f64::NAN)
             })
         });
         figures.push(Figure::new("Bandwidth", BANDWIDTH_HELP, &bandwidth));

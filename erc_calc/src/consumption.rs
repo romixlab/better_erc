@@ -1,12 +1,12 @@
 //! Consumption (RPT-2): the current that each supply gives in the power state looked at, by what takes it.
 //!
 //! [`Network`] works out what resistors draw between the rails, [`led_current`] what an LED draws, and
-//! [`input_current`] carries the current of a converter's output to its input. What an IC draws is in no part data, so
-//! it is unknown until the project file or an input states it.
+//! [`input_current`] carries the current of a converter's output to its input. What an IC draws
+//! comes from an input or the part data, for a running or a sleeping part; without either it is unknown.
 
 use crate::circuit::Circuit;
 use crate::entry::{Cell, Entry, Figure, Table};
-use crate::input::{InputKind, InputSpec, Inputs};
+use crate::input::{Choice, InputKind, InputSpec, Inputs};
 use crate::reading::{Known, Missing, Reading, Spread, compute};
 use crate::registry::{Answer, Calculation};
 use crate::sag::{
@@ -16,6 +16,7 @@ use crate::unit::Unit;
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::{Drive, named_pins};
+use erc_analysis::power::PowerSignal;
 use erc_analysis::power_tree::{Converter, ConverterKind};
 use erc_model::class::DiodeKind;
 use erc_model::{NetId, PartClass, PartId, PinId};
@@ -27,6 +28,9 @@ const LINK_OHMS: f64 = 1e-3;
 const SAME_VOLTS: f64 = 1e-3;
 /// The efficiency of a switching converter when none is given, percent
 const EFFICIENCY_ASSUMED: f64 = 85.0;
+
+/// The option of the input `mode` for sleeping parts
+const SLEEP: &str = "sleep";
 
 /// The current of each supply
 pub static CALC: Calculation = Calculation {
@@ -53,12 +57,30 @@ const INPUTS: &[InputSpec] = &[
     InputSpec {
         key: "ic",
         title: "Current of each IC",
-        help: "The supply current to count for each IC and converter. Without it, their current is unknown.",
+        help: "The supply current to count for each IC and converter. Without it, the current in the part data counts.",
         kind: InputKind::Number {
             unit: Unit::Ampere,
             default: None,
             min: 0.0,
             max: 100.0,
+        },
+    },
+    InputSpec {
+        key: "mode",
+        title: "ICs",
+        help: "Which supply current of the part data counts for ICs and converters: that of a running part or of a sleeping one.",
+        kind: InputKind::Choice {
+            options: &[
+                Choice {
+                    key: "run",
+                    title: "Running",
+                },
+                Choice {
+                    key: SLEEP,
+                    title: "Asleep",
+                },
+            ],
+            default: "run",
         },
     },
 ];
@@ -263,6 +285,8 @@ struct Consumers<'a> {
     volts: BTreeMap<usize, Reading>,
     efficiency: Reading,
     ic: Option<Known>,
+    /// Whether the ICs sleep
+    is_asleep: bool,
     rows: BTreeMap<usize, Vec<Row>>,
     switched: BTreeMap<usize, Vec<Row>>,
     notes: Vec<String>,
@@ -294,6 +318,7 @@ impl<'a> Consumers<'a> {
             volts,
             efficiency: Ok(efficiency),
             ic: inputs.known("ic", "Current of each IC"),
+            is_asleep: inputs.choice("mode") == SLEEP,
             rows: BTreeMap::new(),
             switched: BTreeMap::new(),
             notes: Vec::new(),
@@ -711,11 +736,7 @@ impl<'a> Consumers<'a> {
         let cx = self.cx;
         let mut pins: BTreeMap<PartId, BTreeMap<usize, Vec<PinId>>> = BTreeMap::new();
         for (net, on) in &cx.tree.loads {
-            let Some(group) = self
-                .supplies
-                .group(*net)
-                .filter(|g| !self.supplies.is_off(*g))
-            else {
+            let Some(group) = self.supplies.group(*net) else {
                 continue;
             };
             for pin in on {
@@ -726,9 +747,14 @@ impl<'a> Consumers<'a> {
                 }
             }
         }
+        let (_, unfed) = self.supplies.rails();
         for (part, mut groups) in pins {
             let name = cx.part_name(part);
+            let has_several = self.has_several(&groups, &unfed);
             groups.retain(|group, pins| {
+                if self.supplies.is_off(*group) {
+                    return false;
+                }
                 let is_kept = !pins.iter().all(|p| is_backup(cx, *p));
                 if !is_kept {
                     let current = self.backup_current(pins[0]);
@@ -749,19 +775,57 @@ impl<'a> Consumers<'a> {
                 let current = match &self.ic {
                     Some(ic) if Some(group) == main => Ok(ic.clone()),
                     Some(_) => continue,
-                    None => Err(self.no_current(part, group)),
+                    None => self.supply_current(part, group, has_several),
                 };
                 self.add(group, false, part, "Supply current".to_owned(), current);
             }
         }
     }
 
-    fn no_current(&self, part: PartId, group: usize) -> Missing {
-        Missing::new(format!(
-            "No source states the supply current of {}: the project file can state the `current` of {}.",
-            self.cx.part_name(part),
-            self.cx.net_name(self.supplies.name(group)),
-        ))
+    /// Whether a part takes its current from more than one supply. A backup supply has a current of its own, and a net
+    /// that nothing feeds, and that only a power pin makes a rail, is the part's own: the capacitor pin of its internal
+    /// regulator.
+    fn has_several(&self, groups: &BTreeMap<usize, Vec<PinId>>, unfed: &[usize]) -> bool {
+        let cx = self.cx;
+        let counts = |(group, pins): &(&usize, &Vec<PinId>)| {
+            let rail = cx.power.rails.get(&self.supplies.name(**group));
+            let is_stated =
+                rail.is_some_and(|r| r.signals.iter().any(|s| s.value != PowerSignal::PowerPin));
+            let is_own = unfed.contains(group) && !is_stated;
+            !is_own && !pins.iter().all(|p| is_backup(cx, *p))
+        };
+        groups.iter().filter(counts).count() > 1
+    }
+
+    /// The current that the part data states for a part on a supply. The figure is that of all its supply pins
+    /// together, so with several supplies the share of each is unknown.
+    fn supply_current(&self, part: PartId, group: usize, has_several: bool) -> Reading {
+        let cx = self.cx;
+        let name = cx.part_name(part);
+        let net = cx.net_name(self.supplies.name(group));
+        let (key, what) = match self.is_asleep {
+            true => ("supply_current_sleep", "supply current asleep"),
+            false => ("supply_current", "supply current"),
+        };
+        let figure = cx.data.get(part).and_then(|e| e.data.figures.get(key));
+        // A lowest current alone says nothing of what the part takes
+        let Some(figure) = figure.filter(|f| f.typ.or(f.max).is_some()) else {
+            return Err(Missing::new(format!(
+                "No source states the {what} of {name}: a part file for its MPN can state it as `{key}`, or the project file the `current` of {net}."
+            )));
+        };
+        if has_several {
+            return Err(Missing::new(format!(
+                "{name} has several supplies, and its {what} in the part data is that of all together: the project file can state the `current` of {net}."
+            )));
+        }
+        let bound = match (figure.typ, figure.max) {
+            (Some(_), None) => ", typical",
+            (None, _) => ", highest",
+            (Some(_), Some(_)) => "",
+        };
+        from_figure(format!("{name} {what}{bound}"), figure, Unit::Ampere)
+            .ok_or_else(|| Missing::new(format!("The {what} of {name} has no number.")))
     }
 
     fn backup_current(&self, pin: PinId) -> Reading {
@@ -887,6 +951,11 @@ impl<'a> Consumers<'a> {
         let group = self.supplies.group(stretch.net);
         let mut out = Vec::new();
         let mut own = BTreeSet::new();
+        let has_several = |part: PartId| {
+            let inputs = cx.tree.of_part(part).flat_map(|c| &c.inputs);
+            let groups: BTreeSet<usize> = inputs.filter_map(|n| self.supplies.group(*n)).collect();
+            groups.len() > 1
+        };
         // Converters in parallel have one load
         let mut loads = BTreeSet::new();
         let is_on = |c: &&Converter| c.inputs.iter().any(|n| stretch.nets.contains(n));
@@ -905,7 +974,7 @@ impl<'a> Consumers<'a> {
                         "{name} has several supply inputs, and no source states what this one takes."
                     ))),
                     (Some(ic), _) => Ok(ic.clone()),
-                    (None, Some(group)) => Err(self.no_current(c.part, group)),
+                    (None, Some(group)) => self.supply_current(c.part, group, has_several(c.part)),
                     (None, None) => continue,
                 };
                 out.push(Taken::row(row("Own supply current".to_owned(), current)));

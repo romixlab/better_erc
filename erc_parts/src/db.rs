@@ -290,6 +290,12 @@ pub const FIGURES: &[FigureKey] = &[
         "a fixed-gain amplifier's gain, volts per volt",
     ),
     key(
+        "gain_bandwidth",
+        "Hz",
+        Bound::Any,
+        "an op-amp's gain-bandwidth product, typical unless `min` gives the lowest",
+    ),
+    key(
         "gate_charge",
         "C",
         Bound::Any,
@@ -446,6 +452,12 @@ pub const FIGURES: &[FigureKey] = &[
         "a one-time fuse's melting integral (I²t) for a pulse too short for the heat to leave the element",
     ),
     key(
+        "offset_voltage",
+        "V",
+        Bound::Max,
+        "the largest input offset voltage of an op-amp, as a magnitude",
+    ),
+    key(
         "on_time_min",
         "s",
         Bound::Any,
@@ -572,6 +584,18 @@ pub const FIGURES: &[FigureKey] = &[
         "how long an MCU holds itself in reset after its supply has risen",
     ),
     key(
+        "reverse_leakage",
+        "A",
+        Bound::Max,
+        "the highest reverse leakage current of a zener or TVS at `reverse_leakage_volts`",
+    ),
+    key(
+        "reverse_leakage_volts",
+        "V",
+        Bound::Max,
+        "the reverse voltage that leakage is given at, for a TVS without it the stand-off voltage",
+    ),
+    key(
         "reverse_recovery",
         "s",
         Bound::Any,
@@ -606,6 +630,18 @@ pub const FIGURES: &[FigureKey] = &[
         "H",
         Bound::Any,
         "the leakage inductance of a common-mode choke, in series with the differential signal",
+    ),
+    key(
+        "supply_current",
+        "A",
+        Bound::Any,
+        "the current an IC takes from its supplies while it runs, all its supply pins together, without what its outputs drive",
+    ),
+    key(
+        "supply_current_sleep",
+        "A",
+        Bound::Any,
+        "the same while the part sleeps or is shut down",
     ),
     key(
         "switch_current_max",

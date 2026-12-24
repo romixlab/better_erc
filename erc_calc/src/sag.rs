@@ -483,6 +483,16 @@ pub(crate) fn stated(cx: &Circuit, part: PartId, key: &str, unit: Unit) -> Readi
     })
 }
 
+/// The limit that a figure of the part data gives, as a value without a tolerance: the worst part
+pub(crate) fn stated_limit(cx: &Circuit, part: PartId, key: &str, unit: Unit) -> Option<Known> {
+    let figure = cx.data.get(part)?.data.figures.get(key)?;
+    let name = format!("{} {}", cx.part_name(part), key.replace('_', " "));
+    let source = Provenance::Datasheet {
+        doc: figure.doc.clone(),
+    };
+    Some(Known::input(name, Spread::exact(figure.max?), unit, source))
+}
+
 /// A datasheet figure as an input; `None` for one without a number
 pub(crate) fn from_figure(name: String, figure: &PartFigure, unit: Unit) -> Option<Known> {
     let nominal = figure.typ.or(figure.max).or(figure.min)?;
