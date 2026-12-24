@@ -250,7 +250,7 @@ mod tests {
         let paper = scene.inks.paper;
         let picture = Cpu::new().picture(&View::new(size, to_px), paint(paper), layers);
         let picture = picture.unwrap();
-        let pixels = picture.rgba.chunks_exact(4);
+        let pixels = picture.rgba.as_chunks::<4>().0.iter();
         let far = pixels.flat_map(|p| (0..3).map(|c| p[c].abs_diff(paper[c])));
         far.max().unwrap()
     }
