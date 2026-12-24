@@ -12,11 +12,12 @@
 //! What no source states stays [`Level::Unknown`]: a rail without a known origin, an enable nothing is known to set, a
 //! supply selected by an analog switch. An answer that rests on one is assumed.
 //!
-//! A state is a set of [`Cause`]s, and [`PowerStates::state`] works out any set. The project can name some, such as
-//! sleep ([`GivenState`]), with the voltages the rails have in them.
+//! A state is a set of [`Cause`]s, and [`PowerStates::state`] works out any set. The checks look at the listed ones
+//! ([`PowerStates::states`]): [`ALL_ON`], [`OFF`], and those the project names, such as sleep ([`GivenState`]), with the
+//! voltages the rails have in them.
 //!
 //! On a board that a linked one was taken off (NET-29, [`Board::open`]) every state has the open connectors absent: what
-//! came through them is off.
+//! came through them is off. Only the states the project names are listed there.
 
 mod control;
 mod evaluate;
@@ -40,7 +41,10 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 pub use given::GivenState;
 
 /// The name of the state with every source present and every switch on
-pub const EVERYTHING_ON: &str = "everything on";
+pub const ALL_ON: &str = "All on";
+
+/// The name of the state with every source absent: no net has power
+pub const OFF: &str = "Off";
 
 /// Whether a net has its supply, the least certain in the middle
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -106,7 +110,7 @@ pub struct Feed {
     pub control: Fact<Control>,
 }
 
-/// What sets a state apart from everything on
+/// What sets a state apart from [`ALL_ON`]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Cause {
     /// The feeds this pin drives are switched off
@@ -122,9 +126,9 @@ pub enum Cause {
 /// One combination of sources and switches
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PowerState {
-    /// `everything on`, `+3V3_GPS off`, `J1 absent`, `only BT1`, or the project's own name for it
+    /// [`ALL_ON`], [`OFF`], or the project's own name for it
     pub name: String,
-    /// Empty for everything on
+    /// Empty for [`ALL_ON`]
     pub causes: BTreeSet<Cause>,
     /// Where the project gives the state; `None` for one read from the schematic
     pub source: Option<Provenance>,
@@ -162,12 +166,10 @@ pub struct OffWhile {
     pub on: NetId,
     /// The rail that is off
     pub off: NetId,
-    /// The name of the state it happens in
+    /// The listed state it happens in, the one with the fewest causes
     pub state: String,
-    /// The names of all states it happens in, by the fewest changes; empty when it does with everything on too
+    /// All the listed states it happens in; empty when it does with everything on too
     pub states: Vec<String>,
-    /// Whether the project names the state and the schematic has no reason
-    pub is_given: bool,
     /// The fewest causes that do it
     pub causes: Vec<Cause>,
     /// The parts the causes switch off
@@ -187,12 +189,6 @@ pub struct Switched {
 impl OffWhile {
     /// The reason as a phrase that follows "off when": `U1.12 (PA3) switches off U5.3 (EN)`, `J1 is absent`
     pub fn reason(&self, board: &Board) -> String {
-        if self.is_given {
-            return format!(
-                "the product is in the state `{}` of the project file",
-                self.state
-            );
-        }
         // On only while another supply is absent
         if self.causes.is_empty() {
             return "every supply is present".to_owned();
@@ -225,6 +221,9 @@ impl OffWhile {
                     Some(linked) => format!("{linked} is detached"),
                     None => format!("{} is absent", name(*part)),
                 },
+                Cause::Stated(net) if *net == self.off => {
+                    format!("the project file has it off in the state `{}`", self.state)
+                }
                 Cause::Stated(net) => format!("{} is off", primary_name(&board.net(*net).name)),
                 Cause::Unclear(part) => format!("{} is off, if it can be", name(*part)),
             })
@@ -262,7 +261,9 @@ impl OffWhile {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SwitchedSupply {
     pub driver: PinId,
-    /// The rails right behind what it switches, else those it takes down further on; by name, never empty
+    /// The rails right behind what it switches, by name, then those behind them that no other pin switches: a
+    /// regulator without enable, or with one that its input, a rail of these or the same pin sets. Where none of them is a rail, the
+    /// rails it takes down further on, else the nets. Never empty.
     pub rails: Vec<NetId>,
 }
 
@@ -271,19 +272,21 @@ pub struct SwitchedSupply {
 pub struct PowerStates {
     pub sources: Vec<PowerSource>,
     pub feeds: Vec<Feed>,
-    /// The drivers that switch some rail, each a switch of the product
+    /// The drivers that switch something, each a switch of the product
     pub switched: Vec<SwitchedSupply>,
-    /// Everything on first, then each switched supply off, each source absent, and each source alone. A state that
-    /// takes no rail off is left out. The states the project gives come last. With a linked board taken off, only the
-    /// state without it and those the project gives.
+    /// The states the checks look at: [`ALL_ON`], [`OFF`], and those the project gives. With a linked board taken off,
+    /// only those the project gives.
     pub states: Vec<PowerState>,
-    /// The states that change no rail, only nets behind a transistor or switch such as the supply of pull-ups
-    minor: Vec<PowerState>,
-    /// The states with each part of unknown control off and the others on: what may be
-    possible: Vec<PowerState>,
-    /// The states that tell how the board works and are no states to check: with a linked board taken off, the one with
-    /// it, and each switch changed as well
+    /// Each of [`PowerStates::states`] with everything unknown taken as on: what may be
+    supposed: Vec<PowerState>,
+    /// The state without any change, where a linked board is taken off
+    rest: Option<PowerState>,
+    /// Each switch changed by itself, and with a linked board taken off the state with it: how the board works, no
+    /// states to check
     beyond: Vec<PowerState>,
+    /// [`PowerStates::beyond`] and the state without any change with everything unknown taken as on, and with each part
+    /// of unknown control off
+    possible: Vec<PowerState>,
     /// The connectors that a linked board was taken off, with the rails it brought
     open: Vec<PowerSource>,
     /// The nets that may take power no feed shows: rails without a known origin, a transformer's secondary
@@ -332,14 +335,19 @@ impl PowerStates {
 
     /// Whether the supply of a net is followed back to a source that can bring it up
     pub fn has_origin(&self, net: NetId) -> bool {
-        let all = self.states.iter().chain(&self.minor);
-        let mut all = all.chain(&self.possible).chain(&self.beyond);
-        !self.unclear.contains(&net) && all.any(|s| s.is_on(net))
+        let mut all = self.resting().into_iter();
+        let mut more = self.beyond.iter().chain(&self.possible);
+        !self.unclear.contains(&net) && (all.any(|s| s.is_on(net)) || more.any(|s| s.is_on(net)))
     }
 
-    /// The shortest reason for `off` to be off while `on` is on. `None` when that cannot happen, as far as the
-    /// schematic says, and when the supply of either is not followed back to a source ([`PowerStates::has_origin`]).
-    /// A state the project gives needs no such source, and answers where the schematic has no certain reason.
+    /// The state without any change: everything on, but for the linked boards that are taken off
+    pub fn resting(&self) -> Option<&PowerState> {
+        self.rest.as_ref().or(self.states.first())
+    }
+
+    /// The shortest reason for `off` to be off while `on` is on in a listed state ([`PowerStates::states`]). `None` when
+    /// that happens in none of them, and when the supply of either is not followed back to a source
+    /// ([`PowerStates::has_origin`]) and the project does not name the state.
     ///
     /// The fact is assumed when the answer rests on a control nothing states: a check that needs certainty skips it by
     /// [`Provenance::is_estimate`], another one hands the fact's source to its finding.
@@ -348,55 +356,58 @@ impl PowerStates {
             return None;
         }
         let is_followed = self.has_origin(off) && self.has_origin(on);
-        let holds = |s: &&PowerState| s.is_on(on) && s.is_off(off);
-        let mut derived = self.states.iter().filter(|s| s.source.is_none());
-        let derived = derived
-            .find(holds)
-            .or_else(|| self.minor.iter().find(holds));
-        if let Some(state) = derived.filter(|_| is_followed) {
-            return Some(self.explained(state, off, on, false));
-        }
-        for state in self.states.iter().filter(holds) {
-            if let Some(source) = &state.source {
-                let value = OffWhile {
-                    on,
-                    off,
-                    state: state.name.clone(),
-                    states: self.names_where(holds),
-                    is_given: true,
-                    causes: Vec::new(),
-                    switches: Vec::new(),
-                };
-                return Some(Fact::new(value, source.clone()));
+        let holds =
+            |s: &&PowerState| s.is_on(on) && s.is_off(off) && (is_followed || s.source.is_some());
+        let first = |states: &[PowerState], guess: bool| {
+            let found = states.iter().filter(holds);
+            let mut facts = found.map(|s| self.explained(s, off, on, guess)).enumerate();
+            let first = facts.next()?;
+            let by = |(i, fact): &(usize, Fact<OffWhile>)| {
+                (fact.source.is_estimate(), fact.value.causes.len(), *i)
+            };
+            let best = facts.fold(first, |a, b| if by(&b) < by(&a) { b } else { a });
+            let mut fact = best.1;
+            // With everything on too it is no matter of the state
+            if states
+                .first()
+                .is_some_and(|s| s.name != ALL_ON || !holds(&s))
+            {
+                let names = states.iter().filter(holds).map(|s| s.name.clone());
+                fact.value.states = names.collect();
             }
-        }
-        if !is_followed {
-            return None;
-        }
-        let state = self.possible.iter().find(holds)?;
-        Some(self.explained(state, off, on, true))
+            Some(fact)
+        };
+        first(&self.states, false).or_else(|| first(&self.supposed, true))
     }
 
-    /// Whether `rail` is on only while `other` is: the order the board enforces between two supplies. `false` when the
-    /// supply of either is not followed back to a source.
+    /// Whether `rail` is on only while `other` is: the order the board enforces between two supplies, whatever switch
+    /// is changed. `false` when the supply of either is not followed back to a source.
     pub fn needs(&self, rail: NetId, other: NetId) -> bool {
+        let known = self.resting().into_iter().chain(&self.states);
+        let mut all = known.chain(&self.beyond).chain(&self.possible);
         self.has_origin(rail)
             && self.has_origin(other)
-            && self.off_while(other, rail).is_none()
-            && !self.beyond.iter().any(|s| s.is_on(rail) && s.is_off(other))
+            && !all.any(|s| s.is_on(rail) && s.is_off(other))
     }
 
-    /// The names of the certain states that hold, none when the first one does: each state with one change and each the
-    /// project names, one with more changes only where no other holds
-    fn names_where(&self, holds: impl Fn(&&PowerState) -> bool) -> Vec<String> {
-        if self.states.first().is_some_and(|s| holds(&s)) {
-            return Vec::new();
-        }
-        let found = self.states.iter().chain(&self.minor).filter(holds);
-        let (few, many): (Vec<&PowerState>, Vec<&PowerState>) =
-            found.partition(|s| s.source.is_some() || self.changes(s).count() < 2);
-        let shown = if few.is_empty() { many } else { few };
-        shown.into_iter().map(|s| s.name.clone()).collect()
+    /// The parts that may switch a supply though nothing is known to control them, with the nets that are off then
+    /// and in no listed state
+    pub fn unclear_switches(&self) -> Vec<(PartId, BTreeSet<NetId>)> {
+        let is_listed = |net: &NetId| {
+            let mut named = self.states.iter().filter(|s| s.source.is_some());
+            named.any(|s| s.is_off(*net))
+        };
+        let states = self.possible.iter().filter_map(|state| {
+            let part = state.causes.iter().find_map(|cause| match cause {
+                Cause::Unclear(part) => Some(*part),
+                _ => None,
+            })?;
+            let on = self.possible.first()?;
+            let nets = state.levels.keys().copied();
+            let nets = nets.filter(|net| state.is_off(*net) && on.is_on(*net) && !is_listed(net));
+            Some((part, nets.collect::<BTreeSet<NetId>>()))
+        });
+        states.filter(|(_, nets)| !nets.is_empty()).collect()
     }
 
     /// The causes of a state but for the connectors that are open in all of them
@@ -408,11 +419,9 @@ impl PowerStates {
     /// The feeds whose driver alone takes a net off, in feed order: how firmware or a user switches this supply
     pub fn switches(&self, net: NetId) -> Vec<&Feed> {
         let drivers: BTreeSet<PinId> = self
-            .states
+            .beyond
             .iter()
-            .chain(&self.minor)
-            .chain(&self.beyond)
-            .filter(|s| s.source.is_none() && s.is_off(net))
+            .filter(|s| s.is_off(net))
             .filter_map(|s| {
                 let mut causes = self.changes(s);
                 match (causes.next(), causes.next()) {
@@ -491,18 +500,27 @@ impl PowerStates {
 
     /// The answer of a state with the causes it can do without left out
     fn explained(&self, state: &PowerState, off: NetId, on: NetId, guess: bool) -> Fact<OffWhile> {
+        let live: BTreeSet<NetId> = state.volts.keys().copied().collect();
         let mut causes = state.causes.clone();
         for cause in &state.causes {
             let mut fewer = causes.clone();
             fewer.remove(cause);
-            let levels = self.levels(Setting::of(&fewer, guess));
+            let levels = self.levels(Setting {
+                causes: &fewer,
+                live: &live,
+                guess,
+            });
             let at = |net: NetId| levels.get(&net).copied();
             if at(off) == Some(Level::Off) && at(on) == Some(Level::On) {
                 causes = fewer;
             }
         }
         let behind = self.behind(off);
-        let setting = Setting::of(&causes, guess);
+        let setting = Setting {
+            causes: &causes,
+            live: &live,
+            guess,
+        };
         let levels = self.levels(setting);
         let mut estimate = guess;
         let mut switches: Vec<Switched> = Vec::new();
@@ -540,12 +558,7 @@ impl PowerStates {
             on,
             off,
             state: state.name.clone(),
-            states: if guess {
-                vec![state.name.clone()]
-            } else {
-                self.names_where(|s| s.is_on(on) && s.is_off(off))
-            },
-            is_given: false,
+            states: Vec::new(),
             causes: named.into_iter().collect(),
             switches,
         };

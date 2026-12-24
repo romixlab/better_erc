@@ -6,7 +6,7 @@
 //! whether it is on, the voltage does. It does not switch on what the state switches off.
 
 use super::evaluate::{Levels, Setting};
-use super::{Cause, EVERYTHING_ON, Level, PowerState, PowerStates};
+use super::{ALL_ON, Cause, Level, OFF, PowerState, PowerStates};
 use crate::power_tree::{PowerTree, Span, VoltageBy};
 use erc_model::{NetId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
@@ -24,16 +24,22 @@ pub struct GivenState {
 }
 
 impl PowerStates {
-    /// Adds the states the project gives. One with the name of a state read from the schematic takes its place; none
-    /// takes that of [`EVERYTHING_ON`].
+    /// Adds the states the project gives to those the checks look at, none by the name of [`ALL_ON`] or [`OFF`]
     pub fn give(&mut self, given: Vec<GivenState>, tree: &PowerTree) {
-        for given in given.into_iter().filter(|s| s.name != EVERYTHING_ON) {
-            let state = PowerState {
-                source: Some(given.source),
-                ..self.state(given.name, given.causes, &given.volts, tree)
-            };
-            self.states.retain(|s| s.name != state.name);
+        let is_own = |name: &str| [ALL_ON, OFF].contains(&name);
+        for given in given.into_iter().filter(|s| !is_own(&s.name)) {
+            let [state, supposed] = [false, true].map(|guess| PowerState {
+                source: Some(given.source.clone()),
+                ..self.worked_out(
+                    given.name.clone(),
+                    given.causes.clone(),
+                    &given.volts,
+                    tree,
+                    guess,
+                )
+            });
             self.states.push(state);
+            self.supposed.push(supposed);
         }
     }
 
@@ -42,18 +48,30 @@ impl PowerStates {
     pub fn state(
         &self,
         name: String,
-        mut causes: BTreeSet<Cause>,
+        causes: BTreeSet<Cause>,
         volts: &BTreeMap<NetId, Span>,
         tree: &PowerTree,
     ) -> PowerState {
+        self.worked_out(name, causes, volts, tree, false)
+    }
+
+    /// [`PowerStates::state`], with `guess` what may be: everything unknown is taken as on
+    fn worked_out(
+        &self,
+        name: String,
+        mut causes: BTreeSet<Cause>,
+        volts: &BTreeMap<NetId, Span>,
+        tree: &PowerTree,
+        guess: bool,
+    ) -> PowerState {
         causes.extend(self.absent_boards());
-        let mut levels = self.levels(Setting::of(&causes, false));
+        let mut levels = self.levels(Setting::of(&causes, guess));
         let is_open = |net: &NetId| levels.get(net).is_none_or(|l| *l == Level::Unknown);
         let live: BTreeSet<NetId> = volts.keys().copied().filter(is_open).collect();
         if !live.is_empty() {
             levels = self.levels(Setting {
                 live: &live,
-                ..Setting::of(&causes, false)
+                ..Setting::of(&causes, guess)
             });
         }
         PowerState {

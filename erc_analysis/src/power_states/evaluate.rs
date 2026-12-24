@@ -1,7 +1,7 @@
 //! Which nets are on in a state, and the states worth a look.
 
 use super::{
-    Bias, Cause, Control, EVERYTHING_ON, Feed, Level, PowerSource, PowerState, PowerStates,
+    ALL_ON, Bias, Cause, Control, Feed, Level, OFF, PowerSource, PowerState, PowerStates,
     SwitchedSupply,
 };
 use crate::power::Power;
@@ -227,91 +227,77 @@ impl PowerStates {
         self.usual = self.usual_levels();
         let this: &PowerStates = self;
         let base = this.absent_boards();
-        let state = |name: String, more: &[Cause], guess: bool| {
+        let state = |more: &[Cause], guess: bool| {
             let causes: BTreeSet<Cause> = base.iter().chain(more).copied().collect();
             let levels = this.levels(Setting::of(&causes, guess));
             PowerState {
-                name,
+                name: resting_name(board),
                 causes,
                 source: None,
                 levels,
                 volts: BTreeMap::new(),
             }
         };
-        // Whether some rail, or some net at all, differs from the state with everything on
-        let differs = |a: &PowerState, b: &PowerState, rails: bool| {
-            a.levels
-                .iter()
-                .any(|(net, l)| (!rails || power.is_rail(*net)) && b.level(*net) != Some(*l))
-        };
-        let resting = resting_name(board);
-        let all_on = state(resting.clone(), &[], false);
-        let mut found = Vec::new();
+        let (rest, supposed) = (state(&[], false), state(&[], true));
+        let mut beyond = Vec::new();
         let mut switched = Vec::new();
         for driver in this.usual.keys().copied() {
-            let name = format!("{} off", this.switched_rails(board, power, driver));
-            let off = state(name, &[Cause::SwitchedOff(driver)], false);
-            let rails = this.rails_of(board, power, driver, (&all_on, &off));
+            let off = state(&[Cause::SwitchedOff(driver)], false);
+            let rails = this.rails_of(board, power, driver, (&rest, &off));
             if !rails.is_empty() {
                 switched.push(SwitchedSupply { driver, rails });
             }
-            found.push(off);
+            beyond.push(off);
         }
-        let parts: Vec<PartId> = this.sources.iter().map(|s| s.part).collect();
-        let name = |part: PartId| board.part(part).designator.as_str();
-        for part in &parts {
-            let absent = [Cause::Absent(*part)];
-            found.push(state(format!("{} absent", name(*part)), &absent, false));
-        }
-        // With two sources, one alone is the other one absent
-        if parts.len() > 2 {
-            for part in &parts {
-                let others = parts.iter().filter(|p| *p != part);
-                let causes: Vec<Cause> = others.map(|p| Cause::Absent(*p)).collect();
-                found.push(state(format!("only {}", name(*part)), &causes, false));
-            }
-        }
-        found.retain(|s| differs(&all_on, s, false));
-        let supposed = state(resting, &[], true);
-        if !base.is_empty() {
-            let none = BTreeSet::new();
-            found.push(PowerState {
-                name: EVERYTHING_ON.to_owned(),
-                levels: this.levels(Setting::of(&none, false)),
-                causes: none,
+        self.keep_apart(&mut switched);
+        let absent = |s: &PowerSource| state(&[Cause::Absent(s.part)], false);
+        beyond.extend(this.sources.iter().map(absent));
+        beyond.retain(|s| s.levels != rest.levels);
+
+        let unclear = this.feeds.iter();
+        let unclear = unclear.filter(|f| f.control.value == Control::Unknown);
+        let unclear: BTreeSet<PartId> = unclear.map(|f| f.part).collect();
+        let mut possible = vec![supposed.clone()];
+        possible.extend(
+            unclear
+                .iter()
+                .map(|part| state(&[Cause::Unclear(*part)], true)),
+        );
+        possible.extend(beyond.iter().map(|s| {
+            let causes: Vec<Cause> = s.causes.iter().copied().collect();
+            state(&causes, true)
+        }));
+
+        if base.is_empty() {
+            let off = this.off(&rest);
+            self.states = vec![rest, off.clone()];
+            self.supposed = vec![supposed, off];
+        } else {
+            let causes = BTreeSet::new();
+            beyond.push(PowerState {
+                name: ALL_ON.to_owned(),
+                levels: this.levels(Setting::of(&causes, false)),
+                causes,
                 source: None,
                 volts: BTreeMap::new(),
             });
-            self.switched = switched;
-            self.states = vec![all_on];
-            self.possible = vec![supposed];
-            self.beyond = found;
-            return;
+            self.rest = Some(rest);
         }
-        let (mut states, minor): (Vec<PowerState>, Vec<PowerState>) =
-            found.into_iter().partition(|s| differs(&all_on, s, true));
-        states.insert(0, all_on);
-
-        let unclear: BTreeSet<PartId> = this
-            .feeds
-            .iter()
-            .filter(|f| f.control.value == Control::Unknown)
-            .map(|f| f.part)
-            .collect();
-        let mut possible: Vec<PowerState> = unclear
-            .into_iter()
-            .map(|part| state(format!("{} off", name(part)), &[Cause::Unclear(part)], true))
-            .chain(states.iter().skip(1).chain(&minor).map(|s| {
-                let causes: Vec<Cause> = s.causes.iter().copied().collect();
-                state(s.name.clone(), &causes, true)
-            }))
-            .filter(|s| differs(&supposed, s, false))
-            .collect();
-        possible.insert(0, supposed);
         self.switched = switched;
-        self.states = states;
-        self.minor = minor;
+        self.beyond = beyond;
         self.possible = possible;
+    }
+
+    /// The state with every source absent. Nothing has power then, wherever a net takes it from.
+    fn off(&self, rest: &PowerState) -> PowerState {
+        let nets = rest.levels.keys();
+        PowerState {
+            name: OFF.to_owned(),
+            causes: self.sources.iter().map(|s| Cause::Absent(s.part)).collect(),
+            source: None,
+            levels: nets.map(|net| (*net, Level::Off)).collect(),
+            volts: BTreeMap::new(),
+        }
     }
 
     /// The causes every state has: the connectors a linked board was taken off
@@ -319,23 +305,75 @@ impl PowerStates {
         self.open.iter().map(|s| Cause::Absent(s.part)).collect()
     }
 
-    /// The rails right behind what a pin switches, else those on in the first state and not in the second; by name
+    /// What a pin switches, as [`SwitchedSupply::rails`] has it; the states are the one without any change and the one
+    /// with only this pin's switch off
     fn rails_of(
         &self,
         board: &Board,
         power: &Power,
         driver: PinId,
-        (on, off): (&PowerState, &PowerState),
+        (rest, off): (&PowerState, &PowerState),
     ) -> Vec<NetId> {
-        let own = self.driven(driver).map(|f| f.to);
-        let mut rails: BTreeSet<NetId> = own.filter(|net| power.is_rail(*net)).collect();
+        let by_name = |nets: BTreeSet<NetId>| {
+            let mut nets: Vec<NetId> = nets.into_iter().collect();
+            nets.sort_by(|a, b| natural_cmp(&board.net(*a).name, &board.net(*b).name));
+            nets
+        };
+        let is_rail = |net: &NetId| power.is_rail(*net);
+        let own: BTreeSet<NetId> = self.driven(driver).map(|f| f.to).collect();
+        let behind = self.together(&own, off);
+        let mut rails = by_name(own.iter().copied().filter(is_rail).collect());
+        rails.extend(by_name(behind.into_iter().filter(is_rail).collect()));
         if rails.is_empty() {
-            let known = power.rails.keys().copied();
-            rails = known.filter(|r| on.is_on(*r) && !off.is_on(*r)).collect();
+            let lost = |net: &NetId| rest.is_on(*net) && !off.is_on(*net);
+            let lost: BTreeSet<NetId> = rest.levels.keys().copied().filter(lost).collect();
+            rails = by_name(lost.iter().copied().filter(is_rail).collect());
+            if rails.is_empty() {
+                rails = by_name(lost.intersection(&own).copied().collect());
+            }
         }
-        let mut rails: Vec<NetId> = rails.into_iter().collect();
-        rails.sort_by(|a, b| natural_cmp(&board.net(*a).name, &board.net(*b).name));
         rails
+    }
+
+    /// Takes a rail that two switches take down out of the group that only sets its enable: it goes with its supply
+    fn keep_apart(&self, switched: &mut [SwitchedSupply]) {
+        let feeds = |group: &SwitchedSupply, rail: NetId| {
+            let mut into = self.feeds.iter().filter(|f| f.to == rail);
+            into.any(|f| {
+                let is_driver = |c: &Control| matches!(c, Control::Driven { driver, .. } if *driver == group.driver);
+                group.rails.contains(&f.from) || is_driver(&f.control.value)
+            })
+        };
+        let groups = switched.to_vec();
+        for group in switched.iter_mut() {
+            let all = group.clone();
+            group.rails.retain(|rail| {
+                let mut others = groups.iter().filter(|g| g.driver != all.driver);
+                feeds(&all, *rail) || !others.any(|g| g.rails.contains(rail) && feeds(g, *rail))
+            });
+        }
+    }
+
+    /// The nets behind `own`, at any depth, that go off with them and that no other pin and nothing unknown switches
+    fn together(&self, own: &BTreeSet<NetId>, off: &PowerState) -> BTreeSet<NetId> {
+        let mut out = BTreeSet::new();
+        let mut open: Vec<NetId> = own.iter().copied().collect();
+        while let Some(net) = open.pop() {
+            for feed in &self.feeds {
+                let goes_along = match &feed.control.value {
+                    Control::Always => feed.from == net,
+                    Control::Rails { rails, inverted } => {
+                        !inverted && (feed.from == net || rails.contains(&net))
+                    }
+                    Control::Never | Control::Driven { .. } | Control::Unknown => false,
+                };
+                let is_new = !own.contains(&feed.to) && off.is_off(feed.to);
+                if goes_along && is_new && out.insert(feed.to) {
+                    open.push(feed.to);
+                }
+            }
+        }
+        out
     }
 
     /// The feeds a pin switches
@@ -355,32 +393,13 @@ impl PowerStates {
         }
         out
     }
-
-    /// The rails right behind what a pin switches, else the parts it switches
-    fn switched_rails(&self, board: &Board, power: &Power, driver: PinId) -> String {
-        let driven: Vec<&Feed> = self.driven(driver).collect();
-        let rails: BTreeSet<&str> = driven
-            .iter()
-            .filter(|f| power.is_rail(f.to))
-            .map(|f| board.net(f.to).name.as_str())
-            .collect();
-        let names = if rails.is_empty() {
-            driven
-                .iter()
-                .map(|f| board.part(f.part).designator.as_str())
-                .collect()
-        } else {
-            rails
-        };
-        names.into_iter().collect::<Vec<_>>().join(", ")
-    }
 }
 
 /// The name of the state with no switch changed: everything on, or which linked boards are taken off
 fn resting_name(board: &Board) -> String {
     let taken_off: BTreeSet<&str> = board.open.values().map(String::as_str).collect();
     if taken_off.is_empty() {
-        return EVERYTHING_ON.to_owned();
+        return ALL_ON.to_owned();
     }
     let names = taken_off.into_iter().map(|name| format!("{name} detached"));
     names.collect::<Vec<_>>().join(", ")
