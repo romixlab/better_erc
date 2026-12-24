@@ -160,3 +160,11 @@ fn a_hub_without_mode_pins() {
     assert_eq!(hub.ports.len(), 4);
     assert_eq!((hub.mode.len(), hub.straps_when_low), (0, None));
 }
+
+#[test]
+fn figures_of_passives_by_order_code() {
+    let curve = data("CL21B106KPQNNNE").bias.expect("a bias curve").left;
+    assert!(curve.contains(&[10.0, 0.22]), "{curve:?}");
+    let inductor = data("SRP1265CC-6R8M");
+    assert_eq!(inductor.passive["srf"].is.number(), Some(13e6));
+}

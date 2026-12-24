@@ -79,6 +79,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/bourns/mf-msmf.toml"),
     ),
     (
+        "bourns/srp1265cc.toml",
+        include_str!("../../parts/bourns/srp1265cc.toml"),
+    ),
+    (
         "broadcom/bcm2835.toml",
         include_str!("../../parts/broadcom/bcm2835.toml"),
     ),
@@ -378,6 +382,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "same-sky/msd-1-a.toml",
         include_str!("../../parts/same-sky/msd-1-a.toml"),
+    ),
+    (
+        "samsung/mlcc.toml",
+        include_str!("../../parts/samsung/mlcc.toml"),
     ),
     (
         "semtech/rclamp0502ba.toml",
