@@ -148,7 +148,6 @@ fn follow(links: &Links, hit: &Hit) -> Option<Result<(ItemRef, Vec<ItemRef>), St
 #[cfg(test)]
 mod tests {
     use super::*;
-    use better_erc::model::Pt;
     use better_erc::model::geometry::Rect;
     use better_erc::workspace::{OpenSpec, Workspace, WorkspaceOptions};
     use std::path::Path;
@@ -163,14 +162,13 @@ mod tests {
     }
 
     fn pin(items: &[ItemRef]) -> Hit {
-        let at = Pt::new(0, 0);
         Hit {
             target: Target::Pin,
             name: "J1.3".into(),
             items: items.into(),
             id: None,
             field: None,
-            rect: Rect { min: at, max: at },
+            rect: Rect::default(),
         }
     }
 
