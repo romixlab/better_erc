@@ -151,7 +151,7 @@ fn a_finding_is_waived_in_the_project_file_and_the_waiver_removed() {
     assert!(h.query_by_label("Waive…").is_none(), "it is waived already");
     click_once(&mut h, "Remove waiver");
     settle_until(&mut h, "the reload", |h| waivers(h).is_empty());
-    assert_eq!(read(&file), "");
+    assert_eq!(read(&file), SENSORS_OFF);
 }
 
 #[test]

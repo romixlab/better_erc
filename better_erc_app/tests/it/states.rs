@@ -1,6 +1,6 @@
 //! The States page (VIEW-57), the bottom bar's selector (APP-9) and the states of the project file (NET-29).
 
-use crate::support::{app, copy, nets_view, options, schematic, settle, settle_until};
+use crate::support::{app, copy, copy_with, nets_view, options, schematic, settle, settle_until};
 use better_erc::workspace::query::Supply;
 use better_erc::workspace::states::{ALL_ON, OFF, ProjectState, SwitchKey, SwitchKind};
 use better_erc::workspace::{Scope, Snapshot};
@@ -41,8 +41,7 @@ fn open_elsewhere(paths: Vec<PathBuf>) -> Harness<'static, BetterErcApp> {
 
 /// The app on a copy of the sensors design with this project file, and the file
 fn open_copy(scratch: &str, project_file: &str) -> (Harness<'static, BetterErcApp>, PathBuf) {
-    let path = copy(SENSORS, scratch, project_file);
-    let file = path.with_extension("berc.toml");
+    let (path, file) = copy_with(SENSORS, scratch, project_file);
     (open(vec![path]), file)
 }
 
@@ -276,7 +275,9 @@ fn the_selector_turns_switches_and_keeps_the_others() {
 #[test]
 fn the_selector_chooses_a_named_state_and_leads_to_the_page() {
     let path = copy(SENSORS, "states-selector", SLEEP);
-    let mut h = open_elsewhere(vec![path]);
+    let mut options = options(vec![path], nets_view);
+    options.shell = options.shell.slot_panels(true, false);
+    let mut h = app(options);
     click(&mut h, ALL_ON);
     choose(&mut h, "sleep");
     assert_eq!(state(&h).name.as_deref(), Some("sleep"));

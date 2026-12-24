@@ -30,7 +30,7 @@ pub fn schematic(name: &str) -> PathBuf {
 }
 
 /// A copy of a test schematic (`name`, or `dir/name` with everything in `dir`) with a project file of its own, or
-/// none for an empty text. `scratch` names the directory: one per test.
+/// for an empty text the one that comes with `dir`. `scratch` names the directory: one per test.
 pub fn copy(name: &str, scratch: &str, project_file: &str) -> PathBuf {
     let dir = Path::new(env!("CARGO_TARGET_TMPDIR"))
         .join("copies")
@@ -45,14 +45,20 @@ pub fn copy(name: &str, scratch: &str, project_file: &str) -> PathBuf {
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::copy(from, &to).unwrap();
     }
-    let file = to.with_extension("berc.toml");
     if !project_file.is_empty() {
-        std::fs::write(file, project_file).unwrap();
-    } else if file.exists() {
-        // The one that came with its directory
-        std::fs::remove_file(file).unwrap();
+        std::fs::write(to.with_extension("berc.toml"), project_file).unwrap();
     }
     to
+}
+
+/// [`copy`] with this project file, and none at all for an empty text; the design and its project file
+pub fn copy_with(name: &str, scratch: &str, project_file: &str) -> (PathBuf, PathBuf) {
+    let path = copy(name, scratch, project_file);
+    let file = path.with_extension("berc.toml");
+    if project_file.is_empty() && file.exists() {
+        std::fs::remove_file(&file).unwrap();
+    }
+    (path, file)
 }
 
 /// The project file of the design with sensors on a live bus: the state in which its bus check looks at them
