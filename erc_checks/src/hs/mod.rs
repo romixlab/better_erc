@@ -21,6 +21,8 @@ mod hs_hdmi;
 mod hs_lines;
 pub(crate) mod pair_links;
 
+pub(crate) use hs_10::can_swap;
+
 use crate::Ctx;
 use erc_model::{PartClass, PartId};
 

@@ -1,10 +1,12 @@
 //! `MUX-1` Bus signal on a pin named for another signal
 
+use crate::hs::can_swap;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::names::{Interface, Signal, interface_signals, name_signals};
-use erc_model::{Board, NetId, NetKind, PinId};
+use erc_model::{Board, EcadPinType, NetId, NetKind, PartClass, PartId, PinId, TransceiverKind};
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Mux1;
 
@@ -45,114 +47,280 @@ impl Check for Mux1 {
 
     /// Named nets that carry one I2C, SPI, USB or CAN signal by their name: a pin on them whose names (all its
     /// functions and alternates) carry signals of the same interface, none of them the net's, is a finding (`SDA` on
-    /// `I2C1_SCL`, `MISO` on `SPI_MOSI`; `SDI`/`SDO` fit either SPI data net). UART is judged pin against pin: two
-    /// parts' TX pins on one net, or RX pins with no TX and no connector to bring one
+    /// `I2C1_SCL`, `MISO` on `SPI_MOSI`; `SDI`/`SDO` fit either SPI data net). A switch that carries a crossed USB
+    /// pair on ([`passes_crossed`]) is left out. The pairs that a setting of a part can exchange are one warning per
+    /// part. UART is judged pin against pin ([`uart_fault`])
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        let classes = cx.classes();
-        let mut out = Vec::new();
-        for n in (0..b.nets.len()).map(NetId::from_index) {
-            let net = b.net(n);
-            let pins: Vec<PinId> = net_pins(b, n).collect();
-            if matches!(net.kind, NetKind::Named) {
-                let mut by_interface: Vec<(Interface, Signal)> = Vec::new();
-                for s in name_signals(&net.name) {
-                    if s.interface() != Interface::Uart {
-                        by_interface.push((s.interface(), s));
-                    }
-                }
-                let mut wrong = Vec::new();
-                for (interface, signal) in &by_interface {
-                    // A name with two signals of one interface (`SCL_SDA`) says nothing about either
-                    if by_interface.iter().filter(|(i, _)| i == interface).count() > 1 {
-                        continue;
-                    }
-                    for pin in &pins {
-                        let theirs: Vec<Signal> = interface_signals(pin_names(b, *pin))
-                            .into_iter()
-                            .filter(|s| s.interface() == *interface)
-                            .collect();
-                        if !theirs.is_empty() && !theirs.iter().any(|s| signal.fits(*s)) {
-                            let names: Vec<&str> = theirs.iter().map(|s| s.name()).collect();
-                            wrong.push((*pin, format!("{} ({})", shown(b, *pin), names.join("/"))));
-                        }
-                    }
-                }
-                if !wrong.is_empty() {
-                    let signals: Vec<&str> = by_interface.iter().map(|(_, s)| s.name()).collect();
-                    let what: Vec<&str> = wrong.iter().map(|(_, w)| w.as_str()).collect();
-                    out.push(
-                        cx.finding(&META)
-                            .net(n)
-                            .parts(wrong.iter().map(|(p, _)| b.pin(*p).part))
-                            .related_pins(wrong.iter().map(|(p, _)| *p))
-                            .message(format!(
-                                "net {} ({}) lands on {}",
-                                net.name,
-                                signals.join(", "),
-                                what.join(", ")
-                            ))
-                            .fix("swap the connection, or rename the net if the name is the error")
-                            .build(),
-                    );
-                }
-            }
-            // UART, pin against pin: connectors and test points are left out (their names may be from either side)
-            let uart: Vec<(PinId, Signal)> = pins
+        let nets = || (0..b.nets.len()).map(NetId::from_index);
+        let mut nets_wrong: Vec<Misplaced> = nets().filter_map(|n| misplaced(cx, n)).collect();
+        let swaps = take_swappable(cx, &mut nets_wrong);
+        let mut out: Vec<Finding> = nets_wrong.iter().map(|m| wrong_net(cx, m)).collect();
+        out.extend(
+            swaps
                 .iter()
-                .filter(|p| {
-                    let c = classes.get(b.pin(**p).part);
-                    !c.is_connector() && c != erc_model::PartClass::TestPoint
-                })
-                .filter_map(|p| {
-                    let s: Vec<Signal> = interface_signals(pin_names(b, *p))
-                        .into_iter()
-                        .filter(|s| s.interface() == Interface::Uart)
-                        .collect();
-                    (s.len() == 1).then(|| (*p, s[0]))
-                })
-                .collect();
-            let of = |sig: Signal| -> Vec<PinId> {
-                uart.iter()
-                    .filter(|(_, s)| *s == sig)
-                    .map(|(p, _)| *p)
-                    .collect()
-            };
-            let (tx, rx) = (of(Signal::Tx), of(Signal::Rx));
-            let parts = |ps: &[PinId]| {
-                let mut v: Vec<_> = ps.iter().map(|p| b.pin(*p).part).collect();
-                v.sort();
-                v.dedup();
-                v.len()
-            };
-            let connector = pins
-                .iter()
-                .any(|p| classes.get(b.pin(*p).part).is_connector());
-            let problem = if parts(&tx) > 1 {
-                Some((tx.clone(), "TX pins of two parts meet: both drive the line"))
-            } else if tx.is_empty() && parts(&rx) > 1 && !connector {
-                Some((
-                    rx.clone(),
-                    "RX pins meet with no TX: nothing drives the line",
-                ))
-            } else {
-                None
-            };
-            if let Some((ps, why)) = problem {
-                let what: Vec<String> = ps.iter().map(|p| shown(b, *p)).collect();
-                out.push(
-                    cx.finding(&META)
-                        .net(n)
-                        .parts(ps.iter().map(|p| b.pin(*p).part))
-                        .related_pins(ps.iter().copied())
-                        .message(format!("net {}: {why} ({})", net.name, what.join(", ")))
-                        .fix("cross the UART: TX of one part to RX of the other")
-                        .build(),
-                );
-            }
-        }
+                .map(|(part, pins)| undone_by_setting(cx, *part, pins)),
+        );
+        out.extend(nets().filter_map(|n| uart_fault(cx, n)));
         out
     }
+}
+
+/// A pin on a net named for another signal of the interface
+struct Wrong {
+    pin: PinId,
+    signals: Vec<Signal>,
+}
+
+/// A named net with the pins that carry another signal than its own
+struct Misplaced {
+    net: NetId,
+    signals: Vec<Signal>,
+    wrong: Vec<Wrong>,
+}
+
+/// The pins of a named net whose names carry signals of the net's interface, none of them the net's
+fn misplaced(cx: &Ctx, n: NetId) -> Option<Misplaced> {
+    let b = cx.board();
+    let net = b.net(n);
+    if !matches!(net.kind, NetKind::Named) {
+        return None;
+    }
+    let mut signals = name_signals(&net.name);
+    signals.retain(|s| s.interface() != Interface::Uart);
+    let mut wrong = Vec::new();
+    for signal in &signals {
+        let interface = signal.interface();
+        // A name with two signals of one interface (`SCL_SDA`) says nothing about either
+        if signals
+            .iter()
+            .filter(|s| s.interface() == interface)
+            .count()
+            > 1
+        {
+            continue;
+        }
+        for pin in net_pins(b, n) {
+            let theirs: Vec<Signal> = interface_signals(pin_names(b, pin))
+                .into_iter()
+                .filter(|s| s.interface() == interface)
+                .collect();
+            let elsewhere = !theirs.is_empty() && !theirs.iter().any(|s| signal.fits(*s));
+            if elsewhere && !(interface == Interface::Usb && passes_crossed(cx, b.pin(pin).part)) {
+                wrong.push(Wrong {
+                    pin,
+                    signals: theirs,
+                });
+            }
+        }
+    }
+    (!wrong.is_empty()).then_some(Misplaced {
+        net: n,
+        signals,
+        wrong,
+    })
+}
+
+/// The USB data line of a switch's pin: its common pins (`D+`, `D-`) and its channels (`D1+`, `1D-`, `HSD2+`)
+fn switch_line(name: &str) -> Option<Signal> {
+    let plain: String = name.chars().filter(|c| !c.is_ascii_digit()).collect();
+    match plain.trim_start_matches("HS") {
+        "D+" => Some(Signal::UsbDp),
+        "D-" => Some(Signal::UsbDm),
+        _ => None,
+    }
+}
+
+/// Whether an analog switch only passes a crossed USB pair on: the names of the nets on its data pins say the other
+/// line at every pin, on both of its sides. Crossed on one side only, it exchanges the lines
+fn passes_crossed(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    if cx.classes().get(part) != PartClass::AnalogSwitch {
+        return false;
+    }
+    let (mut common, mut channels) = (0, 0);
+    for pin in &b.part(part).pins {
+        let name = &b.pin(*pin).name;
+        let (Some(line), Some(net)) = (switch_line(name), b.pin(*pin).net) else {
+            continue;
+        };
+        let stated: Vec<Signal> = name_signals(&b.net(net).name)
+            .into_iter()
+            .filter(|s| s.interface() == Interface::Usb)
+            .collect();
+        let [stated] = stated[..] else {
+            continue;
+        };
+        if stated == line {
+            return false;
+        }
+        if name.contains(|c: char| c.is_ascii_digit()) {
+            channels += 1;
+        } else {
+            common += 1;
+        }
+    }
+    common >= 2 && channels >= 2
+}
+
+/// Takes out of `nets` the crossed USB pins that a setting of their part exchanges, by part. A part with one line of
+/// a pair crossed and not the other keeps its errors: exchanging the two would not mend it
+fn take_swappable(cx: &Ctx, nets: &mut Vec<Misplaced>) -> BTreeMap<PartId, Vec<(NetId, PinId)>> {
+    let b = cx.board();
+    let swappable = |w: &Wrong| {
+        let usb = matches!(w.signals[..], [Signal::UsbDp | Signal::UsbDm]);
+        usb && can_swap(cx, w.pin)
+    };
+    let mut lines: BTreeMap<PartId, (usize, usize)> = BTreeMap::new();
+    for w in nets.iter().flat_map(|m| &m.wrong).filter(|w| swappable(w)) {
+        let (dp, dm) = lines.entry(b.pin(w.pin).part).or_default();
+        if w.signals[..] == [Signal::UsbDp] {
+            *dp += 1;
+        } else {
+            *dm += 1;
+        }
+    }
+    lines.retain(|_, (dp, dm)| dp == dm);
+    let mut out: BTreeMap<PartId, Vec<(NetId, PinId)>> = BTreeMap::new();
+    for m in nets.iter_mut() {
+        let net = m.net;
+        m.wrong.retain(|w| {
+            let part = b.pin(w.pin).part;
+            let taken = lines.contains_key(&part) && swappable(w);
+            if taken {
+                out.entry(part).or_default().push((net, w.pin));
+            }
+            !taken
+        });
+    }
+    nets.retain(|m| !m.wrong.is_empty());
+    out
+}
+
+/// The finding of a net that lands on pins named for another signal
+fn wrong_net(cx: &Ctx, m: &Misplaced) -> Finding {
+    let b = cx.board();
+    let signals: Vec<&str> = m.signals.iter().map(|s| s.name()).collect();
+    let what: Vec<String> = m
+        .wrong
+        .iter()
+        .map(|w| {
+            let names: Vec<&str> = w.signals.iter().map(|s| s.name()).collect();
+            format!("{} ({})", shown(b, w.pin), names.join("/"))
+        })
+        .collect();
+    cx.finding(&META)
+        .net(m.net)
+        .parts(m.wrong.iter().map(|w| b.pin(w.pin).part))
+        .related_pins(m.wrong.iter().map(|w| w.pin))
+        .message(format!(
+            "net {} ({}) lands on {}",
+            b.net(m.net).name,
+            signals.join(", "),
+            what.join(", ")
+        ))
+        .fix("swap the connection, or rename the net if the name is the error")
+        .build()
+}
+
+/// The warning of a part whose crossed USB pairs its own setting can exchange
+fn undone_by_setting(cx: &Ctx, part: PartId, pins: &[(NetId, PinId)]) -> Finding {
+    let b = cx.board();
+    let what: Vec<String> = pins
+        .iter()
+        .map(|(net, pin)| format!("{} on {}", shown(b, *pin), b.net(*net).name))
+        .collect();
+    cx.finding(&META)
+        .part(part)
+        .nets(pins.iter().map(|(net, _)| *net))
+        .related_pins(pins.iter().map(|(_, pin)| *pin))
+        .severity(Severity::Warning)
+        .message(format!(
+            "{} has D+ and D- crossed ({}): a setting of the part exchanges them, and until it is made the link does not work",
+            b.part(part).designator,
+            what.join(", ")
+        ))
+        .fix("swap the pair, or make the setting and note it on the sheet")
+        .build()
+}
+
+/// What a UART pin does on its net: `Tx` drives it, `Rx` listens. A CAN or LIN transceiver and an Ethernet PHY name
+/// their pins from the controller's side (`TXD` is an input), and so does any other part without firmware whose pin
+/// type contradicts the pin's name
+fn uart_signal(cx: &Ctx, pin: PinId) -> Option<Signal> {
+    let b = cx.board();
+    let p = b.pin(pin);
+    let class = cx.classes().get(p.part);
+    let signals: Vec<Signal> = interface_signals(pin_names(b, pin))
+        .into_iter()
+        .filter(|s| s.interface() == Interface::Uart)
+        .collect();
+    let [signal] = signals[..] else {
+        return None;
+    };
+    let by_kind = matches!(
+        class,
+        PartClass::Transceiver {
+            kind: Some(TransceiverKind::Can | TransceiverKind::Lin | TransceiverKind::EthPhy)
+        }
+    );
+    let by_type = !class.is_programmable()
+        && matches!(
+            (signal, p.etype.get()),
+            (Signal::Tx, Some(EcadPinType::Input))
+                | (
+                    Signal::Rx,
+                    Some(EcadPinType::Output | EcadPinType::TriState | EcadPinType::OpenCollector)
+                )
+        );
+    Some(match signal {
+        Signal::Tx if by_kind || by_type => Signal::Rx,
+        Signal::Rx if by_kind || by_type => Signal::Tx,
+        other => other,
+    })
+}
+
+/// Outputs of two parts on one net, or inputs of two parts with no output and no connector to bring one.
+/// Connectors and test points are not judged: their names may be from either side
+fn uart_fault(cx: &Ctx, n: NetId) -> Option<Finding> {
+    let b = cx.board();
+    let class = |pin: PinId| cx.classes().get(b.pin(pin).part);
+    let pins: Vec<PinId> = net_pins(b, n).collect();
+    let uart: Vec<(PinId, Signal)> = pins
+        .iter()
+        .filter(|p| !class(**p).is_connector() && class(**p) != PartClass::TestPoint)
+        .filter_map(|p| Some((*p, uart_signal(cx, *p)?)))
+        .collect();
+    let of = |sig: Signal| -> Vec<PinId> {
+        uart.iter()
+            .filter(|(_, s)| *s == sig)
+            .map(|(p, _)| *p)
+            .collect()
+    };
+    let parts = |ps: &[PinId]| {
+        ps.iter()
+            .map(|p| b.pin(*p).part)
+            .collect::<BTreeSet<_>>()
+            .len()
+    };
+    let (tx, rx) = (of(Signal::Tx), of(Signal::Rx));
+    let (ps, why) = if parts(&tx) > 1 {
+        (tx, "outputs of two parts meet: both drive the line")
+    } else if tx.is_empty() && parts(&rx) > 1 && !pins.iter().any(|p| class(*p).is_connector()) {
+        (rx, "inputs meet with no output: nothing drives the line")
+    } else {
+        return None;
+    };
+    let what: Vec<String> = ps.iter().map(|p| shown(b, *p)).collect();
+    Some(
+        cx.finding(&META)
+            .net(n)
+            .parts(ps.iter().map(|p| b.pin(*p).part))
+            .related_pins(ps.iter().copied())
+            .message(format!("net {}: {why} ({})", b.net(n).name, what.join(", ")))
+            .fix("join an output to an input: TX to RX between UARTs, TXD to TXD at a CAN transceiver or Ethernet PHY")
+            .build(),
+    )
 }
 
 inventory::submit!(Registered(&Mux1));
@@ -174,5 +342,48 @@ mod tests {
                 "MUX-1:net /UART_TX|part U1|part U4"
             ]
         );
+    }
+
+    #[test]
+    fn pins_named_from_the_other_side() {
+        // Quiet: the CAN transceiver U2 (TXD is its input), the PHY U3 and the switch U7, crossed on both sides. The
+        // CAN transceiver U5 is crossed. U6 is a hub whose setting exchanges its pair. U8 is crossed on one side
+        assert_eq!(
+            crate::testing::fingerprints(&super::Mux1, "mux-1_transceivers_and_hubs"),
+            [
+                "MUX-1:net /CAN_B_RX|part U4|part U5",
+                "MUX-1:net /CAN_B_TX|part U4|part U5",
+                "MUX-1:net /USB_A_DM|net /USB_A_DP|part U6",
+                "MUX-1:net /USB_B_DM|part U8",
+                "MUX-1:net /USB_B_DP|part U8"
+            ]
+        );
+    }
+
+    #[test]
+    fn a_pair_a_setting_exchanges_is_a_warning() {
+        let report = crate::testing::report_with(
+            &super::Mux1,
+            "mux-1_transceivers_and_hubs",
+            &crate::RunOptions::default(),
+        );
+        let warnings: Vec<&str> = report
+            .findings
+            .iter()
+            .filter(|f| f.severity() == crate::meta::Severity::Warning)
+            .map(|f| f.message.as_str())
+            .collect();
+        assert_eq!(warnings.len(), 1, "{warnings:?}");
+        assert!(warnings[0].starts_with("U6 "), "{warnings:?}");
+    }
+
+    #[test]
+    fn switch_pin_names() {
+        use erc_analysis::names::Signal;
+        for name in ["D+", "D1+", "1D+", "HSD2+"] {
+            assert_eq!(super::switch_line(name), Some(Signal::UsbDp), "{name}");
+        }
+        assert_eq!(super::switch_line("D2-"), Some(Signal::UsbDm));
+        assert_eq!(super::switch_line("S"), None);
     }
 }
