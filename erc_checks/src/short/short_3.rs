@@ -136,17 +136,20 @@ fn momentary(cx: &Ctx, part: PartId) -> bool {
         && !closed_at_rest(&described(cx, part))
 }
 
+/// `text` holds one field per `;`: words of two fields make no phrase (`SW_Push`, `Push button`)
 fn closed_at_rest(text: &str) -> bool {
-    let words: Vec<&str> = text
-        .split(|c: char| !c.is_ascii_alphanumeric())
-        .filter(|w| !w.is_empty())
-        .collect();
-    let text = format!(" {} ", words.join(" "))
-        .replace(" non latching ", " ")
-        .replace(" non locking ", " ");
-    CLOSED_AT_REST
-        .iter()
-        .any(|phrase| text.contains(&format!(" {phrase} ")))
+    text.split(';').any(|field| {
+        let words: Vec<&str> = field
+            .split(|c: char| !c.is_ascii_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .collect();
+        let field = format!(" {} ", words.join(" "))
+            .replace(" non latching ", " ")
+            .replace(" non locking ", " ");
+        CLOSED_AT_REST
+            .iter()
+            .any(|phrase| field.contains(&format!(" {phrase} ")))
+    })
 }
 
 /// Whether the rails `r` and `s`, each one link away from `common`, are two supplies: their stated voltages differ,
@@ -234,7 +237,10 @@ mod tests {
                 "SHORT-3:net /NRST|net GND|part C1|part SW1",
             ]
         );
-        for text in ["sw_push push button, normally-open", "non-latching button"] {
+        for text in [
+            "non-latching button",
+            "sw_push ; push button, normally-open",
+        ] {
             assert!(!super::closed_at_rest(text), "{text}");
         }
         for text in ["sw_push_open", "sw_push_lock", "push button (nc)"] {
