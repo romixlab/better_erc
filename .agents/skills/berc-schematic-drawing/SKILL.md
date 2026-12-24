@@ -1,6 +1,6 @@
 ---
 name: berc-schematic-drawing
-description: Use when drawing, editing or tidying a KiCad schematic sheet to better_erc's style, fixing DRAW or WIRE findings, or moving overlapping symbol fields with `berc place-fields`.
+description: Use when drawing, editing or tidying a KiCad schematic sheet to better_erc's style, fixing DRAW or WIRE findings, moving overlapping symbol fields with `berc place-fields`, or rearranging a sheet's blocks so labels become wires and buses with `berc arrange`.
 ---
 # Drawing schematics the better_erc way
 
@@ -72,8 +72,18 @@ Only moves fields that overlap something, crowd neighbour, sit more than `drawin
 
 Hides only rating at its board default (`DEFAULT_R_PACKAGE`, `DEFAULT_R_POWER`, `DEFAULT_C_PACKAGE`, `DEFAULT_C_DIELECTRIC`, `DEFAULT_C_VOLTAGE` text variables). `drawing.fields.hide_defaults = "always"` hides every default rating first. Field style settings (`pitch` 2 mm, `body_gap` 0.635 mm, `step` 0.25 mm, `ends_raise` 1.27 mm) in `docs/place-fields.md`.
 
+## Rearrange a sheet: berc arrange
+
+```sh
+berc arrange hw/board                               # per sheet: blocks, nets between them, joins by label drawn -> proposed
+berc arrange hw/board --sheet mcu --svg mcu.svg     # preview of the proposal to redraw from
+berc arrange hw/board --format json --set drawing.arrange.starts=16
+```
+
+Read-only: proposes placement, never writes design. DRAW-39 and DRAW-58 report from same proposal, so redraw by it to clear them. Blocks = ICs and parts with more than 4 drawn pins, connectors, sheet symbols, wired groups of more than 3 parts. Rails and grounds never count; nets to more than `drawing.arrange.places_max` (4) places keep labels. Related names (index stem, shared prefix or suffix, one SPI/I2C/UART/SWD/JTAG interface) of at least `drawing.arrange.bus_members` (3) nets become bus. Details: `docs/arrange.md`.
+
 ## Where to read more
 
 - `docs/drawing-guide.md`: every rule, colour set that passes DRAW-42, note box geometry, routing weights
 - `docs/checks/draw/index.md`: every `drawing.*` setting with default
-- `docs/place-fields.md`, `docs/kicad-tips.md`
+- `docs/place-fields.md`, `docs/arrange.md`, `docs/kicad-tips.md`
