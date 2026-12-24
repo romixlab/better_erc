@@ -1,5 +1,6 @@
 //! `BOM-23` Order codes of one part that name different parts
 
+use super::written_value::names_code;
 use crate::component::{self, SAME_REL};
 use crate::meta::*;
 use crate::package_pins::PackagePins;
@@ -231,7 +232,8 @@ impl Check for Bom23 {
     }
 
     /// Every fitted part with two order codes or more: what the part database and the parts snapshot say they are,
-    /// compared with each other. One finding for all parts with the same codes.
+    /// compared with each other. One finding for all parts with the same codes. A part whose Value names each of its
+    /// order codes is left out: the text says which code goes where, so the difference is meant.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut by_codes: BTreeMap<Vec<PartKey>, Vec<PartId>> = BTreeMap::new();
         for p in cx.view().fitted_components() {
@@ -240,6 +242,10 @@ impl Check for Bom23 {
                 if !codes.iter().any(|c| c.mpn == e.mpn) {
                     codes.push(e.key());
                 }
+            }
+            let value = cx.view().value_text(p).unwrap_or_default();
+            if codes.iter().all(|c| names_code(value, &c.mpn)) {
+                continue;
             }
             if codes.len() > 1 {
                 by_codes.entry(codes).or_default().push(p);
@@ -306,7 +312,7 @@ mod tests {
 
     // U1: a 3.3 V and a 1.8 V regulator. U2: gains of 20 and 50. D1, D2: zeners of 5.6 V and 3.6 V. D3: TVS diodes for
     // 58 V and 36 V. U5: five and six leads. U7: `SOIC-8` and `10-MSOP`. Right: U3 (two order codes of one 3.3 V output), D4 (5.6 V by two codes),
-    // U4 (one order code), U6 (one code the data does not know).
+    // U4 (one order code), U6 (one code the data does not know), D5 (the TVS diodes of D3, both named in the Value).
     #[test]
     fn codes_of_different_parts() {
         let found = fingerprints_with(&Bom23, SCH, &with_lock(SCH));
