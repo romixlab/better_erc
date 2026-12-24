@@ -41,7 +41,23 @@ fn the_pointer_on_a_part_lights_and_names_it_without_drawing_the_sheet_again() {
     let corner = canvas(&h, SHEET).left_bottom() + vec2(3.0, -3.0);
     rest(&mut h, corner);
     assert!(!says(&h, "R501"), "{:?}", texts(&h));
+    let lit = h.state().session().focus().hover;
+    assert!(lit.is_empty(), "{lit:?}");
     assert_eq!(drawn(&mut h, "sheet"), sheet);
+}
+
+#[test]
+fn a_drag_closes_the_tooltip() {
+    let mut h = page(schematic(PARTS));
+    let at = place(&h, SHEET, (ItemKind::Body, "R501"));
+    rest(&mut h, at);
+    assert!(says(&h, "R501"), "{:?}", texts(&h));
+    h.drag_at(at);
+    // The sheet moves along, so the pointer stays on the part
+    rest(&mut h, at + vec2(0.0, 40.0));
+    let on = place(&h, SHEET, (ItemKind::Body, "R501"));
+    assert!(on.distance(at + vec2(0.0, 40.0)) < 2.0, "{on:?}");
+    assert!(!says(&h, "R501"), "{:?}", texts(&h));
 }
 
 #[test]
