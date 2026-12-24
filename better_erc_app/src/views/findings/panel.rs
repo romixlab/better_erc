@@ -347,12 +347,12 @@ mod tests {
         let groups = Groups::of(&findings("i2c-11_device_off_on_live_bus"));
         let severities = [
             (Severity::Error, 3),
-            (Severity::Warning, 10),
+            (Severity::Warning, 16),
             (Severity::Suggestion, 138),
         ];
         assert_eq!(groups.severities, BTreeMap::from(severities));
         for (check, expected) in [
-            ("BOM-14", 1),
+            ("BOM-14", 7),
             ("DBG-18", 2),
             ("DEC-1", 3),
             ("I2C-5", 1),
@@ -362,7 +362,7 @@ mod tests {
         ] {
             assert_eq!(count(&groups, check), Some(expected), "{check}");
         }
-        assert_eq!(groups.checks.iter().map(|c| c.count).sum::<usize>(), 151);
+        assert_eq!(groups.checks.iter().map(|c| c.count).sum::<usize>(), 157);
         // All four stand under the two DBG-18
         assert_eq!(count(&groups, "TEST-5"), None);
         let place = |id: &str| groups.checks.iter().position(|c| c.id == id);

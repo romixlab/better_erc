@@ -18,7 +18,7 @@
 
 **Example.** A capacitor placed from a generic `C` symbol, footprint set, value never typed.
 
-**How to check.** A component (not a power symbol) whose Value field is empty in the variant checked (`erc_checks/src/bom/bom_9.rs`); `DNP` and `DNM` as values are accepted. A symbol excluded from the BOM (`in_bom no`, such as a `VHRD_Graphic:DOC_LINK` documentation link with value `~`) is not a part to buy and is skipped; a fitted or DNP part still in the BOM is not. A part with an order code can be bought, so it is no error: a warning for a resistor, capacitor or inductor, whose value other checks need, and a suggestion for the rest, one finding per order code.
+**How to check.** A component (not a power symbol) whose Value field is empty in the variant checked (`erc_checks/src/bom/bom_9.rs`); `DNP` and `DNM` as values are accepted. A symbol excluded from the BOM (`in_bom no`, such as a `VHRD_Graphic:DOC_LINK` documentation link with value `~`) is not a part to buy and is skipped; a fitted or DNP part still in the BOM is not. A part with an order code can be bought, so it is no error: a warning for a resistor, capacitor or inductor, whose value other checks need, and a suggestion for the rest, one finding per order code. A placeholder as the order code (`TBD`) does not count.
 
 **Fix.** Fill in the value (and the MPN, `BOM-14`).
 

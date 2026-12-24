@@ -23,7 +23,7 @@ static META: CheckMeta = CheckMeta {
         name: "most",
         default: 0.5,
         unit: "ratio",
-        doc: "when more than this share of the parts to buy has no MPN, that is one finding for the board",
+        doc: "when more than this share of the passives to buy has no MPN, those are one finding for the board",
         choices: &[],
     }],
 };
@@ -41,13 +41,61 @@ pub(super) fn never_bought(cx: &Ctx, part: PartId) -> bool {
             .is_some_and(is_tag_connect)
 }
 
+/// Resistors, capacitors, inductors, ferrite beads and thermistors: another part of the same value may do, and a board
+/// whose passives have no MPN on purpose is common. Any other part without an MPN is a finding of its own.
+fn passive(class: PartClass) -> bool {
+    class.is_resistor()
+        || class.is_capacitor()
+        || class.is_thermistor()
+        || matches!(class, PartClass::Inductor | PartClass::FerriteBead)
+}
+
+/// The one finding for a board whose passives have mostly no MPN: `missing` of `bought`, by class and value
+fn most_passives(
+    cx: &Ctx,
+    missing: &BTreeMap<(String, &str), Vec<PartId>>,
+    bought: usize,
+) -> Finding {
+    let count: usize = missing.values().map(Vec::len).sum();
+    let kinds: Vec<String> = missing
+        .iter()
+        .map(|((class, value), parts)| {
+            let kind = format!("{class} {value}");
+            format!(
+                "{}: {}",
+                kind.trim_end(),
+                designators(cx, parts.iter().copied())
+            )
+        })
+        .collect();
+    let who = if count == bought {
+        format!("no passive has an MPN: {count} parts in the BOM")
+    } else {
+        format!("{count} of {bought} passives in the BOM have no MPN and")
+    };
+    cx.finding(&META)
+        .subject(Subject::Board(cx.board_id))
+        .related_parts(missing.values().flatten().copied())
+        .message(format!(
+            "{who} leave the choice to the assembler ({})",
+            kinds.join("; ")
+        ))
+        .fact(
+            "most",
+            cx.param(&META, "most"),
+            cx.param_source(&META, "most"),
+        )
+        .fix("add an MPN field (`MPN`, `Mpn1`) to the parts, with alternates")
+        .build()
+}
+
 impl Check for Bom14 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
-    /// Fitted parts in the BOM without an MPN, one finding per value of a class; when more than `most` of the parts
-    /// have none, one finding for the board
+    /// Fitted parts in the BOM without an MPN, one finding per value of a class; when more than `most` of the
+    /// passives have none, those are one finding for the board
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let view = cx.view();
         let classes = cx.classes();
@@ -56,6 +104,7 @@ impl Check for Bom14 {
             .filter(|p| view.in_bom(*p) && !never_bought(cx, *p))
             .collect();
         let mut missing: BTreeMap<(String, &str), Vec<PartId>> = BTreeMap::new();
+        let mut passives: BTreeMap<(String, &str), Vec<PartId>> = BTreeMap::new();
         for &p in bought.iter().filter(|p| mpns(view, **p).is_empty()) {
             let class = classes.get(p);
             // The value of a connector is its label (`+3V3 in`), not what to buy
@@ -64,60 +113,34 @@ impl Check for Bom14 {
             } else {
                 view.value_text(p).unwrap_or("").trim()
             };
-            missing
-                .entry((class.describe(), value))
-                .or_default()
-                .push(p);
-        }
-        let count: usize = missing.values().map(Vec::len).sum();
-        if count > 1 && count as f64 > cx.param(&META, "most") * bought.len() as f64 {
-            let kinds: Vec<String> = missing
-                .iter()
-                .map(|((class, value), parts)| {
-                    let kind = format!("{class} {value}");
-                    format!(
-                        "{}: {}",
-                        kind.trim_end(),
-                        designators(cx, parts.iter().copied())
-                    )
-                })
-                .collect();
-            let who = if count == bought.len() {
-                format!("no part has an MPN: {count} parts in the BOM")
+            let kinds = if passive(class) {
+                &mut passives
             } else {
-                format!(
-                    "{count} of {} parts in the BOM have no MPN and",
-                    bought.len()
-                )
+                &mut missing
             };
-            return vec![
-                cx.finding(&META)
-                    .subject(Subject::Board(cx.board_id))
-                    .related_parts(missing.values().flatten().copied())
-                    .message(format!(
-                        "{who} leave the choice to the assembler ({})",
-                        kinds.join("; ")
-                    ))
-                    .fact("most", cx.param(&META, "most"), cx.param_source(&META, "most"))
-                    .fix("add an MPN field (`MPN`, `Mpn1`) to the parts, with alternates for passives")
-                    .build(),
-            ];
+            kinds.entry((class.describe(), value)).or_default().push(p);
         }
-        missing
-            .into_iter()
-            .map(|((class, value), parts)| {
-                let refs = designators(cx, parts.iter().copied());
-                let are = if parts.len() > 1 { "are" } else { "is" };
-                cx.finding(&META)
-                    .parts(parts)
-                    .message(format!(
-                        "{refs} ({}) {are} fitted without an MPN",
-                        format!("{class} {value}").trim_end()
-                    ))
-                    .fix("fill in the MPN, with alternates for passives")
-                    .build()
-            })
-            .collect()
+        let without: usize = passives.values().map(Vec::len).sum();
+        let of = bought.iter().filter(|p| passive(classes.get(**p))).count();
+        let mut out = Vec::new();
+        if without > 1 && without as f64 > cx.param(&META, "most") * of as f64 {
+            out.push(most_passives(cx, &passives, of));
+        } else {
+            missing.append(&mut passives);
+        }
+        out.extend(missing.into_iter().map(|((class, value), parts)| {
+            let refs = designators(cx, parts.iter().copied());
+            let are = if parts.len() > 1 { "are" } else { "is" };
+            cx.finding(&META)
+                .parts(parts)
+                .message(format!(
+                    "{refs} ({}) {are} fitted without an MPN",
+                    format!("{class} {value}").trim_end()
+                ))
+                .fix("fill in the MPN, with alternates for passives")
+                .build()
+        }));
+        out
     }
 }
 
@@ -143,21 +166,29 @@ mod tests {
         );
     }
 
-    /// Three of four parts have none: one finding, which names each of them
+    /// Three of four passives have none: one finding, which names each of them. The IC U1 is a finding of its own.
     #[test]
-    fn most_parts_are_one_finding() {
+    fn most_passives_are_one_finding() {
         let report = crate::testing::report_with(
             &super::Bom14,
             "bom-14_most",
             &crate::RunOptions::default(),
         );
-        let [finding] = report.findings.as_slice() else {
-            panic!("one finding, not {}", report.findings.len());
-        };
-        assert_eq!(finding.fingerprint, "BOM-14:board bom-14_most");
+        let mut found: Vec<&str> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint.as_str())
+            .collect();
+        found.sort_unstable();
+        assert_eq!(found, ["BOM-14:board bom-14_most", "BOM-14:part U1"]);
+        let board = report
+            .findings
+            .iter()
+            .find(|f| f.fingerprint == "BOM-14:board bom-14_most")
+            .expect("found above");
         assert_eq!(
-            finding.message,
-            "3 of 4 parts in the BOM have no MPN and leave the choice to the assembler (capacitor 100n: C1; \
+            board.message,
+            "3 of 4 passives in the BOM have no MPN and leave the choice to the assembler (capacitor 100n: C1; \
              resistor 10k: R1 and R2)"
         );
     }

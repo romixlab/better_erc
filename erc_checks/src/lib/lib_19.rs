@@ -10,8 +10,7 @@ const STRICT: Param = Param {
     name: "strict",
     default: 0.0,
     unit: "",
-    doc: "1: also report hidden pins grouped with a visible pin of the same meaning, and hidden no-connect and \
-          reserved pins",
+    doc: "1: also report hidden pins grouped with a visible pin of the same meaning, and hidden no-connect pins",
     choices: &[],
 };
 
@@ -46,21 +45,20 @@ fn same_meaning(hidden: &str, visible: &str) -> bool {
     hidden.eq_ignore_ascii_case(visible) || pad_name(hidden)
 }
 
-/// A name that says the pin is to be left open: not connected inside the part, or reserved by its maker
+/// A name that says the pin is to be left open. `RESERVED` does not: such a pin may have to be tied to ground or a
+/// supply, which the sheet must show.
 fn open_name(name: &str) -> bool {
     let stem = name.trim_end_matches(|c: char| c.is_ascii_digit() || c == '_');
-    [
-        "NC", "N.C.", "N/C", "NIC", "DNC", "DNU", "RESERVED", "RSVD", "RSV",
-    ]
-    .iter()
-    .any(|n| stem.eq_ignore_ascii_case(n))
+    ["NC", "N.C.", "N/C", "NIC", "DNC", "DNU"]
+        .iter()
+        .any(|n| stem.eq_ignore_ascii_case(n))
 }
 
 /// How a hidden pin sits
 enum Hidden {
     /// Under a visible pin of the same meaning on its net: allowed, reported only when strict
     Grouped(PinId),
-    /// A no-connect or reserved pin on no net: allowed, reported only when strict
+    /// A no-connect pin on no net: allowed, reported only when strict
     NoConnect,
     /// On a net with visible pins of the part, none of the same meaning
     Mixed(Vec<PinId>),
@@ -182,8 +180,8 @@ mod tests {
 
     // U1: GND pins and the pad hidden under one visible GND pin. U2: an N.C. pin (the TPD6S300A's 16 / 17, the
     // TPD8S300A's D4 / D3) hidden under GND. U3: a hidden power input VCC alone, joining VCC by name. U4: a hidden
-    // no-connect pin. U5: on no net, an NC pin typed passive, a RESERVED pin, and a hidden reference output, which the
-    // sheet must show.
+    // no-connect pin. U5: on no net, an NC pin typed passive, and a RESERVED pin and a hidden reference output, which
+    // the sheet must show.
     const SCHEMATIC: &str = "lib-19_hidden_pins";
 
     #[test]
@@ -193,6 +191,7 @@ mod tests {
             [
                 "LIB-19:net VCC|part U3|pin U3.5",
                 "LIB-19:part U2|pin U2.1|pin U2.3",
+                "LIB-19:part U5|pin U5.7",
                 "LIB-19:part U5|pin U5.8",
             ]
         );

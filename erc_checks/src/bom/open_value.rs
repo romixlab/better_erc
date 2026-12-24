@@ -1,7 +1,7 @@
 //! The placeholder values of a board, in the groups that `BOM-5` and `BOM-6` report: both make the same groups, so a
 //! finding of one folds into the other's
 
-use super::mpns;
+use super::order_codes;
 use crate::Ctx;
 use crate::meta::Severity;
 use crate::placeholder::placeholder;
@@ -26,7 +26,7 @@ impl Use {
     fn of(cx: &Ctx, part: PartId) -> Self {
         let board = cx.board();
         if cx.fitted(part) {
-            return if mpns(cx.view(), part).is_empty() {
+            return if order_codes(cx.view(), part).is_empty() {
                 Self::Unknown
             } else {
                 Self::Ordered
