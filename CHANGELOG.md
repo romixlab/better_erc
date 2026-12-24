@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `VIEW-5`: The panel of the Nets page starts with *All*, which counts every net and clears the page's filter.
+
 ## [0.22.2] - 2026-12-24
 
 ### Fixed

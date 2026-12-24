@@ -2,9 +2,10 @@
 
 use crate::support::{app, copy, nets_view, no_views, options, schematic, settle};
 use better_erc_app::BetterErcApp;
+use egui::accesskit::Toggled;
 use egui::{Key, Modifiers};
 use egui_kittest::Harness;
-use egui_kittest::kittest::Queryable;
+use egui_kittest::kittest::{NodeT, Queryable};
 use std::path::PathBuf;
 
 const DESIGN: &str = "i2c-11_device_off_on_live_bus";
@@ -106,6 +107,24 @@ fn a_second_click_on_a_group_shows_every_net() {
     h.get_by_label("1 of 5");
     group(&mut h, "One pin");
     h.get_by_label("5 of 5");
+}
+
+#[test]
+fn a_click_on_all_clears_the_filter_and_a_second_one_does_nothing() {
+    let is_current = |h: &Harness<'static, BetterErcApp>| {
+        let toggled = h.get_by_label("All").accesskit_node().toggled();
+        toggled == Some(Toggled::True)
+    };
+    let mut h = with_panel(schematic(FEW));
+    assert!(is_current(&h));
+    group(&mut h, "One pin");
+    h.get_by_label("1 of 5");
+    assert!(!is_current(&h));
+    for _ in 0..2 {
+        group(&mut h, "All");
+        h.get_by_label("5 of 5");
+        assert!(is_current(&h));
+    }
 }
 
 #[test]
