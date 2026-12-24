@@ -8,30 +8,30 @@ use better_erc::workspace::{Circuit, Item, ItemRef, Selection, Snapshot};
 
 /// A way for power to get where it should not
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Backfeed {
+pub(in crate::views) struct Backfeed {
     /// The rail that feeds
-    pub(super) from: Option<At>,
+    pub(in crate::views) from: Option<At>,
     /// The part it goes through
-    pub(super) via: Option<Named>,
+    pub(in crate::views) via: Option<Named>,
     /// What is fed; empty when the finding does not say, and then [`Self::about`] gets the sign
-    pub(super) to: Vec<Fed>,
+    pub(in crate::views) to: Vec<Fed>,
     /// Whether it is known which end feeds the other
-    pub(super) is_directed: bool,
+    pub(in crate::views) is_directed: bool,
     /// What the finding is about
-    pub(super) about: Vec<ItemRef>,
+    pub(in crate::views) about: Vec<ItemRef>,
     /// `BKF-4`
-    pub(super) check: String,
-    pub(super) message: String,
+    pub(in crate::views) check: String,
+    pub(in crate::views) message: String,
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) enum Fed {
+pub(in crate::views) enum Fed {
     Rail(At),
     Part(Named),
 }
 
 /// The backfeed findings of the selected boards; none when the checks could not run
-pub(super) fn findings(on: &Selection) -> Vec<FindingRow> {
+pub(in crate::views) fn findings(on: &Selection) -> Vec<FindingRow> {
     let filter = FindingFilter {
         checks: vec!["BKF".to_owned()],
         ..FindingFilter::default()
@@ -41,7 +41,7 @@ pub(super) fn findings(on: &Selection) -> Vec<FindingRow> {
 }
 
 /// The paths of the findings on one circuit
-pub(super) fn paths(
+pub(in crate::views) fn paths(
     map: &PowerMap,
     circuit: &Circuit,
     snapshot: &Snapshot,

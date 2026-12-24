@@ -22,110 +22,115 @@ impl Query for PowerQuery {
 
     fn run(&self, on: &Selection) -> Vec<PowerMap> {
         let findings = backfeed::findings(on);
-        on.power()
-            .into_iter()
-            .filter_map(|graph| {
-                let mut projects = on.projects.iter();
-                let selected = projects.find(|s| s.snapshot.project == graph.project)?;
-                let snapshot = &selected.snapshot;
-                let first = graph.rails.first().map(|r| &r.net.item);
-                let first = first.or(graph.converters.first().map(|c| &c.part.item))?;
-                let circuit = snapshot.circuit(snapshot.board_of(first)?)?;
-                let maker = Maker {
-                    snapshot,
-                    circuit,
-                    graph: &graph,
-                };
-                let mut map = maker.map();
-                map.backfeeds = backfeed::paths(&map, circuit, snapshot, &findings);
-                Some(map)
-            })
-            .collect()
+        let maps = maps(on).into_iter().map(|(mut map, circuit, snapshot)| {
+            map.backfeeds = backfeed::paths(&map, circuit, snapshot, &findings);
+            map
+        });
+        maps.collect()
     }
 }
 
+/// The supplies of each selected circuit, without their backfeeds
+pub(in crate::views) fn maps(on: &Selection) -> Vec<(PowerMap, &Circuit, &Snapshot)> {
+    let maps = on.power().into_iter().filter_map(|graph| {
+        let mut projects = on.projects.iter();
+        let selected = projects.find(|s| s.snapshot.project == graph.project)?;
+        let snapshot = &*selected.snapshot;
+        let first = graph.rails.first().map(|r| &r.net.item);
+        let first = first.or(graph.converters.first().map(|c| &c.part.item))?;
+        let circuit = snapshot.circuit(snapshot.board_of(first)?)?;
+        let maker = Maker {
+            snapshot,
+            circuit,
+            graph: &graph,
+        };
+        Some((maker.map(), circuit, snapshot))
+    });
+    maps.collect()
+}
+
 /// A rail at one of its places: its index in [`PowerMap::rails`], and that of the place
-pub(super) type At = (usize, usize);
+pub(in crate::views) type At = (usize, usize);
 
 /// The supplies of one circuit, ready to draw
 #[derive(Clone, Debug, PartialEq)]
 pub struct PowerMap {
-    pub(super) project: ProjectName,
-    pub(super) name: String,
+    pub(in crate::views) project: ProjectName,
+    pub(in crate::views) name: String,
     /// The state shown; `None`: everything on
-    pub(super) state: Option<String>,
-    pub(super) states: Vec<StateRow>,
+    pub(in crate::views) state: Option<String>,
+    pub(in crate::views) states: Vec<StateRow>,
     /// The boards with a rail on them
-    pub(super) boards: Vec<Named>,
-    pub(super) sources: Vec<Source>,
-    pub(super) parts: Vec<Part>,
-    pub(super) rails: Vec<Rail>,
-    pub(super) backfeeds: Vec<Backfeed>,
+    pub(in crate::views) boards: Vec<Named>,
+    pub(in crate::views) sources: Vec<Source>,
+    pub(in crate::views) parts: Vec<Part>,
+    pub(in crate::views) rails: Vec<Rail>,
+    pub(in crate::views) backfeeds: Vec<Backfeed>,
 }
 
 /// A power state, and the rails it takes away
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(super) struct StateRow {
-    pub(super) name: String,
-    pub(super) off: Vec<String>,
+pub(in crate::views) struct StateRow {
+    pub(in crate::views) name: String,
+    pub(in crate::views) off: Vec<String>,
 }
 
 /// A connector or battery that brings power
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Source {
-    pub(super) part: Named,
-    pub(super) kind: SourceKind,
-    pub(super) value: Option<String>,
-    pub(super) wires: Vec<(At, Switch)>,
+pub(in crate::views) struct Source {
+    pub(in crate::views) part: Named,
+    pub(in crate::views) kind: SourceKind,
+    pub(in crate::views) value: Option<String>,
+    pub(in crate::views) wires: Vec<(At, Switch)>,
 }
 
 /// A part between two rails
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Part {
-    pub(super) part: Named,
+pub(in crate::views) struct Part {
+    pub(in crate::views) part: Named,
     /// `buck`, `diode`
-    pub(super) kind: String,
-    pub(super) value: Option<String>,
+    pub(in crate::views) kind: String,
+    pub(in crate::views) value: Option<String>,
     /// Makes one voltage from another: it shows both
-    pub(super) is_converter: bool,
-    pub(super) inputs: Vec<At>,
-    pub(super) outputs: Vec<Output>,
-    pub(super) enables: Vec<Enable>,
+    pub(in crate::views) is_converter: bool,
+    pub(in crate::views) inputs: Vec<At>,
+    pub(in crate::views) outputs: Vec<Output>,
+    pub(in crate::views) enables: Vec<Enable>,
 }
 
 /// A wire from a part to the rail it feeds
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Output {
-    pub(super) from: At,
-    pub(super) to: At,
+pub(in crate::views) struct Output {
+    pub(in crate::views) from: At,
+    pub(in crate::views) to: At,
     /// Passes power either way
-    pub(super) is_two_way: bool,
+    pub(in crate::views) is_two_way: bool,
     /// `None`: nothing in the circuit opens it
-    pub(super) switch: Option<Switch>,
+    pub(in crate::views) switch: Option<Switch>,
     /// What says when it passes power
-    pub(super) because: String,
+    pub(in crate::views) because: String,
 }
 
 /// The pin that switches a part, and what drives it
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(super) struct Enable {
-    pub(super) pin: Named,
+pub(in crate::views) struct Enable {
+    pub(in crate::views) pin: Named,
     /// The pin's name (`EN`)
-    pub(super) label: String,
+    pub(in crate::views) label: String,
     /// `None`: berc cannot tell, [`Enable::because`] says why
-    pub(super) driven_by: Option<String>,
-    pub(super) because: String,
+    pub(in crate::views) driven_by: Option<String>,
+    pub(in crate::views) because: String,
 }
 
 /// A switch in a wire
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(super) struct Switch {
-    pub(super) position: Position,
-    pub(super) click: Click,
+pub(in crate::views) struct Switch {
+    pub(in crate::views) position: Position,
+    pub(in crate::views) click: Click,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Position {
+pub(in crate::views) enum Position {
     Closed,
     Open,
     Unknown,
@@ -133,7 +138,7 @@ pub(super) enum Position {
 
 /// What a click on a switch asks for
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(super) enum Click {
+pub(in crate::views) enum Click {
     /// One of these power states, the best first; never empty
     States(Vec<String>),
     EverythingOn,
@@ -143,36 +148,36 @@ pub(super) enum Click {
 
 /// A rail at its places
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Rail {
-    pub(super) row: RailRow,
+pub(in crate::views) struct Rail {
+    pub(in crate::views) row: RailRow,
     /// The net on every board it runs over, one per place
-    pub(super) members: Vec<ItemRef>,
-    pub(super) places: Vec<Place>,
-    pub(super) crossings: Vec<Crossing>,
+    pub(in crate::views) members: Vec<ItemRef>,
+    pub(in crate::views) places: Vec<Place>,
+    pub(in crate::views) crossings: Vec<Crossing>,
 }
 
 /// A rail on one board
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(super) struct Place {
+pub(in crate::views) struct Place {
     /// With the name the board itself gives it
-    pub(super) net: Named,
+    pub(in crate::views) net: Named,
     /// The parts it supplies there but for those drawn for themselves
-    pub(super) loads: Vec<Named>,
+    pub(in crate::views) loads: Vec<Named>,
 }
 
 /// The connector pins at which a rail goes from one place to another
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(super) struct Crossing {
-    pub(super) from: usize,
-    pub(super) to: usize,
+pub(in crate::views) struct Crossing {
+    pub(in crate::views) from: usize,
+    pub(in crate::views) to: usize,
     /// `J3.1`, one for each pair of pins
-    pub(super) from_pins: Vec<String>,
-    pub(super) to_pins: Vec<String>,
+    pub(in crate::views) from_pins: Vec<String>,
+    pub(in crate::views) to_pins: Vec<String>,
 }
 
 impl PowerMap {
     /// The parts that feed a rail, sources first
-    pub(super) fn fed_by(&self, rail: usize) -> Vec<&Named> {
+    pub(in crate::views) fn fed_by(&self, rail: usize) -> Vec<&Named> {
         let sources = self.sources.iter();
         let sources = sources.filter(|s| s.wires.iter().any(|(at, _)| at.0 == rail));
         let parts = self.parts.iter();
@@ -181,16 +186,16 @@ impl PowerMap {
         sources.map(|s| &s.part).chain(parts).collect()
     }
 
-    pub(super) fn rail(&self, at: At) -> &Rail {
+    pub(in crate::views) fn rail(&self, at: At) -> &Rail {
         &self.rails[at.0]
     }
 
-    pub(super) fn place(&self, at: At) -> &Place {
+    pub(in crate::views) fn place(&self, at: At) -> &Place {
         &self.rails[at.0].places[at.1]
     }
 
     /// The rail of a net, by any of its members
-    pub(super) fn find_rail(&self, net: &ItemRef) -> Option<At> {
+    pub(in crate::views) fn find_rail(&self, net: &ItemRef) -> Option<At> {
         self.rails.iter().enumerate().find_map(|(i, rail)| {
             let place = rail.members.iter().position(|m| m == net)?;
             Some((i, place))
@@ -199,7 +204,7 @@ impl PowerMap {
 }
 
 /// The name of an item without its board: the board's frame says it
-pub(super) fn bare(named: &Named) -> String {
+pub(in crate::views) fn bare(named: &Named) -> String {
     match &named.item.item {
         Item::Part(part) => part.name.clone(),
         Item::Pin { part, pin } => format!("{}.{}", part.name, pin.name),
@@ -768,7 +773,7 @@ impl Maker<'_> {
 }
 
 /// The board an item is on
-pub(super) fn board_of(item: &ItemRef) -> ItemRef {
+pub(in crate::views) fn board_of(item: &ItemRef) -> ItemRef {
     ItemRef {
         item: Item::Board,
         ..item.clone()

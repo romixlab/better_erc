@@ -1,15 +1,12 @@
 //! Every net a trace can start from, for the page's panel: the rows of the net query, by board.
 
-use super::query::{board_name, matched, words};
+use super::query::{GROUND, board_name, matched, words};
 use crate::session::Query;
 use crate::views::NetsFilter;
 use better_erc::lookup::NetPower;
 use better_erc::workspace::query::NetRow;
 use better_erc::workspace::{Item, ItemRef, ProjectName, Selection};
 use std::collections::{BTreeMap, BTreeSet};
-
-const GROUND: &str = "A ground is the return of every signal and leads nowhere of its own.";
-const SUPPLY: &str = super::query::SUPPLY;
 
 /// The nets of a group whose names have all the words of a text
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -191,8 +188,7 @@ fn listing(net: &NetRow, others: &[&str]) -> Listing {
         trail: trail.collect::<Vec<_>>().join(" · "),
         about,
         why_not: match net.power {
-            NetPower::Signal => None,
-            NetPower::Rail { .. } => Some(SUPPLY),
+            NetPower::Signal | NetPower::Rail { .. } => None,
             NetPower::Ground => Some(GROUND),
         },
     }

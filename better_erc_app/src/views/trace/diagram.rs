@@ -5,10 +5,10 @@ use super::query::{Contact, Direction, Effect, End, EndSupply, Rail, Side, Throu
 use crate::session::{Focus, Request};
 use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::Supply;
-use egui::{Color32, Ui};
+use egui::{Color32, Rect, Ui};
 use std::collections::BTreeSet;
 use ve_diagram::{
-    Arrow, Column, Diagram, DiagramView, Edge, Flow, Frame, Item, Node, NodeId, Row, State,
+    Arrow, Column, Diagram, DiagramView, Edge, Flow, Frame, Item, Node, NodeId, Row, State, Style,
 };
 use ve_theme::UiExt;
 
@@ -29,7 +29,7 @@ const START_HERE: &str = "Double click: start the trace here.";
 const IS_START: &str = "The trace starts here.";
 
 /// What the person asked the view for in the diagram
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub(super) enum Asked {
     /// Follow the signal on from this net
     GoOn(ItemRef),
@@ -97,13 +97,17 @@ impl Canvas {
         let mut drawing = Drawing {
             diagram: Diagram::new(),
             targets: Vec::new(),
+            rails: Vec::new(),
             has_frames: trace.boards.len() > 1,
             net: categories[1],
             end: categories[0],
         };
         drawing.trace(trace, &self.flipped);
         let Drawing {
-            diagram, targets, ..
+            diagram,
+            targets,
+            rails,
+            ..
         } = drawing;
 
         let place = |lit: &dyn Fn(&[ItemRef]) -> bool| {
@@ -131,12 +135,16 @@ impl Canvas {
             out.push(Request::Hover(items.to_vec()));
         }
         let (id, target) = target(shown.clicked)?;
-        let is_second = self.clicked.replace(id.clone()).as_ref() == Some(id);
-        let is_double = is_second
-            && ui.input(|i| {
-                i.pointer
-                    .button_double_clicked(egui::PointerButton::Primary)
-            });
+        let is_double = is_double(ui, &mut self.clicked, id);
+        if is_double && let Some(row) = row_at(ui, &self.view, shown.response.rect, id) {
+            let mut rails = rails.iter();
+            if let Some((_, _, items)) = rails.find(|(node, at, _)| node == id && *at == row)
+                && let Some(start) = items.first()
+            {
+                out.push(Request::Select(items.clone()));
+                return Some(Asked::Start(start.clone()));
+            }
+        }
         match target {
             Target::Start { items, start } if is_double => {
                 out.push(Request::Select(items.clone()));
@@ -156,10 +164,32 @@ impl Canvas {
     }
 }
 
+/// Whether this click on a node is the second of a double click; `clicked` keeps the node clicked last
+pub(super) fn is_double(ui: &Ui, clicked: &mut Option<NodeId>, id: &NodeId) -> bool {
+    let is_second = clicked.replace(id.clone()).as_ref() == Some(id);
+    is_second
+        && ui.input(|i| {
+            i.pointer
+                .button_double_clicked(egui::PointerButton::Primary)
+        })
+}
+
+/// The row of an open node under the pointer. The nodes of a trace have no ports, so their rows start under the title.
+fn row_at(ui: &Ui, view: &DiagramView, canvas: Rect, id: &NodeId) -> Option<usize> {
+    let at = ui.input(|i| i.pointer.interact_pos())?;
+    let at = view.camera().to_layout(canvas, at);
+    let (_, node) = view.layout()?.nodes().find(|(node, _)| *node == id)?;
+    let style = Style::default();
+    let below = at.y - node.top() - style.header - (style.pad / 2.0).round();
+    (below >= 0.0 && node.contains(at)).then(|| (below / style.line) as usize)
+}
+
 /// The diagram while it is put together
 struct Drawing {
     diagram: Diagram,
     targets: Vec<(NodeId, Target)>,
+    /// The rows that name a rail, with its net on every board: a double click there starts its trace
+    rails: Vec<(NodeId, usize, Vec<ItemRef>)>,
     has_frames: bool,
     /// The header of a net
     net: Color32,
@@ -199,6 +229,9 @@ impl Drawing {
                 Way::Part(part) => {
                     let id = format!("part{at}");
                     let node = through(&id, part);
+                    let first = node.rows.len() - part.rails.len();
+                    let rails = part.rails.iter().cloned();
+                    self.rail_rows(&id, rails.enumerate().map(|(i, r)| (first + i, r)));
                     self.add(
                         node,
                         from.board,
@@ -239,6 +272,13 @@ impl Drawing {
         self.diagram.node(node);
     }
 
+    /// Makes the rows of a node that name a rail start its trace
+    fn rail_rows(&mut self, id: &str, rows: impl Iterator<Item = (usize, Rail)>) {
+        let rows = rows.filter(|(_, rail)| rail.is_rail);
+        self.rails
+            .extend(rows.map(|(at, rail)| (NodeId::from(id), at, rail.items)));
+    }
+
     fn edge(&mut self, edge: Edge) {
         self.diagram.edge(edge);
     }
@@ -265,6 +305,8 @@ impl Drawing {
         for side in &net.sides {
             node = node.row(side_row(side));
         }
+        let sides = net.sides.iter().enumerate();
+        self.rail_rows(&id, sides.filter_map(|(i, s)| Some((i, s.to.clone()?))));
         let target = Target::Start {
             items: net.members.clone(),
             start: net.net.item.clone(),
@@ -327,7 +369,7 @@ impl Drawing {
     }
 
     /// A pin, with `hint` on what a double click does
-    fn end(&self, id: &str, end: &End, hint: &str) -> Node {
+    fn end(&mut self, id: &str, end: &End, hint: &str) -> Node {
         let class = end.class.as_deref().unwrap_or("Pin");
         let mut node = Node::new(id, end.title.as_str())
             .color(self.end)
@@ -348,7 +390,10 @@ impl Drawing {
         });
         match &end.supply {
             EndSupply::None => node,
-            EndSupply::Rail(rail) => node.row(rail_row("supply", rail)),
+            EndSupply::Rail(rail) => {
+                self.rail_rows(id, std::iter::once((node.rows.len(), rail.clone())));
+                node.row(rail_row("supply", rail))
+            }
             EndSupply::Unknown(why) => node.row(Row::new("supply", DASH).tooltip(why.as_str())),
         }
     }
@@ -446,6 +491,18 @@ fn with_flow(node: Node, rails: &[Rail]) -> Node {
 
 /// A rail with its voltage, and `off` or a dash when it is not known to be on
 fn rail_row(label: &str, rail: &Rail) -> Row {
+    let mut row = supply_row(label, rail);
+    if rail.is_rail {
+        if !row.tooltip.is_empty() {
+            row.tooltip.push('\n');
+        }
+        let hint = format!("Double click: start the trace of {} here.", rail.name);
+        row.tooltip.push_str(&hint);
+    }
+    row
+}
+
+fn supply_row(label: &str, rail: &Rail) -> Row {
     let line = rail_line(rail);
     match &rail.supply {
         Some(Supply::Off { reason, .. }) => Row::new(label, format!("{line}, off"))
@@ -494,8 +551,12 @@ fn side_row(side: &Side) -> Row {
             Row::new(label, format!("{} {}", side.does, to.value)).tooltip(to.tooltip)
         }
     };
-    match is_long && row.tooltip.is_empty() {
-        true => row.tooltip(valued),
+    match is_long {
+        true if row.tooltip.is_empty() => row.tooltip(valued),
+        true => {
+            let told = format!("{valued}\n{}", row.tooltip);
+            row.tooltip(told)
+        }
         false => row,
     }
 }
@@ -583,6 +644,7 @@ mod tests {
         let mut drawing = Drawing {
             diagram: Diagram::new(),
             targets: Vec::new(),
+            rails: Vec::new(),
             has_frames: false,
             net: Color32::WHITE,
             end: Color32::WHITE,

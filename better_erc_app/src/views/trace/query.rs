@@ -1,7 +1,8 @@
-//! What the view asks, as plain data with the names to show: the way of a signal from a net or a pin to its ends, and
-//! the nets and pins a trace can start from.
+//! What the view asks, as plain data with the names to show: the way of a signal from a net or a pin to its ends or
+//! that of a rail's power, and the nets and pins a trace can start from.
 
 use super::follow;
+use super::rail::RailTrace;
 use crate::session::Query;
 use better_erc::model::{BoardId, NetId, PinId, Subject, natural_cmp};
 use better_erc::workspace::query::{Named, Selected, Supply};
@@ -30,8 +31,10 @@ pub enum Traced {
     Gone,
     /// The start, a pin on no net
     NotConnected(String),
-    /// The start is this rail or ground: it feeds parts and carries no signal
-    Power(String),
+    /// The start is this ground: no trace leaves it
+    Ground(String),
+    /// The start is a rail: where its power comes from and what it feeds
+    Rail(Box<RailTrace>),
     Trace(Box<Trace>),
 }
 
@@ -78,6 +81,8 @@ pub struct Side {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Rail {
     pub name: String,
+    /// The net on every board it runs over, the one of the asking board first
+    pub items: Vec<ItemRef>,
     /// `None` for a rail whose voltage no source states, and for a signal
     pub volts: Option<f64>,
     pub is_rail: bool,
@@ -203,7 +208,7 @@ pub struct FindQuery {
 /// The answer to a [`FindQuery`]
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Found {
-    /// The signals first, then what no trace starts from; the best match first in each
+    /// What a trace can start from first, then the rest; the best match first in each
     pub starts: Vec<Start>,
     /// How many more match
     pub left: usize,
@@ -225,7 +230,8 @@ pub struct Start {
     pub why_not: Option<&'static str>,
 }
 
-pub(super) const SUPPLY: &str = "A supply feeds parts and carries no signal.";
+pub(super) const GROUND: &str =
+    "A ground is the return of every signal and supply and leads nowhere of its own.";
 const OPEN: &str = "The pin is on no net, so no signal leaves it.";
 const NOT_ANALYSED: &str = "berc has no analysis of its board, so it cannot follow the signal.";
 
@@ -392,7 +398,7 @@ impl<'a> OnBoard<'a> {
             .and_then(|c| Some((c, c.net(self.board, net)?)));
         match joined {
             None => Some(NOT_ANALYSED),
-            Some((circuit, net)) => circuit.analyses.power.is_power_net(net).then_some(SUPPLY),
+            Some((circuit, net)) => circuit.analyses.power.is_ground(net).then_some(GROUND),
         }
     }
 }

@@ -15,6 +15,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - `VIEW-5`: The panel of the Nets page starts with *All*, which counts every net and clears the page's filter.
 - `VIEW-6`: The Trace page has a panel with every net, filtered by name and group, to start a trace from.
+- `VIEW-6`: A trace from a rail shows its sources and converters, the rails made from it, and its loads by kind.
 
 ## [0.22.2] - 2026-12-24
 

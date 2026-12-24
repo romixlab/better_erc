@@ -1,10 +1,12 @@
 //! The walk over the conduction graph (NET-10) of a circuit: breadth first from the start, one wire for each board's
 //! part of a net, so that a pair of mated connectors is a step like any other.
 
+use super::names::{Mates, Names, mates, pin_named, stated};
 use super::query::{
     Contact, Direction, Effect, End, EndSupply, Rail, Side, Step, Through, Trace, TraceQuery,
     Traced, Way, Wire,
 };
+use super::rail;
 use better_erc::analysis::conduction::{Edge, Element};
 use better_erc::analysis::divider::Divider;
 use better_erc::analysis::graph::{net_pins, net_pins_with_mated};
@@ -17,7 +19,7 @@ use better_erc::model::{
     BoardId, EcadPinType, NetId, PartClass, PartId, PinId, Subject, Unit, View,
 };
 use better_erc::workspace::query::{Named, Selected};
-use better_erc::workspace::{Circuit, ItemRef, Selection};
+use better_erc::workspace::{Circuit, Selection};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 /// The most nets one start adds before the trace stops; going on from a net allows as many again
@@ -58,12 +60,20 @@ pub(super) fn trace(query: &TraceQuery, on: &Selection) -> Traced {
     let Some(net) = net else {
         return Traced::Gone;
     };
-    if circuit.analyses.power.is_power_net(net) {
-        return Traced::Power(circuit.on().net(net).name.clone());
+    let names = Names::new(selected, circuit);
+    if circuit.analyses.power.is_ground(net) {
+        return Traced::Ground(names.name_on(net, board));
+    }
+    if circuit.analyses.power.is_rail(net) {
+        let own = names.own(net, board);
+        let item = own.and_then(|(b, n)| selected.snapshot.item(Subject::Net(b, n)));
+        let limits = (query.parts_max, query.further.as_slice());
+        let trace = item.and_then(|item| rail::trace(on, names, &item, limits));
+        return trace.map_or(Traced::Gone, |trace| Traced::Rail(Box::new(trace)));
     }
 
     let mates = mates(circuit);
-    let mut walk = Walk::new(on, selected, circuit, &mates, query.parts_max);
+    let mut walk = Walk::new(on, names, &mates, query.parts_max);
     let Some((first, _)) = walk.wire(net, board, 0, None) else {
         return Traced::Gone;
     };
@@ -79,22 +89,6 @@ pub(super) fn trace(query: &TraceQuery, on: &Selection) -> Traced {
     Traced::Trace(Box::new(walk.trace))
 }
 
-/// The pins each pin of a mated connector meets on the other board
-type Mates = BTreeMap<PinId, Vec<PinId>>;
-
-fn mates(circuit: &Circuit) -> Mates {
-    let mut mates = Mates::new();
-    if circuit.map.is_some() {
-        for link in &circuit.design.links {
-            for (a, b) in link.pairs(&circuit.design) {
-                mates.entry(a).or_default().push(b);
-                mates.entry(b).or_default().push(a);
-            }
-        }
-    }
-    mates
-}
-
 /// A net on one board of the circuit
 type Place = (NetId, BoardId);
 
@@ -107,6 +101,7 @@ enum On<'a> {
 
 struct Walk<'a> {
     on: &'a Selection,
+    names: Names<'a>,
     selected: &'a Selected,
     circuit: &'a Circuit,
     view: View<'a>,
@@ -126,15 +121,11 @@ struct Walk<'a> {
 }
 
 impl<'a> Walk<'a> {
-    fn new(
-        on: &'a Selection,
-        selected: &'a Selected,
-        circuit: &'a Circuit,
-        mates: &'a Mates,
-        parts_max: usize,
-    ) -> Walk<'a> {
+    fn new(on: &'a Selection, names: Names<'a>, mates: &'a Mates, parts_max: usize) -> Walk<'a> {
+        let Names { selected, circuit } = names;
         Walk {
             on,
+            names,
             selected,
             circuit,
             view: circuit.view(),
@@ -217,12 +208,6 @@ impl<'a> Walk<'a> {
         }
     }
 
-    fn board_of(&self, pin: PinId) -> BoardId {
-        self.circuit
-            .origin(Subject::Pin(self.circuit.board, pin))
-            .board()
-    }
-
     /// The channels at a wire. A MOSFET's body diode beside its channel is no way of its own.
     fn edges(&self, at: usize) -> Vec<&'a Edge> {
         let (net, board) = self.places[at];
@@ -235,7 +220,7 @@ impl<'a> Walk<'a> {
             })
         };
         let own = edges.iter().copied().filter(|e| {
-            self.board_of(e.pin_at(net)) == board
+            self.names.board_of(e.pin_at(net)) == board
                 && !(e.element == Element::BodyDiode && has_channel(e))
         });
         own.collect()
@@ -251,7 +236,7 @@ impl<'a> Walk<'a> {
             .collect();
         let b = self.circuit.on();
         let mut mated: BTreeMap<(PartId, PartId), (Vec<PinId>, Vec<PinId>)> = BTreeMap::new();
-        for near in net_pins_with_mated(b, net).filter(|p| self.board_of(*p) == board) {
+        for near in net_pins_with_mated(b, net).filter(|p| self.names.board_of(*p) == board) {
             for far in self.mates.get(&near).into_iter().flatten() {
                 if b.pin(*far).net == Some(net) && !self.passed.contains(&(near, *far)) {
                     let pair = (b.pin(near).part, b.pin(*far).part);
@@ -304,9 +289,9 @@ impl<'a> Walk<'a> {
             On::Edge(edge) => {
                 let pin = edge.pin_at(edge.far(net));
                 let throw = is_throw(edge.element).then_some(pin);
-                ((edge.far(net), self.board_of(pin)), throw)
+                ((edge.far(net), self.names.board_of(pin)), throw)
             }
-            On::Mate(_, (_, pins)) => ((net, self.board_of(pins[0])), None),
+            On::Mate(_, (_, pins)) => ((net, self.names.board_of(pins[0])), None),
         }
     }
 
@@ -332,8 +317,8 @@ impl<'a> Walk<'a> {
         let mut numbers: Vec<String> = pins.iter().map(|p| b.pin(*p).number.clone()).collect();
         numbers.dedup();
         Contact {
-            part: self.part(part),
-            value: self.value(part),
+            part: self.names.part(part),
+            value: self.names.value(part),
             pins: numbers,
         }
     }
@@ -349,10 +334,10 @@ impl<'a> Walk<'a> {
             false => Vec::new(),
         };
         Through {
-            part: self.part(edge.part),
+            part: self.names.part(edge.part),
             pins: (number(near), number(far)),
             has_more_pins: b.part(edge.part).pins.len() > 2,
-            class: self.class(edge.part),
+            class: self.names.class(edge.part),
             value: self.value_at(edge),
             effect: self.effect(edge, (near, board)),
             rails: rails.into_iter().map(|r| self.rail(r, board)).collect(),
@@ -378,7 +363,7 @@ impl<'a> Walk<'a> {
                 ((Some(a), Some(b)), _) if (a - b).abs() > SAME_LEVEL => {
                     Effect::Level(Some(a), Some(b))
                 }
-                (_, Some(net)) => Effect::SwitchedBy(self.name_on(net, board)),
+                (_, Some(net)) => Effect::SwitchedBy(self.names.name_on(net, board)),
                 (_, None) => Effect::Switch,
             },
             Element::PassGate | Element::Buffered if is_translator => {
@@ -471,14 +456,14 @@ impl<'a> Walk<'a> {
                 .to_owned()
             };
             out.push(Side {
-                parts: vec![(self.part(edge.part), self.value_at(edge))],
+                parts: vec![(self.names.part(edge.part), self.value_at(edge))],
                 does,
                 to: Some(self.rail(far, board)),
             });
         }
         for pin in net_pins(self.circuit.on(), net) {
             let part = self.circuit.on().pin(pin).part;
-            if self.board_of(pin) != board {
+            if self.names.board_of(pin) != board {
                 continue;
             }
             let is_test_point = self.circuit.analyses.classes.get(part) == PartClass::TestPoint;
@@ -488,7 +473,7 @@ impl<'a> Walk<'a> {
                 true => continue,
             };
             out.push(Side {
-                parts: vec![(self.part(part), self.value(part))],
+                parts: vec![(self.names.part(part), self.names.value(part))],
                 does: does.to_owned(),
                 to: None,
             });
@@ -527,7 +512,7 @@ impl<'a> Walk<'a> {
         Side {
             parts: parts
                 .iter()
-                .map(|(p, ohms)| (self.part(*p), Some(format_si(*ohms, Unit::Ohm))))
+                .map(|(p, ohms)| (self.names.part(*p), Some(format_si(*ohms, Unit::Ohm))))
                 .collect(),
             does: match of.volts {
                 Some(volts) => format!("divider, {:.2} V of", divider.tap_volts(volts)),
@@ -544,7 +529,7 @@ impl<'a> Walk<'a> {
         let is_end = |pin: &PinId| {
             let part = b.pin(*pin).part;
             let mut mates = self.mates.get(pin).into_iter().flatten();
-            self.board_of(*pin) == board
+            self.names.board_of(*pin) == board
                 && Some(*pin) != start
                 && self.view.fitted(part)
                 && self.circuit.analyses.classes.get(part) != PartClass::TestPoint
@@ -593,8 +578,8 @@ impl<'a> Walk<'a> {
         End {
             title: named.name.clone(),
             pin: named,
-            class: self.class(part),
-            value: self.value(part),
+            class: self.names.class(part),
+            value: self.names.value(part),
             function: stated(function),
             direction,
             supply: self.end_supply(pin, part, board),
@@ -612,7 +597,10 @@ impl<'a> Walk<'a> {
             [] => EndSupply::Unknown("No pin of the part is on a rail.".to_owned()),
             [rail] => EndSupply::Rail(self.rail(rail, board)),
             ref several => {
-                let names: Vec<String> = several.iter().map(|n| self.name_on(*n, board)).collect();
+                let names: Vec<String> = several
+                    .iter()
+                    .map(|n| self.names.name_on(*n, board))
+                    .collect();
                 EndSupply::Unknown(format!(
                     "The part has several supplies ({}), and no source says which one this pin uses.",
                     names.join(", ")
@@ -621,35 +609,24 @@ impl<'a> Walk<'a> {
         }
     }
 
-    /// The net as a board has it: its own number there, or on the first board that has the net
-    fn own(&self, net: NetId, board: BoardId) -> Option<(BoardId, NetId)> {
-        let members = self.circuit.members(net);
-        let here = members.iter().find(|(b, _)| *b == board);
-        here.or(members.first()).copied()
-    }
-
-    /// The net's name on a board
-    fn name_on(&self, net: NetId, board: BoardId) -> String {
-        let design = &self.selected.snapshot.design;
-        match self.own(net, board) {
-            Some((board, own)) => design.board(board).net(own).name.clone(),
-            None => self.circuit.on().net(net).name.clone(),
-        }
-    }
-
     fn rail(&mut self, net: NetId, board: BoardId) -> Rail {
         if let Some(known) = self.rails.get(&(net, board)) {
             return known.clone();
         }
-        let own = self.own(net, board);
+        let own = self.names.own(net, board);
         let item = own.and_then(|(b, n)| self.selected.snapshot.item(Subject::Net(b, n)));
-        let row = item.and_then(|i| self.on.net(&i)).map(|detail| detail.row);
+        let row = item.as_ref().and_then(|i| self.on.net(i));
+        let row = row.map(|detail| detail.row);
+        let members = row.iter().flat_map(|r| r.members.iter());
+        let others = members.filter(|m| Some(*m) != item.as_ref()).cloned();
+        let items = item.iter().cloned().chain(others).collect();
         let rail = Rail {
-            name: self.name_on(net, board),
+            name: self.names.name_on(net, board),
             volts: match row.as_ref().map(|r| &r.power) {
                 Some(NetPower::Rail { volts }) => *volts,
                 _ => None,
             },
+            items,
             is_rail: self.circuit.analyses.power.is_rail(net),
             supply: row.and_then(|r| r.supply),
         };
@@ -657,53 +634,14 @@ impl<'a> Walk<'a> {
         rail
     }
 
-    fn part(&self, part: PartId) -> Named {
-        let origin = self.circuit.origin(Subject::Part(self.circuit.board, part));
-        let Subject::Part(board, own) = origin else {
-            unreachable!("a part comes from a part");
-        };
-        let snapshot = &self.selected.snapshot;
-        Named {
-            item: snapshot.item(origin).expect("the part is on its board"),
-            name: snapshot.design.board(board).part(own).designator.clone(),
-        }
-    }
-
-    fn class(&self, part: PartId) -> Option<String> {
-        let class = self.circuit.analyses.classes.get(part);
-        (class != PartClass::Unknown).then(|| class.describe())
-    }
-
     /// The value of a part as its channel has it, else as the schematic writes it
     fn value_at(&self, edge: &Edge) -> Option<String> {
         match edge.element {
             Element::Resistor(Some(ohms)) => Some(format_si(ohms, Unit::Ohm)),
             Element::Capacitor(Some(farads)) => Some(format_si(farads, Unit::Farad)),
-            _ => self.value(edge.part),
+            _ => self.names.value(edge.part),
         }
     }
-
-    fn value(&self, part: PartId) -> Option<String> {
-        let value = self.view.value_text(part).and_then(stated)?;
-        (value != self.part(part).name).then_some(value)
-    }
-}
-
-/// A pin by its part's designator and its number on its own board
-fn pin_named(selected: &Selected, board: BoardId, pin: PinId) -> Named {
-    let snapshot = &selected.snapshot;
-    let b = snapshot.design.board(board);
-    let p = b.pin(pin);
-    let item: Option<ItemRef> = snapshot.item(Subject::Pin(board, pin));
-    Named {
-        item: item.expect("the pin is on its board"),
-        name: format!("{}.{}", b.part(p.part).designator, p.number),
-    }
-}
-
-/// A text of the schematic; `None` for an empty one and for KiCad's `~`
-fn stated(text: &str) -> Option<String> {
-    (!matches!(text.trim(), "" | "~")).then(|| text.to_owned())
 }
 
 /// Whether a part of this class works without a supply of its own
