@@ -220,10 +220,10 @@ enum Command {
     /// choose; without them all four are compared, with the linked boards. Git is only read: no checkout changes. A
     /// change is said once: the pins of a new part are listed with the part, not as changes of its nets.
     ///
-    /// --nets alone with two designs compares their own boards, without linked ones, and takes any with nets (a KiCad project or schematic, a netlist, Altium EDIF or
-    /// WireList, OrCAD, an Altium Smart PDF). Each net is the set of pins it connects: nets match by their pins
-    /// whatever their names, so a schematic and a PDF of the same board compare even where the PDF names nets per
-    /// sheet.
+    /// --nets alone with two designs compares their own boards, without linked ones, and takes any with nets (a KiCad
+    /// project or schematic, a netlist, Altium EDIF or WireList, OrCAD, an Altium Smart PDF). Each net is the set of
+    /// pins it connects: nets match by their pins whatever their names, so a schematic and a PDF of the same board
+    /// compare even where the PDF names nets per sheet.
     ///
     /// --pnp: A and B are PnP files (KiCad, Altium, Allegro CSV), board files (.kicad_pcb) or KiCad projects with
     /// their board. A board compared with a PnP file is brought into the PnP file's frame first: from --origin, y

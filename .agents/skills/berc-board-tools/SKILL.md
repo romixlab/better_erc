@@ -169,7 +169,7 @@ Compare two revisions of a design, or two designs: findings, nets, parts and BOM
 
 `berc diff DESIGN REVISION` tells what changed since a git revision, `berc diff DESIGN OLD NEW` what changed between two, `berc diff A B` what changed from design A to design B. --findings, --nets, --parts and --bom choose; without them all four are compared, with the linked boards. Git is only read: no checkout changes. A change is said once: the pins of a new part are listed with the part, not as changes of its nets.
 
---nets alone with two designs takes any with nets (a KiCad project or schematic, a netlist, Altium EDIF or WireList, OrCAD, an Altium Smart PDF). Each net is the set of pins it connects: nets match by their pins whatever their names, so a schematic and a PDF of the same board compare even where the PDF names nets per sheet.
+--nets alone with two designs compares their own boards, without linked ones, and takes any with nets (a KiCad project or schematic, a netlist, Altium EDIF or WireList, OrCAD, an Altium Smart PDF). Each net is the set of pins it connects: nets match by their pins whatever their names, so a schematic and a PDF of the same board compare even where the PDF names nets per sheet.
 
 --pnp: A and B are PnP files (KiCad, Altium, Allegro CSV), board files (.kicad_pcb) or KiCad projects with their board. A board compared with a PnP file is brought into the PnP file's frame first: from --origin, y up, without the footprints excluded from position files, and with --exclude-dnp and --exclude-from-bom also without those. The summary line of a side says how many were left out.
 
@@ -195,11 +195,11 @@ berc diff [OPTIONS] <DESIGN> <REVISION|DESIGN> [REVISION]
 Exit codes: 0 the same, 1 different, 2 usage or import error, or a linked board that could not be compared.
 
 ```sh
-berc diff hw/board HEAD              what is not committed yet
-berc diff hw/board v1.0 v1.1         two revisions of a design
-berc diff hw/board v1.0 --format md  a revision report for a release or a pull request
-berc diff old/board new/board --bom  the BOM lines of two designs
-berc diff --findings old.json new.json  two reports of `berc check --format json`, nothing is checked again
+berc diff hw/board HEAD
+berc diff hw/board v1.0 v1.1
+berc diff hw/board v1.0 --format md
+berc diff old/board new/board --bom
+berc diff --findings old.json new.json
 berc diff --pnp board.kicad_pcb pos.csv
 ```
 
