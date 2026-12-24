@@ -3,6 +3,7 @@
 use super::PageFilters;
 use better_erc::diff::revision::Revision;
 use better_erc::workspace::ProjectName;
+use better_erc::workspace::states::ProjectState;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
@@ -21,9 +22,9 @@ pub struct SavedProject {
     /// The name it went by, so that saved items still name it
     #[serde(default)]
     pub name: Option<ProjectName>,
-    /// The power state chosen; `None`: everything on
+    /// The state of the product it is shown in
     #[serde(default)]
-    pub power_state: Option<String>,
+    pub state: ProjectState,
     /// Its tab was in front
     #[serde(default)]
     pub in_front: bool,
