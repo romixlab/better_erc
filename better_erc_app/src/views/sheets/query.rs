@@ -2,8 +2,10 @@
 
 use super::panel::SheetsFilter;
 use crate::session::Query;
-use better_erc::workspace::Selection;
 use better_erc::workspace::query::{SheetRow, SheetTree};
+use better_erc::workspace::{ItemRef, Selection};
+use std::collections::BTreeSet;
+use std::sync::Arc;
 
 /// The sheets of the selected boards, as a tree each
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -15,6 +17,34 @@ impl Query for SheetsQuery {
     fn run(&self, on: &Selection) -> Vec<SheetTree> {
         on.sheets()
     }
+}
+
+/// The sheets that show something of a selection, each once
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub(super) struct ShowingQuery(pub(super) Arc<BTreeSet<ItemRef>>);
+
+impl Query for ShowingQuery {
+    type Answer = Vec<ItemRef>;
+
+    fn run(&self, on: &Selection) -> Vec<ItemRef> {
+        let items: Vec<ItemRef> = self.0.iter().cloned().collect();
+        on.sheets_showing(&items)
+    }
+}
+
+/// The sheet to open for a selection on the sheets `showing`: the first of the tree that is drawn, `None` when the
+/// shown one is among them or none is drawn
+pub(super) fn to_open<'a>(
+    trees: &'a [SheetTree],
+    current: Option<&SheetRow>,
+    showing: &[ItemRef],
+) -> Option<&'a ItemRef> {
+    if current.is_some_and(|c| showing.contains(&c.sheet.item)) {
+        return None;
+    }
+    let mut drawn = trees.iter().flat_map(|t| &t.sheets).filter(|s| s.is_drawn);
+    let found = drawn.find(|s| showing.contains(&s.sheet.item));
+    found.map(|s| &s.sheet.item)
 }
 
 /// The sheet the page shows: the chosen one while it is there, else the first that is drawn; `None` when none is
@@ -30,7 +60,6 @@ pub(super) fn shown<'a>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use better_erc::workspace::ItemRef;
     use better_erc::workspace::query::Named;
 
     fn item(text: &str) -> ItemRef {
@@ -54,6 +83,20 @@ mod tests {
             board: named(item("p:b")),
             sheets: sheets.iter().map(row).collect(),
         }
+    }
+
+    #[test]
+    fn a_selection_opens_the_first_drawn_sheet_unless_the_shown_one_has_it() {
+        let trees = [tree(&[("/", true), ("/A/", false), ("/B/", true)])];
+        let opens = |showing: &[&str]| {
+            let showing: Vec<ItemRef> = showing.iter().map(|s| item(s)).collect();
+            to_open(&trees, shown(&trees, None), &showing).map(ToString::to_string)
+        };
+        let (root, a, b) = ("p:b/sheet:/", "p:b/sheet:/A/", "p:b/sheet:/B/");
+        assert_eq!(opens(&[a, b]).as_deref(), Some(b));
+        assert_eq!(opens(&[b, root]), None);
+        assert_eq!(opens(&[a]), None);
+        assert_eq!(opens(&[]), None);
     }
 
     #[test]

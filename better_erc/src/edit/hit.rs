@@ -47,8 +47,10 @@ pub struct Hit {
     pub name: String,
     /// What a click selects: a net with all its members; empty for a [`Target::Drawing`]
     pub items: Arc<[ItemRef]>,
-    /// The item in the file; `None` for a finding
+    /// The item in the file, for a field the symbol it belongs to; `None` for a finding
     pub id: Option<ItemId>,
+    /// The field's name (`Reference`, `Value`) for a [`Target::Field`], else `None`
+    pub field: Option<String>,
     pub rect: Rect,
 }
 
@@ -59,6 +61,7 @@ impl From<&SheetItem> for Hit {
             name: item.name.clone(),
             items: Arc::clone(&item.items),
             id: (!item.uuid.is_empty()).then(|| ItemId(item.uuid.clone())),
+            field: item.field.clone(),
             rect: item.rect,
         }
     }

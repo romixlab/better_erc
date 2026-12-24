@@ -36,11 +36,14 @@ pub use query::SheetsQuery;
 
 use crate::draw;
 use crate::session::{Request, Session, ViewScope};
-use better_erc::workspace::Scope;
 use better_erc::workspace::query::SheetTree;
+use better_erc::workspace::{ItemRef, Scope};
 use canvas::Canvas;
 use inks::Inks;
+use query::ShowingQuery;
 use scene::SceneQuery;
+use std::collections::BTreeSet;
+use std::sync::Arc;
 use ve_app::prelude::*;
 use ve_theme::EmptyState;
 use ve_theme::UiExt;
@@ -55,6 +58,9 @@ pub struct SheetsView {
     scope: ViewScope,
     #[serde(skip)]
     canvas: Canvas,
+    /// The selection that needs no other sheet: made here, or its sheet is already open
+    #[serde(skip)]
+    settled: Arc<BTreeSet<ItemRef>>,
 }
 
 #[typetag::serde(name = "sheets")]
@@ -73,6 +79,9 @@ impl Widget for SheetsView {
         let trees = session.ask(&scope, &SheetsQuery);
 
         let mut out = Vec::new();
+        if let Some(trees) = &trees.value {
+            self.follow_selection(&session, (&scope, trees), &mut out);
+        }
         ui.push_id(id, |ui| {
             ui.horizontal(|ui| {
                 draw::scope_picker(ui, &mut self.scope, &session);
@@ -88,7 +97,12 @@ impl Widget for SheetsView {
                 |ui, trees, out| self.sheet(ui, &session, (&scope, trees), out),
             );
         });
+        let is_own = |r: &Request| matches!(r, Request::Select(_) | Request::Toggle(_));
+        let is_own = out.iter().any(is_own);
         session.apply(out);
+        if is_own {
+            self.settled = session.focus().selection;
+        }
     }
 
     fn frame_spec(&self) -> FrameSpec {
@@ -102,6 +116,35 @@ impl Widget for SheetsView {
 }
 
 impl SheetsView {
+    /// Opens a sheet of a selection that was made elsewhere, once, when the shown one has nothing of it
+    fn follow_selection(
+        &mut self,
+        session: &Session,
+        (scope, trees): (&Scope, &[SheetTree]),
+        out: &mut Vec<Request>,
+    ) {
+        let selection = session.focus().selection;
+        if self.settled == selection {
+            return;
+        }
+        let showing = session.ask(scope, &ShowingQuery(selection.clone()));
+        if showing.pending {
+            return;
+        }
+        self.settled = selection;
+        let Some(showing) = showing.value else {
+            return;
+        };
+        let chosen = session.filters(scope).sheets;
+        let current = query::shown(trees, chosen.as_ref());
+        if let Some(sheet) = query::to_open(trees, current, &showing) {
+            out.push(Request::Filter(
+                scope.clone(),
+                SheetsFilter(sheet.clone()).into(),
+            ));
+        }
+    }
+
     fn sheet(
         &mut self,
         ui: &mut Ui,

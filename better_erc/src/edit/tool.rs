@@ -35,6 +35,7 @@ pub enum Key {
     Escape,
     Enter,
     Delete,
+    Backspace,
     /// A letter, in lower case
     Letter(char),
 }
@@ -55,6 +56,8 @@ pub enum Event {
     Drag(Pointer),
     DragEnd(Pointer),
     Key(Key, Modifiers),
+    /// A character was typed, with its case. Only for a tool that [takes text](Tool::takes_text).
+    Typed(char),
 }
 
 /// What a tool wants to happen
@@ -107,6 +110,12 @@ pub trait Tool: fmt::Debug + Send + Sync {
 
     /// Whether it uses drags with the first button; else they move the sheet
     fn uses_drag(&self) -> bool {
+        false
+    }
+
+    /// Whether typed characters are text for the tool now. While they are, each comes as [`Event::Typed`], and no
+    /// letter comes as a [`Key::Letter`].
+    fn takes_text(&self) -> bool {
         false
     }
 

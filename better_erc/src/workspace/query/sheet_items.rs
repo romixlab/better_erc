@@ -25,6 +25,8 @@ pub struct SheetItem {
     pub net: Arc<[ItemRef]>,
     /// The symbol it belongs to, a place in the geometry's symbols
     pub symbol: Option<usize>,
+    /// The name of the symbol's field (`Reference`, `Value`), for a field of a part
+    pub field: Option<String>,
     /// The UUID of the file's item: of the symbol for its body, fields and pins, of the sheet symbol for its pins
     pub uuid: String,
 }
@@ -183,6 +185,7 @@ impl Place<'_> {
             items: self.none.clone(),
             net: of_net.clone(),
             symbol: None,
+            field: item.field.clone(),
             uuid: item.uuid.clone(),
         };
         let net_name = net.and_then(|n| n.name.clone());

@@ -14,5 +14,7 @@ Missing: the tools to move, wire and label, the places of a sheet to snap to, th
 
 - A tool is a state machine: pointer and key events in the sheet's nanometres go in, effects come out. The select tool is the only one with
   behaviour.
+- A tool that takes text gets each typed character with its case, and no letter is a shortcut meanwhile.
+- What the pointer hits on a field names the field and its symbol, so that a drag can move that field alone.
 - An operation is data that names items by UUID. A document applies it and gives the inverse, which undo applies.
 - A refused operation changes nothing and says why. The document of a KiCad sheet refuses every operation so far.

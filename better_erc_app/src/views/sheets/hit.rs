@@ -23,6 +23,7 @@ impl HitTest for SheetHits<'_> {
             name: m.text.clone(),
             items: Arc::clone(&m.items),
             id: None,
+            field: None,
             rect: m.rect,
         });
         finding.or_else(|| {

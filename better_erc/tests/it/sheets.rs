@@ -1,5 +1,6 @@
 //! The sheets of a design: the tree, and one sheet with the names it has in its place.
 
+use better_erc::edit::{Hit, ItemId};
 use better_erc::workspace::query::{SheetDrawing, SheetItem, SheetRow, SheetTree};
 use better_erc::workspace::{ItemRef, OpenSpec, Scope, Selection, Workspace, WorkspaceOptions};
 use erc_analysis::scene::ItemKind;
@@ -116,6 +117,15 @@ fn a_click_finds_the_smallest_item_there() {
     let mut fields = of_kind(&sheet, ItemKind::Field);
     let field = fields.find(|i| i.name == "R601").unwrap();
     assert_eq!(clicked(&sheet, field).items, field.items);
+    let of_part = |i: &&SheetItem| i.kind == ItemKind::Field && i.name == "R601";
+    let hits = sheet.items().iter().filter(of_part).map(Hit::from);
+    let names: Vec<Option<String>> = hits
+        .inspect(|h| assert_eq!(h.id, Some(ItemId(pin.uuid.clone()))))
+        .map(|h| h.field)
+        .collect();
+    assert!(names.contains(&Some("Reference".into())), "{names:?}");
+    assert!(names.contains(&Some("Value".into())), "{names:?}");
+    assert_eq!(Hit::from(pin).field, None);
     let far = Pt::new(-50_000_000, -50_000_000);
     assert_eq!(sheet.hit(0..sheet.items().len(), far, 0), None);
     let sizes = sheet

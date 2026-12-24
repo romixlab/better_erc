@@ -36,6 +36,7 @@ impl Tool for SelectTool {
             }
             Event::Key(Key::Escape, _) => vec![Effect::Select(Arc::from([]))],
             Event::Key(..)
+            | Event::Typed(_)
             | Event::Leave
             | Event::DragStart(_)
             | Event::Drag(_)
@@ -72,6 +73,7 @@ mod tests {
                 name: name.into(),
                 items: Arc::from([item(name)]),
                 id: None,
+                field: None,
                 rect: Rect::of(at, at),
             })
         }

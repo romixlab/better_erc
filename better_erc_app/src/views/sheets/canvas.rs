@@ -77,7 +77,7 @@ impl Canvas {
             scene,
             marks: &marks,
         };
-        for event in events::of(ui, &response, &sight, uses_drag) {
+        for event in events::of(ui, &response, &sight, self.toolbar.tool()) {
             self.event(event, (session, scope, &focus), on, out);
         }
 

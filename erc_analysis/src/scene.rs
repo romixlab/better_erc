@@ -69,6 +69,8 @@ pub struct Item {
     pub owner: Option<usize>,
     /// The index of the pin among the owner's pins, for a pin and its texts
     pub pin: Option<usize>,
+    /// The name of the symbol's field (`Reference`, `Value`), for an [`ItemKind::Field`]
+    pub field: Option<String>,
     /// The tie a wire, a pin, a sheet pin or a label is on
     pub tie: Option<usize>,
     /// The UUID of the file's item, to match against groups
@@ -149,6 +151,7 @@ impl<'a> Scene<'a> {
                 text: None,
                 owner: None,
                 pin: None,
+                field: None,
                 tie: Some(of_wire[i]),
                 uuid: w.uuid.clone(),
                 line: w.line,
@@ -163,6 +166,7 @@ impl<'a> Scene<'a> {
                 text: None,
                 owner: None,
                 pin: None,
+                field: None,
                 tie: None,
                 uuid: b.uuid.clone(),
                 line: b.line,
@@ -177,6 +181,7 @@ impl<'a> Scene<'a> {
                 text: None,
                 owner: None,
                 pin: None,
+                field: None,
                 tie: Some(of_label[i]),
                 uuid: l.uuid.clone(),
                 line: l.line,
@@ -190,6 +195,7 @@ impl<'a> Scene<'a> {
             text: None,
             owner: None,
             pin: None,
+            field: None,
             tie: None,
             uuid: uuid.to_string(),
             line,
@@ -225,6 +231,7 @@ impl<'a> Scene<'a> {
                 text: None,
                 owner: Some(i),
                 pin: None,
+                field: None,
                 tie: None,
                 uuid: s.uuid.clone(),
                 line: None,
@@ -344,6 +351,7 @@ fn symbol_items(
         text: None,
         owner: Some(index),
         pin: None,
+        field: None,
         tie,
         uuid: s.uuid.clone(),
         line: s.line,
@@ -412,7 +420,10 @@ fn symbol_items(
         .filter(|f| !f.hidden && !f.text.text.is_empty())
     {
         let name = format!("{} {}", s.reference, f.name);
-        items.push(item(ItemKind::Field, name, f.text.bbox, None));
+        items.push(Item {
+            field: Some(f.name.clone()),
+            ..item(ItemKind::Field, name, f.text.bbox, None)
+        });
     }
 }
 

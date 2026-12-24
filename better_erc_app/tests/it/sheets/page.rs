@@ -1,7 +1,9 @@
 //! The tree, the sheet it opens, and a design without drawings.
 
-use super::{REPEATED, open, page, sheet};
-use crate::support::schematic;
+use super::{REPEATED, click, open, page, place, selected, sheet};
+use crate::support::{schematic, settle};
+use better_erc::analysis::scene::ItemKind;
+use better_erc_app::session::Request;
 use egui_kittest::kittest::Queryable;
 use std::path::Path;
 
@@ -30,6 +32,44 @@ fn a_sheet_shows_in_the_light_theme() {
     h.ctx.set_theme(egui::Theme::Light);
     open(&mut h, "Clamp A");
     h.snapshot("sheets_light");
+}
+
+/// Selects a part as another page does it
+fn select_elsewhere(h: &mut super::App, part: &str) {
+    let session = h.state().session().clone();
+    let on = session.workspace().select(&session.focus().scope);
+    let parts = on.parts();
+    let found = parts.iter().find(|p| p.part.name == part);
+    let item = found
+        .unwrap_or_else(|| panic!("no {part}"))
+        .part
+        .item
+        .clone();
+    session.apply([Request::Select(vec![item])]);
+    settle(h);
+}
+
+#[test]
+fn a_selection_made_elsewhere_opens_its_sheet_once() {
+    let mut h = sheet(REPEATED, "Clamp A");
+    select_elsewhere(&mut h, "R601");
+    h.get_by_label("Sheet Clamp B");
+    // The selection stays, and so does the sheet chosen after it
+    open(&mut h, "Clamp A");
+    h.get_by_label("Sheet Clamp A");
+    assert!(selected(&h)[0].ends_with("/R601"));
+}
+
+/// The sheet symbol stands for a sheet that is not the shown one
+#[test]
+fn a_click_on_a_sheet_symbol_stays_on_the_sheet() {
+    let root = "draw-57_repeated_circuit";
+    let mut h = page(schematic(REPEATED));
+    let at = place(&h, root, (ItemKind::Sheet, "Clamp B"));
+    click(&mut h, at);
+    settle(&mut h);
+    assert_eq!(selected(&h).len(), 1);
+    h.get_by_label(&format!("Sheet {root}"));
 }
 
 #[test]
