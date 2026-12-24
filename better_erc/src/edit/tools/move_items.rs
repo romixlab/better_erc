@@ -2,12 +2,12 @@
 
 use super::SelectTool;
 use crate::edit::{
-    Effect, Event, FieldSpot, Grid, Hit, ItemId, Key, Operation, Pointer, Preview, Surroundings,
+    Effect, Event, Grid, Hit, ItemId, Key, Operation, Pointer, Preview, Surroundings,
     Target, Tool,
 };
 use crate::workspace::ItemRef;
 use erc_model::Pt;
-use erc_model::geometry::{HAlign, Rect};
+use erc_model::geometry::Rect;
 use std::collections::BTreeSet;
 use std::fmt;
 
@@ -39,12 +39,7 @@ struct Held {
 #[derive(Clone, Debug)]
 enum What {
     Items(Vec<ItemId>),
-    Field {
-        symbol: ItemId,
-        field: String,
-        /// The box of its text before the drag
-        rect: Rect,
-    },
+    Field { symbol: ItemId, field: String },
 }
 
 /// Everything there can be on a sheet, with room to add to its corners
@@ -137,7 +132,7 @@ impl Tool for MoveTool {
                 What::Items(ids) => {
                     preview.moved = ids.iter().map(|id| (id.clone(), *by)).collect();
                 }
-                What::Field { symbol, field, .. } => {
+                What::Field { symbol, field } => {
                     preview.moved_fields = vec![(symbol.clone(), field.clone(), *by)];
                 }
             }
@@ -162,23 +157,11 @@ impl Held {
         }
         let operation = match self.what {
             What::Items(items) => Operation::Move { items, by: self.by },
-            What::Field {
+            What::Field { symbol, field } => Operation::MoveField {
                 symbol,
                 field,
-                rect,
-            } => {
-                let middle = rect.center();
-                Operation::MoveField {
-                    symbol,
-                    field,
-                    // A hit has the text's box and not its alignment: centred on the middle of the box, the text is
-                    // drawn where the preview shows it
-                    to: FieldSpot {
-                        at: Pt::new(middle.x + self.by.x, middle.y + self.by.y),
-                        halign: HAlign::Center,
-                    },
-                }
-            }
+                by: self.by,
+            },
         };
         Some(Effect::Apply {
             name: format!("Move {}", self.name),
@@ -198,15 +181,7 @@ fn what(hit: &Hit, on: &Surroundings<'_>) -> Result<(What, String), Fixed> {
             return Err(Fixed::NoField(hit.name.clone()));
         };
         let name = format!("{} {field}", hit.name);
-        let rect = hit.rect;
-        return Ok((
-            What::Field {
-                symbol,
-                field,
-                rect,
-            },
-            name,
-        ));
+        return Ok((What::Field { symbol, field }, name));
     }
 
     let all = on.hits.inside(EVERYWHERE);
@@ -386,10 +361,7 @@ mod tests {
             operation: Operation::MoveField {
                 symbol: id("r1"),
                 field: "Value".into(),
-                to: FieldSpot {
-                    at: Pt::new(200, 30),
-                    halign: HAlign::Center,
-                },
+                by: Pt::new(50, 20),
             },
         };
         assert_eq!(dragged(1, &["p:b/R1"]), [field]);
