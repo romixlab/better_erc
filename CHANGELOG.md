@@ -42,6 +42,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - `VIEW-13`: the sheets of a linked board in another folder have their drawings.
+- `APP-11`: a focused terminal gets its keys before the app; Ctrl+Shift+X reaches the app's Ctrl+X.
 - `VIEW-13`: the app's tests wait for a load that starts late, such as after the write of a sheet.
 
 ## [0.22.2] - 2026-12-24

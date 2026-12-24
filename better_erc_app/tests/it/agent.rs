@@ -2,12 +2,12 @@
 //! login shell or searches the folders of this PC.
 #![cfg(unix)]
 
-use crate::support::{app, copy, options, settle, settle_until};
+use crate::support::{app, copy, options, painted, settle, settle_until};
 use better_erc_app::BetterErcApp;
 use better_erc_app::agent::AgentOptions;
 use better_erc_app::views::AgentView;
 use egui::accesskit::Role;
-use egui::{Event, Key, ViewportCommand, ViewportEvent, ViewportId};
+use egui::{Event, Key, Modifiers, ViewportCommand, ViewportEvent, ViewportId};
 use egui_kittest::{Harness, kittest::NodeT, kittest::Queryable};
 use std::collections::HashMap;
 use std::os::unix::fs::PermissionsExt;
@@ -289,4 +289,68 @@ fn no_program_outlives_the_app() {
     assert!(process.exists());
     drop(h);
     assert!(!process.exists(), "it still runs");
+}
+
+/// Says each byte it gets, from a terminal that passes every key on
+const BYTES: &str = r#"#!/bin/sh
+stty raw -echo
+printf 'ready.'
+while :; do printf '%s.' "$(dd bs=1 count=1 2>/dev/null | od -An -tx1 | tr -d ' \n')"; done
+"#;
+
+/// Ctrl as Linux and Windows report it
+const CTRL: Modifiers = Modifiers::CTRL.plus(Modifiers::COMMAND);
+
+/// Presses K with `modifiers`; whether the command palette opens, which lists the app's actions
+fn opens_the_palette(h: &mut App, modifiers: Modifiers) -> bool {
+    let is_open = |h: &App| painted(h).iter().any(|text| text.text() == "Open folder…");
+    assert!(!is_open(h));
+    h.key_press_modifiers(modifiers, Key::K);
+    settle(h);
+    is_open(h)
+}
+
+#[test]
+fn the_terminal_gets_its_keys_before_the_app() {
+    let mut h = with_programs("agent-keys", &["claude"], BYTES);
+    click(&mut h, "Start Claude");
+    wait_for(&mut h, "ready.");
+    let none = Modifiers::NONE;
+    let mut expected = "ready.".to_owned();
+    for (modifiers, key, bytes) in [
+        (CTRL, Key::W, "17."),
+        (CTRL, Key::Tab, "09."),
+        (none, Key::F1, "1b.4f.50."),
+        (none, Key::F5, "1b.5b.31.35.7e."),
+        (none, Key::F6, "1b.5b.31.37.7e."),
+        (none, Key::F10, "1b.5b.32.31.7e."),
+        (none, Key::F12, "1b.5b.32.34.7e."),
+        // Actions of the app: open files, the page panel, the command palette
+        (CTRL, Key::O, "0f."),
+        (CTRL, Key::B, "02."),
+        (CTRL, Key::K, "0b."),
+    ] {
+        h.key_press_modifiers(modifiers, key);
+        expected.push_str(bytes);
+        settle_until(&mut h, &format!("{key:?} in the program"), |h| {
+            screen(h).replace('\n', "").contains(&expected)
+        });
+    }
+    let with_shift = CTRL.plus(Modifiers::SHIFT);
+    assert!(
+        opens_the_palette(&mut h, with_shift),
+        "Ctrl+Shift+K is lost"
+    );
+}
+
+#[test]
+fn the_keys_are_the_apps_again_after_the_program_ended() {
+    let mut h = with_programs("agent-keys-end", &["claude"], AGENT);
+    click(&mut h, "Start Claude");
+    wait_for(&mut h, "in: ");
+    type_line(&mut h, "bye");
+    settle_until(&mut h, "the end", |h| {
+        h.query_by_label("ended with exit code 3").is_some()
+    });
+    assert!(opens_the_palette(&mut h, CTRL), "Ctrl+K is lost");
 }

@@ -205,6 +205,8 @@ impl Kept {
             }
         }
         self.is_drawn = true;
+        // The keys are the app's again once nothing reads them
+        screen.set_read_only(end.is_some());
         let answer = screen.show(ui, &running.terminal, &NoLinks);
         if let Some(size) = answer.resized {
             running.resize(size);
