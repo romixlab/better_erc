@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-24
+
 ### Added
 
 - `CFG-5`: part data for STM32H753, STM32G071, TCAN1042, TCAN1044A-Q1 and ADG7421F; names for the pads of symbols without pin names.
