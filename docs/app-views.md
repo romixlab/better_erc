@@ -19,7 +19,7 @@ Add the module and the widget type to `views/mod.rs`.
 1. **Register the widget.** `#[typetag::serde(name = "nets")]` on the `Widget` implementation names it in saved layouts, so the name stays for good. `inventory::submit!(WidgetInfo { … })` puts it into the menus. Fill in `about` of the `FrameSpec`: one sentence on what the view shows.
 2. **Keep the scope.** A `ViewScope` field lets each copy of the view follow the workspace panel or show boards of its own. `draw::scope_picker` changes it.
 3. **Ask with a `Query`.** `run` gets the selected boards and returns plain data. It runs on a worker thread, so it may take its time. The value of the query says everything the answer depends on beside the boards, such as an item. A filter that only hides rows is no part of it.
-4. **Call `Session::ask` in every frame.** A kept answer comes back at once, until the boards or the power state change. The old answer stays while the new one is worked out. When the query's own value changes, `Reply::or_last` keeps the last answer on screen.
+4. **Call `Session::ask` in every frame.** A kept answer comes back at once, until the boards or the state of the product change. The old answer stays while the new one is worked out. When the query's own value changes, `Reply::or_last` keeps the last answer on screen.
 5. **Draw inside `draw::content`.** It shows what stands in for the rows when no project is open, a load runs or a load failed. The view draws only the rows, and says so when there are none.
 6. **Return requests.** The drawing changes nothing shared: it adds `Request`s, and the widget hands them to `Session::apply`.
 
