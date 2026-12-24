@@ -1,7 +1,7 @@
 //! From a connector to the board it is linked to: a double click on a pin opens the sheet of the pin it meets.
 
 use super::scene::SheetScene;
-use crate::session::{Query, Session};
+use crate::session::{Query, Reply, Session};
 use better_erc::edit::{Hit, Target};
 use better_erc::workspace::query::{LinkEnd, LinkPin};
 use better_erc::workspace::{ItemRef, Scope, Selection};
@@ -117,16 +117,22 @@ fn followed(
         return None;
     }
     let reply = session.ask(scope, &LinksQuery);
-    let Some(links) = &reply.value else {
-        let why = match reply.error {
-            Some(error) => format!("the links of the boards are not known: {error}"),
-            None => {
-                "the links of the boards are still being read, try again in a moment".to_owned()
-            }
-        };
-        return Some(Err(format!("{}: {why}", hit.name)));
-    };
-    follow(links, hit)
+    match known(&reply) {
+        Ok(links) => follow(links, hit),
+        Err(why) => Some(Err(format!("{}: {why}", hit.name))),
+    }
+}
+
+/// The links of the boards as they are now, or why they are not known. The reply also has the last good answer while
+/// a new one is worked out and after an error: its pins may be gone.
+fn known(reply: &Reply<Links>) -> Result<&Links, String> {
+    if let Some(error) = &reply.error {
+        return Err(format!("the links of the boards are not known: {error}"));
+    }
+    let links = reply.value.as_deref().filter(|_| !reply.pending);
+    links.ok_or_else(|| {
+        "the links of the boards are still being read, try again in a moment".to_owned()
+    })
 }
 
 /// The first sheet with a pin that meets one of the hit's, a stacked pin having several, and all such pins on it
@@ -151,6 +157,7 @@ mod tests {
     use better_erc::model::geometry::Rect;
     use better_erc::workspace::{OpenSpec, Workspace, WorkspaceOptions};
     use std::path::Path;
+    use std::sync::Arc;
     use std::time::Duration;
 
     const HOST: &str = "i2c-1_pull_ups_on_linked_board";
@@ -210,6 +217,20 @@ mod tests {
         let why = follow(&links(false), &pin(&[host])).unwrap().unwrap_err();
         assert!(why.starts_with("J1.3 meets J1.3 of sensor."), "{why}");
         assert!(why.contains("with linked boards"), "{why}");
+    }
+
+    #[test]
+    fn links_of_the_boards_as_they_were_are_not_followed() {
+        let reply = |pending, error: Option<&str>| Reply {
+            value: Some(Arc::new(Links::new())),
+            pending,
+            error: error.map(str::to_owned),
+        };
+        assert_eq!(known(&reply(false, None)), Ok(&Links::new()));
+        let why = known(&reply(true, None)).unwrap_err();
+        assert!(why.contains("still being read"), "{why}");
+        let why = known(&reply(false, Some("it broke"))).unwrap_err();
+        assert!(why.ends_with("not known: it broke"), "{why}");
     }
 
     #[test]
