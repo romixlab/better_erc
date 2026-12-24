@@ -82,7 +82,7 @@ A group of nets with too few lines for an interface, such as a lone reference cl
 
 ## Follow a signal
 
-The Signal trace page shows the way of a signal from a net or a pin through resistors, switches, level translators, and connectors to the pins at its ends, also on linked boards.
+The Signal trace page shows the way of a signal from a net or a pin through resistors, switches, level translators, and connectors to the pins at its ends, also on linked boards. Its panel lists every net, by name and group: a click starts the trace there.
 
 The field "Find a net or a pin" starts a trace. It searches every open design as you type:
 

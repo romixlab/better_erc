@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - `VIEW-5`: The panel of the Nets page starts with *All*, which counts every net and clears the page's filter.
+- `VIEW-6`: The Trace page has a panel with every net, filtered by name and group, to start a trace from.
 
 ## [0.22.2] - 2026-12-24
 

@@ -467,7 +467,7 @@ fn rail_line(rail: &Rail) -> String {
     }
 }
 
-fn volts(volts: Option<f64>) -> String {
+pub(super) fn volts(volts: Option<f64>) -> String {
     match volts {
         Some(volts) => format!("{} V", (volts * 100.0).round() / 100.0),
         None => format!("{DASH} V"),

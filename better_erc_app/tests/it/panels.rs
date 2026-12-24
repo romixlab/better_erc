@@ -60,7 +60,7 @@ fn the_names_of_the_pages_show_in_place_of_the_panel() {
     settle(&mut h);
     assert!(!named(&h) && session.shows_page_panel());
     // A page without a panel has nothing to stand beside the rail
-    h.key_press_modifiers(Modifiers::COMMAND, Key::Num7);
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Num9);
     settle(&mut h);
     assert!(named(&h) && session.shows_page_panel());
 }

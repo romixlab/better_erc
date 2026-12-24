@@ -1,16 +1,20 @@
 //! The way of a signal (VIEW-6): from a net or a pin through the parts that pass it to its ends, across linked
 //! boards. This file has the widget and what it keeps, `find.rs` the field that finds a start, `query.rs` what they
-//! ask, `follow.rs` how a trace is worked out, `diagram.rs` how it is drawn.
+//! ask, `follow.rs` how a trace is worked out, `diagram.rs` how it is drawn, `panel.rs` the page's panel
+//! and `listed.rs` the nets in it.
 
 mod diagram;
 mod find;
 mod follow;
+mod listed;
+pub(crate) mod panel;
 mod query;
 
+pub use panel::TraceFilter;
 pub use query::TraceQuery;
 
 use crate::draw;
-use crate::session::{Focus, Request, Session};
+use crate::session::{Focus, Reply, Request, Session};
 use better_erc::workspace::{Item, ItemRef, Scope};
 use diagram::{Asked, Canvas, counted};
 use egui::DragValue;
@@ -50,6 +54,12 @@ pub struct TraceView {
     /// The selection as this view knows it, so that another view's change shows
     #[serde(skip)]
     seen: Arc<BTreeSet<ItemRef>>,
+    /// The last start asked for in the session that this view knows
+    #[serde(skip)]
+    asked: Option<u64>,
+    /// The net it told the session it shows
+    #[serde(skip)]
+    told: Vec<ItemRef>,
     #[serde(skip)]
     last: Option<Arc<Traced>>,
     #[serde(skip)]
@@ -65,6 +75,8 @@ impl Default for TraceView {
             before: Vec::new(),
             finder: Finder::default(),
             seen: Arc::default(),
+            asked: None,
+            told: Vec::new(),
             last: None,
             canvas: Canvas::default(),
         }
@@ -115,6 +127,31 @@ impl TraceView {
             && self.start.as_ref() != Some(item)
         {
             self.start_at(item.clone());
+        }
+    }
+
+    /// Starts where the page's panel asks
+    fn follow_panel(&mut self, session: &Session, focus: &Focus) {
+        if let Some(start) = session.trace_asked(&mut self.asked) {
+            self.seen = focus.selection.clone();
+            self.start_at(start);
+        }
+    }
+
+    /// Tells the page's panel which net is traced, once the answer is there
+    fn tell(&mut self, ui: &Ui, session: &Session, traced: &Reply<Traced>) {
+        if traced.pending {
+            return;
+        }
+        let net = match traced.value.as_deref() {
+            Some(Traced::Trace(trace)) => trace.wires.first().map(|w| w.members.as_slice()),
+            _ => None,
+        };
+        let net = net.unwrap_or_default();
+        if net != self.told {
+            self.told = net.to_vec();
+            session.set_traced_net(self.told.clone());
+            ui.ctx().request_repaint();
         }
     }
 
@@ -180,6 +217,7 @@ impl Widget for TraceView {
     fn ui(&mut self, ui: &mut Ui, cx: &Context, id: Id) {
         let session = Session::of(cx);
         let focus = session.focus();
+        self.follow_panel(&session, &focus);
         self.follow_selection(&focus);
         let projects = session.workspace().projects();
         // A signal crosses boards whatever the scope of the lists beside it
@@ -193,6 +231,7 @@ impl Widget for TraceView {
             further: self.further.clone(),
         };
         let traced = session.ask(&scope, &query).or_last(&mut self.last);
+        self.tell(ui, &session, &traced);
 
         let mut out = Vec::new();
         let mut chosen = None;
@@ -226,7 +265,7 @@ impl Widget for TraceView {
             self.start_at(start.item);
         }
         session.apply(out.iter().cloned());
-        if out.iter().any(selects) {
+        if out.iter().any(Request::selects) {
             self.seen = session.focus().selection;
         }
     }
@@ -247,10 +286,6 @@ inventory::submit!(WidgetInfo {
     tags: &["trace", "signal", "net", "follow", "path"],
     spawn_fn: || Box::<TraceView>::default(),
 });
-
-fn selects(request: &Request) -> bool {
-    matches!(request, Request::Select(_) | Request::Toggle(_))
-}
 
 /// The first selected item a signal can start from
 fn traceable(focus: &Focus) -> Option<&ItemRef> {

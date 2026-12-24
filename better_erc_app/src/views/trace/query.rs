@@ -5,7 +5,7 @@ use super::follow;
 use crate::session::Query;
 use better_erc::model::{BoardId, NetId, PinId, Subject, natural_cmp};
 use better_erc::workspace::query::{Named, Selected, Supply};
-use better_erc::workspace::{Circuit, ItemRef, Selection};
+use better_erc::workspace::{Circuit, ItemRef, Selection, Snapshot};
 
 /// The most starts a search lists before the person asks for all
 pub const FOUND_MAX: usize = 100;
@@ -225,20 +225,20 @@ pub struct Start {
     pub why_not: Option<&'static str>,
 }
 
-const SUPPLY: &str = "A supply feeds parts and carries no signal.";
+pub(super) const SUPPLY: &str = "A supply feeds parts and carries no signal.";
 const OPEN: &str = "The pin is on no net, so no signal leaves it.";
 const NOT_ANALYSED: &str = "berc has no analysis of its board, so it cannot follow the signal.";
 
 /// How well a name matches: the least is the best
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-enum Match {
+pub(super) enum Match {
     Whole,
     Begins,
     Has,
 }
 
 /// The worst match of the words, each by the name it matches best; `None` when a word is in no name
-fn matched(words: &[String], names: &[&str]) -> Option<Match> {
+pub(super) fn matched(words: &[String], names: &[&str]) -> Option<Match> {
     let names: Vec<String> = names.iter().map(|n| n.to_lowercase()).collect();
     let mut worst = Match::Whole;
     for word in words {
@@ -256,12 +256,27 @@ fn matched(words: &[String], names: &[&str]) -> Option<Match> {
     Some(worst)
 }
 
+/// The words of a search, as [`matched`] takes them
+pub(super) fn words(text: &str) -> Vec<String> {
+    let text = text.to_lowercase();
+    text.split_whitespace().map(str::to_owned).collect()
+}
+
+/// The name that tells a board from those of every open project
+pub(super) fn board_name(snapshot: &Snapshot, board: BoardId) -> String {
+    let project = snapshot.project.to_string();
+    let name = &snapshot.design.board(board).name;
+    match *name == project {
+        true => project,
+        false => format!("{project}/{name}"),
+    }
+}
+
 impl Query for FindQuery {
     type Answer = Found;
 
     fn run(&self, on: &Selection) -> Found {
-        let words = self.text.to_lowercase();
-        let words: Vec<String> = words.split_whitespace().map(str::to_owned).collect();
+        let words = words(&self.text);
         let boards = on.projects.iter().map(|s| s.boards.len()).sum::<usize>();
         let mut found: Vec<(Match, Start)> = Vec::new();
         for selected in &on.projects {
@@ -302,17 +317,11 @@ struct OnBoard<'a> {
 impl<'a> OnBoard<'a> {
     fn new(selected: &'a Selected, board: BoardId, is_named: bool) -> OnBoard<'a> {
         let snapshot = &selected.snapshot;
-        let project = snapshot.project.to_string();
-        let name = &snapshot.design.board(board).name;
-        let name = match *name == project {
-            true => project,
-            false => format!("{project}/{name}"),
-        };
         OnBoard {
             selected,
             board,
             circuit: snapshot.circuit(board),
-            name: is_named.then_some(name),
+            name: is_named.then(|| board_name(snapshot, board)),
         }
     }
 
