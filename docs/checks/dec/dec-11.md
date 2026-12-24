@@ -18,7 +18,7 @@
 
 **Example.** `+1V2_CORE` on an FPGA with 10 µF, 100 nF and 1 nF, all 0402: anti-resonance peaks around tens of MHz where the core current has energy; three 100 nF and one 10 µF give a flatter impedance.
 
-**How to check.** Parse the values (`IMP-6`), sort per rail, flag gaps of ≥ 10× between neighbours; a suggestion only.
+**How to check.** Parse the values (`IMP-6`), sort per rail, flag gaps of ≥ 10× between neighbours; a suggestion only. The rails with a gap between the same two values are one finding. The net of a supply a chip makes itself is left out: its datasheet states the capacitors.
 
 **Fix.** Several of one value, or a graded set (10 µF, 2.2 µF, 470 nF, 100 nF); for fast rails, a PDN impedance target and a simulation.
 
