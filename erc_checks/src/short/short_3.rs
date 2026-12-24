@@ -1,6 +1,6 @@
 //! `SHORT-3` Mounted part shorts out another mounted part
 
-use super::is_link;
+use super::{described, is_link};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::feed::{LinkKind, MAX_FEED_OHMS, SourceKind};
@@ -112,12 +112,41 @@ impl Check for Short3 {
     }
 }
 
-/// A push button: open unless a person presses it
+/// What a push button that conducts at rest is called, as whole words: normally closed, or one that stays pressed
+const CLOSED_AT_REST: &[&str] = &[
+    "push to open",
+    "push open",
+    "push to break",
+    "normally closed",
+    "nc",
+    "latch",
+    "latching",
+    "lock",
+    "locking",
+    "maintained",
+    "push push",
+];
+
+/// A push button that is open unless a person presses it (see [`CLOSED_AT_REST`])
 fn momentary(cx: &Ctx, part: PartId) -> bool {
     cx.classes().get(part)
         == PartClass::Switch {
             kind: Some(SwitchKind::Momentary),
         }
+        && !closed_at_rest(&described(cx, part))
+}
+
+fn closed_at_rest(text: &str) -> bool {
+    let words: Vec<&str> = text
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .collect();
+    let text = format!(" {} ", words.join(" "))
+        .replace(" non latching ", " ")
+        .replace(" non locking ", " ");
+    CLOSED_AT_REST
+        .iter()
+        .any(|phrase| text.contains(&format!(" {phrase} ")))
 }
 
 /// Whether the rails `r` and `s`, each one link away from `common`, are two supplies: their stated voltages differ,
@@ -193,6 +222,24 @@ mod tests {
             crate::testing::fingerprints(&super::Short3, "short-3_switched_supply"),
             ["SHORT-3:net +5V_A|net +5V_B|net /VLOAD|part R1|part R2"]
         );
+    }
+
+    #[test]
+    fn buttons_closed_at_rest() {
+        // SW1 is normally closed and SW2 latches. Right: SW3 closes only while pressed
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short3, "short-3_closed_buttons"),
+            [
+                "SHORT-3:net /BOOT|net GND|part C2|part SW2",
+                "SHORT-3:net /NRST|net GND|part C1|part SW1",
+            ]
+        );
+        for text in ["sw_push push button, normally-open", "non-latching button"] {
+            assert!(!super::closed_at_rest(text), "{text}");
+        }
+        for text in ["sw_push_open", "sw_push_lock", "push button (nc)"] {
+            assert!(super::closed_at_rest(text), "{text}");
+        }
     }
 
     #[test]
