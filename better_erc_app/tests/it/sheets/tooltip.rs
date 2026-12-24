@@ -1,1 +1,76 @@
-//! What the pointer is on, in words.
+//! What the pointer is on: lit over the sheet, and in words.
+
+use super::{App, PARTS, canvas, drawing, drawn, page, place, texts};
+use crate::support::{app, options, schematic, settle};
+use better_erc::analysis::scene::ItemKind;
+use better_erc_app::views::{PartsView, SheetsView};
+use egui::{Pos2, vec2};
+use egui_kittest::kittest::Queryable;
+use ve_app::Layout;
+
+const SHEET: &str = PARTS;
+
+/// Rests the pointer at a place until the tooltip is there
+fn rest(h: &mut App, at: Pos2) {
+    h.hover_at(at);
+    settle(h);
+}
+
+fn says(h: &App, text: &str) -> bool {
+    texts(h).iter().any(|t| t == text)
+}
+
+#[test]
+fn the_pointer_on_a_part_lights_and_names_it_without_drawing_the_sheet_again() {
+    let mut h = page(schematic(PARTS));
+    let sheet = drawn(&mut h, "sheet");
+    assert_eq!(drawn(&mut h, "hover"), 0, "the pointer is on nothing");
+    assert!(!says(&h, "R501"));
+
+    let at = place(&h, SHEET, (ItemKind::Body, "R501"));
+    rest(&mut h, at);
+    assert!(says(&h, "R501") && says(&h, "Part"), "{:?}", texts(&h));
+    let hover = drawn(&mut h, "hover");
+    assert!(hover > 0);
+    assert_eq!(drawn(&mut h, "sheet"), sheet);
+
+    // Still on the part, away from its texts
+    rest(&mut h, at - vec2(1.0, 0.0));
+    assert_eq!(drawn(&mut h, "hover"), hover);
+
+    let corner = canvas(&h, SHEET).left_bottom() + vec2(3.0, -3.0);
+    rest(&mut h, corner);
+    assert!(!says(&h, "R501"), "{:?}", texts(&h));
+    assert_eq!(drawn(&mut h, "sheet"), sheet);
+}
+
+#[test]
+fn the_pointer_on_a_label_names_the_net() {
+    let mut h = page(schematic(PARTS));
+    let drawing = drawing(&h, SHEET);
+    let mut items = drawing.items().iter();
+    let label = items.find(|i| i.kind == ItemKind::Label && !i.items.is_empty());
+    let net = label.expect("a label on a net").name.as_str();
+    let at = place(&h, SHEET, (ItemKind::Label, net));
+    rest(&mut h, at);
+    assert!(says(&h, net) && says(&h, "Net"), "{:?}", texts(&h));
+}
+
+fn parts_beside_the_sheet() -> Layout {
+    Layout::Horizontal(vec![
+        (0.5, Layout::Widget(Box::<PartsView>::default())),
+        (0.5, Layout::Widget(Box::<SheetsView>::default())),
+    ])
+}
+
+#[test]
+fn the_pointer_on_a_part_in_another_view_lights_it_on_the_sheet() {
+    let mut h = app(options(vec![schematic(PARTS)], parts_beside_the_sheet));
+    let sheet = drawn(&mut h, "sheet");
+    assert!(sheet > 0, "the sheet shows beside the parts");
+    assert_eq!(drawn(&mut h, "hover"), 0, "the pointer is on nothing");
+    h.get_by_label("R501").hover();
+    settle(&mut h);
+    assert!(drawn(&mut h, "hover") > 0);
+    assert_eq!(drawn(&mut h, "sheet"), sheet);
+}
