@@ -378,7 +378,10 @@ fn change_row(row: &mut TableRow<'_, '_>, focus: &Focus, change: &Row, out: &mut
             Change::Moved => (Tone::Neutral, "Pins that went from one net to another"),
             Change::Added => (Tone::Accent, "Only the open design has it"),
             Change::Removed => (Tone::Off, "Only the older revision has it"),
-            Change::Renamed => (Tone::Neutral, "The same pins under another name"),
+            Change::Renamed => (
+                Tone::Neutral,
+                "It has another name; what else changed stands beside",
+            ),
             Change::Changed => (Tone::Neutral, "Both have it, and it is not the same"),
         };
         ui.badge(change.change.word(), tone, help);

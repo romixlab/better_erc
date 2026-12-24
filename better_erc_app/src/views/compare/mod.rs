@@ -180,8 +180,8 @@ fn choose_one(ui: &mut Ui, project: &ProjectName, out: &mut Vec<Request>) {
     );
     let shown = EmptyState::new(format!("Compare {project} with another revision"))
         .text(
-            "The nets, parts, BOM lines and findings that changed show here. Above, type a commit, branch or tag of the \
-             design's git repository, or pick another file or folder.",
+            "The nets, parts, BOM lines and findings that changed show here. Above, type a commit, branch or tag of \
+             the design's git repository, or pick another file or folder.",
         )
         .action(last)
         .show(ui);

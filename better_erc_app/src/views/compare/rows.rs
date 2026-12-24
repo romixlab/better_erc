@@ -53,7 +53,7 @@ pub struct Row {
     pub kind: CompareFilter,
     /// Its place in [`Changes::boards`]; 0 for a finding
     pub board: usize,
-    /// Its name in the open design; in the older revision when the open design does not have it. The check of a finding.
+    /// Its name in the open design, in the older revision when the open design does not have it; of a finding its check
     pub name: String,
     /// `None`: the open design does not have it, has several of the name, or it is a BOM line
     pub found: Option<Found>,
