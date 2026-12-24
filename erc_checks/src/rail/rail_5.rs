@@ -14,7 +14,15 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::Rails,
+        Need::PinRoles,
+        Need::Conduction,
+        Need::PassiveRoles,
+    ],
     overlaps: &["RAIL-1"],
     params: &[MAX_FEED],
 };
@@ -26,7 +34,8 @@ impl Check for Rail5 {
 
     /// A rail with power-input pins of two or more parts (or of one part and a capacitor) that no source reaches:
     /// no regulator or load-switch output, power-output pin, connector or battery on it, nor behind a ferrite,
-    /// inductor, fuse, diode, switch, jumper, net tie, transistor or a resistor of at most `max_feed`
+    /// inductor, fuse, diode, switch, jumper, net tie, transistor or a resistor of at most `max_feed`, nor through
+    /// the other parts [`fed`] knows
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let fed = fed(cx, &META);
@@ -94,5 +103,25 @@ mod tests {
     fn diode_from_a_rail_feeds_its_cathode() {
         let found = crate::testing::fingerprints(&super::Rail5, "rail-5_diode_feed");
         assert_eq!(found, ["RAIL-5:net /VIN_REV"], "{found:?}");
+    }
+
+    #[test]
+    fn power_through_other_parts() {
+        // Quiet: a selector's COM behind a fed throw, supplies the chips make themselves, a charge pump's nets, a fed bridge,
+        // a bidirectional switch fed from its other side. Reported: COM and a throw behind no fed throw, a panel supply with no
+        // charge pump, a bridge and a switch nothing feeds.
+        let found = crate::testing::fingerprints(&super::Rail5, "rail-5_power_through_parts");
+        assert_eq!(
+            found,
+            [
+                "RAIL-5:net /+VBUS_B",
+                "RAIL-5:net /+VPANEL_B",
+                "RAIL-5:net /+VPORT_B",
+                "RAIL-5:net /+VREF_B",
+                "RAIL-5:net /+VTHROW",
+                "RAIL-5:net /-VPORT_B",
+            ],
+            "{found:?}"
+        );
     }
 }

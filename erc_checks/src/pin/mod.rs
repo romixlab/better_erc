@@ -24,6 +24,7 @@ pub(crate) mod power_input;
 use crate::Ctx;
 use crate::eth::eth_5::tap_of;
 use crate::rail::ground_named;
+use erc_analysis::conduction::Element;
 use erc_analysis::feed::{LinkKind, SourceKind, power_in_on};
 use erc_model::class::ConnectorKind;
 use erc_model::{NetId, PartClass, PartId, PinId};
@@ -90,14 +91,7 @@ pub(crate) fn ports(cx: &Ctx) -> Vec<(Port, Way)> {
             continue;
         }
         for s in sources {
-            // The winding taps of a jack with magnetics are no outputs
-            let jack = matches!(
-                cx.classes().get(s.part),
-                PartClass::Connector {
-                    kind: Some(ConnectorKind::Rj45)
-                }
-            );
-            if jack && tap_of(&cx.board().pin(s.pin).name).is_some() {
+            if magnetics_tap(cx, s.pin) || own_led(cx, s.pin) {
                 continue;
             }
             if matches!(s.kind, SourceKind::Connector | SourceKind::Battery) {
@@ -124,6 +118,35 @@ pub(crate) fn ports(cx: &Ctx) -> Vec<(Port, Way)> {
             (Port { part, net, pins }, way)
         })
         .collect()
+}
+
+/// Whether a connector pin is the winding tap of a jack with magnetics, which takes a bias and hands nothing out: a
+/// tap on an RJ45 jack, or on any connector beside a pin of its own pair (`RCT` beside `RD+`)
+fn magnetics_tap(cx: &Ctx, pin: PinId) -> bool {
+    let b = cx.board();
+    let Some(base) = tap_of(&b.pin(pin).name) else {
+        return false;
+    };
+    let part = b.pin(pin).part;
+    let jack = cx.classes().get(part)
+        == PartClass::Connector {
+            kind: Some(ConnectorKind::Rj45),
+        };
+    jack || b.part(part).pins.iter().any(|q| {
+        let name = b.pin(*q).name.to_uppercase();
+        name.strip_prefix(base.as_str()).is_some_and(|rest| {
+            matches!(rest, "+" | "-" | "D+" | "D-" | "DP" | "DN" | "D_P" | "D_N")
+        })
+    })
+}
+
+/// Whether a connector pin is the anode of an LED inside the connector
+fn own_led(cx: &Ctx, pin: PinId) -> bool {
+    let part = cx.board().pin(pin).part;
+    cx.conduction()
+        .edges
+        .iter()
+        .any(|e| e.part == part && e.element == Element::Diode && e.pins.0 == pin)
 }
 
 /// The power-input pins of fitted parts other than connectors on `nets` (ground-named ones left out)

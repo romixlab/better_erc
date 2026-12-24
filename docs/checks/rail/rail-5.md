@@ -20,6 +20,14 @@
 
 **How to check.** Walk each rail back through two-pin series parts (ferrites, 0 Ω, fuses, switches) until a source is found (`NET-5` needs sources and ties for this); a rail with loads and no source is the finding. A resistor above `max_feed` stops the walk, except into a rail a zener holds to ground: a series resistor with a zener shunt (a supply through 330 Ω, a 5.1 V zener on the rail) is a shunt regulator, and the rail is sourced. A zener alone, with no resistor from a sourced rail, sources nothing. A diode whose anode sits on a rail with a voltage sources its cathode's net: a reverse-protection or diode-OR feed (a 1N4148 from `+12V` into an LDO's input) is a source even when nothing on the sheet reaches `+12V`, which is that rail's own finding. The diode passes power only from anode to cathode, and the cathode's net gets no voltage of its own (it sits a diode drop below the rail). `RAIL-1` reads sources the same way.
 
+Some parts bring power on without being a series part:
+
+- An analog switch passes a sourced net to the other end of its channel: the COM pin of a selector is sourced when one of its throws is. A throw never sources another throw.
+- A diode bridge with a sourced AC input sources both its `+` and its `-` output.
+- A bidirectional load switch (`VBUS` and `VINT` sides) passes power either way. Its own output pin does not count as the source of its other side.
+- A supply a chip makes itself (`VCAP`, `VDDCR`, `VCOMH`) sources its net, which needs a capacitor only.
+- A display controller with its flying capacitors fitted pumps its panel supply `VCC` up from a sourced `VBAT`. The nets of the flying capacitors are no rails.
+
 **Fix.** Add the missing link; put a test point on every rail so bring-up measures it first.
 
 **References.** KiCad ERC "Power pins and power flags".

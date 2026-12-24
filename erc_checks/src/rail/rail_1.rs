@@ -15,7 +15,15 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::Rails,
+        Need::PinRoles,
+        Need::Conduction,
+        Need::PassiveRoles,
+    ],
     overlaps: &[],
     params: &[MAX_FEED],
 };
@@ -112,6 +120,24 @@ mod tests {
         assert_eq!(
             found,
             ["RAIL-1:net /+V_ISO", "RAIL-1:net /+V_NOZ"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn power_through_other_parts() {
+        // The nets RAIL-5 has no source for, and none of those a selector, bridge, pump or chip feeds
+        let found = crate::testing::fingerprints(&super::Rail1, "rail-5_power_through_parts");
+        assert_eq!(
+            found,
+            [
+                "RAIL-1:net /+VBUS_B",
+                "RAIL-1:net /+VPANEL_B",
+                "RAIL-1:net /+VPORT_B",
+                "RAIL-1:net /+VREF_B",
+                "RAIL-1:net /+VTHROW",
+                "RAIL-1:net /-VPORT_B",
+            ],
             "{found:?}"
         );
     }

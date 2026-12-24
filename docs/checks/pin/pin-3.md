@@ -18,7 +18,7 @@
 
 **Example.** A header's 3.3 V output pin is the board's own `+3V3` rail through a polyfuse with 100 mA hold and 300 mA trip current. A short on the pin drags the MCU's 3.3 V down until the polyfuse heats up. A current-limited load switch avoids that but takes board space. Leaving it out is a decision, and the check exists so it is made on purpose.
 
-**How to check.** A connector pin on a rail of the power structure (`NET-5`) that also feeds on-board loads, where the path from the pin to the rail contains no IC (load switch, eFuse, current-limited switch): a graph query. The message lists only the parts in series between the pin and the supply that feeds the rail. Report the polyfuse-only case at a lower severity.
+**How to check.** A connector pin on a rail of the power structure (`NET-5`) that also feeds on-board loads, where the path from the pin to the rail contains no IC (load switch, eFuse, current-limited switch): a graph query. The message lists only the parts in series between the pin and the supply that feeds the rail. Report the polyfuse-only case at a lower severity. The connectors on one rail are one finding. The winding taps of a jack with magnetics and the anodes of LEDs inside a connector hand no rail out.
 
 **Fix.** A current-limited load switch or eFuse per output (TPS2553, TPS25947 class), with its fault output read by the MCU; or a separate regulator for the outputs so a short does not touch the board's own rail.
 

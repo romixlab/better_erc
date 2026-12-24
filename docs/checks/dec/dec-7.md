@@ -22,6 +22,14 @@
 
 Two kinds of capacitor count for one part only. A capacitor between two of a part's power pins on two rails counts for that part on both: an inverting regulator's input capacitor runs from VIN to its GND pin on the negative output. A regulator also counts the non-polarized capacitors above 1 µF on its input, the ceramic input capacitors its datasheet asks for, shared among the regulators on that rail. A finding names the capacitors on the rail that did not count and why: larger than 1 µF, polarized, or counted for another regulator.
 
+Some pins do not need one capacitor each:
+
+- The neighbouring pins of one name on a regulator or DC/DC module are one terminal (`VIN` on pins 13 and 14).
+- The inputs of a regulator inside an MCU (`VDDLDO`, `VDDSMPS`) take one larger ceramic per name: AN5419 asks one 4.7 µF for all `VDDLDO` pins.
+- A supply the chip makes itself (`VCAP`, `VCOMH`) takes the capacitor its datasheet states, so it is left out.
+
+Several parts short of capacitors on one rail are one finding.
+
 **Fix.** One capacitor per power pin, placed at the pin.
 
 **References.** AN4488 §8.3; AN2586 §6.4; MT-101 "Localized high frequency decoupling recommendations".

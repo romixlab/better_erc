@@ -428,6 +428,16 @@ fn transceivers_and_sensors() {
             ("C1P", T::Passive, None),
         ],
     );
+    // An OLED controller makes VCOMH itself; VCC and VCI still take a supply
+    check(
+        PartClass::Ic,
+        "Display",
+        &[
+            ("VCOMH", T::PowerIn, Some(U::InternalSupply)),
+            ("VCC", T::PowerIn, Some(U::Supply)),
+            ("VCI", T::PowerIn, Some(U::Supply)),
+        ],
+    );
     // A radio's `CE` stands beside its chip select
     check(
         PartClass::Ic,

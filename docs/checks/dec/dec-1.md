@@ -18,7 +18,7 @@
 
 **Example.** A sub-sheet with an SN74LVC595 shift register on `+3V3_IO`, its 100 nF drawn on `+3V3` from the copy source: the net `+3V3_IO` (fed by a 0 Ω from `+3V3`) has four power pins and no capacitor.
 
-**How to check.** For each rail of the power structure (`NET-5`) with at least one power-input pin, look for a capacitor whose two pins sit on that rail and on a ground. Rails behind a 0 Ω or ferrite count separately (`DEC-8`).
+**How to check.** For each rail of the power structure (`NET-5`) with at least one power-input pin, look for a capacitor whose two pins sit on that rail and on a ground. Rails behind a 0 Ω or ferrite count separately (`DEC-8`). The nets of a charge pump's flying capacitor are left out. A capacitor across the `+` and `-` outputs of a diode bridge serves the loads between them.
 
 **Fix.** At least one 100 nF ceramic per IC power pin close to the pin, plus bulk on the rail (`DEC-6`).
 
