@@ -5,7 +5,7 @@ use crate::project_file::states;
 use crate::states::{SwitchKey, SwitchKind, SwitchSet, Switchboard};
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_analysis::power_states::{ALL_ON, Cause, PowerState};
+use erc_analysis::power_states::{ALL_ON, Cause, Level, PowerState};
 use erc_model::{NetId, PartId, Subject, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -80,7 +80,12 @@ fn untouched(cx: &Ctx, nets: &[NetId]) -> Vec<Untouched> {
     }
     let states = cx.power_states();
     let volts = BTreeMap::new();
-    let is_same = |a: &PowerState, b: &PowerState| nets.iter().all(|r| a.level(*r) == b.level(*r));
+    // A rail no source is known for tells no check anything while the switch is changed
+    let is_same = |listed: &PowerState, changed: &PowerState| {
+        let known = |net: &&NetId| changed.level(**net) != Some(Level::Unknown);
+        let mut known = nets.iter().filter(known);
+        known.all(|net| listed.level(*net) == changed.level(*net))
+    };
     let usual = switches.state(ALL_ON.to_owned(), &SwitchSet::new(), &volts);
     let shown = left.into_iter().filter_map(|key| {
         if key.kind == SwitchKind::Board {
@@ -375,6 +380,15 @@ mod tests {
         let message = &report.findings[0].message;
         assert!(message.contains("J1 absent"), "{message}");
         assert!(!message.contains("J2"), "{message}");
+    }
+
+    #[test]
+    fn a_rail_without_a_known_source_makes_no_state_of_its_own() {
+        // Without J1 +5V is off, and nothing says what brings the other rails
+        let run = |name| report_with(&Seq10, name, &crate::RunOptions::default()).findings;
+        assert!(run("rail-5_zener_shunt").is_empty());
+        // A second connector keeps a rail on: that is not Off
+        assert!(!run("io-11_line_switches").is_empty());
     }
 
     #[test]
