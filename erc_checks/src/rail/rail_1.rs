@@ -125,6 +125,22 @@ mod tests {
     }
 
     #[test]
+    fn own_supply_that_does_not_run() {
+        // U2's strap is pulled up and U4's is on the rail: both core regulators are off. U3's is pulled down and
+        // U5's is open: both run. One of U6's two flying capacitors is not fitted.
+        let found = crate::testing::fingerprints(&super::Rail1, "rail-5_own_supply_off");
+        assert_eq!(
+            found,
+            [
+                "RAIL-1:net /+VCORE_A",
+                "RAIL-1:net /+VCORE_C",
+                "RAIL-1:net /+VPANEL_HALF",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
     fn power_through_other_parts() {
         // The nets RAIL-5 has no source for, and none of those a selector, bridge, pump or chip feeds
         let found = crate::testing::fingerprints(&super::Rail1, "rail-5_power_through_parts");

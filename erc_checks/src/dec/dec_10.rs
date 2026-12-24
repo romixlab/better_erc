@@ -112,6 +112,21 @@ mod tests {
     }
 
     #[test]
+    fn own_supply_that_does_not_run() {
+        // The core regulators of U2 and U4 are strapped off, U3's runs; display U6 has a flying capacitor not fitted
+        let found = crate::testing::fingerprints(&super::Dec10, "rail-5_own_supply_off");
+        assert_eq!(
+            found,
+            [
+                "DEC-10:net /+VCORE_A",
+                "DEC-10:net /+VCORE_C",
+                "DEC-10:net /+VPANEL_HALF",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
     fn fed_through_a_part_or_from_inside_a_chip() {
         // U2 selects +3V3 for +VREF_A, U4 has no fed throw; U10 pumps its panel supply up, U11 has no pump
         let found = crate::testing::fingerprints(&super::Dec10, "rail-5_power_through_parts");

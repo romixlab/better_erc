@@ -3,6 +3,7 @@
 
 use super::feeds_power;
 use crate::Ctx;
+use crate::io::net_pulls;
 use crate::meta::CheckMeta;
 use erc_analysis::conduction::Element;
 use erc_analysis::feed::{Link, LinkKind, SourceKind};
@@ -98,10 +99,40 @@ fn from_rails(cx: &Ctx) -> Vec<(NetId, Vec<PartId>)> {
         .collect()
 }
 
-/// The nets on a supply a fitted chip makes itself
+/// Whether a strap turns a part's internal regulator off, so its supply has to come from outside: `REGOFF` of a
+/// LAN8720A, `BYPASS_REG` of an STM32, on a rail or with a pull-up alone. An open strap leaves the regulator on.
+fn regulator_off(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    let tied_to_rail = |net: NetId| {
+        cx.feeds()
+            .region([net], &Link::transparent)
+            .keys()
+            .any(|n| cx.power().is_rail(*n))
+    };
+    b.part(part)
+        .pins
+        .iter()
+        .map(|p| b.pin(*p))
+        .filter(|p| {
+            p.name
+                .split('/')
+                .any(|n| matches!(n, "REGOFF" | "REG_OFF" | "BYPASS_REG"))
+        })
+        .filter_map(|p| p.net)
+        .any(|net| {
+            let pulls = net_pulls(cx, net);
+            tied_to_rail(net) || !pulls.up.is_empty() && pulls.down.is_empty()
+        })
+}
+
+/// The nets on a supply a fitted chip makes itself, its regulator not strapped off
 fn made_inside(cx: &Ctx) -> Vec<(NetId, Vec<PartId>)> {
     let b = cx.board();
-    let internal = cx.view().fitted_components().flat_map(|part| {
+    let on = cx
+        .view()
+        .fitted_components()
+        .filter(|part| !regulator_off(cx, *part));
+    let internal = on.flat_map(|part| {
         cx.pins()
             .of_part(cx.view(), part, |u| u == PinUse::InternalSupply)
             .filter_map(move |p| b.pin(p).net)
@@ -243,27 +274,45 @@ fn fed_by_another(cx: &Ctx, pass: &dyn Fn(&Link) -> bool, p: &Passage) -> bool {
         .contains_key(&p.from)
 }
 
-/// The panel supplies (`VCC`) that display controllers pump up from a fed `VBAT` with their flying capacitors fitted:
-/// the pin then needs a capacitor only (SSD1306, "charge pump regulator")
+/// The panel supplies (`VCC`) that display controllers (a `VCOMH` pin) pump up from a fed `VBAT` with all their
+/// flying capacitors fitted: the pin then needs a capacitor only (SSD1306, "charge pump regulator")
 fn pumped(cx: &Ctx, fed: &Reached) -> Vec<(NetId, Vec<PartId>)> {
-    let b = cx.board();
-    let flying = &cx.power().flying_nodes;
-    let pumps: BTreeSet<PartId> = cx
-        .view()
+    cx.view()
         .fitted_components()
-        .filter(|part| cx.classes().get(*part).is_capacitor())
-        .map(|part| part_nets(b, part))
-        .filter(|nets| nets.len() == 2 && nets.is_subset(flying))
-        .flatten()
-        .flat_map(|net| net_pins(b, net).map(move |p| b.pin(p).part))
-        .filter(|part| cx.fitted(*part) && !cx.classes().get(*part).is_capacitor())
-        .collect();
-    pumps
-        .into_iter()
         .filter_map(|part| {
-            let path = fed.get(&net_of(cx, part, "VBAT")?)?;
             let vcc = net_of(cx, part, "VCC").filter(|n| !fed.contains_key(n))?;
-            Some((vcc, path.iter().copied().chain([part]).collect()))
+            let path = fed.get(&net_of(cx, part, "VBAT")?)?;
+            net_of(cx, part, "VCOMH")?;
+            pump_complete(cx, part).then(|| (vcc, path.iter().copied().chain([part]).collect()))
         })
         .collect()
+}
+
+/// Whether a part has pins for flying capacitors (`C1P` and `C1N`, `C2P` and `C2N`) and a fitted capacitor across
+/// every pair
+fn pump_complete(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    let mut pairs: BTreeMap<&str, BTreeSet<Option<NetId>>> = BTreeMap::new();
+    for pin in b.part(part).pins.iter().map(|p| b.pin(*p)) {
+        let number = pin
+            .name
+            .strip_prefix('C')
+            .and_then(|rest| rest.strip_suffix(['P', 'N']))
+            .filter(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()));
+        if let Some(number) = number {
+            pairs.entry(number).or_default().insert(pin.net);
+        }
+    }
+    let bridged = |nets: &BTreeSet<Option<NetId>>| {
+        let nets: BTreeSet<NetId> = nets.iter().copied().flatten().collect();
+        nets.len() == 2
+            && nets
+                .iter()
+                .flat_map(|net| net_pins(b, *net))
+                .map(|p| b.pin(p).part)
+                .any(|c| {
+                    cx.fitted(c) && cx.classes().get(c).is_capacitor() && part_nets(b, c) == nets
+                })
+    };
+    !pairs.is_empty() && pairs.values().all(bridged)
 }
