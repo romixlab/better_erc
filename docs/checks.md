@@ -48,22 +48,22 @@ The catalogue lists the checks better_erc plans, not only the ones it has, so th
 
 <!-- berc:status (written by `just book` from the check registry, the test schematics and features/) -->
 
-Of the 651 checks in the catalogue, better_erc runs 631. By status: 411 done, 220 in progress and 20 planned.
+Of the 652 checks in the catalogue, better_erc runs 632. By status: 412 done, 220 in progress and 20 planned.
 
 | Tier | Goal | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|---|
 | `easy` | v0.5 | 144 | 11 | 1 | 156 | 92 % |
 | `mid` | v0.6 | 253 | 139 | 3 | 395 | 64 % |
-| `hard` | v0.7 | 13 | 57 | 7 | 77 | 16 % |
+| `hard` | v0.7 | 14 | 57 | 7 | 78 | 17 % |
 | `judgement` | v0.7 | 1 | 13 | 9 | 23 | 4 % |
-| all | | 411 | 220 | 20 | 651 | 63 % |
+| all | | 412 | 220 | 20 | 652 | 63 % |
 
 | Category | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|
 | [PIN - Power input and output protection](checks/pin/index.md) | 12 | 5 | 0 | 17 | 70 % |
 | [RAIL - Rails and regulators](checks/rail/index.md) | 20 | 6 | 0 | 26 | 76 % |
 | [DEC - Decoupling and datasheet passives](checks/dec/index.md) | 12 | 1 | 0 | 13 | 92 % |
-| [SEQ - Sequencing, enables, inrush, discharge](checks/seq/index.md) | 4 | 4 | 1 | 9 | 44 % |
+| [SEQ - Sequencing, enables, inrush, discharge](checks/seq/index.md) | 5 | 4 | 1 | 10 | 50 % |
 | [GND - Grounds and isolation](checks/gnd/index.md) | 5 | 2 | 0 | 7 | 71 % |
 | [DRV - MOSFETs, switches and drivers](checks/drv/index.md) | 17 | 4 | 0 | 21 | 80 % |
 | [BAT - Batteries and chargers](checks/bat/index.md) | 6 | 1 | 0 | 7 | 85 % |

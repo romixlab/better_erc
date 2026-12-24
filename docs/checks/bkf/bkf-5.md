@@ -47,17 +47,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    BKF-5 #g56     +5V_A is off when J1 is absent, while +3V3_A is on: +3V3_A feeds +5V_A through the pass transistor of U1, and with it J1, U3 and U5
                             net +3V3_A, net +5V_A, part U1
                             related: part J1, part U3, part U5
-                            +5V_A off while +3V3_A is on = J1 absent (derived power state `J1 absent`)
+                            +5V_A off while +3V3_A is on = without_j1 (derived power state `without_j1`)
                             path = the pass transistor of U1 (datasheet SLVSAG6D section 7.3.1 p. 11, body diode of the pass transistor)
                             fix: an LDO that blocks reverse current, a Schottky diode in series with its output, or a switch that takes the other source off together with the input
-                            input in1:1617e7987434281d
+                            input in1:e8d3e677eabca2de
   warning    BKF-5 #p29     +5V_B is off when J2 is absent, while +3V3_B is on: +3V3_B feeds +5V_B through the pass transistor of U2, and with it J2 (estimate)
                             net +3V3_B, net +5V_B, part U2
                             related: part J2
-                            +5V_B off while +3V3_B is on = J2 absent (derived power state `J2 absent`)
+                            +5V_B off while +3V3_B is on = without_j2 (derived power state `without_j2`)
                             path = the pass transistor of U2 (assumed the pass transistor of an LDO has a body diode)
                             fix: an LDO that blocks reverse current, a Schottky diode in series with its output, or a switch that takes the other source off together with the input
-                            input in1:3e779d1c1357a8f8
+                            input in1:23daa472a4ff1ecc
 ```
 
 BKF-5 also fires on the test schematics of other checks: `seq-2_enable_loops`.

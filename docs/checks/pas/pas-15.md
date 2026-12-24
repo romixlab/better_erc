@@ -61,7 +61,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part C2
                             related: net +3V3, net +3V3_A, part U1, part U3, pin U1.3, pin U3.3
                             - side = 3.3 V (derived voltage from the net name)
-                            +3V3_A off = +3V3_A, +3V3_B off (derived power state `+3V3_A, +3V3_B off`)
+                            +3V3_A off = 3v3_a_off (derived power state `3v3_a_off`)
                             fix: a ceramic, film or bipolar electrolytic capacitor, or two polarized ones back to back
                             input in1:a6c6a523f95bb1a2
   warning    PAS-15 #vnq    C3 is polarized and stands from /CANH, a line of CAN, to ground: the line goes below ground, which reverses it

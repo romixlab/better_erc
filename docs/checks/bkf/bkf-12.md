@@ -55,7 +55,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U6.3 supply = +3V3 (derived the part's only supply)
                             U2.6 supply = +3V3 (derived the part's only supply)
                             U6.4 supply = +3V3 (derived the part's only supply)
-                            +3V3_SENS off = +3V3_SENS off (derived power state `+3V3_SENS off`)
+                            +3V3_SENS off = 3v3_sens_off (derived power state `3v3_sens_off`)
                             +3V3_SENS while off = 0 V (derived a rail without supply is held low by what it feeds)
                             fix: pull up to a rail that stays on, that of the line's receiver, and isolate the parts that switch off
                             input in1:faf31d7eb14e2b14
@@ -64,7 +64,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: part R5, part U2, part U3, pin U2.3, pin U2.4, pin U3.3, pin U4.3
                             U2.4 supply = +3V3 (derived the part's only supply)
                             U4.3 supply = +3V3 (derived the part's only supply)
-                            +3V3_SENS off = +3V3_SENS off (derived power state `+3V3_SENS off`)
+                            +3V3_SENS off = 3v3_sens_off (derived power state `3v3_sens_off`)
                             +3V3_SENS while off = 0 V (derived a rail without supply is held low by what it feeds)
                             fix: pull up to a rail that stays on, that of the line's receiver, and isolate the parts that switch off
                             input in1:faf31d7eb14e2b14

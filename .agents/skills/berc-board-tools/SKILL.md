@@ -124,7 +124,7 @@ berc calc [OPTIONS] [PROJECT]
 - `--only <NAME>`: Only this calculation; give it again for more
 - `--part <R>`: Only circuits with this part, by its reference
 - `--net <N>`: Only circuits with this net, by its full name or its last part
-- `--state <S>`: The power state the figures hold in; without it everything is on
+- `--state <S>`: The state the figures hold in, by its name, or the switches changed in it, each with its own --state; without it everything is on. `berc states` lists both
 - `--variant <V>`: The variant whose fitted parts count
 - `--set <KEY=VALUE>`: An input of the one calculation in --only; --list shows them
 - `--all`: Show the circuits without a known figure too, not only their number and what they lack. --part and --net do so by themselves, and JSON always has them
@@ -138,6 +138,7 @@ berc calc --list
 berc calc hw/board --only divider --part R12
 berc calc --only divider --set top=5.25 --net VBUS_SENSE
 berc calc --state sleep --format md > calculations.md
+berc calc --state source:J1 --state supply:+3V3_SENS
 berc calc --format json | jq '.sections[].entries[] | {title, figures}'
 ```
 

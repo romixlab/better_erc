@@ -51,13 +51,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      BKF-3 #b2k     +3V3_A is off when U2.3 (PA0) switches off U3.3 (EN): the body diodes of the translator Q1 and Q2 then pass the high level of the +3V3 side on, and its pull-ups feed +3V3_A with up to 276.596 µA a line
                             net +3V3, net +3V3_A
                             related: net /H_1, net /H_2, net /L_1, net /L_2, part Q1, part Q2, part U2, part U3, pin U2.3, pin U3.3
-                            +3V3_A off = U2.3 (PA0) switches off U3.3 (EN) (derived power state `+3V3_A off`)
+                            +3V3_A off = U2.3 (PA0) switches off U3.3 (EN) (derived power state `3v3_a_off`)
                             +3V3 voltage = 3.3 V (sch bkf-3_translator_body_diodes.kicad_sch)
                             off_current_max = 100 µA (derived BKF-3 default)
                             fix: the high side's rail on whenever the low side is, or a translator with Ioff on both ports
                             input in1:588303abcf8d96b0
 ```
 
-BKF-3 also fires on the test schematics of other checks: `i2c-21_bus_capacitance`, `io-11_line_switches`, `lvl-15_mosfet_on_fast_lines`.
+BKF-3 also fires on the test schematics of other checks: `i2c-21_bus_capacitance`, `lvl-15_mosfet_on_fast_lines`.
 
 <!-- berc:generated-end -->

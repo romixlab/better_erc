@@ -28,5 +28,6 @@ References used throughout:
 | [`SEQ-7` Supply order of a multi-rail part not enforced](seq-7.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`SEQ-8` Reset of a multi-rail part released by an RC alone](seq-8.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`SEQ-9` Rail not discharged at power-off for a part that needs it](seq-9.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`SEQ-10` Switch that no listed state changes](seq-10.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

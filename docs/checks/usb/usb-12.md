@@ -43,7 +43,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    USB-12 #r7k    U1 is the USB device at J1 and can have power without the host: /VBUS_1 is off while +3V3 is on when J1 is absent. Nothing tells U1 that VBUS is gone, so U1.34 (PA12[PA10]) keeps its pull-up on and feeds the unpowered host
                             part J1, pin U1.34
                             related: net +3V3, net /VBUS_1, part U1
-                            power state = J1 absent (derived power state `J1 absent`)
+                            power state = without_j1 (derived power state `without_j1`)
                             fix: VBUS through a divider (USB-13) to the controller's VBUS-sense pin or a GPIO, and the pull-up on only while VBUS is there
 ```
 
