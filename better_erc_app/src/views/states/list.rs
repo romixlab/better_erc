@@ -202,7 +202,10 @@ pub(super) fn switches(
 }
 
 fn takes_down(ui: &mut Ui, focus: &Focus, row: &Row, out: &mut Vec<Request>) {
-    if row.rails.is_empty() && row.unsure.is_empty() && row.parts.is_empty() {
+    if [&row.boards, &row.rails, &row.unsure, &row.parts]
+        .iter()
+        .all(|items| items.is_empty())
+    {
         ui.muted_label("Takes no rail down by itself");
         return;
     }

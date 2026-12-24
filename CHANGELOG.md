@@ -18,6 +18,17 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `berc diff --findings` tells new and gone findings between revisions, or between two saved reports (RPT-30).
 - Compare page: linked boards, findings new and gone, and moved pins as one row (VIEW-50).
 - The Sheets page marks what is new, changed or gone since the revision chosen on the Compare page (VIEW-56).
+- A state of the product is a set of switches: linked boards detached, sources absent, supplies off, in any combination (NET-29).
+- `berc states` lists the switches and states of a product, and adds, changes and removes states (NET-29).
+- `berc check --state` and `berc calc --state` take a state by name or its switches (NET-29).
+- `SEQ-10`: names the switches that no listed state changes, with the rails they take down and the command.
+- States page and bottom bar selector switch boards, sources and supplies; they replace the power state picker (VIEW-57, APP-9).
+
+### Changed
+
+- The checks run in the listed states only: Off, All on, and those the project file names (NET-29).
+- `[states.NAME]` in the project file replaces `[power_states.NAME]`, which is refused with the new form (NET-29).
+- JSON reports use schema 2: a finding lists the states it holds in (NET-29).
 
 ## [0.24.0] - 2026-12-24
 
