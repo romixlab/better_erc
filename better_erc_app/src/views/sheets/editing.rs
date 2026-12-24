@@ -6,12 +6,13 @@
 use super::scene::SheetScene;
 use crate::session::{Request, Session};
 use crate::task;
-use better_erc::edit::{Document, History, KicadSheet, Operation, Refusal};
+use better_erc::edit::{Document, History, ItemId, KicadSheet, Operation, Refusal};
+use better_erc::model::Pt;
 use egui::{Context, Id, Key, KeyboardShortcut, Modifiers, Response, Ui};
 use std::collections::{BTreeMap, VecDeque};
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, TryRecvError, sync_channel};
-use std::sync::{Arc, Weak};
+use std::sync::{Arc, LazyLock, Weak};
 use ve_theme::UiExt;
 use ve_theme::settings::{Setting, SettingsUi};
 
@@ -65,6 +66,65 @@ pub(crate) fn settings(s: &mut SettingsUi<'_>, ctx: &Context) {
             ctx.data_mut(|d| d.insert_persisted(Id::new(SETTING), on));
         }
     });
+}
+
+/// A kind of change that a tool makes
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Change {
+    MovedFields,
+    MovedItems,
+    NewItems,
+}
+
+/// The changes a sheet file takes, as its document says
+static TAKEN: LazyLock<Vec<Change>> = LazyLock::new(|| {
+    let all = [Change::MovedFields, Change::MovedItems, Change::NewItems];
+    all.into_iter().filter(|c| c.is_taken()).collect()
+});
+
+impl Change {
+    /// Why no sheet file takes it; `None` when they do
+    pub(super) fn off(self) -> Option<String> {
+        if TAKEN.contains(&self) {
+            return None;
+        }
+        let taken: Vec<_> = TAKEN.iter().map(|c| c.words()).collect();
+        Some(match taken.is_empty() {
+            true => "A .kicad_sch file takes no changes so far".to_owned(),
+            false => format!(
+                "A .kicad_sch file only takes {} so far",
+                taken.join(" and ")
+            ),
+        })
+    }
+
+    fn words(self) -> &'static str {
+        match self {
+            Change::MovedFields => "moved fields",
+            Change::MovedItems => "moved items",
+            Change::NewItems => "new items",
+        }
+    }
+
+    /// Asks a document without a file, with an operation that changes nothing: any other refusal than
+    /// [`Refusal::Unsupported`] is about the missing file
+    fn is_taken(self) -> bool {
+        let nowhere = Pt::new(0, 0);
+        let operation = match self {
+            Change::MovedFields => Operation::MoveField {
+                symbol: ItemId(String::new()),
+                field: String::new(),
+                by: nowhere,
+            },
+            Change::MovedItems => Operation::Move {
+                items: Vec::new(),
+                by: nowhere,
+            },
+            Change::NewItems => Operation::Add(Vec::new()),
+        };
+        let answer = KicadSheet::new("").apply(&operation);
+        !matches!(answer, Err(Refusal::Unsupported(_)))
+    }
 }
 
 /// A way through the undo list

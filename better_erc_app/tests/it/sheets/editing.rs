@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 
 /// The reference of a resistor
 const FIELD: (ItemKind, &str) = (ItemKind::Field, "R501");
+const ONLY_FIELDS: &str = "A .kicad_sch file only takes moved fields so far";
 const DRAG: Vec2 = vec2(40.0, 0.0);
 const REDO: Modifiers = Modifiers::COMMAND.plus(Modifiers::SHIFT);
 
@@ -51,9 +52,9 @@ fn is_off(h: &App, label: &str) -> bool {
     h.get_by_label(label).accesskit_node().is_disabled()
 }
 
-/// Drags the field to the right with the first button
-fn drag(h: &mut App) {
-    let from = place(h, PARTS, FIELD);
+/// Drags something to the right with the first button
+fn drag(h: &mut App, what: (ItemKind, &str)) {
+    let from = place(h, PARTS, what);
     h.hover_at(from);
     h.step();
     h.drag_at(from);
@@ -66,7 +67,7 @@ fn drag(h: &mut App) {
 
 /// Drags the field and waits until the file has it
 fn drag_and_write(h: &mut App) {
-    drag(h);
+    drag(h, FIELD);
     settle_until(h, "the write", |h| !is_off(h, "Undo"));
 }
 
@@ -102,17 +103,50 @@ fn editing_is_off_until_the_setting_is_turned_on() {
     h.get_by_label("Move").hover();
     h.run();
     assert!(is_said(&h, "Editing is off. Settings, Sheet editing"));
-    drag(&mut h);
+    drag(&mut h, FIELD);
     assert_eq!(read(&file), first, "a drag moves the sheet on screen only");
 
     switch_editing(&mut h);
-    for tool in ["Move", "Wire", "Label"] {
-        assert!(!is_off(&h, tool), "{tool} is off");
-    }
+    assert!(!is_off(&h, "Move"));
     assert!(is_off(&h, "Undo"), "nothing was done");
 
     switch_editing(&mut h);
     assert!(is_off(&h, "Move"));
+}
+
+#[test]
+fn a_tool_whose_change_the_file_does_not_take_is_off_and_says_so() {
+    let (mut h, _file) = moving("sheet-tools");
+    for tool in ["Wire", "Label"] {
+        assert!(is_off(&h, tool), "{tool} is on");
+        assert!(!is_said(&h, ONLY_FIELDS));
+        h.get_by_label(tool).hover();
+        h.run();
+        assert!(is_said(&h, ONLY_FIELDS), "{tool} does not say why");
+        h.remove_cursor();
+        settle(&mut h);
+    }
+}
+
+#[test]
+fn the_drag_of_a_part_is_refused_at_its_start() {
+    let (mut h, file) = moving("sheet-part");
+    let first = read(&file);
+    let from = place(&h, PARTS, (ItemKind::Body, "R501"));
+    h.hover_at(from);
+    h.step();
+    h.drag_at(from);
+    h.step();
+    h.hover_at(from + DRAG);
+    h.step();
+    h.step();
+    let why = format!("Move R501: {ONLY_FIELDS}");
+    assert!(is_said(&h, &why), "nothing is said before the drop");
+
+    h.drop_at(from + DRAG);
+    settle(&mut h);
+    assert_eq!(read(&file), first);
+    assert!(is_off(&h, "Undo"));
 }
 
 #[test]
@@ -160,7 +194,7 @@ fn what_the_file_refuses_is_said_and_changes_nothing() {
     // A lock of another computer counts as held
     let owner = r#"{"username":"jane","hostname":"another-computer.invalid"}"#;
     std::fs::write(lock, owner).unwrap();
-    drag(&mut h);
+    drag(&mut h, FIELD);
     settle_until(&mut h, "the refusal", |h| is_said(h, "is open in KiCad"));
     assert_eq!(read(&file), first);
     assert_eq!(left(&h), before);
