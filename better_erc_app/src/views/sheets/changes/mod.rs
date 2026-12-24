@@ -18,7 +18,7 @@ mod switch;
 
 pub(super) use switch::Switch;
 
-use crate::session::{Query, Session};
+use crate::session::{Query, Reply, Session};
 use better_erc::diff::revision::{Revision, older};
 use better_erc::model::Pt;
 use better_erc::model::geometry::{Rect, Segment, SheetGeometry};
@@ -143,13 +143,25 @@ const NO_CLASSES: &str = "Net classes are not compared: only one of the two revi
 pub(super) enum Known {
     /// No revision is chosen to compare with
     NotChosen,
-    /// The older revision is being read for the first time
+    /// The comparison with the open design as it is now is not ready: marks of another state of it would lie at the wrong
+    /// places
     Reading(Revision),
     Failed(Revision, String),
     Sheets(Revision, Arc<SheetChanges>),
 }
 
 impl Known {
+    fn of(old: Revision, reply: Reply<Compared>) -> Self {
+        match (reply.error, reply.value.filter(|_| !reply.pending)) {
+            (Some(why), _) => Self::Failed(old, why),
+            (None, None) => Self::Reading(old),
+            (None, Some(answer)) => match &*answer {
+                Ok(changes) => Self::Sheets(old, Arc::clone(changes)),
+                Err(why) => Self::Failed(old, why.clone()),
+            },
+        }
+    }
+
     /// The changes on a sheet; `None` while they are not known
     pub(super) fn marks(&self, sheet: &ItemRef) -> Option<&Arc<SheetMarks>> {
         match self {
@@ -170,7 +182,7 @@ impl Known {
     pub(super) fn about(&self, sheet: &ItemRef) -> Vec<String> {
         match self {
             Self::NotChosen => Vec::new(),
-            Self::Reading(old) => vec![format!("Reading {old}")],
+            Self::Reading(old) => vec![format!("Comparing with {old}")],
             Self::Failed(..) => self.failure().into_iter().collect(),
             Self::Sheets(old, changes) => match changes.of(sheet) {
                 None => vec![NOT_COMPARED.to_owned()],
@@ -201,15 +213,11 @@ pub(super) fn known(session: &Session, project: &ProjectName) -> Known {
         return Known::NotChosen;
     };
     let reply = session.ask(&scope, &ChangesQuery { old: old.clone() });
-    match (reply.error, reply.value) {
-        (Some(why), _) => Known::Failed(old, why),
-        (None, None) => Known::Reading(old),
-        (None, Some(answer)) => match &*answer {
-            Ok(changes) => Known::Sheets(old, Arc::clone(changes)),
-            Err(why) => Known::Failed(old, why.clone()),
-        },
-    }
+    Known::of(old, reply)
 }
+
+/// The changes, or why the revisions cannot be compared
+type Compared = Result<Arc<SheetChanges>, String>;
 
 /// The changes on every sheet of a project. The tree, the layer and the tooltip ask this one, so the older design is
 /// read once for all of them, on a worker thread.
@@ -219,7 +227,7 @@ struct ChangesQuery {
 }
 
 impl Query for ChangesQuery {
-    type Answer = Result<Arc<SheetChanges>, String>;
+    type Answer = Compared;
 
     fn run(&self, on: &Selection) -> Self::Answer {
         let Some(selected) = on.projects.first() else {
@@ -266,6 +274,21 @@ fn partner<'a>(was: &'a [Board], now: &Board, is_own: bool) -> Option<&'a Board>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_changes_of_the_design_as_it_was_are_not_shown() {
+        let reply = |pending| Reply {
+            value: Some(Arc::new(Ok(Arc::default()))),
+            pending,
+            error: None,
+        };
+        let old = Revision::Git("v1".to_owned());
+        assert!(matches!(
+            Known::of(old.clone(), reply(false)),
+            Known::Sheets(..)
+        ));
+        assert!(matches!(Known::of(old, reply(true)), Known::Reading(_)));
+    }
 
     #[test]
     fn a_mark_beside_the_item_under_the_point_is_not_named() {
