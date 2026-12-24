@@ -5,7 +5,7 @@ use super::written_value::{is_expression, is_name, names_code};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
-use erc_model::{PartId, natural_cmp};
+use erc_model::{PartClass, PartId, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Bom17;
@@ -16,7 +16,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Values],
+    needs: &[Need::Graph, Need::Values, Need::PartClasses],
     overlaps: &[],
     params: &[],
 };
@@ -56,8 +56,9 @@ impl Conflict {
 }
 
 /// What a part's value is compared as: the quantity, else the text. A value that has the MPN as a word agrees with
-/// every other that has it (a part with an order code per variant). `None` for a value that is a name (`RID_BOM`)
-/// or an expression: the order codes are the value then, and may be those of any other part.
+/// every other that has it (a part with an order code per variant). `None` for an expression and for a resistor,
+/// capacitor or inductor whose value is a name (`RID_BOM`): the order codes are the value then, and may be those of any
+/// other part. The name of another part says what it is (`LDO_3V3`), so it is compared.
 fn value_key(cx: &Ctx, part: PartId, mpn: &str) -> Option<String> {
     let v = cx.values().get(part);
     if let Some(q) = v.quantity() {
@@ -66,7 +67,10 @@ fn value_key(cx: &Ctx, part: PartId, mpn: &str) -> Option<String> {
     if names_code(&v.text, mpn) {
         return Some(mpn.to_uppercase());
     }
-    (!(is_name(&v.text) || is_expression(&v.text))).then(|| {
+    let class = cx.classes().get(part);
+    let has_quantity = class.is_resistor() || class.is_capacitor() || class == PartClass::Inductor;
+    let open = is_expression(&v.text) || (has_quantity && is_name(&v.text));
+    (!open).then(|| {
         v.text
             .split_whitespace()
             .collect::<Vec<_>>()
@@ -185,12 +189,17 @@ mod tests {
 
     /// R3 and R4 have names for the values that their order codes give, and R6 an expression: neither stands against
     /// R1, R2 and R5. D2 names the order code of each variant, so it agrees with D1 and D3. C3 is a copy of C1 and C2
-    /// with its value edited: one finding for its three order codes. D5 says other than D4 with the same code.
+    /// with its value edited: one finding for its three order codes. D5 says other than D4 with the same code,
+    /// and so does the regulator U2 with U1: the names of ICs are compared.
     #[test]
     fn names_and_order_codes_as_values() {
         assert_eq!(
             crate::testing::fingerprints(&super::Bom17, "bom-17_order_codes"),
-            ["BOM-17:part C1|part C2|part C3", "BOM-17:part D4|part D5"]
+            [
+                "BOM-17:part C1|part C2|part C3",
+                "BOM-17:part D4|part D5",
+                "BOM-17:part U1|part U2",
+            ]
         );
     }
 }
