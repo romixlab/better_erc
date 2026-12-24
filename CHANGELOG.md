@@ -35,6 +35,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - `DRV-9`: coil pins are read from the part data, and from the symbols of linked boards.
 - `SER-21`: a text on another linked board no longer explains a bridge's open RTS and DTR.
+- WIRE and TEST checks no longer report nets that end at the connector of a detached board (CFG-14).
 
 ## [0.25.0] - 2026-12-24
 
