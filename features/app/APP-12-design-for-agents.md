@@ -45,5 +45,5 @@ Missing:
 - Inputs of a calculation, as the calculator page takes them.
 - The skills do not quote the list of commands yet: the `berc:from` blocks need a new kind in `erc_book/src/skills.rs`.
 - Windows: the agent runs without the open design there.
-- Tested with a fake agent only, not with Claude or Codex.
+- Codex is not tested. Claude Code 2.1.358 connects and calls the commands; the tests use a fake agent.
 - A killed app leaves its socket and folder behind. They let nobody in, and the system removes them at logout.
