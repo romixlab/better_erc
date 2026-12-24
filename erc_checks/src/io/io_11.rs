@@ -37,21 +37,31 @@ fn named_nets(cx: &Ctx, part: PartId, names: &[&str]) -> Vec<NetId> {
 /// The power nets a FET's source sits at: the source net itself when it is one, else the rails and grounds one
 /// fitted MOSFET's channel away from it. Such a source (the common node of back-to-back switches) follows the body
 /// diodes from those rails, so it sits at most at the highest of them. The source of a P-channel switch in a signal
-/// line sits at most at the rails of the line's pull-ups.
-fn source_levels(cx: &Ctx, source: NetId, channel: Option<Channel>) -> Vec<NetId> {
+/// line sits at most at the rails of the line's pull-ups on both sides: the body diode lifts it towards the drain's.
+fn source_levels(cx: &Ctx, fet: PartId, source: NetId, channel: Option<Channel>) -> Vec<NetId> {
     let mut out = channel_rails(cx, source);
     if out.is_empty() && channel == Some(Channel::P) {
-        let pulls = net_pulls(cx, source);
-        out = pulls
-            .up
-            .iter()
-            .chain(&pulls.switched)
-            .flat_map(|r| channel_rails(cx, r.to))
-            .collect();
+        out = pull_up_rails(cx, source);
+        if !out.is_empty() {
+            for drain in named_nets(cx, fet, &["D", "DRAIN"]) {
+                out.extend(pull_up_rails(cx, drain));
+            }
+        }
         out.sort();
         out.dedup();
     }
     out
+}
+
+/// The rails that the pull-ups of a net go to, themselves or through a transistor
+fn pull_up_rails(cx: &Ctx, net: NetId) -> Vec<NetId> {
+    let pulls = net_pulls(cx, net);
+    pulls
+        .up
+        .iter()
+        .chain(&pulls.switched)
+        .flat_map(|r| channel_rails(cx, r.to))
+        .collect()
 }
 
 /// The net itself when it is a power net, else the power nets one fitted MOSFET's channel away from it
@@ -147,7 +157,7 @@ impl Check for Io11 {
                 PartClass::Mosfet { channel } => channel,
                 _ => None,
             };
-            let levels = source_levels(cx, source, channel);
+            let levels = source_levels(cx, fet, source, channel);
             let off = |to: NetId| {
                 to == source
                     || (!levels.is_empty()
@@ -309,13 +319,18 @@ mod tests {
     }
 
     /// Quiet: Q1 and Q4 switch signal lines pulled up to 5 V at most (Q4's pull-up is itself switched), and their
-    /// gates are pulled to 5 V. Q2's gate is pulled below its line; Q3 is N-channel, its pull is towards on.
+    /// gates are pulled to 5 V. Q2's gate is pulled below its line; Q3 is N-channel, its pull is towards on. The
+    /// lines of Q6 and Q7 are pulled up to 3.3 V at the source and to 5 V at the drain: only Q7's gate is at 5 V.
     #[test]
     fn switches_in_signal_lines() {
         let found = crate::testing::fingerprints(&super::Io11, "io-11_line_switches");
         assert_eq!(
             found,
-            ["IO-11:net /GATE_B|part Q2", "IO-11:net /GATE_C|part Q3"],
+            [
+                "IO-11:net /GATE_B|part Q2",
+                "IO-11:net /GATE_C|part Q3",
+                "IO-11:net /GATE_E|part Q6"
+            ],
             "{found:?}"
         );
     }
