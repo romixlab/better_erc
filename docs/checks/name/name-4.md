@@ -20,7 +20,7 @@
 
 **Example.** A sheet with `GPS_TX` and `GPS_RX` labels: on the MCU sheet `GPS_TX` lands on the MCU's TX pin (the designer meant "transmit to the GPS"), on the GPS sheet on the GPS's TX pin (the other designer meant "the GPS's TX"). Both outputs drive one net.
 
-**How to check.** Nets that join UART TX or RX pins and whose name contains `TX` or `RX` without naming both ends; cross-check that a net named `..._TX_..._RX` joins exactly one TX and one RX pin.
+**How to check.** Nets that join UART TX or RX pins and whose name contains `TX` or `RX` without naming both ends; cross-check that a net named `..._TX_..._RX` joins exactly one TX and one RX pin. The data lanes of an Ethernet PHY (`TXD0` on a part with a `TXEN` pin) and the halves of a differential pair (`RX1-` of a USB-C connector) are no UART pins.
 
 **Fix.** Name UART nets by driver and receiver (`MCU_TX_GPS_RX`, `GPS_TX_MCU_RX`).
 
