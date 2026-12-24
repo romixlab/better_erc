@@ -6,6 +6,7 @@ summary: "Two revisions of a design and its linked boards compared: the changed 
 code:
   - better_erc_app/src/views/compare
   - better_erc/src/diff/revision.rs
+  - better_erc/src/diff/net_changes.rs
   - better_erc/src/diff/revision_findings.rs
 related: [VIEW-44, RPT-30]
 ---
@@ -24,7 +25,8 @@ items in every view; what the open design does not have says so on hover.
 A change of the nets is one row. The nets with another name come first, then the pins that moved, the nets that are new
 and those that are gone, and last the nets that only gained or lost pins or have another class. Pins that went from one
 net to another are one row, also when one of the two nets is new or gone with them; a pin whose name is there twice, as
-before annotation, is not followed.
+before annotation, is not followed. The pins of a part that is new or gone stand in the rows of its nets, since the row
+of the part does not say what it is connected to.
 
 The findings are those the checks have now and did not have in the older revision, then those that are gone, each by
 severity. The older revision is checked for them with its own project file, which takes longer than the rest: the nets,
