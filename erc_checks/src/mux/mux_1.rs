@@ -5,7 +5,8 @@ use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::names::{Interface, Signal, interface_signals, name_signals};
-use erc_model::{Board, EcadPinType, NetId, NetKind, PartClass, PartId, PinId, TransceiverKind};
+use erc_model::class::TransceiverKind;
+use erc_model::{Board, EcadPinType, NetId, NetKind, PartClass, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Mux1;

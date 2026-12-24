@@ -166,10 +166,11 @@ fn waivers_apply_go_stale_expire_and_report_unmatched() {
         fail_on: better_erc::Severity::Warning,
         ..opts()
     };
+    // Findings with one cause count as one
     let at_least_warning = r
         .findings
         .iter()
-        .filter(|f| f.severity <= better_erc::Severity::Warning)
+        .filter(|f| f.severity <= better_erc::Severity::Warning && f.folded_into.is_none())
         .count();
     assert_eq!(
         p.check(&warn).unwrap().verdict.failing + 1,
