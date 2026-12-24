@@ -47,7 +47,7 @@ impl Query for CompareFindingsQuery {
             Err(why) => return Some(Err(format!("The open design was not checked: {why}"))),
         };
         let main = snapshot.dir.join(&snapshot.main);
-        let change = compare_findings(&run.report, &main, &self.old);
+        let change = compare_findings(&run.report, &main, &self.old, &snapshot.opened);
         Some(match change {
             Ok(change) => Ok(FindingRows::new(&change, on)),
             Err(why) => Err(why.to_string()),
