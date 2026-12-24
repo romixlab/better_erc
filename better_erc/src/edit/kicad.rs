@@ -1,7 +1,7 @@
 //! A KiCad sheet file as a document.
 //!
 //! An operation reads the file, changes only the bytes it is about, and puts the new text in the file's place in one
-//! step. A file KiCad has open, or one that changes meanwhile, is left as it is.
+//! step. A sheet KiCad has open, a write-protected file, or one that changes meanwhile, is left as it is.
 
 use super::document::{Document, Refusal};
 use super::history::STEPS_MAX;
@@ -12,6 +12,7 @@ use erc_kicad::fields::PlaceError;
 use erc_kicad::lock;
 use erc_model::layout::mm_to_nm;
 use erc_model::{Nm, Pt};
+use std::fs::OpenOptions;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
 
@@ -31,6 +32,8 @@ const WRITTEN_MAX: usize = 2 * STEPS_MAX;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct KicadSheet {
     file: PathBuf,
+    /// The root schematic of the design, whose lock KiCad holds for all its sheets
+    root: PathBuf,
     /// What was done, the last one at the end
     written: Vec<Written>,
 }
@@ -79,10 +82,12 @@ impl Length {
 const TOO_FAR: Refusal = Refusal::Unsupported("moving a field that far");
 
 impl KicadSheet {
-    /// The document of a file; it is read when an operation is applied
-    pub fn new(file: impl Into<PathBuf>) -> KicadSheet {
+    /// The document of a sheet file in the design with the root schematic `root`, which is `file` itself for the root
+    /// sheet. The file is read when an operation is applied.
+    pub fn new(file: impl Into<PathBuf>, root: impl Into<PathBuf>) -> KicadSheet {
         KicadSheet {
             file: file.into(),
+            root: root.into(),
             written: Vec::new(),
         }
     }
@@ -109,21 +114,26 @@ impl KicadSheet {
         }
     }
 
-    /// Refuses when KiCad has the file open, under this name or under the one a link leads to
+    /// Refuses when KiCad has the sheet open, by itself or with its design; the refusal names the locked file
     fn unlocked(&self) -> Result<(), Refusal> {
-        let target = self.file.canonicalize().ok();
-        let held = lock::held_now(&self.file).or_else(|| lock::held_now(target.as_deref()?));
-        match held {
-            Some(lock) => Err(Refusal::Locked {
-                file: self.file.clone(),
+        match lock::sheet_held_now(&self.file, &self.root) {
+            Some((file, lock)) => Err(Refusal::Locked {
+                file,
                 owner: lock.owner,
             }),
             None => Ok(()),
         }
     }
 
+    /// Refuses when the file cannot be written: a rename over it needs the right to write only its directory
+    fn writable(&self) -> Result<(), Refusal> {
+        let open = OpenOptions::new().write(true).open(&self.file);
+        open.map(drop).map_err(|error| self.io(error))
+    }
+
     /// Puts `new` in the place of the file in one step, when the file still has the text `read`
     fn replace(&self, read: &str, new: &str) -> Result<(), Refusal> {
+        self.writable()?;
         let staged = Staged::new(&self.file, new).map_err(|error| self.io(error))?;
         // The new text took a while to reach the disk
         self.unlocked()?;
@@ -346,7 +356,8 @@ mod tests {
         let name = format!("berc-edit-kicad-{}", std::process::id());
         let dir = std::env::temp_dir().join(name);
         std::fs::create_dir_all(&dir).unwrap();
-        let sheet = KicadSheet::new(dir.join("a.kicad_sch"));
+        let file = dir.join("a.kicad_sch");
+        let sheet = KicadSheet::new(&file, &file);
         std::fs::write(sheet.file(), "theirs").unwrap();
 
         let refused = sheet.replace("read", "new");
