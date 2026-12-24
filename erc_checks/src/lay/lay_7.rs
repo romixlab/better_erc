@@ -2,10 +2,11 @@
 
 use super::{NM_PER_MM, SIDES, distance, on_layer, prefix};
 use crate::meta::*;
+use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_model::layout::{BoardText, Footprint, Layout, Pad, Pt};
 use erc_model::system::primary_name;
-use erc_model::{NetId, NetKind, PartClass, PartId};
+use erc_model::{NetId, NetKind, PartClass, PartId, natural_cmp};
 
 pub struct Lay7;
 
@@ -148,7 +149,8 @@ impl Check for Lay7 {
     }
 
     /// Each test point placed on the board, on a net somebody named, with no silk text that names the net: neither
-    /// a text of its footprint nor a board text within `reach` of its pad, on a side its copper is on
+    /// a text of its footprint nor a board text within `reach` of its pad, on a side its copper is on. One finding
+    /// lists them all.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref() else {
@@ -173,31 +175,46 @@ impl Check for Lay7 {
             .iter()
             .map(|(f, _, _, name)| (f.at, words(name)))
             .collect();
-        let mut out = Vec::new();
-        for (f, part, net, name) in points {
-            let net_words = words(name);
-            if f.pads.is_empty()
-                || net_words.is_empty()
-                || labelled(layout, f, &net_words, reach, &names)
-            {
-                continue;
+        let mut bare: Vec<(PartId, NetId, &str)> = points
+            .into_iter()
+            .filter(|(f, _, _, name)| {
+                let net_words = words(name);
+                !f.pads.is_empty()
+                    && !net_words.is_empty()
+                    && !labelled(layout, f, &net_words, reach, &names)
+            })
+            .map(|(_, part, net, name)| (part, net, name))
+            .collect();
+        bare.sort_by(|a, c| natural_cmp(&b.part(a.0).designator, &b.part(c.0).designator));
+        let message = match bare.as_slice() {
+            [] => return Vec::new(),
+            [(part, _, name)] => format!(
+                "test point {} is on {name}, but no silk text at it says so",
+                b.part(*part).designator
+            ),
+            many => {
+                let listed: Vec<String> = many
+                    .iter()
+                    .map(|(part, _, name)| format!("{} ({name})", b.part(*part).designator))
+                    .collect();
+                format!(
+                    "{} test points have no silk text at them that names their net: {}",
+                    many.len(),
+                    and_list(&listed)
+                )
             }
-            out.push(
-                cx.finding(&META)
-                    .part(part)
-                    .related_nets([net])
-                    .message(format!(
-                        "test point {} is on {name}, but no silk text at it says so",
-                        b.part(part).designator
-                    ))
-                    .fix(
-                        "print the net name beside the test point; the text variable ${NET_NAME(1)} on the \
-                         footprint's silk keeps it in step with the schematic",
-                    )
-                    .build(),
-            );
-        }
-        out
+        };
+        vec![
+            cx.finding(&META)
+                .parts(bare.iter().map(|(part, _, _)| *part))
+                .related_nets(bare.iter().map(|(_, net, _)| *net))
+                .message(message)
+                .fix(
+                    "print the net name beside the test point; the text variable ${NET_NAME(1)} on the footprint's \
+                     silk keeps it in step with the schematic",
+                )
+                .build(),
+        ]
     }
 }
 
@@ -213,16 +230,19 @@ mod tests {
     // named (right). TP10: `CTRL` beside it is the label of TP9.
     #[test]
     fn test_points_without_names() {
-        let found = crate::testing::fingerprints(&super::Lay7, "lay-7_test_point_names");
+        let sch = "lay-7_test_point_names";
+        let found = crate::testing::fingerprints(&super::Lay7, sch);
         assert_eq!(
             found,
-            [
-                "LAY-7:part TP1",
-                "LAY-7:part TP10",
-                "LAY-7:part TP4",
-                "LAY-7:part TP7"
-            ],
+            ["LAY-7:part TP1|part TP10|part TP4|part TP7"],
             "{found:?}"
+        );
+        let report = crate::testing::report_with(&super::Lay7, sch, &crate::RunOptions::default());
+        let message = &report.findings[0].message;
+        assert!(
+            message.starts_with("4 test points have no silk text at them")
+                && message.contains("TP7 ("),
+            "{message}"
         );
     }
 
