@@ -18,7 +18,7 @@
 
 **Example.** The net `+5VA` joins the V+ pins of two TLV9004 op-amps and their two capacitors, and has no source in the schematic or on the PCB; the tracks join the four pads to each other only. All eight analog channels read garbage, and the op-amp inputs are back-powered through the IO pins' ESD diodes, until a rework adds the feed from the 5 V rail. (`RAIL-5` catches the same board from the rail side.)
 
-**How to check.** Every net whose members are power-input pins and capacitor pins only (the capacitors' other pins on ground) is a finding.
+**How to check.** Every net whose members are power-input pins and capacitor pins only (the capacitors' other pins on ground) is a finding. A net that `RAIL-5` finds a source for (behind a selector, or a supply the chip makes itself) is left out.
 
 **Fix.** Connect the net to its rail (label, ferrite or 0 Ω as intended).
 

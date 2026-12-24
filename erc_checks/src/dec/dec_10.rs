@@ -2,6 +2,7 @@
 
 use super::{designators, pin_list};
 use crate::meta::*;
+use crate::rail::{MAX_FEED, fed};
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_model::{EcadPinType, NetId, PartId, PinId};
@@ -14,9 +15,17 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::Rails,
+        Need::PinRoles,
+        Need::Conduction,
+        Need::PassiveRoles,
+    ],
     overlaps: &[],
-    params: &[],
+    params: &[MAX_FEED],
 };
 
 impl Check for Dec10 {
@@ -24,14 +33,16 @@ impl Check for Dec10 {
         &META
     }
 
-    /// A net whose fitted parts are power-input pins and capacitors to ground only: nothing brings power in
+    /// A net whose fitted parts are power-input pins and capacitors to ground only: nothing brings power in. A net
+    /// that is fed through a part or from inside a chip ([`fed`]) has its source.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
+        let fed = fed(cx, &META);
         let mut out = Vec::new();
         for i in 0..b.nets.len() {
             let net = NetId::from_index(i);
-            if power.is_ground(net) {
+            if power.is_ground(net) || fed.contains_key(&net) {
                 continue;
             }
             let pins: Vec<PinId> = net_pins(b, net)
@@ -98,5 +109,20 @@ mod tests {
     fn island_of_pins_and_caps() {
         let found = crate::testing::fingerprints(&super::Dec10, "dec-10_unsourced_bypass");
         assert_eq!(found, ["DEC-10:net +5V0_FLT"], "{found:?}");
+    }
+
+    #[test]
+    fn fed_through_a_part_or_from_inside_a_chip() {
+        // U2 selects +3V3 for +VREF_A, U4 has no fed throw; U10 pumps its panel supply up, U11 has no pump
+        let found = crate::testing::fingerprints(&super::Dec10, "rail-5_power_through_parts");
+        assert_eq!(
+            found,
+            [
+                "DEC-10:net /+VBUS_B",
+                "DEC-10:net /+VPANEL_B",
+                "DEC-10:net /+VREF_B",
+            ],
+            "{found:?}"
+        );
     }
 }
