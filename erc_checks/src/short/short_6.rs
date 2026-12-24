@@ -25,8 +25,8 @@ impl Check for Short6 {
 
     /// IO pins (bidirectional or tri-state, as the symbol types them) of fitted ICs straight on a rail or a ground:
     /// a pin that can drive becomes a short when it drives the other level. Input pins of configurable parts wait
-    /// for pin roles (NET-7). On a regulator or load switch, whose pins no firmware sets, the symbol's type may be
-    /// all that is wrong: a warning.
+    /// for pin roles (NET-7). On a regulator or load switch the symbol's type may be all that is wrong: a warning,
+    /// but not on a pin named as an IO ([`io_name`]), which firmware sets over the part's bus.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -58,12 +58,12 @@ impl Check for Short6 {
                 } else {
                     "rail"
                 };
-                let severity =
-                    if matches!(class, PartClass::Regulator { .. } | PartClass::LoadSwitch) {
-                        Severity::Warning
-                    } else {
-                        META.severity
-                    };
+                let power_ic = matches!(class, PartClass::Regulator { .. } | PartClass::LoadSwitch);
+                let severity = if power_ic && !io_name(&pin.name) {
+                    Severity::Warning
+                } else {
+                    META.severity
+                };
                 out.push(
                     cx.finding(&META)
                         .severity(severity)
@@ -86,6 +86,20 @@ impl Check for Short6 {
     }
 }
 
+/// Whether one of a pin's names is that of a general-purpose IO: `GPIO1`, `GPIO_3`, `IO2`, `GP0`
+fn io_name(name: &str) -> bool {
+    name.split('/').any(|n| {
+        let n = n.trim().to_uppercase();
+        ["GPIO", "GP", "IO"].iter().any(|stem| {
+            n.strip_prefix(stem).is_some_and(|rest| {
+                let digits = rest.trim_start_matches('_');
+                (digits.is_empty() && *stem == "GPIO")
+                    || (!digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit()))
+            })
+        })
+    })
+}
+
 inventory::submit!(Registered(&Short6));
 
 #[cfg(test)]
@@ -100,7 +114,8 @@ mod tests {
 
     #[test]
     fn pins_of_a_power_controller_warn() {
-        // U1 is a load switch with its mode pin typed bidirectional on ground, U2 a controller with an IO there
+        // U1 is a load switch with its mode pin typed bidirectional on ground, U2 a controller with an IO there, U3 a
+        // power controller with its GPIO1 on a rail
         let report = crate::testing::report_with(
             &super::Short6,
             "short-6_power_controller",
@@ -116,6 +131,10 @@ mod tests {
             found,
             [
                 (
+                    "net +3V3 part U3 pin U3.5".to_owned(),
+                    crate::Severity::Error
+                ),
+                (
                     "net GND part U1 pin U1.4".to_owned(),
                     crate::Severity::Warning
                 ),
@@ -125,6 +144,16 @@ mod tests {
                 ),
             ]
         );
+    }
+
+    #[test]
+    fn io_names() {
+        for name in ["GPIO1", "GPIO_3", "GPIO", "MODE/GPIO2", "IO4", "GP0"] {
+            assert!(super::io_name(name), "{name}");
+        }
+        for name in ["MODE", "SDA", "IOUT", "GPAD", "IO", "ION"] {
+            assert!(!super::io_name(name), "{name}");
+        }
     }
 
     #[test]
