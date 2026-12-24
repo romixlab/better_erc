@@ -44,7 +44,8 @@ pub(crate) fn panel(ui: &mut Ui, session: &Session, out: &mut Vec<Request>) {
         (WHAT, &trees),
         out,
         |ui, trees, out| {
-            let marked = tree_marks::showing(session, &scope);
+            let marked = tree_marks::showing(session, &scope).value;
+            let marked = marked.unwrap_or_default();
             show(ui, &scope, (trees, chosen.as_ref(), &marked), out);
         },
     );

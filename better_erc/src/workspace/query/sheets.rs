@@ -118,6 +118,7 @@ fn sheets_of(b: &Board, subject: Subject) -> BTreeSet<SheetId> {
             let labels = net.labels.iter().map(|l| b.label(*l).sheet);
             net.pins.iter().map(|p| of_pin(*p)).chain(labels).collect()
         }
+        Subject::Label(_, label) => [b.label(label).sheet].into(),
         _ => BTreeSet::new(),
     }
 }

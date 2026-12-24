@@ -1,6 +1,6 @@
 //! Which sheets of the tree show something of the selection.
 
-use crate::session::{Query, Session};
+use crate::session::{Query, Reply, Session};
 use better_erc::workspace::{ItemRef, Scope, Selection};
 use std::collections::BTreeSet;
 use std::sync::Arc;
@@ -22,12 +22,15 @@ impl Query for ShowingQuery {
     }
 }
 
-/// The sheets that show a selected item, for the marks in the tree; none until the answer is there
-pub(super) fn showing(session: &Session, scope: &Scope) -> Arc<BTreeSet<ItemRef>> {
+/// The sheets that show a selected item: they are marked in the tree, and the page opens one of them
+pub(super) fn showing(session: &Session, scope: &Scope) -> Reply<BTreeSet<ItemRef>> {
     let selected = session.focus().selection;
     if selected.is_empty() {
-        return Arc::default();
+        return Reply {
+            value: Some(Arc::default()),
+            pending: false,
+            error: None,
+        };
     }
-    let reply = session.ask(scope, &ShowingQuery(selected));
-    reply.value.unwrap_or_default()
+    session.ask(scope, &ShowingQuery(selected))
 }

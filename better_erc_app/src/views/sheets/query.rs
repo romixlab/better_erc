@@ -5,7 +5,6 @@ use crate::session::Query;
 use better_erc::workspace::query::{SheetRow, SheetTree};
 use better_erc::workspace::{ItemRef, Selection};
 use std::collections::BTreeSet;
-use std::sync::Arc;
 
 /// The sheets of the selected boards, as a tree each
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -19,25 +18,12 @@ impl Query for SheetsQuery {
     }
 }
 
-/// The sheets that show something of a selection, each once
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub(super) struct ShowingQuery(pub(super) Arc<BTreeSet<ItemRef>>);
-
-impl Query for ShowingQuery {
-    type Answer = Vec<ItemRef>;
-
-    fn run(&self, on: &Selection) -> Vec<ItemRef> {
-        let items: Vec<ItemRef> = self.0.iter().cloned().collect();
-        on.sheets_showing(&items)
-    }
-}
-
 /// The sheet to open for a selection on the sheets `showing`: the first of the tree that is drawn, `None` when the
 /// shown one is among them or none is drawn
 pub(super) fn to_open<'a>(
     trees: &'a [SheetTree],
     current: Option<&SheetRow>,
-    showing: &[ItemRef],
+    showing: &BTreeSet<ItemRef>,
 ) -> Option<&'a ItemRef> {
     if current.is_some_and(|c| showing.contains(&c.sheet.item)) {
         return None;
@@ -89,7 +75,7 @@ mod tests {
     fn a_selection_opens_the_first_drawn_sheet_unless_the_shown_one_has_it() {
         let trees = [tree(&[("/", true), ("/A/", false), ("/B/", true)])];
         let opens = |showing: &[&str]| {
-            let showing: Vec<ItemRef> = showing.iter().map(|s| item(s)).collect();
+            let showing: BTreeSet<ItemRef> = showing.iter().map(|s| item(s)).collect();
             to_open(&trees, shown(&trees, None), &showing).map(ToString::to_string)
         };
         let (root, a, b) = ("p:b/sheet:/", "p:b/sheet:/A/", "p:b/sheet:/B/");

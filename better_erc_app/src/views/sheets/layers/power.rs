@@ -1,14 +1,14 @@
 //! Parts without power in the shown power state (VIEW-14): grey when off, in a dotted frame when berc cannot tell.
 
 use super::{AROUND, Overlay, Showing, rounded};
-use crate::session::Query;
+use crate::session::{Query, Session};
 use crate::views::sheets::inks::paint;
 use crate::views::sheets::scene::SheetScene;
 use crate::views::sheets::shapes::{LINE, boxed};
 use better_erc::analysis::power_states::EVERYTHING_ON;
 use better_erc::analysis::scene::ItemKind;
 use better_erc::workspace::query::{SheetItem, Supply};
-use better_erc::workspace::{ItemRef, Selection};
+use better_erc::workspace::{ItemRef, Scope, Selection};
 use paint_list::kurbo::{BezPath, Shape};
 use paint_list::{Item, Stroke};
 use std::collections::BTreeSet;
@@ -96,6 +96,15 @@ impl Overlay for Power {
     }
 }
 
+/// Why it is not known which parts have power; `None` when it is, or when the state has everything on
+pub(super) fn failure(session: &Session, scope: &Scope, sheet: &ItemRef) -> Option<String> {
+    let state = session.workspace().power_state(&sheet.project);
+    if state.is_none_or(|s| s == EVERYTHING_ON) {
+        return None;
+    }
+    session.ask(scope, &UnpoweredQuery).error
+}
+
 /// The symbols of the parts that `is_meant` picks, by their place in the drawing: every unit of a part on the sheet
 fn symbols(scene: &SheetScene, is_meant: impl Fn(&ItemRef) -> bool) -> BTreeSet<usize> {
     let items = scene.drawing.items().iter();
@@ -141,7 +150,7 @@ mod tests {
     use super::*;
     use crate::views::sheets::support::{PARTS, scene};
     use better_erc::workspace::query::SwitchOff;
-    use better_erc::workspace::{OpenSpec, Scope, Workspace, WorkspaceOptions};
+    use better_erc::workspace::{OpenSpec, Workspace, WorkspaceOptions};
     use paint_list::Op;
     use std::path::Path;
     use std::time::Duration;

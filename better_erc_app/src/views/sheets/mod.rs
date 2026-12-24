@@ -32,6 +32,7 @@ mod tree_marks;
 mod words;
 
 pub use panel::SheetsFilter;
+pub(crate) use editing::settings;
 pub use query::SheetsQuery;
 
 use crate::draw;
@@ -40,13 +41,11 @@ use better_erc::workspace::query::SheetTree;
 use better_erc::workspace::{ItemRef, Scope};
 use canvas::Canvas;
 use inks::Inks;
-use query::ShowingQuery;
 use scene::SceneQuery;
 use std::collections::BTreeSet;
 use std::sync::Arc;
 use ve_app::prelude::*;
-use ve_theme::EmptyState;
-use ve_theme::UiExt;
+use ve_theme::{EmptyState, Tone, UiExt, notice};
 
 /// What the rows are called in the texts of the empty and loading states
 const WHAT: &str = "sheets";
@@ -89,6 +88,10 @@ impl Widget for SheetsView {
                     path(ui, &session, (&scope, trees));
                 }
             });
+            if let Some(why) = tree_marks::showing(&session, &scope).error {
+                let what = "The sheets that show the selection are not known.";
+                notice(ui, Tone::Crit, format!("{what} {why}"));
+            }
             draw::content(
                 ui,
                 (&projects, &scope),
@@ -127,7 +130,7 @@ impl SheetsView {
         if self.settled == selection {
             return;
         }
-        let showing = session.ask(scope, &ShowingQuery(selection.clone()));
+        let showing = tree_marks::showing(session, scope);
         if showing.pending {
             return;
         }
@@ -166,6 +169,9 @@ impl SheetsView {
                 inks: Inks::of(ui),
             },
         );
+        if let Some(why) = layers::failure(session, scope, &sheet.sheet.item) {
+            notice(ui, Tone::Crit, why);
+        }
         let projects = session.workspace().projects();
         draw::content(
             ui,

@@ -1,10 +1,11 @@
 //! The colours of a sheet's things, from the theme.
 
+use better_erc::checks::Severity;
 use better_erc::model::LabelKind;
 use better_erc::model::geometry::Colour;
 use egui::{Color32, Ui};
 use paint_list::Color;
-use ve_theme::Tokens;
+use ve_theme::{Tokens, Tone};
 use ve_theme::contrast::{AA_TEXT, ensure_contrast};
 
 /// How much of a file's own fill colour shows on a dark ground: it was chosen for white paper
@@ -27,6 +28,8 @@ pub(super) struct Inks {
     pub(super) sheet: Color32,
     global: Color32,
     hierarchical: Color32,
+    /// By severity, the worst first
+    severities: [Color32; 4],
     /// What is selected, and what the pointer is on
     pub(super) selected: Color32,
     pub(super) hovered: Color32,
@@ -55,6 +58,8 @@ impl Inks {
             sheet: on_paper(blue),
             global: on_paper(violet),
             hierarchical: on_paper(teal),
+            severities: [Tone::Crit, Tone::Warn, Tone::Accent, Tone::Neutral]
+                .map(|tone| on_paper(tone.ink(t))),
             selected: on_paper(c.accent),
             hovered: c.focus,
             is_dark,
@@ -68,6 +73,17 @@ impl Inks {
             LabelKind::Local | LabelKind::Power | LabelKind::LocalPower | LabelKind::Directive => {
                 self.text
             }
+        }
+    }
+
+    /// The colour of a finding's mark
+    pub(super) fn severity(&self, severity: Severity) -> Color32 {
+        let [error, warning, suggestion, info] = self.severities;
+        match severity {
+            Severity::Error => error,
+            Severity::Warning => warning,
+            Severity::Suggestion => suggestion,
+            Severity::Info => info,
         }
     }
 

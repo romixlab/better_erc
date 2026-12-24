@@ -11,7 +11,8 @@ use super::snaps::SheetSnaps;
 use super::toolbar::Toolbar;
 use super::{SheetsFilter, follow, marks, tooltip};
 use crate::session::{Focus, Request, Session};
-use better_erc::edit::{Effect, Event, Grid, HitTest, Surroundings};
+use better_erc::edit::tools::SelectTool;
+use better_erc::edit::{Effect, Event, Grid, HitTest, Surroundings, Tool};
 use better_erc::workspace::{ItemRef, Scope};
 use egui::{Sense, Ui, WidgetInfo, WidgetType};
 use paint_canvas::PanWith;
@@ -60,6 +61,8 @@ impl Canvas {
             self.toolbar.tool().cancel();
             self.shown = Some(sheet.item.clone());
         }
+        self.editing.follow(ui, &response, (session, scene), out);
+        follow::prepare(session, scope);
         let focus = session.focus();
         let place = self.places.entry(sheet.item.clone());
         let place = place.or_insert_with(|| paint_canvas::Canvas::new(POINT, ZOOMS));
@@ -128,13 +131,20 @@ impl Canvas {
         on: SheetHits<'_>,
         out: &mut Vec<Request>,
     ) {
+        // A double click is a wire's end or a second label to the other tools
         if let Event::DoubleClick(p) = event
+            && self.toolbar.tool().name() == SelectTool.name()
             && let Some(hit) = on.hit(p.at, p.reach)
-            && let Some((sheet, items)) = follow::linked(session, scope, (on.scene, &hit))
         {
-            out.push(Request::Filter(scope.clone(), SheetsFilter(sheet).into()));
-            out.push(Request::Select(items));
-            return;
+            if let Some((sheet, items)) = follow::linked(session, scope, (on.scene, &hit)) {
+                out.push(Request::Filter(scope.clone(), SheetsFilter(sheet).into()));
+                out.push(Request::Select(items));
+                return;
+            }
+            if let Some(why) = follow::refused(session, scope, &hit) {
+                out.push(Request::Refuse(why));
+                return;
+            }
         }
         let around = Surroundings {
             hits: &on,

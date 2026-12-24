@@ -15,8 +15,8 @@ use super::marks::Mark;
 use super::scene::SheetScene;
 use crate::session::{Focus, Session};
 use better_erc::edit::Preview;
-use better_erc::workspace::Scope;
 use better_erc::workspace::query::SheetItem;
+use better_erc::workspace::{ItemRef, Scope};
 use egui::{Color32, Painter};
 use paint_canvas::Sight;
 use paint_list::kurbo::{Rect, Shape};
@@ -91,6 +91,12 @@ impl Layers {
         self.hover.paint(painter, sight, on);
         self.preview.paint(painter, sight, on);
     }
+}
+
+/// Why a layer has nothing to go by, for a notice over the sheet
+pub(super) fn failure(session: &Session, scope: &Scope, sheet: &ItemRef) -> Option<String> {
+    let why = power::failure(session, scope, sheet)?;
+    Some(format!("It is not known which parts have power. {why}"))
 }
 
 /// How far the outline of an item is from it, nanometres
