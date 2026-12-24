@@ -1,9 +1,10 @@
 //! What lies over a sheet, a layer and a file each. The sheet's own picture is not drawn again when one of them
 //! changes.
 //!
-//! The order from the back to the front is that of [`Layers::paint`]: what has no power, the selected net, the findings,
-//! the selection, the hover, and what the tool in use is about to do.
+//! The order from the back to the front is that of [`Layers::paint`]: what has no power, what changed, the selected net,
+//! the findings, the selection, the hover, and what the tool in use is about to do.
 
+mod changes;
 mod findings;
 mod hover;
 mod net;
@@ -11,6 +12,7 @@ mod power;
 mod preview;
 mod selection;
 
+use super::changes::SheetMarks;
 use super::marks::Mark;
 use super::scene::SheetScene;
 use crate::session::{Focus, Session};
@@ -31,6 +33,8 @@ pub(super) struct Showing<'a> {
     pub(super) scene: &'a Arc<SheetScene>,
     pub(super) focus: &'a Focus,
     pub(super) marks: &'a Arc<[Mark]>,
+    /// What changed on the sheet; `None` while that is not shown or not known
+    pub(super) changes: Option<&'a Arc<SheetMarks>>,
     pub(super) preview: &'a Preview,
 }
 
@@ -75,6 +79,7 @@ impl<O: Overlay> Kept<O> {
 #[derive(Default)]
 pub(super) struct Layers {
     power: Kept<power::Power>,
+    changes: Kept<changes::Changes>,
     net: Kept<net::SelectedNet>,
     findings: Kept<findings::Findings>,
     selection: Kept<selection::Selection>,
@@ -85,6 +90,7 @@ pub(super) struct Layers {
 impl Layers {
     pub(super) fn paint(&mut self, painter: &Painter, sight: &Sight, on: &Showing<'_>) {
         self.power.paint(painter, sight, on);
+        self.changes.paint(painter, sight, on);
         self.net.paint(painter, sight, on);
         self.findings.paint(painter, sight, on);
         self.selection.paint(painter, sight, on);

@@ -1,5 +1,6 @@
 //! The canvas: the sheet with pan by drag, zoom to the pointer by wheel, and fit; the tool in use, and what it does.
 
+use super::changes::{Change, Switch};
 use super::editing::Editing;
 use super::events;
 use super::hit::SheetHits;
@@ -46,7 +47,7 @@ impl Canvas {
         &mut self,
         ui: &mut Ui,
         (session, scope): (&Session, &Scope),
-        scene: &Arc<SheetScene>,
+        (scene, mut changes): (&Arc<SheetScene>, Switch<'_>),
         out: &mut Vec<Request>,
     ) {
         let sense = Sense::click_and_drag();
@@ -91,12 +92,14 @@ impl Canvas {
 
         let painter = ui.painter_at(rect);
         sight.paint(&painter, "sheet", &scene.picture, paint(scene.inks.ground));
+        let changed = changes.marks().cloned();
         let showing = Showing {
             session,
             scope,
             scene,
             focus: &focus,
             marks: &marks,
+            changes: changed.as_ref(),
             preview: &self.toolbar.tool().preview(),
         };
         self.layers.paint(&painter, &sight, &showing);
@@ -105,6 +108,7 @@ impl Canvas {
         let (toolbar, editing) = (&mut self.toolbar, &mut self.editing);
         let controls = |ui: &mut Ui| {
             toolbar.show(ui, (session, &mut *editing), out);
+            changes.show(ui);
             is_fit = ui
                 .button("Fit")
                 .on_hover_text("Show the whole sheet")
@@ -123,11 +127,14 @@ impl Canvas {
             let at = response
                 .hover_pos()
                 .map(|p| super::shapes::place(sight.to_world(p)));
-            let hit = at.and_then(|at| on.hit(at, events::reach(&sight)));
+            let reach = events::reach(&sight);
+            let hit = at.and_then(|at| on.hit(at, reach));
+            let changed = changed.iter().zip(at);
+            let changed: Vec<&Change> = changed.flat_map(|(c, at)| c.at(at, reach)).collect();
             let why = hit
                 .as_ref()
                 .and_then(|h| super::layers::reason(session, scope, &h.items));
-            tooltip::show(&response, hit.as_ref(), why.as_deref());
+            tooltip::show(&response, hit.as_ref(), why.as_deref(), &changed);
         }
     }
 

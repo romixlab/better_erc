@@ -1,20 +1,14 @@
 //! What the pointer is on: lit over the sheet, and in words.
 
-use super::{App, PARTS, canvas, drawing, drawn, page, place, texts};
+use super::{App, PARTS, canvas, drawing, drawn, page, place, rest, texts};
 use crate::support::{app, copy, options, schematic, settle};
 use better_erc::analysis::scene::ItemKind;
 use better_erc_app::views::{PartsView, SheetsView};
-use egui::{Pos2, vec2};
+use egui::vec2;
 use egui_kittest::kittest::Queryable;
 use ve_app::Layout;
 
 const SHEET: &str = PARTS;
-
-/// Rests the pointer at a place until the tooltip is there
-fn rest(h: &mut App, at: Pos2) {
-    h.hover_at(at);
-    settle(h);
-}
 
 fn says(h: &App, text: &str) -> bool {
     texts(h).iter().any(|t| t == text)
