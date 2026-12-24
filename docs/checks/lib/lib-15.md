@@ -12,7 +12,7 @@
 
 **Looks at.** Pin types per symbol, part class.
 
-**What it catches.** An active part (IC, oscillator, module) whose symbol has no pin typed power input or power output, and no pin whose name says power or ground. An optocoupler or photorelay of four pins has no supply (two pins are the LED, two the output) and passes; one with a logic output does not.
+**What it catches.** An active part (IC, oscillator, module) whose symbol has no pin typed power input or power output, and no pin whose name says power or ground. An optocoupler or photorelay of four pins has no supply (two pins are the LED, two the output) and passes. One with a logic output does not, also when its symbol draws only four pins: a pin typed input, output or tri-state, or a placed footprint with more than four pads, tells it.
 
 **Why it matters.** Without power pins in the netlist, the part has no supply as far as any tool knows. Every power check (rail present, voltage in range `RATE-11`, decoupling, power states) skips it, and if the symbol simply forgot the pins, the part has no supply on the board either. Old symbol libraries and some vendors' symbols hide power pins and connect them implicitly by name, which works until a project's ground is called `GNDD` instead of `GND`.
 
