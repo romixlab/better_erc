@@ -6,7 +6,7 @@ use crate::views::{
     BoardsView, BusesView, CalcView, CompareView, FindingsView, McuView, NetsView, PartsView,
     PowerView, ReviewView, TraceView,
 };
-use crate::views::{boards, buses, compare, findings, mcu, nets, parts, power, review};
+use crate::views::{boards, buses, compare, findings, mcu, nets, parts, power, review, trace};
 use better_erc::workspace::query::FindingCounts;
 use better_erc::workspace::{FindingFilter, GroupBy, Selection};
 use egui::Ui;
@@ -214,7 +214,8 @@ impl Page {
             Page::Mcu => Some(mcu::panel::panel),
             Page::Compare => Some(compare::panel::panel),
             Page::Review => Some(review::panel::panel),
-            Page::Calc | Page::Trace => None,
+            Page::Trace => Some(trace::panel::panel),
+            Page::Calc => None,
         }
     }
 

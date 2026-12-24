@@ -8,13 +8,13 @@ use ve_theme::UiExt;
 
 /// The menu of the states a switch can ask for
 #[derive(Debug, Default)]
-pub(super) struct Menu {
+pub(in crate::views) struct Menu {
     open: Option<(Asked, Pos2)>,
 }
 
 impl Menu {
     /// Asks for the state of a click at `at`, or opens the menu there; why not when the switch asks for nothing
-    pub(super) fn ask(
+    pub(in crate::views) fn ask(
         &mut self,
         asked: &Asked,
         at: Pos2,
@@ -40,7 +40,12 @@ impl Menu {
         None
     }
 
-    pub(super) fn show(&mut self, ui: &mut Ui, maps: &[PowerMap], out: &mut Vec<Request>) {
+    pub(in crate::views) fn show(
+        &mut self,
+        ui: &mut Ui,
+        maps: &[PowerMap],
+        out: &mut Vec<Request>,
+    ) {
         let Some((asked, at)) = &self.open else {
             return;
         };

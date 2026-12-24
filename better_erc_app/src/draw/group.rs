@@ -118,7 +118,7 @@ impl<F: GroupFilter> Filtered<'_, F> {
 }
 
 /// The row: the icon, the name cut to the room it has, the count at the right
-fn paint(
+pub(super) fn paint(
     ui: &mut Ui,
     icon: Icon,
     (label, count): (&str, &str),

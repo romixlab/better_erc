@@ -1,6 +1,6 @@
-//! The panel of the Nets page (VIEW-5): the rails, the one-pin nets, the unnamed ones, and the nets by class.
+//! The panel of the Nets page (VIEW-5): all nets, the rails, the one-pin nets, the unnamed ones, and the nets by class.
 
-use crate::draw::{Filtered, Group, GroupCount, content};
+use crate::draw::{All, Filtered, Group, GroupCount, content};
 use crate::session::{GroupFilter, Query, Request, Session};
 use better_erc::lookup::NetPower;
 use better_erc::model::{NetKind, natural_cmp};
@@ -8,6 +8,7 @@ use better_erc::workspace::Selection;
 use better_erc::workspace::query::NetRow;
 use egui::Ui;
 use serde::{Deserialize, Serialize};
+use std::borrow::Borrow;
 use std::collections::BTreeMap;
 use ve_theme::UiExt;
 use ve_theme::icons::ph;
@@ -16,7 +17,7 @@ use ve_theme::icons::ph;
 const WHAT: &str = "nets";
 
 /// Which nets the page shows
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum NetsFilter {
     /// By the net class of the board tool
     Class(String),
@@ -44,7 +45,7 @@ impl GroupFilter for NetsFilter {
 
 impl NetsFilter {
     /// Whether the page shows `net`
-    pub(super) fn shows(&self, net: &NetRow) -> bool {
+    pub(in crate::views) fn shows(&self, net: &NetRow) -> bool {
         match self {
             NetsFilter::Class(class) => net.class.as_ref() == Some(class),
             NetsFilter::NoClass => net.class.is_none(),
@@ -57,11 +58,12 @@ impl NetsFilter {
 
 /// How many nets each group has
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-struct GroupsQuery;
+pub(in crate::views) struct GroupsQuery;
 
 /// The groups of a scope
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-struct Groups {
+pub(in crate::views) struct Groups {
+    all: usize,
     rails: usize,
     one_pin: usize,
     unnamed: usize,
@@ -89,6 +91,7 @@ impl Groups {
         classes.sort_by(|a, b| natural_cmp(&a.0, &b.0));
         let count = |filter: NetsFilter| nets.iter().filter(|n| filter.shows(n)).count();
         Groups {
+            all: nets.len(),
             rails: count(NetsFilter::Rails),
             one_pin: count(NetsFilter::OnePin),
             unnamed: count(NetsFilter::Unnamed),
@@ -125,17 +128,32 @@ pub(crate) fn panel(ui: &mut Ui, session: &Session, out: &mut Vec<Request>) {
         scope: &scope,
         current: filter.as_ref(),
     };
-    let groups = session.ask(&scope, &GroupsQuery);
+    let counts = session.ask(&scope, &GroupsQuery);
     content(
         ui,
         (&projects, &scope),
-        (WHAT, &groups),
+        (WHAT, &counts),
         out,
-        |ui, groups, out| show(ui, page, groups, out),
+        |ui, counts, out| groups(ui, page, counts, out),
     );
 }
 
-fn show(ui: &mut Ui, page: Filtered<'_, NetsFilter>, groups: &Groups, out: &mut Vec<Request>) {
+/// The rows of the groups, for a page that filters by them in a filter `F` of its own
+pub(in crate::views) fn groups<F>(
+    ui: &mut Ui,
+    page: Filtered<'_, F>,
+    groups: &Groups,
+    out: &mut Vec<Request>,
+) where
+    F: GroupFilter + From<NetsFilter> + Borrow<NetsFilter>,
+{
+    let all = All {
+        page: F::from(NetsFilter::Rails).into().page(),
+        icon: ph::GRAPH.into(),
+        count: groups.all,
+        help: "Every net on the boards in scope",
+    };
+    page.all(ui, all, out);
     let kinds = [
         (
             NetsFilter::Rails,
@@ -159,7 +177,7 @@ fn show(ui: &mut Ui, page: Filtered<'_, NetsFilter>, groups: &Groups, out: &mut 
     for (filter, icon, count, help) in kinds {
         let group = Group {
             icon: icon.into(),
-            filter,
+            filter: F::from(filter),
             count: GroupCount::Known(count),
             help,
         };
@@ -168,7 +186,7 @@ fn show(ui: &mut Ui, page: Filtered<'_, NetsFilter>, groups: &Groups, out: &mut 
     let gap = ui.tokens().space.m;
     ui.add_space(gap);
     ui.muted_label("By class");
-    let classes = groups.by_class(page.current);
+    let classes = groups.by_class(page.current.map(Borrow::borrow));
     if classes.is_empty() {
         ui.muted_label("The boards in scope have no nets.");
     }
@@ -181,7 +199,7 @@ fn show(ui: &mut Ui, page: Filtered<'_, NetsFilter>, groups: &Groups, out: &mut 
         };
         let group = Group {
             icon: ph::TAG.into(),
-            filter,
+            filter: F::from(filter),
             count: GroupCount::Known(count),
             help,
         };
@@ -216,6 +234,7 @@ mod tests {
     fn the_groups_count_the_nets_of_the_schematic() {
         // +3V3, +5V and GND; +5V has the pin U1.1 alone; the divider of R5 and R6 and the feedback net have no name
         let counted = Groups {
+            all: 5,
             rails: 3,
             one_pin: 1,
             unnamed: 2,
@@ -225,6 +244,7 @@ mod tests {
         assert_eq!(Groups::of(&nets("wire-11_unnamed_nets")), counted);
         // +3V3, +3V3_SENS, +5V_USB and GND; seven pins of U2 are left open
         let counted = Groups {
+            all: 16,
             rails: 4,
             one_pin: 7,
             unnamed: 7,

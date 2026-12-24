@@ -16,6 +16,7 @@ mod focus;
 mod page_filters;
 mod request;
 mod saved;
+mod trace;
 
 pub use answers::{AnswerOptions, Query, Reply};
 use bridge::Bridge;
@@ -73,6 +74,7 @@ struct Inner {
     opened: Mutex<BTreeMap<ProjectName, Opened>>,
     focus: Mutex<focus::State>,
     answers: answers::Answers,
+    trace: Mutex<trace::State>,
     /// A view asked for the dialog that opens files
     open_files: Mutex<bool>,
     /// A page with a panel shows it, not the list of pages
@@ -112,6 +114,7 @@ impl Session {
             opened: Mutex::default(),
             focus: Mutex::default(),
             answers: answers::Answers::new(options.answers),
+            trace: Mutex::default(),
             open_files: Mutex::default(),
             page_panel: Mutex::new(true),
             repainter: OnceLock::new(),

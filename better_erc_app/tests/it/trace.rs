@@ -1,6 +1,6 @@
 //! The signal trace on test schematics.
 
-use crate::support::{app, options, schematic, settle};
+use crate::support::{app, copy, options, schematic, settle};
 use better_erc::workspace::{Item, ItemRef};
 use better_erc_app::BetterErcApp;
 use better_erc_app::session::Request;
@@ -15,6 +15,8 @@ use ve_app::Layout;
 const DESIGN: &str = "i2c-18_discrete_translator";
 /// An I2C bus from a microcontroller to a sensor on another board
 const LINKED: &str = "i2c-1_pull_ups_on_linked_board/i2c-1_pull_ups_on_linked_board";
+/// Four sources, two converters, a load switch and a driven transistor
+const POWER: &str = "bkf-4_live_output";
 /// A mux with one signal on its common pin
 const MUX: &str = "mux-5_debug_pins_reused";
 
@@ -95,6 +97,10 @@ fn matches(h: &Harness<'static, BetterErcApp>) -> Vec<String> {
 
 fn double_click(h: &mut Harness<'static, BetterErcApp>, label: &str) {
     let at = h.get_by_label(label).rect().center();
+    double_click_at(h, at);
+}
+
+fn double_click_at(h: &mut Harness<'static, BetterErcApp>, at: egui::Pos2) {
     // A frame of the harness is long, and each event takes one
     h.ctx
         .options_mut(|o| o.input_options.max_double_click_delay = 5.0);
@@ -207,24 +213,27 @@ fn escape_closes_the_list_and_starts_nothing() {
 }
 
 #[test]
-fn a_supply_is_found_but_starts_nothing() {
+fn a_ground_is_found_but_starts_nothing() {
     let mut h = untraced(&[DESIGN]);
-    find(&mut h, 0, "3v3");
-    let all = matches(&h);
-    let place = |name: &str| all.iter().position(|m| m == name);
-    assert!(
-        place("/SCL_3V3").unwrap() < place("+3V3").unwrap(),
-        "{all:?}"
-    );
-    assert!(h.get_by_label("+3V3").accesskit_node().is_disabled());
-    h.get_by_label("+3V3").hover();
+    find(&mut h, 0, "gnd");
+    assert!(h.get_by_label("GND").accesskit_node().is_disabled());
+    h.get_by_label("GND").hover();
     settle(&mut h);
-    h.get_by_label_contains("A supply feeds parts and carries no signal.");
+    h.get_by_label_contains("A ground is the return of every signal and supply");
     find(&mut h, 0, " no such net");
-    h.get_by_label("No net or pin matches ‘3v3 no such net’.");
+    h.get_by_label("No net or pin matches ‘gnd no such net’.");
     h.key_press(Key::Enter);
     settle(&mut h);
     assert!(selected(&h).is_empty());
+}
+
+#[test]
+fn a_supply_is_found_and_starts_its_trace() {
+    let mut h = untraced(&[DESIGN]);
+    find(&mut h, 0, "+3v3");
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    h.get_by_label_contains("1 rail, ");
 }
 
 #[test]
@@ -344,9 +353,101 @@ fn a_mux_passes_no_signal_from_throw_to_throw() {
 }
 
 #[test]
-fn a_supply_is_no_signal() {
-    let h = trace(DESIGN, "net:+3V3", trace_view);
-    h.get_by_label("+3V3 is a supply");
+fn a_ground_starts_no_trace() {
+    let h = trace(DESIGN, "net:GND", trace_view);
+    h.get_by_label("GND is a ground");
+}
+
+#[test]
+fn a_rail_is_followed_to_its_sources_and_loads() {
+    let mut h = trace(POWER, "net:+3V3_SW", trace_view);
+    for title in ["+3V3_SW", "+3V3_IN"] {
+        h.get_by_label(title);
+    }
+    h.snapshot("trace_rail");
+}
+
+#[test]
+fn what_is_off_in_the_power_state_is_drawn_off() {
+    let mut h = trace(POWER, "net:+3V3_SW", trace_view);
+    let session = h.state().session();
+    let project = session.workspace().projects()[0].name.clone();
+    let state = Some("J3 absent".to_owned());
+    session.apply([Request::PowerState { project, state }]);
+    settle(&mut h);
+    h.snapshot("trace_rail_off");
+}
+
+#[test]
+fn the_loads_of_a_rail_open_by_kind() {
+    let mut h = trace(DESIGN, "net:+3V3", trace_view);
+    h.get_by_label("Open 2 pull-ups").click();
+    settle(&mut h);
+    h.snapshot("trace_rail_loads");
+}
+
+#[test]
+fn a_rail_goes_on_past_the_limit() {
+    let mut h = trace("test-4_forty_rails", "net:+8V_CORE", short_view);
+    h.get_by_label_contains("Stopped at 1 rail");
+    h.snapshot("trace_rail_stopped");
+    h.get_by_label("Go on through 1 part").click();
+    settle(&mut h);
+    h.get_by_label("+20V");
+    assert!(h.query_by_label_contains("Stopped").is_none());
+}
+
+#[test]
+fn a_double_click_on_a_line_with_a_rail_starts_its_trace() {
+    let mut h = trace(DESIGN, "net:/SCL_5V", trace_view);
+    let node = h.get_by_label("/SCL_5V").rect();
+    // Its only line, the pull-up to +5V, is the lower part of the node
+    double_click_at(
+        &mut h,
+        node.center_bottom() - egui::vec2(0.0, node.height() / 4.0),
+    );
+    assert!(matches!(&selected(&h)[..], [ItemRef { item: Item::Net(n), .. }] if n.name == "+5V"));
+    h.get_by_label_contains("1 rail, ");
+    h.get_by_label("Back").click();
+    settle(&mut h);
+    h.get_by_label("/SCL_5V");
+}
+
+/// The design with 300 more of U2, each with its own supply and ground symbol, below the sheet
+#[test]
+fn a_rail_with_hundreds_of_loads_is_one_box() {
+    // The drawing checks say nothing here, and take seconds on a sheet of 900 symbols
+    let ids: Vec<String> = (1..=59).map(|n| format!("\"DRAW-{n}\"")).collect();
+    let off = format!("[checks]\ndisabled = [{}]\n", ids.join(", "));
+    let path = copy(DESIGN, "trace_300_loads", &off);
+    let text = std::fs::read_to_string(&path).unwrap();
+    // The +5V and the GND symbol stand on the pins of U2 and follow it in the file
+    let mut starts = text.match_indices("\n\t(symbol (lib_id ").map(|(at, _)| at);
+    let from = text
+        .find("\n\t(symbol (lib_id \"Fixture:Sensor\")")
+        .unwrap();
+    let to = starts.find(|at| *at > from).unwrap();
+    let to = starts.nth(1).filter(|end| *end > to).unwrap();
+    let copies: String = (100..400)
+        .map(|n| {
+            let mut one = text[from..to].replace("\"U2\"", &format!("\"U{n}\""));
+            one = one.replace("#PWR", &format!("#PWR{n}"));
+            let ids = format!("(uuid \"64000000-0000-4000-8{n}-");
+            one = one.replace("(uuid \"64000000-0000-4000-8000-", &ids);
+            for y in ["47.46", "50", "52.54"] {
+                let below = y.parse::<f64>().unwrap() + 25.4 * f64::from(n);
+                one = one.replace(&format!(" {y} 0)"), &format!(" {below:.2} 0)"));
+            }
+            one
+        })
+        .collect();
+    std::fs::write(&path, format!("{}{copies}{}", &text[..to], &text[to..])).unwrap();
+
+    let mut h = app(options(vec![path], trace_view));
+    select(&mut h, &format!("{DESIGN}:{DESIGN}/net:+5V"));
+    h.get_by_label("Open 301 ICs").click();
+    settle(&mut h);
+    h.get_by_label("301 ICs");
 }
 
 #[test]
