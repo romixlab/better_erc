@@ -910,6 +910,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-52 Calculations view](features/view/VIEW-52-calculations.md): Calculations page: the circuits that each calculation finds, with their figures, tables, curves, notes and inputs ([docs/calculations.md](docs/calculations.md)).
 - ✅ [VIEW-53 Display list for drawings](features/view/VIEW-53-display-list.md): The crate paint_list describes a drawing as shapes, texts and placed fragments; paint_vello draws it on the GPU or the CPU.
 - ✅ [VIEW-54 Canvas for large drawings](features/view/VIEW-54-drawing-canvas.md): The crate paint_canvas shows display lists in egui on its own GPU device, with pan, zoom and fit.
+- 🚧 [VIEW-55 Provisions for editing sheets](features/view/VIEW-55-sheet-editing-provisions.md): Tools, operations with their inverse, undo and snapping for sheets, as an API without egui; the app does not change sheets yet.
 
 ## App (`APP`)
 
