@@ -25,7 +25,7 @@ Add the module and the widget type to `views/mod.rs`.
 
 ## Around the views
 
-`better_erc_app/src/panels/` holds the inspector on the right, and the project tabs and the power state picker in the top bar. They are built like views: a query, a drawing, requests. The tabs and the picker set what `Session::ask` answers for, so a view does nothing for them. The inspector shows the selection of any view: the details of one item, or a list to pick from when there are several.
+`better_erc_app/src/panels/` holds the inspector on the right, and the project tabs in the top bar. They are built like views: a query, a drawing, requests. So is the state selector in the bottom bar (`better_erc_app/src/views/states/selector.rs`). The tabs and the selector set what `Session::ask` answers for, so a view does nothing for them. The inspector shows the selection of any view: the details of one item, or a list to pick from when there are several.
 
 `better_erc_app/src/pages.rs` lists the pages of the left panel, one per view. A new view gets a page there: its key, name, icon, what it answers and its menu action.
 

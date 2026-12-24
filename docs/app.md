@@ -61,7 +61,7 @@ The app saves nothing of a program: not its command line, its environment, or it
 
 ### What the agent sees of the open design
 
-Claude Code and Codex can ask the app about the open projects: their findings, parts, nets, power tree, and calculations, and what you have selected. They can also select items, show a page, and set the scope or the power state. So you can ask "what is wrong with the net I selected?" or "show me the converter that feeds this part".
+Claude Code and Codex can ask the app about the open projects: their findings, parts, nets, power tree, and calculations, and what you have selected. They can also select items, show a page, and set the scope or the state. So you can ask "what is wrong with the net I selected?" or "show me the converter that feeds this part".
 
 The agent cannot change the design, the project file, waivers, or reviews through the app. When it edits the files in the folder, the app reads them again.
 
@@ -69,11 +69,21 @@ Only an agent that the app started gets this access, and only while it runs. A s
 
 This access does not work on Windows yet. The agent runs there without it.
 
-## Choose a power state
+## Choose a state
 
-A **power state** says which rails are on. "Everything on" is one state, and "the battery is unplugged" can be another. The list at the right of the top bar chooses the state of each project, and all pages follow it.
+A **state** says which switches of the product are not in their usual position. "Everything on" is the state with none of them changed. There are three kinds of switch:
 
-The app finds some states in the schematic, such as a switch that is off. To name one of your own, choose "New state…". Tick the rails that are off, and type the voltage of those that differ. The app writes the state to the [project file](project-file.md), where you can also edit it. The "Edit" button beside such a state changes or removes it.
+- A **board** that is linked can be attached or detached.
+- A **source**, such as a connector or a battery, can be present or absent.
+- A **supply** can be on or off. One switch turns all rails that the same driver controls.
+
+You can change any switches together. The bottom bar shows the state of the project, and all pages follow it. Click it to turn a switch, to choose a named state, or to go back to "Everything on".
+
+The **States** page shows more: what each switch takes down, and every rail with the reason why it is off. Below them, a table compares the rails in "Everything on" and in each named state.
+
+To name a state, set the switches, and choose "Save as a state…" on the States page. In the dialog you can also state a rail that firmware switches off, or a voltage that differs, for example in sleep. The app writes the state to the [project file](project-file.md), where you can also edit it. The "Edit" button beside a named state changes or removes it.
+
+A click on a switch in the Power page turns that switch too, and the other switches stay as they are.
 
 ## Change the project file from the app
 
@@ -81,7 +91,7 @@ The app never changes the schematic. Some of its controls write to the project f
 
 - The inspector sets the voltage of a net.
 - The Findings page [waives a finding](waivers.md#waive-a-finding-in-the-app).
-- The top bar names a power state.
+- The States page names a state.
 - The panel of the Boards page links a connector to one of another open project.
 
 When the project file changed on the disk in the meantime, the app writes nothing and says so. It then reads the file again.
