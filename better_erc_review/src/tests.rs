@@ -906,7 +906,85 @@ fn one_row_per_footprint() {
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
-/// KiCad may overwrite a symbol's `Footprint` written into a file it has open: its lock file beside the file says
+/// Accept with the symbol's `Footprint` while KiCad has the schematic open: the question says so, and neither the
+/// review nor the field is written until it is closed
+#[test]
+fn accept_writes_nothing_while_kicad_has_the_schematic_open() {
+    let dir = std::env::temp_dir().join(format!("berc-fp-open-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let board = project(&dir);
+    // The board places another footprint than the symbols name
+    let text = std::fs::read_to_string(&board).unwrap();
+    let placed = text.replace(
+        "(footprint \"Mixed_Pads\"",
+        "(footprint \"Other:Mixed_Pads\"",
+    );
+    std::fs::write(&board, placed).unwrap();
+    let pdf = datasheet(&dir);
+    let mut h = harness("fp open in kicad");
+    h.state_mut().set_settings(FootprintReviewSettings {
+        font_dirs: Vec::new(),
+        library_search: Vec::new(),
+        library_name: Vec::new(),
+        reviewer: "tester".into(),
+        parts_source: Some(dir.join("parts.toml")),
+        ..Default::default()
+    });
+    h.run();
+    let ctx = h.ctx.clone();
+    h.state_mut().open_path(&ctx, &board);
+    h.run();
+    h.get_by_label("Other:Mixed_Pads · TEST-PART").click();
+    h.run();
+    h.state_mut().open_datasheet(&ctx, &pdf);
+    h.state_mut().rt.pdf.as_mut().unwrap().wait_idle(&ctx);
+    h.run();
+    let page = h.state().page;
+    h.state_mut().scale = Some(Scale {
+        mm_per_point: 0.02,
+        page,
+        mm: 2.0,
+        note: None,
+    });
+    h.run();
+    let files = ["Rev.kicad_sym", "rev.kicad_sch", "parts.toml"].map(|f| dir.join(f));
+    let texts = || files.clone().map(|f| std::fs::read_to_string(f).unwrap());
+    let before = texts();
+    let lock = dir.join("~rev.kicad_sch.lck");
+    // From another computer: whether KiCad runs on this one does not matter
+    let held = r#"{"username": "someone", "hostname": "not-this-computer.invalid"}"#;
+    std::fs::write(&lock, held).unwrap();
+    for open in [true, false] {
+        button(&h, ACCEPT).click();
+        h.run();
+        h.get_by_label_contains("Also set the symbol's Footprint to Other:Mixed_Pads")
+            .click();
+        h.run();
+        let warned = h.query_by_label_contains("⚠ rev.kicad_sch is open in KiCad");
+        assert_eq!(warned.is_some(), open);
+        h.key_press(egui::Key::Enter);
+        h.run();
+        let written = &h.state().rt.written;
+        if open {
+            let Some(Err(e)) = written else {
+                panic!("{written:?}");
+            };
+            assert!(
+                e.starts_with("nothing recorded") && e.contains("open in KiCad by someone@"),
+                "{e}"
+            );
+            assert!(texts() == before);
+            std::fs::remove_file(&lock).unwrap();
+        } else {
+            assert!(matches!(written, Some(Ok(_))), "{written:?}");
+            assert!(texts().iter().zip(&before).all(|(a, b)| a != b));
+        }
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// A symbol's `Footprint` can't be written into a file KiCad has open: its lock file beside the file says
 /// so, when it is held. An empty lock, a dead process' and KiCad's own with no KiCad running here are stale
 #[test]
 fn kicad_locks_warn() {

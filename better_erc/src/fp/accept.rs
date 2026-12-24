@@ -4,6 +4,7 @@
 
 use super::reviewed::{Resolver, ReviewedAs};
 use super::{LibrarySearch, SymbolLibraries};
+use crate::kicad_write::{Rewrite, WriteError, check_all, write_all};
 use crate::parts::{PartsRefreshError, Refreshed, WriteLock, refresh_project};
 use erc_model::fphash;
 use erc_model::layout::{Footprint, FootprintId};
@@ -420,6 +421,16 @@ pub struct Written {
     pub changed: bool,
 }
 
+/// How far [`set_symbol_footprint`] goes
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SymbolEdit {
+    /// Only finds the files and makes the edits
+    Plan,
+    /// Also refuses when a file to change is open in KiCad, as a write would; writes nothing
+    Check,
+    Write,
+}
+
 /// Why a symbol's `Footprint` was not written
 #[derive(Debug)]
 pub enum SymbolEditError {
@@ -430,7 +441,8 @@ pub enum SymbolEditError {
     },
     Read(PathBuf, std::io::Error),
     Edit(PathBuf, erc_kicad::symlib::EditError),
-    Write(PathBuf, std::io::Error),
+    /// The files could not be written, as when KiCad has one of them open
+    Write(WriteError),
 }
 
 impl fmt::Display for SymbolEditError {
@@ -442,7 +454,7 @@ impl fmt::Display for SymbolEditError {
             ),
             SymbolEditError::Read(p, e) => write!(f, "can't read {}: {e}", p.display()),
             SymbolEditError::Edit(p, e) => write!(f, "{}: {e}", p.display()),
-            SymbolEditError::Write(p, e) => write!(f, "can't write {}: {e}", p.display()),
+            SymbolEditError::Write(e) => e.fmt(f),
         }
     }
 }
@@ -450,7 +462,8 @@ impl fmt::Display for SymbolEditError {
 impl std::error::Error for SymbolEditError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
-            SymbolEditError::Read(_, e) | SymbolEditError::Write(_, e) => Some(e),
+            SymbolEditError::Read(_, e) => Some(e),
+            SymbolEditError::Write(e) => Some(e),
             SymbolEditError::Edit(_, e) => Some(e),
             SymbolEditError::Nowhere { .. } => None,
         }
@@ -459,14 +472,15 @@ impl std::error::Error for SymbolEditError {
 
 /// Sets library symbol `symbol`'s (`Lib:Name`) `Footprint` property to `footprint` in its library found through
 /// `libs` and in every copy of it in `sheets`, through the formatting-preserving writer: the fix for a board that
-/// places another footprint than its symbol names, when the board is right. Every edit is made before any file is
-/// written; `dry_run` writes nothing.
+/// places another footprint than its symbol names, when the board is right. `sheets` are those of one design, its
+/// root schematic first ([`sheets_and_symbols`]). Every edit is made before any file is written, and nothing is
+/// written when KiCad has one of the files open.
 pub fn set_symbol_footprint(
     libs: &mut SymbolLibraries,
     sheets: &[PathBuf],
     symbol: &str,
     footprint: &str,
-    dry_run: bool,
+    edit: SymbolEdit,
 ) -> Result<Vec<Written>, SymbolEditError> {
     use erc_kicad::symlib::{EditError, set_property};
     let mut texts: Vec<(PathBuf, String, String)> = Vec::new();
@@ -510,18 +524,28 @@ pub fn set_symbol_footprint(
             why,
         });
     }
-    if !dry_run {
-        for (file, before, after) in &texts {
-            if before != after {
-                erc_parts::lock::write_atomic(file, after)
-                    .map_err(|e| SymbolEditError::Write(file.clone(), e))?;
-            }
-        }
+    let changed = texts.iter().filter(|(_, before, after)| before != after);
+    let rewrites: Vec<Rewrite<'_>> = changed
+        .map(|(file, before, after)| Rewrite {
+            file: file.clone(),
+            root: sheets
+                .first()
+                .filter(|_| sheets.contains(file))
+                .map(PathBuf::as_path),
+            read: before,
+            new: after,
+        })
+        .collect();
+    match edit {
+        SymbolEdit::Plan => Ok(()),
+        SymbolEdit::Check => check_all(&rewrites),
+        SymbolEdit::Write => write_all(&rewrites),
     }
+    .map_err(SymbolEditError::Write)?;
     Ok(written)
 }
 
-/// The schematic sheet files of the project at `path`, each once, and the symbols (`Lib:Name`) of board footprints
+/// The schematic sheet files of the project at `path`, each once and the root first, and the symbols (`Lib:Name`) of board footprints
 /// `refs`
 pub fn sheets_and_symbols(
     path: &Path,

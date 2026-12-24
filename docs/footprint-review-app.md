@@ -199,7 +199,7 @@ The review records where it was made: the datasheet by content hash, document nu
 
 When the board places a different footprint than the symbol's `Footprint` field for every reference, a checkbox offers to set the field to the placed one, showing both. Checked, it writes what `berc fp accept --footprint` writes and lists the files.
 
-It warns, per file, when KiCad may overwrite that write on its next save: a file with a held KiCad lock file beside it (`~name.kicad_sch.lck`). A lock from this computer is held while a KiCad runs here; one from another computer always counts; an empty one is stale.
+It warns when KiCad has one of these files or the root schematic open, by its lock file (`~name.kicad_sch.lck`). Neither the review nor the field is written until it is closed there. A lock from this computer is held while a KiCad runs here; one from another computer always counts; an empty one is stale.
 
 ### When Accept is disabled
 

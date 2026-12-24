@@ -3,6 +3,7 @@
 //! written into the schematic files by [`erc_kicad::fields`], and the new fields placed as `berc place-fields`
 //! places fields.
 
+use crate::kicad_write::{SheetTexts, WriteError};
 use crate::place::{PlaceFieldsError, edit};
 use erc_checks::fields_sync::{FieldOp, FieldSync, Skipped, plan_sync};
 use erc_checks::place::{FieldPlan, plan_fields};
@@ -52,6 +53,8 @@ pub enum SyncError {
         file: PathBuf,
         error: PlaceError,
     },
+    /// The edited sheets could not be written, as when KiCad has one of them open
+    Write(WriteError),
     /// The new fields could not be placed
     Place(PlaceFieldsError),
 }
@@ -65,6 +68,7 @@ impl fmt::Display for SyncError {
             ),
             SyncError::Io { file, error } => write!(f, "{}: {error}", file.display()),
             SyncError::Edit { file, error } => write!(f, "{}: {error}", file.display()),
+            SyncError::Write(e) => e.fmt(f),
             SyncError::Place(e) => e.fmt(f),
         }
     }
@@ -76,6 +80,7 @@ impl std::error::Error for SyncError {
             SyncError::Open(e) => Some(e),
             SyncError::Io { error, .. } => Some(error),
             SyncError::Edit { error, .. } => Some(error),
+            SyncError::Write(e) => Some(e),
             SyncError::Place(e) => Some(e),
             SyncError::NoParts => None,
         }
@@ -83,7 +88,8 @@ impl std::error::Error for SyncError {
 }
 
 /// Plans the display fields of the design at `path` (a directory or a `.kicad_pro`) from its parts snapshot and,
-/// with [`SyncOptions::write`], writes them. Nothing is written when any file fails to edit.
+/// with [`SyncOptions::write`], writes them. Nothing is written when any file fails to edit or
+/// is open in KiCad.
 pub fn sync(path: &Path, opts: &SyncOptions) -> Result<Synced, SyncError> {
     let project = Project::open(path).map_err(SyncError::Open)?;
     let lock = project.parts.clone().ok_or(SyncError::NoParts)?;
@@ -113,16 +119,17 @@ pub fn sync(path: &Path, opts: &SyncOptions) -> Result<Synced, SyncError> {
             change,
         });
     }
-    let mut edited: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+    let mut sheets = SheetTexts::new(&project);
     for (file, edits) in by_file {
-        let path = project.dir.join(file);
-        let text = std::fs::read_to_string(&path).map_err(|error| SyncError::Io {
-            file: path.clone(),
+        let text = sheets.text(file).map_err(|error| SyncError::Io {
+            file: sheets.path(file),
             error,
         })?;
-        let out =
-            edit_values(&text, &edits).map_err(|error| SyncError::Edit { file: path, error })?;
-        edited.insert(file.to_owned(), out.into_bytes());
+        let out = edit_values(&text, &edits).map_err(|error| SyncError::Edit {
+            file: sheets.path(file),
+            error,
+        })?;
+        sheets.put(file, out);
     }
     // A symbol with a new field has its fields placed again, as `berc place-fields` would
     let added: BTreeSet<(&str, &str)> = fields
@@ -132,7 +139,9 @@ pub fn sync(path: &Path, opts: &SyncOptions) -> Result<Synced, SyncError> {
         .collect();
     let mut placed = Vec::new();
     if !added.is_empty() {
-        let after = project.reopen_with(&edited).map_err(SyncError::Open)?;
+        let after = project
+            .reopen_with(&sheets.edited)
+            .map_err(SyncError::Open)?;
         let design = &after.imported.design;
         let mut plan = FieldPlan::default();
         for bi in 0..design.boards.len() {
@@ -146,21 +155,13 @@ pub fn sync(path: &Path, opts: &SyncOptions) -> Result<Synced, SyncError> {
                     .filter(|s| added.contains(&(s.file.as_str(), s.uuid.as_str()))),
             );
         }
-        let moved = edit(&project.dir, &plan, &edited).map_err(SyncError::Place)?;
-        edited.extend(moved);
+        edit(&mut sheets, &plan).map_err(SyncError::Place)?;
         placed = plan.symbols.iter().map(|s| s.reference.clone()).collect();
     }
-    let mut written = Vec::new();
-    if opts.write {
-        for (file, text) in &edited {
-            let path = project.dir.join(file);
-            std::fs::write(&path, text).map_err(|error| SyncError::Io {
-                file: path.clone(),
-                error,
-            })?;
-            written.push(path);
-        }
-    }
+    let written = match opts.write {
+        true => sheets.write().map_err(SyncError::Write)?,
+        false => Vec::new(),
+    };
     Ok(Synced {
         fields,
         skipped,

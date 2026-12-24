@@ -106,9 +106,9 @@ hw/board --format json --set drawing.arrange.starts=16";
 
 /// Exit codes of `berc place-fields`, under its --help
 const PLACE_FIELDS_AFTER_HELP: &str = "Exit codes: 0 planned (or written), 2 usage, read or write error; nothing \
-is written when any file fails to edit.\n\nA written file differs only in the moved fields' (at ...) and justify, \
+is written when any file fails to edit or is open in KiCad.\n\nA written file differs only in the moved fields' (at ...) and justify, \
 the hidden fields' (hide yes), and its moved symbols lose (fields_autoplaced yes), so KiCad keeps the new places. Close the schematic in KiCad \
-before --write.\n\nExamples:\n  berc place-fields\n  berc place-fields hw/board\n  berc place-fields hw/board --sheet power --write";
+before --write: a sheet that KiCad has open, by its own lock file or that of the root schematic, is refused.\n\nExamples:\n  berc place-fields\n  berc place-fields hw/board\n  berc place-fields hw/board --sheet power --write";
 
 /// Exit codes of `berc probe-access`, under its --help
 const PROBE_ACCESS_AFTER_HELP: &str = "Exit codes: 0 listed, 2 usage or read error, no board file.\n\nExamples:\n  \
@@ -117,8 +117,8 @@ berc probe-access hw/board --passive-size-min 0603 --part-pitch-min 1.27";
 
 /// Exit codes of `berc fields sync`, under its --help
 const FIELDS_SYNC_AFTER_HELP: &str = "Exit codes: 0 planned (or written), 2 usage, read or write error, no \
-parts.lock.toml; nothing is written when any file fails to edit.\n\nClose the schematic in KiCad before --write. \
-Run `berc parts refresh` first.\n\nExamples:\n  berc fields sync\n  berc fields sync hw/board\n  berc fields sync hw/board --write";
+parts.lock.toml; nothing is written when any file fails to edit or is open in KiCad.\n\nClose the schematic in KiCad before \
+--write: a sheet that KiCad has open, by its own lock file or that of the root schematic, is refused. Run `berc parts refresh` first.\n\nExamples:\n  berc fields sync\n  berc fields sync hw/board\n  berc fields sync hw/board --write";
 
 /// better_erc command line tools
 ///
@@ -546,7 +546,8 @@ struct FpAcceptArgs {
     #[arg(long, value_name = "MPN")]
     family_of: Vec<String>,
     /// Also set the symbol's Footprint to this (`Lib:Name`), in its library and every schematic copy: offered by
-    /// `berc fp check` as the placed footprint, when it differs from what the symbol itself names
+    /// `berc fp check` as the placed footprint, when it differs from what the symbol itself names. Nothing is
+    /// recorded or written while KiCad has one of these files open
     #[arg(long, value_name = "LIB:NAME", conflicts_with = "hash")]
     footprint: Option<String>,
     /// The datasheet's document number and revision, `DS30154@Rev16`
@@ -1546,7 +1547,7 @@ fn part_source(from: Option<&Path>) -> Result<Box<dyn better_erc::parts::Source>
 }
 
 fn fp_accept(args: &FpAcceptArgs) -> ExitCode {
-    use better_erc::fp::{AcceptError, AcceptWhat, Covers};
+    use better_erc::fp::{AcceptError, AcceptWhat, Covers, SymbolEdit};
     use better_erc::parts::NewReview;
     let fail = |e: &dyn std::fmt::Display| {
         error(&e.to_string());
@@ -1597,6 +1598,15 @@ fn fp_accept(args: &FpAcceptArgs) -> ExitCode {
         ..NewReview::default()
     };
     let project = matches!(what, AcceptWhat::References(_)).then_some(args.project.as_path());
+    if let Some(footprint) = &args.footprint
+        && !args.dry_run
+    {
+        // Before the review is recorded: a file open in KiCad refuses both
+        let check = SymbolEdit::Check;
+        if let Err(e) = set_footprint(&args.project, &args.references, footprint, check) {
+            return fail(&e);
+        }
+    }
     let spinner = progress::Delayed::start();
     spinner.set(format!("reading {}", args.project.display()));
     let run = better_erc::fp::accept(
@@ -1615,7 +1625,11 @@ fn fp_accept(args: &FpAcceptArgs) -> ExitCode {
     };
     let mut symbol = Vec::new();
     if let Some(footprint) = &args.footprint {
-        match set_footprint(&args.project, &args.references, footprint, args.dry_run) {
+        let edit = match args.dry_run {
+            true => SymbolEdit::Plan,
+            false => SymbolEdit::Write,
+        };
+        match set_footprint(&args.project, &args.references, footprint, edit) {
             Ok(w) => symbol = w,
             Err(e) => return fail(&e),
         }
@@ -1652,7 +1666,7 @@ fn set_footprint(
     project: &Path,
     refs: &[String],
     footprint: &str,
-    dry_run: bool,
+    edit: better_erc::fp::SymbolEdit,
 ) -> Result<Vec<better_erc::fp::Written>, String> {
     use better_erc::fp::{
         SymbolLibraries, kicad_config_dir, set_symbol_footprint, sheets_and_symbols,
@@ -1670,7 +1684,7 @@ fn set_footprint(
         project.parent().unwrap_or(Path::new(".")).to_path_buf()
     };
     let mut libs = SymbolLibraries::new(&dir, kicad_config_dir().as_deref());
-    set_symbol_footprint(&mut libs, &sheets, symbol, footprint, dry_run).map_err(|e| e.to_string())
+    set_symbol_footprint(&mut libs, &sheets, symbol, footprint, edit).map_err(|e| e.to_string())
 }
 
 fn parts_refresh(args: &PartsRefreshArgs) -> ExitCode {

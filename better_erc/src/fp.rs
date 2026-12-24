@@ -21,8 +21,8 @@ mod todo;
 pub use erc_analysis::outline;
 
 pub use accept::{
-    AcceptError, AcceptRun, AcceptWhat, Covers, SymbolEditError, Written, accept, date_of,
-    set_symbol_footprint, sheets_and_symbols, today,
+    AcceptError, AcceptRun, AcceptWhat, Covers, SymbolEdit, SymbolEditError, Written, accept,
+    date_of, set_symbol_footprint, sheets_and_symbols, today,
 };
 pub use check::{FpCheck, FpCheckError, FpEntry, FpStatus, check};
 pub use group::{FactTable, FootprintTodo};

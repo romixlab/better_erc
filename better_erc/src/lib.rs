@@ -54,6 +54,7 @@ pub mod diff;
 pub mod edit;
 pub mod fields;
 pub mod fp;
+mod kicad_write;
 pub mod lookup;
 pub mod parts;
 pub mod place;
@@ -70,3 +71,4 @@ pub use erc_checks::{
     list_for, read_baseline,
 };
 pub use erc_model::{Board, Design};
+pub use kicad_write::WriteError;

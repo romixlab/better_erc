@@ -20,7 +20,7 @@ Each symbol it would move gets a line with the layout it chose: here, R1's field
 
 ## Write the changes
 
-Close the schematic in KiCad first, since KiCad's next save would overwrite the edit. Then run again with `--write`:
+Close the schematic in KiCad first, since KiCad's next save would overwrite the edit. While KiCad has one of the sheets open, `--write` changes no file and names the locked file and who has it open. KiCad locks only the root schematic, so an open design refuses its lower sheets too. Then run again with `--write`:
 
 ```sh
 berc place-fields hw/board --write
@@ -80,6 +80,6 @@ The style of every layout comes from the `drawing.fields` settings, given with `
 berc place-fields [PROJECT] [--sheet NAME] [--write] [--set NAME=VALUE]
 ```
 
-`PROJECT` is a directory, a `.kicad_pro` or a `.kicad_sch`, and the current directory by default. The exit code is 0 when the layout is planned or written, and 2 on a usage, read or write error. Nothing is written when any file fails to edit.
+`PROJECT` is a directory, a `.kicad_pro` or a `.kicad_sch`, and the current directory by default. The exit code is 0 when the layout is planned or written, and 2 on a usage, read or write error. Nothing is written when any file fails to edit or is open in KiCad.
 
 <!-- berc:from-end -->

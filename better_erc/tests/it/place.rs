@@ -3,6 +3,7 @@
 
 use better_erc::Config;
 use better_erc::Project;
+use better_erc::kicad::lock::lock_path;
 use better_erc::model::geometry::DrawnSymbol;
 use better_erc::model::geometry::HAlign;
 use better_erc::place::{PlaceOptions, Placed, Side, place, render};
@@ -989,4 +990,80 @@ fn symbols_sharing_a_uuid_keep_their_own_fields() {
     let second = place(&dir, &write).unwrap();
     assert!(second.written.is_empty(), "{:?}", second.plan);
     assert_eq!(std::fs::read_to_string(&sheet).unwrap(), once);
+}
+
+/// A lock from another computer: whether KiCad runs on this one does not matter
+const LOCK: &str = r#"{"username": "someone", "hostname": "not-this-computer.invalid"}"#;
+
+/// Two sheets with fields to move under one root; gives the directory and the files
+fn two_sheets(name: &str) -> (PathBuf, [PathBuf; 3]) {
+    let dir = scratch(name);
+    let second = "channel2.kicad_sch";
+    let root = two_copies();
+    let last = root.rfind("channel.kicad_sch").unwrap();
+    let after = &root[last + "channel.kicad_sch".len()..];
+    let files = ["place.kicad_sch", "channel.kicad_sch", second].map(|f| dir.join(f));
+    std::fs::write(&files[0], format!("{}{second}{after}", &root[..last])).unwrap();
+    std::fs::write(&files[1], schematic()).unwrap();
+    std::fs::write(&files[2], schematic()).unwrap();
+    std::fs::write(dir.join("place.kicad_pro"), "{}").unwrap();
+    (dir, files)
+}
+
+/// KiCad has one of two sheets open, or the root schematic above them: neither sheet is written, and the message
+/// names the locked file and who has it
+#[test]
+fn a_design_open_in_kicad_is_not_written() {
+    let (dir, files) = two_sheets("place_locked");
+    let texts = || files.clone().map(|f| std::fs::read_to_string(f).unwrap());
+    let before = texts();
+    let write = PlaceOptions {
+        write: true,
+        ..PlaceOptions::default()
+    };
+    for locked in &files {
+        std::fs::write(lock_path(locked), LOCK).unwrap();
+        let refused = place(&dir, &write).unwrap_err().to_string();
+        assert_eq!(
+            refused,
+            format!(
+                "{} is open in KiCad by someone@not-this-computer.invalid: close it there first",
+                locked.display()
+            )
+        );
+        assert!(texts() == before, "{}", locked.display());
+        // A dry run only reads
+        let dry = place(&dir, &PlaceOptions::default()).unwrap();
+        assert!(!dry.plan.symbols.is_empty());
+        std::fs::remove_file(lock_path(locked)).unwrap();
+    }
+    let placed = place(&dir, &write).unwrap();
+    assert_eq!(placed.written.len(), 2);
+    assert!(texts()[0] == before[0] && texts()[1] != before[1] && texts()[2] != before[2]);
+}
+
+/// A lower sheet opened by itself names no root: the project beside it that has the sheet is asked for its lock,
+/// one that has not is no reason to refuse
+#[test]
+fn a_sheet_placed_alone_is_not_written_while_its_project_is_open() {
+    let (dir, files) = two_sheets("place_locked_alone");
+    let before = std::fs::read_to_string(&files[1]).unwrap();
+    let write = PlaceOptions {
+        write: true,
+        ..PlaceOptions::default()
+    };
+    std::fs::write(lock_path(&files[0]), LOCK).unwrap();
+    let refused = place(&files[1], &write).unwrap_err().to_string();
+    assert!(
+        refused.contains("place.kicad_sch is open in KiCad by someone@"),
+        "{refused}"
+    );
+    assert!(std::fs::read_to_string(&files[1]).unwrap() == before);
+
+    std::fs::remove_file(lock_path(&files[0])).unwrap();
+    let other = dir.join("other.kicad_sch");
+    std::fs::write(&other, schematic()).unwrap();
+    std::fs::write(dir.join("other.kicad_pro"), "{}").unwrap();
+    std::fs::write(lock_path(&other), LOCK).unwrap();
+    assert_eq!(place(&files[1], &write).unwrap().written, [&*files[1]]);
 }
