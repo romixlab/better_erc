@@ -277,7 +277,7 @@ impl<'a> Reader<'a> {
             parts.extend(ends.iter().map(|p| board.pin(*p).part));
             let pins = ends.iter().map(|p| {
                 let pin = board.pin(*p);
-                let name = pin.alt.as_deref().unwrap_or(&pin.name);
+                let name = pin.chosen_text();
                 let shown = if name.is_empty() || name == "~" {
                     pin.number.clone()
                 } else {

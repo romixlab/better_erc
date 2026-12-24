@@ -1,6 +1,6 @@
 //! The Buses view on test schematics.
 
-use crate::support::{app, no_views, options, schematic, settle};
+use crate::support::{app, copy, no_views, options, painted, schematic, settle};
 use better_erc::analysis::buses::InterfaceKind;
 use better_erc_app::BetterErcApp;
 use better_erc_app::views::{BusesFilter, BusesView};
@@ -70,6 +70,18 @@ fn a_bus_runs_over_linked_boards() {
 fn other_interfaces_show_with_their_nets() {
     let mut h = others();
     h.snapshot("buses_others");
+}
+
+#[test]
+fn an_interface_shows_the_stated_function_of_a_pin() {
+    let stated = "[parts.U1.functions]\nPB0 = \"swclk\"\n";
+    let path = copy(OTHERS, "stated-function", stated);
+    let mut h = app(options(vec![path], buses_view));
+    h.get_by_label_contains("Other interfaces").click();
+    settle(&mut h);
+    let shows = |text: &str| painted(&h).iter().any(|t| t.text().contains(text));
+    assert!(shows("PB1"));
+    assert!(!shows("PB0"));
 }
 
 #[test]
