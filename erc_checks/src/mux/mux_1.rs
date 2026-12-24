@@ -164,7 +164,9 @@ fn passes_crossed(cx: &Ctx, part: PartId) -> bool {
     common >= 2 && channels >= 2
 }
 
-/// The port of a USB data pin: its name without the first word for the line (`USBDP_DN2` and `USBDM_DN2` are `USB_DN2`)
+/// The port of a USB data pin: its name without the first word for the line (`USBDP_DN2` and `USBDM_DN2` are
+/// `USB_DN2`). Of several functions only the first with such a word counts: a strap on the pin (`USBDP_DN2/PRT_DIS_P2`)
+/// has the line in its name too
 fn usb_port(name: &str, line: Signal) -> String {
     let name = name.to_uppercase();
     let words: &[&str] = if line == Signal::UsbDp {
@@ -172,10 +174,11 @@ fn usb_port(name: &str, line: Signal) -> String {
     } else {
         &["DM", "D-", "D_M", "D_N", "DN"]
     };
-    match words.iter().find(|word| name.contains(**word)) {
-        Some(word) => name.replacen(word, "", 1),
-        None => name,
-    }
+    let port = |function: &str| {
+        let word = words.iter().find(|word| function.contains(**word))?;
+        Some(function.replacen(word, "", 1))
+    };
+    name.split('/').find_map(port).unwrap_or(name)
 }
 
 /// Takes out of `nets` the crossed USB pins that a setting of their part exchanges, by part. A port with one line of
@@ -268,6 +271,25 @@ const CAN_WORDS: &[&str] = &["CAN", "TWAI"];
 /// Words of a controller's pin functions that belong to an Ethernet PHY (`ETH_TXD0`, `RMII_RXD1`, `GMAC_TX0`)
 const ETHERNET_WORDS: &[&str] = &["ETH", "MII", "EMAC", "GMAC", "ENET"];
 
+/// The kind of a transceiver. An Ethernet PHY whose symbol does not say so shows by the part data or by its
+/// management pins beside `TXD0`
+fn transceiver(cx: &Ctx, part: PartId) -> Option<TransceiverKind> {
+    let class = cx.classes().get(part);
+    if let PartClass::Transceiver { kind: Some(kind) } = class {
+        return Some(kind);
+    }
+    let known = cx.part_data().get(part);
+    let phy = known.is_some_and(|e| e.data.ethernet_phy.is_some()) || {
+        let b = cx.board();
+        let has = |function: &str| {
+            let mut pins = b.part(part).pins.iter();
+            pins.any(|p| b.pin(*p).name.split('/').any(|f| f == function))
+        };
+        ["MDC", "MDIO", "TXD0"].into_iter().all(has)
+    };
+    (phy && !class.is_programmable()).then_some(TransceiverKind::EthPhy)
+}
+
 /// The words of the functions that the fitted CAN transceivers and Ethernet PHYs among `pins` need of a controller;
 /// empty on a net without one
 fn peer_words(cx: &Ctx, pins: &[PinId]) -> Vec<&'static str> {
@@ -275,13 +297,9 @@ fn peer_words(cx: &Ctx, pins: &[PinId]) -> Vec<&'static str> {
     pins.iter()
         .map(|p| b.pin(*p).part)
         .filter(|part| cx.fitted(*part))
-        .filter_map(|part| match cx.classes().get(part) {
-            PartClass::Transceiver {
-                kind: Some(TransceiverKind::Can),
-            } => Some(CAN_WORDS),
-            PartClass::Transceiver {
-                kind: Some(TransceiverKind::EthPhy),
-            } => Some(ETHERNET_WORDS),
+        .filter_map(|part| match transceiver(cx, part) {
+            Some(TransceiverKind::Can) => Some(CAN_WORDS),
+            Some(TransceiverKind::EthPhy) => Some(ETHERNET_WORDS),
             _ => None,
         })
         .flatten()
@@ -343,10 +361,8 @@ fn uart_signal(cx: &Ctx, pin: PinId, peer: &[&str]) -> Option<Signal> {
         return None;
     };
     let by_kind = matches!(
-        class,
-        PartClass::Transceiver {
-            kind: Some(TransceiverKind::Can | TransceiverKind::Lin | TransceiverKind::EthPhy)
-        }
+        transceiver(cx, p.part),
+        Some(TransceiverKind::Can | TransceiverKind::Lin | TransceiverKind::EthPhy)
     );
     let by_type = !class.is_programmable()
         && matches!(
@@ -459,6 +475,18 @@ mod tests {
         );
     }
 
+    /// The same PHY with a symbol that does not say what it is: known by its order code
+    #[test]
+    fn a_phy_known_by_its_part_data() {
+        let sheet =
+            include_str!("../../../test_schematics/sources/mux-1_controller_functions.kicad_sch");
+        let sheet = sheet
+            .replace("Ethernet PHY", "IC, 32 pads")
+            .replace("PHY_Fixture2", "LAN8740A-EN");
+        let found = crate::testing::fingerprints_of(&super::Mux1, &sheet);
+        assert_eq!(found, ["MUX-1:net /ETH_TXD1|part U1|part U3"], "{found:?}");
+    }
+
     #[test]
     fn directions_of_functions() {
         use super::{CAN_WORDS, ETHERNET_WORDS, function_line};
@@ -504,6 +532,7 @@ mod tests {
         for (plus, minus, port) in [
             ("USBDP_DN2", "USBDM_DN2", "USB_DN2"),
             ("USBDP_UP", "USBDM_UP", "USB_UP"),
+            ("USBDP_DN2/PRT_DIS_P2", "USBDM_DN2/PRT_DIS_M2", "USB_DN2"),
             ("D+", "D-", ""),
             ("USB_DP1", "USB_DN1", "USB_1"),
         ] {
