@@ -373,7 +373,10 @@ fn read_again_notices_that_the_older_file_changed() {
     h.run_steps(2);
     settle(&mut h);
     assert!(!is_there(&h, &nothing));
-    assert_eq!(shown(&h).len(), CHANGES);
+    // The pin goes the other way here, to the net that the open design has
+    assert!(name_cell(&h, "/B_SDA").is_some());
+    h.get_by_label("1 pin: R4.2, /C_SDA is gone");
+    assert_eq!(shown(&h), ["R2", "4.7k", "10k"]);
 }
 
 #[test]
@@ -467,12 +470,12 @@ fn a_click_on_a_finding_selects_all_it_is_about() {
     settle(&mut h);
     assert_eq!(selected(&h), items);
 
-    // A click beside the name does the same
+    // A click on the message, beside the name, does the same
     session(&h).apply([Request::Select(Vec::new())]);
     settle(&mut h);
     assert_eq!(selected(&h), BTreeSet::new());
-    let at = h.get_by_label(&row.now[0]).rect().right_center();
-    click_at(&mut h, at + egui::vec2(6.0, 0.0));
+    let at = h.get_by_label(&row.now[0]).rect().center();
+    click_at(&mut h, at);
     assert_eq!(selected(&h), items);
 }
 
@@ -542,8 +545,12 @@ fn a_change_on_a_linked_board_stands_under_its_name() {
     h.get_by_label("Fold Parts of sensor: 1");
     h.get_by_label("Fold BOM lines of sensor: 2");
     // The project's own board has no change, and says so
-    h.get_by_label("i2c-1_pull_ups_on_linked_board");
-    h.get_by_label("no net, part or BOM line changed");
+    let same = h.get_by_label("no net, part or BOM line changed").rect();
+    // The open tab has the board's name too
+    let is_in_its_row = h
+        .query_all_by_label("i2c-1_pull_ups_on_linked_board")
+        .any(|node| same.y_range().contains(node.rect().center().y));
+    assert!(is_in_its_row, "the board's name stands beside");
     assert!(!is_there(
         &h,
         "Fold Parts of i2c-1_pull_ups_on_linked_board: 1"
