@@ -5,7 +5,8 @@ use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::names::{Interface, Signal, interface_signals, name_signals};
-use erc_model::{Board, EcadPinType, NetId, NetKind, PartClass, PartId, PinId, TransceiverKind};
+use erc_model::class::TransceiverKind;
+use erc_model::{Board, EcadPinType, NetId, NetKind, PartClass, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Mux1;
@@ -163,17 +164,35 @@ fn passes_crossed(cx: &Ctx, part: PartId) -> bool {
     common >= 2 && channels >= 2
 }
 
-/// Takes out of `nets` the crossed USB pins that a setting of their part exchanges, by part. A part with one line of
-/// a pair crossed and not the other keeps its errors: exchanging the two would not mend it
+/// The port of a USB data pin: its name without the first word for the line (`USBDP_DN2` and `USBDM_DN2` are `USB_DN2`)
+fn usb_port(name: &str, line: Signal) -> String {
+    let name = name.to_uppercase();
+    let words: &[&str] = if line == Signal::UsbDp {
+        &["DP", "D+", "D_P"]
+    } else {
+        &["DM", "D-", "D_M", "D_N", "DN"]
+    };
+    match words.iter().find(|word| name.contains(**word)) {
+        Some(word) => name.replacen(word, "", 1),
+        None => name,
+    }
+}
+
+/// Takes out of `nets` the crossed USB pins that a setting of their part exchanges, by part. A port with one line of
+/// its pair crossed and not the other keeps its errors: exchanging the two would not mend it
 fn take_swappable(cx: &Ctx, nets: &mut Vec<Misplaced>) -> BTreeMap<PartId, Vec<(NetId, PinId)>> {
     let b = cx.board();
     let swappable = |w: &Wrong| {
         let usb = matches!(w.signals[..], [Signal::UsbDp | Signal::UsbDm]);
         usb && can_swap(cx, w.pin)
     };
-    let mut lines: BTreeMap<PartId, (usize, usize)> = BTreeMap::new();
+    let port = |w: &Wrong| {
+        let pin = b.pin(w.pin);
+        (pin.part, usb_port(&pin.name, w.signals[0]))
+    };
+    let mut lines: BTreeMap<(PartId, String), (usize, usize)> = BTreeMap::new();
     for w in nets.iter().flat_map(|m| &m.wrong).filter(|w| swappable(w)) {
-        let (dp, dm) = lines.entry(b.pin(w.pin).part).or_default();
+        let (dp, dm) = lines.entry(port(w)).or_default();
         if w.signals[..] == [Signal::UsbDp] {
             *dp += 1;
         } else {
@@ -185,10 +204,9 @@ fn take_swappable(cx: &Ctx, nets: &mut Vec<Misplaced>) -> BTreeMap<PartId, Vec<(
     for m in nets.iter_mut() {
         let net = m.net;
         m.wrong.retain(|w| {
-            let part = b.pin(w.pin).part;
-            let taken = lines.contains_key(&part) && swappable(w);
+            let taken = swappable(w) && lines.contains_key(&port(w));
             if taken {
-                out.entry(part).or_default().push((net, w.pin));
+                out.entry(b.pin(w.pin).part).or_default().push((net, w.pin));
             }
             !taken
         });
@@ -347,7 +365,8 @@ mod tests {
     #[test]
     fn pins_named_from_the_other_side() {
         // Quiet: the CAN transceiver U2 (TXD is its input), the PHY U3 and the switch U7, crossed on both sides. The
-        // CAN transceiver U5 is crossed. U6 is a hub whose setting exchanges its pair. U8 is crossed on one side
+        // CAN transceiver U5 is crossed. U6 is a hub whose setting exchanges its pair. U8 is crossed on one side.
+        // U10 is a hub with D+ wrong on one port and D- on another, which no setting mends
         assert_eq!(
             crate::testing::fingerprints(&super::Mux1, "mux-1_transceivers_and_hubs"),
             [
@@ -355,7 +374,9 @@ mod tests {
                 "MUX-1:net /CAN_B_TX|part U4|part U5",
                 "MUX-1:net /USB_A_DM|net /USB_A_DP|part U6",
                 "MUX-1:net /USB_B_DM|part U8",
-                "MUX-1:net /USB_B_DP|part U8"
+                "MUX-1:net /USB_B_DP|part U8",
+                "MUX-1:net /USB_E_DM|part U10",
+                "MUX-1:net /USB_F_DP|part U10"
             ]
         );
     }
@@ -375,6 +396,20 @@ mod tests {
             .collect();
         assert_eq!(warnings.len(), 1, "{warnings:?}");
         assert!(warnings[0].starts_with("U6 "), "{warnings:?}");
+    }
+
+    #[test]
+    fn ports_of_usb_pins() {
+        use erc_analysis::names::Signal;
+        for (plus, minus, port) in [
+            ("USBDP_DN2", "USBDM_DN2", "USB_DN2"),
+            ("USBDP_UP", "USBDM_UP", "USB_UP"),
+            ("D+", "D-", ""),
+            ("USB_DP1", "USB_DN1", "USB_1"),
+        ] {
+            assert_eq!(super::usb_port(plus, Signal::UsbDp), port, "{plus}");
+            assert_eq!(super::usb_port(minus, Signal::UsbDm), port, "{minus}");
+        }
     }
 
     #[test]
