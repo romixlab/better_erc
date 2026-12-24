@@ -3,7 +3,8 @@
 use super::designators;
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_analysis::feed::{LinkKind, SourceKind};
+use erc_analysis::feed::{LinkKind, Source, SourceKind};
+use erc_analysis::pins::PinUse;
 use erc_model::class::RegulatorKind;
 use erc_model::{NetId, PartClass, PartId};
 use std::collections::{BTreeMap, BTreeSet};
@@ -23,7 +24,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[Need::Graph, Need::PartClasses, Need::Rails, Need::PinRoles],
     overlaps: &[],
     params: &[],
 };
@@ -36,16 +37,20 @@ impl Check for Rail18 {
     /// A rail driven by the outputs of two or more fitted regulators: their output pins on it, or (a buck or a
     /// converter of unknown kind) the far side of the inductor on their switching node. No part data says which
     /// parts are made for paralleling yet, so every such rail is reported. A module's own regulator (part internals,
-    /// CFG-11) counts as one regulator however many of its pins and header parts reach the rail.
+    /// CFG-11) counts as one regulator however many of its pins and header parts reach the rail. The pin of a
+    /// regulator's own internal supply (`VCC`, `INTVCC`) is no output: many take an external 5 V there instead.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
         let feeds = cx.feeds();
+        let output = |s: &&Source| {
+            s.kind == SourceKind::Regulator && cx.pins().what(s.pin) != Some(PinUse::InternalSupply)
+        };
         // The regulators on each rail, each as its part, or as its module's join when it is a module's own regulator
         // reaching the rail through several pins and parts (one Blue Pill's two 3V3 pins)
         let mut by_rail: BTreeMap<NetId, BTreeSet<(Unit, PartId)>> = BTreeMap::new();
         for (net, sources) in &feeds.sources {
-            for s in sources.iter().filter(|s| s.kind == SourceKind::Regulator) {
+            for s in sources.iter().filter(output) {
                 let unit = b
                     .internals
                     .joins
@@ -131,5 +136,12 @@ mod tests {
         // it too; Blue Pill B (J4, J5) runs on its own regulator alone
         let found = crate::testing::fingerprints(&super::Rail18, "rail-18_bluepill_regulator");
         assert_eq!(found, ["RAIL-18:net /3V3_EXT|part J3|part U1"], "{found:?}");
+    }
+
+    #[test]
+    fn internal_supply_on_an_external_rail() {
+        // U2 takes its VCC from the 5 V of U1; U3 and U4 share a rail
+        let found = crate::testing::fingerprints(&super::Rail18, "rail-18_external_vcc");
+        assert_eq!(found, ["RAIL-18:net +3V3|part U3|part U4",], "{found:?}");
     }
 }
