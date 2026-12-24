@@ -1,6 +1,6 @@
 //! The older revision of a design, read with the project file it had.
 
-use super::git::{Checkout, Commit, Wanted};
+use super::git::{self, Checkout, Commit, Wanted};
 use super::revision::{Revision, RevisionError};
 use crate::{CheckError, Config};
 use erc_checks::project::{design_of, pick_main};
@@ -154,6 +154,25 @@ impl Place {
             unread.file = Some(self.error(&message));
         }
         (config, unread)
+    }
+}
+
+/// The main file of the design at `path`, for a revision that has it too: a file as it is, also one that is only in a
+/// commit, the design of a directory
+pub(super) fn main_file(path: &Path) -> Result<PathBuf, RevisionError> {
+    if path.exists() {
+        let place = Place::on_disk(path)?;
+        return Ok(place.dir.join(place.main));
+    }
+    Ok(path.to_path_buf())
+}
+
+/// The branches and tags of the repository that the design at `path` is in
+pub(super) fn names(path: &Path) -> Vec<(String, String)> {
+    if path.is_dir() {
+        git::names(path)
+    } else {
+        git::names(&split(path).0)
     }
 }
 

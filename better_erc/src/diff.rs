@@ -1,14 +1,16 @@
 //! Comparisons of two designs on disk, the library side of `berc diff`, each side any path [`Project::open`] reads:
 //! the placements ([`pnp`]: two PnP files, two boards, or a board and a PnP file) and the nets ([`nets`]: any two
 //! designs with connectivity, a KiCad schematic and an Altium Smart PDF of the same board as well as two revisions).
-//! [`findings`] compares what two berc versions find on the same designs. The netlist, BOM and findings deltas between
-//! two git refs come with RPT-16 and RPT-17.
+//! [`findings`] compares what two berc versions find on the same designs. Two revisions of one design, from git or
+//! from disk, are compared by [`revision_report`]: findings, nets, parts and BOM lines.
 
 pub mod findings;
 mod git;
+pub mod net_changes;
 mod older;
 pub mod revision;
 pub mod revision_findings;
+pub mod revision_report;
 
 use crate::{CheckError, Project};
 use erc_model::Board;

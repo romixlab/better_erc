@@ -8,6 +8,7 @@ use super::older::Place;
 use super::revision::{Revision, RevisionError};
 use crate::{CheckOptions, Finding, OpenOptions, Project, Report, RunOptions, Status};
 use erc_checks::project_file;
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
@@ -17,7 +18,7 @@ use std::path::Path;
 /// A finding that both sides have and only one waives is listed too, with the waiver in [`Finding::waiver`]
 /// ([`FindingsChange::waiver_only`]): in [`FindingsChange::gone`] the open design waives it, in
 /// [`FindingsChange::added`] the older one did.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct FindingsChange {
     /// Findings the open design does not have, and those it waives now
     pub gone: Vec<Finding>,

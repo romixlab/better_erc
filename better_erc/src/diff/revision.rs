@@ -4,7 +4,7 @@
 //! [`compare`] looks at the first board of each design, the one its own files draw, as the base design mounts it;
 //! [`compare_boards`] at the linked ones too. A variant's overrides are fields of the part (`Value (variant Lite)`). Virtual parts (`#PWR01`) are left out.
 
-use super::older;
+use super::older::{self, Unread};
 use erc_model::netcmp::{self, NetDiff};
 use erc_model::{Board, Design, ImportError, PartFlags, PartId, View, natural_cmp};
 use erc_parts::mpn::mpns;
@@ -36,6 +36,12 @@ impl fmt::Display for Revision {
             Revision::Git(rev) => f.write_str(rev),
         }
     }
+}
+
+/// The branches and tags of the git repository that the design at `path` is in, each with the subject of its commit or
+/// tag: the newest first, for a list to pick a [`Revision::Git`] from. Empty where there is no repository.
+pub fn names(path: &Path) -> Vec<(String, String)> {
+    older::names(path)
 }
 
 /// What changed from the older revision to the open design
@@ -199,31 +205,74 @@ pub fn compare_boards(
     old: &Revision,
 ) -> Result<Vec<BoardDiff>, RevisionError> {
     let older = older::read(main, old)?;
-    let was = whole(&older.design, &old.to_string())?;
-    let now = whole(new, &main.display().to_string())?;
-    let mut out = vec![BoardDiff {
-        board: now.name.clone(),
-        change: BoardChange::Compared(compare_read(was, now)),
-    }];
-    let (was, now) = (linked(&older.design), linked(new));
-    let names: BTreeSet<&str> = was.keys().chain(now.keys()).copied().collect();
-    let unread = older.unread.links.keys().map(String::as_str);
-    // An unread link with no board in the open design is named by itself
-    let unread = unread.filter(|link| !names.iter().any(|name| older::link_name(name) == *link));
-    let mut all: Vec<&str> = names.iter().copied().chain(unread).collect();
+    let (old, main) = (old.to_string(), main.display().to_string());
+    let unread = Unread::default();
+    let pairs = pairs((&older.design, &older.unread, &old), (new, &unread, &main))?;
+    Ok(pairs
+        .into_iter()
+        .map(|(board, pair)| BoardDiff {
+            board,
+            change: match pair {
+                Pair::Added => BoardChange::Added,
+                Pair::Removed => BoardChange::Removed,
+                Pair::Both(was, now) => BoardChange::Compared(compare_read(was, now)),
+                Pair::Failed(error) => BoardChange::Failed(error),
+            },
+        })
+        .collect())
+}
+
+/// A board as two revisions of a design have it
+pub(super) enum Pair<'a> {
+    /// Only the newer one has it
+    Added,
+    /// Only the older one
+    Removed,
+    /// The older, then the newer
+    Both(&'a Board, &'a Board),
+    /// One side of it cannot be read
+    Failed(RevisionError),
+}
+
+/// A design with the links that were not read, and what an error calls it
+type Read<'a> = (&'a Design, &'a Unread, &'a str);
+
+/// The boards of two revisions by name: the own ones, a pair whatever their names, then the linked ones in natural
+/// order
+pub(super) fn pairs<'a>(
+    was: Read<'a>,
+    now: Read<'a>,
+) -> Result<Vec<(String, Pair<'a>)>, RevisionError> {
+    let (own_was, own_now) = (whole(was.0, was.2)?, whole(now.0, now.2)?);
+    let mut out = vec![(own_now.name.clone(), Pair::Both(own_was, own_now))];
+    let (boards_was, boards_now) = (linked(was.0), linked(now.0));
+    let names: BTreeSet<&str> = boards_was
+        .keys()
+        .chain(boards_now.keys())
+        .copied()
+        .collect();
+    // An unread link with no board on the other side is named by itself
+    let unread: BTreeSet<&str> = was
+        .1
+        .links
+        .keys()
+        .chain(now.1.links.keys())
+        .map(String::as_str)
+        .filter(|link| !names.iter().any(|name| older::link_name(name) == *link))
+        .collect();
+    let mut all: Vec<&str> = names.into_iter().chain(unread).collect();
     all.sort_by(|a, b| natural_cmp(a, b));
     out.extend(all.into_iter().map(|name| {
-        BoardDiff {
-            board: name.to_owned(),
-            change: match (was.get(name), now.get(name)) {
-                (Some(was), Some(now)) => compared(was, now, name, old),
-                (Some(_), None) => BoardChange::Removed,
-                (None, _) => older
-                    .unread
-                    .why(name)
-                    .map_or(BoardChange::Added, BoardChange::Failed),
-            },
-        }
+        let pair = match (boards_was.get(name), boards_now.get(name)) {
+            (Some(old), Some(new)) => both(old, new, name, was.2),
+            (Some(_), None) => now.1.why(name).map_or(Pair::Removed, Pair::Failed),
+            (None, Some(_)) => was.1.why(name).map_or(Pair::Added, Pair::Failed),
+            (None, None) => {
+                let why = was.1.why(name).or_else(|| now.1.why(name));
+                why.map_or(Pair::Removed, Pair::Failed)
+            }
+        };
+        (name.to_owned(), pair)
     }));
     Ok(out)
 }
@@ -234,11 +283,11 @@ fn linked(design: &Design) -> BTreeMap<&str, &Board> {
     boards.map(|board| (board.name.as_str(), board)).collect()
 }
 
-fn compared(was: &Board, now: &Board, name: &str, old: &Revision) -> BoardChange {
-    let both = whole_board(was, &format!("{name} in {old}")).and_then(|()| whole_board(now, name));
-    match both {
-        Ok(()) => BoardChange::Compared(compare_read(was, now)),
-        Err(error) => BoardChange::Failed(error),
+fn both<'a>(was: &'a Board, now: &'a Board, name: &str, old: &str) -> Pair<'a> {
+    let whole = whole_board(was, &format!("{name} in {old}")).and_then(|()| whole_board(now, name));
+    match whole {
+        Ok(()) => Pair::Both(was, now),
+        Err(error) => Pair::Failed(error),
     }
 }
 
@@ -293,7 +342,7 @@ fn unread_sheet(board: &Board) -> Option<&str> {
 }
 
 /// The parts that are drawn as such, without the virtual ones
-fn parts(board: &Board) -> impl Iterator<Item = PartId> + '_ {
+pub(super) fn parts(board: &Board) -> impl Iterator<Item = PartId> + '_ {
     (0..board.parts.len())
         .map(PartId::from_index)
         .filter(move |p| !board.part(*p).designator.starts_with('#'))
@@ -431,7 +480,7 @@ fn part_changes(was: &Board, now: &Board) -> Vec<PartChange> {
 }
 
 /// The BOM line a part is on: its first order code, else its value with the footprint's name, else its symbol
-fn bom_line(view: View<'_>, id: PartId) -> String {
+pub(super) fn bom_line(view: View<'_>, id: PartId) -> String {
     if let Some((_, code)) = mpns(view, id).first() {
         return (*code).to_owned();
     }

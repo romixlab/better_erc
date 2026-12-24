@@ -23,6 +23,9 @@ pub(super) enum Wanted {
 /// The largest file of a kind berc does not know that is written: a setting may name any text
 const OTHER_FILE_SIZE_BYTES_MAX: u64 = 1 << 20;
 
+/// The most branches and tags that [`names`] lists, for a shell completion
+const NAMES_MAX: usize = 1000;
+
 /// The files only a check reads
 const LIBRARY_FILES: [&str; 6] = ["kicad_mod", "step", "stp", "stpz", "wrl", "wrz"];
 
@@ -357,6 +360,28 @@ fn command(dir: &Path, args: &[&str]) -> Command {
 fn git(dir: &Path, args: &[&str]) -> Result<Output, RevisionError> {
     let out = command(dir, args).output();
     out.map_err(|e| not_started(dir, &e))
+}
+
+/// The branches and tags of the repository `dir` is in with the subject of each, the newest first; empty where git
+/// gives none
+pub(super) fn names(dir: &Path) -> Vec<(String, String)> {
+    let format = "--format=%(refname:short)%09%(contents:subject)";
+    let count = format!("--count={NAMES_MAX}");
+    let args = [
+        "for-each-ref",
+        "--sort=-creatordate",
+        &count,
+        format,
+        "refs/heads",
+        "refs/tags",
+        "refs/remotes",
+    ];
+    let out = git(dir, &args).and_then(answered);
+    let list = out.map_or(String::new(), |out| text(&out));
+    let names = list.lines().filter_map(|line| line.split_once('\t'));
+    names
+        .map(|(name, subject)| (name.to_owned(), subject.to_owned()))
+        .collect()
 }
 
 fn not_started(dir: &Path, error: &std::io::Error) -> RevisionError {
