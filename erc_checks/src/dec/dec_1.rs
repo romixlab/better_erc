@@ -2,7 +2,7 @@
 
 use super::{caps, designators};
 use crate::meta::*;
-use crate::rail::{bridges, flying_nets};
+use crate::rail::bridges;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::{net_pins, part_nets};
 use erc_analysis::supply::power_in_by_part;
@@ -21,7 +21,6 @@ static META: CheckMeta = CheckMeta {
         Need::PartClasses,
         Need::Rails,
         Need::Conduction,
-        Need::PassiveRoles,
     ],
     overlaps: &[],
     params: &[],
@@ -37,7 +36,6 @@ impl Check for Dec1 {
     /// the loads between them.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        let flying = flying_nets(cx);
         let across: Vec<NetId> = bridges(cx)
             .iter()
             .filter(|x| joined_by_capacitor(cx, x.plus, x.minus))
@@ -46,11 +44,7 @@ impl Check for Dec1 {
         let mut out = Vec::new();
         for net in cx.power().rails.keys() {
             let loads = power_in_by_part(cx.view(), *net);
-            if loads.is_empty()
-                || !caps(cx, *net).is_empty()
-                || flying.contains(net)
-                || across.contains(net)
-            {
+            if loads.is_empty() || !caps(cx, *net).is_empty() || across.contains(net) {
                 continue;
             }
             let pins: usize = loads.values().map(Vec::len).sum();

@@ -22,7 +22,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PassiveRoles,
     ],
     overlaps: &[],
     params: &[MAX_FEED],
@@ -33,7 +32,8 @@ impl Check for Rail1 {
         &META
     }
 
-    /// Power-input pins of fitted parts (ground-named ones and regulator bootstrap pins left out) on a net that joins nothing else, on a net
+    /// Power-input pins of fitted parts (ground-named ones, regulator bootstrap pins and
+    /// the pins of a charge pump's flying capacitor left out) on a net that joins nothing else, on a net
     /// that is no rail, or on a rail no source reaches (`RAIL-5` says that one from the rail's side)
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -42,7 +42,7 @@ impl Check for Rail1 {
         let mut by_net: BTreeMap<NetId, Vec<PinId>> = BTreeMap::new();
         for i in 0..b.nets.len() {
             let net = NetId::from_index(i);
-            if power.is_ground(net) {
+            if power.is_ground(net) || power.flying_nodes.contains(&net) {
                 continue;
             }
             let pins: Vec<PinId> = power_in_on(cx.view(), net)

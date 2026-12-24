@@ -21,7 +21,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PassiveRoles,
     ],
     overlaps: &["RAIL-1"],
     params: &[MAX_FEED],

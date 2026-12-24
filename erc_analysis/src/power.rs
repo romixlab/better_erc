@@ -18,7 +18,10 @@
 //!    from a GPIO), and a net on a regulator's bootstrap pin (`CBOOT`, `BST`) is never a rail. What backs a name
 //!    like `DATA_5V`: a power symbol, a supply pin, a converter output, a bulk capacitor to ground, or a part that
 //!    passes a rail on (a fuse, a ferrite, a shunt, a high-side transistor, or a jumper or switch to a connector).
-//!    Without any of it the voltage stays as the level of the signal ([`Power::levels`]).
+//!    Without any of it the voltage stays as the level of the signal ([`Power::levels`]). A power pin alone makes no
+//!    rail of a net without a name of its own where the pin type says nothing about a supply: a pin connected to
+//!    nothing, the two nets of a charge pump's flying capacitor ([`Power::flying_nodes`]), and a jack's output into
+//!    the AC input of a diode bridge.
 //! 3. **The project** ([`NetSource`], the better_erc project file, CFG-2): a declared rail, ground or signal, and
 //!    a voltage, ranked above everything the schematic implies.
 //!
@@ -167,6 +170,9 @@ pub struct Power {
     pub ground_links: Vec<GroundLink>,
     /// Converter switching nodes (NET-6): neither rail nor ground
     pub switching_nodes: BTreeSet<NetId>,
+    /// The nets of charge pumps' flying capacitors (`C1P`, `C1N`): neither rail nor ground, whatever the pin types say
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub flying_nodes: BTreeSet<NetId>,
     /// The level a signal's name states (`DATA_5V`, `UART_TX_3V3`), volts
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub levels: BTreeMap<NetId, Fact<f64>>,
@@ -230,6 +236,8 @@ struct Drawn<'b> {
     ground_pins: bool,
     /// Ground-named pins alone, connected to nothing: neither a ground nor, by the pin type, a rail
     lone_ground: bool,
+    /// The pins are connected to nothing
+    unconnected: bool,
 }
 
 impl<'b> Drawn<'b> {
@@ -252,6 +260,7 @@ impl<'b> Drawn<'b> {
             // A pin alone (`unconnected-(J3-Shield-Pad6)`) is no ground
             ground_pins: !unconnected && ground_named > 0 && ground_named * 2 > power_pins,
             lone_ground: unconnected && ground_named > 0 && ground_named == pins.len(),
+            unconnected,
             pins,
         }
     }
@@ -425,6 +434,54 @@ fn switch_end(class: PartClass, name: &str) -> Option<(SwitchEnd, String)> {
     Some((end, name[stem.len()..].to_owned()))
 }
 
+/// What the names of a charge pump's two pins for one flying capacitor share: `C1` of `C1P` and `C1N`, `CP` of `CP+`
+/// and `CP-`; `None` for other pins
+fn flying_stem(name: &str) -> Option<String> {
+    let name = name.to_uppercase();
+    let stem = name.strip_suffix(['+', '-', 'P', 'N', 'M', 'A', 'B', 'H', 'L'])?;
+    let base = stem.trim_end_matches(|c: char| c.is_ascii_digit() || c == '_');
+    matches!(base, "C" | "CP" | "CAP" | "CF" | "CFLY" | "FLY" | "CPUMP").then(|| stem.to_owned())
+}
+
+/// Whether a net is one end of a flying capacitor: a capacitor joins it to the other pin of the same pair on the
+/// same part
+fn is_flying(board: &Board, classes: &PartClasses, net: NetId, pins: &[&PinInst]) -> bool {
+    let joined = |far: NetId| {
+        pins.iter()
+            .any(|p| classes.get(p.part).is_capacitor() && part_nets(board, p.part).contains(&far))
+    };
+    pins.iter().any(|pin| {
+        let stem = flying_stem(&pin.name);
+        stem.is_some()
+            && board.part(pin.part).pins.iter().any(|other| {
+                let other = board.pin(*other);
+                other.name != pin.name
+                    && flying_stem(&other.name) == stem
+                    && other.net.is_some_and(|far| far != net && joined(far))
+            })
+    })
+}
+
+/// Whether the power pins among `pins` are all a connector's and lead into the AC input of a diode bridge: the
+/// supply starts behind the bridge
+fn feeds_bridge(board: &Board, classes: &PartClasses, pins: &[&PinInst]) -> bool {
+    let from_connector = pins
+        .iter()
+        .filter(|p| is_power_pin(p))
+        .all(|p| classes.get(p.part).is_connector());
+    from_connector
+        && pins.iter().any(|pin| {
+            let names = |name: &str| {
+                let mut all = board.part(pin.part).pins.iter();
+                all.any(|p| board.pin(*p).name == name)
+            };
+            matches!(classes.get(pin.part), PartClass::Diode { .. })
+                && !matches!(pin.name.as_str(), "+" | "-")
+                && names("+")
+                && names("-")
+        })
+}
+
 /// Whether two pins are the two ends of one channel; a pin without a number is common to all channels
 fn is_channel(class: PartClass, a: &str, b: &str) -> bool {
     switch_end(class, a)
@@ -471,6 +528,16 @@ impl Power {
             if let Some(decl) = sources.iter().find_map(|s| s.net(board, id)) {
                 power.declare(id, &decl, name.voltage_fact(&net.name, opts.strict));
                 continue;
+            }
+            // Only the pins speak for the net, and what they are on says that it is no supply
+            if name.role == NameRole::None && !on.symbol {
+                if is_flying(board, classes, id, &on.pins) {
+                    power.flying_nodes.insert(id);
+                    continue;
+                }
+                if on.power_pins && (on.unconnected || feeds_bridge(board, classes, &on.pins)) {
+                    continue;
+                }
             }
             match read_net(&net.name, &name, &on, classes, opts.strict) {
                 Reading::Signal => {}
@@ -863,8 +930,9 @@ pub struct NetName {
     pub sign_from_marker: bool,
     /// A rail name ending in a sense or set-point suffix (`VIO_S`, `VBUS_SP`): [`SENSE_SUFFIXES`]
     pub sense: bool,
-    /// A rail name whose only sign of power is a voltage behind another word (`DATA_5V`, `FAN_12V`): a signal's
-    /// level as well as a supply
+    /// A rail name whose only sign of power is a voltage behind another word (`DATA_5V`, `FAN_12V`), a signal's
+    /// level as well as a supply, or `PWR` beside a switch's word (`PWR_SWITCH`), a button's signal as well as a
+    /// switched supply
     pub behind_word: bool,
     /// The level the name states if the net is a signal (`DATA_5V`, `UART_TX_3V3`), volts
     pub level: Option<f64>,
@@ -970,6 +1038,9 @@ const LINE_WORDS: &[&str] = &[
 const SUPPLY_WORDS: &[&str] = &[
     "V", "LDO", "BUCK", "BOOST", "DCDC", "REG", "SUPPLY", "RAIL", "PSU",
 ];
+
+/// Words that make `PWR` or `POWER` the name of a switch (`PWR_SWITCH`, `POWER_BTN`)
+const SWITCH_WORDS: &[&str] = &["SW", "SWITCH", "BTN", "BUTTON", "KEY"];
 
 /// Suffixes that name a copy of a rail rather than the rail (`VIO_S` its sense divider, `VIO_SP` a set point):
 /// such a name makes a rail only together with a power pin, power symbol or regulator on the net
@@ -1201,6 +1272,9 @@ fn read_member(full: &str, strict: bool) -> NetName {
     let mut says_supply = tokens
         .iter()
         .any(|t| SUPPLY_WORDS.contains(&word(t).as_str()));
+    let names_switch = tokens
+        .iter()
+        .any(|t| SWITCH_WORDS.contains(&word(t).as_str()));
     for (i, t) in tokens.iter().enumerate() {
         if let Some(v) = voltage_token(t, strict) {
             says_supply |= i == 0 || v.1;
@@ -1224,10 +1298,10 @@ fn read_member(full: &str, strict: bool) -> NetName {
                 || rest.chars().all(|c| c.is_ascii_digit())
                 || letters
                 || *w == "+V")
-                .then_some((*kind, glued))
+                .then_some((*w, *kind, glued))
         });
-        if let Some((kind, glued)) = matched {
-            says_supply = true;
+        if let Some((power_word, kind, glued)) = matched {
+            says_supply |= !(names_switch && matches!(power_word, "PWR" | "POWER"));
             if let Some(v) = glued {
                 voltage.get_or_insert(v);
             }
@@ -1404,12 +1478,12 @@ mod tests {
         );
     }
 
-    #[test]
-    fn signals_and_rails_of_like_names() {
+    /// A test schematic of the analyses with its power structure
+    fn power_of(schematic: &str) -> (Board, Power) {
         let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../test_schematics/analyses");
         let board = erc_kicad::project::read(
             &erc_model::DirFiles(dir.into()),
-            "net-5_voltage_behind_a_word.kicad_sch",
+            schematic,
             &erc_model::ImportOptions::default(),
         )
         .unwrap()
@@ -1419,11 +1493,59 @@ mod tests {
         let classes = PartClasses::of(&board);
         let view = board.view(None);
         let power = Power::of(view, &classes, &Values::of(view, &classes));
-        let names = |nets: Vec<&NetId>| -> Vec<String> {
-            let mut names: Vec<String> = nets.iter().map(|n| board.net(**n).name.clone()).collect();
-            names.sort();
-            names
-        };
+        (board, power)
+    }
+
+    fn sorted_names(board: &Board, nets: Vec<&NetId>) -> Vec<String> {
+        let mut names: Vec<String> = nets.iter().map(|n| board.net(**n).name.clone()).collect();
+        names.sort();
+        names
+    }
+
+    #[test]
+    fn a_power_pin_alone_is_not_always_a_rail() {
+        let (board, power) = power_of("net-5_power_pins_without_a_rail.kicad_sch");
+        // Not the pump nets of M1, the jack's outputs into bridge D1, the open output of U2 or the button's net. The
+        // pins of U1 are named like a pump's but no capacitor joins them, `FEED` leaves a jack for a load, and a chip
+        // takes its supply from `PWR_SW`.
+        assert_eq!(
+            sorted_names(&board, power.rails.keys().collect()),
+            ["+3V3", "/FEED", "/LONE_N", "/LONE_P", "/PWR_SW"]
+        );
+        assert_eq!(
+            sorted_names(&board, power.flying_nodes.iter().collect()),
+            ["/PUMP_N", "/PUMP_P"]
+        );
+    }
+
+    #[test]
+    fn the_power_word_of_a_switch() {
+        for n in ["PWR_SWITCH", "/Panel/POWER_BTN", "PWR_SW1", "PWR_KEY"] {
+            assert!(read_name(n, false).behind_word, "{n}");
+        }
+        for n in ["PWR", "+5V_PWR_SW", "VBUS_SW", "PWR_IN", "VBAT_SWITCH"] {
+            let name = read_name(n, false);
+            assert!(matches!(name.role, NameRole::Rail(_)), "{n}");
+            assert!(!name.behind_word, "{n}");
+        }
+    }
+
+    #[test]
+    fn flying_capacitor_pins() {
+        for (a, b) in [("C1P", "C1N"), ("CP+", "CP-"), ("CFLY_H", "CFLY_L")] {
+            assert!(flying_stem(a).is_some(), "{a}");
+            assert_eq!(flying_stem(a), flying_stem(b), "{a} {b}");
+        }
+        assert_ne!(flying_stem("C1P"), flying_stem("C2N"));
+        for n in ["VCC", "VBAT", "COMP", "SCL", "CS"] {
+            assert_eq!(flying_stem(n), None, "{n}");
+        }
+    }
+
+    #[test]
+    fn signals_and_rails_of_like_names() {
+        let (board, power) = power_of("net-5_voltage_behind_a_word.kicad_sch");
+        let names = |nets| sorted_names(&board, nets);
         assert_eq!(
             names(power.rails.keys().collect()),
             [
