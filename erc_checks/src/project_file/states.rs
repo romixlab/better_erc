@@ -190,7 +190,7 @@ pub fn named(config: &Config, switches: &Switchboard) -> Vec<Named> {
     let states = config.states.iter();
     states
         .map(|(name, def)| {
-            let mut problems = Vec::new();
+            let mut unknown = Vec::new();
             let mut changed = SwitchSet::new();
             for kind in SwitchKind::ALL {
                 for item in def.names(kind) {
@@ -198,14 +198,14 @@ pub fn named(config: &Config, switches: &Switchboard) -> Vec<Named> {
                         Some(key) => {
                             changed.insert(key);
                         }
-                        None => problems.push(no_such(kind, item)),
+                        None => unknown.push(no_such(kind, item)),
                     }
                 }
             }
             let volts = def.voltages.iter().filter_map(|(net, volts)| {
                 let id = switches.net(net);
                 if id.is_none() {
-                    problems.push(no_such(SwitchKind::Supply, net));
+                    unknown.push(no_such(SwitchKind::Supply, net));
                 }
                 Some((id?, volts.span()))
             });
@@ -214,12 +214,12 @@ pub fn named(config: &Config, switches: &Switchboard) -> Vec<Named> {
                 name: name.clone(),
                 changed,
                 volts,
-                problems,
+                unknown,
+                contradictions: Vec::new(),
             };
             // Without a detached board the circuit at hand is the one the state is about
             if switches.gone(&named.changed).is_empty() {
-                let more = switches.contradictions(&named, &def.off);
-                named.problems.extend(more);
+                named.contradictions = switches.contradictions(&named, &def.off);
             }
             named
         })
@@ -239,15 +239,26 @@ pub(crate) fn place(name: &str) -> String {
     format!("{TABLE}.{}", toml_key(name))
 }
 
-/// What the named states say that the design does not have or do, one message each
-pub(crate) fn problems(config: &Config, switches: &Switchboard) -> Vec<String> {
-    let states = named(config, switches).into_iter();
-    let messages = states.flat_map(|state| {
-        let place = place(&state.name);
-        let problems = state.problems.into_iter();
-        problems.map(move |p| format!("{place}: {p}"))
-    });
-    messages.collect()
+/// The named states by the switches of several boards that are not linked: a switch is changed where a board has it,
+/// and unknown where none does. The voltages are those of the first board.
+pub fn named_on_all<'a>(
+    config: &Config,
+    switches: impl IntoIterator<Item = Switchboard<'a>>,
+) -> Vec<Named> {
+    let mut each = switches.into_iter().map(|s| named(config, &s));
+    let mut all = each.next().unwrap_or_default();
+    for board in each {
+        for (state, here) in all.iter_mut().zip(board) {
+            state.changed.extend(here.changed);
+            state.unknown.retain(|p| here.unknown.contains(p));
+            for more in here.contradictions {
+                if !state.contradictions.contains(&more) {
+                    state.contradictions.push(more);
+                }
+            }
+        }
+    }
+    all
 }
 
 /// The named states for the power analysis of a board. A state with other boards detached than those the analysis is

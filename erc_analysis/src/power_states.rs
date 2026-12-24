@@ -391,11 +391,14 @@ impl PowerStates {
     }
 
     /// The parts that may switch a supply though nothing is known to control them, with the nets that are off then
-    /// and in no listed state
+    /// and in no listed state while the part still has its input
     pub fn unclear_switches(&self) -> Vec<(PartId, BTreeSet<NetId>)> {
-        let is_listed = |net: &NetId| {
+        let is_listed = |part: PartId, net: &NetId| {
             let mut named = self.states.iter().filter(|s| s.source.is_some());
-            named.any(|s| s.is_off(*net))
+            named.any(|s| {
+                let mut feeds = self.feeds.iter().filter(|f| f.part == part);
+                s.is_off(*net) && feeds.any(|f| !s.is_off(f.from))
+            })
         };
         let states = self.possible.iter().filter_map(|state| {
             let part = state.causes.iter().find_map(|cause| match cause {
@@ -404,7 +407,8 @@ impl PowerStates {
             })?;
             let on = self.possible.first()?;
             let nets = state.levels.keys().copied();
-            let nets = nets.filter(|net| state.is_off(*net) && on.is_on(*net) && !is_listed(net));
+            let nets =
+                nets.filter(|net| state.is_off(*net) && on.is_on(*net) && !is_listed(part, net));
             Some((part, nets.collect::<BTreeSet<NetId>>()))
         });
         states.filter(|(_, nets)| !nets.is_empty()).collect()

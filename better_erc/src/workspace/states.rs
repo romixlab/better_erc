@@ -72,7 +72,17 @@ pub struct NamedState {
     /// The table as the project file has it: its description, and the voltages that differ
     pub def: StateDef,
     /// What the table names that the design does not have, one message each; the rest of it holds
-    pub problems: Vec<String>,
+    pub unknown: Vec<String>,
+    /// What the table says that a board does not do, such as a rail that another supply keeps on
+    pub contradictions: Vec<String>,
+}
+
+impl NamedState {
+    /// All that is wrong with the table, one message each
+    pub fn problems(&self) -> Vec<String> {
+        let all = self.unknown.iter().chain(&self.contradictions);
+        all.cloned().collect()
+    }
 }
 
 /// Where a switch stands in a state

@@ -197,8 +197,10 @@ pub struct Named {
     pub name: String,
     pub changed: SwitchSet,
     pub volts: BTreeMap<NetId, Span>,
-    /// What the state says that the design does not have or do, one message each; the rest of it holds
-    pub problems: Vec<String>,
+    /// What the state names that the design does not have, one message each; the rest of it holds
+    pub unknown: Vec<String>,
+    /// What the state says that the circuit does not do, such as a rail that another supply keeps on
+    pub contradictions: Vec<String>,
 }
 
 /// The switches of a circuit by their keys: which cause of a power state each one stands for
@@ -312,6 +314,22 @@ impl<'a> Switchboard<'a> {
                 }
             }
         }
+    }
+
+    /// Whether a linked board is taken off this circuit
+    pub(crate) fn is_detached(&self) -> bool {
+        !self.linked.detached.is_empty()
+    }
+
+    /// Whether changing `keys` does something in the state with the switches of `set` changed: they are in it, and
+    /// none is without effect there because another one took its supply away. A linked board always does something.
+    pub(crate) fn has_effect(&self, keys: &SwitchSet, set: &SwitchSet) -> bool {
+        let (keys, causes) = (self.causes(keys), self.causes(set));
+        let is_masked = |cause: &Cause| {
+            let others = self.states.taken_by(&BTreeSet::from([*cause]), &causes);
+            !others.is_empty()
+        };
+        keys.is_subset(&causes) && !keys.iter().any(is_masked)
     }
 
     /// The net that goes by `name` on one of the boards

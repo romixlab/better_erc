@@ -263,7 +263,7 @@ pub(crate) fn describe<'c, 'a>(
     };
     let clamp = b.pin_name(worst.clamp);
     f = f
-        .while_off(&worst.why.value)
+        .while_any_off(lines.iter().map(|line| &line.why.value))
         .fact(
             format!("{} off", b.net(worst.off).name),
             worst.why.value.reason(b),

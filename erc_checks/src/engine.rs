@@ -11,7 +11,7 @@ use crate::meta::{Check, Need, Scope, Severity, registered};
 use crate::project_file::{StateDef, states};
 use crate::report::{BoardSummary, CheckStatus, Note, Report, Status, Summary, Timing};
 use crate::short_id;
-use crate::states::{ALL_ON, LinkedBoards, OFF, SwitchKeyError, SwitchSet, describe};
+use crate::states::{ALL_ON, LinkedBoards, Named, OFF, SwitchKeyError, SwitchSet, describe};
 use erc_model::system::{self, System, SystemMap};
 use erc_model::{BoardId, Design, Imported, NoteKind};
 use erc_parts::PartsLock;
@@ -115,20 +115,37 @@ impl Asked {
     }
 
     /// Refuses switches the design does not have; what a listed state says wrong is a note
-    fn check(&self, notes: &[Note]) -> Result<(), RunError> {
-        let place = states::place(&self.name);
-        let own = notes.iter().filter(|n| n.kind == STATES_NOTE);
-        let own = own.filter_map(|n| n.message.strip_prefix(&place)?.strip_prefix(": "));
-        let own: Vec<String> = own.map(str::to_owned).collect();
-        match own.is_empty() || self.is_listed {
-            true => Ok(()),
-            false => Err(RunError::UnknownSwitches(own)),
+    fn check(&self, states: &[Named]) -> Result<(), RunError> {
+        let own = states.iter().find(|state| state.name == self.name);
+        match own {
+            Some(own) if !self.is_listed && !own.unknown.is_empty() => {
+                Err(RunError::UnknownSwitches(own.unknown.clone()))
+            }
+            _ => Ok(()),
         }
     }
 
-    /// Whether a finding holds in the state
-    fn has(&self, f: &Finding) -> bool {
-        f.states.is_empty() || f.states.contains(&self.name)
+    /// The boards that are not there in the state
+    fn gone(&self, analysed: &Analysed, states: &[Named]) -> BTreeSet<BoardId> {
+        let own = states.iter().find(|state| state.name == self.name);
+        let (Some(own), Some((_, cx))) = (own, &analysed.system) else {
+            return BTreeSet::new();
+        };
+        let names = cx.switchboard().gone(&own.changed);
+        let boards = (0..analysed.design.boards.len()).map(BoardId::from_index);
+        boards
+            .filter(|b| names.contains(&analysed.design.board(*b).name))
+            .collect()
+    }
+
+    /// Whether a finding holds in the state without the boards of `gone`. One about a board that is not there does
+    /// not, unless the run without the board has it too.
+    fn has(&self, f: &Finding, gone: &BTreeSet<BoardId>) -> bool {
+        let is_gone = |s: &crate::SubjectRef| gone.contains(&s.subject.board());
+        match f.states.is_empty() {
+            true => !f.subjects.iter().any(is_gone),
+            false => f.states.contains(&self.name),
+        }
     }
 }
 
@@ -366,8 +383,12 @@ fn run_keeping<T>(
         &mut outcomes,
         &mut notes,
     );
+    let named = named_states(&analysed, opts);
+    notes.extend(state_notes(&named));
+    let gone = state.as_ref().map(|state| state.gone(&analysed, &named));
+    let gone = gone.unwrap_or_default();
     if let Some(state) = &state {
-        state.check(&notes)?;
+        state.check(&named)?;
     }
     let checks_micros = checks_start.elapsed().as_micros() as u64;
     crate::link::locate::add_host_locations(
@@ -433,8 +454,8 @@ fn run_keeping<T>(
         candidates.retain(picked);
     }
     if let Some(state) = &state {
-        findings.retain(|f| state.has(f));
-        candidates.retain(|f| state.has(f));
+        findings.retain(|f| state.has(f, &gone));
+        candidates.retain(|f| state.has(f, &gone));
     }
     for s in &mut statuses {
         if let Status::Ran { findings: n, .. } = &mut s.status {
@@ -531,7 +552,6 @@ fn run_boards(
         add_detached(&here, design, cx, opts, &mut found);
         add(outcomes, found);
     }
-    notes.extend(state_notes(analysed, opts));
 }
 
 /// Runs `checks` on the flattened system in its context and maps their findings back to the boards' items
@@ -603,7 +623,8 @@ fn add_orientations(
     }
 }
 
-/// The findings of the states with linked boards taken off (NET-29), each set of boards once, added to `found`: one
+/// The findings of the states with linked boards taken off (NET-29), each set of boards once, added to `found`. Every
+/// check of the joined boards runs again: a line may lose what pulls, drives, terminates or feeds it. A finding that
 /// the system with every board has too gets the states on top, and one that holds with everything on stays as it is
 fn add_detached(
     checks: &[&'static dyn Check],
@@ -623,11 +644,6 @@ fn add_detached(
             sets.entry(gone).or_default().push(state.name);
         }
     }
-    let checks: Vec<&'static dyn Check> = checks
-        .iter()
-        .copied()
-        .filter(|c| without_a_board(c.meta()))
-        .collect();
     for (gone, names) in sets {
         let sys = without(design, &gone);
         let cx = detached_context(&sys, design, &gone, opts);
@@ -635,7 +651,7 @@ fn add_detached(
             .iter()
             .map(|c| (c.meta().id, Outcome::default()))
             .collect();
-        let more = flat_pass(&checks, &sys, &cx, design, &mut scratch, &mut Vec::new());
+        let more = flat_pass(checks, &sys, &cx, design, &mut scratch, &mut Vec::new());
         for (id, findings, micros) in more {
             let Some(slot) = found.iter_mut().find(|(i, _, _)| *i == id) else {
                 continue;
@@ -657,37 +673,32 @@ fn add_detached(
     }
 }
 
-/// Whether a check says something new about a product without one of its boards: those that read the power states, and
-/// those on lines that lost what drives or pulls them. What else is wrong is wrong with the board attached too.
-fn without_a_board(meta: &crate::meta::CheckMeta) -> bool {
-    const LINES: [&str; 3] = ["IO-1", "LOGIC-7", "I2C-1"];
-    LINES.contains(&meta.id) || meta.needs.contains(&Need::PowerStates)
-}
-
-/// What the named states say that no board has or does, one note each
-fn state_notes(analysed: &Analysed, opts: &RunOptions) -> Vec<Note> {
+/// The named states of the project file by the switches of the design's boards
+fn named_states(analysed: &Analysed, opts: &RunOptions) -> Vec<Named> {
     if opts.config.states.is_empty() {
         return Vec::new();
     }
-    let problems = |cx: &Ctx| states::problems(&opts.config, &cx.switchboard());
-    let messages = match &analysed.system {
-        Some((_, cx)) => problems(cx),
-        // A state may name what only one of several boards has
+    match &analysed.system {
+        Some((_, cx)) => states::named(&opts.config, &cx.switchboard()),
         None => {
-            let mut boards = analysed.boards.iter().map(problems);
-            let first = boards.next().unwrap_or_default();
-            boards.fold(first, |mut all, here| {
-                all.retain(|message| here.contains(message));
-                all
-            })
+            let boards = analysed.boards.iter().map(Ctx::switchboard);
+            states::named_on_all(&opts.config, boards)
         }
-    };
-    let note = |message| Note {
-        kind: STATES_NOTE.to_owned(),
-        at: String::new(),
-        message,
-    };
-    messages.into_iter().map(note).collect()
+    }
+}
+
+/// What the named states name that no board has, and say that a board does not do, one note each
+fn state_notes(named: &[Named]) -> Vec<Note> {
+    let notes = named.iter().flat_map(|state| {
+        let place = states::place(&state.name);
+        let messages = state.unknown.iter().chain(&state.contradictions);
+        messages.map(move |message| Note {
+            kind: STATES_NOTE.to_owned(),
+            at: String::new(),
+            message: format!("{place}: {message}"),
+        })
+    });
+    notes.collect()
 }
 
 /// What the report says about one board

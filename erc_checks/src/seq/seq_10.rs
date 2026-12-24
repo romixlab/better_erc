@@ -7,7 +7,7 @@ use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::power_states::{ALL_ON, Cause, PowerState};
 use erc_model::{NetId, PartId, Subject, natural_cmp};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Seq10;
 
@@ -52,23 +52,35 @@ fn net_name<'a>(cx: &Ctx<'a>, net: NetId) -> &'a str {
     &cx.board().net(net).name
 }
 
-/// The switches no listed state changes. One that by itself gives every rail the level it has in a listed state
-/// is covered by that state: the only source by Off, a connector that brings nothing by All on.
-fn untouched(cx: &Ctx) -> Vec<Untouched> {
+fn rails(cx: &Ctx) -> Vec<NetId> {
+    let nets = (0..cx.board().nets.len()).map(NetId::from_index);
+    nets.filter(|net| cx.power().is_rail(*net)).collect()
+}
+
+/// `nets` by name
+fn sorted(cx: &Ctx, mut nets: Vec<NetId>) -> Vec<NetId> {
+    nets.sort_by(|a, b| natural_cmp(net_name(cx, *a), net_name(cx, *b)));
+    nets
+}
+
+/// The switches no listed state changes with effect. One that by itself gives every rail the level it has in a listed
+/// state is covered by that state: the only source by Off, a connector that brings nothing by All on.
+fn untouched(cx: &Ctx, nets: &[NetId]) -> Vec<Untouched> {
     let switches = cx.switchboard();
     let mut left = switches.keys();
     for state in states::named(cx.config(), &switches) {
         let gone = switches.gone(&state.changed);
-        left.retain(|key| {
-            let is_gone = key.kind == SwitchKind::Board && gone.contains(&key.name);
-            !is_gone && !state.changed.contains(key)
+        left.retain(|key| match key.kind {
+            SwitchKind::Board => !gone.contains(&key.name),
+            _ => {
+                let key = SwitchSet::from([key.clone()]);
+                !(key.is_subset(&state.changed) && switches.has_effect(&key, &state.changed))
+            }
         });
     }
     let states = cx.power_states();
     let volts = BTreeMap::new();
-    let rails = (0..cx.board().nets.len()).map(NetId::from_index);
-    let rails: Vec<NetId> = rails.filter(|net| cx.power().is_rail(*net)).collect();
-    let is_same = |a: &PowerState, b: &PowerState| rails.iter().all(|r| a.level(*r) == b.level(*r));
+    let is_same = |a: &PowerState, b: &PowerState| nets.iter().all(|r| a.level(*r) == b.level(*r));
     let usual = switches.state(ALL_ON.to_owned(), &SwitchSet::new(), &volts);
     let shown = left.into_iter().filter_map(|key| {
         if key.kind == SwitchKind::Board {
@@ -82,66 +94,93 @@ fn untouched(cx: &Ctx) -> Vec<Untouched> {
             return None;
         }
         let goes = |net: &NetId| changed.is_off(*net) && !usual.is_off(*net);
-        let mut rails: Vec<NetId> = rails.iter().copied().filter(goes).collect();
-        rails.sort_by(|a, b| natural_cmp(net_name(cx, *a), net_name(cx, *b)));
+        let rails = sorted(cx, nets.iter().copied().filter(goes).collect());
         Some(Untouched { key, rails })
     });
     shown.collect()
 }
 
-/// Sources that only together take rails down
+/// Switches that only together take rails down
 struct Together {
-    sources: SwitchSet,
+    switches: SwitchSet,
     rails: Vec<NetId>,
 }
 
 impl Together {
-    /// `J1 + J4 absent together (takes down +VIN)`
+    /// `J1 + J4 absent together (takes down +VIN)`, `J1 absent + +5V_AUX off together (takes down +5V)`
     fn words(&self, cx: &Ctx) -> String {
-        let names: Vec<&str> = self.sources.iter().map(|k| k.name.as_str()).collect();
+        let kinds: BTreeSet<SwitchKind> = self.switches.iter().map(|k| k.kind).collect();
+        let changed = match kinds.first() {
+            Some(kind) if kinds.len() == 1 => {
+                let names: Vec<&str> = self.switches.iter().map(|k| k.name.as_str()).collect();
+                format!("{} {}", names.join(" + "), kind.changed())
+            }
+            _ => {
+                let each: Vec<String> = self.switches.iter().map(SwitchKey::changed).collect();
+                each.join(" + ")
+            }
+        };
         let rails: Vec<&str> = self.rails.iter().map(|n| net_name(cx, *n)).collect();
-        let changed = SwitchKind::Source.changed();
-        let (names, rails) = (names.join(" + "), rails.join(", "));
-        format!("{names} {changed} together (takes down {rails})")
+        format!("{changed} together (takes down {})", rails.join(", "))
     }
 }
 
-/// The sources that each keep a rail on alone, where no listed state has all of them absent and another rail stays on
-/// without them. One set per rail, never a search over combinations.
-fn together(cx: &Ctx) -> Vec<Together> {
+/// A smallest part of `all` that takes a rail down, the first ones of `all` left out where they can be; `None` when not
+/// even all of them do
+fn enough(all: &[SwitchKey], is_off: impl Fn(&SwitchSet) -> bool) -> Option<SwitchSet> {
+    let mut left: SwitchSet = all.iter().cloned().collect();
+    if !is_off(&left) {
+        return None;
+    }
+    for key in all {
+        let mut fewer = left.clone();
+        fewer.remove(key);
+        if is_off(&fewer) {
+            left = fewer;
+        }
+    }
+    Some(left)
+}
+
+/// The switches that take a rail down only together, where no listed state has all of them changed and another rail
+/// stays on: for each rail the sources, and the supplies, with sources where those alone do not do it. Never a search
+/// over combinations.
+fn together(cx: &Ctx, nets: &[NetId]) -> Vec<Together> {
     let switches = cx.switchboard();
     let volts = BTreeMap::new();
     let state = |set: &SwitchSet| switches.state(String::new(), set, &volts);
-    let rails = (0..cx.board().nets.len()).map(NetId::from_index);
-    let rails: Vec<NetId> = rails.filter(|net| cx.power().is_rail(*net)).collect();
-    let every = switches.off();
-    let alone = every.iter().map(|source| {
-        let mut others = every.clone();
-        others.remove(source);
-        (source, state(&others))
-    });
-    let alone: Vec<(&SwitchKey, PowerState)> = alone.collect();
+    let usual = state(&SwitchSet::new());
+    let of_kind = |kind| -> Vec<SwitchKey> {
+        let keys = switches.keys().into_iter();
+        keys.filter(|key| key.kind == kind).collect()
+    };
+    let (sources, supplies) = (of_kind(SwitchKind::Source), of_kind(SwitchKind::Supply));
+    let both: Vec<SwitchKey> = sources.iter().chain(&supplies).cloned().collect();
     let mut sets: BTreeMap<SwitchSet, Vec<NetId>> = BTreeMap::new();
-    for rail in &rails {
-        let feeds = alone.iter().filter(|(_, only)| only.is_on(*rail));
-        let feeds: SwitchSet = feeds.map(|(source, _)| (*source).clone()).collect();
-        if feeds.len() > 1 {
-            sets.entry(feeds).or_default().push(*rail);
+    for net in nets.iter().filter(|net| !usual.is_off(**net)) {
+        let is_off = |set: &SwitchSet| state(set).is_off(*net);
+        let by_supplies = enough(&supplies, is_off).or_else(|| enough(&both, is_off));
+        let found: BTreeSet<SwitchSet> = enough(&sources, is_off)
+            .into_iter()
+            .chain(by_supplies)
+            .collect();
+        for set in found.into_iter().filter(|set| set.len() > 1) {
+            sets.entry(set).or_default().push(*net);
         }
     }
     let named = states::named(cx.config(), &switches);
-    let shown = sets.into_iter().filter_map(|(sources, mut fed)| {
-        if named.iter().any(|s| sources.is_subset(&s.changed)) {
+    let shown = sets.into_iter().filter_map(|(set, fed)| {
+        let mut named = named.iter();
+        if named.any(|s| set.is_subset(&s.changed) && switches.has_effect(&set, &s.changed)) {
             return None;
         }
-        let without = state(&sources);
-        fed.retain(|rail| without.is_off(*rail));
-        fed.sort_by(|a, b| natural_cmp(net_name(cx, *a), net_name(cx, *b)));
-        let stays = rails.iter().any(|rail| without.is_on(*rail));
-        (stays && !fed.is_empty()).then_some(Together {
-            sources,
-            rails: fed,
-        })
+        let without = state(&set);
+        nets.iter()
+            .any(|net| without.is_on(*net))
+            .then(|| Together {
+                switches: set,
+                rails: sorted(cx, fed),
+            })
     });
     shown.collect()
 }
@@ -227,13 +266,18 @@ impl Check for Seq10 {
     /// One finding per board: the linked boards, sources and supplies that are in their usual position in every
     /// listed state but Off, so no check has looked at the product without them
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let left = untouched(cx);
-        let together = together(cx);
+        let switches = cx.switchboard();
+        // The list of states is judged once, on the product with every board
+        if switches.is_detached() {
+            return Vec::new();
+        }
+        let nets = rails(cx);
+        let left = untouched(cx, &nets);
+        let together = together(cx, &nets);
         let unclear = unclear(cx);
         if left.is_empty() && together.is_empty() && unclear.is_empty() {
             return Vec::new();
         }
-        let switches = cx.switchboard();
         let mut words: Vec<String> = left.iter().map(|switch| switch.words(cx)).collect();
         let mut f = cx.finding(&META).subject(Subject::Board(cx.board_id));
         for Untouched { key, rails } in &left {
@@ -246,17 +290,17 @@ impl Check for Seq10 {
         for group in &together {
             let said = group.words(cx);
             f = f.input("switch", &said);
-            let sources = group
-                .sources
+            let changed = group
+                .switches
                 .iter()
                 .flat_map(|key| items(cx, &switches, key));
             let rails = group
                 .rails
                 .iter()
                 .map(|net| Subject::Net(cx.board_id, *net));
-            f = sources.chain(rails).fold(f, |f, s| f.related(s));
+            f = changed.chain(rails).fold(f, |f, s| f.related(s));
             words.push(said);
-            let more = group.sources.iter().filter(|key| !keys.contains(key));
+            let more = group.switches.iter().filter(|key| !keys.contains(key));
             let more: Vec<SwitchKey> = more.cloned().collect();
             keys.extend(more);
         }

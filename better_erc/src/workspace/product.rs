@@ -157,27 +157,21 @@ impl Product {
             name: name.to_owned(),
             changed: SwitchSet::new(),
             def: def.clone(),
-            problems: vec!["the design has no board".to_owned()],
+            unknown: vec!["the design has no board".to_owned()],
+            contradictions: Vec::new(),
         })
     }
 
     fn named_in(&self, config: &Config) -> Vec<NamedState> {
         let linked = self.linked(BTreeSet::new());
-        let circuits = self.circuits.iter();
-        let mut each = circuits.map(|c| states::named(config, &c.switchboard(&linked)));
-        let mut all = each.next().unwrap_or_default();
-        for circuit in each {
-            for (state, here) in all.iter_mut().zip(circuit) {
-                state.changed.extend(here.changed);
-                // A state may name what only one of several boards has
-                state.problems.retain(|p| here.problems.contains(p));
-            }
-        }
+        let switches = self.circuits.iter().map(|c| c.switchboard(&linked));
+        let all = states::named_on_all(config, switches);
         let named = all.into_iter().map(|state| NamedState {
             def: config.states.get(&state.name).cloned().unwrap_or_default(),
             name: state.name,
             changed: state.changed,
-            problems: state.problems,
+            unknown: state.unknown,
+            contradictions: state.contradictions,
         });
         named.collect()
     }
