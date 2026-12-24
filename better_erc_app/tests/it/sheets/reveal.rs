@@ -11,6 +11,8 @@ use egui_kittest::kittest::Queryable;
 
 const SHEET: &str = PARTS;
 const PART: (ItemKind, &str) = (ItemKind::Body, "R501");
+/// The symbols of the repeated sheets have no body
+const REPEATED_PART: (ItemKind, &str) = (ItemKind::Field, "R501");
 
 /// Selects an item of a sheet as another page does
 fn select_outside(h: &mut App, sheet: &str, (kind, name): (ItemKind, &str)) {
@@ -78,7 +80,7 @@ fn a_part_selected_elsewhere_comes_into_view_once() {
 fn a_part_selected_again_opens_its_sheet_again() {
     let mut h = sheet(REPEATED, "Clamp B");
     for _ in 0..2 {
-        select_outside(&mut h, "Clamp A", PART);
+        select_outside(&mut h, "Clamp A", REPEATED_PART);
         h.get_by_label("Sheet Clamp A");
         open(&mut h, "Clamp B");
         h.get_by_label("Sheet Clamp B");
@@ -101,9 +103,10 @@ fn a_part_of_another_project_opens_its_sheet_when_the_page_shows_that_project() 
     };
     session.apply([named(REPEATED)]);
     settle(&mut h);
-    let part = drawing(&h, "Clamp B");
-    let part = part.items().iter().find(|i| i.kind == PART.0);
-    let part = part.expect("the sheet has a part").items.to_vec();
+    let clamp = drawing(&h, "Clamp B");
+    let mut fields = clamp.items().iter().filter(|i| i.kind == ItemKind::Field);
+    let field = fields.find(|i| i.name == "R601");
+    let part = field.expect("the sheet has R601").items.to_vec();
 
     session.apply([named(PARTS)]);
     settle(&mut h);
@@ -147,7 +150,7 @@ fn a_click_on_the_sheet_moves_nothing() {
 
 #[test]
 fn a_part_on_another_sheet_is_in_view_when_its_sheet_opens() {
-    const PART: (ItemKind, &str) = (ItemKind::Field, "R501");
+    const PART: (ItemKind, &str) = REPEATED_PART;
     let mut h = sheet(REPEATED, "Clamp A");
     pan_away(&mut h, "Clamp A");
     assert!(!is_in_view(&h, "Clamp A", PART));
