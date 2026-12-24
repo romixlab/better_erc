@@ -195,7 +195,7 @@ fn resets(cx: &Ctx, network: &Network) -> bool {
         .any(|pin| {
             matches!(cx.pins().what(pin), Some(PinUse::Reset { .. }))
                 || cx.mcu_pins().at_reset(pin).contains(&ResetRole::Reset)
-                || functions(&b.pin(pin).name)
+                || functions(b.pin(pin).function_text())
                     .iter()
                     .any(|f| f.function == PinFunction::Reset)
         })

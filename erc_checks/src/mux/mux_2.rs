@@ -313,7 +313,10 @@ fn phys(cx: &Ctx) -> Vec<Finding> {
             continue;
         }
         let pins = &b.part(phy).pins;
-        let names: BTreeSet<String> = pins.iter().flat_map(|p| tokens(&b.pin(*p).name)).collect();
+        let names: BTreeSet<String> = pins
+            .iter()
+            .flat_map(|p| tokens(b.pin(*p).function_text()))
+            .collect();
         for bus in [PhyBus::Ulpi, PhyBus::Mii] {
             if !bus.marks().iter().all(|m| names.contains(*m)) {
                 continue;
@@ -321,7 +324,7 @@ fn phys(cx: &Ctx) -> Vec<Finding> {
             let mut right: BTreeSet<PartId> = BTreeSet::new();
             let mut wrong: BTreeMap<PartId, Vec<(PinId, PinId, String)>> = BTreeMap::new();
             for pin in pins {
-                let wanted = bus.signals(&b.pin(*pin).name);
+                let wanted = bus.signals(b.pin(*pin).function_text());
                 if wanted.is_empty() {
                     continue;
                 }

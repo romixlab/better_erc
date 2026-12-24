@@ -5,6 +5,7 @@ use super::parts::{
     text_from, title, volts_words,
 };
 use super::query::{PartMore, Statement};
+use super::source::Source;
 use crate::draw;
 use crate::session::{Focus, Request};
 use crate::views::sheet;
@@ -128,11 +129,18 @@ fn part_pin(
         |ui| {
             ui.horizontal(|ui| {
                 draw::name(ui, focus, &number, &[], out);
-                let name = match (&pin.name, &pin.alt) {
+                let function = match &pin.stated {
+                    Some(stated) => Some(stated.value.words()),
+                    None => pin.alt.clone(),
+                };
+                let name = match (&pin.name, &function) {
                     (Some(name), Some(alt)) if name != alt => Some(format!("{name} as {alt}")),
-                    (name, alt) => alt.clone().or_else(|| name.clone()),
+                    (name, function) => function.clone().or_else(|| name.clone()),
                 };
                 draw::text_or_dash(ui, name.as_deref(), NO_NAME);
+                if let Some(stated) = &pin.stated {
+                    source(ui, &Source::of(stated));
+                }
             });
             name_or_dash(ui, focus, pin.net.as_ref(), why_no_net(pin), out);
         },
@@ -190,7 +198,15 @@ pub(super) fn show_pin(
         });
         f.row("Function", |ui| {
             let why = "The schematic picks no alternate function";
-            draw::text_or_dash(ui, pin.alt.as_deref(), why);
+            match &pin.stated {
+                Some(stated) => {
+                    let from = Source::of(stated);
+                    text_from(ui, Some(&stated.value.words()), why, Some(&from));
+                }
+                None => {
+                    draw::text_or_dash(ui, pin.alt.as_deref(), why);
+                }
+            }
         });
         f.row("Type", |ui| {
             draw::text_or_dash(ui, pin.etype.map(|t| t.name()), NOT_WRITTEN);

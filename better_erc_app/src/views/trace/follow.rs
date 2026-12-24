@@ -573,7 +573,7 @@ impl<'a> Walk<'a> {
             }),
             None => p.etype.get().and_then(|t| drawn_direction(*t)),
         };
-        let function = p.alt.as_deref().unwrap_or(&p.name);
+        let function = p.chosen_text();
         let part = p.part;
         End {
             title: named.name.clone(),

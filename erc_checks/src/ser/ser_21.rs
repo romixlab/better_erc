@@ -90,7 +90,7 @@ impl Bridge {
         let named = |wanted: &dyn Fn(&str) -> bool| -> Vec<PinId> {
             pins.iter()
                 .copied()
-                .filter(|p| wanted(&b.pin(*p).name))
+                .filter(|p| wanted(b.pin(*p).function_text()))
                 .collect()
         };
         if named(&|n| usb_data(n).is_some()).is_empty() {

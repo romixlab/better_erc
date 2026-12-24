@@ -129,7 +129,7 @@ fn is_low_speed_name(name: &str) -> bool {
 
 /// Whether a pin is a second, 32 kHz oscillator's, by its name or the vendor's names of its signals
 pub(super) fn low_speed(cx: &Ctx, pin: PinId) -> bool {
-    is_low_speed_name(&cx.board().pin(pin).name)
+    is_low_speed_name(cx.board().pin(pin).function_text())
         || cx
             .mcu_pins()
             .pins

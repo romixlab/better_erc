@@ -80,6 +80,9 @@ fn converts(cx: &Ctx, pin: PinId) -> bool {
     if cx.pins().what(pin) == Some(PinUse::AnalogInput) {
         return true;
     }
+    if cx.board().pin(pin).function.is_some() {
+        return false;
+    }
     match cx.mcu_pins().pins.get(&pin) {
         Some(can) => can
             .signals
@@ -87,7 +90,12 @@ fn converts(cx: &Ctx, pin: PinId) -> bool {
             .any(|s| s.peripheral.starts_with("ADC") && s.signal.starts_with("IN")),
         None => {
             cx.pins().what(pin) == Some(PinUse::Gpio)
-                && cx.board().pin(pin).name.to_uppercase().contains("ADC")
+                && cx
+                    .board()
+                    .pin(pin)
+                    .function_text()
+                    .to_uppercase()
+                    .contains("ADC")
         }
     }
 }

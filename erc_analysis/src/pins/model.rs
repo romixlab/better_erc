@@ -11,8 +11,8 @@ use crate::internal_pull::{PullDirection, internal_pull};
 use crate::power::Power;
 use erc_model::part_data::{Figure, InnerPull, McuPins, PartEntry, PullSide};
 use erc_model::{
-    EcadPinType, Fact, NetId, Part, PartId, PinDef, PinId, PinInst, Provenance, Pull, RoleKind,
-    View,
+    EcadPinType, Fact, FunctionKind, NetId, Part, PartId, PinDef, PinId, PinInst, Provenance, Pull,
+    RoleKind, StatedFunction, View,
 };
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -37,7 +37,7 @@ impl<'a> Sources<'a> {
             .map(|p| {
                 let pin = board.pin(*p);
                 PinText {
-                    name: &pin.name,
+                    name: pin.function_text(),
                     etype: pin.etype.get().copied(),
                     inverted: definitions
                         .get(pin.number.as_str())
@@ -85,6 +85,10 @@ impl<'a> Sources<'a> {
                         });
                 }
             }
+            if let Some(function) = &inst.function {
+                let is_fault = function.value.kind == FunctionKind::Fault;
+                pin.fault_output = Some(function.clone().map(|_| is_fault));
+            }
             if pin.pull.is_none() {
                 pin.pull = self.known_pull(*p);
             }
@@ -95,7 +99,7 @@ impl<'a> Sources<'a> {
             if pin.supply.is_none() && has_levels {
                 pin.supply.clone_from(&only_supply);
             }
-            assume_cmos(pin, &inst.name, &part_text, &context);
+            assume_cmos(pin, inst.function_text(), &part_text, &context);
         }
         pins
     }
@@ -124,8 +128,11 @@ impl<'a> Sources<'a> {
         let board = self.view.board;
         let inst = board.pin(id);
         let role = board.internals.roles.get(&id).and_then(|r| r.resolve());
-        let what = role
-            .and_then(|r| {
+        let stated = inst.function.as_ref();
+        let what = stated
+            .map(|f| f.clone().map(stated_use))
+            .or_else(|| {
+                let r = role?;
                 let what = role_use(r.value.kind)?;
                 Some(r.clone().map(|_| what))
             })
@@ -327,6 +334,57 @@ fn oscillator_use(function: &str) -> Option<PinUse> {
         Some(PinUse::CrystalOut)
     } else {
         None
+    }
+}
+
+/// The use of a function the project file states
+fn stated_use(function: StatedFunction) -> PinUse {
+    let active_low = function.active_low;
+    match function.kind {
+        FunctionKind::Enable => PinUse::Enable { active_low },
+        FunctionKind::OutputEnable => PinUse::OutputEnable { active_low },
+        FunctionKind::Reset => PinUse::Reset { active_low },
+        FunctionKind::Standby => PinUse::Standby { active_low },
+        FunctionKind::ChipSelect => PinUse::ChipSelect { active_low },
+        FunctionKind::WriteProtect => PinUse::WriteProtect { active_low },
+        FunctionKind::Hold => PinUse::Hold { active_low },
+        FunctionKind::PowerGood => PinUse::PowerGood,
+        FunctionKind::Fault | FunctionKind::Interrupt => PinUse::Interrupt,
+        FunctionKind::Strap => PinUse::Strap,
+        FunctionKind::Address => PinUse::Address,
+        FunctionKind::Mode => PinUse::Mode,
+        FunctionKind::Direction => PinUse::Direction,
+        FunctionKind::Feedback => PinUse::Feedback,
+        FunctionKind::Compensation => PinUse::Compensation,
+        FunctionKind::SoftStart => PinUse::SoftStart,
+        FunctionKind::Setting => PinUse::Setting,
+        FunctionKind::Reference => PinUse::Reference,
+        FunctionKind::Sense => PinUse::Sense,
+        FunctionKind::AnalogInput => PinUse::AnalogInput,
+        FunctionKind::AnalogOutput => PinUse::AnalogOutput,
+        FunctionKind::CrystalIn => PinUse::CrystalIn,
+        FunctionKind::CrystalOut => PinUse::CrystalOut,
+        FunctionKind::ClockIn => PinUse::ClockIn,
+        FunctionKind::ClockOut => PinUse::ClockOut,
+        FunctionKind::Thermistor => PinUse::Thermistor,
+        FunctionKind::Gpio => PinUse::Gpio,
+        FunctionKind::Data
+        | FunctionKind::Swdio
+        | FunctionKind::Swclk
+        | FunctionKind::Swo
+        | FunctionKind::Tck
+        | FunctionKind::Tms
+        | FunctionKind::Tdi
+        | FunctionKind::Tdo
+        | FunctionKind::UartTx
+        | FunctionKind::UartRx
+        | FunctionKind::UartRts
+        | FunctionKind::UartCts
+        | FunctionKind::SpiSck
+        | FunctionKind::SpiMosi
+        | FunctionKind::SpiMiso
+        | FunctionKind::I2cScl
+        | FunctionKind::I2cSda => PinUse::Data,
     }
 }
 

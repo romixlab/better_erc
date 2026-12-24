@@ -67,7 +67,7 @@ impl Use {
 fn pin_names<'a>(view: View<'a>, part: PartId) -> Vec<&'a str> {
     let board = view.board;
     let pins = board.part(part).pins.iter().map(|p| board.pin(*p));
-    pins.map(|p| p.alt.as_deref().unwrap_or(&p.name)).collect()
+    pins.map(|p| p.chosen_text()).collect()
 }
 
 /// Whether one of the part's own texts has one of `phrases` (lower case)

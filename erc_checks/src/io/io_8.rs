@@ -77,7 +77,7 @@ impl Check for Io8 {
                     p.etype.get(),
                     Some(EcadPinType::OpenCollector | EcadPinType::OpenEmitter)
                 );
-                let named = functions(&p.name).iter().any(|f| {
+                let named = functions(p.function_text()).iter().any(|f| {
                     f.function.is_flag()
                         || matches!(f.function, PinFunction::I2cScl | PinFunction::I2cSda)
                 });

@@ -9,7 +9,7 @@ use crate::text::pin_list;
 use crate::{Ctx, Finding};
 use erc_analysis::passive_role::{Assignment, PassiveRole};
 use erc_model::passive::PassiveParam;
-use erc_model::{PartId, PinId, Provenance};
+use erc_model::{FunctionKind, PartId, PinId, PinInst, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Pas8;
@@ -137,9 +137,17 @@ fn is_quiet(cx: &Ctx, a: &Assignment, own_net: bool) -> bool {
         PassiveRole::RefDecoupling => own_net,
         PassiveRole::SetBypass => a.serves.iter().any(|p| {
             let pin = cx.board().pin(*p);
-            cx.classes().get(pin.part).is_regulator() && words(&pin.name).iter().any(|w| w == "SET")
+            cx.classes().get(pin.part).is_regulator() && sets_output(pin)
         }),
         _ => false,
+    }
+}
+
+/// Whether a regulator's pin sets its output, by the project file or its name
+fn sets_output(pin: &PinInst) -> bool {
+    match &pin.function {
+        Some(function) => function.value.kind == FunctionKind::Setting,
+        None => words(&pin.name).iter().any(|w| w == "SET"),
     }
 }
 

@@ -64,7 +64,8 @@ pub fn termination_pins(board: &Board, transceiver: PartId) -> Vec<PinId> {
         names.any(|n| matches!(n, "TE" | "TERM" | "TERMEN" | "TERMRX" | "TERMTX"))
     };
     let pins = board.part(transceiver).pins.iter().copied();
-    pins.filter(|p| switches(&board.pin(*p).name)).collect()
+    pins.filter(|p| switches(board.pin(*p).function_text()))
+        .collect()
 }
 
 /// What an SD card socket or eMMC pin is for

@@ -526,14 +526,17 @@ pub fn mcu_pins(view: View) -> McuPins {
         let chips = chips(&families, &names);
         for id in &view.board.part(part).pins {
             let pin = view.board.pin(*id);
+            // A function the project file states goes before the vendor's
+            let is_stated = pin.function.is_some();
             let Some(gpio) = gpio_name(&pin.name) else {
-                if let Some(role) = dedicated_role(&chips, &pin.name, &pin.number) {
+                if !is_stated && let Some(role) = dedicated_role(&chips, &pin.name, &pin.number) {
                     out.reset_roles.insert(*id, vec![role]);
                 }
                 continue;
             };
             if let Some(roles) = gpio_roles(&chips, gpio, &pin.number)
                 && !roles.is_empty()
+                && !is_stated
             {
                 out.reset_roles.insert(*id, roles.into_iter().collect());
             }

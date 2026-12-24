@@ -254,7 +254,7 @@ fn against(cx: &Ctx, pin: PinId, level: StrapLevel, strapped: PartClass) -> Opti
     if drive.value != Drive::PushPull || class.is_programmable() || bus {
         return None;
     }
-    let sends = functions(&cx.board().pin(pin).name)
+    let sends = functions(cx.board().pin(pin).function_text())
         .iter()
         .any(|f| f.function == PinFunction::UartTx);
     if sends && !high {

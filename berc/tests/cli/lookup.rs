@@ -226,3 +226,37 @@ fn net_driven_by_a_logic_output() {
     assert_eq!(top["far"]["power"]["kind"], "signal");
     assert_eq!(report["tree"][1]["role"], "divider_bottom");
 }
+
+/// `berc part` shows a function that the project file states, with its key; `berc check` and it refuse a pin that is
+/// not there
+#[test]
+fn part_with_a_stated_function() {
+    let dir = std::env::temp_dir().join(format!("berc-stated-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("a directory");
+    for entry in std::fs::read_dir(fixtures()).expect("the fixtures") {
+        let path = entry.expect("an entry").path();
+        if path.extension().is_some_and(|e| e == "kicad_sch") {
+            let name = path.file_name().expect("a name");
+            std::fs::copy(&path, dir.join(name)).expect("a copy");
+        }
+    }
+    let settings = dir.join("lookup.berc.toml");
+    let sheet = dir.join("lookup.kicad_sch");
+    let sheet = sheet.to_string_lossy();
+    std::fs::write(&settings, "[parts.U1.functions]\nPA1 = \"power_good\"\n").expect("written");
+    let text = shown(&["part", "U1", &sheet]);
+    assert!(text.contains("PA1 (power good, active high)"), "{text}");
+    assert!(
+        text.contains("lookup.berc.toml parts.U1.functions.PA1"),
+        "{text}"
+    );
+    std::fs::write(&settings, "[parts.U1.functions]\nPB9 = \"reset\"\n").expect("written");
+    for command in [&["part", "U1", &*sheet][..], &["check", &*sheet][..]] {
+        let told = refused(command);
+        assert!(
+            told.contains("parts.U1.functions.PB9: U1 has no pin PB9; its pins: 1 VDD, 2 VSS"),
+            "{told}"
+        );
+    }
+    std::fs::remove_dir_all(dir).expect("removed");
+}

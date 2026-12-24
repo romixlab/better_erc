@@ -243,7 +243,9 @@ fn part_pin(
     out: &mut Vec<Request>,
 ) {
     draw::text_or_dash(number, Some(&pin.number), "");
-    let name = pin.alt.as_deref().or(pin.name.as_deref());
+    let stated = pin.stated.as_ref().map(|f| f.value.words());
+    let chosen = stated.as_deref().or(pin.alt.as_deref());
+    let name = chosen.or(pin.name.as_deref());
     let why = "The symbol gives the pin no name";
     draw::text_or_dash(function, name, why);
     match &pin.net {

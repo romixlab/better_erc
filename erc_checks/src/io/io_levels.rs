@@ -187,7 +187,7 @@ pub(crate) fn on_i2c(cx: &Ctx, part: PartId) -> bool {
     b.part(part)
         .pins
         .iter()
-        .any(|p| b.pin(*p).name.to_uppercase().contains("SDA"))
+        .any(|p| b.pin(*p).function_text().to_uppercase().contains("SDA"))
 }
 
 /// The level all of `drivers` give their net from reset until firmware sets them (`true` for high), by the part

@@ -438,7 +438,7 @@ impl Line {
             let Some(drive) = logic_drive(cx, pin) else {
                 continue;
             };
-            line.i2c |= b.pin(pin).name.split('/').any(|function| {
+            line.i2c |= b.pin(pin).function_text().split('/').any(|function| {
                 let function = plain(function);
                 matches!(
                     function.trim_end_matches(|c: char| c.is_ascii_digit()),

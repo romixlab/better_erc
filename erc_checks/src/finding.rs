@@ -451,7 +451,26 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
         self
     }
 
+    /// A fact for every pin of the finding whose function the project file states, as the check read it
+    fn stated_functions(mut self) -> Self {
+        let board = self.cx.board();
+        let pins: Vec<Subject> = self.subjects.iter().chain(&self.related).copied().collect();
+        for subject in pins {
+            if let Subject::Pin(_, pin) = subject
+                && let Some(function) = &board.pin(pin).function
+            {
+                let name = format!("{} function", board.pin_name(pin));
+                self = self.fact(name, function.value.words(), function.source.clone());
+            }
+        }
+        self
+    }
+
     pub fn build(self) -> Finding {
+        self.stated_functions().finish()
+    }
+
+    fn finish(self) -> Finding {
         let board = self.cx.board();
         let mut subjects: Vec<SubjectRef> = self
             .subjects

@@ -6,8 +6,8 @@ use crate::value::Values;
 use erc_model::class::{LogicFamily, MemoryKind, RegulatorKind};
 use erc_model::part_data::{McuPin, PartData, PeripheralSignal, PinData, PullSide};
 use erc_model::{
-    Board, EcadPinType, Facts, Field, Net, NetKind, Part, PartClass, PartFlags, PinInst,
-    Provenance, SheetId, Value,
+    Board, EcadPinType, Fact, Facts, Field, FunctionKind, Net, NetKind, Part, PartClass, PartFlags,
+    PinInst, Provenance, SheetId, StatedFunction, Value,
 };
 
 use EcadPinType as T;
@@ -521,6 +521,7 @@ fn add(b: &mut Board, designator: &str, lib: &str, pins: &[BoardPin]) -> PartId 
             net: Some(net),
             no_connect: false,
             alt: None,
+            function: None,
         });
         ids.push(id);
     }
@@ -726,4 +727,41 @@ fn levels_while_running() {
     assert_eq!(U::Reset { active_low: true }.runs_high(), Some(true));
     assert_eq!(U::Standby { active_low: false }.runs_high(), Some(false));
     assert_eq!(U::Data.runs_high(), None);
+}
+
+#[test]
+fn a_stated_function_goes_before_the_name() {
+    let mut b = Board::default();
+    let u1 = add(
+        &mut b,
+        "U1",
+        "Regulator_Switching:EXAMPLE",
+        &[
+            ("EN", T::Input, 1, "A"),
+            ("X1", T::Output, 1, "B"),
+            ("VIN", T::PowerIn, 1, "+3V3"),
+            ("GND", T::PowerIn, 1, "GND"),
+        ],
+    );
+    let ids = b.part(u1).pins.clone();
+    let used = |b: &Board, at: usize| {
+        let pins = model(b, &BTreeMap::new(), &McuPins::default());
+        let pin = pins.get(ids[at]).unwrap();
+        let fault = pin.fault_output.as_ref().map(|f| f.value);
+        (pin.what.as_ref().map(|f| f.value), fault)
+    };
+    assert_eq!(used(&b, 0).0, Some(U::Enable { active_low: false }));
+    let key = |key: &str| Provenance::ProjectFile {
+        file: "b.berc.toml".to_owned(),
+        key: key.to_owned(),
+    };
+    let reset = StatedFunction::usual(FunctionKind::Reset);
+    let fault = StatedFunction::usual(FunctionKind::Fault);
+    b.pins[ids[0].index()].function = Some(Fact::new(reset, key("parts.U1.functions.EN")));
+    b.pins[ids[1].index()].function = Some(Fact::new(fault, key("parts.U1.functions.X1")));
+    assert_eq!(
+        used(&b, 0),
+        (Some(U::Reset { active_low: true }), Some(false))
+    );
+    assert_eq!(used(&b, 1).1, Some(true));
 }

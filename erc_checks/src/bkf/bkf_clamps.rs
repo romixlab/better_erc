@@ -138,7 +138,7 @@ fn assumed_clamp(cx: &Ctx, pin: PinId, class: PartClass, what: Option<PinUse>) -
                 | PinUse::Channel
         )
     );
-    let name = cx.board().pin(pin).name.as_str();
+    let name = cx.board().pin(pin).function_text();
     let bus = can_line(name).is_some()
         || interface_signals([name])
             .iter()

@@ -59,10 +59,10 @@ fn measures(cx: &Ctx, pin: PinId) -> bool {
     }
     let io = matches!(class, PartClass::Mcu | PartClass::Soc)
         && p.etype.get() == Some(&EcadPinType::Bidirectional)
-        && !functions(&p.name)
+        && !functions(p.function_text())
             .iter()
             .any(|f| matches!(f.function, PinFunction::Reset | PinFunction::Enable));
-    io || adc_name(&p.name) || p.alt.as_deref().is_some_and(adc_name)
+    io || p.function_texts().any(adc_name)
 }
 
 /// The measuring pins on the taps or one series part away

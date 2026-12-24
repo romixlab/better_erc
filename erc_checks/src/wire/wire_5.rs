@@ -30,10 +30,7 @@ static META: CheckMeta = CheckMeta {
 fn named_for(cx: &Ctx, pin: PinId, text: &str) -> bool {
     let p = cx.board().pin(pin);
     let word = text.trim_start_matches('+').to_uppercase();
-    [Some(p.name.as_str()), p.alt.as_deref()]
-        .into_iter()
-        .flatten()
-        .any(|n| n.to_uppercase().contains(&word))
+    p.function_texts().any(|n| n.to_uppercase().contains(&word))
 }
 
 /// Whether a pin carries a signal: a GPIO, or a pin of a digital part that can drive. Supply, enable, sense and

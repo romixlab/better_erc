@@ -274,6 +274,7 @@ fn add_connector(half: &mut Half, cut: &[NetId]) -> PartId {
             net: Some(NetId::from_index(net)),
             no_connect: false,
             alt: None,
+            function: None,
         });
         half.board.nets[net].pins.push(pin);
         pins.push(pin);

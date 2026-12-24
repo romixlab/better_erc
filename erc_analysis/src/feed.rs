@@ -182,12 +182,14 @@ impl Feeds {
                     (None, class) => match class {
                         PartClass::Regulator { .. }
                             if power_out
-                                || is_output_name(&pin.name)
+                                || is_output_name(pin.function_text())
                                 || power.switching_nodes.contains(&net) =>
                         {
                             Some(SourceKind::Regulator)
                         }
-                        PartClass::LoadSwitch if power_out || is_output_name(&pin.name) => {
+                        PartClass::LoadSwitch
+                            if power_out || is_output_name(pin.function_text()) =>
+                        {
                             Some(SourceKind::LoadSwitch)
                         }
                         PartClass::Connector { .. } => Some(SourceKind::Connector),

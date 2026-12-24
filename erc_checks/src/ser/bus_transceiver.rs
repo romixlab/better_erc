@@ -11,7 +11,7 @@ use std::collections::BTreeSet;
 
 /// The functions of a pin's name, one per `/`-separated part
 pub(super) fn functions(cx: &Ctx, pin: PinId) -> Vec<Function> {
-    names::functions(&cx.board().pin(pin).name)
+    names::functions(cx.board().pin(pin).function_text())
 }
 
 /// The pins of a part that state the function `name`, in pin order

@@ -683,3 +683,27 @@ fn calculations_read_the_projects_part_files() {
     let texts: Vec<&String> = cx.part_files.values().collect();
     assert_eq!(texts, [data]);
 }
+
+#[test]
+fn a_stated_pin_function_shows_on_the_part() {
+    let (main, _) = linked_copy("pin-functions");
+    let settings = main.with_extension("berc.toml");
+    let text = std::fs::read_to_string(&settings).unwrap();
+    let stated = "\n[functions.\"PCA9536*\"]\n1 = \"interrupt\"\n";
+    std::fs::write(&settings, text + stated).unwrap();
+    let (workspace, _events) = unwatched();
+    let name = workspace.open(OpenSpec::new(&main));
+    loaded(&workspace, &name);
+    let system = workspace.select(&Scope::System(name));
+    let expander: ItemRef = format!("{HOST}:sensor/U1").parse().unwrap();
+    let pins = system.part(&expander).unwrap().pins;
+    let shown: Vec<_> = pins.iter().filter_map(|p| p.stated.as_ref()).collect();
+    let [function] = shown.try_into().unwrap();
+    assert_eq!(function.value.words(), "interrupt, active low");
+    let key = "functions.\"PCA9536*\".1";
+    assert!(
+        function.source.args().contains(&key),
+        "{:?}",
+        function.source
+    );
+}

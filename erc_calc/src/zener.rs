@@ -192,7 +192,7 @@ fn is_regulated(cx: &Circuit, divider: &Divider) -> bool {
         .any(|pin| {
             cx.view.fitted(pin.part)
                 && cx.classes.get(pin.part).is_ic()
-                && is_feedback_pin(&pin.name)
+                && is_feedback_pin(pin.function_text())
         })
 }
 

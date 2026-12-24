@@ -1934,6 +1934,7 @@ impl BoardReader {
             net: None,
             no_connect: false,
             alt: None,
+            function: None,
         };
         while !c.done() {
             match c.next()? {
