@@ -104,8 +104,11 @@ pub fn read(
         .next()
         .ok_or_else(|| format!("{main} holds no board"))?;
     if !prefix.is_empty() {
-        for s in &mut board.sheets {
-            s.file = format!("{prefix}/{}", s.file);
+        // A sheet finds its drawing by the file
+        let sheets = board.sheets.iter_mut().map(|s| &mut s.file);
+        let drawings = board.geometry.iter_mut().flat_map(|g| &mut g.sheets);
+        for file in sheets.chain(drawings.map(|d| &mut d.file)) {
+            *file = format!("{prefix}/{file}");
         }
     }
     Ok(board)

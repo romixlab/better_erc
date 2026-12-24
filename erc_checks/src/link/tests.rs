@@ -29,6 +29,11 @@ fn a_header_part_links_its_board() {
     assert_eq!(names, [CASE, "sensor-board"]);
     let module = &linked.boards[1];
     assert_eq!(module.sheets[0].file, "modules/sensor-board.kicad_sch");
+    let drawn = module
+        .geometry
+        .as_ref()
+        .expect("a sheet file has a drawing");
+    assert_eq!(drawn.sheets[0].file, module.sheets[0].file);
     let [link] = &linked.links[..] else {
         panic!("one link: {:?}", linked.links)
     };

@@ -126,7 +126,6 @@ fn a_waived_finding_has_no_mark() {
         row.fingerprint
     );
     let mut h = page(copy(PARTS, "sheets_waived_mark", &waiver));
-    open(&mut h, PARTS);
     let left = findings_on(&h, "R501");
     assert!(left.iter().all(|r| r.check != PULL_UPS), "{left:?}");
     let at = mark(&h, "R501", (0.0, 0.0));
