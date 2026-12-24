@@ -4,9 +4,12 @@ use better_erc::edit::{Hit, Target};
 use egui::Response;
 use ve_theme::UiExt;
 
-/// Shows the name of an item and what it is, or the text of a finding, at the pointer once it rests
+/// Shows the name of an item and what it is, or the text of a finding, at the pointer once it rests. There is none while
+/// a button is held: an open tooltip would follow a drag and name all it passes.
 pub(super) fn show(response: &Response, hit: Option<&Hit>) {
-    let Some(hit) = hit else { return };
+    let Some(hit) = hit.filter(|_| !response.is_pointer_button_down_on()) else {
+        return;
+    };
     response.clone().on_hover_ui_at_pointer(|ui| {
         ui.set_max_width(ui.spacing().tooltip_width);
         ui.label(&hit.name);
