@@ -1789,6 +1789,8 @@ dependencies = [
 name = "erc_book"
 version = "0.22.1"
 dependencies = [
+ "berc",
+ "clap",
  "erc_cases",
  "erc_checks",
 ]
