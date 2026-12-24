@@ -277,6 +277,59 @@ fn a_net_that_ends_at_a_detached_board_is_no_drawing_fault() {
 }
 
 #[test]
+fn a_debug_port_that_ends_at_a_detached_board_is_brought_out() {
+    let nets = ["SWDIO", "SWCLK", "GND"];
+    let kind = ("MCU_Test:Debug", "MCU", "Microcontroller");
+    let pins = [
+        ("VDD", POWER_IN, "+3V3"),
+        ("VSS", POWER_IN, "GND"),
+        ("SWDIO", "bidirectional", "SWDIO"),
+        ("SWCLK", "input", "SWCLK"),
+    ];
+    let host = [
+        usb("J1", "+3V3"),
+        header("J9", nets),
+        part("U1", kind, &pins),
+    ];
+    let design = with_display(&host, &[header("J9", nets), header("J2", nets)]);
+    assert!(found("DBG-1", &design, BARE).is_empty());
+    // A port that reaches no connector is still found
+    assert_eq!(
+        found(
+            "DBG-1",
+            &alone(&[usb("J1", "+3V3"), part("U1", kind, &pins)]),
+            ""
+        )
+        .len(),
+        1
+    );
+}
+
+#[test]
+fn a_debug_pull_that_leaves_with_its_board_is_missed() {
+    // The part data of this controller says that its SWD pins, 57 and 63, float at reset
+    let kind = ("Fixture:SAME70N", "ATSAME70N21B-AN", "Microcontroller");
+    let mut pins = [("VSS", PASSIVE, "GND"); 100];
+    pins[56] = ("PB6/SWDIO/TMS", "bidirectional", "SWDIO");
+    pins[62] = ("PB7/SWCLK/TCK", "bidirectional", "SWCLK");
+    let nets = ["SWDIO", "SWCLK", "+3V3"];
+    let host = [
+        usb("J1", "+3V3"),
+        header("J9", nets),
+        part("U1", kind, &pins),
+    ];
+    let pulls = [
+        header("J9", nets),
+        resistor("R1", ["SWDIO", "+3V3"]),
+        resistor("R2", ["SWCLK", "+3V3"]),
+    ];
+    let design = with_display(&host, &pulls);
+    assert!(found("DBG-22", &design, "").is_empty());
+    let [floating] = found("DBG-22", &design, BARE).try_into().unwrap();
+    assert_eq!(floating.states, ["bare"]);
+}
+
+#[test]
 fn a_termination_that_leaves_with_its_board_is_missed() {
     let kind = ("Interface_CAN_LIN:TCAN1042", "TCAN1042", "CAN transceiver");
     let pins = [
