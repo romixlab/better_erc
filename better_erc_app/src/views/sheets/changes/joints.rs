@@ -6,7 +6,7 @@ use super::model::{Both, around, at_pin, connected, plain};
 use super::{Change, Kind, Place, SheetMarks};
 use better_erc::analysis::scene::Tie;
 use better_erc::model::geometry::{DrawnLabel, DrawnSheet, DrawnSheetPin, DrawnWire, Rect, Text};
-use better_erc::model::{Fact, LabelKind, NetId, Provenance, Pt};
+use better_erc::model::{Board, LabelKind, NetId, Provenance, Pt};
 use std::collections::BTreeMap;
 
 /// Half the box of the mark around a no-connect flag or a junction, nanometres
@@ -170,13 +170,7 @@ impl Both<'_> {
                 continue;
             };
             let net = self.now.net(net);
-            let old = self.was.nets[old].class.resolve();
-            // Without the project file of one side its classes are unknown, not other ones
-            let is_known = |(old, new): &(&Fact<String>, &Fact<String>)| {
-                is_of_project(&old.source) == is_of_project(&new.source)
-            };
-            let classes = old.zip(net.class.resolve()).filter(is_known);
-            let classes = classes.map(|(old, new)| (&old.value, &new.value));
+            let classes = self.was.nets[old].class.get().zip(net.class.get());
             if let Some((old, new)) = classes.filter(|(old, new)| old != new) {
                 changes.push(Change {
                     what: vec![format!("Net class: {old} to {new}")],
@@ -187,8 +181,10 @@ impl Both<'_> {
     }
 }
 
-fn is_of_project(source: &Provenance) -> bool {
-    matches!(source, Provenance::KicadProject { .. })
+/// Whether the net classes of a board are from a project file. Without one every net seems to be of the default class.
+pub(super) fn has_project(b: &Board) -> bool {
+    let mut classes = b.nets.iter().filter_map(|net| net.class.resolve());
+    classes.any(|class| matches!(class.source, Provenance::KicadProject { .. }))
 }
 
 /// The flags of two sheets that are on the same pin, and those on no pin, first at the same place

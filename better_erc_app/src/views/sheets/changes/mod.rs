@@ -70,7 +70,7 @@ pub(super) struct Change {
     /// What of it changed, a line each (`Value: 10k to 12k`)
     pub(super) what: Vec<String>,
     pub(super) places: Vec<Place>,
-    /// Where the pointer finds it beside `places`: the body of a part of which one pin changed
+    /// Where the pointer finds it beside `places`: the texts of a part, and its body when one pin of it changed
     pub(super) around: Vec<Rect>,
 }
 
@@ -93,6 +93,8 @@ pub(super) struct SheetMarks {
     pub(super) changes: Vec<Change>,
     /// What only the older drawing has, where it was
     pub(super) gone: SheetGeometry,
+    /// Only one revision of the board has a project file, so another net class would not show
+    are_classes_unknown: bool,
 }
 
 impl SheetMarks {
@@ -116,6 +118,9 @@ impl SheetChanges {
 
 /// Why the sheets of a linked board have no marks
 const NOT_COMPARED: &str = "Not compared: this linked board is not in the older revision, or one side of it cannot be read";
+
+/// What the marks cannot say when one revision has no project file
+const NO_CLASSES: &str = "Net classes are not compared: only one of the two revisions has a KiCad project file, which assigns them";
 
 /// What is known of the changes of a project
 #[derive(Clone, Debug)]
@@ -156,7 +161,8 @@ impl Known {
                 Some(marks) => {
                     let head = format!("{} since {old}", count(marks.changes.len()));
                     let titles = marks.changes.iter().map(Change::title);
-                    [head].into_iter().chain(titles).collect()
+                    let classes = marks.are_classes_unknown.then(|| NO_CLASSES.to_owned());
+                    [head].into_iter().chain(titles).chain(classes).collect()
                 }
             },
         }

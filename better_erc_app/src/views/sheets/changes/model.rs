@@ -5,6 +5,7 @@
 //! connections has no marks.
 
 use super::drawn::{Drawn, Ends, uncovered};
+use super::joints;
 use super::links::{self, Links, Nets, Side, older_part};
 use super::{Change, Kind, Place, SheetMarks};
 use better_erc::analysis::scene::{PinRef, Tie};
@@ -37,6 +38,7 @@ pub(super) fn compare(was: &Board, now: &Board) -> Result<Vec<SheetMarks>, Unrea
         sheets,
         parts,
         nets,
+        are_classes_known: joints::has_project(was) == joints::has_project(now),
         older,
     };
     let marks = open.iter().enumerate().map(|(i, open)| {
@@ -67,13 +69,18 @@ pub(super) struct Both<'a> {
     pub(super) sheets: Links,
     pub(super) parts: Links,
     pub(super) nets: Nets,
+    /// Whether both boards have net classes from a project file, or neither
+    are_classes_known: bool,
     /// The older sheets
     older: Vec<Option<Drawn<'a>>>,
 }
 
 impl Both<'_> {
     fn sheet(&self, now: &Drawn<'_>, was: Option<&Drawn<'_>>) -> SheetMarks {
-        let mut marks = SheetMarks::default();
+        let mut marks = SheetMarks {
+            are_classes_unknown: !self.are_classes_known,
+            ..SheetMarks::default()
+        };
         for (part, symbols) in now.symbols() {
             self.part(now, (part, &symbols), &mut marks.changes);
         }
@@ -84,7 +91,9 @@ impl Both<'_> {
         self.flags(now, was, &mut marks);
         self.buses(now, was, &mut marks);
         self.bus_entries(now, was, &mut marks);
-        self.net_classes(now, &mut marks.changes);
+        if self.are_classes_known {
+            self.net_classes(now, &mut marks.changes);
+        }
         if let Some(was) = was {
             self.gone_parts(was, &mut marks);
             self.gone_wires(was, now, &mut marks);
@@ -134,7 +143,10 @@ impl Both<'_> {
                 name: name.clone(),
                 what,
                 places,
-                around: kept.iter().map(|s| drawn[*s].outline()).collect(),
+                around: kept
+                    .iter()
+                    .flat_map(|s| texts(&drawn[*s]).chain([drawn[*s].outline()]))
+                    .collect(),
             });
         }
     }
@@ -534,8 +546,19 @@ fn framed<'a>(
     name: String,
     symbols: impl IntoIterator<Item = &'a DrawnSymbol>,
 ) -> Change {
-    let frames = symbols.into_iter().map(|s| Place::Around(s.outline()));
-    plain(kind, name, frames)
+    let symbols: Vec<&DrawnSymbol> = symbols.into_iter().collect();
+    let frames = symbols.iter().map(|s| Place::Around(s.outline()));
+    Change {
+        around: symbols.iter().flat_map(|s| texts(s)).collect(),
+        ..plain(kind, name, frames)
+    }
+}
+
+/// The boxes of the fields that show: a reader points at the value that changed
+fn texts(symbol: &DrawnSymbol) -> impl Iterator<Item = Rect> {
+    let fields = symbol.fields.iter();
+    let shown = fields.filter(|f| !f.hidden && !f.text.text.is_empty());
+    shown.map(|f| f.text.bbox)
 }
 
 fn renamed(name: String, (was, now): (&str, &str), places: [Place; 1]) -> Change {

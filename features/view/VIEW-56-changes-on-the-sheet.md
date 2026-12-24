@@ -20,7 +20,8 @@ Missing: marks for other rules of a net class with the same name, such as anothe
 - New has a solid frame and a plus, changed a dashed one and a zigzag, gone a dotted one and a minus. Wires and pins have such a line
   along them. So the kinds differ without their colours.
 - What is gone is drawn faint from the older drawing at its old place.
-- The hover says what changed: `Value: 10k to 12k`, `Pin 2: /SDA to /SCL`. It works on gone things too.
+- The hover says what changed: `Value: 10k to 12k`, `Pin 2: /SDA to /SCL`. It works on gone things too, and on
+  the texts of a part.
 - The tree says how many changes a sheet has, and its hover names each. The switch does not change the tree.
 - A move alone is not marked and not counted. A reviewer asks whether the circuit is another one, and a sheet that was only tidied would
   hide the one real change among its marks. This holds for a part or a label that moved, also to another sheet, for a wire laid another way,
@@ -36,7 +37,7 @@ Missing: marks for other rules of a net class with the same name, such as anothe
 - The pin of a sheet symbol is known by its name, else by its place on the box. Another name, type or net is a change.
 - A label with another type (input, output) is changed. A net class flag that is new or gone is marked too.
 - A net of another net class is marked at all of its wires, or at its labels and pins where it has no wires: `Net class: Default to Fast`.
-  Where only one revision has a project file, the classes are not compared.
+  Where only one revision has a project file, the classes are not compared, and the hovers of the switch and of the tree say so.
 - Texts, graphics and the title block have no marks: they do not change the circuit. The hover of the switch says what is not marked, and the
   count of the tree leaves the same things out.
 - There is no list of the marks to step through: the Compare page is that list, and its rows go to the sheet.

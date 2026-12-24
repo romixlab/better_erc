@@ -94,6 +94,14 @@ fn named(h: &App) -> Vec<String> {
     texts
 }
 
+/// Whether a sheet of the tree says how many changes it has
+fn has_count(h: &App) -> bool {
+    texts(h).iter().any(|t| {
+        let (number, rest) = t.split_once(' ').unwrap_or_default();
+        rest.starts_with("change") && number.parse::<usize>().is_ok()
+    })
+}
+
 fn is_off(h: &App) -> bool {
     let switch = h.get_by_label(SWITCH);
     switch.accesskit_node().is_disabled()
@@ -104,12 +112,12 @@ fn a_value_and_a_net_are_marked_and_say_what_changed() {
     let mut h = compared(edited("sheets-changes-value"), schematic(BUS));
     assert!(!is_off(&h));
     assert!(drawn(&mut h, "changes") > 0);
-    assert_says(&h, &["3 changes · 1"]);
+    assert_says(&h, &["3 changes"]);
 
-    let part = place(&h, BUS, (ItemKind::Body, "R2"));
+    let part = place(&h, BUS, (ItemKind::Field, "R2"));
     rest(&mut h, part);
     assert_says(&h, &["Changed: R2", "Value: 4.7k to 10k"]);
-    let part = place(&h, BUS, (ItemKind::Body, "R4"));
+    let part = place(&h, BUS, (ItemKind::Field, "R4"));
     rest(&mut h, part);
     assert_says(&h, &["Changed: R4", "Pin 2: /B_SDA to /C_SDA"]);
     let label = place(&h, BUS, (ItemKind::Label, "/C_SDA"));
@@ -117,7 +125,7 @@ fn a_value_and_a_net_are_marked_and_say_what_changed() {
     assert_says(&h, &["Changed: label C_SDA", "Name: B_SDA to C_SDA"]);
 
     // One that is as it was
-    let part = place(&h, BUS, (ItemKind::Body, "U4"));
+    let part = place(&h, BUS, (ItemKind::Field, "U4"));
     rest(&mut h, part);
     assert_says(&h, &["U4"]);
     assert_eq!(named(&h), [""; 0]);
@@ -132,13 +140,13 @@ fn without_a_revision_nothing_is_marked_and_the_switch_says_why() {
     rest(&mut h, switch);
     let why = "No revision is chosen. Choose one on the Compare page to see here what changed since then.";
     assert_says(&h, &[why]);
-    assert!(!texts(&h).iter().any(|t| t.contains("change ·")));
+    assert!(!has_count(&h), "{:?}", texts(&h));
 
     // The same design again has no changes either
     compare_with(&mut h, schematic(BUS));
     assert!(!is_off(&h));
     assert_eq!(drawn(&mut h, "changes"), 0);
-    assert!(!texts(&h).iter().any(|t| t.contains("changes ·")));
+    assert!(!has_count(&h), "{:?}", texts(&h));
 }
 
 #[test]
@@ -147,9 +155,9 @@ fn the_switch_hides_the_marks_and_the_tree_keeps_the_count() {
     let sheet = drawn(&mut h, "sheet");
     h.get_by_label(SWITCH).click();
     settle(&mut h);
-    let part = place(&h, BUS, (ItemKind::Body, "R2"));
+    let part = place(&h, BUS, (ItemKind::Field, "R2"));
     rest(&mut h, part);
-    assert_says(&h, &["R2", "3 changes · 1"]);
+    assert_says(&h, &["R2", "3 changes"]);
     assert_eq!(named(&h), [""; 0]);
 
     h.get_by_label(SWITCH).click();
@@ -176,14 +184,14 @@ fn a_part_that_is_gone_is_named_at_its_old_place_and_a_new_one_where_it_is() {
     cut(&without, r4, "	(symbol ");
 
     let mut h = compared(without.clone(), schematic(BUS));
-    assert_says(&h, &["1 change · 1"]);
+    assert_says(&h, &["1 change"]);
     let old = at(&h, 203.2, 121.92);
     rest(&mut h, old);
     assert_eq!(named(&h), ["Gone: R4"]);
 
     let mut h = compared(schematic(BUS), without);
-    assert_says(&h, &["1 change · 1"]);
-    let part = place(&h, BUS, (ItemKind::Body, "R4"));
+    assert_says(&h, &["1 change"]);
+    let part = place(&h, BUS, (ItemKind::Field, "R4"));
     rest(&mut h, part);
     assert_eq!(named(&h), ["New: R4"]);
 }
@@ -193,7 +201,7 @@ fn a_wire_that_is_gone_is_marked_and_one_laid_another_way_is_not() {
     let without = copy(REPEATED, "sheets-changes-wire", "");
     cut(&without, WIRE, "(wire ");
     let mut h = compared(without, schematic(REPEATED));
-    assert_says(&h, &["1 change · 1"]);
+    assert_says(&h, &["1 change"]);
     let middle = at(&h, 196.85, 106.68);
     rest(&mut h, middle);
     assert_eq!(named(&h), ["Gone: wire of /CL_B_IN"]);
@@ -219,6 +227,8 @@ fn a_change_in_one_file_counts_at_each_of_its_places_only() {
     edit(&clamp, &[(&value("1k"), &value("2k"), 1)]);
 
     let mut h = compared(path, schematic(REPEATED));
+    // With the page of the sheet
+    assert_says(&h, &["1 change · 6", "1 change · 7"]);
     for (sheet, change) in [("Clamp A", "Changed: R501"), ("Clamp B", "Changed: R601")] {
         rest_on_row(&mut h, sheet);
         assert_eq!(named(&h), [change], "{sheet}");
@@ -234,7 +244,7 @@ fn a_sheet_that_is_gone_names_its_parts_and_a_new_one_is_new_as_a_whole() {
     cut(&without, "(sheet (at 203.2 99.06)", "(sheet_instances");
 
     let mut h = compared(without.clone(), schematic(REPEATED));
-    assert_says(&h, &["1 change · 1"]);
+    assert_says(&h, &["1 change"]);
     let middle = at(&h, 215.9, 106.68);
     rest(&mut h, middle);
     let parts = "With C601, C602, D601, D602, R601, R602";
@@ -292,7 +302,7 @@ fn a_row_of_the_compare_page_opens_the_sheet_of_its_part() {
     row.unwrap().click();
     settle(&mut h);
     let sheet = canvas(&h, "Ladder A");
-    let part = place(&h, "Ladder A", (ItemKind::Body, "R301"));
+    let part = place(&h, "Ladder A", (ItemKind::Field, "R301"));
     assert!(sheet.contains(part), "{part:?} in {sheet:?}");
     rest(&mut h, part);
     assert_says(&h, &["Changed: R301", "Value: 1k to 2k"]);
@@ -352,12 +362,7 @@ fn a_whole_sheet_moved_has_no_changes() {
     for (now, was) in [(flags, FLAGS), (sheets, REPEATED), (buses, BUSES)] {
         let h = compared(now, schematic(was));
         assert!(!is_off(&h), "{was}");
-        let texts = texts(&h);
-        let is_count = |t: &String| {
-            let (number, rest) = t.split_once(' ').unwrap_or_default();
-            rest.starts_with("change") && number.parse::<usize>().is_ok()
-        };
-        assert!(!texts.iter().any(is_count), "{was}: {texts:?}");
+        assert!(!has_count(&h), "{was}: {:?}", texts(&h));
     }
 }
 
@@ -367,7 +372,7 @@ fn a_no_connect_flag_is_marked_with_its_pin() {
     cut(&without, "(no_connect (at 88.9 53.34)", "\n");
 
     let mut h = compared(without.clone(), schematic(FLAGS));
-    assert_says(&h, &["1 change · 1"]);
+    assert_says(&h, &["1 change"]);
     let flag = at(&h, 88.9, 53.34);
     rest(&mut h, flag);
     let gone = named(&h);
@@ -453,7 +458,7 @@ fn a_pin_of_a_sheet_symbol_is_marked_when_it_is_gone_or_of_another_type() {
     let path = copy(REPEATED, "sheets-changes-pin-type", "");
     edit(&path, &[(pin, &pin.replace("input", "passive"), 1)]);
     let mut h = compared(path, schematic(REPEATED));
-    assert_says(&h, &["1 change · 1"]);
+    assert_says(&h, &["1 change"]);
     let place = at(&h, 204.8, 106.68);
     rest(&mut h, place);
     let what = ["Changed: pin IN of sheet Clamp B", "Type: input to passive"];
@@ -487,7 +492,7 @@ fn a_net_of_another_net_class_is_marked_at_its_labels() {
     let was = with_class("sheets-changes-class-was", "/A_SCL");
     let now = with_class("sheets-changes-class-now", "/A_S*");
     let mut h = compared(now, was.clone());
-    assert_says(&h, &["1 change · 1"]);
+    assert_says(&h, &["1 change"]);
     // KiCad fills the rules that a class leaves out from the default one, and names both
     let label = place(&h, BUS, (ItemKind::Label, "/A_SDA"));
     rest(&mut h, label);
@@ -499,10 +504,19 @@ fn a_net_of_another_net_class_is_marked_at_its_labels() {
     rest(&mut h, label);
     assert_eq!(named(&h), [""; 0]);
 
-    // A side without its project file: its classes are not known, so nothing is said
+    let unknown = "Net classes are not compared: only one of the two revisions has a KiCad project file, which assigns them";
+    let switch = h.get_by_label(SWITCH).rect().center();
+    rest(&mut h, switch);
+    assert!(!texts(&h).iter().any(|t| t == unknown), "{:?}", texts(&h));
+
+    // A side without its project file: its classes are not known, so no net is marked and the switch says why
     let mut h = compared(was, schematic(BUS));
     assert!(!is_off(&h));
     assert_eq!(drawn(&mut h, "changes"), 0);
+    assert!(!has_count(&h), "{:?}", texts(&h));
+    let switch = h.get_by_label(SWITCH).rect().center();
+    rest(&mut h, switch);
+    assert_says(&h, &[unknown]);
 }
 
 #[test]
