@@ -151,6 +151,12 @@ fn a_mark_on_the_second_sheet_of_a_file_selects_the_part_of_that_sheet() {
     click(&mut h, at);
     settle(&mut h);
     let selected = selected(&h);
-    assert!(selected.iter().any(|i| i.ends_with("/R602")), "{selected:?}");
-    assert!(!selected.iter().any(|i| i.ends_with("/R502")), "{selected:?}");
+    assert!(
+        selected.iter().any(|i| i.ends_with("/R602")),
+        "{selected:?}"
+    );
+    assert!(
+        !selected.iter().any(|i| i.ends_with("/R502")),
+        "{selected:?}"
+    );
 }

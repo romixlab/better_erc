@@ -31,7 +31,7 @@ mod tooltip;
 mod tree_marks;
 mod words;
 
-pub(crate) use editing::settings;
+pub(crate) use editing::{SheetFiles, settings};
 pub use panel::SheetsFilter;
 pub use query::SheetsQuery;
 

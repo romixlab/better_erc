@@ -13,7 +13,8 @@ related:
   - VIEW-54
   - VIEW-55
 ---
-Missing: the flipped way of a USB-C link, as only the way that is drawn is followed; a new power state without drawing the sheet again.
+Missing: the flipped way of a USB-C link, as only the way that is drawn is followed; a new power state without drawing the sheet again; a
+test of a net's pin common to all units of a part on two sheets.
 
 - The view shows an instance of a sheet. A file placed twice is two rows in the tree, each with its own references and nets.
 - The shown sheet is the page's filter, so the panel and the view share it and it is kept with the project's tab.

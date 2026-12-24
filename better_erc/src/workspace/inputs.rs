@@ -11,9 +11,10 @@ use std::path::{Path, PathBuf};
 const PIECE_BYTES: usize = 64 << 10;
 
 /// The SHA-256 of a file's contents
-pub(super) type Hash = [u8; 32];
+pub type Hash = [u8; 32];
 
-pub(super) fn hash(bytes: &[u8]) -> Hash {
+/// The hash of a file with these contents, as [`Snapshot::file_hash`](super::Snapshot::file_hash) gives it
+pub fn hash(bytes: &[u8]) -> Hash {
     Sha256::digest(bytes).into()
 }
 
@@ -76,6 +77,11 @@ impl Inputs {
                 .listings
                 .iter()
                 .all(|(d, h)| self.listings.get(d).is_none_or(|was| was == h))
+    }
+
+    /// The hash a file was met with; `None` for one that is not there or was not looked for
+    pub(super) fn hash_of(&self, path: &Path) -> Option<Hash> {
+        self.files.get(&plain(path)).copied().flatten()
     }
 
     /// The same files and listings as they are on disk now

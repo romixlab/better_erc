@@ -2,7 +2,8 @@
 
 use super::inks::Inks;
 use super::scene::SheetScene;
-use better_erc::workspace::{OpenSpec, Scope, Workspace, WorkspaceOptions};
+use better_erc::workspace::query::Selection;
+use better_erc::workspace::{ItemRef, OpenSpec, Scope, Workspace, WorkspaceOptions};
 use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
@@ -22,8 +23,12 @@ pub(super) fn inks(theme: egui::Theme) -> Inks {
     Inks::from_tokens(&Tokens::for_theme(theme), theme == egui::Theme::Dark)
 }
 
-/// A sheet of a test schematic by its name in its parent, the root by its board's name
-pub(super) fn scene(design: &str, sheet: &str, theme: egui::Theme) -> Arc<SheetScene> {
+/// What `ask` answers for a sheet of a test schematic, by its name in its parent, the root by its board's name
+pub(super) fn of_sheet<T>(
+    design: &str,
+    sheet: &str,
+    ask: impl FnOnce(&Selection, &ItemRef) -> T,
+) -> T {
     let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
     let (workspace, _events) = Workspace::new(WorkspaceOptions {
         watch: false,
@@ -36,6 +41,12 @@ pub(super) fn scene(design: &str, sheet: &str, theme: egui::Theme) -> Arc<SheetS
     let rows = trees.iter().flat_map(|t| &t.sheets);
     let row = rows.clone().find(|r| r.sheet.name == sheet);
     let row = row.unwrap_or_else(|| panic!("no {sheet} in {:?}", rows.collect::<Vec<_>>()));
-    let drawing = on.sheet(&row.sheet.item).expect("the sheet has a drawing");
+    ask(&on, &row.sheet.item)
+}
+
+/// A sheet of a test schematic as [`of_sheet`] finds it
+pub(super) fn scene(design: &str, sheet: &str, theme: egui::Theme) -> Arc<SheetScene> {
+    let drawing = of_sheet(design, sheet, |on, item| on.sheet(item));
+    let drawing = drawing.expect("the sheet has a drawing");
     Arc::new(SheetScene::new(drawing, inks(theme)))
 }

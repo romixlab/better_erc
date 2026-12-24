@@ -104,7 +104,7 @@ impl Canvas {
         let mut is_fit = false;
         let (toolbar, editing) = (&mut self.toolbar, &mut self.editing);
         let controls = |ui: &mut Ui| {
-            toolbar.show(ui, editing, out);
+            toolbar.show(ui, (session, &mut *editing), out);
             is_fit = ui
                 .button("Fit")
                 .on_hover_text("Show the whole sheet")
@@ -163,7 +163,7 @@ impl Canvas {
             grid: Grid::default(),
             selection: &focus.selection,
         };
-        for effect in self.toolbar.tool().event(event, &around) {
+        for effect in self.toolbar.event(event, &around, &self.editing) {
             match effect {
                 Effect::Select(items) => {
                     self.reveal.is_own();
@@ -178,8 +178,7 @@ impl Canvas {
                     out.push(Request::Filter(scope.clone(), SheetsFilter(sheet).into()));
                 }
                 Effect::Apply { name, operation } => {
-                    self.editing
-                        .apply((session, on.scene), (&name, &operation), out);
+                    self.editing.apply(session, (&name, &operation), out);
                 }
                 Effect::Refuse(why) => out.push(Request::Refuse(why)),
                 Effect::Finish => self.toolbar.finish(),

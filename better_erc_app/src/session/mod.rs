@@ -26,6 +26,7 @@ pub use request::Request;
 pub use saved::SavedProject;
 pub(crate) use saved::{load, load_page_panel, save, save_page_panel};
 
+use crate::views::sheets::SheetFiles;
 use better_erc::OpenOptions;
 use better_erc::diff::revision::Revision;
 use better_erc::workspace::{Events, OpenSpec, ProjectName, Scope, Workspace, WorkspaceOptions};
@@ -73,6 +74,8 @@ struct Inner {
     opened: Mutex<BTreeMap<ProjectName, Opened>>,
     focus: Mutex<focus::State>,
     answers: answers::Answers,
+    /// The sheet files that are changed, with their undo lists
+    sheet_files: SheetFiles,
     /// A view asked for the dialog that opens files
     open_files: Mutex<bool>,
     /// A page with a panel shows it, not the list of pages
@@ -112,6 +115,7 @@ impl Session {
             opened: Mutex::default(),
             focus: Mutex::default(),
             answers: answers::Answers::new(options.answers),
+            sheet_files: SheetFiles::default(),
             open_files: Mutex::default(),
             page_panel: Mutex::new(true),
             repainter: OnceLock::new(),
@@ -198,8 +202,14 @@ impl Session {
         }
     }
 
-    /// Closes a project
+    /// What writes changes into sheet files
+    pub(crate) fn sheet_files(&self) -> &SheetFiles {
+        &self.0.sheet_files
+    }
+
+    /// Closes a project, after the change of a sheet that is being written
     pub fn close(&self, project: &ProjectName) {
+        self.0.sheet_files.wait();
         let projects = self.0.workspace.projects();
         let at = projects.iter().position(|p| p.name == *project);
         // The tab after it, else the one before
@@ -233,10 +243,11 @@ impl Session {
         }
     }
 
-    /// Takes the window's jobs and messages back from the threads, closes the projects and waits for the
-    /// thread of the events. The app calls it on the UI thread when it closes. A load or a query under way still ends
-    /// by itself, but has nothing of the window left to free.
+    /// Waits for the change of a sheet that is being written, takes the window's jobs and messages back from the
+    /// threads, closes the projects and waits for the thread of the events. The app calls it on the UI thread when it
+    /// closes. A load or a query under way still ends by itself, but has nothing of the window left to free.
     pub(crate) fn end(&self) {
+        self.0.sheet_files.wait();
         let bridge = lock(&self.0.bridge).take();
         drop(bridge);
         // The event of a closed project wakes the reader, which ends without a bridge. With no project open it may
@@ -287,7 +298,8 @@ impl Session {
             .map_err(|e| format!("{project}: {e}"))
     }
 
-    fn downgrade(&self) -> WeakSession {
+    /// A handle for a thread, which must not keep the workspace alive
+    pub(crate) fn downgrade(&self) -> WeakSession {
         WeakSession(Arc::downgrade(&self.0))
     }
 }
@@ -312,10 +324,10 @@ impl Speaker {
 }
 
 /// A session that does not keep the workspace alive, for a thread that ends with it
-struct WeakSession(Weak<Inner>);
+pub(crate) struct WeakSession(Weak<Inner>);
 
 impl WeakSession {
-    fn upgrade(&self) -> Option<Session> {
+    pub(crate) fn upgrade(&self) -> Option<Session> {
         self.0.upgrade().map(Session)
     }
 }

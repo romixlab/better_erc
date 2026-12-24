@@ -476,31 +476,16 @@ fn rank(kind: ItemKind) -> u8 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::views::sheets::support::{PARTS, REPEATED, scene};
-    use better_erc::workspace::{OpenSpec, Workspace, WorkspaceOptions};
-    use std::path::Path;
-    use std::time::Duration;
-
-    /// Only a hang takes this long
-    const HANG: Duration = Duration::from_secs(120);
+    use crate::views::sheets::support::{PARTS, REPEATED, of_sheet, scene};
 
     /// The marks of a sheet of a test schematic, by its name in its parent, the root by its board's name
     fn marks_of(design: &str, sheet: &str) -> Vec<Mark> {
-        let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
-        let (workspace, _events) = Workspace::new(WorkspaceOptions {
-            watch: false,
-            ..WorkspaceOptions::default()
-        });
-        workspace.open(OpenSpec::new(sources.join(format!("{design}.kicad_sch"))));
-        assert!(workspace.wait_idle(HANG), "a load hangs");
-        let on = workspace.select(&Scope::default());
-        let trees = on.sheets();
-        let mut rows = trees.iter().flat_map(|t| &t.sheets);
-        let row = rows.find(|r| r.sheet.name == sheet).unwrap();
-        let query = MarksQuery {
-            sheet: row.sheet.item.clone(),
-        };
-        query.run(&on).to_vec()
+        of_sheet(design, sheet, |on, item| {
+            let query = MarksQuery {
+                sheet: item.clone(),
+            };
+            query.run(on).to_vec()
+        })
     }
 
     /// The marks with a line that starts with `check` and has `text` in it
@@ -543,12 +528,18 @@ mod tests {
     fn a_finding_inside_a_sheet_is_not_marked_at_the_symbol_of_the_sheet() {
         assert!(!saying(&marks_of(REPEATED, "Switch A"), "DRAW-11", "label BASE").is_empty());
         let root = marks_of(REPEATED, "draw-57_repeated_circuit");
-        assert!(saying(&root, "DRAW-11", "label BASE").is_empty(), "{root:?}");
+        assert!(
+            saying(&root, "DRAW-11", "label BASE").is_empty(),
+            "{root:?}"
+        );
     }
 
     #[test]
     fn a_finding_about_the_name_of_a_sheet_is_marked_at_its_symbol() {
-        let root = marks_of("draw-25_sheet_names/draw-25_sheet_names", "draw-25_sheet_names");
+        let root = marks_of(
+            "draw-25_sheet_names/draw-25_sheet_names",
+            "draw-25_sheet_names",
+        );
         assert!(!saying(&root, SHEET_NAMES, "Sheet1").is_empty(), "{root:?}");
     }
 

@@ -1,6 +1,6 @@
 //! [`Snapshot`]: one load of a project, whole and unchanging.
 
-use super::inputs::Inputs;
+use super::inputs::{Hash, Inputs};
 use super::item::{Item, ItemRef};
 use super::names::Names;
 use super::{OpenSpec, ProjectName};
@@ -30,7 +30,7 @@ use erc_model::{Board, BoardId, Design, NetId, PartId, PinId, Subject, Time, Var
 use erc_parts::PartsLock;
 use erc_parts::db::{BoardParts, ProjectParts};
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 /// A project as one load read it: its boards, those linked to them, the check run and the analyses.
@@ -230,6 +230,12 @@ impl Snapshot {
             reviews: reviews.map(Arc::new).map_err(Arc::new),
             ..self.clone()
         }
+    }
+
+    /// The hash of `file` as the design was read from it; `None` for a file it was not read from. It resolves the
+    /// path on the disk.
+    pub fn file_hash(&self, file: &Path) -> Option<Hash> {
+        self.inputs.hash_of(file)
     }
 
     /// Whether the board is the project's own, not one linked to it

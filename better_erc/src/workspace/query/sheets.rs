@@ -5,7 +5,7 @@
 
 use super::sheet_items::{self, SheetItem};
 use super::{Named, Selected, Selection};
-use crate::workspace::ItemRef;
+use crate::workspace::{ItemRef, Snapshot};
 use erc_model::geometry::{DrawnField, DrawnSymbol, SheetGeometry};
 use erc_model::{
     Board, BoardId, Design, PartId, PinId, Pt, SheetId, Subject, UnitPlacement, natural_cmp,
@@ -262,6 +262,11 @@ impl SheetDrawing {
             symbols,
             design,
         })
+    }
+
+    /// Whether it was drawn from this snapshot, not from an earlier one
+    pub fn is_of(&self, snapshot: &Snapshot) -> bool {
+        Arc::ptr_eq(&self.design, &snapshot.design)
     }
 
     /// The drawing of its file, with the references of the file's first place: [`SheetDrawing::field_text`] has those

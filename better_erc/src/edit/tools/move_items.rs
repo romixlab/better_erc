@@ -371,8 +371,7 @@ mod tests {
             hit(3, Target::Field, ("U1", "p:b/U1", "u1b")),
             hit(4, Target::Part, ("R2", "p:b/R2", "r2")),
         ]);
-        let dragged =
-            |place, on: &[&str]| does(&mut MoveTool::default(), &row, on, &drag(place));
+        let dragged = |place, on: &[&str]| does(&mut MoveTool::default(), &row, on, &drag(place));
         assert_eq!(dragged(0, &["p:b/U1"]), [moved("Move U1", &["u1a"])]);
         assert_eq!(dragged(1, &["p:b/U1"]), [moved("Move U1", &["u1a"])]);
         assert_eq!(dragged(2, &["p:b/U1"]), [moved("Move U1", &["u1b"])]);

@@ -348,8 +348,8 @@ fn two_views() -> Layout {
 
 /// Clicks a control of one of two views
 fn click_in(h: &mut App, view: usize, label: &str) {
-    let mut controls = h.get_all_by_label(label);
-    controls.nth(view).expect("a control in each view").click();
+    let control = h.get_all_by_label(label).nth(view);
+    control.expect("a control in each view").click();
     settle(h);
     h.remove_cursor();
     settle(h);
