@@ -1,14 +1,19 @@
 //! Parts without power (VIEW-14): from the power state chosen in the bar to the layer over the sheet.
 
-use super::{App, canvas, drawn, open, page};
+use super::{App, PARTS, canvas, drawn, open, page, place, zoom};
 use crate::support::{copy, settle};
-use egui::vec2;
+use better_erc::analysis::scene::ItemKind;
+use egui::{Event, Modifiers, MouseWheelUnit, TouchPhase, vec2};
 use egui_kittest::kittest::Queryable;
 
 /// The MCU on the root sheet switches +3V3_SENS, which supplies some of the parts on the sheet `Sensors`
 const SENSORS: &str = "i2c-11_sensors_on_second_sheet/i2c-11_sensors_on_second_sheet";
 const SHEET: &str = "Sensors";
 const SLEEP: &str = "[power_states.sleep]\noff = [\"+3V3_SENS\"]\nvoltages = { \"+3V3\" = 1.8 }\n";
+
+/// `PARTS` has two rails: this leaves the parts on VCC_3V3 on
+const NO_1V8: &str =
+    "[power_states.sleep]\noff = [\"VCC_1V8\"]\nvoltages = { \"VCC_3V3\" = 3.3 }\n";
 
 /// The sensors on their sheet, in a design whose project file has the state `sleep`
 fn sensors(scratch: &str) -> App {
@@ -37,16 +42,33 @@ fn pan(h: &mut App) {
     settle(h);
 }
 
+/// Brings a part of `PARTS` nearer
+fn zoom_at(h: &mut App, part: &str) {
+    let at = place(h, PARTS, (ItemKind::Body, part));
+    h.event(Event::PointerMoved(at));
+    h.event(Event::MouseWheel {
+        unit: MouseWheelUnit::Point,
+        delta: vec2(0.0, 50.0),
+        phase: TouchPhase::Move,
+        modifiers: Modifiers::NONE,
+    });
+    settle(h);
+}
+
 #[test]
 fn a_state_that_switches_a_rail_off_greys_its_parts() {
-    let mut h = sensors("sheets-power-off");
+    let mut h = page(copy(PARTS, "sheets-power-off", NO_1V8));
     assert_eq!(drawn(&mut h, "power"), 0, "everything is on");
     choose(&mut h, "Everything on", "sleep");
+    let whole = zoom(&h);
+    // Between the parts of both rails: U502 on the left stays on, U506 on the right is off
+    zoom_at(&mut h, "Q504");
+    assert!(zoom(&h) > 1.5 * whole);
     let before = drawn(&mut h, "power");
     assert!(before > 0);
     h.snapshot("sheets_power_state");
 
-    let at = canvas(&h, SHEET).center();
+    let at = place(&h, PARTS, (ItemKind::Body, "R509"));
     h.hover_at(at);
     settle(&mut h);
     assert_eq!(drawn(&mut h, "power"), before, "the state is the same");

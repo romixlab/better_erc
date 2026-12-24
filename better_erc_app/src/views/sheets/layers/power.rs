@@ -151,7 +151,10 @@ mod tests {
     use crate::views::sheets::support::{PARTS, scene};
     use better_erc::workspace::query::SwitchOff;
     use better_erc::workspace::{OpenSpec, Workspace, WorkspaceOptions};
-    use paint_list::Op;
+    use paint_list::kurbo::{Affine, Rect};
+    use paint_list::{Layer, Op, View};
+    use paint_vello::Cpu;
+    use std::collections::BTreeMap;
     use std::path::Path;
     use std::time::Duration;
 
@@ -189,7 +192,7 @@ mod tests {
         found.unwrap_or_else(|| panic!("no body of {name}"))
     }
 
-    /// The parts of the sheet whose body the layer covers, sorted
+    /// The parts of the sheet whose body and fields the layer covers, sorted. A symbol without graphics has no body.
     fn covered(layer: &[Item], scene: &SheetScene) -> Vec<String> {
         let is_covered = |item: &SheetItem| {
             let at = boxed(item.rect).center();
@@ -198,11 +201,32 @@ mod tests {
                 _ => false,
             })
         };
+        let mut parts: BTreeMap<&ItemRef, bool> = BTreeMap::new();
         let items = scene.drawing.items().iter();
-        let bodies = items.filter(|i| i.kind == ItemKind::Body && is_covered(i));
-        let mut names: Vec<String> = bodies.map(|i| i.name.clone()).collect();
+        for item in items.filter(|i| matches!(i.kind, ItemKind::Body | ItemKind::Field)) {
+            for part in item.items.iter() {
+                *parts.entry(part).or_insert(true) &= is_covered(item);
+            }
+        }
+        let names = parts.into_iter().filter(|(_, is_covered)| *is_covered);
+        let mut names: Vec<String> = names
+            .map(|(part, _)| part.to_string().rsplit('/').next().unwrap().to_owned())
+            .collect();
         names.sort();
         names
+    }
+
+    /// The largest difference of a colour channel from the paper within `area`, with these layers drawn
+    fn contrast(scene: &SheetScene, layers: &[&Layer], area: Rect) -> u8 {
+        let scale = 200.0 / area.width();
+        let size = (200, (area.height() * scale).ceil() as u16);
+        let to_px = Affine::scale(scale) * Affine::translate(-area.origin().to_vec2());
+        let paper = scene.inks.paper;
+        let picture = Cpu::new().picture(&View::new(size, to_px), paint(paper), layers);
+        let picture = picture.unwrap();
+        let pixels = picture.rgba.chunks_exact(4);
+        let far = pixels.flat_map(|p| (0..3).map(|c| p[c].abs_diff(paper[c])));
+        far.max().unwrap()
     }
 
     #[test]
@@ -235,6 +259,32 @@ mod tests {
             assert_eq!(all, veil.bounds(), "{:?} {}", item.kind, item.name);
         }
         assert_eq!(covered(&layer, &scene), ["R501"]);
+    }
+
+    #[test]
+    fn a_grey_part_is_drawn_faint_and_its_neighbour_as_before() {
+        for theme in [egui::Theme::Dark, egui::Theme::Light] {
+            let scene = scene(PARTS, PARTS, theme);
+            let (off, on) = (body(&scene, "U506"), body(&scene, "U502"));
+            let parts = Unpowered {
+                off: off.items.iter().cloned().collect(),
+                unknown: BTreeSet::new(),
+            };
+            let veil = Layer::new(Power::build(&Shown::Parts(Arc::new(parts)), &scene));
+            let seen = |part: &SheetItem| {
+                let area = boxed(part.rect);
+                let plain = contrast(&scene, &[&scene.picture], area);
+                (plain, contrast(&scene, &[&scene.picture, &veil], area))
+            };
+            let (plain, veiled) = seen(off);
+            assert!(veiled > 0, "it can still be read");
+            assert!(
+                f32::from(veiled) < 0.5 * f32::from(plain),
+                "{theme:?}: {veiled} of {plain}"
+            );
+            let (plain, beside) = seen(on);
+            assert_eq!(beside, plain, "{theme:?}");
+        }
     }
 
     #[test]
