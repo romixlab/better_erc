@@ -67,14 +67,25 @@ fn drag(h: &mut App, what: (ItemKind, &str)) {
 
 /// Drags the field and waits until the file has it
 fn drag_and_write(h: &mut App) {
+    let before = left(h);
     drag(h, FIELD);
-    settle_until(h, "the write", |h| !is_off(h, "Undo"));
+    settle_until(h, "the write", |h| left(h) != before);
+}
+
+/// Waits until the field is back at `at`. Undo and Redo do not tell: both are on while a step is written.
+fn wait_until_at(h: &mut App, at: i64) {
+    settle_until(h, "the step", |h| left(h) == at);
+}
+
+/// Puts the pointer on the sheet, beside its parts
+fn hover_sheet(h: &mut App) {
+    h.hover_at(canvas(h, PARTS).right_bottom() - vec2(5.0, 5.0));
+    h.step();
 }
 
 /// Presses keys with the pointer on the sheet, beside its parts
 fn press(h: &mut App, modifiers: Modifiers, key: Key) {
-    h.hover_at(canvas(h, PARTS).right_bottom() - vec2(5.0, 5.0));
-    h.step();
+    hover_sheet(h);
     h.key_press_modifiers(modifiers, key);
     h.step();
 }
@@ -160,28 +171,28 @@ fn a_dragged_field_is_written_and_undo_gives_the_first_file() {
     assert!(after > before, "{before} to {after}");
 
     press(&mut h, Modifiers::COMMAND, Key::Z);
-    settle_until(&mut h, "the undo", |h| !is_off(h, "Redo"));
+    wait_until_at(&mut h, before);
     assert_eq!(read(&file), first, "the file is not the first one");
-    assert_eq!(left(&h), before);
     assert!(is_off(&h, "Undo"));
 
     press(&mut h, REDO, Key::Z);
-    settle_until(&mut h, "the redo", |h| !is_off(h, "Undo"));
+    wait_until_at(&mut h, after);
     assert_eq!(read(&file), moved);
-    assert_eq!(left(&h), after);
+    assert!(is_off(&h, "Redo"));
 }
 
 #[test]
 fn the_buttons_undo_and_redo_too() {
     let (mut h, file) = moving("sheet-buttons");
-    let first = read(&file);
+    let (first, before) = (read(&file), left(&h));
     drag_and_write(&mut h);
-    let moved = read(&file);
+    let (moved, after) = (read(&file), left(&h));
+    assert_ne!(moved, first);
     click(&mut h, "Undo");
-    settle_until(&mut h, "the undo", |h| !is_off(h, "Redo"));
+    wait_until_at(&mut h, before);
     assert_eq!(read(&file), first);
     click(&mut h, "Redo");
-    settle_until(&mut h, "the redo", |h| !is_off(h, "Undo"));
+    wait_until_at(&mut h, after);
     assert_eq!(read(&file), moved);
 }
 
@@ -215,7 +226,12 @@ fn an_undo_after_a_change_by_another_program_leaves_that_change() {
     let (mut h, file) = moving("sheet-other");
     drag_and_write(&mut h);
     let other = change(&file);
-    press(&mut h, Modifiers::COMMAND, Key::Z);
+    hover_sheet(&mut h);
+    // The look that follows the write may have found the change already
+    if !is_off(&h, "Undo") {
+        h.key_press_modifiers(Modifiers::COMMAND, Key::Z);
+        h.step();
+    }
     settle_until(&mut h, "the message", |h| {
         is_said(h, "changed by another program")
     });

@@ -236,6 +236,8 @@ struct Running {
 #[derive(Debug)]
 struct Done {
     past: Past,
+    /// Whether the undo list was cleared, so that what waits to be undone is not in it any more
+    is_cleared: bool,
     /// What the person is told
     said: Vec<String>,
 }
@@ -251,7 +253,6 @@ impl Editing {
         out: &mut Vec<Request>,
     ) {
         self.is_on = is_on(ui.ctx());
-        self.take_done(session, out);
         let is_same = |s: &Shown| std::ptr::eq(s.scene.as_ptr(), Arc::as_ptr(scene));
         if !self.shown.as_ref().is_some_and(is_same) {
             let file = file_of(session, scene);
@@ -266,7 +267,9 @@ impl Editing {
                 file,
             });
         }
+        // A key is about the undo list that was on screen, so it comes before a list the thread cleared
         self.keys(ui, response, out);
+        self.take_done(session, out);
         self.start(session, out);
     }
 
@@ -405,6 +408,11 @@ impl Editing {
         };
         match running.from.try_recv() {
             Ok(done) => {
+                if done.is_cleared {
+                    self.waiting.retain(|(file, step)| {
+                        *file != running.file || !matches!(step, Step::Turn(_))
+                    });
+                }
                 out.extend(done.said.into_iter().map(Request::Refuse));
                 self.pasts.insert(running.file.clone(), Arc::new(done.past));
             }
@@ -490,47 +498,72 @@ fn file_of(session: &Session, scene: &SheetScene) -> Result<PathBuf, String> {
 /// Does a step on the file, on a thread
 fn run(file: &Path, mut past: Past, step: Step) -> Done {
     let mut said = Vec::new();
+    let mut is_cleared = false;
     let is_other = past.left.is_some() && std::fs::read(file).ok().as_ref() != past.left.as_deref();
     if is_other && past.clear(file) {
+        is_cleared = true;
         said.push(format!(
             "{} was changed by another program: its undo list is cleared",
             file.display()
         ));
         if matches!(step, Step::Turn(_)) {
-            return Done { past, said };
+            return Done {
+                past,
+                is_cleared,
+                said,
+            };
         }
     }
     let what = step.name(&past.history);
     let Past { history, sheet, .. } = &mut past;
     let result = match step {
-        Step::Look => return Done { past, said },
+        Step::Look => {
+            return Done {
+                past,
+                is_cleared,
+                said,
+            };
+        }
         Step::Do { name, operation } => history.apply(sheet, name, &operation),
         Step::Turn(turn) => match turn.run(history, sheet) {
             Ok(Some(_)) => Ok(()),
             Ok(None) => {
                 said.push(turn.nothing().to_owned());
-                return Done { past, said };
+                return Done {
+                    past,
+                    is_cleared,
+                    said,
+                };
             }
             Err(why) => Err(why),
         },
     };
     if let Err(why) = result {
         let is_lost = matches!(why, Refusal::Changed { .. }) && past.clear(file);
+        is_cleared |= is_lost;
         said.push(match is_lost {
             true => format!("{what}: {why}. The undo list is cleared."),
             false => format!("{what}: {why}"),
         });
-        return Done { past, said };
+        return Done {
+            past,
+            is_cleared,
+            said,
+        };
     }
     match std::fs::read(file) {
         Ok(bytes) => past.left = Some(Arc::new(bytes)),
         Err(e) => {
-            past.clear(file);
+            is_cleared |= past.clear(file);
             said.push(format!(
                 "{what} is written, but {} cannot be read: {e}. Its undo list is cleared.",
                 file.display()
             ));
         }
     }
-    Done { past, said }
+    Done {
+        past,
+        is_cleared,
+        said,
+    }
 }
