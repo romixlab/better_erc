@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board gnd-4_net_across_barrier"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U5"]
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /SCL", "net /SDA"]
 

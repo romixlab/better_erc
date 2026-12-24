@@ -29,6 +29,42 @@ check = "BOM-14"
 subjects = ["board bat-6_low_lockout"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part BT1", "part BT2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U11", "part U2", "part U3", "part U4", "part U6", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R10", "part R11", "part R14", "part R15", "part R16", "part R17", "part R2", "part R20", "part R21", "part R22", "part R23", "part R25", "part R26", "part R3", "part R4", "part R6", "part R7"]
 

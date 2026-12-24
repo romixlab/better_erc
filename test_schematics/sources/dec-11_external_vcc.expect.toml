@@ -1,0 +1,115 @@
+# What better_erc finds on dec-11_external_vcc.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board dec-11_external_vcc"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCC_OWN"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DEC-11"
+subjects = ["net +5V", "part C1", "part C2"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /FB_U2", "pin U2.4"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /FB_U3", "pin U3.4"]
+cause = "WIRE-1"
+
+[[finding]]
+check = "NAME-7"
+subjects = ["board dec-11_external_vcc"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +12V", "part J1", "part U2", "part U3"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.3", "pin U2.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U3", "pin U3.3", "pin U3.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCC_OWN"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /SW_U2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /SW_U3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /FB_U2", "pin U2.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /FB_U3", "pin U3.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SW_U2", "pin U2.3"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SW_U3", "pin U3.3"]

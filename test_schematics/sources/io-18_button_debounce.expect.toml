@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board io-18_button_debounce"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2", "part SW3", "part SW4", "part SW5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "CLK-7"
 subjects = ["net /NRST", "pin U1.8"]
 also = ["CLK-6"]
@@ -36,10 +48,6 @@ subjects = ["part R13", "part R5"]
 [[finding]]
 check = "PIN-4"
 subjects = ["net +3V3", "pin J1.1"]
-
-[[finding]]
-check = "SHORT-3"
-subjects = ["net /BTN_B", "net GND", "part C2", "part SW2"]
 
 [[finding]]
 check = "TEST-4"

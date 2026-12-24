@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board i2c-5_address_collision"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U13", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

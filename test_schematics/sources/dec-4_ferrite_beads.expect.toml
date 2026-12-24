@@ -5,12 +5,20 @@ check = "BOM-14"
 subjects = ["board dec-4_ferrite_beads"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_A"]
+subjects = ["net +3V3", "net +3V3_A"]
 
 [[finding]]
 check = "DBG-4"
@@ -68,11 +76,7 @@ subjects = ["net GNDA"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CLK_IN", "pin FB2.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CLK_OUT", "pin FB2.2"]
+subjects = ["net /CLK_IN", "net /CLK_OUT", "pin FB2.1", "pin FB2.2"]
 
 [[finding]]
 check = "WIRE-1"

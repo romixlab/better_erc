@@ -2,7 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board conn-16_floating_shell"]
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "CONN-1"
@@ -30,10 +42,6 @@ subjects = ["net /S2", "pin J2.1", "pin U1.4"]
 
 [[finding]]
 check = "CONN-2"
-subjects = ["net /S3", "pin J3.3", "pin U1.5"]
-
-[[finding]]
-check = "CONN-2"
 subjects = ["net /S4", "pin J4.1", "pin U1.6"]
 
 [[finding]]
@@ -46,23 +54,7 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "MEM-1"
-subjects = ["net /S3", "part J3", "pin J3.3"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J3", "pin J3.1"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J3", "pin J3.2"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J3", "pin J3.7"]
-
-[[finding]]
-check = "MEM-1"
-subjects = ["part J3", "pin J3.8"]
+subjects = ["net /S3", "part J3", "pin J3.1", "pin J3.2", "pin J3.3", "pin J3.7", "pin J3.8"]
 
 [[finding]]
 check = "PIN-4"

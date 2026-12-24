@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board wire-2_similar_names"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "CLK-7"
 subjects = ["net /RESET_N", "pin U1.3"]
 

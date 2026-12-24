@@ -2,7 +2,7 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lib-20_board_footprint"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
 
 [[finding]]
 check = "LAY-23"

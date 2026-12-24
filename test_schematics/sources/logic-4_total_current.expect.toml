@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board logic-4_total_current"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D10", "part D11", "part D12", "part D13", "part D14", "part D15", "part D16", "part D2", "part D3", "part D4", "part D5", "part D6", "part D7", "part D8", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J20"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 

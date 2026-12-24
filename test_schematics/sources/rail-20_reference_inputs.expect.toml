@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board rail-20_reference_inputs"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R31", "part R32"]
 
@@ -43,19 +59,7 @@ confidence = "estimate"
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U1"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U4"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U5"]
+subjects = ["net +3V3", "part U1", "part U2", "part U4", "part U5"]
 
 [[finding]]
 check = "DRV-7"

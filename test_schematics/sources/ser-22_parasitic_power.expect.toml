@@ -9,6 +9,18 @@ check = "BOM-14"
 subjects = ["board ser-22_parasitic_power"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

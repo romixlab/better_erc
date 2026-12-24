@@ -2,7 +2,23 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board conn-11_contact_current"]
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U41", "part U42", "part U43", "part U44", "part U45", "part U46", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U47"]
 
 [[finding]]
 check = "CONN-11"
@@ -59,42 +75,6 @@ subjects = ["net +12V_J"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V_D"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_2"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_4"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_43"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_44"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_45"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_46"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_47"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_5"]
 
 [[finding]]
 check = "DBG-4"

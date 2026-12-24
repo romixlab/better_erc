@@ -2,7 +2,15 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board dbg-17_swd_without_reset"]
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "CLK-5"

@@ -2,15 +2,23 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board wire-10_hidden_power_pins"]
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
 
 [[finding]]
 check = "DBG-4"
 subjects = ["net VCC"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net VDD"]
 
 [[finding]]
 check = "DEC-1"

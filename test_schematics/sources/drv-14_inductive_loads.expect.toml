@@ -2,7 +2,31 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board drv-14_inductive_loads"]
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part M1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SOL1", "part SOL2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-3"

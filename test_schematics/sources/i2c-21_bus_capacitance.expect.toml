@@ -9,6 +9,26 @@ check = "BOM-14"
 subjects = ["board i2c-21_bus_capacitance"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J10", "part J2", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U5", "part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /SCL3", "pin J1.3", "pin U1.7"]
 
@@ -70,23 +90,7 @@ subjects = ["net +1V8"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U4"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U5"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U6"]
+subjects = ["net +3V3", "part U2", "part U3", "part U4", "part U5", "part U6"]
 
 [[finding]]
 check = "I2C-21"

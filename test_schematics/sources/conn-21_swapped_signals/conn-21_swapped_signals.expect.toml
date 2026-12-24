@@ -10,7 +10,19 @@ subjects = ["board mezz"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board panel"]
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part P1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part P1"]
 
 [[finding]]
 check = "CONN-21"
@@ -31,10 +43,6 @@ subjects = ["net +3V3 = mezz/+3V3"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V = mezz/+5V = panel/+5V"]
-
-[[finding]]
-check = "DEC-11"
-subjects = ["net +5V = mezz/+5V = panel/+5V", "part C2", "part mezz/C2", "part panel/C1"]
 
 [[finding]]
 check = "NAME-7"

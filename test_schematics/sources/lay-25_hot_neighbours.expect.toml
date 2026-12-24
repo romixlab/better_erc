@@ -2,7 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lay-25_hot_neighbours"]
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y2"]
 
 [[finding]]
 check = "DBG-18"
@@ -110,16 +122,8 @@ cause = "DBG-18"
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /XIN_1", "pin Y1.1"]
+subjects = ["net /XIN_1", "net /XOUT_1", "pin Y1.1", "pin Y1.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /XIN_2", "pin Y2.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /XOUT_1", "pin Y1.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /XOUT_2", "pin Y2.2"]
+subjects = ["net /XIN_2", "net /XOUT_2", "pin Y2.1", "pin Y2.2"]

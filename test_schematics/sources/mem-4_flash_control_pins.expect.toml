@@ -5,20 +5,28 @@ check = "BOM-14"
 subjects = ["board mem-4_flash_control_pins"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "CLK-5"
 subjects = ["net /HOLD_6", "pin U6.7"]
 
 [[finding]]
-check = "CLK-5"
-subjects = ["net /QUAD_IO3", "pin U4.7"]
-
-[[finding]]
 check = "CLK-7"
 subjects = ["net /HOLD_6", "pin U6.7"]
-
-[[finding]]
-check = "CLK-7"
-subjects = ["net /QUAD_IO3", "pin U4.7"]
 
 [[finding]]
 check = "DBG-10"

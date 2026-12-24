@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board mux-1_swapped_signals"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /DEBUG_TX", "pin J1.1", "pin U1.12"]
 

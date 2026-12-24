@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board i2c-14_push_pull_translator"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U5", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J5"]
 

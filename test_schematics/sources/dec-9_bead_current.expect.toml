@@ -6,71 +6,15 @@ subjects = ["part J1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U1"]
+subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U13"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U14"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U15"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U16"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U17"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
+subjects = ["part U11", "part U12", "part U13", "part U14", "part U15", "part U16", "part U17"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_A"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_D"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_E"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_F"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_G"]
+subjects = ["net +3V3", "net +3V3_A", "net +3V3_B", "net +3V3_C", "net +3V3_D", "net +3V3_E", "net +3V3_F", "net +3V3_G"]
 
 [[finding]]
 check = "DBG-4"

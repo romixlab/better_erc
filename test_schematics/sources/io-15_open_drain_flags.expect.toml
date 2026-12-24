@@ -2,7 +2,27 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board io-15_open_drain_flags"]
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
 
 [[finding]]
 check = "DBG-3"

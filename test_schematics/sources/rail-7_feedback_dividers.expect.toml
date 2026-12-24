@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board rail-7_feedback_dividers"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R10", "part R11", "part R12", "part R13", "part R14", "part R15", "part R16", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
 

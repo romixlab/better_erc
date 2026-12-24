@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board boot-1_floating_boot_pin"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4", "part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "BOOT-1"
 subjects = ["pin U1.94"]
 
@@ -15,34 +39,6 @@ subjects = ["pin U2.61"]
 [[finding]]
 check = "BOOT-1"
 subjects = ["pin U3.61"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net unconnected-(U1-NRST-Pad14)", "pin U1.14"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net unconnected-(U2-PG10-NRST-Pad7)", "pin U2.7"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net unconnected-(U3-PG10-NRST-Pad7)", "pin U3.7"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net unconnected-(U4-PG10-NRST-Pad7)", "pin U4.7"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net unconnected-(U5-NRST-Pad14)", "pin U5.14"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net unconnected-(U7-PG10-NRST-Pad7)", "pin U7.7"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net unconnected-(U8-PG10-NRST-Pad7)", "pin U8.7"]
 
 [[finding]]
 check = "CLK-7"
@@ -116,16 +112,6 @@ subjects = ["net unconnected-(U1-BOOT0-Pad94)", "pin U1.94"]
 cause = "BOOT-1"
 
 [[finding]]
-check = "IO-1"
-subjects = ["net unconnected-(U1-NRST-Pad14)", "pin U1.14"]
-cause = "CLK-5"
-
-[[finding]]
-check = "IO-1"
-subjects = ["net unconnected-(U5-NRST-Pad14)", "pin U5.14"]
-cause = "CLK-5"
-
-[[finding]]
 check = "IO-8"
 subjects = ["net /BOOT_KEY", "part SW1"]
 
@@ -139,11 +125,7 @@ subjects = ["net /+3V3", "pin J2.1"]
 
 [[finding]]
 check = "TEST-1"
-subjects = ["part U1", "pin U1.14", "pin U1.94"]
-
-[[finding]]
-check = "TEST-1"
-subjects = ["part U5", "pin U5.14"]
+subjects = ["part U1", "pin U1.94"]
 
 [[finding]]
 check = "TEST-1"
@@ -191,6 +173,11 @@ subjects = ["net /REQUEST", "pin U9.1"]
 
 [[finding]]
 check = "WIRE-8"
+subjects = ["part U1", "pin U1.14"]
+also = ["TEST-1"]
+
+[[finding]]
+check = "WIRE-8"
 subjects = ["part U2", "pin U2.49", "pin U2.7"]
 also = ["TEST-1"]
 
@@ -202,6 +189,11 @@ also = ["TEST-1"]
 [[finding]]
 check = "WIRE-8"
 subjects = ["part U4", "pin U4.49", "pin U4.7"]
+also = ["TEST-1"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U5", "pin U5.14"]
 also = ["TEST-1"]
 
 [[finding]]

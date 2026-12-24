@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board lib-21_other_libraries"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
 check = "LIB-21"
 subjects = ["part J1"]
 

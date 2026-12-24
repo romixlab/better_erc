@@ -2,15 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board dbg-7_internal_pull"]
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
 
 [[finding]]
 check = "CONN-4"
 subjects = ["part J1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-7"

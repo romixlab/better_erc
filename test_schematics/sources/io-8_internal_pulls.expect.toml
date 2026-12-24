@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board io-8_internal_pulls"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2", "part SW3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

@@ -2,15 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
+subjects = ["board rate-5_mosfet_heat"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
+subjects = ["part J1", "part J2", "part J3"]
 
 [[finding]]
 check = "BOM-14"
@@ -18,63 +14,11 @@ subjects = ["part Q6"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part Q7"]
+subjects = ["part Q7", "part Q8"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part Q8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R10"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R13"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R9"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
+subjects = ["part U2", "part U3"]
 
 [[finding]]
 check = "DBG-3"

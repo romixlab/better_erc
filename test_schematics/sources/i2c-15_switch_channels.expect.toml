@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board i2c-15_switch_channels"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U11", "part U12", "part U15", "part U16", "part U19", "part U5", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U13", "part U14", "part U17", "part U18", "part U2", "part U20", "part U22", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

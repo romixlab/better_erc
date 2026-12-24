@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board gnd-6_barrier_ratings"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 
@@ -32,14 +44,6 @@ subjects = ["part U1"]
 check = "IO-10"
 subjects = ["net /TX", "pin U2.2"]
 also = ["IO-6"]
-
-[[finding]]
-check = "LIB-15"
-subjects = ["part U1"]
-
-[[finding]]
-check = "LIB-15"
-subjects = ["part U3"]
 
 [[finding]]
 check = "PIN-4"

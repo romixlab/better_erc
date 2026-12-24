@@ -1,0 +1,171 @@
+# What better_erc finds on rail-5_own_supply_off.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rail-5_own_supply_off"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U7"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCOMH_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCOMH_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCORE_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCORE_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCORE_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VCORE_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VPANEL_FULL"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+VPANEL_HALF"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net /+VCORE_A"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net /+VCORE_C"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-10"
+subjects = ["net /+VPANEL_HALF"]
+cause = "RAIL-5"
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+VPANEL_FULL", "part U7"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net /+VPANEL_HALF", "part U6"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V", "pin J1.1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VCORE_A"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VCORE_C"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+VPANEL_HALF"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "SHORT-6"
+subjects = ["net +3V3", "part U4", "pin U4.3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCOMH_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCOMH_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCORE_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCORE_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCORE_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VCORE_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VPANEL_FULL"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+VPANEL_HALF"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

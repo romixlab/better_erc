@@ -5,10 +5,6 @@ check = "BOM-14"
 subjects = ["board draw-3_off_grid"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net /POWER"]
-
-[[finding]]
 check = "DRAW-16"
 subjects = ["sheet /"]
 
@@ -126,11 +122,7 @@ subjects = ["net /SHIFTED", "pin R2.1"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /SIGA", "pin R6.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /SIGB", "pin R6.2"]
+subjects = ["net /SIGA", "net /SIGB", "pin R6.1", "pin R6.2"]
 
 [[finding]]
 check = "WIRE-8"

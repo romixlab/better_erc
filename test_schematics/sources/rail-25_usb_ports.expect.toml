@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board rail-25_usb_ports"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part F1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R3", "part R4", "part R5", "part R6", "part R7", "part R8"]
 

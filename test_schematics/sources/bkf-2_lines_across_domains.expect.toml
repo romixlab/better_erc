@@ -21,6 +21,26 @@ check = "BOM-14"
 subjects = ["board bkf-2_lines_across_domains"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U11", "part U6", "part U7", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U2", "part U5"]
 

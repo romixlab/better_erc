@@ -25,12 +25,20 @@ check = "BOM-14"
 subjects = ["board ana-26_switch_supply"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +12V"]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +15V"]
+subjects = ["net +12V"]
 
 [[finding]]
 check = "DBG-4"
@@ -43,22 +51,6 @@ subjects = ["net +5V"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net -12V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net -15V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /FAULT"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /INJ"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /MEAS"]
 
 [[finding]]
 check = "DBG-4"

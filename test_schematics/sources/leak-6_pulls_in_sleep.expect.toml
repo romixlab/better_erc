@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board leak-6_pulls_in_sleep"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /EN_B", "pin J2.5", "pin U1.7"]
 

@@ -2,15 +2,7 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lay-4_split_power_plane"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /+3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /+5V"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
 
 [[finding]]
 check = "LAY-21"

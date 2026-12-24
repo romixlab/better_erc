@@ -2,19 +2,7 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part R13", "part R14"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R13", "part R20"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R14", "part R19"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R14", "part R20"]
+subjects = ["part R13", "part R14", "part R19", "part R20"]
 
 [[finding]]
 check = "BOM-1"
@@ -45,6 +33,14 @@ check = "BOM-14"
 subjects = ["board bom-19_odd_one_out"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "BOM-19"
 subjects = ["part C13"]
 also = ["BOM-3"]
@@ -63,19 +59,7 @@ subjects = ["part R4"]
 
 [[finding]]
 check = "BOM-3"
-subjects = ["part C1", "part C2", "part C3"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part C10", "part C4", "part R1", "part R2", "part R3"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part C11", "part C12", "part C8"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part R8"]
+subjects = ["part C1", "part C10", "part C11", "part C12", "part C2", "part C3", "part C4", "part C8", "part R1", "part R2", "part R3", "part R8"]
 
 [[finding]]
 check = "BOM-4"

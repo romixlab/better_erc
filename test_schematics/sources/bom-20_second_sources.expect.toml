@@ -1,0 +1,29 @@
+# What better_erc finds on bom-20_second_sources.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-20"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-20"
+subjects = ["part R2", "part R3"]
+
+[[finding]]
+check = "BOM-20"
+subjects = ["part R2", "part R3", "part R4"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R1", "pin R1.1", "pin R1.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R2", "pin R2.1", "pin R2.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R3", "pin R3.1", "pin R3.2"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part R4", "pin R4.1", "pin R4.2"]

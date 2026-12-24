@@ -9,6 +9,34 @@ check = "BOM-14"
 subjects = ["board leak-4_closed_contacts"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW5", "part SW6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW3", "part SW4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

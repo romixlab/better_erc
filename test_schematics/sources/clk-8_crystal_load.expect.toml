@@ -2,79 +2,19 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C1", "part C10", "part C2", "part C7", "part C8", "part C9"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C1", "part C2", "part C3", "part C4", "part C7", "part C8"]
+subjects = ["part C1", "part C10", "part C2", "part C3", "part C4", "part C7", "part C8", "part C9"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
+subjects = ["board clk-8_crystal_load"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C10"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C9"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part Y3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part Y4"]
+subjects = ["part Y3", "part Y4"]
 
 [[finding]]
 check = "BOM-14"

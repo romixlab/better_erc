@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board hs-1_coupling_capacitors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7", "part U8"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part J3"]
 
@@ -135,18 +163,6 @@ also = ["IO-6"]
 check = "IO-10"
 subjects = ["net /K_RX_P", "pin U11.3"]
 also = ["IO-6"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /E_RX_N", "pin J3.B10"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /E_TX_N", "pin J3.A3"]
-
-[[finding]]
-check = "NAME-4"
-subjects = ["net /F_RX_N", "pin J4.B10"]
 
 [[finding]]
 check = "PIN-4"

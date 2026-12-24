@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board hs-2_exchanged_lanes"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

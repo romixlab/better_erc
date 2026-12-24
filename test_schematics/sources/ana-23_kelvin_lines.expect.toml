@@ -36,6 +36,14 @@ check = "BOM-14"
 subjects = ["board ana-23_kelvin_lines"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J10", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R2", "part R4", "part R5"]
 

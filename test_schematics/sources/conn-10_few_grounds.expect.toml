@@ -2,7 +2,15 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board conn-10_few_grounds"]
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
 
 [[finding]]
 check = "CONN-10"
@@ -23,11 +31,7 @@ cause = "RAIL-5"
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U3"]
+subjects = ["net +3V3", "part U2", "part U3"]
 
 [[finding]]
 check = "RAIL-5"

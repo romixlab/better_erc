@@ -2,7 +2,39 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lvl-5_one_way_signals"]
+subjects = ["part J1", "part J2", "part J90", "part J91"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U13"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U14"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
 
 [[finding]]
 check = "CONN-4"
@@ -55,16 +87,6 @@ subjects = ["net +1V8"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "I2C-18"
-subjects = ["net /SCL_1V8", "net /SDA_1V8"]
-also = ["I2C-1"]
-
-[[finding]]
-check = "I2C-18"
-subjects = ["net /SCL_3V3", "net /SDA_3V3"]
-also = ["I2C-1"]
 
 [[finding]]
 check = "LVL-5"

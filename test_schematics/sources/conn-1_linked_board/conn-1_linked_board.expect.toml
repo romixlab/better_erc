@@ -2,11 +2,23 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board conn-1_linked_board"]
+subjects = ["part D1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board panel"]
+subjects = ["part J1", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part P1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "CONN-1"

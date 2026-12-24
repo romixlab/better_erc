@@ -5,6 +5,38 @@ check = "BOM-14"
 subjects = ["board rate-19_pd_vbus_ratings"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part J1"]
 
@@ -50,14 +82,6 @@ subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net /OUT_1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_2"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net /VBUS_1"]
 
 [[finding]]
@@ -83,10 +107,6 @@ subjects = ["net +3V3", "pin U4.3"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net /VBUS_2", "part U4"]
 
 [[finding]]
 check = "NAME-3"

@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board usb-14_hub_straps"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "BOOT-8"
 subjects = ["part U4"]
 
@@ -31,14 +47,6 @@ subjects = ["part U6"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /VBUS_1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /VBUS_3"]
 
 [[finding]]
 check = "DBG-4"
@@ -87,10 +95,6 @@ subjects = ["net unconnected-(U2-SDA{slash}SMBDATA{slash}NON_REM1-Pad22)", "pin 
 [[finding]]
 check = "DEC-1"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "IO-16"
-subjects = ["net /DET_5", "part R18", "part R23"]
 
 [[finding]]
 check = "NAME-3"

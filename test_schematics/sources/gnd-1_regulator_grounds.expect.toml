@@ -9,6 +9,18 @@ check = "BOM-14"
 subjects = ["board gnd-1_regulator_grounds"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R10", "part R2", "part R5", "part R6", "part R9"]
 

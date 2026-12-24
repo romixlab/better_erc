@@ -29,6 +29,14 @@ check = "BOM-14"
 subjects = ["board ana-16_gain_resistor_range"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J1"]
 

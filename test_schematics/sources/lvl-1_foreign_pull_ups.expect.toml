@@ -41,6 +41,34 @@ check = "BOM-14"
 subjects = ["board lvl-1_foreign_pull_ups"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J90", "part J91", "part J92", "part J93", "part J94", "part J95", "part J96"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2", "part SW3", "part SW4", "part SW5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U12", "part U2", "part U3", "part U6", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U13", "part U14"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U5", "part U8"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

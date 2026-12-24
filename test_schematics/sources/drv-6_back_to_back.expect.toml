@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board drv-6_back_to_back"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

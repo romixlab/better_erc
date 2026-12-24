@@ -2,31 +2,23 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C202", "part C303", "part C403", "part C502", "part C602"]
+subjects = ["part C202", "part C301", "part C302", "part C303", "part C401", "part C402", "part C403", "part C502", "part C602"]
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C301", "part C302", "part C401", "part C402"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C302", "part C303", "part C402", "part C403"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R101", "part R103", "part R201", "part R203", "part R303", "part R403"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R103", "part R203", "part R302", "part R303", "part R402", "part R403"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R204", "part R301", "part R302", "part R401", "part R402", "part R501", "part R601"]
+subjects = ["part R101", "part R103", "part R201", "part R203", "part R204", "part R301", "part R302", "part R303", "part R401", "part R402", "part R403", "part R501", "part R601"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board draw-57_repeated_circuit"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D501", "part D502", "part D601", "part D602"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q101", "part Q201"]
 
 [[finding]]
 check = "DBG-4"

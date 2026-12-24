@@ -15,6 +15,22 @@ check = "BOM-14"
 subjects = ["board bkf-7_fed_through_signals"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U5", "part U6", "part U7", "part U8"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U2"]
 

@@ -5,6 +5,38 @@ check = "BOM-14"
 subjects = ["board hs-4_pair_asymmetry"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part J1"]
 
@@ -25,10 +57,6 @@ check = "DBG-4"
 subjects = ["net +5V"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net VBUS"]
-
-[[finding]]
 check = "DEC-1"
 subjects = ["net +3V3"]
 
@@ -46,11 +74,6 @@ subjects = ["net /USB_DM", "net /USB_DP", "part D1"]
 
 [[finding]]
 check = "IO-1"
-subjects = ["net /CAN_TX", "pin U4.1"]
-cause = "WIRE-1"
-
-[[finding]]
-check = "IO-1"
 subjects = ["net unconnected-(U2-IN-Pad3)", "pin U2.3"]
 
 [[finding]]
@@ -59,7 +82,7 @@ subjects = ["net +3V3", "net +5V", "part U4"]
 
 [[finding]]
 check = "NAME-2"
-subjects = ["net /CAN2_H", "net /CAN2_L", "net /CAN3_H", "net /CAN3_L", "net /CAN_H", "net /CAN_L", "net /USB_DM", "net /USB_DP"]
+subjects = ["net /USB_DM", "net /USB_DP"]
 
 [[finding]]
 check = "NAME-3"

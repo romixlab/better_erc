@@ -2,27 +2,31 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part R1", "part R4", "part R5"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R1", "part R7"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R20", "part R7"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R3", "part R4", "part R5", "part R6"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R4", "part R5", "part R7"]
+subjects = ["part R1", "part R20", "part R3", "part R4", "part R5", "part R6", "part R7"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board logic-6_pin_currents"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D20", "part D3", "part D4", "part D5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U20"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
 
 [[finding]]
 check = "CONN-2"

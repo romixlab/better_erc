@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board conn-8_micro_hdmi_pinout"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
 check = "CONN-1"
 subjects = ["part J1"]
 
@@ -59,15 +71,7 @@ cause = "RAIL-5"
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U3"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U4"]
+subjects = ["net +3V3", "part U2", "part U3", "part U4"]
 
 [[finding]]
 check = "I2C-1"

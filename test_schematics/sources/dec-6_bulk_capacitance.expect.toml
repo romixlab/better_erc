@@ -9,6 +9,22 @@ check = "BOM-14"
 subjects = ["board dec-6_bulk_capacitance"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D3", "part D4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R10", "part R11", "part R12", "part R2", "part R3", "part R4", "part R9"]
 
@@ -26,11 +42,7 @@ subjects = ["net +3V3_B"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_E"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_E1"]
+subjects = ["net +3V3_E", "net +3V3_E1"]
 
 [[finding]]
 check = "DBG-4"

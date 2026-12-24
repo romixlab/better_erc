@@ -2,27 +2,7 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB1"]
+subjects = ["board rate-6_regulator_current"]
 
 [[finding]]
 check = "BOM-14"
@@ -30,27 +10,11 @@ subjects = ["part J1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U10"]
+subjects = ["part U10", "part U6", "part U7", "part U8", "part U9"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part U5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U9"]
 
 [[finding]]
 check = "DBG-4"
@@ -62,11 +26,7 @@ subjects = ["net +3V3_B"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_CF"]
+subjects = ["net +3V3_C", "net +3V3_CF"]
 
 [[finding]]
 check = "DBG-4"
@@ -82,10 +42,6 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "DEC-1"
-subjects = ["net +3V3_CF"]
-
-[[finding]]
-check = "DEC-1"
 subjects = ["net +5V"]
 
 [[finding]]
@@ -95,6 +51,7 @@ subjects = ["net +3V3_C", "net +3V3_CF", "part FB1"]
 [[finding]]
 check = "DEC-8"
 subjects = ["net +3V3_CF", "part FB1"]
+also = ["DEC-1"]
 
 [[finding]]
 check = "PIN-1"

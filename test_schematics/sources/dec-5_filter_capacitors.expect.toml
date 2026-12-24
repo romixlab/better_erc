@@ -2,23 +2,31 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C1", "part C13", "part C14", "part C3", "part C6"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C1", "part C13", "part C14", "part C8", "part C9"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C10", "part C4", "part C7"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C4", "part C8", "part C9"]
+subjects = ["part C1", "part C10", "part C13", "part C14", "part C3", "part C4", "part C6", "part C7", "part C8", "part C9"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board dec-5_filter_capacitors"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U11", "part U12", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U13"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7", "part U8"]
 
 [[finding]]
 check = "DBG-10"

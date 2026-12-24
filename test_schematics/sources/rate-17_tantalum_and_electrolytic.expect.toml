@@ -2,43 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C8"]
+subjects = ["board rate-17_tantalum_and_electrolytic"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R1"]
 
 [[finding]]
 check = "BOM-14"
@@ -54,15 +22,7 @@ subjects = ["net +24V"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net +9V_IN"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT_1"]
 
 [[finding]]
 check = "DBG-4"

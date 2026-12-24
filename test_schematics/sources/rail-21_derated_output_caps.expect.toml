@@ -6,119 +6,27 @@ subjects = ["part C11", "part C12", "part C71"]
 
 [[finding]]
 check = "BOM-10"
-subjects = ["part R51"]
-
-[[finding]]
-check = "BOM-10"
-subjects = ["part R61"]
+subjects = ["part R51", "part R61"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C71"]
+subjects = ["board rail-21_derated_output_caps"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
+subjects = ["part J1", "part J2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J2"]
+subjects = ["part U1", "part U2", "part U7"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part L1"]
+subjects = ["part U3", "part U4"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part L2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R21"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R22"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R51"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R52"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R61"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R62"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R71"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R72"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U7"]
+subjects = ["part U5", "part U6"]
 
 [[finding]]
 check = "BOM-16"

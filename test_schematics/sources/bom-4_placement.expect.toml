@@ -9,6 +9,10 @@ check = "BOM-14"
 subjects = ["board bom-4_placement"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "BOM-4"
 subjects = ["net /+3V3", "part R1", "part R2", "part R3", "part R4"]
 

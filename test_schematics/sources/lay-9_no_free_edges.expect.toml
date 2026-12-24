@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board lay-9_no_free_edges"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "LAY-9"
 subjects = ["board lay-9_no_free_edges"]
 

@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board io-3_enable_pulls"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U2", "part U3", "part U4", "part U6", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 
@@ -15,34 +31,6 @@ subjects = ["part U1", "part U5", "part U9"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT10"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT2"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT4"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT6"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT7"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT8"]
 
 [[finding]]
 check = "DBG-7"

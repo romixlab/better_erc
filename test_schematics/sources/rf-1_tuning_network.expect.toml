@@ -13,6 +13,54 @@ check = "BOM-14"
 subjects = ["board rf-1_tuning_network"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part AE1", "part AE10", "part AE2", "part AE3", "part AE4", "part AE5", "part AE6", "part AE7", "part AE8", "part AE9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part AE11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part FL1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U11", "part U12", "part U13", "part U2", "part U3", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U14"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

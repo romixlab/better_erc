@@ -1,0 +1,175 @@
+# What better_erc finds on clk-5_other_functions.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "CLK-5"
+subjects = ["net /FLASH_HOLD", "pin U4.5"]
+
+[[finding]]
+check = "CLK-5"
+subjects = ["net /FLASH_RST", "pin U3.5"]
+
+[[finding]]
+check = "CLK-5"
+subjects = ["net /SPI_HOLD", "pin U6.5"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /FLASH_HOLD", "pin U4.5"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /FLASH_RST", "pin U3.5"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /SPI_HOLD", "pin U6.5"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U5"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /ITH", "pin U1.1"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /FLASH_RST", "part U3"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /U2_CS", "part U2"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /U3_CS", "part U3"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /U4_CS", "part U4"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /U6_CS", "part U6"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /FLASH_RST", "pin U3.5"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /U2_CS", "pin U2.1"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /U3_CS", "pin U3.1"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /U4_CS", "pin U4.1"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /U6_CS", "pin U6.1"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net +5V", "part U1"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net +3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "SER-19"
+subjects = ["net /U2_CS", "pin U2.1"]
+confidence = "estimate"
+
+[[finding]]
+check = "SER-19"
+subjects = ["net /U3_CS", "pin U3.1"]
+confidence = "estimate"
+
+[[finding]]
+check = "SER-19"
+subjects = ["net /U4_CS", "pin U4.1"]
+confidence = "estimate"
+
+[[finding]]
+check = "SER-19"
+subjects = ["net /U6_CS", "pin U6.1"]
+confidence = "estimate"
+
+[[finding]]
+check = "SHORT-6"
+subjects = ["net +3V3", "part U6", "pin U6.8"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.2", "pin U1.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /FLASH_RST"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SW_NODE", "pin U1.4"]

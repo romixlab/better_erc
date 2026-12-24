@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board pas-7_signal_capacitors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
 

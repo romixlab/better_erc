@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board eth-12_reset_before_clock"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J20"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1", "part X2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1"]
+
+[[finding]]
 check = "CLK-7"
 subjects = ["net /PHY1_RST", "pin U1.15"]
 

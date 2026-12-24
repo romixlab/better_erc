@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board eth-14_strap_dividers"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 

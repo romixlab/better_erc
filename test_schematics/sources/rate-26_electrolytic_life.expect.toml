@@ -14,59 +14,19 @@ subjects = ["part C7"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C5"]
+subjects = ["board rate-26_electrolytic_life"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
+subjects = ["part J1", "part J2", "part J3"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J2"]
+subjects = ["part U1", "part U3"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R13"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R14"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
+subjects = ["part U2", "part U4"]
 
 [[finding]]
 check = "BOM-16"

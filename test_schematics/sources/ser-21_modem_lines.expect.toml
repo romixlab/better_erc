@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board ser-21_modem_lines"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
 check = "BOOT-2"
 subjects = ["pin U2.25"]
 

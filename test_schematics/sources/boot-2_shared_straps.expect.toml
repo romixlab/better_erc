@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board boot-2_shared_straps"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "BOOT-2"
 subjects = ["pin U1.61"]
 

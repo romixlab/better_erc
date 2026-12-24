@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board lvl-3_dead_weight_translators"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U5", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U2", "part U4", "part U6", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "DBG-18"
 subjects = ["net /SCL_AUX_H", "net /SDA_AUX_H"]
 

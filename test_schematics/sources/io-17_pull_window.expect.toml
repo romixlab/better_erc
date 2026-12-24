@@ -13,6 +13,30 @@ check = "BOM-14"
 subjects = ["board io-17_pull_window"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1", "part SW2", "part SW3", "part SW4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U2", "part U3", "part U4", "part U5", "part U6", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /OUT", "pin J2.1", "pin U10.4", "pin U4.4", "pin U5.4", "pin U6.4", "pin U8.4"]
 

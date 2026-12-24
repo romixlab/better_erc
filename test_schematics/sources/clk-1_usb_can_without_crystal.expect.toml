@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board clk-1_usb_can_without_crystal"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J6", "part J7", "part J8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U13", "part U14"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y3", "part Y4"]
+
+[[finding]]
 check = "CLK-1"
 subjects = ["part U1"]
 
@@ -81,10 +109,6 @@ check = "LEAK-3"
 subjects = ["part U8"]
 
 [[finding]]
-check = "NAME-2"
-subjects = ["net /CAN3_H", "net /CAN3_L", "net /CAN4_H", "net /CAN4_L"]
-
-[[finding]]
 check = "NAME-5"
 subjects = ["part J2", "part J6"]
 
@@ -123,19 +147,11 @@ subjects = ["net /CLK4"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN3_H", "pin U13.7"]
+subjects = ["net /CAN3_H", "net /CAN3_L", "pin U13.6", "pin U13.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN3_L", "pin U13.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CAN4_H", "pin U14.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CAN4_L", "pin U14.6"]
+subjects = ["net /CAN4_H", "net /CAN4_L", "pin U14.6", "pin U14.7"]
 
 [[finding]]
 check = "WIRE-1"

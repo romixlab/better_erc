@@ -2,7 +2,31 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board clk-18_clock_fan_out"]
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U6", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1", "part X2"]
 
 [[finding]]
 check = "CLK-18"

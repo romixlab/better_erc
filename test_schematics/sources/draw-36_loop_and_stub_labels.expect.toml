@@ -9,16 +9,16 @@ check = "BOM-14"
 subjects = ["board draw-36_loop_and_stub_labels"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net /+12V"]
+check = "BOM-14"
+subjects = ["part J1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net /+3V3"]
+check = "BOM-14"
+subjects = ["part K1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net /+5V"]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "DRAW-19"

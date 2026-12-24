@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board draw-54_scattered_parts"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 

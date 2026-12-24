@@ -2,11 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board conn-15_debug_pinouts"]
+subjects = ["part J1", "part J10", "part J11", "part J2", "part J3", "part J6", "part J7", "part J8", "part J9"]
 
 [[finding]]
-check = "BOM-3"
-subjects = ["part J4", "part J5"]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "CLK-5"
