@@ -344,7 +344,8 @@ mod tests {
         assert!(told(&findings, &order, "TEST-5").is_empty());
         // One that nothing else says stays a line of its own
         assert_eq!(told(&findings, &order, "I2C-11"), ["# I2C-11"]);
-        assert_eq!(order.len(), findings.rows.len() - 4);
+        // The four TEST-5, and 119 DRAW findings grouped under the first of their check on the sheet
+        assert_eq!(order.len(), findings.rows.len() - 4 - 119);
         assert_eq!(order.len(), findings.count());
         assert_eq!(order.counts.iter().sum::<usize>(), order.len());
     }
