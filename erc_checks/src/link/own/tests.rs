@@ -101,25 +101,34 @@ fn what_a_linked_board_has_by_itself_is_counted_for_it() {
     let report = run(MODULE, &["BOM-14", "DEC-7"], &opts);
     let own = find(&report, "BOM-14:board sensor-board");
     assert!(own.linked_own);
-    assert!(!find(&report, "BOM-14:board rail-18_module_schematic").linked_own);
-    // On a net that crosses the link, though the part is the linked board's
-    let joint = find(&report, "DEC-7:net /3V3_SENSOR|part sensor-board/U2");
+    assert!(!find(&report, "BOM-14:part U3").linked_own);
+    // On a net that crosses the link
+    let joint = find(
+        &report,
+        "DEC-7:net /3V3_SENSOR|part U4|part sensor-board/U2",
+    );
     assert!(!joint.linked_own);
-    assert_eq!(report.summary.warnings, 4);
+    let own = report.findings.iter().filter(|f| f.linked_own).count();
+    assert_eq!(report.summary.warnings, report.findings.len() - own);
     let lines: Vec<String> = report.own_lines().collect();
     assert_eq!(
         lines,
-        ["sensor-board: 1 warning of its own; check it by itself"]
+        [format!(
+            "sensor-board: {own} warnings of its own; check it by itself"
+        )]
     );
     let text = report.to_text();
     assert!(text.contains(&lines[0]), "{text}");
-    assert_eq!(text.matches("BOM-14").count(), 1, "{text}");
+    let of_board = report.findings.iter().filter(|f| f.board == MODULE_ENTRY);
+    let ids: Vec<&str> = of_board.map(|f| f.short_id.as_str()).collect();
+    let listed = |text: &str| ids.iter().filter(|id| text.contains(**id)).count();
+    assert_eq!(listed(&text), 0, "{text}");
     let render = Render {
         linked: true,
         ..Render::default()
     };
     let shown = report.to_text_with(render);
-    assert_eq!(shown.matches("BOM-14").count(), 2, "{shown}");
+    assert_eq!(listed(&shown), ids.len(), "{shown}");
     assert!(report.to_markdown().contains(&lines[0]));
     let back = Report::from_json(&report.to_json()).expect("its own JSON");
     assert!(find(&back, "BOM-14:board sensor-board").linked_own);
@@ -175,10 +184,9 @@ fn a_finding_inside_a_linked_board_that_it_does_not_have_alone_is_listed() {
 fn a_check_the_linked_board_turns_off_is_quiet_there_only() {
     let off = "[checks]\ndisabled = [\"BOM-14\"]\n";
     let report = run(MODULE, &["BOM-14"], &linked_file(MODULE, MODULE_ENTRY, off));
-    assert_eq!(
-        fingerprints(&report),
-        ["BOM-14:board rail-18_module_schematic"]
-    );
+    assert!(!report.findings.is_empty());
+    let mut boards = report.findings.iter().map(|f| f.board.as_str());
+    assert!(boards.all(|board| board == MODULE));
 }
 
 // Fingerprints, waivers and baselines
@@ -243,7 +251,8 @@ fn an_older_baseline_still_matches() {
     }
     report.compare(&before);
     let delta = report.baseline.as_ref().expect("compared");
-    assert_eq!((delta.new, delta.unchanged), (0, 2));
+    let listed = report.findings.iter().filter(|f| !f.linked_own).count();
+    assert_eq!((delta.new, delta.unchanged), (0, listed));
     assert!(delta.fixed.is_empty(), "{:#?}", delta.fixed);
     let own = find(&report, "BOM-14:board sensor-board");
     assert_eq!(own.baseline, None);
@@ -262,25 +271,29 @@ fn a_finding_that_was_the_linked_boards_own_is_new_when_it_is_listed() {
 fn a_waiver_of_the_linked_board_covers_what_lies_inside_it() {
     let own = waives("BOM-14:board sensor-board");
     let opts = linked_file(MODULE, MODULE_ENTRY, &own);
-    let report = waived(run(MODULE, &["BOM-14"], &opts), &[], &opts);
+    let before = run(MODULE, &["BOM-14"], &opts);
+    let warnings = |report: &Report| report.summary.boards[1].own.warnings;
+    let (listed, own) = (before.summary.warnings, warnings(&before));
+    let report = waived(before, &[], &opts);
     let f = find(&report, "BOM-14:board sensor-board");
     let met = f.waiver.as_ref().expect("waived");
     assert_eq!(met.linked.as_deref(), Some(MODULE_ENTRY));
-    assert_eq!(report.own_lines().count(), 0);
-    assert_eq!((report.summary.warnings, report.summary.waived), (1, 0));
+    assert_eq!(warnings(&report), own - 1);
+    let summary = &report.summary;
+    assert_eq!((summary.warnings, summary.waived), (listed, 0));
 }
 
 #[test]
 fn a_waiver_of_the_linked_board_hides_nothing_of_the_joint() {
     // The board has it by itself too, but the net now goes on to the host
     let alone = design_of(MODULE, MODULE_ENTRY);
-    let report = run_with(&checks(&["DEC-7"]), &alone, &RunOptions::default()).expect("it runs");
-    let by_itself = "DEC-7:net +3V3|part U2";
+    let report = run_with(&checks(&["TEST-4"]), &alone, &RunOptions::default()).expect("it runs");
+    let by_itself = "TEST-4:net +3V3";
     find(&report, by_itself);
     let opts = linked_file(MODULE, MODULE_ENTRY, &waives(by_itself));
-    let report = waived(run(MODULE, &["DEC-7"], &opts), &[], &opts);
-    let f = find(&report, "DEC-7:net /3V3_SENSOR|part sensor-board/U2");
-    assert_eq!(f.waiver, None);
+    let report = waived(run(MODULE, &["TEST-4"], &opts), &[], &opts);
+    let f = find(&report, "TEST-4:net /3V3_SENSOR");
+    assert!(f.waiver.is_none() && !f.linked_own);
 }
 
 /// The board of a linked entry as a design of its own

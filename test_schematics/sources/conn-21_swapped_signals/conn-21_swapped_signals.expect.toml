@@ -7,10 +7,12 @@ subjects = ["board conn-21_swapped_signals"]
 [[finding]]
 check = "BOM-14"
 subjects = ["board mezz"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part C1"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
@@ -19,10 +21,12 @@ subjects = ["part J1", "part J2"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part P1"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part P1"]
+linked_own = true
 
 [[finding]]
 check = "CONN-21"
@@ -47,6 +51,7 @@ subjects = ["net +5V = mezz/+5V = panel/+5V"]
 [[finding]]
 check = "NAME-7"
 subjects = ["board panel"]
+linked_own = true
 
 [[finding]]
 check = "TEST-4"
@@ -83,11 +88,14 @@ cause = "DBG-18"
 [[finding]]
 check = "WIRE-1"
 subjects = ["net mezz/INT_S", "pin mezz/R3.2"]
+linked_own = true
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net mezz/SCL_S", "pin mezz/R2.2"]
+linked_own = true
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net mezz/SDA_S", "pin mezz/R1.2"]
+linked_own = true

@@ -171,6 +171,8 @@ fn groups_fold() {
 #[test]
 fn findings_group_by_severity_item_and_board() {
     let mut h = findings(LINKED);
+    h.get_by_label_contains("Linked boards").click();
+    settle(&mut h);
     for (by, group) in [
         ("Severity", "warning"),
         ("Item", "board sensor"),
@@ -184,6 +186,19 @@ fn findings_group_by_severity_item_and_board() {
         h.get_by_label("Unfold all").click();
         settle(&mut h);
     }
+}
+
+#[test]
+fn a_linked_boards_own_findings_show_on_demand() {
+    let mut h = findings(LINKED);
+    h.get_by_role_and_label(Role::RadioButton, "Item").click();
+    settle(&mut h);
+    h.get_by_label("Fold all").click();
+    settle(&mut h);
+    assert_eq!(h.query_all_by_label("board sensor").count(), 0);
+    h.get_by_label_contains("Linked boards").click();
+    settle(&mut h);
+    assert!(h.query_all_by_label("board sensor").count() > 0);
 }
 
 #[test]

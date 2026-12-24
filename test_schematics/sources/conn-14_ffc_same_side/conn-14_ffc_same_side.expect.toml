@@ -3,6 +3,7 @@
 [[finding]]
 check = "BOM-14"
 subjects = ["board camera"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
@@ -15,6 +16,7 @@ subjects = ["part J1"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part J1"]
+linked_own = true
 
 [[finding]]
 check = "CONN-14"
@@ -75,11 +77,14 @@ subjects = ["net /MCLK", "pin R3.2"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net camera/CLK_S", "pin camera/R3.2"]
+linked_own = true
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net camera/SCL_S", "pin camera/R2.2"]
+linked_own = true
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net camera/SDA_S", "pin camera/R1.2"]
+linked_own = true

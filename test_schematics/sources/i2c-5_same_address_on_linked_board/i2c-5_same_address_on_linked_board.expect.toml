@@ -7,10 +7,12 @@ subjects = ["board i2c-5_same_address_on_linked_board"]
 [[finding]]
 check = "BOM-14"
 subjects = ["board sensor"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part J1"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
@@ -23,6 +25,7 @@ subjects = ["part U1"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part U1"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"

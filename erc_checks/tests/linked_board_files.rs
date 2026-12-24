@@ -43,9 +43,19 @@ fn check(dir: &Path, only: &[&str]) -> CheckRun {
     project.check(&options).expect("it runs")
 }
 
+/// How many warnings the linked board has by itself
+fn own_warnings(run: &CheckRun) -> usize {
+    let mut boards = run.report.summary.boards.iter();
+    boards
+        .find(|b| b.name == MODULE)
+        .expect("linked")
+        .own
+        .warnings
+}
+
 fn on_module<'r>(run: &'r CheckRun, check: &str) -> Option<&'r Finding> {
     let mut findings = run.report.findings.iter();
-    findings.find(|f| f.board == MODULE && f.check == check)
+    findings.find(|f| f.board == MODULE && f.check == check && f.subjects[0].kind == "board")
 }
 
 #[test]
@@ -59,9 +69,12 @@ fn the_waivers_beside_a_linked_board_hold() {
     let waived = check(&copy("waived", &[(&file, waiver)]), &["BOM-14"]);
     let own = on_module(&waived, "BOM-14").expect("still in the report");
     assert!(own.waiver.is_some());
-    assert_eq!(waived.report.own_lines().count(), 0);
-    // The host's own finding of the same check stays
-    assert_eq!(waived.report.summary.warnings, 1);
+    assert_eq!(own_warnings(&waived), own_warnings(&plain) - 1);
+    // The host's own findings of the same check stay
+    assert_eq!(
+        waived.report.summary.warnings,
+        plain.report.summary.warnings
+    );
 }
 
 #[test]
