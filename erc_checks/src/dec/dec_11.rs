@@ -2,6 +2,7 @@
 
 use super::{caps, designators};
 use crate::meta::*;
+use crate::rail::fed_from_outside;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::pins::PinUse;
@@ -40,8 +41,8 @@ impl Check for Dec11 {
 
     /// Per rail, the values of the fitted ceramic (non-polarized) capacitors to ground sorted; each gap of
     /// `max_ratio` or more between two neighbouring values. The rails with a gap between the same two values are one
-    /// finding: one habit of the design. The net of a supply a chip makes itself is left out: its datasheet states
-    /// the capacitors.
+    /// finding: one habit of the design. The net of a supply a chip makes itself, with no other source on it, is
+    /// left out: the chip's datasheet states the capacitors.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let ratio = cx.param(&META, "max_ratio");
         let mut gaps: Vec<Gap> = Vec::new();
@@ -96,11 +97,12 @@ fn same_value(a: f64, b: f64) -> bool {
     ((a - b) / b).abs() < 1e-9
 }
 
-/// Whether a fitted chip makes the supply on a net itself (`VCAP`, `VDDCR`)
+/// Whether a fitted chip alone makes the supply on a net (`VCAP`, `VDDCR`)
 fn made_inside(cx: &Ctx, net: NetId) -> bool {
     let b = cx.board();
     net_pins(b, net)
         .any(|p| cx.fitted(b.pin(p).part) && cx.pins().what(p) == Some(PinUse::InternalSupply))
+        && !fed_from_outside(cx, net)
 }
 
 /// The values of the fitted ceramic capacitors from a net to ground, ascending, each with its capacitors
@@ -173,6 +175,13 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn internal_supply_fed_from_outside() {
+        // The +5V rail also feeds the VCC pin of U2 and is judged; the VCC that U3 makes itself is not
+        let found = crate::testing::fingerprints(&super::Dec11, "dec-11_external_vcc");
+        assert_eq!(found, ["DEC-11:net +5V|part C1|part C2"], "{found:?}");
     }
 
     #[test]
