@@ -59,6 +59,13 @@ impl Place {
             Self::Along(line) => line.distance_to(at) <= reach as f64,
         }
     }
+
+    fn touches(self, other: Rect) -> bool {
+        match self {
+            Self::Around(r) => r.touches(other),
+            Self::Along(line) => line.bbox().touches(other),
+        }
+    }
 }
 
 /// One thing that is not the same in both revisions, on one sheet
@@ -80,10 +87,13 @@ impl Change {
         format!("{}: {}", self.kind.word(), self.name)
     }
 
-    fn is_near(&self, at: Pt, reach: i64) -> bool {
+    fn is_near(&self, (at, reach): (Pt, i64), under: &[Rect]) -> bool {
         let around = self.around.iter().map(|r| Place::Around(*r));
         let mut places = self.places.iter().copied().chain(around);
-        places.any(|p| p.is_near(at, reach))
+        places.any(|p| {
+            let is_of_these = under.is_empty() || under.iter().any(|item| p.touches(*item));
+            is_of_these && p.is_near(at, reach)
+        })
     }
 }
 
@@ -98,9 +108,15 @@ pub(super) struct SheetMarks {
 }
 
 impl SheetMarks {
-    /// The changes no further than `reach` nanometres from a point
-    pub(super) fn at(&self, at: Pt, reach: i64) -> impl Iterator<Item = &Change> {
-        self.changes.iter().filter(move |c| c.is_near(at, reach))
+    /// The changes no further than `reach` nanometres from a point. `under` has the boxes of the items the point is on:
+    /// then only the changes at these count, not one of the label beside it.
+    pub(super) fn at(
+        &self,
+        (at, reach): (Pt, i64),
+        under: &[Rect],
+    ) -> impl Iterator<Item = &Change> {
+        let changes = self.changes.iter();
+        changes.filter(move |c| c.is_near((at, reach), under))
     }
 }
 
@@ -244,5 +260,30 @@ fn partner<'a>(was: &'a [Board], now: &Board, is_own: bool) -> Option<&'a Board>
     match is_own {
         true => Some(own),
         false => linked.iter().find(|b| b.name == now.name),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_mark_beside_the_item_under_the_point_is_not_named() {
+        let label = |y: i64| Rect::of(Pt::new(0, y), Pt::new(100, y + 10));
+        let (marked, beside) = (label(0), label(20));
+        let marks = SheetMarks {
+            changes: vec![model::plain(
+                Kind::New,
+                "label A".to_owned(),
+                [Place::Around(marked)],
+            )],
+            ..SheetMarks::default()
+        };
+        let named = |y: i64, under: &[Rect]| marks.at((Pt::new(50, y), 30), under).count();
+        assert_eq!(named(25, &[beside]), 0);
+        assert_eq!(named(5, &[marked]), 1);
+        // On no item the reach decides
+        assert_eq!(named(25, &[]), 1);
+        assert_eq!(named(45, &[]), 0);
     }
 }

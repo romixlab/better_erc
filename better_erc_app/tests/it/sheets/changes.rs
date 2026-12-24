@@ -72,8 +72,11 @@ fn at(h: &App, x: f64, y: f64) -> Pos2 {
         .center()
 }
 
-/// Rests the pointer on a sheet of the tree
+/// Rests the pointer on a sheet of the tree. A tooltip that is still open may have the sheet's name too, so it closes
+/// first.
 fn rest_on_row(h: &mut App, sheet: &str) {
+    h.remove_cursor();
+    settle(h);
     let at = h.get_by_label(sheet).rect().center();
     rest(h, at);
 }
@@ -157,7 +160,8 @@ fn the_switch_hides_the_marks_and_the_tree_keeps_the_count() {
     settle(&mut h);
     let part = place(&h, BUS, (ItemKind::Field, "R2"));
     rest(&mut h, part);
-    assert_says(&h, &["R2", "3 changes"]);
+    // The text is within reach of the pin, the smaller item
+    assert_says(&h, &["R2.1", "3 changes"]);
     assert_eq!(named(&h), [""; 0]);
 
     h.get_by_label(SWITCH).click();
@@ -424,6 +428,8 @@ fn a_junction_is_marked_only_where_it_joins_two_nets() {
     // Two nets that cross
     let crossed = |scratch: &str, junction: &str| {
         let path = copy(BUS, scratch, "");
+        // In a file of KiCad 8 a junction joins only what ends at it
+        edit(&path, &[("(version 20231120)", "(version 20250114)", 1)]);
         let items = [
             "(wire (pts (xy 101.6 125.73) (xy 101.6 139.7)) (stroke (width 0) (type default)))",
             "(wire (pts (xy 91.44 134.62) (xy 111.76 134.62)) (stroke (width 0) (type default)))",

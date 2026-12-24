@@ -15,6 +15,16 @@ pub(super) struct SheetHits<'a> {
     pub(super) marks: &'a [Mark],
 }
 
+impl SheetHits<'_> {
+    /// The boxes of the items at a point, without the reach of the pointer
+    pub(super) fn under(&self, at: Pt) -> Vec<Rect> {
+        let items = self.scene.drawing.items();
+        let near = self.scene.index.near(point(at), 0.0).into_iter();
+        let under = near.map(|i| &items[i]).filter(|i| i.touches(at, 0));
+        under.map(|i| i.rect).collect()
+    }
+}
+
 impl HitTest for SheetHits<'_> {
     fn hit(&self, at: Pt, reach: i64) -> Option<Hit> {
         // Without the reach, and without its edge: a mark touches the pin or the wire it is about, which must stay free

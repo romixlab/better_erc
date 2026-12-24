@@ -21,7 +21,7 @@ Missing: marks for other rules of a net class with the same name, such as anothe
   along them. So the kinds differ without their colours.
 - What is gone is drawn faint from the older drawing at its old place.
 - The hover says what changed: `Value: 10k to 12k`, `Pin 2: /SDA to /SCL`. It works on gone things too, and on
-  the texts of a part.
+  the texts of a part. On an item it names only the changes at that item, not those of one close to it.
 - The tree says how many changes a sheet has, and its hover names each. The switch does not change the tree.
 - A move alone is not marked and not counted. A reviewer asks whether the circuit is another one, and a sheet that was only tidied would
   hide the one real change among its marks. This holds for a part or a label that moved, also to another sheet, for a wire laid another way,

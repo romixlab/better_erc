@@ -129,8 +129,10 @@ impl Canvas {
                 .map(|p| super::shapes::place(sight.to_world(p)));
             let reach = events::reach(&sight);
             let hit = at.and_then(|at| on.hit(at, reach));
+            let under = at.map(|at| on.under(at)).unwrap_or_default();
             let changed = changed.iter().zip(at);
-            let changed: Vec<&Change> = changed.flat_map(|(c, at)| c.at(at, reach)).collect();
+            let changed = changed.flat_map(|(c, at)| c.at((at, reach), &under));
+            let changed: Vec<&Change> = changed.collect();
             let why = hit
                 .as_ref()
                 .and_then(|h| super::layers::reason(session, scope, &h.items));
