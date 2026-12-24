@@ -199,8 +199,8 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Short3, "short-3_branches"),
             [
-                "SHORT-3:net /VCORE_SEL|net /VOUT_A|net /VOUT_B|part R1|part R2",
                 "SHORT-3:net /BOOT|net GND|part JP1|part SW2",
+                "SHORT-3:net /VCORE_SEL|net /VOUT_A|net /VOUT_B|part R1|part R2",
             ]
         );
     }
