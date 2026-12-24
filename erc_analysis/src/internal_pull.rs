@@ -131,6 +131,23 @@ static TABLE: &[Row] = &[
             "SLLSE96F p. 15 and 16, internal pull-ups of the DDC lines",
         ),
     },
+    Row {
+        parts: &["TPD12S016"],
+        pin: PinMatch::Exact("HPD_B"),
+        // The table gives the typical value only
+        pull: unsized_pull(
+            PullDirection::Down,
+            "SLLSE96F p. 8, internal pull-down of HPD_B, 11 kohm typical",
+        ),
+    },
+    Row {
+        parts: &["RP2350"],
+        pin: PinMatch::Prefix("SW"),
+        pull: unsized_pull(
+            PullDirection::Up,
+            "RP-008373-DS-4 p. 1335, SWCLK and SWDIO are pulled up from reset",
+        ),
+    },
 ];
 
 /// The permanent internal pull of `pin` on a part in the table, if any
