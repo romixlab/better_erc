@@ -1,24 +1,265 @@
-//! Parts without power in the shown power state (VIEW-14).
+//! Parts without power in the shown power state (VIEW-14): grey when off, in a dotted frame when berc cannot tell.
 
-use super::{Overlay, Showing};
+use super::{AROUND, Overlay, Showing, rounded};
+use crate::session::Query;
+use crate::views::sheets::inks::paint;
 use crate::views::sheets::scene::SheetScene;
-
-use paint_list::Item;
+use crate::views::sheets::shapes::{LINE, boxed};
+use better_erc::analysis::power_states::EVERYTHING_ON;
+use better_erc::analysis::scene::ItemKind;
+use better_erc::workspace::query::{SheetItem, Supply};
+use better_erc::workspace::{ItemRef, Selection};
+use paint_list::kurbo::{BezPath, Shape};
+use paint_list::{Item, Stroke};
+use std::collections::BTreeSet;
+use std::sync::Arc;
 
 pub(super) struct Power;
 
+/// How much of the paper's colour lies over a part without power: its texts can still be read
+const VEIL: f32 = 0.65;
+
+/// How far a box's path may be from the box, nanometres; its lines are straight, so it is exact
+const TOLERANCE: f64 = 1.0;
+
+/// The parts that are not known to have power
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub(super) struct Unpowered {
+    off: BTreeSet<ItemRef>,
+    /// Parts for which berc cannot tell; the inspector says why
+    unknown: BTreeSet<ItemRef>,
+}
+
+/// The parts of the boards that are not known to have power in the chosen state
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+struct UnpoweredQuery;
+
+impl Query for UnpoweredQuery {
+    type Answer = Unpowered;
+
+    fn run(&self, on: &Selection) -> Unpowered {
+        let mut out = Unpowered::default();
+        for row in on.parts() {
+            let parts = match row.supply {
+                Some(Supply::Off { .. }) => &mut out.off,
+                Some(Supply::Unknown { .. }) => &mut out.unknown,
+                // A part on no rail has no supply to lose
+                Some(Supply::On) | None => continue,
+            };
+            parts.insert(row.part.item);
+        }
+        out
+    }
+}
+
+/// What the layer shows
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(super) enum Shown {
+    /// Everything is on, or the first answer is on its way
+    Nothing,
+    Parts(Arc<Unpowered>),
+    /// The query failed: it is known of no part whether it has power
+    NoAnswer,
+}
+
 impl Overlay for Power {
     const NAME: &'static str = "power";
-    /// The chosen power state; `None` is everything on
-    type Key = Option<String>;
+    type Key = Shown;
 
-    fn key(on: &Showing<'_>) -> Self::Key {
-        let project = on.scope.project()?;
-        on.session.workspace().power_state(project)
+    fn key(on: &Showing<'_>) -> Shown {
+        let project = &on.scene.drawing.sheet.item.project;
+        let state = on.session.workspace().power_state(project);
+        if state.is_none_or(|s| s == EVERYTHING_ON) {
+            return Shown::Nothing;
+        }
+        let reply = on.session.ask(on.scope, &UnpoweredQuery);
+        match (reply.error, reply.value) {
+            (Some(_), _) => Shown::NoAnswer,
+            (None, Some(parts)) => Shown::Parts(parts),
+            (None, None) => Shown::Nothing,
+        }
     }
 
-    /// No part is greyed so far.
-    fn build(_key: &Self::Key, _scene: &SheetScene) -> Vec<Item> {
-        Vec::new()
+    fn build(shown: &Shown, scene: &SheetScene) -> Vec<Item> {
+        let (off, unknown) = match shown {
+            Shown::Nothing => return Vec::new(),
+            Shown::Parts(parts) => (
+                symbols(scene, |i| parts.off.contains(i)),
+                symbols(scene, |i| parts.unknown.contains(i)),
+            ),
+            Shown::NoAnswer => (BTreeSet::new(), symbols(scene, |_| true)),
+        };
+        let mut items = Vec::new();
+        items.extend(veil(scene, &off));
+        items.extend(unknown.iter().filter_map(|s| dotted(scene, *s)));
+        items
+    }
+}
+
+/// The symbols of the parts that `is_meant` picks, by their place in the drawing: every unit of a part on the sheet
+fn symbols(scene: &SheetScene, is_meant: impl Fn(&ItemRef) -> bool) -> BTreeSet<usize> {
+    let items = scene.drawing.items().iter();
+    // These two stand for the part, the pins and their texts for a pin
+    let of_part = items.filter(|i| matches!(i.kind, ItemKind::Body | ItemKind::Field));
+    let meant = of_part.filter(|i| i.items.iter().any(&is_meant));
+    meant.filter_map(|i| i.symbol).collect()
+}
+
+/// The paper's colour over all that is drawn of these symbols; `None` without any. It is one path, so that what lies
+/// in two boxes, as a pin's name in the body, is not covered twice.
+fn veil(scene: &SheetScene, symbols: &BTreeSet<usize>) -> Option<Item> {
+    let items = scene.drawing.items().iter();
+    let covered = items.filter(|i| i.symbol.is_some_and(|s| symbols.contains(&s)));
+    let mut path = BezPath::new();
+    for item in covered {
+        // The box of a pin is a line without a width
+        let around = boxed(item.rect).inflate(LINE as f64, LINE as f64);
+        path.extend(around.path_elements(TOLERANCE));
+    }
+    let colour = paint(scene.inks.paper.gamma_multiply(VEIL));
+    (!symbols.is_empty()).then(|| Item::fill(path, colour))
+}
+
+/// A dotted frame around the body of a symbol, or around its fields when it has none
+fn dotted(scene: &SheetScene, symbol: usize) -> Option<Item> {
+    let of_symbol = || {
+        let items = scene.drawing.items().iter();
+        items.filter(move |i| i.symbol == Some(symbol))
+    };
+    let boxes = |kind: ItemKind| {
+        let of_kind = of_symbol().filter(move |i: &&SheetItem| i.kind == kind);
+        of_kind.map(|i| boxed(i.rect)).reduce(|a, b| a.union(b))
+    };
+    let frame = boxes(ItemKind::Body).or_else(|| boxes(ItemKind::Field))?;
+    let line = Stroke::new(AROUND / 2.0).dashed([1.0, 2.0]);
+    let around = rounded(frame.inflate(AROUND, AROUND));
+    Some(Item::stroke(around, line, paint(scene.inks.quiet)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::views::sheets::support::{PARTS, scene};
+    use better_erc::workspace::query::SwitchOff;
+    use better_erc::workspace::{OpenSpec, Scope, Workspace, WorkspaceOptions};
+    use paint_list::Op;
+    use std::path::Path;
+    use std::time::Duration;
+
+    /// Only a hang takes this long
+    const HANG: Duration = Duration::from_secs(120);
+
+    /// The MCU on the root sheet switches +3V3_SENS, which supplies some of the parts on the sheet `Sensors`
+    const SENSORS: &str = "i2c-11_sensors_on_second_sheet/i2c-11_sensors_on_second_sheet";
+
+    /// The answer for the sensors design in the state that takes away +3V3_SENS and the fewest other rails
+    fn without_sensors() -> Unpowered {
+        let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
+        let (workspace, _events) = Workspace::new(WorkspaceOptions {
+            watch: false,
+            ..WorkspaceOptions::default()
+        });
+        let path = sources.join(format!("{SENSORS}.kicad_sch"));
+        let project = workspace.open(OpenSpec::new(path));
+        assert!(workspace.wait_idle(HANG), "a load hangs");
+        let graphs = workspace.select(&Scope::default()).power();
+        let mut rails = graphs.iter().flat_map(|g| &g.rails);
+        let rail = rails.find(|r| r.net.name == "+3V3_SENS").unwrap();
+        let SwitchOff::Possible { states } = &rail.switch_off else {
+            panic!("{:?}", rail.switch_off);
+        };
+        workspace
+            .set_power_state(&project, Some(&states[0]))
+            .unwrap();
+        UnpoweredQuery.run(&workspace.select(&Scope::default()))
+    }
+
+    fn body<'a>(scene: &'a SheetScene, name: &str) -> &'a SheetItem {
+        let mut items = scene.drawing.items().iter();
+        let found = items.find(|i| i.kind == ItemKind::Body && i.name == name);
+        found.unwrap_or_else(|| panic!("no body of {name}"))
+    }
+
+    /// The parts of the sheet whose body the layer covers, sorted
+    fn covered(layer: &[Item], scene: &SheetScene) -> Vec<String> {
+        let is_covered = |item: &SheetItem| {
+            let at = boxed(item.rect).center();
+            layer.iter().any(|i| match i.op() {
+                Op::Fill { path, .. } => path.contains(at),
+                _ => false,
+            })
+        };
+        let items = scene.drawing.items().iter();
+        let bodies = items.filter(|i| i.kind == ItemKind::Body && is_covered(i));
+        let mut names: Vec<String> = bodies.map(|i| i.name.clone()).collect();
+        names.sort();
+        names
+    }
+
+    #[test]
+    fn a_state_greys_the_parts_of_the_rail_it_takes_away_and_no_others() {
+        let shown = Shown::Parts(Arc::new(without_sensors()));
+        let sensors = scene(SENSORS, "Sensors", egui::Theme::Dark);
+        let layer = Power::build(&shown, &sensors);
+        // R1, R2 and U7 are on +3V3, which stays on
+        assert_eq!(covered(&layer, &sensors), ["R3", "R4", "U4", "U5", "U6"]);
+        let root = scene(SENSORS, "i2c-11_sensors_on_second_sheet", egui::Theme::Dark);
+        assert_eq!(covered(&Power::build(&shown, &root), &root), [""; 0]);
+    }
+
+    #[test]
+    fn a_grey_part_is_covered_with_its_pins_and_fields() {
+        let scene = scene(PARTS, PARTS, egui::Theme::Dark);
+        let part = body(&scene, "R501");
+        let parts = Unpowered {
+            off: part.items.iter().cloned().collect(),
+            unknown: BTreeSet::new(),
+        };
+        let layer = Power::build(&Shown::Parts(Arc::new(parts)), &scene);
+        let [veil] = layer.as_slice() else {
+            panic!("{layer:?}");
+        };
+        let items = scene.drawing.items().iter();
+        for item in items.filter(|i| i.symbol == part.symbol) {
+            let rect = boxed(item.rect);
+            let all = veil.bounds().union(rect);
+            assert_eq!(all, veil.bounds(), "{:?} {}", item.kind, item.name);
+        }
+        assert_eq!(covered(&layer, &scene), ["R501"]);
+    }
+
+    #[test]
+    fn a_part_in_doubt_has_a_frame_and_is_not_grey() {
+        let scene = scene(PARTS, PARTS, egui::Theme::Dark);
+        let part = body(&scene, "R501");
+        let parts = Unpowered {
+            off: BTreeSet::new(),
+            unknown: part.items.iter().cloned().collect(),
+        };
+        let layer = Power::build(&Shown::Parts(Arc::new(parts)), &scene);
+        let [frame] = layer.as_slice() else {
+            panic!("{layer:?}");
+        };
+        assert!(matches!(frame.op(), Op::Stroke { stroke, .. } if !stroke.dashes.is_empty()));
+        assert!(frame.bounds().contains(boxed(part.rect).center()));
+        assert_eq!(covered(&layer, &scene), [""; 0]);
+    }
+
+    #[test]
+    fn a_failed_query_leaves_every_part_in_doubt() {
+        let scene = scene(PARTS, PARTS, egui::Theme::Dark);
+        let layer = Power::build(&Shown::NoAnswer, &scene);
+        let items = scene.drawing.items().iter();
+        let of_parts = items.filter(|i| i.kind == ItemKind::Body && !i.items.is_empty());
+        assert_eq!(layer.len(), of_parts.count());
+        assert_eq!(covered(&layer, &scene), [""; 0]);
+    }
+
+    #[test]
+    fn with_everything_on_the_layer_is_empty() {
+        let scene = scene(PARTS, PARTS, egui::Theme::Dark);
+        assert!(Power::build(&Shown::Nothing, &scene).is_empty());
+        let all_on = Shown::Parts(Arc::default());
+        assert!(Power::build(&all_on, &scene).is_empty());
     }
 }
