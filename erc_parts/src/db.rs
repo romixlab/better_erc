@@ -928,6 +928,90 @@ mod tests {
     use std::collections::BTreeSet;
     use std::path::Path;
 
+    /// The texts a part of the test schematics could be looked up by: every property value and every symbol name
+    fn schematic_numbers() -> BTreeSet<String> {
+        fn walk(dir: &Path, out: &mut BTreeSet<String>) {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    walk(&path, out);
+                } else if path.extension().is_some_and(|e| e == "kicad_sch") {
+                    let text = std::fs::read_to_string(&path).unwrap();
+                    let quoted = |rest: &str, n: usize| rest.split('"').nth(n).map(str::to_owned);
+                    out.extend(
+                        text.split("(property ")
+                            .skip(1)
+                            .filter_map(|r| quoted(r, 3)),
+                    );
+                    let ids = text.split("(lib_id ").skip(1).filter_map(|r| quoted(r, 1));
+                    out.extend(ids.filter_map(|id| Some(id.split_once(':')?.1.to_owned())));
+                }
+            }
+        }
+        let mut out = BTreeSet::new();
+        let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
+        walk(&sources, &mut out);
+        // Descriptions and links are no part numbers
+        out.retain(|t| !t.contains(char::is_whitespace) && !t.contains("://"));
+        out
+    }
+
+    #[test]
+    fn the_prefix_rejects_only_what_the_whole_pattern_rejects() {
+        let patterns: Vec<_> = builtin().0.iter().flat_map(Entry::all_patterns).collect();
+        let mut numbers = schematic_numbers();
+        assert!(numbers.len() > 1000 && patterns.len() > 100);
+        let odd = [
+            "", "*", "?", "***", "[AB]", "Ω", "µ", "é*", "ß", "TLV", "tlv702é",
+        ];
+        numbers.extend(odd.map(str::to_owned));
+        let numbers: Vec<String> = numbers.into_iter().collect();
+        let same = |p: &pattern::Pattern, number: &str| {
+            let (short, full) = (p.matches(number), p.matches_in_full(number));
+            assert_eq!(short, full, "{} on {number:?}", p.text);
+            full
+        };
+        let found: usize = std::thread::scope(|s| {
+            let parts = patterns.chunks(patterns.len().div_ceil(3));
+            let threads: Vec<_> = parts
+                .map(|part| {
+                    let numbers = &numbers;
+                    s.spawn(move || {
+                        let on =
+                            |p: &&pattern::Pattern| numbers.iter().filter(|n| same(p, n)).count();
+                        part.iter().map(on).sum::<usize>()
+                    })
+                })
+                .collect();
+            threads.into_iter().map(|t| t.join().unwrap()).sum()
+        });
+        assert!(found > 0);
+        // Numbers made from the patterns, each on its own pattern and those beside it in the files
+        for (i, p) in patterns.iter().enumerate() {
+            let prefix: String = p.text.chars().take(p.literal).collect();
+            let less: String = p.text.chars().take(p.literal - 1).collect();
+            let filled = p.text.replace(['*', '?'], "7");
+            let made = [
+                p.text.clone(),
+                p.text.to_lowercase(),
+                format!("{prefix}{prefix}"),
+                format!("{less}{prefix}"),
+                format!("{prefix}é{prefix}"),
+                format!("{less}Ω"),
+                format!(" {prefix}"),
+                filled.to_lowercase(),
+                filled,
+                prefix,
+                less,
+            ];
+            for q in &patterns[i.saturating_sub(20)..(i + 20).min(patterns.len())] {
+                for number in &made {
+                    same(q, number);
+                }
+            }
+        }
+    }
+
     fn entry(name: &str, pattern: &str) -> Entry {
         let text = format!("[[part]]\nname = \"{name}\"\nmatch = [\"{pattern}\"]\n");
         let mut errors = Vec::new();
