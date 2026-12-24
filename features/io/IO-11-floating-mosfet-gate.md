@@ -8,3 +8,4 @@ code:
 ---
 
 A gate that a resistor holds at the on level is a suggestion: the switch is on by default.
+The source of a P-channel switch in a signal line sits at the rails of the line's pull-ups at most.
