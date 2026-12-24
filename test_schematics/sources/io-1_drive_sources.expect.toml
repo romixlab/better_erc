@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board io-1_drive_sources"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

@@ -18,7 +18,7 @@
 
 **Example.** A power sheet that produces `+3V3` and a sensor sheet copied from an older board that uses `3V3`: the sensor's VDD and its decoupling cap sit on a net with no source, the sensor is dead, and ERC is clean because the `3V3` power symbol counts as a driver.
 
-**How to check.** Normalise every net name, group, and report groups with more than one original name; rails get the extra rule that a voltage must match (`+3V3` and `3V3A` are not the same).
+**How to check.** Normalise every net name, group, and report groups with more than one original name; rails get the extra rule that a voltage must match (`+3V3` and `3V3A` are not the same). A net that ends in the word `FB` is a regulator's feedback node: `3V3_FB` beside the rail `+3V3_F_B` is no misspelling.
 
 **Fix.** Pick one name and rename the others; for power, use one set of power symbols across the project.
 

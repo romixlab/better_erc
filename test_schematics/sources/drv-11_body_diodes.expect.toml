@@ -9,6 +9,30 @@ check = "BOM-14"
 subjects = ["board drv-11_body_diodes"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q10", "part Q4", "part Q5", "part Q6", "part Q7", "part Q9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2", "part Q3", "part Q8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 

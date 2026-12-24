@@ -115,11 +115,7 @@ subjects = ["net /D2", "pin R6.1"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /E0", "pin R8.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /E1", "pin R8.2"]
+subjects = ["net /E0", "net /E1", "pin R8.1", "pin R8.2"]
 
 [[finding]]
 check = "WIRE-1"

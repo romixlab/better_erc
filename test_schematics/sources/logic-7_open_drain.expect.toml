@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board logic-7_open_drain"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
 check = "DBG-16"
 subjects = ["part D1"]
 

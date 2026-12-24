@@ -5,16 +5,28 @@ check = "BOM-14"
 subjects = ["board rail-9_usb_ports"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_A"]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_B"]
+check = "BOM-14"
+subjects = ["part J1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_C"]
+check = "BOM-14"
+subjects = ["part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
 
 [[finding]]
 check = "DBG-4"
@@ -22,19 +34,11 @@ subjects = ["net +3V3_D"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_E"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net +5V"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +5V_E"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_M"]
+subjects = ["net +5V_E", "net +5V_M"]
 
 [[finding]]
 check = "DBG-4"

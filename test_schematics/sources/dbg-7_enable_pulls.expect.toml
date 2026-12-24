@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board dbg-7_enable_pulls"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U7"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R4", "part R5", "part R6", "part R7"]
 
@@ -15,22 +31,6 @@ subjects = ["net +5V"]
 [[finding]]
 check = "DBG-3"
 subjects = ["part U5"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V2"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V8"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +2V5"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +2V8"]
 
 [[finding]]
 check = "DBG-4"

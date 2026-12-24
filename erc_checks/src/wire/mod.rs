@@ -24,3 +24,20 @@ mod wire_9;
 
 pub(crate) use wire_8::undecided_pins;
 pub(crate) use wire_14::inverted_output;
+
+/// Whether a pin's name says that nothing connects inside: `NC`, `N.C.`, `DNC`, `NC3`. On a switch or relay, which has
+/// a `COM` or `NO` pin too, `NC` is the closed contact.
+pub(crate) fn names_no_connect(b: &erc_model::Board, pin: erc_model::PinId) -> bool {
+    let stem = |name: &str| {
+        let name = name.to_uppercase().replace('.', "");
+        name.trim_end_matches(|c: char| c.is_ascii_digit())
+            .to_owned()
+    };
+    let p = b.pin(pin);
+    matches!(stem(&p.name).as_str(), "NC" | "DNC")
+        && !b
+            .part(p.part)
+            .pins
+            .iter()
+            .any(|q| matches!(stem(&b.pin(*q).name).as_str(), "COM" | "NO"))
+}

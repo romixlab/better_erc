@@ -5,24 +5,24 @@ check = "BOM-14"
 subjects = ["board io-11_pulled_off"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q5", "part Q6", "part Q7", "part Q8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +1V8"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +VIO"]
 
 [[finding]]
 check = "DEC-1"
@@ -83,11 +83,7 @@ subjects = ["net /SIG_B", "pin Q6.3"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /SIG_C", "pin Q7.3"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /SRC_C", "pin Q7.2"]
+subjects = ["net /SIG_C", "net /SRC_C", "pin Q7.2", "pin Q7.3"]
 
 [[finding]]
 check = "WIRE-1"

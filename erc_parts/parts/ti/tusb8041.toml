@@ -18,6 +18,12 @@ operating_max = { volts = 3.6 }
 doc = "SLLSEE4E section 7.1 p. 9, section 7.3 p. 9"
 
 [[part.pin]]
+names = ["USB_VBUS"]
+abs_max = { volts = 1.4 }
+operating_max = { volts = 1.155 }
+doc = "SLLSEE4E section 7.1 p. 9, section 7.3 p. 9"
+
+[[part.pin]]
 names = ["GRSTz", "GRST"]
 supply = "VDD33"
 vih = { volts = 2.0 }
@@ -51,3 +57,75 @@ vil = { volts = 0.8 }
 pull = { side = "down", doc = "SLLSEE4E section 6 p. 7" }
 strap = { sets = { host_config = "high" } }
 doc = "SLLSEE4E section 7.5 p. 10, the interface is on with both lines high at reset section 8.4.1 p. 15"
+
+[[part.pin]]
+names = ["PWRCTL1/BATEN1", "PWRCTL2/BATEN2", "PWRCTL3/BATEN3", "PWRCTL4/BATEN4"]
+supply = "VDD33"
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+pull = { side = "down", doc = "SLLSEE4E section 6 p. 5 and 6" }
+strap = {}
+doc = "SLLSEE4E section 7.5 p. 10, section 6 p. 5 and 6"
+
+[[part.pin]]
+names = ["OVERCUR1z", "OVERCUR2z", "OVERCUR3z", "OVERCUR4z"]
+supply = "VDD33"
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+pull = { side = "up", doc = "SLLSEE4E section 6 p. 5 to 7" }
+when_open = "allowed"
+doc = "SLLSEE4E section 7.5 p. 10, section 6 p. 5 to 7"
+
+[[part.pin]]
+names = ["FULLPWRMGMTz/SMBA1/SS_UP", "FULLPWRMGMTz"]
+supply = "VDD33"
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+pull = { side = "down", doc = "SLLSEE4E section 6 p. 7" }
+strap = {}
+doc = "SLLSEE4E section 7.5 p. 10, section 6 p. 7"
+
+[[part.pin]]
+names = ["PWRCTL_POL"]
+supply = "VDD33"
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+pull = { side = "up", doc = "SLLSEE4E section 6 p. 7" }
+strap = {}
+doc = "SLLSEE4E section 7.5 p. 10, section 6 p. 7"
+
+[[part.pin]]
+names = ["GANGED/SMBA2/HS_UP", "GANGED"]
+supply = "VDD33"
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+pull = { side = "down", doc = "SLLSEE4E section 6 p. 8" }
+strap = {}
+doc = "SLLSEE4E section 7.5 p. 10, section 6 p. 8"
+
+[[part.pin]]
+names = ["AUTOENz/HS_SUSPEND", "AUTOENz"]
+supply = "VDD33"
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+pull = { side = "up", doc = "SLLSEE4E section 6 p. 8" }
+strap = {}
+doc = "SLLSEE4E section 7.5 p. 10, section 6 p. 8"
+
+[[part.required]]
+pins = ["USB_R1"]
+kind = "resistor"
+to = "ground"
+value = { min = 9434.0, typ = 9530.0, max = 9626.0, doc = "SLLSEE4E section 6 p. 5, 1 %" }
+doc = "SLLSEE4E section 6 p. 5"
+
+[part.usb_hub]
+upstream = ["USB_DP_UP", "USB_DM_UP"]
+ports = [
+    ["USB_DP_DN1", "USB_DM_DN1"],
+    ["USB_DP_DN2", "USB_DM_DN2"],
+    ["USB_DP_DN3", "USB_DM_DN3"],
+    ["USB_DP_DN4", "USB_DM_DN4"],
+]
+vbus_detect = "USB_VBUS"
+doc = "SLLSEE4E section 6 p. 5 and 6"

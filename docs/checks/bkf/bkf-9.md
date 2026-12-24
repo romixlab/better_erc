@@ -78,6 +78,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:e56d3c3c260cd4d9
 ```
 
-BKF-9 also fires on the test schematics of other checks: `conn-9_two_way_on_logic`, `drv-19_gate_resistor`, `lib-7_hidden_reset_function`, `ser-4_lvds_termination`.
+BKF-9 also fires on the test schematics of other checks: `conn-9_two_way_on_logic`, `drv-19_gate_resistor`, `hs-13_source_side`, `io-10_internal_pulls`, `lib-7_hidden_reset_function`, `ser-4_lvds_termination`.
 
 <!-- berc:generated-end -->

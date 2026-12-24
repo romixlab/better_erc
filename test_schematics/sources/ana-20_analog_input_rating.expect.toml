@@ -40,6 +40,22 @@ check = "BOM-14"
 subjects = ["board ana-20_analog_input_rating"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R10", "part R11", "part R2", "part R4", "part R5", "part R8", "part R9"]
 confidence = "estimate"

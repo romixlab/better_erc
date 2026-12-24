@@ -163,7 +163,7 @@ Of the 651 checks in the catalogue, better_erc runs 631. By status: 411 done, 22
 - <a id="dec-5" class="berc-done"></a>🛑 `DEC-5` Datasheet filter or bypass capacitor missing or off value ≈ GND-5 · impl: mid (NET-7) · [📖](checks/dec/dec-5.md) <!-- 21 Oct 2026 -->
 - <a id="dec-6" class="berc-in-progress"></a>⚠️ `DEC-6` Bulk capacitance on a rail below what it needs · impl: mid (RPT-1, NET-5, CFG-2) · [📖](checks/dec/dec-6.md) <!-- 21 Oct 2026 -->
 - <a id="dec-7" class="berc-done"></a>⚠️ `DEC-7` Fewer decoupling capacitors than power pins · impl: easy (NET-5) · [📖](checks/dec/dec-7.md) <!-- 21 Oct 2026 -->
-- <a id="dec-8" class="berc-done"></a>⚠️ `DEC-8` Decoupling only on the source side of a filter or resistor · impl: easy (NET-5) · [📖](checks/dec/dec-8.md) <!-- 21 Oct 2026 -->
+- <a id="dec-8" class="berc-done"></a>⚠️ `DEC-8` Decoupling only on the source side of a filter or resistor ≈ DEC-1 · impl: easy (NET-5) · [📖](checks/dec/dec-8.md) <!-- 21 Oct 2026 -->
 - <a id="dec-9" class="berc-done"></a>⚠️ `DEC-9` Ferrite bead in series with a high-current rail · impl: mid (CFG-2, RPT-2) · [📖](checks/dec/dec-9.md) <!-- 21 Oct 2026 -->
 - <a id="dec-10" class="berc-done"></a>🛑 `DEC-10` Bypass capacitor on the IC's power pin but not on the rail · impl: easy (netlist) · [📖](checks/dec/dec-10.md) <!-- 21 Oct 2026 -->
 - <a id="dec-11" class="berc-done"></a>💡 `DEC-11` Parallel ceramic capacitors a decade apart · impl: easy (IMP-6, NET-5) · [📖](checks/dec/dec-11.md) <!-- 21 Oct 2026 -->

@@ -7,6 +7,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
 use erc_analysis::interface::{is_high_speed_lane, is_mipi_lane, usb_data};
 use erc_analysis::names::diff_half;
+use erc_model::class::ConnectorKind;
 use erc_model::{EcadPinType, NetId, PartClass, PinId};
 use std::collections::BTreeMap;
 
@@ -65,12 +66,20 @@ impl Check for Conn2 {
     }
 
     /// A connector pin on the same net as a logic pin of an MCU, SoC, FPGA or logic IC: nothing in series between
-    /// them. Rails, grounds and interfaces that cannot take a series part are left out.
+    /// them. Rails, grounds, interfaces that cannot take a series part and memory card sockets are left out: no
+    /// cable brings a fault to a card, and its clocked lines stand no 100 Ω (`CONN-1` asks for their ESD diodes).
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
         let mut by_net: BTreeMap<NetId, Vec<PinId>> = BTreeMap::new();
         for part in connectors(cx) {
+            if cx.classes().get(part)
+                == (PartClass::Connector {
+                    kind: Some(ConnectorKind::Card),
+                })
+            {
+                continue;
+            }
             for (pin, net) in contacts(cx, part) {
                 if !power.is_power_net(net) {
                     by_net.entry(net).or_default().push(pin);
@@ -115,6 +124,15 @@ mod tests {
                 "CONN-2:net /IO_C|pin J1.4|pin U1.5",
             ],
             "{found:?}"
+        );
+    }
+
+    #[test]
+    fn card_sockets_take_no_cable() {
+        // Right: J1 is a microSD socket; J2 is a header on the same MCU
+        assert_eq!(
+            crate::testing::fingerprints(&super::Conn2, "conn-2_card_socket"),
+            ["CONN-2:net /IO_A|pin J2.1|pin U1.4"]
         );
     }
 }

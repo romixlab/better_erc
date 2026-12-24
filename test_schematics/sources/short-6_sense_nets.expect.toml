@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board short-6_sense_nets"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1", "part U2"]
 
@@ -22,15 +30,12 @@ subjects = ["net /+5V_S"]
 
 [[finding]]
 check = "DEC-1"
-subjects = ["net +3V3"]
-
-[[finding]]
-check = "DEC-1"
 subjects = ["net /+5V_S"]
 
 [[finding]]
 check = "DEC-8"
 subjects = ["net +3V3", "part R4"]
+also = ["DEC-1"]
 
 [[finding]]
 check = "RAIL-1"

@@ -955,7 +955,9 @@ fn place_pin(
             Pt::new(pos.x, pos.y - PIN_TEXT_GAP)
         }
     };
-    if let Some(offset) = lib.name_offset.filter(|_| !p.name.is_empty()) {
+    // KiCad writes `~` for a pin without a name and draws nothing for it
+    let named = !p.name.is_empty() && p.name != "~";
+    if let Some(offset) = lib.name_offset.filter(|_| named) {
         pin.name_box = Some(if offset > 0 {
             // Inside the body, running away from the pin
             let start = Pt::new(root.x - ox * offset, root.y - oy * offset);
@@ -983,7 +985,7 @@ fn place_pin(
         });
     }
     if lib.numbers_shown && !p.number.is_empty() {
-        let name_above = lib.name_offset == Some(0) && !p.name.is_empty();
+        let name_above = lib.name_offset == Some(0) && named;
         pin.number_box = Some(if name_above {
             let pos = if vertical {
                 Pt::new(middle.x + PIN_TEXT_GAP, middle.y)

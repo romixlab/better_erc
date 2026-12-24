@@ -9,6 +9,22 @@ check = "BOM-14"
 subjects = ["board drv-4_charge_pump_gates"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q12", "part Q13", "part Q14", "part Q15", "part Q16", "part Q17", "part Q18", "part Q19", "part Q2", "part Q20", "part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q10", "part Q11", "part Q3", "part Q4", "part Q6", "part Q7", "part Q8", "part Q9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +12V"]
 

@@ -6,3 +6,5 @@ summary: Segment behind a translator, buffer or isolator without its own pull-up
 code:
   - erc_checks/src/i2c/i2c_18.rs
 ---
+
+Quiet on a segment whose lines a translator, buffer or device pulls up inside.

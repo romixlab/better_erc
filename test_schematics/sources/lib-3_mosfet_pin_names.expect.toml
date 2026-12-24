@@ -2,7 +2,23 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lib-3_mosfet_pin_names"]
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "LIB-3"

@@ -9,6 +9,14 @@ check = "BOM-14"
 subjects = ["board draw-36_port_section"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D2"]
+
+[[finding]]
 check = "DRAW-16"
 subjects = ["sheet /"]
 

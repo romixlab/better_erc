@@ -25,12 +25,16 @@ check = "BOM-14"
 subjects = ["board ana-8_input_beyond_supply"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +12V"]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +15V"]
+subjects = ["net +12V"]
 
 [[finding]]
 check = "DBG-4"

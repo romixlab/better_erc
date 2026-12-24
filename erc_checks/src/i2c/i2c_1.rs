@@ -1,6 +1,6 @@
 //! `I2C-1` No pull-ups on an I2C bus
 
-use super::{lines, names};
+use super::{MAX_INTERNAL_PULL_UP, held_inside, lines, names};
 use crate::meta::*;
 use crate::text::{and_list, designators};
 use crate::{Ctx, Finding};
@@ -19,13 +19,16 @@ static META: CheckMeta = CheckMeta {
     scope: Scope::Board,
     needs: &[Need::Graph, Need::PartClasses],
     overlaps: &[],
-    params: &[Param {
-        name: "pull_min",
-        default: 1000.0,
-        unit: "ohm",
-        doc: "the smallest resistor from a line to a net that is no rail named as a pull-up: a smaller one is in series",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: "pull_min",
+            default: 1000.0,
+            unit: "ohm",
+            doc: "the smallest resistor from a line to a net that is no rail named as a pull-up: a smaller one is in series",
+            choices: &[],
+        },
+        MAX_INTERNAL_PULL_UP,
+    ],
 };
 
 /// The fitted resistors from the nets of one line up to another net: to a rail, else to any net that is no ground
@@ -104,12 +107,15 @@ impl Check for I2c1 {
         &META
     }
 
-    /// A direct segment (buses joined by ties) none of whose buses has a pull-up pair
+    /// A direct segment (buses joined by ties) none of whose buses has a pull-up pair, fitted or inside a part
+    /// ([`held_inside`])
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let i2c = cx.i2c();
+        let max = cx.param(&META, MAX_INTERNAL_PULL_UP.name);
         i2c.direct_segments
             .iter()
             .filter(|s| s.iter().all(|i| i2c.buses[*i].pull_up.is_none()))
+            .filter(|s| !held_inside(cx, s, max))
             .map(|s| finding(cx, s))
             .collect()
     }
@@ -125,6 +131,15 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::I2c1, "i2c-1_no_pull_ups"),
             ["I2C-1:net /SCL1|net /SDA1"]
+        );
+    }
+
+    /// U1 is a TPD12S016, which pulls up the DDC lines of both its sides; nothing is known of the translator U4
+    #[test]
+    fn pulled_up_by_the_translator() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::I2c1, "i2c-18_internal_pull_ups"),
+            ["I2C-1:net /SCL_T|net /SDA_T"]
         );
     }
 

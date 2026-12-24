@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board io-16_sense_divider"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U2"]
 

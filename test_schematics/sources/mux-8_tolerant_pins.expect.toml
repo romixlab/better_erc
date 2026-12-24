@@ -9,6 +9,18 @@ check = "BOM-14"
 subjects = ["board mux-8_tolerant_pins"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R3", "part R4"]
 confidence = "estimate"

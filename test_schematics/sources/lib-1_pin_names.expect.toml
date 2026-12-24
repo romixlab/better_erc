@@ -5,70 +5,6 @@ check = "DBG-3"
 subjects = ["part U5", "part U6", "part U7"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U1-IN-Pad1)"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U1-OUT-Pad4)"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U2-IN-Pad1)"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U2-OUT-Pad4)"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U3-VDD-Pad1)"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U4-VDD-Pad1)"]
-
-[[finding]]
-check = "DBG-7"
-subjects = ["net unconnected-(U3-EN-Pad4)", "pin U3.4"]
-
-[[finding]]
-check = "DBG-7"
-subjects = ["net unconnected-(U4-en{slash}UVLO-Pad4)", "pin U4.4"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U1-IN-Pad1)"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U2-IN-Pad1)"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U3-VDD-Pad1)"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U4-VDD-Pad1)"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net unconnected-(U3-EN-Pad4)", "pin U3.4"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net unconnected-(U4-en{slash}UVLO-Pad4)", "pin U4.4"]
-
-[[finding]]
-check = "IO-15"
-subjects = ["net unconnected-(U1-PG-Pad3)", "pin U1.3"]
-
-[[finding]]
-check = "IO-15"
-subjects = ["net unconnected-(U2-PGOOD-Pad3)", "pin U2.3"]
-
-[[finding]]
 check = "LIB-1"
 subjects = ["part U1", "part U2"]
 
@@ -85,58 +21,6 @@ check = "LIB-15"
 subjects = ["part U6"]
 
 [[finding]]
-check = "NAME-7"
-subjects = ["board lib-1_pin_names"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U1-IN-Pad1)", "part U1"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U2-IN-Pad1)", "part U2"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U3-VDD-Pad1)", "part U3"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U4-VDD-Pad1)", "part U4"]
-
-[[finding]]
-check = "TEST-1"
-subjects = ["part U3", "pin U3.4"]
-
-[[finding]]
-check = "TEST-1"
-subjects = ["part U4", "pin U4.4"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U1-IN-Pad1)"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U1-OUT-Pad4)"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U2-IN-Pad1)"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U2-OUT-Pad4)"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U3-VDD-Pad1)"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U4-VDD-Pad1)"]
-
-[[finding]]
 check = "WIRE-8"
 subjects = ["part U1", "pin U1.1", "pin U1.2", "pin U1.3", "pin U1.4"]
 also = ["TEST-1"]
@@ -148,12 +32,12 @@ also = ["TEST-1"]
 
 [[finding]]
 check = "WIRE-8"
-subjects = ["part U3", "pin U3.1", "pin U3.2", "pin U3.3"]
+subjects = ["part U3", "pin U3.1", "pin U3.2", "pin U3.3", "pin U3.4"]
 also = ["TEST-1"]
 
 [[finding]]
 check = "WIRE-8"
-subjects = ["part U4", "pin U4.1", "pin U4.2", "pin U4.3"]
+subjects = ["part U4", "pin U4.1", "pin U4.2", "pin U4.3", "pin U4.4"]
 also = ["TEST-1"]
 
 [[finding]]

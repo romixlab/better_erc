@@ -48,4 +48,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: use a symbol with named pins in the package's order, or name them in the library
 ```
 
+LIB-3 also fires on the test schematics of other checks: `bom-9_order_codes`.
+
 <!-- berc:generated-end -->

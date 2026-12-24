@@ -5,6 +5,34 @@ check = "BOM-14"
 subjects = ["board rf-7_module_antenna"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part AE1", "part AE2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 

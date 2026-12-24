@@ -9,6 +9,30 @@ check = "BOM-14"
 subjects = ["board rail-19_unfiltered_analog_supply"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1", "part U2", "part U4"]
 
@@ -18,19 +42,11 @@ subjects = ["net +2V5_REF"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_A"]
+subjects = ["net +3V3", "net +3V3_A", "net +3V3_VDDA"]
 
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3_AN"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_VDDA"]
 
 [[finding]]
 check = "DBG-4"
@@ -47,15 +63,7 @@ confidence = "estimate"
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U1"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U4"]
+subjects = ["net +3V3", "part U1", "part U2", "part U4"]
 
 [[finding]]
 check = "DEC-7"
@@ -74,14 +82,6 @@ cause = "WIRE-1"
 check = "IO-1"
 subjects = ["net /AIN1", "pin U7.3"]
 cause = "WIRE-1"
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +3V3_A", "part U4"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +3V3", "net +3V3_VDDA", "part U2"]
 
 [[finding]]
 check = "NAME-13"

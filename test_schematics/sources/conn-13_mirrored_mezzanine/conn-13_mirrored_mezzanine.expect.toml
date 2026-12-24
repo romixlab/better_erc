@@ -17,6 +17,18 @@ check = "BOM-14"
 subjects = ["board mezz"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part P1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part P1"]
+
+[[finding]]
 check = "CONN-13"
 subjects = ["part J1"]
 
@@ -35,14 +47,6 @@ subjects = ["net mezz/SCL_S", "net mezz/SDA_S"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V"]
-
-[[finding]]
-check = "DEC-11"
-subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V", "part C1", "part fan/C1", "part mezz/C1"]
-
-[[finding]]
-check = "DEC-11"
-subjects = ["net +3V3 = +5V = /INT = mezz/GND = fan/+5V", "part C2", "part fan/C1", "part mezz/C2"]
 
 [[finding]]
 check = "IO-16"

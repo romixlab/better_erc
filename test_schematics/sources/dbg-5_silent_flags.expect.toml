@@ -5,6 +5,58 @@ check = "BOM-14"
 subjects = ["board dbg-5_silent_flags"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20", "part U21"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U22"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U23"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U24"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U25"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U26"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +5V"]
 
@@ -35,62 +87,6 @@ subjects = ["net +5V"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net /CELL"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT2"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT20"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT21"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT22"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT23"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT24"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT25"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT26"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT4"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT5"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT6"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT7"]
 
 [[finding]]
 check = "DBG-5"
@@ -215,10 +211,6 @@ subjects = ["net unconnected-(U8-~{PGOOD}-Pad5)", "pin U8.5"]
 [[finding]]
 check = "IO-15"
 subjects = ["net unconnected-(U9-~{FAULT}-Pad7)", "pin U9.7"]
-
-[[finding]]
-check = "LOGIC-7"
-subjects = ["net /OC21", "part U21"]
 
 [[finding]]
 check = "LOGIC-8"

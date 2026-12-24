@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80.89mm" height="34.35mm" viewBox="3331 3119 8089 3435" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#D0D0D0;text-anchor:middle}.b{fill:#ECECEC}.c{fill:#9A9A9A;text-anchor:middle}.d{fill:none;stroke:#E8C452;stroke-width:15.24}.e{fill:#ECECEC;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<g transform="scale(1.15 1)">
+<text x="0" y="64" class="a">+3V3</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="44" y="64" class="b">+3V3</text>
+<text x="0" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VDD</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="c">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">PA0</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+<g id="d">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">PA1</text>
+<text x="-110" y="-36" class="c">3</text>
+</g>
+</g>
+<g id="e">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">PA2</text>
+<text x="-110" y="-36" class="c">4</text>
+</g>
+</g>
+<g id="f">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">PA8/UCPD1_CC1</text>
+<text x="-110" y="-36" class="c">5</text>
+</g>
+</g>
+<g id="g">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">PA9/UCPD1_DBCC1</text>
+<text x="-110" y="-36" class="c">6</text>
+</g>
+</g>
+<g id="h">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">PB15/UCPD1_CC2</text>
+<text x="-110" y="-36" class="c">7</text>
+</g>
+</g>
+<g id="i">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">PD1/UCPD2_DBCC1</text>
+<text x="-110" y="-36" class="c">8</text>
+</g>
+</g>
+<g id="j">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VCCIO</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="k">
+<path class="d" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">IOB_1</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+</defs>
+<path class="d" d="M4572 6096h-254M9398 5334h-254M4572 6096h-254M9398 5334h-254"/>
+<use href="#a" x="4318" y="4064"/>
+<use href="#b" x="4572" y="4064"/>
+<use href="#c" x="4572" y="4318"/>
+<use href="#d" x="4572" y="4572"/>
+<use href="#e" x="4572" y="4826"/>
+<use href="#f" x="4572" y="5080"/>
+<use href="#g" x="4572" y="5334"/>
+<use href="#h" x="4572" y="5588"/>
+<use href="#i" x="4572" y="5842"/>
+<use href="#j" x="9398" y="4826"/>
+<use href="#k" x="9398" y="5080"/>
+<use href="#a" x="9144" y="4826"/>
+<use href="#b" x="4572" y="4064"/>
+<use href="#c" x="4572" y="4318"/>
+<use href="#d" x="4572" y="4572"/>
+<use href="#e" x="4572" y="4826"/>
+<use href="#f" x="4572" y="5080"/>
+<use href="#g" x="4572" y="5334"/>
+<use href="#h" x="4572" y="5588"/>
+<use href="#i" x="4572" y="5842"/>
+<use href="#j" x="9398" y="4826"/>
+<use href="#k" x="9398" y="5080"/>
+<g transform="scale(1.15 1)">
+<text x="3755" y="6160" class="a">GND</text>
+<text x="4020" y="6160" class="b">VSS</text>
+<text x="3865" y="6060" class="c">9</text>
+<text x="4603" y="5044" class="e">U1</text>
+<text x="4970" y="5244" class="a">STM32G0B1</text>
+<text x="8217" y="5398" class="b">GND</text>
+<text x="8062" y="5298" class="c">3</text>
+<text x="8799" y="5044" class="e">U2</text>
+<text x="9146" y="5244" class="a">ICE40UP5K</text>
+<text x="7951" y="5398" class="a">GND</text>
+<text x="3755" y="5617" textLength="1080" lengthAdjust="spacingAndGlyphs" class="e">CC_CROSSED</text>
+<text x="3755" y="5871" textLength="1080" lengthAdjust="spacingAndGlyphs" class="e">CC_CROSSED</text>
+<text x="3755" y="5363" class="e">CC_ONE</text>
+<text x="3755" y="4347" textLength="812" lengthAdjust="spacingAndGlyphs" class="e">TWO_PINS</text>
+<text x="3755" y="4601" textLength="812" lengthAdjust="spacingAndGlyphs" class="e">TWO_PINS</text>
+<text x="3755" y="5109" class="e">CC_ONE</text>
+<text x="3755" y="4855" class="e">LINK</text>
+<text x="7951" y="5109" class="e">LINK</text>
+<text x="3755" y="6160" class="a">GND</text>
+<text x="3755" y="4128" class="a">+3V3</text>
+<text x="4603" y="5044" class="e">U1</text>
+<text x="4970" y="5244" class="a">STM32G0B1</text>
+<text x="4020" y="6160" class="b">VSS</text>
+<text x="3865" y="6060" class="c">9</text>
+<text x="8799" y="5044" class="e">U2</text>
+<text x="9146" y="5244" class="a">ICE40UP5K</text>
+<text x="8217" y="5398" class="b">GND</text>
+<text x="8062" y="5298" class="c">3</text>
+<text x="7951" y="4890" class="a">+3V3</text>
+<text x="7951" y="5398" class="a">GND</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-5257" y="4382" class="b">GND</text>
+<text x="-5301" y="4282" class="c">1</text>
+<text x="-4594" y="9208" class="b">GND</text>
+<text x="-4638" y="9108" class="c">1</text>
+<text x="-5257" y="4382" class="b">GND</text>
+<text x="-5301" y="4282" class="c">1</text>
+<text x="-3490" y="4382" class="b">+3V3</text>
+<text x="-3534" y="4282" class="c">1</text>
+<text x="-4152" y="9208" class="b">+3V3</text>
+<text x="-4197" y="9108" class="c">1</text>
+<text x="-4594" y="9208" class="b">GND</text>
+<text x="-4638" y="9108" class="c">1</text>
+</g>
+</svg>

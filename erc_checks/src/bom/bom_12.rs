@@ -7,7 +7,9 @@ use crate::component::{
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::PartClass;
+use erc_analysis::passive_tech::{self, TechSource};
 use erc_analysis::value::{PartValue, format_si};
+use erc_model::passive::PassiveParam;
 use erc_model::{PartId, Provenance, Subject, Unit, Written};
 
 pub struct Bom12;
@@ -18,7 +20,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::PartsLock],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::PartsLock,
+    ],
     overlaps: &[],
     params: &[RATING_ROUNDING_MAX],
 };
@@ -46,13 +53,13 @@ impl Check for Bom12 {
                 PartClass::Inductor => ("inductance", Unit::Henry),
                 _ => continue,
             };
-            let cands = component::candidates(cx, p);
+            let cands = component::read_candidates(cx, p);
             if cands.is_empty() {
                 continue;
             }
             let reference = &cx.board().part(p).designator;
             let pv = cx.values().get(p);
-            let wants = Wants::of(cx, p, reference, pv, unit);
+            let wants = Wants::of(cx, p, reference, pv);
             let mut judged: Vec<Judged> = cands
                 .iter()
                 .map(|c| judge(c, &wants, reference, key, unit))
@@ -227,43 +234,49 @@ struct Wants {
 }
 
 impl Wants {
-    fn of(cx: &Ctx, p: PartId, reference: &str, pv: &PartValue, unit: Unit) -> Wants {
-        let value_src = pv.source.clone().unwrap_or(Provenance::Derived {
-            rule: "Value field".to_owned(),
+    /// Value, tolerance and dielectric as NET-24 reads them from the drawing; a rating keeps its text, as
+    /// [`component::states`] judges the precision it is written with
+    fn of(cx: &Ctx, p: PartId, reference: &str, pv: &PartValue) -> Wants {
+        let tech = cx.passive_tech().get(p);
+        let drawn = |param| tech.and_then(|t| t.all(param).find(|s| is_drawn(s.from)));
+        let value = tech.and_then(|t| {
+            let s = t
+                .all(t.kind.main_value())
+                .find(|s| s.from == TechSource::Value)?;
+            let number = s.value().number().filter(|v| *v > 0.0)?;
+            Some((number, pv.label(), s.fact.source.clone()))
         });
-        let value = match (pv.value, pv.unit) {
-            (Some(v), Some(u)) if u == unit && v > 0.0 => Some((v, pv.label(), value_src.clone())),
-            _ => None,
-        };
-        let from_value = |text: String, what: &str| Stated {
-            text,
-            from: format!("{} ({what})", pv.label()),
-            source: value_src.clone(),
-        };
-        let stated = |name: &str| component::stated(cx, p, name, None);
+        let nominal = value.as_ref().map(|(v, ..)| *v);
+        let tolerance = drawn(PassiveParam::Tolerance).and_then(|s| {
+            let percent = s.value().band()?.percent(nominal)?;
+            Some((
+                percent,
+                written_as(s, "Tolerance", format!("{percent}%"), pv),
+            ))
+        });
+        let dielectric = drawn(PassiveParam::Dielectric)
+            .filter(|_| !component::is_other_capacitor(cx, p))
+            .and_then(|s| {
+                Some(written_as(
+                    s,
+                    "Dielectric",
+                    s.value().word()?.to_owned(),
+                    pv,
+                ))
+            });
         let with_default =
             |name: &str| component::stated(cx, p, name, component::default_var(reference, name));
-        let tolerance = stated("Tolerance")
-            .and_then(|s| percent(&s.text).map(|t| (t, s)))
-            .or_else(|| {
-                pv.tolerance
-                    .map(|t| (t, from_value(format!("{t}%"), "tolerance")))
-            });
-        let dielectric = if unit == Unit::Farad {
-            stated("Dielectric")
-                .or_else(|| pv.dielectric.clone().map(|d| from_value(d, "dielectric")))
-                .or_else(|| with_default("Dielectric"))
-        } else {
-            None
-        };
         let rating = |name: &str, u: Unit| {
-            stated(name)
+            component::field(cx, p, name)
                 .and_then(|s| component::written(&s.text, u).map(|v| (v, s)))
                 .or_else(|| {
-                    pv.ratings
-                        .iter()
-                        .find(|q| q.unit == u)
-                        .map(|q| (*q, from_value(format_si(q.value, u), "rating")))
+                    let q = pv.ratings.iter().find(|q| q.unit == u)?;
+                    let s = Stated {
+                        text: format_si(q.value, u),
+                        from: format!("{} (rating)", pv.label()),
+                        source: pv.source.clone()?,
+                    };
+                    Some((*q, s))
                 })
                 .or_else(|| {
                     with_default(name).and_then(|s| component::written(&s.text, u).map(|v| (v, s)))
@@ -279,23 +292,26 @@ impl Wants {
     }
 }
 
-/// `1%`, `±5 %`, `+/-1%`, `0.1` read as percent, and the letters of order codes that mean the same on a resistor and a
-/// capacitor (`F`, `J`, `K`, `M`)
-pub(super) fn percent(text: &str) -> Option<f64> {
-    let text = text.trim();
-    match text {
-        "F" => return Some(1.0),
-        "J" => return Some(5.0),
-        "K" => return Some(10.0),
-        "M" => return Some(20.0),
-        _ => {}
+/// Whether a source is the drawing: a field, the value or the board's default, which the MPNs are held to
+fn is_drawn(from: TechSource) -> bool {
+    matches!(
+        from,
+        TechSource::Field | TechSource::Value | TechSource::BoardDefault
+    )
+}
+
+/// What the drawing states, with where a person finds it: the field, the value or the text variable of the default
+fn written_as(s: &passive_tech::Stated, field: &str, text: String, pv: &PartValue) -> Stated {
+    let from = match (s.from, &s.fact.note) {
+        (TechSource::Value, _) => format!("{} ({})", pv.label(), field.to_lowercase()),
+        (TechSource::BoardDefault, Some(var)) => var.clone(),
+        _ => field.to_owned(),
+    };
+    Stated {
+        text,
+        from,
+        source: s.fact.source.clone(),
     }
-    let t: String = text
-        .trim_start_matches("+/-")
-        .chars()
-        .filter(|c| !matches!(c, '±' | '%' | '+' | ' '))
-        .collect();
-    t.parse::<f64>().ok().filter(|v| v.is_finite() && *v >= 0.0)
 }
 
 fn judge<'c>(
@@ -366,19 +382,25 @@ inventory::submit!(Registered(&Bom12));
 
 #[cfg(test)]
 mod tests {
-    use super::percent;
+    use super::*;
+    use crate::testing::{report_with, with_lock};
 
+    // The snapshot lacks what these order codes say. Right: R1 is ±0.1 % as its field asks, C2 25 V as drawn. Wrong:
+    // R2 is ±1 % where its field asks ±0.1 %, C1 is 25 V and states 50 V. C3 is an electrolytic capacitor: the board's
+    // DEFAULT_C_DIELECTRIC is not asked of it.
     #[test]
-    fn percents() {
-        assert_eq!(percent("1%"), Some(1.0));
-        assert_eq!(percent("±5 %"), Some(5.0));
-        assert_eq!(percent("0.1"), Some(0.1));
-        assert_eq!(percent("+/-1%"), Some(1.0));
-        assert_eq!(percent("+/- 0.5 %"), Some(0.5));
-        assert_eq!(percent("-1%"), None);
-        assert_eq!(percent("J"), Some(5.0));
-        // ±0.1 % on a resistor, ±0.1 pF on a capacitor
-        assert_eq!(percent("B"), None);
-        assert_eq!(percent("tight"), None);
+    fn facts_from_the_order_code() {
+        let sch = "bom-12_order_codes";
+        let report = report_with(&Bom12, sch, &with_lock(sch));
+        let mut messages: Vec<&str> = report.findings.iter().map(|f| f.message.as_str()).collect();
+        messages.sort_unstable();
+        assert_eq!(
+            messages,
+            [
+                "C1: Voltage states 50 V, the lowest rating of its MPNs is 25 V (Mpn1 CL05A104KA5NNNC): write Voltage \
+                 25V",
+                "R2 Mpn1 RT0603FRE0710KL: ±1 %, Tolerance asks ±0.1 %",
+            ]
+        );
     }
 }

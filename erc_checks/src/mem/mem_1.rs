@@ -7,7 +7,8 @@ use crate::usb::connected;
 use crate::{Ctx, Finding};
 use erc_analysis::interface::{SdPin, sd_pins};
 use erc_analysis::value::format_si;
-use erc_model::Unit;
+use erc_model::{NetId, PartId, PinId, Unit};
+use std::collections::BTreeSet;
 
 pub struct Mem1;
 
@@ -37,6 +38,54 @@ static META: CheckMeta = CheckMeta {
     ],
 };
 
+/// What is wrong with one CMD or DAT line
+struct LineFault {
+    what: String,
+    /// Its pull-ups outside the window
+    pulls: Vec<PartId>,
+}
+
+/// The fault of a card's line: a socket's CMD or DAT0-DAT3 pin connected to nothing, no pull-up, or only pull-ups
+/// outside the `window` in ohms
+fn line_fault(cx: &Ctx, pin: PinId, socket: bool, window: (f64, f64)) -> Option<LineFault> {
+    let b = cx.board();
+    let (min, max) = window;
+    let Some(net) = connected(cx, pin) else {
+        let needed = sd_pins(&b.pin(pin).name)
+            .iter()
+            .any(|f| matches!(f, SdPin::Cmd) || matches!(f, SdPin::Dat(n) if *n < 4));
+        return (socket && needed).then(|| LineFault {
+            what: "is connected to nothing".to_owned(),
+            pulls: Vec::new(),
+        });
+    };
+    let ups = line_pulls(cx, net, true);
+    if ups.is_empty() {
+        return Some(LineFault {
+            what: format!("({}) has no pull-up", b.net(net).name),
+            pulls: Vec::new(),
+        });
+    }
+    let outside: Vec<String> = ups
+        .iter()
+        .filter_map(|u| {
+            let v = cx.values().get(u.part).value?;
+            (v < min || v > max)
+                .then(|| format!("{} {}", b.part(u.part).designator, format_si(v, Unit::Ohm)))
+        })
+        .collect();
+    (outside.len() == ups.len()).then(|| LineFault {
+        what: format!(
+            "({}) is pulled up by {}, outside {}..{}",
+            b.net(net).name,
+            and_list(&outside),
+            format_si(min, Unit::Ohm),
+            format_si(max, Unit::Ohm)
+        ),
+        pulls: ups.iter().map(|u| u.part).collect(),
+    })
+}
+
 impl Check for Mem1 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -44,9 +93,8 @@ impl Check for Mem1 {
 
     /// CMD and DAT pins of an SD socket or eMMC (by name) whose line (the net and one series resistor away) has no
     /// pull-up to a rail, or one outside the window. A socket's CMD and DAT0-DAT3 connected to nothing float too;
-    /// an eMMC's unused DAT4-DAT7 are left alone.
+    /// an eMMC's unused DAT4-DAT7 are left alone. One finding per socket or eMMC, naming its lines.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let b = cx.board();
         let (min, max) = (
             cx.param(&META, "min_pull_up"),
             cx.param(&META, "max_pull_up"),
@@ -57,61 +105,31 @@ impl Check for Mem1 {
             let lines = sd_pins_of(cx, part, &|f| {
                 f.iter().any(|f| matches!(f, SdPin::Cmd | SdPin::Dat(_)))
             });
+            let mut faults: Vec<(PinId, Option<NetId>, String)> = Vec::new();
+            let mut outside: BTreeSet<PartId> = BTreeSet::new();
             for pin in lines {
-                let name = &b.pin(pin).name;
-                let mut named = Vec::new();
-                let what = match connected(cx, pin) {
-                    None => {
-                        let low_dat = sd_pins(name).iter().any(|f| {
-                            matches!(f, SdPin::Cmd) || matches!(f, SdPin::Dat(n) if *n < 4)
-                        });
-                        if !socket || !low_dat {
-                            continue;
-                        }
-                        "is connected to nothing".to_string()
-                    }
-                    Some(net) => {
-                        let ups = line_pulls(cx, net, true);
-                        if ups.is_empty() {
-                            format!("({}) has no pull-up", b.net(net).name)
-                        } else {
-                            let outside: Vec<String> = ups
-                                .iter()
-                                .filter_map(|u| {
-                                    let v = cx.values().get(u.part).value?;
-                                    (v < min || v > max).then(|| {
-                                        format!(
-                                            "{} {}",
-                                            b.part(u.part).designator,
-                                            format_si(v, Unit::Ohm)
-                                        )
-                                    })
-                                })
-                                .collect();
-                            if outside.len() < ups.len() || outside.is_empty() {
-                                continue;
-                            }
-                            named = ups.iter().map(|u| u.part).collect();
-                            format!(
-                                "({}) is pulled up by {}, outside {}..{}",
-                                b.net(net).name,
-                                and_list(&outside),
-                                format_si(min, Unit::Ohm),
-                                format_si(max, Unit::Ohm)
-                            )
-                        }
-                    }
+                let Some(fault) = line_fault(cx, pin, socket, (min, max)) else {
+                    continue;
                 };
-                let mut f = cx.finding(&META).part(part).pin(pin).related_parts(named);
-                if let Some(net) = connected(cx, pin) {
-                    f = f.net(net);
-                }
-                out.push(
-                    f.message(format!(
-                        "{} {} {}: open-drain during identification and tri-stated between commands, it floats",
+                outside.extend(fault.pulls);
+                let what = format!("{} {}", pin_list(cx, &[pin]), fault.what);
+                faults.push((pin, connected(cx, pin), what));
+            }
+            if faults.is_empty() {
+                continue;
+            }
+            let what: Vec<&str> = faults.iter().map(|(_, _, what)| what.as_str()).collect();
+            out.push(
+                cx.finding(&META)
+                    .part(part)
+                    .pins(faults.iter().map(|(pin, _, _)| *pin))
+                    .nets(faults.iter().filter_map(|(_, net, _)| *net))
+                    .related_parts(outside)
+                    .message(format!(
+                        "{} {}: open-drain during identification and tri-stated between commands, {}",
                         if socket { "SD socket" } else { "eMMC" },
-                        pin_list(cx, &[pin]),
-                        what
+                        what.join("; "),
+                        if faults.len() == 1 { "it floats" } else { "they float" }
                     ))
                     .fact(
                         "window",
@@ -120,8 +138,7 @@ impl Check for Mem1 {
                     )
                     .fix("10 kΩ (up to 47 kΩ) from CMD and every DAT line to the card's VDD (SD) or VCCQ (eMMC), near the socket")
                     .build(),
-                );
-            }
+            );
         }
         out
     }
@@ -134,13 +151,12 @@ mod tests {
     #[test]
     fn lines_without_pull_ups() {
         let found = crate::testing::fingerprints(&super::Mem1, "mem-1_sd_pull_ups");
+        // J1: DAT1 without a pull-up, DAT3 with one outside the window, DAT2 connected to nothing
         assert_eq!(
             found,
             [
                 "MEM-1:net /EMMC_D0|part U3|pin U3.6",
-                "MEM-1:net /SD_D1|part J1|pin J1.8",
-                "MEM-1:net /SD_D3|part J1|pin J1.2",
-                "MEM-1:part J1|pin J1.1",
+                "MEM-1:net /SD_D1|net /SD_D3|part J1|pin J1.1|pin J1.2|pin J1.8",
             ],
             "{found:?}"
         );

@@ -7,6 +7,7 @@ code:
   - erc_parts/src/db.rs
   - erc_parts/src/db
   - erc_parts/parts
+  - erc_checks/src/pin_names.rs
 ---
 
 Missing: figures that depend on a condition, several thresholds of one pin, a lower operating limit per pin.

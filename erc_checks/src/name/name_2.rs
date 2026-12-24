@@ -20,13 +20,24 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+/// Whether a pair is written as its bus or part writes it, not in a style chosen for the project: the high and low
+/// line of CAN (`CAN_H`/`CAN_L`), and the two sense lines of a shunt (`CSP`/`CSN`). The rise and fall settings of a
+/// bus (`SCL_PU_H`/`SCL_PU_L`) end like the first and are no pair at all.
+fn own_notation(style: PairStyle, positive: &str) -> bool {
+    match style {
+        PairStyle::HighLow => true,
+        PairStyle::GluedPN => positive.to_uppercase().ends_with("CSP"),
+        _ => false,
+    }
+}
+
 impl Check for Name2 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
     /// Differential pairs among the signal nets in more than one style (one finding on the pairs outside the
-    /// most used style), and two halves without a partner that belong together but are written in two styles
+    /// most used style; [`own_notation`] is no style of the project), and two halves without a partner that belong together but are written in two styles
     /// (`USB_DP` with `USB_D-`)
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -36,7 +47,10 @@ impl Check for Name2 {
         let (pairs, lone) = pair_halves(&names);
         let mut out = Vec::new();
         let mut by_style: BTreeMap<PairStyle, Vec<(usize, usize)>> = BTreeMap::new();
-        for p in &pairs {
+        for p in pairs
+            .iter()
+            .filter(|p| !own_notation(p.style, names[p.pos]))
+        {
             by_style.entry(p.style).or_default().push((p.pos, p.neg));
         }
         if by_style.len() > 1 {
@@ -114,5 +128,21 @@ mod tests {
                 "NAME-2:net /USB_D-|net /USB_DP",
             ]
         );
+    }
+
+    #[test]
+    fn the_notation_of_a_bus_is_no_second_style() {
+        let sheet =
+            include_str!("../../../test_schematics/sources/name-2_diff_pair_styles.kicad_sch");
+        for (high, low) in [("CAN_H", "CAN_L"), ("CSP", "CSN")] {
+            let sheet = sheet
+                .replace("\"CAN+\"", &format!("\"{high}\""))
+                .replace("\"CAN-\"", &format!("\"{low}\""));
+            assert_eq!(
+                crate::testing::fingerprints_of(&super::Name2, &sheet),
+                ["NAME-2:net /USB_D-|net /USB_DP"],
+                "{high}"
+            );
+        }
     }
 }

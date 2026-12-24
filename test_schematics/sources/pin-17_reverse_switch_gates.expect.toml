@@ -2,31 +2,15 @@
 
 [[finding]]
 check = "BOM-14"
+subjects = ["board pin-17_reverse_switch_gates"]
+
+[[finding]]
+check = "BOM-14"
 subjects = ["part D1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J6"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
 
 [[finding]]
 check = "BOM-14"
@@ -34,67 +18,7 @@ subjects = ["part Q7"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U6"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V8_B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V8_E"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
 
 [[finding]]
 check = "DBG-4"
@@ -147,18 +71,6 @@ subjects = ["net +3V3_E2"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V_A"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_D"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_F"]
 
 [[finding]]
 check = "DEC-1"

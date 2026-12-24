@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board usb-19_receptacle_variant"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net /VBUS_1"]
 

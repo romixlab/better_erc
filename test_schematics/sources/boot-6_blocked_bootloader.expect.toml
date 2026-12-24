@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board boot-6_blocked_bootloader"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7"]
+
+[[finding]]
 check = "BOOT-6"
 subjects = ["part U1"]
 cause = "IO-13"

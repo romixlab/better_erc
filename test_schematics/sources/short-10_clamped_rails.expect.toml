@@ -2,7 +2,39 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board short-10_clamped_rails"]
+subjects = ["part D1", "part D7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D2", "part D8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-4"

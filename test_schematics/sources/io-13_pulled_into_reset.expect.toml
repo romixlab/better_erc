@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board io-13_pulled_into_reset"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U6", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
 check = "CLK-5"
 subjects = ["net /~{AUX_RST}", "pin U7.3"]
 

@@ -2,7 +2,27 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board rail-4_fixed_output"]
+subjects = ["part FB1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
 
 [[finding]]
 check = "CONN-4"
@@ -14,11 +34,7 @@ subjects = ["part J3"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +1V8"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +1V8_A"]
+subjects = ["net +1V8", "net +1V8_A"]
 
 [[finding]]
 check = "DBG-4"

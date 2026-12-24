@@ -6,27 +6,7 @@ subjects = ["part C1", "part C2", "part C3", "part C4", "part C5", "part C6"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C6"]
+subjects = ["board rate-28_inductor_heating"]
 
 [[finding]]
 check = "BOM-14"
@@ -34,91 +14,15 @@ subjects = ["part J1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part L6"]
+subjects = ["part U1", "part U2", "part U4", "part U6"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R21"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R22"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R31"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R32"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R41"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R42"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R61"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R62"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U13"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U14"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U15"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U16"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
+subjects = ["part U11", "part U12", "part U13", "part U14", "part U15", "part U16"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U6"]
 
 [[finding]]
 check = "BOM-16"
@@ -173,10 +77,6 @@ check = "DBG-7"
 subjects = ["net +12V", "pin U6.3"]
 
 [[finding]]
-check = "DEC-1"
-subjects = ["net +12V"]
-
-[[finding]]
 check = "DEC-7"
 subjects = ["net +12V_F", "part U15"]
 
@@ -203,6 +103,7 @@ subjects = ["net +5V_F", "part U16"]
 [[finding]]
 check = "DEC-8"
 subjects = ["net +12V", "part L5"]
+also = ["DEC-1"]
 
 [[finding]]
 check = "DRV-7"

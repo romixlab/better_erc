@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board rail-18_parallel_regulators"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U6", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +5V"]
 

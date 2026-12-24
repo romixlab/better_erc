@@ -2,19 +2,35 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part C11", "part C21", "part C31", "part C52", "part C61", "part C81", "part C91"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C12", "part C21", "part C41"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part C12", "part C41", "part C51"]
+subjects = ["part C11", "part C12", "part C21", "part C31", "part C41", "part C51", "part C52", "part C61", "part C81", "part C91"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board usb-5_device_bulk"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q8", "part Q9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U6", "part U8", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5", "part U7"]
 
 [[finding]]
 check = "DBG-4"
@@ -22,39 +38,11 @@ subjects = ["net +5V"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net /3V3_1"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_2"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_4"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_6"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_8"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_9"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net /VBUS_1"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net /VBUS_2"]
+subjects = ["net /VBUS_2", "net /VIN_2"]
 
 [[finding]]
 check = "DBG-4"
@@ -83,10 +71,6 @@ subjects = ["net /VBUS_8"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net /VBUS_9"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /VIN_2"]
 
 [[finding]]
 check = "DBG-4"
@@ -128,10 +112,6 @@ subjects = ["net /VBUS_4", "part C41", "part C42"]
 check = "DEC-4"
 subjects = ["net /VBUS_2", "net /VIN_2", "part FB2"]
 confidence = "estimate"
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net /VBUS_5", "part U5"]
 
 [[finding]]
 check = "NAME-13"

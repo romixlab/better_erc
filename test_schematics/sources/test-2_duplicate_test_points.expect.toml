@@ -5,24 +5,20 @@ check = "BOM-14"
 subjects = ["board test-2_duplicate_test_points"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +1V8"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3"]
+subjects = ["net +3V3", "net +3V3_S"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_S"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_F"]
+subjects = ["net +5V", "net +5V_F"]
 
 [[finding]]
 check = "DEC-4"

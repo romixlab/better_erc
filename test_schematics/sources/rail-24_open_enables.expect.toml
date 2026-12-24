@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board rail-24_open_enables"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q10", "part Q9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U10", "part U2", "part U3", "part U4", "part U6", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +5V"]
 
@@ -100,10 +120,6 @@ check = "IO-1"
 subjects = ["net unconnected-(U1-EN-Pad3)", "pin U1.3"]
 
 [[finding]]
-check = "IO-1"
-subjects = ["net unconnected-(U5-EN-Pad3)", "pin U5.3"]
-
-[[finding]]
 check = "IO-10"
 subjects = ["net /EN7", "pin U7.3"]
 also = ["IO-6"]
@@ -170,7 +186,7 @@ subjects = ["part U4", "pin U4.4", "pin U4.5"]
 
 [[finding]]
 check = "TEST-1"
-subjects = ["part U5", "pin U5.3", "pin U5.4", "pin U5.5"]
+subjects = ["part U5", "pin U5.4", "pin U5.5"]
 
 [[finding]]
 check = "TEST-1"
@@ -271,3 +287,8 @@ subjects = ["net /SW7", "pin U7.4"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net /SW9", "pin U9.4"]
+
+[[finding]]
+check = "WIRE-8"
+subjects = ["part U5", "pin U5.3"]
+also = ["TEST-1"]

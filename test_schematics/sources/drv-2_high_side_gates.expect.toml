@@ -5,16 +5,36 @@ check = "BOM-14"
 subjects = ["board drv-2_high_side_gates"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q3", "part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-4"
 subjects = ["net +12V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +24V"]
 
 [[finding]]
 check = "DBG-4"

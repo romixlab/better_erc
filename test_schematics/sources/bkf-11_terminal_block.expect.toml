@@ -9,6 +9,18 @@ check = "BOM-14"
 subjects = ["board bkf-11_terminal_block"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 
@@ -54,11 +66,7 @@ subjects = ["net GND"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /USB_DM", "pin J1.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /USB_DP", "pin J1.3"]
+subjects = ["net /USB_DM", "net /USB_DP", "pin J1.2", "pin J1.3"]
 
 [[finding]]
 check = "WIRE-8"

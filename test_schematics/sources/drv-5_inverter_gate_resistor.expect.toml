@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board drv-5_inverter_gate_resistor"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 
@@ -22,11 +38,7 @@ subjects = ["net /EN_OUT2", "pin U3.3"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U3"]
+subjects = ["net +3V3", "part U2", "part U3"]
 
 [[finding]]
 check = "DRV-5"

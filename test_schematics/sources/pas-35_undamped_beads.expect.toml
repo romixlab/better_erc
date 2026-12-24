@@ -6,99 +6,11 @@ subjects = ["part C1", "part C22", "part C42"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
+subjects = ["board pas-35_undamped_beads"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C61"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C72"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R7"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8"]
 
 [[finding]]
 check = "BOM-14"
@@ -110,35 +22,7 @@ subjects = ["part R11", "part R12"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_A"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_B"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_C"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_D"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_E"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_F"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_G"]
+subjects = ["net +3V3", "net +3V3_A", "net +3V3_B", "net +3V3_C", "net +3V3_D", "net +3V3_E", "net +3V3_F", "net +3V3_G"]
 
 [[finding]]
 check = "DBG-4"

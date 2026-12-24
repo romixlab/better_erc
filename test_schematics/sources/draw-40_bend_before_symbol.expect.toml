@@ -5,10 +5,6 @@ check = "BOM-14"
 subjects = ["part U1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +5V"]
-
-[[finding]]
 check = "DRAW-16"
 subjects = ["sheet /"]
 

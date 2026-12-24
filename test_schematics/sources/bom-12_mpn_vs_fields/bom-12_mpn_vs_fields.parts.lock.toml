@@ -5,7 +5,7 @@ keys = ["capacitance", "case_eia", "dielectric", "inductance", "power", "rated_v
 unknown_keys = []
 
 [[part]]
-mpn = "CL05A104KA5NNNC"
+mpn = "CAP-0402-100N"
 match = "found"
 missing = []
 facts = [

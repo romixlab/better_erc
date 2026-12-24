@@ -31,6 +31,25 @@ polarity_swap = true
 doc = "DS00001692E section 5.1.29 p. 29"
 
 [[part.pin]]
+names = ["BC_EN1", "BC_EN2", "BC_EN3", "BC_EN4"]
+pull = { side = "down", doc = "DS00001692E table 3-2 p. 12" }
+strap = {}
+doc = "DS00001692E table 3-2 p. 12, buffer type IPD p. 16"
+
+[[part.pin]]
+names = ["OCS_N1", "OCS_N2", "OCS_N3", "OCS_N4"]
+supply = "VDD33"
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+pull = { side = "up", doc = "DS00001692E table 3-2 p. 12" }
+doc = "DS00001692E table 3-2 p. 12, buffer type IPU p. 16, table 6-1 p. 40"
+
+[[part.pin]]
+names = ["NON_REM0", "NON_REM1"]
+strap = {}
+doc = "DS00001692E table 3-2 p. 13 and 14"
+
+[[part.pin]]
 names = ["CFG_SEL0"]
 strap = { sets = { host_config = "high" } }
 doc = "DS00001692E table 5-1 p. 19"

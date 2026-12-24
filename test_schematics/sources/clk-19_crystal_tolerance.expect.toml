@@ -2,7 +2,27 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board clk-19_crystal_tolerance"]
+subjects = ["part J1", "part J2", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1", "part Y4", "part Y5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y3", "part Y6"]
 
 [[finding]]
 check = "CLK-19"
@@ -103,16 +123,8 @@ subjects = ["net GND"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CANH3", "pin U7.7"]
+subjects = ["net /CANH3", "net /CANL3", "pin U7.6", "pin U7.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CANH4", "pin U8.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CANL3", "pin U7.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CANL4", "pin U8.6"]
+subjects = ["net /CANH4", "net /CANL4", "pin U8.6", "pin U8.7"]

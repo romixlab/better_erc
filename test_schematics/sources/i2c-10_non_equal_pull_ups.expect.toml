@@ -9,6 +9,14 @@ check = "BOM-14"
 subjects = ["board i2c-10_non_equal_pull_ups"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U601"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U602"]
+
+[[finding]]
 check = "BOOT-1"
 subjects = ["pin U601.1"]
 

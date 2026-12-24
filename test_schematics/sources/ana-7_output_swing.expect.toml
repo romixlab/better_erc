@@ -31,16 +31,32 @@ check = "BOM-14"
 subjects = ["board ana-7_output_swing"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U6", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V"]
 
 [[finding]]
 check = "DBG-4"

@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board eth-11_series_resistors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 

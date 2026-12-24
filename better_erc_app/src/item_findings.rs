@@ -161,7 +161,8 @@ fn list(
             }
             finding(ui, focus, &entry.row, out);
             if !entry.leads_to.is_empty() {
-                ui.muted_label("leads to");
+                let repeats = entry.leads_to.iter().all(FindingRow::repeats);
+                ui.muted_label(if repeats { "also" } else { "leads to" });
                 ui.indent(("leads to", at), |ui| {
                     for row in &entry.leads_to {
                         finding(ui, focus, row, out);

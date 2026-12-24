@@ -2,7 +2,27 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board rate-14_signal_clamps"]
+subjects = ["part D1", "part D2", "part D5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D3", "part D6", "part D8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D4", "part D7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U5", "part U6"]
 
 [[finding]]
 check = "DBG-10"
@@ -93,35 +113,15 @@ subjects = ["net GND"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /A3_2", "pin U3.6"]
+subjects = ["net /A3_2", "net /B3_1", "net /B3_2", "pin U3.5", "pin U3.6", "pin U3.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /A4_2", "pin U4.6"]
+subjects = ["net /A4_2", "net /B4_1", "net /B4_2", "pin U4.5", "pin U4.6", "pin U4.7"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /B1_1", "pin U1.5"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /B1_2", "pin U1.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /B3_1", "pin U3.5"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /B3_2", "pin U3.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /B4_1", "pin U4.5"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /B4_2", "pin U4.7"]
+subjects = ["net /B1_1", "net /B1_2", "pin U1.5", "pin U1.7"]
 
 [[finding]]
 check = "WIRE-1"

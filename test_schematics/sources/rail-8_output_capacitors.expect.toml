@@ -5,6 +5,26 @@ check = "BOM-14"
 subjects = ["board rail-8_output_capacitors"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U5", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U6", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U8"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +5V"]
 
@@ -42,11 +62,7 @@ subjects = ["net +3V3_H"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_I"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_IA"]
+subjects = ["net +3V3_I", "net +3V3_IA"]
 
 [[finding]]
 check = "DBG-4"

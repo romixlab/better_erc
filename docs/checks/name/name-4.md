@@ -20,7 +20,7 @@
 
 **Example.** A sheet with `GPS_TX` and `GPS_RX` labels: on the MCU sheet `GPS_TX` lands on the MCU's TX pin (the designer meant "transmit to the GPS"), on the GPS sheet on the GPS's TX pin (the other designer meant "the GPS's TX"). Both outputs drive one net.
 
-**How to check.** Nets that join UART TX or RX pins and whose name contains `TX` or `RX` without naming both ends; cross-check that a net named `..._TX_..._RX` joins exactly one TX and one RX pin.
+**How to check.** Nets that join UART TX or RX pins and whose name contains `TX` or `RX` without naming both ends; cross-check that a net named `..._TX_..._RX` joins exactly one TX and one RX pin. The data lanes of an Ethernet PHY (`TXD0` on a part with a `TXEN` pin) and the halves of a differential pair (`RX1-` of a USB-C connector) are no UART pins.
 
 **Fix.** Name UART nets by driver and receiver (`MCU_TX_GPS_RX`, `GPS_TX_MCU_RX`).
 
@@ -54,6 +54,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: name UART nets by driver and receiver (`MCU_TX_GPS_RX`, `GPS_TX_MCU_RX`): a crossed wire reads wrong
 ```
 
-NAME-4 also fires on the test schematics of other checks: `bom-4_resistor_arrays`, `boot-9_loaded_straps`, `conn-3_one_way_on_bus`, `dbg-11_uart_spi_resistors`, `dbg-14_fine_pitch_console`, `dbg-14_uart_console`, `eth-11_series_resistors`, `hs-1_coupling_capacitors`, `hs-8_line_capacitance`, `lib-2_standard_pinouts`, `lvl-11_loaded_shifters`, `lvl-12_direction_pins`, `lvl-5_one_way_signals`, `mux-1_swapped_signals`, `mux-7_signal_on_two_pins`, `rate-20_termination_fault`, `ser-13_can_termination_place`, `ser-21_modem_lines`, `ser-25_termination_without_power`, `test-5_bring_up_test_points`, `usb-15_one_lane`, `wire-1_single_pin_nets`.
+NAME-4 also fires on the test schematics of other checks: `bom-4_resistor_arrays`, `bom-4_two_groups`, `boot-9_loaded_straps`, `conn-3_one_way_on_bus`, `dbg-11_uart_spi_resistors`, `dbg-14_fine_pitch_console`, `dbg-14_uart_console`, `eth-11_series_resistors`, `lib-2_standard_pinouts`, `lvl-11_loaded_shifters`, `lvl-12_direction_pins`, `lvl-5_one_way_signals`, `lvl-7_supplies_without_signals`, `mux-1_swapped_signals`, `mux-7_signal_on_two_pins`, `rate-20_termination_fault`, `ser-13_can_termination_place`, `ser-21_modem_lines`, `ser-25_termination_without_power`, `test-5_bring_up_test_points`, `wire-1_single_pin_nets`.
 
 <!-- berc:generated-end -->

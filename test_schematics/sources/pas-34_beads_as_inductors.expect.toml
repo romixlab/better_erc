@@ -10,99 +10,15 @@ subjects = ["part L6"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
+subjects = ["board pas-34_beads_as_inductors"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C2"]
+subjects = ["part J1", "part J2", "part J3", "part J4"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R11"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R12"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R21"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R22"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R31"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R32"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R41"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R42"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
+subjects = ["part U1", "part U2", "part U3", "part U4"]
 
 [[finding]]
 check = "BOM-16"
@@ -118,7 +34,7 @@ subjects = ["net +12V"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +5V_A"]
+subjects = ["net +5V_A", "net +5V_H"]
 
 [[finding]]
 check = "DBG-4"
@@ -139,10 +55,6 @@ subjects = ["net +5V_F"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V_G"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V_H"]
 
 [[finding]]
 check = "DBG-7"

@@ -9,6 +9,22 @@ check = "BOM-14"
 subjects = ["board leak-1_rail_dividers"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R1", "part R2"]
 

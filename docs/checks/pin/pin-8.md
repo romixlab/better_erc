@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, CFG-2 |
 
-**Data it needs:** graph, part classes, values, rails, rail voltages.
+**Data it needs:** graph, part classes, values, rails, rail voltages, signal following.
 
 <!-- berc:facts-end -->
 

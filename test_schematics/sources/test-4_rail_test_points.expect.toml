@@ -5,12 +5,20 @@ check = "BOM-14"
 subjects = ["board test-4_rail_test_points"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net +3V3_S"]
+subjects = ["net +3V3", "net +3V3_S"]
 
 [[finding]]
 check = "DBG-4"

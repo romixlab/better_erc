@@ -1,0 +1,41 @@
+# What better_erc finds on lib-11_swapped_names.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "LIB-11"
+subjects = ["part D3", "part D4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part D1", "part D2", "part D3", "part D4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /-12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /-12V", "pin D4.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG1", "pin D1.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG2", "pin D2.1"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /SIG3", "pin D3.2"]

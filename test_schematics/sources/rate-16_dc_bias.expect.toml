@@ -2,55 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C4"]
+subjects = ["board rate-16_dc_bias"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part L1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
+subjects = ["part U1", "part U2", "part U3"]
 
 [[finding]]
 check = "BOM-16"

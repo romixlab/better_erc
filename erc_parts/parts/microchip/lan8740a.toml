@@ -68,12 +68,14 @@ doc = "LAN8740A-1.1 table 2.1 p. 12, note 2.1 p. 14, section 3.7.3 p. 41"
 names = ["LED1", "REGOFF"]
 pull = { side = "down", doc = "LAN8740A-1.1 table 2.2 p. 15" }
 strap = { led_follows = true, resistor_with_load = true }
+output = "push_pull"
 doc = "LAN8740A-1.1 table 2.2 p. 15, note 2.2 p. 16, section 3.8.1.5 p. 46"
 
 [[part.pin]]
 names = ["LED2", "nINTSEL"]
 pull = { side = "up", doc = "LAN8740A-1.1 table 2.2 p. 16" }
 strap = { led_follows = true, resistor_with_load = true }
+output = "push_pull"
 doc = "LAN8740A-1.1 table 2.2 p. 16, note 2.2 p. 16, section 3.8.1.6 p. 47"
 
 [[part.pin]]

@@ -2,11 +2,35 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board rail-18_module_schematic"]
+subjects = ["board sensor-board"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board sensor-board"]
+subjects = ["part C3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
 
 [[finding]]
 check = "DBG-3"
@@ -31,11 +55,7 @@ subjects = ["net +5V = sensor-board/+5V", "part U3"]
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net /3V3_SENSOR = sensor-board/+3V3", "part U4"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net /3V3_SENSOR = sensor-board/+3V3", "part sensor-board/U2"]
+subjects = ["net /3V3_SENSOR = sensor-board/+3V3", "part U4", "part sensor-board/U2"]
 
 [[finding]]
 check = "LIB-1"

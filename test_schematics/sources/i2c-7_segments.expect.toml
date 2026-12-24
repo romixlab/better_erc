@@ -2,27 +2,31 @@
 
 [[finding]]
 check = "BOM-1"
-subjects = ["part R401", "part R402", "part R403", "part R404", "part R410", "part R412", "part R415", "part R416"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R407", "part R408", "part R409", "part R411"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R407", "part R408", "part R410", "part R412", "part R415", "part R416"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R407", "part R408", "part R414"]
-
-[[finding]]
-check = "BOM-1"
-subjects = ["part R409", "part R410", "part R411", "part R412", "part R415", "part R416"]
+subjects = ["part R401", "part R402", "part R403", "part R404", "part R407", "part R408", "part R409", "part R410", "part R411", "part R412", "part R414", "part R415", "part R416"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board i2c-7_segments"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J401"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q401", "part Q402", "part Q403", "part Q404"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U401"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U402", "part U403", "part U405", "part U406", "part U407", "part U408"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U404"]
 
 [[finding]]
 check = "BOOT-1"
@@ -268,11 +272,7 @@ cause = "DBG-18"
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /SCL_NOT_I2C", "pin U401.6"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /SDATA_SMTH_ELSE", "pin U401.7"]
+subjects = ["net /SCL_NOT_I2C", "net /SDATA_SMTH_ELSE", "pin U401.6", "pin U401.7"]
 
 [[finding]]
 check = "WIRE-8"

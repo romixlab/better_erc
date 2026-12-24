@@ -1,0 +1,69 @@
+# What better_erc finds on short-3_closed_buttons.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board short-3_closed_buttons"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-8"
+subjects = ["net /BOOT", "part SW2"]
+
+[[finding]]
+check = "IO-8"
+subjects = ["net /KEY", "part SW3"]
+
+[[finding]]
+check = "IO-8"
+subjects = ["net /NRST", "part SW1"]
+
+[[finding]]
+check = "RAIL-1"
+subjects = ["net +3V3", "part U1"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net /BOOT", "net GND", "part C2", "part SW2"]
+
+[[finding]]
+check = "SHORT-3"
+subjects = ["net /NRST", "net GND", "part C1", "part SW1"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /NRST"]

@@ -30,80 +30,40 @@ subjects = ["part C4"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S1", "pin R1.1"]
+subjects = ["net /S1", "net /S2", "pin R1.1", "pin R1.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S10", "pin C1.2"]
+subjects = ["net /S10", "net /S9", "pin C1.1", "pin C1.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S11", "pin C2.1"]
+subjects = ["net /S11", "net /S12", "pin C2.1", "pin C2.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S12", "pin C2.2"]
+subjects = ["net /S13", "net /S14", "pin C3.1", "pin C3.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S13", "pin C3.1"]
+subjects = ["net /S15", "net /S16", "pin C4.1", "pin C4.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S14", "pin C3.2"]
+subjects = ["net /S17", "net /S18", "pin C5.1", "pin C5.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S15", "pin C4.1"]
+subjects = ["net /S19", "net /S20", "pin C6.1", "pin C6.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S16", "pin C4.2"]
+subjects = ["net /S3", "net /S4", "pin R2.1", "pin R2.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S17", "pin C5.1"]
+subjects = ["net /S5", "net /S6", "pin R3.1", "pin R3.2"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /S18", "pin C5.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S19", "pin C6.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S2", "pin R1.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S20", "pin C6.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S3", "pin R2.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S4", "pin R2.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S5", "pin R3.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S6", "pin R3.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S7", "pin R4.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S8", "pin R4.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /S9", "pin C1.1"]
+subjects = ["net /S7", "net /S8", "pin R4.1", "pin R4.2"]

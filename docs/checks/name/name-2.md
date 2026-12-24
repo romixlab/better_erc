@@ -12,13 +12,13 @@
 
 **Looks at.** Net names.
 
-**What it catches.** Differential pairs named in several styles (`USB_DP`/`USB_DM`, `USB_P`/`USB_N`, `USB+`/`USB-`, `CAN_H`/`CAN_L`), or a pair whose two halves do not form a recognisable pair.
+**What it catches.** Differential pairs named in several styles (`USB_DP`/`USB_DM`, `USB_P`/`USB_N`, `USB+`/`USB-`), or a pair whose two halves do not form a recognisable pair.
 
 **Why it matters.** Layout tools find pairs by name: KiCad's differential pair router pairs nets with a common base name and a `+`/`-` or `P`/`N` suffix. A pair called `D+`/`D-` on one sheet and `USB_DP`/`USB_DM` on another is routed as two single nets unless someone notices; length matching and impedance rules miss it too.
 
 **Example.** `USB_DP`/`USB_DM` from the MCU sheet joining `USB_D+`/`USB_D-` at the connector: the net takes one of the names, and the pair rule attached to the other never applies.
 
-**How to check.** Find nets that look like halves of a pair (suffix pairs, or the two pins of a differential pin pair on a part); report mixed styles and halves without a partner.
+**How to check.** Find nets that look like halves of a pair (suffix pairs, or the two pins of a differential pin pair on a part); report mixed styles and halves without a partner. `CAN_H`/`CAN_L` is the notation of the bus and `CSP`/`CSN` that of a current-sense amplifier: neither counts as a second style.
 
 **Fix.** One style that the layout tool recognises (`_P`/`_N` or `+`/`-` in KiCad); keep names consistent across sheets.
 
@@ -47,6 +47,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: name both halves in one style
 ```
 
-NAME-2 also fires on the test schematics of other checks: `ana-3_shunt_filters`, `clk-1_usb_can_without_crystal`, `conn-1_bare_lines`, `drv-7_filter_inductors`, `hs-10_pair_polarity`, `hs-15_mipi_lane_parts`, `hs-2_exchanged_lanes`, `hs-4_pair_asymmetry`, `hs-8_line_capacitance`, `hs-9_choke_on_lanes`, `mux-2_pin_lacks_function`, `mux-7_signal_on_two_pins`, `pas-36_choke_for_a_slow_bus`, `rf-3_dc_blocks`.
+NAME-2 also fires on the test schematics of other checks: `ana-3_shunt_filters`, `hs-10_pair_polarity`, `hs-15_mipi_lane_parts`, `hs-2_exchanged_lanes`, `hs-4_pair_asymmetry`, `hs-8_line_capacitance`, `hs-9_choke_on_lanes`, `pas-36_choke_for_a_slow_bus`.
 
 <!-- berc:generated-end -->

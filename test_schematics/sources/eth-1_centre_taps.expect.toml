@@ -2,67 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
+subjects = ["board eth-1_centre_taps"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C2"]
+subjects = ["part U1", "part U2"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C8"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C9"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
+subjects = ["part U3", "part U5"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
 
 [[finding]]
 check = "DBG-4"

@@ -2,11 +2,15 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board rail-18_bluepill_regulator"]
+subjects = ["part C1"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
+check = "BOM-14"
+subjects = ["part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-4"
@@ -23,16 +27,6 @@ subjects = ["net /3V3_EXT"]
 [[finding]]
 check = "DEC-1"
 subjects = ["net +5V"]
-
-[[finding]]
-check = "IO-10"
-subjects = ["net unconnected-(J3-Pin_17-Pad17)", "pin J3.17"]
-also = ["IO-6"]
-
-[[finding]]
-check = "IO-10"
-subjects = ["net unconnected-(J5-Pin_17-Pad17)", "pin J5.17"]
-also = ["IO-6"]
 
 [[finding]]
 check = "NAME-13"
@@ -104,7 +98,7 @@ subjects = ["part J2", "pin J2.10", "pin J2.11", "pin J2.12", "pin J2.13", "pin 
 
 [[finding]]
 check = "WIRE-8"
-subjects = ["part J3", "pin J3.1", "pin J3.10", "pin J3.11", "pin J3.12", "pin J3.13", "pin J3.14", "pin J3.15", "pin J3.16", "pin J3.2", "pin J3.3", "pin J3.4", "pin J3.5", "pin J3.6", "pin J3.7", "pin J3.8", "pin J3.9"]
+subjects = ["part J3", "pin J3.1", "pin J3.10", "pin J3.11", "pin J3.12", "pin J3.13", "pin J3.14", "pin J3.15", "pin J3.16", "pin J3.17", "pin J3.2", "pin J3.3", "pin J3.4", "pin J3.5", "pin J3.6", "pin J3.7", "pin J3.8", "pin J3.9"]
 
 [[finding]]
 check = "WIRE-8"
@@ -112,4 +106,4 @@ subjects = ["part J4", "pin J4.10", "pin J4.11", "pin J4.12", "pin J4.13", "pin 
 
 [[finding]]
 check = "WIRE-8"
-subjects = ["part J5", "pin J5.1", "pin J5.10", "pin J5.11", "pin J5.12", "pin J5.13", "pin J5.14", "pin J5.15", "pin J5.16", "pin J5.2", "pin J5.20", "pin J5.3", "pin J5.4", "pin J5.5", "pin J5.6", "pin J5.7", "pin J5.8", "pin J5.9"]
+subjects = ["part J5", "pin J5.1", "pin J5.10", "pin J5.11", "pin J5.12", "pin J5.13", "pin J5.14", "pin J5.15", "pin J5.16", "pin J5.17", "pin J5.2", "pin J5.20", "pin J5.3", "pin J5.4", "pin J5.5", "pin J5.6", "pin J5.7", "pin J5.8", "pin J5.9"]

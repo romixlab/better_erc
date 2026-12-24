@@ -2,7 +2,23 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board clk-17_watchdog_wired_hard"]
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part JP1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U5", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U6", "part U8"]
 
 [[finding]]
 check = "CLK-17"

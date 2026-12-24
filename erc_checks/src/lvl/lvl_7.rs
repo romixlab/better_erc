@@ -6,7 +6,7 @@ use crate::rail::ground_named;
 use crate::{Ctx, Finding};
 use erc_analysis::feed::power_in_on;
 use erc_analysis::pins::PinUse;
-use erc_model::{NetId, PartClass, PartId, PinId};
+use erc_model::{EcadPinType, NetId, PartClass, PartId, PinId};
 use std::collections::BTreeSet;
 
 pub struct Lvl7;
@@ -53,6 +53,77 @@ fn is_line(what: Option<PinUse>) -> bool {
     )
 }
 
+/// Whether a supply pin's name (in [`plain`] form) says that it feeds I/O: `VCCIO`, `VDDIO2`, `IOVDD`, `VIO`
+fn feeds_io(name: &str) -> bool {
+    name == "VIO"
+        || ["IOVDD", "VDDIO", "VCCIO"]
+            .iter()
+            .any(|io| name.contains(io))
+}
+
+/// Whether no digital line follows a supply pin, by its use and its name among the part's `supplies` (all in
+/// [`plain`] form): references, analog and PLL supplies, the backup battery beside `VDD`, a regulator's input, a
+/// display's panel drive and charge pump, a core supply beside a supply for the I/O
+fn feeds_no_lines(what: Option<PinUse>, name: &str, supplies: &[String], fpga: bool) -> bool {
+    let has = |other: &str| supplies.iter().any(|s| s == other);
+    let has_io = supplies.iter().any(|s| s != "VIO" && feeds_io(s));
+    let numbered = |stem: &str, end: &str| {
+        name.strip_prefix(stem)
+            .and_then(|rest| rest.strip_suffix(end))
+            .is_some_and(|n| n.len() == 1 && n.starts_with(|c: char| c.is_ascii_digit()))
+    };
+    let analog = matches!(name, "VDDA" | "AVDD" | "AVCC" | "ADCAVDD" | "VREGAVDD")
+        || numbered("VDD", "A")
+        || name.contains("PLL")
+        || name == "VPHY"
+        || fpga && name.starts_with("VCCA");
+    let core = matches!(name, "VCORE" | "VDDCORE" | "VCCINT" | "VDDCR")
+        || has_io && matches!(name, "DVDD" | "VDD10" | "VDD11" | "VDD12" | "VDD18")
+        || has_io && fpga && name == "VCC";
+    let battery = name == "VBAT" && has("VDD");
+    let regulator = matches!(name, "VDDLDO" | "VDDSMPS" | "VREGIN" | "VREGVIN");
+    let pump = matches!(name, "C1N" | "C1P" | "C2N" | "C2P" | "VCOMH")
+        || has("VCOMH") && has("VDD") && matches!(name, "VCC" | "VBAT");
+    matches!(what, Some(PinUse::InternalSupply | PinUse::Reference))
+        || analog
+        || core
+        || battery
+        || regulator
+        || pump
+}
+
+/// The rails among a part's `supplies` (pin and rail) that its lines may follow: without the pins of
+/// [`feeds_no_lines`] and those the part feeds from an output of its own, unless an I/O supply sits on that output (a
+/// USB bridge's `VCCIO` on its `3V3OUT`). A part with no other supply keeps all
+fn line_rails(cx: &Ctx, part: PartId, supplies: &[(PinId, NetId)]) -> BTreeSet<NetId> {
+    let b = cx.board();
+    let names: Vec<String> = supplies
+        .iter()
+        .map(|(p, _)| plain(&b.pin(*p).name))
+        .collect();
+    let fpga = cx.classes().get(part) == PartClass::Fpga;
+    let own_output = |net: NetId| {
+        b.part(part).pins.iter().any(|p| {
+            let pin = b.pin(*p);
+            pin.net == Some(net) && pin.etype.get() == Some(&EcadPinType::PowerOut)
+        })
+    };
+    let kept: BTreeSet<NetId> = supplies
+        .iter()
+        .zip(&names)
+        .filter(|((pin, net), name)| {
+            (feeds_io(name) || !own_output(*net))
+                && !feeds_no_lines(cx.pins().what(*pin), name, &names, fpga)
+        })
+        .map(|((_, net), _)| *net)
+        .collect();
+    if kept.is_empty() {
+        supplies.iter().map(|(_, net)| *net).collect()
+    } else {
+        kept
+    }
+}
+
 /// Whether every line of a part has a supply it follows: the part data or the part's only supply states it, or the
 /// part has a `VCCA` and a `VCCB` and names its lines by their side (`A1`, `B1Y`, `1A2`). A part without such lines
 /// has none to judge.
@@ -89,7 +160,7 @@ impl Check for Lvl7 {
     }
 
     /// A fitted part (not a regulator or load switch, whose rails are input and output) with power-input pins on
-    /// two or more rails, unless its banks are known ([`banks_known`]) or the rails are those of the sides of an
+    /// two or more rails that its lines may follow ([`line_rails`]), unless its banks are known ([`banks_known`]) or the rails are those of the sides of an
     /// isolation barrier ([`one_per_side`]): the level checks cannot tell which supply its signal pins follow.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -100,16 +171,18 @@ impl Check for Lvl7 {
             if class.is_regulator() || class == PartClass::LoadSwitch || class.is_connector() {
                 continue;
             }
-            let rails: BTreeSet<NetId> = b
+            let supplies: Vec<(PinId, NetId)> = b
                 .part(part)
                 .pins
                 .iter()
                 .filter(|p| !ground_named(cx, **p))
                 .filter_map(|p| {
                     let net = b.pin(*p).net?;
-                    (power.is_rail(net) && power_in_on(cx.view(), net).contains(p)).then_some(net)
+                    (power.is_rail(net) && power_in_on(cx.view(), net).contains(p))
+                        .then_some((*p, net))
                 })
                 .collect();
+            let rails = line_rails(cx, part, &supplies);
             if rails.len() < 2 || banks_known(cx, part) {
                 continue;
             }
@@ -145,9 +218,45 @@ mod tests {
 
     #[test]
     fn parts_on_several_rails() {
-        // U2 is a translator with VCCA, VCCB, A1 and B1: its pin names define its banks
+        // U2 is a translator with VCCA, VCCB, A1 and B1: its pin names define its banks. No line of the MCU U1
+        // follows VDDA
         let found = fingerprints(&Lvl7, "lvl-7_several_rails");
-        assert_eq!(found, ["LVL-7:net +3V3|net +3V3_A|part U1"], "{found:?}");
+        assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
+    fn supplies_no_line_follows() {
+        // Quiet: U1 has one VDD beside VDDA, VBAT and its core supply, U3 has IOVDD beside its core's DVDD. U2 has
+        // VDDIO2, and U4 has VCC and DVDD with no supply named for its I/O. U5 feeds its VCCIO from its own 3V3OUT;
+        // U6 feeds a core supply only
+        let found = fingerprints(&Lvl7, "lvl-7_supplies_without_signals");
+        assert_eq!(
+            found,
+            [
+                "LVL-7:net +1V8|net +3V3|part U2",
+                "LVL-7:net +1V8|net +3V3|part U4",
+                "LVL-7:net +3V3_USB|net +5V|part U5"
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn supply_names() {
+        let quiet = |name: &str, all: &[&str], fpga: bool| {
+            let all: Vec<String> = all.iter().map(|s| (*s).to_owned()).collect();
+            super::feeds_no_lines(None, name, &all, fpga)
+        };
+        assert!(quiet("VDD1A", &["VDDIO", "VDD1A"], false));
+        assert!(quiet("VDD18", &["VDDIO", "VDD18"], false));
+        assert!(quiet("VCC", &["VCC", "VCOMH", "VDD"], false));
+        assert!(quiet("VCC", &["VCC", "VCCIO1A"], true));
+        // A supply of its own for some lines
+        assert!(!quiet("VDDIO2", &["VDD", "VDDIO2"], false));
+        assert!(!quiet("VCC", &["VCC", "VIO"], false));
+        assert!(!quiet("VCCA", &["VCCA", "VCC5V"], false));
+        assert!(!quiet("VBAT", &["VBAT", "VCC"], false));
+        assert!(!quiet("DVDD", &["DVDD", "VCC"], false));
     }
 
     #[test]

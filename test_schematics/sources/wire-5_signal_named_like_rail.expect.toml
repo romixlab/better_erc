@@ -5,6 +5,10 @@ check = "BOM-14"
 subjects = ["board wire-5_signal_named_like_rail"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1", "part U2"]
 

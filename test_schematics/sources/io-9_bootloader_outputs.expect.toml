@@ -9,6 +9,38 @@ check = "BOM-14"
 subjects = ["board io-9_bootloader_outputs"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q20", "part Q21"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U20"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U4", "part U5", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
 check = "DBG-10"
 subjects = ["net +3V3"]
 
@@ -23,22 +55,6 @@ subjects = ["net +3V3"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT4"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT5"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /OUT9"]
 
 [[finding]]
 check = "DBG-6"
@@ -167,27 +183,7 @@ subjects = ["net /EN_UP"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /A_N", "pin U2.2"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /A_P", "pin U2.1"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /B_N", "pin U2.4"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /B_P", "pin U2.3"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /D_N", "pin U2.8"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /D_P", "pin U2.7"]
+subjects = ["net /A_N", "net /A_P", "net /B_N", "net /B_P", "net /D_N", "net /D_P", "pin U2.1", "pin U2.2", "pin U2.3", "pin U2.4", "pin U2.7", "pin U2.8"]
 
 [[finding]]
 check = "WIRE-1"

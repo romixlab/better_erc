@@ -29,6 +29,54 @@ check = "BOM-14"
 subjects = ["board bat-1_bare_cells"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part BT1", "part BT10", "part BT4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT2", "part BT3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT7", "part BT9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part BT8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J11", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +5V"]
 
@@ -43,10 +91,6 @@ subjects = ["net /CELL11"]
 [[finding]]
 check = "DBG-4"
 subjects = ["net /CELL8"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /VOUT11"]
 
 [[finding]]
 check = "DBG-4"

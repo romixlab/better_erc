@@ -5,6 +5,30 @@ check = "BOM-14"
 subjects = ["board seq-8_reset_by_rc"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R101", "part R102"]
 
@@ -63,30 +87,6 @@ subjects = ["net +3V3_D", "part U4"]
 [[finding]]
 check = "DRV-7"
 subjects = ["net /SW_D", "part U10"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /RESET_B", "pin U2.3"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +1V2", "net +3V3", "part U1"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +1V2", "net +3V3", "part U2"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +1V2", "net +3V3", "part U3"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +1V2", "net +3V3", "part U6"]
-
-[[finding]]
-check = "LVL-7"
-subjects = ["net +1V2", "net +3V3_D", "part U4"]
 
 [[finding]]
 check = "NAME-10"

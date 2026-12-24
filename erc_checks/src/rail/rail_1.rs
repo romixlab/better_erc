@@ -15,7 +15,14 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::Rails,
+        Need::PinRoles,
+        Need::Conduction,
+    ],
     overlaps: &[],
     params: &[MAX_FEED],
 };
@@ -25,7 +32,8 @@ impl Check for Rail1 {
         &META
     }
 
-    /// Power-input pins of fitted parts (ground-named ones and regulator bootstrap pins left out) on a net that joins nothing else, on a net
+    /// Power-input pins of fitted parts (ground-named ones, regulator bootstrap pins and
+    /// the pins of a charge pump's flying capacitor left out) on a net that joins nothing else, on a net
     /// that is no rail, or on a rail no source reaches (`RAIL-5` says that one from the rail's side)
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -34,7 +42,7 @@ impl Check for Rail1 {
         let mut by_net: BTreeMap<NetId, Vec<PinId>> = BTreeMap::new();
         for i in 0..b.nets.len() {
             let net = NetId::from_index(i);
-            if power.is_ground(net) {
+            if power.is_ground(net) || power.flying_nodes.contains(&net) {
                 continue;
             }
             let pins: Vec<PinId> = power_in_on(cx.view(), net)
@@ -112,6 +120,40 @@ mod tests {
         assert_eq!(
             found,
             ["RAIL-1:net /+V_ISO", "RAIL-1:net /+V_NOZ"],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn own_supply_that_does_not_run() {
+        // U2's strap is pulled up and U4's is on the rail: both core regulators are off. U3's is pulled down and
+        // U5's is open: both run. One of U6's two flying capacitors is not fitted.
+        let found = crate::testing::fingerprints(&super::Rail1, "rail-5_own_supply_off");
+        assert_eq!(
+            found,
+            [
+                "RAIL-1:net /+VCORE_A",
+                "RAIL-1:net /+VCORE_C",
+                "RAIL-1:net /+VPANEL_HALF",
+            ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn power_through_other_parts() {
+        // The nets RAIL-5 has no source for, and none of those a selector, bridge, pump or chip feeds
+        let found = crate::testing::fingerprints(&super::Rail1, "rail-5_power_through_parts");
+        assert_eq!(
+            found,
+            [
+                "RAIL-1:net /+VBUS_B",
+                "RAIL-1:net /+VPANEL_B",
+                "RAIL-1:net /+VPORT_B",
+                "RAIL-1:net /+VREF_B",
+                "RAIL-1:net /+VTHROW",
+                "RAIL-1:net /-VPORT_B",
+            ],
             "{found:?}"
         );
     }

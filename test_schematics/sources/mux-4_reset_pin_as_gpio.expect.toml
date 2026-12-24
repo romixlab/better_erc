@@ -5,20 +5,44 @@ check = "BOM-14"
 subjects = ["board mux-4_reset_pin_as_gpio"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SW1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U6", "part U7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11", "part U12", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U9"]
+
+[[finding]]
 check = "BOOT-1"
 subjects = ["pin U4.61"]
 
 [[finding]]
 check = "CLK-15"
 subjects = ["net /NRST", "pin U11.26", "pin U6.10"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net /CLK_OUT", "pin U4.7"]
-
-[[finding]]
-check = "CLK-5"
-subjects = ["net unconnected-(U5-PG10-NRST-Pad7)", "pin U5.7"]
 
 [[finding]]
 check = "CLK-7"
@@ -144,10 +168,6 @@ subjects = ["pin U10.1"]
 confidence = "estimate"
 
 [[finding]]
-check = "SHORT-3"
-subjects = ["net /GND", "net /NRST", "part C1", "part SW1"]
-
-[[finding]]
 check = "TEST-1"
 subjects = ["part U10", "pin U10.1", "pin U10.6", "pin U10.7"]
 
@@ -193,11 +213,7 @@ subjects = ["net /STATUS"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /CAN_H", "pin U10.7"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /CAN_L", "pin U10.6"]
+subjects = ["net /CAN_H", "net /CAN_L", "pin U10.6", "pin U10.7"]
 
 [[finding]]
 check = "WIRE-1"

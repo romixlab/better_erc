@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board wire-7_flag_on_wired_pin"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
 

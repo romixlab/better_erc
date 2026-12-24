@@ -5,6 +5,18 @@ check = "BOM-14"
 subjects = ["board eth-5_bob_smith"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J7", "part J8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J6", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part T1", "part T2", "part T3", "part T4", "part T5", "part T6", "part T7"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J1"]
 
@@ -134,19 +146,11 @@ subjects = ["net GND"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /RCT5", "pin T5.9"]
+subjects = ["net /RCT5", "net /TCT5", "pin T5.12", "pin T5.9"]
 
 [[finding]]
 check = "WIRE-1"
-subjects = ["net /RCT8", "pin T7.9"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /TCT5", "pin T5.12"]
-
-[[finding]]
-check = "WIRE-1"
-subjects = ["net /TCT8", "pin T7.12"]
+subjects = ["net /RCT8", "net /TCT8", "pin T7.12", "pin T7.9"]
 
 [[finding]]
 check = "WIRE-8"

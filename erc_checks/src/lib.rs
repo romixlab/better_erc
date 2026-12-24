@@ -33,6 +33,7 @@ pub mod model3d;
 pub mod needles;
 mod package_pins;
 pub mod pin_functions;
+pub mod pin_names;
 #[cfg(feature = "import")]
 pub mod project;
 pub mod project_file;

@@ -81,7 +81,8 @@ pub(super) fn consequence<'a>(
     line(row, all, finding, |ui| {
         let t = ui.tokens();
         ui.add_space(list::LEAD_WIDTH);
-        ui.muted_label("leads to");
+        let repeats = finding.found.repeats();
+        ui.muted_label(if repeats { "also" } else { "leads to" });
         sign(ui, finding.found.severity);
         ui.label(finding.found.severity.name());
         ui.muted_label(RichText::new(&finding.found.check).monospace());

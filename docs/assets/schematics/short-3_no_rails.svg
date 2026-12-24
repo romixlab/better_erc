@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112.43mm" height="17.01mm" viewBox="4296 4195 11243 1701" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#6E6E6E;text-anchor:middle}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="b">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M9906 5334v127m4826-127v127M5080 5334v127"/>
+<use href="#a" x="9906" y="4826"/>
+<use href="#a" x="14732" y="4826"/>
+<use href="#a" x="5080" y="4826"/>
+<g transform="scale(1.15 1)">
+<text x="8797" y="5044" class="c">R2</text>
+<text x="8742" y="5244" class="d">0</text>
+<text x="12993" y="5044" class="c">R3</text>
+<text x="13035" y="5244" class="d">10k</text>
+<text x="4600" y="5044" class="c">R1</text>
+<text x="4590" y="5244" class="d">1k</text>
+<text x="12810" y="5490" class="c">LOAD</text>
+<text x="8614" y="5490" class="c">FILT_OUT</text>
+<text x="12810" y="4728" class="c">FILT_OUT</text>
+<text x="8614" y="4728" class="c">FILT_IN</text>
+<text x="4417" y="5490" class="c">FILT_OUT</text>
+<text x="4417" y="4728" class="c">FILT_IN</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-4694" y="9870" class="b">2</text>
+<text x="-4694" y="14696" class="b">2</text>
+<text x="-4694" y="5044" class="b">2</text>
+</g>
+</svg>

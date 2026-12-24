@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board conn-17_look_alike_pinouts"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "CONN-17"
 subjects = ["part J5", "part J6"]
 

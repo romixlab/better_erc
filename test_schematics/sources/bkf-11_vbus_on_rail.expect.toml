@@ -21,6 +21,46 @@ check = "BOM-14"
 subjects = ["board bkf-11_vbus_on_rail"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J10", "part J4", "part J8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J11", "part J12", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3", "part J5", "part J6", "part J7", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U4", "part U6", "part U7", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U13", "part U9"]
+
+[[finding]]
 check = "BOM-16"
 subjects = ["part R91", "part R92"]
 
@@ -47,35 +87,11 @@ subjects = ["part U10"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net /12V_3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /12V_6"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /12V_8"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net /12V_9"]
 
 [[finding]]
 check = "DBG-4"
-subjects = ["net /3V3_1"]
-
-[[finding]]
-check = "DBG-4"
 subjects = ["net /3V3_10"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_4"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /3V3_7"]
 
 [[finding]]
 check = "DBG-4"

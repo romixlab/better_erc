@@ -18,11 +18,11 @@
 
 **Example.** `5k` written for 5.1 kΩ (5.00 kΩ is in no E series, E96 has 4.99 kΩ), `10K` vs `10k` mixed, `2.2 K` with a space.
 
-**How to check.** Resistor, capacitor and inductor values are read in the unit their part class gives (`erc_analysis::value::Values`, `erc_checks/src/bom/bom_10.rs`), on the parts the variant fits: a value that does not read is reported, and so is odd notation (more than one space before the multiplier, a small `r`, an `R` after a multiplier, a decimal comma, the unit as a separate word, text after the value that is no tolerance, rating or dielectric). A value in no E series up to E192 is reported with the nearest E24 and E96 values. A resistor below `max_shunt` (1 Ω) is a current shunt and is sold in round values such as 5 mΩ, so it is held to no series. Values of other classes (a crystal's frequency, a fuse's current) are read but not held to a series.
+**How to check.** Resistor, capacitor and inductor values are read in the unit their part class gives (`erc_analysis::value::Values`, `erc_checks/src/bom/bom_10.rs`), on the parts the variant fits: a value that does not read is reported, and so is odd notation (more than one space before the multiplier, a small `r`, an `R` after a multiplier, a decimal comma, the unit as a separate word, text after the value that is no tolerance, rating or dielectric). A value in no E series up to E192 is reported with the nearest E24 and E96 values. A resistor below `max_shunt` (1 Ω) is a current shunt and is sold in round values such as 5 mΩ, so it is held to no series. Values of other classes (a crystal's frequency, a fuse's current) are read but not held to a series. The parts of a class with one value text are one finding. A value that is the part's own order code is right, and so is a name (`RID_BOM`) on a part with order codes, which say what is fitted. A KiCad expression (`@{5/20*1000}`) is not worked out; it is reported as info, as no check knows that value.
 
 **Fix.** One notation across the project (`4k7`, `100n`); values from the series the parts come from.
 
-**References.** E series (E24, E96 values); FEATURES.md (`BOM-10`, `IMP-6`).
+**References.** E series (E24, E96 values); FEATURES.md (`BOM-10`, `IMP-6`). Test schematics `bom-10_values` and `bom-10_order_codes`.
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -37,6 +37,36 @@ Set them in the project file under `[checks."BOM-10"]`, or for one run with `--s
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-10` reports on it.
+
+### `bom-10_order_codes`
+
+<div class="berc-sheet" markdown>
+![The test schematic bom-10_order_codes](../../assets/schematics/bom-10_order_codes.svg#only-light){ width="1232" }
+![The test schematic bom-10_order_codes](../../assets/schematics/bom-10_order_codes-dark.svg#only-dark){ width="1232" }
+</div>
+
+```text
+  warning    BOM-10 #zch    L2: `LQM21PN2R2MC0D` does not read as an inductance
+                            part L2
+                            class = inductor (derived class from the library symbol)
+                            Value = LQM21PN2R2MC0D (sch bom-10_order_codes.kicad_sch)
+                            fix: one notation across the project (`4k7`, `100n`, `2R2`), values from the E-series the parts come from
+  warning    BOM-10 #7a7    R2: `RID_BOM` does not read as a resistance
+                            part R2
+                            class = resistor (derived class from the library symbol)
+                            Value = RID_BOM (sch bom-10_order_codes.kicad_sch)
+                            fix: one notation across the project (`4k7`, `100n`, `2R2`), values from the E-series the parts come from
+  warning    BOM-10 #tw3    R3 and R4: `5k` 5 kΩ is in no E-series (nearest E24 5.1 kΩ, E96 4.99 kΩ)
+                            part R3, part R4
+                            class = resistor (derived class from the library symbol)
+                            Value = 5k (sch bom-10_order_codes.kicad_sch)
+                            fix: one notation across the project (`4k7`, `100n`, `2R2`), values from the E-series the parts come from
+  info       BOM-10 #sev    R5 and R6: `@{5/20*1000}` is an expression that is not worked out here, so no check knows the value
+                            part R5, part R6
+                            class = resistor (derived class from the library symbol)
+                            Value = @{5/20*1000} (sch bom-10_order_codes.kicad_sch)
+                            fix: nothing to fix on the sheet; write the value itself to have it checked
+```
 
 ### `bom-10_values`
 
@@ -93,6 +123,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: one notation across the project (`4k7`, `100n`, `2R2`), values from the E-series the parts come from
 ```
 
-BOM-10 also fires on the test schematics of other checks: `ana-16_gain_resistor_range`, `dec-2_too_little_on_a_rail`, `draw-23_dnp_text`, `gnd-2_isolated_converters`, `gnd-5_parts_across_barrier`, `hs-9_choke_on_lanes`, `mem-9_vref_vtt`, `pas-23_high_voltage_divider`, `pas-34_beads_as_inductors`, `pas-36_choke_for_a_slow_bus`, `pas-6_timing_capacitors`, `pin-13_series_diode`, `pin-14_ringing_inputs`, `pin-16_sagging_inputs`, `pin-5_unclamped_inputs`, `rail-21_derated_output_caps`, `rail-26_slow_rectifiers`, `rate-20_termination_fault`, `rf-1_tuning_network`, `rf-8_dc_feeds`, `ser-13_can_termination_place`, `ser-14_can_split_termination`, `ser-9_rs485_termination`.
+BOM-10 also fires on the test schematics of other checks: `ana-16_gain_resistor_range`, `bom-17_order_codes`, `dec-2_too_little_on_a_rail`, `draw-23_dnp_text`, `gnd-2_isolated_converters`, `gnd-5_parts_across_barrier`, `hs-9_choke_on_lanes`, `mem-9_vref_vtt`, `pas-23_high_voltage_divider`, `pas-34_beads_as_inductors`, `pas-36_choke_for_a_slow_bus`, `pas-6_timing_capacitors`, `pin-13_series_diode`, `pin-14_ringing_inputs`, `pin-16_sagging_inputs`, `pin-5_unclamped_inputs`, `rail-21_derated_output_caps`, `rail-26_slow_rectifiers`, `rate-20_termination_fault`, `rf-1_tuning_network`, `rf-8_dc_feeds`, `ser-13_can_termination_place`, `ser-14_can_split_termination`, `ser-9_rs485_termination`.
 
 <!-- berc:generated-end -->

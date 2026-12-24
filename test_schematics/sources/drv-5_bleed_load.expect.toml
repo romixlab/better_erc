@@ -5,16 +5,20 @@ check = "BOM-14"
 subjects = ["board drv-5_bleed_load"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 
 [[finding]]
 check = "DBG-4"
 subjects = ["net +3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net +5V"]
 
 [[finding]]
 check = "DEC-1"

@@ -10,47 +10,11 @@ subjects = ["part R7"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part C3"]
+subjects = ["board lib-8_chip_pads"]
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part D1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part FB1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
 
 [[finding]]
 check = "BOM-3"
@@ -58,19 +22,7 @@ subjects = ["part C3"]
 
 [[finding]]
 check = "BOM-3"
-subjects = ["part D1"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part FB1", "part R1"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part R4", "part R5"]
+subjects = ["part D1", "part FB1", "part R1", "part R2", "part R4", "part R5"]
 
 [[finding]]
 check = "LAY-10"

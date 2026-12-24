@@ -2,7 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lib-11_diode_polarity"]
+subjects = ["part D1", "part D10", "part D11", "part D12", "part D13", "part D7", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D2", "part D3", "part D4", "part D6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D8"]
 
 [[finding]]
 check = "LAY-1"
@@ -142,7 +154,7 @@ subjects = ["part D7", "pin D7.1", "pin D7.2"]
 
 [[finding]]
 check = "WIRE-8"
-subjects = ["part D8", "pin D8.1", "pin D8.2", "pin D8.3"]
+subjects = ["part D8", "pin D8.1", "pin D8.3"]
 
 [[finding]]
 check = "WIRE-8"

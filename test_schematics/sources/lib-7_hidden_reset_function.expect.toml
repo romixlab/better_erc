@@ -17,7 +17,15 @@ confidence = "estimate"
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lib-7_hidden_reset_function"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U5", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4"]
 
 [[finding]]
 check = "BOOT-1"

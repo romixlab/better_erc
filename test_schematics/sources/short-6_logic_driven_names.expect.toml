@@ -5,6 +5,22 @@ check = "BOM-14"
 subjects = ["board short-6_logic_driven_names"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U4"]
+
+[[finding]]
 check = "DBG-3"
 subjects = ["part U1"]
 
@@ -36,11 +52,7 @@ cause = "RAIL-5"
 
 [[finding]]
 check = "DEC-7"
-subjects = ["net +3V3", "part U2"]
-
-[[finding]]
-check = "DEC-7"
-subjects = ["net +3V3", "part U4"]
+subjects = ["net +3V3", "part U2", "part U4"]
 
 [[finding]]
 check = "RAIL-5"

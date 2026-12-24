@@ -5,6 +5,14 @@ check = "BOM-14"
 subjects = ["board rail-16_soft_start_and_timing"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5", "part U6", "part U7"]
+
+[[finding]]
 check = "DBG-4"
 subjects = ["net +12V"]
 
@@ -59,11 +67,6 @@ subjects = ["pin U6.6"]
 [[finding]]
 check = "RAIL-5"
 subjects = ["net +12V"]
-also = ["RAIL-1"]
-
-[[finding]]
-check = "RAIL-5"
-subjects = ["net VBUS"]
 also = ["RAIL-1"]
 
 [[finding]]

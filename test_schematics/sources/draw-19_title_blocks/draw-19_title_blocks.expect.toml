@@ -5,10 +5,6 @@ check = "BOM-14"
 subjects = ["board draw-19_title_blocks"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3"]
-
-[[finding]]
 check = "DRAW-19"
 subjects = ["sheet /Blank variable/"]
 

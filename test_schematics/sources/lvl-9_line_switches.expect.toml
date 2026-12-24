@@ -1,0 +1,210 @@
+# What better_erc finds on lvl-9_line_switches.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R1", "part R10", "part R11", "part R12", "part R13", "part R14", "part R15", "part R16", "part R17", "part R18", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8", "part R9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lvl-9_line_switches"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q6", "part Q7", "part Q8", "part Q9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q3", "part Q4", "part Q5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5", "part U6", "part U7", "part U8"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_A", "net /SDA_A"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_A_FAR", "net /SDA_A_FAR"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_B", "net /SDA_B"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_B_FAR", "net /SDA_B_FAR"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_C", "net /SDA_C"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_C_FAR", "net /SDA_C_FAR"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_D", "net /SDA_D"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL_D_FAR", "net /SDA_D_FAR"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /EN_B", "pin Q4.1", "pin Q5.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /EN_B", "part Q4"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /EN_B", "part Q5"]
+
+[[finding]]
+check = "LVL-4"
+subjects = ["net +3V3", "part Q1", "part Q2"]
+
+[[finding]]
+check = "LVL-4"
+subjects = ["net +3V3", "part Q4", "part Q5"]
+
+[[finding]]
+check = "LVL-4"
+subjects = ["net +3V3", "part Q6", "part Q7"]
+
+[[finding]]
+check = "LVL-4"
+subjects = ["net +3V3", "part Q8", "part Q9"]
+
+[[finding]]
+check = "LVL-9"
+subjects = ["net +5V", "part Q6", "part Q7"]
+
+[[finding]]
+check = "LVL-9"
+subjects = ["net /EN_B", "part Q4", "part Q5"]
+
+[[finding]]
+check = "LVL-9"
+subjects = ["net GND", "part Q8", "part Q9"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_A"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_A_FAR"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_B"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_B_FAR"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_C"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_C_FAR"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_D"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL_D_FAR"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_A"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_A_FAR"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_B"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_B_FAR"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_C"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_C_FAR"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_D"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA_D_FAR"]
+cause = "DBG-18"

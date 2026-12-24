@@ -1,6 +1,8 @@
 //! `BOM-3` Mixed part sizes or mounting types on one board
 
+use super::bom_14::never_bought;
 use crate::meta::*;
+use crate::text::{and_list, designators};
 use crate::{Ctx, Finding};
 use erc_analysis::package::Package;
 use erc_model::class::ConnectorKind;
@@ -66,9 +68,10 @@ impl Check for Bom3 {
         &META
     }
 
-    /// Over the fitted parts: the minority mount type (THT among SMD), each minority chip case size, each
-    /// minority connector family among the connectors whose family is a choice, and the minority board side
-    /// when the board file was read
+    /// Over the fitted parts somebody places (no test points, net ties, bare pads or parts out of the BOM): the
+    /// minority mount type (THT among SMD), the minority chip case sizes, the minority connector families among the
+    /// connectors whose family is a choice, and the minority board side when the board file was read. One finding
+    /// for each of the four.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let classes = cx.classes();
@@ -76,10 +79,11 @@ impl Check for Bom3 {
         let parts: Vec<(PartId, Package)> = cx
             .view()
             .fitted_components()
-            .filter(|p| !classes.get(*p).is_mechanical())
+            .filter(|p| cx.view().in_bom(*p) && !never_bought(cx, *p))
             .filter_map(|p| Some((p, Package::of(b, p)?)))
             .collect();
-        // The minority groups: their parts, what they are, the fix
+        // Per aspect (mount, case size, connector family, side): the parts of its minority groups, what they are, the
+        // fix
         let mut found: Vec<(Vec<PartId>, String, &'static str)> = Vec::new();
         let mut report = |groups: BTreeMap<String, Vec<PartId>>, what: &str, fix: &'static str| {
             let total: usize = groups.values().map(Vec::len).sum();
@@ -95,19 +99,28 @@ impl Check for Bom3 {
                 })
                 .map(|(k, v)| (k.clone(), v.len()))
                 .expect("two groups");
-            for (key, mut ps) in groups {
+            let mut minor: Vec<PartId> = Vec::new();
+            let mut listed = Vec::new();
+            for (key, ps) in groups {
                 if key == major || ps.len() as f64 > share * total as f64 {
                     continue;
                 }
-                ps.sort_by(|a, c| natural_cmp(&b.part(*a).designator, &b.part(*c).designator));
-                let names: Vec<&str> = ps.iter().map(|p| b.part(*p).designator.as_str()).collect();
-                let message = format!(
-                    "{} {what} {key} ({}) among {major_n} {major}",
-                    ps.len(),
-                    names.join(", ")
-                );
-                found.push((ps, message, fix));
+                let refs = designators(cx, ps.iter().copied());
+                let what = if ps.len() == 1 {
+                    what.replacen("parts", "part", 1)
+                        .replacen("connectors", "connector", 1)
+                } else {
+                    what.to_owned()
+                };
+                listed.push(format!("{} {what} {key} ({refs})", ps.len()));
+                minor.extend(ps);
             }
+            if minor.is_empty() {
+                return;
+            }
+            minor.sort_by(|a, c| natural_cmp(&b.part(*a).designator, &b.part(*c).designator));
+            let message = format!("{} among {major_n} {major}", and_list(&listed));
+            found.push((minor, message, fix));
         };
         let mut mounts: BTreeMap<String, Vec<PartId>> = BTreeMap::new();
         let mut sizes: BTreeMap<String, Vec<PartId>> = BTreeMap::new();
@@ -201,6 +214,22 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&Bom3, "bom-3_assembly_mix"),
             ["BOM-3:part J4", "BOM-3:part R7"]
+        );
+    }
+
+    // R13 in 0603 and R14 in 0805 among twelve of 0402: one finding. J6 is the pads of a Tag-Connect cable, not an
+    // odd connector among J1..J5: nobody places it.
+    #[test]
+    fn one_finding_for_the_case_sizes() {
+        let sch = "bom-3_grouped";
+        assert_eq!(
+            crate::testing::fingerprints(&Bom3, sch),
+            ["BOM-3:part R13|part R14"]
+        );
+        let report = crate::testing::report_with(&Bom3, sch, &crate::RunOptions::default());
+        assert_eq!(
+            report.findings[0].message,
+            "1 part in case 0603 (R13) and 1 part in case 0805 (R14) among 12 0402"
         );
     }
 

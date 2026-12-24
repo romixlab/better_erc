@@ -18,7 +18,7 @@
 
 **Example.** A 12 V relay driven by a BC817 (45 V) with no diode: the collector flies to well over 100 V at every turn-off, and the transistor fails after days. A photo-MOS relay (ISOM8600) is a different case: its LED input needs a resistor and no flyback diode, since there is no coil.
 
-**How to check.** Relays by class (symbol, designator `K`, library) whose coil pins have no diode, TVS or RC across them (or from the switched pin to the coil supply).
+**How to check.** Relays by class (symbol, designator `K`, library) whose coil pins have no diode, TVS or RC across them (or from the switched pin to the coil supply). The coil pins are read from their names (`A1`, `A2`, `COIL`), else from the symbol: the pins drawn to the rectangle with the slanted line. A transceiver, a mux or a transistor on a contact is no coil driver.
 
 **Fix.** A diode across the coil (cathode to the supply side), with a zener in series for fast release; a TVS where the driver has the voltage headroom.
 
@@ -29,6 +29,20 @@
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DRV-9` reports on it.
+
+### `drv-9_relay_contacts`
+
+<div class="berc-sheet" markdown>
+![The test schematic drv-9_relay_contacts](../../assets/schematics/drv-9_relay_contacts.svg#only-light){ width="2528" }
+![The test schematic drv-9_relay_contacts](../../assets/schematics/drv-9_relay_contacts-dark.svg#only-dark){ width="2528" }
+</div>
+
+```text
+  error      DRV-9 #9kv     relay K1 is switched on /K1_RESET by Q2 with no flyback diode, TVS or RC: the coil's kick takes the switch into avalanche
+                            net /K1_RESET, part K1
+                            related: part Q2
+                            fix: a diode across the coil (cathode to the supply side), with a Zener in series for fast release; or a TVS where the driver has the headroom
+```
 
 ### `drv-9_relay_flyback`
 

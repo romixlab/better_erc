@@ -6,7 +6,19 @@ subjects = ["net VBUS", "part J1", "part J3"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board short-12_pair_halves_tied"]
+subjects = ["part J1", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
 
 [[finding]]
 check = "CONN-1"

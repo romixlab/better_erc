@@ -94,7 +94,7 @@ The last line sums the run up:
 1 error, 7 warnings, 11 suggestions, 0 info, 0 candidates · checks: 160 ran, 14 not run, 458 planned · 3 ms
 ```
 
-Findings shown under their cause are not in the counts: the line says how many there are, as in `, 1 under their cause`. The exit code is 1 when any finding is an error by itself, and 0 otherwise. [Checks in CI](ci.md) shows how to change that threshold.
+Findings shown under their cause are not in the counts: the line says how many there are, as in `, 1 under their cause`. A drawing fault that a sheet has at several places is one finding with the places below it, and the line counts the others as `, 12 repeated on a sheet`. The exit code is 1 when any finding is an error by itself, and 0 otherwise. [Checks in CI](ci.md) shows how to change that threshold.
 
 ## Learn what a check is about
 

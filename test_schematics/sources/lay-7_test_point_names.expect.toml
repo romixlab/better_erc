@@ -5,32 +5,8 @@ check = "BOM-14"
 subjects = ["part R1"]
 
 [[finding]]
-check = "BOM-3"
-subjects = ["part TP7"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /+3V3"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net /VBUS"]
-
-[[finding]]
 check = "LAY-7"
-subjects = ["part TP1"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP10"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP4"]
-
-[[finding]]
-check = "LAY-7"
-subjects = ["part TP7"]
+subjects = ["part TP1", "part TP10", "part TP4", "part TP7"]
 
 [[finding]]
 check = "LIB-12"

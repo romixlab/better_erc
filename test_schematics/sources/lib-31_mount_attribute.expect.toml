@@ -2,44 +2,19 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lib-31_mount_attribute"]
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
 
 [[finding]]
 check = "CONN-16"
 subjects = ["part J1", "pin J1.SH"]
-cause = "USB-4"
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U1-VDD-Pad1)"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U2-VDD-Pad1)"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U3-VDD-Pad1)"]
-
-[[finding]]
-check = "DBG-4"
-subjects = ["net unconnected-(U4-VDD-Pad1)"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U1-VDD-Pad1)"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U2-VDD-Pad1)"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U3-VDD-Pad1)"]
-
-[[finding]]
-check = "DEC-1"
-subjects = ["net unconnected-(U4-VDD-Pad1)"]
 
 [[finding]]
 check = "LAY-23"
@@ -132,46 +107,6 @@ subjects = ["part U1"]
 [[finding]]
 check = "LIB-31"
 subjects = ["part U3"]
-
-[[finding]]
-check = "NAME-7"
-subjects = ["board lib-31_mount_attribute"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U1-VDD-Pad1)", "part U1"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U2-VDD-Pad1)", "part U2"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U3-VDD-Pad1)", "part U3"]
-
-[[finding]]
-check = "RAIL-1"
-subjects = ["net unconnected-(U4-VDD-Pad1)", "part U4"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U1-VDD-Pad1)"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U2-VDD-Pad1)"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U3-VDD-Pad1)"]
-
-[[finding]]
-check = "TEST-4"
-subjects = ["net unconnected-(U4-VDD-Pad1)"]
-
-[[finding]]
-check = "USB-4"
-subjects = ["part J1", "pin J1.SH"]
 
 [[finding]]
 check = "WIRE-8"

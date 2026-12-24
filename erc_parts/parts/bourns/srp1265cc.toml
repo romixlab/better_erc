@@ -1,0 +1,107 @@
+[docs]
+SRP1265CC = "Bourns SRP1265CC Series, Shielded Power Inductors, Rev. 07/23"
+
+[[part]]
+name = "SRP1265CC-R22M"
+match = ["SRP1265CC-R22M*"]
+
+[part.passive]
+srf = { is = 130e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-R33M"
+match = ["SRP1265CC-R33M*"]
+
+[part.passive]
+srf = { is = 90e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-R47M"
+match = ["SRP1265CC-R47M*"]
+
+[part.passive]
+srf = { is = 75e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-R68M"
+match = ["SRP1265CC-R68M*"]
+
+[part.passive]
+srf = { is = 50e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-1R0M"
+match = ["SRP1265CC-1R0M*"]
+
+[part.passive]
+srf = { is = 45e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-1R5M"
+match = ["SRP1265CC-1R5M*"]
+
+[part.passive]
+srf = { is = 30e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-2R2M"
+match = ["SRP1265CC-2R2M*"]
+
+[part.passive]
+srf = { is = 23e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-3R3M"
+match = ["SRP1265CC-3R3M*"]
+
+[part.passive]
+srf = { is = 20e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-4R7M"
+match = ["SRP1265CC-4R7M*"]
+
+[part.passive]
+srf = { is = 17e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-6R8M"
+match = ["SRP1265CC-6R8M*"]
+
+[part.passive]
+srf = { is = 13e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-8R2M"
+match = ["SRP1265CC-8R2M*"]
+
+[part.passive]
+srf = { is = 11e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-100M"
+match = ["SRP1265CC-100M*"]
+
+[part.passive]
+srf = { is = 10e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-150M"
+match = ["SRP1265CC-150M*"]
+
+[part.passive]
+srf = { is = 7e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-220M"
+match = ["SRP1265CC-220M*"]
+
+[part.passive]
+srf = { is = 6e6, doc = "SRP1265CC electrical specifications p. 1, typical" }
+
+[[part]]
+name = "SRP1265CC-330M"
+match = ["SRP1265CC-330M*"]
+
+[part.passive]
+srf = { is = 5e6, doc = "SRP1265CC electrical specifications p. 1, typical" }

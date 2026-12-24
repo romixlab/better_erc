@@ -6,6 +6,7 @@ use super::query::{Findings, Key, Row, WaiverState};
 use super::sign::{self, sign};
 use super::{copy, query, waive};
 use crate::session::{Focus, Request};
+use better_erc::workspace::query::FindingRow;
 use egui::{CursorIcon, Id, Label, RichText, ScrollArea, Sense, Ui};
 use ve_theme::props::{Facts, SubPane, notice};
 use ve_theme::{ActionButton, Tone, UiExt};
@@ -45,10 +46,30 @@ pub(super) fn show(
                 });
             }
             let places = row.cause.as_slice();
-            let help = "The finding that names its cause: correcting that one settles this one too";
-            linked = others(ui, findings, ("Follows from", help), places);
-            let help = "Its consequences: correcting this one settles them too";
-            linked = others(ui, findings, ("Leads to", help), &row.leads_to).or(linked.take());
+            let cause = if row.found.repeats() {
+                (
+                    "Same fault as",
+                    "The finding of this check that stands for the sheet",
+                )
+            } else {
+                let help =
+                    "The finding that names its cause: correcting that one settles this one too";
+                ("Follows from", help)
+            };
+            linked = others(ui, findings, cause, places);
+            let mut under = row.leads_to.iter().map(|at| &findings.rows[*at].found);
+            let leads_to = if under.any(FindingRow::repeats) {
+                (
+                    "Also on this sheet",
+                    "The other places of this fault on the sheet",
+                )
+            } else {
+                (
+                    "Leads to",
+                    "Its consequences: correcting this one settles them too",
+                )
+            };
+            linked = others(ui, findings, leads_to, &row.leads_to).or(linked.take());
             if !row.subjects.is_empty() {
                 ui.section_header(
                     "About",

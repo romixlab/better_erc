@@ -218,6 +218,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `sink_current` | The highest current that the pin sinks with its low level still at 0.4 V or less, in amperes |
 | `current_max` | The absolute maximum of the pin's output current, in amperes, the lower of sink and source |
 | `current_source` | `false` if the datasheet says that the pin must not be used as a current source, such as for an LED |
+| `output` | How the pin drives its line: `"push_pull"` or `"open_drain"`. Give it where the symbol's pin type often says it wrong or not at all, such as an interrupt output that is push-pull |
 | `fault_output` | `true` for an output that tells of a fault of the part under a name that does not say so, such as `DIAG`. `false` for a pin whose name reads like a fault output and that is none |
 | `rf_dc` | What the datasheet says of DC at an RF pin: `"blocked"` if the part has the series capacitor inside, `"must_block"` if the pin needs one on the board, `"block_or_zero"` if it needs one or a line held at 0 V, `"supplied"` if the part takes its supply through the pin over a choke and needs a capacitor towards the next part |
 
@@ -237,6 +238,18 @@ A pin has only one `vih` and one `vil`. If the datasheet gives thresholds that n
 | `windows` | The voltages that a strap of more than two levels is read at, lowest first, as shares of the supply in `supply`: `[{ min = 0.0, max = 0.098 }, { min = 0.14, max = 0.191 }]`. Give the pin's internal pull with its spread in `pull` |
 
 When several pins set `rmii`, the part is in RMII mode if each of them is at its level. The same goes for `host_config`. Give each address bit a `[[part.pin]]` table of its own, with the internal pull in `pull`.
+
+## Pin names of the pads
+
+Some symbols leave their pins unnamed, as the gates of a logic library often do. `[part.pads]` gives each pad its name in the datasheet, so that the checks can find the pin and read its `[[part.pin]]` table. A name that the symbol gives always stays.
+
+```toml
+[part.pads]
+names = { 1 = "~{OE}", 2 = "A", 4 = "Y" }
+doc = "DS1234 p. 3"
+```
+
+Write an active-low pin with its overbar, `~{OE}`. Leave out a pad that has another name in another package, or give that package a [variant](#variants) with a `pads` table of its own.
 
 ## I2C address
 
@@ -425,8 +438,8 @@ Each `[[part.config_pins]]` table gives what the configuration guide of an FPGA 
 | `upstream` | The data lines to the host |
 | `ports` | The data lines of each port, port 1 first |
 | `vbus_detect` | The input that watches the VBUS of the host |
-| `mode` | The pins that select where the configuration comes from. They have no pull inside |
-| `straps_when_low` | The pin of `mode` that makes the hub read its straps when it is low |
+| `mode` | The pins that select where the configuration comes from. They have no pull inside. Leave the key out for a hub without them |
+| `straps_when_low` | The pin of `mode` that makes the hub read its straps when it is low. Needed beside `non_removable` |
 | `non_removable` | The pins that give the number of ports with soldered devices, counted from port 1, as a binary number with its lowest bit first |
 
 ## ROM bootloader interfaces
@@ -733,7 +746,7 @@ doc = "DS1234 section 5.5 p. 26"
 
 ## Variants
 
-A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
+A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
 
 ## Patterns
 

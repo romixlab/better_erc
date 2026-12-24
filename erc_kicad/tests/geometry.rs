@@ -242,6 +242,44 @@ fn pins_face_out_of_the_turned_body() {
     }
 }
 
+/// The pins 1 to 3 of a part whose library shows the pin names: `~`, no name and a name
+#[test]
+fn a_pin_without_a_name_has_no_name_box() {
+    let font = "(effects (font (size 1.27 1.27)))";
+    let pin = |number: u32, name: &str, y: f64| {
+        format!(
+            "(pin passive line (at -7.62 {y} 0) (length 2.54) (name \"{name}\" {font}) (number \"{number}\" {font}))"
+        )
+    };
+    let property =
+        |name: &str, value: &str| format!("(property \"{name}\" \"{value}\" (at 50 50 0) {font})");
+    let fields = property("Reference", "U") + &property("Value", "X");
+    let placed = property("Reference", "U1") + &property("Value", "X");
+    let schematic = format!(
+        "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\") \
+         (uuid \"ea000000-0000-4000-8000-000000000000\") (paper \"A4\") (lib_symbols \
+         (symbol \"Test:X\" {fields} (symbol \"X_0_1\" (rectangle (start -5.08 -5.08) (end 5.08 5.08) \
+         (stroke (width 0.254) (type default)) (fill (type none)))) (symbol \"X_1_1\" {} {} {}))) \
+         (symbol (lib_id \"Test:X\") (at 50.8 50.8 0) (unit 1) (in_bom yes) (on_board yes) \
+         (uuid \"ea000000-0000-4000-8000-000000000001\") {placed} (instances (project \"t\" \
+         (path \"/ea000000-0000-4000-8000-000000000000\" (reference \"U1\") (unit 1))))) \
+         (sheet_instances (path \"/\" (page \"1\"))))",
+        pin(1, "~", 2.54),
+        pin(2, "", 0.0),
+        pin(3, "VDD", -2.54),
+    );
+    let files = erc_model::MemFiles::default().with("sheet.kicad_sch", schematic.as_str());
+    let imported =
+        erc_kicad::project::read(&files, "sheet.kicad_sch", &ImportOptions::default()).unwrap();
+    let geometry = imported.design.boards[0].geometry.clone().unwrap();
+    let pins = &geometry.sheets[0].symbols[0].pins;
+    let of = |number: &str| pins.iter().find(|p| p.number == number).unwrap();
+    assert_eq!(of("1").name_box, None);
+    assert_eq!(of("2").name_box, None);
+    assert!(of("3").name_box.is_some());
+    assert!(pins.iter().all(|p| p.number_box.is_some()));
+}
+
 #[test]
 fn bus_entries_run_from_their_position_by_their_size() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");

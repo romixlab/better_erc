@@ -18,19 +18,27 @@ subjects = ["net +VIN_B", "net +VSYS_B", "part Q1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board bkf-4_swapped_input"]
+subjects = ["part BT1", "part BT2"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_B"]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_P"]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +3V3_Q"]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
 
 [[finding]]
 check = "DBG-4"

@@ -5,8 +5,12 @@ check = "BOM-14"
 subjects = ["board wire-13_passive_loads"]
 
 [[finding]]
-check = "DBG-4"
-subjects = ["net +12V"]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
 
 [[finding]]
 check = "DBG-4"

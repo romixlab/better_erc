@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="165.81mm" height="17.84mm" viewBox="1707 2357 16581 1784" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#1A1A1A}.c{fill:#6E6E6E;text-anchor:middle}.d{fill:#1A1A1A;text-anchor:middle}.e{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">ID</text>
+<text x="-110" y="-36" class="c">1</text>
+</g>
+</g>
+<g id="b">
+<path class="a" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="b">VDDIO</text>
+<text x="-110" y="-36" class="c">2</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M11684 3556h-254m4826-508h-254M2540 3556h-254M7112 3048h-254m4826 508h-254m-8890 0h-254"/>
+<use href="#a" x="11684" y="3048"/>
+<use href="#b" x="11684" y="3302"/>
+<use href="#a" x="2540" y="3048"/>
+<use href="#b" x="2540" y="3302"/>
+<use href="#a" x="11684" y="3048"/>
+<use href="#b" x="11684" y="3302"/>
+<use href="#a" x="2540" y="3048"/>
+<use href="#b" x="2540" y="3302"/>
+<g transform="scale(1.15 1)">
+<text x="10204" y="3620" class="b">GND</text>
+<text x="10050" y="3520" class="c">3</text>
+<text x="10943" y="2985" class="d">U2</text>
+<text x="11087" y="3239" class="e">PHY_X</text>
+<text x="10557" y="3239" class="d">#PWR003</text>
+<text x="10390" y="3492" class="e">+3V3</text>
+<text x="10557" y="3492" class="d">#PWR004</text>
+<text x="10338" y="3747" class="e">GND</text>
+<text x="14180" y="3112" class="b">1</text>
+<text x="14025" y="3012" class="c">1</text>
+<text x="14957" y="2985" class="d">TP2</text>
+<text x="15187" y="3239" class="e">TestPoint</text>
+<text x="2605" y="3492" class="d">#PWR002</text>
+<text x="2387" y="3747" class="e">GND</text>
+<text x="2605" y="3239" class="d">#PWR001</text>
+<text x="2439" y="3492" class="e">+3V3</text>
+<text x="2253" y="3620" class="b">GND</text>
+<text x="2098" y="3520" class="c">3</text>
+<text x="2991" y="2985" class="d">U1</text>
+<text x="3257" y="3239" class="e">USB3315</text>
+<text x="6229" y="3112" class="b">1</text>
+<text x="6074" y="3012" class="c">1</text>
+<text x="7006" y="2985" class="d">TP1</text>
+<text x="7236" y="3239" class="e">TestPoint</text>
+<text x="13915" y="3077" class="d">ID_B</text>
+<text x="5963" y="3077" class="d">ID_A</text>
+<text x="9939" y="3077" class="d">ID_B</text>
+<text x="1988" y="3077" class="d">ID_A</text>
+<text x="10943" y="2985" class="d">U2</text>
+<text x="11087" y="3239" class="e">PHY_X</text>
+<text x="10204" y="3620" class="b">GND</text>
+<text x="10050" y="3520" class="c">3</text>
+<text x="10557" y="3239" class="d">#PWR003</text>
+<text x="10390" y="3492" class="e">+3V3</text>
+<text x="10557" y="3492" class="d">#PWR004</text>
+<text x="10338" y="3747" class="e">GND</text>
+<text x="2605" y="3492" class="d">#PWR002</text>
+<text x="2387" y="3747" class="e">GND</text>
+<text x="2605" y="3239" class="d">#PWR001</text>
+<text x="2439" y="3492" class="e">+3V3</text>
+<text x="2991" y="2985" class="d">U1</text>
+<text x="3257" y="3239" class="e">USB3315</text>
+<text x="2253" y="3620" class="b">GND</text>
+<text x="2098" y="3520" class="c">3</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-2827" y="11494" class="b">+3V3</text>
+<text x="-2871" y="11394" class="c">1</text>
+<text x="-3048" y="11494" class="b">GND</text>
+<text x="-3092" y="11394" class="c">1</text>
+<text x="-3048" y="2350" class="b">GND</text>
+<text x="-3092" y="2250" class="c">1</text>
+<text x="-2827" y="2350" class="b">+3V3</text>
+<text x="-2871" y="2250" class="c">1</text>
+<text x="-2827" y="11494" class="b">+3V3</text>
+<text x="-2871" y="11394" class="c">1</text>
+<text x="-3048" y="11494" class="b">GND</text>
+<text x="-3092" y="11394" class="c">1</text>
+<text x="-3048" y="2350" class="b">GND</text>
+<text x="-3092" y="2250" class="c">1</text>
+<text x="-2827" y="2350" class="b">+3V3</text>
+<text x="-2871" y="2250" class="c">1</text>
+</g>
+</svg>

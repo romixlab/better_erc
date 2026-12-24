@@ -22,7 +22,7 @@ subjects = ["part R3", "part R4"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part C1"]
+subjects = ["board pas-25_shunt_technology"]
 
 [[finding]]
 check = "BOM-14"
@@ -30,35 +30,7 @@ subjects = ["part D1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part J1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part J7"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part L1"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
 
 [[finding]]
 check = "BOM-14"
@@ -66,39 +38,7 @@ subjects = ["part Q1"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U5"]
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
 
 [[finding]]
 check = "BOM-14"

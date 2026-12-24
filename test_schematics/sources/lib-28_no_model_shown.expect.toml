@@ -2,35 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["board lib-28_no_model_shown"]
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
 
 [[finding]]
 check = "BOM-3"
-subjects = ["part J3"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part J4"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part J5"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part J6"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part J7"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part J8"]
-
-[[finding]]
-check = "BOM-3"
-subjects = ["part TP3"]
+subjects = ["part J3", "part J4", "part J5", "part J6", "part J7"]
 
 [[finding]]
 check = "LAY-10"

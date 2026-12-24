@@ -9,6 +9,22 @@ check = "BOM-14"
 subjects = ["board gnd-5_parts_across_barrier"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3"]
+
+[[finding]]
 check = "CONN-2"
 subjects = ["net /SWDIO", "pin J2.1", "pin U2.5"]
 

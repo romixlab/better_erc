@@ -2,27 +2,11 @@
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R3"]
+subjects = ["board clk-9_heavy_crystal"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part R4"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part R6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U1"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U2"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U3"]
+subjects = ["part U1", "part U2", "part U3", "part U7"]
 
 [[finding]]
 check = "BOM-14"
@@ -30,15 +14,7 @@ subjects = ["part U4"]
 
 [[finding]]
 check = "BOM-14"
-subjects = ["part U5"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U6"]
-
-[[finding]]
-check = "BOM-14"
-subjects = ["part U7"]
+subjects = ["part U5", "part U6"]
 
 [[finding]]
 check = "BOM-14"

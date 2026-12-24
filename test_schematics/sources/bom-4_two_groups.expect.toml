@@ -1,0 +1,112 @@
+# What better_erc finds on bom-4_two_groups.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board bom-4_two_groups"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "BOM-4"
+subjects = ["net /+3V3", "part R1", "part R2", "part R3", "part R4", "part R5", "part R6", "part R7", "part R8"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RX", "pin U1.8", "pin U2.8"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /TX", "pin U1.7", "pin U2.7"]
+
+[[finding]]
+check = "DBG-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "IO-1"
+subjects = ["net /RX", "pin U1.8", "pin U2.8"]
+
+[[finding]]
+check = "LIB-5"
+subjects = ["part U1"]
+
+[[finding]]
+check = "LIB-5"
+subjects = ["part U2"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /RX", "pin U1.8", "pin U2.8"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /TX", "pin U1.7", "pin U2.7"]
+
+[[finding]]
+check = "RAIL-5"
+subjects = ["net /+3V3"]
+also = ["RAIL-1"]
+
+[[finding]]
+check = "SER-1"
+subjects = ["net /RX", "part U1", "part U2"]
+also = ["MUX-1"]
+
+[[finding]]
+check = "SER-1"
+subjects = ["net /TX", "part U1", "part U2"]
+also = ["MUX-1"]
+
+[[finding]]
+check = "SHORT-11"
+subjects = ["net /TX", "part U1", "part U2", "pin U1.7", "pin U2.7"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.10", "pin U1.9"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U2", "pin U2.10", "pin U2.9"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /RX"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /TX"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /D4", "net /D5", "pin U1.10", "pin U1.9"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /E4", "net /E5", "pin U2.10", "pin U2.9"]
+
+[[finding]]
+check = "WIRE-13"
+subjects = ["net /TX", "pin U1.7", "pin U2.7"]

@@ -8,9 +8,9 @@ use erc_model::PartClass;
 use erc_model::part_data::{
     Behaviour, BiasCurve, CardDetect, ChannelDirection, ClockOutputs, CoilData, ConfigPins,
     CurrentLimit, Erratum, ErratumWhen, EthernetPhy, Exclusive, Figure, FuelGauge, GateDriver,
-    I2cData, Magnetics, OneWire, OptoChannel, PartData, PinData, PoweredDevice, PulsePower,
-    RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection, StrapWindow,
-    SupplyOrder, UsbHub,
+    I2cData, Magnetics, OneWire, OptoChannel, PadNames, PartData, PinData, PoweredDevice,
+    PulsePower, RadioData, Required, RequiredKind, RequiredTo, RgmiiSkew, RomInterface, Selection,
+    StrapWindow, SupplyOrder, UsbHub,
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
@@ -92,6 +92,8 @@ struct PartTable {
     rom_interfaces: Vec<RomInterface>,
     #[serde(default, rename = "variant")]
     variants: Vec<VariantTable>,
+    #[serde(default)]
+    pads: Option<PadNames>,
 }
 
 /// One `[[part.variant]]` table
@@ -100,14 +102,19 @@ struct PartTable {
 struct VariantTable {
     #[serde(rename = "match")]
     patterns: Vec<String>,
+    #[serde(default)]
     figures: BTreeMap<String, Figure>,
+    #[serde(default)]
+    pads: Option<PadNames>,
 }
 
-/// Part numbers of an entry with figures of their own
+/// Part numbers of an entry with figures or pads of their own
 #[derive(Clone, Debug, PartialEq)]
 pub struct Variant {
     pub patterns: Vec<Pattern>,
     pub figures: BTreeMap<String, Figure>,
+    /// The pads of its package, in place of the entry's
+    pub pads: Option<PadNames>,
 }
 
 /// An entry as its file gives it
@@ -145,7 +152,7 @@ impl Entry {
         longest(self.all_patterns(), number)
     }
 
-    /// The data of a part number: the entry's, with the figures of the variant that matches it best laid over;
+    /// The data of a part number: the entry's, with the figures and pads of the variant that matches it best laid over;
     /// two variants that match equally well give none of theirs
     pub fn data_of(&self, number: &str) -> PartData {
         let mut data = self.data.clone();
@@ -158,6 +165,9 @@ impl Entry {
         let mut best = fits.iter().filter(|(literal, _)| Some(*literal) == best);
         if let (Some((_, variant)), None) = (best.next(), best.next()) {
             data.figures.extend(variant.figures.clone());
+            if variant.pads.is_some() {
+                data.pads.clone_from(&variant.pads);
+            }
         }
         data.errata.retain(|e| {
             let fits = |text: &String| Pattern::parse(text).is_ok_and(|p| p.matches(number));
@@ -269,6 +279,9 @@ impl Problems<'_> {
         for (i, pin) in part.pins.iter().enumerate() {
             self.pin(&format!("pin[{i}]"), pin);
         }
+        if let Some(pads) = &part.pads {
+            self.pad_names("pads", pads);
+        }
         let pins = pin_merge::merge(pin_tables).unwrap_or_else(|mistakes| {
             self.found.extend(mistakes);
             Vec::new()
@@ -371,9 +384,16 @@ impl Problems<'_> {
                     self.add(format!("{key}.match"), "no pattern");
                 }
                 self.figures(&format!("{key}.figures"), &v.figures);
+                if let Some(pads) = &v.pads {
+                    self.pad_names(&format!("{key}.pads"), pads);
+                }
+                if v.figures.is_empty() && v.pads.is_none() {
+                    self.add(key.as_str(), "neither `figures` nor `pads`");
+                }
                 Variant {
                     patterns: self.patterns(&format!("{key}.match"), &v.patterns),
                     figures: v.figures,
+                    pads: v.pads,
                 }
             })
             .collect();
@@ -383,6 +403,7 @@ impl Problems<'_> {
             docs: self.docs.values().cloned().collect(),
             patterns,
             data: PartData {
+                pads: part.pads,
                 class,
                 figures: part.figures,
                 pins,
@@ -499,6 +520,18 @@ impl Problems<'_> {
         if names.is_empty() || names.iter().any(|n| n.trim().is_empty()) {
             self.add(key, "a pin name is missing or empty");
         }
+    }
+
+    /// A name for each pad, by its number
+    fn pad_names(&mut self, key: &str, pads: &PadNames) {
+        let empty = |text: &String| text.trim().is_empty();
+        if pads.names.is_empty() || pads.names.iter().any(|(n, name)| empty(n) || empty(name)) {
+            self.add(
+                format!("{key}.names"),
+                "a pad number or a name is missing or empty",
+            );
+        }
+        self.doc(key, &pads.doc);
     }
 
     /// Two different pad numbers
@@ -625,12 +658,11 @@ impl Problems<'_> {
 
     /// Named pins, and a strap pin that is one of the mode pins
     fn usb_hub(&mut self, hub: &UsbHub) {
-        for (name, pins) in [
-            ("upstream", &hub.upstream),
-            ("mode", &hub.mode),
-            ("non_removable", &hub.non_removable),
-        ] {
-            self.names(&format!("usb_hub.{name}"), pins);
+        self.names("usb_hub.upstream", &hub.upstream);
+        for (name, pins) in [("mode", &hub.mode), ("non_removable", &hub.non_removable)] {
+            if !pins.is_empty() {
+                self.names(&format!("usb_hub.{name}"), pins);
+            }
         }
         for port in &hub.ports {
             self.names("usb_hub.ports", port);
@@ -639,8 +671,14 @@ impl Problems<'_> {
             "usb_hub.vbus_detect",
             std::slice::from_ref(&hub.vbus_detect),
         );
-        if !hub.mode.contains(&hub.straps_when_low) {
-            self.add("usb_hub.straps_when_low", "not a pin of `mode`");
+        match &hub.straps_when_low {
+            Some(pin) if !hub.mode.contains(pin) => {
+                self.add("usb_hub.straps_when_low", "not a pin of `mode`");
+            }
+            None if !hub.non_removable.is_empty() => {
+                self.add("usb_hub.straps_when_low", "missing beside `non_removable`");
+            }
+            _ => {}
         }
         self.doc("usb_hub", &hub.doc);
     }
@@ -1360,6 +1398,38 @@ doc = "DS1 table 9 p. 13"
             ),
         ] {
             let (entries, errors) = errors_of(&text.replacen(from, to, 1));
+            assert_eq!(entries, 0, "{key}");
+            assert!(
+                errors[0].starts_with(&format!("ex.toml: part.EX100.{key}: ")),
+                "{errors:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn pad_names_of_an_entry_and_of_a_package() {
+        let pads = |doc: &str| {
+            format!(
+                "[part.pads]\nnames = {{ 1 = \"~{{OE}}\", 2 = \"A\" }}\ndoc = \"{doc}\"\n\n[[part.variant]]\nmatch = [\"EX100DPW*\"]\npads = {{ names = {{ 1 = \"A\" }}, doc = \"DS1 p. 3\" }}\n\n[[part.required]]"
+            )
+        };
+        let with = |tables: &str| FILE.replacen("[[part.required]]", tables, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &with(&pads("DS1 p. 3")), &mut errors);
+        assert_eq!(errors, []);
+        let named = |number: &str| entries[0].data_of(number).pads.unwrap().names;
+        assert_eq!(named("EX100DBV")["1"], "~{OE}");
+        assert_eq!(named("EX100DBV").len(), 2);
+        assert_eq!(named("EX100DPWR")["1"], "A");
+        assert_eq!(named("EX100DPWR").len(), 1, "in place of the entry's");
+        for (tables, key) in [
+            (pads("DS1"), "pads.doc"),
+            (
+                pads("DS1 p. 3").replacen("\"A\" }\ndoc", "\"\" }\ndoc", 1),
+                "pads.names",
+            ),
+        ] {
+            let (entries, errors) = errors_of(&with(&tables));
             assert_eq!(entries, 0, "{key}");
             assert!(
                 errors[0].starts_with(&format!("ex.toml: part.EX100.{key}: ")),

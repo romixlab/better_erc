@@ -9,6 +9,30 @@ check = "BOM-14"
 subjects = ["board drv-13_switched_ground"]
 
 [[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q3", "part Q5", "part Q6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U3", "part U4", "part U5", "part U6", "part U7"]
+
+[[finding]]
 check = "CONN-4"
 subjects = ["part J1"]
 
@@ -209,11 +233,7 @@ subjects = ["net /RETURN_B", "part U3", "pin U3.10"]
 
 [[finding]]
 check = "WIRE-14"
-subjects = ["net /RETURN_E", "part U5", "pin U5.10"]
-
-[[finding]]
-check = "WIRE-14"
-subjects = ["net /RETURN_E", "part U6", "pin U6.10"]
+subjects = ["net /RETURN_E", "part U5", "part U6", "pin U5.10", "pin U6.10"]
 
 [[finding]]
 check = "WIRE-14"

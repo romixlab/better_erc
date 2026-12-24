@@ -18,7 +18,7 @@
 
 **Example.** A micro-SD socket connects `SDMMC_CMD` and `SDMMC_D0`-`D3` straight to an STM32H7 with nothing else on the nets: each is a two-pin net. The board then relies on the MCU's internal pulls. External 10 kΩ pull-ups on CMD and D0-D3 remove that dependence.
 
-**How to check.** Find the card side by pin function (CMD, DAT0-DAT7 on the socket or eMMC symbol), walk each line through series resistors, and look for a resistor to a rail (`NET-5`). Accept 10-100 kΩ; a host whose internal pull-ups the project declares as enough turns it into a note.
+**How to check.** Find the card side by pin function (CMD, DAT0-DAT7 on the socket or eMMC symbol), walk each line through series resistors, and look for a resistor to a rail (`NET-5`). Accept 10-100 kΩ; a host whose internal pull-ups the project declares as enough turns it into a note. All lines of one socket or eMMC are one finding.
 
 **Fix.** 10 kΩ (up to 47 kΩ) from CMD and every DAT line to the card's VDD (SD) or VCCQ (eMMC), placed near the socket.
 
@@ -51,21 +51,13 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             net /EMMC_D0, part U3, pin U3.6
                             window = 10 kΩ..100 kΩ (derived MEM-1 default)
                             fix: 10 kΩ (up to 47 kΩ) from CMD and every DAT line to the card's VDD (SD) or VCCQ (eMMC), near the socket
-  warning    MEM-1 #twh     SD socket J1.8 (DAT1) (/SD_D1) has no pull-up: open-drain during identification and tri-stated between commands, it floats
-                            net /SD_D1, part J1, pin J1.8
-                            window = 10 kΩ..100 kΩ (derived MEM-1 default)
-                            fix: 10 kΩ (up to 47 kΩ) from CMD and every DAT line to the card's VDD (SD) or VCCQ (eMMC), near the socket
-  warning    MEM-1 #r5j     SD socket J1.2 (DAT3/CD) (/SD_D3) is pulled up by R4 1 kΩ, outside 10 kΩ..100 kΩ: open-drain during identification and tri-stated between commands, it floats
-                            net /SD_D3, part J1, pin J1.2
+  warning    MEM-1 #qcr     SD socket J1.1 (DAT2) is connected to nothing; J1.2 (DAT3/CD) (/SD_D3) is pulled up by R4 1 kΩ, outside 10 kΩ..100 kΩ; J1.8 (DAT1) (/SD_D1) has no pull-up: open-drain during identification and tri-stated between commands, they float
+                            net /SD_D1, net /SD_D3, part J1, pin J1.1, pin J1.2, pin J1.8
                             related: part R4
-                            window = 10 kΩ..100 kΩ (derived MEM-1 default)
-                            fix: 10 kΩ (up to 47 kΩ) from CMD and every DAT line to the card's VDD (SD) or VCCQ (eMMC), near the socket
-  warning    MEM-1 #vg4     SD socket J1.1 (DAT2) is connected to nothing: open-drain during identification and tri-stated between commands, it floats
-                            part J1, pin J1.1
                             window = 10 kΩ..100 kΩ (derived MEM-1 default)
                             fix: 10 kΩ (up to 47 kΩ) from CMD and every DAT line to the card's VDD (SD) or VCCQ (eMMC), near the socket
 ```
 
-MEM-1 also fires on the test schematics of other checks: `conn-16_floating_shell`, `conn-18_supply_next_to_ground`, `hs-3_buffered_clock`, `mem-12_card_power`, `mem-5_card_detect_switch`, `mem-6_emmc_supply_and_reset`, `mem-7_uhs_on_fixed_supply`, `seq-3_card_supply`, `seq-9_switched_supplies`.
+MEM-1 also fires on the test schematics of other checks: `conn-16_floating_shell`, `conn-18_supply_next_to_ground`, `conn-2_card_socket`, `hs-3_buffered_clock`, `mem-12_card_power`, `mem-5_card_detect_switch`, `mem-6_emmc_supply_and_reset`, `mem-7_uhs_on_fixed_supply`, `seq-3_card_supply`, `seq-9_switched_supplies`.
 
 <!-- berc:generated-end -->

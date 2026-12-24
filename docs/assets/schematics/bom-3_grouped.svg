@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="194.34mm" height="45.62mm" viewBox="2421 3219 19434 4562" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:none;stroke:#966C00;stroke-width:15.24}.b{fill:#6E6E6E;text-anchor:middle}.c{fill:#1A1A1A;text-anchor:middle}.d{fill:#4A4A4A;text-anchor:middle}</style>
+<defs>
+<g id="a">
+<path class="a" d="M0 0v-127"/>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="55" y="-36" class="b">1</text>
+</g>
+</g>
+</defs>
+<path class="a" d="M17000 4254v127M5000 7254v127M3000 7254v127M7000 4254v127m0 2873v127M5000 4254v127M3000 4254v127M15000 7254v127M21000 4254v127M19000 4254v127M11000 4254v127m8000 2873v127M15000 4254v127m6000 2873v127M17000 7254v127M13000 7254v127M9000 4254v127m0 2873v127M13000 4254v127M11000 7254v127"/>
+<use href="#a" x="17000" y="3746"/>
+<use href="#a" x="5000" y="6746"/>
+<use href="#a" x="3000" y="6746"/>
+<use href="#a" x="7000" y="3746"/>
+<use href="#a" x="7000" y="6746"/>
+<use href="#a" x="5000" y="3746"/>
+<use href="#a" x="3000" y="3746"/>
+<use href="#a" x="15000" y="6746"/>
+<use href="#a" x="21000" y="3746"/>
+<use href="#a" x="19000" y="3746"/>
+<use href="#a" x="11000" y="3746"/>
+<use href="#a" x="19000" y="6746"/>
+<use href="#a" x="15000" y="3746"/>
+<use href="#a" x="21000" y="6746"/>
+<use href="#a" x="17000" y="6746"/>
+<use href="#a" x="13000" y="6746"/>
+<use href="#a" x="9000" y="3746"/>
+<use href="#a" x="9000" y="6746"/>
+<use href="#a" x="13000" y="3746"/>
+<use href="#a" x="11000" y="6746"/>
+<g transform="scale(1.15 1)">
+<text x="14965" y="3964" class="c">R8</text>
+<text x="15007" y="4164" class="d">10k</text>
+<text x="4583" y="6964" class="c">R12</text>
+<text x="4572" y="7164" class="d">10k</text>
+<text x="2844" y="6964" class="c">R11</text>
+<text x="2833" y="7164" class="d">10k</text>
+<text x="6270" y="3964" class="c">R3</text>
+<text x="6311" y="4164" class="d">10k</text>
+<text x="6323" y="6964" class="c">R13</text>
+<text x="6311" y="7164" class="d">10k</text>
+<text x="4530" y="3964" class="c">R2</text>
+<text x="4572" y="4164" class="d">10k</text>
+<text x="2791" y="3964" class="c">R1</text>
+<text x="2833" y="4164" class="d">10k</text>
+<text x="13213" y="6964" class="c">J3</text>
+<text x="13384" y="7164" textLength="549" lengthAdjust="spacingAndGlyphs" class="d">2 pins</text>
+<text x="18497" y="3964" class="c">R10</text>
+<text x="18485" y="4164" class="d">10k</text>
+<text x="16704" y="3964" class="c">R9</text>
+<text x="16746" y="4164" class="d">10k</text>
+<text x="9748" y="3964" class="c">R5</text>
+<text x="9790" y="4164" class="d">10k</text>
+<text x="16691" y="6964" class="c">J5</text>
+<text x="16863" y="7164" textLength="549" lengthAdjust="spacingAndGlyphs" class="d">2 pins</text>
+<text x="13226" y="3964" class="c">R7</text>
+<text x="13268" y="4164" class="d">10k</text>
+<text x="18430" y="6964" class="c">J6</text>
+<text x="18507" y="7164" class="d">SWD</text>
+<text x="14952" y="6964" class="c">J4</text>
+<text x="15123" y="7164" textLength="549" lengthAdjust="spacingAndGlyphs" class="d">2 pins</text>
+<text x="11474" y="6964" class="c">J2</text>
+<text x="11645" y="7164" textLength="549" lengthAdjust="spacingAndGlyphs" class="d">2 pins</text>
+<text x="8009" y="3964" class="c">R4</text>
+<text x="8050" y="4164" class="d">10k</text>
+<text x="8062" y="6964" class="c">R14</text>
+<text x="8050" y="7164" class="d">10k</text>
+<text x="11487" y="3964" class="c">R6</text>
+<text x="11529" y="4164" class="d">10k</text>
+<text x="9735" y="6964" class="c">J1</text>
+<text x="9906" y="7164" textLength="549" lengthAdjust="spacingAndGlyphs" class="d">2 pins</text>
+</g>
+<g transform="rotate(-90) scale(1.15 1)">
+<text x="-3755" y="16964" class="b">2</text>
+<text x="-6363" y="4964" class="b">2</text>
+<text x="-6363" y="2964" class="b">2</text>
+<text x="-3755" y="6964" class="b">2</text>
+<text x="-6363" y="6964" class="b">2</text>
+<text x="-3755" y="4964" class="b">2</text>
+<text x="-3755" y="2964" class="b">2</text>
+<text x="-6363" y="14964" class="b">2</text>
+<text x="-3755" y="20964" class="b">2</text>
+<text x="-3755" y="18964" class="b">2</text>
+<text x="-3755" y="10964" class="b">2</text>
+<text x="-6363" y="18964" class="b">2</text>
+<text x="-3755" y="14964" class="b">2</text>
+<text x="-6363" y="20964" class="b">2</text>
+<text x="-6363" y="16964" class="b">2</text>
+<text x="-6363" y="12964" class="b">2</text>
+<text x="-3755" y="8964" class="b">2</text>
+<text x="-6363" y="8964" class="b">2</text>
+<text x="-3755" y="12964" class="b">2</text>
+<text x="-6363" y="10964" class="b">2</text>
+</g>
+</svg>
