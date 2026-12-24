@@ -34,7 +34,8 @@ const PANEL_ORDER: i32 = 19;
 type DrawPanel = fn(&mut Ui, &Session, &mut Vec<Request>);
 
 /// A page of the left panel
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Deserialize, schemars::JsonSchema)]
+#[serde(rename_all = "snake_case")]
 pub enum Page {
     Findings,
     Parts,

@@ -52,7 +52,9 @@ ve_theme = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["serde"]
 # The agent's terminal: the program in a pseudoterminal, and its screen
 ve_pty = { git = "https://github.com/vhrdtech/vhrd_egui" }
 ve_terminal = { git = "https://github.com/vhrdtech/vhrd_egui" }
-# The ids of agents' conversations
+# The arguments of the agents' commands as JSON schemas, with their doc comments as the descriptions
+schemars = { version = "1", default-features = false, features = ["derive"] }
+# The ids of agents' conversations and their tokens
 getrandom = "0.3"
 
 # Ends the login shell with its children when it takes too long

@@ -132,6 +132,8 @@ impl Kept {
                 project: project.name.clone(),
                 folder,
                 repainter: session.repainter(),
+                session: session.downgrade(),
+                speaker: session.speaker(),
             };
             session.agents().start(place, launch);
         }

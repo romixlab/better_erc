@@ -1,6 +1,8 @@
-//! The command line of each preset. No argument changes what an agent trusts, its sandbox or its permissions.
+//! The command line of each preset. No argument changes what an agent trusts, its sandbox or its permissions, and none
+//! has its token.
 
-use super::Preset;
+use super::{Preset, SERVER, SOCKET_VARIABLE, TOKEN_VARIABLE};
+use serde_json::json;
 use std::fmt;
 
 /// Which conversation of the agent a program goes on with
@@ -25,6 +27,35 @@ impl Conversation {
         let digits = format!("{:032x}", u128::from_be_bytes(bytes));
         let parts = [0..8, 8..12, 12..16, 16..20, 20..32].map(|part| &digits[part]);
         Ok(Conversation::New(parts.join("-")))
+    }
+}
+
+/// The argument that makes this app's program the server of an agent
+const SERVE: &str = "--agent-bridge";
+
+/// The arguments that tell `preset` of its MCP server, which is the program `app`; they stand before those of [`args`].
+/// The person's own servers stay.
+pub(crate) fn server_args(preset: Preset, app: &str) -> Vec<String> {
+    match preset {
+        Preset::Claude => {
+            let servers = json!({ "mcpServers": { SERVER: { "command": app, "args": [SERVE] } } });
+            vec!["--mcp-config".to_owned(), servers.to_string()]
+        }
+        Preset::Codex => {
+            // Codex hands a server no variable but the named ones. The values are TOML, which reads these JSON texts.
+            let settings = [
+                ("command", json!(app)),
+                ("args", json!([SERVE])),
+                ("env_vars", json!([SOCKET_VARIABLE, TOKEN_VARIABLE])),
+            ];
+            let settings =
+                settings.map(|(key, value)| format!("mcp_servers.{SERVER}.{key}={value}"));
+            settings
+                .into_iter()
+                .flat_map(|setting| ["-c".to_owned(), setting])
+                .collect()
+        }
+        Preset::Shell | Preset::Command => Vec::new(),
     }
 }
 
@@ -116,6 +147,28 @@ mod tests {
     }
 
     #[test]
+    fn claude_and_codex_are_told_of_the_server_and_nobody_else() {
+        let app = "/opt/a \"b\"/app";
+        let claude = server_args(Preset::Claude, app);
+        assert_eq!(claude[0], "--mcp-config");
+        let config: serde_json::Value = serde_json::from_str(&claude[1]).unwrap();
+        let server = json!({ "command": app, "args": ["--agent-bridge"] });
+        assert_eq!(config, json!({ "mcpServers": { "better_erc": server } }));
+        let codex = [
+            "-c",
+            r#"mcp_servers.better_erc.command="/opt/a \"b\"/app""#,
+            "-c",
+            r#"mcp_servers.better_erc.args=["--agent-bridge"]"#,
+            "-c",
+            r#"mcp_servers.better_erc.env_vars=["BETTER_ERC_AGENT_SOCKET","BETTER_ERC_AGENT_TOKEN"]"#,
+        ];
+        assert_eq!(server_args(Preset::Codex, app), codex);
+        for preset in [Preset::Shell, Preset::Command] {
+            assert!(server_args(preset, app).is_empty());
+        }
+    }
+
+    #[test]
     fn no_argument_widens_rights() {
         let conversations = [
             Conversation::New("id".to_owned()),
@@ -124,7 +177,9 @@ mod tests {
         ];
         for preset in Preset::ALL {
             for conversation in &conversations {
-                let args = args(preset, conversation, &[]).join(" ");
+                let mut args = args(preset, conversation, &[]);
+                args.extend(server_args(preset, "/opt/app"));
+                let args = args.join(" ");
                 for word in [
                     "trust",
                     "danger",

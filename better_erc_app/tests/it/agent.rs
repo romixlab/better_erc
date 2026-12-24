@@ -14,7 +14,7 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use ve_app::Layout;
 
-type App = Harness<'static, BetterErcApp>;
+pub type App = Harness<'static, BetterErcApp>;
 
 const DESIGN: &str = "i2c-10_non_equal_pull_ups";
 
@@ -36,6 +36,11 @@ fn agent_view() -> Layout {
 
 /// The app with one design and the programs `names`, each a file with `text`. `scratch` names the folders of the test.
 fn with_programs(scratch: &str, names: &[&str], text: &str) -> App {
+    with_bridge(scratch, names, text, None)
+}
+
+/// The same, with the program that leads an agent to the app
+pub fn with_bridge(scratch: &str, names: &[&str], text: &str, bridge: Option<PathBuf>) -> App {
     let design = copy(DESIGN, scratch, "");
     let programs = design.with_file_name("programs");
     std::fs::create_dir_all(&programs).unwrap();
@@ -49,6 +54,7 @@ fn with_programs(scratch: &str, names: &[&str], text: &str) -> App {
     options.session.agent = AgentOptions {
         env: Some(env),
         installers: Vec::new(),
+        bridge,
         ..AgentOptions::default()
     };
     let mut h = app(options);
@@ -65,29 +71,29 @@ fn add_program(folder: &Path, name: &str, text: &str) {
 }
 
 /// The text in the terminal; empty without one
-fn screen(h: &App) -> String {
+pub fn screen(h: &App) -> String {
     let screen = h.query_by_label("Terminal");
     screen
         .and_then(|node| node.accesskit_node().value())
         .unwrap_or_default()
 }
 
-fn wait_for(h: &mut App, text: &str) {
+pub fn wait_for(h: &mut App, text: &str) {
     settle_until(h, text, |h| screen(h).contains(text));
 }
 
-fn click(h: &mut App, label: &str) {
+pub fn click(h: &mut App, label: &str) {
     h.get_by_role_and_label(Role::Button, label).click();
     settle(h);
 }
 
-fn type_line(h: &mut App, line: &str) {
+pub fn type_line(h: &mut App, line: &str) {
     h.event(Event::Text(line.to_owned()));
     h.key_press(Key::Enter);
     h.run_steps(2);
 }
 
-fn design_folder(h: &App) -> PathBuf {
+pub fn design_folder(h: &App) -> PathBuf {
     let projects = h.state().session().workspace().projects();
     projects[0].path.parent().unwrap().to_owned()
 }

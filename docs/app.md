@@ -56,6 +56,16 @@ When a program has ended, its text stays on the page. "Resume" goes on with the 
 
 The app saves nothing of a program: not its command line, its environment, or its text. It does not change what an agent may do. The agent itself asks for your permission, as it does in any terminal.
 
+### What the agent sees of the open design
+
+Claude Code and Codex can ask the app about the open projects: their findings, parts, nets, power tree, and calculations, and what you have selected. They can also select items, show a page, and set the scope or the power state. So you can ask "what is wrong with the net I selected?" or "show me the converter that feeds this part".
+
+The agent cannot change the design, the project file, waivers, or reviews through the app. When it edits the files in the folder, the app reads them again.
+
+Only an agent that the app started gets this access, and only while it runs. A shell or a command that you type gets none. The access is local to your computer, and other users of the computer cannot use it. Programs that the agent starts can use it too.
+
+This access does not work on Windows yet. The agent runs there without it.
+
 ## Choose a power state
 
 A **power state** says which rails are on. "Everything on" is one state, and "the battery is unplugged" can be another. The list at the right of the top bar chooses the state of each project, and all pages follow it.

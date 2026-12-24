@@ -27,6 +27,7 @@ pub use saved::SavedProject;
 pub(crate) use saved::{load, load_page_panel, save, save_page_panel};
 
 use crate::agent::{AgentOptions, Agents};
+use crate::pages::Page;
 use better_erc::OpenOptions;
 use better_erc::diff::revision::Revision;
 use better_erc::workspace::{Events, OpenSpec, ProjectName, Scope, Workspace, WorkspaceOptions};
@@ -80,6 +81,8 @@ struct Inner {
     agents: Agents,
     /// A view asked for the dialog that opens files
     open_files: Mutex<bool>,
+    /// The page an agent asked for
+    page: Mutex<Option<Page>>,
     /// A page with a panel shows it, not the list of pages
     page_panel: Mutex<bool>,
     /// Wakes the window, once there is one; the shell keeps its context
@@ -119,6 +122,7 @@ impl Session {
             answers: answers::Answers::new(options.answers),
             agents: Agents::new(options.agent),
             open_files: Mutex::default(),
+            page: Mutex::default(),
             page_panel: Mutex::new(true),
             repainter: OnceLock::new(),
             bridge: Arc::default(),
@@ -300,7 +304,8 @@ impl Session {
             .map_err(|e| format!("{project}: {e}"))
     }
 
-    fn downgrade(&self) -> WeakSession {
+    /// The session for a thread or a program that does not keep it alive
+    pub(crate) fn downgrade(&self) -> WeakSession {
         WeakSession(Arc::downgrade(&self.0))
     }
 }
@@ -325,10 +330,11 @@ impl Speaker {
 }
 
 /// A session that does not keep the workspace alive, for a thread that ends with it
-struct WeakSession(Weak<Inner>);
+#[derive(Clone, Default)]
+pub(crate) struct WeakSession(Weak<Inner>);
 
 impl WeakSession {
-    fn upgrade(&self) -> Option<Session> {
+    pub(crate) fn upgrade(&self) -> Option<Session> {
         self.0.upgrade().map(Session)
     }
 }

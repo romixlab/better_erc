@@ -5,20 +5,44 @@
 //! `shell_env.rs` asks the login shell for its environment, `command.rs` has the arguments, `running.rs` the program in
 //! its terminal, `question.rs` the question before something that works is closed.
 //!
+//! An agent asks the app and acts on it through `door.rs`, a socket where it shows its token (`token.rs`) and speaks the
+//! protocol of `mcp.rs`. `commands.rs` is the list of what it can ask, `answer.rs` what the app says. The agent reaches the
+//! socket with `bridge.rs`, which is this same program under another argument.
+//!
 //! Nothing here is saved: no command line, environment, text or conversation id. No argument given to an agent changes
 //! what it trusts, its sandbox or its permissions.
 
+#[cfg(unix)]
+mod answer;
+#[cfg(unix)]
+mod bridge;
 mod command;
+#[cfg_attr(
+    not(unix),
+    expect(dead_code, reason = "the agents' way to the app is a Unix socket")
+)]
+mod commands;
+#[cfg(unix)]
+mod door;
 mod find;
 mod living;
+#[cfg(unix)]
+mod mcp;
 mod question;
 mod running;
 mod shell_env;
+#[cfg(unix)]
+mod token;
+
+#[cfg(unix)]
+pub use bridge::{BridgeError, bridge};
 
 pub(crate) use command::split;
+pub use commands::{CommandInfo, commands};
 pub(crate) use question::{Question, show as show_question};
 pub(crate) use running::{Launch, Running, outcome};
 
+use crate::session::{Speaker, WeakSession};
 use crate::task;
 use better_erc::workspace::ProjectName;
 use find::{NotFound, find};
@@ -30,7 +54,18 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 use ve_basics::Repainter;
+use ve_dash::Message;
 use ve_pty::Start;
+use ve_theme::Tone;
+
+/// The name an agent knows the app's MCP server by
+const SERVER: &str = "better_erc";
+
+/// The variable of an agent with the path of the app's socket
+const SOCKET_VARIABLE: &str = "BETTER_ERC_AGENT_SOCKET";
+
+/// The variable of an agent with its token
+const TOKEN_VARIABLE: &str = "BETTER_ERC_AGENT_TOKEN";
 
 /// How much longer than [`ve_pty::GRACE`] the app waits at its end, for the kill itself
 const KILL_WAIT: Duration = Duration::from_secs(1);
@@ -44,6 +79,8 @@ pub struct AgentOptions {
     pub installers: Vec<PathBuf>,
     /// How long the login shell may take
     pub env_wait: Duration,
+    /// This app's program, which an agent starts as its way to the open design; `None`: the agents have none
+    pub bridge: Option<PathBuf>,
 }
 
 impl Default for AgentOptions {
@@ -52,6 +89,8 @@ impl Default for AgentOptions {
             env: None,
             installers: find::installers(),
             env_wait: Duration::from_secs(5),
+            // Asked at the start: an update of the app replaces the file later
+            bridge: std::env::current_exe().ok(),
         }
     }
 }
@@ -63,6 +102,7 @@ impl fmt::Debug for AgentOptions {
             .field("env", &self.env.as_ref().map(HashMap::len))
             .field("installers", &self.installers)
             .field("env_wait", &self.env_wait)
+            .field("bridge", &self.bridge)
             .finish()
     }
 }
@@ -104,6 +144,11 @@ impl Preset {
 
     /// Whether the program keeps conversations it can go on with
     pub(crate) fn has_conversations(self) -> bool {
+        matches!(self, Preset::Claude | Preset::Codex)
+    }
+
+    /// Whether the program gets a way to the open design
+    fn is_connected(self) -> bool {
         matches!(self, Preset::Claude | Preset::Codex)
     }
 }
@@ -212,6 +257,9 @@ struct State {
     slots: BTreeMap<ProjectName, Slot>,
     starts: u64,
     question: Question,
+    /// The agents' way to the open designs, once one starts
+    #[cfg(unix)]
+    door: Option<door::Door>,
     /// The app closes: nothing starts any more
     is_over: bool,
 }
@@ -230,6 +278,18 @@ pub(crate) struct Place {
     pub(crate) project: ProjectName,
     pub(crate) folder: PathBuf,
     pub(crate) repainter: Option<Repainter>,
+    /// What an agent can ask, without keeping it alive
+    pub(crate) session: WeakSession,
+    pub(crate) speaker: Speaker,
+}
+
+/// An agent's way to the open design. It ends with this.
+pub(crate) struct Access {
+    /// The variables the agent gets, one of them secret
+    variables: [(String, String); 2],
+    /// Takes the token back when it is dropped
+    #[cfg(unix)]
+    _pass: door::Pass,
 }
 
 impl Agents {
@@ -313,6 +373,7 @@ impl Agents {
             number,
             env,
             installers: self.options.installers.clone(),
+            bridge: self.options.bridge.clone(),
             state: self.state.clone(),
             lease: self.living.lease(),
         };
@@ -355,10 +416,15 @@ impl Agents {
     /// Ends every program and waits until they are gone. What does not end by the hang-up is killed after
     /// [`ve_pty::GRACE`] by a thread of this process, so the process must live that long.
     pub(crate) fn end(&self) {
-        let slots = {
+        let (slots, _door) = {
             let mut state = lock(&self.state);
             state.is_over = true;
-            std::mem::take(&mut state.slots)
+            // Closed outside the lock, at the end of this call
+            #[cfg(unix)]
+            let door = state.door.take();
+            #[cfg(not(unix))]
+            let door = ();
+            (std::mem::take(&mut state.slots), door)
         };
         for slot in slots.values() {
             // A tile may still hold it
@@ -378,6 +444,7 @@ struct Starter {
     number: u64,
     env: Arc<ShellEnv>,
     installers: Vec<PathBuf>,
+    bridge: Option<PathBuf>,
     state: Arc<Mutex<State>>,
     lease: Lease,
 }
@@ -388,11 +455,25 @@ impl Starter {
             number,
             env,
             installers,
+            bridge,
             state,
             lease,
         } = self;
         let repainter = place.repainter.clone();
-        let slot = match started(&place, &launch, (&env, &installers), lease) {
+        let access = launch.preset.is_connected().then(|| {
+            let bridge = bridge.as_deref().and_then(Path::to_str);
+            let bridge = bridge.ok_or("the app does not know the path of its own program")?;
+            Ok::<_, String>((bridge, let_in(&state, &place)?))
+        });
+        let access = access.and_then(|access| {
+            let shown = |why| {
+                let name = launch.preset.title();
+                let text = format!("{name} runs without the open design: {why}");
+                place.speaker.say(Message::new(Tone::Warn, text));
+            };
+            access.map_err(shown).ok()
+        });
+        let slot = match started(&place, &launch, (&env, &installers), (access, lease)) {
             Ok(running) => Slot::Running(Arc::new(running)),
             Err(why) => Slot::Failed(launch, why),
         };
@@ -410,11 +491,42 @@ impl Starter {
     }
 }
 
+/// Lets the agent of `place` ask the app; why it cannot
+#[cfg(unix)]
+fn let_in(state: &Mutex<State>, place: &Place) -> Result<Access, String> {
+    let is_open = lock(state).door.is_some();
+    let mut opened = match is_open {
+        true => None,
+        false => Some(door::Door::open(place.session.clone()).map_err(|e| e.to_string())?),
+    };
+    let pass = {
+        let mut state = lock(state);
+        if state.door.is_none() && !state.is_over {
+            state.door = opened.take();
+        }
+        let door = state.door.as_ref().ok_or("the app closes")?;
+        door.pass(place.project.clone())
+    };
+    // Another start was first: outside the lock, as it closes a socket
+    drop(opened);
+    let pass = pass.map_err(|e| e.to_string())?;
+    let variables = pass.variables().map_err(|e| e.to_string())?;
+    Ok(Access {
+        variables,
+        _pass: pass,
+    })
+}
+
+#[cfg(not(unix))]
+fn let_in(_: &Mutex<State>, _: &Place) -> Result<Access, String> {
+    Err("the app has no way for agents on this system yet".to_owned())
+}
+
 fn started(
     place: &Place,
     launch: &Launch,
     (env, installers): (&ShellEnv, &[PathBuf]),
-    lease: Lease,
+    (access, lease): (Option<(&str, Access)>, Lease),
 ) -> Result<Running, String> {
     let path = env.get("PATH");
     let (program, typed) = match (launch.preset, launch.typed.split_first()) {
@@ -431,12 +543,20 @@ fn started(
         (Preset::Command, None) => return Err("No command was typed".to_owned()),
     };
     let program = program.map_err(|e| e.to_string())?;
+    let mut args = Vec::new();
+    let mut env = env.for_program(&program);
+    let access = access.map(|(bridge, access)| {
+        args = command::server_args(launch.preset, bridge);
+        env.extend(access.variables.iter().cloned());
+        access
+    });
+    args.extend(command::args(launch.preset, &launch.conversation, typed));
     let start = Start {
-        args: command::args(launch.preset, &launch.conversation, typed),
-        env: env.for_program(&program),
+        args,
+        env,
         folder: Some(place.folder.clone()),
         ..Start::new(program.to_string_lossy(), Running::first_size())
     };
-    let hears = (place.repainter.clone(), lease);
+    let hears = (place.repainter.clone(), lease, access);
     Running::start(launch.clone(), start, hears).map_err(|e| e.to_string())
 }

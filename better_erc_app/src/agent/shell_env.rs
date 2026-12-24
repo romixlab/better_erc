@@ -10,13 +10,16 @@ use std::time::Duration;
 
 /// The variables of the terminal the app was started from. A program also inherits the app's own variables, so one the
 /// app has is given empty, not only left out.
-const OF_ANOTHER_TERMINAL: [&str; 6] = [
+const OF_ANOTHER_TERMINAL: [&str; 8] = [
     "TERM_PROGRAM",
     "TERM_PROGRAM_VERSION",
     "TMUX",
     "TERMINFO",
     "COLUMNS",
     "LINES",
+    // Those of an agent that started this app: its token is not for the programs started here
+    super::SOCKET_VARIABLE,
+    super::TOKEN_VARIABLE,
 ];
 
 /// The variables that are only left out: the pseudoterminal sets the first two itself, and a shell the others

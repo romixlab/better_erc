@@ -246,6 +246,9 @@ impl eframe::App for BetterErcApp {
         if let Some(project) = out.bottom.action.as_deref().and_then(session::reload_asked) {
             self.session.workspace().reload(&project);
         }
+        if let Some(page) = self.session.take_page() {
+            self.shell.chrome_mut().pick_place(page.key());
+        }
         if self.session.take_open_files() {
             self.picker.open_files();
         }

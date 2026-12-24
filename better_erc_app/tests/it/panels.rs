@@ -3,6 +3,7 @@
 use crate::support::{app, nets_view, options, schematic, settle};
 use better_erc_app::BetterErcApp;
 use better_erc_app::pages::Page;
+use better_erc_app::session::Request;
 use egui::{Key, Modifiers};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -43,6 +44,16 @@ fn a_page_shows_its_view() {
         settle(&mut h);
         assert_eq!(h.state().shell().page(), page.key());
         assert!(!h.state().shell().is_page_empty(page.key()));
+    }
+}
+
+#[test]
+fn a_page_shows_when_a_request_asks_for_it() {
+    let mut h = with_panels();
+    for page in [Page::Power, Page::Parts] {
+        h.state().session().apply([Request::ShowPage(page)]);
+        settle(&mut h);
+        assert_eq!(h.state().shell().page(), page.key());
     }
 }
 

@@ -2,11 +2,11 @@
 
 use super::command::Conversation;
 use super::living::Lease;
-use super::{Preset, lock};
+use super::{Access, Preset, lock};
 use std::sync::{Arc, Mutex};
 use ve_basics::Repainter;
 use ve_pty::{End, Pty, PtySize, SendError, Sink, Start, StartError};
-use ve_terminal::{Access, Report, SharedTerminal, Size};
+use ve_terminal::{Access as Rights, Report, SharedTerminal, Size};
 
 /// What a program was started as. It stays in memory: a saved layout has nothing of it.
 #[derive(Clone, PartialEq, Eq)]
@@ -85,14 +85,15 @@ impl Running {
     pub(super) fn start(
         launch: Launch,
         start: Start,
-        (repainter, lease): (Option<Repainter>, Lease),
+        (repainter, lease, access): (Option<Repainter>, Lease, Option<Access>),
     ) -> Result<Running, StartError> {
-        let terminal = SharedTerminal::new(Size::CONSOLE, Access::PROGRAM);
+        let terminal = SharedTerminal::new(Size::CONSOLE, Rights::PROGRAM);
         let said = Arc::<Mutex<Said>>::default();
         let feed = Feed {
             terminal: terminal.clone(),
             said: said.clone(),
             repainter,
+            access,
             _lease: lease,
         };
         Ok(Running {
@@ -208,6 +209,8 @@ struct Feed {
     terminal: SharedTerminal,
     said: Arc<Mutex<Said>>,
     repainter: Option<Repainter>,
+    /// Its way to the open design, until it ends
+    access: Option<Access>,
     /// Given back when the program and its children are gone
     _lease: Lease,
 }
@@ -236,6 +239,7 @@ impl Sink for Feed {
     }
 
     fn ended(&mut self, end: End) {
+        self.access = None;
         lock(&self.said).end = Some(end);
         self.repaint();
     }

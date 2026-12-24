@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - `APP-11`: The Agent page runs Claude Code, Codex, a shell or a command in the folder of the design.
+- `APP-12`: Claude and Codex started in the app read the open design over MCP, select items and show pages.
 
 ## [0.22.2] - 2026-12-24
 
