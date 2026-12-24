@@ -1,11 +1,13 @@
 //! The tools that change a sheet, up to its file.
 
-use super::{App, PARTS, canvas, item, page, place};
-use crate::support::{copy, settle, settle_until};
+use super::{App, PARTS, canvas, drawn, item, page, place};
+use crate::support::{app, copy, options, settle, settle_until};
 use better_erc::analysis::scene::ItemKind;
+use better_erc_app::views::SheetsView;
 use egui::{Key, Modifiers, Vec2, vec2};
 use egui_kittest::kittest::{NodeT, Queryable};
 use std::path::{Path, PathBuf};
+use ve_app::Layout;
 
 /// The reference of a resistor
 const FIELD: (ItemKind, &str) = (ItemKind::Field, "R501");
@@ -52,8 +54,8 @@ fn is_off(h: &App, label: &str) -> bool {
     h.get_by_label(label).accesskit_node().is_disabled()
 }
 
-/// Drags something to the right with the first button
-fn drag(h: &mut App, what: (ItemKind, &str)) {
+/// Drags something to the right with the first button, and stops with the frames of the drop
+fn drag_only(h: &mut App, what: (ItemKind, &str)) {
     let from = place(h, PARTS, what);
     h.hover_at(from);
     h.step();
@@ -62,6 +64,12 @@ fn drag(h: &mut App, what: (ItemKind, &str)) {
     h.hover_at(from + DRAG);
     h.step();
     h.drop_at(from + DRAG);
+    h.step();
+}
+
+/// Drags something to the right, and draws until nothing changes
+fn drag(h: &mut App, what: (ItemKind, &str)) {
+    drag_only(h, what);
     settle(h);
 }
 
@@ -72,7 +80,7 @@ fn drag_and_write(h: &mut App) {
     settle_until(h, "the write", |h| left(h) != before);
 }
 
-/// Waits until the field is back at `at`. Undo and Redo do not tell: both are on while a step is written.
+/// Waits until the field is at `at`. Undo and Redo do not tell: both are off while a step is written.
 fn wait_until_at(h: &mut App, at: i64) {
     settle_until(h, "the step", |h| left(h) == at);
 }
@@ -226,12 +234,8 @@ fn an_undo_after_a_change_by_another_program_leaves_that_change() {
     let (mut h, file) = moving("sheet-other");
     drag_and_write(&mut h);
     let other = change(&file);
-    hover_sheet(&mut h);
-    // The look that follows the write may have found the change already
-    if !is_off(&h, "Undo") {
-        h.key_press_modifiers(Modifiers::COMMAND, Key::Z);
-        h.step();
-    }
+    assert!(!is_off(&h, "Undo"), "nothing told the app of the change");
+    press(&mut h, Modifiers::COMMAND, Key::Z);
     settle_until(&mut h, "the message", |h| {
         is_said(h, "changed by another program")
     });
@@ -249,7 +253,126 @@ fn a_change_by_another_program_clears_the_undo_list_when_it_is_read() {
     session
         .workspace()
         .files_changed(std::slice::from_ref(&file));
-    settle_until(&mut h, "the cleared list", |h| is_off(h, "Undo"));
-    assert!(is_said(&h, "changed by another program"));
+    settle_until(&mut h, "the message", |h| {
+        is_said(h, "changed by another program")
+    });
+    assert!(is_off(&h, "Undo"));
+    assert!(!is_off(&h, "Move"), "the sheet on screen is the file again");
     assert_eq!(read(&file), other);
+}
+
+#[test]
+fn a_change_is_refused_while_the_file_is_not_the_one_on_screen() {
+    let (mut h, file) = moving("sheet-stale");
+    let other = change(&file);
+    drag(&mut h, FIELD);
+    settle_until(&mut h, "the refusal", |h| is_said(h, "not done"));
+    assert_eq!(read(&file), other);
+
+    // The refusal had the file read again
+    settle_until(&mut h, "the new sheet", |h| !is_off(h, "Move"));
+    drag_and_write(&mut h);
+    assert_ne!(read(&file), other);
+}
+
+#[test]
+fn a_dragged_field_is_drawn_at_its_new_place_before_the_drop() {
+    let (mut h, file) = moving("sheet-ghost");
+    let first = read(&file);
+    let from = place(&h, PARTS, FIELD);
+    h.hover_at(from);
+    h.step();
+    assert_eq!(drawn(&mut h, "preview"), 0, "nothing is dragged");
+    h.drag_at(from);
+    h.step();
+    h.hover_at(from + DRAG);
+    h.step();
+    h.step();
+    assert!(drawn(&mut h, "preview") > 0);
+    assert_eq!(read(&file), first, "nothing is dropped");
+}
+
+#[test]
+fn nothing_can_be_changed_until_the_sheet_shows_the_file_as_written() {
+    let (mut h, file) = moving("sheet-twice");
+    let first = read(&file);
+    // The design cannot be read again with it, so the sheet on screen stays the old one
+    std::fs::write(file.with_extension("berc.toml"), "not = [toml").unwrap();
+    drag_only(&mut h, FIELD);
+    for control in ["Move", "Undo", "Redo"] {
+        assert!(is_off(&h, control), "{control} is on after the drop");
+    }
+    settle_until(&mut h, "the write", |_| read(&file) != first);
+    let moved = read(&file);
+    h.get_by_label("Move").hover();
+    settle_until(&mut h, "the reason", |h| {
+        is_said(h, "The design cannot be read again")
+    });
+
+    drag(&mut h, FIELD);
+    // A step that was started all the same ends before the project closes
+    close(&h);
+    assert_eq!(read(&file), moved, "the field moved twice");
+}
+
+/// Closes the project
+fn close(h: &App) {
+    let session = h.state().session();
+    let project = session.workspace().projects()[0].name.clone();
+    session.close(&project);
+}
+
+#[test]
+fn a_change_is_whole_in_the_file_when_the_project_or_the_app_closes() {
+    let (mut h, file) = moving("sheet-waited");
+    let first = read(&file);
+    drag_and_write(&mut h);
+    let moved = read(&file);
+    assert_ne!(moved, first);
+
+    let (mut h, file) = moving("sheet-closed-project");
+    drag_only(&mut h, FIELD);
+    close(&h);
+    assert_eq!(read(&file), moved, "closing the project lost the change");
+
+    let (mut h, file) = moving("sheet-closed-app");
+    drag_only(&mut h, FIELD);
+    drop(h);
+    assert_eq!(read(&file), moved, "closing the app lost the change");
+}
+
+fn two_views() -> Layout {
+    let view = || Layout::Widget(Box::<SheetsView>::default());
+    Layout::Vertical(vec![(1.0, view()), (1.0, view())])
+}
+
+/// Clicks a control of one of two views
+fn click_in(h: &mut App, view: usize, label: &str) {
+    let mut controls = h.get_all_by_label(label);
+    controls.nth(view).expect("a control in each view").click();
+    settle(h);
+    h.remove_cursor();
+    settle(h);
+}
+
+#[test]
+fn two_views_of_a_sheet_have_one_undo_list() {
+    let file = copy(PARTS, "sheet-views", "");
+    let mut h = app(options(vec![file.clone()], two_views));
+    switch_editing(&mut h);
+    let (first, before) = (read(&file), left(&h));
+    // The pointer is in the view that was drawn last, whichever that is
+    click_in(&mut h, 0, "Move");
+    click_in(&mut h, 1, "Move");
+    drag_and_write(&mut h);
+    let after = left(&h);
+
+    click_in(&mut h, 0, "Undo");
+    wait_until_at(&mut h, before);
+    assert_eq!(read(&file), first);
+    click_in(&mut h, 1, "Redo");
+    wait_until_at(&mut h, after);
+    click_in(&mut h, 1, "Undo");
+    wait_until_at(&mut h, before);
+    assert!(!is_said(&h, "changed by another program"));
 }

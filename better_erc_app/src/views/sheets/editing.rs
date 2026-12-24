@@ -1,28 +1,34 @@
 //! What happens to the operations of the tools: a thread writes them into the sheet file, and each can be undone.
 //!
-//! A step at a time runs, on a copy of the undo list of its file. The list that comes back takes the place of the old
+//! One step runs at a time, on a copy of the undo list of its file. The list that comes back takes the place of the old
 //! one, so that a step that fails halfway leaves the old one.
+//!
+//! No step waits for another. From the start of a change until the sheet on screen is drawn from the file as written,
+//! [`Editing::off`] says why nothing can be changed: a drag never starts from an old place.
 
 use super::scene::SheetScene;
 use crate::session::{Request, Session};
 use crate::task;
 use better_erc::edit::{Document, History, ItemId, KicadSheet, Operation, Refusal};
 use better_erc::model::Pt;
+use better_erc::workspace::{FileHash, ProjectName, Snapshot, file_hash};
 use egui::{Context, Id, Key, KeyboardShortcut, Modifiers, Response, Ui};
-use std::collections::{BTreeMap, VecDeque};
+use std::collections::BTreeMap;
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{Receiver, TryRecvError, sync_channel};
-use std::sync::{Arc, LazyLock, Weak};
-use ve_theme::UiExt;
+use std::sync::{Arc, LazyLock, Mutex, MutexGuard, PoisonError, Weak};
+use std::thread::JoinHandle;
+use ve_dash::Message;
 use ve_theme::settings::{Setting, SettingsUi};
+use ve_theme::{Tone, UiExt};
 
 /// Where the setting is kept, and its key in the Settings window
 const SETTING: &str = "sheets.editing";
 
 const OFF: &str = "Editing is off. Settings, Sheet editing turns it on.";
 
-/// How many steps can wait for the one that is written
-const WAITING_MAX: usize = 100;
+const WRITING: &str = "Writing the sheet";
+const READING: &str = "Reading the sheet again";
 
 /// The keys of undo and redo. A shortcut also fits with Shift held beside it, so the one with Shift is first.
 const KEYS: [(KeyboardShortcut, Turn); 3] = [
@@ -122,7 +128,7 @@ impl Change {
             },
             Change::NewItems => Operation::Add(Vec::new()),
         };
-        let answer = KicadSheet::new("").apply(&operation);
+        let answer = KicadSheet::new("", "").apply(&operation);
         !matches!(answer, Err(Refusal::Unsupported(_)))
     }
 }
@@ -181,70 +187,61 @@ impl Turn {
     }
 }
 
-/// Writes what the tools change into the sheet files, with an undo list for each file
+/// Why the sheet on screen cannot be changed
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(super) enum Off {
+    /// Until the person does something about it
+    Cannot(String),
+    /// Until the sheet on screen shows the file as it was written last
+    Wait(String),
+}
+
+impl Off {
+    pub(super) fn why(&self) -> &str {
+        match self {
+            Off::Cannot(why) | Off::Wait(why) => why,
+        }
+    }
+}
+
+/// What a view knows of the sheet on screen, to say whether its tools can change it
 #[derive(Debug, Default)]
 pub(super) struct Editing {
     is_on: bool,
     shown: Option<Shown>,
-    /// By file; shared with the thread, which copies the one it works on
-    pasts: BTreeMap<PathBuf, Arc<Past>>,
-    /// The steps to come, each with its file
-    waiting: VecDeque<(PathBuf, Step)>,
-    running: Option<Running>,
+    /// The session's, the same in every view
+    files: SheetFiles,
+    /// Why the design cannot be read again, after a load that failed
+    failed: Option<String>,
+    /// The design, by its generation, whose other contents of the file were looked into
+    looked: Option<u64>,
 }
 
 /// The sheet on screen
 #[derive(Debug)]
 struct Shown {
     scene: Weak<SheetScene>,
+    /// Of the newest design
+    generation: Option<u64>,
     /// Its file, or why that cannot be changed
-    file: Result<PathBuf, String>,
+    sheet: Result<OnFile, String>,
 }
 
-/// What was done here to a file
+/// A sheet with its file
 #[derive(Clone, Debug)]
-struct Past {
-    history: History,
-    /// The file as a document. It remembers what it wrote, to take that back exactly, so it lives as long as the
-    /// undo list.
-    sheet: KicadSheet,
-    /// The file as the last step left it; `None` before the first
-    left: Option<Arc<Vec<u8>>>,
-}
-
-/// What a thread does with a file
-#[derive(Debug)]
-enum Step {
-    Do {
-        name: String,
-        operation: Operation,
-    },
-    Turn(Turn),
-    /// Only looks whether another program changed the file
-    Look,
-}
-
-/// The step under way
-#[derive(Debug)]
-struct Running {
+struct OnFile {
     file: PathBuf,
-    is_change: bool,
-    from: Receiver<Done>,
-}
-
-/// What a step ends with
-#[derive(Debug)]
-struct Done {
-    past: Past,
-    /// Whether the undo list was cleared, so that what waits to be undone is not in it any more
-    is_cleared: bool,
-    /// What the person is told
-    said: Vec<String>,
+    /// The root schematic of its design, whose lock KiCad holds for all the sheets
+    root: PathBuf,
+    /// The file as the newest design was read from it
+    hash: FileHash,
+    /// Whether the drawing is of the newest design
+    is_newest: bool,
 }
 
 impl Editing {
-    /// Keeps up with the sheet on screen, takes what the thread did, and does what the keys say. Once in each frame,
-    /// before the events of the tools.
+    /// Keeps up with the sheet on screen, and does what the keys say. Once in each frame, before the events of the
+    /// tools.
     pub(super) fn follow(
         &mut self,
         ui: &Ui,
@@ -253,230 +250,158 @@ impl Editing {
         out: &mut Vec<Request>,
     ) {
         self.is_on = is_on(ui.ctx());
-        let is_same = |s: &Shown| std::ptr::eq(s.scene.as_ptr(), Arc::as_ptr(scene));
+        self.files = session.sheet_files().clone();
+        let project = &scene.drawing.sheet.item.project;
+        let newest = session.workspace().snapshot(project);
+        let generation = newest.as_ref().map(|s| s.generation);
+        let is_same = |s: &Shown| {
+            std::ptr::eq(s.scene.as_ptr(), Arc::as_ptr(scene)) && s.generation == generation
+        };
         if !self.shown.as_ref().is_some_and(is_same) {
-            let file = file_of(session, scene);
-            // The design was read again, maybe for a change by another program
-            if let Ok(file) = &file
-                && self.pasts.contains_key(file)
-            {
-                self.push(file.clone(), Step::Look, out);
-            }
             self.shown = Some(Shown {
                 scene: Arc::downgrade(scene),
-                file,
+                generation,
+                sheet: on_file(newest.as_deref(), scene),
             });
         }
-        // A key is about the undo list that was on screen, so it comes before a list the thread cleared
-        self.keys(ui, response, out);
-        self.take_done(session, out);
-        self.start(session, out);
+        self.look(session);
+        self.failed = match self.is_behind() {
+            true => failure(session, project),
+            false => None,
+        };
+        self.keys(ui, response, session, out);
     }
 
     /// Does what a tool asked for; `name` is what the undo list calls it
     pub(super) fn apply(
         &mut self,
-        (session, scene): (&Session, &SheetScene),
+        session: &Session,
         (name, operation): (&str, &Operation),
         out: &mut Vec<Request>,
     ) {
-        let file = match self.is_on {
-            true => file_of(session, scene),
-            false => Err(OFF.to_owned()),
+        let step = Step::Do {
+            name: name.to_owned(),
+            operation: operation.clone(),
         };
-        match file {
-            Ok(file) => {
-                let step = Step::Do {
-                    name: name.to_owned(),
-                    operation: operation.clone(),
-                };
-                self.push(file, step, out);
-                self.start(session, out);
-            }
-            Err(why) => out.push(Request::Refuse(format!("{name}: {why}"))),
-        }
+        let started = match self.off() {
+            Some(off) => Err(off.why().to_owned()),
+            None => self.start(session, step),
+        };
+        out.extend(started.err().map(|why| refuse(name, &why)));
     }
 
-    /// Why the sheet on screen cannot be changed; `None` when it can
-    pub(super) fn off(&self) -> Option<String> {
+    /// Why the sheet on screen cannot be changed now; `None` when it can
+    pub(super) fn off(&self) -> Option<Off> {
         if !self.is_on {
-            return Some(OFF.to_owned());
+            return Some(Off::Cannot(OFF.to_owned()));
         }
-        match &self.shown {
-            Some(shown) => shown.file.as_ref().err().cloned(),
-            None => Some("No sheet is shown".to_owned()),
+        let Some(shown) = &self.shown else {
+            return Some(Off::Cannot("No sheet is shown".to_owned()));
+        };
+        if let Err(why) = &shown.sheet {
+            return Some(Off::Cannot(why.clone()));
         }
+        let why = match self.files.running() {
+            Some(Running::Change) => WRITING.to_owned(),
+            Some(Running::Look) => READING.to_owned(),
+            None if !self.is_behind() => return None,
+            None => match &self.failed {
+                Some(why) => format!("The design cannot be read again: {why}"),
+                None => READING.to_owned(),
+            },
+        };
+        Some(Off::Wait(why))
     }
 
     /// Why there is no step this way; `None` when there is one
     pub(super) fn turn_off(&self, turn: Turn) -> Option<String> {
-        let off = self.off();
-        if off.is_some() || self.name(turn).is_some() || self.is_changing() {
-            return off;
+        if let Some(off) = self.off() {
+            return Some(off.why().to_owned());
         }
-        Some(turn.nothing().to_owned())
+        match self.name(turn) {
+            Some(_) => None,
+            None => Some(turn.nothing().to_owned()),
+        }
     }
 
     /// What the next step this way is called; `None` without one
-    pub(super) fn name(&self, turn: Turn) -> Option<&str> {
-        turn.name(&self.pasts.get(self.file()?)?.history)
+    pub(super) fn name(&self, turn: Turn) -> Option<String> {
+        self.files.name(&self.sheet()?.file, turn)
     }
 
     /// Takes the last change of the sheet file back, or does it again
-    pub(super) fn turn(&mut self, turn: Turn, out: &mut Vec<Request>) {
-        let file = self.file().map(Path::to_path_buf);
-        match (self.turn_off(turn), file) {
-            (None, Some(file)) => self.push(file, Step::Turn(turn), out),
-            (why, _) => out.extend(why.map(Request::Refuse)),
+    pub(super) fn turn(&mut self, turn: Turn, session: &Session, out: &mut Vec<Request>) {
+        let started = match self.turn_off(turn) {
+            Some(why) => Err(why),
+            None => self.start(session, Step::Turn(turn)),
+        };
+        out.extend(started.err().map(|why| refuse(turn.label(), &why)));
+    }
+
+    /// The sheet on screen, when it has a file that can be changed
+    fn sheet(&self) -> Option<&OnFile> {
+        self.shown.as_ref()?.sheet.as_ref().ok()
+    }
+
+    /// Whether the sheet on screen is not the file as the last step left it
+    fn is_behind(&self) -> bool {
+        self.sheet().is_some_and(|sheet| {
+            let left = self.files.left(&sheet.file);
+            !sheet.is_newest || left.is_some_and(|left| left != sheet.hash)
+        })
+    }
+
+    /// Looks at the file, once for each design that was read from other contents than the last step left: the design
+    /// may be older than that step, or another program changed the file
+    fn look(&mut self, session: &Session) {
+        let generation = self.shown.as_ref().and_then(|s| s.generation);
+        let Some(sheet) = self.sheet() else { return };
+        let left = self.files.left(&sheet.file);
+        let is_other = left.is_some_and(|left| left != sheet.hash);
+        if !is_other || self.looked == generation || self.files.running().is_some() {
+            return;
+        }
+        if let Err(why) = self.start(session, Step::Look) {
+            log::warn!("no look at a sheet file: {why}");
         }
     }
 
-    /// The file of the sheet on screen, when it can be changed
-    fn file(&self) -> Option<&Path> {
-        self.shown.as_ref()?.file.as_deref().ok()
-    }
-
-    /// Whether a change of the sheet on screen is not written yet: what can be undone then is not known
-    fn is_changing(&self) -> bool {
-        let shown = self.file();
-        let running = self.running.iter().map(|r| (&r.file, r.is_change));
-        let waiting = self.waiting.iter().map(|(f, s)| (f, s.is_change()));
-        running
-            .chain(waiting)
-            .any(|(file, is_change)| is_change && Some(file.as_path()) == shown)
+    fn start(&mut self, session: &Session, step: Step) -> Result<(), String> {
+        let sheet = self.sheet().cloned().ok_or("No sheet is shown")?;
+        self.looked = self.shown.as_ref().and_then(|s| s.generation);
+        self.files.start(session, sheet, step)
     }
 
     /// The keys count while the pointer is on the sheet; one typed into a field is the field's
-    fn keys(&mut self, ui: &Ui, response: &Response, out: &mut Vec<Request>) {
+    fn keys(&mut self, ui: &Ui, response: &Response, session: &Session, out: &mut Vec<Request>) {
         let is_typing = ui.memory(|m| m.focused()).is_some_and(|f| f != response.id);
         if !response.hovered() || is_typing {
             return;
         }
         for (keys, turn) in &KEYS {
             if ui.input_mut(|i| i.consume_shortcut(keys)) {
-                self.turn(*turn, out);
+                self.turn(*turn, session, out);
             }
-        }
-    }
-
-    fn push(&mut self, file: PathBuf, step: Step, out: &mut Vec<Request>) {
-        if self.waiting.len() < WAITING_MAX {
-            self.waiting.push_back((file, step));
-            return;
-        }
-        let what = step.name(&History::default());
-        out.push(Request::Refuse(format!(
-            "{what}: {WAITING_MAX} changes wait to be written already"
-        )));
-    }
-
-    /// Starts the next step on a thread, when none is under way
-    fn start(&mut self, session: &Session, out: &mut Vec<Request>) {
-        if self.running.is_some() {
-            return;
-        }
-        let Some((file, step)) = self.waiting.pop_front() else {
-            return;
-        };
-        let past = self.pasts.get(&file).cloned();
-        let past = past.unwrap_or_else(|| Arc::new(Past::new(&file)));
-        let what = step.name(&past.history);
-        let (to, from) = sync_channel(1);
-        let running = Running {
-            file: file.clone(),
-            is_change: step.is_change(),
-            from,
-        };
-        let wake = session.repainter();
-        let started = task::spawn("berc-sheet", move || {
-            // Without a view there is nobody to tell, and the file has the change
-            to.send(run(&file, (*past).clone(), step)).ok();
-            if let Some(wake) = wake {
-                wake.repaint();
-            }
-        });
-        match started {
-            Ok(_thread) => self.running = Some(running),
-            Err(e) => out.push(Request::Refuse(format!("{what}: not done: {e}"))),
-        }
-    }
-
-    /// Takes what the thread did, and has a changed file read again
-    fn take_done(&mut self, session: &Session, out: &mut Vec<Request>) {
-        let Some(running) = self.running.take() else {
-            return;
-        };
-        match running.from.try_recv() {
-            Ok(done) => {
-                if done.is_cleared {
-                    self.waiting.retain(|(file, step)| {
-                        *file != running.file || !matches!(step, Step::Turn(_))
-                    });
-                }
-                out.extend(done.said.into_iter().map(Request::Refuse));
-                self.pasts.insert(running.file.clone(), Arc::new(done.past));
-            }
-            Err(TryRecvError::Empty) => {
-                self.running = Some(running);
-                return;
-            }
-            // The undo list stays as it was; if the file was changed, the next step finds that and clears it
-            Err(TryRecvError::Disconnected) => out.push(Request::Refuse(format!(
-                "{}: the change stopped with an error of the app",
-                running.file.display()
-            ))),
-        }
-        if running.is_change {
-            // After a refusal too: the file may be another one than the one shown
-            session.workspace().files_changed(&[running.file]);
         }
     }
 }
 
-impl Past {
-    fn new(file: &Path) -> Past {
-        Past {
-            history: History::default(),
-            sheet: KicadSheet::new(file),
-            left: None,
-        }
-    }
-
-    /// Forgets every step, as the inverses no longer fit the file; whether there was one
-    fn clear(&mut self, file: &Path) -> bool {
-        let is_lost = !self.is_empty();
-        *self = Past::new(file);
-        is_lost
-    }
-
-    fn is_empty(&self) -> bool {
-        let mut names = Turn::BOTH.iter().map(|t| t.name(&self.history));
-        names.all(|n| n.is_none())
-    }
+fn refuse(what: &str, why: &str) -> Request {
+    Request::Refuse(format!("{what}: {why}"))
 }
 
-impl Step {
-    fn is_change(&self) -> bool {
-        !matches!(self, Step::Look)
-    }
-
-    /// What it is called in a message
-    fn name(&self, history: &History) -> String {
-        match self {
-            Step::Do { name, .. } => name.clone(),
-            Step::Turn(turn) => match turn.name(history) {
-                Some(name) => format!("{} {name}", turn.label()),
-                None => turn.label().to_owned(),
-            },
-            Step::Look => "Look for changes by other programs".to_owned(),
-        }
-    }
+/// Why the last load of a project failed
+fn failure(session: &Session, project: &ProjectName) -> Option<String> {
+    let projects = session.workspace().projects();
+    let project = projects.iter().find(|p| p.name == *project)?;
+    Some(project.error.as_ref()?.to_string())
 }
 
-/// The file of a sheet, or why it cannot be changed
-fn file_of(session: &Session, scene: &SheetScene) -> Result<PathBuf, String> {
+/// The file of a sheet in the newest design, or why it cannot be changed
+fn on_file(newest: Option<&Snapshot>, scene: &SheetScene) -> Result<OnFile, String> {
     let sheet = &scene.drawing.sheet;
-    let Some((snapshot, subject)) = session.workspace().resolve(&sheet.item) else {
+    let subject = newest.and_then(|s| Some((s, s.resolve(&sheet.item)?)));
+    let Some((snapshot, subject)) = subject else {
         return Err(format!("{} is not in the design any more", sheet.name));
     };
     if !snapshot.is_own(subject.board()) {
@@ -492,78 +417,246 @@ fn file_of(session: &Session, scene: &SheetScene) -> Result<PathBuf, String> {
             file.display()
         ));
     }
-    Ok(file)
-}
-
-/// Does a step on the file, on a thread
-fn run(file: &Path, mut past: Past, step: Step) -> Done {
-    let mut said = Vec::new();
-    let mut is_cleared = false;
-    let is_other = past.left.is_some() && std::fs::read(file).ok().as_ref() != past.left.as_deref();
-    if is_other && past.clear(file) {
-        is_cleared = true;
-        said.push(format!(
-            "{} was changed by another program: its undo list is cleared",
+    let Some(hash) = snapshot.file_hash(&file) else {
+        return Err(format!(
+            "{} is not among the files the design was read from",
             file.display()
         ));
-        if matches!(step, Step::Turn(_)) {
-            return Done {
-                past,
-                is_cleared,
-                said,
-            };
+    };
+    Ok(OnFile {
+        file,
+        // The main file can be the `.kicad_pro`
+        root: snapshot
+            .dir
+            .join(&snapshot.main)
+            .with_extension("kicad_sch"),
+        hash,
+        is_newest: scene.drawing.is_of(snapshot),
+    })
+}
+
+/// Writes changes into sheet files, one at a time, with an undo list for each file. The session has it, so that every
+/// view knows what was written; a clone is the same one.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct SheetFiles(Arc<Mutex<Files>>);
+
+#[derive(Debug, Default)]
+struct Files {
+    /// By file; shared with the thread, which copies the one it works on
+    pasts: BTreeMap<PathBuf, Arc<Past>>,
+    /// The step under way
+    running: Option<Running>,
+    /// The thread of the last step
+    thread: Option<JoinHandle<()>>,
+}
+
+/// What a step under way does
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Running {
+    Change,
+    Look,
+}
+
+/// What was done here to a file
+#[derive(Clone, Debug)]
+struct Past {
+    history: History,
+    /// The file as a document. It remembers what it wrote, to take that back exactly, so it lives as long as the
+    /// undo list.
+    sheet: KicadSheet,
+    root: PathBuf,
+    /// The file as the last step left it; `None` before the first
+    left: Option<FileHash>,
+}
+
+/// What a thread does with a file
+#[derive(Debug)]
+enum Step {
+    Do {
+        name: String,
+        operation: Operation,
+    },
+    Turn(Turn),
+    /// Only looks whether another program changed the file
+    Look,
+}
+
+impl SheetFiles {
+    /// Waits for the change that is being written. The app calls it before a project or the window closes, so that
+    /// the change is whole in the file.
+    pub(crate) fn wait(&self) {
+        let thread = self.lock().thread.take();
+        if let Some(thread) = thread
+            && thread.join().is_err()
+        {
+            log::error!("the thread that writes a sheet file panicked");
         }
     }
-    let what = step.name(&past.history);
-    let Past { history, sheet, .. } = &mut past;
-    let result = match step {
-        Step::Look => {
-            return Done {
-                past,
-                is_cleared,
-                said,
-            };
-        }
-        Step::Do { name, operation } => history.apply(sheet, name, &operation),
-        Step::Turn(turn) => match turn.run(history, sheet) {
-            Ok(Some(_)) => Ok(()),
-            Ok(None) => {
-                said.push(turn.nothing().to_owned());
-                return Done {
-                    past,
-                    is_cleared,
-                    said,
-                };
+
+    /// The lock, also after a panic in another holder: every change under it is a single step
+    fn lock(&self) -> MutexGuard<'_, Files> {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    fn running(&self) -> Option<Running> {
+        self.lock().running
+    }
+
+    fn left(&self, file: &Path) -> Option<FileHash> {
+        self.lock().pasts.get(file)?.left
+    }
+
+    fn name(&self, file: &Path, turn: Turn) -> Option<String> {
+        let files = self.lock();
+        turn.name(&files.pasts.get(file)?.history)
+            .map(str::to_owned)
+    }
+
+    /// Starts a step on a thread; why it does not. What comes of it is a message, also when the view is gone by then.
+    fn start(&self, session: &Session, sheet: OnFile, step: Step) -> Result<(), String> {
+        let past = {
+            let mut files = self.lock();
+            if files.running.is_some() {
+                return Err(WRITING.to_owned());
             }
+            files.running = Some(step.running());
+            files.pasts.get(&sheet.file).cloned()
+        };
+        let past = past.unwrap_or_else(|| Arc::new(Past::new(&sheet)));
+        let (files, weak) = (self.clone(), session.downgrade());
+        let (speaker, wake) = (session.speaker(), session.repainter());
+        let started = task::spawn("berc-sheet", move || {
+            let is_change = step.running() == Running::Change;
+            let work = AssertUnwindSafe(|| run(&sheet, (*past).clone(), step));
+            let done = catch_unwind(work);
+            let said = {
+                let mut files = files.lock();
+                files.running = None;
+                match done {
+                    Ok((past, said)) => {
+                        files.pasts.insert(sheet.file.clone(), Arc::new(past));
+                        said
+                    }
+                    // The undo list stays as it was; if the file was changed, the next step finds that
+                    Err(_panic) => Some(format!(
+                        "{}: the change stopped with an error of the app",
+                        sheet.file.display()
+                    )),
+                }
+            };
+            // After a refusal too: the file may be another one than the one shown
+            if is_change && let Some(session) = weak.upgrade() {
+                session.workspace().files_changed(&[sheet.file]);
+            }
+            if let Some(said) = said {
+                speaker.say(Message::new(Tone::Warn, said));
+            }
+            if let Some(wake) = wake {
+                wake.repaint();
+            }
+        });
+        let mut files = self.lock();
+        match started {
+            Ok(thread) => {
+                files.thread = Some(thread);
+                Ok(())
+            }
+            Err(e) => {
+                files.running = None;
+                Err(format!("not done: {e}"))
+            }
+        }
+    }
+}
+
+impl Past {
+    fn new(sheet: &OnFile) -> Past {
+        Past {
+            history: History::default(),
+            sheet: KicadSheet::new(&sheet.file, &sheet.root),
+            root: sheet.root.clone(),
+            left: None,
+        }
+    }
+
+    /// Forgets every step, as the inverses no longer fit the file; whether there was one
+    fn clear(&mut self, sheet: &OnFile) -> bool {
+        let mut names = Turn::BOTH.iter().map(|t| t.name(&self.history));
+        let is_lost = names.any(|n| n.is_some());
+        *self = Past::new(sheet);
+        is_lost
+    }
+}
+
+impl Step {
+    fn running(&self) -> Running {
+        match self {
+            Step::Look => Running::Look,
+            Step::Do { .. } | Step::Turn(_) => Running::Change,
+        }
+    }
+
+    /// What it is called in a message
+    fn name(&self, history: &History) -> String {
+        match self {
+            Step::Do { name, .. } => name.clone(),
+            Step::Turn(turn) => match turn.name(history) {
+                Some(name) => format!("{} {name}", turn.label()),
+                None => turn.label().to_owned(),
+            },
+            Step::Look => "Look for changes by other programs".to_owned(),
+        }
+    }
+}
+
+/// Does a step on the file, on a thread: the undo list after it, and what the person is told. The file is only changed
+/// while it is the one on screen.
+fn run(on: &OnFile, mut past: Past, step: Step) -> (Past, Option<String>) {
+    let file = on.file.display();
+    let what = step.name(&past.history);
+    let now = match std::fs::read(&on.file) {
+        Ok(bytes) => file_hash(&bytes),
+        // The load that follows says it too
+        Err(e) => return (past, Some(format!("{what}: {file} cannot be read: {e}"))),
+    };
+    if past.root != on.root {
+        // Another project has the sheet too: its own root can be locked
+        past.sheet = KicadSheet::new(&on.file, &on.root);
+        past.root.clone_from(&on.root);
+    }
+    let is_lost = past.left.is_some_and(|left| left != now) && past.clear(on);
+    past.left = Some(now);
+    let other = match is_lost {
+        true => format!("{file} was changed by another program: its undo list is cleared"),
+        false => format!("{file} was changed by another program and is read again"),
+    };
+    let result = match step {
+        Step::Look => return (past, is_lost.then_some(other)),
+        _ if now != on.hash => return (past, Some(format!("{what}: not done. {other}"))),
+        Step::Do { name, operation } => past.history.apply(&mut past.sheet, name, &operation),
+        Step::Turn(turn) => match turn.run(&mut past.history, &mut past.sheet) {
+            Ok(Some(_)) => Ok(()),
+            Ok(None) => return (past, Some(turn.nothing().to_owned())),
             Err(why) => Err(why),
         },
     };
-    if let Err(why) = result {
-        let is_lost = matches!(why, Refusal::Changed { .. }) && past.clear(file);
-        is_cleared |= is_lost;
-        said.push(match is_lost {
-            true => format!("{what}: {why}. The undo list is cleared."),
-            false => format!("{what}: {why}"),
-        });
-        return Done {
-            past,
-            is_cleared,
-            said,
-        };
-    }
-    match std::fs::read(file) {
-        Ok(bytes) => past.left = Some(Arc::new(bytes)),
-        Err(e) => {
-            is_cleared |= past.clear(file);
-            said.push(format!(
-                "{what} is written, but {} cannot be read: {e}. Its undo list is cleared.",
-                file.display()
-            ));
+    let said =
+        result.err().map(
+            |why| match matches!(why, Refusal::Changed { .. }) && past.clear(on) {
+                true => format!("{what}: {why}. The undo list is cleared."),
+                false => format!("{what}: {why}"),
+            },
+        );
+    match std::fs::read(&on.file) {
+        Ok(bytes) => {
+            past.left = Some(file_hash(&bytes));
+            (past, said)
         }
-    }
-    Done {
-        past,
-        is_cleared,
-        said,
+        Err(e) => {
+            past.clear(on);
+            let said = said.unwrap_or_else(|| format!("{what} is written"));
+            let lost = format!("{said}, but {file} cannot be read: {e}. Its undo list is cleared.");
+            (past, Some(lost))
+        }
     }
 }

@@ -1,7 +1,7 @@
 //! The tool in use, and the controls to choose another, to undo and to redo.
 
-use super::editing::{Change, Editing, Turn};
-use crate::session::Request;
+use super::editing::{Change, Editing, Off, Turn};
+use crate::session::{Request, Session};
 use better_erc::edit::tools::{LabelTool, MoveTool, SelectTool, WireTool};
 use better_erc::edit::{Effect, Event, Preview, Surroundings, Target, Tool};
 use egui::{Button, Ui};
@@ -88,24 +88,56 @@ impl Toolbar {
         &mut *self.tool
     }
 
+    /// Gives an event to the tool. One that begins a change is refused while the sheet on screen cannot be changed, so
+    /// that none begins at a place that is not in the file any more.
+    pub(super) fn event(
+        &mut self,
+        event: Event,
+        on: &Surroundings<'_>,
+        editing: &Editing,
+    ) -> Vec<Effect> {
+        let begins = match event {
+            Event::DragStart(_) => self.tool.uses_drag(),
+            Event::Click(_) | Event::DoubleClick(_) => !self.tool.uses_drag() && !self.is_select(),
+            _ => false,
+        };
+        match editing.off() {
+            Some(off) if begins => {
+                let why = format!("{}: {}", self.tool.name(), off.why());
+                vec![Effect::Refuse(why)]
+            }
+            _ => self.tool.event(event, on),
+        }
+    }
+
+    fn is_select(&self) -> bool {
+        self.tool.name() == SelectTool.name()
+    }
+
     /// Goes back to the select tool
     pub(super) fn finish(&mut self) {
         *self = Toolbar::default();
     }
 
-    /// The controls, in the row with Fit. A tool that changes the sheet is off while the sheet cannot be changed, and
-    /// one in use then makes room for the select tool.
-    pub(super) fn show(&mut self, ui: &mut Ui, editing: &mut Editing, out: &mut Vec<Request>) {
+    /// The controls, in the row with Fit. A tool that changes the sheet is off while the sheet cannot be changed. One
+    /// in use then makes room for the select tool, but stays while a change is only being written and read again.
+    pub(super) fn show(
+        &mut self,
+        ui: &mut Ui,
+        (session, editing): (&Session, &mut Editing),
+        out: &mut Vec<Request>,
+    ) {
         let off = editing.off();
-        let select = boxed::<SelectTool>();
-        let is_select = self.tool.name() == select.name();
-        if off.is_some() && !is_select {
+        if matches!(off, Some(Off::Cannot(_))) && !self.is_select() {
             self.finish();
         }
+        let select = boxed::<SelectTool>();
         let help = "Click an item to select it, drag to move the sheet";
         self.choice(ui, (select, help), None);
         for (make, help, change) in CHANGING {
-            let off = off.clone().or_else(|| change.off());
+            let off = change
+                .off()
+                .or_else(|| Some(off.as_ref()?.why().to_owned()));
             self.choice(ui, (make(), help), off.as_deref());
         }
         ui.separator();
@@ -118,8 +150,8 @@ impl Toolbar {
                 .key(ui.ctx().format_shortcut(&turn.shortcut()))
                 .disabled_because(editing.turn_off(turn));
             if ui.add(button).clicked() {
-                editing.turn(turn, out);
-                // The step starts with the next frame
+                editing.turn(turn, session, out);
+                // The controls are off from the next frame on
                 ui.ctx().request_repaint();
             }
         }
