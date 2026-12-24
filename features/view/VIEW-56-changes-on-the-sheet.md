@@ -20,6 +20,7 @@ schematic reader gives a number one net, so a change of the others does not show
   older one cannot be read, and on a linked board that was not compared.
 - New has a solid frame and a plus, changed a dashed one and a zigzag, gone a dotted one and a minus. Wires and pins have such a line
   along them. So the kinds differ without their colours.
+- A sign is outside of its frame and beside its line, where it covers no other mark, unless there is no such place.
 - What is gone is drawn faint from the older drawing at its old place.
 - The hover says what changed: `Value: 10k to 12k`, `Pin 2: /SDA to /SCL`. It works on gone things too, and on
   the texts of a part. On an item it names only the changes at that item, not those of one close to it.
