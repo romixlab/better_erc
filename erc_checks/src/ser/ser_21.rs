@@ -209,7 +209,7 @@ fn held_finding(cx: &Ctx, bridge: &Bridge, mcu: PartId, pairs: &[(PinId, PinId)]
 
 /// The finding on a bridge at a ROM bootloader's UART with RTS and DTR open and no word of it on the sheets
 fn left_open(cx: &Ctx, bridge: &Bridge, ports: &[RomPort]) -> Option<Finding> {
-    if bridge.modem.iter().any(|p| connected(cx, *p).is_some()) || is_noted(cx) {
+    if bridge.modem.iter().any(|p| connected(cx, *p).is_some()) || is_noted(cx, bridge.part) {
         return None;
     }
     let lines = |pins: &[PinId]| -> BTreeSet<PinId> {
@@ -251,14 +251,15 @@ fn left_open(cx: &Ctx, bridge: &Bridge, ports: &[RomPort]) -> Option<Finding> {
     )
 }
 
-/// Whether a text on a sheet speaks of the lines or of the bootloader
-fn is_noted(cx: &Ctx) -> bool {
+/// Whether a text on a sheet of the bridge's board speaks of the lines or of the bootloader
+fn is_noted(cx: &Ctx, bridge: PartId) -> bool {
     let speaks = |text: &str| {
         let text = text.to_uppercase();
         NOTED.iter().any(|word| text.contains(word))
     };
-    cx.board().geometry.as_ref().is_some_and(|g| {
-        g.sheets.iter().any(|sheet| {
+    let b = cx.board();
+    b.geometry.as_ref().is_some_and(|g| {
+        g.sheets_with(b.part(bridge)).any(|sheet| {
             sheet.texts.iter().any(|t| speaks(&t.text.text))
                 || sheet.text_boxes.iter().any(|t| speaks(&t.text.text))
         })
@@ -269,6 +270,8 @@ inventory::submit!(Registered(&Ser21));
 
 #[cfg(test)]
 mod tests {
+    use crate::{RunOptions, run_with};
+
     #[test]
     fn modem_lines_of_bridges() {
         // U1 with RTS on the enable and DTR on the boot pin of U2 directly, U3 on the bootloader's UART of U4 with
@@ -280,5 +283,27 @@ mod tests {
             ["SER-21:part U1|part U2", "SER-21:part U3|part U4"],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn a_note_on_another_board_explains_nothing() {
+        let bridges = "ser-21_modem_lines";
+        let design = crate::testing::linked("drv-9_relay_flyback", bridges);
+        let texts = crate::testing::design("ana-1_adc_source_resistance")
+            .boards
+            .remove(0);
+        let mut note = texts.geometry.unwrap().sheets[0].texts[0].clone();
+        note.text.text = "RTS and DTR are left open".to_owned();
+        let noted_on = |board: usize| {
+            let mut design = design.clone();
+            let drawn = design.boards[board].geometry.as_mut().unwrap();
+            drawn.sheets[0].texts.push(note.clone());
+            let report = run_with(&[&super::Ser21], &design, &RunOptions::default()).unwrap();
+            let all = report.findings.into_iter().chain(report.candidates);
+            all.map(|f| f.fingerprint).collect::<Vec<_>>()
+        };
+        let left_open = format!("SER-21:part {bridges}/U3|part {bridges}/U4");
+        assert!(noted_on(0).contains(&left_open));
+        assert!(!noted_on(1).contains(&left_open));
     }
 }

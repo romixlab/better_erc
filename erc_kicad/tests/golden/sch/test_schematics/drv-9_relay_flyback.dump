@@ -220,9 +220,9 @@ pin J1 2 name Pin_2 unit 1 net +3V3
 pin J1 2 type = passive @ sch drv-9_relay_flyback.kicad_sch
 pin J1 3 name Pin_3 unit 1 net GND
 pin J1 3 type = passive @ sch drv-9_relay_flyback.kicad_sch
-pin K1 1 name "" unit 1 net +12V
+pin K1 1 name A1 unit 1 net +12V
 pin K1 1 type = passive @ sch drv-9_relay_flyback.kicad_sch
-pin K1 2 name "" unit 1 net /K1_COIL
+pin K1 2 name A2 unit 1 net /K1_COIL
 pin K1 2 type = passive @ sch drv-9_relay_flyback.kicad_sch
 pin K1 3 name "" unit 1 net /LOAD1_COM
 pin K1 3 type = passive @ sch drv-9_relay_flyback.kicad_sch
@@ -230,9 +230,9 @@ pin K1 4 name "" unit 1 net /LOAD1_NC
 pin K1 4 type = passive @ sch drv-9_relay_flyback.kicad_sch
 pin K1 5 name "" unit 1 net /LOAD1_NO
 pin K1 5 type = passive @ sch drv-9_relay_flyback.kicad_sch
-pin K2 1 name "" unit 1 net +12V
+pin K2 1 name A1 unit 1 net +12V
 pin K2 1 type = passive @ sch drv-9_relay_flyback.kicad_sch
-pin K2 2 name "" unit 1 net /K2_COIL
+pin K2 2 name A2 unit 1 net /K2_COIL
 pin K2 2 type = passive @ sch drv-9_relay_flyback.kicad_sch
 pin K2 3 name "" unit 1 net /LOAD2_COM
 pin K2 3 type = passive @ sch drv-9_relay_flyback.kicad_sch
@@ -248,9 +248,9 @@ pin K3 3 name "" unit 1 net /LOAD3_A
 pin K3 3 type = passive @ sch drv-9_relay_flyback.kicad_sch
 pin K3 4 name "" unit 1 net /LOAD3_B
 pin K3 4 type = passive @ sch drv-9_relay_flyback.kicad_sch
-pin K4 1 name "" unit 1 net +12V
+pin K4 1 name A1 unit 1 net +12V
 pin K4 1 type = passive @ sch drv-9_relay_flyback.kicad_sch
-pin K4 2 name "" unit 1 net /K4_COIL
+pin K4 2 name A2 unit 1 net /K4_COIL
 pin K4 2 type = passive @ sch drv-9_relay_flyback.kicad_sch
 pin K4 3 name "" unit 1 net /LOAD4_COM
 pin K4 3 type = passive @ sch drv-9_relay_flyback.kicad_sch
@@ -381,9 +381,9 @@ symbol Relay:G5V-1 description "Miniature relay, SPDT, 1A"
 symbol Relay:G5V-1 field Description "Miniature relay, SPDT, 1A"
 symbol Relay:G5V-1 field Reference K
 symbol Relay:G5V-1 field Value G5V-1
-symbol Relay:G5V-1 hash 1d3c25baf73acb31
-symbol Relay:G5V-1 pin 1 unit 1 body 1 name "" type passive style line
-symbol Relay:G5V-1 pin 2 unit 1 body 1 name "" type passive style line
+symbol Relay:G5V-1 hash b6ecd6160601b3fe
+symbol Relay:G5V-1 pin 1 unit 1 body 1 name A1 type passive style line
+symbol Relay:G5V-1 pin 2 unit 1 body 1 name A2 type passive style line
 symbol Relay:G5V-1 pin 3 unit 1 body 1 name "" type passive style line
 symbol Relay:G5V-1 pin 4 unit 1 body 1 name "" type passive style line
 symbol Relay:G5V-1 pin 5 unit 1 body 1 name "" type passive style line

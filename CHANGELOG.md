@@ -28,6 +28,12 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `[states.NAME]` in the project file replaces `[power_states.NAME]`, which is refused with the new form (NET-29).
 - A fingerprint keeps the board's own net name when a link joins the net; older waivers and baselines still match (CFG-14).
 - JSON reports use schema 2: a finding lists the states it holds in (NET-29).
+- `DRV-9`: a relay whose coil pins are not known gets one warning instead of an error per switched contact.
+
+### Fixed
+
+- `DRV-9`: coil pins are read from the part data, and from the symbols of linked boards.
+- `SER-21`: a text on another linked board no longer explains a bridge's open RTS and DTR.
 
 ## [0.25.0] - 2026-12-24
 

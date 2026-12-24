@@ -605,7 +605,7 @@ pads = ["1", "12"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "DS4567 coil data p. 9, 20 °C, ±10 %" }
 ```
 
-`pads` are the pad numbers of the coil's two ends, because relay symbols seldom name their pins. `ohms` is a figure with the DC resistance of the coil.
+`pads` are the pad numbers of the coil's two ends, because relay symbols seldom name their pins. [DRV-9](checks/drv/drv-9.md) looks for the flyback diode on these pads. `ohms` is a figure with the DC resistance of the coil.
 
 ## Optocouplers
 
