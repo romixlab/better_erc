@@ -30,12 +30,14 @@ Choices:
   and with the last one of the folder in Codex.
 - Nothing is saved: no command line, environment, text or conversation id. After a restart of the app *Resume Claude…*
   leads to the old conversations. Nothing starts by itself.
+- While the terminal has the keyboard, the program gets the keys before the app: Ctrl+O, Ctrl+W, Ctrl+Tab, Escape and
+  F1 to F12 too. The app keeps the chords with Ctrl+Shift (on macOS those with Command). Ctrl+Shift+K reaches its
+  action on Ctrl+K, as nothing else has that chord; Ctrl+Shift+O stays *Open folder…*. Ctrl+Shift+C, V and F copy, paste and search in the terminal. After the program ended all keys
+  are the app's.
 - No argument changes what an agent trusts, its sandbox or its permissions. The agent asks for those itself.
 
 Missing:
 
-- The app's shortcuts go before the terminal's: Ctrl+O, Ctrl+B, Ctrl+1 and the like never reach the program. This
-  needs a way in `ve_basics` for a widget to keep its keys.
 - More than one program for a project.
 - A sign on the page's icon when an agent waits for an answer, its notices and its bell.
 - On Windows the search and the start are written but not tested.

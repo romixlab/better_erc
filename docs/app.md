@@ -51,6 +51,8 @@ The Agent page runs Claude Code, Codex, your shell, or a command that you type. 
 
 A program that the app cannot find stays in the list, and the page names the folders searched. After an install, choose "Search again".
 
+While you type in the terminal, the program gets the keys first. To use a shortcut of the app there, add Shift: Ctrl+Shift+K opens the search as Ctrl+K does elsewhere. Ctrl+Shift+O stays "Open folder…", so choose "Open…" in the File menu. On macOS, the shortcuts with Command stay with the app.
+
 The program goes on while you look at another page or project. When you close its project or the app, the app asks first. Then it hangs up, as closing a terminal does, and kills the program after 3 seconds if it still runs.
 
 When a program has ended, its text stays on the page. "Resume" goes on with the agent's last conversation, and "Start again" begins a new one. After a restart of the app, "Resume Claude…" and "Resume Codex…" show the agent's own list of conversations.
