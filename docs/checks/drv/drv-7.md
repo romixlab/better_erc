@@ -18,7 +18,7 @@
 
 **Example.** A 48 V motor half bridge built with 60 V FETs: a switch-node overshoot of 15-20 V at turn-off, ringing at around 100 MHz, already takes the FETs into avalanche. A snubber sized from the measured ring (AN11160: a capacitor of 1-2 times the node's parasitic capacitance, then the resistor tuned for the lowest peak) damps it to a single overshoot, provided the footprint is there.
 
-**How to check.** Switching nodes (`NET-6`) without a series RC to ground or to the opposite rail. A converter's switching node is the net between its switch pin (`SW`, `LX`, `PH`) and an inductor. A supply or signal pin behind a filter inductor or choke (`VPHY`, `CANH`) is none. A node with MOSFETs outside the controller is a warning. A converter with its switches inside keeps that loop within its package, so a missing footprint is a suggestion there. The core converter of an MCU (`VLXSMPS`) is left out.
+**How to check.** Switching nodes (`NET-6`) without a series RC to ground or to the opposite rail. A converter's switching node is the net between its switch pin (`SW`, `LX`, `PH`) and an inductor. A supply or signal pin behind a filter inductor or choke (`VPHY`, `CANH`) is none. A node with MOSFETs outside the controller, or with a catch or output diode to ground or a rail, is a warning. A converter with its switches inside keeps that loop within its package, so a missing footprint is a suggestion there. The core converter of an MCU (`VLXSMPS`) is left out.
 
 **Fix.** Place a snubber footprint at each low-side FET (or across the high side); size it from the measured ring frequency (AN11160).
 

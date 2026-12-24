@@ -20,11 +20,11 @@
 
 **How to check.** Pin types per net from the netlist; outputs of type "output" (not tri-state, not open collector) counted per net, with series resistors breaking the count (`NET-10`).
 
-Outputs that take turns are left out: each part has an output enable that a signal switches, or a chip select when the output is the data line of an SPI target, and no two parts are turned on by the same level of the same net. Two ADCs on one `MISO` with a chip select each are such a pair. An enable tied active, or one chip select for both parts, is still a finding.
+Outputs that take turns are left out: each part has an output enable that a signal switches, or a chip select when the output is the data line of an SPI target, and no two parts are turned on by the same level of the same net. Two ADCs on one `MISO` with a chip select each are such a pair. The data output of a display driver, LED driver or shift register feeds the next part of a chain and drives with the chip select inactive (`DOUT` of a MAX7221), so it does not count. An enable tied active, or one chip select for both parts, is still a finding.
 
 **Fix.** Make one of them open-drain or tri-state, combine through a gate, or separate them with a series resistor so a conflict is limited.
 
-**References.** SDYA009 §7 "Bus Contention" (Figure 26, Table 4); KiCad "ERC violation severity and pin conflicts map" (output to output is an error by default); Wikipedia, Bus contention; Wikipedia, Open collector "Wired logic".
+**References.** SDYA009 §7 "Bus Contention" (Figure 26, Table 4); KiCad "ERC violation severity and pin conflicts map" (output to output is an error by default); MAX7219/MAX7221 datasheet, pin description of `DOUT`; Wikipedia, Bus contention; Wikipedia, Open collector "Wired logic".
 
 <!-- berc:generated (written by `just book`) -->
 

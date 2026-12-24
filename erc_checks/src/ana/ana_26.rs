@@ -133,8 +133,9 @@ struct Arm {
 }
 
 /// The voltages a channel net sees: its own; else what the resistors from it to nets of known voltage and to
-/// grounds divide them to; without all their values, each net one resistor away (following further waits for
-/// NET-10)
+/// grounds divide them to. Each net one resistor away instead (following further waits for NET-10) when a value does
+/// not read, or when a resistor goes to a connector whose voltage is not known: what is plugged in there can move the
+/// divider.
 fn seen(cx: &Ctx, net: NetId) -> Vec<Seen> {
     if let Some((lo, hi, source)) = net_range(cx, net) {
         return vec![Seen {
@@ -152,6 +153,7 @@ fn seen(cx: &Ctx, net: NetId) -> Vec<Seen> {
     }
     let b = cx.board();
     let mut arms = Vec::new();
+    let mut leaves_the_board = false;
     for pin in net_pins(b, net) {
         let part = b.pin(pin).part;
         let pins = &b.part(part).pins;
@@ -174,9 +176,14 @@ fn seen(cx: &Ctx, net: NetId) -> Vec<Seen> {
                 far,
                 volts,
             });
+        } else {
+            leaves_the_board |= net_pins(b, far).any(|q| {
+                let part = b.pin(q).part;
+                cx.fitted(part) && cx.classes().get(part).is_connector()
+            });
         }
     }
-    if let Some((lo, hi)) = divided(&arms) {
+    if let Some((lo, hi)) = divided(&arms).filter(|_| !leaves_the_board) {
         return vec![Seen {
             lo,
             hi,
@@ -398,10 +405,14 @@ mod tests {
 
     #[test]
     fn divided_signals() {
-        // U1 NO behind R3 and R4 (12 V to 6 V). Right: U1 NC behind R1 and R2 (12 V to 1.1 V)
+        // U1 NO behind R3 and R4 (12 V to 6 V), U2 NO behind R5 and R6 (12 V to 1.1 V) with R7 to a connector.
+        // Right: U1 NC behind R1 and R2 (12 V to 1.1 V)
         assert_eq!(
             crate::testing::fingerprints(&super::Ana26, "ana-26_divided_signals"),
-            ["ANA-26:net /HALF|part U1|pin U1.1"]
+            [
+                "ANA-26:net /HALF|part U1|pin U1.1",
+                "ANA-26:net /TENTH_OPEN|part U2|pin U2.1",
+            ]
         );
     }
 }

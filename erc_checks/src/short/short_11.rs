@@ -1,5 +1,6 @@
 //! `SHORT-11` Two push-pull outputs on one net
 
+use super::described;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
@@ -77,8 +78,12 @@ struct Release {
 /// Whether at most one of the outputs drives at a time: each part has an output enable or chip select that
 /// something switches, and no two parts are turned on by the same level of the same net. Whether firmware or a
 /// decoder keeps to one at a time is not on the drawing. Pins whose use nothing tells release no output, so the check
-/// does not ask for `Need::PinRoles`.
+/// does not ask for `Need::PinRoles`. Without a known rail or ground an enable tied active does not show, so no
+/// outputs take turns then.
 fn take_turns(cx: &Ctx, outputs: &[PinId]) -> bool {
+    if cx.power().rails.is_empty() && cx.power().grounds.is_empty() {
+        return false;
+    }
     let releases: Vec<Vec<Release>> = outputs.iter().map(|q| releases(cx, *q)).collect();
     releases.iter().enumerate().all(|(i, of_one)| {
         !of_one.is_empty()
@@ -91,7 +96,8 @@ fn take_turns(cx: &Ctx, outputs: &[PinId]) -> bool {
 }
 
 /// The inputs that release `output`: the output enables of its part, else its chip select when the output is the
-/// data line of a serial bus. Empty when one of them is tied off, so that the output drives all the time.
+/// data line of a serial bus and the part is none of a chain ([`CHAINED`]). Empty when one of
+/// them is tied off, so that the output drives all the time.
 fn releases(cx: &Ctx, output: PinId) -> Vec<Release> {
     let b = cx.board();
     let pin = b.pin(output);
@@ -111,7 +117,7 @@ fn releases(cx: &Ctx, output: PinId) -> Vec<Release> {
         PinUse::OutputEnable { active_low } => Some(active_low),
         _ => None,
     });
-    if inputs.is_empty() && serial_data_out(&name) {
+    if inputs.is_empty() && serial_data_out(&name) && !chained(cx, pin.part) {
         inputs = of_use(&|what| match what {
             PinUse::ChipSelect { active_low } => Some(active_low),
             _ => None,
@@ -125,6 +131,26 @@ fn releases(cx: &Ctx, output: PinId) -> Vec<Release> {
         })
         .collect::<Option<Vec<_>>>()
         .unwrap_or_default()
+}
+
+/// What a part is called whose data output feeds the next part of a chain and drives with its chip select inactive:
+/// display and LED drivers, shift registers. The DOUT of a MAX7221 "is never high-impedance" (MAX7219/MAX7221
+/// datasheet, pin description).
+const CHAINED: &[&str] = &[
+    "display driver",
+    "led driver",
+    "led display",
+    "shift register",
+    "daisy",
+    "cascade",
+    "cascading",
+    "max7219",
+    "max7221",
+];
+
+fn chained(cx: &Ctx, part: PartId) -> bool {
+    let text = described(cx, part);
+    CHAINED.iter().any(|word| text.contains(word))
 }
 
 /// A pin name of the data output of an SPI target, which its chip select releases
@@ -191,14 +217,24 @@ mod tests {
 
     #[test]
     fn outputs_that_take_turns() {
-        // U4 and U5 share one chip select, U6's output enable is tied active. Right: U2 and U3 on /MISO, each with
+        // U4 and U5 share one chip select, U6's output enable is tied active, U11 is a display driver whose DOUT its
+        // chip select does not release. Right: U2 and U3 on /MISO, each with
         // its own chip select (U3's behind R1), and U7 and U8 on /BUS_Y, each with its own output enable
         assert_eq!(
             crate::testing::fingerprints(&super::Short11, "short-11_released_outputs"),
             [
                 "SHORT-11:net /BUS_Z|part U6|part U9|pin U6.4|pin U9.4",
                 "SHORT-11:net /MISO_2|part U4|part U5|pin U4.4|pin U5.4",
+                "SHORT-11:net /MISO_3|part U10|part U11|pin U10.4|pin U11.4",
             ]
+        );
+    }
+
+    #[test]
+    fn a_design_without_rails() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short11, "short-11_no_rails"),
+            ["SHORT-11:net /BUS|part U1|part U2|pin U1.2|pin U2.2"]
         );
     }
 }

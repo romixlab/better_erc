@@ -1,6 +1,6 @@
 //! `SHORT-3` Mounted part shorts out another mounted part
 
-use super::is_link;
+use super::{described, is_link};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::feed::{LinkKind, MAX_FEED_OHMS, SourceKind};
@@ -112,12 +112,41 @@ impl Check for Short3 {
     }
 }
 
-/// A push button: open unless a person presses it
+/// What a push button that conducts at rest is called, as whole words: normally closed, or one that stays pressed
+const CLOSED_AT_REST: &[&str] = &[
+    "push to open",
+    "push open",
+    "push to break",
+    "normally closed",
+    "nc",
+    "latch",
+    "latching",
+    "lock",
+    "locking",
+    "maintained",
+    "push push",
+];
+
+/// A push button that is open unless a person presses it (see [`CLOSED_AT_REST`])
 fn momentary(cx: &Ctx, part: PartId) -> bool {
     cx.classes().get(part)
         == PartClass::Switch {
             kind: Some(SwitchKind::Momentary),
         }
+        && !closed_at_rest(&described(cx, part))
+}
+
+fn closed_at_rest(text: &str) -> bool {
+    let words: Vec<&str> = text
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .collect();
+    let text = format!(" {} ", words.join(" "))
+        .replace(" non latching ", " ")
+        .replace(" non locking ", " ");
+    CLOSED_AT_REST
+        .iter()
+        .any(|phrase| text.contains(&format!(" {phrase} ")))
 }
 
 /// Whether the rails `r` and `s`, each one link away from `common`, are two supplies: their stated voltages differ,
@@ -143,7 +172,8 @@ fn two_supplies(cx: &Ctx, common: NetId, r: NetId, s: NetId) -> bool {
     })
 }
 
-/// What feeds `net` over ferrites, inductors, fuses, diodes, jumpers and small resistors, without passing `barred`
+/// What feeds `net` over ferrites, inductors, fuses, diodes, jumpers, small resistors and discrete transistors (a
+/// supply behind a MOSFET switch), without passing `barred`
 fn sources(cx: &Ctx, net: NetId, barred: &[NetId]) -> BTreeSet<SourceKind> {
     let feeds = cx.feeds();
     feeds
@@ -151,7 +181,6 @@ fn sources(cx: &Ctx, net: NetId, barred: &[NetId]) -> BTreeSet<SourceKind> {
             !barred.contains(&link.a)
                 && !barred.contains(&link.b)
                 && match link.kind {
-                    LinkKind::Transistor => false,
                     LinkKind::Resistor => link.ohms.is_some_and(|ohms| ohms <= MAX_FEED_OHMS),
                     _ => true,
                 }
@@ -183,6 +212,41 @@ mod tests {
                 "SHORT-3:net +3V3|net +5V|net /SEL|part R5|part R6",
                 "SHORT-3:net /FILT_IN|net /FILT_OUT|part R1|part R2",
             ]
+        );
+    }
+
+    #[test]
+    fn supply_behind_a_discrete_switch() {
+        // R1 and R2 join +5V_A, behind Q1, and +5V_B from U1
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short3, "short-3_switched_supply"),
+            ["SHORT-3:net +5V_A|net +5V_B|net /VLOAD|part R1|part R2"]
+        );
+    }
+
+    #[test]
+    fn buttons_closed_at_rest() {
+        // SW1 is normally closed and SW2 latches. Right: SW3 closes only while pressed
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short3, "short-3_closed_buttons"),
+            [
+                "SHORT-3:net /BOOT|net GND|part C2|part SW2",
+                "SHORT-3:net /NRST|net GND|part C1|part SW1",
+            ]
+        );
+        for text in ["sw_push push button, normally-open", "non-latching button"] {
+            assert!(!super::closed_at_rest(text), "{text}");
+        }
+        for text in ["sw_push_open", "sw_push_lock", "push button (nc)"] {
+            assert!(super::closed_at_rest(text), "{text}");
+        }
+    }
+
+    #[test]
+    fn a_design_without_rails() {
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short3, "short-3_no_rails"),
+            ["SHORT-3:net /FILT_IN|net /FILT_OUT|part R1|part R2"]
         );
     }
 
