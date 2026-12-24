@@ -5,9 +5,10 @@ use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
 use erc_analysis::pins::PinUse;
+use erc_analysis::power::read_name;
 use erc_model::class::DiodeKind;
 use erc_model::layout::{FootprintId, Geom, Layout, Pt};
-use erc_model::{LocalFootprint, PartClass, PartId, PinId};
+use erc_model::{LocalFootprint, NetId, PartClass, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lib11;
@@ -232,13 +233,27 @@ fn barred_pad(f: &LocalFootprint, offset: f64) -> Option<String> {
     }
 }
 
+/// Whether the net is known to go below ground: by its voltage, by the range the project states, or by the name of a
+/// rail without a voltage (`VEE`)
+fn below_ground(cx: &Ctx, net: NetId) -> bool {
+    let Some(rail) = cx.power().rails.get(&net) else {
+        return false;
+    };
+    rail.range.as_ref().is_some_and(|r| r.value.0 < 0.0)
+        || rail.volts().map_or_else(
+            || read_name(&cx.board().net(net).name, false).negative,
+            |v| v < 0.0,
+        )
+}
+
 /// Whether the diode as it is mounted, with its cathode at the bar, blocks from a net to ground, as a clamp or a flyback
-/// diode does: then only the symbol names its pins the wrong way round. A board whose nets tell no ground gets the
-/// error, so the check does not ask for `Need::Rails`.
+/// diode does: then only the symbol names its pins the wrong way round. On a net below ground it conducts. A board
+/// whose nets tell no ground gets the error, so the check does not ask for `Need::Rails`.
 fn blocks_as_mounted(cx: &Ctx, d: &Diode) -> bool {
-    let ground = |pin: PinId| cx.board().pin(pin).net.map(|n| cx.power().is_ground(n));
+    let net = |pin: PinId| cx.board().pin(pin).net;
     // The symbol's cathode is the anode of the part
-    ground(d.cathode) == Some(true) && ground(d.anode) == Some(false)
+    net(d.cathode).is_some_and(|n| cx.power().is_ground(n))
+        && net(d.anode).is_some_and(|n| !cx.power().is_ground(n) && !below_ground(cx, n))
 }
 
 /// The placed footprint of each part
@@ -396,7 +411,7 @@ mod tests {
     }
 
     /// The anode of each symbol is at the bar. D1 and D2 as mounted block from their signals to ground: only the pin
-    /// names are swapped. D3 as mounted conducts from its signal to ground.
+    /// names are swapped. D3 as mounted conducts from its signal to ground, and D4 from ground to -12 V.
     #[test]
     fn swapped_names_on_a_part_mounted_right() {
         use crate::meta::Severity;
@@ -415,7 +430,7 @@ mod tests {
             found,
             [
                 ("LIB-11:part D1|part D2", Severity::Warning),
-                ("LIB-11:part D3", Severity::Error),
+                ("LIB-11:part D3|part D4", Severity::Error),
             ]
         );
     }
