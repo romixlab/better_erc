@@ -57,11 +57,15 @@ impl Check for Bom14 {
             .collect();
         let mut missing: BTreeMap<(String, &str), Vec<PartId>> = BTreeMap::new();
         for &p in bought.iter().filter(|p| mpns(view, **p).is_empty()) {
+            let class = classes.get(p);
+            // The value of a connector is its label (`+3V3 in`), not what to buy
+            let value = if matches!(class, PartClass::Connector { .. }) {
+                ""
+            } else {
+                view.value_text(p).unwrap_or("").trim()
+            };
             missing
-                .entry((
-                    classes.get(p).describe(),
-                    view.value_text(p).unwrap_or("").trim(),
-                ))
+                .entry((class.describe(), value))
                 .or_default()
                 .push(p);
         }
@@ -154,7 +158,7 @@ mod tests {
         assert_eq!(
             finding.message,
             "3 of 4 parts in the BOM have no MPN and leave the choice to the assembler (capacitor 100n: C1; \
-             resistor 10k: R1, R2)"
+             resistor 10k: R1 and R2)"
         );
     }
 }
