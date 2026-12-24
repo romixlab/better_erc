@@ -131,6 +131,23 @@ match = ["BENCH-TVS"]
 
 [part.figures]
 standoff = { max = 5.0, doc = "TEST p. 2" }
+
+[[part]]
+name = "BENCH-LEAK"
+match = ["BENCH-LEAK"]
+
+[part.figures]
+zener_voltage = { typ = 5.0, doc = "TEST p. 3" }
+reverse_leakage = { typ = 1e-8, max = 1e-6, doc = "TEST p. 3, 25 °C" }
+reverse_leakage_volts = { max = 2.0, doc = "TEST p. 3" }
+
+[[part]]
+name = "BENCH-LEAKY-TVS"
+match = ["BENCH-LEAKY-TVS"]
+
+[part.figures]
+standoff = { max = 5.0, doc = "TEST p. 4" }
+reverse_leakage = { max = 1e-6, doc = "TEST p. 4" }
 "#;
 
 #[test]
@@ -333,4 +350,40 @@ fn circuits_that_look_alike_give_no_entry() {
         assert!(answer.entries.is_empty(), "{what}: {answer:#?}");
         assert!(!answer.notes.is_empty(), "{what}");
     }
+}
+
+#[test]
+fn part_data_gives_the_leakage() {
+    let bench = zener(divider("1M", "0%"), "D1", "BENCH-LEAK", ["/ADC", "GND"])
+        .field("D1", "MPN", "BENCH-LEAK")
+        .part_file("bench.toml", DATA)
+        .build();
+    let entry = bench.entry("zener", &[("top", "4")]);
+    // The highest leakage counts, 0.5 µA/V up to 2 V: 4 V / 2.5 as in the test by hand
+    let with = figure(&entry, "Voltage with the diode");
+    close(numbers(&with.value), [1.6; 3]);
+    let from = with.inputs.iter().find(|i| i.name == "D1 reverse leakage");
+    let from = from.unwrap_or_else(|| panic!("{:?}", with.inputs));
+    let source = format!("{:?}", from.source);
+    assert!(source.contains("TEST p. 3, 25 °C"), "{source}");
+
+    // An input goes before it, at the voltage of the part data: 1 µA/V, 4 V / 3
+    let entry = bench.entry("zener", &[("top", "4"), ("leakage", "2u")]);
+    close(found(&entry, "Voltage with the diode"), [4.0 / 3.0; 3]);
+}
+
+#[test]
+fn the_leakage_of_a_tvs_is_at_its_standoff_voltage() {
+    let pins = [
+        Pin::passive("1", "A1", "GND"),
+        Pin::passive("2", "A2", "/ADC"),
+    ];
+    let bench = divider("10k", "0%")
+        .part("D1", "Device:D_TVS", "BENCH-LEAKY-TVS", &pins)
+        .field("D1", "MPN", "BENCH-LEAKY-TVS")
+        .part_file("bench.toml", DATA)
+        .build();
+    let entry = bench.entry("zener", &[("top", "4"), ("zener", "6")]);
+    // 1 µA at 5 V, as with the input
+    close(found(&entry, "Voltage with the diode"), [40.0 / 20.02; 3]);
 }

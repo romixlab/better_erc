@@ -148,7 +148,9 @@ fn what_no_source_states_is_unknown_with_the_reason() {
     let entry = non_inverting().build().entry("opamp", &[]);
     for (name, part) in [
         ("Output offset", "`offset`"),
+        ("Output offset", "`offset_voltage`"),
         ("Bandwidth", "`gbw`"),
+        ("Bandwidth", "`gain_bandwidth`"),
         ("Shift by input current", "U1.3"),
         ("Highest output", "`out_headroom` of U1"),
         ("Rail-to-rail input", "`in_footroom` of U1"),
@@ -557,4 +559,43 @@ fn real_filters_and_a_load_behind_a_resistor() {
     assert_eq!(mode("U9"), "follower");
     // Its feedback is a capacitor, and a resistor and a capacitor in series
     assert_eq!(mode("U10"), "integrator");
+}
+
+/// A gain of 10 with an op-amp whose part data has these figures
+fn with_figures(figures: &str) -> Built {
+    let data = format!(
+        "[docs]\nTEST = \"Made up for this test\"\n\n[[part]]\nname = \"BENCH-OPA\"\nmatch = [\"BENCH-OPA\"]\n\n[part.figures]\n{figures}\n"
+    );
+    non_inverting().part_file("bench.toml", &data).build()
+}
+
+#[test]
+fn part_data_gives_the_offset_and_the_bandwidth() {
+    let bench = with_figures(
+        r#"offset_voltage = { typ = 1e-4, max = 2e-3, doc = "TEST p. 2, 25 °C" }
+gain_bandwidth = { typ = 1e6, doc = "TEST p. 3" }"#,
+    );
+    let entry = bench.entry("opamp", &[]);
+    // The largest offset voltage times 10, and 1 MHz over 10
+    close(found(&entry, "Output offset"), [20e-3; 3]);
+    close(found(&entry, "Bandwidth"), [1e5; 3]);
+    let source = |name: &str| format!("{:?}", figure(&entry, name).inputs);
+    assert!(source("Output offset").contains("TEST p. 2, 25 °C"));
+    assert!(source("Bandwidth").contains("TEST p. 3"));
+
+    // The inputs go before it
+    let entry = bench.entry("opamp", &[("offset", "0.001"), ("gbw", "2000000")]);
+    close(found(&entry, "Output offset"), [10e-3; 3]);
+    close(found(&entry, "Bandwidth"), [2e5; 3]);
+}
+
+#[test]
+fn the_ends_of_a_gain_bandwidth_product_may_be_far_apart() {
+    let bench =
+        with_figures(r#"gain_bandwidth = { min = 2e5, typ = 1e6, max = 8e6, doc = "TEST p. 3" }"#);
+    let entry = bench.entry("opamp", &[]);
+    close(found(&entry, "Bandwidth"), [2e4, 1e5, 8e5]);
+    // One figure says nothing of the other
+    let why = reason(&figure(&entry, "Output offset").value).to_owned();
+    assert!(why.contains("`offset_voltage`"), "{why}");
 }
