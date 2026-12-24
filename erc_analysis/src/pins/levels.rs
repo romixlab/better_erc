@@ -5,7 +5,7 @@ use super::pin_text::{Same, alternates, plain, same_pin, stem};
 use super::{Drive, Pin, PinUse};
 use crate::names::{Signal, interface_signals};
 use erc_model::class::{LogicFamily, MemoryKind, PartClass};
-use erc_model::part_data::{Level, PartEntry, PinData};
+use erc_model::part_data::{Level, OutputType, PartEntry, PinData};
 use erc_model::{Fact, Provenance};
 
 /// The data of a pin known by `names` (the symbol's name, the vendor's name of an MCU's port)
@@ -56,6 +56,13 @@ pub fn from_data(pin: &mut Pin, entry: &PartEntry, data: &PinData) {
     pin.current_source = data
         .current_source
         .map(|allowed| Fact::new(allowed, source()).with_note(data.doc.clone()));
+    if let Some(output) = data.output {
+        let drive = match output {
+            OutputType::PushPull => Drive::PushPull,
+            OutputType::OpenDrain => Drive::OpenDrain,
+        };
+        pin.drive = Some(Fact::new(drive, source()).with_note(data.doc.clone()));
+    }
     pin.fault_output = data
         .fault_output
         .map(|fault| Fact::new(fault, source()).with_note(data.doc.clone()));

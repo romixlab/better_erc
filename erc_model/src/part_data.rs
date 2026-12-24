@@ -88,6 +88,15 @@ pub enum ResetState {
     Analog,
 }
 
+/// How an output drives its line
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum OutputType {
+    PushPull,
+    /// Only pulls low: the line needs a pull-up
+    OpenDrain,
+}
+
 /// The level a strap pin is read at
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -265,6 +274,9 @@ pub struct PinData {
     /// `false` when the datasheet rules the pin out as a current source, such as for an LED
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub current_source: Option<bool>,
+    /// How the pin drives its line, where its name or the symbol's pin type says it wrong or not at all
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub output: Option<OutputType>,
     /// `true` for an output that tells of a fault of the part, whatever its name; `false` for a pin whose name only
     /// reads like one
     #[serde(default, skip_serializing_if = "Option::is_none")]
