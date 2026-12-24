@@ -12,6 +12,9 @@ use erc_analysis::scene::{Item, ItemKind as K, Scene};
 use erc_model::geometry::{DrawnWire, Rect, Shape};
 use std::borrow::Cow;
 
+/// The pitch of rows labels stand on, in nanometres: KiCad's pin pitch
+const ROW: i64 = 2_540_000;
+
 /// Whether a pair can never be a finding: two wires, two pins, two things of one symbol as the library drew them,
 /// a wire on the thing it connects to (a part's pin, a sheet's pin; not the body of a one-pin symbol, whose wire
 /// should end at the pin's tip), a label along its own wire or on its own pin, two
@@ -130,15 +133,20 @@ fn own(a: &Item, b: &Item) -> bool {
     a.owner.is_some() && a.owner == b.owner && sheet(a) == sheet(b)
 }
 
-/// A field wholly inside its own body, or a caption wholly inside a sheet box, sits in free room; on the edge it
-/// collides with the outline
+/// A field wholly inside its own body, or a caption wholly inside a sheet box or a body that is one plain rectangle
+/// (the port or bank a part's unit shows), sits in free room; on the edge it collides with the outline
 fn in_free_room(a: &Item, b: &Item) -> bool {
     let inside = |t: &Item, r: &Item| {
         let room = (t.kind == K::Field && r.kind == K::Body && own(t, r))
-            || (t.kind == K::Text && r.kind == K::Sheet);
+            || (t.kind == K::Text && (r.kind == K::Sheet || plain_box(r)));
         room && r.rect.contains(t.rect.min) && r.rect.contains(t.rect.max)
     };
     inside(a, b) || inside(b, a)
+}
+
+/// A body drawn as one rectangle, with nothing inside for a text to hit
+fn plain_box(i: &Item) -> bool {
+    i.kind == K::Body && matches!(i.shapes[..], [Shape::Box(_)])
 }
 
 /// A body, pin, pin text or field each, of two different parts; power symbols and sheets are not parts here
@@ -324,9 +332,31 @@ pub(super) fn close_hit(scene: &Index, m: Margins, a: &Item, b: &Item) -> Option
         return None;
     }
     let (ma, mb) = m.between(a, b);
-    let (a, b) = (room_of(a, b)?, room_of(b, a)?);
-    let (sa, sb) = outlines(&a, &b, ma + mb)?;
-    shortfall(&sa, &sb, (ma, mb))
+    let short = {
+        let (a, b) = (room_of(a, b)?, room_of(b, a)?);
+        let (sa, sb) = outlines(&a, &b, ma + mb)?;
+        shortfall(&sa, &sb, (ma, mb))?
+    };
+    match label_rows(scene, a, b) {
+        Some((ta, tb)) => shortfall(&[Shape::Box(ta)], &[Shape::Box(tb)], (ma, mb)),
+        None => Some(short),
+    }
+}
+
+/// The names of two labels that run along one axis on rows at least [`ROW`] apart: there the flag around a global
+/// label's name takes no room of its own. Closer rows, and labels end to end, keep their flags' room.
+fn label_rows(scene: &Index, a: &Item, b: &Item) -> Option<(Rect, Rect)> {
+    if a.kind != K::Label || b.kind != K::Label {
+        return None;
+    }
+    let (la, lb) = (scene.labels(&a.uuid).next()?, scene.labels(&b.uuid).next()?);
+    let across = if la.runs.is_horizontal() {
+        la.at.y - lb.at.y
+    } else {
+        la.at.x - lb.at.x
+    };
+    let rows = la.runs.is_horizontal() == lb.runs.is_horizontal() && across.abs() >= ROW;
+    rows.then_some((la.text.bbox, lb.text.bbox))
 }
 
 /// A label beside a wire or bus of its own net: it names that line, closeness says nothing wrong. Not a wire of its
@@ -529,6 +559,41 @@ mod tests {
         // Another bus through the label's text
         let crossed = sheet(&(line + &label(63.5, 50.8) + &bus(66.04, 43.18, 66.04, 49.8, 3)));
         assert_eq!(fingerprints_of(&Draw9, &crossed).len(), 1);
+    }
+
+    #[test]
+    fn global_labels_on_neighbouring_rows_pass() {
+        let label = |y: f64, n: u32| {
+            format!(
+                "(global_label \"SDA{n}\" (shape input) (at 50.8 {y} 0) (effects (font (size 1.27 1.27)) (justify left)) \
+                 (uuid \"e9000000-0000-4000-8000-0000000006{n:02}\"))"
+            )
+        };
+        let rows = sheet(&(label(50.8, 1) + &label(53.34, 2)));
+        assert_eq!(fingerprints_of(&Draw34, &rows), Vec::<String>::new());
+        // Closer than a row, the flags all but touch
+        let closer = sheet(&(label(50.8, 1) + &label(53.2, 2)));
+        assert_eq!(
+            fingerprints_of(&Draw34, &closer),
+            ["DRAW-34:item label SDA1|item label SDA2|sheet /"]
+        );
+    }
+
+    #[test]
+    fn a_caption_inside_a_plain_body_is_in_free_room() {
+        let caption = |x: f64, y: f64| {
+            format!(
+                "(text \"A\" (exclude_from_sim no) (at {x} {y} 0) (effects (font (size 1.27 1.27))) \
+                 (uuid \"e9000000-0000-4000-8000-000000000700\"))"
+            )
+        };
+        let inside = sheet(&(symbol("R", "R1", 60.0, 60.0, 1) + &caption(60.0, 60.0)));
+        assert_eq!(fingerprints_of(&Draw9, &inside), Vec::<String>::new());
+        let on_edge = sheet(&(symbol("R", "R1", 60.0, 60.0, 1) + &caption(61.0, 60.0)));
+        assert_eq!(fingerprints_of(&Draw9, &on_edge).len(), 1);
+        // The plates of a capacitor are drawn inside its box
+        let on_plate = sheet(&(symbol("C", "C1", 60.0, 60.0, 1) + &caption(60.0, 60.762)));
+        assert_eq!(fingerprints_of(&Draw9, &on_plate).len(), 1);
     }
 
     #[test]

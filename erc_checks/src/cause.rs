@@ -17,6 +17,9 @@
 //!   severity counts leave it out.
 //! - **Waivers.** Each finding keeps its fingerprint and its own waiver. A waived consequence stays folded and no
 //!   longer raises the severity. A waived cause is no cause: its consequences stand on their own again.
+//! - **Repeats.** One habit of drawing gives a finding at every place of a sheet. The findings of one `DRAW` check on
+//!   one sheet, of one severity, are folded under one of them ([`Finding::repeats`]) the same way. Errors and waived
+//!   findings are never folded as repeats.
 //! - **Baselines and the verdict.** Every finding is compared, and judged by its own severity, folded or not. Folding
 //!   changes neither what is new nor the exit code.
 //! - **Selecting checks.** A cause that is disabled, not selected by `--only` or not run gives no finding, so its
@@ -25,6 +28,7 @@
 //! - **Candidates** of judgement checks are neither causes nor consequences.
 
 use crate::finding::{Finding, FindingRef};
+use crate::meta::Severity;
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A check whose findings can follow from another check's
@@ -126,6 +130,57 @@ fn names<'f>(f: &'f Finding, kind: &str) -> BTreeSet<&'f str> {
 /// can run again when waivers changed what is a cause
 pub(crate) fn fold(findings: &mut [Finding]) {
     fold_by(CONSEQUENCES, findings);
+    fold_repeats(findings);
+}
+
+/// The category whose findings are folded per sheet
+const REPEATED: &str = "DRAW-";
+
+/// What the repeats of one fault share
+#[derive(PartialEq, Eq, PartialOrd, Ord)]
+struct Fault {
+    check: String,
+    board: String,
+    variant: Option<String>,
+    state: Option<String>,
+    sheets: Vec<String>,
+    severity: Severity,
+}
+
+/// Folds the findings of a [`REPEATED`] check on one sheet under the first of them by fingerprint, so that the order of
+/// the findings does not matter. A finding that names no sheet stays by itself.
+fn fold_repeats(findings: &mut [Finding]) {
+    let mut faults: BTreeMap<Fault, Vec<usize>> = BTreeMap::new();
+    for (i, f) in findings.iter().enumerate() {
+        let sheets = f.subjects.iter().filter(|s| s.kind == "sheet");
+        let sheets: Vec<String> = sheets.map(|s| s.name.clone()).collect();
+        let folds = f.check.starts_with(REPEATED)
+            && f.severity != Severity::Error
+            && !f.waived()
+            && f.folded_into.is_none()
+            && !sheets.is_empty();
+        if folds {
+            let fault = Fault {
+                check: f.check.clone(),
+                board: f.board.clone(),
+                variant: f.variant.clone(),
+                state: f.state.clone(),
+                sheets,
+                severity: f.severity,
+            };
+            faults.entry(fault).or_default().push(i);
+        }
+    }
+    for places in faults.into_values() {
+        let by_name = |i: &usize| (&findings[*i].fingerprint, &findings[*i].message);
+        let Some(first) = places.iter().copied().min_by_key(by_name) else {
+            continue;
+        };
+        let into = FindingRef::to(&findings[first]);
+        for i in places.into_iter().filter(|i| *i != first) {
+            findings[i].folded_into = Some(into.clone());
+        }
+    }
 }
 
 fn fold_by(pairs: &[Consequence], findings: &mut [Finding]) {
@@ -253,6 +308,54 @@ mod tests {
         let once = f.clone();
         fold(&mut f);
         assert_eq!(f, once, "folding again changes nothing");
+    }
+
+    /// Three label crossings on one sheet, and one on another
+    fn crossings() -> Vec<Finding> {
+        let on = |item: &str, sheet: &str| {
+            let (item, sheet) = (format!("item {item}"), format!("sheet {sheet}"));
+            finding("DRAW-9", Suggestion, &[&item, &sheet], &[])
+        };
+        vec![on("C", "/"), on("A", "/"), on("B", "/"), on("A", "/Power/")]
+    }
+
+    #[test]
+    fn a_fault_of_a_drawing_shows_once_per_sheet() {
+        let mut f = crossings();
+        fold(&mut f);
+        let into = |f: &Finding| f.folded_into.as_ref().map(|r| r.fingerprint.clone());
+        let first = f[1].fingerprint.clone();
+        let shown: Vec<_> = f.iter().map(into).collect();
+        assert_eq!(shown, [Some(first.clone()), None, Some(first), None]);
+        assert!(f[0].repeats() && !f[1].repeats());
+        let once = f.clone();
+        fold(&mut f);
+        assert_eq!(f, once, "folding again changes nothing");
+        f.reverse();
+        fold(&mut f);
+        assert!(f[2].folded_into.is_none(), "the order does not matter");
+    }
+
+    #[test]
+    fn a_repeat_hides_no_error_and_no_other_check() {
+        let mut f = crossings();
+        f[0].severity = Error;
+        waive(&mut f[1]);
+        f.push(finding("DRAW-7", Suggestion, &["item A", "sheet /"], &[]));
+        f.push(finding("WIRE-3", Suggestion, &["item A", "sheet /"], &[]));
+        f.push(finding("WIRE-3", Suggestion, &["item B", "sheet /"], &[]));
+        fold(&mut f);
+        assert!(f.iter().all(|f| f.folded_into.is_none()), "{f:?}");
+    }
+
+    #[test]
+    fn no_consequence_is_of_a_check_that_repeats() {
+        let drawn = |id: &str| id.starts_with(REPEATED);
+        assert!(
+            !CONSEQUENCES
+                .iter()
+                .any(|c| drawn(c.check) || drawn(c.cause))
+        );
     }
 
     #[test]

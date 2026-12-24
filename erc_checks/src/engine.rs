@@ -372,7 +372,10 @@ pub(crate) fn settle(report: &mut Report) {
     s.infos = count(Severity::Info);
     s.waived = findings.iter().filter(|f| f.waived()).count();
     let folded = findings.iter().filter(|f| f.folded_into.is_some());
-    s.folded = folded.filter(|f| !f.waived()).count();
+    let (repeats, consequences): (Vec<_>, Vec<_>) =
+        folded.filter(|f| !f.waived()).partition(|f| f.repeats());
+    s.repeats = repeats.len();
+    s.folded = consequences.len();
 }
 
 /// Runs `selected` on each board; with boards joined through connectors, the electrical checks run once on `system`,

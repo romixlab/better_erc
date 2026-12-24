@@ -18,7 +18,7 @@
 
 **Example.** `UART2_TX` on the MCU sheet and `UART_2_TX` on the connector sheet: two one-pin nets, and a debug UART that never prints. Auto-named nets of unconnected pins (`unconnected-(U1-PA3)`) are one-pin nets on purpose and are not reported.
 
-**How to check.** Count the pins per net; report named nets with one pin, and point at `WIRE-2` when another net with a near-identical name exists.
+**How to check.** Count the pins per net; report named nets with one pin, and point at `WIRE-2` when another net with a near-identical name exists. The spare pins of one part are one finding, which lists its nets. Inputs, supply pins and nets with a near-identical name elsewhere are reported one by one.
 
 **Fix.** Rename one label to match, or delete it and mark the pin no-connect (`WIRE-8`).
 

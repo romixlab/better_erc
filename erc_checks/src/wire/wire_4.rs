@@ -3,7 +3,8 @@
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::drawing::Drawing;
-use erc_model::{LabelKind, Subject};
+use erc_analysis::graph::net_pins;
+use erc_model::{EcadPinType, LabelId, LabelKind, Subject};
 use std::collections::BTreeSet;
 
 pub struct Wire4;
@@ -14,10 +15,34 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Drawing],
+    needs: &[Need::Drawing, Need::PartClasses],
     overlaps: &[],
     params: &[],
 };
+
+/// Whether a sheet pin that is open on the parent carries a spare I/O of an IC: the label inside names a net with
+/// that one pin, a pin that may stay open. WIRE-1 reports the net, as a warning.
+fn spare_io(cx: &Ctx, pin: LabelId) -> bool {
+    use EcadPinType::{Bidirectional, OpenCollector, OpenEmitter, Output, TriState};
+    let b = cx.board();
+    let pin = b.label(pin);
+    if cx.config().disabled.contains("WIRE-1") {
+        return false;
+    }
+    let inside = Drawing::of_kind(b, LabelKind::Hierarchical)
+        .map(|l| b.label(l))
+        .find(|l| Some(l.sheet) == pin.child && l.text == pin.text);
+    let Some(net) = inside.and_then(|l| l.net) else {
+        return false;
+    };
+    let pins: Vec<_> = net_pins(b, net).collect();
+    let [only] = pins[..] else { return false };
+    let may_stay_open = matches!(
+        b.pin(only).etype.get(),
+        Some(Bidirectional | OpenCollector | OpenEmitter | Output | TriState)
+    );
+    may_stay_open && cx.classes().get(b.pin(only).part).is_ic()
+}
 
 impl Check for Wire4 {
     fn meta(&self) -> &'static CheckMeta {
@@ -26,7 +51,8 @@ impl Check for Wire4 {
 
     /// Per sheet symbol, by exact name: its pins with no hierarchical label inside or nothing attached on the
     /// parent, and the hierarchical labels inside it has no pin for. A symbol in a parent that is itself used
-    /// several times is reported once. A root sheet has no symbol, and the labels of a sheet file that was not read
+    /// several times is reported once. A pin that only carries a spare I/O of an IC out of its sheet is WIRE-1's
+    /// ([`spare_io`]). A root sheet has no symbol, and the labels of a sheet file that was not read
     /// are not known.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
@@ -42,6 +68,7 @@ impl Check for Wire4 {
                     "has no hierarchical label of that name inside, and nothing is attached to it on the parent sheet"
                 }
                 (true, false) => "has no hierarchical label of that name inside",
+                (false, true) if spare_io(cx, id) => continue,
                 (false, true) => "has nothing attached to it on the parent sheet",
                 (false, false) => continue,
             };
@@ -112,5 +139,52 @@ mod tests {
                 "WIRE-4:label nFAULT|sheet /MOTOR_L/",
             ]
         );
+    }
+
+    /// The motor drivers with ICs in place of the resistors, whose pins are of this type
+    fn drivers(pin_type: &str) -> Vec<String> {
+        let read = |name: &str| {
+            let dir = concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/../test_schematics/sources/wire-4_sheet_pins"
+            );
+            std::fs::read_to_string(format!("{dir}/{name}")).unwrap()
+        };
+        let child = "wire-4_sheet_pins_driver.kicad_sch";
+        let inside = read(child)
+            .replace("Device:R", "Fixture:Driver")
+            .replace("\"R_", "\"Driver_")
+            .replace("\"R", "\"U")
+            .replace("\"Ueference\"", "\"Reference\"")
+            .replace("(pin passive", &format!("(pin {pin_type}"));
+        let files = erc_model::MemFiles::default()
+            .with(
+                "wire-4_sheet_pins.kicad_sch",
+                read("wire-4_sheet_pins.kicad_sch"),
+            )
+            .with(child, inside);
+        let design =
+            erc_kicad::project::read(&files, "wire-4_sheet_pins.kicad_sch", &Default::default())
+                .unwrap()
+                .design;
+        let report = crate::run_with(&[&super::Wire4], &design, &Default::default()).unwrap();
+        let mut found: Vec<String> = report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names().to_owned())
+            .collect();
+        found.sort();
+        found
+    }
+
+    #[test]
+    fn a_spare_io_may_stay_in_its_sheet() {
+        let stale = [
+            "WIRE-4:label FAULT|sheet /MOTOR_L/",
+            "WIRE-4:label nFAULT|sheet /MOTOR_L/",
+        ];
+        assert_eq!(drivers("bidirectional"), stale);
+        let open = "WIRE-4:label EN|sheet /MOTOR_R/";
+        assert_eq!(drivers("input"), [open, stale[0], stale[1]]);
     }
 }

@@ -12,9 +12,9 @@
 
 **Looks at.** Pin types, signal following through series parts.
 
-**What it catches.** A net driven by an output pin with no input, bidirectional or passive load other than passives to a rail, test points or a connector-free dead end.
+**What it catches.** A net driven by an output pin with no input, bidirectional or passive load other than passives to a rail, test points on a named net or a connector-free dead end.
 
-Two passives are loads themselves. An inductor or ferrite bead into a rail takes a converter's switch node, and a resistor or capacitor takes an output named as a setting pin (`REF`, `ISET`, `COMP`), whose value the part sets. An output with only a test point, or with only a resistor to a rail under any other name, is still reported.
+Two passives are loads themselves. An inductor or ferrite bead into a rail takes a converter's switch node, and a resistor or capacitor takes an output named as a setting pin (`REF`, `ISET`, `COMP`), whose value the part sets. A named net with only an output and a test point, or an output with only a resistor to a rail under any other name, is still reported. A test point on an output whose net has no name is a spare output brought out on purpose, and is not.
 
 **Why it matters.** An output that drives nothing is a function that was designed and then lost on the way: the consumer was deleted, renamed (`WIRE-1`), or sits on another sheet behind a broken sheet pin (`WIRE-4`). Sometimes it is on purpose (a spare kept for rework), and then the review should say so.
 

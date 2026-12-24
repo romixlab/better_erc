@@ -12,7 +12,7 @@
 
 **Looks at.** Text, text boxes, table cells.
 
-The first word of a text item, text box or table cell, of each paragraph in it, and of each sentence after a full stop starts lower case (a line that continues a sentence from the line before is not a start). Skipped: lines starting with a net name or reference known on the sheet, a unit or value (`mA`, `20u`, `nX`), code (a `.` directive, `i(`, `v(`) or a parameter name followed by `:` or `=`.
+The first word of a text item, text box or table cell, of each paragraph in it, and of each sentence after a full stop starts lower case (a line that continues a sentence from the line before is not a start). Skipped: lines starting with a net name or reference known on the sheet, a unit or value (`mA`, `20u`, `nX`), code (a `.` directive, `i(`, `v(`) a name with a capital inside (`microSD`), or a parameter name followed by `:` or `=`. A mark that stands alone (`! check`) and an abbreviation (`dev.`) end no sentence.
 
 **Scope.** A single word (a table value, a case name) is no sentence.
 

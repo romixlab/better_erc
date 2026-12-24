@@ -12,7 +12,7 @@
 
 **Looks at.** The schematic drawing (geometry).
 
-**What it catches.** A field, label, pin name or number, or note box whose box overlaps another text, a symbol body or a wire, with no margin: the hard overlap. Closeness within the clearance margins is `DRAW-34`. Bodies overlap only where what they draw does (two test points whose boxes cross but whose drawings stay apart do not); a text box around parts overlaps them only where its text or its border touches them (see **Boxes** at the top).
+**What it catches.** A field, label, pin name or number, or note box whose box overlaps another text, a symbol body or a wire, with no margin: the hard overlap. Closeness within the clearance margins is `DRAW-34`. Bodies overlap only where what they draw does (two test points whose boxes cross but whose drawings stay apart do not); a text box around parts overlaps them only where its text or its border touches them (see **Boxes** at the top). A text wholly inside a body drawn as one plain rectangle, such as the port or bank a part's unit shows, sits in free room; on the edge of the body it is a finding.
 
 **Why it matters.** Overlapping text cannot be read in print or PDF; it is the most common reason a sheet looks messy.
 
