@@ -7,14 +7,17 @@ subjects = ["part J1"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part J1"]
+linked_own = true
 
 [[finding]]
 check = "LAY-23"
 subjects = ["board dut"]
+linked_own = true
 
 [[finding]]
 check = "LAY-7"
 subjects = ["part TP1", "part TP2", "part TP3"]
+linked_own = true
 
 [[finding]]
 check = "LAY-7"
@@ -27,6 +30,7 @@ subjects = ["part J1"]
 [[finding]]
 check = "LIB-12"
 subjects = ["part J1"]
+linked_own = true
 
 [[finding]]
 check = "LIB-28"
@@ -35,6 +39,7 @@ subjects = ["part J1"]
 [[finding]]
 check = "LIB-28"
 subjects = ["part J1"]
+linked_own = true
 
 [[finding]]
 check = "TEST-10"

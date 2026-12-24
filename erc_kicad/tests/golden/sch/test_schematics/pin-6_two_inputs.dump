@@ -1,0 +1,241 @@
+board pin-6_two_inputs
+label / local +VIN at 68.58,26.67 net /+VIN
+label / local +VIN at 144.78,26.67 net /+VIN
+label / local +VIN at 175.26,25.4 net /+VIN
+label / local +VIN at 220.98,26.67 net /+VIN
+label / local +VIN_A at 22.86,27.94 net /+VIN_A
+label / local +VIN_A at 68.58,34.29 net /+VIN_A
+label / local +VIN_B at 99.06,27.94 net /+VIN_B
+label / local +VIN_B at 144.78,34.29 net /+VIN_B
+label / local +VIN_C at 60.96,58.42 net /+VIN_C
+label / local +VIN_C at 99.06,55.88 net /+VIN_C
+label / local +VIN_C at 144.78,57.15 net /+VIN_C
+label / local FB1 at 175.26,33.02 net /FB1
+label / local FB2 at 99.06,63.5 net /FB2
+label / local SW1 at 175.26,30.48 net /SW1
+label / local SW2 at 99.06,60.96 net /SW2
+label / local VCC1 at 30.48,57.15 net /VCC1
+label / local VCC1 at 175.26,35.56 net /VCC1
+label / local VCC2 at 99.06,66.04 net /VCC2
+label / local VCC2 at 182.88,57.15 net /VCC2
+label / power GND at 22.86,30.48 net GND
+label / power GND at 30.48,64.77 net GND
+label / power GND at 60.96,60.96 net GND
+label / power GND at 99.06,30.48 net GND
+label / power GND at 99.06,58.42 net GND
+label / power GND at 144.78,64.77 net GND
+label / power GND at 175.26,27.94 net GND
+label / power GND at 182.88,64.77 net GND
+label / power GND at 220.98,34.29 net GND
+net /+VIN class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /+VIN kind named
+net /+VIN_A class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /+VIN_A kind named
+net /+VIN_B class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /+VIN_B kind named
+net /+VIN_C class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /+VIN_C kind named
+net /FB1 class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /FB1 kind named
+net /FB2 class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /FB2 kind named
+net /SW1 class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /SW1 kind named
+net /SW2 class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /SW2 kind named
+net /VCC1 class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /VCC1 kind named
+net /VCC2 class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net /VCC2 kind named
+net GND class = Default @ sch pin-6_two_inputs.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 10u @ sch pin-6_two_inputs.kicad_sch
+part C1 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part C1 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part C1 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part C1 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-000000000025 line 137 at 220.98,30.48 rot 0
+part C1 value = text 10u @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part C2 field Value = 1u @ sch pin-6_two_inputs.kicad_sch
+part C2 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part C2 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part C2 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part C2 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-00000000002b line 153 at 30.48,60.96 rot 0
+part C2 value = text 1u @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part C3 field Value = 10u @ sch pin-6_two_inputs.kicad_sch
+part C3 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part C3 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part C3 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part C3 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-000000000043 line 207 at 144.78,60.96 rot 0
+part C3 value = text 10u @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part C4 field Value = 1u @ sch pin-6_two_inputs.kicad_sch
+part C4 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part C4 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part C4 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part C4 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-000000000049 line 223 at 182.88,60.96 rot 0
+part C4 value = text 1u @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part D1 field Value = SS34 @ sch pin-6_two_inputs.kicad_sch
+part D1 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part D1 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part D1 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part D1 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part D1 lib Device:D sheet / symbol Device:D
+part D1 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-000000000009 line 79 at 68.58,30.48 rot 0
+part D1 value = text SS34 @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part D2 field Value = SS34 @ sch pin-6_two_inputs.kicad_sch
+part D2 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part D2 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part D2 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part D2 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part D2 lib Device:D sheet / symbol Device:D
+part D2 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-000000000014 line 105 at 144.78,30.48 rot 0
+part D2 value = text SS34 @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part J1 field Value = "In A" @ sch pin-6_two_inputs.kicad_sch
+part J1 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part J1 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part J1 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-000000000003 line 63 at 30.48,30.48 rot 0
+part J1 value = text "In A" @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part J2 field Value = "In B" @ sch pin-6_two_inputs.kicad_sch
+part J2 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part J2 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part J2 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part J2 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-00000000000e line 89 at 106.68,30.48 rot 0
+part J2 value = text "In B" @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part J3 field Value = "In C" @ sch pin-6_two_inputs.kicad_sch
+part J3 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part J3 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part J3 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part J3 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-000000000031 line 169 at 68.58,60.96 rot 0
+part J3 value = text "In C" @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part U1 field Value = Buck @ sch pin-6_two_inputs.kicad_sch
+part U1 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part U1 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part U1 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part U1 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part U1 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U1 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-00000000001c line 115 at 182.88,30.48 rot 0
+part U1 value = text Buck @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+part U2 field Value = Buck @ sch pin-6_two_inputs.kicad_sch
+part U2 flag dnp = no @ sch pin-6_two_inputs.kicad_sch
+part U2 flag exclude_from_sim = no @ sch pin-6_two_inputs.kicad_sch
+part U2 flag in_bom = yes @ sch pin-6_two_inputs.kicad_sch
+part U2 flag on_board = yes @ sch pin-6_two_inputs.kicad_sch
+part U2 lib Regulator_Switching:Buck_Test sheet / symbol Regulator_Switching:Buck_Test
+part U2 unit 1 sheet / uuid 3600d1d1-0000-4000-8000-00000000003a line 185 at 106.68,60.96 rot 0
+part U2 value = text Buck @ sch pin-6_two_inputs.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /+VIN
+pin C1 1 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin C2 1 name "" unit 1 net /VCC1
+pin C2 1 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin C3 1 name "" unit 1 net /+VIN_C
+pin C3 1 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin C4 1 name "" unit 1 net /VCC2
+pin C4 1 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin D1 1 name K unit 1 net /+VIN
+pin D1 1 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin D1 2 name A unit 1 net /+VIN_A
+pin D1 2 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin D2 1 name K unit 1 net /+VIN
+pin D2 1 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin D2 2 name A unit 1 net /+VIN_B
+pin D2 2 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /+VIN_A
+pin J1 1 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /+VIN_B
+pin J2 1 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /+VIN_C
+pin J3 1 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND
+pin J3 2 type = passive @ sch pin-6_two_inputs.kicad_sch
+pin U1 1 name VIN unit 1 net /+VIN
+pin U1 1 type = power_in @ sch pin-6_two_inputs.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch pin-6_two_inputs.kicad_sch
+pin U1 3 name SW unit 1 net /SW1
+pin U1 3 type = power_out @ sch pin-6_two_inputs.kicad_sch
+pin U1 4 name FB unit 1 net /FB1
+pin U1 4 type = input @ sch pin-6_two_inputs.kicad_sch
+pin U1 5 name VCC unit 1 net /VCC1
+pin U1 5 type = power_out @ sch pin-6_two_inputs.kicad_sch
+pin U2 1 name VIN unit 1 net /+VIN_C
+pin U2 1 type = power_in @ sch pin-6_two_inputs.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch pin-6_two_inputs.kicad_sch
+pin U2 3 name SW unit 1 net /SW2
+pin U2 3 type = power_out @ sch pin-6_two_inputs.kicad_sch
+pin U2 4 name FB unit 1 net /FB2
+pin U2 4 type = input @ sch pin-6_two_inputs.kicad_sch
+pin U2 5 name VCC unit 1 net /VCC2
+pin U2 5 type = power_out @ sch pin-6_two_inputs.kicad_sch
+sheet / name "" file pin-6_two_inputs.kicad_sch uuid /
+source file pin-6_two_inputs.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ed260e46fd0fd1bb
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:D description Diode
+symbol Device:D field Description Diode
+symbol Device:D field Reference D
+symbol Device:D field Value D
+symbol Device:D hash a2cd49c810dae14f
+symbol Device:D pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D units 1
+symbol Regulator_Switching:Buck_Test description "Buck converter with an internal VCC regulator, test symbol"
+symbol Regulator_Switching:Buck_Test field Description "Buck converter with an internal VCC regulator, test symbol"
+symbol Regulator_Switching:Buck_Test field Reference U
+symbol Regulator_Switching:Buck_Test field Value Buck_Test
+symbol Regulator_Switching:Buck_Test hash c6c15309e17fc379
+symbol Regulator_Switching:Buck_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Switching:Buck_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Switching:Buck_Test pin 3 unit 1 body 1 name SW type power_out style line
+symbol Regulator_Switching:Buck_Test pin 4 unit 1 body 1 name FB type input style line
+symbol Regulator_Switching:Buck_Test pin 5 unit 1 body 1 name VCC type power_out style line
+symbol Regulator_Switching:Buck_Test units 1
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

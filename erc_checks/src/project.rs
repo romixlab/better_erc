@@ -710,7 +710,7 @@ impl Project {
             report.compare(b);
         }
         if let Some(file) = &self.file {
-            waiver::apply(&mut report, &file.waivers, opts.today);
+            waiver::apply(&mut report, &file.waivers, &file.config.linked, opts.today);
             let notes = self.file_notes(file, &run, &report);
             report.notes.extend(notes);
         }
@@ -765,7 +765,7 @@ fn font(opts: &OpenOptions, file: Option<&ProjectFile>) -> Option<String> {
 }
 
 /// The parts snapshot `name` among the design's files, when it is there
-fn read_lock(files: &dyn Files, name: &str) -> Result<Option<PartsLock>, LockError> {
+pub(crate) fn read_lock(files: &dyn Files, name: &str) -> Result<Option<PartsLock>, LockError> {
     let Some(bytes) = files.read(name) else {
         return Ok(None);
     };
@@ -885,7 +885,7 @@ pub fn verdict(report: &Report, fail_on: Severity, unavailable: Vec<Unavailable>
         .iter()
         .filter(|f| f.severity() <= fail_on)
         .filter(|f| f.baseline != Some(BaselineState::Unchanged))
-        .filter(|f| !f.waived())
+        .filter(|f| !f.waived() && !f.linked_own)
         .map(|f| {
             let shown = f
                 .folded_into

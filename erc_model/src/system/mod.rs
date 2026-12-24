@@ -11,6 +11,7 @@ use crate::design::{
     Board, BoardId, BoardLink, Design, LabelId, Net, NetId, NetKind, PartId, PinId, SheetId,
     Subject, SymbolId, VariantId,
 };
+use crate::geometry::SheetGeometry;
 use crate::internals::{Internals, Join};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -71,6 +72,16 @@ impl SystemMap {
         }
     }
 
+    /// The nets of the flattened board
+    pub fn nets(&self) -> impl Iterator<Item = NetId> + use<> {
+        (0..self.nets.len()).map(NetId::from_index)
+    }
+
+    /// The parts of the flattened board
+    pub fn parts(&self) -> impl Iterator<Item = PartId> + use<> {
+        (0..self.parts.len()).map(PartId::from_index)
+    }
+
     /// The boards' nets that a net of the flattened board joins: the one that names it, then the others by board
     pub fn members(&self, net: NetId) -> &[(BoardId, NetId)] {
         &self.nets[net.index()]
@@ -97,6 +108,19 @@ pub fn net_name(board: &str, host: bool, name: &str) -> String {
     } else {
         format!("{board}/{}", name.trim_start_matches('/'))
     }
+}
+
+/// A sheet as drawn, on the flattened board: another board's says which board it is of, and its parts go by their
+/// flattened designators
+fn drawn_sheet(board: &str, host: bool, sheet: &SheetGeometry) -> SheetGeometry {
+    let mut sheet = sheet.clone();
+    if !host {
+        board.clone_into(&mut sheet.linked_board);
+        for s in &mut sheet.symbols {
+            s.reference = designator(board, host, &s.reference);
+        }
+    }
+    sheet
 }
 
 /// Union-find over the flattened nets
@@ -373,6 +397,11 @@ impl Builder<'_> {
             nc.sheet = sheet(nc.sheet);
             nc.pin = nc.pin.map(pin);
             self.flat.no_connects.push(nc);
+        }
+        if let Some(drawn) = &b.geometry {
+            let sheets = drawn.sheets.iter().map(|s| drawn_sheet(&b.name, host, s));
+            let flat = self.flat.geometry.get_or_insert_default();
+            flat.sheets.extend(sheets);
         }
         for (p, facts) in &b.internals.roles {
             self.internals.roles.insert(pin(*p), facts.clone());

@@ -10,6 +10,7 @@ mod text;
 
 use crate::catalogue::catalogue;
 use crate::finding::{BaselineState, Finding, NotRun};
+use crate::link::names;
 use crate::meta::{Severity, Tier};
 use crate::project_file::waiver::WaiverOutcome;
 use serde::{Deserialize, Serialize};
@@ -95,6 +96,64 @@ pub struct BoardSummary {
     pub nets: usize,
     pub variants: Vec<String>,
     pub layout: bool,
+    /// Of a linked board: what it has by itself, out of the summary's counts (CFG-14)
+    #[serde(default, skip_serializing_if = "OwnCounts::is_empty")]
+    pub own: OwnCounts,
+}
+
+/// The findings that a linked board has by itself ([`Finding::linked_own`]), without the waived and the folded ones
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct OwnCounts {
+    pub errors: usize,
+    pub warnings: usize,
+    pub suggestions: usize,
+    pub infos: usize,
+}
+
+impl OwnCounts {
+    pub(crate) fn of<'f>(findings: impl IntoIterator<Item = &'f Finding>) -> OwnCounts {
+        let mut out = OwnCounts::default();
+        let own = findings
+            .into_iter()
+            .filter(|f| f.linked_own && !f.waived() && f.folded_into.is_none());
+        for f in own {
+            let count = match f.severity {
+                Severity::Error => &mut out.errors,
+                Severity::Warning => &mut out.warnings,
+                Severity::Suggestion => &mut out.suggestions,
+                Severity::Info => &mut out.infos,
+            };
+            *count += 1;
+        }
+        out
+    }
+
+    pub fn is_empty(&self) -> bool {
+        *self == OwnCounts::default()
+    }
+}
+
+impl BoardSummary {
+    /// `sensor: 6 errors, 40 warnings of its own; check it by itself`, for a linked board that has some
+    pub fn own_line(&self) -> Option<String> {
+        let own = &self.own;
+        let counts = [
+            (own.errors, "error"),
+            (own.warnings, "warning"),
+            (own.suggestions, "suggestion"),
+        ];
+        let counts = counts.iter().filter(|(n, _)| *n > 0);
+        let mut counts: Vec<String> = counts.map(|(n, w)| plural(*n, w)).collect();
+        if own.infos > 0 {
+            counts.push(format!("{} info", own.infos));
+        }
+        let line = format!(
+            "{}: {} of its own; check it by itself",
+            self.name,
+            counts.join(", ")
+        );
+        (!counts.is_empty()).then_some(line)
+    }
 }
 
 /// What happened to one catalogue check
@@ -148,30 +207,34 @@ impl Report {
 
     /// Compares the findings with a previous report's (architecture 4.4): a finding is new or unchanged by board and
     /// fingerprint (a fingerprint found twice in the baseline matches two findings), the baseline's findings
-    /// without a match are fixed. Candidates are not compared: they are lists to judge, not verdicts.
+    /// without a match are fixed. Candidates are not compared: they are lists to judge, not verdicts. Nor is what a
+    /// linked board has by itself (CFG-14).
     pub fn compare(&mut self, baseline: &Report) {
-        let mut left: BTreeMap<(&str, &str), usize> = BTreeMap::new();
-        for f in &baseline.findings {
-            *left.entry((&f.board, &f.fingerprint)).or_default() += 1;
+        let mut left: BTreeMap<(String, String), usize> = BTreeMap::new();
+        for f in baseline.findings.iter().filter(|f| !f.linked_own) {
+            *left.entry(names::stored_key(f)).or_default() += 1;
+        }
+        // An older baseline lists what a linked board has by itself: those are not fixed, and say nothing of a finding
+        // that is listed now
+        let own = self.findings.iter().filter(|f| f.linked_own);
+        for f in own {
+            take(&mut left, f);
         }
         let (mut new, mut unchanged) = (0, 0);
-        for f in &mut self.findings {
-            let state = match left.get_mut(&(f.board.as_str(), f.fingerprint.as_str())) {
-                Some(n) if *n > 0 => {
-                    *n -= 1;
-                    unchanged += 1;
-                    BaselineState::Unchanged
-                }
-                _ => {
-                    new += 1;
-                    BaselineState::New
-                }
+        for f in self.findings.iter_mut().filter(|f| !f.linked_own) {
+            let state = if take(&mut left, f) {
+                unchanged += 1;
+                BaselineState::Unchanged
+            } else {
+                new += 1;
+                BaselineState::New
             };
             f.baseline = Some(state);
         }
         let mut fixed = Vec::new();
-        for f in baseline.findings.iter().rev() {
-            if let Some(n) = left.get_mut(&(f.board.as_str(), f.fingerprint.as_str()))
+        let listed = baseline.findings.iter().filter(|f| !f.linked_own);
+        for f in listed.rev() {
+            if let Some(n) = left.get_mut(&names::stored_key(f))
                 && *n > 0
             {
                 *n -= 1;
@@ -185,6 +248,20 @@ impl Report {
             unchanged,
             fixed,
         });
+    }
+
+    /// What the linked boards have by themselves, findings and candidates (CFG-14)
+    pub fn linked_own(&self) -> impl Iterator<Item = &Finding> {
+        let all = self.findings.iter().chain(&self.candidates);
+        all.filter(|f| f.linked_own)
+    }
+
+    /// [`BoardSummary::own_line`] of each linked board that has findings by itself
+    pub fn own_lines(&self) -> impl Iterator<Item = String> {
+        self.summary
+            .boards
+            .iter()
+            .filter_map(BoardSummary::own_line)
     }
 
     /// The checks that did not run, with why
@@ -237,7 +314,7 @@ impl Report {
         }
         let cat = catalogue();
         let mut category = None;
-        let (lines, style) = list::split_style(list::lines(&self.findings, render.merge));
+        let (lines, style) = list::split_style(list::lines(of_host(&self.findings), render.merge));
         for l in &lines {
             let c = l.check().split('-').next().unwrap_or("");
             if category != Some(c) {
@@ -270,7 +347,7 @@ impl Report {
                 text::write_lines(&mut out, l, &st, render);
             }
         }
-        if !self.candidates.is_empty() {
+        if of_host(&self.candidates).next().is_some() {
             writeln!(
                 out,
                 "\n{}Candidates (to judge){}",
@@ -278,7 +355,18 @@ impl Report {
                 st.bold.render_reset()
             )
             .unwrap();
-            text::write_findings(&mut out, &self.candidates, &st, render);
+            text::write_findings(&mut out, of_host(&self.candidates), &st, render);
+        }
+        let owns: Vec<String> = self.own_lines().collect();
+        if !owns.is_empty() {
+            let (bold, reset) = (st.bold.render(), st.bold.render_reset());
+            writeln!(out, "\n{bold}Linked boards by themselves{reset}").unwrap();
+            for line in owns {
+                writeln!(out, "  {line}").unwrap();
+            }
+            if render.linked {
+                text::write_findings(&mut out, self.linked_own(), &st, render);
+            }
         }
         if let Some(d) = &self.baseline
             && !d.fixed.is_empty()
@@ -362,6 +450,22 @@ impl Report {
     }
 }
 
+/// The findings that a report lists: all but those a linked board has by itself
+fn of_host(findings: &[Finding]) -> impl Iterator<Item = &Finding> {
+    findings.iter().filter(|f| !f.linked_own)
+}
+
+/// Takes one of the baseline's findings that `f` is
+fn take(left: &mut BTreeMap<(String, String), usize>, f: &Finding) -> bool {
+    names::keys(f).any(|key| match left.get_mut(&key) {
+        Some(n) if *n > 0 => {
+            *n -= 1;
+            true
+        }
+        _ => false,
+    })
+}
+
 pub(crate) fn plural(n: usize, w: &str) -> String {
     format!("{n} {w}{}", if n == 1 { "" } else { "s" })
 }
@@ -378,6 +482,8 @@ pub struct Render {
     /// Show the findings of one check and severity that say the same as one block that names each of them
     /// ([`alike`]), without their facts and input hashes; text and Markdown only, SARIF has each finding whole
     pub merge: bool,
+    /// List what the linked boards have by themselves too ([`Finding::linked_own`]), not only its counts
+    pub linked: bool,
 }
 
 impl Default for Render {
@@ -386,6 +492,7 @@ impl Default for Render {
             color: false,
             related: true,
             merge: true,
+            linked: false,
         }
     }
 }

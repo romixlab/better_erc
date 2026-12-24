@@ -26,8 +26,16 @@ use std::sync::Arc;
 
 pub mod cable;
 pub(crate) mod locate;
+pub(crate) mod names;
+pub(crate) mod own;
+mod project;
+pub(crate) mod settings;
 #[cfg(test)]
 mod tests;
+
+pub use own::Identity;
+pub use project::LinkedProject;
+use project::Place;
 
 /// What a linked board is read from
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -60,15 +68,40 @@ pub struct LinkedDef {
     /// [`ProjectFile::read_linked`](crate::project_file::ProjectFile::read_linked)
     #[serde(skip)]
     pub board: Option<Arc<Board>>,
+    /// What the board's own project says of it (CFG-14), read with the board
+    #[serde(skip)]
+    pub project: Arc<LinkedProject>,
 }
 
-/// Reads the board `def` names, `dir` the host's project directory; its import comes from `boards` when given
-pub fn read(
+impl LinkedDef {
+    /// Reads the board and what its own project says of it. `dir` is the host's project directory and `host` its
+    /// project file; the board's import comes from `boards` when given.
+    ///
+    /// # Errors
+    ///
+    /// The design, its project file or its parts snapshot does not read; nothing is changed then.
+    pub fn read(
+        &mut self,
+        dir: &Path,
+        host: Option<&str>,
+        opts: &ImportOptions,
+        boards: Option<&dyn BoardSource>,
+    ) -> Result<(), String> {
+        let host = host.map(|file| dir.join(file));
+        let (board, project) = read(dir, self, host.as_deref(), opts, boards)?;
+        self.board = Some(Arc::new(board));
+        self.project = Arc::new(project);
+        Ok(())
+    }
+}
+
+fn read(
     dir: &Path,
     def: &LinkedDef,
+    host: Option<&Path>,
     opts: &ImportOptions,
     boards: Option<&dyn BoardSource>,
-) -> Result<Board, String> {
+) -> Result<(Board, LinkedProject), String> {
     let registry = Registry::default();
     let path = Path::new(&def.path);
     let (base, main, prefix) = match def.kind {
@@ -106,6 +139,12 @@ pub fn read(
         .into_iter()
         .next()
         .ok_or_else(|| format!("{main} holds no board"))?;
+    let place = Place {
+        dir: &base,
+        main: &main,
+        prefix: &prefix,
+    };
+    let project = LinkedProject::read(&place, host)?;
     if !prefix.is_empty() {
         // A sheet finds its drawing by the file
         let sheets = board.sheets.iter_mut().map(|s| &mut s.file);
@@ -114,7 +153,7 @@ pub fn read(
             *file = format!("{prefix}/{file}");
         }
     }
-    Ok(board)
+    Ok((board, project))
 }
 
 /// A link a part names, before its board is placed

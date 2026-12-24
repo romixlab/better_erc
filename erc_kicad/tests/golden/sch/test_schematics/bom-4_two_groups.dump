@@ -1,0 +1,269 @@
+board bom-4_two_groups
+label / local +3V3 at 30,36.19 net /+3V3
+label / local +3V3 at 30,116.19 net /+3V3
+label / local +3V3 at 45,36.19 net /+3V3
+label / local +3V3 at 45,116.19 net /+3V3
+label / local +3V3 at 60,36.19 net /+3V3
+label / local +3V3 at 60,116.19 net /+3V3
+label / local +3V3 at 75,36.19 net /+3V3
+label / local +3V3 at 75,116.19 net /+3V3
+label / local +3V3 at 112.38,52.38 net /+3V3
+label / local +3V3 at 112.38,132.38 net /+3V3
+label / local D0 at 30,43.81 net /D0
+label / local D0 at 112.38,57.46 net /D0
+label / local D1 at 45,43.81 net /D1
+label / local D1 at 112.38,60 net /D1
+label / local D2 at 60,43.81 net /D2
+label / local D2 at 112.38,62.54 net /D2
+label / local D3 at 75,43.81 net /D3
+label / local D3 at 112.38,65.08 net /D3
+label / local D4 at 112.38,72.7 net /D4
+label / local D5 at 112.38,75.24 net /D5
+label / local E0 at 30,123.81 net /E0
+label / local E0 at 112.38,137.46 net /E0
+label / local E1 at 45,123.81 net /E1
+label / local E1 at 112.38,140 net /E1
+label / local E2 at 60,123.81 net /E2
+label / local E2 at 112.38,142.54 net /E2
+label / local E3 at 75,123.81 net /E3
+label / local E3 at 112.38,145.08 net /E3
+label / local E4 at 112.38,152.7 net /E4
+label / local E5 at 112.38,155.24 net /E5
+label / local GND at 112.38,54.92 net /GND
+label / local GND at 112.38,134.92 net /GND
+label / local RX at 112.38,70.16 net /RX
+label / local RX at 112.38,150.16 net /RX
+label / local TX at 112.38,67.62 net /TX
+label / local TX at 112.38,147.62 net /TX
+net /+3V3 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /D0 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /D0 kind named
+net /D1 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /D1 kind named
+net /D2 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /D2 kind named
+net /D3 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /D3 kind named
+net /D4 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /D4 kind named
+net /D5 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /D5 kind named
+net /E0 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /E0 kind named
+net /E1 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /E1 kind named
+net /E2 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /E2 kind named
+net /E3 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /E3 kind named
+net /E4 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /E4 kind named
+net /E5 class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /E5 kind named
+net /GND class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /GND kind named
+net /RX class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /RX kind named
+net /TX class = Default @ sch bom-4_two_groups.kicad_sch note "effective net class"
+net /TX kind named
+part R1 field Description = Resistor @ sch bom-4_two_groups.kicad_sch
+part R1 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-4_two_groups.kicad_sch
+part R1 field Value = 10k @ sch bom-4_two_groups.kicad_sch
+part R1 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part R1 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part R1 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part R1 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part R1 lib Fixture:R sheet / symbol Fixture:R
+part R1 unit 1 sheet / uuid b040002a-0000-4000-8000-000000000000 line 72 at 30,40 rot 0
+part R1 value = text 10k @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+part R2 field Description = Resistor @ sch bom-4_two_groups.kicad_sch
+part R2 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-4_two_groups.kicad_sch
+part R2 field Value = 10k @ sch bom-4_two_groups.kicad_sch
+part R2 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part R2 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part R2 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part R2 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part R2 lib Fixture:R sheet / symbol Fixture:R
+part R2 unit 1 sheet / uuid b040002d-0000-4000-8000-000000000000 line 82 at 45,40 rot 0
+part R2 value = text 10k @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+part R3 field Description = Resistor @ sch bom-4_two_groups.kicad_sch
+part R3 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-4_two_groups.kicad_sch
+part R3 field Value = 10k @ sch bom-4_two_groups.kicad_sch
+part R3 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part R3 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part R3 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part R3 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part R3 lib Fixture:R sheet / symbol Fixture:R
+part R3 unit 1 sheet / uuid b0400030-0000-4000-8000-000000000000 line 92 at 60,40 rot 0
+part R3 value = text 10k @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+part R4 field Description = Resistor @ sch bom-4_two_groups.kicad_sch
+part R4 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-4_two_groups.kicad_sch
+part R4 field Value = 10k @ sch bom-4_two_groups.kicad_sch
+part R4 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part R4 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part R4 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part R4 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part R4 lib Fixture:R sheet / symbol Fixture:R
+part R4 unit 1 sheet / uuid b0400033-0000-4000-8000-000000000000 line 102 at 75,40 rot 0
+part R4 value = text 10k @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+part R5 field Description = Resistor @ sch bom-4_two_groups.kicad_sch
+part R5 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-4_two_groups.kicad_sch
+part R5 field Value = 10k @ sch bom-4_two_groups.kicad_sch
+part R5 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part R5 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part R5 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part R5 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part R5 lib Fixture:R sheet / symbol Fixture:R
+part R5 unit 1 sheet / uuid b043002a-0000-4000-8000-000000000000 line 148 at 30,120 rot 0
+part R5 value = text 10k @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+part R6 field Description = Resistor @ sch bom-4_two_groups.kicad_sch
+part R6 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-4_two_groups.kicad_sch
+part R6 field Value = 10k @ sch bom-4_two_groups.kicad_sch
+part R6 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part R6 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part R6 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part R6 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part R6 lib Fixture:R sheet / symbol Fixture:R
+part R6 unit 1 sheet / uuid b043002d-0000-4000-8000-000000000000 line 158 at 45,120 rot 0
+part R6 value = text 10k @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+part R7 field Description = Resistor @ sch bom-4_two_groups.kicad_sch
+part R7 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-4_two_groups.kicad_sch
+part R7 field Value = 10k @ sch bom-4_two_groups.kicad_sch
+part R7 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part R7 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part R7 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part R7 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part R7 lib Fixture:R sheet / symbol Fixture:R
+part R7 unit 1 sheet / uuid b0430030-0000-4000-8000-000000000000 line 168 at 60,120 rot 0
+part R7 value = text 10k @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+part R8 field Description = Resistor @ sch bom-4_two_groups.kicad_sch
+part R8 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-4_two_groups.kicad_sch
+part R8 field Value = 10k @ sch bom-4_two_groups.kicad_sch
+part R8 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part R8 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part R8 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part R8 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part R8 lib Fixture:R sheet / symbol Fixture:R
+part R8 unit 1 sheet / uuid b0430033-0000-4000-8000-000000000000 line 178 at 75,120 rot 0
+part R8 value = text 10k @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+part U1 field Description = Microcontroller @ sch bom-4_two_groups.kicad_sch
+part U1 field Footprint = Package_SO:SOIC-16_3.9x9.9mm_P1.27mm @ sch bom-4_two_groups.kicad_sch
+part U1 field Value = MCU @ sch bom-4_two_groups.kicad_sch
+part U1 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part U1 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part U1 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part U1 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part U1 lib Fixture:MCU8 sheet / symbol Fixture:MCU8
+part U1 unit 1 sheet / uuid b040001f-0000-4000-8000-000000000000 line 54 at 120,60 rot 0
+part U1 value = text MCU @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+part U2 field Description = Microcontroller @ sch bom-4_two_groups.kicad_sch
+part U2 field Footprint = Package_SO:SOIC-16_3.9x9.9mm_P1.27mm @ sch bom-4_two_groups.kicad_sch
+part U2 field Value = MCU @ sch bom-4_two_groups.kicad_sch
+part U2 flag dnp = no @ sch bom-4_two_groups.kicad_sch
+part U2 flag exclude_from_sim = no @ sch bom-4_two_groups.kicad_sch
+part U2 flag in_bom = yes @ sch bom-4_two_groups.kicad_sch
+part U2 flag on_board = yes @ sch bom-4_two_groups.kicad_sch
+part U2 lib Fixture:MCU8 sheet / symbol Fixture:MCU8
+part U2 unit 1 sheet / uuid b043001f-0000-4000-8000-000000000000 line 130 at 120,140 rot 0
+part U2 value = text MCU @ sch bom-4_two_groups.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net /+3V3
+pin R1 1 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R1 2 name "" unit 1 net /D0
+pin R1 2 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R2 1 name "" unit 1 net /+3V3
+pin R2 1 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R2 2 name "" unit 1 net /D1
+pin R2 2 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R3 1 name "" unit 1 net /+3V3
+pin R3 1 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R3 2 name "" unit 1 net /D2
+pin R3 2 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R4 1 name "" unit 1 net /+3V3
+pin R4 1 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R4 2 name "" unit 1 net /D3
+pin R4 2 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R5 1 name "" unit 1 net /+3V3
+pin R5 1 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R5 2 name "" unit 1 net /E0
+pin R5 2 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R6 1 name "" unit 1 net /+3V3
+pin R6 1 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R6 2 name "" unit 1 net /E1
+pin R6 2 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R7 1 name "" unit 1 net /+3V3
+pin R7 1 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R7 2 name "" unit 1 net /E2
+pin R7 2 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R8 1 name "" unit 1 net /+3V3
+pin R8 1 type = passive @ sch bom-4_two_groups.kicad_sch
+pin R8 2 name "" unit 1 net /E3
+pin R8 2 type = passive @ sch bom-4_two_groups.kicad_sch
+pin U1 1 name VDD unit 1 net /+3V3
+pin U1 1 type = power_in @ sch bom-4_two_groups.kicad_sch
+pin U1 2 name GND unit 1 net /GND
+pin U1 2 type = power_in @ sch bom-4_two_groups.kicad_sch
+pin U1 3 name D0 unit 1 net /D0
+pin U1 3 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U1 4 name D1 unit 1 net /D1
+pin U1 4 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U1 5 name D2 unit 1 net /D2
+pin U1 5 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U1 6 name D3 unit 1 net /D3
+pin U1 6 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U1 7 name TX unit 1 net /TX
+pin U1 7 type = output @ sch bom-4_two_groups.kicad_sch
+pin U1 8 name RX unit 1 net /RX
+pin U1 8 type = input @ sch bom-4_two_groups.kicad_sch
+pin U1 9 name D4 unit 1 net /D4
+pin U1 9 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U1 10 name D5 unit 1 net /D5
+pin U1 10 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U2 1 name VDD unit 1 net /+3V3
+pin U2 1 type = power_in @ sch bom-4_two_groups.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch bom-4_two_groups.kicad_sch
+pin U2 3 name D0 unit 1 net /E0
+pin U2 3 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U2 4 name D1 unit 1 net /E1
+pin U2 4 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U2 5 name D2 unit 1 net /E2
+pin U2 5 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U2 6 name D3 unit 1 net /E3
+pin U2 6 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U2 7 name TX unit 1 net /TX
+pin U2 7 type = output @ sch bom-4_two_groups.kicad_sch
+pin U2 8 name RX unit 1 net /RX
+pin U2 8 type = input @ sch bom-4_two_groups.kicad_sch
+pin U2 9 name D4 unit 1 net /E4
+pin U2 9 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+pin U2 10 name D5 unit 1 net /E5
+pin U2 10 type = bidirectional @ sch bom-4_two_groups.kicad_sch
+sheet / name "" file bom-4_two_groups.kicad_sch uuid /
+source file bom-4_two_groups.kicad_sch
+source tool kicad
+source version 8.0
+symbol Fixture:MCU8 description Microcontroller
+symbol Fixture:MCU8 field Description Microcontroller
+symbol Fixture:MCU8 field Reference U
+symbol Fixture:MCU8 field Value MCU8
+symbol Fixture:MCU8 hash 69662769e709f8a8
+symbol Fixture:MCU8 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Fixture:MCU8 pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:MCU8 pin 3 unit 1 body 1 name D0 type bidirectional style line
+symbol Fixture:MCU8 pin 4 unit 1 body 1 name D1 type bidirectional style line
+symbol Fixture:MCU8 pin 5 unit 1 body 1 name D2 type bidirectional style line
+symbol Fixture:MCU8 pin 6 unit 1 body 1 name D3 type bidirectional style line
+symbol Fixture:MCU8 pin 7 unit 1 body 1 name TX type output style line
+symbol Fixture:MCU8 pin 8 unit 1 body 1 name RX type input style line
+symbol Fixture:MCU8 pin 9 unit 1 body 1 name D4 type bidirectional style line
+symbol Fixture:MCU8 pin 10 unit 1 body 1 name D5 type bidirectional style line
+symbol Fixture:MCU8 units 1
+symbol Fixture:R description Resistor
+symbol Fixture:R field Description Resistor
+symbol Fixture:R field Reference R
+symbol Fixture:R field Value R
+symbol Fixture:R hash 448da3f7f9000746
+symbol Fixture:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Fixture:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Fixture:R units 1

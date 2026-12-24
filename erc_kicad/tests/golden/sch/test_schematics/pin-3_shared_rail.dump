@@ -1,0 +1,212 @@
+board pin-3_shared_rail
+label / local LED_K at 22.86,68.58 net /LED_K
+label / local RX_N at 22.86,63.5 net /RX_N
+label / local RX_P at 22.86,58.42 net /RX_P
+label / local TX_N at 22.86,55.88 net /TX_N
+label / local TX_P at 22.86,50.8 net /TX_P
+label / power +2V5 at 22.86,53.34 net +2V5
+label / power +2V5 at 22.86,60.96 net +2V5
+label / power +2V5 at 22.86,66.04 net +2V5
+label / power +2V5 at 175.26,33.02 net +2V5
+label / power +2V5 at 213.36,27.94 net +2V5
+label / power +3V3 at 22.86,33.02 net +3V3
+label / power +3V3 at 60.96,27.94 net +3V3
+label / power +3V3 at 99.06,27.94 net +3V3
+label / power +3V3 at 137.16,27.94 net +3V3
+label / power +12V at 22.86,27.94 net +12V
+label / power +12V at 175.26,27.94 net +12V
+label / power GND at 22.86,30.48 net GND
+label / power GND at 60.96,30.48 net GND
+label / power GND at 99.06,30.48 net GND
+label / power GND at 137.16,30.48 net GND
+label / power GND at 175.26,30.48 net GND
+label / power GND at 213.36,30.48 net GND
+net +2V5 class = Default @ sch pin-3_shared_rail.kicad_sch note "effective net class"
+net +2V5 kind power
+net +3V3 class = Default @ sch pin-3_shared_rail.kicad_sch note "effective net class"
+net +3V3 kind power
+net +12V class = Default @ sch pin-3_shared_rail.kicad_sch note "effective net class"
+net +12V kind power
+net /LED_K class = Default @ sch pin-3_shared_rail.kicad_sch note "effective net class"
+net /LED_K kind named
+net /RX_N class = Default @ sch pin-3_shared_rail.kicad_sch note "effective net class"
+net /RX_N kind named
+net /RX_P class = Default @ sch pin-3_shared_rail.kicad_sch note "effective net class"
+net /RX_P kind named
+net /TX_N class = Default @ sch pin-3_shared_rail.kicad_sch note "effective net class"
+net /TX_N kind named
+net /TX_P class = Default @ sch pin-3_shared_rail.kicad_sch note "effective net class"
+net /TX_P kind named
+net GND class = Default @ sch pin-3_shared_rail.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Value = Out @ sch pin-3_shared_rail.kicad_sch
+part J1 flag dnp = no @ sch pin-3_shared_rail.kicad_sch
+part J1 flag exclude_from_sim = no @ sch pin-3_shared_rail.kicad_sch
+part J1 flag in_bom = yes @ sch pin-3_shared_rail.kicad_sch
+part J1 flag on_board = yes @ sch pin-3_shared_rail.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 3300d1d1-0000-4000-8000-000000000014 line 149 at 106.68,30.48 rot 0
+part J1 value = text Out @ sch pin-3_shared_rail.kicad_sch note "from the Value field"
+part J2 field Value = Out @ sch pin-3_shared_rail.kicad_sch
+part J2 flag dnp = no @ sch pin-3_shared_rail.kicad_sch
+part J2 flag exclude_from_sim = no @ sch pin-3_shared_rail.kicad_sch
+part J2 flag in_bom = yes @ sch pin-3_shared_rail.kicad_sch
+part J2 flag on_board = yes @ sch pin-3_shared_rail.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 3300d1d1-0000-4000-8000-00000000001b line 171 at 144.78,30.48 rot 0
+part J2 value = text Out @ sch pin-3_shared_rail.kicad_sch note "from the Value field"
+part J3 field Value = Jack @ sch pin-3_shared_rail.kicad_sch
+part J3 flag dnp = no @ sch pin-3_shared_rail.kicad_sch
+part J3 flag exclude_from_sim = no @ sch pin-3_shared_rail.kicad_sch
+part J3 flag in_bom = yes @ sch pin-3_shared_rail.kicad_sch
+part J3 flag on_board = yes @ sch pin-3_shared_rail.kicad_sch
+part J3 lib Connector_Test:Jack_Test sheet / symbol Connector_Test:Jack_Test
+part J3 unit 1 sheet / uuid 3300d1d1-0000-4000-8000-000000000039 line 245 at 30.48,60.96 rot 0
+part J3 value = text Jack @ sch pin-3_shared_rail.kicad_sch note "from the Value field"
+part U1 field Value = AMS1117-3.3 @ sch pin-3_shared_rail.kicad_sch
+part U1 flag dnp = no @ sch pin-3_shared_rail.kicad_sch
+part U1 flag exclude_from_sim = no @ sch pin-3_shared_rail.kicad_sch
+part U1 flag in_bom = yes @ sch pin-3_shared_rail.kicad_sch
+part U1 flag on_board = yes @ sch pin-3_shared_rail.kicad_sch
+part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U1 unit 1 sheet / uuid 3300d1d1-0000-4000-8000-000000000004 line 97 at 30.48,30.48 rot 0
+part U1 value = text AMS1117-3.3 @ sch pin-3_shared_rail.kicad_sch note "from the Value field"
+part U2 field Value = IC @ sch pin-3_shared_rail.kicad_sch
+part U2 flag dnp = no @ sch pin-3_shared_rail.kicad_sch
+part U2 flag exclude_from_sim = no @ sch pin-3_shared_rail.kicad_sch
+part U2 flag in_bom = yes @ sch pin-3_shared_rail.kicad_sch
+part U2 flag on_board = yes @ sch pin-3_shared_rail.kicad_sch
+part U2 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U2 unit 1 sheet / uuid 3300d1d1-0000-4000-8000-00000000000d line 127 at 68.58,30.48 rot 0
+part U2 value = text IC @ sch pin-3_shared_rail.kicad_sch note "from the Value field"
+part U3 field Value = AMS1117-2.5 @ sch pin-3_shared_rail.kicad_sch
+part U3 flag dnp = no @ sch pin-3_shared_rail.kicad_sch
+part U3 flag exclude_from_sim = no @ sch pin-3_shared_rail.kicad_sch
+part U3 flag in_bom = yes @ sch pin-3_shared_rail.kicad_sch
+part U3 flag on_board = yes @ sch pin-3_shared_rail.kicad_sch
+part U3 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U3 unit 1 sheet / uuid 3300d1d1-0000-4000-8000-000000000023 line 193 at 182.88,30.48 rot 0
+part U3 value = text AMS1117-2.5 @ sch pin-3_shared_rail.kicad_sch note "from the Value field"
+part U4 field Value = IC @ sch pin-3_shared_rail.kicad_sch
+part U4 flag dnp = no @ sch pin-3_shared_rail.kicad_sch
+part U4 flag exclude_from_sim = no @ sch pin-3_shared_rail.kicad_sch
+part U4 flag in_bom = yes @ sch pin-3_shared_rail.kicad_sch
+part U4 flag on_board = yes @ sch pin-3_shared_rail.kicad_sch
+part U4 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U4 unit 1 sheet / uuid 3300d1d1-0000-4000-8000-00000000002c line 223 at 220.98,30.48 rot 0
+part U4 value = text IC @ sch pin-3_shared_rail.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +3V3
+pin J2 1 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J3 1 name TD+ unit 1 net /TX_P
+pin J3 1 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J3 2 name TCT unit 1 net +2V5
+pin J3 2 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J3 3 name TD- unit 1 net /TX_N
+pin J3 3 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J3 4 name RD+ unit 1 net /RX_P
+pin J3 4 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J3 5 name RCT unit 1 net +2V5
+pin J3 5 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J3 6 name RD- unit 1 net /RX_N
+pin J3 6 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J3 7 name LED_G_A unit 1 net +2V5
+pin J3 7 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin J3 8 name LED_G_K unit 1 net /LED_K
+pin J3 8 type = passive @ sch pin-3_shared_rail.kicad_sch
+pin U1 1 name VIN unit 1 net +12V
+pin U1 1 type = power_in @ sch pin-3_shared_rail.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch pin-3_shared_rail.kicad_sch
+pin U1 3 name VOUT unit 1 net +3V3
+pin U1 3 type = power_out @ sch pin-3_shared_rail.kicad_sch
+pin U2 1 name VCC unit 1 net +3V3
+pin U2 1 type = power_in @ sch pin-3_shared_rail.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch pin-3_shared_rail.kicad_sch
+pin U3 1 name VIN unit 1 net +12V
+pin U3 1 type = power_in @ sch pin-3_shared_rail.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch pin-3_shared_rail.kicad_sch
+pin U3 3 name VOUT unit 1 net +2V5
+pin U3 3 type = power_out @ sch pin-3_shared_rail.kicad_sch
+pin U4 1 name VCC unit 1 net +2V5
+pin U4 1 type = power_in @ sch pin-3_shared_rail.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch pin-3_shared_rail.kicad_sch
+sheet / name "" file pin-3_shared_rail.kicad_sch uuid /
+source file pin-3_shared_rail.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ed260e46fd0fd1bb
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Test:Jack_Test description "Modular jack with integrated magnetics, test symbol"
+symbol Connector_Test:Jack_Test field Description "Modular jack with integrated magnetics, test symbol"
+symbol Connector_Test:Jack_Test field Reference J
+symbol Connector_Test:Jack_Test field Value Jack_Test
+symbol Connector_Test:Jack_Test hash b69be2e6d6028dac
+symbol Connector_Test:Jack_Test pin 1 unit 1 body 1 name TD+ type passive style line
+symbol Connector_Test:Jack_Test pin 2 unit 1 body 1 name TCT type passive style line
+symbol Connector_Test:Jack_Test pin 3 unit 1 body 1 name TD- type passive style line
+symbol Connector_Test:Jack_Test pin 4 unit 1 body 1 name RD+ type passive style line
+symbol Connector_Test:Jack_Test pin 5 unit 1 body 1 name RCT type passive style line
+symbol Connector_Test:Jack_Test pin 6 unit 1 body 1 name RD- type passive style line
+symbol Connector_Test:Jack_Test pin 7 unit 1 body 1 name LED_G_A type passive style line
+symbol Connector_Test:Jack_Test pin 8 unit 1 body 1 name LED_G_K type passive style line
+symbol Connector_Test:Jack_Test units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol Test:IC_Test description "Integrated circuit, test symbol"
+symbol Test:IC_Test field Description "Integrated circuit, test symbol"
+symbol Test:IC_Test field Reference U
+symbol Test:IC_Test field Value IC_Test
+symbol Test:IC_Test hash 2676b83f8fa45a19
+symbol Test:IC_Test pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Test:IC_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Test:IC_Test units 1
+symbol power:+2V5 description "Power symbol +2V5"
+symbol power:+2V5 field Description "Power symbol +2V5"
+symbol power:+2V5 field Reference "#PWR"
+symbol power:+2V5 field Value +2V5
+symbol power:+2V5 hash 403ea52283798fd8
+symbol power:+2V5 pin 1 unit 1 body 1 name +2V5 type power_in style line
+symbol power:+2V5 units 1 power global
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

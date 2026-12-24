@@ -3,7 +3,7 @@
 
 use super::list::{self, Lines, Shown};
 use super::text::{Said, place};
-use super::{Render, Report, plural};
+use super::{Render, Report, of_host, plural};
 use crate::finding::{BaselineState, Confidence, Finding};
 use crate::meta::Severity;
 use std::fmt::Write;
@@ -64,9 +64,10 @@ impl Report {
             )
             .unwrap();
         }
-        if !self.findings.is_empty() {
+        if of_host(&self.findings).next().is_some() {
             out.push('\n');
-            let (lines, style) = list::split_style(list::lines(&self.findings, render.merge));
+            let (lines, style) =
+                list::split_style(list::lines(of_host(&self.findings), render.merge));
             if !lines.is_empty() {
                 rows(&mut out, &lines, render);
             }
@@ -85,12 +86,18 @@ impl Report {
                 |o| table(o, &d.fixed, render),
             );
         }
-        if !self.candidates.is_empty() {
-            details(
-                &mut out,
-                &format!("Candidates to judge ({})", self.candidates.len()),
-                |o| table(o, &self.candidates, render),
-            );
+        let candidates: Vec<&Finding> = of_host(&self.candidates).collect();
+        if !candidates.is_empty() {
+            let title = format!("Candidates to judge ({})", candidates.len());
+            details(&mut out, &title, |o| table(o, candidates, render));
+        }
+        for line in self.own_lines() {
+            writeln!(out, "\nLinked board {}", cell(&line)).unwrap();
+        }
+        if render.linked && self.linked_own().next().is_some() {
+            details(&mut out, "Linked boards by themselves", |o| {
+                table(o, self.linked_own(), render);
+            });
         }
         let not_run: Vec<_> = self.not_run().collect();
         if !not_run.is_empty() {
@@ -122,7 +129,7 @@ impl Report {
     }
 }
 
-fn table(out: &mut String, findings: &[Finding], render: Render) {
+fn table<'a>(out: &mut String, findings: impl IntoIterator<Item = &'a Finding>, render: Render) {
     rows(out, &list::lines(findings, render.merge), render);
 }
 

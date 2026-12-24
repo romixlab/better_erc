@@ -3,6 +3,7 @@ use crate::dbg::dbg_8::Dbg8;
 use crate::project_file::ProjectFile;
 use crate::testing::{design, fingerprints_of_with, fingerprints_with, report_with, with_project};
 use crate::{RunOptions, engine};
+use erc_model::Provenance;
 use erc_model::{FunctionKind, PartVariant, Variant};
 
 /// U2 is a PMIC with the pins `1 VIN`, `2 GND`, `3 ~{IRQ}`

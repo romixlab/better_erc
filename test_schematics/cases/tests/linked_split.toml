@@ -6,7 +6,8 @@
 
 [causes]
 part-order = { right = "The same fault is reported on another part, or on the nets at the other end of the link: the check goes by the order of the parts, and the parts of the second board come last." }
-stacked-pins = { right = "Two pins drawn at one point are one open pin only where the drawing says so, and the joined system has none. TEST-1 leaves them out; WIRE-8 reports them, it reads each board with its own drawing." }
+stacked-pins = { right = "Two pins drawn at one point are one open pin only where the drawing says so, and the halves of this test have no drawing. TEST-1 leaves them out; WIRE-8 reports them, it reads each board with its own drawing." }
+no-drawing = { right = "The halves of this test have no drawing, and only the drawing tells the coil of the relay. The halves have the warning on the unknown coil instead." }
 
 [[lost]]
 check = "DEC-7"
@@ -67,3 +68,11 @@ cause = "stacked-pins"
 wire-8_open_pins = 1
 [lost.large]
 wire-8_open_pins = 1
+
+[[lost]]
+check = "DRV-9"
+cause = "no-drawing"
+[lost.small]
+drv-9_relay_contacts = 1
+[lost.large]
+drv-9_relay_contacts = 1

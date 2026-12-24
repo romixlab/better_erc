@@ -1,0 +1,248 @@
+board dec-11_one_habit
+label / local +VCORE_PHY at 22.86,60.96 net /+VCORE_PHY
+label / local +VCORE_PHY at 68.58,57.15 net /+VCORE_PHY
+label / local +VCORE_PHY at 106.68,57.15 net /+VCORE_PHY
+label / power +1V0 at 22.86,27.94 net +1V0
+label / power +1V0 at 68.58,26.67 net +1V0
+label / power +1V0 at 106.68,26.67 net +1V0
+label / power +1V2 at 137.16,27.94 net +1V2
+label / power +1V2 at 182.88,26.67 net +1V2
+label / power +1V2 at 220.98,26.67 net +1V2
+label / power +1V8 at 137.16,58.42 net +1V8
+label / power +1V8 at 182.88,57.15 net +1V8
+label / power +1V8 at 220.98,57.15 net +1V8
+label / power +3V3 at 22.86,58.42 net +3V3
+label / power GND at 22.86,30.48 net GND
+label / power GND at 22.86,63.5 net GND
+label / power GND at 68.58,34.29 net GND
+label / power GND at 68.58,64.77 net GND
+label / power GND at 106.68,34.29 net GND
+label / power GND at 106.68,64.77 net GND
+label / power GND at 137.16,30.48 net GND
+label / power GND at 137.16,60.96 net GND
+label / power GND at 182.88,34.29 net GND
+label / power GND at 182.88,64.77 net GND
+label / power GND at 220.98,34.29 net GND
+label / power GND at 220.98,64.77 net GND
+net +1V0 class = Default @ sch dec-11_one_habit.kicad_sch note "effective net class"
+net +1V0 kind power
+net +1V2 class = Default @ sch dec-11_one_habit.kicad_sch note "effective net class"
+net +1V2 kind power
+net +1V8 class = Default @ sch dec-11_one_habit.kicad_sch note "effective net class"
+net +1V8 kind power
+net +3V3 class = Default @ sch dec-11_one_habit.kicad_sch note "effective net class"
+net +3V3 kind power
+net /+VCORE_PHY class = Default @ sch dec-11_one_habit.kicad_sch note "effective net class"
+net /+VCORE_PHY kind named
+net GND class = Default @ sch dec-11_one_habit.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 10n @ sch dec-11_one_habit.kicad_sch
+part C1 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part C1 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part C1 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part C1 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid d1100d1d-0000-4000-8000-00000000000a line 112 at 68.58,30.48 rot 0
+part C1 value = text 10n @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part C2 field Value = 10u @ sch dec-11_one_habit.kicad_sch
+part C2 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part C2 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part C2 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part C2 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid d1100d1d-0000-4000-8000-000000000011 line 134 at 106.68,30.48 rot 0
+part C2 value = text 10u @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part C3 field Value = 10n @ sch dec-11_one_habit.kicad_sch
+part C3 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part C3 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part C3 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part C3 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid d1100d1d-0000-4000-8000-00000000001f line 178 at 182.88,30.48 rot 0
+part C3 value = text 10n @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part C4 field Value = 10u @ sch dec-11_one_habit.kicad_sch
+part C4 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part C4 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part C4 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part C4 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid d1100d1d-0000-4000-8000-000000000026 line 200 at 220.98,30.48 rot 0
+part C4 value = text 10u @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part C5 field Value = 470p @ sch dec-11_one_habit.kicad_sch
+part C5 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part C5 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part C5 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part C5 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid d1100d1d-0000-4000-8000-000000000036 line 246 at 68.58,60.96 rot 0
+part C5 value = text 470p @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part C6 field Value = 1u @ sch dec-11_one_habit.kicad_sch
+part C6 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part C6 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part C6 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part C6 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid d1100d1d-0000-4000-8000-00000000003c line 262 at 106.68,60.96 rot 0
+part C6 value = text 1u @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part C7 field Value = 470p @ sch dec-11_one_habit.kicad_sch
+part C7 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part C7 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part C7 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part C7 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid d1100d1d-0000-4000-8000-000000000049 line 300 at 182.88,60.96 rot 0
+part C7 value = text 470p @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part C8 field Value = 1u @ sch dec-11_one_habit.kicad_sch
+part C8 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part C8 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part C8 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part C8 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid d1100d1d-0000-4000-8000-000000000050 line 322 at 220.98,60.96 rot 0
+part C8 value = text 1u @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part U1 field Value = IC @ sch dec-11_one_habit.kicad_sch
+part U1 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part U1 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part U1 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part U1 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part U1 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U1 unit 1 sheet / uuid d1100d1d-0000-4000-8000-000000000003 line 90 at 30.48,30.48 rot 0
+part U1 value = text IC @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part U2 field Value = IC @ sch dec-11_one_habit.kicad_sch
+part U2 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part U2 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part U2 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part U2 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part U2 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U2 unit 1 sheet / uuid d1100d1d-0000-4000-8000-000000000018 line 156 at 144.78,30.48 rot 0
+part U2 value = text IC @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part U3 field Value = PHY @ sch dec-11_one_habit.kicad_sch
+part U3 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part U3 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part U3 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part U3 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part U3 lib Test:PHY_Test sheet / symbol Test:PHY_Test
+part U3 unit 1 sheet / uuid d1100d1d-0000-4000-8000-00000000002e line 222 at 30.48,60.96 rot 0
+part U3 value = text PHY @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+part U4 field Value = IC @ sch dec-11_one_habit.kicad_sch
+part U4 flag dnp = no @ sch dec-11_one_habit.kicad_sch
+part U4 flag exclude_from_sim = no @ sch dec-11_one_habit.kicad_sch
+part U4 flag in_bom = yes @ sch dec-11_one_habit.kicad_sch
+part U4 flag on_board = yes @ sch dec-11_one_habit.kicad_sch
+part U4 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U4 unit 1 sheet / uuid d1100d1d-0000-4000-8000-000000000042 line 278 at 144.78,60.96 rot 0
+part U4 value = text IC @ sch dec-11_one_habit.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +1V0
+pin C1 1 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C2 1 name "" unit 1 net +1V0
+pin C2 1 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C3 1 name "" unit 1 net +1V2
+pin C3 1 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C4 1 name "" unit 1 net +1V2
+pin C4 1 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C5 1 name "" unit 1 net /+VCORE_PHY
+pin C5 1 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C6 1 name "" unit 1 net /+VCORE_PHY
+pin C6 1 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C7 1 name "" unit 1 net +1V8
+pin C7 1 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C8 1 name "" unit 1 net +1V8
+pin C8 1 type = passive @ sch dec-11_one_habit.kicad_sch
+pin C8 2 name "" unit 1 net GND
+pin C8 2 type = passive @ sch dec-11_one_habit.kicad_sch
+pin U1 1 name VCC unit 1 net +1V0
+pin U1 1 type = power_in @ sch dec-11_one_habit.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch dec-11_one_habit.kicad_sch
+pin U2 1 name VCC unit 1 net +1V2
+pin U2 1 type = power_in @ sch dec-11_one_habit.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch dec-11_one_habit.kicad_sch
+pin U3 1 name VDDIO unit 1 net +3V3
+pin U3 1 type = power_in @ sch dec-11_one_habit.kicad_sch
+pin U3 2 name VDDCR unit 1 net /+VCORE_PHY
+pin U3 2 type = power_in @ sch dec-11_one_habit.kicad_sch
+pin U3 3 name GND unit 1 net GND
+pin U3 3 type = power_in @ sch dec-11_one_habit.kicad_sch
+pin U4 1 name VCC unit 1 net +1V8
+pin U4 1 type = power_in @ sch dec-11_one_habit.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch dec-11_one_habit.kicad_sch
+sheet / name "" file dec-11_one_habit.kicad_sch uuid /
+source file dec-11_one_habit.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Test:IC_Test description "Integrated circuit, test symbol"
+symbol Test:IC_Test field Description "Integrated circuit, test symbol"
+symbol Test:IC_Test field Reference U
+symbol Test:IC_Test field Value IC_Test
+symbol Test:IC_Test hash 2676b83f8fa45a19
+symbol Test:IC_Test pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Test:IC_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Test:IC_Test units 1
+symbol Test:PHY_Test description "Ethernet transceiver with an internal core regulator, test symbol"
+symbol Test:PHY_Test field Description "Ethernet transceiver with an internal core regulator, test symbol"
+symbol Test:PHY_Test field Reference U
+symbol Test:PHY_Test field Value PHY_Test
+symbol Test:PHY_Test hash 68d8bc6bde9166d9
+symbol Test:PHY_Test pin 1 unit 1 body 1 name VDDIO type power_in style line
+symbol Test:PHY_Test pin 2 unit 1 body 1 name VDDCR type power_in style line
+symbol Test:PHY_Test pin 3 unit 1 body 1 name GND type power_in style line
+symbol Test:PHY_Test units 1
+symbol power:+1V0 description "Power symbol +1V0"
+symbol power:+1V0 field Description "Power symbol +1V0"
+symbol power:+1V0 field Reference "#PWR"
+symbol power:+1V0 field Value +1V0
+symbol power:+1V0 hash db181935404c9882
+symbol power:+1V0 pin 1 unit 1 body 1 name +1V0 type power_in style line
+symbol power:+1V0 units 1 power global
+symbol power:+1V2 description "Power symbol +1V2"
+symbol power:+1V2 field Description "Power symbol +1V2"
+symbol power:+1V2 field Reference "#PWR"
+symbol power:+1V2 field Value +1V2
+symbol power:+1V2 hash e44490881b621768
+symbol power:+1V2 pin 1 unit 1 body 1 name +1V2 type power_in style line
+symbol power:+1V2 units 1 power global
+symbol power:+1V8 description "Power symbol +1V8"
+symbol power:+1V8 field Description "Power symbol +1V8"
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash a241c49db20b5bea
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

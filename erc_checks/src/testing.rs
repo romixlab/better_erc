@@ -71,6 +71,26 @@ pub fn design(schematic: &str) -> erc_model::Design {
     .design
 }
 
+/// The test schematic `host` with `linked` on its connector J1, the J1 of both pin by pin
+pub fn linked(host: &str, linked: &str) -> erc_model::Design {
+    let boards = [host, linked].map(|name| design(name).boards.remove(0));
+    let [a, b] = [0, 1].map(|id: usize| {
+        let j1 = boards[id].part_by_designator("J1").unwrap();
+        (erc_model::BoardId::from_index(id), j1)
+    });
+    erc_model::Design {
+        boards: boards.into(),
+        links: vec![erc_model::BoardLink {
+            a,
+            b,
+            map: erc_model::LinkMap::ByNumber,
+            source: erc_model::Provenance::Datasheet {
+                doc: "test".to_owned(),
+            },
+        }],
+    }
+}
+
 /// The report of `check` alone on the test schematic `<schematic>.kicad_sch` with these options
 pub fn report_with(check: &'static dyn Check, schematic: &str, opts: &RunOptions) -> crate::Report {
     run_with(&[check], &design(schematic), opts).unwrap()

@@ -1,0 +1,338 @@
+board i2c-18_weak_internal_pull_ups
+label / local SCL_A at 22.86,38.1 net /SCL_A
+label / local SCL_A at 76.2,85.09 net /SCL_A
+label / local SCL_B at 22.86,43.18 net /SCL_B
+label / local SCL_B at 68.58,35.56 net /SCL_B
+label / local SCL_C at 114.3,38.1 net /SCL_C
+label / local SCL_C at 167.64,85.09 net /SCL_C
+label / local SCL_D at 114.3,43.18 net /SCL_D
+label / local SCL_D at 160.02,35.56 net /SCL_D
+label / local SCL_E at 30.48,135.89 net /SCL_E
+label / local SCL_E at 205.74,38.1 net /SCL_E
+label / local SCL_F at 22.86,86.36 net /SCL_F
+label / local SCL_F at 205.74,43.18 net /SCL_F
+label / local SDA_A at 22.86,40.64 net /SDA_A
+label / local SDA_A at 121.92,85.09 net /SDA_A
+label / local SDA_B at 22.86,45.72 net /SDA_B
+label / local SDA_B at 68.58,38.1 net /SDA_B
+label / local SDA_C at 114.3,40.64 net /SDA_C
+label / local SDA_C at 213.36,85.09 net /SDA_C
+label / local SDA_D at 114.3,45.72 net /SDA_D
+label / local SDA_D at 160.02,38.1 net /SDA_D
+label / local SDA_E at 76.2,135.89 net /SDA_E
+label / local SDA_E at 205.74,40.64 net /SDA_E
+label / local SDA_F at 22.86,88.9 net /SDA_F
+label / local SDA_F at 205.74,45.72 net /SDA_F
+label / power +3V3 at 22.86,30.48 net +3V3
+label / power +3V3 at 30.48,128.27 net +3V3
+label / power +3V3 at 76.2,77.47 net +3V3
+label / power +3V3 at 76.2,128.27 net +3V3
+label / power +3V3 at 114.3,30.48 net +3V3
+label / power +3V3 at 121.92,77.47 net +3V3
+label / power +3V3 at 167.64,77.47 net +3V3
+label / power +3V3 at 205.74,30.48 net +3V3
+label / power +3V3 at 213.36,77.47 net +3V3
+label / power +5V at 22.86,33.02 net +5V
+label / power +5V at 22.86,81.28 net +5V
+label / power +5V at 68.58,30.48 net +5V
+label / power +5V at 114.3,33.02 net +5V
+label / power +5V at 160.02,30.48 net +5V
+label / power +5V at 205.74,33.02 net +5V
+label / power GND at 22.86,35.56 net GND
+label / power GND at 22.86,83.82 net GND
+label / power GND at 68.58,33.02 net GND
+label / power GND at 114.3,35.56 net GND
+label / power GND at 160.02,33.02 net GND
+label / power GND at 205.74,35.56 net GND
+net +3V3 class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net +5V kind power
+net /SCL_A class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SCL_A kind named
+net /SCL_B class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SCL_B kind named
+net /SCL_C class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SCL_C kind named
+net /SCL_D class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SCL_D kind named
+net /SCL_E class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SCL_E kind named
+net /SCL_F class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SCL_F kind named
+net /SDA_A class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SDA_A kind named
+net /SDA_B class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SDA_B kind named
+net /SDA_C class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SDA_C kind named
+net /SDA_D class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SDA_D kind named
+net /SDA_E class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SDA_E kind named
+net /SDA_F class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net /SDA_F kind named
+net GND class = Default @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "effective net class"
+net GND kind power
+part R1 field Value = 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R1 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R1 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R1 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R1 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000088 line 294 at 76.2,81.28 rot 0
+part R1 value = text 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part R2 field Value = 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R2 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R2 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R2 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R2 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000094 line 310 at 121.92,81.28 rot 0
+part R2 value = text 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part R3 field Value = 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R3 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R3 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R3 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R3 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000100 line 326 at 167.64,81.28 rot 0
+part R3 value = text 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part R4 field Value = 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R4 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R4 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R4 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R4 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000106 line 342 at 213.36,81.28 rot 0
+part R4 value = text 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part R5 field Value = 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R5 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R5 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R5 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R5 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000112 line 358 at 30.48,132.08 rot 0
+part R5 value = text 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part R6 field Value = 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R6 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R6 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R6 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R6 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000118 line 374 at 76.2,132.08 rot 0
+part R6 value = text 4k7 @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part U1 field Value = TRANSLATOR_X @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U1 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U1 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U1 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U1 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U1 lib Logic_LevelTranslator:TRANSLATOR_X sheet / symbol Logic_LevelTranslator:TRANSLATOR_X
+part U1 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000001 line 102 at 30.48,30.48 rot 0
+part U1 value = text TRANSLATOR_X @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part U2 field Value = EXDEV50 @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U2 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U2 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U2 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U2 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U2 lib Sensor:EXDEV50 sheet / symbol Sensor:EXDEV50
+part U2 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000019 line 140 at 76.2,30.48 rot 0
+part U2 value = text EXDEV50 @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part U3 field Value = TRANSLATOR_X @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U3 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U3 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U3 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U3 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U3 lib Logic_LevelTranslator:TRANSLATOR_X sheet / symbol Logic_LevelTranslator:TRANSLATOR_X
+part U3 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000030 line 166 at 121.92,30.48 rot 0
+part U3 value = text TRANSLATOR_X @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part U4 field Value = EXMCU5 @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U4 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U4 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U4 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U4 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U4 lib MCU_Fixture:EXMCU5 sheet / symbol MCU_Fixture:EXMCU5
+part U4 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000048 line 204 at 167.64,30.48 rot 0
+part U4 value = text EXMCU5 @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part U5 field Value = TRANSLATOR_X @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U5 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U5 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U5 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U5 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U5 lib Logic_LevelTranslator:TRANSLATOR_X sheet / symbol Logic_LevelTranslator:TRANSLATOR_X
+part U5 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000059 line 230 at 213.36,30.48 rot 0
+part U5 value = text TRANSLATOR_X @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+part U6 field Value = EXDEV5 @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U6 flag dnp = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U6 flag exclude_from_sim = no @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U6 flag in_bom = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U6 flag on_board = yes @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+part U6 lib Sensor:EXDEV5 sheet / symbol Sensor:EXDEV5
+part U6 unit 1 sheet / uuid 12c18002-0000-4000-8000-000000000077 line 268 at 30.48,81.28 rot 0
+part U6 value = text EXDEV5 @ sch i2c-18_weak_internal_pull_ups.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R1 2 name "" unit 1 net /SCL_A
+pin R1 2 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R2 2 name "" unit 1 net /SDA_A
+pin R2 2 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R3 2 name "" unit 1 net /SCL_C
+pin R3 2 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R4 2 name "" unit 1 net /SDA_C
+pin R4 2 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R5 1 name "" unit 1 net +3V3
+pin R5 1 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R5 2 name "" unit 1 net /SCL_E
+pin R5 2 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R6 1 name "" unit 1 net +3V3
+pin R6 1 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin R6 2 name "" unit 1 net /SDA_E
+pin R6 2 type = passive @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U1 1 name VCCA unit 1 net +3V3
+pin U1 1 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U1 2 name VCC5V unit 1 net +5V
+pin U1 2 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U1 3 name GND unit 1 net GND
+pin U1 3 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U1 4 name SCL_A unit 1 net /SCL_A
+pin U1 4 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U1 5 name SDA_A unit 1 net /SDA_A
+pin U1 5 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U1 6 name SCL_B unit 1 net /SCL_B
+pin U1 6 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U1 7 name SDA_B unit 1 net /SDA_B
+pin U1 7 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U2 1 name VDD unit 1 net +5V
+pin U2 1 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U2 3 name SCL unit 1 net /SCL_B
+pin U2 3 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U2 4 name SDA unit 1 net /SDA_B
+pin U2 4 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U3 1 name VCCA unit 1 net +3V3
+pin U3 1 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U3 2 name VCC5V unit 1 net +5V
+pin U3 2 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U3 3 name GND unit 1 net GND
+pin U3 3 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U3 4 name SCL_A unit 1 net /SCL_C
+pin U3 4 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U3 5 name SDA_A unit 1 net /SDA_C
+pin U3 5 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U3 6 name SCL_B unit 1 net /SCL_D
+pin U3 6 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U3 7 name SDA_B unit 1 net /SDA_D
+pin U3 7 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U4 1 name VDD unit 1 net +5V
+pin U4 1 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U4 3 name SCL unit 1 net /SCL_D
+pin U4 3 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U4 4 name SDA unit 1 net /SDA_D
+pin U4 4 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U5 1 name VCCA unit 1 net +3V3
+pin U5 1 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U5 2 name VCC5V unit 1 net +5V
+pin U5 2 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U5 3 name GND unit 1 net GND
+pin U5 3 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U5 4 name SCL_A unit 1 net /SCL_E
+pin U5 4 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U5 5 name SDA_A unit 1 net /SDA_E
+pin U5 5 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U5 6 name SCL_B unit 1 net /SCL_F
+pin U5 6 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U5 7 name SDA_B unit 1 net /SDA_F
+pin U5 7 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U6 1 name VDD unit 1 net +5V
+pin U6 1 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U6 3 name SCL unit 1 net /SCL_F
+pin U6 3 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+pin U6 4 name SDA unit 1 net /SDA_F
+pin U6 4 type = bidirectional @ sch i2c-18_weak_internal_pull_ups.kicad_sch
+sheet / name "" file i2c-18_weak_internal_pull_ups.kicad_sch uuid /
+source file i2c-18_weak_internal_pull_ups.kicad_sch
+source tool kicad
+source version 8.0
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Logic_LevelTranslator:TRANSLATOR_X description "I2C level translator for display data lines"
+symbol Logic_LevelTranslator:TRANSLATOR_X field Description "I2C level translator for display data lines"
+symbol Logic_LevelTranslator:TRANSLATOR_X field Reference U
+symbol Logic_LevelTranslator:TRANSLATOR_X field Value TRANSLATOR_X
+symbol Logic_LevelTranslator:TRANSLATOR_X hash cdaea27b4999a9a8
+symbol Logic_LevelTranslator:TRANSLATOR_X pin 1 unit 1 body 1 name VCCA type power_in style line
+symbol Logic_LevelTranslator:TRANSLATOR_X pin 2 unit 1 body 1 name VCC5V type power_in style line
+symbol Logic_LevelTranslator:TRANSLATOR_X pin 3 unit 1 body 1 name GND type power_in style line
+symbol Logic_LevelTranslator:TRANSLATOR_X pin 4 unit 1 body 1 name SCL_A type bidirectional style line
+symbol Logic_LevelTranslator:TRANSLATOR_X pin 5 unit 1 body 1 name SDA_A type bidirectional style line
+symbol Logic_LevelTranslator:TRANSLATOR_X pin 6 unit 1 body 1 name SCL_B type bidirectional style line
+symbol Logic_LevelTranslator:TRANSLATOR_X pin 7 unit 1 body 1 name SDA_B type bidirectional style line
+symbol Logic_LevelTranslator:TRANSLATOR_X units 1
+symbol MCU_Fixture:EXMCU5 description Microcontroller
+symbol MCU_Fixture:EXMCU5 field Description Microcontroller
+symbol MCU_Fixture:EXMCU5 field Reference U
+symbol MCU_Fixture:EXMCU5 field Value EXMCU5
+symbol MCU_Fixture:EXMCU5 hash 1089f7f991a8a195
+symbol MCU_Fixture:EXMCU5 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:EXMCU5 pin 2 unit 1 body 1 name GND type power_in style line
+symbol MCU_Fixture:EXMCU5 pin 3 unit 1 body 1 name SCL type bidirectional style line
+symbol MCU_Fixture:EXMCU5 pin 4 unit 1 body 1 name SDA type bidirectional style line
+symbol MCU_Fixture:EXMCU5 units 1
+symbol Sensor:EXDEV5 description "I2C temperature sensor"
+symbol Sensor:EXDEV5 field Description "I2C temperature sensor"
+symbol Sensor:EXDEV5 field Reference U
+symbol Sensor:EXDEV5 field Value EXDEV5
+symbol Sensor:EXDEV5 hash ceb3a6a55d28b702
+symbol Sensor:EXDEV5 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Sensor:EXDEV5 pin 2 unit 1 body 1 name GND type power_in style line
+symbol Sensor:EXDEV5 pin 3 unit 1 body 1 name SCL type bidirectional style line
+symbol Sensor:EXDEV5 pin 4 unit 1 body 1 name SDA type bidirectional style line
+symbol Sensor:EXDEV5 units 1
+symbol Sensor:EXDEV50 description "I2C temperature sensor"
+symbol Sensor:EXDEV50 field Description "I2C temperature sensor"
+symbol Sensor:EXDEV50 field Reference U
+symbol Sensor:EXDEV50 field Value EXDEV50
+symbol Sensor:EXDEV50 hash 5618167cb631f3e0
+symbol Sensor:EXDEV50 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Sensor:EXDEV50 pin 2 unit 1 body 1 name GND type power_in style line
+symbol Sensor:EXDEV50 pin 3 unit 1 body 1 name SCL type bidirectional style line
+symbol Sensor:EXDEV50 pin 4 unit 1 body 1 name SDA type bidirectional style line
+symbol Sensor:EXDEV50 units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V description "Power symbol +5V"
+symbol power:+5V field Description "Power symbol +5V"
+symbol power:+5V field Reference "#PWR"
+symbol power:+5V field Value +5V
+symbol power:+5V hash 544a98283458acaa
+symbol power:+5V pin 1 unit 1 body 1 name +5V type power_in style line
+symbol power:+5V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

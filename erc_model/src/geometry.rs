@@ -2,7 +2,8 @@
 //! Paper and title block, placed symbols with their body box, pins and fields, labels, wires, buses, junctions,
 //! free text, text boxes, tables and graphics, every text with its box computed from KiCad's stroke font. One
 //! [`SheetGeometry`] per sheet file: a file used twice is drawn once. Things are named, not linked by id: a sheet
-//! by its file, a part by its reference, so the geometry stays valid through [`crate::Board::canonicalize`].
+//! by its file, a part by its reference, so the geometry stays valid through [`crate::Board::canonicalize`]. On boards
+//! joined as one, a sheet names its linked board too.
 
 use crate::design::{EcadPinType, LabelKind};
 use crate::layout::Pt;
@@ -14,6 +15,20 @@ pub use draw_check::{Dir, HAlign, Rect, Segment, Shape, Text, VAlign, text_rect}
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Geometry {
     pub sheets: Vec<SheetGeometry>,
+}
+
+impl Geometry {
+    /// The sheets of the board that `part` is on: all of them, unless boards are joined as one. None for a part that
+    /// is not drawn.
+    pub fn sheets_with(&self, part: &crate::Part) -> impl Iterator<Item = &SheetGeometry> {
+        let draws = |s: &&SheetGeometry| {
+            let mut symbols = s.symbols.iter();
+            symbols.any(|y| part.units.iter().any(|u| u.uuid == y.uuid))
+        };
+        let on = self.sheets.iter().find(draws).map(|s| &s.linked_board);
+        let all = self.sheets.iter();
+        all.filter(move |s| on.is_some_and(|on| *on == s.linked_board))
+    }
 }
 
 /// A colour as a file writes it: red, green, blue 0..255; alpha 0..1
@@ -328,6 +343,10 @@ pub struct TitleBlock {
 pub struct SheetGeometry {
     /// The sheet file, relative to the project directory, as [`crate::Sheet::file`] says it
     pub file: String,
+    /// The linked board it is a sheet of, on boards joined as one ([`crate::system::flatten`]); empty on the host's
+    /// sheets and on a board by itself
+    #[serde(default)]
+    pub linked_board: String,
     /// `A4`, `A3`, `User`
     pub paper: String,
     /// Width and height of the sheet in nanometres, as turned

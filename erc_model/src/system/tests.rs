@@ -347,3 +347,25 @@ fn a_board_linked_through_another_goes_with_it() {
         .collect();
     assert_eq!(open, ["module/P2"], "the connector of a linked board");
 }
+
+#[test]
+fn the_sheets_as_drawn_name_their_linked_board() {
+    use crate::geometry::{Geometry, SheetGeometry};
+    let mut design = chain();
+    // The display has no drawing: a netlist
+    for b in &mut design.boards[..3] {
+        b.geometry = Some(Geometry {
+            sheets: vec![SheetGeometry {
+                file: "main.kicad_sch".to_owned(),
+                ..SheetGeometry::default()
+            }],
+        });
+    }
+    let flat = flatten(&design).design.boards.remove(0);
+    let drawn = flat.geometry.expect("drawn");
+    let boards: Vec<&str> = drawn.sheets.iter().map(|s| &*s.linked_board).collect();
+    assert_eq!(boards, ["", "module", "sensor"]);
+    let left = detach(&design, &BTreeSet::from(["module"]));
+    let flat = flatten(&left).design.boards.remove(0);
+    assert_eq!(flat.geometry.expect("drawn").sheets.len(), 1);
+}

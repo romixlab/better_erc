@@ -72,6 +72,17 @@ fn header(designator: &'static str, nets: [&'static str; 3]) -> Row {
     part(designator, kind, &pins)
 }
 
+/// Screw terminals for a cable from outside
+fn terminals(designator: &'static str, nets: [&'static str; 2]) -> Row {
+    let kind = (
+        "Connector:Screw_Terminal_01x02",
+        "Screw_Terminal_01x02",
+        "Generic screw terminal, single row, 01x02",
+    );
+    let pins = [("Pin_1", PASSIVE, nets[0]), ("Pin_2", PASSIVE, nets[1])];
+    part(designator, kind, &pins)
+}
+
 /// A regulator: input, enable and output net
 fn ldo(designator: &'static str, [from, enable, to]: [&'static str; 3]) -> Row {
     let kind = ("Regulator_Linear:LDO_EN_Test", "LDO", "Linear regulator");
@@ -247,6 +258,102 @@ fn a_pull_that_leaves_with_its_board_is_missed() {
     let [gate] = found("IO-11", &design, BARE).try_into().unwrap();
     assert_eq!(gate.states, ["bare"]);
     assert!(gate.message.contains("Q1"), "{}", gate.message);
+}
+
+#[test]
+fn a_net_that_ends_at_a_detached_board_is_no_drawing_fault() {
+    let nets = ["+3V3", "GATE", "GND"];
+    let host = [usb("J1", "+3V3"), header("J9", nets)];
+    let display = [
+        header("J9", nets),
+        mcu("U1", ["+3V3", "GATE", "PA1"]),
+        resistor("R1", ["GATE", "GND"]),
+    ];
+    let design = with_display(&host, &display);
+    let on_gate = |f: &Finding| f.subjects.iter().any(|s| s.name.contains("GATE"));
+    assert!(!found("WIRE-1", &design, BARE).iter().any(on_gate));
+    // The host alone has it: there is no board that the net goes on to
+    assert!(found("WIRE-1", &alone(&host), "").iter().any(on_gate));
+}
+
+#[test]
+fn a_termination_that_leaves_with_its_board_is_missed() {
+    let kind = ("Interface_CAN_LIN:TCAN1042", "TCAN1042", "CAN transceiver");
+    let pins = [
+        ("VCC", POWER_IN, "+3V3"),
+        ("GND", POWER_IN, "GND"),
+        ("CANH", "bidirectional", "CANH"),
+        ("CANL", "bidirectional", "CANL"),
+    ];
+    let lines = ["CANH", "CANL", "GND"];
+    let host = [
+        usb("J1", "+3V3"),
+        header("J9", lines),
+        part("U1", kind, &pins),
+        terminals("J2", ["CANH", "CANL"]),
+    ];
+    let mut end = resistor("R1", ["CANH", "CANL"]);
+    end.value = "120";
+    let design = with_display(&host, &[header("J9", lines), end]);
+    let at_an_end = "[connectors.J2]\nbus_end = true\n";
+    assert!(found("SER-13", &design, at_an_end).is_empty());
+    let states = format!("{at_an_end}{BARE}");
+    let [open] = found("SER-13", &design, &states).try_into().unwrap();
+    assert_eq!(open.states, ["bare"]);
+}
+
+#[test]
+fn a_protection_that_leaves_with_its_board_is_missed() {
+    let nets = ["+3V3", "LINE", "GND"];
+    let host = [
+        usb("J1", "+3V3"),
+        header("J9", nets),
+        mcu("U1", ["+3V3", "LINE", "PA1"]),
+        terminals("J2", ["LINE", "GND"]),
+    ];
+    let clamp = ("Device:D_TVS", "SMAJ5.0A", "Bidirectional TVS diode");
+    let pins = [("A1", PASSIVE, "LINE"), ("A2", PASSIVE, "GND")];
+    let display = [header("J9", nets), part("D1", clamp, &pins)];
+    let design = with_display(&host, &display);
+    assert!(found("CONN-1", &design, "").is_empty());
+    let [bare] = found("CONN-1", &design, BARE).try_into().unwrap();
+    assert_eq!(bare.states, ["bare"]);
+}
+
+#[test]
+fn an_input_that_a_detached_board_drives_floats() {
+    let nets = ["+3V3", "SIGNAL", "GND"];
+    let buffer = |designator, input, output| {
+        let kind = ("74xGxx:74LVC1G17", "74LVC1G17", "Single Schmitt buffer");
+        let pins = [
+            ("VCC", POWER_IN, "+3V3"),
+            ("GND", POWER_IN, "GND"),
+            ("A", "input", input),
+            ("Y", "output", output),
+        ];
+        part(designator, kind, &pins)
+    };
+    let host = [
+        usb("J1", "+3V3"),
+        header("J9", nets),
+        buffer("U1", "SIGNAL", "OUT"),
+    ];
+    let display = [
+        header("J9", nets),
+        buffer("U1", "IN", "SIGNAL"),
+        resistor("R1", ["IN", "GND"]),
+    ];
+    let design = with_display(&host, &display);
+    let floats = |states| {
+        let all = found("IO-1", &design, states)
+            .into_iter()
+            .chain(found("IO-10", &design, states));
+        all.filter(|f| f.fingerprint.contains("SIGNAL"))
+            .collect::<Vec<_>>()
+    };
+    assert!(floats("").is_empty());
+    let [open] = floats(BARE).try_into().unwrap();
+    assert_eq!(open.states, ["bare"]);
 }
 
 /// One finding on all resistors, as checks do that name every part of one cause

@@ -3,6 +3,7 @@
 [[finding]]
 check = "BOM-1"
 subjects = ["part R1", "part R2", "part R3"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
@@ -11,10 +12,12 @@ subjects = ["board i2c-1_pull_ups_on_linked_board"]
 [[finding]]
 check = "BOM-14"
 subjects = ["board sensor"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part J1"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
@@ -27,6 +30,7 @@ subjects = ["part U1"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part U1"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
@@ -82,11 +86,12 @@ subjects = ["board i2c-1_pull_ups_on_linked_board"]
 
 [[finding]]
 check = "TEST-1"
-subjects = ["part U1", "pin U1.10", "pin U1.11", "pin U1.12", "pin U1.13", "pin U1.14", "pin U1.19", "pin U1.2", "pin U1.20", "pin U1.3", "pin U1.6", "pin U1.7", "pin U1.8", "pin U1.9"]
+subjects = ["part U1", "pin U1.6"]
 
 [[finding]]
 check = "TEST-1"
 subjects = ["part sensor/U1", "pin sensor/U1.2", "pin sensor/U1.3", "pin sensor/U1.5"]
+linked_own = true
 
 [[finding]]
 check = "TEST-4"
@@ -125,7 +130,9 @@ subjects = ["part J2", "pin J2.3", "pin J2.4"]
 [[finding]]
 check = "WIRE-8"
 subjects = ["part U1", "pin U1.10", "pin U1.11", "pin U1.12", "pin U1.13", "pin U1.14", "pin U1.19", "pin U1.2", "pin U1.20", "pin U1.3", "pin U1.7", "pin U1.8", "pin U1.9"]
+also = ["TEST-1"]
 
 [[finding]]
 check = "WIRE-8"
 subjects = ["part U1", "pin U1.2", "pin U1.3", "pin U1.5"]
+linked_own = true

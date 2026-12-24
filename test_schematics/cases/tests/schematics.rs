@@ -39,6 +39,9 @@ struct ExpectFinding {
     /// The check whose finding names the cause of this one, which is folded under it
     #[serde(default, skip_serializing_if = "Option::is_none")]
     cause: Option<String>,
+    /// A linked board has it by itself (CFG-14)
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    linked_own: bool,
 }
 
 fn certain() -> String {
@@ -68,6 +71,7 @@ fn actual(report: &Report) -> Expect {
             }
             .into(),
             also: f.also.clone(),
+            linked_own: f.linked_own,
             // Repeats on a sheet are no consequence
             cause: f
                 .folded_into
@@ -103,6 +107,9 @@ fn write_sidecar(path: &Path, name: &str, e: &Expect) {
         }
         if let Some(cause) = &f.cause {
             writeln!(out, "cause = {cause:?}").unwrap();
+        }
+        if f.linked_own {
+            writeln!(out, "linked_own = true").unwrap();
         }
     }
     for n in &e.not_run {

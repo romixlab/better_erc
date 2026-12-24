@@ -101,6 +101,8 @@ impl Consequence {
     fn holds(&self, f: &Finding, cause: &Finding) -> bool {
         f.board == cause.board
             && f.variant == cause.variant
+            // What the host's report lists never hides under what it only counts (CFG-14)
+            && f.linked_own == cause.linked_own
             && (cause.states.is_empty()
                 || (!f.states.is_empty() && f.states.iter().all(|s| cause.states.contains(s))))
             && self.every.iter().all(|kind| {
@@ -146,6 +148,8 @@ struct Fault {
     states: Vec<String>,
     sheets: Vec<String>,
     severity: Severity,
+    /// What a linked board has by itself hides nothing the report lists
+    linked_own: bool,
 }
 
 /// Folds the findings of a [`REPEATED`] check on one sheet under the first of them by fingerprint, so that the order of
@@ -168,6 +172,7 @@ fn fold_repeats(findings: &mut [Finding]) {
                 states: f.states.clone(),
                 sheets,
                 severity: f.severity,
+                linked_own: f.linked_own,
             };
             faults.entry(fault).or_default().push(i);
         }
@@ -258,11 +263,14 @@ mod tests {
             short_id: String::new(),
             own_severity: None,
             folded_into: None,
+            linked_own: false,
+            identity: crate::link::Identity::default(),
         }
     }
 
     fn waive(f: &mut Finding) {
         f.waiver = Some(FindingWaiver {
+            linked: None,
             status: WaiverStatus::Applied,
             who: "someone".to_owned(),
             date: Time(0),
@@ -335,6 +343,16 @@ mod tests {
         f.reverse();
         fold(&mut f);
         assert!(f[2].folded_into.is_none(), "the order does not matter");
+    }
+
+    #[test]
+    fn a_fault_of_a_linked_board_by_itself_hides_no_listed_one() {
+        let mut f = crossings();
+        f[1].linked_own = true;
+        fold(&mut f);
+        assert!(f[1].folded_into.is_none() && f[2].folded_into.is_none());
+        let into = f[0].folded_into.as_ref().expect("a repeat of the third");
+        assert_eq!(into.fingerprint, f[2].fingerprint);
     }
 
     #[test]

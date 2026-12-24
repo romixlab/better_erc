@@ -38,7 +38,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
 </div>
 
 ```text
-  error      SHORT-5 #cq4   dut/U1.8 (VDD): supply pin on a ground, GND = dut/+3V3 = dut/GND = probe/GND
+  error      SHORT-5 #rxb   dut/U1.8 (VDD): supply pin on a ground, GND = dut/+3V3 = dut/GND = probe/GND
                             net GND = dut/+3V3 = dut/GND = probe/GND, part dut/U1, pin dut/U1.8
                             fix: rewire the pin; check the symbol's pin numbers against the datasheet pinout
 ```

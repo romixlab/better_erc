@@ -38,6 +38,7 @@ pub(super) fn answer(
             item,
             text,
             waived,
+            linked_own,
             skip,
         } => {
             let filter = FindingFilter {
@@ -46,6 +47,7 @@ pub(super) fn answer(
                 item: item.map(|i| item_of(session, own, &i)).transpose()?,
                 text,
                 waived: if waived { Waived::Show } else { Waived::Hide },
+                linked_own,
                 ..FindingFilter::default()
             };
             findings(&on(project)?, &filter, skip)

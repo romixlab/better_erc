@@ -55,7 +55,7 @@ subjects = ["net +3V3", "part U10", "part U11", "part U12", "part U13", "part U1
 
 [[finding]]
 check = "DRV-9"
-subjects = ["net /RS7_A", "part K7"]
+subjects = ["part K7"]
 
 [[finding]]
 check = "IO-1"

@@ -79,7 +79,7 @@ subjects = ["net +5V", "part U2", "part U3", "part U4", "part U5", "part U6"]
 
 [[finding]]
 check = "DRV-9"
-subjects = ["net /CAN4_H", "part K4"]
+subjects = ["part K4"]
 
 [[finding]]
 check = "HS-4"

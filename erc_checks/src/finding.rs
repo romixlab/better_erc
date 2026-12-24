@@ -132,6 +132,13 @@ pub struct Finding {
     /// The finding that names the cause of this one, and that a report shows in its place ([`crate::cause`])
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub folded_into: Option<FindingRef>,
+    /// A linked board has it by itself, whatever it is linked to (CFG-14): a report counts it for that board and does
+    /// not list it, and it does not fail the run
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub linked_own: bool,
+    /// What it is known by besides the fingerprint
+    #[serde(skip)]
+    pub identity: crate::link::Identity,
 }
 
 /// Another finding of the same run and board
@@ -553,6 +560,15 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             }
         }
         sort_locations(&mut locations);
+        let config = self.cx.config();
+        let mut facts = self.facts;
+        for fact in &mut facts {
+            if let Provenance::ProjectFile { file, key } = &fact.source
+                && config.file.as_ref() == Some(file)
+            {
+                fact.source = config.source(key);
+            }
+        }
         Finding {
             check: self.meta.id.to_string(),
             severity: self.cx.severity_or(self.meta, self.severity),
@@ -579,7 +595,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
                 .map(|v| board.variants[v.index()].name.clone()),
             states: self.states,
             message: self.message,
-            facts: self.facts,
+            facts,
             fingerprint,
             explain: self.meta.doc_link(),
             fix: self.fix,
@@ -596,6 +612,8 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             short_id: String::new(),
             own_severity: None,
             folded_into: None,
+            linked_own: false,
+            identity: crate::link::Identity::default(),
         }
     }
 }

@@ -500,6 +500,17 @@ impl PartsLock {
         self.reviews.iter().find(|r| r.id == id)
     }
 
+    /// Adds the entries of `other` that this one has none for, by part, footprint and review
+    pub fn add_missing(&mut self, other: &PartsLock) {
+        self.keys.extend(other.keys.iter().cloned());
+        self.unknown_keys.extend(other.unknown_keys.iter().cloned());
+        self.parts.extend(other.parts.iter().cloned());
+        self.footprints.extend(other.footprints.iter().cloned());
+        self.reviews.extend(other.reviews.iter().cloned());
+        // The sort is stable and keeps the first of two entries for one thing
+        self.sort();
+    }
+
     /// Puts every list in the order [`PartsLock::to_toml`] writes, duplicates removed
     pub fn sort(&mut self) {
         self.keys.sort();

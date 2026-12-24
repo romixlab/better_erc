@@ -243,7 +243,7 @@ mod tests {
         let found = crate::testing::fingerprints(&super::Rail18, "rail-18_module_schematic");
         assert_eq!(
             found,
-            ["RAIL-18:net /3V3_SENSOR = sensor-board/+3V3|part U3|part sensor-board/U1"],
+            ["RAIL-18:net /3V3_SENSOR|part U3|part sensor-board/U1"],
             "{found:?}"
         );
     }

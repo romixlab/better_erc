@@ -121,8 +121,8 @@ pub struct ProjectFile {
 }
 
 impl ProjectFile {
-    /// Reads the board of every `[internals.NAME]` with `project` or `schematic` (NET-13), `dir` the project
-    /// directory
+    /// Reads the board of every `[internals.NAME]` with `project` or `schematic` (NET-13), and what its own project
+    /// says of it (CFG-14), `dir` the project directory
     pub fn read_linked(
         &mut self,
         dir: &std::path::Path,
@@ -139,13 +139,12 @@ impl ProjectFile {
         boards: Option<&dyn crate::project::BoardSource>,
     ) -> Result<(), ProjectFileError> {
         for (name, def) in &mut self.config.linked {
-            let board =
-                crate::link::read(dir, def, opts, boards).map_err(|e| ProjectFileError::Key {
+            def.read(dir, Some(&self.file), opts, boards)
+                .map_err(|e| ProjectFileError::Key {
                     file: self.file.clone(),
                     key: format!("internals.{}.{}", toml_key(name), def.kind.key()),
                     message: format!("{}: {e}", def.path),
                 })?;
-            def.board = Some(std::sync::Arc::new(board));
         }
         Ok(())
     }
@@ -522,6 +521,7 @@ fn read_linked(
         path: String::new(),
         description: String::new(),
         board: None,
+        project: Default::default(),
     };
     for (k, v) in t {
         let p = format!("{path}.{k}");

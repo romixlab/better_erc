@@ -1,0 +1,358 @@
+board bom-17_order_codes
+net unconnected-(C1-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(C1-Pad1) kind unconnected
+net unconnected-(C1-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(C1-Pad2) kind unconnected
+net unconnected-(C2-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(C2-Pad1) kind unconnected
+net unconnected-(C2-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(C2-Pad2) kind unconnected
+net unconnected-(C3-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(C3-Pad1) kind unconnected
+net unconnected-(C3-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(C3-Pad2) kind unconnected
+net unconnected-(D1-A-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D1-A-Pad2) kind unconnected
+net unconnected-(D1-K-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D1-K-Pad1) kind unconnected
+net unconnected-(D2-A-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D2-A-Pad2) kind unconnected
+net unconnected-(D2-K-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D2-K-Pad1) kind unconnected
+net unconnected-(D3-A-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D3-A-Pad2) kind unconnected
+net unconnected-(D3-K-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D3-K-Pad1) kind unconnected
+net unconnected-(D4-A-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D4-A-Pad2) kind unconnected
+net unconnected-(D4-K-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D4-K-Pad1) kind unconnected
+net unconnected-(D5-A-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D5-A-Pad2) kind unconnected
+net unconnected-(D5-K-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(D5-K-Pad1) kind unconnected
+net unconnected-(R1-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R1-Pad1) kind unconnected
+net unconnected-(R1-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R1-Pad2) kind unconnected
+net unconnected-(R2-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R2-Pad1) kind unconnected
+net unconnected-(R2-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R2-Pad2) kind unconnected
+net unconnected-(R3-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R3-Pad1) kind unconnected
+net unconnected-(R3-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R3-Pad2) kind unconnected
+net unconnected-(R4-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R4-Pad1) kind unconnected
+net unconnected-(R4-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R4-Pad2) kind unconnected
+net unconnected-(R5-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R5-Pad1) kind unconnected
+net unconnected-(R5-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R5-Pad2) kind unconnected
+net unconnected-(R6-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R6-Pad1) kind unconnected
+net unconnected-(R6-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(R6-Pad2) kind unconnected
+net unconnected-(U1-GND-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(U1-GND-Pad2) kind unconnected
+net unconnected-(U1-VIN-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(U1-VIN-Pad1) kind unconnected
+net unconnected-(U1-VOUT-Pad3) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(U1-VOUT-Pad3) kind unconnected
+net unconnected-(U2-GND-Pad2) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(U2-GND-Pad2) kind unconnected
+net unconnected-(U2-VIN-Pad1) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(U2-VIN-Pad1) kind unconnected
+net unconnected-(U2-VOUT-Pad3) class = Default @ sch bom-17_order_codes.kicad_sch note "effective net class"
+net unconnected-(U2-VOUT-Pad3) kind unconnected
+part C1 field Description = "Unpolarized capacitor" @ sch bom-17_order_codes.kicad_sch
+part C1 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch bom-17_order_codes.kicad_sch
+part C1 field Mpn1 = CL10A476MQ8NZNE @ sch bom-17_order_codes.kicad_sch
+part C1 field Mpn2 = GRM188R60G476ME15D @ sch bom-17_order_codes.kicad_sch
+part C1 field Mpn3 = C1608X5R0G476M080AC @ sch bom-17_order_codes.kicad_sch
+part C1 field Value = 47u @ sch bom-17_order_codes.kicad_sch
+part C1 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part C1 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part C1 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part C1 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part C1 lib Fixture:C sheet / symbol Fixture:C
+part C1 unit 1 sheet / uuid b172000d-0000-4000-8000-000000000000 line 97 at 110,40 rot 0
+part C1 value = text 47u @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part C2 field Description = "Unpolarized capacitor" @ sch bom-17_order_codes.kicad_sch
+part C2 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch bom-17_order_codes.kicad_sch
+part C2 field Mpn1 = CL10A476MQ8NZNE @ sch bom-17_order_codes.kicad_sch
+part C2 field Mpn2 = GRM188R60G476ME15D @ sch bom-17_order_codes.kicad_sch
+part C2 field Value = 47u @ sch bom-17_order_codes.kicad_sch
+part C2 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part C2 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part C2 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part C2 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part C2 lib Fixture:C sheet / symbol Fixture:C
+part C2 unit 1 sheet / uuid b1720010-0000-4000-8000-000000000000 line 110 at 130,40 rot 0
+part C2 value = text 47u @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part C3 field Description = "Unpolarized capacitor" @ sch bom-17_order_codes.kicad_sch
+part C3 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch bom-17_order_codes.kicad_sch
+part C3 field Mpn1 = CL10A476MQ8NZNE @ sch bom-17_order_codes.kicad_sch
+part C3 field Mpn2 = GRM188R60G476ME15D @ sch bom-17_order_codes.kicad_sch
+part C3 field Mpn3 = C1608X5R0G476M080AC @ sch bom-17_order_codes.kicad_sch
+part C3 field Value = 100u @ sch bom-17_order_codes.kicad_sch
+part C3 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part C3 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part C3 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part C3 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part C3 lib Fixture:C sheet / symbol Fixture:C
+part C3 unit 1 sheet / uuid b1720013-0000-4000-8000-000000000000 line 122 at 150,40 rot 0
+part C3 value = text 100u @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part D1 field Description = "Zener diode" @ sch bom-17_order_codes.kicad_sch
+part D1 field Footprint = Diode_SMD:D_SOD-523 @ sch bom-17_order_codes.kicad_sch
+part D1 field Mpn1 = TVS58CA @ sch bom-17_order_codes.kicad_sch
+part D1 field Value = TVS58CA @ sch bom-17_order_codes.kicad_sch
+part D1 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part D1 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part D1 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part D1 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part D1 lib Fixture:D sheet / symbol Fixture:D
+part D1 unit 1 sheet / uuid b1720016-0000-4000-8000-000000000000 line 135 at 170,40 rot 0
+part D1 value = text TVS58CA @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part D2 field Description = "Zener diode" @ sch bom-17_order_codes.kicad_sch
+part D2 field Footprint = Diode_SMD:D_SOD-523 @ sch bom-17_order_codes.kicad_sch
+part D2 field Mpn1 = TVS58CA @ sch bom-17_order_codes.kicad_sch
+part D2 field Mpn2 = TVS36CA @ sch bom-17_order_codes.kicad_sch
+part D2 field Value = "main: TVS58CA; low: TVS36CA" @ sch bom-17_order_codes.kicad_sch
+part D2 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part D2 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part D2 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part D2 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part D2 lib Fixture:D sheet / symbol Fixture:D
+part D2 unit 1 sheet / uuid b1720019-0000-4000-8000-000000000000 line 146 at 190,40 rot 0
+part D2 value = text "main: TVS58CA; low: TVS36CA" @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part D3 field Description = "Zener diode" @ sch bom-17_order_codes.kicad_sch
+part D3 field Footprint = Diode_SMD:D_SOD-523 @ sch bom-17_order_codes.kicad_sch
+part D3 field Mpn1 = TVS36CA @ sch bom-17_order_codes.kicad_sch
+part D3 field Value = TVS36CA @ sch bom-17_order_codes.kicad_sch
+part D3 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part D3 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part D3 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part D3 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part D3 lib Fixture:D sheet / symbol Fixture:D
+part D3 unit 1 sheet / uuid b172001c-0000-4000-8000-000000000000 line 158 at 210,40 rot 0
+part D3 value = text TVS36CA @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part D4 field Description = "Zener diode" @ sch bom-17_order_codes.kicad_sch
+part D4 field Footprint = Diode_SMD:D_SOD-523 @ sch bom-17_order_codes.kicad_sch
+part D4 field Mpn1 = TVS12A @ sch bom-17_order_codes.kicad_sch
+part D4 field Value = TVS12A @ sch bom-17_order_codes.kicad_sch
+part D4 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part D4 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part D4 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part D4 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part D4 lib Fixture:D sheet / symbol Fixture:D
+part D4 unit 1 sheet / uuid b1720025-0000-4000-8000-000000000000 line 191 at 70,70 rot 0
+part D4 value = text TVS12A @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part D5 field Description = "Zener diode" @ sch bom-17_order_codes.kicad_sch
+part D5 field Footprint = Diode_SMD:D_SOD-523 @ sch bom-17_order_codes.kicad_sch
+part D5 field Mpn1 = TVS12A @ sch bom-17_order_codes.kicad_sch
+part D5 field Value = TVS24A @ sch bom-17_order_codes.kicad_sch
+part D5 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part D5 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part D5 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part D5 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part D5 lib Fixture:D sheet / symbol Fixture:D
+part D5 unit 1 sheet / uuid b1720028-0000-4000-8000-000000000000 line 202 at 90,70 rot 0
+part D5 value = text TVS24A @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part R1 field Description = Resistor @ sch bom-17_order_codes.kicad_sch
+part R1 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-17_order_codes.kicad_sch
+part R1 field Mpn1 = RC0402FR-0710KL @ sch bom-17_order_codes.kicad_sch
+part R1 field Value = 10k @ sch bom-17_order_codes.kicad_sch
+part R1 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part R1 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part R1 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part R1 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part R1 lib Fixture:R sheet / symbol Fixture:R
+part R1 unit 1 sheet / uuid b1720001-0000-4000-8000-000000000000 line 51 at 30,40 rot 0
+part R1 value = text 10k @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part R2 field Description = Resistor @ sch bom-17_order_codes.kicad_sch
+part R2 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-17_order_codes.kicad_sch
+part R2 field Mpn1 = RC0402FR-0720KL @ sch bom-17_order_codes.kicad_sch
+part R2 field Value = 20k @ sch bom-17_order_codes.kicad_sch
+part R2 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part R2 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part R2 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part R2 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part R2 lib Fixture:R sheet / symbol Fixture:R
+part R2 unit 1 sheet / uuid b1720004-0000-4000-8000-000000000000 line 62 at 50,40 rot 0
+part R2 value = text 20k @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part R3 field Description = Resistor @ sch bom-17_order_codes.kicad_sch
+part R3 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-17_order_codes.kicad_sch
+part R3 field Mpn1 = RC0402FR-0710KL @ sch bom-17_order_codes.kicad_sch
+part R3 field Mpn2 = RC0402FR-0720KL @ sch bom-17_order_codes.kicad_sch
+part R3 field Value = RID_BOM @ sch bom-17_order_codes.kicad_sch
+part R3 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part R3 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part R3 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part R3 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part R3 lib Fixture:R sheet / symbol Fixture:R
+part R3 unit 1 sheet / uuid b1720007-0000-4000-8000-000000000000 line 73 at 70,40 rot 0
+part R3 value = text RID_BOM @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part R4 field Description = Resistor @ sch bom-17_order_codes.kicad_sch
+part R4 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-17_order_codes.kicad_sch
+part R4 field Mpn1 = RC0402FR-0710KL @ sch bom-17_order_codes.kicad_sch
+part R4 field Mpn2 = RC0402FR-0720KL @ sch bom-17_order_codes.kicad_sch
+part R4 field Value = RID_REV @ sch bom-17_order_codes.kicad_sch
+part R4 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part R4 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part R4 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part R4 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part R4 lib Fixture:R sheet / symbol Fixture:R
+part R4 unit 1 sheet / uuid b172000a-0000-4000-8000-000000000000 line 85 at 90,40 rot 0
+part R4 value = text RID_REV @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part R5 field Description = Resistor @ sch bom-17_order_codes.kicad_sch
+part R5 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-17_order_codes.kicad_sch
+part R5 field Mpn1 = RC0402FR-0733KL @ sch bom-17_order_codes.kicad_sch
+part R5 field Value = 33k @ sch bom-17_order_codes.kicad_sch
+part R5 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part R5 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part R5 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part R5 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part R5 lib Fixture:R sheet / symbol Fixture:R
+part R5 unit 1 sheet / uuid b172001f-0000-4000-8000-000000000000 line 169 at 30,70 rot 0
+part R5 value = text 33k @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part R6 field Description = Resistor @ sch bom-17_order_codes.kicad_sch
+part R6 field Footprint = Resistor_SMD:R_0402_1005Metric @ sch bom-17_order_codes.kicad_sch
+part R6 field Mpn1 = RC0402FR-0733KL @ sch bom-17_order_codes.kicad_sch
+part R6 field Value = @{3*11}k @ sch bom-17_order_codes.kicad_sch
+part R6 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part R6 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part R6 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part R6 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part R6 lib Fixture:R sheet / symbol Fixture:R
+part R6 unit 1 sheet / uuid b1720022-0000-4000-8000-000000000000 line 180 at 50,70 rot 0
+part R6 value = text @{3*11}k @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part U1 field Description = "Low-dropout linear regulator" @ sch bom-17_order_codes.kicad_sch
+part U1 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch bom-17_order_codes.kicad_sch
+part U1 field Mpn1 = LDO33TEST @ sch bom-17_order_codes.kicad_sch
+part U1 field Value = LDO_3V3 @ sch bom-17_order_codes.kicad_sch
+part U1 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part U1 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part U1 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part U1 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part U1 lib Fixture:LDO sheet / symbol Fixture:LDO
+part U1 unit 1 sheet / uuid b1720100-0000-4000-8000-000000000000 line 213 at 110,70 rot 0
+part U1 value = text LDO_3V3 @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+part U2 field Description = "Low-dropout linear regulator" @ sch bom-17_order_codes.kicad_sch
+part U2 field Footprint = Package_TO_SOT_SMD:SOT-23 @ sch bom-17_order_codes.kicad_sch
+part U2 field Mpn1 = LDO33TEST @ sch bom-17_order_codes.kicad_sch
+part U2 field Value = LDO_1V8 @ sch bom-17_order_codes.kicad_sch
+part U2 flag dnp = no @ sch bom-17_order_codes.kicad_sch
+part U2 flag exclude_from_sim = no @ sch bom-17_order_codes.kicad_sch
+part U2 flag in_bom = yes @ sch bom-17_order_codes.kicad_sch
+part U2 flag on_board = yes @ sch bom-17_order_codes.kicad_sch
+part U2 lib Fixture:LDO sheet / symbol Fixture:LDO
+part U2 unit 1 sheet / uuid b1720104-0000-4000-8000-000000000000 line 225 at 140,70 rot 0
+part U2 value = text LDO_1V8 @ sch bom-17_order_codes.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net unconnected-(C1-Pad1)
+pin C1 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin C1 2 name "" unit 1 net unconnected-(C1-Pad2)
+pin C1 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin C2 1 name "" unit 1 net unconnected-(C2-Pad1)
+pin C2 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin C2 2 name "" unit 1 net unconnected-(C2-Pad2)
+pin C2 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin C3 1 name "" unit 1 net unconnected-(C3-Pad1)
+pin C3 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin C3 2 name "" unit 1 net unconnected-(C3-Pad2)
+pin C3 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D1 1 name K unit 1 net unconnected-(D1-K-Pad1)
+pin D1 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D1 2 name A unit 1 net unconnected-(D1-A-Pad2)
+pin D1 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D2 1 name K unit 1 net unconnected-(D2-K-Pad1)
+pin D2 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D2 2 name A unit 1 net unconnected-(D2-A-Pad2)
+pin D2 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D3 1 name K unit 1 net unconnected-(D3-K-Pad1)
+pin D3 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D3 2 name A unit 1 net unconnected-(D3-A-Pad2)
+pin D3 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D4 1 name K unit 1 net unconnected-(D4-K-Pad1)
+pin D4 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D4 2 name A unit 1 net unconnected-(D4-A-Pad2)
+pin D4 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D5 1 name K unit 1 net unconnected-(D5-K-Pad1)
+pin D5 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin D5 2 name A unit 1 net unconnected-(D5-A-Pad2)
+pin D5 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R1 1 name "" unit 1 net unconnected-(R1-Pad1)
+pin R1 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R1 2 name "" unit 1 net unconnected-(R1-Pad2)
+pin R1 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R2 1 name "" unit 1 net unconnected-(R2-Pad1)
+pin R2 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R2 2 name "" unit 1 net unconnected-(R2-Pad2)
+pin R2 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R3 1 name "" unit 1 net unconnected-(R3-Pad1)
+pin R3 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R3 2 name "" unit 1 net unconnected-(R3-Pad2)
+pin R3 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R4 1 name "" unit 1 net unconnected-(R4-Pad1)
+pin R4 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R4 2 name "" unit 1 net unconnected-(R4-Pad2)
+pin R4 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R5 1 name "" unit 1 net unconnected-(R5-Pad1)
+pin R5 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R5 2 name "" unit 1 net unconnected-(R5-Pad2)
+pin R5 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R6 1 name "" unit 1 net unconnected-(R6-Pad1)
+pin R6 1 type = passive @ sch bom-17_order_codes.kicad_sch
+pin R6 2 name "" unit 1 net unconnected-(R6-Pad2)
+pin R6 2 type = passive @ sch bom-17_order_codes.kicad_sch
+pin U1 1 name VIN unit 1 net unconnected-(U1-VIN-Pad1)
+pin U1 1 type = power_in @ sch bom-17_order_codes.kicad_sch
+pin U1 2 name GND unit 1 net unconnected-(U1-GND-Pad2)
+pin U1 2 type = power_in @ sch bom-17_order_codes.kicad_sch
+pin U1 3 name VOUT unit 1 net unconnected-(U1-VOUT-Pad3)
+pin U1 3 type = power_out @ sch bom-17_order_codes.kicad_sch
+pin U2 1 name VIN unit 1 net unconnected-(U2-VIN-Pad1)
+pin U2 1 type = power_in @ sch bom-17_order_codes.kicad_sch
+pin U2 2 name GND unit 1 net unconnected-(U2-GND-Pad2)
+pin U2 2 type = power_in @ sch bom-17_order_codes.kicad_sch
+pin U2 3 name VOUT unit 1 net unconnected-(U2-VOUT-Pad3)
+pin U2 3 type = power_out @ sch bom-17_order_codes.kicad_sch
+sheet / name "" file bom-17_order_codes.kicad_sch uuid /
+source file bom-17_order_codes.kicad_sch
+source tool kicad
+source version 8.0
+symbol Fixture:C description "Unpolarized capacitor"
+symbol Fixture:C field Description "Unpolarized capacitor"
+symbol Fixture:C field Reference C
+symbol Fixture:C field Value C
+symbol Fixture:C hash 19a8ecfb835f772e
+symbol Fixture:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Fixture:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Fixture:C units 1
+symbol Fixture:D description "Zener diode"
+symbol Fixture:D field Description "Zener diode"
+symbol Fixture:D field Reference D
+symbol Fixture:D field Value D
+symbol Fixture:D hash b7b1ae76555e5fd4
+symbol Fixture:D pin 1 unit 1 body 1 name K type passive style line
+symbol Fixture:D pin 2 unit 1 body 1 name A type passive style line
+symbol Fixture:D units 1
+symbol Fixture:LDO description "Low-dropout linear regulator"
+symbol Fixture:LDO field Description "Low-dropout linear regulator"
+symbol Fixture:LDO field Reference U
+symbol Fixture:LDO field Value LDO
+symbol Fixture:LDO hash 7544f1236c6ecb93
+symbol Fixture:LDO pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Fixture:LDO pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:LDO pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Fixture:LDO units 1
+symbol Fixture:R description Resistor
+symbol Fixture:R field Description Resistor
+symbol Fixture:R field Reference R
+symbol Fixture:R field Value R
+symbol Fixture:R hash 448da3f7f9000746
+symbol Fixture:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Fixture:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Fixture:R units 1

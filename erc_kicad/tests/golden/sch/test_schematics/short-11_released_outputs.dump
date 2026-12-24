@@ -1,0 +1,389 @@
+board short-11_released_outputs
+label / local BUS_Y at 43.18,58.42 net /BUS_Y
+label / local BUS_Y at 91.44,88.9 net /BUS_Y
+label / local BUS_Y at 139.7,88.9 net /BUS_Y
+label / local BUS_Z at 43.18,60.96 net /BUS_Z
+label / local BUS_Z at 43.18,88.9 net /BUS_Z
+label / local BUS_Z at 332.74,53.34 net /BUS_Z
+label / local CS_A at 43.18,40.64 net /CS_A
+label / local CS_A at 91.44,48.26 net /CS_A
+label / local CS_B at 43.18,43.18 net /CS_B
+label / local CS_B at 195.58,46.99 net /CS_B
+label / local CS_BR at 139.7,48.26 net /CS_BR
+label / local CS_BR at 195.58,54.61 net /CS_BR
+label / local CS_C at 43.18,45.72 net /CS_C
+label / local CS_C at 236.22,48.26 net /CS_C
+label / local CS_C at 284.48,48.26 net /CS_C
+label / local CS_D at 187.96,83.82 net /CS_D
+label / local CS_D at 284.48,83.82 net /CS_D
+label / local CS_E at 236.22,83.82 net /CS_E
+label / local CS_E at 284.48,86.36 net /CS_E
+label / local MISO at 43.18,53.34 net /MISO
+label / local MISO at 91.44,53.34 net /MISO
+label / local MISO at 139.7,53.34 net /MISO
+label / local MISO_2 at 43.18,55.88 net /MISO_2
+label / local MISO_2 at 236.22,53.34 net /MISO_2
+label / local MISO_2 at 284.48,53.34 net /MISO_2
+label / local MISO_3 at 187.96,88.9 net /MISO_3
+label / local MISO_3 at 236.22,88.9 net /MISO_3
+label / local OE_A at 43.18,48.26 net /OE_A
+label / local OE_A at 43.18,83.82 net /OE_A
+label / local OE_A at 91.44,83.82 net /OE_A
+label / local OE_B at 43.18,50.8 net /OE_B
+label / local OE_B at 139.7,83.82 net /OE_B
+label / power +3V3 at 43.18,38.1 net +3V3
+label / power +3V3 at 43.18,81.28 net +3V3
+label / power +3V3 at 91.44,45.72 net +3V3
+label / power +3V3 at 91.44,81.28 net +3V3
+label / power +3V3 at 139.7,45.72 net +3V3
+label / power +3V3 at 139.7,81.28 net +3V3
+label / power +3V3 at 187.96,81.28 net +3V3
+label / power +3V3 at 236.22,45.72 net +3V3
+label / power +3V3 at 236.22,81.28 net +3V3
+label / power +3V3 at 284.48,45.72 net +3V3
+label / power +3V3 at 284.48,81.28 net +3V3
+label / power +3V3 at 332.74,45.72 net +3V3
+label / power GND at 43.18,63.5 net GND
+label / power GND at 43.18,86.36 net GND
+label / power GND at 91.44,50.8 net GND
+label / power GND at 91.44,86.36 net GND
+label / power GND at 139.7,50.8 net GND
+label / power GND at 139.7,86.36 net GND
+label / power GND at 187.96,86.36 net GND
+label / power GND at 236.22,50.8 net GND
+label / power GND at 236.22,86.36 net GND
+label / power GND at 284.48,50.8 net GND
+label / power GND at 284.48,88.9 net GND
+label / power GND at 332.74,48.26 net GND
+label / power GND at 332.74,50.8 net GND
+net +3V3 class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net +3V3 kind power
+net /BUS_Y class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /BUS_Y kind named
+net /BUS_Z class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /BUS_Z kind named
+net /CS_A class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /CS_A kind named
+net /CS_B class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /CS_B kind named
+net /CS_BR class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /CS_BR kind named
+net /CS_C class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /CS_C kind named
+net /CS_D class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /CS_D kind named
+net /CS_E class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /CS_E kind named
+net /MISO class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /MISO kind named
+net /MISO_2 class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /MISO_2 kind named
+net /MISO_3 class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /MISO_3 kind named
+net /OE_A class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /OE_A kind named
+net /OE_B class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net /OE_B kind named
+net GND class = Default @ sch short-11_released_outputs.kicad_sch note "effective net class"
+net GND kind power
+part R1 field Value = 33 @ sch short-11_released_outputs.kicad_sch
+part R1 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part R1 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part R1 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part R1 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000048 line 201 at 195.58,50.8 rot 0
+part R1 value = text 33 @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U1 field Value = STM32G0B1 @ sch short-11_released_outputs.kicad_sch
+part U1 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U1 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U1 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U1 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U1 lib MCU_Test:Controller_IO sheet / symbol MCU_Test:Controller_IO
+part U1 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000001 line 109 at 50.8,50.8 rot 0
+part U1 value = text STM32G0B1 @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U2 field Value = "SPI ADC" @ sch short-11_released_outputs.kicad_sch
+part U2 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U2 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U2 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U2 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U2 lib ADC_Test:SPI_ADC sheet / symbol ADC_Test:SPI_ADC
+part U2 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000026 line 149 at 99.06,50.8 rot 0
+part U2 value = text "SPI ADC" @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U3 field Value = "SPI ADC" @ sch short-11_released_outputs.kicad_sch
+part U3 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U3 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U3 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U3 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U3 lib ADC_Test:SPI_ADC sheet / symbol ADC_Test:SPI_ADC
+part U3 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000037 line 175 at 147.32,50.8 rot 0
+part U3 value = text "SPI ADC" @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U4 field Value = "SPI ADC" @ sch short-11_released_outputs.kicad_sch
+part U4 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U4 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U4 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U4 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U4 lib ADC_Test:SPI_ADC sheet / symbol ADC_Test:SPI_ADC
+part U4 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000053 line 211 at 243.84,50.8 rot 0
+part U4 value = text "SPI ADC" @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U5 field Value = "SPI ADC" @ sch short-11_released_outputs.kicad_sch
+part U5 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U5 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U5 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U5 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U5 lib ADC_Test:SPI_ADC sheet / symbol ADC_Test:SPI_ADC
+part U5 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000064 line 237 at 292.1,50.8 rot 0
+part U5 value = text "SPI ADC" @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U6 field Value = 74LVC1G125 @ sch short-11_released_outputs.kicad_sch
+part U6 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U6 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U6 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U6 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U6 lib Buffer_Test:Buffer_OE sheet / symbol Buffer_Test:Buffer_OE
+part U6 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000075 line 263 at 340.36,50.8 rot 0
+part U6 value = text 74LVC1G125 @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U7 field Value = 74LVC1G125 @ sch short-11_released_outputs.kicad_sch
+part U7 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U7 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U7 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U7 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U7 lib Buffer_Test:Buffer_OE sheet / symbol Buffer_Test:Buffer_OE
+part U7 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000098 line 321 at 99.06,86.36 rot 0
+part U7 value = text 74LVC1G125 @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U8 field Value = 74LVC1G125 @ sch short-11_released_outputs.kicad_sch
+part U8 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U8 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U8 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U8 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U8 lib Buffer_Test:Buffer_OE sheet / symbol Buffer_Test:Buffer_OE
+part U8 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000109 line 347 at 147.32,86.36 rot 0
+part U8 value = text 74LVC1G125 @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U9 field Value = 74LVC1G125 @ sch short-11_released_outputs.kicad_sch
+part U9 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U9 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U9 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U9 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U9 lib Buffer_Test:Buffer_OE sheet / symbol Buffer_Test:Buffer_OE
+part U9 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000087 line 295 at 50.8,86.36 rot 0
+part U9 value = text 74LVC1G125 @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U10 field Value = "SPI ADC" @ sch short-11_released_outputs.kicad_sch
+part U10 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U10 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U10 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U10 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U10 lib ADC_Test:SPI_ADC sheet / symbol ADC_Test:SPI_ADC
+part U10 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000120 line 373 at 195.58,86.36 rot 0
+part U10 value = text "SPI ADC" @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U11 field Value = MAX7221xxG @ sch short-11_released_outputs.kicad_sch
+part U11 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U11 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U11 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U11 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U11 lib Driver_LED:MAX7221xxG sheet / symbol Driver_LED:MAX7221xxG
+part U11 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000131 line 399 at 243.84,86.36 rot 0
+part U11 value = text MAX7221xxG @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+part U12 field Value = STM32G0B1 @ sch short-11_released_outputs.kicad_sch
+part U12 flag dnp = no @ sch short-11_released_outputs.kicad_sch
+part U12 flag exclude_from_sim = no @ sch short-11_released_outputs.kicad_sch
+part U12 flag in_bom = yes @ sch short-11_released_outputs.kicad_sch
+part U12 flag on_board = yes @ sch short-11_released_outputs.kicad_sch
+part U12 lib MCU_Test:Controller_CS sheet / symbol MCU_Test:Controller_CS
+part U12 unit 1 sheet / uuid 51100002-0000-4000-8000-000000000142 line 425 at 292.1,86.36 rot 0
+part U12 value = text STM32G0B1 @ sch short-11_released_outputs.kicad_sch note "from the Value field"
+pin R1 1 name "" unit 1 net /CS_B
+pin R1 1 type = passive @ sch short-11_released_outputs.kicad_sch
+pin R1 2 name "" unit 1 net /CS_BR
+pin R1 2 type = passive @ sch short-11_released_outputs.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U1 2 name PA0 unit 1 net /CS_A
+pin U1 2 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U1 3 name PA1 unit 1 net /CS_B
+pin U1 3 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U1 4 name PA2 unit 1 net /CS_C
+pin U1 4 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U1 5 name PA3 unit 1 net /OE_A
+pin U1 5 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U1 6 name PA4 unit 1 net /OE_B
+pin U1 6 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U1 7 name PA6 unit 1 net /MISO
+pin U1 7 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U1 8 name PB4 unit 1 net /MISO_2
+pin U1 8 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U1 9 name PB5 unit 1 net /BUS_Y
+pin U1 9 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U1 10 name PB6 unit 1 net /BUS_Z
+pin U1 10 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U1 11 name VSS unit 1 net GND
+pin U1 11 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3
+pin U2 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U2 2 name ~{CS} unit 1 net /CS_A
+pin U2 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U2 3 name GND unit 1 net GND
+pin U2 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U2 4 name MISO unit 1 net /MISO
+pin U2 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U3 2 name ~{CS} unit 1 net /CS_BR
+pin U3 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U3 3 name GND unit 1 net GND
+pin U3 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U3 4 name MISO unit 1 net /MISO
+pin U3 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U4 1 name VDD unit 1 net +3V3
+pin U4 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U4 2 name ~{CS} unit 1 net /CS_C
+pin U4 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U4 3 name GND unit 1 net GND
+pin U4 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U4 4 name MISO unit 1 net /MISO_2
+pin U4 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U5 1 name VDD unit 1 net +3V3
+pin U5 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U5 2 name ~{CS} unit 1 net /CS_C
+pin U5 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U5 3 name GND unit 1 net GND
+pin U5 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U5 4 name MISO unit 1 net /MISO_2
+pin U5 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U6 1 name VCC unit 1 net +3V3
+pin U6 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U6 2 name ~{OE} unit 1 net GND
+pin U6 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U6 3 name GND unit 1 net GND
+pin U6 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U6 4 name Y unit 1 net /BUS_Z
+pin U6 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U7 1 name VCC unit 1 net +3V3
+pin U7 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U7 2 name ~{OE} unit 1 net /OE_A
+pin U7 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U7 3 name GND unit 1 net GND
+pin U7 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U7 4 name Y unit 1 net /BUS_Y
+pin U7 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U8 1 name VCC unit 1 net +3V3
+pin U8 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U8 2 name ~{OE} unit 1 net /OE_B
+pin U8 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U8 3 name GND unit 1 net GND
+pin U8 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U8 4 name Y unit 1 net /BUS_Y
+pin U8 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U9 1 name VCC unit 1 net +3V3
+pin U9 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U9 2 name ~{OE} unit 1 net /OE_A
+pin U9 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U9 3 name GND unit 1 net GND
+pin U9 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U9 4 name Y unit 1 net /BUS_Z
+pin U9 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U10 1 name VDD unit 1 net +3V3
+pin U10 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U10 2 name ~{CS} unit 1 net /CS_D
+pin U10 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U10 3 name GND unit 1 net GND
+pin U10 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U10 4 name MISO unit 1 net /MISO_3
+pin U10 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U11 1 name V+ unit 1 net +3V3
+pin U11 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U11 2 name ~{CS} unit 1 net /CS_E
+pin U11 2 type = input @ sch short-11_released_outputs.kicad_sch
+pin U11 3 name GND unit 1 net GND
+pin U11 3 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U11 4 name DOUT unit 1 net /MISO_3
+pin U11 4 type = output @ sch short-11_released_outputs.kicad_sch
+pin U12 1 name VDD unit 1 net +3V3
+pin U12 1 type = power_in @ sch short-11_released_outputs.kicad_sch
+pin U12 2 name PC1 unit 1 net /CS_D
+pin U12 2 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U12 3 name PC2 unit 1 net /CS_E
+pin U12 3 type = bidirectional @ sch short-11_released_outputs.kicad_sch
+pin U12 4 name VSS unit 1 net GND
+pin U12 4 type = power_in @ sch short-11_released_outputs.kicad_sch
+sheet / name "" file short-11_released_outputs.kicad_sch uuid /
+source file short-11_released_outputs.kicad_sch
+source tool kicad
+source version 8.0
+symbol ADC_Test:SPI_ADC description "Analog to digital converter, SPI"
+symbol ADC_Test:SPI_ADC field Description "Analog to digital converter, SPI"
+symbol ADC_Test:SPI_ADC field Reference U
+symbol ADC_Test:SPI_ADC field Value SPI_ADC
+symbol ADC_Test:SPI_ADC hash 777848ed464915d6
+symbol ADC_Test:SPI_ADC pin 1 unit 1 body 1 name VDD type power_in style line
+symbol ADC_Test:SPI_ADC pin 2 unit 1 body 1 name ~{CS} type input style line
+symbol ADC_Test:SPI_ADC pin 3 unit 1 body 1 name GND type power_in style line
+symbol ADC_Test:SPI_ADC pin 4 unit 1 body 1 name MISO type output style line
+symbol ADC_Test:SPI_ADC units 1
+symbol Buffer_Test:Buffer_OE description "Buffer, tri-state output"
+symbol Buffer_Test:Buffer_OE field Description "Buffer, tri-state output"
+symbol Buffer_Test:Buffer_OE field Reference U
+symbol Buffer_Test:Buffer_OE field Value Buffer_OE
+symbol Buffer_Test:Buffer_OE hash 0a1b7d7a2e5a8f94
+symbol Buffer_Test:Buffer_OE pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Buffer_Test:Buffer_OE pin 2 unit 1 body 1 name ~{OE} type input style line
+symbol Buffer_Test:Buffer_OE pin 3 unit 1 body 1 name GND type power_in style line
+symbol Buffer_Test:Buffer_OE pin 4 unit 1 body 1 name Y type output style line
+symbol Buffer_Test:Buffer_OE units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Driver_LED:MAX7221xxG description "8-Digit LED Display Driver"
+symbol Driver_LED:MAX7221xxG field Description "8-Digit LED Display Driver"
+symbol Driver_LED:MAX7221xxG field Reference U
+symbol Driver_LED:MAX7221xxG field Value MAX7221xxG
+symbol Driver_LED:MAX7221xxG hash 53b65d83ca436792
+symbol Driver_LED:MAX7221xxG pin 1 unit 1 body 1 name V+ type power_in style line
+symbol Driver_LED:MAX7221xxG pin 2 unit 1 body 1 name ~{CS} type input style line
+symbol Driver_LED:MAX7221xxG pin 3 unit 1 body 1 name GND type power_in style line
+symbol Driver_LED:MAX7221xxG pin 4 unit 1 body 1 name DOUT type output style line
+symbol Driver_LED:MAX7221xxG units 1
+symbol MCU_Test:Controller_CS description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_CS field Description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_CS field Reference U
+symbol MCU_Test:Controller_CS field Value Controller_CS
+symbol MCU_Test:Controller_CS hash 855c83afe8fc4b21
+symbol MCU_Test:Controller_CS pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Test:Controller_CS pin 2 unit 1 body 1 name PC1 type bidirectional style line
+symbol MCU_Test:Controller_CS pin 3 unit 1 body 1 name PC2 type bidirectional style line
+symbol MCU_Test:Controller_CS pin 4 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Test:Controller_CS units 1
+symbol MCU_Test:Controller_IO description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_IO field Description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_IO field Reference U
+symbol MCU_Test:Controller_IO field Value Controller_IO
+symbol MCU_Test:Controller_IO hash bd8e6ab52f8c0a08
+symbol MCU_Test:Controller_IO pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Test:Controller_IO pin 2 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Test:Controller_IO pin 3 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Test:Controller_IO pin 4 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Test:Controller_IO pin 5 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Test:Controller_IO pin 6 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Test:Controller_IO pin 7 unit 1 body 1 name PA6 type bidirectional style line
+symbol MCU_Test:Controller_IO pin 8 unit 1 body 1 name PB4 type bidirectional style line
+symbol MCU_Test:Controller_IO pin 9 unit 1 body 1 name PB5 type bidirectional style line
+symbol MCU_Test:Controller_IO pin 10 unit 1 body 1 name PB6 type bidirectional style line
+symbol MCU_Test:Controller_IO pin 11 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Test:Controller_IO units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

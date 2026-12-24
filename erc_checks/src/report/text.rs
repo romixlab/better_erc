@@ -55,7 +55,12 @@ impl Finding {
 }
 
 /// A list of findings as `render` says
-pub(super) fn write_findings(out: &mut String, findings: &[Finding], st: &Styles, render: Render) {
+pub(super) fn write_findings<'a>(
+    out: &mut String,
+    findings: impl IntoIterator<Item = &'a Finding>,
+    st: &Styles,
+    render: Render,
+) {
     for l in list::lines(findings, render.merge) {
         write_lines(out, &l, st, render);
     }

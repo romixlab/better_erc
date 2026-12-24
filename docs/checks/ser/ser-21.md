@@ -14,7 +14,7 @@
 
 **Looks at.** USB-UART bridges by the names of their pins (USB data, TXD, RXD, RTS, DTR), what RTS and DTR reach through resistors and diodes, the UART of an MCU's ROM bootloader (part data), and the texts on the sheets.
 
-**What it catches.** A bridge whose RTS or DTR sets the reset of an MCU with no transistor or capacitor in between, and a bridge on the UART of an MCU's ROM bootloader with RTS and DTR both open and no text on the sheets that mentions them or the bootloader.
+**What it catches.** A bridge whose RTS or DTR sets the reset of an MCU with no transistor or capacitor in between, and a bridge on the UART of an MCU's ROM bootloader with RTS and DTR both open and no text on the sheets that mentions them or the bootloader. On linked boards the sheets of the bridge's own board count.
 
 **Why it matters.** With auto-programming the flashing tool resets the chip into its bootloader by itself; without it someone presses two buttons for every flash. Wired naively it bites: some terminal programs and the Linux serial driver assert RTS and DTR when a port opens, holding the MCU in reset, which is why Espressif's circuit uses two transistors so that both asserted together do not reset. And the ROM bootloader drives its own UART pins, which matters when they double as something else (PA9 of the STM32G0B1 is USART1_TX in its ROM bootloader).
 

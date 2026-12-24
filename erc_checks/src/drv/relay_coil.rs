@@ -1,4 +1,4 @@
-//! Which pins of a relay are its coils: by the pins' names, else by how the symbol draws them
+//! Which pins of a relay are its coils: by the part data, else by how the symbol draws them, else by the pins' names
 
 use crate::Ctx;
 use erc_model::geometry::{DrawnSymbol, Rect, Shape};
@@ -9,14 +9,21 @@ use std::collections::BTreeSet;
 /// The coil terminals of IEC 60947: `A1` and `A2`, `A3` of a coil with two windings on one common pin
 const TERMINALS: &[&str] = &["A1", "A2", "A3"];
 
-/// The coil pins of a relay, `None` when neither its pins' names nor its symbol tell them from the contacts
+/// The coil pins of a relay, `None` when neither the part data nor its symbol nor its pins' names tell them from the
+/// contacts
 pub(super) fn coil_pins(cx: &Ctx, relay: PartId) -> Option<BTreeSet<PinId>> {
-    let drawn = drawn_coil_numbers(cx, relay);
     let b = cx.board();
     let pins_where = |wanted: &dyn Fn(PinId) -> bool| -> BTreeSet<PinId> {
         let pins = b.part(relay).pins.iter().copied();
         pins.filter(|p| wanted(*p)).collect()
     };
+    let entry = cx.part_data().get(relay);
+    let coils = entry.map_or(&[][..], |entry| &entry.data.coils);
+    let by_data = pins_where(&|p| coils.iter().any(|c| c.pads.contains(&b.pin(p).number)));
+    if by_data.len() >= 2 {
+        return Some(by_data);
+    }
+    let drawn = drawn_coil_numbers(cx, relay);
     let by_drawing = pins_where(&|p| drawn.contains(&b.pin(p).number));
     if by_drawing.len() >= 2 {
         return Some(by_drawing);
@@ -38,12 +45,11 @@ fn drawn_coil_numbers(cx: &Ctx, relay: PartId) -> BTreeSet<String> {
     let Some(geometry) = &b.geometry else {
         return BTreeSet::new();
     };
-    let lib_id = &b.part(relay).lib_id;
+    let part = b.part(relay);
     geometry
-        .sheets
-        .iter()
+        .sheets_with(part)
         .flat_map(|s| &s.symbols)
-        .filter(|s| s.lib_id == *lib_id)
+        .filter(|s| s.lib_id == part.lib_id)
         .flat_map(coil_numbers)
         .collect()
 }

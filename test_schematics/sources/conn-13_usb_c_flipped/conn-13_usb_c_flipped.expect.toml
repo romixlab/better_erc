@@ -3,6 +3,7 @@
 [[finding]]
 check = "BOM-14"
 subjects = ["board adapter"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
@@ -15,6 +16,7 @@ subjects = ["part J1"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part P1"]
+linked_own = true
 
 [[finding]]
 check = "CONN-13"
@@ -27,6 +29,7 @@ subjects = ["net VBUS = adapter/VBUS"]
 [[finding]]
 check = "NAME-7"
 subjects = ["board adapter"]
+linked_own = true
 
 [[finding]]
 check = "NAME-7"
@@ -71,7 +74,9 @@ subjects = ["net /USB_DP", "pin R3.2"]
 [[finding]]
 check = "WIRE-1"
 subjects = ["net adapter/TP_DM", "pin adapter/R3.2"]
+linked_own = true
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net adapter/TP_DP", "pin adapter/R2.2"]
+linked_own = true

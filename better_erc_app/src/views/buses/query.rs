@@ -195,6 +195,7 @@ fn clashes(on: &Selection) -> BTreeMap<ItemRef, Clash> {
     let filter = FindingFilter {
         checks: ADDRESS_CHECKS.map(str::to_owned).to_vec(),
         waived: Waived::Show,
+        linked_own: true,
         ..FindingFilter::default()
     };
     let mut out: BTreeMap<ItemRef, Clash> = BTreeMap::new();

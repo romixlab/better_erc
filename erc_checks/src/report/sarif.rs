@@ -257,7 +257,8 @@ impl Report {
             }
         }
         let mut results = Vec::new();
-        for f in self.findings.iter().chain(&self.candidates) {
+        let all = self.findings.iter().chain(&self.candidates);
+        for f in all.filter(|f| render.linked || !f.linked_own) {
             let i = rule_index(&f.check, &mut rules);
             results.push(result(f, i, uri_base, main, render.related));
         }
@@ -272,6 +273,13 @@ impl Report {
                     text: format!("{} not run: needs {}: {}", n.check, n.need, n.hint),
                 },
             })
+            .chain(self.own_lines().map(|text| Notification {
+                descriptor: Descriptor {
+                    id: "linked-board".to_owned(),
+                },
+                level: "note",
+                message: Text { text },
+            }))
             .collect();
         Log {
             schema: SCHEMA,

@@ -121,15 +121,51 @@ fn planned(spec: &OpenSpec) -> Inputs {
         let named = settings.config.paths.values().flatten();
         files.extend(named.map(|p| dir.join(p)));
         for linked in settings.config.linked.values() {
+            let path = dir.join(&linked.path);
             match linked.kind {
-                LinkedKind::Project => dirs.push(dir.join(&linked.path)),
-                LinkedKind::Schematic => files.push(dir.join(&linked.path)),
+                LinkedKind::Project => dirs.push(path.clone()),
+                LinkedKind::Schematic => files.push(path.clone()),
             }
+            inputs.extend(&own_settings(&path));
         }
     }
     inputs.extend(&Inputs::read(
         files.iter().map(PathBuf::as_path),
         dirs.iter().map(PathBuf::as_path),
+    ));
+    inputs
+}
+
+/// What a linked board's own project brings besides the design (CFG-14): its project files, and the parts snapshot and
+/// the files they name
+fn own_settings(linked: &Path) -> Inputs {
+    let (dir, names) = if linked.is_dir() {
+        let names = DirFiles(linked.to_path_buf()).list().into_iter();
+        let own = names.filter(|n| n.ends_with(".berc.toml"));
+        let names = own.chain([FALLBACK_NAME.to_owned()]).collect();
+        (linked.to_path_buf(), names)
+    } else {
+        let main = linked.file_name().unwrap_or_default().to_string_lossy();
+        let dir = linked.parent().unwrap_or(Path::new("")).to_path_buf();
+        (dir, candidate_names(&main).to_vec())
+    };
+    let parts = dir.join(part_files::DIR);
+    let mut files = vec![dir.join(erc_parts::lock::FILE_NAME)];
+    files.extend(DirFiles(parts.clone()).list().iter().map(|f| parts.join(f)));
+    let mut inputs = Inputs::default();
+    for name in &names {
+        let file = dir.join(name);
+        inputs.extend(&Inputs::read([file.as_path()], []));
+        let Some(settings) = text(&file).and_then(|t| ProjectFile::parse(name, &t).ok()) else {
+            continue;
+        };
+        files.push(dir.join(settings.parts.lock_path()));
+        let named = settings.config.paths.values().flatten();
+        files.extend(named.map(|p| dir.join(p)));
+    }
+    inputs.extend(&Inputs::read(
+        files.iter().map(PathBuf::as_path),
+        [parts.as_path()],
     ));
     inputs
 }

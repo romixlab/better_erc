@@ -1,0 +1,107 @@
+board short-7_linked_parts
+label / local CC_CROSSED at 43.18,55.88 net /CC_CROSSED
+label / local CC_CROSSED at 43.18,58.42 net /CC_CROSSED
+label / local CC_ONE at 43.18,50.8 net /CC_ONE
+label / local CC_ONE at 43.18,53.34 net /CC_ONE
+label / local LINK at 43.18,48.26 net /LINK
+label / local LINK at 91.44,50.8 net /LINK
+label / local TWO_PINS at 43.18,43.18 net /TWO_PINS
+label / local TWO_PINS at 43.18,45.72 net /TWO_PINS
+label / power +3V3 at 43.18,40.64 net +3V3
+label / power +3V3 at 91.44,48.26 net +3V3
+label / power GND at 43.18,60.96 net GND
+label / power GND at 91.44,53.34 net GND
+net +3V3 class = Default @ sch short-7_linked_parts.kicad_sch note "effective net class"
+net +3V3 kind power
+net /CC_CROSSED class = Default @ sch short-7_linked_parts.kicad_sch note "effective net class"
+net /CC_CROSSED kind named
+net /CC_ONE class = Default @ sch short-7_linked_parts.kicad_sch note "effective net class"
+net /CC_ONE kind named
+net /LINK class = Default @ sch short-7_linked_parts.kicad_sch note "effective net class"
+net /LINK kind named
+net /TWO_PINS class = Default @ sch short-7_linked_parts.kicad_sch note "effective net class"
+net /TWO_PINS kind named
+net GND class = Default @ sch short-7_linked_parts.kicad_sch note "effective net class"
+net GND kind power
+part U1 field Value = STM32G0B1 @ sch short-7_linked_parts.kicad_sch
+part U1 flag dnp = no @ sch short-7_linked_parts.kicad_sch
+part U1 flag exclude_from_sim = no @ sch short-7_linked_parts.kicad_sch
+part U1 flag in_bom = yes @ sch short-7_linked_parts.kicad_sch
+part U1 flag on_board = yes @ sch short-7_linked_parts.kicad_sch
+part U1 lib MCU_Test:Controller_X sheet / symbol MCU_Test:Controller_X
+part U1 unit 1 sheet / uuid 50070002-0000-4000-8000-000000000001 line 56 at 50.8,50.8 rot 0
+part U1 value = text STM32G0B1 @ sch short-7_linked_parts.kicad_sch note "from the Value field"
+part U2 field Value = ICE40UP5K @ sch short-7_linked_parts.kicad_sch
+part U2 flag dnp = no @ sch short-7_linked_parts.kicad_sch
+part U2 flag exclude_from_sim = no @ sch short-7_linked_parts.kicad_sch
+part U2 flag in_bom = yes @ sch short-7_linked_parts.kicad_sch
+part U2 flag on_board = yes @ sch short-7_linked_parts.kicad_sch
+part U2 lib FPGA_Test:Fpga_Small sheet / symbol FPGA_Test:Fpga_Small
+part U2 unit 1 sheet / uuid 50070002-0000-4000-8000-000000000022 line 92 at 99.06,50.8 rot 0
+part U2 value = text ICE40UP5K @ sch short-7_linked_parts.kicad_sch note "from the Value field"
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch short-7_linked_parts.kicad_sch
+pin U1 2 name PA0 unit 1 net /TWO_PINS
+pin U1 2 type = bidirectional @ sch short-7_linked_parts.kicad_sch
+pin U1 3 name PA1 unit 1 net /TWO_PINS
+pin U1 3 type = bidirectional @ sch short-7_linked_parts.kicad_sch
+pin U1 4 name PA2 unit 1 net /LINK
+pin U1 4 type = bidirectional @ sch short-7_linked_parts.kicad_sch
+pin U1 5 name PA8/UCPD1_CC1 unit 1 net /CC_ONE
+pin U1 5 type = bidirectional @ sch short-7_linked_parts.kicad_sch
+pin U1 6 name PA9/UCPD1_DBCC1 unit 1 net /CC_ONE
+pin U1 6 type = bidirectional @ sch short-7_linked_parts.kicad_sch
+pin U1 7 name PB15/UCPD1_CC2 unit 1 net /CC_CROSSED
+pin U1 7 type = bidirectional @ sch short-7_linked_parts.kicad_sch
+pin U1 8 name PD1/UCPD2_DBCC1 unit 1 net /CC_CROSSED
+pin U1 8 type = bidirectional @ sch short-7_linked_parts.kicad_sch
+pin U1 9 name VSS unit 1 net GND
+pin U1 9 type = power_in @ sch short-7_linked_parts.kicad_sch
+pin U2 1 name VCCIO unit 1 net +3V3
+pin U2 1 type = power_in @ sch short-7_linked_parts.kicad_sch
+pin U2 2 name IOB_1 unit 1 net /LINK
+pin U2 2 type = bidirectional @ sch short-7_linked_parts.kicad_sch
+pin U2 3 name GND unit 1 net GND
+pin U2 3 type = power_in @ sch short-7_linked_parts.kicad_sch
+sheet / name "" file short-7_linked_parts.kicad_sch uuid /
+source file short-7_linked_parts.kicad_sch
+source tool kicad
+source version 8.0
+symbol FPGA_Test:Fpga_Small description "iCE40 UltraPlus FPGA"
+symbol FPGA_Test:Fpga_Small field Description "iCE40 UltraPlus FPGA"
+symbol FPGA_Test:Fpga_Small field Reference U
+symbol FPGA_Test:Fpga_Small field Value Fpga_Small
+symbol FPGA_Test:Fpga_Small hash 0316cdae28580de5
+symbol FPGA_Test:Fpga_Small pin 1 unit 1 body 1 name VCCIO type power_in style line
+symbol FPGA_Test:Fpga_Small pin 2 unit 1 body 1 name IOB_1 type bidirectional style line
+symbol FPGA_Test:Fpga_Small pin 3 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Test:Fpga_Small units 1
+symbol MCU_Test:Controller_X description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_X field Description "Arm Cortex-M0+ microcontroller"
+symbol MCU_Test:Controller_X field Reference U
+symbol MCU_Test:Controller_X field Value Controller_X
+symbol MCU_Test:Controller_X hash f0dabbaa44f91ad1
+symbol MCU_Test:Controller_X pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Test:Controller_X pin 2 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Test:Controller_X pin 3 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Test:Controller_X pin 4 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Test:Controller_X pin 5 unit 1 body 1 name PA8/UCPD1_CC1 type bidirectional style line
+symbol MCU_Test:Controller_X pin 6 unit 1 body 1 name PA9/UCPD1_DBCC1 type bidirectional style line
+symbol MCU_Test:Controller_X pin 7 unit 1 body 1 name PB15/UCPD1_CC2 type bidirectional style line
+symbol MCU_Test:Controller_X pin 8 unit 1 body 1 name PD1/UCPD2_DBCC1 type bidirectional style line
+symbol MCU_Test:Controller_X pin 9 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Test:Controller_X units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

@@ -142,7 +142,7 @@ berc check hw/board --set I2C-9.min_pull_up=1000 --set drawing.notes=../doc/note
 berc check [PROJECT] [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
                    [--baseline report.json] [--fail-on error|warning|suggestion] [--require NEED]
                    [--set NAME=VALUE] [--theme THEME.json] [--units mm|mil|in] [--no-related]
-                   [--no-merge]
+                   [--no-merge] [--linked]
 ```
 
 | Option | What it does |
@@ -160,5 +160,6 @@ berc check [PROJECT] [--variant V] [--only CAT,ID] [--format text|json|sarif|md]
 | `--units` | positions and lengths in messages in `mm` (default), `mil` or `in`; over the project file's `[report] units` |
 | `--no-related` | leave out the parts and nets a message names besides its subjects (the `related:` line); JSON always has them |
 | `--no-merge` | show every finding in full in text and Markdown; by default the findings of one check that say the same are one block |
+| `--linked` | list what the linked boards have [by themselves](part-internals.md#findings-a-linked-board-has-by-itself) too, not only its count per board; JSON always has it |
 
 In the better_erc repository, `just check` runs `berc check` on the test schematics against the committed `test_schematics/berc-baseline.json`, since they have findings on purpose, and `just check-baseline` rewrites it.

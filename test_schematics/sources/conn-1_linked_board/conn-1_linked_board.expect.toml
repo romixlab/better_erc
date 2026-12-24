@@ -15,10 +15,12 @@ subjects = ["part J2"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part P1"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part U1"]
+linked_own = true
 
 [[finding]]
 check = "CONN-1"

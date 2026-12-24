@@ -18,7 +18,7 @@ pub enum Waived {
     Only,
 }
 
-/// Which findings to show; the default shows all but the waived ones
+/// Which findings to show; the default shows all but the waived ones and those a linked board has by itself
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct FindingFilter {
@@ -29,6 +29,8 @@ pub struct FindingFilter {
     /// Of these confidences; empty: every one. The candidates of judgement checks are among the findings.
     pub confidences: Vec<Confidence>,
     pub waived: Waived,
+    /// Also those that a linked board has by itself (CFG-14), which only show without it when `item` asks for them
+    pub linked_own: bool,
     /// Only those about this item or, for a part, one of its pins; a board: those on it
     pub item: Option<ItemRef>,
     /// Text in the message, the check's id or title or an item's name, whatever the case
@@ -89,6 +91,8 @@ pub struct FindingRow {
     /// A few characters that name it in this run (`k3f`)
     pub short_id: String,
     pub waived: bool,
+    /// A linked board has it by itself, whatever it is linked to ([`Finding::linked_own`])
+    pub linked_own: bool,
     /// Against the run's baseline, when it had one
     pub baseline: Option<BaselineState>,
 }
@@ -306,6 +310,7 @@ impl Selected {
             fingerprint: f.fingerprint.clone(),
             short_id: f.short_id.clone(),
             waived: f.waived(),
+            linked_own: f.linked_own,
             baseline: f.baseline,
         }
     }
@@ -324,7 +329,8 @@ impl FindingFilter {
             Waived::Show => true,
             Waived::Only => f.waived(),
         };
-        check && severity && confidence && waived
+        let own = !f.linked_own || self.linked_own || self.item.is_some();
+        check && severity && confidence && waived && own
     }
 }
 

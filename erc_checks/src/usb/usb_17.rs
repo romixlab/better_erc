@@ -158,7 +158,10 @@ fn meant(cx: &Ctx, connector: PartId) -> Option<Meant> {
             parts: Vec::new(),
             source: Some(Provenance::ProjectFile {
                 file: cx.config().file.clone().unwrap_or_default(),
-                key: format!("connectors.{reference}.usb_role"),
+                key: format!(
+                    "connectors.{}.usb_role",
+                    crate::project_file::nets::toml_key(reference)
+                ),
             }),
         });
     }

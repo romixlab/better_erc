@@ -21,6 +21,6 @@ Any combination can be looked at. Every rail that is off names the switches that
 
 A detached board leaves the system: its parts, supplies and pull-ups are gone, the connector to it is open, and the boards linked through it go too.
 
-The checks run in the listed states: Off, All on, and each `[states.NAME]` of the project file. A finding names the states it holds in. SEQ-10 names the switches that no listed state changes.
+The checks run in the listed states: Off, All on, and each `[states.NAME]` of the project file. A finding names the states it holds in. WIRE and TEST checks judge the product with every board attached, so a detached board adds none. SEQ-10 names the switches that no listed state changes.
 
 `berc states` lists the switches and states and writes the project file. `berc check` and `berc calc` take `--state` with a name or switches.

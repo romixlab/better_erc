@@ -74,23 +74,23 @@ subjects = ["net /GATE3", "part Q3"]
 
 [[finding]]
 check = "DRV-9"
-subjects = ["net /COIL1", "part K1"]
+subjects = ["part K1"]
 
 [[finding]]
 check = "DRV-9"
-subjects = ["net /COIL2", "part K2"]
+subjects = ["part K2"]
 
 [[finding]]
 check = "DRV-9"
-subjects = ["net /COIL5", "part K3"]
+subjects = ["part K3"]
 
 [[finding]]
 check = "DRV-9"
-subjects = ["net /COIL6", "part K4"]
+subjects = ["part K4"]
 
 [[finding]]
 check = "DRV-9"
-subjects = ["net /COIL7", "part K5"]
+subjects = ["part K5"]
 
 [[finding]]
 check = "IO-11"

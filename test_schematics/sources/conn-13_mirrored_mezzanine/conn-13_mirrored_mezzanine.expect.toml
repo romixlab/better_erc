@@ -11,10 +11,12 @@ subjects = ["board conn-13_mirrored_mezzanine"]
 [[finding]]
 check = "BOM-14"
 subjects = ["board fan"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
 subjects = ["board mezz"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
@@ -23,10 +25,12 @@ subjects = ["part J1", "part J2"]
 [[finding]]
 check = "BOM-14"
 subjects = ["part P1"]
+linked_own = true
 
 [[finding]]
 check = "BOM-14"
 subjects = ["part P1"]
+linked_own = true
 
 [[finding]]
 check = "CONN-13"
@@ -60,6 +64,7 @@ cause = "IO-16"
 [[finding]]
 check = "NAME-7"
 subjects = ["board fan"]
+linked_own = true
 
 [[finding]]
 check = "SHORT-1"
@@ -100,11 +105,14 @@ cause = "DBG-18"
 [[finding]]
 check = "WIRE-1"
 subjects = ["net mezz/INT_S", "pin mezz/R3.2"]
+linked_own = true
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net mezz/SCL_S", "pin mezz/R2.2"]
+linked_own = true
 
 [[finding]]
 check = "WIRE-1"
 subjects = ["net mezz/SDA_S", "pin mezz/R1.2"]
+linked_own = true

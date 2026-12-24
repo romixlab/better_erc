@@ -205,7 +205,7 @@ fn none_left(ui: &mut Ui, findings: &Findings) -> bool {
             1 => "1 finding is hidden.".to_owned(),
             count => format!("{count} findings are hidden."),
         };
-        let help = "Shows every finding, also the waived ones";
+        let help = "Shows every finding, also the waived ones and those of the linked boards by themselves";
         let shown = EmptyState::new("No finding matches the filters")
             .text(hidden)
             .action(EmptyAction::new(CLEAR, "Clear the filters", help))

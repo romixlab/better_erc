@@ -6,7 +6,7 @@ use erc_analysis::power::{
     DeclaredRole, GroundKind, NameRole, NetDecl, NetSource, RailKind, read_name,
 };
 use erc_analysis::power_tree::Span;
-use erc_model::{Board, Fact, NetId, Provenance};
+use erc_model::{Board, Fact, NetId};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::str::FromStr;
@@ -255,9 +255,9 @@ impl NetSource for ProjectNets<'_> {
         // A joined net of linked boards takes what the project states about its first member (NET-13)
         let name = erc_model::system::primary_name(&board.net(net).name);
         let facts = self.config.nets.get(name)?;
-        let source = |key: &str| Provenance::ProjectFile {
-            file: self.config.file.clone().unwrap_or_default(),
-            key: format!("nets.{}.{key}", toml_key(name)),
+        let source = |key: &str| {
+            let key = format!("nets.{}.{key}", toml_key(name));
+            self.config.source(&key)
         };
         let read = read_name(name, false).role;
         let named = match read {

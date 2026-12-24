@@ -1,0 +1,87 @@
+board lib-15_coupler_pads
+fp U1 lib Fixture:SO-4 value OPTO_PLAIN side front at 100,100 rot 0 mount smd
+fp U1 text F.Fab OPTO_PLAIN at 100,100 size 1
+fp U1 text F.SilkS U1 at 100,100 size 1
+fp U2 lib Fixture:SO-8 value OPTO_PLAIN side front at 120,100 rot 0 mount smd
+fp U2 text F.Fab OPTO_PLAIN at 120,100 size 1
+fp U2 text F.SilkS U2 at 120,100 size 1
+layout file lib-15_coupler_pads.kicad_pcb
+net unconnected-(U1-A-Pad2) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"
+net unconnected-(U1-A-Pad2) kind unconnected
+net unconnected-(U1-EN-Pad7) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"
+net unconnected-(U1-EN-Pad7) kind unconnected
+net unconnected-(U1-K-Pad3) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"
+net unconnected-(U1-K-Pad3) kind unconnected
+net unconnected-(U1-VO-Pad6) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"
+net unconnected-(U1-VO-Pad6) kind unconnected
+net unconnected-(U2-A-Pad2) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"
+net unconnected-(U2-A-Pad2) kind unconnected
+net unconnected-(U2-EN-Pad7) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"
+net unconnected-(U2-EN-Pad7) kind unconnected
+net unconnected-(U2-K-Pad3) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"
+net unconnected-(U2-K-Pad3) kind unconnected
+net unconnected-(U2-VO-Pad6) class = Default @ sch lib-15_coupler_pads.kicad_sch note "effective net class"
+net unconnected-(U2-VO-Pad6) kind unconnected
+pad U1 2 kind smd shape rect at 97.3,100 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U1 3 kind smd shape rect at 97.3,101.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U1 6 kind smd shape rect at 102.7,101.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U1 7 kind smd shape rect at 102.7,100 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 1 kind smd shape rect at 117.3,100 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 2 kind smd shape rect at 117.3,101.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 3 kind smd shape rect at 117.3,102.54 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 4 kind smd shape rect at 117.3,103.81 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 5 kind smd shape rect at 122.7,103.81 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 6 kind smd shape rect at 122.7,102.54 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 7 kind smd shape rect at 122.7,101.27 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 8 kind smd shape rect at 122.7,100 rot 0 size 1.5,0.6 layers F.Cu,F.Paste,F.Mask
+part U1 field Description = "High speed optocoupler" @ sch lib-15_coupler_pads.kicad_sch
+part U1 field Footprint = Fixture:SO-4 @ sch lib-15_coupler_pads.kicad_sch
+part U1 field Value = OPTO_PLAIN @ sch lib-15_coupler_pads.kicad_sch
+part U1 flag dnp = no @ sch lib-15_coupler_pads.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lib-15_coupler_pads.kicad_sch
+part U1 flag in_bom = yes @ sch lib-15_coupler_pads.kicad_sch
+part U1 flag on_board = yes @ sch lib-15_coupler_pads.kicad_sch
+part U1 lib Isolator:OPTO_PLAIN sheet / symbol Isolator:OPTO_PLAIN
+part U1 unit 1 sheet / uuid 57162100-0000-4000-8000-000000000000 line 19 at 60,60 rot 0
+part U1 value = text OPTO_PLAIN @ sch lib-15_coupler_pads.kicad_sch note "from the Value field"
+part U2 field Description = "High speed optocoupler" @ sch lib-15_coupler_pads.kicad_sch
+part U2 field Footprint = Fixture:SO-8 @ sch lib-15_coupler_pads.kicad_sch
+part U2 field Value = OPTO_PLAIN @ sch lib-15_coupler_pads.kicad_sch
+part U2 flag dnp = no @ sch lib-15_coupler_pads.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lib-15_coupler_pads.kicad_sch
+part U2 flag in_bom = yes @ sch lib-15_coupler_pads.kicad_sch
+part U2 flag on_board = yes @ sch lib-15_coupler_pads.kicad_sch
+part U2 lib Isolator:OPTO_PLAIN sheet / symbol Isolator:OPTO_PLAIN
+part U2 unit 1 sheet / uuid 57162105-0000-4000-8000-000000000000 line 31 at 120,60 rot 0
+part U2 value = text OPTO_PLAIN @ sch lib-15_coupler_pads.kicad_sch note "from the Value field"
+pin U1 2 name A unit 1 net unconnected-(U1-A-Pad2)
+pin U1 2 type = passive @ sch lib-15_coupler_pads.kicad_sch
+pin U1 3 name K unit 1 net unconnected-(U1-K-Pad3)
+pin U1 3 type = passive @ sch lib-15_coupler_pads.kicad_sch
+pin U1 6 name VO unit 1 net unconnected-(U1-VO-Pad6)
+pin U1 6 type = passive @ sch lib-15_coupler_pads.kicad_sch
+pin U1 7 name EN unit 1 net unconnected-(U1-EN-Pad7)
+pin U1 7 type = passive @ sch lib-15_coupler_pads.kicad_sch
+pin U2 2 name A unit 1 net unconnected-(U2-A-Pad2)
+pin U2 2 type = passive @ sch lib-15_coupler_pads.kicad_sch
+pin U2 3 name K unit 1 net unconnected-(U2-K-Pad3)
+pin U2 3 type = passive @ sch lib-15_coupler_pads.kicad_sch
+pin U2 6 name VO unit 1 net unconnected-(U2-VO-Pad6)
+pin U2 6 type = passive @ sch lib-15_coupler_pads.kicad_sch
+pin U2 7 name EN unit 1 net unconnected-(U2-EN-Pad7)
+pin U2 7 type = passive @ sch lib-15_coupler_pads.kicad_sch
+sheet / name "" file lib-15_coupler_pads.kicad_sch uuid /
+source file lib-15_coupler_pads.kicad_pcb
+source file lib-15_coupler_pads.kicad_sch
+source tool kicad
+source version 8.0
+symbol Isolator:OPTO_PLAIN description "High speed optocoupler"
+symbol Isolator:OPTO_PLAIN field Description "High speed optocoupler"
+symbol Isolator:OPTO_PLAIN field Reference U
+symbol Isolator:OPTO_PLAIN field Value OPTO_PLAIN
+symbol Isolator:OPTO_PLAIN hash b4f8b3181c4446a8
+symbol Isolator:OPTO_PLAIN pin 2 unit 1 body 1 name A type passive style line
+symbol Isolator:OPTO_PLAIN pin 3 unit 1 body 1 name K type passive style line
+symbol Isolator:OPTO_PLAIN pin 6 unit 1 body 1 name VO type passive style line
+symbol Isolator:OPTO_PLAIN pin 7 unit 1 body 1 name EN type passive style line
+symbol Isolator:OPTO_PLAIN units 1

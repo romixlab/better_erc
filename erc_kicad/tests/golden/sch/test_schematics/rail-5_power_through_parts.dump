@@ -1,0 +1,826 @@
+board rail-5_power_through_parts
+label / local +VBUS_A at 99.06,177.8 net /+VBUS_A
+label / local +VBUS_A at 137.16,180.34 net /+VBUS_A
+label / local +VBUS_A at 182.88,179.07 net /+VBUS_A
+label / local +VBUS_B at 22.86,210.82 net /+VBUS_B
+label / local +VBUS_B at 68.58,209.55 net /+VBUS_B
+label / local +VBUS_B at 213.36,177.8 net /+VBUS_B
+label / local +VCOMH_A at 106.68,118.11 net /+VCOMH_A
+label / local +VCOMH_A at 213.36,93.98 net /+VCOMH_A
+label / local +VCOMH_B at 175.26,119.38 net /+VCOMH_B
+label / local +VCOMH_B at 220.98,118.11 net /+VCOMH_B
+label / local +VCORE_PHY at 137.16,91.44 net /+VCORE_PHY
+label / local +VCORE_PHY at 182.88,87.63 net /+VCORE_PHY
+label / local +VINT_B at 106.68,209.55 net /+VINT_B
+label / local +VINT_B at 213.36,185.42 net /+VINT_B
+label / local +VOFF at 60.96,53.34 net /+VOFF
+label / local +VPANEL_A at 144.78,118.11 net /+VPANEL_A
+label / local +VPANEL_A at 213.36,96.52 net /+VPANEL_A
+label / local +VPANEL_B at 30.48,148.59 net /+VPANEL_B
+label / local +VPANEL_B at 175.26,121.92 net /+VPANEL_B
+label / local +VPORT_A at 99.06,147.32 net /+VPORT_A
+label / local +VPORT_A at 137.16,149.86 net /+VPORT_A
+label / local +VPORT_A at 182.88,148.59 net /+VPORT_A
+label / local +VPORT_B at 22.86,180.34 net /+VPORT_B
+label / local +VPORT_B at 60.96,180.34 net /+VPORT_B
+label / local +VPORT_B at 213.36,147.32 net /+VPORT_B
+label / local +VREF_A at 30.48,57.15 net /+VREF_A
+label / local +VREF_A at 175.26,30.48 net /+VREF_A
+label / local +VREF_A at 213.36,27.94 net /+VREF_A
+label / local +VREF_B at 60.96,60.96 net /+VREF_B
+label / local +VREF_B at 99.06,58.42 net /+VREF_B
+label / local +VREF_B at 144.78,57.15 net /+VREF_B
+label / local +VREF_C at 30.48,87.63 net /+VREF_C
+label / local +VREF_C at 175.26,60.96 net /+VREF_C
+label / local +VREF_C at 213.36,58.42 net /+VREF_C
+label / local +VTHROW at 60.96,88.9 net /+VTHROW
+label / local +VTHROW at 106.68,87.63 net /+VTHROW
+label / local +VTHROW at 175.26,58.42 net /+VTHROW
+label / local -VPORT_A at 99.06,152.4 net /-VPORT_A
+label / local -VPORT_A at 137.16,152.4 net /-VPORT_A
+label / local -VPORT_A at 182.88,156.21 net /-VPORT_A
+label / local -VPORT_B at 22.86,182.88 net /-VPORT_B
+label / local -VPORT_B at 60.96,182.88 net /-VPORT_B
+label / local -VPORT_B at 213.36,152.4 net /-VPORT_B
+label / local AC1 at 60.96,149.86 net /AC1
+label / local AC1 at 99.06,149.86 net /AC1
+label / local AC2 at 60.96,152.4 net /AC2
+label / local AC2 at 99.06,154.94 net /AC2
+label / local AC3 at 213.36,149.86 net /AC3
+label / local AC4 at 213.36,154.94 net /AC4
+label / local PUMP1N at 30.48,125.73 net /PUMP1N
+label / local PUMP1N at 213.36,88.9 net /PUMP1N
+label / local PUMP1P at 30.48,118.11 net /PUMP1P
+label / local PUMP1P at 213.36,86.36 net /PUMP1P
+label / local PUMP2N at 68.58,125.73 net /PUMP2N
+label / local PUMP2N at 213.36,81.28 net /PUMP2N
+label / local PUMP2P at 68.58,118.11 net /PUMP2P
+label / local PUMP2P at 213.36,83.82 net /PUMP2P
+label / power +3V3 at 60.96,33.02 net +3V3
+label / power +3V3 at 60.96,63.5 net +3V3
+label / power +3V3 at 99.06,182.88 net +3V3
+label / power +3V3 at 137.16,88.9 net +3V3
+label / power +3V3 at 144.78,26.67 net +3V3
+label / power +3V3 at 175.26,22.86 net +3V3
+label / power +3V3 at 175.26,27.94 net +3V3
+label / power +3V3 at 175.26,33.02 net +3V3
+label / power +3V3 at 175.26,53.34 net +3V3
+label / power +3V3 at 175.26,63.5 net +3V3
+label / power +3V3 at 175.26,116.84 net +3V3
+label / power +3V3 at 213.36,91.44 net +3V3
+label / power +3V3 at 213.36,182.88 net +3V3
+label / power +12V at 22.86,27.94 net +12V
+label / power +12V at 60.96,27.94 net +12V
+label / power +12V at 99.06,185.42 net +12V
+label / power +12V at 106.68,26.67 net +12V
+label / power GND at 22.86,30.48 net GND
+label / power GND at 22.86,213.36 net GND
+label / power GND at 30.48,64.77 net GND
+label / power GND at 30.48,95.25 net GND
+label / power GND at 30.48,156.21 net GND
+label / power GND at 60.96,30.48 net GND
+label / power GND at 60.96,55.88 net GND
+label / power GND at 60.96,66.04 net GND
+label / power GND at 60.96,91.44 net GND
+label / power GND at 68.58,217.17 net GND
+label / power GND at 99.06,60.96 net GND
+label / power GND at 99.06,180.34 net GND
+label / power GND at 106.68,34.29 net GND
+label / power GND at 106.68,95.25 net GND
+label / power GND at 106.68,125.73 net GND
+label / power GND at 106.68,217.17 net GND
+label / power GND at 137.16,93.98 net GND
+label / power GND at 137.16,182.88 net GND
+label / power GND at 144.78,34.29 net GND
+label / power GND at 144.78,64.77 net GND
+label / power GND at 144.78,125.73 net GND
+label / power GND at 175.26,25.4 net GND
+label / power GND at 175.26,35.56 net GND
+label / power GND at 175.26,55.88 net GND
+label / power GND at 175.26,66.04 net GND
+label / power GND at 175.26,124.46 net GND
+label / power GND at 182.88,95.25 net GND
+label / power GND at 182.88,186.69 net GND
+label / power GND at 213.36,30.48 net GND
+label / power GND at 213.36,60.96 net GND
+label / power GND at 213.36,99.06 net GND
+label / power GND at 213.36,180.34 net GND
+label / power GND at 220.98,125.73 net GND
+nc / at 60.96,58.42 pin U4 3
+net +3V3 class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net +3V3 kind power
+net +12V class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net +12V kind power
+net /+VBUS_A class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VBUS_A kind named
+net /+VBUS_B class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VBUS_B kind named
+net /+VCOMH_A class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VCOMH_A kind named
+net /+VCOMH_B class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VCOMH_B kind named
+net /+VCORE_PHY class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VCORE_PHY kind named
+net /+VINT_B class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VINT_B kind named
+net /+VOFF class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VOFF kind named
+net /+VPANEL_A class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VPANEL_A kind named
+net /+VPANEL_B class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VPANEL_B kind named
+net /+VPORT_A class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VPORT_A kind named
+net /+VPORT_B class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VPORT_B kind named
+net /+VREF_A class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VREF_A kind named
+net /+VREF_B class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VREF_B kind named
+net /+VREF_C class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VREF_C kind named
+net /+VTHROW class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /+VTHROW kind named
+net /-VPORT_A class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /-VPORT_A kind named
+net /-VPORT_B class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /-VPORT_B kind named
+net /AC1 class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /AC1 kind named
+net /AC2 class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /AC2 kind named
+net /AC3 class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /AC3 kind named
+net /AC4 class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /AC4 kind named
+net /PUMP1N class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /PUMP1N kind named
+net /PUMP1P class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /PUMP1P kind named
+net /PUMP2N class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /PUMP2N kind named
+net /PUMP2P class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net /PUMP2P kind named
+net GND class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U4-NC-Pad3) class = Default @ sch rail-5_power_through_parts.kicad_sch note "effective net class"
+net unconnected-(U4-NC-Pad3) kind unconnected
+part C1 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C1 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C1 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C1 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C1 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000014 line 227 at 106.68,30.48 rot 0
+part C1 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C2 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C2 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C2 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C2 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C2 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-00000000001b line 249 at 144.78,30.48 rot 0
+part C2 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C3 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C3 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C3 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C3 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C3 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-00000000003a line 335 at 30.48,60.96 rot 0
+part C3 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C4 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C4 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C4 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C4 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C4 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C4 lib Device:C sheet / symbol Device:C
+part C4 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000056 line 403 at 144.78,60.96 rot 0
+part C4 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C5 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C5 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C5 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C5 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C5 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000073 line 477 at 30.48,91.44 rot 0
+part C5 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C6 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C6 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C6 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C6 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C6 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-00000000007f line 509 at 106.68,91.44 rot 0
+part C6 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C7 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C7 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C7 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C7 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C7 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C7 lib Device:C sheet / symbol Device:C
+part C7 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-00000000008e line 549 at 182.88,91.44 rot 0
+part C7 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C8 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C8 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C8 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C8 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C8 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C8 lib Device:C sheet / symbol Device:C
+part C8 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000a7 line 599 at 30.48,121.92 rot 0
+part C8 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C9 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C9 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C9 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C9 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C9 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C9 lib Device:C sheet / symbol Device:C
+part C9 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000ac line 609 at 68.58,121.92 rot 0
+part C9 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C10 field Value = 4u7 @ sch rail-5_power_through_parts.kicad_sch
+part C10 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C10 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C10 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C10 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C10 lib Device:C sheet / symbol Device:C
+part C10 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000b1 line 619 at 106.68,121.92 rot 0
+part C10 value = text 4u7 @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C11 field Value = 4u7 @ sch rail-5_power_through_parts.kicad_sch
+part C11 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C11 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C11 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C11 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C11 lib Device:C sheet / symbol Device:C
+part C11 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000b7 line 635 at 144.78,121.92 rot 0
+part C11 value = text 4u7 @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C12 field Value = 4u7 @ sch rail-5_power_through_parts.kicad_sch
+part C12 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C12 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C12 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C12 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C12 lib Device:C sheet / symbol Device:C
+part C12 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000c8 line 677 at 220.98,121.92 rot 0
+part C12 value = text 4u7 @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C13 field Value = 4u7 @ sch rail-5_power_through_parts.kicad_sch
+part C13 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C13 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C13 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C13 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C13 lib Device:C sheet / symbol Device:C
+part C13 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000ce line 693 at 30.48,152.4 rot 0
+part C13 value = text 4u7 @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C14 field Value = 100n @ sch rail-5_power_through_parts.kicad_sch
+part C14 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C14 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C14 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C14 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C14 lib Device:C sheet / symbol Device:C
+part C14 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000e7 line 743 at 182.88,152.4 rot 0
+part C14 value = text 100n @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C15 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C15 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C15 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C15 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C15 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C15 lib Device:C sheet / symbol Device:C
+part C15 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000111 line 835 at 182.88,182.88 rot 0
+part C15 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C16 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C16 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C16 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C16 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C16 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C16 lib Device:C sheet / symbol Device:C
+part C16 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000128 line 893 at 68.58,213.36 rot 0
+part C16 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part C17 field Value = 1u @ sch rail-5_power_through_parts.kicad_sch
+part C17 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part C17 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part C17 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part C17 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part C17 lib Device:C sheet / symbol Device:C
+part C17 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-00000000012e line 909 at 106.68,213.36 rot 0
+part C17 value = text 1u @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part D1 field Value = Bridge @ sch rail-5_power_through_parts.kicad_sch
+part D1 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part D1 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part D1 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part D1 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part D1 lib Diode_Bridge:D_Bridge_Test sheet / symbol Diode_Bridge:D_Bridge_Test
+part D1 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000db line 719 at 106.68,152.4 rot 0
+part D1 value = text Bridge @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part D2 field Value = Bridge @ sch rail-5_power_through_parts.kicad_sch
+part D2 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part D2 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part D2 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part D2 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part D2 lib Diode_Bridge:D_Bridge_Test sheet / symbol Diode_Bridge:D_Bridge_Test
+part D2 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000ee line 753 at 220.98,152.4 rot 0
+part D2 value = text Bridge @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part J1 field Value = "12 V in" @ sch rail-5_power_through_parts.kicad_sch
+part J1 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part J1 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part J1 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part J1 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000003 line 175 at 30.48,30.48 rot 0
+part J1 value = qty 12 V @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part J2 field Value = "AC in" @ sch rail-5_power_through_parts.kicad_sch
+part J2 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part J2 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part J2 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part J2 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000d4 line 709 at 68.58,152.4 rot 0
+part J2 value = text "AC in" @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U1 field Value = AMS1117-3.3 @ sch rail-5_power_through_parts.kicad_sch
+part U1 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U1 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U1 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U1 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U1 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
+part U1 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-00000000000b line 197 at 68.58,30.48 rot 0
+part U1 value = text AMS1117-3.3 @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U2 field Value = SPDT @ sch rail-5_power_through_parts.kicad_sch
+part U2 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U2 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U2 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U2 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U2 lib Analog_Switch:SPDT_Test sheet / symbol Analog_Switch:SPDT_Test
+part U2 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000026 line 271 at 182.88,30.48 rot 0
+part U2 value = text SPDT @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U3 field Value = IC @ sch rail-5_power_through_parts.kicad_sch
+part U3 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U3 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U3 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U3 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U3 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U3 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000034 line 319 at 220.98,30.48 rot 0
+part U3 value = text IC @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U4 field Value = SPDT @ sch rail-5_power_through_parts.kicad_sch
+part U4 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U4 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U4 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U4 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U4 lib Analog_Switch:SPDT_Test sheet / symbol Analog_Switch:SPDT_Test
+part U4 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000044 line 351 at 68.58,60.96 rot 0
+part U4 value = text SPDT @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U5 field Value = IC @ sch rail-5_power_through_parts.kicad_sch
+part U5 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U5 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U5 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U5 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U5 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U5 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000050 line 387 at 106.68,60.96 rot 0
+part U5 value = text IC @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U6 field Value = SPDT @ sch rail-5_power_through_parts.kicad_sch
+part U6 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U6 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U6 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U6 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U6 lib Analog_Switch:SPDT_Test sheet / symbol Analog_Switch:SPDT_Test
+part U6 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000060 line 419 at 182.88,60.96 rot 0
+part U6 value = text SPDT @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U7 field Value = IC @ sch rail-5_power_through_parts.kicad_sch
+part U7 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U7 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U7 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U7 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U7 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U7 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-00000000006d line 461 at 220.98,60.96 rot 0
+part U7 value = text IC @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U8 field Value = IC @ sch rail-5_power_through_parts.kicad_sch
+part U8 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U8 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U8 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U8 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U8 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U8 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000079 line 493 at 68.58,91.44 rot 0
+part U8 value = text IC @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U9 field Value = PHY @ sch rail-5_power_through_parts.kicad_sch
+part U9 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U9 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U9 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U9 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U9 lib Test:PHY_Test sheet / symbol Test:PHY_Test
+part U9 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000086 line 525 at 144.78,91.44 rot 0
+part U9 value = text PHY @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U10 field Value = OLED @ sch rail-5_power_through_parts.kicad_sch
+part U10 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U10 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U10 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U10 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U10 lib Test:OLED_Test sheet / symbol Test:OLED_Test
+part U10 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-00000000009a line 565 at 220.98,91.44 rot 0
+part U10 value = text OLED @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U11 field Value = OLED @ sch rail-5_power_through_parts.kicad_sch
+part U11 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U11 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U11 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U11 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U11 lib Test:OLED_Ext_Test sheet / symbol Test:OLED_Ext_Test
+part U11 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000bf line 651 at 182.88,121.92 rot 0
+part U11 value = text OLED @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U12 field Value = PD @ sch rail-5_power_through_parts.kicad_sch
+part U12 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U12 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U12 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U12 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U12 lib Test:PD_Test sheet / symbol Test:PD_Test
+part U12 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000e2 line 733 at 144.78,152.4 rot 0
+part U12 value = text PD @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U13 field Value = PD @ sch rail-5_power_through_parts.kicad_sch
+part U13 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U13 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U13 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U13 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U13 lib Test:PD_Test sheet / symbol Test:PD_Test
+part U13 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000f5 line 767 at 30.48,182.88 rot 0
+part U13 value = text PD @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U14 field Value = PD @ sch rail-5_power_through_parts.kicad_sch
+part U14 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U14 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U14 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U14 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U14 lib Test:PD_Test sheet / symbol Test:PD_Test
+part U14 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-0000000000fa line 777 at 68.58,182.88 rot 0
+part U14 value = text PD @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U15 field Value = Switch @ sch rail-5_power_through_parts.kicad_sch
+part U15 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U15 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U15 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U15 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U15 lib Power_Management:Switch_Test sheet / symbol Power_Management:Switch_Test
+part U15 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000101 line 787 at 106.68,182.88 rot 0
+part U15 value = text Switch @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U16 field Value = IC @ sch rail-5_power_through_parts.kicad_sch
+part U16 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U16 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U16 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U16 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U16 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U16 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-00000000010b line 819 at 144.78,182.88 rot 0
+part U16 value = text IC @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U17 field Value = Switch @ sch rail-5_power_through_parts.kicad_sch
+part U17 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U17 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U17 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U17 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U17 lib Power_Management:Switch_Test sheet / symbol Power_Management:Switch_Test
+part U17 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000119 line 851 at 220.98,182.88 rot 0
+part U17 value = text Switch @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+part U18 field Value = IC @ sch rail-5_power_through_parts.kicad_sch
+part U18 flag dnp = no @ sch rail-5_power_through_parts.kicad_sch
+part U18 flag exclude_from_sim = no @ sch rail-5_power_through_parts.kicad_sch
+part U18 flag in_bom = yes @ sch rail-5_power_through_parts.kicad_sch
+part U18 flag on_board = yes @ sch rail-5_power_through_parts.kicad_sch
+part U18 lib Test:IC_Test sheet / symbol Test:IC_Test
+part U18 unit 1 sheet / uuid 5e00d1d1-0000-4000-8000-000000000122 line 877 at 30.48,213.36 rot 0
+part U18 value = text IC @ sch rail-5_power_through_parts.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +12V
+pin C1 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C2 1 name "" unit 1 net +3V3
+pin C2 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C3 1 name "" unit 1 net /+VREF_A
+pin C3 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C4 1 name "" unit 1 net /+VREF_B
+pin C4 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C4 2 name "" unit 1 net GND
+pin C4 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C5 1 name "" unit 1 net /+VREF_C
+pin C5 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C6 1 name "" unit 1 net /+VTHROW
+pin C6 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C7 1 name "" unit 1 net /+VCORE_PHY
+pin C7 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C7 2 name "" unit 1 net GND
+pin C7 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C8 1 name "" unit 1 net /PUMP1P
+pin C8 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C8 2 name "" unit 1 net /PUMP1N
+pin C8 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C9 1 name "" unit 1 net /PUMP2P
+pin C9 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C9 2 name "" unit 1 net /PUMP2N
+pin C9 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C10 1 name "" unit 1 net /+VCOMH_A
+pin C10 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C10 2 name "" unit 1 net GND
+pin C10 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C11 1 name "" unit 1 net /+VPANEL_A
+pin C11 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C11 2 name "" unit 1 net GND
+pin C11 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C12 1 name "" unit 1 net /+VCOMH_B
+pin C12 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C12 2 name "" unit 1 net GND
+pin C12 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C13 1 name "" unit 1 net /+VPANEL_B
+pin C13 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C13 2 name "" unit 1 net GND
+pin C13 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C14 1 name "" unit 1 net /+VPORT_A
+pin C14 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C14 2 name "" unit 1 net /-VPORT_A
+pin C14 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C15 1 name "" unit 1 net /+VBUS_A
+pin C15 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C15 2 name "" unit 1 net GND
+pin C15 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C16 1 name "" unit 1 net /+VBUS_B
+pin C16 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C16 2 name "" unit 1 net GND
+pin C16 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C17 1 name "" unit 1 net /+VINT_B
+pin C17 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin C17 2 name "" unit 1 net GND
+pin C17 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin D1 1 name + unit 1 net /+VPORT_A
+pin D1 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin D1 2 name "" unit 1 net /AC1
+pin D1 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin D1 3 name - unit 1 net /-VPORT_A
+pin D1 3 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin D1 4 name "" unit 1 net /AC2
+pin D1 4 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin D2 1 name + unit 1 net /+VPORT_B
+pin D2 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin D2 2 name "" unit 1 net /AC3
+pin D2 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin D2 3 name - unit 1 net /-VPORT_B
+pin D2 3 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin D2 4 name "" unit 1 net /AC4
+pin D2 4 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +12V
+pin J1 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /AC1
+pin J2 1 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /AC2
+pin J2 2 type = passive @ sch rail-5_power_through_parts.kicad_sch
+pin U1 1 name VIN unit 1 net +12V
+pin U1 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U1 3 name VOUT unit 1 net +3V3
+pin U1 3 type = power_out @ sch rail-5_power_through_parts.kicad_sch
+pin U2 1 name NO unit 1 net +3V3
+pin U2 1 type = power_out @ sch rail-5_power_through_parts.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U2 3 name NC unit 1 net +3V3
+pin U2 3 type = power_out @ sch rail-5_power_through_parts.kicad_sch
+pin U2 4 name COM unit 1 net /+VREF_A
+pin U2 4 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U2 5 name VCC unit 1 net +3V3
+pin U2 5 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U2 6 name IN unit 1 net GND
+pin U2 6 type = input @ sch rail-5_power_through_parts.kicad_sch
+pin U3 1 name VCC unit 1 net /+VREF_A
+pin U3 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U4 1 name NO unit 1 net /+VOFF
+pin U4 1 type = power_out @ sch rail-5_power_through_parts.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U4 3 name NC unit 1 nc net unconnected-(U4-NC-Pad3)
+pin U4 3 type = power_out @ sch rail-5_power_through_parts.kicad_sch
+pin U4 4 name COM unit 1 net /+VREF_B
+pin U4 4 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U4 5 name VCC unit 1 net +3V3
+pin U4 5 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U4 6 name IN unit 1 net GND
+pin U4 6 type = input @ sch rail-5_power_through_parts.kicad_sch
+pin U5 1 name VCC unit 1 net /+VREF_B
+pin U5 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U6 1 name NO unit 1 net +3V3
+pin U6 1 type = power_out @ sch rail-5_power_through_parts.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U6 3 name NC unit 1 net /+VTHROW
+pin U6 3 type = power_out @ sch rail-5_power_through_parts.kicad_sch
+pin U6 4 name COM unit 1 net /+VREF_C
+pin U6 4 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U6 5 name VCC unit 1 net +3V3
+pin U6 5 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U6 6 name IN unit 1 net GND
+pin U6 6 type = input @ sch rail-5_power_through_parts.kicad_sch
+pin U7 1 name VCC unit 1 net /+VREF_C
+pin U7 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U7 2 name GND unit 1 net GND
+pin U7 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U8 1 name VCC unit 1 net /+VTHROW
+pin U8 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U8 2 name GND unit 1 net GND
+pin U8 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U9 1 name VDDIO unit 1 net +3V3
+pin U9 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U9 2 name VDDCR unit 1 net /+VCORE_PHY
+pin U9 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U9 3 name GND unit 1 net GND
+pin U9 3 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U10 1 name C2N unit 1 net /PUMP2N
+pin U10 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U10 2 name C2P unit 1 net /PUMP2P
+pin U10 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U10 3 name C1P unit 1 net /PUMP1P
+pin U10 3 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U10 4 name C1N unit 1 net /PUMP1N
+pin U10 4 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U10 5 name VBAT unit 1 net +3V3
+pin U10 5 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U10 6 name VCOMH unit 1 net /+VCOMH_A
+pin U10 6 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U10 7 name VCC unit 1 net /+VPANEL_A
+pin U10 7 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U10 8 name GND unit 1 net GND
+pin U10 8 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U11 1 name VBAT unit 1 net +3V3
+pin U11 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U11 2 name VCOMH unit 1 net /+VCOMH_B
+pin U11 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U11 3 name VCC unit 1 net /+VPANEL_B
+pin U11 3 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U11 4 name GND unit 1 net GND
+pin U11 4 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U12 1 name VPORTP unit 1 net /+VPORT_A
+pin U12 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U12 2 name VPORTN unit 1 net /-VPORT_A
+pin U12 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U13 1 name VPORTP unit 1 net /+VPORT_B
+pin U13 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U13 2 name VPORTN unit 1 net /-VPORT_B
+pin U13 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U14 1 name VPORTP unit 1 net /+VPORT_B
+pin U14 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U14 2 name VPORTN unit 1 net /-VPORT_B
+pin U14 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U15 1 name VBUS unit 1 net /+VBUS_A
+pin U15 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U15 2 name GND unit 1 net GND
+pin U15 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U15 3 name EN unit 1 net +3V3
+pin U15 3 type = input @ sch rail-5_power_through_parts.kicad_sch
+pin U15 4 name VINT unit 1 net +12V
+pin U15 4 type = power_out @ sch rail-5_power_through_parts.kicad_sch
+pin U16 1 name VCC unit 1 net /+VBUS_A
+pin U16 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U16 2 name GND unit 1 net GND
+pin U16 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U17 1 name VBUS unit 1 net /+VBUS_B
+pin U17 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U17 2 name GND unit 1 net GND
+pin U17 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U17 3 name EN unit 1 net +3V3
+pin U17 3 type = input @ sch rail-5_power_through_parts.kicad_sch
+pin U17 4 name VINT unit 1 net /+VINT_B
+pin U17 4 type = power_out @ sch rail-5_power_through_parts.kicad_sch
+pin U18 1 name VCC unit 1 net /+VBUS_B
+pin U18 1 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+pin U18 2 name GND unit 1 net GND
+pin U18 2 type = power_in @ sch rail-5_power_through_parts.kicad_sch
+sheet / name "" file rail-5_power_through_parts.kicad_sch uuid /
+source file rail-5_power_through_parts.kicad_sch
+source tool kicad
+source version 8.0
+symbol Analog_Switch:SPDT_Test description "SPDT analog switch, test symbol"
+symbol Analog_Switch:SPDT_Test field Description "SPDT analog switch, test symbol"
+symbol Analog_Switch:SPDT_Test field Reference U
+symbol Analog_Switch:SPDT_Test field Value SPDT_Test
+symbol Analog_Switch:SPDT_Test hash 657a6c77953c233b
+symbol Analog_Switch:SPDT_Test pin 1 unit 1 body 1 name NO type power_out style line
+symbol Analog_Switch:SPDT_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Analog_Switch:SPDT_Test pin 3 unit 1 body 1 name NC type power_out style line
+symbol Analog_Switch:SPDT_Test pin 4 unit 1 body 1 name COM type power_in style line
+symbol Analog_Switch:SPDT_Test pin 5 unit 1 body 1 name VCC type power_in style line
+symbol Analog_Switch:SPDT_Test pin 6 unit 1 body 1 name IN type input style line
+symbol Analog_Switch:SPDT_Test units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ed260e46fd0fd1bb
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Diode_Bridge:D_Bridge_Test description "Diode bridge rectifier, test symbol"
+symbol Diode_Bridge:D_Bridge_Test field Description "Diode bridge rectifier, test symbol"
+symbol Diode_Bridge:D_Bridge_Test field Reference D
+symbol Diode_Bridge:D_Bridge_Test field Value D_Bridge_Test
+symbol Diode_Bridge:D_Bridge_Test hash 12c9f0f22d9bc971
+symbol Diode_Bridge:D_Bridge_Test pin 1 unit 1 body 1 name + type passive style line
+symbol Diode_Bridge:D_Bridge_Test pin 2 unit 1 body 1 name "" type passive style line
+symbol Diode_Bridge:D_Bridge_Test pin 3 unit 1 body 1 name - type passive style line
+symbol Diode_Bridge:D_Bridge_Test pin 4 unit 1 body 1 name "" type passive style line
+symbol Diode_Bridge:D_Bridge_Test units 1
+symbol Power_Management:Switch_Test description "Bidirectional switch with reverse blocking, test symbol, latch-off"
+symbol Power_Management:Switch_Test field Description "Bidirectional switch with reverse blocking, test symbol, latch-off"
+symbol Power_Management:Switch_Test field Reference U
+symbol Power_Management:Switch_Test field Value Switch_Test
+symbol Power_Management:Switch_Test hash 3c5f1a81643a7f84
+symbol Power_Management:Switch_Test pin 1 unit 1 body 1 name VBUS type power_in style line
+symbol Power_Management:Switch_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Power_Management:Switch_Test pin 3 unit 1 body 1 name EN type input style line
+symbol Power_Management:Switch_Test pin 4 unit 1 body 1 name VINT type power_out style line
+symbol Power_Management:Switch_Test units 1
+symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
+symbol Regulator_Linear:LDO_Test field Reference U
+symbol Regulator_Linear:LDO_Test field Value LDO_Test
+symbol Regulator_Linear:LDO_Test hash 21c208fd1fffd030
+symbol Regulator_Linear:LDO_Test pin 1 unit 1 body 1 name VIN type power_in style line
+symbol Regulator_Linear:LDO_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Regulator_Linear:LDO_Test pin 3 unit 1 body 1 name VOUT type power_out style line
+symbol Regulator_Linear:LDO_Test units 1
+symbol Test:IC_Test description "Integrated circuit, test symbol"
+symbol Test:IC_Test field Description "Integrated circuit, test symbol"
+symbol Test:IC_Test field Reference U
+symbol Test:IC_Test field Value IC_Test
+symbol Test:IC_Test hash 2676b83f8fa45a19
+symbol Test:IC_Test pin 1 unit 1 body 1 name VCC type power_in style line
+symbol Test:IC_Test pin 2 unit 1 body 1 name GND type power_in style line
+symbol Test:IC_Test units 1
+symbol Test:OLED_Ext_Test description "Display controller with an external panel supply, test symbol"
+symbol Test:OLED_Ext_Test field Description "Display controller with an external panel supply, test symbol"
+symbol Test:OLED_Ext_Test field Reference U
+symbol Test:OLED_Ext_Test field Value OLED_Ext_Test
+symbol Test:OLED_Ext_Test hash 2ff64f4c55ef9c14
+symbol Test:OLED_Ext_Test pin 1 unit 1 body 1 name VBAT type power_in style line
+symbol Test:OLED_Ext_Test pin 2 unit 1 body 1 name VCOMH type power_in style line
+symbol Test:OLED_Ext_Test pin 3 unit 1 body 1 name VCC type power_in style line
+symbol Test:OLED_Ext_Test pin 4 unit 1 body 1 name GND type power_in style line
+symbol Test:OLED_Ext_Test units 1
+symbol Test:OLED_Test description "Display controller with a charge pump, test symbol"
+symbol Test:OLED_Test field Description "Display controller with a charge pump, test symbol"
+symbol Test:OLED_Test field Reference U
+symbol Test:OLED_Test field Value OLED_Test
+symbol Test:OLED_Test hash d8dbd8a3a13cfadb
+symbol Test:OLED_Test pin 1 unit 1 body 1 name C2N type power_in style line
+symbol Test:OLED_Test pin 2 unit 1 body 1 name C2P type power_in style line
+symbol Test:OLED_Test pin 3 unit 1 body 1 name C1P type power_in style line
+symbol Test:OLED_Test pin 4 unit 1 body 1 name C1N type power_in style line
+symbol Test:OLED_Test pin 5 unit 1 body 1 name VBAT type power_in style line
+symbol Test:OLED_Test pin 6 unit 1 body 1 name VCOMH type power_in style line
+symbol Test:OLED_Test pin 7 unit 1 body 1 name VCC type power_in style line
+symbol Test:OLED_Test pin 8 unit 1 body 1 name GND type power_in style line
+symbol Test:OLED_Test units 1
+symbol Test:PD_Test description "Powered device controller, test symbol"
+symbol Test:PD_Test field Description "Powered device controller, test symbol"
+symbol Test:PD_Test field Reference U
+symbol Test:PD_Test field Value PD_Test
+symbol Test:PD_Test hash 9b6144380d41084e
+symbol Test:PD_Test pin 1 unit 1 body 1 name VPORTP type power_in style line
+symbol Test:PD_Test pin 2 unit 1 body 1 name VPORTN type power_in style line
+symbol Test:PD_Test units 1
+symbol Test:PHY_Test description "Ethernet transceiver with an internal core regulator, test symbol"
+symbol Test:PHY_Test field Description "Ethernet transceiver with an internal core regulator, test symbol"
+symbol Test:PHY_Test field Reference U
+symbol Test:PHY_Test field Value PHY_Test
+symbol Test:PHY_Test hash 68d8bc6bde9166d9
+symbol Test:PHY_Test pin 1 unit 1 body 1 name VDDIO type power_in style line
+symbol Test:PHY_Test pin 2 unit 1 body 1 name VDDCR type power_in style line
+symbol Test:PHY_Test pin 3 unit 1 body 1 name GND type power_in style line
+symbol Test:PHY_Test units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

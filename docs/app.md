@@ -39,6 +39,10 @@ One mistake often causes several findings. The Findings page shows such a conseq
 
 Similar findings are one entry that names every part and net concerned. A click on one of them selects that finding.
 
+### Findings of linked boards
+
+What a linked board has [by itself](part-internals.md#findings-a-linked-board-has-by-itself) is not in the list and not in its counts. When there is any, the toolbar has "Linked boards" with their number, which shows them beside the others. The Findings panel names each board with what it has. The other filters work on them as on any finding.
+
 ### Groups of nets and controllers
 
 The group of nets with one pin counts pins over all linked boards. It has the pins that are left open and the nets that go nowhere. The unnamed nets are those that no label and no power symbol names.

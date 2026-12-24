@@ -179,7 +179,10 @@ pub(super) fn unfitted(cx: &Ctx, [high, low]: &[BTreeSet<NetId>; 2]) -> Vec<Part
 /// The project's statement of the place as a finding's fact: its name, value and source
 pub(super) fn stated(cx: &Ctx, place: Place) -> (String, bool, Provenance) {
     let reference = &cx.board().part(place.connector).designator;
-    let key = format!("connectors.{reference}.bus_end");
+    let key = format!(
+        "connectors.{}.bus_end",
+        crate::project_file::nets::toml_key(reference)
+    );
     let file = cx.config().file.clone().unwrap_or_default();
     (
         format!("{reference} ends the bus"),
