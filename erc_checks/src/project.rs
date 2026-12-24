@@ -973,7 +973,11 @@ pub fn design_of(path: &Path) -> PathBuf {
 }
 
 /// The design file of a directory
-pub(crate) fn pick_main(registry: &Registry, dir: &Path) -> Result<String, CheckError> {
+///
+/// # Errors
+///
+/// The directory holds no design, or several that are equally likely.
+pub fn pick_main(registry: &Registry, dir: &Path) -> Result<String, CheckError> {
     let candidates = registry.scan(&DirFiles(dir.to_path_buf()));
     let projects: Vec<&str> = candidates
         .iter()

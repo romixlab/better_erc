@@ -79,7 +79,7 @@ fn help_lists_each_command_with_its_about() {
         ("part", "A part's value, MPNs, footprint and rails"),
         ("calc", "What the circuits do in figures"),
         ("states", "The states of a product and its switches"),
-        ("diff", "Compare two designs"),
+        ("diff", "Compare two revisions of a design, or two designs"),
         ("checks", "The check catalogue"),
         ("fp", "Footprint review: the review hash of a footprint"),
         (

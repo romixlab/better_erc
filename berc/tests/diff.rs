@@ -1,7 +1,8 @@
 //! `berc diff --pnp`: two PnP files (the old `ecad_compare` test), a board against the PnP files kicad-cli 10.0.7
 //! exported from it (`tests/fixtures/pnp`: from the page origin and from the aux origin at 100, 50), tolerances,
 //! JSON and the exit codes. `berc diff --nets`: the synthetic Smart PDF of `erc_import` against a WireList of the
-//! same board written by hand (`tests/fixtures/smart_pdf_wirelist.net`), as Altium would name its nets
+//! same board written by hand (`tests/fixtures/smart_pdf_wirelist.net`), as Altium would name its nets. Two revisions of
+//! a design in a git repository of the test, and two saved reports
 
 use serde_json::Value;
 use std::path::{Path, PathBuf};
@@ -136,7 +137,10 @@ fn text_and_errors() {
     assert_eq!(out.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&out.stderr).contains("no placements"));
     let out = berc(&["diff", &a, &b]);
-    assert_eq!(out.status.code(), Some(2), "--pnp is the only mode so far");
+    assert_eq!(out.status.code(), Some(2), "placements alone have no nets");
+    let out = berc(&["diff", "--pnp", "--format", "md", &a, &b]);
+    assert_eq!(out.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("no Markdown"));
 }
 
 fn smart_pdf() -> String {
@@ -219,8 +223,6 @@ fn nets_that_differ() {
     let out = berc(&["diff", "--nets", &smart_pdf(), &pnp]);
     assert_eq!(out.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&out.stderr).contains("no nets"));
-    let out = berc(&["diff", &smart_pdf(), &smart_pdf()]);
-    assert_eq!(out.status.code(), Some(2), "--pnp or --nets");
 }
 
 /// A PnP file written with `--exclude-dnp` (no R5, which is dnp) and one without the exclude_from_bom parts (no J1)
@@ -285,4 +287,115 @@ fn board_against_filtered_pnp_exports() {
     let v = json(&out);
     assert_eq!(v["a"]["excluded"]["from_bom"], 1);
     assert_eq!(v["a"]["excluded"]["dnp"], 0);
+}
+
+fn git(dir: &Path, args: &[&str]) {
+    let out = Command::new("git")
+        .args(["-c", "user.name=Test", "-c", "user.email=test@example.com"])
+        .args(["-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false"])
+        .args(args)
+        .current_dir(dir)
+        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .output()
+        .unwrap();
+    let why = String::from_utf8_lossy(&out.stderr);
+    assert!(out.status.success(), "git {args:?}: {why}");
+}
+
+/// A design in git: `v1` as drawn, `v2` with U4 named U14, and the file on disk as in `v2`
+fn repository(test: &str) -> String {
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(test);
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+    std::fs::create_dir_all(&dir).unwrap();
+    git(&dir, &["init", "--quiet"]);
+    let source = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../test_schematics/sources/rail-1_unpowered_pins.kicad_sch");
+    let text = std::fs::read_to_string(source).unwrap();
+    let renamed = text.replace("\"U4\"", "\"U14\"");
+    assert_ne!(renamed, text);
+    let main = dir.join("board.kicad_sch");
+    for (tag, text) in [("v1", text), ("v2", renamed)] {
+        std::fs::write(&main, text).unwrap();
+        git(&dir, &["add", "board.kicad_sch"]);
+        git(&dir, &["commit", "--quiet", "-m", tag]);
+        git(&dir, &["tag", tag]);
+    }
+    main.to_str().unwrap().to_owned()
+}
+
+fn output(out: &Output) -> (Option<i32>, String, String) {
+    let text = |bytes: &[u8]| String::from_utf8(bytes.to_vec()).unwrap();
+    (out.status.code(), text(&out.stdout), text(&out.stderr))
+}
+
+#[test]
+fn a_design_against_a_revision_and_two_revisions() {
+    let main = repository("diff_revisions");
+    let (code, text, err) = output(&berc(&["diff", &main, "v1", "--parts"]));
+    assert_eq!(code, Some(1), "{err}");
+    assert!(text.contains("Parts: 1 new, 1 gone\n"), "{text}");
+    assert!(!text.contains("Nets:"), "{text}");
+    assert!(!text.contains("Findings:"), "{text}");
+
+    // Nothing changed since the second one
+    let (code, text, err) = output(&berc(&["diff", &main, "v2"]));
+    assert_eq!(code, Some(0), "{text}{err}");
+    for section in ["Findings: ", "Nets: ", "Parts: ", "BOM lines: "] {
+        assert!(text.contains(section), "{text}");
+    }
+
+    let (code, text, _) = output(&berc(&["diff", &main, "v1", "v2", "--format", "md"]));
+    assert_eq!(code, Some(1));
+    assert!(text.starts_with("## Changes from `v1` to `v2`"), "{text}");
+    let out = berc(&["diff", &main, "v2", "v1", "--parts", "--format", "json"]);
+    let v = json(&out);
+    assert_eq!((&v["old"], &v["new"]), (&"v2".into(), &"v1".into()));
+}
+
+#[test]
+fn what_is_no_revision_is_refused() {
+    let main = repository("diff_refused");
+    let (code, text, err) = output(&berc(&["diff", &main, "v9"]));
+    assert_eq!((code, text.as_str()), (Some(2), ""));
+    assert!(
+        err.contains("v9") && err.contains("no file or directory"),
+        "{err}"
+    );
+    let ran = Path::new(&main).with_file_name("ran");
+    let option = format!("--output={}", ran.display());
+    let (code, _, err) = output(&berc(&["diff", &main, "--", &option]));
+    assert_eq!(code, Some(2), "{err}");
+    assert!(!ran.exists());
+}
+
+#[test]
+fn two_saved_reports_compare_by_their_findings() {
+    let main = repository("diff_reports");
+    let dir = Path::new(&main).parent().unwrap();
+    let save = |name: &str| -> String {
+        let out = berc(&["check", &main, "--format", "json"]);
+        assert!(!json(&out)["findings"].as_array().unwrap().is_empty());
+        let path = dir.join(name);
+        std::fs::write(&path, &out.stdout).unwrap();
+        path.to_str().unwrap().to_owned()
+    };
+    let new = save("new.json");
+    git(dir, &["checkout", "--quiet", "v1", "--", "board.kicad_sch"]);
+    let old = save("old.json");
+
+    let (code, text, err) = output(&berc(&["diff", "--findings", &old, &new]));
+    assert_eq!(code, Some(1), "{err}");
+    assert!(text.contains("U14"), "{text}");
+    let same = berc(&["diff", "--findings", &new, &new]);
+    assert_eq!(same.status.code(), Some(0));
+    // The rest needs the designs
+    for args in [
+        ["diff", "--nets", &old, &new],
+        ["diff", "--findings", &old, &main],
+    ] {
+        assert_eq!(berc(&args).status.code(), Some(2), "{args:?}");
+    }
 }

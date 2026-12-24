@@ -1,29 +1,42 @@
 //! The Compare page (VIEW-50): the open design against another revision of it.
 
 use crate::support::{app, copy, options, schematic, settle, wrong_icons};
+use better_erc::Severity;
 use better_erc::diff::revision::Revision;
 use better_erc::workspace::Scope;
 use better_erc_app::BetterErcApp;
 use better_erc_app::pages::Page;
 use better_erc_app::session::{Query, Request, Session};
-use better_erc_app::views::{CompareFilter, CompareQuery, CompareView};
+use better_erc_app::views::{
+    CompareFilter, CompareFindingsQuery, CompareQuery, CompareView, FindingRows, RowChange,
+};
 use egui::{Key, Modifiers};
 use egui_kittest::kittest::{NodeT, Queryable};
 use egui_kittest::{Harness, Node};
 use std::collections::BTreeSet;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use ve_app::Layout;
 
 type App = Harness<'static, BetterErcApp>;
 
 const DESIGN: &str = "i2c-11_device_off_on_live_bus";
+/// A board with another linked to it, `sensor`, which has the pull-ups of the bus
+const LINKED: &str = "i2c-1_pull_ups_on_linked_board/i2c-1_pull_ups_on_linked_board";
 const FIELD: &str = "Revision to compare with";
 
 /// The names of the rows between [`DESIGN`] and what [`changed`] makes of it, by hand: the label at R4 has another
-/// name, so its pin leaves `/B_SDA` for a net of its own; R2 has another value, so it leaves one BOM line for another
-const NETS: [&str; 2] = ["/B_SDA", "/C_SDA"];
+/// name, so its pin moves from `/B_SDA` to a net of its own; R2 has another value, so it leaves one BOM line for another
+const NETS: [&str; 1] = ["/C_SDA"];
 const PARTS: [&str; 1] = ["R2"];
 const BOM: [&str; 2] = ["4.7k", "10k"];
+const CHANGES: usize = NETS.len() + PARTS.len() + BOM.len();
+/// Accepts a finding of [`DESIGN`]
+const WAIVER: &str = r#"[[waiver]]
+fingerprint = "I2C-11:net +3V3_SENS|net /A_SCL|net /A_SDA"
+who = "Jane Doe"
+date = 2026-11-01
+reason = "Only on the first samples"
+"#;
 
 fn view() -> Layout {
     Layout::tabs_of(vec![Box::<CompareView>::default()])
@@ -32,8 +45,7 @@ fn view() -> Layout {
 /// A copy of the design with one label and one value changed
 fn changed(scratch: &str) -> PathBuf {
     let path = copy(DESIGN, scratch, "");
-    let mut text = std::fs::read_to_string(&path).unwrap();
-    for (from, to) in [
+    let edits = [
         (
             r#"(label "B_SDA" (at 203.2 125.73 0)"#,
             r#"(label "C_SDA" (at 203.2 125.73 0)"#,
@@ -42,11 +54,27 @@ fn changed(scratch: &str) -> PathBuf {
             r#"(property "Value" "4.7k" (at 102.35 122.92 0)"#,
             r#"(property "Value" "10k" (at 102.35 122.92 0)"#,
         ),
-    ] {
+    ];
+    edit(&path, &edits);
+    path
+}
+
+/// Replaces texts of a file that are there once
+fn edit(path: &Path, edits: &[(&str, &str)]) {
+    let mut text = std::fs::read_to_string(path).unwrap();
+    for (from, to) in edits {
         assert_eq!(text.matches(from).count(), 1, "{from}");
         text = text.replace(from, to);
     }
-    std::fs::write(&path, text).unwrap();
+    std::fs::write(path, text).unwrap();
+}
+
+/// A copy of [`LINKED`] where a pull-up of the linked board has another value
+fn sensor_changed(scratch: &str) -> PathBuf {
+    let path = copy(LINKED, scratch, "");
+    let value = |value: &str| format!(r#"(property "Value" "{value}" (at 127 30 0)"#);
+    let sensor = path.with_file_name("boards").join("sensor.kicad_sch");
+    edit(&sensor, &[(&value("4k7"), &value("10k"))]);
     path
 }
 
@@ -68,6 +96,24 @@ fn compared(scratch: &str) -> App {
     h
 }
 
+/// The findings that the project in front has new and not any more since `old`, asked without the page
+fn findings_since(h: &App, old: Revision) -> FindingRows {
+    let session = session(h);
+    let selection = session.workspace().select(&session.focus().scope);
+    CompareFindingsQuery { old }
+        .run(&selection)
+        .unwrap()
+        .unwrap()
+}
+
+/// How many rows the page has for [`changed`]
+fn total(h: &App) -> usize {
+    CHANGES
+        + findings_since(h, Revision::Path(schematic(DESIGN)))
+            .rows
+            .len()
+}
+
 /// The Compare page with its panel
 fn page(path: PathBuf) -> App {
     let mut options = options(vec![path], view);
@@ -86,6 +132,19 @@ fn click_group(h: &mut App, label: &str) {
         .get_all_by_label(label)
         .find(|node| (node.rect().left() - left).abs() < 0.5);
     group.expect("a group of the panel").click();
+    settle(h);
+}
+
+fn click_at(h: &mut App, at: egui::Pos2) {
+    h.event(egui::Event::PointerMoved(at));
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
     settle(h);
 }
 
@@ -129,24 +188,28 @@ fn older(h: &App) -> Option<Revision> {
 fn the_changes_show_by_kind_with_their_counts() {
     let mut h = compared("compare-kinds");
     assert_eq!(wrong_icons(&mut h), BTreeSet::new());
-    assert_eq!(shown(&h).len(), 5);
-    for head in ["Fold Nets: 2", "Fold Parts: 1", "Fold BOM lines: 2"] {
+    assert_eq!(shown(&h).len(), CHANGES);
+    for head in ["Fold Nets: 1", "Fold Parts: 1", "Fold BOM lines: 2"] {
         h.get_by_label(head);
     }
-    h.get_by_label("5 of 5");
-    // The pin that left its net is what it had before, and what the new net has now
-    assert_eq!(h.query_all_by_label("R4.2").count(), 2);
+    let total = total(&h);
+    h.get_by_label(&format!("Fold Findings: {}", total - CHANGES));
+    h.get_by_label(&format!("{total} of {total}"));
+    // The pin that went to another net is one change, not one of each net
+    h.get_by_label("moved");
+    h.get_by_label("1 pin: R4.2, /C_SDA is new");
+    h.get_by_label("/B_SDA");
     h.get_by_label("Value: 4.7k");
     h.get_by_label("Value: 10k");
     h.get_by_label("4 → 3 parts");
     h.snapshot("compare");
 
-    h.get_by_label("Fold Nets: 2").click();
+    h.get_by_label("Fold Nets: 1").click();
     settle(&mut h);
     assert_eq!(shown(&h), ["R2", "4.7k", "10k"]);
-    h.get_by_label("Show Nets: 2").click();
+    h.get_by_label("Show Nets: 1").click();
     settle(&mut h);
-    assert_eq!(shown(&h).len(), 5);
+    assert_eq!(shown(&h).len(), CHANGES);
 }
 
 #[test]
@@ -175,6 +238,7 @@ fn a_group_of_the_panel_filters_the_page_and_a_second_click_does_not() {
     let mut h = page(changed("compare-panel"));
     compare_with(&mut h, Revision::Path(schematic(DESIGN)));
     h.snapshot("compare_panel");
+    let total = total(&h);
     let groups = [
         ("Nets", NETS.as_slice()),
         ("Parts", PARTS.as_slice()),
@@ -184,9 +248,9 @@ fn a_group_of_the_panel_filters_the_page_and_a_second_click_does_not() {
         click_group(&mut h, group);
         assert_eq!(shown(&h), rows, "{group}");
         h.get_by_label(&format!("Clear the page's filter: {group}"));
-        h.get_by_label(&format!("{} of 5", rows.len()));
+        h.get_by_label(&format!("{} of {total}", rows.len()));
         click_group(&mut h, group);
-        assert_eq!(shown(&h).len(), 5, "{group}");
+        assert_eq!(shown(&h).len(), CHANGES, "{group}");
     }
 }
 
@@ -218,22 +282,13 @@ fn a_filter_that_leaves_nothing_can_be_cleared() {
         fields.next().unwrap().rect().center()
     };
     let at = field(&h);
-    h.event(egui::Event::PointerMoved(at));
-    for pressed in [true, false] {
-        h.event(egui::Event::PointerButton {
-            pos: at,
-            button: egui::PointerButton::Primary,
-            pressed,
-            modifiers: Modifiers::NONE,
-        });
-    }
-    h.run();
+    click_at(&mut h, at);
     h.event(egui::Event::Text("no such text".to_owned()));
     settle(&mut h);
     h.get_by_label("No change matches the filters");
     h.get_by_label("Clear the filters").click();
     settle(&mut h);
-    assert_eq!(shown(&h).len(), 5);
+    assert_eq!(shown(&h).len(), CHANGES);
 }
 
 #[test]
@@ -287,7 +342,7 @@ fn a_whole_path_in_the_field_is_another_design() {
     let old = schematic(DESIGN);
     type_revision(&mut h, old.to_str().unwrap());
     assert_eq!(older(&h), Some(Revision::Path(old)));
-    assert_eq!(shown(&h).len(), 5);
+    assert_eq!(shown(&h).len(), CHANGES);
     h.get_by_label(&format!("Stop comparing with {DESIGN}.kicad_sch"))
         .click();
     settle(&mut h);
@@ -318,7 +373,10 @@ fn read_again_notices_that_the_older_file_changed() {
     h.run_steps(2);
     settle(&mut h);
     assert!(!is_there(&h, &nothing));
-    assert_eq!(shown(&h).len(), 5);
+    // The pin goes the other way here, to the net that the open design has
+    assert!(name_cell(&h, "/B_SDA").is_some());
+    h.get_by_label("1 pin: R4.2, /C_SDA is gone");
+    assert_eq!(shown(&h), ["R2", "4.7k", "10k"]);
 }
 
 #[test]
@@ -338,12 +396,12 @@ fn each_project_keeps_its_own_revision() {
     };
     to(&mut h, 0);
     compare_with(&mut h, Revision::Path(schematic(DESIGN)));
-    assert_eq!(shown(&h).len(), 5);
+    assert_eq!(shown(&h).len(), CHANGES);
     to(&mut h, 1);
     assert_eq!(older(&h), None);
     h.get_by_label(&format!("Compare {} with another revision", names[1]));
     to(&mut h, 0);
-    assert_eq!(shown(&h).len(), 5);
+    assert_eq!(shown(&h).len(), CHANGES);
 }
 
 #[test]
@@ -353,6 +411,176 @@ fn all_projects_at_once_ask_for_one() {
     settle(&mut h);
     h.get_by_label("Choose one project");
     assert!(h.get_by_label(FIELD).accesskit_node().is_disabled());
+}
+
+#[test]
+fn new_findings_come_first_and_by_severity() {
+    let h = compared("compare-findings");
+    let old = Revision::Path(schematic(DESIGN));
+    let found = findings_since(&h, old.clone());
+    let place = |change, check: &str| {
+        let mut rows = found.rows.iter();
+        rows.position(|row| (row.change, row.name.as_str()) == (change, check))
+    };
+    // By hand: the bus lost the pull-up of one line, and the new label stands alone
+    let bus = place(RowChange::Added, "I2C-1").unwrap();
+    let label = place(RowChange::Added, "WIRE-1").unwrap();
+    assert_eq!(found.rows[bus].severity, Some(Severity::Error));
+    assert_eq!(found.rows[label].severity, Some(Severity::Warning));
+    assert_eq!(found.rows[label].before, Vec::<String>::new());
+    assert!(found.rows[label].now[0].contains("/C_SDA"));
+    let order = found.rows.iter().map(|row| (row.change, row.severity));
+    assert!(order.is_sorted(), "{:?}", found.rows);
+
+    // The other way round the same findings are gone
+    let mut back = app(options(vec![schematic(DESIGN)], view));
+    let newer = Revision::Path(changed("compare-findings-newer"));
+    compare_with(&mut back, newer.clone());
+    let back = findings_since(&back, newer);
+    let messages = |found: &FindingRows, of: RowChange| -> BTreeSet<String> {
+        let rows = found.rows.iter().filter(|row| row.change == of);
+        rows.flat_map(|row| row.before.iter().chain(&row.now).cloned())
+            .collect()
+    };
+    for (one, other) in [
+        (RowChange::Added, RowChange::Removed),
+        (RowChange::Removed, RowChange::Added),
+    ] {
+        assert_eq!(messages(&found, one), messages(&back, other), "{one:?}");
+    }
+    assert_eq!(found.same, back.same);
+}
+
+#[test]
+fn a_click_on_a_finding_selects_all_it_is_about() {
+    let mut h = compared("compare-findings-select");
+    let found = findings_since(&h, Revision::Path(schematic(DESIGN)));
+    let row = found.rows.iter().find(|row| row.name == "WIRE-1").unwrap();
+    let items: BTreeSet<String> = {
+        let members = &row.found.as_ref().unwrap().members;
+        members.iter().map(ToString::to_string).collect()
+    };
+    // The net and its pin
+    assert_eq!(items.len(), 2, "{items:?}");
+    let selected = |h: &App| -> BTreeSet<String> {
+        let selection = session(h).focus().selection;
+        selection.iter().map(ToString::to_string).collect()
+    };
+    name_cell(&h, "WIRE-1").unwrap().click();
+    settle(&mut h);
+    assert_eq!(selected(&h), items);
+
+    // A click on the message, beside the name, does the same
+    session(&h).apply([Request::Select(Vec::new())]);
+    settle(&mut h);
+    assert_eq!(selected(&h), BTreeSet::new());
+    let at = h.get_by_label(&row.now[0]).rect().center();
+    click_at(&mut h, at);
+    assert_eq!(selected(&h), items);
+}
+
+#[test]
+fn a_waiver_alone_is_told_as_one() {
+    let waived = copy(DESIGN, "compare-waived", WAIVER);
+    let old = Revision::Path(schematic(DESIGN));
+    let mut h = app(options(vec![waived.clone()], view));
+    compare_with(&mut h, old.clone());
+    let now_waived = findings_since(&h, old);
+    let rows: Vec<_> = now_waived.rows.iter().collect();
+    assert_eq!(rows.len(), 1, "{rows:?}");
+    assert_eq!(
+        (rows[0].name.as_str(), rows[0].change),
+        ("I2C-11", RowChange::Removed)
+    );
+    h.get_by_label("waived now, still found");
+
+    let mut h = app(options(vec![schematic(DESIGN)], view));
+    let old = Revision::Path(waived);
+    compare_with(&mut h, old.clone());
+    let rows = findings_since(&h, old).rows;
+    assert_eq!(rows.len(), 1, "{rows:?}");
+    assert_eq!(
+        (rows[0].name.as_str(), rows[0].change),
+        ("I2C-11", RowChange::Added)
+    );
+    h.get_by_label("no longer waived, found before too");
+}
+
+#[test]
+fn findings_that_cannot_be_compared_do_not_hold_up_the_rest() {
+    let mut h = page(changed("compare-findings-failed"));
+    // The project file of the older design does not read: its nets do not need it, its check does
+    let old = copy(DESIGN, "compare-findings-failed-old", "[");
+    compare_with(&mut h, Revision::Path(old.clone()));
+    assert_eq!(shown(&h).len(), CHANGES);
+    h.get_by_label("Fold Findings: not known");
+    h.get_by_label(&format!("{CHANGES} of {CHANGES}"));
+    let session = session(&h);
+    let selection = session.workspace().select(&session.focus().scope);
+    let query = CompareFindingsQuery {
+        old: Revision::Path(old),
+    };
+    let why = query.run(&selection).unwrap().unwrap_err();
+    h.get_by_label_contains(&format!("The findings cannot be compared. {why}"));
+}
+
+#[test]
+fn the_findings_group_of_the_panel_shows_only_them() {
+    let mut h = page(changed("compare-findings-panel"));
+    compare_with(&mut h, Revision::Path(schematic(DESIGN)));
+    let total = total(&h);
+    click_group(&mut h, "Findings");
+    assert_eq!(shown(&h), Vec::<&str>::new());
+    assert!(name_cell(&h, "WIRE-1").is_some());
+    h.get_by_label(&format!("{} of {total}", total - CHANGES));
+    click_group(&mut h, "Findings");
+    assert_eq!(shown(&h).len(), CHANGES);
+}
+
+#[test]
+fn a_change_on_a_linked_board_stands_under_its_name() {
+    let mut h = app(options(vec![sensor_changed("compare-linked")], view));
+    compare_with(&mut h, Revision::Path(schematic(LINKED)));
+    h.get_by_label("sensor");
+    h.get_by_label("Fold Parts of sensor: 1");
+    h.get_by_label("Fold BOM lines of sensor: 2");
+    // The project's own board has no change, and says so
+    let same = h.get_by_label("no net, part or BOM line changed").rect();
+    // The open tab has the board's name too
+    let is_in_its_row = h
+        .query_all_by_label("i2c-1_pull_ups_on_linked_board")
+        .any(|node| same.y_range().contains(node.rect().center().y));
+    assert!(is_in_its_row, "the board's name stands beside");
+    assert!(!is_there(
+        &h,
+        "Fold Parts of i2c-1_pull_ups_on_linked_board: 1"
+    ));
+
+    name_cell(&h, "R1").unwrap().click();
+    settle(&mut h);
+    let selection = session(&h).focus().selection;
+    let selected: Vec<String> = selection.iter().map(ToString::to_string).collect();
+    // Both boards have an R1
+    assert_eq!(selected.len(), 1, "{selected:?}");
+    assert!(selected[0].contains("sensor"), "{selected:?}");
+}
+
+#[test]
+fn linked_boards_that_are_the_same_have_no_changes() {
+    let path = copy(LINKED, "compare-linked-same", "");
+    let mut h = app(options(vec![path], view));
+    compare_with(&mut h, Revision::Path(schematic(LINKED)));
+    h.get_by_label("Nothing changed since i2c-1_pull_ups_on_linked_board.kicad_sch");
+}
+
+#[test]
+fn a_board_linked_since_the_older_revision_is_named() {
+    let mut h = app(options(vec![schematic(LINKED)], view));
+    // The same drawing without its project file links nothing
+    let old = copy(LINKED, "compare-linked-new", "");
+    std::fs::remove_file(old.with_extension("berc.toml")).unwrap();
+    compare_with(&mut h, Revision::Path(old));
+    h.get_by_label_contains("sensor is a new linked board: the older revision does not have it.");
 }
 
 /// Types into the field without Enter

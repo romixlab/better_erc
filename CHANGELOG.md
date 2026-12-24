@@ -11,6 +11,14 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `berc diff DESIGN REVISION [NEWER]` compares git revisions of a design: findings, nets, parts and BOM lines (RPT-16, RPT-17).
+- `berc diff --format md` writes a revision report for a release or a pull request (RPT-18).
+- `berc diff --findings` tells new and gone findings between revisions, or between two saved reports (RPT-30).
+- Compare page: linked boards, findings new and gone, and moved pins as one row (VIEW-50).
+- The Sheets page marks what is new, changed or gone since the revision chosen on the Compare page (VIEW-56).
+
 ## [0.24.0] - 2026-12-24
 
 ### Added

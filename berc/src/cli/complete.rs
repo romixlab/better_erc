@@ -242,6 +242,29 @@ pub fn symbol_libraries(current: &std::ffi::OsStr) -> Vec<CompletionCandidate> {
     out
 }
 
+/// The branches and tags of the design named on the command line that start with `current`
+pub fn revisions(current: &std::ffi::OsStr) -> Vec<CompletionCandidate> {
+    let named = std::env::args()
+        .skip(2)
+        .map(std::path::PathBuf::from)
+        .find(|p| p.components().count() > 0 && p.exists());
+    let design = named.unwrap_or_else(|| ".".into());
+    let prefix = current.to_string_lossy();
+    better_erc::diff::revision::names(&design)
+        .into_iter()
+        .filter(|(name, _)| name.starts_with(prefix.as_ref()))
+        .map(|(name, subject)| CompletionCandidate::new(name).help(Some(subject.into())))
+        .collect()
+}
+
+/// The paths that start with `current`, and the [`revisions`]
+pub fn designs_and_revisions(current: &std::ffi::OsStr) -> Vec<CompletionCandidate> {
+    use clap_complete::engine::{PathCompleter, ValueCompleter};
+    let mut out = revisions(current);
+    out.extend(PathCompleter::any().complete(current));
+    out
+}
+
 /// The board an argument names: the `.kicad_pcb` itself, the one beside a `.kicad_pro` or `.kicad_sch` of the same
 /// name, or the only one in a directory
 fn board_of(arg: &str) -> Option<String> {
