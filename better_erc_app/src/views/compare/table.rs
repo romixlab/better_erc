@@ -142,8 +142,7 @@ impl Table {
             lines.extend(finding_lines(findings, found, &self.folded, &key));
         }
         if lines.is_empty() {
-            let is_filtered = !text.trim().is_empty();
-            if no_rows(ui, page.current.copied(), findings, is_filtered) {
+            if no_rows(ui, page.current.copied(), findings) {
                 text.clear();
                 page.clear(out);
             }
@@ -217,13 +216,8 @@ fn draw_lines(
 }
 
 /// Says why no row shows; whether the person wants to see every change again
-fn no_rows(
-    ui: &mut Ui,
-    kind: Option<CompareFilter>,
-    findings: Findings<'_>,
-    is_filtered: bool,
-) -> bool {
-    if kind == Some(CompareFilter::Findings) && !is_filtered {
+fn no_rows(ui: &mut Ui, kind: Option<CompareFilter>, findings: Findings<'_>) -> bool {
+    if kind == Some(CompareFilter::Findings) {
         match findings {
             Findings::Pending => {
                 ui.add(SkeletonRows::new(SKELETON_ROWS).waiting_for(CHECKING));
@@ -301,7 +295,9 @@ fn finding_lines<'a>(
         kind: CompareFilter::Findings,
     };
     let is_folded = filter.is_none() && folded.contains(&group);
-    let is_told = text.trim().is_empty() || !shown.is_empty();
+    // A text that no finding has hides the head, once the findings are known
+    let is_known = matches!(findings, Findings::Known { .. });
+    let is_told = !is_known || text.trim().is_empty() || !shown.is_empty();
     if filter.is_none() && is_told {
         let count = match findings {
             Findings::Pending => "checking the older revision".to_owned(),
@@ -463,5 +459,44 @@ fn why_nothing_now(change: &Row) -> &'static str {
         (_, Change::Added) => "The schematic gives no value",
         (_, Change::Removed) => "The open design does not have it",
         (_, Change::Renamed | Change::Moved | Change::Changed) => "Nothing is new",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::views::compare::findings::FindingRows;
+
+    /// What the head of the findings says; `None` when there is no head
+    fn told(findings: Findings<'_>, text: &str) -> Option<String> {
+        let lines = finding_lines(findings, &[], &[], &(text.to_owned(), None));
+        lines.into_iter().find_map(|line| match line {
+            Line::Head(_, count, _) => Some(count),
+            Line::Board(..) | Line::Row(_) => None,
+        })
+    }
+
+    #[test]
+    fn a_filter_by_text_does_not_hide_that_the_findings_are_not_known() {
+        let checking = "checking the older revision";
+        for text in ["", "R1"] {
+            assert_eq!(told(Findings::Pending, text).as_deref(), Some(checking));
+            let failed = told(Findings::Failed("no file"), text);
+            assert_eq!(failed.as_deref(), Some("not known"));
+        }
+    }
+
+    #[test]
+    fn a_text_that_no_finding_has_hides_their_head() {
+        let answer = Arc::new(Some(Ok(FindingRows::default())));
+        let found = FindingRows::default();
+        let of = |is_old| Findings::Known {
+            answer: &answer,
+            found: &found,
+            is_old,
+        };
+        assert_eq!(told(of(false), "R1"), None);
+        assert_eq!(told(of(false), "").as_deref(), Some("0"));
+        assert_eq!(told(of(true), "").as_deref(), Some("0, checking again"));
     }
 }

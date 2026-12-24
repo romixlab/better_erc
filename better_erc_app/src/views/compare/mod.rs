@@ -12,8 +12,10 @@ mod rows;
 mod table;
 mod toolbar;
 
+pub use findings::FindingRows;
 pub use panel::CompareFilter;
 pub use query::{CompareFindingsQuery, CompareQuery};
+pub use rows::Change as RowChange;
 
 use crate::draw::{self, Filtered};
 use crate::session::{Reply, Request, Session, ViewScope};
