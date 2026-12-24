@@ -160,8 +160,8 @@ fn sense_divider(cx: &Ctx, net: NetId, ups: &[Pull]) -> bool {
 /// (an IC's supply, a module header's 3.3 V pin). Such a pull-up alone would drive the input past its supply, so
 /// the pull-down is what makes it work: the pair scales a higher rail down to be measured (12 V into an ADC), not a
 /// logic level. A rail of unknown voltage counts when only connectors bring it and no reader is supplied from it,
-/// directly or through the parts that [`same_supply`] follows: an input supply or VBUS being measured. A reader with no rail of known voltage leaves the IO voltage unknown, and the
-/// check stays.
+/// directly or through the parts that [`same_supply`] follows: an input supply or VBUS being measured. A reader
+/// with no rail of known voltage leaves the IO voltage unknown, and the check stays.
 fn above_readers(cx: &Ctx, reach: &[NetId], p: &Pulls) -> bool {
     let b = cx.board();
     let power = cx.power();
