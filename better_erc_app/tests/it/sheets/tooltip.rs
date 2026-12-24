@@ -1,6 +1,6 @@
 //! What the pointer is on: lit over the sheet, and in words.
 
-use super::{App, PARTS, canvas, drawing, drawn, page, place, texts};
+use super::{App, PARTS, canvas, drawing, drawn, page, place, sheet, texts};
 use crate::support::{app, options, schematic, settle};
 use better_erc::analysis::scene::ItemKind;
 use better_erc_app::views::{PartsView, SheetsView};
@@ -58,6 +58,39 @@ fn a_drag_closes_the_tooltip() {
     let on = place(&h, SHEET, (ItemKind::Body, "R501"));
     assert!(on.distance(at + vec2(0.0, 40.0)) < 2.0, "{on:?}");
     assert!(!says(&h, "R501"), "{:?}", texts(&h));
+}
+
+#[test]
+fn a_part_that_is_off_or_in_doubt_says_why() {
+    // +1V8, which R3 is on, waits for an enable loop that never starts
+    const LOOPS: &str = "seq-2_enable_loops";
+    let is_said = |h: &App| texts(h).iter().any(|t| t.ends_with("which is off"));
+    let mut h = page(schematic(LOOPS));
+    assert!(!is_said(&h), "only the tooltip says it");
+    let at = place(&h, LOOPS, (ItemKind::Body, "R3"));
+    rest(&mut h, at);
+    assert!(says(&h, "R3") && is_said(&h), "{:?}", texts(&h));
+
+    // Nothing in this design feeds VCC_3V3
+    let mut h = page(schematic(PARTS));
+    let why = "no source is known to feed it";
+    assert!(!says(&h, why), "only the tooltip says it");
+    let at = place(&h, SHEET, (ItemKind::Body, "R501"));
+    rest(&mut h, at);
+    assert!(says(&h, "R501") && says(&h, why), "{:?}", texts(&h));
+}
+
+#[test]
+fn a_part_with_its_supply_says_no_reason() {
+    let sensors = "i2c-11_sensors_on_second_sheet/i2c-11_sensors_on_second_sheet";
+    let mut h = sheet(sensors, "Sensors");
+    let before = texts(&h);
+    let at = place(&h, "Sensors", (ItemKind::Body, "R4"));
+    rest(&mut h, at);
+    let mut said = texts(&h);
+    said.retain(|t| !before.contains(t));
+    said.sort();
+    assert_eq!(said, ["Part", "R4"]);
 }
 
 #[test]

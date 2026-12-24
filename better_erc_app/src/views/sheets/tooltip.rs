@@ -1,12 +1,14 @@
 //! What the pointer is on, in words.
 
 use better_erc::edit::{Hit, Target};
-use egui::Response;
+use egui::{Label, Response};
 use ve_theme::UiExt;
 
 /// Shows the name of an item and what it is, or the text of a finding, at the pointer once it rests. There is none while
 /// a button is held: an open tooltip would follow a drag and name all it passes.
-pub(super) fn show(response: &Response, hit: Option<&Hit>) {
+///
+/// `power` is why the part is off, or why berc cannot tell; `None` for one that has its supply.
+pub(super) fn show(response: &Response, hit: Option<&Hit>, power: Option<&str>) {
     let Some(hit) = hit.filter(|_| !response.is_pointer_button_down_on()) else {
         return;
     };
@@ -15,6 +17,9 @@ pub(super) fn show(response: &Response, hit: Option<&Hit>) {
         ui.label(&hit.name);
         if let Some(about) = about(hit) {
             ui.muted_label(about);
+        }
+        if let Some(why) = power.filter(|_| hit.target == Target::Part) {
+            ui.add(Label::new(why).wrap());
         }
     });
 }
