@@ -12,7 +12,8 @@ related:
   - VIEW-13
 ---
 Missing: writing anything but moved fields to a .kicad_sch, selection by a frame, wires that stretch with a moved symbol, snapping to buses and
-bus entries, a junction dot where a new wire ends at two or more wire ends, turning a label, junctions in the preview.
+bus entries, a junction dot where a new wire ends at two or more wire ends, turning a label, junctions in the preview, wires and
+labels kept for another try after a refused write.
 
 - A tool is a state machine: pointer and key events in the sheet's nanometres go in, effects come out. The tools are Select,
   Move, Wire and Label. Those that change the sheet are off, with the reason, while the setting or the file does not allow it.
@@ -21,7 +22,8 @@ bus entries, a junction dot where a new wire ends at two or more wire ends, turn
 - An operation is data that names items by UUID. A document applies it and gives the inverse, which undo applies.
 - A refused operation changes nothing and says why. The document of a KiCad sheet takes moved fields, alone or several at once, and
   refuses every other operation.
-- A write replaces the file in one step, and changes only the bytes of the place. A file that KiCad has open is refused. Undo gives back the
+- A write replaces the file in one step, and changes only the bytes of the place. A sheet is not written while KiCad has it or its
+  root schematic open, or when the file is write-protected. Undo gives back the
   first text while nobody else changed the symbol.
 - Each sheet file has an undo list, which a change by another program clears. Two Sheets pages on one file have a list each, and a write by
   one clears that of the other.

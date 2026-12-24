@@ -7,7 +7,9 @@ use super::sheet_items::{self, SheetItem};
 use super::{Named, Selected, Selection};
 use crate::workspace::ItemRef;
 use erc_model::geometry::{DrawnField, DrawnSymbol, SheetGeometry};
-use erc_model::{Board, BoardId, Design, PartId, PinId, Pt, SheetId, Subject, natural_cmp};
+use erc_model::{
+    Board, BoardId, Design, PartId, PinId, Pt, SheetId, Subject, UnitPlacement, natural_cmp,
+};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
@@ -99,15 +101,9 @@ impl Selection {
 
 /// The sheets an item of a board is drawn on
 fn sheets_of(b: &Board, subject: Subject) -> BTreeSet<SheetId> {
-    let of_pin = |id: PinId| {
-        let pin = b.pin(id);
-        let part = b.part(pin.part);
-        let unit = part.units.iter().find(|u| u.unit == pin.unit);
-        unit.map_or(part.sheet, |u| u.sheet)
-    };
     match subject {
         Subject::Sheet(_, sheet) => [sheet].into(),
-        Subject::Pin(_, pin) => [of_pin(pin)].into(),
+        Subject::Pin(_, pin) => sheets_of_pin(b, pin),
         Subject::Part(_, part) => {
             let part = b.part(part);
             let units = part.units.iter().map(|u| u.sheet);
@@ -116,11 +112,35 @@ fn sheets_of(b: &Board, subject: Subject) -> BTreeSet<SheetId> {
         Subject::Net(_, net) => {
             let net = b.net(net);
             let labels = net.labels.iter().map(|l| b.label(*l).sheet);
-            net.pins.iter().map(|p| of_pin(*p)).chain(labels).collect()
+            // A hidden pin joins the net and shows nothing of it
+            let shown = net.pins.iter().filter(|p| !b.pin(**p).hidden);
+            shown
+                .flat_map(|p| sheets_of_pin(b, *p))
+                .chain(labels)
+                .collect()
         }
         Subject::Label(_, label) => [b.label(label).sheet].into(),
         _ => BTreeSet::new(),
     }
+}
+
+/// The sheets of the units a pin is drawn at: several for one common to all units. Without a drawing that of its unit.
+fn sheets_of_pin(b: &Board, id: PinId) -> BTreeSet<SheetId> {
+    let pin = b.pin(id);
+    let part = b.part(pin.part);
+    let is_at = |u: &&UnitPlacement| {
+        let sheets = b.geometry.as_ref().map(|g| &g.sheets);
+        let drawing = sheets.zip(drawing_of(b, u.sheet)).map(|(s, i)| &s[i]);
+        let mut symbols = drawing.into_iter().flat_map(|d| &d.symbols);
+        let symbol = symbols.find(|s| s.uuid == u.uuid);
+        symbol.is_some_and(|s| s.pins.iter().any(|p| p.numbers().contains(&pin.number)))
+    };
+    let drawn: BTreeSet<SheetId> = part.units.iter().filter(is_at).map(|u| u.sheet).collect();
+    if !drawn.is_empty() {
+        return drawn;
+    }
+    let unit = part.units.iter().find(|u| u.unit == pin.unit);
+    [unit.map_or(part.sheet, |u| u.sheet)].into()
 }
 
 impl Selected {

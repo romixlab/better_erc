@@ -56,8 +56,9 @@ pub(super) fn of(ui: &Ui, response: &Response, sight: &Sight, tool: &dyn Tool) -
             events.push(Event::DoubleClick(pointer(at)));
         }
     }
-    // A key typed into a field is the field's
-    if response.hovered() && ui.memory(|m| m.focused()).is_none_or(|f| f == response.id) {
+    // A key typed into a field is the field's. Text may come before the pointer is back from the tool's button.
+    let listens = response.hovered() || tool.takes_text();
+    if listens && ui.memory(|m| m.focused()).is_none_or(|f| f == response.id) {
         ui.input(|i| events.extend(typed(&i.events, tool.takes_text())));
     }
     events

@@ -190,3 +190,17 @@ fn a_net_through_a_sheet_pin_is_shown_by_both_sheets() {
     assert!(shown.contains(&rows[0].sheet.item), "{shown:?}");
     assert!(shown.iter().any(|s| *s != rows[0].sheet.item));
 }
+
+#[test]
+fn a_net_with_hidden_pins_alone_is_shown_by_no_sheet() {
+    let on = design("test_schematics/sources/wire-10_hidden_power_pins.kicad_sch");
+    let board = "wire-10_hidden_power_pins";
+    let shown = |item: &str| {
+        let item: ItemRef = format!("{board}:{board}/{item}").parse().unwrap();
+        on.sheets_showing(&[item]).len()
+    };
+    assert_eq!(shown("net:VDD"), 0);
+    assert_eq!(shown("net:VCC"), 1);
+    // The pin itself has its part's sheet: a finding on it is marked there
+    assert_eq!(shown("U2.5"), 1);
+}

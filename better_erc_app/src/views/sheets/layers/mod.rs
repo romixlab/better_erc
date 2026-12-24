@@ -94,9 +94,14 @@ impl Layers {
 }
 
 /// Why a layer has nothing to go by, for a notice over the sheet
-pub(super) fn failure(session: &Session, scope: &Scope, sheet: &ItemRef) -> Option<String> {
-    let why = power::failure(session, scope, sheet)?;
+pub(super) fn failure(session: &Session, scope: &Scope) -> Option<String> {
+    let why = power::failure(session, scope)?;
     Some(format!("It is not known which parts have power. {why}"))
+}
+
+/// Why one of `items` is grey or has a dotted frame, a whole line
+pub(super) fn reason(session: &Session, scope: &Scope, items: &[ItemRef]) -> Option<String> {
+    power::reason(session, scope, items)
 }
 
 /// How far the outline of an item is from it, nanometres
