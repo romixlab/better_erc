@@ -285,9 +285,7 @@ impl Editing {
 
     /// The keys count while the pointer is on the sheet; one typed into a field is the field's
     fn keys(&mut self, ui: &Ui, response: &Response, out: &mut Vec<Request>) {
-        let is_typing = ui
-            .memory(|m| m.focused())
-            .is_some_and(|f| f != response.id);
+        let is_typing = ui.memory(|m| m.focused()).is_some_and(|f| f != response.id);
         if !response.hovered() || is_typing {
             return;
         }

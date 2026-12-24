@@ -196,7 +196,9 @@ fn a_change_by_another_program_clears_the_undo_list_when_it_is_read() {
     let other = change(&file);
     // The tests run without the watcher of the files
     let session = h.state().session().clone();
-    session.workspace().files_changed(std::slice::from_ref(&file));
+    session
+        .workspace()
+        .files_changed(std::slice::from_ref(&file));
     settle_until(&mut h, "the cleared list", |h| is_off(h, "Undo"));
     assert!(is_said(&h, "changed by another program"));
     assert_eq!(read(&file), other);
