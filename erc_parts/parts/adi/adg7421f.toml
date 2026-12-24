@@ -1,0 +1,40 @@
+[docs]
+ADG7421F = "Analog Devices ADG7421F, Rev. 0, July 2021"
+
+[[part]]
+name = "ADG7421F"
+match = ["ADG7421F*"]
+class = "analog switch"
+
+[part.figures]
+vin = { min = 1.8, max = 5.5, doc = "ADG7421F features p. 1, single supply" }
+vin_abs_max = { max = 7.0, doc = "ADG7421F table 7 p. 12, VDD to VSS" }
+
+[[part.pin]]
+names = ["S1", "S2"]
+supply = "VDD"
+abs_max = { volts = 60.0 }
+fail_safe = true
+doc = "ADG7421F table 7 p. 12, unpowered protection up to ±60 V p. 1"
+
+[[part.pin]]
+names = ["D1", "D2"]
+supply = "VDD"
+abs_max = { above_supply = 0.7 }
+fail_safe = false
+doc = "ADG7421F table 7 p. 12, clamped by internal diodes"
+
+[[part.pin]]
+names = ["IN1", "IN2"]
+supply = "VDD"
+abs_max = { volts = 6.0 }
+vih = { volts = 1.3 }
+vil = { volts = 0.5 }
+doc = "ADG7421F table 7 p. 12, table 1 p. 3, table 2 p. 5, the strictest over the supply range"
+
+[[part.pin]]
+names = ["FF"]
+abs_max = { volts = 6.0 }
+sink_current = 2e-3
+fault_output = true
+doc = "ADG7421F table 7 p. 12, 0.4 V at 2 mA table 1 p. 4, table 10 p. 13"

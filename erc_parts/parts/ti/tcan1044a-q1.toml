@@ -1,0 +1,68 @@
+[docs]
+SLLSFJ3D = "Texas Instruments TCAN1044A-Q1, SLLSFJ3D, October 2024"
+
+[[part]]
+name = "TCAN1044AV-Q1"
+match = ["TCAN1044AV*Q1"]
+
+[part.figures]
+bus_short_current = { max = 0.115, doc = "SLLSFJ3D table 6.8 p. 7, dominant, -15 V to 40 V" }
+data_rate_max = { max = 8e6, doc = "SLLSFJ3D features p. 1" }
+
+[[part.pin]]
+names = ["VCC"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSFJ3D table 6.1 p. 4, table 6.4 p. 4"
+
+[[part.pin]]
+names = ["VIO"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSFJ3D table 6.1 p. 4, table 6.4 p. 4"
+
+[[part.pin]]
+names = ["TXD", "STB"]
+supply = "VIO"
+abs_max = { volts = 6.0 }
+vih = { of_supply = 0.7 }
+vil = { of_supply = 0.3 }
+when_open = "allowed"
+pull = { side = "up", doc = "SLLSFJ3D table 5-1 p. 3" }
+fail_safe = true
+doc = "SLLSFJ3D table 6.1 p. 4, table 6.8 p. 7 and 8"
+
+[[part.pin]]
+names = ["CANH", "CANL"]
+abs_max = { volts = 58.0 }
+doc = "SLLSFJ3D table 6.1 p. 4"
+
+[[part]]
+name = "TCAN1044A-Q1"
+match = ["TCAN1044AD*Q1"]
+
+[part.figures]
+bus_short_current = { max = 0.115, doc = "SLLSFJ3D table 6.8 p. 7, dominant, -15 V to 40 V" }
+data_rate_max = { max = 8e6, doc = "SLLSFJ3D features p. 1" }
+
+[[part.pin]]
+names = ["VCC"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSFJ3D table 6.1 p. 4, table 6.4 p. 4"
+
+[[part.pin]]
+names = ["TXD", "STB"]
+supply = "VCC"
+abs_max = { volts = 6.0 }
+vih = { of_supply = 0.7 }
+vil = { of_supply = 0.3 }
+when_open = "allowed"
+pull = { side = "up", doc = "SLLSFJ3D table 5-1 p. 3" }
+fail_safe = true
+doc = "SLLSFJ3D table 6.1 p. 4, table 6.8 p. 7 and 8"
+
+[[part.pin]]
+names = ["CANH", "CANL"]
+abs_max = { volts = 58.0 }
+doc = "SLLSFJ3D table 6.1 p. 4"

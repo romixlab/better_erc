@@ -1,6 +1,7 @@
 [docs]
 AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 DS12110 = "STMicroelectronics STM32H742, STM32H743, DS12110 Rev. 11, January 2026"
+ES0392 = "STMicroelectronics STM32H742/743/750/753 device errata, ES0392 Rev 16, October 2026"
 RM0433 = "STMicroelectronics STM32H742, STM32H743/753 and STM32H750 reference manual, RM0433 Rev 8, January 2023"
 
 [[part]]
@@ -145,6 +146,14 @@ kind = "capacitor"
 to = "ground"
 value = { typ = 1e-6, doc = "DS12110 figure 15 p. 102, 1 µF beside 100 nF" }
 doc = "DS12110 figure 15 p. 102, 1 µF beside 100 nF"
+
+[[part.erratum]]
+id = "2.2.30"
+match = ["STM32H743??T*"]
+when = { beside_crystal = { crystal = ["PC14", "PC15"], signal = ["PC13"] } }
+effect = "each edge on it disturbs the 32 kHz oscillator, and the clock runs wrong"
+fix = "a signal on it that keeps its level while the crystal runs, or another pin for the signal"
+doc = "ES0392 section 2.2.30 p. 18"
 
 [[part.rom_interface]]
 name = "USART1"

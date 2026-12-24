@@ -238,6 +238,18 @@ A pin has only one `vih` and one `vil`. If the datasheet gives thresholds that n
 
 When several pins set `rmii`, the part is in RMII mode if each of them is at its level. The same goes for `host_config`. Give each address bit a `[[part.pin]]` table of its own, with the internal pull in `pull`.
 
+## Pin names of the pads
+
+Some symbols leave their pins unnamed, as the gates of a logic library often do. `[part.pads]` gives each pad its name in the datasheet, so that the checks can find the pin and read its `[[part.pin]]` table. A name that the symbol gives always stays.
+
+```toml
+[part.pads]
+names = { 1 = "~{OE}", 2 = "A", 4 = "Y" }
+doc = "DS1234 p. 3"
+```
+
+Write an active-low pin with its overbar, `~{OE}`. Leave out a pad that has another name in another package, or give that package a [variant](#variants) with a `pads` table of its own.
+
 ## I2C address
 
 `[part.i2c]` gives the 7-bit address that the part answers to on its SCL and SDA pins. Give it for a part that is always a target on the bus, not for one that a strap can also make a controller.
@@ -425,8 +437,8 @@ Each `[[part.config_pins]]` table gives what the configuration guide of an FPGA 
 | `upstream` | The data lines to the host |
 | `ports` | The data lines of each port, port 1 first |
 | `vbus_detect` | The input that watches the VBUS of the host |
-| `mode` | The pins that select where the configuration comes from. They have no pull inside |
-| `straps_when_low` | The pin of `mode` that makes the hub read its straps when it is low |
+| `mode` | The pins that select where the configuration comes from. They have no pull inside. Leave the key out for a hub without them |
+| `straps_when_low` | The pin of `mode` that makes the hub read its straps when it is low. Needed beside `non_removable` |
 | `non_removable` | The pins that give the number of ports with soldered devices, counted from port 1, as a binary number with its lowest bit first |
 
 ## ROM bootloader interfaces
@@ -733,7 +745,7 @@ doc = "DS1234 section 5.5 p. 26"
 
 ## Variants
 
-A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
+A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
 
 ## Patterns
 

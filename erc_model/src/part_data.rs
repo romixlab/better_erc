@@ -987,12 +987,24 @@ pub struct UsbHub {
     pub ports: Vec<Vec<String>>,
     /// The input that watches the host's VBUS
     pub vbus_detect: String,
-    /// The pins that select where the configuration comes from, with no pull inside
+    /// The pins that select where the configuration comes from, with no pull inside; none for a hub without them
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub mode: Vec<String>,
     /// The mode pin that makes the hub read its straps when it is low
-    pub straps_when_low: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub straps_when_low: Option<String>,
     /// The number of ports with soldered devices, port 1 first, as a binary number, its lowest bit first
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub non_removable: Vec<String>,
+    pub doc: String,
+}
+
+/// What the datasheet calls the pads of a part, for a symbol that gives its pins no names
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PadNames {
+    /// The pin name by pad number, an active low one with its overbar (`~{OE}`)
+    pub names: BTreeMap<String, String>,
     pub doc: String,
 }
 
@@ -1086,6 +1098,9 @@ pub struct PartData {
     pub figures: BTreeMap<String, Figure>,
     #[serde(default, rename = "pin")]
     pub pins: Vec<PinData>,
+    /// The pin names by pad number
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pads: Option<PadNames>,
     #[serde(default)]
     pub required: Vec<Required>,
     /// The kind of output capacitor that the loop of a switching regulator is made for

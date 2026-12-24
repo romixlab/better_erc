@@ -11,6 +11,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/abracon/arjm11.toml"),
     ),
     (
+        "adi/adg7421f.toml",
+        include_str!("../../parts/adi/adg7421f.toml"),
+    ),
+    (
         "adi/adm3050e.toml",
         include_str!("../../parts/adi/adm3050e.toml"),
     ),
@@ -505,6 +509,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/st/stm32g031.toml"),
     ),
     (
+        "st/stm32g071.toml",
+        include_str!("../../parts/st/stm32g071.toml"),
+    ),
+    (
         "st/stm32g0b1.toml",
         include_str!("../../parts/st/stm32g0b1.toml"),
     ),
@@ -527,6 +535,10 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "st/stm32h743.toml",
         include_str!("../../parts/st/stm32h743.toml"),
+    ),
+    (
+        "st/stm32h753.toml",
+        include_str!("../../parts/st/stm32h753.toml"),
     ),
     (
         "st/stm32l4.toml",
@@ -818,6 +830,14 @@ pub const FILES: &[(&str, &str)] = &[
     (
         "ti/tcan1042-q1.toml",
         include_str!("../../parts/ti/tcan1042-q1.toml"),
+    ),
+    (
+        "ti/tcan1042.toml",
+        include_str!("../../parts/ti/tcan1042.toml"),
+    ),
+    (
+        "ti/tcan1044a-q1.toml",
+        include_str!("../../parts/ti/tcan1044a-q1.toml"),
     ),
     (
         "ti/tcan1044v.toml",

@@ -1,0 +1,160 @@
+[docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
+DS12232 = "STMicroelectronics STM32G071x8/xB, DS12232 Rev. 5, June 2025"
+ES0418 = "STMicroelectronics STM32G071x8/xB device errata, ES0418 Rev 6, September 2026"
+
+[[part]]
+name = "STM32G071"
+match = ["STM32G071*"]
+
+[part.figures]
+adc_in_max = { max = 4.0, doc = "DS12232 table 18 p. 55, note 3" }
+adc_sample_cap = { typ = 5e-12, doc = "DS12232 table 58 p. 87" }
+adc_source_ohms = { max = 50e3, doc = "DS12232 table 59 p. 89, 12 bits, 160.5 cycles at 35 MHz" }
+clock_error_can = { max = 0.02, doc = "DS12232 table 41 p. 74, drift over temperature" }
+dac_load_cap = { max = 50e-12, doc = "DS12232 table 61 p. 94, buffer on" }
+dac_load_ohms = { min = 5e3, doc = "DS12232 table 61 p. 94, buffer on, to ground; 25 kΩ to the supply" }
+dac_out_ohms = { min = 9.6e3, typ = 11.7e3, max = 13.8e3, doc = "DS12232 table 61 p. 94, buffer off" }
+frequency_in = { min = 4e6, max = 48e6, doc = "DS12232 table 39 p. 71" }
+io_sink_total = { max = 0.08, doc = "DS12232 table 19 p. 56" }
+io_source_total = { max = 0.08, doc = "DS12232 table 19 p. 56" }
+low_speed_gm_crit = { min = 0.5e-6, max = 2.7e-6, doc = "DS12232 table 40 p. 73, low to high drive" }
+osc_gm_crit = { max = 1.5e-3, doc = "DS12232 table 39 p. 72, at startup" }
+reset_delay = { typ = 250e-6, max = 400e-6, doc = "DS12232 table 23 p. 57, tRSTTEMPO" }
+vin = { min = 1.7, max = 3.6, doc = "DS12232 table 21 p. 56" }
+vin_abs_max = { max = 4.0, doc = "DS12232 table 18 p. 55" }
+
+[[part.pin]]
+names = ["VDD", "VDD/VDDA", "VBAT"]
+abs_max = { volts = 4.0 }
+operating_max = { volts = 3.6 }
+doc = "DS12232 table 18 p. 55, table 21 p. 56"
+
+[[part.pin]]
+names = ["VBAT"]
+backup_current = { typ = 470e-9, doc = "DS12232 table 32 p. 65, 3.0 V, 25 °C, RTC on a low-speed crystal" }
+doc = "DS12232 table 32 p. 65"
+
+[[part.pin]]
+names = ["VREF+"]
+abs_max = { volts = 4.0 }
+doc = "DS12232 table 18 p. 55"
+
+[[part.pin]]
+names = [
+    "PA0", "PA1", "PA2", "PA3", "PA6", "PA7", "PA11", "PA12", "PA15", "PB0", "PB1", "PB2", "PB3", "PB4",
+    "PB5", "PB6", "PB7", "PB8", "PB9", "PB10", "PB11", "PB12", "PB13", "PB14", "PC0", "PC1", "PC2", "PC3",
+    "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "PC11", "PC12", "PD4", "PD5", "PD6", "PD8", "PD9",
+    "PF0", "PF1",
+]
+abs_max = { above_supply = 4.0 }
+leakage = 70e-9
+sink_current = 8e-3
+current_max = 15e-3
+doc = "DS12232 table 19 p. 55, table 51 p. 81, table 52 p. 83, table 18 p. 55, pinout table 12 p. 42 to 48; PC6 and PB0 of the N packages leak up to 4.5 µA"
+
+[[part.pin]]
+names = ["PC13", "PC14", "PC15"]
+abs_max = { above_supply = 4.0 }
+leakage = 70e-9
+sink_current = 3e-3
+current_max = 15e-3
+current_source = false
+doc = "DS12232 table 19 p. 55, table 51 p. 81, table 52 p. 83, table 18 p. 55, pinout table 12 p. 42 to 48, pinout note 1 p. 48"
+
+[[part.pin]]
+names = ["PA13"]
+pull = { side = "up", doc = "DS12232 table 12 note 6 p. 48, on after reset" }
+abs_max = { above_supply = 4.0 }
+leakage = 70e-9
+sink_current = 8e-3
+current_max = 15e-3
+doc = "DS12232 table 19 p. 55, table 51 p. 81, table 52 p. 83, table 18 p. 55, pinout table 12 p. 42 to 48"
+
+[[part.pin]]
+names = ["PA14"]
+pull = { side = "down", doc = "DS12232 table 12 note 6 p. 48, on after reset" }
+abs_max = { above_supply = 4.0 }
+leakage = 70e-9
+sink_current = 8e-3
+current_max = 15e-3
+doc = "DS12232 table 19 p. 55, table 51 p. 81, table 52 p. 83, table 18 p. 55, pinout table 12 p. 42 to 48"
+
+[[part.pin]]
+names = ["PA4", "PA5"]
+abs_max = { volts = 4.0 }
+leakage = 150e-9
+sink_current = 8e-3
+current_max = 15e-3
+doc = "DS12232 table 19 p. 55, table 51 p. 81, table 52 p. 83, table 18 p. 55, pinout table 12 p. 42 to 48"
+
+[[part.pin]]
+names = ["PA8", "PB15", "PD0", "PD2"]
+abs_max = { volts = 5.5 }
+leakage = 2e-6
+sink_current = 2e-3
+current_max = 15e-3
+doc = "DS12232 table 19 p. 55, table 51 p. 81, table 52 p. 83, table 18 p. 55, pinout table 12 p. 42 to 48"
+
+[[part.pin]]
+names = ["PA9", "PA10", "PD1", "PD3"]
+abs_max = { above_supply = 4.0 }
+leakage = 4.5e-6
+sink_current = 8e-3
+current_max = 15e-3
+doc = "DS12232 table 19 p. 55, table 51 p. 81, table 52 p. 83, table 18 p. 55, pinout table 12 p. 42 to 48"
+
+[[part.pin]]
+names = ["PF2", "NRST"]
+supply = "VDD"
+vih = { of_supply = 0.7 }
+vil = { of_supply = 0.3 }
+pull = { side = "up", ohms = { min = 25e3, typ = 40e3, max = 55e3, doc = "DS12232 table 55 p. 86" }, doc = "DS12232 table 55 p. 86" }
+doc = "DS12232 table 55 p. 85"
+
+[[part.erratum]]
+id = "2.2.8"
+when = { beside_crystal = { crystal = ["PC14", "PC15"], signal = ["PC13"] } }
+effect = "each edge on it disturbs the 32 kHz oscillator, and the clock runs wrong"
+fix = "a signal on it that keeps its level while the crystal runs, or another pin for the signal"
+doc = "ES0418 section 2.2.8 p. 7"
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+drives_high = ["PA9"]
+doc = "AN2606 table 108 p. 259, TX push-pull with a pull-up"
+
+[[part.rom_interface]]
+name = "USART2"
+pins = ["PA2", "PA3"]
+drives_high = ["PA2"]
+doc = "AN2606 table 108 p. 259, TX push-pull with a pull-up"
+
+[[part.rom_interface]]
+name = "USART3"
+pins = ["PC10", "PC11"]
+drives_high = ["PC10"]
+doc = "AN2606 table 108 p. 259, TX push-pull with a pull-up"
+
+[[part.rom_interface]]
+name = "I2C1"
+pins = ["PB6", "PB7"]
+doc = "AN2606 table 108 p. 260"
+
+[[part.rom_interface]]
+name = "I2C2"
+pins = ["PB10", "PB11"]
+doc = "AN2606 table 108 p. 260"
+
+[[part.rom_interface]]
+name = "SPI1"
+pins = ["PA5", "PA6", "PA7"]
+drives_high = ["PA6"]
+doc = "AN2606 table 108 p. 260, note 1 p. 261: MISO goes to 3.3 V when the bootloader starts"
+
+[[part.rom_interface]]
+name = "SPI2"
+pins = ["PB13", "PB14", "PB15"]
+drives_high = ["PB14"]
+doc = "AN2606 table 108 p. 261, note 1 p. 261: MISO goes to 3.3 V when the bootloader starts"

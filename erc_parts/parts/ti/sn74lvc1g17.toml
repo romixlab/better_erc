@@ -9,6 +9,10 @@ match = ["SN74LVC1G17*"]
 vin = { min = 1.65, max = 5.5, doc = "SCES351Y table 5.3 p. 5" }
 vin_abs_max = { max = 6.5, doc = "SCES351Y table 5.1 p. 4" }
 
+[part.pads]
+names = { 2 = "A", 3 = "GND", 4 = "Y" }
+doc = "SCES351Y p. 3, the pads that are the same in every package with pad numbers"
+
 [[part.pin]]
 names = ["A"]
 abs_max = { volts = 6.5 }

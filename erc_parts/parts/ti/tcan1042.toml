@@ -1,0 +1,210 @@
+[docs]
+SLLSES7D = "Texas Instruments TCAN1042H, TCAN1042HG, TCAN1042HGV, TCAN1042HV, SLLSES7D, October 2021"
+
+[[part]]
+name = "TCAN1042"
+match = [
+    "TCAN1042",
+    "TCAN1042D",
+    "TCAN1042DR",
+    "TCAN1042DRG4",
+    "TCAN1042DRB",
+    "TCAN1042DRBR",
+    "TCAN1042DRBT",
+]
+
+[part.figures]
+bus_short_current = { max = 0.1, doc = "SLLSES7D table 7.7 p. 10, dominant, -5 V to 40 V" }
+data_rate_max = { max = 2e6, doc = "SLLSES7D features p. 1" }
+
+[[part.pin]]
+names = ["VCC"]
+abs_max = { volts = 7.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSES7D table 7.1 p. 6, table 7.4 p. 8"
+
+[[part.pin]]
+names = ["TXD", "STB"]
+supply = "VCC"
+abs_max = { above_supply = 0.3 }
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+when_open = "allowed"
+pull = { side = "up", doc = "SLLSES7D section 9.3.5 p. 20" }
+doc = "SLLSES7D table 7.1 p. 6, table 7.7 p. 9"
+
+[[part.pin]]
+names = ["CANH", "CANL"]
+abs_max = { volts = 58.0 }
+doc = "SLLSES7D section 5 p. 4"
+
+[[part.variant]]
+match = [
+    "TCAN1042G",
+    "TCAN1042GD",
+    "TCAN1042GDR",
+    "TCAN1042GDRG4",
+    "TCAN1042GDRB",
+    "TCAN1042GDRBR",
+    "TCAN1042GDRBT",
+]
+figures.data_rate_max = { max = 5e6, doc = "SLLSES7D section 5 p. 4" }
+
+[[part]]
+name = "TCAN1042V"
+match = [
+    "TCAN1042V",
+    "TCAN1042VD",
+    "TCAN1042VDR",
+    "TCAN1042VDRG4",
+    "TCAN1042VDRB",
+    "TCAN1042VDRBR",
+    "TCAN1042VDRBT",
+]
+
+[part.figures]
+bus_short_current = { max = 0.1, doc = "SLLSES7D table 7.7 p. 10, dominant, -5 V to 40 V" }
+data_rate_max = { max = 2e6, doc = "SLLSES7D features p. 1" }
+
+[[part.pin]]
+names = ["VCC"]
+abs_max = { volts = 7.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSES7D table 7.1 p. 6, table 7.4 p. 8"
+
+[[part.pin]]
+names = ["VIO"]
+abs_max = { volts = 7.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSES7D table 7.1 p. 6, table 7.4 p. 8"
+
+[[part.pin]]
+names = ["TXD", "STB"]
+supply = "VIO"
+abs_max = { above_supply = 0.3 }
+vih = { of_supply = 0.7 }
+vil = { of_supply = 0.3 }
+when_open = "allowed"
+pull = { side = "up", doc = "SLLSES7D section 9.3.5 p. 20" }
+doc = "SLLSES7D table 7.1 p. 6, table 7.7 p. 9"
+
+[[part.pin]]
+names = ["CANH", "CANL"]
+abs_max = { volts = 58.0 }
+doc = "SLLSES7D section 5 p. 4"
+
+[[part.variant]]
+match = [
+    "TCAN1042GV",
+    "TCAN1042GVD",
+    "TCAN1042GVDR",
+    "TCAN1042GVDRG4",
+    "TCAN1042GVDRB",
+    "TCAN1042GVDRBR",
+    "TCAN1042GVDRBT",
+]
+figures.data_rate_max = { max = 5e6, doc = "SLLSES7D section 5 p. 4" }
+
+[[part]]
+name = "TCAN1042H"
+match = [
+    "TCAN1042H",
+    "TCAN1042HD",
+    "TCAN1042HDR",
+    "TCAN1042HDRG4",
+    "TCAN1042HDRB",
+    "TCAN1042HDRBR",
+    "TCAN1042HDRBT",
+]
+
+[part.figures]
+bus_short_current = { max = 0.1, doc = "SLLSES7D table 7.7 p. 10, dominant, -5 V to 40 V" }
+data_rate_max = { max = 2e6, doc = "SLLSES7D features p. 1" }
+
+[[part.pin]]
+names = ["VCC"]
+abs_max = { volts = 7.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSES7D table 7.1 p. 6, table 7.4 p. 8"
+
+[[part.pin]]
+names = ["TXD", "STB"]
+supply = "VCC"
+abs_max = { above_supply = 0.3 }
+vih = { volts = 2.0 }
+vil = { volts = 0.8 }
+when_open = "allowed"
+pull = { side = "up", doc = "SLLSES7D section 9.3.5 p. 20" }
+doc = "SLLSES7D table 7.1 p. 6, table 7.7 p. 9"
+
+[[part.pin]]
+names = ["CANH", "CANL"]
+abs_max = { volts = 70.0 }
+doc = "SLLSES7D table 7.1 p. 6"
+
+[[part.variant]]
+match = [
+    "TCAN1042HG",
+    "TCAN1042HGD",
+    "TCAN1042HGDR",
+    "TCAN1042HGDRG4",
+    "TCAN1042HGDRB",
+    "TCAN1042HGDRBR",
+    "TCAN1042HGDRBT",
+]
+figures.data_rate_max = { max = 5e6, doc = "SLLSES7D section 5 p. 4" }
+
+[[part]]
+name = "TCAN1042HV"
+match = [
+    "TCAN1042HV",
+    "TCAN1042HVD",
+    "TCAN1042HVDR",
+    "TCAN1042HVDRG4",
+    "TCAN1042HVDRB",
+    "TCAN1042HVDRBR",
+    "TCAN1042HVDRBT",
+]
+
+[part.figures]
+bus_short_current = { max = 0.1, doc = "SLLSES7D table 7.7 p. 10, dominant, -5 V to 40 V" }
+data_rate_max = { max = 2e6, doc = "SLLSES7D features p. 1" }
+
+[[part.pin]]
+names = ["VCC"]
+abs_max = { volts = 7.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSES7D table 7.1 p. 6, table 7.4 p. 8"
+
+[[part.pin]]
+names = ["VIO"]
+abs_max = { volts = 7.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSES7D table 7.1 p. 6, table 7.4 p. 8"
+
+[[part.pin]]
+names = ["TXD", "STB"]
+supply = "VIO"
+abs_max = { above_supply = 0.3 }
+vih = { of_supply = 0.7 }
+vil = { of_supply = 0.3 }
+when_open = "allowed"
+pull = { side = "up", doc = "SLLSES7D section 9.3.5 p. 20" }
+doc = "SLLSES7D table 7.1 p. 6, table 7.7 p. 9"
+
+[[part.pin]]
+names = ["CANH", "CANL"]
+abs_max = { volts = 70.0 }
+doc = "SLLSES7D table 7.1 p. 6"
+
+[[part.variant]]
+match = [
+    "TCAN1042HGV",
+    "TCAN1042HGVD",
+    "TCAN1042HGVDR",
+    "TCAN1042HGVDRG4",
+    "TCAN1042HGVDRB",
+    "TCAN1042HGVDRBR",
+    "TCAN1042HGVDRBT",
+]
+figures.data_rate_max = { max = 5e6, doc = "SLLSES7D section 5 p. 4" }
