@@ -45,7 +45,8 @@ use scene::SceneQuery;
 use std::collections::BTreeSet;
 use std::sync::Arc;
 use ve_app::prelude::*;
-use ve_theme::{EmptyState, Tone, UiExt, notice};
+use ve_theme::props::notice;
+use ve_theme::{EmptyState, Tone, UiExt};
 
 /// What the rows are called in the texts of the empty and loading states
 const WHAT: &str = "sheets";
