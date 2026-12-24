@@ -5,6 +5,7 @@ use better_erc::edit::{Document, History, ItemId, KicadSheet, Operation, Refusal
 use better_erc::kicad::lock::lock_path;
 use better_erc::model::Pt;
 use better_erc::model::geometry::HAlign;
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 const SHEET: &str = "test_schematics/sources/i2c-2_multiple_pull_ups.kicad_sch";
@@ -32,7 +33,7 @@ fn sheet(test: &str, text: &str) -> KicadSheet {
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("sheet.kicad_sch");
     std::fs::write(&file, text).unwrap();
-    KicadSheet::new(file)
+    KicadSheet::new(&file, &file)
 }
 
 fn text(sheet: &KicadSheet) -> String {
@@ -76,7 +77,7 @@ fn changed<'t>(before: &'t str, after: &'t str) -> Vec<(&'t str, &'t str)> {
 
 #[test]
 fn an_operation_that_is_not_supported_is_refused_with_its_name() {
-    let mut sheet = KicadSheet::new("a.kicad_sch");
+    let mut sheet = KicadSheet::new("a.kicad_sch", "a.kicad_sch");
     let refused = sheet.apply(&Operation::Remove(Vec::new()));
     assert!(matches!(
         refused,
@@ -277,13 +278,14 @@ fn a_refused_batch_changes_nothing() {
     ));
 }
 
+/// A lock from another computer: whether KiCad runs on this one does not matter
+const LOCK: &str = r#"{"username": "someone", "hostname": "not-this-computer.invalid"}"#;
+
 #[test]
 fn a_file_open_in_kicad_is_not_changed() {
     let before = original();
     let mut sheet = sheet("locked", &before);
-    // From another computer: whether KiCad runs on this one does not matter
-    let lock = r#"{"username": "someone", "hostname": "not-this-computer.invalid"}"#;
-    std::fs::write(lock_path(sheet.file()), lock).unwrap();
+    std::fs::write(lock_path(sheet.file()), LOCK).unwrap();
     let to = move_field(R501, "Value", (1_000_000, 0));
     let refused = sheet.apply(&to).unwrap_err();
     let Refusal::Locked { file, owner } = &refused else {
@@ -295,6 +297,78 @@ fn a_file_open_in_kicad_is_not_changed() {
 
     std::fs::remove_file(lock_path(sheet.file())).unwrap();
     sheet.apply(&to).unwrap();
+}
+
+/// KiCad locks the root schematic alone and writes the sheets below it too
+#[test]
+fn a_sheet_of_a_design_open_in_kicad_is_not_changed() {
+    let before = original();
+    let file = sheet("root", &before).file().to_owned();
+    let root = file.with_file_name("root.kicad_sch");
+    std::fs::write(&root, &before).unwrap();
+    let mut sheet = KicadSheet::new(&file, &root);
+    std::fs::write(lock_path(&root), LOCK).unwrap();
+    let to = move_field(R501, "Value", (1_000_000, 0));
+    let refused = sheet.apply(&to).unwrap_err();
+    assert!(
+        matches!(&refused, Refusal::Locked { file, .. } if *file == root),
+        "{refused:?}"
+    );
+    assert!(text(&sheet) == before);
+
+    std::fs::remove_file(lock_path(&root)).unwrap();
+    sheet.apply(&to).unwrap();
+    assert!(text(&sheet) != before);
+}
+
+#[test]
+fn a_write_protected_file_is_not_replaced() {
+    let before = original();
+    let mut sheet = sheet("protected", &before);
+    let first = std::fs::metadata(sheet.file()).unwrap().permissions();
+    let mut protected = first.clone();
+    protected.set_readonly(true);
+    std::fs::set_permissions(sheet.file(), protected).unwrap();
+    let to = move_field(R501, "Value", (1_000_000, 0));
+    let refused = sheet.apply(&to).unwrap_err();
+    assert!(
+        matches!(&refused, Refusal::Io { error, .. } if error.kind() == ErrorKind::PermissionDenied),
+        "{refused:?}"
+    );
+    assert!(text(&sheet) == before);
+    assert_eq!(files(&sheet), [sheet.file()]);
+
+    std::fs::set_permissions(sheet.file(), first).unwrap();
+    sheet.apply(&to).unwrap();
+}
+
+/// KiCad 9 writes the word `private` before the name of a private field
+#[test]
+fn a_private_field_is_moved_by_its_name() {
+    let private = |text: &str, name: &str| {
+        let old = format!("(property \"{name}\" ");
+        let at = text.find(R501).unwrap();
+        let at = at + text[at..].find(&old).unwrap();
+        let mut text = text.to_owned();
+        text.replace_range(
+            at..at + old.len(),
+            &format!("(property private \"{name}\" "),
+        );
+        text
+    };
+    let before = private(&private(&original(), "Reference"), "Value");
+    let mut sheet = sheet("private", &before);
+    let (at, halign, vertical) = drawn(&sheet, R501, "Value");
+    let by = (2_250_000, 0);
+    let inverse = sheet.apply(&move_field(R501, "Value", by)).unwrap();
+    assert_eq!(
+        changed(&before, &text(&sheet)),
+        [("(at 109.75 53 0)", "(at 112 53 0)")]
+    );
+    let moved = Pt::new(at.x + by.0, at.y + by.1);
+    assert_eq!(drawn(&sheet, R501, "Value"), (moved, halign, vertical));
+    sheet.apply(&inverse).unwrap();
+    assert!(text(&sheet) == before);
 }
 
 #[test]

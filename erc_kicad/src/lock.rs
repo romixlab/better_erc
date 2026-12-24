@@ -59,6 +59,17 @@ pub fn held_now(file: &Path) -> Option<KicadLock> {
     held(file, this_host().as_deref(), kicad_running())
 }
 
+/// The file KiCad has open, with its lock, when it has the sheet `file` of the design with the root schematic `root`
+/// open. KiCad locks only the schematic it was started with, usually the root, and holds the sheets below it without a
+/// lock of their own. A link counts under its own name and under that of the file it leads to.
+pub fn sheet_held_now(file: &Path, root: &Path) -> Option<(PathBuf, KicadLock)> {
+    let (host, running) = (this_host(), kicad_running());
+    let named = [file, root].map(Path::to_path_buf);
+    let targets = [file, root].map(|f| f.canonicalize().ok());
+    let mut all = named.into_iter().chain(targets.into_iter().flatten());
+    all.find_map(|f| held(&f, host.as_deref(), running).map(|lock| (f, lock)))
+}
+
 /// This computer's name, as KiCad writes it into its locks (wxGetHostName: without the domain)
 pub fn this_host() -> Option<String> {
     std::fs::read_to_string("/proc/sys/kernel/hostname")

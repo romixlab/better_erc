@@ -84,6 +84,14 @@ impl<'a> Sexp<'a> {
         self.child(head).and_then(|c| c.arg(0))
     }
 
+    /// The name and the text of a `(property ...)`. KiCad 9 and later write the word `private` before the name of a
+    /// private field.
+    pub fn property(&self) -> (Option<&str>, Option<&str>) {
+        let is_private = matches!(self.args().first(), Some(Sexp::Atom("private")));
+        let name = usize::from(is_private);
+        (self.arg(name), self.arg(name + 1))
+    }
+
     /// `(head yes)` is true, `(head no)` false, `(head)` true, missing `None`
     pub fn flag(&self, head: &str) -> Option<bool> {
         self.child(head)

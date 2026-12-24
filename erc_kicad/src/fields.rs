@@ -101,7 +101,7 @@ pub fn place_fields(text: &str, places: &[FieldPlace]) -> Result<String, PlaceEr
         };
         let prop = tree
             .children(sym, "property")
-            .find(|f| tree.arg(f, 0).as_deref() == Some(p.field.as_str()))
+            .find(|f| tree.property_name(f).as_deref() == Some(p.field.as_str()))
             .ok_or_else(no_field)?;
         let at = tree.child(prop, "at").ok_or_else(no_field)?;
         let effects = tree.child(prop, "effects").ok_or_else(no_field)?;
@@ -179,12 +179,12 @@ pub fn edit_values(text: &str, edits: &[ValueEdit]) -> Result<String, PlaceError
             field: e.field.clone(),
         };
         let prop = tree.children(sym, "property").find(|f| {
-            tree.arg(f, 0)
+            tree.property_name(f)
                 .is_some_and(|n| n.eq_ignore_ascii_case(&e.field))
         });
         match (&e.change, prop) {
             (ValueChange::Put(v), Some(prop)) => {
-                let value = items(prop).get(2).ok_or_else(no_field)?;
+                let value = tree.property(prop).1.ok_or_else(no_field)?;
                 out.replace(value.span.clone(), quote(v));
             }
             (ValueChange::Remove, Some(prop)) => out.replace(removal(&tree, sym, prop), ""),
@@ -264,9 +264,10 @@ pub fn placed_symbols(text: &str) -> Result<Vec<PlacedSymbol>, PlaceError> {
                 properties: tree
                     .children(s, "property")
                     .filter_map(|p| {
-                        let name = tree.arg(p, 0)?.into_owned();
-                        let text = tree.arg(p, 1).map(|v| v.into_owned()).unwrap_or_default();
-                        Some((name, text))
+                        let (name, text) = tree.property(p);
+                        let name = tree.value(name?)?.into_owned();
+                        let text = text.and_then(|t| tree.value(t));
+                        Some((name, text.map(|t| t.into_owned()).unwrap_or_default()))
                     })
                     .collect(),
             })
@@ -409,6 +410,24 @@ mod tests {
             1,
         );
         assert_eq!(out, want);
+    }
+
+    /// KiCad 9 writes the word `private` before the name of a private field
+    #[test]
+    fn a_private_field_is_found_by_its_name() {
+        let private = SCH.replace("(property \"Value\"", "(property private \"Value\"");
+        assert_ne!(private, SCH);
+        let edit = ValueEdit {
+            symbol: "u1".into(),
+            field: "Value".into(),
+            change: ValueChange::Put("2k".into()),
+        };
+        let out = edit_values(&private, &[edit]).unwrap();
+        assert_eq!(out, private.replace("\"1k\"", "\"2k\""));
+        let symbols = placed_symbols(&out).unwrap();
+        let fields = [("Reference", "R1"), ("Value", "2k")];
+        let fields = fields.map(|(name, text)| (name.to_owned(), text.to_owned()));
+        assert_eq!(symbols[0].properties, fields);
     }
 
     fn hidden(field: &str) -> FieldPlace {
