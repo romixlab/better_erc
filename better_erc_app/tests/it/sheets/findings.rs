@@ -1,6 +1,6 @@
 //! The marks of the findings.
 
-use super::{App, PARTS, REPEATED, canvas, click, item, page, selected, sheet, texts};
+use super::{App, PARTS, REPEATED, canvas, click, drawing, page, selected, sheet, texts};
 use crate::support::{copy, settle};
 use better_erc::Severity;
 use better_erc::analysis::scene::ItemKind;
@@ -30,11 +30,18 @@ fn mark(h: &App, part: &str, at: (f64, f64)) -> Pos2 {
     mark_on(h, PARTS, part, at)
 }
 
-/// A place in the mark of a part, 2 mm wide at the top right corner of its body. `x` and `y` are from the mark's
-/// middle, in halves of its size.
+/// A place in the mark of a part, 2 mm wide at the top right corner of its body, or of its highest field where the
+/// symbol has no graphics. `x` and `y` are from the mark's middle, in halves of its size.
 fn mark_on(h: &App, sheet: &str, part: &str, (x, y): (f64, f64)) -> Pos2 {
-    let body = item(h, sheet, (ItemKind::Body, part));
-    let (right, top) = (body.max.x as f64, body.min.y as f64);
+    let drawing = drawing(h, sheet);
+    let of_kind = |kind: ItemKind| {
+        let items = drawing.items().iter();
+        let boxes = items.filter(move |i| i.kind == kind && i.name == part);
+        boxes.map(|i| i.rect).min_by_key(|r| (r.min.y, r.min.x))
+    };
+    let at = of_kind(ItemKind::Body).or_else(|| of_kind(ItemKind::Field));
+    let at = at.unwrap_or_else(|| panic!("no {part} on {sheet}"));
+    let (right, top) = (at.max.x as f64, at.min.y as f64);
     let at = Point::new(right + (0.5 + x) * MM, top + (y - 0.5) * MM);
     let sight = paint_canvas::last_sight(&h.ctx).expect("a sheet was drawn");
     sight.to_screen(at)
