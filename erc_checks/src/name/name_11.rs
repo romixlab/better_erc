@@ -19,6 +19,13 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+/// Whether a net is the negative half of a pair (`BR_N` beside `BR_P`, the two outputs of a rectifier): its marker
+/// says which half, not which sign
+fn half_of_pair(cx: &Ctx, name: &str) -> bool {
+    let positive = name.strip_suffix("_N").map(|base| format!("{base}_P"));
+    positive.is_some_and(|p| cx.board().nets.iter().any(|n| n.name == p))
+}
+
 impl Check for Name11 {
     fn meta(&self) -> &'static CheckMeta {
         &META
@@ -26,7 +33,7 @@ impl Check for Name11 {
 
     /// Named rails with a negative marker (`5V0_NEG`, `VEE`, `VNEG`) whose voltage is not written with a minus
     /// (read by the marker's rule, or not at all), and named rails read as positive or without a voltage where
-    /// negative supply pins (`VEE`, `V-`) sit. A marker the grammar does not know (`V5N`) stays unseen.
+    /// negative supply pins (`VEE`, `V-`) sit. The negative half of a pair is left out ([`half_of_pair`]). A marker the grammar does not know (`V5N`) stays unseen.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -38,7 +45,9 @@ impl Check for Name11 {
             }
             let name = read_name(&n.name, false);
             let positive = rail.volts().is_none_or(|v| v > 0.0);
-            let by_marker = name.negative && (name.sign_from_marker || name.voltage.is_none());
+            let by_marker = name.negative
+                && (name.sign_from_marker || name.voltage.is_none())
+                && !half_of_pair(cx, &n.name);
             let neg_pins: Vec<PinId> = net_pins(b, *net)
                 .filter(|q| {
                     let r = read_name(&b.pin(*q).name, false);
@@ -97,6 +106,24 @@ mod tests {
         assert_eq!(
             crate::testing::fingerprints(&super::Name11, "name-11_negative_rail_names"),
             ["NAME-11:net 5V0_NEG|pin U1.4", "NAME-11:net VAUX|pin U2.4",]
+        );
+    }
+
+    /// The findings with the two supplies of the first amplifier renamed
+    fn supplies(positive: &str, negative: &str) -> Vec<String> {
+        let sheet =
+            include_str!("../../../test_schematics/sources/name-11_negative_rail_names.kicad_sch");
+        let sheet = sheet.replace("+5V0", positive).replace("5V0_NEG", negative);
+        crate::testing::fingerprints_of(&super::Name11, &sheet)
+    }
+
+    #[test]
+    fn the_negative_half_of_a_pair_has_its_sign() {
+        let other = "NAME-11:net VAUX|pin U2.4";
+        assert_eq!(supplies("VBR_P", "VBR_N"), [other]);
+        assert_eq!(
+            supplies("VBR", "VBR_N"),
+            ["NAME-11:net VBR_N|pin U1.4", other]
         );
     }
 }
