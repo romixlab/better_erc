@@ -18,7 +18,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::PinRoles, Need::Rails],
+    needs: &[Need::Graph, Need::PartClasses, Need::PinRoles],
     overlaps: &["BOM-8"],
     params: &[Param {
         name: "bar_offset",
@@ -233,7 +233,8 @@ fn barred_pad(f: &LocalFootprint, offset: f64) -> Option<String> {
 }
 
 /// Whether the diode as it is mounted, with its cathode at the bar, blocks from a net to ground, as a clamp or a flyback
-/// diode does: then only the symbol names its pins the wrong way round
+/// diode does: then only the symbol names its pins the wrong way round. A board whose nets tell no ground gets the
+/// error, so the check does not ask for `Need::Rails`.
 fn blocks_as_mounted(cx: &Ctx, d: &Diode) -> bool {
     let ground = |pin: PinId| cx.board().pin(pin).net.map(|n| cx.power().is_ground(n));
     // The symbol's cathode is the anode of the part

@@ -15,13 +15,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[
-        Need::Graph,
-        Need::PartClasses,
-        Need::Rails,
-        Need::PinRoles,
-        Need::Variant,
-    ],
+    needs: &[Need::Graph, Need::PartClasses, Need::Variant],
     overlaps: &[],
     params: &[],
 };
@@ -82,7 +76,8 @@ struct Release {
 
 /// Whether at most one of the outputs drives at a time: each part has an output enable or chip select that
 /// something switches, and no two parts are turned on by the same level of the same net. Whether firmware or a
-/// decoder keeps to one at a time is not on the drawing.
+/// decoder keeps to one at a time is not on the drawing. Pins whose use nothing tells release no output, so the check
+/// does not ask for `Need::PinRoles`.
 fn take_turns(cx: &Ctx, outputs: &[PinId]) -> bool {
     let releases: Vec<Vec<Release>> = outputs.iter().map(|q| releases(cx, *q)).collect();
     releases.iter().enumerate().all(|(i, of_one)| {
