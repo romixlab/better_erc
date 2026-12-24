@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-24
+
 ### Added
 
 - `APP-11`: The Agent page runs Claude Code, Codex, a shell or a command in the folder of the design.
