@@ -20,7 +20,7 @@ use erc_analysis::class::designator_prefix;
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::passive_role::PassiveRole;
 use erc_analysis::pins::PinUse;
-use erc_analysis::power_states::Control;
+use erc_analysis::power_states::{Control, Feed};
 use erc_model::class::DiodeKind;
 use erc_model::geometry::DrawnSymbol;
 use erc_model::layout::Pt;
@@ -96,6 +96,29 @@ pub(super) fn is_power(boards: &Boards<'_>, board: BoardId, net: NetId) -> bool 
     circuit
         .net(board, net)
         .is_some_and(|n| power.is_power_net(n))
+}
+
+/// The transistors that switch a rail, each with the rail it gives power to, by the circuit
+pub(super) fn switched(circuit: &Circuit) -> impl Iterator<Item = &Feed> {
+    let analyses = &circuit.analyses;
+    let feeds = &analyses.power_states.feeds;
+    let gate = |feed: &Feed| feed.enable.and_then(|pin| circuit.on().pin(pin).net);
+    feeds.iter().filter(move |feed| {
+        let is_controlled = matches!(
+            feed.control.value,
+            Control::Driven { .. } | Control::Rails { .. }
+        );
+        // Back to back, the net between the two is an end of both
+        let is_between = || {
+            let mut together = feeds.iter().filter(|f| gate(f) == gate(feed));
+            together.any(|f| f.from == feed.to)
+        };
+        is_controlled
+            && gate(feed).is_some()
+            && analyses.classes.get(feed.part).is_transistor()
+            && analyses.power.is_rail(feed.to)
+            && !is_between()
+    })
 }
 
 /// Finds whom each part serves, always on its own board
@@ -486,13 +509,13 @@ impl<'b> OnBoard<'b> {
 
     // ---- where rails come from
 
-    /// Where each rail comes from: converters and other outputs, then connectors and batteries that bring power in, then
-    /// switches; behind a fuse, a bead or a diode it is what is in front of that. A rail that none of them reaches
+    /// Where each rail comes from: converters and other outputs, then batteries, then switches, then connectors, which
+    /// may as well take what a switch gives; behind a fuse, a bead or a diode it is what is in front of that. A rail that none of them reaches
     /// comes from the connectors on it.
     fn homes(&self, switches: &Switches, out: &Found) -> Homes {
         let analyses = &self.circuit.analyses;
         let is_main = |part: &PartId| out.get(part) == Some(&Ok(*part));
-        let mut ranks: [BTreeMap<NetId, BTreeSet<PartId>>; 4] = Default::default();
+        let mut ranks: [BTreeMap<NetId, BTreeSet<PartId>>; 5] = Default::default();
         let mut add = |rank: usize, net: NetId, part: PartId| {
             if is_main(&part) {
                 ranks[rank].entry(net).or_default().insert(part);
@@ -513,8 +536,9 @@ impl<'b> OnBoard<'b> {
         }
         for source in &analyses.power_states.sources {
             if let Some(part) = self.own(source.part) {
+                let is_battery = self.class(part) == PartClass::Battery;
                 for net in &source.nets {
-                    add(2, *net, part);
+                    add(if is_battery { 2 } else { 4 }, *net, part);
                 }
             }
         }

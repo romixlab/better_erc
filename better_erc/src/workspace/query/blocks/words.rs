@@ -51,8 +51,11 @@ pub(super) fn block(
     let said_kind = def.and_then(|d| d.kind);
     let said_text = def.and_then(|d| d.text.clone());
     let (kind, text) = match main {
-        Some(main) => Known::of(boards, main).map_or((BlockKind::Other, None), |known| {
-            (known.kind(), known.text())
+        Some(main) => Known::of(boards, main).map_or((BlockKind::Other, None), |known| match known
+            .as_switch()
+        {
+            Some(text) => (BlockKind::Supply, Some(text)),
+            None => (known.kind(), known.text()),
         }),
         None => together(boards, draft),
     };

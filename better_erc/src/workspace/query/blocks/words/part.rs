@@ -3,7 +3,7 @@
 
 use super::connector;
 use crate::workspace::Circuit;
-use crate::workspace::query::blocks::{At, BlockKind, Boards, HarnessKind};
+use crate::workspace::query::blocks::{At, BlockKind, Boards, HarnessKind, serve};
 use crate::workspace::query::stated;
 use erc_analysis::buses::{InterfaceKind, MemberRole};
 use erc_analysis::i2c::Node;
@@ -223,8 +223,14 @@ impl<'b, 's> Known<'b, 's> {
         self.boards.board(self.at.0).part(self.at.1)
     }
 
+    /// The part's own description, else that of its library symbol
     fn description(&self) -> Option<String> {
-        self.part().field("Description").and_then(stated)
+        let part = self.part();
+        let own = part.field("Description").and_then(stated);
+        own.or_else(|| {
+            let symbols = &self.boards.board(self.at.0).symbols;
+            stated(&symbols[part.symbol?.index()].description)
+        })
     }
 
     /// The description up to what it adds to the name of the part (`8-bit DAC` of `8-bit DAC, SPI`), as written
@@ -295,6 +301,16 @@ impl<'b, 's> Known<'b, 's> {
             || (named > 1 && (words.contains("bridge") || words.contains("interface")))
     }
 
+    /// What a transistor does that a block is made around: `Switch 5 V to +5V_SW`
+    pub fn as_switch(&self) -> Option<String> {
+        let feed = serve::switched(self.circuit).find(|feed| feed.part == self.id)?;
+        let to = self.name(feed.to).or_else(|| self.rail(feed.to))?;
+        Some(match self.rail(feed.from) {
+            Some(from) => format!("Switch {from} to {to}"),
+            None => format!("Switch to {to}"),
+        })
+    }
+
     /// The line of the part's own block
     pub fn text(&self) -> Option<String> {
         if self.class.is_connector() || self.class == PartClass::Mated {
@@ -361,10 +377,18 @@ impl<'b, 's> Known<'b, 's> {
             | Node::Translator { part, .. } => *part == self.id,
             Node::DiscreteTranslator { .. } | Node::Tie { .. } => false,
         };
-        let buses = analyses.i2c.buses.iter();
-        let buses = buses.filter(|b| b.nodes.iter().any(is_here));
-        let interfaces = analyses.interfaces.interfaces.iter();
-        let interfaces = interfaces.filter(|i| i.members.iter().any(|m| m.part == self.id));
+        // The analyses see through a connector pair, so neither connector is on the bus there
+        let nets = match self.class {
+            PartClass::Mated => self.nets(),
+            _ => BTreeSet::new(),
+        };
+        let buses = analyses.i2c.buses.iter().filter(|b| {
+            b.nodes.iter().any(is_here) || nets.contains(&b.scl) || nets.contains(&b.sda)
+        });
+        let interfaces = analyses.interfaces.interfaces.iter().filter(|i| {
+            i.members.iter().any(|m| m.part == self.id)
+                || i.lines.iter().any(|l| nets.contains(&l.net))
+        });
         let kinds = buses.map(|_| HarnessKind::I2c);
         let kinds = kinds.chain(interfaces.map(|i| HarnessKind::Interface(i.kind)));
         let mut out = BTreeMap::new();
