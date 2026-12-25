@@ -84,6 +84,10 @@ fn help_lists_each_command_with_its_about() {
         ("calc", "What the circuits do in figures"),
         ("circuit", "A circuit as text or as a file"),
         ("states", "The states of a product and its switches"),
+        (
+            "blocks",
+            "The whole design as blocks with the harnesses between them",
+        ),
         ("diff", "Compare two revisions of a design, or two designs"),
         ("checks", "The check catalogue"),
         ("fp", "Footprint review: the review hash of a footprint"),
