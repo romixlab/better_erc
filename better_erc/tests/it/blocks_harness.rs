@@ -1,6 +1,7 @@
 //! The harnesses of the block diagram (VIEW-61): one name on both sides of a part that passes a signal on, pairs,
 //! control signals, directions, levels and board links.
 
+use crate::drawn::*;
 use crate::workspace::{HOST, fixture, loaded, sources, unwatched};
 use better_erc::analysis::buses::InterfaceKind;
 use better_erc::blocks::Blocks;
@@ -247,4 +248,108 @@ fn a_board_link_names_what_runs_over_it() {
         HarnessFlow::BToA
     };
     assert_eq!(clock.flow, from_host);
+}
+
+/// The diagram of a design drawn part by part, beside this project file
+fn drawn(test: &str, parts: &[Drawn], table: &str) -> BlockDiagram {
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("blocks-harness-{test}"));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join(format!("{test}.kicad_sch"));
+    std::fs::write(&path, sheet(parts)).unwrap();
+    std::fs::write(path.with_extension("berc.toml"), table).unwrap();
+    diagram(&path, Level::Functions)
+}
+
+#[test]
+fn a_rail_from_another_board_runs_from_the_connector() {
+    let diagram = diagram(&fixture(HOST), Level::Functions);
+    let mut supplies = diagram.harnesses.iter().filter(|h| {
+        let block = diagram.block(&h.a).unwrap();
+        h.kind == HarnessKind::Supply && block.board.board.name != HOST
+    });
+    let supply = supplies.next().expect("two blocks of the board take +3V3");
+    let from = match supply.flow {
+        HarnessFlow::AToB => &supply.a,
+        HarnessFlow::BToA => &supply.b,
+        other => panic!("{other:?}"),
+    };
+    let from = diagram.block(from).unwrap();
+    assert_eq!(from.main.as_ref().unwrap().name, "J1");
+}
+
+#[test]
+fn a_rail_from_nowhere_has_no_direction() {
+    let parts = [flash("U2", "W25Q", 50.8), flash("U3", "AT25", 152.4)];
+    let diagram = drawn("nowhere", &parts, "");
+    let mut supplies = diagram.harnesses.iter();
+    let supply = supplies.find(|h| h.kind == HarnessKind::Supply).unwrap();
+    assert_eq!(supply.flow, HarnessFlow::Unknown);
+}
+
+#[test]
+fn a_bus_of_two_controllers_does_not_run_from_a_header() {
+    const NETS: [&str; 4] = ["SPI1_SCK", "SPI1_MOSI", "SPI1_MISO", "SPI1_CS"];
+    let ports = NETS.map(str::to_owned);
+    let mut parts = supply();
+    parts.push(mcu((50.8, 50.8), &ports));
+    parts.push(Drawn {
+        reference: "U2".to_owned(),
+        ..mcu((152.4, 50.8), &ports)
+    });
+    let pins = [
+        ("VCC", "power_in", "+3V3"),
+        ("GND", "power_in", "GND"),
+        ("CLK", "input", NETS[0]),
+        ("DI", "input", NETS[1]),
+        ("DO", "output", NETS[2]),
+        ("CS", "input", NETS[3]),
+    ];
+    parts.push(part("U3", FLASH, (254.0, 50.8), &pins));
+    let pins = NETS.map(|net| ("Pin", "passive", net));
+    parts.push(part("J1", HEADER, (304.8, 50.8), &pins));
+    let diagram = drawn("shared", &parts, "");
+    let spi = diagram.harnesses.iter().filter(|h| h.kind == SPI);
+    let spi: Vec<&Harness> = spi.collect();
+    assert!(!spi.is_empty());
+    let mut from_header = 0;
+    for harness in &spi {
+        let [a, b] = main(&diagram, harness);
+        for line in &harness.lines {
+            let from = match line.flow {
+                HarnessFlow::AToB => a,
+                HarnessFlow::BToA => b,
+                _ => continue,
+            };
+            from_header += usize::from(from == "J1");
+        }
+    }
+    assert_eq!(from_header, 0);
+    assert!(spi.iter().any(|h| !main(&diagram, h).contains(&"J1")));
+}
+
+#[test]
+fn a_controller_does_not_read_the_enable_behind_its_own_resistor() {
+    let mut parts = supply();
+    parts.push(mcu((50.8, 50.8), &["EN_DRV".to_owned()]));
+    parts.push(two("R1", R, (152.4, 50.8), ["EN_DRV", "EN_LDO"]));
+    let pins = [
+        ("VI", "power_in", "+5V"),
+        ("GND", "power_in", "GND"),
+        ("EN", "input", "EN_LDO"),
+        ("VO", "power_out", "+1V8"),
+    ];
+    parts.push(part("U2", LDO, (203.2, 50.8), &pins));
+    let pins = [("Pin_1", "passive", "EN_DRV"), ("Pin_2", "passive", "GND")];
+    parts.push(part("J1", HEADER, (254.0, 50.8), &pins));
+    let table = "[blocks.Brain.parts.U1]\n[blocks.Brain.parts.R1]\n";
+    let diagram = drawn("enable", &parts, table);
+    let is_brain = |id| diagram.block(id).unwrap().title == "Brain";
+    let mut harnesses = diagram.harnesses.iter();
+    let debug = harnesses.find(|h| h.lines.iter().any(|l| l.net.name.ends_with("EN_DRV")));
+    let debug = debug.unwrap();
+    let to_brain = match is_brain(&debug.a) {
+        true => HarnessFlow::BToA,
+        false => HarnessFlow::AToB,
+    };
+    assert_ne!(debug.flow, to_brain);
 }

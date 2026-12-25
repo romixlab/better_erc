@@ -36,8 +36,18 @@ type Place = (usize, usize, HarnessKind, String);
 #[derive(Default)]
 struct Bundle {
     lines: Vec<HarnessLine>,
-    /// The interfaces that run over a board link, by kind and name, with their signals
-    over: BTreeMap<(HarnessKind, String), Vec<String>>,
+    /// The interfaces its lines are of, by their number: without a name, several have one place
+    groups: BTreeSet<usize>,
+    /// The interfaces that run over a board link, by kind and name
+    over: BTreeMap<(HarnessKind, String), Over>,
+}
+
+/// The interfaces of one kind and name that run over a board link
+#[derive(Default)]
+struct Over {
+    signals: Vec<String>,
+    /// Their numbers
+    groups: BTreeSet<usize>,
 }
 
 type Bundles = BTreeMap<Place, Bundle>;
@@ -116,7 +126,7 @@ fn harness((a, b): (BlockId, BlockId), kind: HarnessKind, name: &str, bundle: Bu
         a,
         b,
         kind,
-        name: title(kind, name, &lines, &bundle.over),
+        name: title(kind, name, &lines, (&bundle.groups, &bundle.over)),
         flow: together(lines.iter().map(|l| l.flow)),
         lines,
         is_minor,
@@ -128,7 +138,7 @@ fn title(
     kind: HarnessKind,
     name: &str,
     lines: &[HarnessLine],
-    over: &BTreeMap<(HarnessKind, String), Vec<String>>,
+    (groups, over): (&BTreeSet<usize>, &BTreeMap<(HarnessKind, String), Over>),
 ) -> String {
     match (kind, lines) {
         (HarnessKind::Supply, [one]) => base(&one.net.name).to_owned(),
@@ -150,8 +160,25 @@ fn title(
         (HarnessKind::Link, _) => link_title(name, over),
         (HarnessKind::I2c | HarnessKind::Interface(_) | HarnessKind::Pair, _) => {
             let signals = lines.iter().filter_map(|l| l.signal.as_deref());
-            interface_title(kind, name, signals)
+            several(
+                kind,
+                name,
+                groups.len(),
+                interface_title(kind, name, signals),
+            )
         }
+    }
+}
+
+/// The title of interfaces that have one because they have no name: `2 x UART`. Pairs without one list their own names.
+fn several(kind: HarnessKind, name: &str, count: usize, title: String) -> String {
+    let lists_pairs = matches!(
+        kind,
+        HarnessKind::Pair | HarnessKind::Interface(InterfaceKind::HighSpeed)
+    );
+    match count {
+        2.. if name.is_empty() && !lists_pairs => format!("{count} x {title}"),
+        _ => title,
     }
 }
 
@@ -289,20 +316,45 @@ fn short_bus(lines: &[HarnessLine]) -> Option<String> {
         let (_, number) = split_number(name.trim_end_matches('}'))?;
         numbers.push(number);
     }
-    Some(run(&stem?, numbers))
+    Some(bus_title(&stem?, numbers))
+}
+
+/// The numbers behind the stem of a bus, and how often: sheets that are the same have nets of the same name
+fn bus_title(stem: &str, numbers: Vec<u32>) -> String {
+    let mut counts: BTreeMap<u32, usize> = BTreeMap::new();
+    for number in &numbers {
+        *counts.entry(*number).or_default() += 1;
+    }
+    let (lines, most) = (
+        numbers.len(),
+        counts.values().copied().max().unwrap_or_default(),
+    );
+    let title = run(stem, numbers);
+    if most == 1 {
+        title
+    } else if counts.values().all(|count| *count == most) {
+        format!("{most} x {title}")
+    } else {
+        format!("{title}, {lines} nets")
+    }
 }
 
 /// A connector pair with the interfaces that run over it
-fn link_title(name: &str, over: &BTreeMap<(HarnessKind, String), Vec<String>>) -> String {
-    let titles = over.iter().map(|((kind, name), signals)| {
-        interface_title(*kind, name, signals.iter().map(String::as_str))
+fn link_title(name: &str, over: &BTreeMap<(HarnessKind, String), Over>) -> String {
+    let titles = over.iter().map(|((kind, name), over)| {
+        let title = interface_title(*kind, name, over.signals.iter().map(String::as_str));
+        several(*kind, name, over.groups.len(), title)
     });
     let titles: BTreeSet<String> = titles.collect();
     if titles.is_empty() {
         return name.to_owned();
     }
     let what = if titles.len() > NAMES_MAX {
-        counted(over.keys().map(|(kind, _)| kind.name()))
+        let kinds = over.iter().flat_map(|((kind, _), over)| {
+            let groups = over.groups.iter();
+            groups.map(|_| kind.name())
+        });
+        counted(kinds)
     } else {
         titles.into_iter().collect::<Vec<_>>().join(", ")
     };
@@ -482,9 +534,13 @@ impl Nets<'_> {
             }
             let known = index.nets.get(&joined).filter(|_| !carries.is_power());
             let host = known.and_then(|k| self.host_end(board, &index.groups[k.group], k, &ends));
-            let hub = match host {
+            let maker = match carries.is_power() {
+                true => self.maker_end(board, joined, &ends),
+                false => None,
+            };
+            let hub = match host.or(maker) {
                 Some(at) => at,
-                None if carries.is_power() => source(boards, self.reduced, board, joined, &ends),
+                None if carries.is_power() => any(&ends),
                 None => driver(&ends),
             };
             for other in ends.keys().filter(|at| **at != hub) {
@@ -510,7 +566,10 @@ impl Nets<'_> {
                         name: String::new(),
                         signal: None,
                         pair: None,
-                        flow: at_a(if hub == a { Flow::Out } else { Flow::In }),
+                        flow: match maker {
+                            Some(maker) => at_a(if maker == a { Flow::Out } else { Flow::In }),
+                            None => HarnessFlow::Unknown,
+                        },
                     }
                 } else {
                     self.signal(board, joined, [(a, &ends[&a]), (b, &ends[&b])])
@@ -529,7 +588,9 @@ impl Nets<'_> {
                     b_volts: self.levels(board, joined, &ends[&b].pins, Some(b)),
                 };
                 let place = (a, b, role.kind, role.name);
-                bundles.entry(place).or_default().lines.push(line);
+                let bundle = bundles.entry(place).or_default();
+                bundle.lines.push(line);
+                bundle.groups.extend(known.map(|k| k.group));
             }
         }
     }
@@ -547,7 +608,11 @@ impl Nets<'_> {
         let found = direct.or_else(|| {
             let far = index.controls.get(&net)?;
             let block = far.via.and_then(|part| self.block(circuit, board, part));
-            let side = ends.iter().position(|(at, _)| Some(*at) == block);
+            // A controller with the series part in its own block sends the signal and does not read it
+            let reads = |end: &End| !end.controls && !end.only_drives();
+            let side = ends
+                .iter()
+                .position(|(at, end)| Some(*at) == block && reads(end));
             Some((far.control, side))
         });
         let Some((control, side)) = found else {
@@ -602,12 +667,30 @@ impl Nets<'_> {
         if near.is_some() || part_at(circuit, host).is_none_or(|(on, _)| on == board) {
             return near;
         }
+        self.link_end(board, ends)
+    }
+
+    /// The block on a net by which it comes from another board; `None` when several can be it
+    fn link_end(&self, board: BoardId, ends: &BTreeMap<usize, End>) -> Option<usize> {
         let links = self.boards.selected.snapshot.design.links.iter();
         let connectors = links.flat_map(|link| [link.a, link.b]);
         let connectors = connectors.filter(|(on, _)| *on == board);
         let blocks = connectors.filter_map(|at| self.reduced.shown.get(&at).copied());
         let blocks: BTreeSet<usize> = blocks.filter(|at| ends.contains_key(at)).collect();
         blocks.first().copied().filter(|_| blocks.len() == 1)
+    }
+
+    /// The block a rail runs from: the first that makes it, else the board connector it comes in by; `None` when nothing
+    /// says where it comes from
+    fn maker_end(&self, board: BoardId, net: NetId, ends: &BTreeMap<usize, End>) -> Option<usize> {
+        let (circuit, _) = self.on(board);
+        let here = makers(circuit, board, net);
+        let mut blocks = here.iter().filter_map(|m| self.reduced.shown.get(m));
+        if let Some(at) = blocks.find(|at| ends.contains_key(at)) {
+            return Some(*at);
+        }
+        let is_elsewhere = here.is_empty() && !serve::makers(circuit, net).is_empty();
+        is_elsewhere.then(|| self.link_end(board, ends)).flatten()
     }
 
     /// The voltages the pins of a block signal at, the lowest first: of their supplies, else of the pins of the block
@@ -648,6 +731,10 @@ impl Nets<'_> {
         let (Some(host), Some(far)) = (block(&link.a), block(&link.b)) else {
             return;
         };
+        // A block of the project file that holds both connectors
+        if host == far {
+            return;
+        }
         let design = &boards.selected.snapshot.design;
         let (circuit, index) = self.on(link.a.0);
         let mut by_nets: BTreeMap<(NetId, NetId), [Vec<PinId>; 2]> = BTreeMap::new();
@@ -704,8 +791,10 @@ impl Nets<'_> {
             let place = (host.min(far), host.max(far), HarnessKind::Link, name);
             let there = bundles.entry(place).or_default();
             there.lines.extend(bundle.lines);
-            for (interface, signals) in bundle.over {
-                there.over.entry(interface).or_default().extend(signals);
+            for (interface, over) in bundle.over {
+                let all = there.over.entry(interface).or_default();
+                all.signals.extend(over.signals);
+                all.groups.extend(over.groups);
             }
         }
     }
@@ -761,8 +850,9 @@ impl Nets<'_> {
 fn over(index: &Index, known: &Known, bundle: &mut Bundle) -> String {
     let group = &index.groups[known.group];
     let place = (group.kind, group.name.clone());
-    let signals = bundle.over.entry(place).or_default();
-    signals.push(known.signal.clone());
+    let over = bundle.over.entry(place).or_default();
+    over.signals.push(known.signal.clone());
+    over.groups.insert(known.group);
     // The signal of a pair has its name in it
     if group.kind == HarnessKind::Pair {
         return known.signal.clone();
@@ -829,25 +919,25 @@ fn pins(boards: &Boards<'_>, board: BoardId, ids: &[PinId]) -> Vec<Named> {
     named.collect()
 }
 
-/// The block a signal runs from: the only one that drives it, else the only controller, else the one with the most pins
-/// on it
+/// The block a signal runs from: the only one that drives it, else a controller, else any. Of several, the one with the
+/// most pins on it.
 fn driver(ends: &BTreeMap<usize, End>) -> usize {
     let mut drivers = ends.iter().filter(|(_, e)| e.only_drives());
     if let (Some((at, _)), None) = (drivers.next(), drivers.next()) {
         return *at;
     }
-    let mut controllers = ends.iter().filter(|(_, e)| e.controls);
-    if let (Some((at, _)), None) = (controllers.next(), controllers.next()) {
-        return *at;
-    }
-    most_pins(ends)
+    let controllers = ends.iter().filter(|(_, e)| e.controls);
+    most_pins(controllers).unwrap_or_else(|| any(ends))
 }
 
-fn most_pins(ends: &BTreeMap<usize, End>) -> usize {
-    let most = ends
-        .iter()
-        .max_by_key(|(at, e)| (e.pins.len(), std::cmp::Reverse(**at)));
-    *most.expect("a net between blocks has an end").0
+/// The block with the most pins on a net between blocks
+fn any(ends: &BTreeMap<usize, End>) -> usize {
+    most_pins(ends.iter()).expect("a net between blocks has an end")
+}
+
+fn most_pins<'e>(ends: impl Iterator<Item = (&'e usize, &'e End)>) -> Option<usize> {
+    let most = ends.max_by_key(|(at, e)| (e.pins.len(), std::cmp::Reverse(**at)));
+    most.map(|(at, _)| *at)
 }
 
 /// The parts of a board among those that bring a rail of its circuit up
@@ -857,20 +947,6 @@ fn makers(circuit: &Circuit, board: BoardId, net: NetId) -> BTreeSet<At> {
         .filter_map(|part| part_at(circuit, part))
         .filter(|(on, _)| *on == board)
         .collect()
-}
-
-/// The block a rail runs from: the first that makes it, else the one with the most pins on it
-fn source(
-    boards: &Boards<'_>,
-    reduced: &Reduced<'_>,
-    board: BoardId,
-    net: NetId,
-    ends: &BTreeMap<usize, End>,
-) -> usize {
-    let makers = makers(boards.on[&board].circuit, board, net);
-    let mut blocks = makers.iter().filter_map(|m| reduced.shown.get(m));
-    let found = blocks.find(|at| ends.contains_key(at));
-    found.copied().unwrap_or_else(|| most_pins(ends))
 }
 
 /// The rails at each closed block, by its place among the drafts
@@ -992,5 +1068,17 @@ mod tests {
         assert_eq!(from_host(DEBUG, "SWCLK/TCK"), Some(Flow::Out));
         assert_eq!(from_host(HarnessKind::I2c, "SDA"), Some(Flow::Both));
         assert_eq!(from_host(HarnessKind::Pair, "X+"), None);
+    }
+
+    #[test]
+    fn nets_and_interfaces_of_one_name_are_counted() {
+        assert_eq!(bus_title("PWM", vec![1, 2, 3]), "PWM[1..3]");
+        assert_eq!(bus_title("PWM", vec![1, 1, 1]), "3 x PWM1");
+        assert_eq!(bus_title("A", vec![1, 1, 2]), "A[1..2], 3 nets");
+        let uart = HarnessKind::Interface(InterfaceKind::Uart);
+        let title = |name, count| several(uart, name, count, "UART".to_owned());
+        assert_eq!(title("", 2), "2 x UART");
+        assert_eq!(title("", 1), "UART");
+        assert_eq!(title("GPS", 2), "UART");
     }
 }

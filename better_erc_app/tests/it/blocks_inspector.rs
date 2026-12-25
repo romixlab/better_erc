@@ -109,3 +109,34 @@ fn a_line_shows_the_level_at_its_blocks() {
     select(&mut h, bus);
     assert!(h.query_all_by_label("3.3 V").count() > 0);
 }
+
+#[test]
+fn a_bus_over_a_link_shows_its_pins_on_both_boards() {
+    let (mut h, diagram) = page(LINKED, Level::Functions);
+    let mut buses = diagram.harnesses.iter();
+    let bus = buses.find(|h| h.kind == HarnessKind::I2c).unwrap();
+    let count = diagram
+        .harnesses
+        .iter()
+        .filter(|h| h.kind == bus.kind && h.items() == bus.items())
+        .count();
+    assert_eq!(count, 2, "a bus on each board");
+    select(&mut h, bus);
+    h.get_by_label("Between (2)");
+    assert!(h.query_all_by_label("on sensor").count() > 0);
+}
+
+#[test]
+fn a_line_of_several_harnesses_shows_each() {
+    let (mut h, diagram) = page(SENSORS, Level::Sheets);
+    let buses = diagram.harnesses.iter();
+    let buses: Vec<&Bundle> = buses.filter(|h| h.kind == HarnessKind::I2c).collect();
+    assert_eq!(buses.len(), 2);
+    let items = buses.iter().flat_map(|b| b.items()).collect();
+    h.state().session().apply([Request::Select(items)]);
+    settle(&mut h);
+    for bus in buses {
+        assert!(h.query_all_by_label(&bus.name).count() > 0, "{}", bus.name);
+    }
+    assert_eq!(h.query_all_by_label("harness · I2C").count(), 2);
+}

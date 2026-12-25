@@ -187,3 +187,12 @@ fn a_sheet_goes_to_the_block_that_names_the_nearest() {
     assert!(all.iter().any(|(_, name)| *name == "R11"));
     assert!(!all.iter().any(|(_, name)| *name == "R21"));
 }
+
+#[test]
+fn a_block_with_both_connectors_of_a_link_has_no_harness_to_itself() {
+    let host = "[blocks.Link.parts.J1]\n[blocks.Link.parts.\"sensor/J1\"]\n";
+    let diagram = diagram(&linked("both", host, ""), Level::Functions);
+    let link = parts(own(&diagram, "Link").unwrap());
+    assert!(link.iter().filter(|(_, name)| *name == "J1").count() == 2);
+    assert!(diagram.harnesses.iter().all(|h| h.a != h.b));
+}

@@ -43,15 +43,25 @@ pub(super) fn show(ui: &mut Ui, (session, focus): (&Session, &Focus), out: &mut 
     }
 }
 
-/// The harnesses whose nets are the selection, those of one interface or bus together
+/// The harnesses whose nets are the selection, those of one interface or bus together; else those that are it together,
+/// as the line between two folded sheets has several
 fn find<'a>(
     diagram: &'a BlockDiagram,
     selection: &BTreeSet<ItemRef>,
 ) -> BTreeMap<(HarnessKind, &'a str), Star<'a>> {
+    let is_in = |items: &[ItemRef]| items.iter().all(|i| selection.contains(i));
+    let all = diagram.harnesses.iter().map(|h| (h, h.items()));
+    let within: Vec<(&Harness, Vec<ItemRef>)> = all.filter(|(_, items)| is_in(items)).collect();
+    let has_one = within
+        .iter()
+        .any(|(_, items)| items.len() == selection.len());
+    let together: BTreeSet<&ItemRef> = within.iter().flat_map(|(_, items)| items).collect();
+    if !has_one && together.len() < selection.len() {
+        return BTreeMap::new();
+    }
     let mut out: BTreeMap<_, Star<'a>> = BTreeMap::new();
-    for harness in &diagram.harnesses {
-        let items = harness.items();
-        if items.len() == selection.len() && items.iter().all(|i| selection.contains(i)) {
+    for (harness, items) in &within {
+        if !has_one || items.len() == selection.len() {
             let key = (harness.kind, harness.name.as_str());
             out.entry(key).or_default().push(harness);
         }
@@ -127,7 +137,7 @@ fn net(
                 }
                 parts::muted_cut(ui, title(diagram, end.block));
             });
-            if line.far.is_some() {
+            if end.net.item != line.net.item || line.far.is_some() {
                 ui.horizontal(|ui| {
                     ui.muted_label(format!("on {}", end.net.item.board.name));
                     draw::name(ui, focus, end.net, &line.members, out);
@@ -142,8 +152,11 @@ fn net(
 fn ends<'a>(star: &[&'a Harness], line: &HarnessLine) -> Vec<End<'a>> {
     let mut out: Vec<End<'a>> = Vec::new();
     for harness in star {
-        let lines = harness.lines.iter();
-        for same in lines.filter(|l| l.net.item == line.net.item && l.far == line.far) {
+        let is_it = |l: &&HarnessLine| l.net.item == line.net.item && l.far == line.far;
+        // On another board of the star the net has another name, and the same nets with it
+        let same = harness.lines.iter().find(is_it);
+        let same = same.or_else(|| harness.lines.iter().find(|l| l.members == line.members));
+        if let Some(same) = same {
             let far = same.far.as_ref().unwrap_or(&same.net);
             let both = [
                 (&harness.a, &same.net, &same.a, &same.a_volts),

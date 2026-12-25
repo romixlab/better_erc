@@ -74,6 +74,8 @@ struct Source {
     controllers: BTreeSet<PartId>,
     connectors: BTreeSet<PartId>,
     has_devices: bool,
+    /// Programmable parts of which none is known to be the controller, such as two that share a flash
+    is_contested: bool,
 }
 
 /// A part that passes a signal on to another net
@@ -141,6 +143,7 @@ fn i2c(circuit: &Circuit) -> Vec<Source> {
             controllers: BTreeSet::new(),
             connectors: BTreeSet::new(),
             has_devices: false,
+            is_contested: false,
         };
         for node in &bus.nodes {
             match node {
@@ -166,6 +169,9 @@ fn interfaces(circuit: &Circuit) -> impl Iterator<Item = Source> {
             let members = interface.members.iter().filter(move |m| m.role == role);
             members.map(|m| m.part)
         };
+        let classes = &circuit.analyses.classes;
+        let mut members = interface.members.iter();
+        let is_programmed = members.any(|m| classes.get(m.part).is_programmable());
         let is_turned = is_named_by_device(circuit, interface);
         let lines = interface.lines.iter().map(|line| {
             let signal = match is_turned {
@@ -182,6 +188,7 @@ fn interfaces(circuit: &Circuit) -> impl Iterator<Item = Source> {
             connectors: of(MemberRole::Connector).collect(),
             has_devices: of(MemberRole::Device).next().is_some()
                 || of(MemberRole::Transceiver).next().is_some(),
+            is_contested: of(MemberRole::Controller).next().is_none() && is_programmed,
         }
     })
 }
@@ -263,6 +270,7 @@ fn pairs(circuit: &Circuit, own: &BTreeMap<NetId, (usize, usize)>) -> Vec<Source
         controllers: BTreeSet::new(),
         connectors: BTreeSet::new(),
         has_devices: false,
+        is_contested: false,
     };
     pairs.into_iter().map(source).collect()
 }
@@ -465,6 +473,9 @@ fn host(sources: &[Source], set: &[usize], lead: usize) -> (Option<PartId>, bool
     }
     if let Some(first) = sources[lead].controllers.first() {
         return (Some(*first), controllers.len() == 1);
+    }
+    if set.iter().any(|i| sources[*i].is_contested) {
+        return (None, false);
     }
     // Neither end of these is the host by what else is on them
     let is_equal = matches!(
