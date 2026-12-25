@@ -268,10 +268,14 @@ impl<'b, 's> Known<'b, 's> {
         }
     }
 
-    /// Whether the description calls the part a protection
+    /// Whether the description calls the part a protection. An IC with a protection of its own says so further on.
     fn protects(&self) -> bool {
-        let words = self.words();
-        let has = |word: &str| words.iter().any(|w| w == word);
+        let clause = self.clause().unwrap_or_default().to_lowercase();
+        let has = |word: &str| {
+            clause
+                .split(|c: char| !c.is_alphanumeric())
+                .any(|w| w == word)
+        };
         has("tvs") || (has("protection") && (has("esd") || has("surge")))
     }
 
@@ -507,12 +511,16 @@ impl<'b, 's> Known<'b, 's> {
         let analyses = &self.circuit.analyses;
         let board = self.circuit.on();
         let view = self.circuit.view();
-        let supplies = analyses
-            .pins
-            .of_part(view, self.id, |u| u == PinUse::Supply);
+        // A pass-FET translator takes its two sides as references (`VREF1`, `VREF2`)
+        let is_side = |u: PinUse| {
+            let is_reference = u == PinUse::Reference;
+            u == PinUse::Supply || (is_reference && self.class.is_translator())
+        };
+        let supplies = analyses.pins.of_part(view, self.id, is_side);
         let nets: BTreeSet<NetId> = supplies
             .filter_map(|p| board.pin(p).net)
             .filter(|n| !analyses.power.is_ground(*n))
+            .map(|n| self.behind_resistor(n).unwrap_or(n))
             .collect();
         let [one, other] = nets.into_iter().collect::<Vec<_>>()[..] else {
             return String::new();
@@ -530,6 +538,20 @@ impl<'b, 's> Known<'b, 's> {
         let mut names = [one, other];
         names.sort_by(|x, y| natural_cmp(x, y));
         format!(" between {} and {}", names[0], names[1])
+    }
+
+    /// The rail that a net which is none gets its level from through one resistor
+    fn behind_resistor(&self, net: NetId) -> Option<NetId> {
+        let analyses = &self.circuit.analyses;
+        if analyses.power.is_power_net(net) {
+            return None;
+        }
+        let board = self.circuit.on();
+        let parts = board.net(net).pins.iter().map(|p| board.pin(*p).part);
+        let resistors = parts.filter(|p| analyses.classes.get(*p) == PartClass::Resistor);
+        let ends = resistors.flat_map(|r| &board.part(r).pins);
+        let mut nets = ends.filter_map(|p| board.pin(*p).net);
+        nets.find(|n| analyses.power.is_power_net(*n) && !analyses.power.is_ground(*n))
     }
 
     /// `battery, 3.7 V`

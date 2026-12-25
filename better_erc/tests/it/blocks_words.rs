@@ -141,9 +141,10 @@ fn a_sheet_is_what_its_main_parts_are() {
     let main = diagram.blocks.iter().find(|b| b.kind == BlockKind::Mcu);
     let line = main.unwrap().text.as_deref().unwrap();
     // The two LDOs are the same thing, said once
-    assert!(line.contains("controller with 2 I2C"), "{line}");
-    assert!(line.contains("2 LDOs 5 V to 3.3 V"), "{line}");
-    assert!(line.contains("USB-C connector"), "{line}");
+    assert_eq!(
+        line,
+        "Controller with 2 I2C, 2 LDOs 5 V to 3.3 V, USB-C connector with 5 V in"
+    );
 }
 
 #[test]
