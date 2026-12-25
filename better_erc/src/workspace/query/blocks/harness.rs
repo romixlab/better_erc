@@ -603,9 +603,12 @@ impl Nets<'_> {
     }
 
     /// The voltages the pins of a block signal at, the lowest first: of their supplies, else of the pins of the block
-    /// behind a series part; none when nothing tells
+    /// behind a series part; none when nothing tells, and none for a supply
     fn levels(&self, board: BoardId, net: NetId, pins: &[PinId], block: Option<usize>) -> Vec<f64> {
         let (circuit, _) = self.on(board);
+        if circuit.analyses.power.is_power_net(net) {
+            return Vec::new();
+        }
         let of_circuit = circuit.design.board(circuit.board);
         let pins: Vec<PinId> = pins.iter().filter_map(|p| circuit.pin(board, *p)).collect();
         let mut volts: Vec<f64> = pins.iter().filter_map(|p| level(circuit, *p)).collect();
@@ -931,4 +934,60 @@ fn with_buses(bundles: Bundles) -> Bundles {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const DEBUG: HarnessKind = HarnessKind::Interface(InterfaceKind::Debug);
+    const SPI: HarnessKind = HarnessKind::Interface(InterfaceKind::Spi);
+
+    #[test]
+    fn numbers_of_a_bus_are_short() {
+        assert_eq!(run("A", vec![3, 1, 2, 2]), "A[1..3]");
+        assert_eq!(run("A", vec![2, 3, 6, 7, 8]), "A[2..3,6..8]");
+        assert_eq!(run("A", vec![2, 4]), "A[2,4]");
+        assert_eq!(run("A", vec![1, 3, 5, 9]), "A[1..9]");
+        assert_eq!(run("A", vec![7]), "A7");
+    }
+
+    #[test]
+    fn an_interface_says_its_kind_once() {
+        let title =
+            |kind, name, signals: &[&str]| interface_title(kind, name, signals.iter().copied());
+        assert_eq!(title(SPI, "SPI1", &["SCK"]), "SPI1");
+        assert_eq!(title(SPI, "FLASH", &["SCK"]), "SPI FLASH");
+        assert_eq!(title(SPI, "", &["SCK"]), "SPI");
+        assert_eq!(
+            title(HarnessKind::I2c, "SENSOR_I2C", &["SCL"]),
+            "SENSOR_I2C"
+        );
+        assert_eq!(title(DEBUG, "", &["SWDIO/TMS", "SWCLK/TCK"]), "SWD");
+        assert_eq!(title(DEBUG, "", &["TMS", "TCK", "TDI"]), "JTAG");
+    }
+
+    #[test]
+    fn pairs_are_named_once() {
+        let title =
+            |signals: &[&str]| interface_title(HarnessKind::Pair, "", signals.iter().copied());
+        assert_eq!(title(&["TX0+", "TX0-", "TX1+", "TX1-"]), "TX[0..1]");
+        assert_eq!(title(&["CLK+", "CLK-", "D+", "D-"]), "CLK, D");
+        let many = ["A+", "A-", "B+", "B-", "C+", "C-", "E+", "E-"];
+        assert_eq!(title(&many), "4 pairs");
+    }
+
+    #[test]
+    fn words_are_counted() {
+        assert_eq!(counted(["RST", "EN", "EN"]), "2 x EN, RST");
+    }
+
+    #[test]
+    fn the_host_tells_the_direction_where_the_pins_do_not() {
+        assert_eq!(from_host(SPI, "MISO"), Some(Flow::In));
+        assert_eq!(from_host(SPI, "CS2"), Some(Flow::Out));
+        assert_eq!(from_host(DEBUG, "SWCLK/TCK"), Some(Flow::Out));
+        assert_eq!(from_host(HarnessKind::I2c, "SDA"), Some(Flow::Both));
+        assert_eq!(from_host(HarnessKind::Pair, "X+"), None);
+    }
 }
