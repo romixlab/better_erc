@@ -10,14 +10,14 @@ use egui::{Align, Label, Layout, Rect, Response, RichText, Sense, Ui, UiBuilder,
 use ve_theme::UiExt;
 use ve_theme::props::{Facts, FactsUi, SubPane};
 
-pub(super) const NOT_WRITTEN: &str = "The design does not say";
-pub(super) const NO_NAME: &str = "The symbol gives the pin no name";
+pub(crate) const NOT_WRITTEN: &str = "The design does not say";
+pub(crate) const NO_NAME: &str = "The symbol gives the pin no name";
 /// The room at the right of a row for a supply or a voltage
 const RIGHT: f32 = 74.0;
 const LINE: f32 = 20.0;
 
 /// The name of the item, and what kind of item it is
-pub(super) fn title(ui: &mut Ui, name: &str, kind: &str, about: &str) {
+pub(crate) fn title(ui: &mut Ui, name: &str, kind: &str, about: &str) {
     ui.section_header(name, format!("The selected {kind}"));
     if about.is_empty() {
         ui.muted_label(kind);
@@ -27,19 +27,19 @@ pub(super) fn title(ui: &mut Ui, name: &str, kind: &str, about: &str) {
 }
 
 /// A box with a list in it, its title with how many there are
-pub(super) fn list(title: &str, count: usize, help: &str) -> SubPane<'static> {
+pub(crate) fn list(title: &str, count: usize, help: &str) -> SubPane<'static> {
     SubPane::new(format!("{title} ({count})"))
         .id_salt(title.to_owned())
         .tooltip(help.to_owned())
 }
 
 /// The facts of the item, each beside its name
-pub(super) fn facts(ui: &mut Ui, add: impl FnOnce(&mut FactsUi<'_>)) {
+pub(crate) fn facts(ui: &mut Ui, add: impl FnOnce(&mut FactsUi<'_>)) {
     Facts::new("facts").show(ui, add);
 }
 
 /// A text with where it comes from after it, or a dash with the reason
-pub(super) fn text_from(ui: &mut Ui, text: Option<&str>, why_none: &str, from: Option<&Source>) {
+pub(crate) fn text_from(ui: &mut Ui, text: Option<&str>, why_none: &str, from: Option<&Source>) {
     ui.vertical(|ui| {
         draw::text_or_dash(ui, text, why_none);
         if let (Some(_), Some(from)) = (text, from) {
@@ -49,7 +49,7 @@ pub(super) fn text_from(ui: &mut Ui, text: Option<&str>, why_none: &str, from: O
 }
 
 /// Where a value comes from
-pub(super) fn source(ui: &mut Ui, source: &Source) {
+pub(crate) fn source(ui: &mut Ui, source: &Source) {
     let is_read_back = source.is_estimate && source.words.starts_with("from");
     let text = match is_read_back {
         true => format!("{}, an estimate", source.words),
@@ -63,7 +63,7 @@ pub(super) fn source(ui: &mut Ui, source: &Source) {
 }
 
 /// A span of volts: `3.3 V`, or `3.2 to 3.4 V` around it
-pub(super) fn span_words(span: Span) -> String {
+pub(crate) fn span_words(span: Span) -> String {
     let nominal = volts_words(span.nominal);
     let is_exact = short(span.min) == short(span.max);
     match is_exact {
@@ -72,7 +72,7 @@ pub(super) fn span_words(span: Span) -> String {
     }
 }
 
-pub(super) fn volts_words(volts: f64) -> String {
+pub(crate) fn volts_words(volts: f64) -> String {
     format!("{} V", short(volts))
 }
 
@@ -83,7 +83,7 @@ fn short(volts: f64) -> String {
 }
 
 /// What states a voltage, with the part or rail it is about
-pub(super) fn stated_by(ui: &mut Ui, focus: &Focus, s: &Statement, out: &mut Vec<Request>) {
+pub(crate) fn stated_by(ui: &mut Ui, focus: &Focus, s: &Statement, out: &mut Vec<Request>) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = ui.tokens().space.s;
         let mut text = format!("from {}", s.by);
@@ -102,7 +102,7 @@ pub(super) fn stated_by(ui: &mut Ui, focus: &Focus, s: &Statement, out: &mut Vec
 }
 
 /// The hover text of a voltage: what states it
-pub(super) fn said_by(s: &Statement) -> String {
+pub(crate) fn said_by(s: &Statement) -> String {
     let item = s.item.as_ref().map_or("", |i| i.name.as_str());
     format!("{} from {} {item}", span_words(s.span), s.by)
         .trim_end()
@@ -110,7 +110,7 @@ pub(super) fn said_by(s: &Statement) -> String {
 }
 
 /// Whether it has its supply, with the reason and the items it comes from
-pub(super) fn supply(
+pub(crate) fn supply(
     ui: &mut Ui,
     focus: &Focus,
     supply: Option<&Supply>,
@@ -135,7 +135,7 @@ pub(super) fn supply(
 }
 
 /// A row of `lines` lines in a list: `left` in the room that `right` leaves. One out of sight takes its room only.
-pub(super) fn row(
+pub(crate) fn row(
     ui: &mut Ui,
     lines: usize,
     left: impl FnOnce(&mut Ui),
@@ -158,13 +158,13 @@ pub(super) fn row(
 }
 
 /// A muted text, cut to the room it has
-pub(super) fn muted_cut(ui: &mut Ui, text: &str) -> Response {
+pub(crate) fn muted_cut(ui: &mut Ui, text: &str) -> Response {
     let muted = ui.tokens().colors.text_muted;
     ui.add(Label::new(RichText::new(text).color(muted)).truncate())
 }
 
 /// The name of an item to click, or a dash with the reason
-pub(super) fn name_or_dash(
+pub(crate) fn name_or_dash(
     ui: &mut Ui,
     focus: &Focus,
     named: Option<&Named>,
@@ -178,7 +178,7 @@ pub(super) fn name_or_dash(
 }
 
 /// The room between the facts and the lists
-pub(super) fn gap(ui: &mut Ui) {
+pub(crate) fn gap(ui: &mut Ui) {
     let room = ui.tokens().space.m;
     ui.add_space(room);
 }

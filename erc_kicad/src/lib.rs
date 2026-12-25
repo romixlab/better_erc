@@ -39,6 +39,7 @@ pub mod settings;
 pub mod sexpr;
 pub mod symlib;
 pub mod theme;
+pub mod wks;
 
 pub use netlist::NetlistImporter;
 pub use project::KicadImporter;

@@ -18,6 +18,7 @@ pub mod bus;
 pub mod canon;
 pub mod class;
 pub mod design;
+pub mod drawing_sheet;
 pub mod dump;
 pub mod fact;
 pub mod footprint;
@@ -26,6 +27,7 @@ pub mod geometry;
 pub mod import;
 pub mod internals;
 pub mod layout;
+pub mod markup;
 pub mod netcmp;
 pub mod part_data;
 pub mod passive;
@@ -33,6 +35,7 @@ pub mod paste;
 pub mod pin_function;
 pub mod placecmp;
 pub mod system;
+pub mod theme;
 pub mod value;
 pub mod view;
 
@@ -46,7 +49,7 @@ pub use geometry::Geometry;
 pub use import::DirFiles;
 pub use import::{
     Confidence, Files, ImportError, ImportNote, ImportOptions, Imported, Importer, MemFiles,
-    NoteKind, Source,
+    NoteKind, ReadError, Source,
 };
 pub use internals::{Internals, Join, PinRole, Pull, RoleKind};
 pub use layout::{Layout, MmPt, Nm, Pt, pt_mm};

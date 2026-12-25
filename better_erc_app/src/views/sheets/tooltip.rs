@@ -1,6 +1,8 @@
 //! What the pointer is on, in words.
 
+use super::card;
 use super::changes::Change;
+use super::facts::Facts;
 use better_erc::edit::{Hit, Target};
 use egui::{Label, Response};
 use ve_theme::UiExt;
@@ -10,11 +12,13 @@ use ve_theme::UiExt;
 ///
 /// `power` is why the part is off, or why berc cannot tell; `None` for one that has its supply.
 /// `changes` are those since the older revision that are marked there, also where only the older sheet had something.
+/// `facts` are those about the item, `None` until they are known.
 pub(super) fn show(
     response: &Response,
     hit: Option<&Hit>,
     power: Option<&str>,
     changes: &[&Change],
+    facts: Option<&Facts>,
 ) {
     if response.is_pointer_button_down_on() || (hit.is_none() && changes.is_empty()) {
         return;
@@ -28,6 +32,9 @@ pub(super) fn show(
             }
             if let Some(why) = power.filter(|_| hit.target == Target::Part) {
                 ui.add(Label::new(why).wrap());
+            }
+            if let Some(facts) = facts {
+                card::show(ui, facts);
             }
         }
         for change in changes {

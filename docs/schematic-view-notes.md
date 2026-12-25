@@ -23,14 +23,19 @@ Vello draws the texts as glyphs of the app's font, fitted to the box measured fo
 
 ## What the geometry lacks
 
-- The shapes of a library symbol have no width and no fill. The view fills closed shapes and gives all lines one width.
-- A Bezier curve of a library symbol has only its box.
-- The bar over a name such as `~{RESET}` is lost in the markup.
-- A pin's name and number have a box, and no size or alignment of the font.
 - The shapes come as placed, once for each symbol and not once for each library symbol. The view finds those that look alike itself.
 - The geometry of a file has one reference for each symbol. A file placed twice gets its references from the parts.
 - The items of a bus have no link to the nets in it.
 - A pin of a sheet symbol has no UUID, so an editing tool cannot name it.
+
+## What the picture does not use yet
+
+The geometry has these, and the view does not draw them:
+
+- the width, the style and the fill of a library symbol's shapes: closed shapes are filled and all lines have one width
+- a Bezier curve of a library symbol, and the texts among its shapes
+- the bar over a name such as `~{RESET}`
+- the size and the alignment of a pin's name and number
 
 ## What is awkward to click
 

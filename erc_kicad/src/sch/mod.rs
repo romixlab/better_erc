@@ -12,11 +12,14 @@ pub(crate) mod parse;
 
 use crate::notes::Notes;
 use crate::sexpr::{self, Sexp};
+use crate::wks;
 use connect::{Item, NameKind};
+use erc_model::drawing_sheet::SheetTemplate;
 use erc_model::geometry::stacked_numbers;
 use erc_model::*;
 use parse::{SchFile, SchLabelKind, VariantOverride};
 use std::collections::HashMap;
+use std::sync::Arc;
 
 /// A sheet instance: one use of a sheet file in the hierarchy
 #[derive(Debug, Clone)]
@@ -198,7 +201,7 @@ pub(crate) fn hash(s: &Sexp) -> String {
 
 /// `rel` from the directory of `base`, both `/` separated: `a/b/../c.kicad_sch` is `a/c.kicad_sch`. A path that leaves
 /// the project directory keeps the `..` it starts with, an absolute one its `/`.
-fn join(base: &str, rel: &str) -> String {
+pub(crate) fn join(base: &str, rel: &str) -> String {
     let rel = rel.replace('\\', "/");
     let path = match base.rfind('/') {
         Some(i) if !rel.starts_with('/') => format!("{}/{rel}", &base[..i]),
@@ -283,13 +286,21 @@ impl Loader<'_> {
     }
 }
 
-/// Reads the schematic hierarchy whose root sheet is `root` (a path among `files`). `project_aliases` are the
-/// bus aliases of the project file (KiCad 9 and 10 keep them there; KiCad 8 in the sheets, which are read too).
+/// What the project file says of its schematic
+#[derive(Clone, Copy, Debug, Default)]
+pub struct FromProject<'a> {
+    /// KiCad 9 and 10 keep the bus aliases there; KiCad 8 in the sheets, which are read too
+    pub bus_aliases: &'a [(String, Vec<String>)],
+    /// Where the drawing sheet template is (`page_layout_descr_file`); empty for KiCad's own
+    pub drawing_sheet: &'a str,
+}
+
+/// Reads the schematic hierarchy whose root sheet is `root` (a path among `files`)
 pub fn read(
     files: &dyn Files,
     root: &str,
     opts: &ImportOptions,
-    project_aliases: &[(String, Vec<String>)],
+    project: FromProject<'_>,
 ) -> Result<(Board, Vec<ImportNote>), ImportError> {
     let mut ld = Loader {
         files,
@@ -377,7 +388,7 @@ pub fn read(
     }
 
     // Each placed symbol's reference and unit in each instance
-    let project = root
+    let project_name = root
         .rsplit('/')
         .next()
         .unwrap_or(root)
@@ -385,7 +396,7 @@ pub fn read(
         .to_string();
     let Loader {
         sch,
-        geom,
+        mut geom,
         names,
         notes: mut all_notes,
         fonts,
@@ -400,7 +411,7 @@ pub fn read(
                 .instances
                 .iter()
                 .filter(|i| i.path == inst.key)
-                .max_by_key(|i| i.project == project);
+                .max_by_key(|i| i.project == project_name);
             let res = match found {
                 Some(i) => SymRes {
                     reference: i.reference.clone(),
@@ -442,7 +453,7 @@ pub fn read(
     for (name, members) in sch
         .iter()
         .flat_map(|f| &f.bus_aliases)
-        .chain(project_aliases)
+        .chain(project.bus_aliases)
     {
         aliases.insert(name.clone(), members.clone());
     }
@@ -453,12 +464,30 @@ pub fn read(
         kicad,
         aliases: &aliases,
     });
-    let mut board = assemble(&sch, &names, &insts, &syms, &conn, &project, &mut notes);
+    let mut board = assemble(
+        &sch,
+        &names,
+        &insts,
+        &syms,
+        &conn,
+        &project_name,
+        &mut notes,
+    );
+    let embedded = std::mem::take(&mut geom[root_file].embedded);
+    let template = SheetTemplate {
+        default_font: opts.default_font.clone(),
+        ..wks::find(files, root, project.drawing_sheet, &embedded)
+    };
+    if let Some(problem) = &template.problem {
+        notes.invalid("drawing sheet", problem);
+    }
+    let template = Arc::new(template);
     let mut drawn = geometry(&fonts, geom, &names, &insts, &syms);
     let mut sorted: Vec<(String, Vec<String>)> = aliases.into_iter().collect();
     sorted.sort_unstable();
     for sheet in &mut drawn.sheets {
         sheet.bus_aliases.clone_from(&sorted);
+        sheet.template = Some(Arc::clone(&template));
     }
     board.geometry = Some(drawn);
     for family in fonts.missing() {

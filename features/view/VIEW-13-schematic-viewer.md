@@ -7,14 +7,19 @@ code:
   - better_erc_app/src/views/sheets/mod.rs
   - better_erc/src/workspace/query/sheets.rs
   - better_erc/src/workspace/query/sheet_items.rs
+  - erc_model/src/markup.rs
 related:
   - VIEW-14
   - VIEW-53
   - VIEW-54
   - VIEW-55
+  - VIEW-58
+  - VIEW-59
+  - VIEW-60
 ---
 Missing: the flipped way of a USB-C link, as only the way that is drawn is followed; a new power state without drawing the sheet again; a
-test of a net's pin common to all units of a part on two sheets.
+test of a net's pin common to all units of a part on two sheets; the look of library graphics and pin texts in the picture, which the
+geometry has: width, style, fill and Bezier curves, texts of a symbol, the size and alignment of pin texts, the bar over `~{RESET}`.
 
 - The view shows an instance of a sheet. A file placed twice is two rows in the tree, each with its own references and nets.
 - The shown sheet is the page's filter, so the panel and the view share it and it is kept with the project's tab.

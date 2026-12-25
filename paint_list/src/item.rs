@@ -1,5 +1,6 @@
 //! What a layer holds: one thing to draw each, with its box.
 
+use crate::picture::Picture;
 use crate::text::TextBlock;
 use kurbo::{Affine, BezPath, Rect, Shape};
 use peniko::{Color, Fill};
@@ -53,6 +54,8 @@ pub enum Op {
         transform: Affine,
         colour: Color,
     },
+    /// A picture, from its own space (a pixel is 1 by 1, the top left corner at 0) to the item's
+    Image { picture: Picture, transform: Affine },
     /// Items that show only inside of a path
     Clip { path: BezPath, items: Vec<Item> },
     /// A fragment at a place. `opacity` thins the colours of what is in it, 1 for as they are
@@ -81,6 +84,11 @@ impl Item {
             Op::Text {
                 block, transform, ..
             } => transform.transform_rect_bbox(block.bounds()),
+            Op::Image { picture, transform } => {
+                let (width, height) = picture.size();
+                let own = Rect::new(0.0, 0.0, f64::from(width), f64::from(height));
+                transform.transform_rect_bbox(own)
+            }
             Op::Place {
                 fragment,
                 transform,
@@ -112,6 +120,18 @@ impl Item {
             transform,
             colour,
         })
+    }
+
+    /// A picture that fills `into`, its pixels as wide as they have to be
+    pub fn image(picture: Picture, into: Rect) -> Item {
+        let (width, height) = picture.size();
+        let scale = (
+            into.width() / f64::from(width),
+            into.height() / f64::from(height),
+        );
+        let transform = Affine::translate(into.origin().to_vec2())
+            * Affine::scale_non_uniform(scale.0, scale.1);
+        Item::new(Op::Image { picture, transform })
     }
 
     pub fn place(fragment: Arc<Fragment>, transform: Affine) -> Item {

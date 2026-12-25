@@ -4,11 +4,14 @@ use super::{App, PARTS, REPEATED, canvas, click, drawing, page, selected, sheet,
 use crate::support::{copy, settle};
 use better_erc::Severity;
 use better_erc::analysis::scene::ItemKind;
+use better_erc::kicad::settings::ChosenTheme;
+use better_erc::model::geometry::ThemeKey;
 use better_erc::workspace::query::FindingRow;
 use better_erc::workspace::{FindingFilter, GroupBy};
 use egui::{Color32, Event, Pos2, vec2};
 use paint_list::kurbo::Point;
 use std::collections::BTreeSet;
+use ve_theme::contrast::{AA_TEXT, ensure_contrast};
 use ve_theme::{Tokens, Tone};
 
 /// Two pairs of pull-ups on one bus, R501 to R504, and a second bus with R509 to R511
@@ -78,8 +81,12 @@ fn a_mark_has_the_colour_of_the_severity() {
     let at = mark(&h, "R501", (-0.45, 0.6)) * h.ctx.pixels_per_point();
     let image = h.render().expect("a GPU or its emulation");
     let [r, g, b, _] = image.get_pixel(at.x as u32, at.y as u32).0;
+    // On the paper of KiCad's default theme
+    let theme = ChosenTheme::default().theme;
+    let paper = theme.colour(ThemeKey::Background).unwrap();
+    let paper = Color32::from_rgb(paper.r, paper.g, paper.b);
     let tokens = Tokens::of(&h.ctx, h.ctx.theme());
-    let warning = tokens.legible(Tone::Warn.ink(&tokens), tokens.colors.surface);
+    let warning = ensure_contrast(Tone::Warn.ink(&tokens), paper, Color32::BLACK, AA_TEXT);
     let is_near = |a: u8, b: u8| a.abs_diff(b) <= 3;
     assert!(
         is_near(r, warning.r()) && is_near(g, warning.g()) && is_near(b, warning.b()),

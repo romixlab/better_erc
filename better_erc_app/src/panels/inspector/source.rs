@@ -4,7 +4,7 @@ use better_erc::model::{Fact, Provenance};
 
 /// The source of a value
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(super) struct Source {
+pub(crate) struct Source {
     /// In a few words (`from the schematic`)
     pub words: String,
     /// The file, the rule and the note
@@ -14,7 +14,7 @@ pub(super) struct Source {
 }
 
 impl Source {
-    pub(super) fn of<T>(fact: &Fact<T>) -> Source {
+    pub(crate) fn of<T>(fact: &Fact<T>) -> Source {
         let mut detail = match fact.source.args().join(", ") {
             args if args.is_empty() => String::new(),
             args => format!("{}: {args}", words(&fact.source)),

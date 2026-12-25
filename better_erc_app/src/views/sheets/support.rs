@@ -30,11 +30,20 @@ pub(super) fn of_sheet<T>(
     ask: impl FnOnce(&Selection, &ItemRef) -> T,
 ) -> T {
     let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
+    of_file(&sources.join(format!("{design}.kicad_sch")), sheet, ask)
+}
+
+/// What `ask` answers for a sheet of a schematic or project file
+pub(super) fn of_file<T>(
+    file: &Path,
+    sheet: &str,
+    ask: impl FnOnce(&Selection, &ItemRef) -> T,
+) -> T {
     let (workspace, _events) = Workspace::new(WorkspaceOptions {
         watch: false,
         ..WorkspaceOptions::default()
     });
-    workspace.open(OpenSpec::new(sources.join(format!("{design}.kicad_sch"))));
+    workspace.open(OpenSpec::new(file));
     assert!(workspace.wait_idle(HANG), "a load hangs");
     let on = workspace.select(&Scope::default());
     let trees = on.sheets();

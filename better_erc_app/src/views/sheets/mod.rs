@@ -3,7 +3,9 @@
 //! | What | Where |
 //! |---|---|
 //! | The tree of the sheets, and which one shows | `panel.rs`, `query.rs`, `tree_marks.rs` |
-//! | A sheet as a display list | `scene.rs`, `picture.rs` with `shapes.rs`, `words.rs`, `inks.rs` |
+//! | A sheet as a display list | `scene.rs`, `picture/` with `shapes.rs`, `words.rs`, `inks.rs` |
+//! | KiCad's colours or the app's (VIEW-59) | `colours.rs` |
+//! | What is under the pointer, in short (VIEW-60) | `facts.rs`, `card.rs` |
 //! | Pan, zoom, fit, and what is drawn in a frame | `canvas.rs` |
 //! | What changed since an older revision (VIEW-56) | `changes/` |
 //! | What lies over the sheet | `layers/`, a file each; `marks.rs` places the findings |
@@ -11,9 +13,12 @@
 //! | Selections made elsewhere, links, tooltips, operations | `reveal.rs`, `follow.rs`, `tooltip.rs`, `editing.rs` |
 
 mod canvas;
+mod card;
 mod changes;
+mod colours;
 mod editing;
 mod events;
+mod facts;
 mod follow;
 mod hit;
 mod inks;
@@ -33,7 +38,7 @@ mod tooltip;
 mod tree_marks;
 mod words;
 
-pub(crate) use editing::{SheetFiles, settings};
+pub(crate) use editing::SheetFiles;
 pub use panel::SheetsFilter;
 pub use query::SheetsQuery;
 
@@ -43,11 +48,18 @@ use better_erc::workspace::Scope;
 use better_erc::workspace::query::SheetTree;
 use canvas::Canvas;
 use changes::Switch;
-use inks::Inks;
+use colours::SheetColours;
 use scene::SceneQuery;
 use ve_app::prelude::*;
 use ve_theme::props::notice;
+use ve_theme::settings::SettingsUi;
 use ve_theme::{EmptyState, Tone, UiExt};
+
+/// The pages of the Settings window about the sheets
+pub(crate) fn settings(s: &mut SettingsUi<'_>, ctx: &egui::Context) {
+    colours::settings(s, ctx);
+    editing::settings(s, ctx);
+}
 
 /// What the rows are called in the texts of the empty and loading states
 const WHAT: &str = "sheets";
@@ -171,13 +183,21 @@ impl SheetsView {
                 .show(ui);
             return;
         };
+        let colours = SheetColours::of(ui.ctx());
         let scene = session.ask(
             scope,
             &SceneQuery {
                 sheet: sheet.sheet.item.clone(),
-                inks: Inks::of(ui),
+                inks: colours.inks(ui, session),
             },
         );
+        if let Some(why) = colours.problem(session) {
+            notice(ui, Tone::Warn, why);
+        }
+        let template = scene.value.as_ref().and_then(|s| s.as_ref().as_ref());
+        if let Some(why) = template.and_then(|s| s.problem.as_deref()) {
+            notice(ui, Tone::Warn, why);
+        }
         if let Some(why) = layers::failure(session, scope) {
             notice(ui, Tone::Crit, why);
         }

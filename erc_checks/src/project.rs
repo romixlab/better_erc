@@ -16,7 +16,7 @@ use crate::report::{Render, Report, SCHEMA_VERSION};
 use erc_import::Registry;
 use erc_model::{
     BoardId, Confidence, DirFiles, Files, ImportError, ImportOptions, Imported, Importer, MemFiles,
-    Source, Time,
+    ReadError, Source, Time,
 };
 use erc_parts::{LockError, PartsLock};
 use serde::{Deserialize, Serialize};
@@ -122,6 +122,14 @@ impl Files for Overlay<'_> {
             .get(path)
             .cloned()
             .or_else(|| self.dir.read(path))
+    }
+
+    fn read_at_most(&self, path: &str, bytes_max: usize) -> Result<Vec<u8>, ReadError> {
+        match self.edited.get(path) {
+            Some(bytes) if bytes.len() > bytes_max => Err(ReadError::TooLarge(bytes_max)),
+            Some(bytes) => Ok(bytes.clone()),
+            None => self.dir.read_at_most(path, bytes_max),
+        }
     }
 
     fn list(&self) -> Vec<String> {
