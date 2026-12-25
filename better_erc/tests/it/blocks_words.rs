@@ -121,7 +121,7 @@ fn a_connector_is_named_by_its_plug() {
     assert_eq!(usb.kind, BlockKind::Connector);
     let text = usb.text.as_deref().unwrap();
     assert!(text.starts_with("Micro-USB"), "{text}");
-    assert!(!text.contains("on USB"), "USB is said once: {text}");
+    assert_eq!(text.matches("USB").count(), 1, "{text}");
 }
 
 #[test]

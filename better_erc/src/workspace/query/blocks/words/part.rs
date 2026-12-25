@@ -251,6 +251,9 @@ impl<'b, 's> Known<'b, 's> {
         if self.converters().next().is_some() {
             return BlockKind::Supply;
         }
+        if matches!(self.class, PartClass::Diode { .. }) && self.protects() {
+            return BlockKind::Protection;
+        }
         if !self.class.is_ic() {
             return BlockKind::Other;
         }
