@@ -2,13 +2,15 @@
 //! circuit in a part file replaces a guess from pin names, and nothing that the guess found may get lost unseen.
 
 use erc_checks::ctx::{Config, Ctx};
-use erc_checks::engine::{Analysed, run_analysed};
+use erc_checks::engine::{Analysed, analyse, run_analysed};
 use erc_checks::project::{OpenOptions, Project};
 use erc_checks::{Report, RunOptions};
 use erc_model::Imported;
 use std::collections::{BTreeMap, BTreeSet};
 use std::error::Error;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use crate::Case;
 
@@ -34,6 +36,14 @@ pub fn lines_of(
 /// When a file of the case cannot be read, or the run cannot start.
 pub fn lines_of_case(case: &Case) -> Result<BTreeSet<String>, Box<dyn Error>> {
     lines_of(&case.import()?, &case.options()?)
+}
+
+/// The edges of a test schematic alone: its findings are in its `.expect.toml`
+///
+/// # Errors
+/// When a file of the case cannot be read, or its options do not read.
+pub fn edges_of_case(case: &Case) -> Result<BTreeSet<String>, Box<dyn Error>> {
+    Ok(analyse(&case.import()?.design, &case.options()?, edges))
 }
 
 /// The edges and findings of a KiCad project with its project file
@@ -100,6 +110,64 @@ pub fn write(all: &Lines) -> String {
         }
     }
     out
+}
+
+/// The lines of each item, worked out on up to `CARGO_BUILD_JOBS` threads, else 4; then what could not be read, and why
+pub fn each<T: Sync>(
+    items: &[(String, T)],
+    lines: impl Fn(&T) -> Result<BTreeSet<String>, Box<dyn Error>> + Sync,
+) -> (Lines, Vec<String>) {
+    let threads = std::env::var("CARGO_BUILD_JOBS").ok();
+    let threads = threads.and_then(|n| n.parse().ok()).unwrap_or(4).max(1);
+    let out = Mutex::new((Lines::new(), Vec::new()));
+    let next = AtomicUsize::new(0);
+    std::thread::scope(|scope| {
+        for _ in 0..threads {
+            scope.spawn(|| {
+                while let Some((name, item)) = items.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    let found = lines(item).map_err(|e| format!("{name}: {e}"));
+                    let mut out = out.lock().expect("no thread panics with the lock");
+                    match found {
+                        Ok(found) => drop(out.0.insert(name.clone(), found)),
+                        Err(e) => out.1.push(e),
+                    }
+                }
+            });
+        }
+    });
+    out.into_inner().expect("every thread has ended")
+}
+
+/// The deepest a project lies below its folder
+const DEPTH_MAX: usize = 8;
+
+/// The KiCad projects of a folder and below it, by their path in it; links are not followed
+///
+/// # Errors
+/// A folder that cannot be read.
+pub fn projects(dir: &Path) -> std::io::Result<Vec<(String, PathBuf)>> {
+    fn walk(dir: &Path, depth: usize, out: &mut Vec<PathBuf>) -> std::io::Result<()> {
+        for entry in std::fs::read_dir(dir)? {
+            let entry = entry?;
+            let path = entry.path();
+            if entry.file_type()?.is_dir() {
+                if depth < DEPTH_MAX && !entry.file_name().to_string_lossy().starts_with('.') {
+                    walk(&path, depth + 1, out)?;
+                }
+            } else if path.extension().is_some_and(|e| e == "kicad_pro") {
+                out.push(path);
+            }
+        }
+        Ok(())
+    }
+    let mut found = Vec::new();
+    walk(dir, 0, &mut found)?;
+    found.sort();
+    let named = found.into_iter().map(|path| {
+        let name = path.strip_prefix(dir).unwrap_or(&path);
+        (name.display().to_string(), path)
+    });
+    Ok(named.collect())
 }
 
 /// Reads what [`write`] gives

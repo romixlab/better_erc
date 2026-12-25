@@ -176,11 +176,13 @@ fn selectors(cx: &Ctx) -> Vec<Passage> {
         .iter()
         .filter(|e| e.element == Element::PassGate && !cx.classes().get(e.part).is_translator())
         .flat_map(|e| {
+            // The output of a load switch is a source of its own, which does not feed its input
+            let own_source = cx.classes().get(e.part) == PartClass::LoadSwitch;
             [(e.a, e.b), (e.b, e.a)].map(|(from, to)| Passage {
                 part: e.part,
                 from,
                 to,
-                own_source: false,
+                own_source,
             })
         })
         .collect()

@@ -1,0 +1,1 @@
+# Edges of known.txt that are right to lose, for test_schematics/cases/tests/edges.rs: DESIGN | EDGE | REASON

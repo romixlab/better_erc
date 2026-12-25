@@ -1,0 +1,504 @@
+# ana-26_divided_signals
+edge U1 /HALF ~ /OUT PassGate
+edge U1 /OUT ~ /TENTH PassGate
+edge U2 /OUT_2 ~ /TENTH_OPEN PassGate
+edge U2 /OUT_2 ~ unconnected-(U2-NC-Pad3) PassGate
+# ana-26_switch_supply
+edge U1 -12V ~ /MEAS PassGate
+edge U1 /MEAS ~ /NO_1 PassGate
+edge U2 /FAULT ~ /NC_2 PassGate
+edge U2 /FAULT ~ /NO_2 PassGate
+edge U3 +12V ~ /OUT_3 PassGate
+edge U3 -12V ~ /OUT_3 PassGate
+edge U4 -12V ~ unconnected-(U4-D--Pad6) PassGate
+edge U4 /DP1_4 ~ /DP_4 PassGate
+edge U4 /DP_4 ~ unconnected-(U4-2D+-Pad9) PassGate
+edge U4 unconnected-(U4-2D--Pad10) ~ unconnected-(U4-D--Pad6) PassGate
+edge U5 +12V ~ /COM_5 PassGate
+edge U5 /COM_5 ~ unconnected-(U5-NC-Pad6) PassGate
+# bkf-10_translator_pull_ups
+edge U2 +1V8 ~ /IO_1 Inner
+edge U2 +1V8 ~ /IO_2 Inner
+edge U2 +3V3 ~ /U2_B1 Inner
+edge U2 +3V3 ~ /U2_B2 Inner
+edge U2 /IO_1 ~ /U2_B1 PassGate
+edge U2 /IO_2 ~ /U2_B2 PassGate
+edge U3 +1V8 ~ /IO_3 Inner
+edge U3 +1V8 ~ /IO_4 Inner
+edge U3 +3V3 ~ /U3_B1 Inner
+edge U3 +3V3 ~ /U3_B2 Inner
+edge U3 /IO_3 ~ /U3_B1 PassGate
+edge U3 /IO_4 ~ /U3_B2 PassGate
+edge U4 +1V8 ~ /IO_5 Inner
+edge U4 +1V8 ~ /IO_6 Inner
+edge U4 +3V3 ~ /U4_B1 Inner
+edge U4 +3V3 ~ /U4_B2 Inner
+edge U4 /IO_5 ~ /U4_B1 PassGate
+edge U4 /IO_6 ~ /U4_B2 PassGate
+edge U5 +1V8 ~ /IO_7 Inner
+edge U5 +1V8 ~ /IO_8 Inner
+edge U5 +3V3 ~ /U5_B1 Inner
+edge U5 +3V3 ~ /U5_B2 Inner
+edge U5 /IO_7 ~ /U5_B1 PassGate
+edge U5 /IO_8 ~ /U5_B2 PassGate
+edge U6 +1V8 ~ /IO_10 Inner
+edge U6 +1V8 ~ /IO_9 Inner
+edge U6 +3V3 ~ /U6_B1 Inner
+edge U6 +3V3 ~ /U6_B2 Inner
+edge U6 /IO_10 ~ /U6_B2 PassGate
+edge U6 /IO_9 ~ /U6_B1 PassGate
+edge U7 /IO_11 ~ /U7_B1 Buffered
+edge U7 /IO_12 ~ /U7_B2 Buffered
+# boot-6_blocked_bootloader
+edge U7 /MUX_N ~ /UP2_N PassGate
+edge U7 /MUX_N ~ unconnected-(U7-2D--Pad4) PassGate
+edge U7 /MUX_P ~ /UP2_P PassGate
+edge U7 /MUX_P ~ unconnected-(U7-2D+-Pad3) PassGate
+# dbg-6_unmeasured_rails
+edge U6 +3V3 ~ /+VREF_IO PassGate
+edge U6 +5V ~ /+VREF_IO PassGate
+# dec-2_too_little_on_a_rail
+edge U11 unconnected-(U11-SCL1-Pad3) ~ unconnected-(U11-SCL2-Pad7) Isolated
+edge U11 unconnected-(U11-SDA1-Pad4) ~ unconnected-(U11-SDA2-Pad8) Isolated
+# dec-3_stm32_vcap
+edge U11 unconnected-(U11-SCL1-Pad3) ~ unconnected-(U11-SCL2-Pad7) Isolated
+edge U11 unconnected-(U11-SDA1-Pad4) ~ unconnected-(U11-SDA2-Pad8) Isolated
+# dec-5_filter_capacitors
+edge U13 unconnected-(U13-SCL1-Pad3) ~ unconnected-(U13-SCL2-Pad7) Isolated
+edge U13 unconnected-(U13-SDA1-Pad4) ~ unconnected-(U13-SDA2-Pad8) Isolated
+# dec-7_caps_per_sheet
+edge U3 /Sensors/HALL ~ /Sensors/HALL_5V PassGate
+# gnd-1_split_grounds
+edge U1 /SCL ~ /SCL_ISO Isolated
+edge U1 /SDA ~ /SDA_ISO Isolated
+# gnd-2_isolated_converters
+edge U5 /TX ~ /TX_E Isolated
+edge U7 /FB ~ GND Transistor
+edge U7 /GND_F ~ /LED Diode
+# gnd-4_net_across_barrier
+edge U1 /SCL ~ /SCL_ISO Isolated
+edge U1 /SDA ~ /SDA_ISO Isolated
+edge U3 /SCL_B ~ /SCL_X Isolated
+edge U3 /SDA_B ~ /SDA_X Isolated
+# gnd-5_parts_across_barrier
+edge U1 /SCL ~ /SCL_ISO Isolated
+edge U1 /SDA ~ /SDA_ISO Isolated
+# gnd-6_barrier_ratings
+edge U2 /TX ~ /TX_ISO Isolated
+# hs-10_pair_polarity
+edge U3 /J1_DM ~ /PORT1_DP PassGate
+edge U3 /J1_DP ~ /PORT1_DM PassGate
+edge U3 /PORT1_DM ~ unconnected-(U3-D2+-Pad3) PassGate
+edge U3 /PORT1_DP ~ unconnected-(U3-D2--Pad4) PassGate
+# hs-3_buffered_clock
+edge U2 /F3_CS ~ /F3_CS_1V8 Buffered
+edge U2 /F3_MISO ~ /F3_MISO_1V8 Buffered
+edge U2 /F3_MOSI ~ /F3_MOSI_1V8 Buffered
+edge U2 /F3_SCK ~ /F3_SCK_1V8 Buffered
+edge U2 unconnected-(U2-A5-Pad9) ~ unconnected-(U2-B5-Pad17) Buffered
+edge U2 unconnected-(U2-A6-Pad10) ~ unconnected-(U2-B6-Pad18) Buffered
+edge U2 unconnected-(U2-A7-Pad11) ~ unconnected-(U2-B7-Pad19) Buffered
+edge U2 unconnected-(U2-A8-Pad12) ~ unconnected-(U2-B8-Pad20) Buffered
+edge U8 /S2_CMD ~ /S2_CMD_B Buffered
+edge U8 /S2_DAT0 ~ /S2_DAT0_B Buffered
+edge U8 /S2_DAT1 ~ /S2_DAT1_B Buffered
+edge U8 /S2_DAT2 ~ /S2_DAT2_B Buffered
+edge U8 /S2_DAT3 ~ /S2_DAT3_B Buffered
+edge U8 unconnected-(U8-A6-Pad10) ~ unconnected-(U8-B6-Pad18) Buffered
+edge U8 unconnected-(U8-A7-Pad11) ~ unconnected-(U8-B7-Pad19) Buffered
+edge U8 unconnected-(U8-A8-Pad12) ~ unconnected-(U8-B8-Pad20) Buffered
+# i2c-13_static_offset_buffers
+edge U1 /SCL_1 ~ /SCL_1A Buffered
+edge U1 /SDA_1 ~ /SDA_1A Buffered
+edge U11 /SCL_6 ~ /SCL_6A Buffered
+edge U11 /SDA_6 ~ /SDA_6A Buffered
+edge U13 /SCL_60 ~ /SCL_6C Buffered
+edge U13 /SDA_60 ~ /SDA_6C Buffered
+edge U15 /SCL_62 ~ /SCL_6D Buffered
+edge U15 /SDA_62 ~ /SDA_6D Buffered
+edge U16 /SCL_70 ~ /SCL_7C Buffered
+edge U16 /SDA_70 ~ /SDA_7C Buffered
+edge U2 /SCL_1 ~ /SCL_1C Buffered
+edge U2 /SDA_1 ~ /SDA_1C Buffered
+edge U3 /SCL_2 ~ /SCL_2A Buffered
+edge U3 /SDA_2 ~ /SDA_2A Buffered
+edge U4 /SCL_3 ~ /SCL_3A Buffered
+edge U4 /SDA_3 ~ /SDA_3A Buffered
+edge U5 /SCL_4 ~ /SCL_4A Buffered
+edge U5 /SDA_4 ~ /SDA_4A Buffered
+edge U7 /SCL_5 ~ /SCL_5B Buffered
+edge U7 /SDA_5 ~ /SDA_5B Buffered
+edge U8 /SCL_5 ~ /SCL_5A Buffered
+edge U8 /SDA_5 ~ /SDA_5A Buffered
+# i2c-14_push_pull_translator
+edge U2 /SCL_1V8 ~ /SCL_3V3 Buffered
+edge U2 /SDA_1V8 ~ /SDA_3V3 Buffered
+edge U4 /SCL_3V3 ~ /SCL_5V PassGate
+edge U4 /SDA_3V3 ~ /SDA_5V PassGate
+edge U6 /SCL_2V5 ~ /SCL_3V3 PassGate
+edge U6 /SDA_2V5 ~ /SDA_3V3 PassGate
+edge U8 /MOSI_1V8 ~ /SPI_MOSI Buffered
+edge U8 /SCK_1V8 ~ /SPI_SCK Buffered
+# i2c-18_internal_pull_ups
+edge U1 /SCL_P ~ /SCL_Q PassGate
+edge U1 /SDA_P ~ /SDA_Q PassGate
+edge U4 /SCL_S ~ /SCL_T PassGate
+edge U4 /SDA_S ~ /SDA_T PassGate
+# i2c-18_isolated_segment
+edge U2 /SCL_ISO ~ /SCL_MCU Isolated
+edge U2 /SDA_ISO ~ /SDA_MCU Isolated
+edge U4 /SCL_1V8 ~ /SCL_MCU PassGate
+edge U4 /SDA_1V8 ~ /SDA_MCU PassGate
+# i2c-18_weak_internal_pull_ups
+edge U1 /SCL_A ~ /SCL_B PassGate
+edge U1 /SDA_A ~ /SDA_B PassGate
+edge U3 /SCL_C ~ /SCL_D PassGate
+edge U3 /SDA_C ~ /SDA_D PassGate
+edge U5 /SCL_E ~ /SCL_F PassGate
+edge U5 /SDA_E ~ /SDA_F PassGate
+# i2c-19_segment_pull_ups_off
+edge U4 /A_SCL ~ /B_SCL Buffered
+edge U4 /A_SDA ~ /B_SDA Buffered
+edge U5 /A_SCL ~ /C_SCL PassGate
+edge U5 /A_SDA ~ /C_SDA PassGate
+edge U6 /A_SCL ~ /D_SCL Buffered
+edge U6 /A_SDA ~ /D_SDA Buffered
+edge U7 /A_SCL ~ /E_SCL Buffered
+edge U7 /A_SDA ~ /E_SDA Buffered
+# i2c-22_several_masters
+edge U4 /SCL_AUX ~ /SCL_LOW PassGate
+edge U4 /SDA_AUX ~ /SDA_LOW PassGate
+# i2c-5_address_collision
+edge U10 /SCL_B ~ /SCL_B1 PassGate
+edge U10 /SDA_B ~ /SDA_B1 PassGate
+edge U11 /SCL_C ~ /SCL_C1 PassGate
+edge U11 /SDA_C ~ /SDA_C1 PassGate
+# i2c-7_segments
+edge U404 /SCL1_1V2 ~ /SCL1_3V3 PassGate
+edge U404 /SDA1_1V2 ~ /SDA1_3V3 PassGate
+# io-14_floating_straps
+edge U1 /A1 ~ /B1 Buffered
+edge U2 /A2 ~ /B2 Buffered
+edge U3 /A3 ~ /B3 Buffered
+edge U4 /COM4 ~ /NC4 PassGate
+edge U4 /COM4 ~ /NO4 PassGate
+edge U5 /COM5 ~ /NC5 PassGate
+edge U5 /COM5 ~ /NO5 PassGate
+edge U7 /A7 ~ /B7 Buffered
+edge U8 /A8 ~ /B8 Buffered
+# io-2_switch_selects
+edge U3 +3V3 ~ /VIO_A PassGate
+edge U3 /EXT_A ~ /VIO_A PassGate
+edge U4 +3V3 ~ /VIO_B PassGate
+edge U4 /EXT_B ~ /VIO_B PassGate
+edge U5 /MEASURE ~ /SENSE_A PassGate
+edge U5 /MEASURE ~ /SENSE_B PassGate
+edge U6 /DMA_6 ~ /DM_6 PassGate
+edge U6 /DMB_6 ~ /DM_6 PassGate
+edge U6 /DPA_6 ~ /DP_6 PassGate
+edge U6 /DPB_6 ~ /DP_6 PassGate
+edge U7 /DMA_7 ~ /DM_7 PassGate
+edge U7 /DMB_7 ~ /DM_7 PassGate
+edge U7 /DPA_7 ~ /DP_7 PassGate
+edge U7 /DPB_7 ~ /DP_7 PassGate
+edge U8 +3V3 ~ /VIO_C PassGate
+edge U8 /EXT_C ~ /VIO_C PassGate
+# io-9_bootloader_outputs
+edge U2 /A_N ~ /D_N PassGate
+edge U2 /A_P ~ /D_P PassGate
+edge U2 /B_N ~ /D_N PassGate
+edge U2 /B_P ~ /D_P PassGate
+# lay-14_barrier_distance
+edge U1 /LINK ~ /SIG_A Isolated
+# lib-10_exposed_pads
+edge U10 unconnected-(U10-SCL1-Pad3) ~ unconnected-(U10-SCL2-Pad7) Isolated
+edge U10 unconnected-(U10-SDA1-Pad4) ~ unconnected-(U10-SDA2-Pad8) Isolated
+# lib-15_coupler_pads
+edge U1 unconnected-(U1-A-Pad2) ~ unconnected-(U1-K-Pad3) Diode
+edge U2 unconnected-(U2-A-Pad2) ~ unconnected-(U2-K-Pad3) Diode
+# logic-5_waiting_controllers
+edge U12 /CLK10 ~ /CLK10_OUT PassGate
+edge U12 /CLK10 ~ unconnected-(U12-2D--Pad4) PassGate
+edge U12 /DIO10 ~ /DIO10_OUT PassGate
+edge U12 /DIO10 ~ unconnected-(U12-2D+-Pad3) PassGate
+edge U7 /CLK5 ~ /CLK5_OUT PassGate
+edge U7 /CLK5 ~ unconnected-(U7-2D--Pad4) PassGate
+edge U7 /DIO5 ~ /DIO5_OUT PassGate
+edge U7 /DIO5 ~ unconnected-(U7-2D+-Pad3) PassGate
+# lvl-11_loaded_shifters
+edge U2 +1V8 ~ /SWCLK_1V8 Inner
+edge U2 +1V8 ~ /SWDIO_1V8 Inner
+edge U2 +3V3 ~ /SWCLK_3V3 Inner
+edge U2 +3V3 ~ /SWDIO_3V3 Inner
+edge U2 /SWCLK_1V8 ~ /SWCLK_3V3 PassGate
+edge U2 /SWDIO_1V8 ~ /SWDIO_3V3 PassGate
+edge U3 +1V8 ~ /EXT_RX Inner
+edge U3 +1V8 ~ /EXT_TX Inner
+edge U3 +3V3 ~ /USART1_RX Inner
+edge U3 +3V3 ~ /USART1_TX Inner
+edge U3 /EXT_RX ~ /USART1_RX PassGate
+edge U3 /EXT_TX ~ /USART1_TX PassGate
+edge U4 +1V8 ~ /CLK_1V8 Inner
+edge U4 +1V8 ~ unconnected-(U4-A2-Pad4) Inner
+edge U4 +3V3 ~ /SPI1_SCK Inner
+edge U4 +3V3 ~ unconnected-(U4-B2-Pad8) Inner
+edge U4 /CLK_1V8 ~ /SPI1_SCK PassGate
+edge U4 unconnected-(U4-A2-Pad4) ~ unconnected-(U4-B2-Pad8) PassGate
+edge U5 +1V8 ~ /GNSS_TX Inner
+edge U5 +1V8 ~ unconnected-(U5-A2-Pad4) Inner
+edge U5 +3V3 ~ /USART2_RX Inner
+edge U5 +3V3 ~ unconnected-(U5-B2-Pad8) Inner
+edge U5 /GNSS_TX ~ /USART2_RX PassGate
+edge U5 unconnected-(U5-A2-Pad4) ~ unconnected-(U5-B2-Pad8) PassGate
+edge U6 +1V8 ~ /SCL_1V8 Inner
+edge U6 +1V8 ~ /SDA_1V8 Inner
+edge U6 +3V3 ~ /SCL_3V3 Inner
+edge U6 +3V3 ~ /SDA_3V3 Inner
+edge U6 /SCL_1V8 ~ /SCL_3V3 PassGate
+edge U6 /SDA_1V8 ~ /SDA_3V3 PassGate
+edge U7 /OUT_1 ~ /OUT_5V Buffered
+# lvl-12_direction_pins
+edge U13 /AX_TX ~ /AX_TX_1V8 Buffered
+edge U13 unconnected-(U13-A1-Pad3) ~ unconnected-(U13-B1-Pad21) Buffered
+edge U13 unconnected-(U13-A3-Pad5) ~ unconnected-(U13-B3-Pad19) Buffered
+edge U13 unconnected-(U13-A4-Pad6) ~ unconnected-(U13-B4-Pad18) Buffered
+edge U13 unconnected-(U13-A5-Pad7) ~ unconnected-(U13-B5-Pad17) Buffered
+edge U13 unconnected-(U13-A6-Pad8) ~ unconnected-(U13-B6-Pad16) Buffered
+edge U13 unconnected-(U13-A7-Pad9) ~ unconnected-(U13-B7-Pad15) Buffered
+edge U13 unconnected-(U13-A8-Pad10) ~ unconnected-(U13-B8-Pad14) Buffered
+edge U14 unconnected-(U14-1A1-Pad4) ~ unconnected-(U14-1B1-Pad13) Buffered
+edge U14 unconnected-(U14-1A2-Pad5) ~ unconnected-(U14-1B2-Pad12) Buffered
+edge U14 unconnected-(U14-2A1-Pad6) ~ unconnected-(U14-2B1-Pad11) Buffered
+edge U14 unconnected-(U14-2A2-Pad7) ~ unconnected-(U14-2B2-Pad10) Buffered
+edge U15 /AX5_TX ~ /AX5_TX_1V8 Buffered
+edge U15 unconnected-(U15-A1-Pad3) ~ unconnected-(U15-B1-Pad21) Buffered
+edge U15 unconnected-(U15-A2-Pad4) ~ unconnected-(U15-B2-Pad20) Buffered
+edge U15 unconnected-(U15-A3-Pad5) ~ unconnected-(U15-B3-Pad19) Buffered
+edge U15 unconnected-(U15-A4-Pad6) ~ unconnected-(U15-B4-Pad18) Buffered
+edge U15 unconnected-(U15-A6-Pad8) ~ unconnected-(U15-B6-Pad16) Buffered
+edge U15 unconnected-(U15-A7-Pad9) ~ unconnected-(U15-B7-Pad15) Buffered
+edge U15 unconnected-(U15-A8-Pad10) ~ unconnected-(U15-B8-Pad14) Buffered
+edge U17 /AX4_TX ~ /AX4_TX_1V8 Buffered
+edge U17 unconnected-(U17-A1-Pad3) ~ unconnected-(U17-B1-Pad21) Buffered
+edge U17 unconnected-(U17-A2-Pad4) ~ unconnected-(U17-B2-Pad20) Buffered
+edge U17 unconnected-(U17-A3-Pad5) ~ unconnected-(U17-B3-Pad19) Buffered
+edge U17 unconnected-(U17-A5-Pad7) ~ unconnected-(U17-B5-Pad17) Buffered
+edge U17 unconnected-(U17-A6-Pad8) ~ unconnected-(U17-B6-Pad16) Buffered
+edge U17 unconnected-(U17-A7-Pad9) ~ unconnected-(U17-B7-Pad15) Buffered
+edge U17 unconnected-(U17-A8-Pad10) ~ unconnected-(U17-B8-Pad14) Buffered
+edge U2 /EXT_2 ~ /IO_2 Buffered
+edge U3 /EXT_3 ~ /IO_3 Buffered
+edge U4 /EXT_4 ~ /USART1_TX Buffered
+edge U5 /GNSS_TXD ~ /USART1_RX Buffered
+edge U6 /GNSS_RXD ~ /USART2_TX Buffered
+edge U7 /EXT_7 ~ /IO_7 Buffered
+edge U8 /EXT_8 ~ /USART3_TX Buffered
+edge U9 /GNSS2_TXD ~ /USART2_RX Buffered
+# lvl-13_output_enables
+edge U11 unconnected-(U11-1A1-Pad4) ~ unconnected-(U11-1B1-Pad13) Buffered
+edge U11 unconnected-(U11-1A2-Pad5) ~ unconnected-(U11-1B2-Pad12) Buffered
+edge U11 unconnected-(U11-2A1-Pad6) ~ unconnected-(U11-2B1-Pad11) Buffered
+edge U11 unconnected-(U11-2A2-Pad7) ~ unconnected-(U11-2B2-Pad10) Buffered
+edge U2 +1V8 ~ /A1_U2 Inner
+edge U2 +1V8 ~ /A2_U2 Inner
+edge U2 +3V3 ~ /B1_U2 Inner
+edge U2 +3V3 ~ /B2_U2 Inner
+edge U2 /A1_U2 ~ /B1_U2 PassGate
+edge U2 /A2_U2 ~ /B2_U2 PassGate
+edge U3 +1V8 ~ /A1_U3 Inner
+edge U3 +1V8 ~ /A2_U3 Inner
+edge U3 +3V3 ~ /B1_U3 Inner
+edge U3 +3V3 ~ /B2_U3 Inner
+edge U3 /A1_U3 ~ /B1_U3 PassGate
+edge U3 /A2_U3 ~ /B2_U3 PassGate
+edge U4 +1V8 ~ /A1_U4 Inner
+edge U4 +1V8 ~ /A2_U4 Inner
+edge U4 +3V3_SW ~ /B1_U4 Inner
+edge U4 +3V3_SW ~ /B2_U4 Inner
+edge U4 /A1_U4 ~ /B1_U4 PassGate
+edge U4 /A2_U4 ~ /B2_U4 PassGate
+edge U5 +1V8 ~ /A1_U5 Inner
+edge U5 +1V8 ~ /A2_U5 Inner
+edge U5 +3V3 ~ /B1_U5 Inner
+edge U5 +3V3 ~ /B2_U5 Inner
+edge U5 /A1_U5 ~ /B1_U5 PassGate
+edge U5 /A2_U5 ~ /B2_U5 PassGate
+edge U6 +1V8 ~ /A1_U6 Inner
+edge U6 +1V8 ~ /A2_U6 Inner
+edge U6 +3V3_SW ~ /B1_U6 Inner
+edge U6 +3V3_SW ~ /B2_U6 Inner
+edge U6 /A1_U6 ~ /B1_U6 PassGate
+edge U6 /A2_U6 ~ /B2_U6 PassGate
+edge U7 +1V8 ~ /A1_U7 Inner
+edge U7 +1V8 ~ /A2_U7 Inner
+edge U7 +3V3 ~ /B1_U7 Inner
+edge U7 +3V3 ~ /B2_U7 Inner
+edge U7 /A1_U7 ~ /B1_U7 PassGate
+edge U7 /A2_U7 ~ /B2_U7 PassGate
+edge U8 /A1_U8 ~ /B1_U8 Buffered
+edge U8 /A2_U8 ~ /B2_U8 Buffered
+# lvl-14_channel_directions
+edge U2 /U2_1 ~ /USART1_RX Isolated
+edge U2 /U2_2 ~ /USART1_TX Isolated
+edge U3 /U3_1 ~ /USART2_TX Isolated
+edge U3 /U3_2 ~ /USART2_RX Isolated
+edge U5 /U5_1 ~ /USART3_TX Isolated
+edge U5 /U5_2 ~ /USART3_RX Isolated
+edge U7 /U7_1 ~ /USART6_RX Isolated
+edge U7 /U7_2 ~ /USART6_TX Isolated
+# lvl-1_foreign_pull_ups
+edge U13 +1V8 ~ /OD_A Inner
+edge U13 +1V8 ~ unconnected-(U13-A2-Pad6) Inner
+edge U13 +3V3 ~ /OD_B Inner
+edge U13 +3V3 ~ unconnected-(U13-B2-Pad7) Inner
+edge U13 /OD_A ~ /OD_B PassGate
+edge U13 unconnected-(U13-A2-Pad6) ~ unconnected-(U13-B2-Pad7) PassGate
+edge U14 +1V8 ~ /OD_C Inner
+edge U14 +1V8 ~ unconnected-(U14-A2-Pad6) Inner
+edge U14 +3V3 ~ /OD_D Inner
+edge U14 +3V3 ~ unconnected-(U14-B2-Pad7) Inner
+edge U14 /OD_C ~ /OD_D PassGate
+edge U14 unconnected-(U14-A2-Pad6) ~ unconnected-(U14-B2-Pad7) PassGate
+# lvl-3_dead_weight_translators
+edge U1 /SCL_PWR_H ~ /SCL_PWR_L PassGate
+edge U1 /SDA_PWR_H ~ /SDA_PWR_L PassGate
+edge U10 /SCL_SAME_A ~ /SCL_SAME_B PassGate
+edge U10 /SDA_SAME_A ~ /SDA_SAME_B PassGate
+edge U5 /SCL_EXP_H ~ /SCL_EXP_L PassGate
+edge U5 /SDA_EXP_H ~ /SDA_EXP_L PassGate
+edge U8 /SCL_CAB_H ~ /SCL_CAB_L PassGate
+edge U8 /SDA_CAB_H ~ /SDA_CAB_L PassGate
+# lvl-5_one_way_signals
+edge U2 /BOOT_1V8 ~ /TARGET_BOOT Buffered
+edge U2 /GNSS1_RX ~ /USART1_TX Buffered
+edge U3 +1V8 ~ /GNSS2_RX Inner
+edge U3 +1V8 ~ /GNSS2_TX Inner
+edge U3 +3V3 ~ /USART2_RX Inner
+edge U3 +3V3 ~ /USART2_TX Inner
+edge U3 /GNSS2_RX ~ /USART2_TX PassGate
+edge U3 /GNSS2_TX ~ /USART2_RX PassGate
+edge U4 +1V8 ~ /STATE_1V8 Inner
+edge U4 +1V8 ~ /SWDIO_1V8 Inner
+edge U4 +3V3 ~ /DEBUG_DATA Inner
+edge U4 +3V3 ~ /STATE_1 Inner
+edge U4 /DEBUG_DATA ~ /SWDIO_1V8 PassGate
+edge U4 /STATE_1 ~ /STATE_1V8 PassGate
+edge U5 /STATE_2 ~ /STATE_2_1V8 Buffered
+edge U5 /STATE_3 ~ /STATE_3_1V8 Buffered
+edge U6 /OUT_1 ~ /OUT_1_1V8 Buffered
+edge U6 GND ~ unconnected-(U6-B2Y-Pad8) Buffered
+edge U7 +1V8 ~ /SCL_1V8 Inner
+edge U7 +1V8 ~ /SDA_1V8 Inner
+edge U7 +3V3 ~ /SCL_3V3 Inner
+edge U7 +3V3 ~ /SDA_3V3 Inner
+edge U7 /SCL_1V8 ~ /SCL_3V3 PassGate
+edge U7 /SDA_1V8 ~ /SDA_3V3 PassGate
+# lvl-7_several_rails
+edge U2 +1V8 ~ /SDA_A Inner
+edge U2 +3V3 ~ /SDA_B Inner
+edge U2 /SDA_A ~ /SDA_B PassGate
+# mux-1_transceivers_and_hubs
+edge U7 /USB_A_DM ~ /USB_J1_DM PassGate
+edge U7 /USB_A_DP ~ /USB_J1_DP PassGate
+edge U8 /USB_B_DM ~ /USB_J2_DP PassGate
+edge U8 /USB_B_DP ~ /USB_J2_DM PassGate
+# mux-5_debug_pins_reused
+edge U6 /SWDIO3 ~ /SWDIO3_A PassGate
+edge U6 /SWDIO3 ~ /SWDIO3_B PassGate
+# pin-4_small_cells
+edge U6 /A1 ~ /B1 PassGate
+# rail-16_soft_start_and_timing
+edge U1 +5V ~ VBUS PassGate
+edge U2 +5V ~ VBUS PassGate
+edge U3 +5V ~ VBUS PassGate
+edge U4 +5V ~ VBUS PassGate
+# rail-16_soft_start_maximum
+edge U1 +5V ~ /OUT1 PassGate
+edge U2 +5V ~ /OUT2 PassGate
+edge U3 +5V ~ /OUT3 PassGate
+# rail-5_power_through_parts
+edge U2 +3V3 ~ /+VREF_A PassGate
+edge U4 /+VOFF ~ /+VREF_B PassGate
+edge U4 /+VREF_B ~ unconnected-(U4-NC-Pad3) PassGate
+edge U6 +3V3 ~ /+VREF_C PassGate
+edge U6 /+VREF_C ~ /+VTHROW PassGate
+# rail-6_current_limit
+edge U5 /VOUT_5 ~ /VSNS_5 PassGate
+edge U6 /VOUT_6 ~ /VSNS_6 PassGate
+edge U7 /VOUT_7 ~ /VSNS_7 PassGate
+# rate-14_signal_clamps
+edge U1 +3V3 ~ /IN1 Inner
+edge U1 +3V3 ~ /IN2 Inner
+edge U1 +5V ~ /B1_1 Inner
+edge U1 +5V ~ /B1_2 Inner
+edge U1 /B1_1 ~ /IN1 PassGate
+edge U1 /B1_2 ~ /IN2 PassGate
+edge U3 +3V3 ~ /A3_2 Inner
+edge U3 +3V3 ~ /IN4 Inner
+edge U3 +5V ~ /B3_1 Inner
+edge U3 +5V ~ /B3_2 Inner
+edge U3 /A3_2 ~ /B3_2 PassGate
+edge U3 /B3_1 ~ /IN4 PassGate
+edge U4 +3V3 ~ /A4_2 Inner
+edge U4 +3V3 ~ /IN5_R Inner
+edge U4 +5V ~ /B4_1 Inner
+edge U4 +5V ~ /B4_2 Inner
+edge U4 /A4_2 ~ /B4_2 PassGate
+edge U4 /B4_1 ~ /IN5_R PassGate
+# short-2_name_collision
+edge U1 /SCL_A ~ /SCL_B PassGate
+# usb-11_one_orientation
+edge U3 /DM_A ~ /USB3_DM PassGate
+edge U3 /DM_B ~ /USB3_DM PassGate
+edge U3 /DP_A ~ /USB3_DP PassGate
+edge U3 /DP_B ~ /USB3_DP PassGate
+# usb-2_side_contacts
+edge U1 /SBU1_1 ~ unconnected-(U1-D+-Pad8) PassGate
+edge U1 /SBU2_1 ~ unconnected-(U1-D--Pad7) PassGate
+edge U1 unconnected-(U1-2D+-Pad3) ~ unconnected-(U1-D+-Pad8) PassGate
+edge U1 unconnected-(U1-2D--Pad4) ~ unconnected-(U1-D--Pad7) PassGate
+edge U2 /SBU1_2 ~ unconnected-(U2-D+-Pad8) PassGate
+edge U2 /SBU2_2 ~ unconnected-(U2-D--Pad7) PassGate
+edge U2 unconnected-(U2-2D+-Pad3) ~ unconnected-(U2-D+-Pad8) PassGate
+edge U2 unconnected-(U2-2D--Pad4) ~ unconnected-(U2-D--Pad7) PassGate
+edge U22 /CC1_2 ~ /CC1_2P BodyDiode
+edge U22 /CC1_2 ~ /CC1_2P PassGate
+edge U22 /CC1_2 ~ GND Inner
+edge U22 /CC2_2 ~ /CC2_2P BodyDiode
+edge U22 /CC2_2 ~ /CC2_2P PassGate
+edge U22 /CC2_2 ~ GND Inner
+edge U22 unconnected-(U22-C_SBU1-Pad1) ~ unconnected-(U22-SBU1-Pad15) BodyDiode
+edge U22 unconnected-(U22-C_SBU1-Pad1) ~ unconnected-(U22-SBU1-Pad15) PassGate
+edge U22 unconnected-(U22-C_SBU2-Pad2) ~ unconnected-(U22-SBU2-Pad14) BodyDiode
+edge U22 unconnected-(U22-C_SBU2-Pad2) ~ unconnected-(U22-SBU2-Pad14) PassGate
+edge U3 /SBU1_3P ~ unconnected-(U3-D+-Pad8) PassGate
+edge U3 /SBU2_3P ~ unconnected-(U3-D--Pad7) PassGate
+edge U3 unconnected-(U3-2D+-Pad3) ~ unconnected-(U3-D+-Pad8) PassGate
+edge U3 unconnected-(U3-2D--Pad4) ~ unconnected-(U3-D--Pad7) PassGate
+edge U31 /SBU1_3 ~ /SBU1_3P BodyDiode
+edge U31 /SBU1_3 ~ /SBU1_3P PassGate
+edge U31 /SBU2_3 ~ /SBU2_3P BodyDiode
+edge U31 /SBU2_3 ~ /SBU2_3P PassGate
+edge U31 GND ~ unconnected-(U31-C_CC1-Pad4) Inner
+edge U31 GND ~ unconnected-(U31-C_CC2-Pad5) Inner
+edge U31 unconnected-(U31-CC1-Pad12) ~ unconnected-(U31-C_CC1-Pad4) BodyDiode
+edge U31 unconnected-(U31-CC1-Pad12) ~ unconnected-(U31-C_CC1-Pad4) PassGate
+edge U31 unconnected-(U31-CC2-Pad11) ~ unconnected-(U31-C_CC2-Pad5) BodyDiode
+edge U31 unconnected-(U31-CC2-Pad11) ~ unconnected-(U31-C_CC2-Pad5) PassGate
+edge U4 /SBU1_4 ~ unconnected-(U4-D+-Pad8) PassGate
+edge U4 /SBU2_4 ~ unconnected-(U4-D--Pad7) PassGate
+edge U4 unconnected-(U4-2D+-Pad3) ~ unconnected-(U4-D+-Pad8) PassGate
+edge U4 unconnected-(U4-2D--Pad4) ~ unconnected-(U4-D--Pad7) PassGate
+edge U5 /SBU1_5P ~ unconnected-(U5-D+-Pad8) PassGate
+edge U5 /SBU2_5P ~ unconnected-(U5-D--Pad7) PassGate
+edge U5 unconnected-(U5-2D+-Pad3) ~ unconnected-(U5-D+-Pad8) PassGate
+edge U5 unconnected-(U5-2D--Pad4) ~ unconnected-(U5-D--Pad7) PassGate
+edge U6 /SBU1_6Q ~ unconnected-(U6-D+-Pad8) PassGate
+edge U6 /SBU2_6Q ~ unconnected-(U6-D--Pad7) PassGate
+edge U6 unconnected-(U6-2D+-Pad3) ~ unconnected-(U6-D+-Pad8) PassGate
+edge U6 unconnected-(U6-2D--Pad4) ~ unconnected-(U6-D--Pad7) PassGate
+# usb-3_sbu_pull_downs
+edge U6 /SBU1_6 ~ /SW1_6 PassGate
+edge U6 /SBU1_6 ~ unconnected-(U6-2D+-Pad3) PassGate
+edge U6 /SBU2_6 ~ /SW2_6 PassGate
+edge U6 /SBU2_6 ~ unconnected-(U6-2D--Pad4) PassGate
