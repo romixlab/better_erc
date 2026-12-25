@@ -4,7 +4,7 @@
 use draw_check::{FontMetrics, Newstroke, Style};
 
 /// How much smaller KiCad draws `_{sub}` and `^{super}` text
-const SCRIPT_SCALE: f64 = 0.7;
+const SCRIPT_SCALE: f64 = 0.8;
 
 /// A text as shown: `~{OVER}`, `_{sub}` and `^{super}` without their markers
 pub fn plain(text: &str) -> String {
@@ -89,6 +89,15 @@ mod tests {
         let r = runs("a_{1}~{B}c");
         let texts: Vec<(&str, bool)> = r.iter().map(|r| (r.text.as_str(), r.script)).collect();
         assert_eq!(texts, [("a", false), ("1", true), ("Bc", false)]);
+    }
+
+    /// As `kicad-cli` of KiCad 10.0 draws it, by the places of the letters in its SVG
+    #[test]
+    fn scripts_are_four_fifths_as_wide() {
+        let letter = line_width("HH", 10.0) - line_width("H", 10.0);
+        let more = line_width("H_{H}^{H}~{H}", 10.0) - line_width("HH", 10.0);
+        assert!((letter - 10.476).abs() < 0.01, "{letter}");
+        assert!((more - 2.0 * 8.381).abs() < 0.01, "{more}");
     }
 
     #[test]

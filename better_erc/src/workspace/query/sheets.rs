@@ -439,6 +439,15 @@ impl SheetDrawing {
         }
     }
 
+    /// As [`SheetDrawing::field_text`], with the markup of the file (`~{RESET}`) where it has any
+    pub fn field_markup(&self, symbol: usize, field: &DrawnField) -> String {
+        let text = self.field_text(symbol, field);
+        match field.text.markup.is_empty() || text != field.text.text {
+            true => text,
+            false => field.text.markup.clone(),
+        }
+    }
+
     /// Whether the checked variant leaves the part of symbol `symbol` out
     pub fn is_left_out(&self, symbol: usize) -> bool {
         self.symbols[symbol].is_left_out
