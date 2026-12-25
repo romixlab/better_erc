@@ -79,6 +79,69 @@ pub struct Stroke {
     pub colour: Option<Colour>,
 }
 
+/// What fills a closed shape of a library symbol
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub enum ShapeFill {
+    #[default]
+    None,
+    /// The colour of its own line
+    Outline,
+    /// The theme's colour for the ground of a symbol
+    Background,
+    /// A colour of its own
+    Colour(Colour),
+}
+
+/// The outline of a graphic of a library symbol, on the centreline of its stroke
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub enum Outline {
+    Rect(Rect),
+    Circle {
+        centre: Pt,
+        radius: i64,
+    },
+    /// From `start` through `mid` to `end`
+    Arc {
+        start: Pt,
+        mid: Pt,
+        end: Pt,
+    },
+    /// Closed when it ends where it starts
+    Polyline(Vec<Pt>),
+    /// A cubic curve by its ends and the control points between them
+    Bezier([Pt; 4]),
+}
+
+impl Outline {
+    /// The outline with each point moved by `f`, a rotation, mirror or shift
+    #[must_use]
+    pub fn map(&self, f: impl Fn(Pt) -> Pt) -> Outline {
+        match self {
+            Outline::Rect(r) => Outline::Rect(Rect::of(f(r.min), f(r.max))),
+            Outline::Circle { centre, radius } => Outline::Circle {
+                centre: f(*centre),
+                radius: *radius,
+            },
+            Outline::Arc { start, mid, end } => Outline::Arc {
+                start: f(*start),
+                mid: f(*mid),
+                end: f(*end),
+            },
+            Outline::Polyline(points) => Outline::Polyline(points.iter().map(|p| f(*p)).collect()),
+            Outline::Bezier(points) => Outline::Bezier(points.map(f)),
+        }
+    }
+}
+
+/// A graphic of a library symbol as placed, whole and with its look
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct DrawnShape {
+    pub outline: Outline,
+    /// A negative width is a shape without a line
+    pub stroke: Stroke,
+    pub fill: ShapeFill,
+}
+
 /// A pin of a placed symbol
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DrawnPin {
@@ -95,6 +158,12 @@ pub struct DrawnPin {
     pub name_box: Option<Rect>,
     /// The pin number as drawn, when shown
     pub number_box: Option<Rect>,
+    /// The name with its size, alignment and markup, in `name_box`
+    #[serde(default)]
+    pub name_text: Option<Text>,
+    /// The number with its size and alignment, in `number_box`
+    #[serde(default)]
+    pub number_text: Option<Text>,
 }
 
 impl DrawnPin {
@@ -165,6 +234,12 @@ pub struct DrawnSymbol {
     /// The room the library graphics take, for the checks: a curve in straight pieces, a Bezier curve as its box
     #[serde(default)]
     pub shapes: Vec<Shape>,
+    /// The library graphics as placed, one for each in the file's order, to draw them
+    #[serde(default)]
+    pub graphics: Vec<DrawnShape>,
+    /// The texts among the library graphics
+    #[serde(default)]
+    pub texts: Vec<DrawnText>,
     /// The stroke colour the library graphics set; `None` for the theme's
     pub colour: Option<Colour>,
     pub pins: Vec<DrawnPin>,

@@ -26,6 +26,7 @@ pub mod geometry;
 pub mod import;
 pub mod internals;
 pub mod layout;
+pub mod markup;
 pub mod netcmp;
 pub mod part_data;
 pub mod passive;
