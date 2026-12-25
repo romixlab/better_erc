@@ -3,11 +3,11 @@
 use crate::session::{Query, Request, Session};
 use crate::summary::{count, counts_in_words, worst};
 use crate::views::{
-    AgentView, BoardsView, BusesView, CalcView, CompareView, FindingsView, McuView, NetsView,
-    PartsView, PowerView, ReviewView, SheetsView, StatesView, TraceView,
+    AgentView, BlocksView, BoardsView, BusesView, CalcView, CompareView, FindingsView, McuView,
+    NetsView, PartsView, PowerView, ReviewView, SheetsView, StatesView, TraceView,
 };
 use crate::views::{
-    boards, buses, compare, findings, mcu, nets, parts, power, review, sheets, trace,
+    blocks, boards, buses, compare, findings, mcu, nets, parts, power, review, sheets, trace,
 };
 use better_erc::workspace::query::FindingCounts;
 use better_erc::workspace::{FindingFilter, GroupBy, Selection};
@@ -40,6 +40,7 @@ type DrawPanel = fn(&mut Ui, &Session, &mut Vec<Request>);
 #[serde(rename_all = "snake_case")]
 pub enum Page {
     Findings,
+    Blocks,
     Parts,
     Nets,
     Power,
@@ -69,8 +70,9 @@ struct About {
 
 impl Page {
     /// Every page in the panel's order; the first shows in a fresh layout
-    pub const ALL: [Page; 14] = [
+    pub const ALL: [Page; 15] = [
         Page::Findings,
+        Page::Blocks,
         Page::Parts,
         Page::Nets,
         Page::Power,
@@ -95,6 +97,14 @@ impl Page {
                 summary: "What the checks found, with the fix",
                 action: "page.findings",
                 keys: &["Ctrl+1"],
+            },
+            Page::Blocks => About {
+                key: "blocks",
+                title: "Blocks",
+                icon: ph::TREE_STRUCTURE,
+                summary: "The whole design as blocks with the harnesses between them",
+                action: "page.blocks",
+                keys: &[],
             },
             Page::Parts => About {
                 key: "parts",
@@ -222,6 +232,7 @@ impl Page {
     pub(crate) fn view(self) -> Box<dyn Widget> {
         match self {
             Page::Findings => Box::<FindingsView>::default(),
+            Page::Blocks => Box::<BlocksView>::default(),
             Page::Parts => Box::<PartsView>::default(),
             Page::Nets => Box::<NetsView>::default(),
             Page::Power => Box::<PowerView>::default(),
@@ -242,6 +253,7 @@ impl Page {
     fn panel(self) -> Option<DrawPanel> {
         match self {
             Page::Findings => Some(findings::panel::panel),
+            Page::Blocks => Some(blocks::panel::panel),
             Page::Parts => Some(parts::panel::panel),
             Page::Nets => Some(nets::panel::panel),
             Page::Power => Some(power::panel::panel),

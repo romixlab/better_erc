@@ -14,6 +14,7 @@ mod query;
 mod rail;
 mod rail_diagram;
 
+pub(in crate::views) use diagram::is_double;
 pub use panel::TraceFilter;
 pub use query::TraceQuery;
 

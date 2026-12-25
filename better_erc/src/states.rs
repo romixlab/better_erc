@@ -132,6 +132,22 @@ impl std::error::Error for StatesError {
     }
 }
 
+/// The product of an opened design with the parts that `variant` fits, and only the check of its states run
+pub(crate) fn snapshot(project: Project, variant: Option<&str>) -> Result<Snapshot, CheckError> {
+    let name = ProjectName::new(&project.main).expect("a design has a main file");
+    let mut spec = OpenSpec::new(project.dir.join(&project.main));
+    spec.check.run.variant = variant.map(str::to_owned);
+    spec.check.run.only = vec![MISSING.to_owned()];
+    let snapshot = Snapshot::of(&name, project, &spec);
+    match &snapshot.run {
+        Ok(_) => Ok(snapshot),
+        Err(_) => {
+            let error = snapshot.run.expect_err("it is an error");
+            Err(std::sync::Arc::into_inner(error).expect("nothing else holds it"))
+        }
+    }
+}
+
 impl States {
     /// Opens the design at `path`, with the parts that `variant` fits
     ///
@@ -149,19 +165,9 @@ impl States {
     ///
     /// The design has no such variant.
     pub fn of(project: Project, variant: Option<&str>) -> Result<Self, StatesError> {
-        let name = ProjectName::new(&project.main).expect("a design has a main file");
-        let mut spec = OpenSpec::new(project.dir.join(&project.main));
-        spec.check.run.variant = variant.map(str::to_owned);
-        spec.check.run.only = vec![MISSING.to_owned()];
-        let snapshot = Snapshot::of(&name, project, &spec);
-        match &snapshot.run {
-            Ok(_) => Ok(Self(snapshot)),
-            Err(_) => {
-                let error = snapshot.run.expect_err("it is an error");
-                let error = std::sync::Arc::into_inner(error).expect("nothing else holds it");
-                Err(StatesError::Check(error))
-            }
-        }
+        snapshot(project, variant)
+            .map(Self)
+            .map_err(StatesError::Check)
     }
 
     /// The states, the switches, and what no listed state changes

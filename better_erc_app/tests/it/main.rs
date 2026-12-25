@@ -2,6 +2,7 @@
 
 mod agent;
 mod agent_door;
+mod blocks;
 mod boards;
 mod buses;
 mod calc;

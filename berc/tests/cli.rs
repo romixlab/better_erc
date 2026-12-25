@@ -2,6 +2,8 @@
 
 use std::process::Command;
 
+#[path = "cli/blocks.rs"]
+mod blocks;
 #[path = "cli/calc.rs"]
 mod calc;
 #[path = "cli/compare.rs"]

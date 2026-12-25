@@ -873,7 +873,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [VIEW-6 Signal tracing](features/view/VIEW-6-signal-tracing.md): Signal trace: a net or pin, found by name or selected, followed through series parts, switches, translators and connectors to its ends, across linked boards; from a rail, back to its sources and on to its loads.
 - 🚧 [VIEW-7 Power diagram](features/view/VIEW-7-power-diagram.md): Power diagram: sources, converters, switches, rails and loads across linked boards, with backfeed paths and SVG export.
 - 🚧 [VIEW-8 I2C device map](features/view/VIEW-8-i2c-device-map.md): Buses view, I2C page: a diagram of one bus tree and a table of all buses, with addresses, pull-ups, multiplexers and linked boards.
-- 📋 [VIEW-9 Block diagram](features/view/VIEW-9-block-diagram.md): Block diagram: collapse sections into black boxes, virtual harnesses.
+- 🚧 [VIEW-9 Block diagram](features/view/VIEW-9-block-diagram.md): The Blocks page: the whole design as black boxes with the harnesses between them, across linked boards.
 - 🚧 [VIEW-10 Board-to-board diagram](features/view/VIEW-10-board-to-board-diagram.md): Boards view: the linked boards with their connectors, each link with the pins that meet, their nets and what clashes.
 - 🚧 [VIEW-11 Flipped insertion visualiser](features/view/VIEW-11-flipped-insertion-visualiser.md): Reverse or flipped insertion visualiser: which net lands where, and what then clashes.
 - 🚧 [VIEW-12 Interface list](features/view/VIEW-12-interface-list.md): Buses view, Other interfaces page: SPI, UART, CAN, USB, SWD and more, each with its parts, nets and what told it.
@@ -923,6 +923,8 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🧪 [VIEW-58 Drawing sheet template](features/view/VIEW-58-drawing-sheet-template.md): A sheet has the frame, title block and pictures of its project's drawing sheet template.
 - 🚧 [VIEW-59 KiCad's colour theme on the sheet](features/view/VIEW-59-kicad-colour-theme.md): A sheet is drawn in the colours of the theme chosen in KiCad's schematic editor.
 - ✅ [VIEW-60 Facts about what is under the pointer](features/view/VIEW-60-hover-card.md): The tooltip of a sheet's item has a card with the facts that matter about it.
+- 🚧 [VIEW-61 Harnesses between blocks](features/view/VIEW-61-harnesses.md): The nets between two blocks as one line with its name and count: interfaces, buses, supplies, links, other signals.
+- 🚧 [VIEW-62 Blocks of the project file](features/view/VIEW-62-blocks-of-the-project-file.md): `[blocks]` in the project file names a block with its parts or sheets, kind and text, or hides one ([docs/project-file.md](docs/project-file.md)).
 
 ## App (`APP`)
 
@@ -968,6 +970,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [TOOL-28 Compare two berc versions](features/tool/TOOL-28-compare-two-berc-versions.md): `berc checks compare --against BERC`: findings gone and added per design and check between two berc versions ([docs/development.md](docs/development.md)).
 - ✅ [TOOL-29 Calculations on the command line](features/tool/TOOL-29-berc-calc.md): `berc calc`: what the circuits of a design do in figures with tolerances and sources, as text, JSON or Markdown ([docs/calculations.md](docs/calculations.md)).
 - ✅ [TOOL-30 Agent skills from one source](features/tool/TOOL-30-generated-agent-skills.md): The agent skills in `.agents/skills`, written from the command definitions, the checks and the book ([docs/development.md](docs/development.md)).
+- 🚧 [TOOL-31 Block diagram on the command line](features/tool/TOOL-31-berc-blocks.md): `berc blocks`: the block diagram of a design as text or JSON, the same as on the Blocks page of the app.
 
 ## Code generation (`GEN`)
 

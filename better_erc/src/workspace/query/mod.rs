@@ -10,6 +10,7 @@
 //! | States | [`Selection::switches`], [`Selection::state_tables`], another state: [`Selection::in_state`] |
 //! | I2C | [`Selection::i2c`] |
 //! | Calculations | [`Selection::calculate`] |
+//! | Blocks | [`Selection::blocks`] |
 //! | Sheets | [`Selection::sheets`], one as drawn: [`Selection::sheet`] |
 //! | One item in full | [`Selection::part_facts`], [`Selection::pin_facts`], [`Selection::net_facts`], [`Selection::sheet_facts`], [`Selection::drawn_facts`] |
 //!
@@ -18,6 +19,7 @@
 //!
 //! What berc cannot tell is `None` or [`Supply::Unknown`], never a zero, an empty text or off.
 
+mod blocks;
 mod calc;
 mod drawn;
 mod facts;
@@ -33,6 +35,10 @@ mod sheets;
 mod states;
 mod supply;
 
+pub use blocks::{
+    Block, BlockDiagram, BlockId, BlockKind, BlockOptions, Harness, HarnessFlow, HarnessId,
+    HarnessKind, HarnessLine, Leftover, LeftoverReason, Level, SupplyTag,
+};
 pub use calc::CalcItem;
 pub use drawn::DrawnDetail;
 pub use facts::{
@@ -144,6 +150,11 @@ impl Selection {
             scope: scope.clone(),
             projects: projects.collect(),
         }
+    }
+
+    /// Everything of one design in a state, without a workspace around it
+    pub(crate) fn of_product(snapshot: Snapshot, state: ProjectState) -> Selection {
+        Selection::new(&Scope::Workspace, vec![(Arc::new(snapshot), state)])
     }
 
     /// What the answers rest on: while it is equal, every query gives the same rows

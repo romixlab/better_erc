@@ -165,7 +165,7 @@ impl Canvas {
 }
 
 /// Whether this click on a node is the second of a double click; `clicked` keeps the node clicked last
-pub(super) fn is_double(ui: &Ui, clicked: &mut Option<NodeId>, id: &NodeId) -> bool {
+pub(in crate::views) fn is_double(ui: &Ui, clicked: &mut Option<NodeId>, id: &NodeId) -> bool {
     let is_second = clicked.replace(id.clone()).as_ref() == Some(id);
     is_second
         && ui.input(|i| {

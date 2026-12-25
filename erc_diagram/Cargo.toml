@@ -1,0 +1,19 @@
+[package]
+name = "erc_diagram"
+description = "The block diagram as a picture: what stands for what on the Blocks page of the better_erc app"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+
+[dependencies]
+better_erc = { path = "../better_erc" }
+serde = { version = "1.0.219", features = ["derive"] }
+# The type of a colour
+egui = { version = "0.36", default-features = false }
+# The diagram's model
+ve_diagram = { git = "https://github.com/vhrdtech/vhrd_egui" }
+# The colours, without the icons and fonts
+ve_theme = { git = "https://github.com/vhrdtech/vhrd_egui", default-features = false }
