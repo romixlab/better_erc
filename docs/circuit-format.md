@@ -120,6 +120,13 @@ An older program opens a newer file as well:
 - Such an object can stay or be deleted. Changing it is refused with a reason, because writing it would drop the fields. Every other object can be edited.
 - The newer type description stays in the file.
 
+The version number does not decide which of the two is newer. A program compares the types that the file describes with its own, so two builds of one version with different types do not lose anything either. There are two more cases:
+
+- The file has fields or kinds that the program does not know, and lacks some that it does know. Such a file can be read but not changed.
+- The file has another field or kind in a place that the program uses. Such a file does not open, and the error names the field.
+
+The record types have a version of their own, which a release of the other crates does not change. A test fails when that version changes without a new saved description.
+
 ### Damage
 
 Every block has a checksum. A file that was cut or changed either fails to open with an error, or opens with a list of what is missing. A damaged file is never written to.
