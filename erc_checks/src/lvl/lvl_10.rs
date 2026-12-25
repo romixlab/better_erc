@@ -1,6 +1,6 @@
 //! `LVL-10` Output above the absolute maximum of the input it drives
 
-use super::level_links::{Fault, Limit, Link, Relief, faults, links, too_high};
+use super::level_links::{Fault, Limit, Link, Relief, faults, too_high};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::value::format_si;
@@ -53,8 +53,10 @@ impl Check for Lvl10 {
             own_clamp: cx.param(&META, "own_clamp_current"),
             clamp_ohms: cx.param(&META, "clamp_resistor"),
         };
-        let judged: Vec<(Link, Limit)> = links(cx)
-            .into_iter()
+        let judged: Vec<(Link, Limit)> = cx
+            .level_links()
+            .iter()
+            .cloned()
             .filter(|link| link.transceiver_side(cx).is_none())
             .filter_map(|link| {
                 let limit = too_high(cx, &link, relief)?;

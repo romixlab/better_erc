@@ -2,7 +2,7 @@
 
 use super::mux_7::chosen;
 use crate::lvl::level_links::{
-    Driver, Fault, Limit, Link, Network, Relief, faults, links, rail, too_high,
+    Driver, Fault, Limit, Link, Network, Relief, faults, rail, too_high,
 };
 use crate::meta::*;
 use crate::text::{and_list, pin_list};
@@ -74,8 +74,10 @@ impl Check for Mux8 {
                 })
                 .collect()
         };
-        let (transceivers, driven): (Vec<Link>, Vec<Link>) = links(cx)
-            .into_iter()
+        let (transceivers, driven): (Vec<Link>, Vec<Link>) = cx
+            .level_links()
+            .iter()
+            .cloned()
             .partition(|link| link.transceiver_side(cx).is_some());
         let known: BTreeSet<PinId> = transceivers
             .iter()

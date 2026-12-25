@@ -1,6 +1,6 @@
 //! `LVL-2` Output level misses the input's thresholds
 
-use super::level_links::{Fault, Limit, Link, faults, links, too_low};
+use super::level_links::{Fault, Limit, Link, faults, too_low};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::value::format_si;
@@ -40,8 +40,10 @@ impl Check for Lvl2 {
     /// threshold. A transceiver beside an MCU is `SER-17`'s.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let ttl_high = cx.param(&META, "ttl_high");
-        let judged: Vec<(Link, Limit)> = links(cx)
-            .into_iter()
+        let judged: Vec<(Link, Limit)> = cx
+            .level_links()
+            .iter()
+            .cloned()
             .filter(|link| link.transceiver_side(cx).is_none())
             .filter_map(|link| {
                 let limit = too_low(cx, &link, ttl_high)?;

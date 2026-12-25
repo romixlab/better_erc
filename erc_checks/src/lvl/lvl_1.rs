@@ -1,7 +1,7 @@
 //! `LVL-1` Pull-up or divider to another voltage level
 
 use super::level_links::{
-    Driver, Limit, Line, Link, Network, Rail, Relief, links, logic_drive, rail, too_high, too_low,
+    Driver, Limit, Line, Link, Network, Rail, Relief, logic_drive, rail, too_high, too_low,
 };
 use crate::meta::*;
 use crate::text::{and_list, designators, pin_list};
@@ -159,8 +159,9 @@ fn driven_too_high(cx: &Ctx) -> BTreeSet<PinId> {
         own_clamp: 0.0,
         clamp_ohms: f64::INFINITY,
     };
-    links(cx)
-        .into_iter()
+    cx.level_links()
+        .iter()
+        .cloned()
         .filter(|link| too_high(cx, link, any).is_some())
         .map(|link| link.receiver)
         .collect()

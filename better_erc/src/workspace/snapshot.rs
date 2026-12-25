@@ -22,6 +22,7 @@ use erc_analysis::power_states::{PowerState, PowerStates};
 use erc_analysis::power_tree::PowerTree;
 use erc_analysis::value::Values;
 use erc_calc::ProjectFacts;
+use erc_checks::electrical::Electrical;
 use erc_checks::engine::{self, Analysed};
 use erc_checks::mated::Carried;
 use erc_checks::project_file::edit::{Edit, EditError, Seen};
@@ -122,6 +123,8 @@ pub struct Analyses {
     pub interfaces: Interfaces,
     /// The parts whose I2C addresses the part data gives
     pub i2c_devices: Vec<I2cDevice>,
+    /// The levels at the inputs and the voltages across the parts, as the checks work them out
+    pub electrical: Electrical,
 }
 
 impl Snapshot {
@@ -555,6 +558,7 @@ impl Analyses {
             i2c: cx.i2c().clone(),
             interfaces: cx.interfaces().clone(),
             i2c_devices,
+            electrical: Electrical::of(cx),
         }
     }
 }

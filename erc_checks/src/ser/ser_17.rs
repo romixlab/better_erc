@@ -1,6 +1,6 @@
 //! `SER-17` Transceiver VIO on another rail than the MCU pins
 
-use crate::lvl::level_links::{Driver, Fault, Limit, Link, Relief, links, too_high, too_low};
+use crate::lvl::level_links::{Driver, Fault, Limit, Link, Relief, too_high, too_low};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
@@ -69,7 +69,7 @@ impl Check for Ser17 {
     /// data gives a higher limit, a divider.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut judged: BTreeMap<Pair, Vec<(Link, Limit)>> = BTreeMap::new();
-        for link in links(cx) {
+        for link in cx.level_links().iter().cloned() {
             let Some(pair) = link.transceiver_side(cx) else {
                 continue;
             };
