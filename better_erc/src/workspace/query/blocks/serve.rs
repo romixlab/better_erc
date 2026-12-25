@@ -76,6 +76,9 @@ fn is_port(class: PartClass) -> bool {
     class.is_connector() || matches!(class, PartClass::Mated | PartClass::Battery)
 }
 
+/// The most parts a rail is followed back through to what makes it
+const PASSED_MAX: usize = 8;
+
 /// Why a part is in no function and no box of its own, whatever its nets
 pub(super) fn left_out(boards: &Boards<'_>, at: At) -> Option<LeftoverReason> {
     let (board, id) = at;
@@ -123,6 +126,48 @@ pub(super) fn switched(circuit: &Circuit) -> impl Iterator<Item = &Feed> {
             && analyses.power.is_rail(feed.to)
             && !is_between()
     })
+}
+
+/// The parts a rail comes from, by the circuit, also through a ferrite or another part that passes it on. Empty where
+/// nothing says where it comes from.
+pub(super) fn makers(circuit: &Circuit, net: NetId) -> BTreeSet<PartId> {
+    let feeds = &circuit.analyses.power_states.feeds;
+    let mut seen = BTreeSet::from([net]);
+    let mut nets = vec![net];
+    for _ in 0..PASSED_MAX {
+        let found: BTreeSet<PartId> = nets.iter().flat_map(|n| makers_on(circuit, *n)).collect();
+        if !found.is_empty() {
+            return found;
+        }
+        let mut before = Vec::new();
+        for feed in feeds.iter().filter(|f| nets.contains(&f.to)) {
+            if seen.insert(feed.from) {
+                before.push(feed.from);
+            }
+        }
+        nets = before;
+    }
+    BTreeSet::new()
+}
+
+/// The parts that bring up a rail they are on: converters, switches, connectors and batteries. A connector on a rail
+/// that a switch gives power to takes it.
+fn makers_on(circuit: &Circuit, net: NetId) -> BTreeSet<PartId> {
+    let analyses = &circuit.analyses;
+    let converters = analyses.power_tree.converters.iter();
+    let mut out: BTreeSet<PartId> = converters
+        .filter(|c| c.output == Some(net))
+        .map(|c| c.part)
+        .collect();
+    let switches = switched(circuit).filter(|feed| feed.to == net);
+    let switches: Vec<PartId> = switches.map(|feed| feed.part).collect();
+    let brings =
+        |part: PartId| switches.is_empty() || analyses.classes.get(part) == PartClass::Battery;
+    let sources = analyses.power_states.sources.iter();
+    let sources = sources.filter(|s| s.nets.contains(&net) && brings(s.part));
+    out.extend(sources.map(|s| s.part));
+    out.extend(switches);
+    out
 }
 
 /// Finds whom each part serves, always on its own board

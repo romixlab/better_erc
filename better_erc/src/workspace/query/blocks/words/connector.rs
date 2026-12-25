@@ -1,14 +1,11 @@
 //! What comes in and goes out at a connector: its interfaces, its supplies with their direction, and the board plugged
 //! into it.
 
+use super::super::serve;
 use super::part::{Known, Phrase, and_list, capital, is_port, port_name};
 use erc_analysis::buses::InterfaceKind;
-use erc_analysis::power_tree::VoltageBy;
 use erc_model::class::ConnectorKind;
 use erc_model::{BoardId, NetId, PartClass, PartId, Subject};
-
-/// The most parts a rail is followed back through to what makes it
-const PASSED_MAX: usize = 8;
 
 /// A connector with what is known of it
 pub(super) struct Plug {
@@ -163,8 +160,7 @@ fn supplies(known: &Known<'_, '_>) -> [Vec<String>; 2] {
         if !power.is_power_net(net) || power.is_ground(net) {
             continue;
         }
-        let mut sources = analyses.power_states.sources.iter();
-        let brings = sources.any(|s| s.part == known.id && s.nets.contains(&net));
+        let brings = serve::makers(known.circuit, net).contains(&known.id);
         let is_in = if known.class == PartClass::Mated {
             maker(known, net).map(|part| board_of(known, part) != Some(known.at.0))
         } else if brings {
@@ -185,25 +181,10 @@ fn supplies(known: &Known<'_, '_>) -> [Vec<String>; 2] {
     })
 }
 
-/// The converter, or the other connector or battery, that a rail comes from
+/// The converter or switch, or the other connector or battery, that a rail comes from
 fn maker(known: &Known<'_, '_>, net: NetId) -> Option<PartId> {
-    let analyses = &known.circuit.analyses;
-    let tree = &analyses.power_tree;
-    let mut at = net;
-    for _ in 0..PASSED_MAX {
-        if let Some(converter) = tree.made_by(at) {
-            return Some(converter.part);
-        }
-        let mut sources = analyses.power_states.sources.iter();
-        if let Some(source) = sources.find(|s| s.part != known.id && s.nets.contains(&at)) {
-            return Some(source.part);
-        }
-        match tree.voltage(at)?.value.1 {
-            VoltageBy::Passed(from) => at = from,
-            _ => return None,
-        }
-    }
-    None
+    let makers = serve::makers(known.circuit, net);
+    makers.into_iter().find(|part| *part != known.id)
 }
 
 fn board_of(known: &Known<'_, '_>, part: PartId) -> Option<BoardId> {

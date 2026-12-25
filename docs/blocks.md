@@ -51,6 +51,7 @@ A harness is the group of nets that run together between two blocks. An SPI bus 
 |---|---|
 | I2C, SPI, USB, CAN, and other interfaces | The nets of one interface |
 | Bus | Nets with a common name and a number, such as `A0` to `A7` |
+| Differential pair | The two nets of a pair that is on no known interface |
 | Signals | The remaining nets between the two blocks |
 | Supply | The supply rails that both blocks use |
 | Board link | The nets that cross from one board to another through a connector |
@@ -93,8 +94,8 @@ Supplies (1)
 
 The blocks are grouped by kind. The first line of a block has its title and what it does. The second line has these items, separated by semicolons:
 
-- The references of the equal parts, when the block stands for several
 - The number of parts in the block
+- The references of the equal parts, when the block stands for several
 - The rails it makes and takes
 - The blocks it is connected to, each with the names of the harnesses in parentheses
 

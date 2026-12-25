@@ -10,10 +10,11 @@ use super::own::Own;
 use super::reduce::{Draft, Reduced, What};
 use super::{At, Block, BlockKind, Boards, SupplyTag, serve};
 use crate::workspace::query::stated;
-use erc_model::{NetId, PartClass, Subject};
-use part::{Known, Phrase, and_list, capital};
+use erc_analysis::power_tree::ConverterKind;
+use erc_model::{BoardId, NetId, PartClass, Subject};
+use part::{Known, Phrase, Switched, and_list, capital};
 use std::cmp::Reverse;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// The most things the line of a sheet names
 const PHRASES_MAX: usize = 3;
@@ -56,12 +57,16 @@ pub(super) fn block(
     let said_kind = def.and_then(|d| d.kind);
     let said_text = def.and_then(|d| d.text.clone());
     let (kind, text) = match main {
-        Some(main) => Known::of(boards, main).map_or((BlockKind::Other, None), |known| match known
-            .as_switch(&draft.parts)
-        {
-            Some(text) => (BlockKind::Supply, Some(text)),
-            None => (known.kind(), known.text()),
-        }),
+        Some(main) => match Known::of(boards, main) {
+            Some(known) => match known.as_switch(&draft.parts) {
+                Some(switched) => {
+                    let line = capital(&known.switch_of(switched).counted(1));
+                    (BlockKind::Supply, Some(line))
+                }
+                None => (known.kind(), known.text()),
+            },
+            None => (BlockKind::Other, None),
+        },
         None => together(boards, draft),
     };
     let mut parts: Vec<_> = draft.parts.iter().map(|p| boards.named(*p)).collect();
@@ -113,6 +118,9 @@ fn title(boards: &Boards<'_>, draft: &Draft<'_>) -> String {
 /// A part of a sheet that the line of the sheet may name
 struct Held<'b, 's> {
     known: Known<'b, 's>,
+    /// The rails of a transistor that switches one
+    switched: Option<Switched>,
+    kind: BlockKind,
     phrase: Phrase,
     tier: Tier,
     pins: usize,
@@ -129,18 +137,27 @@ enum Tier {
 }
 
 impl<'b, 's> Held<'b, 's> {
-    fn of(boards: &'b Boards<'s>, at: At) -> Option<Held<'b, 's>> {
+    /// `parts` are those of the block that `at` is in
+    fn of(boards: &'b Boards<'s>, parts: &BTreeSet<At>, at: At) -> Option<Held<'b, 's>> {
         if serve::left_out(boards, at).is_some() {
             return None;
         }
         let known = Known::of(boards, at)?;
-        let phrase = known.phrase()?;
+        let switched = known.switched(parts);
+        let phrase = match switched {
+            Some(switched) => known.switch_of(switched),
+            None => known.phrase()?,
+        };
+        let kind = match switched {
+            Some(_) => BlockKind::Supply,
+            None => known.kind(),
+        };
         let class = known.class;
         let pins = known.part().pins.len();
         let tier = match class {
             _ if class.is_programmable() => Tier::Controller,
             // The connector or the supply it protects is what the sheet is
-            _ if known.kind() == BlockKind::Protection => Tier::Discrete,
+            _ if kind == BlockKind::Protection => Tier::Discrete,
             PartClass::Battery => Tier::Ic,
             PartClass::Unknown if pins >= UNKNOWN_PINS_MIN => Tier::Ic,
             _ if class.is_ic() => Tier::Ic,
@@ -149,6 +166,8 @@ impl<'b, 's> Held<'b, 's> {
         };
         Some(Held {
             known,
+            switched,
+            kind,
             phrase,
             tier,
             pins,
@@ -158,8 +177,11 @@ impl<'b, 's> Held<'b, 's> {
     /// The voltages of its first input and output, for the order of the power path
     fn step(&self) -> [f64; 2] {
         let tree = &self.known.circuit.analyses.power_tree;
-        let first = self.known.converters().next();
         let volts = |net: Option<NetId>| net.and_then(|n| tree.volts(n)).unwrap_or(0.0);
+        if let Some(switched) = self.switched {
+            return [switched.from, switched.to].map(|net| volts(Some(net)));
+        }
+        let first = self.known.converters().next();
         [
             volts(first.and_then(|c| c.power_input)),
             volts(first.and_then(|c| c.output)),
@@ -172,7 +194,9 @@ impl<'b, 's> Held<'b, 's> {
 /// at most [`PHRASES_MAX`] things.
 fn together(boards: &Boards<'_>, draft: &Draft<'_>) -> (BlockKind, Option<String>) {
     let parts = draft.parts.iter();
-    let mut held: Vec<Held<'_, '_>> = parts.filter_map(|at| Held::of(boards, *at)).collect();
+    let mut held: Vec<Held<'_, '_>> = parts
+        .filter_map(|at| Held::of(boards, &draft.parts, *at))
+        .collect();
     let highest = held.iter().map(|h| h.tier).max();
     held.retain(|h| {
         let is_beside = Some(h.tier) < highest;
@@ -181,7 +205,7 @@ fn together(boards: &Boards<'_>, draft: &Draft<'_>) -> (BlockKind, Option<String
     });
     let mut kinds: BTreeMap<BlockKind, Vec<Held<'_, '_>>> = BTreeMap::new();
     for part in held {
-        kinds.entry(part.known.kind()).or_default().push(part);
+        kinds.entry(part.kind).or_default().push(part);
     }
     let weight = |parts: &[Held<'_, '_>]| {
         let tier = parts.iter().map(|h| h.tier).max();
@@ -230,33 +254,47 @@ fn counted(mut parts: Vec<Held<'_, '_>>) -> Vec<String> {
         .collect()
 }
 
+/// A rail that a supply makes or takes
+struct Rail {
+    net: (BoardId, NetId),
+    volts: f64,
+    name: Option<String>,
+}
+
 /// `5 supplies: 5 V, 3.3 V and 1.8 V from 24 V`, for more converters than a line has room for
 fn supplies_together(parts: &[Held<'_, '_>]) -> String {
-    let mut makes: Vec<(f64, String)> = Vec::new();
-    let mut takes: Vec<(f64, String)> = Vec::new();
+    let mut makes: Vec<Rail> = Vec::new();
+    let mut takes: Vec<Rail> = Vec::new();
     for held in parts {
-        let tree = &held.known.circuit.analyses.power_tree;
-        let add = |to: &mut Vec<(f64, String)>, net: NetId| {
-            let Some(rail) = held.known.rail(net) else {
-                return;
-            };
-            if !to.iter().any(|(_, known)| *known == rail) {
-                to.push((tree.volts(net).unwrap_or(0.0), rail));
-            }
+        let known = &held.known;
+        let rail = |net: NetId, name: Option<String>| Rail {
+            // The nets of two boards can have one number
+            net: (known.at.0, net),
+            volts: known.circuit.analyses.power_tree.volts(net).unwrap_or(0.0),
+            name,
         };
-        for converter in held.known.converters() {
-            if let Some(net) = converter.output {
-                add(&mut makes, net);
-            }
-            if let Some(net) = converter.power_input {
-                add(&mut takes, net);
-            }
+        if let Some(Switched { from, to }) = held.switched {
+            makes.push(rail(to, known.output(to)));
+            takes.push(rail(from, known.rail(from)));
+        }
+        for converter in known.converters() {
+            let is_switch = converter.kind == ConverterKind::LoadSwitch;
+            makes.extend(converter.output.map(|net| match is_switch {
+                true => rail(net, known.output(net)),
+                false => rail(net, known.rail(net)),
+            }));
+            takes.extend(converter.power_input.map(|net| rail(net, known.rail(net))));
         }
     }
-    takes.retain(|taken| !makes.iter().any(|made| made.1 == taken.1));
-    let names = |mut rails: Vec<(f64, String)>| {
-        rails.sort_by(|x, y| y.0.total_cmp(&x.0));
-        let names: Vec<String> = rails.into_iter().map(|(_, name)| name).collect();
+    takes.retain(|taken| !makes.iter().any(|made| made.net == taken.net));
+    let names = |mut rails: Vec<Rail>| {
+        rails.sort_by(|x, y| y.volts.total_cmp(&x.volts));
+        let mut names: Vec<String> = Vec::new();
+        for name in rails.into_iter().filter_map(|rail| rail.name) {
+            if !names.contains(&name) {
+                names.push(name);
+            }
+        }
         and_list(&names)
     };
     let (makes, takes) = (names(makes), names(takes));

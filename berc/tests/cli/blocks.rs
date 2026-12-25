@@ -118,3 +118,43 @@ fn a_block_that_is_not_there_is_refused_with_those_there_are() {
         "{stderr}"
     );
 }
+
+#[test]
+fn a_part_of_a_linked_board_is_named_with_the_board() {
+    let args = ["blocks", &design(LINKED), "--level", "functions"];
+    let text = shown(&args);
+    assert!(text.contains(" sensor/J1 ("), "{text}");
+    let left = text.split_once("Not in a block").map_or("", |(_, l)| l);
+    let mut names: Vec<&str> = left
+        .split([',', ':', '\n'])
+        .map(str::trim)
+        .filter(|n| !n.is_empty())
+        .collect();
+    let count = names.len();
+    names.sort_unstable();
+    names.dedup();
+    assert_eq!(names.len(), count, "a name twice in:\n{text}");
+    let text = shown(&[&args[..], &["--harnesses"]].concat());
+    let (_, harnesses) = text.split_once("Harnesses\n").unwrap();
+    assert!(harnesses.contains("sensor/J1 "), "{text}");
+}
+
+#[test]
+fn a_block_that_holds_nothing_more_is_not_opened() {
+    let title = "R1 10k";
+    let out = berc(&[
+        "blocks",
+        &design(SHEETS),
+        "--level",
+        "parts",
+        "--open",
+        title,
+    ]);
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8(out.stderr).unwrap();
+    assert!(stderr.contains("holds nothing more to show"), "{stderr}");
+    assert!(
+        stderr.contains("no block of this diagram opens"),
+        "{stderr}"
+    );
+}

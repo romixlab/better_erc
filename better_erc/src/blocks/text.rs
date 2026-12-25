@@ -3,10 +3,10 @@
 
 use super::BlocksReport;
 use crate::lookup::text::{BOLD, Cell, DIM, WARN, paint, plain, table};
-use crate::workspace::ItemRef;
 use crate::workspace::query::{
     Block, BlockId, BlockKind, Harness, HarnessFlow, HarnessKind, LeftoverReason,
 };
+use crate::workspace::{ItemRef, Nth};
 use erc_analysis::names::base;
 use erc_model::natural_cmp;
 use std::collections::BTreeMap;
@@ -14,6 +14,9 @@ use std::fmt::Write as _;
 
 /// The columns the title of a block is padded to at most; a longer one moves its own line only
 const TITLE_WIDTH_MAX: usize = 36;
+
+/// The blocks that a block is connected to: the name of each and those of the harnesses to it
+type Ends<'r> = BTreeMap<&'r BlockId, (String, Vec<&'r str>)>;
 
 impl BlocksReport {
     /// The report as text, coloured when `colour`; `with_supplies` names the blocks that share a supply too, whose
@@ -69,10 +72,11 @@ impl BlocksReport {
     }
 
     fn leftovers(&self, out: &mut String, colour: bool) {
-        let mut by_reason: BTreeMap<&LeftoverReason, Vec<&str>> = BTreeMap::new();
+        let mut by_reason: BTreeMap<&LeftoverReason, Vec<String>> = BTreeMap::new();
         for leftover in &self.diagram.leftovers {
             let parts = by_reason.entry(&leftover.reason).or_default();
-            parts.push(&leftover.part.name);
+            let part = &leftover.part;
+            parts.push(self.on_board(&part.item.board, &part.name));
         }
         if by_reason.is_empty() {
             return;
@@ -104,11 +108,11 @@ impl BlocksReport {
         out
     }
 
-    /// What each block is connected to: the name of the other block and those of the harnesses to it
-    fn ends(&self, with_supplies: bool) -> BTreeMap<&BlockId, BTreeMap<String, Vec<&str>>> {
+    /// What each block is connected to
+    fn ends(&self, with_supplies: bool) -> BTreeMap<&BlockId, Ends<'_>> {
         let blocks = self.diagram.blocks.iter();
         let blocks: BTreeMap<&BlockId, &Block> = blocks.map(|b| (&b.id, b)).collect();
-        let mut out: BTreeMap<&BlockId, BTreeMap<String, Vec<&str>>> = BTreeMap::new();
+        let mut out: BTreeMap<&BlockId, Ends<'_>> = BTreeMap::new();
         for harness in &self.diagram.harnesses {
             if harness.kind == HarnessKind::Supply && !with_supplies {
                 continue;
@@ -118,8 +122,9 @@ impl BlocksReport {
             };
             for (at, other) in [(a, b), (b, a)] {
                 let ends = out.entry(&at.id).or_default();
-                let name = self.short_name(other, &at.board);
-                ends.entry(name).or_default().push(&harness.name);
+                let new = || (self.short_name(other, &at.board), Vec::new());
+                let (_, harnesses) = ends.entry(&other.id).or_insert_with(new);
+                harnesses.push(&harness.name);
             }
         }
         out
@@ -127,15 +132,24 @@ impl BlocksReport {
 
     /// The reference of the part a block is about, else its title, with the board in front when that is another one
     fn short_name(&self, block: &Block, seen_from: &ItemRef) -> String {
-        // The name of a part has its board already
-        if let Some(main) = &block.main {
-            return main.name.clone();
+        let name = block.main.as_ref().map_or(&block.title, |main| &main.name);
+        // The name of a block that a linked board brings has the board already
+        if block.board == *seen_from || block.own_name.is_some() {
+            return name.clone();
         }
         let mut boards = self.diagram.boards.iter();
-        let board = boards.find(|b| b.item == block.board && b.item != *seen_from);
-        match board {
-            Some(board) => format!("{}/{}", board.name, block.title),
-            None => block.title.clone(),
+        match boards.find(|b| b.item == block.board) {
+            Some(board) => format!("{}/{name}", board.name),
+            None => name.clone(),
+        }
+    }
+
+    /// `name` of something on a board, with the board in front when that is a linked one
+    fn on_board(&self, board: &Nth, name: &str) -> String {
+        let mut linked = self.diagram.boards.iter().skip(1);
+        match linked.find(|b| b.item.board == *board) {
+            Some(board) => format!("{}/{name}", board.name),
+            None => name.to_owned(),
         }
     }
 
@@ -145,7 +159,7 @@ impl BlocksReport {
         out: &mut String,
         colour: bool,
         (depth, block): (usize, &Block),
-        ends: &BTreeMap<&BlockId, BTreeMap<String, Vec<&str>>>,
+        ends: &BTreeMap<&BlockId, Ends<'_>>,
     ) {
         let indent = "  ".repeat(depth + 1);
         let title = match block.alike.len() {
@@ -178,7 +192,7 @@ impl BlocksReport {
             }
         }
         if let Some(ends) = ends.get(&block.id) {
-            let mut ends: Vec<(&String, &Vec<&str>)> = ends.iter().collect();
+            let mut ends: Vec<&(String, Vec<&str>)> = ends.values().collect();
             ends.sort_by(|(x, _), (y, _)| natural_cmp(x, y));
             let ends = ends.into_iter();
             let ends: Vec<String> = ends
@@ -192,8 +206,14 @@ impl BlocksReport {
         }
     }
 
-    fn title(&self, id: &BlockId) -> &str {
-        self.diagram.block(id).map_or("", |b| &b.title)
+    fn title(&self, id: &BlockId) -> String {
+        let Some(block) = self.diagram.block(id) else {
+            return String::new();
+        };
+        match block.own_name {
+            Some(_) => block.title.clone(),
+            None => self.on_board(&block.board.board, &block.title),
+        }
     }
 
     fn harness(&self, harness: &Harness) -> Vec<Cell> {

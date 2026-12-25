@@ -128,6 +128,18 @@ const MONITORS: &[&str] = &[
     "current-sense amplifier",
 ];
 
+/// What a part is that has a monitor besides, when a description names it first
+const HAS_MONITOR: &[&str] = &[
+    "driver",
+    "controller",
+    "microcontroller",
+    "converter",
+    "regulator",
+    "charger",
+    "switch",
+    "transceiver",
+];
+
 /// `a`, `a and b`, `a, b and c`
 pub(super) fn and_list(items: &[String]) -> String {
     match items {
@@ -188,6 +200,13 @@ impl Phrase {
     }
 }
 
+/// The rail a transistor takes power from, and the one it gives it to
+#[derive(Clone, Copy)]
+pub(super) struct Switched {
+    pub from: NetId,
+    pub to: NetId,
+}
+
 /// What a converter makes of an input
 struct Way {
     kind: ConverterKind,
@@ -236,17 +255,8 @@ impl<'b, 's> Known<'b, 's> {
     /// The description up to what it adds to the name of the part (`8-bit DAC` of `8-bit DAC, SPI`), as written
     fn clause(&self) -> Option<String> {
         let text = self.description()?;
-        let ends = [",", ";", " with "].iter().filter_map(|end| text.find(end));
-        let clause = text[..ends.min().unwrap_or(text.len())].trim();
+        let clause = first_clause(&text);
         (!clause.is_empty()).then(|| clause.to_owned())
-    }
-
-    /// The words of the description up to what the part has besides, in lower case
-    fn words(&self) -> Vec<String> {
-        let text = self.description().unwrap_or_default().to_lowercase();
-        let head = text.split(" with ").next().unwrap_or_default();
-        let words = head.split(|c: char| !c.is_alphanumeric());
-        words.filter(|w| !w.is_empty()).map(str::to_owned).collect()
     }
 
     /// What kind of block is made around it
@@ -302,29 +312,48 @@ impl<'b, 's> Known<'b, 's> {
             || (named > 1 && (words.contains("bridge") || words.contains("interface")))
     }
 
-    /// What a transistor does that a block is made around: `Switch 5 V to +5V_SW`. Of two back to back, another of the
-    /// block's `parts` gives the rail.
-    pub fn as_switch(&self, parts: &BTreeSet<At>) -> Option<String> {
+    /// What a transistor does that a block is made around, `None` where it switches no rail. Of two back to back,
+    /// another of the block's `parts` gives the rail.
+    pub fn as_switch(&self, parts: &BTreeSet<At>) -> Option<Switched> {
+        let own = self.switched(parts);
+        own.or_else(|| {
+            let others = parts.iter().filter(|_| self.class.is_transistor());
+            let mut others = others.filter_map(|at| Known::of(self.boards, *at));
+            others.find_map(|other| other.switched(parts))
+        })
+    }
+
+    /// The rail this transistor itself gives power to, with where the block with `parts` takes it from
+    pub fn switched(&self, parts: &BTreeSet<At>) -> Option<Switched> {
         if !self.class.is_transistor() {
             return None;
         }
+        let feed = serve::switched(self.circuit).find(|feed| feed.part == self.id)?;
         let in_block = |part: PartId| {
             let mut ids = parts.iter().filter(|(board, _)| *board == self.at.0);
             ids.any(|(board, id)| self.circuit.part(*board, *id) == Some(part))
         };
-        let of = |wanted: &dyn Fn(PartId) -> bool| {
-            serve::switched(self.circuit).find(|feed| wanted(feed.part))
-        };
-        let feed = of(&|part| part == self.id).or_else(|| of(&in_block))?;
-        let to = self.name(feed.to).or_else(|| self.rail(feed.to))?;
-        // The net between the two is an inner one
+        // The net between two back to back is an inner one
         let mut before = self.circuit.analyses.power_states.feeds.iter();
         let before = before.find(|f| f.to == feed.from && in_block(f.part));
-        let from = before.map_or(feed.from, |f| f.from);
-        Some(match self.rail(from) {
-            Some(from) => format!("Switch {from} to {to}"),
-            None => format!("Switch to {to}"),
+        Some(Switched {
+            from: before.map_or(feed.from, |f| f.from),
+            to: feed.to,
         })
+    }
+
+    /// `switch 5 V to +5V_SW`
+    pub fn switch_of(&self, switched: Switched) -> Phrase {
+        let from = self.rail(switched.from);
+        let from = from.map(|from| format!(" {from}")).unwrap_or_default();
+        let to = self.output(switched.to);
+        let to = to.map(|to| format!(" to {to}")).unwrap_or_default();
+        Phrase::new("switch", "switches").with(&format!("{from}{to}"))
+    }
+
+    /// What a net that a switch gives power to is called. Its voltage is that of the input: only the name says more.
+    pub fn output(&self, net: NetId) -> Option<String> {
+        self.name(net).or_else(|| self.rail(net))
     }
 
     /// The line of the part's own block
@@ -493,26 +522,10 @@ impl<'b, 's> Known<'b, 's> {
 
     /// `temperature and humidity sensor on I2C`, by what the description says it measures
     fn sensor(&self) -> Option<Phrase> {
-        let text = self.description()?.to_lowercase();
-        let head = text.split(" with ").next().unwrap_or_default();
-        if let Some(monitor) = MONITORS.iter().find(|m| head.contains(**m)) {
-            return Some(Phrase::new(*monitor, format!("{monitor}s")).with(&self.on_buses()));
+        if let Some(monitor) = monitor(&self.description()?) {
+            return Some(Phrase::new(monitor, format!("{monitor}s")).with(&self.on_buses()));
         }
-        let words = self.words();
-        let is_one = |(at, word): (usize, &String)| {
-            let next = words.get(at + 1).map(String::as_str);
-            SENSORS.contains(&word.as_str()) && !next.is_some_and(|n| NO_SENSORS.contains(&n))
-        };
-        if !words.iter().enumerate().any(is_one) {
-            return None;
-        }
-        let mut measured: Vec<String> = Vec::new();
-        for (word, quantity) in MEASURED {
-            let is_new = !measured.iter().any(|m| m == quantity);
-            if is_new && words.iter().any(|w| w == word) {
-                measured.push((*quantity).to_owned());
-            }
-        }
+        let measured = measured(&self.description()?)?;
         let name = match &measured[..] {
             [] => "sensor".to_owned(),
             _ => format!("{} sensor", and_list(&measured)),
@@ -646,23 +659,10 @@ impl<'b, 's> Known<'b, 's> {
     fn converter(&self) -> Option<Phrase> {
         let ways = self.ways();
         let (one, many) = self.converter_name(ways.first()?.kind);
-        let mut tail = String::new();
-        for way in &ways {
-            if !tail.is_empty() {
-                tail.push_str(", ");
-                tail.push_str(self.converter_name(way.kind).0);
-            }
-            if let Some(from) = &way.from {
-                let word = if way.to.is_empty() { " from " } else { " " };
-                tail.push_str(word);
-                tail.push_str(from);
-            }
-            if !way.to.is_empty() {
-                tail.push_str(" to ");
-                tail.push_str(&and_list(&way.to));
-            }
-        }
-        Some(Phrase::new(one, many).with(&tail))
+        let named: Vec<(&str, &Way)> = { ways.iter() }
+            .map(|way| (self.converter_name(way.kind).0, way))
+            .collect();
+        Some(Phrase::new(one, many).with(&after_first(&named)))
     }
 
     /// The converters of the part, those of one kind and input together
@@ -672,10 +672,8 @@ impl<'b, 's> Known<'b, 's> {
             let kind = converter.kind;
             let from = self.input(converter);
             let to = converter.output.and_then(|net| match kind {
-                // Its voltage is that of the input or of the battery: only the name says more
-                ConverterKind::LoadSwitch | ConverterKind::Charger => {
-                    self.name(net).or_else(|| self.rail(net))
-                }
+                // The voltage of a charger's output is that of the battery
+                ConverterKind::LoadSwitch | ConverterKind::Charger => self.output(net),
                 _ => self.rail(net),
             });
             let same = ways.iter().position(|w| w.kind == kind && w.from == from);
@@ -735,6 +733,82 @@ impl<'b, 's> Known<'b, 's> {
         let amps = entry.data.figures.get("iout_max")?.max?;
         Some(format_si(amps, Unit::Ampere))
     }
+}
+
+/// What follows the name of the first of these ways: ` 12 V to 5 V, LDO 5 V to 3.3 V`
+fn after_first(ways: &[(&str, &Way)]) -> String {
+    let mut tail = String::new();
+    for (at, (name, way)) in ways.iter().enumerate() {
+        if at > 0 {
+            tail.push_str(", ");
+            tail.push_str(name);
+        }
+        if let Some(from) = &way.from {
+            tail.push_str(if way.to.is_empty() { " from " } else { " " });
+            tail.push_str(from);
+        }
+        if !way.to.is_empty() {
+            tail.push_str(" to ");
+            tail.push_str(&and_list(&way.to));
+        }
+    }
+    tail
+}
+
+/// A description up to what it adds to the name of the part
+fn first_clause(text: &str) -> &str {
+    let ends = [",", ";", " with "].iter().filter_map(|end| text.find(end));
+    text[..ends.min().unwrap_or(text.len())].trim()
+}
+
+/// The words of a text, in lower case
+fn words(text: &str) -> Vec<String> {
+    let text = text.to_lowercase();
+    let words = text.split(|c: char| !c.is_alphanumeric());
+    words.filter(|w| !w.is_empty()).map(str::to_owned).collect()
+}
+
+/// What of [`MONITORS`] a description calls the part, up to what the part has besides
+fn monitor(description: &str) -> Option<&'static str> {
+    let text = description.to_lowercase();
+    let head = text.split(" with ").next().unwrap_or_default();
+    let found = MONITORS.iter().filter_map(|m| Some((head.find(m)?, *m)));
+    let (at, monitor) = found.min_by_key(|(at, _)| *at)?;
+    let is_besides = words(&head[..at])
+        .iter()
+        .any(|w| HAS_MONITOR.contains(&w.as_str()));
+    (!is_besides).then_some(monitor)
+}
+
+/// The quantities a sensor measures as its description says it, `None` for a part that is no sensor. They stand up to
+/// the word for the sensor, or behind it in the same clause: what follows is about how well it does it.
+fn measured(description: &str) -> Option<Vec<String>> {
+    let text = description.split(" with ").next().unwrap_or_default();
+    let all = words(text);
+    let is_one = |at: &usize| {
+        let next = all.get(at + 1).map(String::as_str);
+        SENSORS.contains(&all[*at].as_str()) && !next.is_some_and(|n| NO_SENSORS.contains(&n))
+    };
+    let last = (0..all.len()).rev().find(is_one)?;
+    let of = |words: &[String]| {
+        let mut measured: Vec<String> = Vec::new();
+        for (word, quantity) in MEASURED {
+            let is_new = !measured.iter().any(|m| m == quantity);
+            if is_new && words.iter().any(|w| w == word) {
+                measured.push((*quantity).to_owned());
+            }
+        }
+        // By its field is how a sensor measures a current
+        if measured.iter().any(|m| m == "current") {
+            measured.retain(|m| m != "magnetic field");
+        }
+        measured
+    };
+    let before = of(&all[..=last]);
+    Some(match before.is_empty() {
+        true => of(&words(first_clause(description))),
+        false => before,
+    })
 }
 
 /// The kind of block the class of a part decides alone
@@ -887,6 +961,50 @@ mod tests {
         ] {
             assert_eq!(memory_size(text).as_deref(), size, "{text}");
         }
+    }
+
+    #[test]
+    fn a_sensor_says_what_it_measures_and_not_how() {
+        for (text, quantities) in [
+            ("Hall-effect current sensor", Some("current")),
+            ("Hall effect sensor", Some("magnetic field")),
+            ("Pressure sensor, low temperature drift", Some("pressure")),
+            (
+                "Temperature, humidity and pressure sensor, I2C",
+                Some("temperature, humidity and pressure"),
+            ),
+            ("Sensor temperature, low current", Some("temperature")),
+            ("Digital sensor, low current", Some("")),
+            ("Sensor signal conditioner", None),
+            ("Three-phase gate driver", None),
+        ] {
+            let found = measured(text).map(|m| and_list(&m));
+            assert_eq!(found.as_deref(), quantities, "{text}");
+        }
+    }
+
+    #[test]
+    fn a_driver_with_a_current_sense_amplifier_is_no_monitor() {
+        let driver = "Three-phase gate driver, current sense amplifier, SPI";
+        assert_eq!(monitor(driver), None);
+        let monitors = "High-side measurement, bidirectional current and power monitor with I2C";
+        assert_eq!(monitor(monitors), Some("power monitor"));
+    }
+
+    #[test]
+    fn every_way_of_a_converter_has_its_name() {
+        let buck = Way {
+            kind: ConverterKind::Buck,
+            from: None,
+            to: Vec::new(),
+        };
+        let ldo = Way {
+            kind: ConverterKind::Linear,
+            from: Some("5 V".to_owned()),
+            to: vec!["3.3 V".to_owned()],
+        };
+        let ways = [("buck", &buck), ("LDO", &ldo)];
+        assert_eq!(after_first(&ways), ", LDO 5 V to 3.3 V");
     }
 
     #[test]

@@ -759,3 +759,94 @@ fn supplies_of_different_voltages_stay_apart() {
     assert_eq!(alike(&diagram, "U2"), ["U2"]);
     assert_eq!(alike(&diagram, "U5"), ["U5"]);
 }
+
+/// Four rails that a transistor each switches, with a USB socket on the first and a header behind a ferrite
+fn switched_rails() -> Vec<Drawn> {
+    const PMOS: [&str; 3] = ["Transistor_FET:PMOS", "PMOS", "P-Channel MOSFET"];
+    const USB: [&str; 3] = ["Connector:USB_A", "USB_A", "USB Type A connector"];
+    const BEAD: [&str; 3] = ["Device:FerriteBead", "600R", "Ferrite bead"];
+    let rails = [
+        ("+5V_A", "OFF_A"),
+        ("+5V_B", "OFF_B"),
+        ("+5V_C", "OFF_C"),
+        ("+5V_D", "OFF_D"),
+    ];
+    let mut parts = supply();
+    parts[0].pins[0].2 = "+12V".to_owned();
+    // The board makes its 5 V: else they would come in at the socket
+    let ldo = [
+        ("VI", "power_in", "+12V"),
+        ("GND", "power_in", "GND"),
+        ("VO", "power_out", "+5V"),
+    ];
+    parts.push(part("U91", LDO, (152.4, 254.0), &ldo));
+    let ports: Vec<String> = rails.iter().map(|(_, off)| (*off).to_owned()).collect();
+    parts.push(mcu((50.8, 50.8), &ports));
+    for (i, (rail, off)) in rails.into_iter().enumerate() {
+        let pins = [
+            ("G", "input", off),
+            ("S", "passive", "+5V"),
+            ("D", "passive", rail),
+        ];
+        let at = (152.4 + 50.8 * i as f64, 50.8);
+        parts.push(part(format!("Q{}", i + 1), PMOS, at, &pins));
+        let below = (at.0, 101.6);
+        parts.push(two(format!("R{}", i + 1), R, below, ["+5V", off]));
+    }
+    parts.push(part(
+        "J1",
+        USB,
+        (152.4, 152.4),
+        &[
+            ("VBUS", "power_in", "+5V_A"),
+            ("D-", "bidirectional", "USB_DM"),
+            ("D+", "bidirectional", "USB_DP"),
+            ("GND", "power_out", "GND"),
+        ],
+    ));
+    parts.push(two("FB1", BEAD, (203.2, 152.4), ["+3V3", "+3V3_EXT"]));
+    parts.push(part(
+        "J2",
+        HEADER,
+        (254.0, 152.4),
+        &[
+            ("Pin_1", "passive", "+3V3_EXT"),
+            ("Pin_2", "passive", "GND"),
+        ],
+    ));
+    parts
+}
+
+#[test]
+fn a_connector_behind_a_transistor_or_a_ferrite_hands_its_supply_out() {
+    let diagram = drawn("outlets", &switched_rails());
+    let text = |part: &str| block(&diagram, part).text.as_deref();
+    assert_eq!(text("J1"), Some("USB-A, 5 V out"));
+    assert_eq!(text("J2"), Some("3.3 V out"));
+    let supplies = &block(&diagram, "U90").supplies;
+    let made = supplies.iter().filter(|t| t.is_source);
+    let made: Vec<&str> = made.map(|t| t.net.name.as_str()).collect();
+    assert_eq!(made, ["+3V3", "+3V3_EXT"]);
+}
+
+#[test]
+fn a_block_of_switches_says_which_rails_they_give_power_to() {
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("blocks-reduce-switches");
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("switches.kicad_sch");
+    std::fs::write(&path, sheet(&switched_rails())).unwrap();
+    let named = |names: &[&str]| {
+        let parts = names.iter().map(|n| format!("[blocks.Load.parts.{n}]\n"));
+        let text: String = parts.collect();
+        std::fs::write(path.with_extension("berc.toml"), text).unwrap();
+        let diagram = blocks_of(&open(&path), Level::Functions);
+        let mut blocks = diagram.blocks.into_iter();
+        let load = blocks.find(|b| b.title == "Load").unwrap();
+        (load.kind, load.text)
+    };
+    let one = "Switch 5 V to +5V_A";
+    assert_eq!(named(&["Q1"]), (BlockKind::Supply, Some(one.to_owned())));
+    let all = "4 supplies: +5V_A, +5V_B, +5V_C and +5V_D from 5 V";
+    let found = named(&["Q1", "Q2", "Q3", "Q4"]);
+    assert_eq!(found, (BlockKind::Supply, Some(all.to_owned())));
+}
