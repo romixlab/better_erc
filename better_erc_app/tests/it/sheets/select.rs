@@ -246,3 +246,42 @@ fn escape_clears_the_selection_with_the_pointer_beside_the_sheet() {
     settle(&mut h);
     assert_eq!(names(&h), Vec::<String>::new());
 }
+
+#[test]
+fn a_selected_pin_is_lit_with_its_name_and_number() {
+    for theme in [egui::Theme::Dark, egui::Theme::Light] {
+        let mut h = far(PARTS);
+        h.ctx.set_theme(theme);
+        settle(&mut h);
+        let at = place(&h, SHEET, (ItemKind::Pin, "U501.17"));
+        let texts = [ItemKind::PinName, ItemKind::PinNumber];
+        let texts = texts.map(|kind| place(&h, SHEET, (kind, "U501.17")));
+        let before = h.render().expect("a GPU or its emulation");
+        h.hover_at(at);
+        settle(&mut h);
+        let hovered = h.render().expect("a GPU or its emulation");
+        slow_click(&mut h, at);
+        h.hover_at(Pos2::new(5.0, 5.0));
+        settle(&mut h);
+        let lit = h.render().expect("a GPU or its emulation");
+        assert_eq!(names(&h), ["U501.17"]);
+
+        // How many pixels around the pin changed: a tooltip is further away than this
+        let changed = |to: &image::RgbaImage| {
+            let around = texts.iter().map(|at| {
+                let (x, y) = ((at.x * 2.0) as u32, (at.y * 2.0) as u32);
+                let square = (x - 4..=x + 4).flat_map(|x| (y - 4..=y + 4).map(move |y| (x, y)));
+                let square =
+                    square.filter(|(x, y)| before.get_pixel(*x, *y) != to.get_pixel(*x, *y));
+                square.count()
+            });
+            around.collect::<Vec<_>>()
+        };
+        let (hovered, lit) = (changed(&hovered), changed(&lit));
+        assert!(lit.iter().all(|n| *n > 60), "{theme:?}: {lit:?} of 81");
+        assert!(
+            hovered.iter().zip(&lit).all(|(h, l)| h < l),
+            "{theme:?}: {hovered:?}, {lit:?}"
+        );
+    }
+}

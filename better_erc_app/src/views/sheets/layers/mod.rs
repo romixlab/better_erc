@@ -113,6 +113,58 @@ pub(super) fn reason(session: &Session, scope: &Scope, items: &[ItemRef]) -> Opt
 /// How far the outline of an item is from it, nanometres
 const AROUND: f64 = 400_000.0;
 
+/// How strongly an item is lit
+#[derive(Clone, Copy, Debug)]
+struct Look {
+    colour: Color32,
+    /// The line around it is at least this wide, pixels
+    px: f64,
+    /// How much of the colour lies over the item itself, from 0 to 1; what is under it stays legible
+    wash: f32,
+}
+
+/// How far the wash of a line goes to each side of it, nanometres and at least pixels
+const WASH: (f64, f64) = (500_000.0, 4.0);
+
+/// A box lit in a look: a line around it, and the wash in it
+fn lit_box(rect: better_erc::model::geometry::Rect, look: Look) -> Vec<Item> {
+    let around = super::shapes::boxed(rect).inflate(AROUND, AROUND);
+    let line = Stroke {
+        px_min: look.px,
+        ..Stroke::new(AROUND)
+    };
+    let mut out = washed(look, |ink| Item::fill(rounded(around), ink));
+    out.push(Item::stroke(
+        rounded(around),
+        line,
+        super::inks::paint(look.colour),
+    ));
+    out
+}
+
+/// A line lit in a look, with the wash on both sides of it
+fn lit_line(line: better_erc::model::geometry::Segment, look: Look) -> Vec<Item> {
+    let (width, px) = WASH;
+    let wide = Stroke {
+        px_min: 2.0 * px,
+        ..Stroke::new(2.0 * width)
+    };
+    let path = super::shapes::polyline(&[line.a, line.b]);
+    let mut out = washed(look, |ink| Item::stroke(path.clone(), wide, ink));
+    let thin = Stroke {
+        px_min: look.px,
+        ..Stroke::new(AROUND)
+    };
+    out.push(Item::stroke(path, thin, super::inks::paint(look.colour)));
+    out
+}
+
+/// The wash of a look; nothing where it has none
+fn washed(look: Look, item: impl FnOnce(Color) -> Item) -> Vec<Item> {
+    let ink = super::inks::paint(look.colour.gamma_multiply(look.wash));
+    (look.wash > 0.0).then(|| item(ink)).into_iter().collect()
+}
+
 /// An item lit: a line along a wire or a pin, a box around anything else. The line is at least `px` pixels wide.
 fn lit(item: &SheetItem, px: f64, colour: Color32) -> Item {
     let width = Stroke {

@@ -15,6 +15,19 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - Sheets page: a drag with Shift selects in a frame, another click at a place selects what lies under (VIEW-13).
 
+### Changed
+
+- Sheets page: a selected item has a thick outline and a tint, a selected pin around its name and number (VIEW-13).
+
+### Fixed
+
+- Sheets page: a click selects the part, pin or net the pointer is on, not a pin or wire nearby (VIEW-13).
+- Sheets page: a sheet in a narrow window no longer goes on under the inspector (VIEW-13).
+
+### Added
+
+- Sheets page: a drag with Shift selects in a frame, another click at a place selects what lies under (VIEW-13).
+
 ### Fixed
 
 - Sheets page: a click selects the part, pin or net the pointer is on, not a pin or wire nearby (VIEW-13).
