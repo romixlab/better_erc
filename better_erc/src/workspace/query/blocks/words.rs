@@ -1,12 +1,28 @@
 //! The words of a block: what a person calls it, what kind it is, and what it does.
+//!
+//! `part` says what one part does, `connector` what comes in and goes out at one. A sheet is what its main parts are.
+//! Nothing is guessed: a block of which nothing is known has no line.
+
+mod connector;
+mod part;
 
 use super::own::Own;
 use super::reduce::{Draft, Reduced, What};
-use super::{At, Block, BlockKind, Boards, SupplyTag};
+use super::{At, Block, BlockKind, Boards, SupplyTag, serve};
 use crate::workspace::query::stated;
-use erc_analysis::names::base;
-use erc_model::class::DiodeKind;
 use erc_model::{NetId, PartClass, Subject};
+use part::{Known, Phrase, and_list, capital};
+use std::cmp::Reverse;
+use std::collections::BTreeMap;
+
+/// The most things the line of a sheet names
+const PHRASES_MAX: usize = 3;
+
+/// The most converters the line of a sheet names one by one
+const SUPPLIES_MAX: usize = 3;
+
+/// The least pins of a part of unknown class that counts as an IC
+const UNKNOWN_PINS_MIN: usize = 4;
 
 /// Puts words to a block
 pub(super) fn block(
@@ -29,11 +45,17 @@ pub(super) fn block(
         What::Own(_) => None,
     };
     let def = match draft.what {
-        What::Own(name) => Some(own.blocks[name].def),
+        What::Own(name) => Some(own.blocks[&name].def),
         _ => None,
     };
     let said_kind = def.and_then(|d| d.kind);
     let said_text = def.and_then(|d| d.text.clone());
+    let (kind, text) = match main {
+        Some(main) => Known::of(boards, main).map_or((BlockKind::Other, None), |known| {
+            (known.kind(), known.text())
+        }),
+        None => together(boards, draft),
+    };
     let mut parts: Vec<_> = draft.parts.iter().map(|p| boards.named(*p)).collect();
     parts.sort_by(|x, y| erc_model::natural_cmp(&x.name, &y.name));
     Block {
@@ -43,11 +65,11 @@ pub(super) fn block(
             .snapshot
             .item(Subject::Board(draft.board))
             .expect("the board is of the snapshot's design"),
-        kind: said_kind.unwrap_or_else(|| kind(boards, draft)),
+        kind: said_kind.unwrap_or(kind),
         title: title(boards, draft),
-        text: said_text.or_else(|| main.and_then(|main| text(boards, main))),
+        text: said_text.or(text),
         own_name: match draft.what {
-            What::Own(name) => Some(name.to_owned()),
+            What::Own(name) => Some(name.to_string()),
             _ => None,
         },
         is_open: draft.is_open,
@@ -64,7 +86,7 @@ pub(super) fn block(
 fn title(boards: &Boards<'_>, draft: &Draft<'_>) -> String {
     let b = boards.board(draft.board);
     match draft.what {
-        What::Own(name) => name.to_owned(),
+        What::Own(name) => name.to_string(),
         What::Sheet(sheet) => b.sheet(sheet).name.clone(),
         What::Root(_) => b.name.clone(),
         What::Function((board, part)) | What::Part((board, part)) => {
@@ -77,65 +99,164 @@ fn title(boards: &Boards<'_>, draft: &Draft<'_>) -> String {
     }
 }
 
-/// The kind of the main part; of a sheet, that of its part with the most pins
-fn kind(boards: &Boards<'_>, draft: &Draft<'_>) -> BlockKind {
-    if let What::Function(main) | What::Part(main) = draft.what {
-        return part_kind(boards, main);
-    }
-    let pins = |at: &At| boards.board(at.0).part(at.1).pins.len();
-    let parts = draft.parts.iter().map(|at| (part_kind(boards, *at), at));
-    let ics = parts.filter(|(kind, at)| {
-        !matches!(kind, BlockKind::Other | BlockKind::Connector) || boards.class(**at).is_ic()
-    });
-    let largest = ics.max_by_key(|(_, at)| (pins(at), std::cmp::Reverse(**at)));
-    let is_connector = |at: &At| part_kind(boards, *at) == BlockKind::Connector;
-    match largest {
-        Some((kind, _)) => kind,
-        None if draft.parts.iter().any(is_connector) => BlockKind::Connector,
-        None => BlockKind::Other,
-    }
+/// A part of a sheet that the line of the sheet may name
+struct Held<'b, 's> {
+    known: Known<'b, 's>,
+    phrase: Phrase,
+    tier: Tier,
+    pins: usize,
 }
 
-fn part_kind(boards: &Boards<'_>, at: At) -> BlockKind {
-    match boards.class(at) {
-        PartClass::Mcu | PartClass::Soc | PartClass::Fpga => BlockKind::Mcu,
-        PartClass::Regulator { .. } | PartClass::LoadSwitch | PartClass::Battery => {
-            BlockKind::Supply
+/// How much a part says of what its sheet is for
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Tier {
+    /// A switch, an LED, a fuse, an ESD array: named only where nothing else is
+    Discrete,
+    Connector,
+    Ic,
+    Controller,
+}
+
+impl<'b, 's> Held<'b, 's> {
+    fn of(boards: &'b Boards<'s>, at: At) -> Option<Held<'b, 's>> {
+        if serve::left_out(boards, at).is_some() {
+            return None;
         }
-        PartClass::Connector { .. } | PartClass::Mated => BlockKind::Connector,
-        PartClass::Transceiver { .. } | PartClass::Translator { .. } | PartClass::Isolator => {
-            BlockKind::Interface
-        }
-        PartClass::Memory { .. } => BlockKind::Memory,
-        PartClass::Thermistor { .. } => BlockKind::Sensor,
-        PartClass::Fuse { .. }
-        | PartClass::Diode {
-            kind: Some(DiodeKind::Tvs { .. }),
-        } => BlockKind::Protection,
-        class if class.is_ic() && says_sensor(boards, at) => BlockKind::Sensor,
-        _ => BlockKind::Other,
+        let known = Known::of(boards, at)?;
+        let phrase = known.phrase()?;
+        let class = known.class;
+        let pins = known.part().pins.len();
+        let tier = match class {
+            _ if class.is_programmable() => Tier::Controller,
+            // The connector or the supply it protects is what the sheet is
+            _ if known.kind() == BlockKind::Protection => Tier::Discrete,
+            PartClass::Battery => Tier::Ic,
+            PartClass::Unknown if pins >= UNKNOWN_PINS_MIN => Tier::Ic,
+            _ if class.is_ic() => Tier::Ic,
+            PartClass::Connector { .. } | PartClass::Mated => Tier::Connector,
+            _ => Tier::Discrete,
+        };
+        Some(Held {
+            known,
+            phrase,
+            tier,
+            pins,
+        })
+    }
+
+    /// The voltages of its first input and output, for the order of the power path
+    fn step(&self) -> [f64; 2] {
+        let tree = &self.known.circuit.analyses.power_tree;
+        let first = self.known.converters().next();
+        let volts = |net: Option<NetId>| net.and_then(|n| tree.volts(n)).unwrap_or(0.0);
+        [
+            volts(first.and_then(|c| c.power_input)),
+            volts(first.and_then(|c| c.output)),
+        ]
     }
 }
 
-/// Whether the description of a part calls it a sensor: no part class does
-fn says_sensor(boards: &Boards<'_>, (board, part): At) -> bool {
-    let part = boards.board(board).part(part);
-    let text = part.field("Description").unwrap_or_default().to_lowercase();
-    ["sensor", "accelerometer", "gyroscope", "magnetometer"]
-        .iter()
-        .any(|word| text.contains(word))
+/// The kind and the line of a block that holds several functions: a sheet, or a block of the project file. The kind
+/// is that of the parts that weigh most: a controller, then the ICs by their pins, then the connectors. The line names
+/// at most [`PHRASES_MAX`] things.
+fn together(boards: &Boards<'_>, draft: &Draft<'_>) -> (BlockKind, Option<String>) {
+    let parts = draft.parts.iter();
+    let mut held: Vec<Held<'_, '_>> = parts.filter_map(|at| Held::of(boards, *at)).collect();
+    let highest = held.iter().map(|h| h.tier).max();
+    held.retain(|h| {
+        let is_beside = Some(h.tier) < highest;
+        let is_plain = h.tier == Tier::Connector && !h.phrase.is_told;
+        !is_beside || (h.tier > Tier::Discrete && !is_plain)
+    });
+    let mut kinds: BTreeMap<BlockKind, Vec<Held<'_, '_>>> = BTreeMap::new();
+    for part in held {
+        kinds.entry(part.known.kind()).or_default().push(part);
+    }
+    let weight = |parts: &[Held<'_, '_>]| {
+        let tier = parts.iter().map(|h| h.tier).max();
+        (tier, parts.iter().map(|h| h.pins).sum::<usize>())
+    };
+    let mut kinds: Vec<(BlockKind, Vec<Held<'_, '_>>)> = kinds.into_iter().collect();
+    kinds.sort_by_key(|(_, parts)| Reverse(weight(parts)));
+    let Some(kind) = kinds.first().map(|(kind, _)| *kind) else {
+        return (BlockKind::Other, None);
+    };
+    let mut phrases: Vec<String> = Vec::new();
+    for (kind, parts) in kinds {
+        if kind == BlockKind::Supply && parts.len() > SUPPLIES_MAX {
+            phrases.push(supplies_together(&parts));
+        } else {
+            phrases.extend(counted(parts));
+        }
+    }
+    phrases.truncate(PHRASES_MAX);
+    let is_nested = phrases.iter().any(|p| p.contains(", "));
+    let line = phrases.join(if is_nested { "; " } else { ", " });
+    (kind, Some(capital(&line)).filter(|line| !line.is_empty()))
 }
 
-/// `+5V to +3V3` of a converter, else the description of the part
-fn text(boards: &Boards<'_>, (board, part): At) -> Option<String> {
-    let circuit = boards.on[&board].circuit;
-    let id = circuit.part(board, part)?;
-    let name = |net: &NetId| base(&circuit.on().net(*net).name).to_owned();
-    let mut converters = circuit.analyses.power_tree.of_part(id);
-    let makes = converters.find_map(|c| {
-        let input = c.power_input.or_else(|| c.inputs.first().copied())?;
-        Some(format!("{} to {}", name(&input), name(&c.output?)))
+/// The parts of one kind, the same ones once with their count: along the power path, then from the one with the most
+/// pins
+fn counted(mut parts: Vec<Held<'_, '_>>) -> Vec<String> {
+    parts.sort_by(|x, y| {
+        let [from, to] = x.step();
+        let [other_from, other_to] = y.step();
+        let by_tier = y.tier.cmp(&x.tier);
+        let by_path = other_from
+            .total_cmp(&from)
+            .then_with(|| other_to.total_cmp(&to));
+        by_tier.then(by_path).then_with(|| y.pins.cmp(&x.pins))
     });
-    let part = boards.board(board).part(part);
-    makes.or_else(|| part.field("Description").and_then(stated))
+    let mut out: Vec<(Phrase, usize)> = Vec::new();
+    for part in parts {
+        match out.iter().position(|(phrase, _)| *phrase == part.phrase) {
+            Some(at) => out[at].1 += 1,
+            None => out.push((part.phrase, 1)),
+        }
+    }
+    out.iter()
+        .map(|(phrase, count)| phrase.counted(*count))
+        .collect()
+}
+
+/// `5 supplies: 5 V, 3.3 V and 1.8 V from 24 V`, for more converters than a line has room for
+fn supplies_together(parts: &[Held<'_, '_>]) -> String {
+    let mut makes: Vec<(f64, String)> = Vec::new();
+    let mut takes: Vec<(f64, String)> = Vec::new();
+    for held in parts {
+        let tree = &held.known.circuit.analyses.power_tree;
+        let add = |to: &mut Vec<(f64, String)>, net: NetId| {
+            let Some(rail) = held.known.rail(net) else {
+                return;
+            };
+            if !to.iter().any(|(_, known)| *known == rail) {
+                to.push((tree.volts(net).unwrap_or(0.0), rail));
+            }
+        };
+        for converter in held.known.converters() {
+            if let Some(net) = converter.output {
+                add(&mut makes, net);
+            }
+            if let Some(net) = converter.power_input {
+                add(&mut takes, net);
+            }
+        }
+    }
+    takes.retain(|taken| !makes.iter().any(|made| made.1 == taken.1));
+    let names = |mut rails: Vec<(f64, String)>| {
+        rails.sort_by(|x, y| y.0.total_cmp(&x.0));
+        let names: Vec<String> = rails.into_iter().map(|(_, name)| name).collect();
+        and_list(&names)
+    };
+    let (makes, takes) = (names(makes), names(takes));
+    let mut line = format!("{} supplies", parts.len());
+    if !makes.is_empty() {
+        line.push_str(": ");
+        line.push_str(&makes);
+    }
+    if !takes.is_empty() {
+        line.push_str(" from ");
+        line.push_str(&takes);
+    }
+    line
 }
