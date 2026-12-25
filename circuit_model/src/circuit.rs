@@ -510,6 +510,11 @@ impl Fields for Check {
     }
     fn values(&mut self, name: &'static str, v: &mut Vec<(String, Expr)>) {
         self.list(name, v.len());
+        let mut names: Vec<&str> = v.iter().map(|(n, _)| n.as_str()).collect();
+        names.sort_unstable();
+        self.need(names.windows(2).all(|w| w[0] != w[1]), || {
+            format!("{name} gives one value twice")
+        });
         v.iter_mut().for_each(|(n, e)| self.tree(n, e));
     }
     fn model(&mut self, name: &'static str, v: &mut Option<Model>) {

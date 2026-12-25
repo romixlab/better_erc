@@ -16,6 +16,7 @@ resolver = "3"
 members = [
     "berc",
     "circuit_model",
+    "circuit_tape",
     "draw_check",
     "better_erc",
     "better_erc_app",

@@ -67,11 +67,13 @@ otherwise = "blocks"
 between = ["mid", "GND"]
 farads = 100e-9
 initial = 1.5
+series_ohms = { max = 0.01 }
 [[part.circuit.inductor]]
 name = "L1"
 between = ["IN", "mid"]
 henries = 2.2e-6
 initial = 0.0
+series_ohms = 0.02
 [[part.circuit.inductor]]
 name = "L2"
 between = ["OUT", "GND"]

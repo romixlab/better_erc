@@ -1,0 +1,210 @@
+# Every kind of object of the format, and every field at least once.
+[[part]]
+name = "CORE"
+[[part.circuit.resistor]]
+between = ["X", "Y"]
+ohms = { expr = "R0 * 2.0", doc = "p. 1", from_figure = true }
+[[part.circuit.parameter]]
+name = "R0"
+value = 1000.0
+
+[[part]]
+name = "EVERYTHING"
+[part.circuit]
+id = "0000002a"
+title = "All kinds"
+doc = "none"
+pins = ["IN", "OUT", "GND", "VCC"]
+nodes = ["mid", "net 1"]
+undervoltage = { VCC = { min = 1.0, typ = 1.1, max = 1.2 } }
+[[part.circuit.sheet]]
+name = "main"
+[[part.circuit.sheet]]
+name = "second"
+id = "0000002b"
+[[part.circuit.pin]]
+name = "IN"
+node = "IN"
+number = "1"
+direction = "input"
+sheet = "main"
+place = { nm = [1270000, -2540000], quarter_turns = 1, mirrored = true }
+[[part.circuit.node]]
+name = "mid"
+doc = "p. 2"
+[[part.circuit.wire]]
+node = "mid"
+points = [[0, 0], [1270000, 0], [1270000, 2540000]]
+sheet = "main"
+[[part.circuit.label]]
+text = "MID"
+node = "mid"
+style = "global"
+sheet = "main"
+place = { nm = [0, 0] }
+[[part.circuit.parameter]]
+name = "gain"
+value = { min = 1.0, max = 3.0 }
+[[part.circuit.repeat]]
+names = { A = ["IN", "OUT"] }
+[[part.circuit.repeat.resistor]]
+name = "R pull"
+between = ["A", "VCC"]
+ohms = 4700.0
+from_figure = true
+[part.circuit.repeat.resistor.on]
+high = ["IN"]
+low = ["OUT"]
+powered = ["VCC"]
+powered_any = ["VCC", "IN"]
+unpowered = ["OUT"]
+joined = ["A", "IN"]
+[[part.circuit.rest]]
+between = ["IN", "OUT"]
+closed = { high = ["VCC"] }
+otherwise = "blocks"
+[[part.circuit.capacitor]]
+between = ["mid", "GND"]
+farads = 100e-9
+initial = 1.5
+[[part.circuit.inductor]]
+name = "L1"
+between = ["IN", "mid"]
+henries = 2.2e-6
+initial = 0.0
+[[part.circuit.inductor]]
+name = "L2"
+between = ["OUT", "GND"]
+henries = { typ = 10e-6, max = 12e-6 }
+[[part.circuit.coupling]]
+windings = ["L1", "L2"]
+factor = 0.98
+[[part.circuit.diode]]
+from = "IN"
+to = "VCC"
+volts = 0.6
+model = { name = "D1N", values = { is = 1e-15, n = 1.05 } }
+[[part.circuit.clamp]]
+from = "GND"
+to = "IN"
+volts = 5.6
+[[part.circuit.zener]]
+anode = "GND"
+cathode = "OUT"
+volts = 5.6
+forward = 0.7
+[[part.circuit.bjt]]
+polarity = "pnp"
+collector = "OUT"
+base = "mid"
+emitter = "VCC"
+substrate = "GND"
+model = { name = "Q1" }
+[[part.circuit.fet]]
+name = "M1"
+channel = "p"
+build = "enhancement"
+drain = "OUT"
+gate = "mid"
+source = "VCC"
+bulk = "VCC"
+threshold = -1.2
+ohms = 0.05
+[[part.circuit.switch]]
+between = ["IN", "OUT"]
+ohms = 0.02
+off_ohms = 1e6
+off = { diode_from = "OUT" }
+passes_up_to = "VCC"
+control = { plus = "mid", minus = "GND", threshold = 1.0, hysteresis = 0.1 }
+opens_above = { pins = ["IN"], volts = { max = 6.0 }, table = [{ ohms = 10e3, typ = 5.0 }] }
+[[part.circuit.line]]
+near = "IN"
+near_return = "GND"
+far = "OUT"
+far_return = "GND"
+ohms = 50.0
+delay = 1e-9
+[[part.circuit.voltage_source]]
+name = "V1"
+plus = "VCC"
+minus = "GND"
+[part.circuit.voltage_source.wave]
+dc = 3.3
+ac = 1.0
+pulse = { low = 0.0, high = 3.3, delay = 1e-6, rise = 1e-9, fall = 1e-9, width = 0.001, period = "2.0 * gain" }
+[[part.circuit.voltage_source]]
+plus = "mid"
+minus = "GND"
+wave = { corners = [[0.0, 0.0], [0.001, "gain * 2.0"]] }
+[[part.circuit.current_source]]
+plus = "IN"
+minus = "GND"
+wave = { sine = { offset = 0.0, amplitude = 1.0, frequency = 50.0, delay = 0.0, damping = 0.0, phase = 90.0 } }
+[[part.circuit.controlled_source]]
+gives = "voltage"
+plus = "OUT"
+minus = "GND"
+control_plus = "IN"
+control_minus = "GND"
+gain = 10.0
+[[part.circuit.controlled_source]]
+gives = "current"
+plus = "OUT"
+minus = "GND"
+senses = "V1"
+gain = 10.0
+[[part.circuit.expression_source]]
+gives = "current"
+plus = "OUT"
+minus = "net 1"
+value = "V(mid) > 1.0 ? V(\"net 1\", GND) * gain : I(V1) + time"
+[[part.circuit.op_amp]]
+plus = "IN"
+minus = "mid"
+output = "OUT"
+supply = "VCC"
+ground = "GND"
+gain = 100e3
+offset = 0.002
+[[part.circuit.comparator]]
+plus = "IN"
+minus = "mid"
+output = "OUT"
+supply = "VCC"
+ground = "GND"
+hysteresis = 0.01
+offset = 0.001
+open_drain = true
+[[part.circuit.gate]]
+logic = "nand"
+inputs = ["IN", "mid"]
+output = "OUT"
+supply = "VCC"
+ground = "GND"
+open_drain = true
+[[part.circuit.latch]]
+build = "edge_data"
+set = "IN"
+reset = "mid"
+data = "IN"
+enable = "mid"
+output = "OUT"
+inverted = "net 1"
+supply = "VCC"
+ground = "GND"
+[[part.circuit.part]]
+name = "U1"
+part = "LM358"
+circuit = "CORE"
+pins = { X = "IN", Y = "OUT" }
+values = { R0 = 2000.0 }
+[[part.circuit.scripted]]
+name = "U2"
+pins = { 1 = "IN", 2 = "OUT" }
+script = """
+fn step(v) {
+    v["1"] * 2.0 // "twice"
+}
+"""
+values = { k = 2.0 }

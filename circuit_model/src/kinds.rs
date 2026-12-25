@@ -31,10 +31,10 @@ macro_rules! for_each_kind {
         Rest Rest "rest" { a: node, b: node, closed: condition, otherwise: off }
         /// A resistor.
         Device Resistor "resistor" { a: node, b: node, ohms: quantity(Ohm), on: condition, model: model }
-        /// A capacitor.
-        Device Capacitor "capacitor" { a: node, b: node, farads: quantity(Farad), initial: quantity(Volt), on: condition, model: model }
-        /// An inductor.
-        Device Inductor "inductor" { a: node, b: node, henries: quantity(Henry), initial: quantity(Ampere), on: condition, model: model }
+        /// A capacitor. `series_ohms` is its loss at the frequency of interest.
+        Device Capacitor "capacitor" { a: node, b: node, farads: quantity(Farad), initial: quantity(Volt), on: condition, model: model, series_ohms: quantity(Ohm) }
+        /// An inductor. `series_ohms` is the resistance of its wire.
+        Device Inductor "inductor" { a: node, b: node, henries: quantity(Henry), initial: quantity(Ampere), on: condition, model: model, series_ohms: quantity(Ohm) }
         /// Inductors that share a core.
         Device Coupling "coupling" { windings: devices, factor: quantity(Ratio) }
         /// A diode.
@@ -212,6 +212,10 @@ macro_rules! define_kinds {
 
         /// What an object is.
         #[derive(Clone, Debug, PartialEq)]
+        #[expect(
+            clippy::large_enum_variant,
+            reason = "every kind matches the same way; a full library (OBJECTS_MAX) stays near 200 MB"
+        )]
         pub enum Body {
             $($(#[$m])* $kind($kind),)*
             /// An object of a kind that this version does not know.
@@ -435,6 +439,55 @@ impl Body {
     /// Calls `f` with every reference to a node or a device.
     pub fn refs(&mut self, f: &mut dyn FnMut(Target, &mut Ref)) {
         self.walk(&mut RefWalk(f));
+    }
+}
+
+/// Calls a function with every expression and every part of it.
+struct ExprWalk<'a>(&'a mut dyn FnMut(&mut Expr));
+
+impl Fields for ExprWalk<'_> {
+    fn limits(&mut self, _: &'static str, v: &mut Option<Limits>) {
+        if let Some(e) = v.as_mut().and_then(|v| v.expr.as_mut()) {
+            e.each(self.0);
+        }
+    }
+    fn values(&mut self, _: &'static str, v: &mut Vec<(String, Expr)>) {
+        v.iter_mut().for_each(|(_, e)| e.each(self.0));
+    }
+    fn model(&mut self, name: &'static str, v: &mut Option<Model>) {
+        if let Some(v) = v {
+            self.values(name, &mut v.values);
+        }
+    }
+    fn wave(&mut self, _: &'static str, v: &mut Wave) {
+        v.each(&mut |e| e.each(self.0));
+    }
+    fn control(&mut self, _: &'static str, v: &mut Option<Control>) {
+        if let Some(v) = v {
+            [&mut v.threshold, &mut v.hysteresis]
+                .into_iter()
+                .flatten()
+                .for_each(|e| e.each(self.0));
+        }
+    }
+    fn opens_above(&mut self, name: &'static str, v: &mut Option<OpensAbove>) {
+        if let Some(v) = v {
+            self.limits(name, &mut v.volts);
+            v.table
+                .iter_mut()
+                .filter_map(|p| p.volts.expr.as_mut())
+                .for_each(|e| e.each(self.0));
+        }
+    }
+    fn expr(&mut self, _: &'static str, v: &mut Expr) {
+        v.each(self.0);
+    }
+}
+
+impl Body {
+    /// Calls `f` with every expression and every part of it.
+    pub fn expressions(&mut self, f: &mut dyn FnMut(&mut Expr)) {
+        self.walk(&mut ExprWalk(f));
     }
 }
 

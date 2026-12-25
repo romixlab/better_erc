@@ -634,7 +634,7 @@ dependencies = [
  "notify",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "tempfile",
  "toml",
  "uuid",
@@ -773,12 +773,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "blake3"
+version = "1.8.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "68fe79e887dd9b3d00ffb29973ff39df3d99b81e6fefbde49636989bd56264d6"
+dependencies = [
+ "arrayvec",
+ "cc",
+ "cfg-if",
+ "constant_time_eq",
+ "cpufeatures 0.3.1",
+]
+
+[[package]]
 name = "block-buffer"
 version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
 dependencies = [
  "generic-array",
+]
+
+[[package]]
+name = "block-buffer"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+dependencies = [
+ "hybrid-array",
 ]
 
 [[package]]
@@ -913,6 +935,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cargo_toml"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "82f4b26e751e711a5302649417f2da046dce6391b2ea30a4820f37462314f0b9"
+dependencies = [
+ "semver",
+ "serde",
+ "toml",
+]
+
+[[package]]
 name = "cc"
 version = "1.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -998,6 +1031,22 @@ version = "0.27.0"
 dependencies = [
  "exact_units",
  "toml_edit 0.25.17+spec-1.1.0",
+]
+
+[[package]]
+name = "circuit_tape"
+version = "0.2.0"
+dependencies = [
+ "circuit_model",
+ "exact_units",
+ "serde_json",
+ "shrink_wrap",
+ "wire_weaver_evolution",
+ "ww_api",
+ "ww_json",
+ "ww_self",
+ "ww_tape",
+ "ww_version",
 ]
 
 [[package]]
@@ -1129,6 +1178,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "constant_time_eq"
+version = "0.6.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
+dependencies = [
+ "rustversion",
+]
+
+[[package]]
 name = "convert_case"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1139,6 +1197,15 @@ name = "convert_case"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "633458d4ef8c78b72454de2d54fd6ab2e60f9e02be22f3c6104cdc8a4e0fceb9"
+dependencies = [
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "convert_case"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1af709f1f33454bf52eadfc8c78b3b9ef9cb26fb54d16dc9cd9a7299f899fd1b"
 dependencies = [
  "unicode-segmentation",
 ]
@@ -1202,6 +1269,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "crc"
+version = "3.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5eb8a2a1cd12ab0d987a5d5e825195d372001a4094a0376319d5a0ad71c1ba0d"
+dependencies = [
+ "crc-catalog",
+]
+
+[[package]]
+name = "crc-catalog"
+version = "2.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "217698eaf96b4a3f0bc4f3662aaa55bdf913cd54d7204591faa790070c6d0853"
+
+[[package]]
 name = "crc32fast"
 version = "1.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1249,6 +1331,15 @@ checksum = "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
 dependencies = [
  "generic-array",
  "typenum",
+]
+
+[[package]]
+name = "crypto-common"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+dependencies = [
+ "hybrid-array",
 ]
 
 [[package]]
@@ -1336,6 +1427,40 @@ checksum = "423e795284a7f7b3f843c956a5322c4bc497b60c2dd1a6339da10313cb18d575"
 dependencies = [
  "indexmap",
  "proc-macro2",
+ "quote",
+ "syn 3.0.9",
+]
+
+[[package]]
+name = "darling"
+version = "0.24.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ed17f5901b6630b993ca003def43f2f8ef4014fc13b047b57aad617ff32bc2ec"
+dependencies = [
+ "darling_core",
+ "darling_macro",
+]
+
+[[package]]
+name = "darling_core"
+version = "0.24.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6837e2cf7485aaae18f86181d2f0e9a7ed297a025e220aeabf63fdebd3a2ddff"
+dependencies = [
+ "ident_case",
+ "proc-macro2",
+ "quote",
+ "strsim",
+ "syn 3.0.9",
+]
+
+[[package]]
+name = "darling_macro"
+version = "0.24.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785"
+dependencies = [
+ "darling_core",
  "quote",
  "syn 3.0.9",
 ]
@@ -1443,8 +1568,18 @@ version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
- "block-buffer",
- "crypto-common",
+ "block-buffer 0.10.4",
+ "crypto-common 0.1.7",
+]
+
+[[package]]
+name = "digest"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+dependencies = [
+ "block-buffer 0.12.3",
+ "crypto-common 0.2.2",
 ]
 
 [[package]]
@@ -1721,6 +1856,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
+name = "elsa"
+version = "1.11.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9abf33c656a7256451ebb7d0082c5a471820c31269e49d807c538c252352186e"
+dependencies = [
+ "stable_deref_trait",
+]
+
+[[package]]
 name = "emath"
 version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1945,7 +2089,7 @@ dependencies = [
  "rayon",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "toml",
  "toml_edit 0.25.17+spec-1.1.0",
 ]
@@ -2006,7 +2150,7 @@ version = "0.27.0"
 dependencies = [
  "draw_check",
  "serde",
- "sha2",
+ "sha2 0.10.9",
 ]
 
 [[package]]
@@ -2095,6 +2239,11 @@ dependencies = [
 name = "exact_units"
 version = "0.2.0"
 source = "git+https://github.com/romixlab/exact_units#5ea4d711f1565762df8382b39dfdfd74ce9110e8"
+dependencies = [
+ "libm",
+ "serde",
+ "shrink_wrap",
+]
 
 [[package]]
 name = "fastrand"
@@ -2383,8 +2532,8 @@ name = "generate_netlists"
 version = "0.27.0"
 dependencies = [
  "hex",
- "sha2",
- "subprocess",
+ "sha2 0.10.9",
+ "subprocess 0.2.15",
 ]
 
 [[package]]
@@ -2934,6 +3083,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f58b778a5761513caf593693f8951c97a5b610841e754788400f32102eefdff1"
 
 [[package]]
+name = "hybrid-array"
+version = "0.4.16"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+dependencies = [
+ "typenum",
+]
+
+[[package]]
 name = "hyper"
 version = "1.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3188,6 +3346,12 @@ name = "icu_segmenter_data"
 version = "2.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "913a7d294ad056474749152107309fdee3ec17d2482d1ab70fdc61a81c64b9a3"
+
+[[package]]
+name = "ident_case"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39"
 
 [[package]]
 name = "idna"
@@ -3833,6 +3997,12 @@ name = "lru-slab"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f"
+
+[[package]]
+name = "lz4_flex"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ecbdfe44b1bd960b68170b417450a628c43f7cf56bb3c5317e61cb230ee7f226"
 
 [[package]]
 name = "matext4cgmath"
@@ -4651,6 +4821,22 @@ dependencies = [
  "parlance",
  "parley_data",
  "parley_emoji",
+]
+
+[[package]]
+name = "pastey"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7a28d003a040eac4d70a6c40185593e79451f27a6e870dcdfb90b53fa7b2083b"
+
+[[package]]
+name = "pathsearch"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "da983bc5e582ab17179c190b4b66c7d76c5943a69c6d34df2a2b6bf8a2977b05"
+dependencies = [
+ "anyhow",
+ "libc",
 ]
 
 [[package]]
@@ -5522,6 +5708,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
 
 [[package]]
+name = "rustc-stable-hash"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "781442f29170c5c93b7185ad559492601acdc71d5bb0706f5868094f45cfcd08"
+
+[[package]]
 name = "rustc_version"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5726,6 +5918,10 @@ name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+dependencies = [
+ "serde",
+ "serde_core",
+]
 
 [[package]]
 name = "send_wrapper"
@@ -5780,6 +5976,8 @@ version = "1.0.154"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 dependencies = [
+ "foldhash",
+ "indexmap",
  "itoa",
  "memchr",
  "serde",
@@ -5827,7 +6025,18 @@ checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.2.17",
- "digest",
+ "digest 0.10.7",
+]
+
+[[package]]
+name = "sha2"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.1",
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -5836,7 +6045,7 @@ version = "0.10.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77fd7028345d415a4034cf8777cd4f8ab1851274233b45f84e3d955502d93874"
 dependencies = [
- "digest",
+ "digest 0.10.7",
  "keccak",
 ]
 
@@ -5845,6 +6054,28 @@ name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+
+[[package]]
+name = "shrink_wrap"
+version = "0.2.0"
+source = "git+https://github.com/romixlab/shrink_wrap#adc8f6fd6ec645b01426d6cc0aca1c5d6d1ac9da"
+dependencies = [
+ "either",
+ "pastey",
+ "serde",
+ "shrink_wrap_derive",
+]
+
+[[package]]
+name = "shrink_wrap_derive"
+version = "0.2.0"
+source = "git+https://github.com/romixlab/shrink_wrap#adc8f6fd6ec645b01426d6cc0aca1c5d6d1ac9da"
+dependencies = [
+ "proc-macro-crate 3.5.0",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
+]
 
 [[package]]
 name = "si_dynamic"
@@ -6157,6 +6388,16 @@ checksum = "2c56e8662b206b9892d7a5a3f2ecdbcb455d3d6b259111373b7e08b8055158a8"
 dependencies = [
  "libc",
  "winapi",
+]
+
+[[package]]
+name = "subprocess"
+version = "1.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "357bfac1d7af31600c3d45744ac453a4a25fc0f8b2ebe22db07d147745711cff"
+dependencies = [
+ "libc",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -8168,6 +8409,64 @@ dependencies = [
 ]
 
 [[package]]
+name = "wire_weaver_core"
+version = "0.22.3"
+source = "git+https://github.com/vhrdtech/wire_weaver#9cdce4922309bedf0822c46ff7e7869b36ce346a"
+dependencies = [
+ "anyhow",
+ "cargo_toml",
+ "convert_case 0.12.0",
+ "exact_units",
+ "proc-macro2",
+ "quote",
+ "regex",
+ "ron",
+ "semver",
+ "shrink_wrap",
+ "syn 3.0.9",
+ "ww_global",
+ "ww_numeric",
+ "ww_self",
+ "ww_snapshots",
+ "ww_version",
+]
+
+[[package]]
+name = "wire_weaver_derive"
+version = "0.22.3"
+source = "git+https://github.com/vhrdtech/wire_weaver#9cdce4922309bedf0822c46ff7e7869b36ce346a"
+dependencies = [
+ "anyhow",
+ "cargo_toml",
+ "convert_case 0.12.0",
+ "darling",
+ "pathsearch",
+ "proc-macro2",
+ "quote",
+ "subprocess 1.2.3",
+ "syn 3.0.9",
+ "wire_weaver_core",
+ "ww_global",
+ "ww_snapshots",
+]
+
+[[package]]
+name = "wire_weaver_evolution"
+version = "0.22.3"
+source = "git+https://github.com/vhrdtech/wire_weaver#9cdce4922309bedf0822c46ff7e7869b36ce346a"
+dependencies = [
+ "exact_units",
+ "ron",
+ "serde",
+ "shrink_wrap",
+ "wire_weaver_core",
+ "ww_numeric",
+ "ww_self",
+ "ww_snapshots",
+ "ww_version",
+]
+
+[[package]]
 name = "wit-bindgen"
 version = "0.46.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8178,6 +8477,163 @@ name = "writeable"
 version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
+
+[[package]]
+name = "ww_api"
+version = "0.22.3"
+source = "git+https://github.com/vhrdtech/wire_weaver#9cdce4922309bedf0822c46ff7e7869b36ce346a"
+dependencies = [
+ "exact_units",
+ "shrink_wrap",
+ "wire_weaver_derive",
+ "ww_error",
+ "ww_version",
+]
+
+[[package]]
+name = "ww_error"
+version = "0.1.0"
+source = "git+https://github.com/vhrdtech/ww_base#8f2622805a3f6a136237bac89e72c5bd14476f61"
+dependencies = [
+ "shrink_wrap",
+ "ww_si",
+]
+
+[[package]]
+name = "ww_global"
+version = "0.2.0"
+source = "git+https://github.com/vhrdtech/ww_base#8f2622805a3f6a136237bac89e72c5bd14476f61"
+dependencies = [
+ "convert_case 0.12.0",
+ "serde_json",
+ "ww_version",
+]
+
+[[package]]
+name = "ww_json"
+version = "0.1.0"
+source = "git+https://github.com/vhrdtech/wire_weaver#9cdce4922309bedf0822c46ff7e7869b36ce346a"
+dependencies = [
+ "serde_json",
+ "shrink_wrap",
+ "thiserror 2.0.21",
+ "toml_edit 0.25.17+spec-1.1.0",
+ "ww_numeric",
+ "ww_quantity",
+ "ww_self",
+]
+
+[[package]]
+name = "ww_lz4"
+version = "0.1.0"
+source = "git+https://github.com/vhrdtech/wire_weaver#9cdce4922309bedf0822c46ff7e7869b36ce346a"
+dependencies = [
+ "lz4_flex",
+]
+
+[[package]]
+name = "ww_numeric"
+version = "0.3.0"
+source = "git+https://github.com/vhrdtech/ww_base#8f2622805a3f6a136237bac89e72c5bd14476f61"
+dependencies = [
+ "serde",
+ "shrink_wrap",
+]
+
+[[package]]
+name = "ww_quantity"
+version = "0.1.0"
+source = "git+https://github.com/vhrdtech/wire_weaver#9cdce4922309bedf0822c46ff7e7869b36ce346a"
+dependencies = [
+ "anyhow",
+ "shrink_wrap",
+ "ww_numeric",
+ "ww_self",
+ "ww_si",
+]
+
+[[package]]
+name = "ww_self"
+version = "0.3.0"
+source = "git+https://github.com/vhrdtech/wire_weaver#9cdce4922309bedf0822c46ff7e7869b36ce346a"
+dependencies = [
+ "anyhow",
+ "exact_units",
+ "quote",
+ "serde",
+ "sha2 0.11.3",
+ "shrink_wrap",
+ "syn 3.0.9",
+ "ww_error",
+ "ww_lz4",
+ "ww_numeric",
+ "ww_version",
+]
+
+[[package]]
+name = "ww_si"
+version = "0.5.0"
+source = "git+https://github.com/vhrdtech/ww_base#8f2622805a3f6a136237bac89e72c5bd14476f61"
+dependencies = [
+ "exact_units",
+ "shrink_wrap",
+ "ww_numeric",
+]
+
+[[package]]
+name = "ww_snapshots"
+version = "0.22.3"
+source = "git+https://github.com/vhrdtech/wire_weaver#9cdce4922309bedf0822c46ff7e7869b36ce346a"
+dependencies = [
+ "anyhow",
+ "elsa",
+ "hex",
+ "ron",
+ "rustc-stable-hash",
+ "semver",
+ "serde",
+ "sha2 0.11.3",
+ "toml",
+ "tracing",
+ "ww_self",
+ "ww_version",
+]
+
+[[package]]
+name = "ww_tape"
+version = "0.34.1"
+source = "git+https://github.com/vhrdtech/ww_tape#498852e256133a38e83794e08595edc6a71d165f"
+dependencies = [
+ "blake3",
+ "exact_units",
+ "js-sys",
+ "lz4_flex",
+ "shrink_wrap",
+ "web-time",
+ "ww_tape_codecs",
+ "ww_version",
+ "zerocopy",
+]
+
+[[package]]
+name = "ww_tape_codecs"
+version = "0.34.1"
+source = "git+https://github.com/vhrdtech/ww_tape#498852e256133a38e83794e08595edc6a71d165f"
+dependencies = [
+ "crc",
+ "lz4_flex",
+]
+
+[[package]]
+name = "ww_version"
+version = "0.2.0"
+source = "git+https://github.com/vhrdtech/ww_base#8f2622805a3f6a136237bac89e72c5bd14476f61"
+dependencies = [
+ "hex",
+ "semver",
+ "serde",
+ "shrink_wrap",
+]
 
 [[package]]
 name = "x11-dl"

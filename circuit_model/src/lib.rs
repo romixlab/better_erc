@@ -18,6 +18,7 @@ pub mod text;
 pub mod value;
 
 pub use circuit::{Builder, Circuit, Library, ModelError, Object, Place, Sheet, Unread};
+pub use exact_units::Unit;
 pub use expr::{Binary, Expr, Unary};
 pub use id::{ObjectId, Ref, ScopeId};
 pub use kinds::*;

@@ -26,7 +26,8 @@ impl Differences {
 
 /// Compares two circuits.
 ///
-/// Two circuits that are the same give no differences. Circuits that differ can go unnoticed only where every device
+/// Two circuits that are the same give no differences. Otherwise the lines name the devices nearest to the difference.
+/// Circuits that differ can go unnoticed only where every device
 /// has the same neighbours of the same kinds in both, as in two rings of three against one ring of six.
 ///
 /// # Errors
@@ -37,9 +38,20 @@ pub fn differences(left: &Circuit, right: &Circuit) -> Result<Differences, Model
     let mut right = items(right)?;
     // Both run as long as the one that needs longer, or their colours would not compare
     let rounds = settle(&mut left.clone()).max(settle(&mut right.clone()));
-    for side in [&mut left, &mut right] {
-        (0..rounds).for_each(|_| side.refine());
+    // A difference spreads by one device each round: the first round that shows one names the fewest
+    for _ in 0..rounds {
+        let found = spare(&left, &right);
+        if !found.is_empty() {
+            return Ok(found);
+        }
+        left.refine();
+        right.refine();
     }
+    Ok(spare(&left, &right))
+}
+
+/// The items of each side that have no partner of the same colour on the other.
+fn spare(left: &Side, right: &Side) -> Differences {
     let mut count: BTreeMap<u64, i64> = BTreeMap::new();
     for i in &left.items {
         *count.entry(left.colour(i)).or_default() += 1;
@@ -47,7 +59,7 @@ pub fn differences(left: &Circuit, right: &Circuit) -> Result<Differences, Model
     for i in &right.items {
         *count.entry(right.colour(i)).or_default() -= 1;
     }
-    let spare = |side: &Side, sign: i64| -> Vec<String> {
+    let lines = |side: &Side, sign: i64| -> Vec<String> {
         let mut count = count.clone();
         let mut out = Vec::new();
         for i in &side.items {
@@ -59,10 +71,10 @@ pub fn differences(left: &Circuit, right: &Circuit) -> Result<Differences, Model
         out.sort();
         out
     };
-    Ok(Differences {
-        only_left: spare(&left, 1),
-        only_right: spare(&right, -1),
-    })
+    Differences {
+        only_left: lines(left, 1),
+        only_right: lines(right, -1),
+    }
 }
 
 /// A pin, a device or a statement about nodes.
