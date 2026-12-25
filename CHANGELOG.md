@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-26
+
 ### Added
 
 - Circuits as typed objects with a text form, for schematics and the inside of parts (NET-32).
