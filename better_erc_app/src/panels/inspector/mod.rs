@@ -8,6 +8,7 @@ mod net;
 mod part;
 pub(crate) mod parts;
 mod pin;
+mod pin_words;
 pub(crate) mod query;
 mod sheet;
 mod signal;

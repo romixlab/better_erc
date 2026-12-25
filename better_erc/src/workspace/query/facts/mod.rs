@@ -1,6 +1,7 @@
 //! What is known of one item beyond its row in a list: the ratings of a part, what a pin can do and takes, the levels
 //! and pulls of a net, what a drawn thing shows. Each query is about one item, for a panel that shows it in full.
 
+mod bus;
 mod drawn;
 mod logic;
 mod mention;
@@ -9,7 +10,8 @@ mod part;
 mod pin;
 mod sheet;
 
-pub use drawn::{BusFacts, BusMember, DrawnFacts, LabelFacts, LabelPlace, LineFacts};
+pub use bus::{BusFacts, BusMember};
+pub use drawn::{DrawnFacts, LabelFacts, LabelPlace, LineFacts};
 pub use logic::{LogicLevels, OutputLevel};
 pub use net::{DriverFact, LineLevel, NetFacts, PullFact, PullSide, SeriesFact};
 pub use part::{OnBoard, PartFacts, Rating, RoleFact};
