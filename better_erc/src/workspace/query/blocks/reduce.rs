@@ -1,19 +1,27 @@
 //! Which part is in which block: sheets as drawn, functions around an IC or connector, or the parts.
 //!
 //! Every part is in one closed block, or it is left over with a reason. Blocks of the same thing with the same
-//! neighbours become one with a count.
+//! neighbours become one with a count, also where the neighbours are such blocks themselves: three half bridges with a
+//! motor connector each are one block of three half bridges beside one of three connectors.
 
-use super::own::Own;
+use super::own::{Own, OwnName};
 use super::serve::{self, Served};
 use super::{At, BlockId, BlockOptions, Boards, LeftoverReason, Level};
-use erc_model::{BoardId, SheetId, Subject};
+use erc_model::{BoardId, NetId, SheetId, Subject};
 use std::collections::{BTreeMap, BTreeSet};
+
+/// How far away from two blocks a difference still keeps them apart
+const ALIKE_STEPS_MAX: usize = 16;
+
+/// A net with more blocks on it than this is shared, such as a bus or a supply of the board. With no more it is a line
+/// between the two, also when it is a rail one switches for the other.
+const OWN_NET_BLOCKS_MAX: usize = 2;
 
 /// What a block stands for
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum What<'s> {
     /// A block of the project file, by its name
-    Own(&'s str),
+    Own(OwnName<'s>),
     /// A sheet with those below it
     Sheet(SheetId),
     /// The parts drawn on the root sheet itself
@@ -67,6 +75,7 @@ pub(super) fn reduce<'s>(
     let mut reducer = Reducer {
         boards,
         served: serve::served(boards),
+        interfaces: interfaces(boards),
         options,
         out: Reduced::default(),
     };
@@ -86,6 +95,7 @@ pub(super) fn reduce<'s>(
 struct Reducer<'r, 's> {
     boards: &'r Boards<'s>,
     served: Served,
+    interfaces: Interfaces,
     options: &'r BlockOptions,
     out: Reduced<'s>,
 }
@@ -93,15 +103,15 @@ struct Reducer<'r, 's> {
 impl<'s> Reducer<'_, 's> {
     /// The blocks of the project file with what serves the parts they name; takes theirs out of `free`
     fn own(&mut self, own: &Own<'s>, free: &mut BTreeSet<At>) {
-        let mut taken: BTreeMap<&'s str, BTreeSet<At>> = BTreeMap::new();
+        let mut taken: BTreeMap<OwnName<'s>, BTreeSet<At>> = BTreeMap::new();
         // What is named goes before what comes along
         for (name, block) in &own.blocks {
             let parts = block.parts.iter().filter(|p| free.remove(p));
-            taken.entry(name).or_default().extend(parts);
+            taken.entry(*name).or_default().extend(parts);
         }
         for (name, block) in &own.blocks {
             let parts = block.on_sheets.iter().filter(|p| free.remove(p));
-            taken.entry(name).or_default().extend(parts);
+            taken.entry(*name).or_default().extend(parts);
         }
         for (name, block) in &own.blocks {
             let served = |p: &At| matches!(&self.served[p], Ok(main) if block.parts.contains(main));
@@ -109,15 +119,15 @@ impl<'s> Reducer<'_, 's> {
             for part in &along {
                 free.remove(part);
             }
-            taken.entry(name).or_default().extend(along);
+            taken.entry(*name).or_default().extend(along);
         }
         for (name, parts) in taken {
-            let hidden = own.blocks[name].def.hide;
+            let hidden = own.blocks[&name].def.hide;
             let Some(board) = parts.first().map(|(board, _)| *board) else {
                 continue;
             };
             if hidden {
-                let why = || LeftoverReason::Hidden(name.to_owned());
+                let why = || LeftoverReason::Hidden(name.to_string());
                 self.out.leftovers.extend(parts.iter().map(|p| (*p, why())));
                 continue;
             }
@@ -292,12 +302,12 @@ impl<'s> Reducer<'_, 's> {
     /// Joins the blocks from `first` on that are the same thing with the same neighbours; nothing may refer to those
     /// behind `first` but [`Reduced::shown`]
     fn join_alike(&mut self, first: usize) {
-        let mut groups: BTreeMap<Alike, usize> = BTreeMap::new();
         let drafts = self.out.drafts.split_off(first);
-        for mut draft in drafts {
-            let key = self.alike(&draft);
+        let groups = self.groups(&drafts);
+        let mut places: BTreeMap<usize, usize> = BTreeMap::new();
+        for (mut draft, group) in drafts.into_iter().zip(groups) {
             let next = self.out.drafts.len();
-            let at = key.map_or(next, |key| *groups.entry(key).or_insert(next));
+            let at = *places.entry(group).or_insert(next);
             if at == next {
                 self.out.drafts.push(draft);
                 continue;
@@ -312,54 +322,256 @@ impl<'s> Reducer<'_, 's> {
         }
     }
 
-    /// What two blocks have in common when one may stand for both; `None` for one that stands for itself
-    fn alike(&self, draft: &Draft<'_>) -> Option<Alike> {
-        let (What::Function(main) | What::Part(main)) = draft.what else {
-            return None;
+    /// The group of each block: those of one group are the same thing with the same neighbours
+    ///
+    /// Blocks that look the same start in one group. A group is split while its blocks have neighbours of different
+    /// groups, so that neighbours that are alike count as the same.
+    fn groups(&self, drafts: &[Draft<'_>]) -> Vec<usize> {
+        let nets = self.nets(drafts);
+        let mains: Vec<Option<At>> = drafts.iter().map(main_of).collect();
+        let places = mains.iter().enumerate();
+        let places: BTreeMap<At, usize> = places.filter_map(|(i, m)| Some(((*m)?, i))).collect();
+        let mut looks = Vec::with_capacity(drafts.len());
+        let mut beside: Vec<BTreeSet<Neighbour>> = Vec::with_capacity(drafts.len());
+        for (index, draft) in drafts.iter().enumerate() {
+            looks.push(match self.look(draft, &nets) {
+                Some(look) => Ok(look),
+                None => Err(index),
+            });
+            let mut next_to = BTreeSet::new();
+            for net in draft.parts.iter().flat_map(|at| self.lines(*at, &nets)) {
+                let blocks = nets[&net].iter();
+                let others = blocks.filter(|other| Some(**other) != mains[index]);
+                next_to.extend(others.map(|other| match places.get(other) {
+                    Some(at) => Neighbour::Block(*at),
+                    None => Neighbour::Outside(*other),
+                }));
+            }
+            beside.push(next_to);
+        }
+        let rows = self.rows(&mains, &beside);
+        let mut together = vec![BTreeSet::new(); drafts.len()];
+        for (index, next_to) in beside.into_iter().enumerate() {
+            let next_to = next_to.into_iter().map(|n| match n {
+                Neighbour::Block(at) => Neighbour::Block(rows[at]),
+                outside @ Neighbour::Outside(_) => outside,
+            });
+            let others = next_to.filter(|n| *n != Neighbour::Block(rows[index]));
+            together[rows[index]].extend(others);
+        }
+
+        let (mut groups, mut count) = numbered(rows.iter().map(|row| &looks[*row]));
+        for _ in 0..ALIKE_STEPS_MAX {
+            let keys = rows.iter().map(|row| {
+                let own = groups[*row];
+                let mut next_to: BTreeMap<Neighbour, usize> = BTreeMap::new();
+                for neighbour in &together[*row] {
+                    let group = match neighbour {
+                        Neighbour::Block(at) => Neighbour::Block(groups[*at]),
+                        Neighbour::Outside(at) => Neighbour::Outside(*at),
+                    };
+                    // Channels in a row are on each other's lines too, the first and the last on fewer
+                    if group != Neighbour::Block(own) {
+                        *next_to.entry(group).or_default() += 1;
+                    }
+                }
+                (own, next_to)
+            });
+            let (split, more) = numbered(keys.collect::<Vec<_>>());
+            groups = split;
+            if more == count {
+                break;
+            }
+            count = more;
+        }
+        groups
+    }
+
+    /// The first block of the row each block is in: LEDs with a controller inside pass their data on from one to the next,
+    /// which is one strip. Every other block is a row by itself.
+    fn rows(&self, mains: &[Option<At>], beside: &[BTreeSet<Neighbour>]) -> Vec<usize> {
+        let led = |at: usize| {
+            let main = mains[at].filter(|m| self.boards.class(*m).is_led())?;
+            let is_function = self.served.get(&main) == Some(&Ok(main));
+            let part = self.boards.board(main.0).part(main.1);
+            let value = part.field("Value").unwrap_or_default();
+            is_function.then_some((value, part.lib_id.as_str()))
         };
+        let mut rows: Vec<usize> = (0..mains.len()).collect();
+        let mut seen = vec![false; mains.len()];
+        for first in 0..mains.len() {
+            let Some(kind) = led(first).filter(|_| !seen[first]) else {
+                continue;
+            };
+            let mut next = vec![first];
+            while let Some(at) = next.pop() {
+                if std::mem::replace(&mut seen[at], true) {
+                    continue;
+                }
+                rows[at] = first;
+                for neighbour in &beside[at] {
+                    if let Neighbour::Block(other) = neighbour
+                        && led(*other) == Some(kind)
+                    {
+                        next.push(*other);
+                    }
+                }
+            }
+        }
+        rows
+    }
+
+    /// The nets of these blocks, each with the main parts of the functions on it, or its parts where a part is a block
+    fn nets(&self, drafts: &[Draft<'_>]) -> Nets {
+        let mut out = Nets::new();
+        for draft in drafts {
+            let is_function = matches!(draft.what, What::Function(_));
+            // The main part can be on another sheet than what serves it here
+            let parts = draft.parts.iter().chain(&draft.alike);
+            for net in parts.flat_map(|at| self.nets_of(*at)) {
+                out.entry(net).or_insert_with(|| {
+                    let (board, net) = net;
+                    let b = self.boards.board(board);
+                    let parts = b.net(net).pins.iter().map(|p| (board, b.pin(*p).part));
+                    let blocks = parts.filter_map(|part| match self.served.get(&part)? {
+                        Ok(main) if is_function => Some(*main),
+                        Err(_) if is_function => None,
+                        _ => Some(part),
+                    });
+                    blocks.collect()
+                });
+            }
+        }
+        out
+    }
+
+    fn nets_of(&self, (board, part): At) -> BTreeSet<(BoardId, NetId)> {
+        let b = self.boards.board(board);
+        let nets = b.part(part).pins.iter().filter_map(|p| b.pin(*p).net);
+        nets.map(|net| (board, net)).collect()
+    }
+
+    /// Whether a net feeds or grounds more than the block at its other end
+    fn is_shared_supply(&self, net: (BoardId, NetId), nets: &Nets) -> bool {
+        serve::is_power(self.boards, net.0, net.1) && nets[&net].len() > OWN_NET_BLOCKS_MAX
+    }
+
+    /// The nets of a part but the supplies it shares with others
+    fn lines(&self, at: At, nets: &Nets) -> Vec<(BoardId, NetId)> {
+        let of_part = self.nets_of(at).into_iter();
+        of_part
+            .filter(|net| !self.is_shared_supply(*net, nets))
+            .collect()
+    }
+
+    /// What a block looks like by itself; `None` for one that stands for itself
+    fn look(&self, draft: &Draft<'_>, nets: &Nets) -> Option<Look> {
+        let main = main_of(draft)?;
         let class = self.boards.class(main);
         if class.is_programmable() {
             return None;
         }
-        let b = self.boards.board(main.0);
-        let part = b.part(main.1);
-        let mut next_to: BTreeSet<At> = BTreeSet::new();
-        let mut supplies = BTreeSet::new();
-        for (board, id) in &draft.parts {
-            let nets = b.part(*id).pins.iter().filter_map(|p| b.pin(*p).net);
-            for net in nets {
-                if serve::is_power(self.boards, *board, net) {
-                    supplies.insert(net.index());
-                    continue;
-                }
-                let others = b.net(net).pins.iter().map(|p| (*board, b.pin(*p).part));
-                let others = others.filter(|other| !draft.parts.contains(other));
-                next_to.extend(others.filter_map(|other| match draft.what {
-                    What::Function(_) => self.served.get(&other)?.as_ref().ok().copied(),
-                    _ => Some(other),
-                }));
+        let part = self.boards.board(main.0).part(main.1);
+        // Capacitors on supplies are beside one channel or another, which is no difference
+        let mut parts: BTreeMap<&'static str, usize> = BTreeMap::new();
+        for at in &draft.parts {
+            let lines = self.lines(*at, nets);
+            let is_own = |net: &(BoardId, NetId)| nets[net].len() <= OWN_NET_BLOCKS_MAX;
+            if *at != main && lines.iter().any(is_own) {
+                *parts.entry(self.boards.class(*at).name()).or_default() += 1;
             }
         }
-        Some(Alike {
+        let interface = |(board, net): (BoardId, NetId)| {
+            let net = self.boards.on[&board].circuit.net(board, net)?;
+            self.interfaces.get(&(board, net)).copied()
+        };
+        let of_main = self.nets_of(main);
+        let supplies = of_main.iter().filter(|n| self.is_shared_supply(**n, nets));
+        Some(Look {
             board: main.0.index(),
             class: class.name(),
             value: part.field("Value").unwrap_or_default().to_owned(),
             lib_id: part.lib_id.clone(),
-            parts: draft.parts.len(),
-            next_to,
-            supplies,
+            parts,
+            supplies: supplies.map(|(_, net)| net.index()).collect(),
+            interfaces: if class.is_connector() {
+                of_main.iter().copied().filter_map(interface).collect()
+            } else {
+                BTreeSet::new()
+            },
         })
     }
 }
 
-/// The same thing in the same place of the circuit
+/// The interface each net is on, by the board and the net of its circuit
+type Interfaces = BTreeMap<(BoardId, NetId), &'static str>;
+
+fn interfaces(boards: &Boards<'_>) -> Interfaces {
+    let mut out = Interfaces::new();
+    for (board, on) in &boards.on {
+        let analyses = &on.circuit.analyses;
+        for bus in &analyses.i2c.buses {
+            out.extend([bus.scl, bus.sda].map(|net| ((*board, net), "I2C")));
+        }
+        for interface in &analyses.interfaces.interfaces {
+            let nets = interface.lines.iter().map(|l| (*board, l.net));
+            out.extend(nets.map(|net| (net, interface.kind.name())));
+        }
+    }
+    out
+}
+
+fn main_of(draft: &Draft<'_>) -> Option<At> {
+    match draft.what {
+        What::Function(main) | What::Part(main) => Some(main),
+        What::Own(_) | What::Sheet(_) | What::Root(_) => None,
+    }
+}
+
+/// A number for each different key, in the order they come, and how many there are
+fn numbered<K: Ord>(keys: impl IntoIterator<Item = K>) -> (Vec<usize>, usize) {
+    let mut known: BTreeMap<K, usize> = BTreeMap::new();
+    let mut numbers = Vec::new();
+    for key in keys {
+        let next = known.len();
+        numbers.push(*known.entry(key).or_insert(next));
+    }
+    (numbers, known.len())
+}
+
+/// The blocks on each net, by their main parts
+type Nets = BTreeMap<(BoardId, NetId), BTreeSet<At>>;
+
+/// What a block shares a line with
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Neighbour {
+    /// A block among those compared, or their group, by its number
+    Block(usize),
+    /// A part of a block elsewhere
+    Outside(At),
+}
+
+/// What two blocks have in common when one may stand for both, their neighbours aside
 #[derive(PartialEq, Eq, PartialOrd, Ord)]
-struct Alike {
+struct Look {
     board: usize,
     class: &'static str,
     value: String,
     lib_id: String,
-    parts: usize,
-    next_to: BTreeSet<At>,
+    /// The parts on lines of its own that serve it, by class
+    parts: BTreeMap<&'static str, usize>,
+    /// The supplies it shares with other blocks
     supplies: BTreeSet<usize>,
+    /// What a connector is for: two pin headers of one kind can carry different interfaces
+    interfaces: BTreeSet<&'static str>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::numbered;
+
+    #[test]
+    fn equal_keys_have_one_number() {
+        assert_eq!(numbered(["b", "a", "b"]), (vec![0, 1, 0], 2));
+    }
 }
