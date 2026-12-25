@@ -11,7 +11,7 @@ mod family;
 mod grammar;
 mod levels;
 mod model;
-mod pin_text;
+pub(crate) mod pin_text;
 #[cfg(test)]
 mod tests;
 mod words;

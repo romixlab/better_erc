@@ -6,7 +6,9 @@ use crate::mux::pin_names;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
 use erc_analysis::access::series_neighbours;
+use erc_analysis::conduction::inner::Kind;
 use erc_analysis::graph::net_pins;
+use erc_analysis::power_states::{Conducts, Graph};
 use erc_analysis::pull::pulls;
 use erc_model::{NetId, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
@@ -19,7 +21,15 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::Rails,
+        Need::Conduction,
+        Need::PowerStates,
+        Need::PartDb,
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -149,12 +159,37 @@ fn shows_rd(cx: &Ctx, path: &BTreeSet<NetId>) -> bool {
         .map(|pin| b.pin(pin))
         .filter(|pin| cx.fitted(pin.part))
         .any(|pin| {
+            // A part whose circuit is known shows Rd where that joins the line to ground without a supply
+            if cx.conduction().inner.parts.contains(&pin.part) {
+                return pin.net.is_some_and(|net| inner_rd(cx, pin.part, net));
+            }
             cx.part_data().get(pin.part).is_some_and(|entry| {
                 entry.data.pins.iter().any(|data| {
                     data.dead_battery_rd == Some(true) && data.names.contains(&pin.name)
                 })
             })
         })
+}
+
+/// Whether the circuit of `part` joins `net` to ground by a resistor while every supply is off
+fn inner_rd(cx: &Ctx, part: PartId, net: NetId) -> bool {
+    let conduction = cx.conduction();
+    let graph = Graph {
+        board: cx.board(),
+        power: cx.power(),
+        conduction,
+    };
+    let Some(off) = cx.power_states().off() else {
+        return false;
+    };
+    conduction.inner.edges.iter().any(|(i, inner)| {
+        let edge = &conduction.edges[*i];
+        edge.part == part
+            && inner.kind == Kind::Resistor
+            && (edge.a == net || edge.b == net)
+            && cx.power().is_ground(edge.far(net))
+            && cx.power_states().conducts(graph, *i, off) == Conducts::Yes
+    })
 }
 
 /// What a line of a UCPD wants of its DBCC pin, when the port's role says

@@ -1,12 +1,13 @@
 use super::*;
 use crate::value::Values;
-use erc_model::part_data::McuPins;
+use erc_model::part_data::{McuPins, PartEntry};
 use erc_model::{DirFiles, ImportOptions};
+use erc_parts::db::BoardParts;
 use std::fmt::Write as _;
 use std::path::Path;
 
 /// A part of a test board: designator, library id, value, description and pins (name, type, net)
-type Row<'a> = (
+pub(crate) type Row<'a> = (
     &'a str,
     &'a str,
     &'a str,
@@ -15,7 +16,7 @@ type Row<'a> = (
 );
 
 /// A board from a netlist of `parts`; every part has a library symbol of its own but the two-terminal ones
-fn board(parts: &[Row]) -> Board {
+pub(crate) fn board(parts: &[Row]) -> Board {
     let (mut comps, mut libs) = (String::new(), String::new());
     let mut nets: BTreeMap<&str, String> = BTreeMap::new();
     let mut seen = BTreeSet::new();
@@ -63,27 +64,43 @@ fn board(parts: &[Row]) -> Board {
 }
 
 /// A board with its analyses
-struct Bench {
-    board: Board,
-    tree: PowerTree,
-    states: PowerStates,
+pub(crate) struct Bench {
+    pub board: Board,
+    pub tree: PowerTree,
+    pub conduction: Conduction,
+    pub power: Power,
+    pub states: PowerStates,
 }
 
 impl Bench {
     fn new(board: Board) -> Bench {
+        Bench::with_data(board, &BTreeMap::new())
+    }
+
+    /// A board with the built-in part files and those of `files`, by name
+    pub fn with_parts(parts: &[Row], files: &[(&str, &str)]) -> Bench {
+        let board = board(parts);
+        let own = |(name, text): &(&str, &str)| ((*name).to_owned(), (*text).to_owned());
+        let data = BoardParts::of(board.view(None), &files.iter().map(own).collect());
+        assert!(data.errors.is_empty(), "{:?}", data.errors);
+        Bench::with_data(board, &data.entries)
+    }
+
+    fn with_data(board: Board, data: &BTreeMap<PartId, PartEntry>) -> Bench {
         let view = board.view(None);
         let classes = PartClasses::of(&board);
         let values = Values::of(view, &classes);
         let power = Power::of(view, &classes, &values);
         let feeds = Feeds::of(view, &classes, &values, &power);
-        let data = BTreeMap::new();
-        let pins = Pins::of(view, &classes, &power, &data, &McuPins::default());
-        let tree = PowerTree::of(view, &classes, &values, &power, &feeds, &pins, &data);
-        let conduction = Conduction::of(view, &classes, &values, &power, &pins);
+        let pins = Pins::of(view, &classes, &power, data, &McuPins::default());
+        let tree = PowerTree::of(view, &classes, &values, &power, &feeds, &pins, data);
+        let conduction = Conduction::with_circuits(view, &classes, &values, &power, &pins, data);
         let states = PowerStates::of(view, &classes, &power, &feeds, &pins, &tree, &conduction);
         Bench {
             board,
             tree,
+            conduction,
+            power,
             states,
         }
     }
@@ -308,6 +325,9 @@ macro_rules! pmos {
         )
     };
 }
+
+// Behind the macros, which are only known below them
+mod circuits;
 
 fn fixture() -> Bench {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/analyses");

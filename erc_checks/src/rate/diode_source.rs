@@ -185,7 +185,8 @@ impl Walk<'_, '_> {
             | Element::PassGate
             | Element::Buffered
             | Element::Isolated
-            | Element::Coupled => return Ok(None),
+            | Element::Coupled
+            | Element::Inner => return Ok(None),
             // A TVS conducts in a surge only
             Element::Zener if is_tvs(cx, edge.part) => return Ok(None),
             Element::Transistor { .. } | Element::Switch => {

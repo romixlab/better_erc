@@ -90,7 +90,8 @@ fn through(cx: &Ctx, c: &Converter) -> Option<Finding> {
     ))
 }
 
-/// The MOSFETs between two rails, by the anode and the cathode net of their body diodes, without the `swapped` ones
+/// The MOSFETs between two rails, also those in a chip whose circuit is known, by the anode and the cathode net of
+/// their body diodes, without the `swapped` ones
 fn switches(cx: &Ctx, swapped: &[Reversed]) -> BTreeMap<(NetId, NetId), BTreeSet<PartId>> {
     let mut out: BTreeMap<(NetId, NetId), BTreeSet<PartId>> = BTreeMap::new();
     for edge in &cx.conduction().edges {
@@ -115,9 +116,17 @@ fn through_switch(cx: &Ctx, off: NetId, on: NetId, parts: &BTreeSet<PartId>) -> 
         "the body diodes"
     };
     let way = format!("{diode} of {}", designators(cx, parts.iter().copied()));
-    let source = Provenance::Derived {
-        rule: "the direction of the MOSFET".to_owned(),
-    };
+    let conduction = cx.conduction();
+    let mut inner = conduction.inner.edges.iter().filter(|(i, _)| {
+        let e = &conduction.edges[**i];
+        e.element == Element::BodyDiode && (e.a, e.b) == (off, on) && parts.contains(&e.part)
+    });
+    let source = inner.next().map_or_else(
+        || Provenance::Derived {
+            rule: "the direction of the MOSFET".to_owned(),
+        },
+        |(_, inner)| inner.source(),
+    );
     Some(finding(cx, &META, parts, &fed, (way.as_str(), source), FIX))
 }
 

@@ -5,8 +5,12 @@
 //! pins paired by their names, their units, the library symbol or its drawing. Channels side by side between the same
 //! nets are an edge each. A part whose channels none of these pairs has no edges. Relays, load switches,
 //! potentiometers and port protectors have none either.
+//!
+//! A part whose entry of the part database holds a circuit gets its edges from that and not from its names (NET-33):
+//! [`Conduction::with_circuits`], with what the circuit says of each edge in [`Conduction::inner`].
 
 mod contacts;
+pub mod inner;
 mod passives;
 mod reader;
 mod semiconductors;
@@ -15,7 +19,10 @@ use crate::class::PartClasses;
 use crate::pins::Pins;
 use crate::power::Power;
 use crate::value::Values;
+use erc_model::part_circuit::PartCircuit;
+use erc_model::part_data::PartEntry;
 use erc_model::{Board, NetId, PartClass, PartId, PinId, View};
+use inner::{Inner, Stopped};
 use reader::{Channel, Reader};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -43,7 +50,7 @@ pub enum Element {
     Transistor {
         control: Option<NetId>,
     },
-    /// A MOSFET's body diode, from `a` to `b`
+    /// A MOSFET's body diode or a diode inside a chip, from `a` to `b`
     BodyDiode,
     /// A mechanical switch or button, or an open jumper
     Switch,
@@ -55,6 +62,9 @@ pub enum Element {
     Isolated,
     /// A winding pair of a transformer, coupled for AC. A common-mode choke has none: a signal stays on its line.
     Coupled,
+    /// Another way inside a chip, which [`Conduction::inner`] describes: a resistor to a supply or one that is switched,
+    /// a transistor to ground, a diode behind a switch. No mode passes it.
+    Inner,
 }
 
 /// A channel between two nets
@@ -105,7 +115,7 @@ impl Edge {
             | Element::Buffered
             | Element::Isolated => mode == Mode::Logic,
             Element::Capacitor(_) | Element::Coupled => mode == Mode::Ac,
-            Element::Clamp => false,
+            Element::Clamp | Element::Inner => false,
         }
     }
 }
@@ -167,6 +177,9 @@ pub struct Conduction {
     pub edges: Vec<Edge>,
     /// The edges at each net
     at: BTreeMap<NetId, Vec<usize>>,
+    /// What the circuits of the parts say of their edges; empty without circuits
+    #[serde(default)]
+    pub inner: Inner,
 }
 
 impl Conduction {
@@ -178,10 +191,26 @@ impl Conduction {
         power: &Power,
         pins: &Pins,
     ) -> Conduction {
+        Self::with_circuits(view, classes, values, power, pins, &BTreeMap::new())
+    }
+
+    /// [`Conduction::of`], with the circuits that the parts' entries hold
+    pub fn with_circuits(
+        view: View,
+        classes: &PartClasses,
+        values: &Values,
+        power: &Power,
+        pins: &Pins,
+        data: &BTreeMap<PartId, PartEntry>,
+    ) -> Conduction {
         let b = view.board;
         let mut graph = Conduction::default();
         for part in view.fitted_components() {
             let reader = Reader::new(view, classes.get(part), values, power, pins, part);
+            let circuit = data.get(&part).and_then(|e| e.data.circuit.as_deref());
+            if circuit.is_some_and(|circuit| graph.add_inner(&reader, circuit)) {
+                continue;
+            }
             for channel in channels(&reader) {
                 graph.add(view, part, channel);
             }
@@ -208,13 +237,11 @@ impl Conduction {
     /// one beside a short of the same part, nor a second throw between the same nets on one common pin: one of them
     /// conducts at a time. Other equal channels of a part (the elements of an array, the halves of a dual MOSFET) are
     /// edges side by side.
-    fn add(&mut self, view: View, part: PartId, (element, pin_a, pin_b): Channel) {
+    fn add(&mut self, view: View, part: PartId, (element, pin_a, pin_b): Channel) -> Option<usize> {
         let b = view.board;
-        let (Some(net_a), Some(net_b)) = (b.pin(pin_a).net, b.pin(pin_b).net) else {
-            return;
-        };
+        let (net_a, net_b) = (b.pin(pin_a).net?, b.pin(pin_b).net?);
         if net_a == net_b {
-            return;
+            return None;
         }
         let mut own = self.edges.iter().rev().take_while(|e| e.part == part);
         let repeated = own.any(|e| {
@@ -224,8 +251,9 @@ impl Conduction {
                 || (e.element == element && e.pins == (pin_a, pin_b))
                 || (e.element == element && same && element.is_throw() && shares_pin)
         });
-        if repeated {
-            return;
+        // What a circuit says of two inner ways differs, and its ways side by side are one already
+        if repeated && element != Element::Inner {
+            return None;
         }
         let i = self.edges.len();
         self.edges.push(Edge {
@@ -237,6 +265,41 @@ impl Conduction {
         });
         self.at.entry(net_a).or_default().push(i);
         self.at.entry(net_b).or_default().push(i);
+        Some(i)
+    }
+
+    /// Adds the ways of a part's circuit; `false` when none of its pins is on the symbol, so that the names decide
+    fn add_inner(&mut self, reader: &Reader, circuit: &PartCircuit) -> bool {
+        let Some(reduced) = inner::reduce(reader, circuit) else {
+            return false;
+        };
+        for (channel, edge) in reduced.channels {
+            if let Some(i) = self.add(reader.view, reader.part, channel) {
+                self.inner.edges.insert(i, edge);
+            }
+        }
+        self.inner.stopped.extend(reduced.stopped);
+        self.inner.parts.insert(reader.part);
+        true
+    }
+
+    /// The edge that joins two pins of a part by its circuit, or an element that may
+    pub fn between(&self, part: PartId, a: PinId, b: PinId) -> Between<'_> {
+        let own = self.inner.edges.keys().copied();
+        let edges: Vec<usize> = own
+            .filter(|i| {
+                let e = &self.edges[*i];
+                e.part == part && (e.pins == (a, b) || e.pins == (b, a))
+            })
+            .collect();
+        let mut stopped = self.inner.stopped.iter();
+        let stopped =
+            stopped.find(|s| s.part == part && s.pins.contains(&a) && s.pins.contains(&b));
+        match (edges.is_empty(), stopped) {
+            (false, _) => Between::Edges(edges),
+            (true, Some(stopped)) => Between::NotKnown(stopped),
+            (true, None) => Between::Nothing,
+        }
     }
 
     /// The channels at a net
@@ -321,6 +384,16 @@ impl Conduction {
     pub fn parts<'a>(&'a self, path: &'a Path) -> impl Iterator<Item = PartId> + 'a {
         path.edges.iter().map(|i| self.edges[*i].part)
     }
+}
+
+/// What a part's circuit has between two of its pins
+#[derive(Clone, Debug, PartialEq)]
+pub enum Between<'c> {
+    /// Indices into [`Conduction::edges`]
+    Edges(Vec<usize>),
+    /// Nothing in the circuit joins them; also for a part without a circuit
+    Nothing,
+    NotKnown(&'c Stopped),
 }
 
 /// The channels of one part by its class

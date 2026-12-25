@@ -376,7 +376,8 @@ impl Network {
             Element::Clamp | Element::Zener | Element::Diode if is_tvs(cx, edge.part) => {}
             // A diode over a gate resistor makes one edge faster and moves no level
             Element::Diode if beside_resistor(cx, edge) => {}
-            Element::Capacitor(_) | Element::BodyDiode => {}
+            // A resistor inside a chip counts as the pull of its pin
+            Element::Capacitor(_) | Element::BodyDiode | Element::Inner => {}
             Element::Resistor(None)
             | Element::Switch
             | Element::Zener

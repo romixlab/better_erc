@@ -2058,6 +2058,7 @@ dependencies = [
 name = "erc_analysis"
 version = "0.28.0"
 dependencies = [
+ "circuit_model",
  "erc_kicad",
  "erc_model",
  "erc_parts",

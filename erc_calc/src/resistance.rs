@@ -310,7 +310,8 @@ fn channel(cx: &Circuit, edge: &Edge, contact: &Known) -> Option<Channel> {
         | Element::BodyDiode
         | Element::Buffered
         | Element::Isolated
-        | Element::Coupled => return None,
+        | Element::Coupled
+        | Element::Inner => return None,
     })
 }
 
@@ -732,6 +733,7 @@ fn kind(element: Element) -> &'static str {
         Element::Buffered => "a buffer",
         Element::Isolated => "an isolator",
         Element::Coupled => "a transformer",
+        Element::Inner => "a way inside a chip",
         Element::Resistor(_)
         | Element::Inductor
         | Element::Ferrite

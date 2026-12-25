@@ -177,23 +177,35 @@ impl PowerStates {
         before: &Levels,
         setting: Setting,
     ) -> Level {
-        let Setting { causes, guess, .. } = setting;
         let control = &feed.control.value;
-        let control = match control {
+        let control = self.decides(control, Some(feed.part), levels, before, setting);
+        let bias = feed.bias.as_ref().map_or(Level::On, |b| b.level(levels));
+        control.min(if setting.guess { known(bias) } else { bias })
+    }
+
+    /// Whether a control lets its part conduct; `part` is that of a feed, whose cause may be [`Cause::Unclear`]
+    pub(super) fn decides(
+        &self,
+        control: &Control,
+        part: Option<PartId>,
+        levels: &Levels,
+        before: &Levels,
+        setting: Setting,
+    ) -> Level {
+        let Setting { causes, guess, .. } = setting;
+        match control {
             Control::Driven {
-                driver,
-                high,
-                others,
-                idle,
+                driver, high, idle, ..
             } => {
                 let changed = causes.contains(&Cause::SwitchedOff(*driver));
                 let is_on = (self.usual.get(driver) == Some(high)) != changed;
                 // What a state switches off stays off, also when the driver goes down with it
                 let is_dead = is_on && self.is_dead(*driver, before);
+                let are_dead = || self.drivers_dead(control, before);
                 match idle.as_deref() {
                     _ if !is_on => Level::Off,
                     _ if !is_dead => Level::On,
-                    Some(idle) if others.iter().all(|pin| self.is_dead(*pin, before)) => {
+                    Some(idle) if are_dead() => {
                         let level = passes(idle, levels, before);
                         if guess { known(level) } else { level }
                     }
@@ -201,12 +213,21 @@ impl PowerStates {
                     _ => Level::Unknown,
                 }
             }
-            Control::Unknown if causes.contains(&Cause::Unclear(feed.part)) => Level::Off,
+            Control::Unknown if part.is_some_and(|part| causes.contains(&Cause::Unclear(part))) => {
+                Level::Off
+            }
             Control::Unknown if guess => Level::On,
             _ => passes(control, levels, before),
+        }
+    }
+
+    /// Whether no pin that drives a line has a supply
+    pub(super) fn drivers_dead(&self, control: &Control, before: &Levels) -> bool {
+        let Control::Driven { driver, others, .. } = control else {
+            return false;
         };
-        let bias = feed.bias.as_ref().map_or(Level::On, |b| b.level(levels));
-        control.min(if guess { known(bias) } else { bias })
+        let mut drivers = others.iter().chain([driver]);
+        drivers.all(|pin| self.is_dead(*pin, before))
     }
 
     /// Whether the part of a driving pin has none of its supplies. Nothing in `before` is known in the first round, and
@@ -269,7 +290,7 @@ impl PowerStates {
         }));
 
         if base.is_empty() {
-            let off = this.off(&rest);
+            let off = this.without_sources(&rest);
             self.states = vec![rest, off.clone()];
             self.supposed = vec![supposed, off];
         } else {
@@ -289,7 +310,7 @@ impl PowerStates {
     }
 
     /// The state with every source absent. Nothing has power then, wherever a net takes it from.
-    fn off(&self, rest: &PowerState) -> PowerState {
+    fn without_sources(&self, rest: &PowerState) -> PowerState {
         let nets = rest.levels.keys();
         PowerState {
             name: OFF.to_owned(),

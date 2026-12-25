@@ -56,7 +56,14 @@ impl<'s> Wiring<'s> {
         let pins = Pins::of(view, classes, power, &parts.entries, &mcu);
         let wiring = Wiring {
             feeds: Feeds::of(view, classes, &values, power),
-            conduction: Conduction::of(view, classes, &values, power, &pins),
+            conduction: Conduction::with_circuits(
+                view,
+                classes,
+                &values,
+                power,
+                &pins,
+                &parts.entries,
+            ),
             snapshot,
             circuit,
             values,

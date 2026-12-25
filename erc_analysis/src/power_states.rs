@@ -19,12 +19,14 @@
 //! On a board that a linked one was taken off (NET-29, [`Board::open`]) every state has the open connectors absent: what
 //! came through them is off. Only the states the project names are listed there.
 
+mod circuits;
+mod conducts;
 mod control;
 mod evaluate;
 mod given;
 mod network;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 use crate::class::PartClasses;
 use crate::conduction::Conduction;
@@ -38,6 +40,7 @@ use evaluate::Setting;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
+pub use conducts::{Conducts, Graph, Unsure};
 pub use given::GivenState;
 
 /// The name of the state with every source present and every switch on
@@ -295,6 +298,8 @@ pub struct PowerStates {
     usual: BTreeMap<PinId, bool>,
     /// The supplies of the part of each driver, where all of them are followed back to a source
     supplies: BTreeMap<PinId, BTreeSet<NetId>>,
+    /// What sets the pins that the conditions of circuits name, by pin and level
+    lines: circuits::Lines,
 }
 
 /// The analyses the states are read from
@@ -338,6 +343,11 @@ impl PowerStates {
         let mut all = self.resting().into_iter();
         let mut more = self.beyond.iter().chain(&self.possible);
         !self.unclear.contains(&net) && (all.any(|s| s.is_on(net)) || more.any(|s| s.is_on(net)))
+    }
+
+    /// The state with every source absent ([`OFF`]); `None` with a linked board taken off
+    pub fn off(&self) -> Option<&PowerState> {
+        self.states.iter().find(|s| s.name == OFF)
     }
 
     /// The state without any change: everything on, but for the linked boards that are taken off
