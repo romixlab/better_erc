@@ -20,6 +20,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The Sheets page draws the project's drawing sheet template in place of a frame of its own (VIEW-58).
 - The Sheets page has the colours of KiCad's theme; the setting `Sheet colours` picks the app's own (VIEW-59).
 - The tooltip of a pin on the Sheets page says which net it is on (VIEW-60).
+- Symbols on the Sheets page have the line widths, styles, fills, curves and texts of their library graphics (VIEW-13).
+- Names on the Sheets page show KiCad's markup: the bar over `~{RESET}`, subscript and superscript (VIEW-13).
+- The Sheets page crosses out parts that are not fitted and draws rule areas (VIEW-13).
 
 ### Fixed
 

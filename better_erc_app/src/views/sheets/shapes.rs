@@ -1,12 +1,16 @@
 //! The shapes of a sheet as paths: boxes, flags, arcs and curves, in nanometres.
 
-use better_erc::model::geometry::{Dir, Rect, Stroke};
+use better_erc::model::geometry::{Dir, Outline, Rect, Stroke};
 use better_erc::model::layout::Pt;
 use paint_list::kurbo::{self, Arc, BezPath, Circle, CubicBez, Point, Shape, Vec2};
 use std::f64::consts::TAU;
 
 /// The line width of KiCad's default settings, nanometres
 pub(super) const LINE: i64 = 152_400;
+/// The dashes, dots and gaps of KiCad's default settings with the round ends it draws, in line widths
+const DASH: f64 = 12.0;
+const DOT: f64 = 1.2;
+const GAP: f64 = 3.0;
 /// How far a curve may be from the exact one, nanometres
 const TOLERANCE: f64 = 100.0;
 
@@ -32,10 +36,10 @@ pub(super) fn solid(width: i64) -> paint_list::Stroke {
 pub(super) fn styled(stroke: &Stroke) -> paint_list::Stroke {
     let line = solid(stroke.width);
     match stroke.style.as_str() {
-        "dash" => line.dashed([8.0, 4.0]),
-        "dot" => line.dashed([1.0, 3.0]),
-        "dash_dot" => line.dashed([8.0, 3.0, 1.0, 3.0]),
-        "dash_dot_dot" => line.dashed([8.0, 3.0, 1.0, 3.0, 1.0, 3.0]),
+        "dash" => line.dashed([DASH, GAP]),
+        "dot" => line.dashed([DOT, GAP]),
+        "dash_dot" => line.dashed([DASH, GAP, DOT, GAP]),
+        "dash_dot_dot" => line.dashed([DASH, GAP, DOT, GAP, DOT, GAP]),
         _ => line,
     }
 }
@@ -65,6 +69,53 @@ pub(super) fn graphic(kind: &str, points: &[Pt], bbox: Rect) -> BezPath {
         }
         _ => polyline(points),
     }
+}
+
+/// The line of a library graphic
+pub(super) fn outline(of: &Outline) -> BezPath {
+    match of {
+        Outline::Rect(r) => boxed(*r).to_path(TOLERANCE),
+        Outline::Circle { centre, radius } => {
+            Circle::new(point(*centre), *radius as f64).to_path(TOLERANCE)
+        }
+        Outline::Arc { start, mid, end } => arc(*start, *mid, *end),
+        Outline::Polyline(points) => {
+            let mut path = polyline(points);
+            if points.len() > 2 && points.first() == points.last() {
+                path.close_path();
+            }
+            path
+        }
+        Outline::Bezier([a, b, c, d]) => {
+            CubicBez::new(point(*a), point(*b), point(*c), point(*d)).to_path(TOLERANCE)
+        }
+    }
+}
+
+/// What a library graphic fills: of an arc the slice to its centre, as KiCad does
+pub(super) fn area(of: &Outline) -> BezPath {
+    match of {
+        Outline::Arc { start, mid, end } => slice(*start, *mid, *end),
+        _ => outline(of),
+    }
+}
+
+/// What a graphic item of the sheet fills, by the kind a file calls it
+pub(super) fn graphic_area(kind: &str, points: &[Pt], bbox: Rect) -> BezPath {
+    match (kind, points) {
+        ("arc", &[a, b, c]) => slice(a, b, c),
+        _ => graphic(kind, points, bbox),
+    }
+}
+
+/// The slice of a disc between an arc and its centre
+fn slice(a: Pt, b: Pt, c: Pt) -> BezPath {
+    let mut path = arc(a, b, c);
+    if let Some(centre) = centre([a, b, c].map(point)) {
+        path.line_to(centre);
+    }
+    path.close_path();
+    path
 }
 
 /// The arc from `a` through `b` to `c`; straight lines when they lie on one
@@ -140,6 +191,29 @@ mod tests {
             assert!((far - y as f64).abs() < 200.0, "{bounds:?}");
             assert!((bounds.height() - R as f64).abs() < 200.0, "{bounds:?}");
         }
+    }
+
+    #[test]
+    fn an_arc_fills_the_slice_to_its_centre() {
+        // A quarter of a disc
+        let far = (f64::from(R as i32) * std::f64::consts::FRAC_1_SQRT_2) as i64;
+        let (start, mid, end) = (Pt::new(R, 0), Pt::new(far, far), Pt::new(0, R));
+        let filled = area(&Outline::Arc { start, mid, end }).area().abs();
+        let quarter = std::f64::consts::FRAC_PI_4 * (R as f64).powi(2);
+        assert!((filled / quarter - 1.0).abs() < 1e-3, "{filled}");
+    }
+
+    #[test]
+    fn a_polyline_is_closed_when_it_ends_where_it_starts() {
+        let [a, b, c] = [(0, 0), (R, 0), (R, R)].map(|(x, y)| Pt::new(x, y));
+        let is_closed = |points: Vec<Pt>| {
+            let path = outline(&Outline::Polyline(points));
+            path.elements().contains(&kurbo::PathEl::ClosePath)
+        };
+        assert!(is_closed(vec![a, b, c, a]));
+        assert!(!is_closed(vec![a, b, c]));
+        // There and back is a line
+        assert!(!is_closed(vec![a, a]));
     }
 
     #[test]

@@ -6,6 +6,8 @@ mod bitmaps;
 mod end_to_end;
 mod graphics;
 mod labels;
+#[cfg(test)]
+mod look;
 mod paper;
 mod symbols;
 mod wires;
@@ -81,6 +83,9 @@ impl<'a> Picture<'a> {
         for item in &sheet.graphics {
             self.graphic(item);
         }
+        for item in &sheet.rule_areas {
+            self.rule_area(item);
+        }
         let cells = sheet.tables.iter().flat_map(|t| &t.cells);
         for item in sheet.text_boxes.iter().chain(cells) {
             self.text_box(item);
@@ -115,6 +120,11 @@ impl<'a> Picture<'a> {
             let ink = self.inks.own(text.text_colour, self.inks.note);
             self.words(Words::from(&text.text), ink);
         }
+        let left_out = |i: &usize| self.drawing.is_some_and(|d| d.is_left_out(*i));
+        let left_out: Vec<_> = (0..sheet.symbols.len()).filter(left_out).collect();
+        for i in left_out {
+            self.not_fitted(&sheet.symbols[i]);
+        }
     }
 
     fn words(&mut self, words: Words<'_>, ink: Color32) {
@@ -141,7 +151,12 @@ mod tests {
     use std::sync::Arc;
 
     /// Compares a part of a sheet with its picture in `tests/snapshots`; `width` in pixels
-    fn compare(scene: &SheetScene, shown: paint_list::kurbo::Rect, width: u16, name: &str) {
+    pub(super) fn compare(
+        scene: &SheetScene,
+        shown: paint_list::kurbo::Rect,
+        width: u16,
+        name: &str,
+    ) {
         let scale = f64::from(width) / shown.width();
         let height = (shown.height() * scale).round() as u16;
         let to_px = Affine::scale(scale) * Affine::translate(-shown.origin().to_vec2());

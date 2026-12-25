@@ -27,15 +27,18 @@ Vello draws the texts as glyphs of the app's font, fitted to the box measured fo
 - The geometry of a file has one reference for each symbol. A file placed twice gets its references from the parts.
 - The items of a bus have no link to the nets in it.
 - A pin of a sheet symbol has no UUID, so an editing tool cannot name it.
+- The graphic style of a pin, such as inverted or clock, is not read. All pins are plain lines.
+- Whether a sheet symbol is not fitted is not in it, so it has no cross.
 
-## What the picture does not use yet
+## Sizes measured from KiCad
 
-The geometry has these, and the view does not draw them:
+They come from `kicad-cli sch export svg` of KiCad 10.0 on `better_erc_app/tests/fixtures/symbol_look.kicad_sch` and sheets like it.
 
-- the width, the style and the fill of a library symbol's shapes: closed shapes are filled and all lines have one width
-- a Bezier curve of a library symbol, and the texts among its shapes
-- the bar over a name such as `~{RESET}`
-- the size and the alignment of a pin's name and number
+- `_{sub}` and `^{super}` have 0.8 of the text's size. Their baselines are 0.11 of its height lower and 0.29 higher.
+- The bar over a name is 1.28 text heights above the baseline. It is 0.1 of a height shorter than the text at each end.
+- A dash is 12 line widths long, a dot 1.2, a gap 3, the round ends included.
+- A filled arc is the slice to its centre.
+- The cross over a part that is not fitted is 3 default lines wide. It goes over the body by 0.6 of the room the pins take beside it.
 
 ## What is awkward to click
 
