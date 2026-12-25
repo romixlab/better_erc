@@ -1,7 +1,7 @@
 [workspace.package]
 authors = ["Roman Isaikin <romix.lab@gmail.com>"]
 edition = "2024"
-version = "0.26.0"
+version = "0.27.0"
 rust-version = "1.92"
 license = "MIT OR Apache-2.0"
 include = [
@@ -15,6 +15,7 @@ resolver = "3"
 
 members = [
     "berc",
+    "circuit_model",
     "draw_check",
     "better_erc",
     "better_erc_app",

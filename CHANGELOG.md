@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-25
+
 ### Added
 
 - Sheets page: a drag with Shift selects in a frame, another click at a place selects what lies under (VIEW-13).
