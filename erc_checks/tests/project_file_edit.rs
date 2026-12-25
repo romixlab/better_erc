@@ -331,7 +331,10 @@ sheets = [\"/Power/\"]
     let after = edited(before, rename("Motor", "Pump driver"));
     let expected = before
         .replace("[blocks.Motor]", "[blocks.\"Pump driver\"]")
-        .replace("[blocks.Motor.parts.U7]", "[blocks.\"Pump driver\".parts.U7]");
+        .replace(
+            "[blocks.Motor.parts.U7]",
+            "[blocks.\"Pump driver\".parts.U7]",
+        );
     assert_eq!(after, expected);
     let e = apply(FILE, before, &[rename("Motor", "Power")]).unwrap_err();
     assert!(matches!(e, EditError::Taken { .. }), "{e}");
