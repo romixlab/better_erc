@@ -17,6 +17,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The nets between two blocks are one harness, and the inspector lists them with both ends (VIEW-61).
 - The project file names blocks of the diagram in `[blocks]`, with parts, sheets, kind and text (VIEW-62).
 - `berc blocks` gives the block diagram of a design as text or JSON (TOOL-31).
+- Circuits as typed objects with a text form, for schematics and the inside of parts (NET-32).
+- Circuit files (`.circuit`) keep every edit, and older and newer versions read each other's files (NET-32).
+- `berc circuit show` and `berc circuit convert` read KiCad schematics, SPICE netlists, circuit files and the text form (NET-32).
+- `berc textconv` shows circuit files as text for `git diff` (NET-32).
+- SPICE netlists are read: subcircuits, models, parameters, includes and behavioural sources (IMP-22).
 
 ## [0.27.0] - 2026-12-25
 

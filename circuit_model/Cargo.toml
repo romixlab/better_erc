@@ -1,0 +1,15 @@
+[package]
+name = "circuit_model"
+description = "Schematics as typed data: circuits, sheets, devices with named terminals, values with units, and a text form"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+publish = false
+
+[dependencies]
+exact_units = { version = "0.2.0", git = "https://github.com/romixlab/exact_units", default-features = false, features = ["electrical", "time", "dimensionless"] }
+# The text form: keeps the order of the tables and their comments
+toml_edit = { version = "0.25", default-features = false, features = ["parse", "display"] }

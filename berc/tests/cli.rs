@@ -6,6 +6,8 @@ use std::process::Command;
 mod blocks;
 #[path = "cli/calc.rs"]
 mod calc;
+#[path = "cli/circuit.rs"]
+mod circuit;
 #[path = "cli/compare.rs"]
 mod compare;
 #[path = "cli/lookup.rs"]
@@ -80,6 +82,7 @@ fn help_lists_each_command_with_its_about() {
         ("net", "Where a net goes: its names, its pins"),
         ("part", "A part's value, MPNs, footprint and rails"),
         ("calc", "What the circuits do in figures"),
+        ("circuit", "A circuit as text or as a file"),
         ("states", "The states of a product and its switches"),
         ("diff", "Compare two revisions of a design, or two designs"),
         ("checks", "The check catalogue"),
@@ -92,7 +95,7 @@ fn help_lists_each_command_with_its_about() {
         ("usage", "How often each command ran on this PC"),
         (
             "textconv",
-            "Print a .kicad_sch, .kicad_pcb or .kicad_pro as sorted",
+            "Print a .kicad_sch, .kicad_pcb, .kicad_pro or .circuit as sorted",
         ),
         ("help", "Print this message"),
     ];

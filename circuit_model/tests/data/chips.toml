@@ -1,0 +1,78 @@
+# Three chips as circuits, from their datasheets.
+# Each [[part]] shows only the circuit.
+
+# AOZ1375DI: a bidirectional load switch with current limit and over-voltage protection.
+[[part]]
+name = "AOZ1375DI"
+[part.circuit]                    # AOZ1375DI, Rev. 2.1
+undervoltage = { VINT = { min = 3.0, max = 3.35 }, VBUS = { min = 3.0, max = 3.35 }, doc = "AOZ1375DI p. 3" }
+[[part.circuit.switch]]
+between = ["VINT", "VBUS"]
+ohms = { typ = 0.0178, doc = "AOZ1375DI p. 3, both transistors" }
+on = { high = ["EN"], powered_any = ["VINT", "VBUS"] }
+off = "blocks"
+doc = "AOZ1375DI p. 5 and p. 12"
+[part.circuit.switch.opens_above]
+pins = ["VINT", "VBUS"]
+set_by = "POVP"
+volts = [{ ohms = 20e3, min = 23.0, typ = 24.0, max = 25.0 }, { ohms = 75e3, min = 16.8, typ = 17.4, max = 18.0 },
+  { ohms = 137e3, min = 10.0, typ = 10.4, max = 10.8 }, { ohms = 301e3, min = 6.2, typ = 6.4, max = 6.6 }]
+doc = "AOZ1375DI p. 3, table 1 p. 12"
+
+# TPD6S300A: a USB-C port protector
+[[part]]
+name = "TPD6S300A"
+[part.circuit]                    # TPD6S300A, SLVSEL8
+undervoltage = { VPWR = { min = 2.1, typ = 2.3, max = 2.5 }, doc = "SLVSEL8 p. 8" }
+[[part.circuit.repeat]]
+names = { PORT = ["C_CC1", "C_CC2"], SYS = ["CC1", "CC2"], RPD = ["RPD_G1", "RPD_G2"] }
+[[part.circuit.repeat.switch]]
+between = ["PORT", "SYS"]
+ohms = { typ = 0.278, max = 0.392, doc = "SLVSEL8 p. 7, TJ up to 85 °C" }
+on = { powered = ["VPWR"] }
+off = { diode_from = "SYS", from_figure = true }
+opens_above = { pins = ["PORT"], volts = { min = 5.75, typ = 6.0, max = 6.2 }, doc = "SLVSEL8 p. 7" }
+doc = "SLVSEL8 section 8.2 p. 16, off without supply p. 18"
+[[part.circuit.repeat.resistor]]
+between = ["PORT", "GND"]
+ohms = { min = 4100.0, typ = 5100.0, max = 6100.0, doc = "SLVSEL8 p. 7" }
+on = { unpowered = ["VPWR"], joined = ["RPD", "PORT"] }
+doc = "SLVSEL8 section 8.3.4 p. 18"
+[[part.circuit.repeat]]
+names = { PORT = ["C_SBU1", "C_SBU2"], SYS = ["SBU1", "SBU2"] }
+[[part.circuit.repeat.switch]]
+between = ["PORT", "SYS"]
+ohms = { typ = 4.0, max = 6.5, doc = "SLVSEL8 p. 8" }
+on = { powered = ["VPWR"] }
+off = { diode_from = "SYS", from_figure = true }
+opens_above = { pins = ["PORT"], volts = { min = 4.35, typ = 4.5, max = 4.7 }, doc = "SLVSEL8 p. 8" }
+doc = "SLVSEL8 section 8.2 p. 16, off without supply p. 18"
+[[part.circuit.repeat]]
+names = { D = ["D1", "D2"] }
+[[part.circuit.repeat.clamp]]
+from = "GND"
+to = "D"
+volts = { min = 7.0, doc = "SLVSEL8 p. 9, at 1 mA" }
+doc = "SLVSEL8 section 8.2 p. 16"
+
+# TXS0102: a dual-supply level shifter
+[[part]]
+name = "TXS0102"
+[[part.circuit.repeat]]           # TXS0102, SCES640L
+names = { A = ["A1", "A2"], B = ["B1", "B2"] }
+[[part.circuit.repeat.switch]]
+between = ["A", "B"]
+on = { high = ["OE"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+passes_up_to = "VCCA"
+doc = "SCES640L p. 16, off p. 17, Ioff p. 6"
+[[part.circuit.repeat.resistor]]
+between = ["A", "VCCA"]
+ohms = { typ = 10e3, doc = "SCES640L p. 17" }
+on = { high = ["OE"], powered = ["VCCA"] }
+doc = "SCES640L section 7.3.5 p. 17"
+[[part.circuit.repeat.resistor]]
+between = ["B", "VCCB"]
+ohms = { typ = 10e3, doc = "SCES640L p. 17" }
+on = { high = ["OE"], powered = ["VCCB"] }
+doc = "SCES640L section 7.3.5 p. 17"
