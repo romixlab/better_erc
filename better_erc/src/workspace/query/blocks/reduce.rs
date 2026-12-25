@@ -7,7 +7,8 @@
 use super::own::{Own, OwnName};
 use super::serve::{self, Served};
 use super::{At, BlockId, BlockOptions, Boards, LeftoverReason, Level};
-use erc_model::{BoardId, NetId, SheetId, Subject};
+use erc_analysis::value::format_si;
+use erc_model::{BoardId, NetId, SheetId, Subject, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// How far away from two blocks a difference still keeps them apart
@@ -28,6 +29,8 @@ pub(super) enum What<'s> {
     Root(SheetId),
     /// An IC or connector with what serves it
     Function(At),
+    /// What serves an IC or connector that is in another block, such as on another sheet
+    Piece(At),
     Part(At),
 }
 
@@ -42,7 +45,7 @@ pub(super) struct Draft<'s> {
     /// With those of the blocks in it
     pub parts: BTreeSet<At>,
     pub is_open: bool,
-    /// The main parts of the same blocks it stands for, its own first; empty for a sheet
+    /// The main parts of the same blocks it stands for, its own first; empty for one without a main part
     pub alike: Vec<At>,
 }
 
@@ -52,7 +55,9 @@ impl Draft<'_> {
         match self.what {
             What::Part(_) => false,
             What::Function(_) => self.parts.len() > 1,
-            What::Own(_) | What::Sheet(_) | What::Root(_) => !self.parts.is_empty(),
+            What::Own(_) | What::Sheet(_) | What::Root(_) | What::Piece(_) => {
+                !self.parts.is_empty()
+            }
         }
     }
 }
@@ -101,7 +106,7 @@ struct Reducer<'r, 's> {
 }
 
 impl<'s> Reducer<'_, 's> {
-    /// The blocks of the project file with what serves the parts they name; takes theirs out of `free`
+    /// The blocks of the project file with what serves their parts; takes theirs out of `free`
     fn own(&mut self, own: &Own<'s>, free: &mut BTreeSet<At>) {
         let mut taken: BTreeMap<OwnName<'s>, BTreeSet<At>> = BTreeMap::new();
         // What is named goes before what comes along
@@ -113,13 +118,13 @@ impl<'s> Reducer<'_, 's> {
             let parts = block.on_sheets.iter().filter(|p| free.remove(p));
             taken.entry(*name).or_default().extend(parts);
         }
-        for (name, block) in &own.blocks {
-            let served = |p: &At| matches!(&self.served[p], Ok(main) if block.parts.contains(main));
+        for parts in taken.values_mut() {
+            let served = |p: &At| matches!(&self.served[p], Ok(main) if parts.contains(main));
             let along: Vec<At> = free.iter().filter(|p| served(p)).copied().collect();
             for part in &along {
                 free.remove(part);
             }
-            taken.entry(*name).or_default().extend(along);
+            parts.extend(along);
         }
         for (name, parts) in taken {
             let hidden = own.blocks[&name].def.hide;
@@ -223,8 +228,12 @@ impl<'s> Reducer<'_, 's> {
         }
         let first = self.out.drafts.len();
         for (main, parts) in by_main {
-            let id = self.id("function", Subject::Part(main.0, main.1), parent);
-            let at = self.add(id, parent, main.0, What::Function(main), parts);
+            let (role, what) = match parts.contains(&main) {
+                true => ("function", What::Function(main)),
+                false => ("piece", What::Piece(main)),
+            };
+            let id = self.id(role, Subject::Part(main.0, main.1), parent);
+            let at = self.add(id, parent, main.0, what, parts);
             self.show(at);
         }
         self.join_alike(first);
@@ -282,7 +291,7 @@ impl<'s> Reducer<'_, 's> {
             board,
             alike: match what {
                 What::Function(main) | What::Part(main) => vec![main],
-                What::Own(_) | What::Sheet(_) | What::Root(_) => Vec::new(),
+                What::Own(_) | What::Sheet(_) | What::Root(_) | What::Piece(_) => Vec::new(),
             },
             what,
             parts,
@@ -425,10 +434,8 @@ impl<'s> Reducer<'_, 's> {
     fn nets(&self, drafts: &[Draft<'_>]) -> Nets {
         let mut out = Nets::new();
         for draft in drafts {
-            let is_function = matches!(draft.what, What::Function(_));
-            // The main part can be on another sheet than what serves it here
-            let parts = draft.parts.iter().chain(&draft.alike);
-            for net in parts.flat_map(|at| self.nets_of(*at)) {
+            let is_function = matches!(draft.what, What::Function(_) | What::Piece(_));
+            for net in draft.parts.iter().flat_map(|at| self.nets_of(*at)) {
                 out.entry(net).or_insert_with(|| {
                     let (board, net) = net;
                     let b = self.boards.board(board);
@@ -464,6 +471,24 @@ impl<'s> Reducer<'_, 's> {
             .collect()
     }
 
+    /// The voltages that a main part makes, and those on its pins that are no supply it shares with others
+    fn volts(&self, main: At, nets: &Nets) -> Vec<String> {
+        let circuit = self.boards.on[&main.0].circuit;
+        let analyses = &circuit.analyses;
+        let own = self.lines(main, nets).into_iter();
+        let own = own.filter_map(|(board, net)| circuit.net(board, net));
+        let mut rails: BTreeSet<NetId> = own.filter(|n| analyses.power.is_rail(*n)).collect();
+        let part = circuit.part(main.0, main.1);
+        let converters = part.map(|part| analyses.power_tree.of_part(part));
+        rails.extend(converters.into_iter().flatten().filter_map(|c| c.output));
+        let volts = rails
+            .into_iter()
+            .filter_map(|n| analyses.power_tree.volts(n));
+        let mut volts: Vec<String> = volts.map(|v| format_si(v, Unit::Volt)).collect();
+        volts.sort();
+        volts
+    }
+
     /// What a block looks like by itself; `None` for one that stands for itself
     fn look(&self, draft: &Draft<'_>, nets: &Nets) -> Option<Look> {
         let main = main_of(draft)?;
@@ -494,6 +519,7 @@ impl<'s> Reducer<'_, 's> {
             lib_id: part.lib_id.clone(),
             parts,
             supplies: supplies.map(|(_, net)| net.index()).collect(),
+            volts: self.volts(main, nets),
             interfaces: if class.is_connector() {
                 of_main.iter().copied().filter_map(interface).collect()
             } else {
@@ -524,7 +550,7 @@ fn interfaces(boards: &Boards<'_>) -> Interfaces {
 fn main_of(draft: &Draft<'_>) -> Option<At> {
     match draft.what {
         What::Function(main) | What::Part(main) => Some(main),
-        What::Own(_) | What::Sheet(_) | What::Root(_) => None,
+        What::Own(_) | What::Sheet(_) | What::Root(_) | What::Piece(_) => None,
     }
 }
 
@@ -562,6 +588,8 @@ struct Look {
     parts: BTreeMap<&'static str, usize>,
     /// The supplies it shares with other blocks
     supplies: BTreeSet<usize>,
+    /// The voltages it makes, and those of the rails on it that no third block shares, as text
+    volts: Vec<String>,
     /// What a connector is for: two pin headers of one kind can carry different interfaces
     interfaces: BTreeSet<&'static str>,
 }

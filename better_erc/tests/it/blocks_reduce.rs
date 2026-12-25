@@ -7,7 +7,7 @@ use better_erc::blocks::Blocks;
 use better_erc::workspace::query::{Block, BlockDiagram, BlockKind, BlockOptions, Level};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// A unit of a part: its reference, library id, value, description, unit and place, and its pins as name, type and net
 struct Drawn {
@@ -119,9 +119,38 @@ fn mcu(at: (f64, f64), ports: &[String]) -> Drawn {
     part("U1", MCU, at, &pins)
 }
 
-/// The text of a sheet with these parts: pins below one another on the left, a global label at the end of each
+const ROOT: &str = "e9000000-0000-4000-8000-000000000000";
+const CHILD: &str = "e9000000-0000-4000-8000-000000000001";
+
+/// The text of a design that is one sheet with these parts
 fn sheet(parts: &[Drawn]) -> String {
-    const ROOT: &str = "e9000000-0000-4000-8000-000000000000";
+    page(parts, (ROOT, &format!("/{ROOT}")), "")
+}
+
+/// The path of a design whose root has `parts` and a sheet `Child` with parts of its own, beside this project file
+fn with_child(test: &str, parts: &[Drawn], child: &[Drawn], project: &str) -> PathBuf {
+    const FONT: &str = "(effects (font (size 1.27 1.27)))";
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("blocks-reduce-{test}"));
+    std::fs::create_dir_all(&dir).unwrap();
+    let symbol = format!(
+        "(sheet (at 304.8 50.8) (size 25.4 25.4) (uuid \"{CHILD}\") \
+         (property \"Sheetname\" \"Child\" (at 304.8 50 0) {FONT}) \
+         (property \"Sheetfile\" \"child.kicad_sch\" (at 304.8 77 0) {FONT}) \
+         (instances (project \"t\" (path \"/{ROOT}\" (page \"2\")))))\n"
+    );
+    let main = dir.join(format!("{test}.kicad_sch"));
+    let root = page(parts, (ROOT, &format!("/{ROOT}")), &symbol);
+    std::fs::write(&main, root).unwrap();
+    let path = format!("/{ROOT}/{CHILD}");
+    let child = page(child, ("e9000000-0000-4000-9000-000000000000", &path), "");
+    std::fs::write(dir.join("child.kicad_sch"), child).unwrap();
+    std::fs::write(main.with_extension("berc.toml"), project).unwrap();
+    main
+}
+
+/// The text of a sheet with its UUID and its path: pins below one another on the left, a global label at the end of
+/// each, then `more`
+fn page(parts: &[Drawn], (id, path): (&str, &str), more: &str) -> String {
     const FONT: &str = "(effects (font (size 1.27 1.27)))";
     let property =
         |name: &str, text: &str| format!("(property \"{name}\" \"{text}\" (at 0 0 0) {FONT})");
@@ -133,7 +162,7 @@ fn sheet(parts: &[Drawn]) -> String {
             .or_insert(part);
     }
     let mut out = format!(
-        "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\") (uuid \"{ROOT}\") \
+        "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\") (uuid \"{id}\") \
          (paper \"A2\") (lib_symbols\n"
     );
     for (lib_id, units) in &libs {
@@ -166,13 +195,13 @@ fn sheet(parts: &[Drawn]) -> String {
     }
     out.push_str(")\n");
     let mut uuids = 1..;
-    let mut uuid = || format!("e9000000-0000-4000-8000-{:012}", uuids.next().unwrap());
+    let mut uuid = || format!("{}0000-{:012}", &id[..20], uuids.next().unwrap());
     for part in parts {
         let (x, y) = part.at;
         let _ = writeln!(
             out,
             "(symbol (lib_id \"{}\") (at {x:.2} {y:.2} 0) (unit {unit}) (in_bom yes) (on_board yes) (dnp no) (uuid \"{}\") \
-             {} {} {} (instances (project \"t\" (path \"/{ROOT}\" (reference \"{}\") (unit {unit})))))",
+             {} {} {} (instances (project \"t\" (path \"{path}\" (reference \"{}\") (unit {unit})))))",
             part.lib_id,
             uuid(),
             property("Reference", &part.reference),
@@ -191,6 +220,7 @@ fn sheet(parts: &[Drawn]) -> String {
             );
         }
     }
+    out.push_str(more);
     out.push_str("(sheet_instances (path \"/\" (page \"1\"))))\n");
     out
 }
@@ -675,4 +705,57 @@ fn open_sheets_hold_what_serves_an_ic_on_another_sheet() {
     let opened = blocks.report(&options).diagram;
     assert!(opened.blocks.iter().any(|b| b.is_open), "no sheet opened");
     assert_eq!(part_names(&opened), part_names(&closed));
+}
+
+#[test]
+fn a_sheet_of_the_project_file_takes_what_serves_its_parts() {
+    let project = "[blocks.Store]\nsheets = [\"/Child/\"]\nhide = true\n";
+    let hidden = "in Store, which the project file hides";
+    let mut root = supply();
+    root.push(two("R5", R, (203.2, 101.6), ["+3V3", "CS_U2"]));
+    let child = [flash("U2", "W25Q", 50.8)];
+    let blocks = open(&with_child("hidden", &root, &child, project));
+    for level in [Level::Sheets, Level::Functions, Level::Parts] {
+        let diagram = blocks_of(&blocks, level);
+        for part in ["U2", "R5"] {
+            assert_eq!(reason(&diagram, part), hidden, "{level:?}");
+        }
+    }
+}
+
+#[test]
+fn what_serves_an_ic_in_another_block_is_a_box_that_says_so() {
+    let mut root = supply();
+    root.push(flash("U3", "W25Q", 152.4));
+    let child = [
+        flash("U2", "W25Q", 50.8),
+        two("R6", R, (101.6, 101.6), ["+3V3", "CS_U3"]),
+    ];
+    let blocks = open(&with_child("piece", &root, &child, ""));
+    let closed = blocks_of(&blocks, Level::Sheets);
+    let mut options = BlockOptions {
+        level: Level::Sheets,
+        open: closed.blocks.iter().map(|b| b.id.clone()).collect(),
+    };
+    let opened = blocks.report(&options).diagram;
+    let piece = opened.blocks.iter().find(|b| b.title == "Parts for U3");
+    let piece = piece.expect("R6 is on another sheet than U3");
+    let names: Vec<&str> = piece.parts.iter().map(|p| p.name.as_str()).collect();
+    assert_eq!(names, ["R6"]);
+    assert_eq!(piece.sheet.as_ref().unwrap().name, "Child");
+    assert!(piece.main.is_none());
+    assert!(piece.can_open);
+    let titles = opened.blocks.iter().filter(|b| b.title.starts_with("U3"));
+    assert_eq!(titles.count(), 1, "U3 is there once");
+    options.open.insert(piece.id.clone());
+    let inner = blocks.report(&options).diagram;
+    let part = inner.blocks.iter().find(|b| b.title == "R6 10k");
+    assert_eq!(part.unwrap().parent.as_ref(), Some(&piece.id));
+}
+
+#[test]
+fn supplies_of_different_voltages_stay_apart() {
+    let diagram = fixture("rail-23_sibling_voltages");
+    assert_eq!(alike(&diagram, "U2"), ["U2"]);
+    assert_eq!(alike(&diagram, "U5"), ["U5"]);
 }

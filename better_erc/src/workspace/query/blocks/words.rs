@@ -35,12 +35,17 @@ pub(super) fn block(
     let selected = boards.selected;
     let main = match draft.what {
         What::Function(main) | What::Part(main) => Some(main),
-        What::Own(_) | What::Sheet(_) | What::Root(_) => None,
+        What::Own(_) | What::Sheet(_) | What::Root(_) | What::Piece(_) => None,
     };
     let sheet = match draft.what {
         What::Sheet(sheet) | What::Root(sheet) => Some((draft.board, sheet)),
         What::Function((board, part)) | What::Part((board, part)) => {
             Some((board, boards.board(board).part(part).sheet))
+        }
+        // Where its parts are drawn, not the part they serve
+        What::Piece(_) => {
+            let first = draft.parts.first();
+            first.map(|(board, part)| (*board, boards.board(*board).part(*part).sheet))
         }
         What::Own(_) => None,
     };
@@ -92,6 +97,9 @@ fn title(boards: &Boards<'_>, draft: &Draft<'_>) -> String {
         What::Own(name) => name.to_string(),
         What::Sheet(sheet) => b.sheet(sheet).name.clone(),
         What::Root(_) => b.name.clone(),
+        What::Piece((board, part)) => {
+            format!("Parts for {}", boards.board(board).part(part).designator)
+        }
         What::Function((board, part)) | What::Part((board, part)) => {
             let part = boards.board(board).part(part);
             match part.field("Value").and_then(stated) {

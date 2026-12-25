@@ -386,7 +386,7 @@ footprint = "Package_SO:HTSSOP-16"
 |---|---|
 | `kind` | `mcu`, `supply`, `connector`, `interface`, `sensor`, `memory`, `protection`, or `other`; without it, the kind of the block's largest IC |
 | `text` | what the block does, in a line |
-| `sheets` | the sheets whose parts it holds, by their paths; the sheets below them belong to it too |
+| `sheets` | the sheets whose parts it holds, by their paths; the sheets below them belong to it too, and what serves a part on them comes along |
 | `parts` | the parts it holds, by designator, each with the value and footprint it has; what serves a part comes along |
 | `hide` | `true` leaves the block out of the diagram; its parts are listed as not in a block |
 
