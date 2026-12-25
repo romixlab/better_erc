@@ -3,7 +3,7 @@
 //! | What | Where |
 //! |---|---|
 //! | The tree of the sheets, and which one shows | `panel.rs`, `query.rs`, `tree_marks.rs` |
-//! | A sheet as a display list | `scene.rs`, `picture.rs` with `shapes.rs`, `words.rs`, `inks.rs` |
+//! | A sheet as a display list | `scene.rs`, `picture/` with `shapes.rs`, `words.rs`, `inks.rs` |
 //! | Pan, zoom, fit, and what is drawn in a frame | `canvas.rs` |
 //! | What changed since an older revision (VIEW-56) | `changes/` |
 //! | What lies over the sheet | `layers/`, a file each; `marks.rs` places the findings |
