@@ -7,7 +7,7 @@ use crate::views::sheets::scene::SheetScene;
 use crate::views::sheets::shapes::{LINE, boxed, point, polyline, solid};
 use crate::views::sheets::words::{self, Words};
 use better_erc::analysis::scene::ItemKind;
-use better_erc::edit::{ItemId, Preview, SnapKind, SnapPoint};
+use better_erc::edit::{ItemId, Preview, SnapKind, SnapPoint, Taking};
 use better_erc::model::geometry::{DrawnField, HAlign, Rect, Segment};
 use better_erc::model::layout::Pt;
 use better_erc::workspace::query::SheetItem;
@@ -55,7 +55,7 @@ impl Overlay for ToolPreview {
             ghost.text(*at, text);
         }
         if let Some(frame) = preview.frame {
-            ghost.frame(frame);
+            ghost.frame(frame, preview.taking);
         }
         if let Some(place) = preview.snapped {
             ghost.mark(place);
@@ -135,9 +135,14 @@ impl Ghost<'_> {
         self.items.extend(item);
     }
 
-    fn frame(&mut self, frame: Rect) {
+    /// Dashed for a frame that also takes what it touches
+    fn frame(&mut self, frame: Rect, taking: Taking) {
         let ink = paint(self.scene.inks.selected);
-        self.items.push(Item::stroke(boxed(frame), outline(), ink));
+        let line = match taking {
+            Taking::Whole => outline(),
+            Taking::Touched => outline().dashed([6.0, 4.0]),
+        };
+        self.items.push(Item::stroke(boxed(frame), line, ink));
     }
 
     /// A ring around a place something is connected at, a cross at a point of the grid

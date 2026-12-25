@@ -1,6 +1,6 @@
 //! Tools: state machines from what the person does to what happens.
 
-use super::hit::HitTest;
+use super::hit::{Hit, HitTest, Taking};
 use super::operation::{ItemId, Operation};
 use super::snap::{Grid, SnapPoint, SnapSource};
 use crate::workspace::ItemRef;
@@ -51,7 +51,8 @@ pub enum Event {
     Click(Pointer),
     /// It comes after the second [`Event::Click`]
     DoubleClick(Pointer),
-    /// The first button went down here and the pointer moved. Only for a tool that [uses drags](Tool::uses_drag).
+    /// The first button went down here and the pointer moved. Only for a tool that uses such drags:
+    /// [`Tool::uses_drag`], [`Tool::uses_shift_drag`].
     DragStart(Pointer),
     Drag(Pointer),
     DragEnd(Pointer),
@@ -92,6 +93,8 @@ pub struct Preview {
     pub texts: Vec<(Pt, String)>,
     /// The frame of a selection
     pub frame: Option<Rect>,
+    /// What that frame takes
+    pub taking: Taking,
     /// The place the pointer snapped to
     pub snapped: Option<SnapPoint>,
 }
@@ -105,6 +108,14 @@ pub struct Surroundings<'a> {
     pub selection: &'a BTreeSet<ItemRef>,
 }
 
+/// What one more click at a place selects, where several things lie on each other
+#[derive(Clone, Debug, PartialEq)]
+pub struct Again {
+    pub hit: Hit,
+    /// Whether the person clicked there already, so that the next click selects it; else the second one does
+    pub is_next: bool,
+}
+
 /// One way to use the pointer on a sheet
 pub trait Tool: fmt::Debug + Send + Sync {
     /// What the person calls it: `Select`, `Wire`
@@ -113,6 +124,16 @@ pub trait Tool: fmt::Debug + Send + Sync {
     /// Whether it uses drags with the first button; else they move the sheet
     fn uses_drag(&self) -> bool {
         false
+    }
+
+    /// Whether a drag with the first button and Shift is the tool's, while one without it moves the sheet
+    fn uses_shift_drag(&self) -> bool {
+        false
+    }
+
+    /// What one more click at the pointer selects; `None` where only one thing is
+    fn again(&self, _at: Pointer, _on: &Surroundings<'_>) -> Option<Again> {
+        None
     }
 
     /// Whether typed characters are text for the tool now. While they are, each comes as [`Event::Typed`], and no

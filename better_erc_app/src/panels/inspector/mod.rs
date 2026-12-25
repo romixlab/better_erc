@@ -2,6 +2,7 @@
 //! (`query.rs`) and the pieces of its sections (`parts.rs`) are shared with the card of the Sheets page (VIEW-60).
 
 mod board;
+mod drawn;
 mod net;
 mod part;
 pub(crate) mod parts;
@@ -71,6 +72,10 @@ fn one(ui: &mut Ui, focus: &Focus, detail: &Detail, out: &mut Vec<Request>) {
             part::show_pin(ui, focus, pin, part, volts.as_ref(), out);
         }
         What::Board(board) => board::show(ui, board),
+        What::Drawn(own) => {
+            drawn::show(ui, focus, own, out);
+            return;
+        }
         What::Other(name) => parts::title(ui, name, "item", ""),
         What::Gone(name) => {
             parts::title(ui, name, "item", "");
@@ -78,6 +83,7 @@ fn one(ui: &mut Ui, focus: &Focus, detail: &Detail, out: &mut Vec<Request>) {
             return;
         }
     }
+    drawn::clicked(ui, focus, &detail.drawn, out);
     parts::gap(ui);
     item_findings::show(ui, focus, &detail.findings, out);
     if let What::Part(_, more) = &detail.what {
