@@ -210,3 +210,109 @@ fn step(v) {
 }
 """
 values = { k = 2.0 }
+[[part.circuit.switch]]
+between = ["IN", "OUT"]
+ohms = 1.0
+senses = "V1"
+threshold = 0.001
+hysteresis = 100e-6
+
+[[part]]
+name = "drawn"
+[part.circuit]
+title = "A resistor, a unit of an amplifier and a sheet"
+[[part.circuit.sheet]]
+name = "/"
+paper = [297000000, 210000000]
+title_block = { title = "Drawn", rev = "A" }
+[[part.circuit.sheet]]
+name = "/Child/"
+[[part.circuit.resistor]]
+name = "R1"
+between = ["in", "out"]
+ohms = 47e3
+sheet = "/"
+place = { nm = [50800000, 50800000], quarter_turns = 1, mirrored = true }
+symbol = "Device:R"
+[[part.circuit.part]]
+name = "U1"
+part = "AMP"
+pins = { 1 = "out", 2 = "in", 3 = "GND" }
+sheet = "/"
+place = { nm = [76200000, 50800000] }
+symbol = "Amp:A"
+[[part.circuit.voltage_source]]
+name = "V1"
+plus = "in"
+minus = "GND"
+wave = { dc = 1.0 }
+[[part.circuit.laplace_source]]
+gives = "voltage"
+plus = "out"
+minus = "GND"
+input = "V(in)"
+transfer = "1.0 / (1.0 + s * 0.001)"
+[[part.circuit.unit]]
+of = "U1"
+unit = "B"
+sheet = "/"
+place = { nm = [76200000, 76200000] }
+symbol = "Amp:A"
+[[part.circuit.unit]]
+name = "H1"
+pins = { 1 = "GND" }
+sheet = "/"
+place = { nm = [101600000, 76200000] }
+symbol = "Amp:A"
+[[part.circuit.wire]]
+node = "in"
+points = [[50800000, 46990000], [50800000, 40640000]]
+pen = { width = 254000, dash = "dash", colour = "#ff0000" }
+sheet = "/"
+[[part.circuit.wire]]
+points = [[0, 0], [2540000, 0]]
+bus = true
+sheet = "/"
+[[part.circuit.label]]
+text = "in"
+node = "in"
+style = "sheet"
+direction = "input"
+writing = { text = "", at = [1270000, 0], size = [1270000, 1270000], along = "left" }
+sheet = "/"
+place = { nm = [50800000, 40640000], quarter_turns = 1 }
+[[part.circuit.label]]
+text = "Power"
+style = "directive"
+sheet = "/"
+place = { nm = [50800000, 43180000] }
+[[part.circuit.junction]]
+node = "in"
+sheet = "/"
+place = { nm = [50800000, 40640000] }
+[[part.circuit.no_connect]]
+sheet = "/"
+place = { nm = [50800000, 60960000] }
+[[part.circuit.graphic]]
+marks = [{ writing = { text = "Keep ~{short}\nplease", at = [10000000, 20000000], size = [2000000, 1500000], upwards = true, bold = true, italic = true, along = "right", across = "top", colour = "#0000ff80" } }]
+sheet = "/"
+[[part.circuit.sheet_box]]
+opens = "/Child/"
+marks = [{ rect = [[120000000, 50000000], [140000000, 70000000]], fill = "#ffffc2" }]
+sheet = "/"
+[[part.circuit.caption]]
+of = "R1"
+field = "name"
+writing = { text = "", at = [53340000, 50800000], size = [1270000, 1270000], along = "left" }
+sheet = "/"
+[[part.circuit.symbol]]
+name = "Device:R"
+contacts = [{ terminal = "a", at = [0, -3810000], root = [0, -2540000] },
+  { terminal = "b", at = [0, 3810000], root = [0, 2540000] }]
+marks = [{ rect = [[-1016000, -2540000], [1016000, 2540000]], pen = { width = 254000 } }]
+[[part.circuit.symbol]]
+name = "Amp:A"
+contacts = [{ terminal = "1", at = [7620000, 0], root = [5080000, 0], hidden = true, name = { text = "OUT", at = [4000000, 0], size = [1270000, 1270000], along = "right" }, number = { text = "1", at = [6350000, 0], size = [1270000, 1270000], across = "bottom" } }]
+marks = [{ path = [[-5080000, 5080000], [5080000, 0], [-5080000, -5080000], [-5080000, 5080000]], pen = "none", fill = "ground" },
+  { circle = [0, 0], radius = 635000, fill = "line" }, { arc = [[0, 0], [100, 100], [200, 0]] },
+  { curve = [[0, 0], [0, 100], [100, 100], [100, 0]], pen = { dash = "dash_dot" } }]

@@ -1,7 +1,8 @@
 //! The part of TOML that the text form needs: a tree with lines, and a writer whose layout never varies.
 
 use super::TextError;
-use crate::limits::TEXT_BYTES_MAX;
+use crate::limits::TEXT_MAX;
+use crate::number::number;
 use std::fmt::Write as _;
 use toml_edit::{Document, Item, TableLike};
 
@@ -34,38 +35,21 @@ pub(super) struct Section {
     pub entries: Vec<(String, Tree)>,
 }
 
-/// A number the way the text form writes it: thousands and small ones with an exponent that is a multiple of three.
-pub(crate) fn number(n: f64) -> String {
-    let size = n.abs();
-    if !n.is_finite() || size == 0.0 || (1e-3..1e4).contains(&size) {
-        return format!("{n:?}");
-    }
-    let shortest = format!("{n:e}");
-    let (sign, unsigned) = shortest
-        .strip_prefix('-')
-        .map_or(("", shortest.as_str()), |s| ("-", s));
-    let (mantissa, exponent) = unsigned.split_once('e').unwrap_or((unsigned, "0"));
-    let exponent: i32 = exponent.parse().unwrap_or(0);
-    let shift = exponent.rem_euclid(3) as usize;
-    let mut digits = mantissa.replace('.', "");
-    while digits.len() < shift + 1 {
-        digits.push('0');
-    }
-    let (whole, fraction) = digits.split_at(shift + 1);
-    let point = if fraction.is_empty() { "" } else { "." };
-    format!("{sign}{whole}{point}{fraction}e{}", exponent - shift as i32)
-}
-
 fn key(name: &str) -> String {
     let bare = !name.is_empty()
         && name
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-'));
-    if bare { name.to_owned() } else { quoted(name) }
+    if bare {
+        name.to_owned()
+    } else {
+        quoted(name, false)
+    }
 }
 
-fn quoted(text: &str) -> String {
-    let lines = text.contains('\n');
+/// A text in quotes; one with several lines over several lines where it may.
+fn quoted(text: &str, may_wrap: bool) -> String {
+    let lines = may_wrap && text.contains('\n');
     let mut out = String::from(if lines { "\"\"\"\n" } else { "\"" });
     let mut chars = text.chars().peekable();
     while let Some(c) = chars.next() {
@@ -74,7 +58,8 @@ fn quoted(text: &str) -> String {
             '"' if lines && chars.peek().is_some_and(|n| *n != '"') => out.push('"'),
             '"' => out.push_str("\\\""),
             '\\' => out.push_str("\\\\"),
-            '\n' => out.push('\n'),
+            '\n' if lines => out.push('\n'),
+            '\n' => out.push_str("\\n"),
             '\t' => out.push_str("\\t"),
             c if c.is_control() => {
                 let _ = write!(out, "\\u{:04X}", c as u32);
@@ -87,9 +72,17 @@ fn quoted(text: &str) -> String {
 }
 
 impl Tree {
+    /// The value of an entry with a line of its own.
+    fn own_line(&self) -> String {
+        match self {
+            Tree::Text(t) => quoted(t, true),
+            v => v.inline(),
+        }
+    }
+
     pub(super) fn inline(&self) -> String {
         match self {
-            Tree::Text(t) => quoted(t),
+            Tree::Text(t) => quoted(t, false),
             Tree::Number(n) => number(*n),
             Tree::Integer(n) => n.to_string(),
             Tree::Flag(b) => b.to_string(),
@@ -164,7 +157,7 @@ pub(super) fn write(sections: &[Section]) -> String {
         }
         let mut below = Vec::new();
         for (name, v) in &s.entries {
-            let line = format!("{} = {}", key(name), v.inline());
+            let line = format!("{} = {}", key(name), v.own_line());
             match v {
                 Tree::Table(t) if line.len() > LINE_MAX => below.push((name, t)),
                 Tree::List(l) if line.len() > LINE_MAX => wrapped(name, l, &mut out),
@@ -182,7 +175,7 @@ pub(super) fn write(sections: &[Section]) -> String {
                         wrapped(k, l, &mut out)
                     }
                     _ => {
-                        let _ = writeln!(out, "{} = {}", key(k), v.inline());
+                        let _ = writeln!(out, "{} = {}", key(k), v.own_line());
                     }
                 }
             }
@@ -241,10 +234,10 @@ impl<'a> Lines<'a> {
 ///
 /// The second value counts the comments that stand elsewhere than at a heading.
 pub(super) fn read(text: &str) -> Result<(Vec<Section>, usize), TextError> {
-    if text.len() > TEXT_BYTES_MAX {
+    if text.len() > TEXT_MAX.get() as usize {
         return Err(TextError::new(
             0,
-            format!("the text is longer than {TEXT_BYTES_MAX} bytes"),
+            format!("the text is longer than {TEXT_MAX}"),
         ));
     }
     let lines = Lines::of(text);

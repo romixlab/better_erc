@@ -1,9 +1,10 @@
 //! Reads a library from its text form.
 
 use super::toml::{self, Section, Tree};
-use super::write::mentions;
+use super::write::{mentions, named_class};
 use super::{Cause, Read, TextError};
-use crate::circuit::{Circuit, Deriver, Library, Object, Place, Sheet};
+use crate::circuit::{Circuit, Deriver, Library, Object, Sheet};
+use crate::drawing::*;
 use crate::expr::{Expr, Syntax};
 use crate::id::{ObjectId, Ref, ScopeId};
 use crate::kinds::*;
@@ -99,6 +100,7 @@ struct Raw {
     /// Its place in the list of repeats.
     repeat: Option<usize>,
     sheet: Option<String>,
+    symbol: Option<String>,
     id: Option<ObjectId>,
     object: Object,
 }
@@ -117,6 +119,13 @@ struct Part {
     objects: Vec<Raw>,
     /// The nodes of each repeat with what they stand for.
     repeats: Vec<Vec<(String, Vec<String>)>>,
+}
+
+/// What any object can say, with names where the object has ids.
+struct Common {
+    sheet: Option<String>,
+    symbol: Option<String>,
+    id: Option<ObjectId>,
 }
 
 /// The entries of one table, taken out one by one; what is left at the end is unknown.
@@ -290,7 +299,7 @@ impl Table {
     }
 
     /// The common fields; the body's are still in the table.
-    fn common(&mut self, o: &mut Object) -> (Option<String>, Option<ObjectId>) {
+    fn common(&mut self, o: &mut Object) -> Common {
         if let Some(n) = self.string("name") {
             o.name = n;
         }
@@ -311,7 +320,11 @@ impl Table {
             }
             id.map(ObjectId)
         });
-        (sheet, id)
+        Common {
+            sheet,
+            symbol: self.string("symbol"),
+            id,
+        }
     }
 
     fn place(&mut self) -> Option<Place> {
@@ -332,6 +345,179 @@ impl Table {
             quarter_turns,
             mirrored,
         })
+    }
+
+    fn point(&mut self, name: &str) -> Option<Point> {
+        let v = self.take(name)?;
+        let p = point(&v);
+        if p.is_none() {
+            self.wrong(name, "[x, y] in whole nanometres");
+        }
+        p
+    }
+
+    fn needed_point(&mut self, name: &str) -> Point {
+        if !self.entries.iter().any(|(k, _)| k == name) {
+            self.fail(format!("needs `{name}`"));
+        }
+        self.point(name).unwrap_or_default()
+    }
+
+    /// A list of `N` points; `None` with the fault noted, or when it is not there.
+    fn points<const N: usize>(&mut self, name: &str) -> Option<[Point; N]> {
+        let v = self.take(name)?;
+        let read = path(&v).and_then(|p| p.try_into().ok());
+        if read.is_none() {
+            self.wrong(name, &format!("a list of {N} points"));
+        }
+        read
+    }
+
+    fn length(&mut self, name: &str) -> i64 {
+        match self.take(name) {
+            None => 0,
+            Some(Tree::Integer(n)) => n,
+            Some(_) => {
+                self.wrong(name, "whole nanometres");
+                0
+            }
+        }
+    }
+
+    fn word<T: Word + Default>(&mut self, name: &str) -> T {
+        let Some(t) = self.string(name) else {
+            return T::default();
+        };
+        let found = T::ALL.iter().find(|(w, _)| *w == t);
+        if found.is_none() {
+            let words: Vec<&str> = T::ALL.iter().map(|(w, _)| *w).collect();
+            self.wrong(name, &format!("one of {}", words.join(", ")));
+        }
+        found.map(|(_, v)| *v).unwrap_or_default()
+    }
+
+    fn colour(&mut self) -> Option<Colour> {
+        let t = self.string("colour")?;
+        let c = Colour::parse(&t);
+        if c.is_none() {
+            self.wrong("colour", "#rrggbb or #rrggbbaa");
+        }
+        c
+    }
+
+    fn writing(&mut self) -> Writing {
+        Writing {
+            text: self.string("text").unwrap_or_default(),
+            at: self.needed_point("at"),
+            size: self.needed_point("size"),
+            upwards: self.boolean("upwards"),
+            bold: self.boolean("bold"),
+            italic: self.boolean("italic"),
+            along: self.word("along"),
+            across: self.word("across"),
+            colour: self.colour(),
+        }
+    }
+
+    fn opt_writing(&mut self, name: &str) -> Option<Writing> {
+        let mut t = self.table(name)?;
+        let w = t.writing();
+        self.close(t);
+        Some(w)
+    }
+
+    fn pen(&mut self) -> Pen {
+        Pen {
+            width: self.length("width"),
+            dash: self.word("dash"),
+            colour: self.colour(),
+        }
+    }
+
+    fn contact(&mut self) -> Contact {
+        Contact {
+            terminal: self.string("terminal").unwrap_or_default(),
+            at: self.needed_point("at"),
+            root: self.needed_point("root"),
+            hidden: self.boolean("hidden"),
+            name: self.opt_writing("name"),
+            number: self.opt_writing("number"),
+        }
+    }
+
+    fn mark(&mut self) -> Mark {
+        let mut found: Vec<Figure> = Vec::new();
+        found.extend(self.points("rect").map(Figure::Rect));
+        found.extend(self.point("circle").map(|centre| Figure::Circle {
+            centre,
+            radius: self.length("radius"),
+        }));
+        found.extend(self.points("arc").map(Figure::Arc));
+        found.extend(self.points("curve").map(Figure::Curve));
+        if let Some(v) = self.take("path") {
+            match path(&v) {
+                Some(p) => found.push(Figure::Path(p)),
+                None => self.wrong("path", "a list of [x, y] in whole nanometres"),
+            }
+        }
+        found.extend(self.opt_writing("writing").map(Figure::Text));
+        if found.len() != 1 {
+            self.fail("needs one of rect, circle, arc, curve, path, writing");
+        }
+        let pen = match self.take("pen") {
+            None => Some(Pen::default()),
+            Some(Tree::Text(t)) if t == "none" => None,
+            Some(Tree::Table(e)) => {
+                let mut t = Table::new(self.line, format!("{}, `pen`", self.what), e);
+                let pen = t.pen();
+                self.close(t);
+                Some(pen)
+            }
+            Some(_) => {
+                self.wrong("pen", "\"none\" or a table with width, dash, colour");
+                None
+            }
+        };
+        let fill = match self.string("fill").as_deref() {
+            None => Fill::Empty,
+            Some("line") => Fill::Line,
+            Some("ground") => Fill::Ground,
+            Some(t) => Colour::parse(t).map_or_else(
+                || {
+                    self.wrong("fill", "line, ground, #rrggbb or #rrggbbaa");
+                    Fill::Empty
+                },
+                Fill::Colour,
+            ),
+        };
+        Mark {
+            figure: found.pop().unwrap_or(Figure::Path(Vec::new())),
+            pen,
+            fill,
+        }
+    }
+
+    /// A list of tables, each read by `f`.
+    fn rows<T>(&mut self, name: &str, f: impl Fn(&mut Table) -> T) -> Vec<T> {
+        let rows = match self.take(name) {
+            None => return Vec::new(),
+            Some(Tree::List(l)) => l,
+            Some(_) => {
+                self.wrong(name, "a list of tables");
+                return Vec::new();
+            }
+        };
+        let mut out = Vec::new();
+        for row in rows {
+            let Tree::Table(e) = row else {
+                self.wrong(name, "a list of tables");
+                continue;
+            };
+            let mut t = Table::new(self.line, format!("{}, `{name}`", self.what), e);
+            out.push(f(&mut t));
+            self.close(t);
+        }
+        out
     }
 
     fn scope(&mut self) -> Option<ScopeId> {
@@ -358,6 +544,13 @@ fn point(v: &Tree) -> Option<[i64; 2]> {
             [Tree::Integer(x), Tree::Integer(y)] => Some([*x, *y]),
             _ => None,
         },
+        _ => None,
+    }
+}
+
+fn path(v: &Tree) -> Option<Vec<Point>> {
+    match v {
+        Tree::List(l) => l.iter().map(point).collect(),
         _ => None,
     }
 }
@@ -451,7 +644,18 @@ impl Part {
                 if self.circuit.sheets.iter().any(|s| s.name == name) {
                     t.fail(format!("a second one named {name:?}"));
                 }
-                self.circuit.sheets.push(Sheet { id, name });
+                let mut sheet = Sheet::new(id, name);
+                sheet.paper = t.point("paper");
+                if let Some(mut block) = t.table("title_block") {
+                    for (n, v) in std::mem::take(&mut block.entries) {
+                        match v {
+                            Tree::Text(v) => sheet.title_block.push((n, v)),
+                            _ => block.wrong(&n, "a text"),
+                        }
+                    }
+                    t.close(block);
+                }
+                self.circuit.sheets.push(sheet);
                 t.done()
             }
             (["repeat"], true) => {
@@ -584,6 +788,8 @@ struct Assembly {
     circuit: Circuit,
     deriver: Deriver,
     nodes: HashMap<(Option<ObjectId>, String), ObjectId>,
+    /// The symbols that objects name, with the line that does.
+    symbols: HashMap<ObjectId, (String, usize)>,
 }
 
 impl Assembly {
@@ -592,6 +798,7 @@ impl Assembly {
             circuit,
             deriver: Deriver::default(),
             nodes: HashMap::new(),
+            symbols: HashMap::new(),
         }
     }
 
@@ -603,6 +810,14 @@ impl Assembly {
             self.nodes.insert((o.within, o.name.clone()), id);
         }
         self.circuit.objects.push(o);
+        id
+    }
+
+    fn add_raw(&mut self, raw: Raw) -> ObjectId {
+        let id = self.add(raw.object, raw.id);
+        if let Some(symbol) = raw.symbol {
+            self.symbols.insert(id, (symbol, raw.line));
+        }
         id
     }
 
@@ -642,6 +857,7 @@ impl Assembly {
                 line,
                 repeat: None,
                 sheet: None,
+                symbol: None,
                 id: None,
                 object: Object::new(Body::blank("pin").unwrap_or(Body::Repeat(Repeat {})))
                     .named(&name),
@@ -696,9 +912,9 @@ impl Assembly {
         }
         let at = self.circuit.objects.len();
         for mut raw in raw_pins {
-            raw.object.sheet = self.sheet(raw.sheet, raw.line)?;
+            raw.object.sheet = self.sheet(raw.sheet.take(), raw.line)?;
             self.resolve(&mut raw.object, raw.line)?;
-            self.add(raw.object, raw.id);
+            self.add_raw(raw);
         }
         // The pins stand before the nodes
         self.circuit.objects.rotate_left(at);
@@ -710,54 +926,72 @@ impl Assembly {
         let mut repeats = repeats.into_iter();
         for mut raw in raws {
             let o = &mut raw.object;
-            o.sheet = self.sheet(raw.sheet, raw.line)?;
+            o.sheet = self.sheet(raw.sheet.take(), raw.line)?;
             o.within = raw.repeat.and_then(|r| ids.get(r).copied());
             if matches!(o.body, Body::Repeat(_)) {
-                let id = self.add(raw.object, raw.id);
+                let line = raw.line;
+                let id = self.add_raw(raw);
                 ids.push(id);
                 for (name, stands_for) in repeats.next().unwrap_or_default() {
                     let stands_for = stands_for.into_iter().map(Ref::Name).collect();
                     let mut node = Object::new(Node { stands_for }).named(name);
-                    self.resolve(&mut node, raw.line)?;
+                    self.resolve(&mut node, line)?;
                     node.within = Some(id);
                     self.add(node, None);
                 }
                 continue;
             }
             self.resolve(o, raw.line)?;
-            self.add(raw.object, raw.id);
+            self.add_raw(raw);
         }
-        // Devices may name devices that come after them
-        let mut devices: HashMap<String, Option<ObjectId>> = HashMap::new();
-        for o in self
-            .circuit
-            .objects
-            .iter()
-            .filter(|o| o.body.class() == Class::Device as u16 && !o.name.is_empty())
-        {
-            devices
-                .entry(o.name.clone())
-                .and_modify(|d| *d = None)
-                .or_insert(Some(o.id));
+        self.later()
+    }
+
+    /// Resolves the names of what may come after the object that names it: devices, symbols and sheets.
+    fn later(&mut self) -> Res<()> {
+        let mut named: HashMap<(Class, String), Option<ObjectId>> = HashMap::new();
+        for o in &self.circuit.objects {
+            if let Some(class) = named_class(o) {
+                named
+                    .entry((class, o.name.clone()))
+                    .and_modify(|d| *d = None)
+                    .or_insert(Some(o.id));
+            }
         }
+        let find = |class: Class, n: &str| {
+            let found = named.get(&(class, n.to_owned())).copied().flatten();
+            found.or_else(|| by_id(n))
+        };
+        let sheets = &self.circuit.sheets;
         for o in &mut self.circuit.objects {
             let mut lost = None;
+            if let Some((n, line)) = self.symbols.get(&o.id) {
+                o.symbol = find(Class::Symbol, n);
+                if o.symbol.is_none() {
+                    lost = Some((*line, "symbol", n.clone()));
+                }
+            }
             o.body.refs(&mut |target, r| {
                 if let (Target::Device, Ref::Name(n)) = (target, &*r) {
-                    match devices.get(n).copied().flatten().or_else(|| by_id(n)) {
+                    match find(Class::Device, n) {
                         Some(id) => *r = Ref::Id(id),
-                        None => lost = Some(n.clone()),
+                        None => lost = Some((0, "device", n.clone())),
                     }
                 }
             });
-            if let Some(n) = lost {
+            o.body.sheets(&mut |s| {
+                if let SheetRef::Name(n) = &*s {
+                    match sheets.iter().find(|s| s.name == *n) {
+                        Some(found) => *s = SheetRef::Id(found.id),
+                        None => lost = Some((0, "sheet", n.clone())),
+                    }
+                }
+            });
+            if let Some((line, what, n)) = lost {
+                let of = format!("{} {}", o.body.word(), o.name);
                 return Err(TextError::new(
-                    0,
-                    format!(
-                        "{} {}: no single device is named {n:?}",
-                        o.body.word(),
-                        o.name
-                    ),
+                    line,
+                    format!("{}: no single {what} is named {n:?}", of.trim_end()),
                 ));
             }
         }
@@ -851,7 +1085,7 @@ fn object(word: &str, s: Section, repeat: Option<usize>) -> Res<Raw> {
     }
     let mut table = Table::new(s.line, word, entries);
     let mut o = Object::new(Repeat {});
-    let (sheet, id) = table.common(&mut o);
+    let common = table.common(&mut o);
     let mut r = Reader { table, only: false };
     body.walk(&mut r);
     r.table.done()?;
@@ -867,8 +1101,9 @@ fn object(word: &str, s: Section, repeat: Option<usize>) -> Res<Raw> {
     Ok(Raw {
         line: s.line,
         repeat,
-        sheet,
-        id,
+        sheet: common.sheet,
+        symbol: common.symbol,
+        id: common.id,
         object: o,
     })
 }
@@ -1134,9 +1369,31 @@ impl Fields for Reader {
             None => self.table.fail(format!("needs `{name}`")),
         }
     }
-    fn points(&mut self, name: &'static str, v: &mut Vec<[i64; 2]>) {
+    fn points(&mut self, name: &'static str, v: &mut Vec<Point>) {
         self.list(name, "a list of [x, y] in whole nanometres", v, |t| {
             point(&t)
         });
+    }
+    fn contacts(&mut self, name: &'static str, v: &mut Vec<Contact>) {
+        v.append(&mut self.table.rows(name, Table::contact));
+    }
+    fn marks(&mut self, name: &'static str, v: &mut Vec<Mark>) {
+        v.append(&mut self.table.rows(name, Table::mark));
+    }
+    fn writing(&mut self, name: &'static str, v: &mut Option<Writing>) {
+        if let Some(w) = self.table.opt_writing(name) {
+            *v = Some(w);
+        }
+    }
+    fn pen(&mut self, name: &'static str, v: &mut Option<Pen>) {
+        if let Some(mut t) = self.table.table(name) {
+            *v = Some(t.pen());
+            self.table.close(t);
+        }
+    }
+    fn opt_sheet(&mut self, name: &'static str, v: &mut Option<SheetRef>) {
+        if let Some(t) = self.table.string(name) {
+            *v = Some(SheetRef::Name(t));
+        }
     }
 }

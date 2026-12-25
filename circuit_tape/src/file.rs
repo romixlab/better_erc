@@ -5,6 +5,7 @@ use crate::key::Key;
 use crate::order::places;
 use crate::records::{self as r, EntryOwned};
 use crate::shown::{self, Description};
+use crate::types::{self, Conflict, Fit};
 use circuit_model::limits::OBJECTS_MAX;
 use circuit_model::{
     Body, Circuit, Class, Library, ModelError, Object, ObjectId, ScopeId, Sheet, Unread,
@@ -17,8 +18,8 @@ use ww_tape::sink::TapeSink;
 use ww_tape::*;
 use ww_version::{FullVersion, Version};
 
-/// The most bytes of a file that is opened.
-pub const FILE_BYTES_MAX: usize = 1 << 30;
+/// The largest file that is opened.
+pub const FILE_MAX: Bytes<u32> = Bytes::new(1 << 30);
 
 /// The root of the track's key: which application's tracks these are.
 const ROOT: u64 = 0x6369_7263_7569_7401;
@@ -32,7 +33,7 @@ pub enum Error {
     Tape(Box<dyn std::error::Error + Send + Sync>),
     /// The file is a tape without circuits.
     NoCircuits,
-    /// More bytes than [`FILE_BYTES_MAX`].
+    /// More bytes than [`FILE_MAX`].
     TooLong,
     /// The file has no edit of this number.
     NoEdit(i64),
@@ -42,6 +43,10 @@ pub enum Error {
     Object { name: String, cause: Mismatch },
     /// A change to something that a newer version wrote, or a copy of it into a new file.
     Newer { name: String },
+    /// The record types of the file read the same bytes as something else.
+    Types(Conflict),
+    /// A change to a file whose record types and those of this version both have something that the other has not.
+    Apart,
     /// The file is damaged, so an edit would make the loss final.
     Damaged(Vec<String>),
 }
@@ -51,7 +56,7 @@ impl fmt::Display for Error {
         match self {
             Error::Tape(e) => write!(f, "{e}"),
             Error::NoCircuits => write!(f, "the file holds no circuits"),
-            Error::TooLong => write!(f, "the file is longer than {FILE_BYTES_MAX} bytes"),
+            Error::TooLong => write!(f, "the file is longer than {FILE_MAX}"),
             Error::NoEdit(n) => write!(f, "the file has no edit {n}"),
             Error::Model(e) => write!(f, "{e}"),
             Error::Object { name, cause } => write!(f, "{name}: {cause}"),
@@ -59,6 +64,12 @@ impl fmt::Display for Error {
                 f,
                 "{name} was written by a newer version, and not all of it is known here: it can stay as it is or be \
                  removed, but not changed or copied"
+            ),
+            Error::Types(e) => write!(f, "the file is of another line of versions: {e}"),
+            Error::Apart => write!(
+                f,
+                "the file was written by a version with other kinds or fields, and lacks some of this one: it can be \
+                 read, but not changed"
             ),
             Error::Damaged(losses) => {
                 write!(
@@ -76,6 +87,7 @@ impl std::error::Error for Error {
         match self {
             Error::Tape(e) => Some(&**e),
             Error::Model(e) => Some(e),
+            Error::Types(e) => Some(e),
             _ => None,
         }
     }
@@ -117,8 +129,7 @@ struct Contents {
     opened: Opened,
     held: BTreeMap<Key, Held>,
     definitions: Vec<Vec<u8>>,
-    /// The records' types are of a newer version than these.
-    newer: bool,
+    fit: Fit,
 }
 
 fn track_id() -> (TrackKey, ClockKey) {
@@ -140,13 +151,24 @@ fn version() -> Version<'static> {
     Version::new(part(0), part(1), part(2))
 }
 
-fn spec(clock: ClockNum) -> TrackSpec<'static> {
+/// Record types, as a file names and describes them.
+struct Types<'a> {
+    hash: [u8; 8],
+    bundle: &'a [u8],
+}
+
+const OURS: Types<'static> = Types {
+    hash: r::SOURCE_API_HASH,
+    bundle: r::SOURCE_BUNDLE,
+};
+
+fn spec<'a>(clock: ClockNum, types: &'a Types<'_>) -> TrackSpec<'a> {
     TrackSpec {
         key: track_id().0,
         clock,
         dimensions: RefVec::Slice { slice: &[] },
         items: Items::ShrinkWrap(TypeRef {
-            bundle: RefVec::new_bytes(&r::SOURCE_API_HASH),
+            bundle: RefVec::new_bytes(&types.hash),
             krate: FullVersion::new(env!("CARGO_PKG_NAME"), version()),
             path: ENTRY,
             wire: r::SOURCE_WIRE,
@@ -160,17 +182,17 @@ fn spec(clock: ClockNum) -> TrackSpec<'static> {
     }
 }
 
-/// Holds the clock, the type description and the track of this version in `definitions`.
-fn define(definitions: &mut Definitions) -> Result<TrackNum, Error> {
+/// Holds the clock, the type description and the track in `definitions`.
+fn define(definitions: &mut Definitions, types: &Types<'_>) -> Result<TrackNum, Error> {
     let bundle = Describe::Bundle {
-        hash: RefVec::new_bytes(&r::SOURCE_API_HASH),
-        bytes: RefVec::new_bytes(r::SOURCE_BUNDLE),
+        hash: RefVec::new_bytes(&types.hash),
+        bytes: RefVec::new_bytes(types.bundle),
     };
     definitions.define_all(&[bundle]).map_err(tape)?;
     let clock = definitions
         .define_clock(ClockSpec::order(track_id().1, "edit"))
         .map_err(tape)?;
-    definitions.define_track(spec(clock)).map_err(tape)
+    definitions.define_track(spec(clock, types)).map_err(tape)
 }
 
 fn options() -> ChainOptions {
@@ -199,11 +221,16 @@ pub fn create(library: &Library) -> Result<Vec<u8>, Error> {
     }
     library.check()?;
     let wanted = wanted(library, &BTreeMap::new())?;
+    begin(&OURS, &wanted)
+}
+
+/// Writes the records of a new file, which `types` describes.
+fn begin(types: &Types<'_>, records: &[Change]) -> Result<Vec<u8>, Error> {
     let mut definitions = Definitions::new();
-    let track = define(&mut definitions)?;
+    let track = define(&mut definitions, types)?;
     let store = MemPieces::<u64>::new();
     let chain = PieceChain::create_on(store.clone(), OWNER, 0, &[], options()).map_err(tape)?;
-    finish(chain, &store, &definitions, track, 0, &wanted)
+    finish(chain, &store, &definitions, track, 0, records)
 }
 
 type Change = (Key, Option<Vec<u8>>);
@@ -281,15 +308,13 @@ fn wanted(library: &Library, held: &BTreeMap<Key, Held>) -> Result<Vec<Change>, 
                 .collect::<Vec<_>>(),
         );
         for (s, order) in c.sheets.iter().zip(orders) {
-            let entry = EntryOwned::Sheet(r::SheetOwned {
-                circuit: c.id.0,
-                name: s.name.clone(),
-                order,
-            });
-            out.push((
-                sheet_key(s),
-                Some(encode(&entry, || format!("sheet {}", s.name))?),
-            ));
+            let name = || format!("sheet {}", s.name);
+            let record = convert::pack_sheet(s, c.id, order).map_err(|cause| Error::Object {
+                name: name(),
+                cause,
+            })?;
+            let entry = EntryOwned::Sheet(record);
+            out.push((sheet_key(s), Some(encode(&entry, name)?)));
         }
 
         let key = |o: &Object| Key::new(o.sheet.unwrap_or(c.id), o.body.class(), o.id);
@@ -379,6 +404,10 @@ pub fn update(bytes: &[u8], library: &Library) -> Result<Vec<u8>, Error> {
         });
     }
 
+    if matches!(now.fit, Fit::Apart | Fit::Unstated) {
+        return Err(Error::Apart);
+    }
+
     let store = MemPieces::<u64>::new();
     let mut sink = store.create_whole(&0).map_err(tape)?;
     sink.write_all(bytes).map_err(tape)?;
@@ -386,17 +415,17 @@ pub fn update(bytes: &[u8], library: &Library) -> Result<Vec<u8>, Error> {
     let (chain, resumed) =
         PieceChain::resume_on(store.clone(), OWNER, 0, options()).map_err(tape)?;
     let mut definitions = Definitions::with_numbers(resumed.numbers);
-    let track = if now.newer {
-        // The file keeps the newest description: records of this version read with it, not the other way round
+    let track = if now.fit == Fit::All {
+        // The file keeps the fuller description: records of this version read with it, not the other way round
         definitions
             .take_items(now.definitions.iter().map(Vec::as_slice))
             .map_err(tape)?;
         let number = definitions
             .numbers()
-            .track(spec(ClockNum::new(1)).id(), [0; 32]);
+            .track(spec(ClockNum::new(1), &OURS).id(), [0; 32]);
         number.ok_or(Error::NoCircuits)?
     } else {
-        define(&mut definitions)?
+        define(&mut definitions, &OURS)?
     };
     finish(
         chain,
@@ -435,7 +464,7 @@ struct Facts {
     track: TrackNum,
     definitions: Vec<Vec<u8>>,
     description: Option<Description>,
-    newer: bool,
+    fit: Fit,
 }
 
 fn facts(track: Option<TrackNum>, items: Vec<Vec<u8>>) -> Result<Facts, Error> {
@@ -462,24 +491,32 @@ fn facts(track: Option<TrackNum>, items: Vec<Vec<u8>>) -> Result<Facts, Error> {
                 }
                 _ => None,
             });
-    let ours = version();
-    let theirs = &ty.krate.version;
-    let newer = (theirs.major, theirs.minor, theirs.patch) > (ours.major, ours.minor, ours.patch);
+    let fit = match &description {
+        _ if hash == r::SOURCE_API_HASH => Fit::Same,
+        None => Fit::Unstated,
+        Some(theirs) => {
+            let ours = types::ours().and_then(|b| types::find(&b, ENTRY).map(|e| (b, e)));
+            let (bundle, entry) =
+                ours.expect("the test `ours_reads` reads the types of this version");
+            types::compare((&bundle, &entry), (&theirs.bundle, &theirs.entry))
+                .map_err(Error::Types)?
+        }
+    };
     Ok(Facts {
         track,
         description,
-        newer,
+        fit,
         definitions: items,
     })
 }
 
 fn read(bytes: &[u8], edit: Option<i64>) -> Result<Contents, Error> {
-    if bytes.len() > FILE_BYTES_MAX {
+    if bytes.len() > FILE_MAX.get() as usize {
         return Err(Error::TooLong);
     }
     let checked = OpenOptions {
         check_payloads: PayloadCheck::Always,
-        state_read_max: Bytes::new(4 * FILE_BYTES_MAX as u64),
+        state_read_max: Bytes::new(4 * FILE_MAX.get() as u64),
         ..OpenOptions::default()
     };
     let reader = TapeReader::open_with(bytes, checked).map_err(tape)?;
@@ -499,7 +536,7 @@ fn read(bytes: &[u8], edit: Option<i64>) -> Result<Contents, Error> {
     }
 
     let definitions = reader.definitions_at(last, u64::MAX).map_err(tape)?;
-    let number = definitions.track_number(spec(ClockNum::new(1)).id(), [0; 32]);
+    let number = definitions.track_number(spec(ClockNum::new(1), &OURS).id(), [0; 32]);
     let facts = facts(number, definitions.items())?;
     // Every edit is one group, so an edit ends where the first record of a later one starts
     let of_track =
@@ -544,9 +581,12 @@ fn read(bytes: &[u8], edit: Option<i64>) -> Result<Contents, Error> {
     }
     let mut b = Assembly {
         description: facts.description,
-        newer: facts.newer,
+        fit: facts.fit,
         losses,
-        notes: Vec::new(),
+        notes: match facts.fit {
+            Fit::Apart | Fit::Unstated => vec![format!("{}", Error::Apart)],
+            _ => Vec::new(),
+        },
         held: BTreeMap::new(),
         circuits: Vec::new(),
         sheets: Vec::new(),
@@ -567,14 +607,14 @@ fn read(bytes: &[u8], edit: Option<i64>) -> Result<Contents, Error> {
         opened,
         held,
         definitions: facts.definitions,
-        newer: facts.newer,
+        fit: facts.fit,
     })
 }
 
 /// Puts the records of a file together to circuits.
 struct Assembly {
     description: Option<Description>,
-    newer: bool,
+    fit: Fit,
     losses: Vec<String>,
     notes: Vec<String>,
     held: BTreeMap<Key, Held>,
@@ -611,12 +651,15 @@ impl Assembly {
             }
             (Ok(EntryOwned::Sheet(s)), Ok(id)) if key.class == Class::Sheet as u16 => {
                 guarded = self.unread(value, &EntryOwned::Sheet(s.clone())).is_some();
-                self.sheets
-                    .push((s.order, ScopeId(s.circuit), Sheet { id, name: s.name }));
-                Some(s.order)
+                let (order, circuit) = (s.order, ScopeId(s.circuit));
+                match convert::unpack_sheet(id, s) {
+                    Ok(sheet) => self.sheets.push((order, circuit, sheet)),
+                    Err(cause) => self.losses.push(format!("sheet {id} holds {cause}")),
+                }
+                Some(order)
             }
             (Ok(EntryOwned::Object(o)), _) => self.object(&key, value, o),
-            (Ok(EntryOwned::Unknown(_)), _) if self.newer => {
+            (Ok(EntryOwned::Unknown(_)), _) if self.fit.can_hide() => {
                 self.notes.push(format!(
                     "record {} is of a kind only a newer version knows",
                     key.id
@@ -647,7 +690,7 @@ impl Assembly {
 
     /// What the types here miss of a record: the whole as its writer named it.
     fn unread(&self, value: &[u8], known: &EntryOwned) -> Option<serde_json::Value> {
-        if !self.newer {
+        if !self.fit.can_hide() {
             return None;
         }
         let show = |record: &[u8]| self.description.as_ref().and_then(|d| d.show(record));
@@ -762,3 +805,6 @@ impl Assembly {
         (self.held, opened)
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -1,6 +1,7 @@
 //! From files to logical lines: comments, continuations and includes.
 
 use crate::limits::*;
+use exact_units::Bytes;
 use std::fmt;
 use std::rc::Rc;
 
@@ -53,7 +54,7 @@ impl std::error::Error for Error {
 }
 
 /// Reads a file below the caller's folder: its path with `/`, and the most bytes to give.
-pub(crate) type ReadFile<'a> = &'a dyn Fn(&str, usize) -> Result<Vec<u8>, String>;
+pub(crate) type ReadFile<'a> = &'a dyn Fn(&str, Bytes<u32>) -> Result<Vec<u8>, String>;
 
 /// Where a line starts.
 #[derive(Clone, Debug)]
@@ -171,13 +172,13 @@ impl<'a> Reader<'a> {
             file: path.to_owned(),
             reason,
         };
-        let bytes = (self.read)(path, FILE_BYTES_MAX).map_err(file)?;
+        let bytes = (self.read)(path, FILE_MAX).map_err(file)?;
         self.bytes += bytes.len();
         self.files += 1;
-        if bytes.len() > FILE_BYTES_MAX || self.bytes > TOTAL_BYTES_MAX {
+        if bytes.len() > FILE_MAX.get() as usize || self.bytes > TOTAL_MAX.get() as usize {
             return Err(Error::Limit(format!(
                 "{path}: more than {} MB to read",
-                TOTAL_BYTES_MAX >> 20
+                TOTAL_MAX.get() >> 20
             )));
         }
         if self.files > INCLUDES_MAX + 1 {
@@ -198,9 +199,7 @@ impl<'a> Reader<'a> {
                         inside = true;
                     } else if section.is_none() {
                         // A section of a file that is read whole, or an include without a section
-                        if (self.read)(&below(path, name).unwrap_or_default(), FILE_BYTES_MAX)
-                            .is_ok()
-                        {
+                        if (self.read)(&below(path, name).unwrap_or_default(), FILE_MAX).is_ok() {
                             self.include(path, &line, name, None, depth)?;
                         }
                     }
@@ -282,11 +281,11 @@ impl<'a> Reader<'a> {
                     Some(l) => {
                         l.text.push(' ');
                         l.text.push_str(more);
-                        if l.text.len() > LINE_BYTES_MAX {
+                        if l.text.len() > LINE_MAX.get() as usize {
                             let what = format!(
                                 "{path}:{}: a line of more than {} MB",
                                 l.place.line,
-                                LINE_BYTES_MAX >> 20
+                                LINE_MAX.get() >> 20
                             );
                             return Err(Error::Limit(what));
                         }

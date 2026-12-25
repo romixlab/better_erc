@@ -617,6 +617,7 @@ dependencies = [
  "clap",
  "clap_complete",
  "erc_fake_mx3",
+ "exact_units",
  "indicatif",
  "serde_json",
 ]
@@ -1035,6 +1036,7 @@ version = "0.27.0"
 dependencies = [
  "circuit_model",
  "circuit_spice",
+ "circuit_tape",
  "erc_analysis",
  "erc_kicad",
  "erc_model",
@@ -1053,11 +1055,12 @@ name = "circuit_spice"
 version = "0.27.0"
 dependencies = [
  "circuit_model",
+ "exact_units",
 ]
 
 [[package]]
 name = "circuit_tape"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "circuit_model",
  "exact_units",

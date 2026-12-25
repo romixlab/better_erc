@@ -263,6 +263,8 @@ macro_rules! words {
     )*};
 }
 
+pub(crate) use words;
+
 words! {
     /// Which way a pin carries a signal, as its symbol says.
     Direction {
@@ -271,7 +273,7 @@ words! {
         OpenEmitter = "open_emitter", Free = "free", NoConnect = "no_connect",
     }
     /// How far a label reaches.
-    LabelStyle { Local = "local", Global = "global", Sheet = "sheet" }
+    LabelStyle { Local = "local", Global = "global", Sheet = "sheet", Directive = "directive" }
     BjtPolarity { Npn = "npn", Pnp = "pnp" }
     /// The channel of a field-effect transistor.
     Channel { N = "n", P = "p" }
