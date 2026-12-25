@@ -1,6 +1,6 @@
 ---
 name: berc-board-tools
-description: Use when asking where a net goes or what a part is connected to with `berc net` and `berc part`, working out circuit figures with `berc calc` (dividers, filters, converters, losses), reviewing KiCad changes in git with `berc textconv`, comparing two designs with `berc diff`, finding what a hand probe reaches with `berc probe-access`, listing parts and pins as JSON with `berc parts list`, or reading a SPICE netlist or a schematic as one circuit with `berc circuit`.
+description: Use when asking where a net goes or what a part is connected to with `berc net` and `berc part`, working out circuit figures with `berc calc` (dividers, filters, converters, losses), reviewing KiCad changes in git with `berc textconv`, comparing two designs with `berc diff`, finding what a hand probe reaches with `berc probe-access`, seeing a whole design as blocks with the harnesses between them with `berc blocks`, listing parts and pins as JSON with `berc parts list`, or reading a SPICE netlist or a schematic as one circuit with `berc circuit`.
 ---
 # Ask berc about a board
 
@@ -13,6 +13,40 @@ These commands read a design and answer a question. None of them changes a desig
 - Ask `berc net` and `berc part` before tracing a connection through a `.kicad_sch` by hand.
 - For many parts use one `berc parts list --format json`, not `berc part` in a loop.
 - Every figure of `berc calc` names its sources. Quote a figure with its tolerance, and pass on "unknown" as it is.
+
+## The whole design as blocks
+
+Start here on a design you do not know: it says what the parts of a board are and what runs between them.
+
+<!-- berc:from command blocks -->
+
+The whole design as blocks with the harnesses between them, linked boards included.
+
+Sheets, functions (an IC or connector with the parts that serve it) or parts are the blocks. The nets between two blocks are one harness: an interface, a bus, or so many signals. Parts that no block takes are listed with the reason. The Blocks page of the app shows the same diagram. No check runs on it.
+
+```sh
+berc blocks [OPTIONS] [PROJECT]
+```
+
+- `[PROJECT]`: The design: a directory with one design in it, or a design file; default `.`
+- `--level <LEVEL>`: What a block stands for (`sheets`, `functions`, `parts`); default `sheets`
+- `--open <BLOCK>`: Open this block into what it holds, by its title or its id in the JSON; repeatable, an outer block first
+- `--variant <V>`: The variant whose fitted parts count
+- `--supplies`: Show supplies as lines between blocks too, not only with each block; JSON always has them
+- `--format <FORMAT>`: How to show it (`text`, `json`); default `text`
+
+A harness is the nets that travel together between two blocks: an interface, a bus by name, or the other signals. Supplies are listed with each block. The project file (berc.toml) can name blocks of its own in [blocks].
+
+Exit codes: 0 shown, 2 usage or read error, or a block the diagram does not have.
+
+```sh
+berc blocks hw/board
+berc blocks hw/board --level functions
+berc blocks hw/board --open MCU --open Power
+berc blocks --format json | jq '.harnesses[] | {name, a, b}'
+```
+
+<!-- berc:from-end -->
 
 ## Where a net goes
 

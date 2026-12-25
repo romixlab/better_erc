@@ -416,10 +416,9 @@ fn linked(boards: &Boards<'_>, reduced: &Reduced<'_>, link: &BoardLink, bundles:
     let is_turned = host > far;
     let lines = by_nets.into_iter().filter_map(|((on_host, on_far), at)| {
         let joined = circuit.net(link.a.0, on_host)?;
-        let ends = at.map(|pins| {
-            let mut end = End::default();
-            end.pins = pins;
-            end
+        let ends = at.map(|pins| End {
+            pins,
+            ..End::default()
         });
         let mut line = HarnessLine {
             net: net_named(boards, link.a.0, on_host),

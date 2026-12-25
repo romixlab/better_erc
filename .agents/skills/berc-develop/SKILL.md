@@ -64,6 +64,7 @@ The core is a chain of crates, each building on the one before: the model, the r
 | `erc_calc` | the [calculations](https://berc.vhrd.tech/calculations/): one file per calculation, each gives the figures of the circuits it finds |
 | `erc_parts` | the [parts snapshot](https://berc.vhrd.tech/parts/) the checks read, and the part sources a refresh asks; the [part database](https://berc.vhrd.tech/part-database/) |
 | `erc_step` | the STEP reader behind the 3D model checks of [footprint review](https://berc.vhrd.tech/footprint-review/) |
+| `erc_diagram` | the block diagram as a picture, for the Blocks page of the app |
 | `erc_levels` | the [signal-level database](https://berc.vhrd.tech/signal-levels/) |
 | `better_erc` | the library: all of the above, plus diff, footprint review, probe access and field placement |
 | `berc` | the command line tool |

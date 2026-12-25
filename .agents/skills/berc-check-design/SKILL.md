@@ -278,6 +278,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 |---|---|
 | `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
 | `[states]` | the [states of the product](https://berc.vhrd.tech/project-file/#states-of-the-product), such as sleep or without the display board, that the checks run in |
+| `[blocks]` | the [blocks of the block diagram](https://berc.vhrd.tech/project-file/#name-the-blocks-of-the-diagram) |
 | `[intent]` | what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
 | `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
 | `[derating]` | how far below its rating a part must work |
