@@ -188,6 +188,13 @@ impl Phrase {
     }
 }
 
+/// What a converter makes of an input
+struct Way {
+    kind: ConverterKind,
+    from: Option<String>,
+    to: Vec<String>,
+}
+
 /// A part with all that is known of it
 #[derive(Clone, Copy)]
 pub(super) struct Known<'b, 's> {
@@ -238,27 +245,23 @@ impl<'b, 's> Known<'b, 's> {
 
     /// What kind of block is made around it
     pub fn kind(&self) -> BlockKind {
-        let analyses = &self.circuit.analyses;
-        match self.class {
-            PartClass::Mcu | PartClass::Soc | PartClass::Fpga => BlockKind::Mcu,
-            PartClass::Regulator { .. } | PartClass::LoadSwitch | PartClass::Battery => {
-                BlockKind::Supply
-            }
-            PartClass::Connector { .. } | PartClass::Mated => BlockKind::Connector,
-            PartClass::Transceiver { .. } | PartClass::Translator { .. } | PartClass::Isolator => {
-                BlockKind::Interface
-            }
-            PartClass::Memory { .. } => BlockKind::Memory,
-            PartClass::Thermistor { .. } => BlockKind::Sensor,
-            PartClass::Fuse { .. }
-            | PartClass::Diode {
-                kind: Some(DiodeKind::Tvs { .. }),
-            } => BlockKind::Protection,
-            _ if analyses.power_tree.of_part(self.id).next().is_some() => BlockKind::Supply,
-            class if class.is_ic() && self.sensor().is_some() => BlockKind::Sensor,
-            class if class.is_ic() && self.protects() => BlockKind::Protection,
-            PartClass::Ic if self.turns_an_interface() => BlockKind::Interface,
-            _ => BlockKind::Other,
+        if let Some(kind) = kind_of_class(self.class) {
+            return kind;
+        }
+        if self.converters().next().is_some() {
+            return BlockKind::Supply;
+        }
+        if !self.class.is_ic() {
+            return BlockKind::Other;
+        }
+        if self.sensor().is_some() {
+            BlockKind::Sensor
+        } else if self.protects() {
+            BlockKind::Protection
+        } else if self.class == PartClass::Ic && self.turns_an_interface() {
+            BlockKind::Interface
+        } else {
+            BlockKind::Other
         }
     }
 
@@ -306,9 +309,8 @@ impl<'b, 's> Known<'b, 's> {
         if let Some(converter) = self.converter() {
             return Some(converter);
         }
-        let plain = |one: &str, many: &str| Some(Phrase::new(one, many));
         match self.class {
-            PartClass::Mcu | PartClass::Soc | PartClass::Fpga => Some(self.controller()),
+            class if class.is_programmable() => Some(self.controller()),
             PartClass::Connector { .. } | PartClass::Mated => {
                 Some(connector::Plug::of(self).phrase())
             }
@@ -316,34 +318,13 @@ impl<'b, 's> Known<'b, 's> {
             PartClass::Transceiver { kind } => Some(transceiver(kind)),
             PartClass::Translator { class } => Some(self.translator(class)),
             PartClass::Isolator => Some(self.isolator()),
-            PartClass::Regulator { .. } => plain("regulator", "regulators"),
-            PartClass::LoadSwitch => plain("load switch", "load switches"),
             PartClass::Battery => Some(self.battery()),
             PartClass::Switch { .. } => Some(self.switch()),
-            PartClass::Opamp => plain("op-amp", "op-amps"),
-            PartClass::Comparator => plain("comparator", "comparators"),
-            PartClass::Oscillator => plain("oscillator", "oscillators"),
-            PartClass::Thermistor { .. } => {
-                let name = self.class.describe();
-                Some(Phrase::new(name.clone(), format!("{name}s")))
-            }
-            PartClass::Fuse { .. } => plain("fuse", "fuses"),
-            PartClass::Relay => plain("relay", "relays"),
-            PartClass::SolidStateRelay => plain("solid-state relay", "solid-state relays"),
-            PartClass::Motor => plain("motor", "motors"),
-            PartClass::Solenoid => plain("solenoid", "solenoids"),
-            PartClass::Transformer => plain("transformer", "transformers"),
-            PartClass::Diode {
-                kind: Some(DiodeKind::Tvs { .. }),
-            } => plain("TVS diode", "TVS diodes"),
-            PartClass::Diode {
-                kind: Some(DiodeKind::Led),
-            } => plain("LED", "LEDs"),
             PartClass::Ic
             | PartClass::AnalogSwitch
             | PartClass::Logic { .. }
             | PartClass::Unknown => self.other(),
-            _ => None,
+            class => named_by_class(class),
         }
     }
 
@@ -598,44 +579,50 @@ impl<'b, 's> Known<'b, 's> {
 
     /// `buck 12 V to 5 V`, `load switch 5 V to +5V_USB`, `buck 12 V to 5 V and 3.3 V`
     fn converter(&self) -> Option<Phrase> {
-        let mut ways: Vec<(ConverterKind, Option<String>, Vec<String>)> = Vec::new();
+        let ways = self.ways();
+        let (one, many) = self.converter_name(ways.first()?.kind);
+        let mut tail = String::new();
+        for way in &ways {
+            if !tail.is_empty() {
+                tail.push_str(", ");
+                tail.push_str(self.converter_name(way.kind).0);
+            }
+            if let Some(from) = &way.from {
+                let word = if way.to.is_empty() { " from " } else { " " };
+                tail.push_str(word);
+                tail.push_str(from);
+            }
+            if !way.to.is_empty() {
+                tail.push_str(" to ");
+                tail.push_str(&and_list(&way.to));
+            }
+        }
+        Some(Phrase::new(one, many).with(&tail))
+    }
+
+    /// The converters of the part, those of one kind and input together
+    fn ways(&self) -> Vec<Way> {
+        let mut ways: Vec<Way> = Vec::new();
         for converter in self.converters() {
+            let kind = converter.kind;
             let from = self.input(converter);
-            let to = converter.output.and_then(|net| match converter.kind {
+            let to = converter.output.and_then(|net| match kind {
                 // Its voltage is that of the input or of the battery: only the name says more
                 ConverterKind::LoadSwitch | ConverterKind::Charger => {
                     self.name(net).or_else(|| self.rail(net))
                 }
                 _ => self.rail(net),
             });
-            let same = ways
-                .iter()
-                .position(|w| w.0 == converter.kind && w.1 == from);
-            match same {
-                Some(at) => {
-                    let outputs = &mut ways[at].2;
-                    outputs.extend(to.filter(|t| !outputs.contains(t)));
-                }
-                None => ways.push((converter.kind, from, to.into_iter().collect())),
-            }
-        }
-        let first = ways.first()?.0;
-        let (one, many) = self.converter_name(first);
-        let mut tail = String::new();
-        for (kind, from, outputs) in &ways {
-            if !tail.is_empty() {
-                tail.push_str(", ");
-                tail.push_str(self.converter_name(*kind).0);
-            }
-            let to = and_list(outputs);
-            tail.push_str(&match (from, outputs.is_empty()) {
-                (Some(from), false) => format!(" {from} to {to}"),
-                (Some(from), true) => format!(" from {from}"),
-                (None, false) => format!(" to {to}"),
-                (None, true) => String::new(),
+            let same = ways.iter().position(|w| w.kind == kind && w.from == from);
+            let at = same.unwrap_or_else(|| {
+                let to = Vec::new();
+                ways.push(Way { kind, from, to });
+                ways.len() - 1
             });
+            let outputs = &mut ways[at].to;
+            outputs.extend(to.filter(|t| !outputs.contains(t)));
         }
-        Some(Phrase::new(one, many).with(&tail))
+        ways
     }
 
     fn converter_name(&self, kind: ConverterKind) -> (&'static str, &'static str) {
@@ -683,6 +670,55 @@ impl<'b, 's> Known<'b, 's> {
         let amps = entry.data.figures.get("iout_max")?.max?;
         Some(format_si(amps, Unit::Ampere))
     }
+}
+
+/// The kind of block the class of a part decides alone
+fn kind_of_class(class: PartClass) -> Option<BlockKind> {
+    Some(match class {
+        PartClass::Mcu | PartClass::Soc | PartClass::Fpga => BlockKind::Mcu,
+        PartClass::Regulator { .. } | PartClass::LoadSwitch | PartClass::Battery => {
+            BlockKind::Supply
+        }
+        PartClass::Connector { .. } | PartClass::Mated => BlockKind::Connector,
+        PartClass::Transceiver { .. } | PartClass::Translator { .. } | PartClass::Isolator => {
+            BlockKind::Interface
+        }
+        PartClass::Memory { .. } => BlockKind::Memory,
+        PartClass::Thermistor { .. } => BlockKind::Sensor,
+        PartClass::Fuse { .. }
+        | PartClass::Diode {
+            kind: Some(DiodeKind::Tvs { .. }),
+        } => BlockKind::Protection,
+        _ => return None,
+    })
+}
+
+/// What a part of which only the class is known is called; `None` for a passive
+fn named_by_class(class: PartClass) -> Option<Phrase> {
+    let (one, many) = match class {
+        PartClass::Regulator { .. } => ("regulator", "regulators"),
+        PartClass::LoadSwitch => ("load switch", "load switches"),
+        PartClass::Opamp => ("op-amp", "op-amps"),
+        PartClass::Comparator => ("comparator", "comparators"),
+        PartClass::Oscillator => ("oscillator", "oscillators"),
+        PartClass::Fuse { .. } => ("fuse", "fuses"),
+        PartClass::Relay => ("relay", "relays"),
+        PartClass::SolidStateRelay => ("solid-state relay", "solid-state relays"),
+        PartClass::Motor => ("motor", "motors"),
+        PartClass::Solenoid => ("solenoid", "solenoids"),
+        PartClass::Transformer => ("transformer", "transformers"),
+        PartClass::Thermistor { .. } => {
+            let name = class.describe();
+            return Some(Phrase::new(name.clone(), format!("{name}s")));
+        }
+        PartClass::Diode { kind: Some(kind) } => match kind {
+            DiodeKind::Tvs { .. } => ("TVS diode", "TVS diodes"),
+            DiodeKind::Led => ("LED", "LEDs"),
+            _ => return None,
+        },
+        _ => return None,
+    };
+    Some(Phrase::new(one, many))
 }
 
 fn volts(value: f64) -> String {

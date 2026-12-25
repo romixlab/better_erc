@@ -6,6 +6,7 @@ use std::path::Path;
 
 /// A design of four sheets, a bus between them
 const SHEETS: &str = "wire-16_bus_members/wire-16_bus_members";
+const REGULATORS: &str = "rate-6_regulator_current";
 const LINKED: &str = "i2c-1_pull_ups_on_linked_board/i2c-1_pull_ups_on_linked_board";
 
 fn design(name: &str) -> String {
@@ -22,11 +23,59 @@ fn shown(args: &[&str]) -> String {
 }
 
 #[test]
-fn the_sheets_are_listed_with_their_harnesses() {
+fn the_sheets_are_listed_with_what_they_are_connected_to() {
     let text = shown(&["blocks", &design(SHEETS)]);
-    for part in ["Blocks", "MCU", "Memory", "Latch", "Sensor", "Harnesses"] {
+    for part in ["MCU", "Memory", "Latch", "Sensor"] {
         assert!(text.contains(part), "{part} in:\n{text}");
     }
+    let mut lines = text.lines().map(str::trim);
+    let at = lines.find(|line| line.starts_with("Memory"));
+    assert!(at.is_some(), "{text}");
+    let about = lines.next().unwrap();
+    assert!(about.contains("to ") && about.contains("MCU ("), "{text}");
+    assert!(!text.contains("Harnesses"), "{text}");
+}
+
+#[test]
+fn the_harnesses_are_listed_with_their_nets_when_asked() {
+    let text = shown(&["blocks", &design(SHEETS), "--harnesses"]);
+    let (_, harnesses) = text.split_once("Harnesses\n").unwrap();
+    assert!(
+        harnesses
+            .lines()
+            .any(|l| l.contains("MCU") && l.contains("Memory")),
+        "{text}"
+    );
+}
+
+#[test]
+fn blocks_stand_under_their_kind_with_their_line() {
+    let text = shown(&["blocks", &design(REGULATORS), "--level", "functions"]);
+    let (_, supplies) = text.split_once("Supplies (").unwrap();
+    let supplies = supplies.split("\n\n").next().unwrap();
+    assert!(supplies.contains("LDO 5 V to 3.3 V, 300 mA"), "{text}");
+    assert!(supplies.contains("takes +5V"), "{text}");
+    let at = |heading: &str| text.find(heading).unwrap();
+    assert!(at("Supplies (") < at("Connectors ("), "{text}");
+}
+
+#[test]
+fn an_opened_sheet_has_its_blocks_below_it() {
+    let text = shown(&["blocks", &design(SHEETS), "--open", "MCU"]);
+    let mut lines = text.lines().skip_while(|l| !l.starts_with("  MCU"));
+    assert!(lines.next().is_some(), "{text}");
+    let inner = lines.find(|l| l.starts_with("    ") && !l.starts_with("      "));
+    assert!(inner.is_some(), "{text}");
+}
+
+#[test]
+fn a_linked_board_has_a_part_of_its_own() {
+    let text = shown(&["blocks", &design(LINKED), "--level", "functions"]);
+    let boards = text
+        .lines()
+        .filter(|l| *l == "sensor" || l.starts_with("i2c-1"));
+    assert_eq!(boards.count(), 2, "{text}");
+    assert!(text.contains("To sensor"), "{text}");
 }
 
 #[test]

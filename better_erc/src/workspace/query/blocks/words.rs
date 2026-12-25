@@ -45,7 +45,7 @@ pub(super) fn block(
         What::Own(_) => None,
     };
     let def = match draft.what {
-        What::Own(name) => Some(own.blocks[name].def),
+        What::Own(name) => Some(own.blocks[&name].def),
         _ => None,
     };
     let said_kind = def.and_then(|d| d.kind);
@@ -69,7 +69,7 @@ pub(super) fn block(
         title: title(boards, draft),
         text: said_text.or(text),
         own_name: match draft.what {
-            What::Own(name) => Some(name.to_owned()),
+            What::Own(name) => Some(name.to_string()),
             _ => None,
         },
         is_open: draft.is_open,
@@ -86,7 +86,7 @@ pub(super) fn block(
 fn title(boards: &Boards<'_>, draft: &Draft<'_>) -> String {
     let b = boards.board(draft.board);
     match draft.what {
-        What::Own(name) => name.to_owned(),
+        What::Own(name) => name.to_string(),
         What::Sheet(sheet) => b.sheet(sheet).name.clone(),
         What::Root(_) => b.name.clone(),
         What::Function((board, part)) | What::Part((board, part)) => {
@@ -110,7 +110,7 @@ struct Held<'b, 's> {
 /// How much a part says of what its sheet is for
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Tier {
-    /// A switch, an LED, a fuse: named only where nothing else is
+    /// A switch, an LED, a fuse, an ESD array: named only where nothing else is
     Discrete,
     Connector,
     Ic,
@@ -128,6 +128,8 @@ impl<'b, 's> Held<'b, 's> {
         let pins = known.part().pins.len();
         let tier = match class {
             _ if class.is_programmable() => Tier::Controller,
+            // The connector or the supply it protects is what the sheet is
+            _ if known.kind() == BlockKind::Protection => Tier::Discrete,
             PartClass::Battery => Tier::Ic,
             PartClass::Unknown if pins >= UNKNOWN_PINS_MIN => Tier::Ic,
             _ if class.is_ic() => Tier::Ic,
