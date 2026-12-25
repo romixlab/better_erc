@@ -81,10 +81,18 @@ impl Picture<'_> {
 
     fn sheet_text(&mut self, text: &Text, colour: Option<Colour>, turn: f64) {
         let ink = self.inks.own(colour, self.inks.worksheet);
-        let Some(item) = Words::from(text).set(&mut self.typesetter, ink) else {
+        // Narrower or wider than its height asks for: set as wide as usual, then drawn into its box
+        let (height, width) = (text.size.0 as f64, text.size.1 as f64);
+        let is_stretched = height > 0.0 && width > 0.0 && height != width;
+        let stretch = if is_stretched { width / height } else { 1.0 };
+        let words = Words {
+            bbox: stretched(text, 1.0 / stretch),
+            ..Words::from(text)
+        };
+        let Some(item) = words.set(&mut self.typesetter, ink) else {
             return;
         };
-        if turn == 0.0 {
+        if turn == 0.0 && !is_stretched {
             self.items.push(item);
             return;
         }
@@ -93,9 +101,33 @@ impl Picture<'_> {
             items: vec![item],
         };
         // y points down, so a turn to the left is a negative angle
-        let turned = Affine::rotate_about(-turn.to_radians(), point(text.at));
+        let at = point(text.at).to_vec2();
+        let along = match text.vertical {
+            true => Affine::scale_non_uniform(1.0, stretch),
+            false => Affine::scale_non_uniform(stretch, 1.0),
+        };
+        let placed = Affine::translate(at)
+            * Affine::rotate(-turn.to_radians())
+            * along
+            * Affine::translate(-at);
         let fragment = Arc::new(Fragment::new(vec![level]));
-        self.items.push(Item::place(fragment, turned));
+        self.items.push(Item::place(fragment, placed));
+    }
+}
+
+/// The box of a text, `by` times as long in the direction it reads in, from the place it is anchored at
+fn stretched(text: &Text, by: f64) -> Rect {
+    let long = |from: i64, to: i64| from + ((to - from) as f64 * by).round() as i64;
+    let (at, r) = (text.at, text.bbox);
+    match text.vertical {
+        true => Rect {
+            min: Pt::new(r.min.x, long(at.y, r.min.y)),
+            max: Pt::new(r.max.x, long(at.y, r.max.y)),
+        },
+        false => Rect {
+            min: Pt::new(long(at.x, r.min.x), r.min.y),
+            max: Pt::new(long(at.x, r.max.x), r.max.y),
+        },
     }
 }
 

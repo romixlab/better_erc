@@ -302,9 +302,9 @@ impl SheetDrawing {
             symbols,
             design: design.clone(),
         };
-        // The box is the template's, which is laid out for the page the drawing is on
+        // The box is the template's, which is laid out for the page the drawing is on. It is the same on every day.
         let template = geometry.template.as_ref();
-        let title = template.and_then(|t| title_block(&t.sheet, &on.page()));
+        let title = template.and_then(|t| title_block(&t.sheet, &on.page("")));
         on.items = sheet_items::of(selected, (board, sheet), (geometry, title));
         on.rooms = sheet_items::rooms(&on.items);
         Some(on)
@@ -324,17 +324,17 @@ impl SheetDrawing {
     }
 
     /// The drawing sheet around it: the frame, the title block and its pictures, laid out for this page. Empty for a
-    /// source that has none.
-    pub fn drawing_sheet(&self) -> LaidSheet {
+    /// source that has none. `today` is what a template shows as the current date (`2026-12-25`).
+    pub fn drawing_sheet(&self, today: &str) -> LaidSheet {
         let geometry = self.geometry();
         let template = geometry.template.as_ref();
         template
-            .map(|template| lay(template, &self.page()))
+            .map(|template| lay(template, &self.page(today)))
             .unwrap_or_default()
     }
 
     /// What its drawing sheet says of this place in the tree
-    fn page(&self) -> SheetPage {
+    fn page(&self, today: &str) -> SheetPage {
         let geometry = self.geometry();
         let board = self.design.board(self.board);
         let sheet = board.sheet(self.id);
@@ -355,6 +355,7 @@ impl SheetDrawing {
             file: sheet.file.clone(),
             title_block: geometry.title_block.clone(),
             tool: tool_of(board),
+            today: today.to_owned(),
             variables: variables.collect(),
         }
     }

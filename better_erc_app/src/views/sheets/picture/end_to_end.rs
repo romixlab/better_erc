@@ -8,9 +8,9 @@ use crate::views::sheets::support::of_file;
 use base64::Engine;
 use better_erc::kicad::settings::{ChosenTheme, theme_in};
 use better_erc::model::drawing_sheet::LaidItem;
-use egui::Theme;
+use egui::{Color32, Theme};
 use paint_list::kurbo::Affine;
-use paint_list::{Op, View};
+use paint_list::{Item, Op, View};
 use paint_vello::{Cpu, Pixels};
 use png::ColorType;
 use std::fmt::Write;
@@ -92,7 +92,7 @@ fn a_project_shows_its_template_in_the_colours_of_the_kicad_theme() {
 
     let file = dir.path().join("p.kicad_pro");
     let drawing = of_file(&file, "p", |on, sheet| on.sheet(sheet)).expect("a drawing");
-    let laid = drawing.drawing_sheet();
+    let laid = drawing.drawing_sheet("2026-12-25");
     let is_text = |i: &&LaidItem| matches!(i, LaidItem::Text { .. });
     let Some(LaidItem::Text { text, .. }) = laid.items.iter().find(is_text) else {
         panic!("no text in {laid:?}");
@@ -142,4 +142,64 @@ fn a_picture_that_cannot_be_drawn_leaves_the_rest_and_says_so() {
     let problem = scene.problem.as_deref().expect("a reason");
     assert!(problem.contains("does not show"), "{problem}");
     assert_eq!(at(&drawn(&scene), 75, 15), [132, 0, 0], "the line");
+}
+
+/// As `kicad-cli` 10 draws it: as high as without the limit
+#[test]
+fn a_text_with_a_largest_width_is_drawn_narrower_and_as_high() {
+    let bounds = |limit: &str| {
+        let dir = tempfile::tempdir().unwrap();
+        let sheet = format!(
+            r#"(kicad_wks (tbtext "A long title" (pos 100 50 ltcorner) (font (size 5 5)) {limit}))"#
+        );
+        write_project(dir.path(), &sheet);
+        let file = dir.path().join("p.kicad_pro");
+        let drawing = of_file(&file, "p", |on, sheet| on.sheet(sheet)).expect("a drawing");
+        let inks = Inks::from_theme(
+            &ChosenTheme::default().theme,
+            &Tokens::for_theme(Theme::Light),
+        );
+        let scene = SheetScene::new(drawing, inks);
+        let is_text = |i: &&Item| matches!(i.op(), Op::Text { .. } | Op::Place { .. });
+        let text = scene.picture.items().iter().find(is_text);
+        text.expect("the text").bounds()
+    };
+    let (free, narrow) = (bounds(""), bounds("(maxlen 15)"));
+    assert!(free.width() > 30e6, "{free:?}");
+    assert!(
+        narrow.width() < 15.1e6 && narrow.width() > 10e6,
+        "{narrow:?}"
+    );
+    let off = (free.height() - narrow.height()).abs() + (free.x0 - narrow.x0).abs();
+    assert!(off < 0.3e6, "{free:?} {narrow:?}");
+}
+
+/// The colours that `kicad-cli` 10 gives a junction of buses and one of wires
+#[test]
+fn a_junction_on_a_bus_has_a_colour_of_its_own() {
+    let dir = tempfile::tempdir().unwrap();
+    let line = |kind: &str, y: i32| {
+        format!(
+            "({kind} (pts (xy 40 {y}) (xy 60 {y})) (stroke (width 0) (type default)))(junction (at 50 {y}))"
+        )
+    };
+    let text = format!(
+        r#"(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+          (uuid "11111111-1111-4111-8111-111111111111") (paper "A4") (lib_symbols) {} {}
+          (sheet_instances (path "/" (page "1"))))"#,
+        line("wire", 40),
+        line("bus", 80)
+    );
+    let file = dir.path().join("p.kicad_sch");
+    std::fs::write(&file, text).unwrap();
+    let drawing = of_file(&file, "p", |on, sheet| on.sheet(sheet)).expect("a drawing");
+    let mut inks = Inks::from_theme(
+        &ChosenTheme::default().theme,
+        &Tokens::for_theme(Theme::Light),
+    );
+    inks.junction = Color32::from_rgb(1, 2, 3);
+    inks.bus_junction = Color32::from_rgb(4, 5, 6);
+    let picture = drawn(&SheetScene::new(drawing, inks));
+    assert_eq!(at(&picture, 50, 40), [1, 2, 3]);
+    assert_eq!(at(&picture, 50, 80), [4, 5, 6]);
 }

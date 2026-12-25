@@ -37,6 +37,8 @@ pub struct SheetPage {
     pub title_block: TitleBlock,
     /// The program that wrote it (`KiCad E.D.A. 10.0`)
     pub tool: String,
+    /// Today (`2026-12-25`), which only the caller knows; empty: `${CURRENT_DATE}` stays as it is
+    pub today: String,
     /// The project's text variables
     pub variables: Vec<(String, String)>,
 }
@@ -67,6 +69,7 @@ impl SheetPage {
             "PAPER" => self.paper.clone(),
             "TITLE" => block.title.clone(),
             "ISSUE_DATE" => block.date.clone(),
+            "CURRENT_DATE" if !self.today.is_empty() => self.today.clone(),
             "REVISION" => block.rev.clone(),
             "COMPANY" => block.company.clone(),
             _ => return self.comment(name).or_else(|| self.of_project(name)),
@@ -166,9 +169,12 @@ pub fn lay(template: &SheetTemplate, page: &SheetPage) -> LaidSheet {
 /// The variables that make a rectangle around their texts a title block
 const TITLE_VARIABLES: [&str; 4] = ["${TITLE}", "${ISSUE_DATE}", "${REVISION}", "${COMPANY}"];
 
-/// The box of the title block on a page: the smallest rectangle of the template around all texts with the title, the
-/// date, the revision or the company. `None` for a template without such texts, or whose title block is no rectangle
-/// of its own: one around the middle of the paper is the frame.
+/// How far the lines of a title block may be apart and still meet, nanometres: some are drawn by hand
+const LINES_MEET: i64 = 100_000;
+
+/// The box of the title block on a page, around all texts with the title, the date, the revision or the company: the
+/// smallest rectangle of the template there, else the single lines that meet around them. `None` for a template
+/// without such texts, or with neither: what goes around the middle of the paper is the frame.
 pub fn title_block(template: &DrawingSheet, page: &SheetPage) -> Option<Rect> {
     let frame = frame(template, page.paper_size);
     let here = || template.items.iter().filter(|i| page.has(i.on));
@@ -189,7 +195,43 @@ pub fn title_block(template: &DrawingSheet, page: &SheetPage) -> Option<Rect> {
         _ => None,
     });
     let around = boxes.filter(|r| !r.contains(middle) && titles.iter().all(|at| r.contains(*at)));
-    around.min_by_key(|r| i128::from(r.width()) * i128::from(r.height()))
+    around
+        .min_by_key(|r| i128::from(r.width()) * i128::from(r.height()))
+        .or_else(|| {
+            let lines = here().filter_map(|i| match &i.shape {
+                TemplateShape::Line { start, end, .. } if i.repeat.count == 1 => {
+                    Some(Rect::of(start.on(frame), end.on(frame)))
+                }
+                _ => None,
+            });
+            // Neither the frame's sides nor what is above
+            let is_short = |r: &Rect| r.min.y > middle.y && r.width() < width / 3 * 2;
+            block_of_lines(&titles, lines.filter(is_short).collect())
+        })
+}
+
+/// The box of the `lines` that meet each other and the box around `titles`; `None` where no line does, or where they
+/// leave a title out
+fn block_of_lines(titles: &[Pt], mut lines: Vec<Rect>) -> Option<Rect> {
+    let mut reached = Rect::around(titles.iter().copied())?;
+    let mut block: Option<Rect> = None;
+    loop {
+        let near = Rect {
+            min: Pt::new(reached.min.x - LINES_MEET, reached.min.y - LINES_MEET),
+            max: Pt::new(reached.max.x + LINES_MEET, reached.max.y + LINES_MEET),
+        };
+        let meets = |r: &Rect| {
+            let is_beside = r.min.x > near.max.x || r.max.x < near.min.x;
+            !is_beside && r.min.y <= near.max.y && r.max.y >= near.min.y
+        };
+        let (met, rest): (Vec<Rect>, Vec<Rect>) = lines.into_iter().partition(meets);
+        let Some(met) = met.into_iter().reduce(|a, b| a.union(b)) else {
+            return block.filter(|b| titles.iter().all(|at| b.contains(*at)));
+        };
+        block = Some(block.map_or(met, |b| b.union(met)));
+        reached = reached.union(met);
+        lines = rest;
+    }
 }
 
 /// The room inside the margins, which the places of a template are measured from
@@ -468,6 +510,34 @@ mod tests {
         assert_eq!(of(&first, false), None);
     }
 
+    /// Drawn line by line, with ends that miss each other by a little, in a frame of lines
+    #[test]
+    fn a_title_block_of_single_lines_is_the_box_around_them() {
+        let line = |a: &str, b: &str| format!("(line (start {a}) (end {b}))");
+        let frame = [
+            line("0 0.007", "277 0.007"),
+            line("0 0.007", "0 190"),
+            line("277 0", "277 190"),
+        ];
+        let block = [
+            line("0.002 27.007", "140 27.002"),
+            line("0.002 18.007", "140 18.002"),
+            line("140 27", "140 0"),
+            line("73 18", "73 0"),
+        ];
+        let texts = r#"(tbtext "${TITLE}" (pos 34 21)) (tbtext "${ISSUE_DATE}" (pos 101 3))"#;
+        let of = |lines: &[String]| {
+            let sheet = format!("(kicad_wks {} {texts})", lines.concat());
+            title_block(&read(&sheet).unwrap(), &page())
+        };
+        let found = of(&[&frame[..], &block[..]].concat()).expect("a title block");
+        let mm = |v: i64| (v as f64 / MM as f64).round() as i64;
+        let (min, max) = (found.min, found.max);
+        assert_eq!((mm(min.x), mm(min.y)), (147, 173));
+        assert_eq!((mm(max.x), mm(max.y)), (287, 200));
+        assert_eq!(of(&frame), None, "the frame alone");
+    }
+
     #[test]
     fn items_keep_to_their_pages() {
         let sheet = read(
@@ -494,11 +564,17 @@ mod tests {
             panic!("{:?}", sheet.items);
         };
         assert!(text.bbox.width() <= 5 * MM, "{:?}", text.bbox);
-        assert_eq!(text.size.0, 2 * MM);
+        assert_eq!(text.size.0, 2 * MM, "as high as before");
     }
 
     #[test]
     fn a_variable_that_names_itself_ends() {
+        let dated = SheetPage {
+            today: "2026-12-25".to_owned(),
+            ..page()
+        };
+        assert_eq!(dated.filled("${CURRENT_DATE}"), "2026-12-25");
+        assert_eq!(page().filled("${CURRENT_DATE}"), "${CURRENT_DATE}");
         let filled = page().filled("${LOOP} ${UNKNOWN} ${open");
         assert!(filled.chars().count() <= TEXT_CHARS_MAX);
         assert!(filled.ends_with("${UNKNOWN} ${open"), "{filled}");

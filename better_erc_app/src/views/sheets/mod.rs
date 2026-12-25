@@ -199,7 +199,7 @@ impl SheetsView {
             },
         );
         if let Some(why) = colours.problem(session) {
-            notice(ui, Tone::Warn, why);
+            notice(ui, Tone::Warn, &why);
         }
         let template = scene.value.as_ref().and_then(|s| s.as_ref().as_ref());
         if let Some(why) = template.and_then(|s| s.problem.as_deref()) {

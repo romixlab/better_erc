@@ -35,6 +35,7 @@ impl Session {
             .get_or_init(|| Repainter::new(ctx.clone()))
             .clone();
         let shared = self.0.bridge.clone();
+        let wakes = repainter.clone();
         *lock(&shared) = Some(Bridge {
             bar,
             running: BTreeMap::new(),
@@ -62,6 +63,7 @@ impl Session {
                 self.say(Message::new(Tone::Crit, text));
             }
         }
+        self.follow_theme(wakes);
     }
 }
 
