@@ -7,6 +7,7 @@ mod blocks_reduce;
 mod blocks_words;
 mod clearance;
 mod docs;
+mod drawn;
 mod edit_kicad;
 mod facts;
 mod fields_sync;
