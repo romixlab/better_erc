@@ -8,7 +8,7 @@ use better_erc::analysis::power_tree::{Span, VoltageBy};
 use better_erc::checks::project_file::nets::NetVoltage;
 use better_erc::model::{NetId, Subject};
 use better_erc::parts::mpn::mpn_entries;
-use better_erc::workspace::query::{Named, NetDetail, PartDetail, PartPin, Selected};
+use better_erc::workspace::query::{DrawnDetail, Named, NetDetail, PartDetail, PartPin, Selected};
 use better_erc::workspace::{Circuit, Item, ItemRef, Selection, Snapshot};
 use std::collections::BTreeMap;
 
@@ -39,6 +39,8 @@ pub(crate) struct Detail {
     pub what: What,
     /// The findings about it; why they are not known when the checks could not run
     pub findings: Result<ItemFindings, String>,
+    /// What was clicked on a sheet to select it: this segment of the net, this field of the part
+    pub drawn: Vec<DrawnDetail>,
 }
 
 #[derive(Debug)]
@@ -47,6 +49,8 @@ pub(crate) enum What {
     Part(Box<PartDetail>, PartMore),
     Pin(Box<PartPin>, Named, Option<Statement>),
     Board(BoardFacts),
+    /// A drawn thing that stands for nothing else, such as a text
+    Drawn(Box<DrawnDetail>),
     /// An item without details of its own, by its name
     Other(String),
     /// The design has it no more
@@ -128,7 +132,26 @@ impl Query for DetailQuery {
 
     fn run(&self, on: &Selection) -> Details {
         let mut briefs: Vec<Brief> = Vec::new();
-        for item in &self.0 {
+        let (drawn, items): (Vec<&ItemRef>, Vec<&ItemRef>) = {
+            let is_drawn = |i: &&ItemRef| matches!(i.item, Item::Drawn { .. });
+            self.0.iter().partition(is_drawn)
+        };
+        // A drawn thing comes with the net or the part it is of
+        let mut with: Vec<DrawnDetail> = Vec::new();
+        let mut alone = Vec::new();
+        for item in drawn {
+            let detail = on.drawn(item);
+            let is_with = detail.as_ref().is_some_and(|d| {
+                let net = d.net.iter().flat_map(|(_, members)| members);
+                let of = d.of.iter().map(|of| &of.item);
+                net.chain(of).any(|i| items.contains(&i))
+            });
+            match detail.filter(|_| is_with) {
+                Some(detail) => with.push(detail),
+                None => alone.push(item),
+            }
+        }
+        for item in items.into_iter().chain(alone) {
             // A net is selected with its members on every board, and counts once
             if !briefs.iter().any(|b| b.members.contains(item)) {
                 briefs.push(brief(on, item));
@@ -138,6 +161,7 @@ impl Query for DetailQuery {
             [one] => Details::One(Box::new(Detail {
                 what: what(on, &one.named.item),
                 findings: ItemFindings::of(on, &one.named.item, &one.members),
+                drawn: with,
             })),
             _ => Details::Several(briefs),
         }
@@ -182,6 +206,7 @@ fn brief(on: &Selection, item: &ItemRef) -> Brief {
             ..plain("pin", String::new())
         },
         What::Board(board) => plain("board", format!("{} parts", board.parts)),
+        What::Drawn(drawn) => plain("drawn", drawn.text),
         What::Other(_) => plain("item", String::new()),
         What::Gone(_) => plain("item", "no longer in the design".to_owned()),
     }
@@ -197,11 +222,17 @@ fn item_name(item: &Item, board: &str) -> String {
         Item::Sheet(sheet) => sheet.name.clone(),
         Item::Label { label, .. } => label.name.clone(),
         Item::Pad { footprint, pad } => format!("{footprint}.{}", pad.name),
+        Item::Drawn { drawn, .. } => drawn.kind.title().to_owned(),
     }
 }
 
 fn what(on: &Selection, item: &ItemRef) -> What {
     let gone = || What::Gone(item_name(&item.item, &item.board.name));
+    if matches!(item.item, Item::Drawn { .. }) {
+        return on
+            .drawn(item)
+            .map_or_else(gone, |d| What::Drawn(Box::new(d)));
+    }
     let found = on
         .projects
         .iter()

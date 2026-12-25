@@ -4,14 +4,17 @@ use crate::agent;
 use crate::open_dialog::Picker;
 use crate::pages::{self, Page};
 use crate::panels::{Inspector, ProjectTabs};
-use crate::session::{self, Request, Session, SessionOptions};
+use crate::session::{self, Focus, Request, Session, SessionOptions};
 use crate::views::states::{self, SELECTOR, Selector};
+use better_erc::workspace::{self, ItemRef};
+use std::collections::BTreeSet;
 use std::path::PathBuf;
 use ve_app::{Shell, ShellOptions, Slots};
 use ve_basics::StartupGuard;
-use ve_basics::actions::{Action, DynamicEntry, DynamicMenu, Fired};
-use ve_dash::Message;
+use ve_basics::actions::{Action, DynamicEntry, DynamicMenu, Fired, Source};
+use ve_dash::{Item, Message};
 use ve_theme::Tone;
+use ve_theme::panel::Shown;
 use ve_theme::topbar::Logo;
 
 const OPEN: &str = "file.open";
@@ -24,6 +27,9 @@ const NOTHING_OPEN: &str = "No project is open";
 
 /// Bumped when the saved layout of an older version no longer fits
 const LAYOUT_VERSION: u32 = 2;
+
+/// The item of the bottom bar that says what is selected while the inspector is hidden or on its rail
+const SELECTED: &str = "selected";
 
 /// What the app starts with
 pub struct AppOptions {
@@ -75,6 +81,38 @@ fn actions() -> [Action; 4] {
             .keys(&["F5"])
             .help("Read every open project again; a project whose files change is read again by itself"),
     ]
+}
+
+/// What is selected, as a button that opens the hidden inspector. The bar has its height with or without it, so what is
+/// under the pointer stays there. `None` while nothing is selected.
+fn selection_item(focus: &Focus) -> Option<Item> {
+    // The segment or the field that was clicked is in the selection too, beside its net or its part
+    let is_drawn = |i: &&ItemRef| matches!(i.item, workspace::Item::Drawn { .. });
+    let own = focus.selection.iter().filter(|i| !is_drawn(i));
+    let mut items: Vec<&ItemRef> = own.collect();
+    if items.is_empty() {
+        items = focus.selection.iter().collect();
+    }
+    let is_net = |i: &&ItemRef| matches!(i.item, workspace::Item::Net(_));
+    let what = match (&items.first()?.item, items.len()) {
+        (workspace::Item::Part(part), 1) => part.name.clone(),
+        (workspace::Item::Pin { part, pin }, 1) => format!("{}.{}", part.name, pin.name),
+        // A net over several boards is one item for each
+        (workspace::Item::Net(net), _) if items.iter().all(is_net) => {
+            let names = items.iter().map(|i| &i.item);
+            match names.collect::<BTreeSet<_>>().len() {
+                1 => format!("Net {}", net.name),
+                n => format!("{n} nets"),
+            }
+        }
+        (workspace::Item::Drawn { drawn, .. }, 1) => format!("1 {}", drawn.kind.title()),
+        (_, 1) => "1 item".into(),
+        (_, n) => format!("{n} items"),
+    };
+    let item = Item::button(SELECTED, format!("{what} selected: open the inspector"));
+    Some(
+        item.hover("The inspector on the right is closed. It has the details of what is selected."),
+    )
 }
 
 /// The eframe app
@@ -230,6 +268,12 @@ impl eframe::App for BetterErcApp {
         for item in states::selector_items(session) {
             slots = slots.bottom_left(item);
         }
+        if self.panels[1]
+            && self.shell.chrome().right_panel_state().shown != Shown::Open
+            && let Some(item) = selection_item(&session.focus())
+        {
+            slots = slots.bottom_left(item);
+        }
         if self.panels[0] {
             let places = pages::places(session, self.shell.page(), |page| {
                 self.shell.is_page_empty(page)
@@ -252,6 +296,20 @@ impl eframe::App for BetterErcApp {
         }
         for fired in &out.fired {
             self.run(fired);
+        }
+        if out.bottom.clicked.as_deref() == Some(SELECTED) {
+            // Each turn of the action goes one on: from the rail to hidden, from hidden to open
+            let turns = match self.shell.chrome().right_panel_state().shown {
+                Shown::Open => 0,
+                Shown::Hidden => 1,
+                Shown::Rail => 2,
+            };
+            let actions = self.shell.actions_mut();
+            for _ in 0..turns {
+                if let Err(why) = actions.trigger(ve_app::RIGHT_PANEL, Source::Code) {
+                    log::error!("the inspector cannot open: {why}");
+                }
+            }
         }
         if let Some(project) = out.bottom.action.as_deref().and_then(session::reload_asked) {
             self.session.workspace().reload(&project);

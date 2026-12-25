@@ -45,9 +45,12 @@ impl Facts {
                 })
                 .collect()
             }
-            What::Net(..) | What::Part(..) | What::Board(_) | What::Other(_) | What::Gone(_) => {
-                Vec::new()
-            }
+            What::Net(..)
+            | What::Part(..)
+            | What::Board(_)
+            | What::Drawn(_)
+            | What::Other(_)
+            | What::Gone(_) => Vec::new(),
         };
         Facts { rows }
     }

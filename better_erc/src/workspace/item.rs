@@ -10,11 +10,13 @@
 //! | sheet | `fixture:bluepill@A/sheet:/MCU/` |
 //! | label | `fixture:bluepill@A/label:/MCU/:SDA` (sheet, text) |
 //! | pad | `fixture:bluepill@A/pad:J1.A5` |
+//! | drawn thing | `fixture:bluepill@A/drawn:/MCU/:wire:3f2a9c10-...` (sheet, then as [`Drawn`] has it) |
 //!
 //! Items of one name are counted in the order of the design: `J1.MP~2` is the second pin `MP` of `J1`. A character
 //! that would end a name early is written as `%` and two hex digits (`%2E` for a `.` in a designator).
 
 use super::ProjectName;
+use super::drawn::Drawn;
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::str::FromStr;
@@ -29,7 +31,7 @@ pub struct ItemRef {
     pub item: Item,
 }
 
-/// What an [`ItemRef`] names on its board: one kind for each [`Subject`](erc_model::Subject)
+/// What an [`ItemRef`] names on its board: one kind for each [`Subject`](erc_model::Subject), and what only the drawing has
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Item {
     /// The board itself
@@ -46,6 +48,8 @@ pub enum Item {
     Label { sheet: Nth, label: Nth },
     /// A pad by its footprint's reference and its number, counted over all pads of that reference and number
     Pad { footprint: String, pad: Nth },
+    /// A drawn thing by the path of its sheet, which no [`Subject`](erc_model::Subject) stands for
+    Drawn { sheet: Nth, drawn: Drawn },
 }
 
 /// A name, and which of the items of that name
@@ -112,7 +116,7 @@ fn counted(text: &str) -> Option<(&str, &str)> {
 }
 
 /// `name` with `%`, control characters and the characters of `ends` as `%` and two hex digits per byte
-fn escaped(name: &str, ends: &[char]) -> String {
+pub(super) fn escaped(name: &str, ends: &[char]) -> String {
     let mut out = String::with_capacity(name.len());
     for c in name.chars() {
         if c == '%' || c.is_control() || ends.contains(&c) {
@@ -127,7 +131,7 @@ fn escaped(name: &str, ends: &[char]) -> String {
     out
 }
 
-fn unescaped(text: &str) -> Result<String, ItemRefError> {
+pub(super) fn unescaped(text: &str) -> Result<String, ItemRefError> {
     let wrong = || ItemRefError::Escape(text.to_owned());
     let mut out = Vec::with_capacity(text.len());
     let mut bytes = text.bytes();
@@ -155,10 +159,12 @@ pub enum ItemRefError {
     Escape(String),
     /// A count after `~` that is not 2 or more
     Count(String),
-    /// A kind other than `net`, `sheet`, `label` and `pad`
+    /// A kind other than `net`, `sheet`, `label`, `pad` and `drawn`
     Kind(String),
     /// A label without its sheet, or a pad without its footprint
     Incomplete(String),
+    /// A drawn thing of an unknown kind, or with a key that is none
+    Drawn(String),
 }
 
 impl fmt::Display for ItemRefError {
@@ -170,7 +176,13 @@ impl fmt::Display for ItemRefError {
             ItemRefError::Escape(t) => write!(f, "{t:?} has a `%` without two hex digits of UTF-8"),
             ItemRefError::Count(t) => write!(f, "{t:?}: the count after `~` starts at 2"),
             ItemRefError::Kind(t) => {
-                write!(f, "{t:?} is no kind of item: net, sheet, label or pad")
+                write!(
+                    f,
+                    "{t:?} is no kind of item: net, sheet, label, pad or drawn"
+                )
+            }
+            ItemRefError::Drawn(t) => {
+                write!(f, "{t:?} is no drawn thing: write drawn:SHEET:KIND:KEY")
             }
             ItemRefError::Incomplete(t) => {
                 write!(
@@ -212,6 +224,7 @@ impl fmt::Display for OnBoard<'_> {
             Item::Pad { footprint, pad } => {
                 write!(f, "/pad:{}.{}", escaped(footprint, &['.']), pad.text(&[]))
             }
+            Item::Drawn { sheet, drawn } => write!(f, "/drawn:{}:{drawn}", sheet.text(&[':'])),
         }
     }
 }
@@ -280,6 +293,13 @@ impl Item {
                     pad: Nth::parse(pad)?,
                 })
             }
+            "drawn" => {
+                let (sheet, drawn) = name.split_once(':').ok_or_else(incomplete)?;
+                Ok(Item::Drawn {
+                    sheet: Nth::parse(sheet)?,
+                    drawn: Drawn::parse(drawn)?,
+                })
+            }
             _ => Err(ItemRefError::Kind(kind.to_owned())),
         }
     }
@@ -302,6 +322,7 @@ impl TryFrom<String> for ItemRef {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::workspace::{DrawnKey, DrawnKind};
 
     fn item(board: &str, item: Item) -> ItemRef {
         ItemRef {
@@ -345,6 +366,16 @@ mod tests {
                 },
                 "fixture:b/pad:J1.A5",
             ),
+            (
+                Item::Drawn {
+                    sheet: Nth::first("/MCU/"),
+                    drawn: Drawn {
+                        kind: DrawnKind::Junction,
+                        key: DrawnKey::Place { x: 5, y: -7 },
+                    },
+                },
+                "fixture:b/drawn:/MCU/:junction:@5,-7",
+            ),
         ];
         for (named, text) in cases {
             let named = item("b", named);
@@ -378,6 +409,16 @@ mod tests {
                     Item::Pad {
                         footprint: name.into(),
                         pad: n(),
+                    },
+                    Item::Drawn {
+                        sheet: n(),
+                        drawn: Drawn {
+                            kind: DrawnKind::Field,
+                            key: DrawnKey::Of {
+                                owner: "3f2a".into(),
+                                name: name.into(),
+                            },
+                        },
                     },
                 ];
                 for named in items {

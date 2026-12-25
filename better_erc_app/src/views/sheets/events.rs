@@ -2,7 +2,7 @@
 
 use super::shapes::place;
 use better_erc::edit::{Event, Key, Modifiers, Pointer, Tool};
-use egui::{PointerButton, Response, Ui};
+use egui::{PointerButton, Pos2, Response, Ui};
 use paint_canvas::Sight;
 
 /// How far from the pointer something still counts as touched, screen points
@@ -22,8 +22,49 @@ pub(super) fn reach(sight: &Sight) -> i64 {
     (REACH * sight.world_per_point()) as i64
 }
 
+/// What the canvas remembers of the first button between frames
+#[derive(Clone, Copy, Debug, Default)]
+pub(super) struct Press {
+    /// Where the button went down: a click is meant there, also when the pointer moved a little before it went up
+    from: Option<Pos2>,
+    /// A drag with Shift is on, which is the tool's
+    is_shift_drag: bool,
+    /// The last press was on this canvas and not beside it: Escape is for it, wherever the pointer is
+    is_last: bool,
+}
+
+impl Press {
+    /// Follows the button. Call it in every frame, before the canvas looks.
+    pub(super) fn follow(&mut self, ui: &Ui, response: &Response, tool: &dyn Tool) {
+        let is_down = response.is_pointer_button_down_on();
+        if ui.input(|i| i.pointer.any_pressed()) {
+            self.is_last = is_down;
+        }
+        if is_down {
+            self.from = ui.input(|i| i.pointer.press_origin());
+        } else if !response.clicked() {
+            self.from = None;
+        }
+        if response.drag_started_by(PointerButton::Primary) {
+            self.is_shift_drag = tool.uses_shift_drag() && ui.input(|i| i.modifiers.shift);
+        } else if !response.dragged() && !response.drag_stopped() {
+            self.is_shift_drag = false;
+        }
+    }
+
+    /// Whether the drags of the first button are the tool's now, and do not move the sheet
+    pub(super) fn is_of_tool(&self, tool: &dyn Tool) -> bool {
+        tool.uses_drag() || self.is_shift_drag
+    }
+}
+
 /// The events of this frame for a tool: the pointer's, then the keys in the order they were pressed
-pub(super) fn of(ui: &Ui, response: &Response, sight: &Sight, tool: &dyn Tool) -> Vec<Event> {
+pub(super) fn of(
+    ui: &Ui,
+    response: &Response,
+    (sight, press): (&Sight, &mut Press),
+    tool: &dyn Tool,
+) -> Vec<Event> {
     let modifiers = ui.input(|i| held(i.modifiers));
     let pointer = |at| Pointer {
         at: place(sight.to_world(at)),
@@ -36,7 +77,7 @@ pub(super) fn of(ui: &Ui, response: &Response, sight: &Sight, tool: &dyn Tool) -
         None => events.push(Event::Leave),
     }
     if let Some(at) = response.interact_pointer_pos() {
-        if tool.uses_drag() {
+        if press.is_of_tool(tool) {
             let first = PointerButton::Primary;
             if response.drag_started_by(first) {
                 let from = ui.input(|i| i.pointer.press_origin()).unwrap_or(at);
@@ -49,6 +90,10 @@ pub(super) fn of(ui: &Ui, response: &Response, sight: &Sight, tool: &dyn Tool) -
                 events.push(Event::DragEnd(pointer(at)));
             }
         }
+        let at = match response.clicked() {
+            true => press.from.take().unwrap_or(at),
+            false => at,
+        };
         if response.clicked() {
             events.push(Event::Click(pointer(at)));
         }
@@ -58,8 +103,12 @@ pub(super) fn of(ui: &Ui, response: &Response, sight: &Sight, tool: &dyn Tool) -
     }
     // A key typed into a field is the field's. Text may come before the pointer is back from the tool's button.
     let listens = response.hovered() || tool.takes_text();
-    if listens && ui.memory(|m| m.focused()).is_none_or(|f| f == response.id) {
-        ui.input(|i| events.extend(typed(&i.events, tool.takes_text())));
+    if ui.memory(|m| m.focused()).is_none_or(|f| f == response.id) {
+        let mut keys = ui.input(|i| typed(&i.events, tool.takes_text()));
+        let is_heard =
+            |e: &Event| listens || (press.is_last && matches!(e, Event::Key(Key::Escape, _)));
+        keys.retain(is_heard);
+        events.extend(keys);
     }
     events
 }

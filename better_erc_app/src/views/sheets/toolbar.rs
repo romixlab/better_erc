@@ -3,7 +3,7 @@
 use super::editing::{Change, Editing, Off, Turn};
 use crate::session::{Request, Session};
 use better_erc::edit::tools::{LabelTool, MoveTool, SelectTool, WireTool};
-use better_erc::edit::{Effect, Event, Preview, Surroundings, Target, Tool};
+use better_erc::edit::{Again, Effect, Event, Pointer, Preview, Surroundings, Target, Tool};
 use egui::{Button, Ui};
 use ve_theme::ActionButton;
 
@@ -40,6 +40,10 @@ impl Tool for MoveInFile {
 
     fn uses_drag(&self) -> bool {
         self.0.uses_drag()
+    }
+
+    fn again(&self, at: Pointer, on: &Surroundings<'_>) -> Option<Again> {
+        self.0.again(at, on)
     }
 
     fn event(&mut self, event: Event, on: &Surroundings<'_>) -> Vec<Effect> {
@@ -111,7 +115,7 @@ impl Toolbar {
     }
 
     fn is_select(&self) -> bool {
-        self.tool.name() == SelectTool.name()
+        self.tool.name() == SelectTool::NAME
     }
 
     /// Goes back to the select tool
@@ -132,7 +136,8 @@ impl Toolbar {
             self.finish();
         }
         let select = boxed::<SelectTool>();
-        let help = "Click an item to select it, drag to move the sheet";
+        let help = "Click an item to select it, and again for what lies under it. Drag to move the sheet, with Shift to select in a \
+                    frame: to the right what is whole in it, to the left also what it touches.";
         self.choice(ui, (select, help), None);
         for (make, help, change) in CHANGING {
             let off = change

@@ -469,7 +469,11 @@ fn rank(kind: ItemKind) -> u8 {
         | ItemKind::SheetField
         | ItemKind::Text
         | ItemKind::TextBox
-        | ItemKind::Table => 4,
+        | ItemKind::Table
+        | ItemKind::Junction
+        | ItemKind::NoConnect
+        | ItemKind::Graphic
+        | ItemKind::Title => 4,
     }
 }
 

@@ -192,17 +192,17 @@ fn selected_of(session: &Session, item: &ItemRef) -> Selection {
 /// The item `text` names, with its project or in the project `own`
 fn item_of(session: &Session, own: &ProjectName, text: &str) -> Result<ItemRef, String> {
     let workspace = session.workspace();
+    let is_there = |item: &ItemRef| {
+        workspace.resolve(item).is_some() || selected_of(session, item).drawn(item).is_some()
+    };
     let whole = text.parse::<ItemRef>().ok();
-    if let Some(item) = whole.filter(|item| workspace.resolve(item).is_some()) {
+    if let Some(item) = whole.filter(is_there) {
         return Ok(item);
     }
     let item = ItemRef::in_project(own, text).ok();
-    item.filter(|item| workspace.resolve(item).is_some())
-        .ok_or_else(|| {
-            format!(
-                "no open project has the item {text:?}: take one from the `item` of another answer"
-            )
-        })
+    item.filter(is_there).ok_or_else(|| {
+        format!("no open project has the item {text:?}: take one from the `item` of another answer")
+    })
 }
 
 fn projects(session: &Session, own: &ProjectName) -> Result<Value, String> {

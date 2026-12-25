@@ -13,7 +13,7 @@ mod parse;
 mod source;
 
 pub use built_in::sheet as built_in;
-pub use layout::{SheetPage, lay};
+pub use layout::{SheetPage, lay, title_block};
 pub use parse::{WksError, read};
 
 pub(crate) use embedded::EmbeddedSheet;

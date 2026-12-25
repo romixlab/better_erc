@@ -76,6 +76,8 @@ fn runs_through(leg: Segment, item: &Item, inset: i64) -> bool {
         | K::SheetField => boxed(item.rect),
         // Inside or beside the body, which counts itself; wires are measured by their segments
         K::PinName | K::PinNumber | K::Wire | K::Bus => false,
+        // None of a scene's items
+        K::Junction | K::NoConnect | K::Graphic | K::Title => false,
     }
 }
 

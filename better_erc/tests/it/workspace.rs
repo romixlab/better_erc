@@ -291,6 +291,7 @@ fn every_item_comes_back_from_its_text() {
                 Item::Sheet(_) => 4,
                 Item::Label { .. } => 5,
                 Item::Pad { .. } => 6,
+                Item::Drawn { .. } => unreachable!("no subject is a drawn thing"),
             };
             kinds[kind] += 1;
             let text = item.to_string();
