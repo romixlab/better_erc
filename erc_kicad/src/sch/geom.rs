@@ -7,6 +7,7 @@ use super::connect::Transform;
 use super::font;
 use super::outline::{Fonts, TextFont};
 use crate::sexpr::{Lines, Sexp};
+use crate::wks::EmbeddedSheet;
 use draw_check::Style;
 use erc_model::geometry::*;
 use erc_model::layout::{mm_to_nm, pt_mm};
@@ -43,6 +44,8 @@ pub(crate) struct RawSheet {
     pub sheet: SheetGeometry,
     libs: HashMap<String, LibDrawing>,
     symbols: Vec<RawSymbol>,
+    /// The drawing sheets embedded in the file
+    pub embedded: Vec<EmbeddedSheet>,
 }
 
 /// A library symbol's graphics and pins, in library coordinates (y up)
@@ -942,6 +945,7 @@ pub(crate) fn read(fonts: &Fonts, root: &Sexp, lines: &Lines) -> RawSheet {
                         .insert(s.arg(0).unwrap_or("").to_string(), lib_drawing(s, lines));
                 }
             }
+            "embedded_files" => r.embedded.extend(EmbeddedSheet::all(item)),
             "symbol" => r.symbols.push(raw_symbol(item, lines)),
             "wire" => r.sheet.wires.extend(segment(item, lines)),
             "bus" => r.sheet.buses.extend(segment(item, lines)),
@@ -1178,6 +1182,7 @@ pub(crate) fn place(
         mut sheet,
         libs,
         symbols,
+        ..
     } = raw;
     sheet.file = file.to_string();
     let none = LibDrawing::default();

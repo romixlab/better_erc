@@ -162,7 +162,8 @@ impl Fonts {
         Fonts::with(opts.default_font.as_deref(), &opts.font_dirs)
     }
 
-    fn with(default: Option<&str>, dirs: &[PathBuf]) -> Fonts {
+    /// The fonts with a default family and directories to look in before the system's
+    pub fn with(default: Option<&str>, dirs: &[PathBuf]) -> Fonts {
         let extra = (!dirs.is_empty()).then(|| {
             let mut db = fontdb::Database::new();
             for d in dirs {

@@ -6,8 +6,10 @@
 //! joined as one, a sheet names its linked board too.
 
 use crate::design::{EcadPinType, LabelKind};
+use crate::drawing_sheet::SheetTemplate;
 use crate::layout::Pt;
 use serde::{Deserialize, Serialize};
+use std::sync::Arc;
 
 pub use crate::theme::{Theme, ThemeKey};
 pub use draw_check::{Dir, HAlign, Rect, Segment, Shape, Text, VAlign, text_rect};
@@ -427,4 +429,8 @@ pub struct SheetGeometry {
     /// The bus aliases its bus labels may name, sorted by name, with their members
     #[serde(default)]
     pub bus_aliases: Vec<(String, Vec<String>)>,
+    /// The drawing sheet it is drawn with, the same for all sheets of a board; `None` where the source has none (a
+    /// netlist). It is shared and can hold pictures, so it is not written out with the rest.
+    #[serde(skip)]
+    pub template: Option<Arc<SheetTemplate>>,
 }

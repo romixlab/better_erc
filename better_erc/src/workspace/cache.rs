@@ -4,7 +4,7 @@
 use super::OpenSpec;
 use super::inputs::{Hash, Inputs, hash, hash_names, plain};
 use erc_checks::{BoardSource, ImportRequest};
-use erc_model::{Files, ImportError, Imported};
+use erc_model::{Files, ImportError, Imported, ReadError};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -72,6 +72,19 @@ impl Files for Recording<'_> {
         let mut reads = self.reads.borrow_mut();
         reads.files.entry(path.to_owned()).or_insert(now);
         bytes
+    }
+
+    fn read_at_most(&self, path: &str, bytes_max: usize) -> Result<Vec<u8>, ReadError> {
+        let read = self.files.read_at_most(path, bytes_max);
+        let now = match &read {
+            Ok(bytes) => Some(hash(bytes)),
+            Err(ReadError::Missing) => None,
+            // What is noted is read again without a limit, to see whether it changed
+            Err(ReadError::NotAFile | ReadError::TooLarge(_)) => return read,
+        };
+        let mut reads = self.reads.borrow_mut();
+        reads.files.entry(path.to_owned()).or_insert(now);
+        read
     }
 
     fn list(&self) -> Vec<String> {
@@ -365,6 +378,26 @@ mod tests {
         };
         assert!(get(&cache, "a", &files, &other));
         assert_eq!(cache.imports(), 4, "other options");
+    }
+
+    #[test]
+    fn a_file_beyond_its_limit_is_not_noted() {
+        let files = MemFiles::default()
+            .with("small", "1")
+            .with("large", "12345");
+        let recording = Recording {
+            files: &files,
+            reads: RefCell::default(),
+        };
+        assert!(recording.read_at_most("small", 4).is_ok());
+        assert_eq!(recording.read_at_most("gone", 4), Err(ReadError::Missing));
+        assert_eq!(
+            recording.read_at_most("large", 4),
+            Err(ReadError::TooLarge(4))
+        );
+        let noted = recording.reads.into_inner().files;
+        assert_eq!(noted.keys().collect::<Vec<_>>(), ["gone", "small"]);
+        assert!(noted["gone"].is_none() && noted["small"].is_some());
     }
 
     #[test]

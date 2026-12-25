@@ -84,8 +84,13 @@ pub fn read(files: &dyn Files, main: &str, opts: &ImportOptions) -> Result<Impor
         }
         None => None,
     };
-    let aliases = project.as_ref().map_or(&[][..], |p| &p.bus_aliases[..]);
-    let (mut board, n) = sch::read(files, &root, opts, aliases)?;
+    let from_project = project
+        .as_ref()
+        .map_or_else(sch::FromProject::default, |p| sch::FromProject {
+            bus_aliases: &p.bus_aliases,
+            drawing_sheet: &p.drawing_sheet,
+        });
+    let (mut board, n) = sch::read(files, &root, opts, from_project)?;
     notes.extend(n);
     let class_source = match project {
         Some(p) => {

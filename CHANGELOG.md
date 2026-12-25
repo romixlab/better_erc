@@ -15,6 +15,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - Every schematic colour of a KiCad colour theme is read, and the theme chosen in KiCad is found (VIEW-59).
 - The sheet geometry has width, style and fill of library graphics, and size and markup of pin texts (VIEW-13).
+- The project's drawing sheet template is read: from a file, embedded in the schematic, or KiCad's default (VIEW-58).
 
 ## [0.26.0] - 2026-12-25
 
