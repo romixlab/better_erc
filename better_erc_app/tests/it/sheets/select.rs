@@ -1,8 +1,9 @@
 //! The select tool: from a click on the sheet to the selection, and to its layer over the sheet.
 
-use super::{PARTS, REPEATED, canvas, click, drawn, page, place, selected};
-use crate::support::{schematic, settle};
+use super::{App, PARTS, REPEATED, canvas, click, drawn, page, place, selected, sheets_view};
+use crate::support::{app_sized, options, schematic, settle};
 use better_erc::analysis::scene::ItemKind;
+use egui::vec2;
 use egui_kittest::kittest::Queryable;
 
 const SHEET: &str = PARTS;
@@ -43,4 +44,23 @@ fn a_double_click_on_a_sheet_symbol_opens_it() {
     click(&mut h, at);
     settle(&mut h);
     h.get_by_label("Sheet Clamp B");
+}
+
+/// A test schematic on a screen with two pixels to the point, in a window so small that the sheet is seen from far:
+/// both ends of a resistor are within the reach of a click at its middle
+fn far(design: &str) -> App {
+    let mut options = options(vec![schematic(design)], sheets_view);
+    options.shell = options.shell.slot_panels(true, true);
+    let mut h = app_sized(options, vec2(1000.0, 560.0), 2.0);
+    h.get_by_label("Sheets").click();
+    settle(&mut h);
+    h
+}
+
+#[test]
+fn a_narrow_page_has_no_part_of_the_sheet_under_the_inspector() {
+    let h = far(PARTS);
+    let inspector = h.get_by_label("Inspector").rect();
+    let sheet = canvas(&h, SHEET);
+    assert!(sheet.right() < inspector.left(), "{sheet:?}, {inspector:?}");
 }

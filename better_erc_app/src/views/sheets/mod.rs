@@ -43,6 +43,7 @@ use better_erc::workspace::Scope;
 use better_erc::workspace::query::SheetTree;
 use canvas::Canvas;
 use changes::Switch;
+use egui::UiBuilder;
 use inks::Inks;
 use scene::SceneQuery;
 use ve_app::prelude::*;
@@ -87,12 +88,17 @@ impl Widget for SheetsView {
             self.follow_selection(&session, (&scope, trees), &mut out);
         }
         ui.push_id(id, |ui| {
-            ui.horizontal(|ui| {
+            // A long name makes the row wider than the pane, and the sheet must not go on under what is beside it: the
+            // row has a place of its own, of which only the part in the pane counts
+            let room = ui.available_rect_before_wrap();
+            let mut row = ui.new_child(UiBuilder::new().max_rect(room));
+            row.horizontal(|ui| {
                 draw::scope_picker(ui, &mut self.scope, &session);
                 if let Some(trees) = &trees.value {
                     path(ui, &session, (&scope, trees));
                 }
             });
+            ui.advance_cursor_after_rect(row.min_rect().intersect(room));
             if let Some(why) = tree_marks::showing(&session, &scope).error {
                 let what = "The sheets that show the selection are not known.";
                 notice(ui, Tone::Crit, format!("{what} {why}"));

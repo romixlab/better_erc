@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Fixed
+
+- Sheets page: a sheet in a narrow window no longer goes on under the inspector (VIEW-13).
+
 ## [0.26.0] - 2026-12-25
 
 ### Added
