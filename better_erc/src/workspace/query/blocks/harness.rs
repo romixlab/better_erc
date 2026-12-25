@@ -205,6 +205,13 @@ fn interface_title<'w>(
         let kept = text.chars().filter(char::is_ascii_alphanumeric);
         kept.collect::<String>().to_ascii_uppercase()
     };
+    // The bus of `I2C2_SDA` is called `I2C2_I2C`
+    let name = match name.strip_suffix("I2C") {
+        Some(stem) if kind == HarnessKind::I2c && plain(stem).contains("I2C") => {
+            stem.trim_end_matches(['_', '.', '-', ' '])
+        }
+        _ => name,
+    };
     let name_plain = plain(name);
     if name.is_empty() {
         word.to_owned()
@@ -973,6 +980,8 @@ mod tests {
             title(HarnessKind::I2c, "SENSOR_I2C", &["SCL"]),
             "SENSOR_I2C"
         );
+        assert_eq!(title(HarnessKind::I2c, "I2C2_I2C", &["SCL"]), "I2C2");
+        assert_eq!(title(HarnessKind::I2c, "I2C_INT.I2C", &["SCL"]), "I2C_INT");
         assert_eq!(title(DEBUG, "", &["SWDIO/TMS", "SWCLK/TCK"]), "SWD");
         assert_eq!(title(DEBUG, "", &["TMS", "TCK", "TDI"]), "JTAG");
     }
