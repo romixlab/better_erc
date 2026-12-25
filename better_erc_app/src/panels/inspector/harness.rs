@@ -1,67 +1,172 @@
-//! The section of a selected harness (VIEW-61): the two blocks and each net with its pins at both.
+//! The section of a selected harness (VIEW-61): the blocks at its ends and each net with its pins and level at every
+//! one of them. A star, whose harnesses have the same nets, is one section with all its blocks.
 
 use super::parts;
 use crate::draw;
 use crate::session::{Focus, Request, Session};
 use crate::views::BlocksQuery;
+use better_erc::lookup::NetPower;
 use better_erc::workspace::ItemRef;
-use better_erc::workspace::query::{BlockDiagram, BlockId, Harness, HarnessFlow};
+use better_erc::workspace::query::{
+    BlockDiagram, BlockId, Harness, HarnessFlow, HarnessKind, HarnessLine, Named,
+};
 use egui::Ui;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use ve_theme::UiExt;
 
-/// Draws the harness that the selected nets are, with the blocks the Blocks page shows; nothing when they are none
+const NO_LEVEL: &str = "No supply is known for these pins, so their signal level is not either";
+const NO_VOLTS: &str = "Neither the name of the rail nor the project says its voltage";
+
+/// Harnesses of one kind and name with the same nets, each between two blocks
+type Star<'a> = Vec<&'a Harness>;
+
+/// A net at one of the blocks of a star
+struct End<'a> {
+    block: &'a BlockId,
+    /// The net on the board of the block
+    net: &'a Named,
+    pins: &'a [Named],
+    volts: &'a [f64],
+}
+
+/// Draws the harnesses that the selected nets are, with the blocks the Blocks page shows; nothing when they are none
 pub(super) fn show(ui: &mut Ui, (session, focus): (&Session, &Focus), out: &mut Vec<Request>) {
     let filter = session.filters(&focus.scope).blocks.unwrap_or_default();
     let blocks = session.ask(&focus.scope, &BlocksQuery(filter.options()));
-    let diagrams = blocks.value.iter().flat_map(|d| d.iter());
-    let found = diagrams
-        .into_iter()
-        .find_map(|d| Some((d, find(d, &focus.selection)?)));
-    if let Some((diagram, harness)) = found {
-        section(ui, focus, (diagram, harness), out);
-        parts::gap(ui);
+    for diagram in blocks.value.iter().flat_map(|d| d.iter()) {
+        for ((kind, name), star) in find(diagram, &focus.selection) {
+            ui.push_id((&diagram.project, kind, name), |ui| {
+                section(ui, focus, (diagram, &star), out);
+            });
+            parts::gap(ui);
+        }
     }
 }
 
-fn find<'a>(diagram: &'a BlockDiagram, selection: &BTreeSet<ItemRef>) -> Option<&'a Harness> {
-    let mut harnesses = diagram.harnesses.iter();
-    harnesses.find(|h| {
-        let items = h.items();
-        items.len() == selection.len() && items.iter().all(|i| selection.contains(i))
-    })
+/// The harnesses whose nets are the selection, those of one interface or bus together
+fn find<'a>(
+    diagram: &'a BlockDiagram,
+    selection: &BTreeSet<ItemRef>,
+) -> BTreeMap<(HarnessKind, &'a str), Star<'a>> {
+    let mut out: BTreeMap<_, Star<'a>> = BTreeMap::new();
+    for harness in &diagram.harnesses {
+        let items = harness.items();
+        if items.len() == selection.len() && items.iter().all(|i| selection.contains(i)) {
+            let key = (harness.kind, harness.name.as_str());
+            out.entry(key).or_default().push(harness);
+        }
+    }
+    out
 }
 
 fn section(
     ui: &mut Ui,
     focus: &Focus,
-    (diagram, harness): (&BlockDiagram, &Harness),
+    (diagram, star): (&BlockDiagram, &[&Harness]),
     out: &mut Vec<Request>,
 ) {
-    let title = |id: &BlockId| diagram.block(id).map_or("", |b| b.title.as_str());
-    let (a, b) = (title(&harness.a), title(&harness.b));
-    let ends = match harness.flow {
+    let Some(first) = star.first() else {
+        return;
+    };
+    parts::title(ui, &first.name, "harness", first.kind.name());
+    if let [one] = star {
+        ui.label(between(diagram, one));
+    } else {
+        let help = "The harnesses with these nets, by the blocks at both ends";
+        parts::long_list("Between", star.len(), help).show(ui, |ui| {
+            for harness in star {
+                ui.label(between(diagram, harness));
+            }
+        });
+    }
+    let help = "Each net with its pins and signal level at every block";
+    parts::long_list("Nets", first.lines.len(), help).show(ui, |ui| {
+        for (at, line) in first.lines.iter().enumerate() {
+            ui.push_id(at, |ui| net(ui, focus, (diagram, star, line), out));
+        }
+    });
+}
+
+/// The two blocks of a harness, in the order its signals run
+fn between(diagram: &BlockDiagram, harness: &Harness) -> String {
+    let (a, b) = (title(diagram, &harness.a), title(diagram, &harness.b));
+    match harness.flow {
         HarnessFlow::AToB => format!("{a} to {b}"),
         HarnessFlow::BToA => format!("{b} to {a}"),
         HarnessFlow::Both | HarnessFlow::Unknown => format!("{a} and {b}"),
-    };
-    parts::title(ui, &harness.name, "harness", harness.kind.name());
-    ui.label(ends);
-    let help = "Each net with its pins at both blocks";
-    parts::long_list("Nets", harness.lines.len(), help).show(ui, |ui| {
-        for line in &harness.lines {
+    }
+}
+
+fn title<'a>(diagram: &'a BlockDiagram, id: &BlockId) -> &'a str {
+    diagram.block(id).map_or("", |b| b.title.as_str())
+}
+
+/// A net of the harness and what is on it at each block
+fn net(
+    ui: &mut Ui,
+    focus: &Focus,
+    (diagram, star, line): (&BlockDiagram, &[&Harness], &HarnessLine),
+    out: &mut Vec<Request>,
+) {
+    ui.horizontal(|ui| {
+        if let Some(signal) = &line.signal {
+            ui.muted_label(signal);
+        }
+        if let NetPower::Rail { volts } = line.carries {
+            let volts = volts.map(parts::volts_words);
+            draw::text_or_dash(ui, volts.as_deref(), NO_VOLTS);
+        }
+        // Last on the line: a name is cut to the room that is left
+        draw::name(ui, focus, &line.net, &line.members, out);
+    });
+    for (at, end) in ends(star, line).into_iter().enumerate() {
+        ui.indent(at, |ui| {
             ui.horizontal(|ui| {
-                if let Some(signal) = &line.signal {
-                    ui.muted_label(signal);
+                if !line.carries.is_power() {
+                    draw::text_or_dash(ui, levels(end.volts).as_deref(), NO_LEVEL);
                 }
-                draw::name(ui, focus, &line.net, &line.members, out);
+                parts::muted_cut(ui, title(diagram, end.block));
             });
-            for (block, pins) in [(a, &line.a), (b, &line.b)] {
-                ui.indent((&line.net.item, block), |ui| {
-                    ui.muted_label(block);
-                    draw::names(ui, focus, pins.iter().map(|pin| (pin, &[][..])), out);
+            if line.far.is_some() {
+                ui.horizontal(|ui| {
+                    ui.muted_label(format!("on {}", end.net.item.board.name));
+                    draw::name(ui, focus, end.net, &line.members, out);
                 });
             }
+            draw::names(ui, focus, end.pins.iter().map(|pin| (pin, &[][..])), out);
+        });
+    }
+}
+
+/// The blocks a net of a star is at, each once
+fn ends<'a>(star: &[&'a Harness], line: &HarnessLine) -> Vec<End<'a>> {
+    let mut out: Vec<End<'a>> = Vec::new();
+    for harness in star {
+        let lines = harness.lines.iter();
+        for same in lines.filter(|l| l.net.item == line.net.item && l.far == line.far) {
+            let far = same.far.as_ref().unwrap_or(&same.net);
+            let both = [
+                (&harness.a, &same.net, &same.a, &same.a_volts),
+                (&harness.b, far, &same.b, &same.b_volts),
+            ];
+            for (block, net, pins, volts) in both {
+                if out.iter().all(|end| end.block != block) {
+                    out.push(End {
+                        block,
+                        net,
+                        pins,
+                        volts,
+                    });
+                }
+            }
         }
-    });
+    }
+    out
+}
+
+/// The levels of the pins of a block: `3.3 V`, or `1.8 V, 3.3 V` when they are not the same
+fn levels(volts: &[f64]) -> Option<String> {
+    let mut words: Vec<String> = volts.iter().copied().map(parts::volts_words).collect();
+    words.dedup();
+    (!words.is_empty()).then(|| words.join(", "))
 }
