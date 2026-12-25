@@ -272,3 +272,20 @@ fn settle_fails_when_the_drawing_never_rests() {
     ask_for_frames(&h, u64::MAX);
     settle_within(&mut h, Duration::ZERO);
 }
+
+/// The app in a window of `size` points on a screen with `scale` pixels to the point. Its frames are as short as on a
+/// real screen: with the steps of [`app`] a press of the button that lasts a frame is a drag.
+pub fn app_sized(
+    options: AppOptions,
+    size: egui::Vec2,
+    scale: f32,
+) -> Harness<'static, BetterErcApp> {
+    let mut h = Harness::builder()
+        .with_size(size)
+        .with_pixels_per_point(scale)
+        .with_step_dt(1.0 / 60.0)
+        .wgpu()
+        .build_eframe(|cc| BetterErcApp::new(cc, options));
+    settle(&mut h);
+    h
+}

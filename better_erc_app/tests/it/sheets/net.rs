@@ -17,10 +17,10 @@ fn a_net_selected_on_one_sheet_is_lit_on_the_next() {
     click(&mut h, at);
     settle(&mut h);
     let selection = selected(&h);
-    assert!(
-        selection.len() == 1 && selection[0].ends_with("/net:/CL_A_IN"),
-        "{selection:?}"
-    );
+    assert_eq!(selection.len(), 2, "{selection:?}");
+    assert!(selection[0].ends_with("/net:/CL_A_IN"), "{selection:?}");
+    // The segment that was clicked
+    assert!(selection[1].contains("/drawn:/:wire:"), "{selection:?}");
     let on_root = drawn(&mut h, "net");
     assert!(on_root > 0);
 

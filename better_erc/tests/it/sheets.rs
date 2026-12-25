@@ -2,10 +2,13 @@
 
 use better_erc::edit::{Hit, ItemId};
 use better_erc::workspace::query::{SheetDrawing, SheetItem, SheetRow, SheetTree};
-use better_erc::workspace::{ItemRef, OpenSpec, Scope, Selection, Workspace, WorkspaceOptions};
+use better_erc::workspace::{
+    DrawnAt, DrawnKind, Item, ItemRef, OpenSpec, Scope, Selection, Workspace, WorkspaceOptions,
+};
 use erc_analysis::scene::ItemKind;
 use erc_model::Pt;
 use erc_model::drawing_sheet::LaidItem;
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -204,6 +207,96 @@ fn a_net_with_hidden_pins_alone_is_shown_by_no_sheet() {
     assert_eq!(shown("net:VCC"), 1);
     // The pin itself has its part's sheet: a finding on it is marked there
     assert_eq!(shown("U2.5"), 1);
+}
+
+/// Designs that together have drawn things of all kinds
+const KINDS: [&str; 4] = [
+    REPEATED,
+    "test_schematics/sources/wire-16_bus_members/wire-16_bus_members.kicad_sch",
+    "better_erc/tests/fixtures/drawn_things.kicad_sch",
+    "erc_kicad/tests/fixtures/geometry.kicad_sch",
+];
+
+#[test]
+fn every_drawn_thing_can_be_selected_and_found_again_by_its_text_form() {
+    let mut kinds = BTreeSet::new();
+    for name in KINDS {
+        let on = design(name);
+        for row in rows(&on) {
+            let sheet = on.sheet(&row.sheet.item).expect("it has a drawing");
+            let g = sheet.geometry();
+            let of = |i: &SheetItem| i.drawn.as_ref().map(|d| d.at);
+            let shown: BTreeSet<DrawnAt> = sheet.items().iter().filter_map(of).collect();
+            for at in DrawnAt::all(g) {
+                let is_shown = match at {
+                    DrawnAt::Field { symbol, field } => {
+                        let field = &g.symbols[symbol].fields[field];
+                        !field.hidden && !field.text.text.is_empty()
+                    }
+                    DrawnAt::SheetField { sheet, field } => {
+                        let field = &g.sheets[sheet].fields[field];
+                        !field.hidden && !field.text.text.is_empty()
+                    }
+                    _ => true,
+                };
+                assert_eq!(shown.contains(&at), is_shown, "{name}: {at:?}");
+            }
+            for item in sheet.items() {
+                let Some(own) = &item.drawn else { continue };
+                kinds.insert(own.at.kind());
+                let text = own.item.to_string();
+                assert_eq!(text.parse::<ItemRef>().as_ref(), Ok(&own.item));
+                assert_eq!(
+                    on.sheets_showing(std::slice::from_ref(&own.item)),
+                    std::slice::from_ref(&row.sheet.item)
+                );
+                let detail = on.drawn(&own.item).expect("it is there");
+                assert_eq!((detail.at, detail.kind), (own.at, own.at.kind()), "{text}");
+                assert_eq!(
+                    detail.net.map_or(0, |n| n.1.len()),
+                    item.net.len(),
+                    "{text}"
+                );
+                assert_eq!(item.selects().last(), Some(&own.item));
+            }
+        }
+    }
+    let missing: Vec<_> = DrawnKind::ALL
+        .iter()
+        .filter(|k| !kinds.contains(k))
+        .collect();
+    assert!(missing.is_empty(), "no design has {missing:?}");
+}
+
+#[test]
+fn a_drawn_thing_says_its_text_and_what_it_belongs_to() {
+    let on = design(REPEATED);
+    // The second place of the file: its own reference, not the first's
+    let sheet = drawing(&on, "Clamp B");
+    let field = |i: &&SheetItem| i.name == "R601" && i.field.as_deref() == Some("Reference");
+    let field = sheet.items().iter().find(field).unwrap();
+    let detail = on.drawn(&field.drawn.as_ref().unwrap().item).unwrap();
+    assert_eq!(detail.text, "R601");
+    assert_eq!(detail.field.as_deref(), Some("Reference"));
+    assert_eq!(detail.of.unwrap().name, "R601");
+    assert_eq!(detail.sheet, sheet.sheet);
+
+    // One that is gone is found no more, and its sheet still is
+    let gone: ItemRef = field
+        .drawn
+        .as_ref()
+        .unwrap()
+        .item
+        .to_string()
+        .replace(".Reference", ".Gone")
+        .parse()
+        .unwrap();
+    assert!(matches!(gone.item, Item::Drawn { .. }));
+    assert_eq!(on.drawn(&gone), None);
+    assert_eq!(
+        on.sheets_showing(std::slice::from_ref(&gone)),
+        std::slice::from_ref(&sheet.sheet.item)
+    );
 }
 
 /// The numbers that KiCad prints for this design: its root says no page of its own

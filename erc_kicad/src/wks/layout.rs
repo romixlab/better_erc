@@ -44,6 +44,15 @@ pub struct SheetPage {
 }
 
 impl SheetPage {
+    /// Whether an item for these pages is on this one
+    fn has(&self, on: OnPages) -> bool {
+        match on {
+            OnPages::All => true,
+            OnPages::First => self.is_first,
+            OnPages::NotFirst => !self.is_first,
+        }
+    }
+
     /// The value of a variable; those of the page go before the project's
     fn variable(&self, name: &str) -> Option<String> {
         let block = &self.title_block;
@@ -157,6 +166,35 @@ pub fn lay(template: &SheetTemplate, page: &SheetPage) -> LaidSheet {
     }
 }
 
+/// The variables that make a rectangle around their texts a title block
+const TITLE_VARIABLES: [&str; 4] = ["${TITLE}", "${ISSUE_DATE}", "${REVISION}", "${COMPANY}"];
+
+/// The box of the title block on a page: the smallest rectangle of the template around all texts with the title, the
+/// date, the revision or the company. `None` for a template without such texts, or whose title block is no rectangle
+/// of its own: one around the middle of the paper is the frame.
+pub fn title_block(template: &DrawingSheet, page: &SheetPage) -> Option<Rect> {
+    let frame = frame(template, page.paper_size);
+    let here = || template.items.iter().filter(|i| page.has(i.on));
+    let titles = here().filter_map(|i| match &i.shape {
+        TemplateShape::Text(t) if TITLE_VARIABLES.iter().any(|v| t.text.contains(v)) => {
+            Some(t.at.on(frame))
+        }
+        _ => None,
+    });
+    let titles: Vec<Pt> = titles.collect();
+    if titles.is_empty() {
+        return None;
+    }
+    let (width, height) = page.paper_size;
+    let middle = Pt::new(width / 2, height / 2);
+    let boxes = here().filter_map(|i| match &i.shape {
+        TemplateShape::Rect { start, end, .. } => Some(Rect::of(start.on(frame), end.on(frame))),
+        _ => None,
+    });
+    let around = boxes.filter(|r| !r.contains(middle) && titles.iter().all(|at| r.contains(*at)));
+    around.min_by_key(|r| i128::from(r.width()) * i128::from(r.height()))
+}
+
 /// The room inside the margins, which the places of a template are measured from
 fn frame(sheet: &DrawingSheet, (width, height): (i64, i64)) -> Rect {
     let setup = &sheet.setup;
@@ -182,12 +220,7 @@ fn or(own: i64, default: i64) -> i64 {
 impl Layout<'_> {
     /// Adds an item with its repeats; whether there was room for all of them
     fn item(&mut self, item: &TemplateItem) -> bool {
-        let is_here = match item.on {
-            OnPages::All => true,
-            OnPages::First => self.page.is_first,
-            OnPages::NotFirst => !self.page.is_first,
-        };
-        if !is_here {
+        if !self.page.has(item.on) {
             return true;
         }
         for time in 0..item.repeat.count.min(REPEATS_MAX) {
@@ -412,6 +445,30 @@ mod tests {
             .iter()
             .filter(|i| matches!(i, LaidItem::Line { .. }));
         assert_eq!(lines.count(), 2 * 5 + 2 * 3 + 6);
+    }
+
+    #[test]
+    fn the_title_block_is_the_box_around_the_title() {
+        let tenths = |x, y| Pt::new(x * MM / 10, y * MM / 10);
+        let kicads = Rect::of(tenths(1770, 1660), tenths(2850, 1980));
+        assert_eq!(title_block(&built_in(), &page()), Some(kicads));
+
+        let of = |items: &str, is_first| {
+            let sheet = read(&format!("(kicad_wks {items})")).unwrap();
+            title_block(&sheet, &SheetPage { is_first, ..page() })
+        };
+        let frame = "(rect (start 0 0 ltcorner) (end 0 0))";
+        let title = r#"(tbtext "${TITLE}" (pos 20 5))"#;
+        // The frame is no title block, and a box with other texts neither
+        assert_eq!(of(&format!("{frame} {title}"), true), None);
+        let other = r#"(rect (start 60 10) (end 40 0)) (tbtext "Checked" (pos 50 5))"#;
+        assert_eq!(of(&format!("{other} {title}"), true), None);
+        assert_eq!(of(other, true), None);
+        // One for the first page is there on that page only
+        let first = format!("(rect (start 30 10) (end 0 0) (option page1only)) {title}");
+        let block = Rect::of(tenths(2570, 1900), tenths(2870, 2000));
+        assert_eq!(of(&first, true), Some(block));
+        assert_eq!(of(&first, false), None);
     }
 
     #[test]

@@ -13,6 +13,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- Sheets page: a drag with Shift selects in a frame, another click at a place selects what lies under (VIEW-13).
+- With the inspector closed, the bottom bar names the selection and opens the inspector with a click (VIEW-13).
+- Sheets page: everything drawn can be selected, also texts, tables and graphics; the inspector says what it is (VIEW-13).
+- A wire or label selected with a click selects its net and keeps which one it was (VIEW-13).
 - Every schematic colour of a KiCad colour theme is read, and the theme chosen in KiCad is found (VIEW-59).
 - The sheet geometry has width, style and fill of library graphics, and size and markup of pin texts (VIEW-13).
 - The project's drawing sheet template is read: from a file, embedded in the schematic, or KiCad's default (VIEW-58).
@@ -23,6 +27,15 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The Sheets page follows a theme changed in KiCad without a restart; bus junctions have their own colour (VIEW-59).
 - A drawing sheet template can be in KiCad's folder of user templates or behind another of its path variables (VIEW-58).
 - A drawing sheet shows the current date, and draws a text with a largest width narrower instead of smaller (VIEW-58).
+
+### Changed
+
+- Sheets page: a selected item has a thick outline and a tint, a selected pin around its name and number (VIEW-13).
+
+### Fixed
+
+- Sheets page: a click selects the part, pin or net the pointer is on, not a pin or wire nearby (VIEW-13).
+- Sheets page: a sheet in a narrow window no longer goes on under the inspector (VIEW-13).
 
 ## [0.26.0] - 2026-12-25
 

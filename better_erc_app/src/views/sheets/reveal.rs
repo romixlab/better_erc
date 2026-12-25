@@ -62,7 +62,7 @@ impl Reveal {
 /// The box around all the selected items of a sheet; `None` when it has none
 fn selected(scene: &SheetScene, focus: &Focus) -> Option<Rect> {
     let items = scene.drawing.items().iter();
-    let selected = items.filter(|i| focus.selects(&i.items));
+    let selected = items.filter(|i| i.is_one_of(&focus.selection));
     selected.map(|i| boxed(i.rect)).reduce(|a, b| a.union(b))
 }
 

@@ -118,6 +118,7 @@ fn about(named: &Named, items: &[ItemRef]) -> String {
         Item::Sheet(_) => "Sheet",
         Item::Label { .. } => "Label",
         Item::Pad { .. } => "Pad",
+        Item::Drawn { .. } => "Drawn item",
     };
     let boards: Vec<&str> = items.iter().map(|i| i.board.name.as_str()).collect();
     format!("{kind} of {}, {}", named.item.project, boards.join(" and "))
