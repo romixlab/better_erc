@@ -8,7 +8,7 @@ use ve_theme::Tokens;
 pub fn kind_color(kind: BlockKind, tokens: &Tokens) -> Color32 {
     let kinds = &tokens.colors.kinds;
     match kind {
-        BlockKind::Mcu => tokens.colors.primary,
+        BlockKind::Mcu => tokens.colors.cat[1],
         BlockKind::Supply => kinds.power,
         BlockKind::Connector => kinds.header,
         BlockKind::Interface => kinds.data,
