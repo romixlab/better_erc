@@ -6,7 +6,7 @@ use crate::draw::links::{Placed, groups, placed};
 use erc_analysis::scene::{PinRef, Scene, SheetPinRef};
 use erc_model::design::LabelKind;
 use erc_model::geometry::Rect;
-use erc_model::{EcadPinType, NetId, PartId, Pt};
+use erc_model::{NetId, PartId, Pt};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A sheet's blocks and its nets between them
@@ -57,7 +57,7 @@ pub(super) fn reduce(cx: &Ctx, scene: &Scene, s: &Settings) -> Reduced {
                     block: *b,
                     at: pin.at,
                     side: pin.outward,
-                    flow: pin_flow(pin.etype),
+                    flow: Flow::of(pin.etype),
                 });
             } else if let Some(group) = small_of.get(&r.symbol) {
                 on[t].small.insert(*group);
@@ -343,17 +343,6 @@ fn bus_members(scene: &Scene) -> BTreeSet<String> {
         .chain(pins)
         .flat_map(|l| super::bundle::members(l, &g.bus_aliases))
         .collect()
-}
-
-fn pin_flow(t: EcadPinType) -> Flow {
-    match t {
-        EcadPinType::Output
-        | EcadPinType::PowerOut
-        | EcadPinType::OpenCollector
-        | EcadPinType::OpenEmitter => Flow::Out,
-        EcadPinType::Input | EcadPinType::PowerIn => Flow::In,
-        _ => Flow::Both,
-    }
 }
 
 /// A sheet pin's flow, as the child sheet sees it: an output pin drives the net in the parent
