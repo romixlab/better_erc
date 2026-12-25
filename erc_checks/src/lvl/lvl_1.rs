@@ -161,7 +161,6 @@ fn driven_too_high(cx: &Ctx) -> BTreeSet<PinId> {
     };
     cx.level_links()
         .iter()
-        .cloned()
         .filter(|link| too_high(cx, link, any).is_some())
         .map(|link| link.receiver)
         .collect()

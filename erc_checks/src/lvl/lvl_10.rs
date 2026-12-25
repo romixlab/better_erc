@@ -56,8 +56,8 @@ impl Check for Lvl10 {
         let judged: Vec<(Link, Limit)> = cx
             .level_links()
             .iter()
-            .cloned()
             .filter(|link| link.transceiver_side(cx).is_none())
+            .cloned()
             .filter_map(|link| {
                 let limit = too_high(cx, &link, relief)?;
                 Some((link, limit))
