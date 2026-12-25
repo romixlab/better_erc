@@ -19,7 +19,14 @@ test of a net's pin common to all units of a part on two sheets.
 - The view shows an instance of a sheet. A file placed twice is two rows in the tree, each with its own references and nets.
 - The shown sheet is the page's filter, so the panel and the view share it and it is kept with the project's tab.
 - Each sheet keeps its own zoom and position while the app runs.
-- A click selects the smallest item under the pointer: a part, a pin, a net or a sheet. With Ctrl or Shift it adds to the selection.
+- A click selects the smallest item the pointer is on: a part, a pin, a net or a sheet. Where it is on none, it takes the nearest within 4
+  points. The name and the number of a pin select the pin, the texts of a part select the part. With Ctrl or Shift a click adds to the
+  selection.
+- Another click at the same place selects the next item that lies there, and the tooltip says which. The mark of a finding comes first.
+- A drag with Shift draws a frame. To the right it selects the items that are whole in it, to the left also those it touches. With Ctrl
+  it adds to the selection. A drag without Shift moves the sheet. Escape clears the selection.
+- A selected item has a thick outline and a tint; a selected pin has them around its name and number too. While the inspector is closed, the
+  bottom bar names the selection, and a click there opens the inspector.
   A double click on a sheet symbol opens the sheet. One on a linked connector pin opens the other board with the paired pin selected.
 - A selection made on another page opens the first sheet that shows it, unless the shown one does, and moves to it once.
 - What the pointer is on, in any view, is outlined, and a tooltip names it.

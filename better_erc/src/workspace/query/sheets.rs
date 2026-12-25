@@ -3,7 +3,7 @@
 //! A sheet file placed twice is one drawing and two sheets, each with its own references. A [`SheetDrawing`] is one
 //! of them: the drawing of the file, shared and not copied, and beside it what differs from place to place.
 
-use super::sheet_items::{self, SheetItem};
+use super::sheet_items::{self, Room, SheetItem};
 use super::{Named, Selected, Selection};
 use crate::workspace::{ItemRef, Snapshot};
 use erc_model::geometry::{DrawnField, DrawnSymbol, SheetGeometry};
@@ -53,6 +53,7 @@ pub struct SheetDrawing {
     /// By symbol of the drawing
     symbols: Vec<SymbolOf>,
     items: Vec<SheetItem>,
+    rooms: Vec<Room>,
 }
 
 /// What a drawn symbol is in this place of its sheet file
@@ -254,8 +255,10 @@ impl SheetDrawing {
             }
         };
         let symbols = geometry.symbols.iter().map(symbol).collect();
+        let items = sheet_items::of(selected, (board, sheet), geometry);
         Some(SheetDrawing {
-            items: sheet_items::of(selected, (board, sheet), geometry),
+            rooms: sheet_items::rooms(&items),
+            items,
             sheet: selected.sheet_named((board, sheet)),
             board,
             drawing,
@@ -294,6 +297,23 @@ impl SheetDrawing {
             .into_iter()
             .filter(|i| self.items[*i].touches(at, reach));
         touched.min()
+    }
+
+    /// What a click at a point takes, places in [`SheetDrawing::items`]: the first click the first of them, each further
+    /// click the next. What the point is on comes before what is only near, which is the nearest of `candidates` no
+    /// further away than `reach` nanometres. [`SheetDrawing::hit`] is the smallest there, without regard to that.
+    pub fn pile(
+        &self,
+        candidates: impl IntoIterator<Item = usize>,
+        at: Pt,
+        reach: i64,
+    ) -> Vec<usize> {
+        sheet_items::pile((&self.items, &self.rooms), candidates, (at, reach))
+    }
+
+    /// The symbols without a body, with the room each takes
+    pub fn rooms(&self) -> &[Room] {
+        &self.rooms
     }
 
     /// The text of a field of symbol `symbol`, a reference as it is on this sheet

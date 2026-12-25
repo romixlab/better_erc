@@ -38,7 +38,7 @@ pub use links::{LinkEnd, LinkOrientation, LinkPin, LinkRow, LinkTable};
 pub use nets::{NetDetail, NetPin, NetRow};
 pub use parts::{FindingCounts, PartDetail, PartPin, PartRow};
 pub use power::{ConverterRow, FeedControl, FeedRow, PowerGraph, PowerSourceRow, RailRow};
-pub use sheet_items::SheetItem;
+pub use sheet_items::{Room, SheetItem};
 pub use sheets::{SheetDrawing, SheetRow, SheetTree};
 pub use supply::{Supply, SwitchOff};
 

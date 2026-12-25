@@ -268,8 +268,7 @@ fn the_switch_hides_the_marks_and_the_tree_keeps_the_count() {
     settle(&mut h);
     let part = place(&h, BUS, (ItemKind::Field, "R2"));
     rest(&mut h, part);
-    // The text is within reach of the pin, the smaller item
-    assert_says(&h, &["R2.1", "3 changes"]);
+    assert_says(&h, &["R2", "3 changes"]);
     assert_eq!(named(&h), [""; 0]);
 
     h.get_by_label(SWITCH).click();

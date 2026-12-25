@@ -2,7 +2,8 @@
 
 use super::SelectTool;
 use crate::edit::{
-    Effect, Event, Grid, Hit, ItemId, Key, Operation, Pointer, Preview, Surroundings, Target, Tool,
+    Again, Effect, Event, Grid, Hit, ItemId, Key, Operation, Pointer, Preview, Surroundings,
+    Target, Tool,
 };
 use crate::workspace::ItemRef;
 use erc_model::Pt;
@@ -21,6 +22,7 @@ use std::fmt;
 #[derive(Clone, Debug, Default)]
 pub struct MoveTool {
     held: Option<Held>,
+    select: SelectTool,
 }
 
 /// What is being dragged
@@ -72,9 +74,14 @@ impl fmt::Display for Fixed {
     }
 }
 
+impl MoveTool {
+    /// [`Tool::name`]
+    pub const NAME: &'static str = "Move";
+}
+
 impl Tool for MoveTool {
     fn name(&self) -> &'static str {
-        "Move"
+        Self::NAME
     }
 
     fn uses_drag(&self) -> bool {
@@ -118,7 +125,9 @@ impl Tool for MoveTool {
             },
             // What is dragged stays the only thing that is lit
             Event::Move(_) if self.held.is_some() => Vec::new(),
-            Event::Move(_) | Event::Click(_) | Event::DoubleClick(_) => SelectTool.event(event, on),
+            Event::Move(_) | Event::Click(_) | Event::DoubleClick(_) => {
+                self.select.event(event, on)
+            }
             _ => Vec::new(),
         }
     }
@@ -139,8 +148,13 @@ impl Tool for MoveTool {
         preview
     }
 
+    fn again(&self, at: Pointer, on: &Surroundings<'_>) -> Option<Again> {
+        self.select.again(at, on)
+    }
+
     fn cancel(&mut self) {
         self.held = None;
+        self.select.cancel();
     }
 }
 

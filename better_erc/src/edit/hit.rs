@@ -67,12 +67,32 @@ impl From<&SheetItem> for Hit {
     }
 }
 
+/// Which items a frame takes
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Taking {
+    /// Those that lie whole in it: a frame drawn from left to right
+    #[default]
+    Whole,
+    /// Also those it only touches: a frame drawn from right to left
+    Touched,
+}
+
 /// Finds what is at a place of the sheet that is shown
 pub trait HitTest {
     /// What is at a point: the mark of a finding when the point is on it, else the smallest item no farther than `reach`
     /// nanometres away
     fn hit(&self, at: Pt, reach: i64) -> Option<Hit>;
 
-    /// Everything that lies whole inside a box, for a selection by a frame
+    /// All that lies on each other at a point, in the order further clicks there select it; [`HitTest::hit`] is the first
+    fn pile(&self, at: Pt, reach: i64) -> Vec<Hit> {
+        self.hit(at, reach).into_iter().collect()
+    }
+
+    /// Everything that lies whole inside a box
     fn inside(&self, frame: Rect) -> Vec<Hit>;
+
+    /// What a frame drawn by the person selects. A part comes without its pins, a sheet symbol without its own.
+    fn framed(&self, frame: Rect, _taking: Taking) -> Vec<Hit> {
+        self.inside(frame)
+    }
 }

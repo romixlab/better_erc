@@ -8,8 +8,9 @@
 //! | What changed since an older revision (VIEW-56) | `changes/` |
 //! | What lies over the sheet | `layers/`, a file each; `marks.rs` places the findings |
 //! | What the pointer does | `events.rs`, `hit.rs`, `snaps.rs`, `toolbar.rs`, and the tools of `better_erc::edit` |
-//! | Selections made elsewhere, links, tooltips, operations | `reveal.rs`, `follow.rs`, `tooltip.rs`, `editing.rs` |
+//! | Selections made elsewhere, links, tooltips, operations | `reveal.rs`, `follow.rs`, `tooltip.rs` with `again.rs`, `editing.rs` |
 
+mod again;
 mod canvas;
 mod changes;
 mod editing;

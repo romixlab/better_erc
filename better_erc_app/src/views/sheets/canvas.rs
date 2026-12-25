@@ -2,7 +2,7 @@
 
 use super::changes::{Change, Switch};
 use super::editing::Editing;
-use super::events;
+use super::events::{self, Press};
 use super::hit::SheetHits;
 use super::inks::paint;
 use super::layers::{Layers, Showing};
@@ -10,14 +10,14 @@ use super::reveal::Reveal;
 use super::scene::SheetScene;
 use super::snaps::SheetSnaps;
 use super::toolbar::Toolbar;
-use super::{SheetsFilter, follow, marks, tooltip};
+use super::{SheetsFilter, again, follow, marks, tooltip};
 use crate::session::{Focus, Request, Session};
 use better_erc::edit::tools::{MoveTool, SelectTool};
-use better_erc::edit::{Effect, Event, Grid, HitTest, Surroundings, Tool};
+use better_erc::edit::{Effect, Event, Grid, HitTest, Modifiers, Pointer, Surroundings};
 use better_erc::workspace::{ItemRef, Scope};
 use egui::{PointerButton, Sense, Ui, WidgetInfo, WidgetType};
 use paint_canvas::PanWith;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 use ve_graph::canvas::Overlay;
 use ve_theme::UiExt;
@@ -38,6 +38,7 @@ pub(super) struct Canvas {
     toolbar: Toolbar,
     editing: Editing,
     reveal: Reveal,
+    press: Press,
     controls: Overlay,
 }
 
@@ -68,7 +69,8 @@ impl Canvas {
         let place = self.places.entry(sheet.item.clone());
         let place = place.or_insert_with(|| paint_canvas::Canvas::new(POINT, ZOOMS));
         self.reveal.follow(place, rect.size(), (scene, &focus));
-        let uses_drag = self.toolbar.tool().uses_drag();
+        self.press.follow(ui, &response, self.toolbar.tool());
+        let uses_drag = self.press.is_of_tool(self.toolbar.tool());
         let pan_with = match uses_drag {
             true => PanWith::MiddleDrag,
             false => PanWith::AnyDrag,
@@ -86,7 +88,8 @@ impl Canvas {
         {
             self.toolbar.tool().cancel();
         }
-        for event in events::of(ui, &response, &sight, self.toolbar.tool()) {
+        let seen = (&sight, &mut self.press);
+        for event in events::of(ui, &response, seen, self.toolbar.tool()) {
             self.event(event, (session, scope, &focus), on, out);
         }
 
@@ -114,7 +117,7 @@ impl Canvas {
                 .on_hover_text("Show the whole sheet")
                 .clicked();
             ui.muted_label(format!("{:.0} %", zoom * 100.0))
-                .on_hover_text("Drag to move the sheet, turn the wheel to zoom at the pointer");
+                .on_hover_text("Drag to move the sheet, turn the wheel to zoom at the pointer, drag with Shift to select in a frame");
         };
         let id = response.id;
         self.controls
@@ -137,6 +140,16 @@ impl Canvas {
                 .as_ref()
                 .and_then(|h| super::layers::reason(session, scope, &h.items));
             tooltip::show(&response, hit.as_ref(), why.as_deref(), &changed);
+            let selection = &session.focus().selection;
+            let snaps = SheetSnaps { scene };
+            let around = surroundings((&on, &snaps), selection);
+            let pointer = at.map(|at| Pointer {
+                at,
+                reach,
+                modifiers: Modifiers::default(),
+            });
+            let next = pointer.and_then(|p| self.toolbar.tool().again(p, &around));
+            again::show(&response, next.as_ref());
         }
     }
 
@@ -150,7 +163,7 @@ impl Canvas {
     ) {
         // A double click is a wire's end or a second label to the other tools, and one with Ctrl or Shift is two
         // changes of the selection
-        let opens = [SelectTool.name(), MoveTool::default().name()];
+        let opens = [SelectTool::NAME, MoveTool::NAME];
         if let Event::DoubleClick(p) = event
             && opens.contains(&self.toolbar.tool().name())
             && !(p.modifiers.ctrl || p.modifiers.shift)
@@ -166,12 +179,8 @@ impl Canvas {
                 return;
             }
         }
-        let around = Surroundings {
-            hits: &on,
-            snaps: &SheetSnaps { scene: on.scene },
-            grid: Grid::default(),
-            selection: &focus.selection,
-        };
+        let snaps = SheetSnaps { scene: on.scene };
+        let around = surroundings((&on, &snaps), &focus.selection);
         for effect in self.toolbar.event(event, &around, &self.editing) {
             match effect {
                 Effect::Select(items) => {
@@ -193,5 +202,18 @@ impl Canvas {
                 Effect::Finish => self.toolbar.finish(),
             }
         }
+    }
+}
+
+/// What a tool can look at on the sheet that is shown
+fn surroundings<'a>(
+    (hits, snaps): (&'a SheetHits<'_>, &'a SheetSnaps<'_>),
+    selection: &'a BTreeSet<ItemRef>,
+) -> Surroundings<'a> {
+    Surroundings {
+        hits,
+        snaps,
+        grid: Grid::default(),
+        selection,
     }
 }

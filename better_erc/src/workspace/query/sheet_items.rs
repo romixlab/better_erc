@@ -6,7 +6,7 @@ use crate::workspace::ItemRef;
 use erc_analysis::scene::{Item, ItemKind, PinRef, Scene, Tie};
 use erc_model::geometry::{DrawnSheet, Rect, Segment, SheetGeometry};
 use erc_model::{Board, BoardId, NetId, PartId, PinId, Pt, SheetId, Subject};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 /// Something drawn on a sheet that can be pointed at
@@ -25,6 +25,8 @@ pub struct SheetItem {
     pub net: Arc<[ItemRef]>,
     /// The symbol it belongs to, a place in the geometry's symbols
     pub symbol: Option<usize>,
+    /// Which pin of its symbol it is, for a pin and its texts
+    pub pin: Option<usize>,
     /// The name of the symbol's field (`Reference`, `Value`), for a field of a part
     pub field: Option<String>,
     /// The UUID of the file's item: of the symbol for its body, fields and pins, of the sheet symbol for its pins
@@ -40,10 +42,140 @@ impl SheetItem {
         }
     }
 
+    /// How far it is from a point, nanometres: 0 in its box, for a line the distance to it
+    fn distance_to(&self, at: Pt) -> f64 {
+        if let Some(line) = self.line {
+            return line.distance_to(at);
+        }
+        let r = self.rect;
+        let x = (r.min.x - at.x).max(at.x - r.max.x).max(0);
+        let y = (r.min.y - at.y).max(at.y - r.max.y).max(0);
+        (x as f64).hypot(y as f64)
+    }
+
+    /// Whether a point is on it, and not only near it. A line counts as [`ON_LINE`] wide, at most `reach`.
+    fn is_at(&self, at: Pt, reach: i64) -> bool {
+        match self.line {
+            Some(_) => self.touches(at, reach.min(ON_LINE)),
+            None => self.rect.contains(at),
+        }
+    }
+
+    /// The area it takes a click in, in square nanometres: none for a line, also for a slanting one
+    fn target_area(&self) -> i128 {
+        match self.line {
+            Some(_) => 0,
+            None => self.size(),
+        }
+    }
+
     /// The area of its box in square nanometres; none for a straight line
     fn size(&self) -> i128 {
         i128::from(self.rect.width()) * i128::from(self.rect.height())
     }
+}
+
+/// How far beside a line a point is still on it, nanometres. The pins of a small part end this close to its middle, so
+/// it must not grow with the distance the sheet is seen from.
+const ON_LINE: i64 = 300_000;
+
+/// Which of `candidates` a click at a point takes, the first click first.
+///
+/// 1. What the point is on, the smallest first and the rooms of symbols without a body last. Several drawn things that stand for the same are one.
+/// 2. Where it is on nothing that stands for something: the nearest within `reach`.
+/// 3. Else a thing that stands for nothing, such as a text.
+pub(super) fn pile(
+    (items, rooms): (&[SheetItem], &[Room]),
+    candidates: impl IntoIterator<Item = usize>,
+    (at, reach): (Pt, i64),
+) -> Vec<usize> {
+    let touched = candidates.into_iter();
+    let mut touched: Vec<usize> = touched.filter(|i| items[*i].touches(at, reach)).collect();
+    // Where a wire lies on a pin, the pin is first
+    let not_pin = |i: usize| items[i].kind != ItemKind::Pin;
+    let far = |i: usize| items[i].distance_to(at);
+    touched.sort_by(|a, b| {
+        let size = |i: usize| items[i].target_area();
+        let by_size = size(*a).cmp(&size(*b));
+        let by_distance = far(*a).total_cmp(&far(*b));
+        let by_kind = not_pin(*a).cmp(&not_pin(*b));
+        by_size.then(by_distance).then(by_kind).then(a.cmp(b))
+    });
+    let there = touched.iter().copied();
+    let there = there.filter(|i| !items[*i].items.is_empty() && items[*i].is_at(at, reach));
+    let in_rooms = rooms.iter().filter(|r| r.rect.contains(at));
+    let mut on: Vec<usize> = Vec::new();
+    for i in there.chain(in_rooms.map(|r| r.field)) {
+        if on.iter().all(|o| items[*o].items != items[i].items) {
+            on.push(i);
+        }
+    }
+    if !on.is_empty() {
+        return on;
+    }
+    let stands_for_nothing = |i: usize| items[i].items.is_empty();
+    // The first of those equally far is the smallest
+    let nearest = touched.into_iter().min_by(|a, b| {
+        let by_use = stands_for_nothing(*a).cmp(&stands_for_nothing(*b));
+        by_use.then(far(*a).total_cmp(&far(*b)))
+    });
+    nearest.into_iter().collect()
+}
+
+/// The room a symbol without a body takes: around its pins with their texts, which are all that shows of it
+#[derive(Clone, Debug, PartialEq)]
+pub struct Room {
+    pub rect: Rect,
+    /// The symbol, a place in the geometry's symbols
+    pub symbol: usize,
+    /// A field of the part, which stands for it; a place among the sheet's items
+    pub field: usize,
+}
+
+/// How far the room of a symbol goes beyond its pins, nanometres: they can lie on one line
+const ROOM: i64 = 635_000;
+
+/// The rooms of the symbols that have two pins or more, a field, and no body
+pub(super) fn rooms(items: &[SheetItem]) -> Vec<Room> {
+    let mut has_body = BTreeSet::new();
+    let mut fields: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut pins: BTreeMap<usize, (usize, Rect)> = BTreeMap::new();
+    for (at, item) in items.iter().enumerate() {
+        let Some(symbol) = item.symbol.filter(|_| !item.items.is_empty()) else {
+            continue;
+        };
+        match item.kind {
+            ItemKind::Body => {
+                has_body.insert(symbol);
+            }
+            ItemKind::Field => {
+                fields.entry(symbol).or_insert(at);
+            }
+            ItemKind::Pin | ItemKind::PinName | ItemKind::PinNumber => {
+                let (count, rect) = pins.entry(symbol).or_insert((0, item.rect));
+                *count += usize::from(item.kind == ItemKind::Pin);
+                *rect = around(*rect, item.rect);
+            }
+            _ => {}
+        }
+    }
+    let rooms = pins.into_iter().filter_map(|(symbol, (count, rect))| {
+        let field = *fields.get(&symbol)?;
+        let rect = rect.grown(ROOM);
+        (count > 1 && !has_body.contains(&symbol)).then_some(Room {
+            rect,
+            symbol,
+            field,
+        })
+    });
+    rooms.collect()
+}
+
+/// The box around two boxes
+fn around(a: Rect, b: Rect) -> Rect {
+    let min = Pt::new(a.min.x.min(b.min.x), a.min.y.min(b.min.y));
+    let max = Pt::new(a.max.x.max(b.max.x), a.max.y.max(b.max.y));
+    Rect::of(min, max)
 }
 
 /// The items of a sheet, the smallest first, those of one size as the file has them
@@ -185,6 +317,7 @@ impl Place<'_> {
             items: self.none.clone(),
             net: of_net.clone(),
             symbol: None,
+            pin: None,
             field: item.field.clone(),
             uuid: item.uuid.clone(),
         };
@@ -204,6 +337,7 @@ impl Place<'_> {
             }
             ItemKind::Pin | ItemKind::PinName | ItemKind::PinNumber => {
                 out.symbol = item.owner;
+                out.pin = item.pin;
                 let at = item.owner.zip(item.pin);
                 let at = at.map(|(symbol, pin)| PinRef { symbol, pin });
                 if let Some((at, part)) = at.and_then(|at| Some((at, self.part(at.symbol)?))) {

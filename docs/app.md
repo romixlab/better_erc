@@ -142,7 +142,7 @@ A trace from a supply shows where its power comes from and what it feeds. It goe
 
 The Sheets page draws each sheet as it is in the schematic. Its panel lists the sheets as a tree. Drag to move the sheet, turn the wheel to zoom at the pointer, and choose "Fit" to see all of it. A double click on a sheet symbol opens that sheet.
 
-A click selects a part, a pin, a net, or a label. A selected net is lit on every sheet, and the tree marks the sheets that show the selection. A part, pin, or net that you select on another page comes into view on its sheet.
+A click selects a part, a pin, a net, or a label. Where several lie on each other, click again to select the next one; the tooltip says which it is. Drag with Shift to select in a frame: to the right it takes what is whole in it, to the left also what it touches. Escape clears the selection. While the inspector is closed, the bottom bar names what is selected, and a click there opens the inspector. A selected net is lit on every sheet, and the tree marks the sheets that show the selection. A part, pin, or net that you select on another page comes into view on its sheet.
 
 - Each finding has a mark at the items it is about. The text shows under the pointer, and a click selects the items.
 - A part without power in the state now is grey. A part for which the app cannot tell has a dotted frame. The text under the pointer gives the reason.
