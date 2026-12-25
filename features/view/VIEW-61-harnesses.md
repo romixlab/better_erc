@@ -8,6 +8,9 @@ code:
   - erc_analysis/src/bundle.rs
   - erc_diagram/src/lib.rs
   - better_erc_app/src/panels/inspector/harness.rs
+tests:
+  - better_erc/tests/it/blocks.rs
+  - better_erc_app/tests/it/blocks.rs
 related: [VIEW-9, VIEW-10, NET-29]
 ---
 
@@ -21,4 +24,5 @@ A click on a harness selects its nets. The inspector lists them with their pins 
 
 Missing:
 
+- the inspector's section for a harness of one net
 - the name of a harness on its line, beside its rows at both blocks

@@ -7,6 +7,9 @@ code:
   - better_erc/src/workspace/query/blocks
   - erc_diagram/src/lib.rs
   - better_erc_app/src/views/blocks
+tests:
+  - better_erc/tests/it/blocks.rs
+  - better_erc_app/tests/it/blocks.rs
 related: [VIEW-7, VIEW-10, VIEW-12, VIEW-61, VIEW-62, TOOL-31]
 ---
 
@@ -24,6 +27,7 @@ other views both ways. A double click on a block shows its part on the sheet.
 
 Missing:
 
-- the layout read and tuned on designs of about 60 blocks
+- fewer lines at the functions level: a design with 80 blocks or more is a web of single signals
+- capacitors on supplies only taken along with the IC they serve; they are listed as in no block
 - a mark on a block that opens it, and a double click on a sheet's block that shows that sheet
 - blocks of a linked board's own project file
