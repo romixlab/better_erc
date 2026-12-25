@@ -37,6 +37,8 @@ pub struct SheetPage {
     pub title_block: TitleBlock,
     /// The program that wrote it (`KiCad E.D.A. 10.0`)
     pub tool: String,
+    /// Today (`2026-12-25`), which only the caller knows; empty: `${CURRENT_DATE}` stays as it is
+    pub today: String,
     /// The project's text variables
     pub variables: Vec<(String, String)>,
 }
@@ -58,6 +60,7 @@ impl SheetPage {
             "PAPER" => self.paper.clone(),
             "TITLE" => block.title.clone(),
             "ISSUE_DATE" => block.date.clone(),
+            "CURRENT_DATE" if !self.today.is_empty() => self.today.clone(),
             "REVISION" => block.rev.clone(),
             "COMPANY" => block.company.clone(),
             _ => return self.comment(name).or_else(|| self.of_project(name)),
@@ -437,11 +440,17 @@ mod tests {
             panic!("{:?}", sheet.items);
         };
         assert!(text.bbox.width() <= 5 * MM, "{:?}", text.bbox);
-        assert_eq!(text.size.0, 2 * MM);
+        assert_eq!(text.size.0, 2 * MM, "as high as before");
     }
 
     #[test]
     fn a_variable_that_names_itself_ends() {
+        let dated = SheetPage {
+            today: "2026-12-25".to_owned(),
+            ..page()
+        };
+        assert_eq!(dated.filled("${CURRENT_DATE}"), "2026-12-25");
+        assert_eq!(page().filled("${CURRENT_DATE}"), "${CURRENT_DATE}");
         let filled = page().filled("${LOOP} ${UNKNOWN} ${open");
         assert!(filled.chars().count() <= TEXT_CHARS_MAX);
         assert!(filled.ends_with("${UNKNOWN} ${open"), "{filled}");

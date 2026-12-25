@@ -10,7 +10,7 @@ use better_erc::kicad::settings::{ChosenTheme, theme_in};
 use better_erc::model::drawing_sheet::LaidItem;
 use egui::Theme;
 use paint_list::kurbo::Affine;
-use paint_list::{Op, View};
+use paint_list::{Item, Op, View};
 use paint_vello::{Cpu, Pixels};
 use png::ColorType;
 use std::fmt::Write;
@@ -92,7 +92,7 @@ fn a_project_shows_its_template_in_the_colours_of_the_kicad_theme() {
 
     let file = dir.path().join("p.kicad_pro");
     let drawing = of_file(&file, "p", |on, sheet| on.sheet(sheet)).expect("a drawing");
-    let laid = drawing.drawing_sheet();
+    let laid = drawing.drawing_sheet("2026-12-25");
     let is_text = |i: &&LaidItem| matches!(i, LaidItem::Text { .. });
     let Some(LaidItem::Text { text, .. }) = laid.items.iter().find(is_text) else {
         panic!("no text in {laid:?}");
@@ -142,4 +142,34 @@ fn a_picture_that_cannot_be_drawn_leaves_the_rest_and_says_so() {
     let problem = scene.problem.as_deref().expect("a reason");
     assert!(problem.contains("does not show"), "{problem}");
     assert_eq!(at(&drawn(&scene), 75, 15), [132, 0, 0], "the line");
+}
+
+/// As `kicad-cli` 10 draws it: as high as without the limit
+#[test]
+fn a_text_with_a_largest_width_is_drawn_narrower_and_as_high() {
+    let bounds = |limit: &str| {
+        let dir = tempfile::tempdir().unwrap();
+        let sheet = format!(
+            r#"(kicad_wks (tbtext "A long title" (pos 100 50 ltcorner) (font (size 5 5)) {limit}))"#
+        );
+        write_project(dir.path(), &sheet);
+        let file = dir.path().join("p.kicad_pro");
+        let drawing = of_file(&file, "p", |on, sheet| on.sheet(sheet)).expect("a drawing");
+        let inks = Inks::from_theme(
+            &ChosenTheme::default().theme,
+            &Tokens::for_theme(Theme::Light),
+        );
+        let scene = SheetScene::new(drawing, inks);
+        let is_text = |i: &&Item| matches!(i.op(), Op::Text { .. } | Op::Place { .. });
+        let text = scene.picture.items().iter().find(is_text);
+        text.expect("the text").bounds()
+    };
+    let (free, narrow) = (bounds(""), bounds("(maxlen 15)"));
+    assert!(free.width() > 30e6, "{free:?}");
+    assert!(
+        narrow.width() < 15.1e6 && narrow.width() > 10e6,
+        "{narrow:?}"
+    );
+    let off = (free.height() - narrow.height()).abs() + (free.x0 - narrow.x0).abs();
+    assert!(off < 0.3e6, "{free:?} {narrow:?}");
 }

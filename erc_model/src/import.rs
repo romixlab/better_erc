@@ -164,6 +164,9 @@ pub struct ImportOptions {
     pub default_font: Option<String>,
     /// Directories whose font files are looked in before the system's, for a text's face or the default font
     pub font_dirs: Vec<std::path::PathBuf>,
+    /// The values of KiCad's path variables (`KICAD_USER_TEMPLATE_DIR`), for the drawing sheet template a project
+    /// names through one. `KIPRJMOD` is the project's directory without being here.
+    pub path_vars: std::collections::BTreeMap<String, String>,
 }
 
 /// What an import produced

@@ -55,6 +55,8 @@ pub struct OpenOptions {
     pub kicad_font: Option<String>,
     /// Directories whose font files are looked in before the system's
     pub font_dirs: Vec<PathBuf>,
+    /// The values of KiCad's path variables (`erc_kicad::settings::path_vars`)
+    pub path_vars: BTreeMap<String, String>,
     /// Where the design's and its linked boards' imports come from; `None`: each open imports them itself
     pub boards: Option<Arc<dyn BoardSource>>,
 }
@@ -491,6 +493,7 @@ impl Project {
         let import = ImportOptions {
             default_font: font.clone(),
             font_dirs: opts.font_dirs.clone(),
+            path_vars: opts.path_vars.clone(),
             ..ImportOptions::default()
         };
         if let Some(pf) = &mut project_file {

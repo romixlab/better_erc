@@ -214,7 +214,7 @@ fn the_title_block_has_the_page_number() {
         ("draw-57_repeated_circuit", "Id: 1/7"),
         ("Clamp A", "Id: 6/7"),
     ] {
-        let laid = drawing(&on, name).drawing_sheet();
+        let laid = drawing(&on, name).drawing_sheet("2026-12-25");
         let texts = laid.items.iter().filter_map(|i| match i {
             LaidItem::Text { text, .. } => Some(text.text.as_str()),
             _ => None,

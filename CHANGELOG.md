@@ -20,6 +20,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The Sheets page draws the project's drawing sheet template in place of a frame of its own (VIEW-58).
 - The Sheets page has the colours of KiCad's theme; the setting `Sheet colours` picks the app's own (VIEW-59).
 - The tooltip of a pin on the Sheets page says which net it is on (VIEW-60).
+- A drawing sheet template can be in KiCad's folder of user templates or behind another of its path variables (VIEW-58).
+- A drawing sheet shows the current date, and draws a text with a largest width narrower instead of smaller (VIEW-58).
 
 ## [0.26.0] - 2026-12-25
 

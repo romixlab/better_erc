@@ -7,6 +7,7 @@ use erc_checks::arrange::{SheetPlan, arrange as arrange_board};
 use erc_checks::{CheckError, Config, Ctx, Project};
 use erc_model::BoardId;
 use serde::Serialize;
+use std::collections::BTreeMap;
 use std::fmt::{self, Write as _};
 use std::path::Path;
 
@@ -59,6 +60,7 @@ pub fn arrange(path: &Path, opts: &ArrangeOptions) -> Result<Vec<BoardPlans>, Ar
         config: opts.config.clone(),
         kicad_font: None,
         font_dirs: Vec::new(),
+        path_vars: BTreeMap::new(),
         boards: None,
     };
     let project = Project::open_with(path, &open, &mut |_| {}).map_err(ArrangeError::Open)?;

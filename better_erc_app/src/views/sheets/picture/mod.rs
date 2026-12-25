@@ -38,12 +38,17 @@ pub(super) fn of(drawing: &SheetDrawing, inks: &Inks) -> Result<Drawn, NoFont> {
     let geometry = drawing.geometry();
     let mut picture = Picture::new(geometry, inks)?;
     picture.drawing = Some(drawing);
-    let problem = picture.paper(geometry.paper_size, &drawing.drawing_sheet());
+    let problem = picture.paper(geometry.paper_size, &drawing.drawing_sheet(&today()));
     picture.draw();
     Ok(Drawn {
         layer: Layer::new(picture.items),
         problem,
     })
+}
+
+/// Today as KiCad writes it (`2026-12-25`)
+fn today() -> String {
+    jiff::Zoned::now().date().to_string()
 }
 
 /// What is drawn on a sheet, without the paper, its texts as the file has them
