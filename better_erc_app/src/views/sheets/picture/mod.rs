@@ -108,7 +108,11 @@ impl<'a> Picture<'a> {
         }
         for at in &sheet.junctions {
             let dot = Circle::new(point(*at), JUNCTION);
-            self.items.push(Item::fill(dot, paint(self.inks.junction)));
+            let ink = match sheet.buses.iter().any(|b| wires::is_on(b, *at)) {
+                true => self.inks.bus_junction,
+                false => self.inks.junction,
+            };
+            self.items.push(Item::fill(dot, paint(ink)));
         }
         for at in &sheet.no_connects {
             self.no_connect(*at);

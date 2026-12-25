@@ -3,10 +3,16 @@
 use super::{REPEATED, canvas, click, open, page, place, selected, sheet};
 use crate::support::{app, options, schematic, settle};
 use better_erc::analysis::scene::ItemKind;
+use better_erc::kicad::settings::ChosenTheme;
 use better_erc_app::session::Request;
+use better_erc_app::session::SheetTheme;
 use egui::vec2;
 use egui_kittest::kittest::Queryable;
 use std::path::Path;
+use std::time::{Duration, Instant};
+
+/// Only a hang takes this long
+const HANG: Duration = Duration::from_secs(60);
 
 #[test]
 fn the_page_shows_the_root_sheet_and_the_tree() {
@@ -61,12 +67,38 @@ fn the_setting_picks_the_colours_of_kicad_or_of_the_app() {
     assert!(dark.iter().all(|c| *c < 60), "{dark:?}");
 }
 
+/// Another theme chosen in KiCad while the app is open
+#[test]
+fn the_sheet_follows_the_theme_of_kicad() {
+    let settings = tempfile::tempdir().unwrap();
+    let choose = |name: &str| {
+        let text = format!(r#"{{"appearance": {{"color_theme": "{name}"}}}}"#);
+        std::fs::write(settings.path().join("eeschema.json"), text).unwrap();
+    };
+    choose("_builtin_default");
+    let mut options = options(vec![schematic(REPEATED)], super::sheets_view);
+    options.session.sheet_theme = SheetTheme::Settings(vec![settings.path().to_owned()]);
+    let mut h = app(options);
+    let root = Path::new(REPEATED).file_name().unwrap().to_str().unwrap();
+    assert_eq!(paper(&mut h, root), [245, 244, 239]);
+
+    choose("_builtin_classic");
+    let since = Instant::now();
+    while paper(&mut h, root) != [255, 255, 255] {
+        assert!(since.elapsed() < HANG, "the change is not seen");
+        settle(&mut h);
+    }
+}
+
 /// A theme that KiCad names and that cannot be read is told over the sheet
 #[test]
 fn a_theme_that_is_not_there_says_so() {
     let mut options = options(vec![schematic(REPEATED)], super::sheets_view);
     let why = "KiCad's colour theme night is not used";
-    options.session.sheet_theme.problem = Some(why.into());
+    options.session.sheet_theme = SheetTheme::Fixed(ChosenTheme {
+        problem: Some(why.into()),
+        ..ChosenTheme::default()
+    });
     let h = app(options);
     assert!(
         super::texts(&h).iter().any(|t| t == why),

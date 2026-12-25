@@ -8,7 +8,7 @@ use crate::views::sheets::support::of_file;
 use base64::Engine;
 use better_erc::kicad::settings::{ChosenTheme, theme_in};
 use better_erc::model::drawing_sheet::LaidItem;
-use egui::Theme;
+use egui::{Color32, Theme};
 use paint_list::kurbo::Affine;
 use paint_list::{Item, Op, View};
 use paint_vello::{Cpu, Pixels};
@@ -172,4 +172,34 @@ fn a_text_with_a_largest_width_is_drawn_narrower_and_as_high() {
     );
     let off = (free.height() - narrow.height()).abs() + (free.x0 - narrow.x0).abs();
     assert!(off < 0.3e6, "{free:?} {narrow:?}");
+}
+
+/// The colours that `kicad-cli` 10 gives a junction of buses and one of wires
+#[test]
+fn a_junction_on_a_bus_has_a_colour_of_its_own() {
+    let dir = tempfile::tempdir().unwrap();
+    let line = |kind: &str, y: i32| {
+        format!(
+            "({kind} (pts (xy 40 {y}) (xy 60 {y})) (stroke (width 0) (type default)))(junction (at 50 {y}))"
+        )
+    };
+    let text = format!(
+        r#"(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+          (uuid "11111111-1111-4111-8111-111111111111") (paper "A4") (lib_symbols) {} {}
+          (sheet_instances (path "/" (page "1"))))"#,
+        line("wire", 40),
+        line("bus", 80)
+    );
+    let file = dir.path().join("p.kicad_sch");
+    std::fs::write(&file, text).unwrap();
+    let drawing = of_file(&file, "p", |on, sheet| on.sheet(sheet)).expect("a drawing");
+    let mut inks = Inks::from_theme(
+        &ChosenTheme::default().theme,
+        &Tokens::for_theme(Theme::Light),
+    );
+    inks.junction = Color32::from_rgb(1, 2, 3);
+    inks.bus_junction = Color32::from_rgb(4, 5, 6);
+    let picture = drawn(&SheetScene::new(drawing, inks));
+    assert_eq!(at(&picture, 50, 40), [1, 2, 3]);
+    assert_eq!(at(&picture, 50, 80), [4, 5, 6]);
 }
