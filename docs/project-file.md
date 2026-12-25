@@ -21,6 +21,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 |---|---|
 | `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
 | `[states]` | the [states of the product](#states-of-the-product), such as sleep or without the display board, that the checks run in |
+| `[blocks]` | the [blocks of the block diagram](#name-the-blocks-of-the-diagram) |
 | `[intent]` | what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
 | `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
 | `[derating]` | how far below its rating a part must work |
@@ -365,6 +366,31 @@ berc states remove sleep
 ```
 
 `berc check --state sleep` and `berc calc --state sleep` look at one state. Both take switches in place of a name too, to try a combination that is not listed: `--state source:J1 --state supply:+3V3_SENS`.
+
+## Name the blocks of the diagram
+
+The Blocks page and `berc blocks` find the blocks of a design themselves. Where another division says more, name a block and what it holds:
+
+```toml
+[blocks."Motor driver"]
+kind = "other"
+text = "Drives the two pumps"
+sheets = ["/Motor/"]
+
+[blocks."Motor driver".parts.U7]
+value = "DRV8833"
+footprint = "Package_SO:HTSSOP-16"
+```
+
+| Key | What it holds |
+|---|---|
+| `kind` | `mcu`, `supply`, `connector`, `interface`, `sensor`, `memory`, `protection`, or `other` |
+| `text` | what the block does, in a line |
+| `sheets` | the sheets whose parts it holds, by their paths |
+| `parts` | the parts it holds, by designator, each with the value and footprint it has |
+| `hide` | `true` leaves the block out of the diagram; its parts are listed as not in a block |
+
+A part or a sheet can be in one block only. Designators change when a schematic is annotated again, so the diagram shows a note where a part has another value or footprint than the file says.
 
 ## Report units and the parts snapshot
 

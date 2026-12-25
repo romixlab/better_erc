@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- The project file names blocks of the diagram in `[blocks]`, with parts, sheets, kind and text (VIEW-62).
+
 ## [0.27.0] - 2026-12-25
 
 ### Added

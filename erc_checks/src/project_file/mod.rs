@@ -64,6 +64,11 @@
 //! [states.sleep]
 //! off = ["+3V3_SENS"]
 //!
+//! [blocks."Motor driver"]
+//! text = "Drives the two pumps"
+//! [blocks."Motor driver".parts.U7]
+//! value = "DRV8833"
+//!
 //! [[waiver]]
 //! fingerprint = "I2C-1:net /SDA|part R5"
 //! input_hash = "in1:0123456789abcdef"
@@ -73,6 +78,7 @@
 //! expires = 2027-06-01
 //! ```
 
+pub mod blocks;
 pub mod derating;
 pub mod edit;
 pub mod functions;
@@ -329,6 +335,7 @@ impl ProjectFile {
                 "internals" => read_internals(&mut r, v, &mut config)?,
                 "functions" => functions::read(&mut r, v, &mut config)?,
                 "links" => links::read(&mut r, v, &mut config)?,
+                blocks::TABLE => blocks::read(&mut r, v, &mut config.blocks)?,
                 states::TABLE => states::read(&mut r, v, &mut config.states)?,
                 states::OLD_TABLE => return Err(states::old_table(&r, v)),
                 "report" => read_report(&mut r, v, &mut config)?,
@@ -915,6 +922,7 @@ fn read_waiver(r: &mut Reader, path: &str, e: &Value) -> Result<Waiver, ProjectF
 
 #[cfg(feature = "import")]
 mod fs;
+pub use blocks::{BlockDef, BlockKind, SeenPart};
 #[cfg(feature = "import")]
 pub use fs::{Staged, find, load, write};
 pub use states::StateDef;

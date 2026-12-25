@@ -1,6 +1,7 @@
 //! Edits of a project file: what they write, what they leave as it is, and when they are refused.
 
 use erc_checks::link::LinkedKind;
+use erc_checks::project_file::blocks::{BlockDef, BlockKind, SeenPart};
 use erc_checks::project_file::edit::{Edit, EditError, Link, Seen, apply};
 use erc_checks::project_file::nets::NetVoltage;
 use erc_checks::project_file::states::StateDef;
@@ -271,4 +272,36 @@ fn a_voltage_reads_back_what_it_writes() {
     for text in ["", "3.3 mV", "4 to 3", "5 (3 to 4)", "NaN", "3 to"] {
         assert!(text.parse::<NetVoltage>().is_err(), "{text}");
     }
+}
+
+/// A block is written, changed in place and taken back; what stands around it stays
+#[test]
+fn a_block_is_written_and_taken_back() {
+    let edit = |block: Option<BlockDef>| Edit::Block {
+        name: "Motor driver".to_owned(),
+        block,
+    };
+    let seen = |value: &str| SeenPart {
+        value: Some(value.to_owned()),
+        footprint: None,
+    };
+    let mut block = BlockDef {
+        kind: Some(BlockKind::Supply),
+        text: Some("two pumps".to_owned()),
+        sheets: ["/Pumps/".to_owned()].into(),
+        parts: BTreeMap::from([("U7".to_owned(), seen("A")), ("U8".to_owned(), seen("B"))]),
+        hide: false,
+    };
+    let there = |text: &str| ProjectFile::parse(FILE, text).unwrap().config.blocks;
+    let first = edited(TEXT, edit(Some(block.clone())));
+    assert!(first.starts_with(TEXT), "{first}");
+    assert_eq!(there(&first)["Motor driver"], block);
+    block.parts.remove("U7");
+    block.sheets.clear();
+    block.hide = true;
+    let second = edited(&first, edit(Some(block.clone())));
+    assert_eq!(there(&second)["Motor driver"], block);
+    let last = edited(&second, edit(None));
+    assert!(there(&last).is_empty());
+    assert!(!last.contains("Motor driver"), "{last}");
 }
