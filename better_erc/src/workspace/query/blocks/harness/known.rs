@@ -6,13 +6,14 @@
 
 use super::super::HarnessKind;
 use crate::workspace::Circuit;
-use erc_analysis::buses::{InterfaceKind, MemberRole};
+use erc_analysis::bundle::Flow;
+use erc_analysis::buses::{Interface, InterfaceKind, MemberRole};
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::i2c::Node;
 use erc_analysis::names::{base, pair_halves};
 use erc_analysis::pins::PinUse;
 use erc_model::system::JOIN;
-use erc_model::{NetId, PartId, PinId};
+use erc_model::{NetId, PartClass, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 /// The largest series resistor a signal keeps its name through, Ω
@@ -165,7 +166,14 @@ fn interfaces(circuit: &Circuit) -> impl Iterator<Item = Source> {
             let members = interface.members.iter().filter(move |m| m.role == role);
             members.map(|m| m.part)
         };
-        let lines = interface.lines.iter().map(|l| (l.net, l.signal.clone()));
+        let is_turned = is_named_by_device(circuit, interface);
+        let lines = interface.lines.iter().map(|line| {
+            let signal = match is_turned {
+                true => far_signal(&line.signal),
+                false => &line.signal,
+            };
+            (line.net, signal.to_owned())
+        });
         Source {
             kind: HarnessKind::Interface(interface.kind),
             name: interface.name.clone().unwrap_or_default(),
@@ -176,6 +184,55 @@ fn interfaces(circuit: &Circuit) -> impl Iterator<Item = Source> {
                 || of(MemberRole::Transceiver).next().is_some(),
         }
     })
+}
+
+/// Whether the net names of a UART are those of the device: its `TX` is what the controller receives. The pins of
+/// the device tell, with an input for what the controller sends.
+fn is_named_by_device(circuit: &Circuit, interface: &Interface) -> bool {
+    if interface.kind != InterfaceKind::Uart {
+        return false;
+    }
+    let board = circuit.on();
+    let classes = &circuit.analyses.classes;
+    let devices = interface.members.iter().filter(|m| {
+        let class = classes.get(m.part);
+        m.role == MemberRole::Device && class.is_ic() && !class.is_programmable()
+    });
+    // What only passes the signal on has inputs and outputs on either side
+    let devices = devices.filter(|m| {
+        let class = classes.get(m.part);
+        !class.is_translator() && class != PartClass::Isolator
+    });
+    let devices: BTreeSet<PartId> = devices.map(|m| m.part).collect();
+    let mut votes = 0;
+    for line in &interface.lines {
+        let sends = match line.signal.as_str() {
+            "TX" | "RTS" => true,
+            "RX" | "CTS" => false,
+            _ => continue,
+        };
+        let pins = board.net(line.net).pins.iter().map(|pin| board.pin(*pin));
+        for pin in pins.filter(|pin| devices.contains(&pin.part)) {
+            votes += match pin.etype.get().copied().map(Flow::of) {
+                Some(Flow::In) if sends => -1,
+                Some(Flow::Out) if !sends => -1,
+                Some(Flow::In | Flow::Out) => 1,
+                Some(Flow::Both) | None => 0,
+            };
+        }
+    }
+    votes > 0
+}
+
+/// A UART signal as the other end calls it
+fn far_signal(signal: &str) -> &str {
+    match signal {
+        "TX" => "RX",
+        "RX" => "TX",
+        "RTS" => "CTS",
+        "CTS" => "RTS",
+        other => other,
+    }
 }
 
 /// The differential pairs among the signals that no interface has
@@ -250,6 +307,52 @@ fn passages(
                 part: edge.part,
                 pairs_only,
             });
+        }
+    }
+    for (part, [a, b]) in choked(circuit, sources, own) {
+        for (net, to) in [(a, b), (b, a)] {
+            out.entry(net).or_default().push(Passage {
+                to,
+                part,
+                pairs_only: true,
+            });
+        }
+    }
+    out
+}
+
+/// The nets on both sides of the chokes whose windings the symbol does not tell: one half of a pair in, the
+/// same half out
+fn choked(
+    circuit: &Circuit,
+    sources: &[Source],
+    own: &BTreeMap<NetId, (usize, usize)>,
+) -> Vec<(PartId, [NetId; 2])> {
+    let analyses = &circuit.analyses;
+    let board = circuit.on();
+    let edges = analyses.conduction.edges.iter();
+    let known: BTreeSet<PartId> = edges.map(|e| e.part).collect();
+    let mut out = Vec::new();
+    for index in 0..board.parts.len() {
+        let part = PartId::from_index(index);
+        let class = analyses.classes.get(part);
+        let is_choke = matches!(class, PartClass::Inductor | PartClass::FerriteBead);
+        if !is_choke || known.contains(&part) {
+            continue;
+        }
+        let pins = board.part(part).pins.iter();
+        let nets: BTreeSet<NetId> = pins.filter_map(|p| board.pin(*p).net).collect();
+        for half in ['+', '-'] {
+            let ends = nets.iter().filter_map(|net| {
+                let (source, line) = own.get(net)?;
+                let signal = &sources[*source].lines[*line].1;
+                signal.ends_with(half).then_some((*net, *source))
+            });
+            if let [(a, on), (b, other)] = ends.collect::<Vec<_>>()[..]
+                && on != other
+            {
+                out.push((part, [a, b]));
+            }
         }
     }
     out

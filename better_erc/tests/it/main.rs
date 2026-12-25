@@ -1,6 +1,10 @@
 //! better_erc integration tests, one binary
 
 mod blocks;
+mod blocks_harness;
+mod blocks_own;
+mod blocks_reduce;
+mod blocks_words;
 mod clearance;
 mod docs;
 mod edit_kicad;

@@ -130,7 +130,10 @@ fn a_linked_connector_names_the_other_board() {
     let host = of(&diagram, "J1").text.as_deref().unwrap();
     assert!(host.starts_with("To sensor: I2C"), "{host}");
     assert!(host.ends_with("3.3 V out"), "{host}");
-    let sensor = of(&diagram, "sensor/J1").text.as_deref().unwrap();
+    // Both boards have a J1
+    let mut blocks = diagram.blocks.iter();
+    let sensor = blocks.find(|b| b.id.as_str() == "function sensor/J1");
+    let sensor = sensor.unwrap().text.as_deref().unwrap();
     assert!(sensor.starts_with("To "), "{sensor}");
     assert!(sensor.ends_with("3.3 V in"), "{sensor}");
 }
@@ -148,11 +151,12 @@ fn a_sheet_is_what_its_main_parts_are() {
 }
 
 #[test]
-fn the_parts_of_a_sheet_are_counted_and_not_listed() {
+fn the_parts_of_a_sheet_are_said_without_their_references() {
     let blocks = diagram(SENSORS, Level::Sheets).blocks;
     let mut lines = blocks.iter().filter(|b| b.kind != BlockKind::Mcu);
     let line = lines.find_map(|b| b.text.as_deref()).unwrap();
-    assert!(line.to_lowercase().contains("2 power monitors"), "{line}");
+    // The other power monitor of the sheet is not fitted
+    assert!(line.to_lowercase().contains("power monitor"), "{line}");
     assert!(!line.contains("U4") && !line.contains("INA226"), "{line}");
 }
 

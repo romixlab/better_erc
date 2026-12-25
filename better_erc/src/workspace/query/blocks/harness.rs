@@ -10,6 +10,7 @@ mod known;
 use super::reduce::Reduced;
 use super::{
     At, BlockId, Boards, Harness, HarnessFlow, HarnessId, HarnessKind, HarnessLine, SupplyTag,
+    serve,
 };
 use crate::lookup::NetPower;
 use crate::workspace::Circuit;
@@ -842,14 +843,23 @@ fn most_pins(ends: &BTreeMap<usize, End>) -> usize {
     *most.expect("a net between blocks has an end").0
 }
 
-/// The parts of a board that bring a rail of its circuit up: converters, connectors and batteries
+/// The parts of a board that bring a rail of its circuit up: converters, switches, connectors and batteries. A
+/// connector on a rail that a switch gives power to takes it.
 fn makers(circuit: &Circuit, board: BoardId, net: NetId) -> BTreeSet<At> {
     let analyses = &circuit.analyses;
     let converters = analyses.power_tree.converters.iter();
     let converters = converters.filter(|c| c.output == Some(net)).map(|c| c.part);
+    let switches: Vec<PartId> = serve::switched(circuit)
+        .filter(|feed| feed.to == net)
+        .map(|feed| feed.part)
+        .collect();
+    let brings = |part: PartId| {
+        switches.is_empty() || analyses.classes.get(part) == erc_model::PartClass::Battery
+    };
     let sources = analyses.power_states.sources.iter();
-    let sources = sources.filter(|s| s.nets.contains(&net)).map(|s| s.part);
-    let parts = converters.chain(sources).filter_map(|part| {
+    let sources = sources.filter(|s| s.nets.contains(&net) && brings(s.part));
+    let parts = converters.chain(sources.map(|s| s.part));
+    let parts = parts.chain(switches.iter().copied()).filter_map(|part| {
         match circuit.origin(Subject::Part(circuit.board, part)) {
             Subject::Part(on, part) if on == board => Some((on, part)),
             _ => None,

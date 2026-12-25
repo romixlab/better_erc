@@ -248,7 +248,15 @@ fn a_part_that_is_another_one_is_kept_with_its_value_of_now() {
     let text = "[blocks.Bus.parts.R1]\nvalue = \"another one\"\n";
     let (mut h, _) = sheets("keep", text);
     click(&mut h, "Edit Bus…");
-    h.get_by_label_contains("not \"another one\"");
+    // The dialog says it at the part; the panel's note on the same part starts with its block
+    let in_dialog = h.get_all_by_label_contains("not \"another one\"");
+    let labels: Vec<String> = in_dialog
+        .filter_map(|n| n.accesskit_node().value())
+        .collect();
+    assert!(
+        labels.iter().any(|l| l.starts_with("now ")) && labels.len() == 2,
+        "{labels:?}"
+    );
     click(&mut h, "Keep R1");
     click(&mut h, "Save");
     settle_until(&mut h, "the reload", |h| {
