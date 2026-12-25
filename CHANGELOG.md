@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - Sheets page: a drag with Shift selects in a frame, another click at a place selects what lies under (VIEW-13).
+- With the inspector closed, the bottom bar names the selection and opens the inspector with a click (VIEW-13).
 
 ### Changed
 
@@ -22,19 +23,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Fixed
 
 - Sheets page: a click selects the part, pin or net the pointer is on, not a pin or wire nearby (VIEW-13).
-- Sheets page: a sheet in a narrow window no longer goes on under the inspector (VIEW-13).
-
-### Added
-
-- Sheets page: a drag with Shift selects in a frame, another click at a place selects what lies under (VIEW-13).
-
-### Fixed
-
-- Sheets page: a click selects the part, pin or net the pointer is on, not a pin or wire nearby (VIEW-13).
-- Sheets page: a sheet in a narrow window no longer goes on under the inspector (VIEW-13).
-
-### Fixed
-
 - Sheets page: a sheet in a narrow window no longer goes on under the inspector (VIEW-13).
 
 ## [0.26.0] - 2026-12-25

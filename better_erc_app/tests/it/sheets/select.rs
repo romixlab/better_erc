@@ -10,6 +10,7 @@ use egui::{Event, Key, Modifiers, Pos2, Vec2, vec2};
 use egui_kittest::kittest::Queryable;
 use paint_list::kurbo::Point;
 use std::collections::BTreeMap;
+use ve_theme::panel::Shown;
 
 const SHEET: &str = PARTS;
 
@@ -62,14 +63,6 @@ fn far(design: &str) -> App {
     h
 }
 
-#[test]
-fn a_narrow_page_has_no_part_of_the_sheet_under_the_inspector() {
-    let h = far(PARTS);
-    let inspector = h.get_by_label("Inspector").rect();
-    let sheet = canvas(&h, SHEET);
-    assert!(sheet.right() < inspector.left(), "{sheet:?}, {inspector:?}");
-}
-
 /// Clicks when the click before is too long ago for a double click
 fn slow_click(h: &mut App, at: Pos2) {
     h.run_steps(25);
@@ -118,6 +111,14 @@ fn a_click_seen_from_far_selects_what_the_pointer_is_on() {
         }
     }
     assert!(missed.is_empty(), "{missed:?}");
+}
+
+#[test]
+fn a_narrow_page_has_no_part_of_the_sheet_under_the_inspector() {
+    let h = far(PARTS);
+    let inspector = h.get_by_label("Inspector").rect();
+    let sheet = canvas(&h, SHEET);
+    assert!(sheet.right() < inspector.left(), "{sheet:?}, {inspector:?}");
 }
 
 #[test]
@@ -245,6 +246,40 @@ fn escape_clears_the_selection_with_the_pointer_beside_the_sheet() {
     h.key_press(Key::Escape);
     settle(&mut h);
     assert_eq!(names(&h), Vec::<String>::new());
+}
+
+#[test]
+fn a_selection_with_the_inspector_closed_is_named_in_the_bottom_bar() {
+    let mut h = far(PARTS);
+    let shown = |h: &App| h.state().shell().chrome().right_panel_state().shown;
+    let at = place(&h, SHEET, (ItemKind::Body, "R501"));
+    slow_click(&mut h, at);
+    let text = "R501 selected: open the inspector";
+    assert_eq!(shown(&h), Shown::Open);
+    assert!(h.query_by_label(text).is_none(), "the inspector shows it");
+
+    // On its rail, then hidden
+    for state in [Shown::Rail, Shown::Hidden] {
+        let steps = if state == Shown::Rail { 1 } else { 2 };
+        for _ in 0..steps {
+            h.get_by_label_contains("Right panel").click();
+            settle(&mut h);
+        }
+        assert_eq!(shown(&h), state);
+        let at = place(&h, SHEET, (ItemKind::Body, "R503"));
+        let before = item_places(&h);
+        slow_click(&mut h, at);
+        assert_eq!(item_places(&h), before, "the sheet moved");
+        assert_eq!(shown(&h), state, "it opens only when asked");
+        h.get_by_label("R503 selected: open the inspector").click();
+        settle(&mut h);
+        assert_eq!(shown(&h), Shown::Open, "from {state:?}");
+        assert_eq!(names(&h), ["R503"]);
+    }
+}
+
+fn item_places(h: &App) -> [Pos2; 2] {
+    ["R501", "U501"].map(|part| place(h, SHEET, (ItemKind::Body, part)))
 }
 
 #[test]
