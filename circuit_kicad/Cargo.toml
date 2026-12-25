@@ -1,0 +1,19 @@
+[package]
+name = "circuit_kicad"
+description = "Reads a KiCad schematic as a circuit: its symbols as devices, its hierarchical labels as the pins"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+publish = false
+
+[dependencies]
+circuit_model = { path = "../circuit_model" }
+erc_analysis = { path = "../erc_analysis" }
+erc_kicad = { path = "../erc_kicad" }
+erc_model = { path = "../erc_model" }
+
+[dev-dependencies]
+circuit_spice = { path = "../circuit_spice" }

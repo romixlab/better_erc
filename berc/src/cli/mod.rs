@@ -12,6 +12,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 mod calc;
+mod circuit;
 mod compare;
 mod complete;
 mod diff;
@@ -214,6 +215,13 @@ enum Command {
     /// their inputs. No check runs.
     #[command(after_help = calc::AFTER_HELP)]
     Calc(calc::CalcArgs),
+    /// A circuit as text or as a file, from a KiCad schematic, a SPICE netlist or a circuit file (NET-32)
+    ///
+    /// Every source becomes the same objects: pins, nodes, devices with named terminals, values with their limits.
+    Circuit {
+        #[command(subcommand)]
+        command: circuit::CircuitCommand,
+    },
     /// The states of a product and its switches: linked boards, sources, supplies
     ///
     /// Without a command it lists them, with what each switch takes down and the switches that no state changes yet.
@@ -265,17 +273,18 @@ enum Command {
     /// ~/.local/state/berc/usage.tsv; nothing is sent anywhere. BERC_USAGE=off records nothing. Commands never run
     /// show 0, so unused ones stand out.
     Usage,
-    /// Print a .kicad_sch, .kicad_pcb or .kicad_pro as sorted, line-oriented text for git diff
+    /// Print a .kicad_sch, .kicad_pcb, .kicad_pro or .circuit as sorted, line-oriented text for git diff
     ///
     /// One fact per line, no UUIDs, no coordinates, so re-saving or reordering never shows as a change.
     /// Set up once:
     ///   .gitattributes:  *.kicad_sch diff=kicad
     ///                    *.kicad_pcb diff=kicad
     ///                    *.kicad_pro diff=kicad
+    ///                    *.circuit   diff=kicad
     ///   git config --global diff.kicad.textconv "berc textconv"
     #[command(verbatim_doc_comment)]
     Textconv {
-        /// The KiCad file (git passes a temporary copy of each side)
+        /// The KiCad or circuit file (git passes a temporary copy of each side)
         #[arg(value_hint = ValueHint::FilePath)]
         file: PathBuf,
         /// Add positions, rotations, wires and tracks
@@ -842,6 +851,7 @@ pub fn run() -> ExitCode {
         Command::Net(args) => lookup::net(&args),
         Command::Part(args) => lookup::part(&args),
         Command::Calc(args) => calc::calc(args),
+        Command::Circuit { command } => circuit::circuit(&command),
         Command::States(args) => states::states(args),
         Command::Checks {
             command:
@@ -902,14 +912,15 @@ pub fn run() -> ExitCode {
                     return ExitCode::FAILURE;
                 }
             };
-            let text = String::from_utf8_lossy(&bytes);
-            let out = crate::textconv(
-                &text,
-                crate::Options {
-                    with_geometry,
-                    show_defaults: all,
-                },
-            );
+            let out = circuit::textconv(&bytes).unwrap_or_else(|| {
+                crate::textconv(
+                    &String::from_utf8_lossy(&bytes),
+                    crate::Options {
+                        with_geometry,
+                        show_defaults: all,
+                    },
+                )
+            });
             // A closed pipe (git diff into a pager that quit) is not an error worth a message
             let _ = std::io::stdout().lock().write_all(out.as_bytes());
             ExitCode::SUCCESS

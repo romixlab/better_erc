@@ -12,12 +12,13 @@ To see what changed in the circuit instead, such as nets, parts, and findings be
     git config --global diff.kicad.textconv "berc textconv"
     ```
 
-2. Tell git which files to convert, in each repository with KiCad files. Commit this as `.gitattributes`, or put it in `.git/info/attributes` for yourself only:
+2. Tell git which files to convert, in each repository with KiCad files or [circuit files](circuit-format.md). Commit this as `.gitattributes`, or put it in `.git/info/attributes` for yourself only:
 
     ```gitattributes
     *.kicad_sch diff=kicad
     *.kicad_pcb diff=kicad
     *.kicad_pro diff=kicad
+    *.circuit   diff=kicad
     ```
 
 The stored files do not change: only what git shows you does. [Getting started](start.md) covers installing `berc`.

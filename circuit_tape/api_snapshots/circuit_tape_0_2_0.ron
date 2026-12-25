@@ -1,0 +1,1137 @@
+// circuit_tape 0.2.0 traits and types, saved by `ww api save`.
+// Do not edit, bump the crate version and save a new snapshot instead.
+// shrink_wrap sha256: 0efbbf63295b7f09d7abd53456240ece44dbecf82562ec213b757ddd7ed17a7a
+(magic: 2837124336, ww_self_version: (major: 0, minor: 17, patch: 0), root: (docs: [
+    "Circuits in a `ww_tape` file.",
+    "",
+    "The file is a tape with one keyed track, `circuit/objects`. Every circuit, sheet and object is one key, so",
+    "[`update`] appends only what an edit changed and [`open_at`] gives the circuits of any edit before. The values are",
+    "the types of [`records`], whose description lies in the file.",
+    "",
+    "All functions take and give the bytes of a whole file; none touches a file system.",
+], crate_idx: 0, trait_name: "circuit_tape", items: [], compact_id: None, meta: None), types: [
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A value in amperes, with its limits and where it is written.",
+    ], ident: "Amperes", generics: [], fields: Named([
+        (ident: Some("min"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 2)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("typ"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 2)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("max"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 2)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("expr"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [
+            "The typical value computed from parameters.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("from_figure"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    SkippedFullVersion(crate_idx: 1, type_name: "Fixed", signature: [
+        244,
+        201,
+        75,
+        251,
+        204,
+        140,
+        90,
+        75,
+        106,
+        240,
+        174,
+        92,
+        64,
+        247,
+        118,
+        202,
+    ]),
+    SkippedFullVersion(crate_idx: 1, type_name: "units::Ampere", signature: [
+        83,
+        238,
+        130,
+        173,
+        197,
+        162,
+        103,
+        225,
+        84,
+        87,
+        148,
+        14,
+        233,
+        227,
+        100,
+        61,
+    ]),
+    SkippedFullVersion(crate_idx: 1, type_name: "prefix::One", signature: [
+        222,
+        78,
+        125,
+        35,
+        12,
+        36,
+        248,
+        157,
+        61,
+        166,
+        103,
+        253,
+        227,
+        246,
+        39,
+        16,
+    ]),
+    SkippedFullVersion(crate_idx: 1, type_name: "Unbounded", signature: [
+        16,
+        246,
+        101,
+        129,
+        127,
+        35,
+        67,
+        173,
+        135,
+        78,
+        192,
+        216,
+        76,
+        87,
+        116,
+        214,
+    ]),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "An expression as a list: every operand stands before what uses it, and the last one is the whole.",
+    ], ident: "Expression", generics: [], fields: Named([
+        (ident: Some("steps"), default: None, since: None, ty: Vec(OutOfLine(type_idx: 6)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "One step of an expression. An operand is the place of an earlier step, and each step is used once.",
+    ], ident: "Step", generics: [], variants: [
+        (docs: [], ident: "Number", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: NumericAny(Base(F64)), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 0, since: None),
+        (docs: [], ident: "Parameter", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 1, since: None),
+        (docs: [
+            "The voltage of a node against another, or against ground.",
+        ], ident: "Volts", fields: Named([
+            (ident: Some("plus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+            (ident: Some("minus"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 2, since: None),
+        (docs: [
+            "The current through a device.",
+        ], ident: "Amperes", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 3, since: None),
+        (docs: [], ident: "Time", fields: Unit, discriminant: 4, since: None),
+        (docs: [], ident: "Unary", fields: Named([
+            (ident: Some("op"), default: None, since: None, ty: OutOfLine(type_idx: 7), docs: [], slot: None, series_opaque: false),
+            (ident: Some("of"), default: None, since: None, ty: NumericAny(Base(U32)), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 5, since: None),
+        (docs: [], ident: "Binary", fields: Named([
+            (ident: Some("op"), default: None, since: None, ty: OutOfLine(type_idx: 8), docs: [], slot: None, series_opaque: false),
+            (ident: Some("left"), default: None, since: None, ty: NumericAny(Base(U32)), docs: [], slot: None, series_opaque: false),
+            (ident: Some("right"), default: None, since: None, ty: NumericAny(Base(U32)), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 6, since: None),
+        (docs: [], ident: "Choice", fields: Named([
+            (ident: Some("when"), default: None, since: None, ty: NumericAny(Base(U32)), docs: [], slot: None, series_opaque: false),
+            (ident: Some("then"), default: None, since: None, ty: NumericAny(Base(U32)), docs: [], slot: None, series_opaque: false),
+            (ident: Some("otherwise"), default: None, since: None, ty: NumericAny(Base(U32)), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 7, since: None),
+        (docs: [], ident: "Call", fields: Named([
+            (ident: Some("function"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+            (ident: Some("arguments"), default: None, since: None, ty: Vec(NumericAny(Base(U32))), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 8, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "An operator with one operand.",
+    ], ident: "Unary", generics: [], variants: [
+        (docs: [], ident: "Negate", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "Not", fields: Unit, discriminant: 1, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "An operator with two operands.",
+    ], ident: "Binary", generics: [], variants: [
+        (docs: [], ident: "Add", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "Subtract", fields: Unit, discriminant: 1, since: None),
+        (docs: [], ident: "Multiply", fields: Unit, discriminant: 2, since: None),
+        (docs: [], ident: "Divide", fields: Unit, discriminant: 3, since: None),
+        (docs: [], ident: "Power", fields: Unit, discriminant: 4, since: None),
+        (docs: [], ident: "Less", fields: Unit, discriminant: 5, since: None),
+        (docs: [], ident: "LessOrEqual", fields: Unit, discriminant: 6, since: None),
+        (docs: [], ident: "Greater", fields: Unit, discriminant: 7, since: None),
+        (docs: [], ident: "GreaterOrEqual", fields: Unit, discriminant: 8, since: None),
+        (docs: [], ident: "Equal", fields: Unit, discriminant: 9, since: None),
+        (docs: [], ident: "NotEqual", fields: Unit, discriminant: 10, since: None),
+        (docs: [], ident: "And", fields: Unit, discriminant: 11, since: None),
+        (docs: [], ident: "Or", fields: Unit, discriminant: 12, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A bipolar transistor.",
+    ], ident: "Bjt", generics: [], fields: Named([
+        (ident: Some("polarity"), default: None, since: None, ty: OutOfLine(type_idx: 10), docs: [], slot: None, series_opaque: false),
+        (ident: Some("collector"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("base"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("emitter"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("substrate"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("model"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 11)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "The polarity of a bipolar transistor.",
+    ], ident: "BjtPolarity", generics: [], variants: [
+        (docs: [], ident: "Npn", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "Pnp", fields: Unit, discriminant: 1, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A named set of parameters of a semiconductor.",
+    ], ident: "Model", generics: [], fields: Named([
+        (ident: Some("name"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("values"), default: None, since: None, ty: Vec(OutOfLine(type_idx: 12)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A value with a name.",
+    ], ident: "Value", generics: [], fields: Named([
+        (ident: Some("name"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("value"), default: None, since: None, ty: OutOfLine(type_idx: 5), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "What an object is.",
+    ], ident: "Body", generics: [], variants: [
+        (docs: [], ident: "Pin", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 14), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 0, since: None),
+        (docs: [], ident: "Node", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 15), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 1, since: None),
+        (docs: [], ident: "Parameter", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 16), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 2, since: None),
+        (docs: [], ident: "Wire", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 17), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 3, since: None),
+        (docs: [], ident: "Label", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 18), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 4, since: None),
+        (docs: [], ident: "Repeat", fields: Unit, discriminant: 5, since: None),
+        (docs: [], ident: "Rest", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 19), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 6, since: None),
+        (docs: [], ident: "Resistor", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 20), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 7, since: None),
+        (docs: [], ident: "Capacitor", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 21), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 8, since: None),
+        (docs: [], ident: "Inductor", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 22), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 9, since: None),
+        (docs: [], ident: "Coupling", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 23), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 10, since: None),
+        (docs: [], ident: "Diode", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 24), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 11, since: None),
+        (docs: [], ident: "Zener", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 25), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 12, since: None),
+        (docs: [], ident: "Bjt", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 9), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 13, since: None),
+        (docs: [], ident: "Fet", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 26), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 14, since: None),
+        (docs: [], ident: "Switch", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 27), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 15, since: None),
+        (docs: [], ident: "Line", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 28), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 16, since: None),
+        (docs: [], ident: "VoltageSource", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 29), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 17, since: None),
+        (docs: [], ident: "CurrentSource", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 30), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 18, since: None),
+        (docs: [], ident: "ControlledSource", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 31), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 19, since: None),
+        (docs: [], ident: "ExpressionSource", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 32), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 20, since: None),
+        (docs: [], ident: "OpAmp", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 33), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 21, since: None),
+        (docs: [], ident: "Comparator", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 34), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 22, since: None),
+        (docs: [], ident: "Gate", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 35), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 23, since: None),
+        (docs: [], ident: "Latch", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 36), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 24, since: None),
+        (docs: [], ident: "Part", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 37), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 25, since: None),
+        (docs: [], ident: "Scripted", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 38), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 26, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A connection of the circuit to the outside.",
+    ], ident: "Pin", generics: [], fields: Named([
+        (ident: Some("node"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("number"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("direction"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 39)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("undervoltage"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A point where terminals join. In a repeat it may stand for one node of each channel.",
+    ], ident: "Node", generics: [], fields: Named([
+        (ident: Some("stands_for"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A named value that expressions use.",
+    ], ident: "Parameter", generics: [], fields: Named([
+        (ident: Some("value"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 41)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A drawn line. Its corners are in nanometres.",
+    ], ident: "Wire", generics: [], fields: Named([
+        (ident: Some("node"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("points"), default: None, since: None, ty: Vec(OutOfLine(type_idx: 42)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A drawn name of a node.",
+    ], ident: "Label", generics: [], fields: Named([
+        (ident: Some("text"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("node"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("style"), default: None, since: None, ty: OutOfLine(type_idx: 43), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "What a checker may rely on without reducing the circuit: when two nodes are joined.",
+    ], ident: "Rest", generics: [], fields: Named([
+        (ident: Some("a"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("b"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("closed"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 44)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("otherwise"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 45)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A resistor.",
+    ], ident: "Resistor", generics: [], fields: Named([
+        (ident: Some("a"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("b"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("ohms"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 46)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("on"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 44)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("model"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 11)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A capacitor.",
+    ], ident: "Capacitor", generics: [], fields: Named([
+        (ident: Some("a"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("b"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("farads"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 47)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("initial"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("on"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 44)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("model"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 11)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("series_ohms"), default: Some(Bool(false)), since: Some((line: 1, revision: 1)), ty: Option(some_ty: OutOfLine(type_idx: 46)), docs: [
+            "Its loss, as a resistor in series.",
+        ], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "An inductor.",
+    ], ident: "Inductor", generics: [], fields: Named([
+        (ident: Some("a"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("b"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("henries"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 48)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("initial"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 0)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("on"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 44)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("model"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 11)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("series_ohms"), default: Some(Bool(false)), since: Some((line: 1, revision: 1)), ty: Option(some_ty: OutOfLine(type_idx: 46)), docs: [
+            "The resistance of its wire.",
+        ], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "Inductors that share a core.",
+    ], ident: "Coupling", generics: [], fields: Named([
+        (ident: Some("windings"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("factor"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 41)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A diode.",
+    ], ident: "Diode", generics: [], fields: Named([
+        (ident: Some("anode"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("cathode"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("volts"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("on"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 44)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("model"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 11)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A diode that conducts backwards above its voltage.",
+    ], ident: "Zener", generics: [], fields: Named([
+        (ident: Some("anode"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("cathode"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("volts"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("forward"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("on"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 44)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("model"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 11)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A field-effect transistor. Without a bulk terminal the bulk is on the source.",
+    ], ident: "Fet", generics: [], fields: Named([
+        (ident: Some("channel"), default: None, since: None, ty: OutOfLine(type_idx: 49), docs: [], slot: None, series_opaque: false),
+        (ident: Some("build"), default: None, since: None, ty: OutOfLine(type_idx: 50), docs: [], slot: None, series_opaque: false),
+        (ident: Some("drain"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("gate"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("source"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("bulk"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("threshold"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("ohms"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 46)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("model"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 11)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A switch between two nodes.",
+    ], ident: "Switch", generics: [], fields: Named([
+        (ident: Some("a"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("b"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("ohms"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 46)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("off_ohms"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 46)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("on"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 44)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("off"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 45)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("passes_up_to"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("control"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 51)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("opens_above"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 52)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A transmission line without loss.",
+    ], ident: "Line", generics: [], fields: Named([
+        (ident: Some("near"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("near_return"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("far"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("far_return"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("ohms"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 46)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("delay"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 53)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A voltage source.",
+    ], ident: "VoltageSource", generics: [], fields: Named([
+        (ident: Some("plus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("minus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("wave"), default: None, since: None, ty: OutOfLine(type_idx: 54), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A current source: the current flows inside from plus to minus.",
+    ], ident: "CurrentSource", generics: [], fields: Named([
+        (ident: Some("plus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("minus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("wave"), default: None, since: None, ty: OutOfLine(type_idx: 54), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A source that follows a voltage between two nodes or the current of a device.",
+    ], ident: "ControlledSource", generics: [], fields: Named([
+        (ident: Some("gives"), default: None, since: None, ty: OutOfLine(type_idx: 55), docs: [], slot: None, series_opaque: false),
+        (ident: Some("plus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("minus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("control_plus"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("control_minus"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("senses"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("gain"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 41)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A source by expression.",
+    ], ident: "ExpressionSource", generics: [], fields: Named([
+        (ident: Some("gives"), default: None, since: None, ty: OutOfLine(type_idx: 55), docs: [], slot: None, series_opaque: false),
+        (ident: Some("plus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("minus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("value"), default: None, since: None, ty: OutOfLine(type_idx: 5), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "An operational amplifier.",
+    ], ident: "OpAmp", generics: [], fields: Named([
+        (ident: Some("plus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("minus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("output"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("supply"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("ground"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("gain"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 41)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("offset"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A comparator.",
+    ], ident: "Comparator", generics: [], fields: Named([
+        (ident: Some("plus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("minus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("output"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("supply"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("ground"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("hysteresis"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("offset"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("open_drain"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A logic gate.",
+    ], ident: "Gate", generics: [], fields: Named([
+        (ident: Some("logic"), default: None, since: None, ty: OutOfLine(type_idx: 56), docs: [], slot: None, series_opaque: false),
+        (ident: Some("inputs"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("output"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("supply"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("ground"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("open_drain"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A latch or a flip-flop.",
+    ], ident: "Latch", generics: [], fields: Named([
+        (ident: Some("build"), default: None, since: None, ty: OutOfLine(type_idx: 57), docs: [], slot: None, series_opaque: false),
+        (ident: Some("set"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("reset"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("data"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("enable"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("output"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("inverted"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("supply"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("ground"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A part or a circuit used as a whole. `circuit` names one of the same library.",
+    ], ident: "Part", generics: [], fields: Named([
+        (ident: Some("part"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("circuit"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("pins"), default: None, since: None, ty: Vec(OutOfLine(type_idx: 58)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("values"), default: None, since: None, ty: Vec(OutOfLine(type_idx: 12)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A part that a script describes. The text is Rhai; nothing here runs it.",
+    ], ident: "Scripted", generics: [], fields: Named([
+        (ident: Some("pins"), default: None, since: None, ty: Vec(OutOfLine(type_idx: 58)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("script"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("values"), default: None, since: None, ty: Vec(OutOfLine(type_idx: 12)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "Which way a pin carries a signal, as its symbol says.",
+    ], ident: "Direction", generics: [], variants: [
+        (docs: [], ident: "Passive", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "Input", fields: Unit, discriminant: 1, since: None),
+        (docs: [], ident: "Output", fields: Unit, discriminant: 2, since: None),
+        (docs: [], ident: "Bidirectional", fields: Unit, discriminant: 3, since: None),
+        (docs: [], ident: "Tristate", fields: Unit, discriminant: 4, since: None),
+        (docs: [], ident: "PowerIn", fields: Unit, discriminant: 5, since: None),
+        (docs: [], ident: "PowerOut", fields: Unit, discriminant: 6, since: None),
+        (docs: [], ident: "OpenCollector", fields: Unit, discriminant: 7, since: None),
+        (docs: [], ident: "OpenEmitter", fields: Unit, discriminant: 8, since: None),
+        (docs: [], ident: "Free", fields: Unit, discriminant: 9, since: None),
+        (docs: [], ident: "NoConnect", fields: Unit, discriminant: 10, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A value in volts, with its limits and where it is written.",
+    ], ident: "Volts", generics: [], fields: Named([
+        (ident: Some("min"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 59)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("typ"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 59)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("max"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 59)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("expr"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [
+            "The typical value computed from parameters.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("from_figure"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A value in its own unit, or a plain number, with its limits and where it is written.",
+    ], ident: "Numbers", generics: [], fields: Named([
+        (ident: Some("min"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(F64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("typ"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(F64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("max"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(F64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("expr"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [
+            "The typical value computed from parameters.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("from_figure"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A corner of a drawn line, in nanometres.",
+    ], ident: "Point", generics: [], fields: Named([
+        (ident: Some("x"), default: None, since: None, ty: NumericAny(Base(I64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("y"), default: None, since: None, ty: NumericAny(Base(I64)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "How far a label reaches.",
+    ], ident: "LabelStyle", generics: [], variants: [
+        (docs: [], ident: "Local", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "Global", fields: Unit, discriminant: 1, since: None),
+        (docs: [], ident: "Sheet", fields: Unit, discriminant: 2, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "What must hold for a device to conduct: all of the lists that are not empty.",
+    ], ident: "Condition", generics: [], fields: Named([
+        (ident: Some("high"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("low"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("powered"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("powered_any"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("unpowered"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("joined"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "What a switch does while it is not on.",
+    ], ident: "Off", generics: [], variants: [
+        (docs: [], ident: "Blocks", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "DiodeFrom", fields: Named([
+            (ident: Some("from"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+            (ident: Some("from_figure"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 1, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A value in ohms, with its limits and where it is written.",
+    ], ident: "Ohms", generics: [], fields: Named([
+        (ident: Some("min"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 60)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("typ"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 60)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("max"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 60)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("expr"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [
+            "The typical value computed from parameters.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("from_figure"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A value in farads, with its limits and where it is written.",
+    ], ident: "Farads", generics: [], fields: Named([
+        (ident: Some("min"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 61)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("typ"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 61)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("max"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 61)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("expr"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [
+            "The typical value computed from parameters.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("from_figure"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A value in henries, with its limits and where it is written.",
+    ], ident: "Henries", generics: [], fields: Named([
+        (ident: Some("min"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 62)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("typ"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 62)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("max"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 62)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("expr"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [
+            "The typical value computed from parameters.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("from_figure"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "The channel of a field-effect transistor.",
+    ], ident: "Channel", generics: [], variants: [
+        (docs: [], ident: "N", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "P", fields: Unit, discriminant: 1, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "How a field-effect transistor is built.",
+    ], ident: "FetType", generics: [], variants: [
+        (docs: [], ident: "Enhancement", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "Depletion", fields: Unit, discriminant: 1, since: None),
+        (docs: [], ident: "Junction", fields: Unit, discriminant: 2, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A voltage between two nodes that works a switch.",
+    ], ident: "Control", generics: [], fields: Named([
+        (ident: Some("plus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("minus"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("threshold"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("hysteresis"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "Above which voltage a switch opens by itself.",
+    ], ident: "OpensAbove", generics: [], fields: Named([
+        (ident: Some("pins"), default: None, since: None, ty: Vec(NumericAny(Base(U64))), docs: [], slot: None, series_opaque: false),
+        (ident: Some("set_by"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [
+            "The pin whose resistor chooses the row of the table.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("volts"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 40)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("table"), default: None, since: None, ty: Vec(OutOfLine(type_idx: 63)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A value in seconds, with its limits and where it is written.",
+    ], ident: "Seconds", generics: [], fields: Named([
+        (ident: Some("min"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 64)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("typ"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 64)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("max"), default: None, since: None, ty: Option(some_ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 64)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ])), docs: [], slot: None, series_opaque: false),
+        (ident: Some("expr"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [
+            "The typical value computed from parameters.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("from_figure"), default: None, since: None, ty: Bool, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "What a source puts out: a constant, and maybe a course over time.",
+    ], ident: "Wave", generics: [], fields: Named([
+        (ident: Some("dc"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("ac"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [
+            "Magnitude of a small-signal analysis.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("shape"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 65)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "What a source gives or senses.",
+    ], ident: "Electric", generics: [], variants: [
+        (docs: [], ident: "Voltage", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "Current", fields: Unit, discriminant: 1, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "What a gate computes.",
+    ], ident: "Logic", generics: [], variants: [
+        (docs: [], ident: "Buffer", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "Not", fields: Unit, discriminant: 1, since: None),
+        (docs: [], ident: "And", fields: Unit, discriminant: 2, since: None),
+        (docs: [], ident: "Nand", fields: Unit, discriminant: 3, since: None),
+        (docs: [], ident: "Or", fields: Unit, discriminant: 4, since: None),
+        (docs: [], ident: "Nor", fields: Unit, discriminant: 5, since: None),
+        (docs: [], ident: "Xor", fields: Unit, discriminant: 6, since: None),
+        (docs: [], ident: "Xnor", fields: Unit, discriminant: 7, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "What a latch keeps and when.",
+    ], ident: "LatchType", generics: [], variants: [
+        (docs: [], ident: "SetReset", fields: Unit, discriminant: 0, since: None),
+        (docs: [], ident: "Data", fields: Unit, discriminant: 1, since: None),
+        (docs: [], ident: "EdgeData", fields: Unit, discriminant: 2, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A pin of a part and the node it joins.",
+    ], ident: "Join", generics: [], fields: Named([
+        (ident: Some("pin"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("node"), default: None, since: None, ty: NumericAny(Base(U64)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    SkippedFullVersion(crate_idx: 1, type_name: "units::Volt", signature: [
+        123,
+        132,
+        136,
+        196,
+        63,
+        162,
+        34,
+        73,
+        151,
+        119,
+        135,
+        129,
+        158,
+        153,
+        177,
+        232,
+    ]),
+    SkippedFullVersion(crate_idx: 1, type_name: "units::Ohm", signature: [
+        86,
+        162,
+        40,
+        150,
+        103,
+        169,
+        20,
+        147,
+        39,
+        32,
+        241,
+        59,
+        13,
+        206,
+        196,
+        185,
+    ]),
+    SkippedFullVersion(crate_idx: 1, type_name: "units::Farad", signature: [
+        11,
+        49,
+        177,
+        231,
+        56,
+        163,
+        41,
+        124,
+        161,
+        141,
+        165,
+        65,
+        200,
+        220,
+        123,
+        248,
+    ]),
+    SkippedFullVersion(crate_idx: 1, type_name: "units::Henry", signature: [
+        236,
+        151,
+        175,
+        134,
+        123,
+        138,
+        172,
+        213,
+        217,
+        33,
+        24,
+        129,
+        205,
+        249,
+        91,
+        152,
+    ]),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "One row of a table in which a resistor chooses a voltage.",
+    ], ident: "SetPoint", generics: [], fields: Named([
+        (ident: Some("ohms"), default: None, since: None, ty: Instance(type_idx: 1, args: [
+            Type(OutOfLine(type_idx: 60)),
+            Type(OutOfLine(type_idx: 3)),
+            Type(NumericAny(Base(F64))),
+            Type(OutOfLine(type_idx: 4)),
+        ]), docs: [], slot: None, series_opaque: false),
+        (ident: Some("volts"), default: None, since: None, ty: OutOfLine(type_idx: 40), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    SkippedFullVersion(crate_idx: 1, type_name: "units::Second", signature: [
+        73,
+        130,
+        106,
+        152,
+        92,
+        191,
+        141,
+        233,
+        13,
+        72,
+        200,
+        43,
+        18,
+        27,
+        2,
+        194,
+    ]),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "The course of a source over time. Times are in seconds, levels in the unit of the source.",
+    ], ident: "Shape", generics: [], variants: [
+        (docs: [], ident: "Pulse", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 66), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 0, since: None),
+        (docs: [
+            "Straight lines between corners.",
+        ], ident: "Corners", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: Vec(OutOfLine(type_idx: 67)), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 1, since: None),
+        (docs: [], ident: "Sine", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 68), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 2, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A pulse, repeated when it has a period.",
+    ], ident: "Pulse", generics: [], fields: Named([
+        (ident: Some("low"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("high"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("delay"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("rise"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("fall"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("width"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("period"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A corner of a source\'s course.",
+    ], ident: "Corner", generics: [], fields: Named([
+        (ident: Some("time"), default: None, since: None, ty: OutOfLine(type_idx: 5), docs: [], slot: None, series_opaque: false),
+        (ident: Some("level"), default: None, since: None, ty: OutOfLine(type_idx: 5), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A sine, damped when it has a damping.",
+    ], ident: "Sine", generics: [], fields: Named([
+        (ident: Some("offset"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("amplitude"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("frequency"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("delay"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("damping"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("phase"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 5)), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A circuit. Its id is in the key.",
+    ], ident: "Circuit", generics: [], fields: Named([
+        (ident: Some("name"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("order"), default: None, since: None, ty: NumericAny(Base(I64)), docs: [
+            "Its place among the circuits of the file.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("title"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("remark"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("aside"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Enum((size: Unsized, repr: UNib32, crate_idx: 0, docs: [
+        "The value of one key: what lies in the file.",
+    ], ident: "Entry", generics: [], variants: [
+        (docs: [], ident: "Circuit", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 69), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 0, since: None),
+        (docs: [], ident: "Sheet", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 71), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 1, since: None),
+        (docs: [], ident: "Object", fields: Unnamed([
+            (ident: None, default: None, since: None, ty: OutOfLine(type_idx: 72), docs: [], slot: None, series_opaque: false),
+        ]), discriminant: 2, since: None),
+    ], path: Some([
+        "records",
+    ]), instance_of: None, future_version: Some(Variant(ident: "Unknown", bits: None)))), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "A page of a circuit\'s drawing. Its id is in the key.",
+    ], ident: "Sheet", generics: [], fields: Named([
+        (ident: Some("circuit"), default: None, since: None, ty: NumericAny(Base(U32)), docs: [
+            "The id of the circuit it belongs to.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("name"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("order"), default: None, since: None, ty: NumericAny(Base(I64)), docs: [
+            "Its place among the sheets of the circuit.",
+        ], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "One object of a circuit. Its id and the sheet or circuit it lies in are in the key.",
+    ], ident: "Object", generics: [], fields: Named([
+        (ident: Some("name"), default: None, since: None, ty: String, docs: [], slot: None, series_opaque: false),
+        (ident: Some("order"), default: None, since: None, ty: NumericAny(Base(I64)), docs: [
+            "Its place among the objects of the circuit.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("within"), default: None, since: None, ty: Option(some_ty: NumericAny(Base(U64))), docs: [
+            "The repeat it belongs to.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("doc"), default: None, since: None, ty: String, docs: [
+            "The document and page that states it.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("from_figure"), default: None, since: None, ty: Bool, docs: [
+            "Read from a block diagram only.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("remark"), default: None, since: None, ty: String, docs: [
+            "Comment lines above it in the text form.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("aside"), default: None, since: None, ty: String, docs: [
+            "The comment behind its heading in the text form.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("place"), default: None, since: None, ty: Option(some_ty: OutOfLine(type_idx: 73)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("body"), default: None, since: None, ty: OutOfLine(type_idx: 13), docs: [], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+    InLine(ty: Struct((size: Unsized, crate_idx: 0, docs: [
+        "Where a symbol is drawn, in nanometres, y down.",
+    ], ident: "Place", generics: [], fields: Named([
+        (ident: Some("x"), default: None, since: None, ty: NumericAny(Base(I64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("y"), default: None, since: None, ty: NumericAny(Base(I64)), docs: [], slot: None, series_opaque: false),
+        (ident: Some("quarter_turns"), default: None, since: None, ty: NumericAny(Base(U8)), docs: [
+            "Quarter turns counterclockwise, 0 to 3.",
+        ], slot: None, series_opaque: false),
+        (ident: Some("mirrored"), default: None, since: None, ty: Bool, docs: [
+            "Mirrored left to right, before the turn.",
+        ], slot: None, series_opaque: false),
+    ]), sparse: false, path: Some([
+        "records",
+    ]), instance_of: None, extra: None)), crate_idx: 0),
+], traits: [], ext_crates: [
+    (crate_id: "circuit_tape", version: (major: 0, minor: 2, patch: 0, pre: None, build: None)),
+    (crate_id: "exact_units", version: (major: 0, minor: 2, patch: 0, pre: None, build: None)),
+], root_omitted: None, wire: Some((line: 1, revision: 1)), ext_wire: Some([
+    Some((line: 1, revision: 1)),
+]), settings: None, moved_types: None, detail: None, short_name: None, bus: None)

@@ -11,6 +11,14 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Circuits as typed objects with a text form, for schematics and the inside of parts (NET-32).
+- Circuit files (`.circuit`) keep every edit, and older and newer versions read each other's files (NET-32).
+- `berc circuit show` and `berc circuit convert` read KiCad schematics, SPICE netlists, circuit files and the text form (NET-32).
+- `berc textconv` shows circuit files as text for `git diff` (NET-32).
+- SPICE netlists are read: subcircuits, models, parameters, includes and behavioural sources (IMP-22).
+
 ## [0.27.0] - 2026-12-25
 
 ### Added

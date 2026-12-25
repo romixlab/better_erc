@@ -1,0 +1,13 @@
+[package]
+name = "circuit_spice"
+description = "Reads SPICE netlists (.subckt, .model, .param, behavioural sources) as circuits, ngspice syntax first"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+publish = false
+
+[dependencies]
+circuit_model = { path = "../circuit_model" }
