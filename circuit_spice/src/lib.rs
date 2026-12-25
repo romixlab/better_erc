@@ -5,7 +5,9 @@
 //! are read only through the caller's function and only below its folder, and [`limits`] bound size and nesting.
 
 mod build;
+mod controlled;
 mod element;
+mod function;
 mod lines;
 mod netlist;
 mod token;
@@ -29,6 +31,10 @@ pub mod limits {
     pub const SUBCIRCUIT_DEPTH_MAX: usize = 16;
     /// One line with its continuations.
     pub const LINE_MAX: Bytes<u32> = Bytes::new(1 << 20);
+    /// Inputs of one `POLY` source.
+    pub const POLY_INPUTS_MAX: usize = 64;
+    /// Parts of expressions that the functions of a netlist come to, all calls together.
+    pub const FUNCTION_PARTS_MAX: usize = 1_000_000;
     /// Notes kept; the last one says how many there were.
     pub const NOTES_MAX: usize = 1000;
 }

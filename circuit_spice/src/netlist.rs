@@ -1,5 +1,6 @@
 //! The structure of a netlist: subcircuits with their elements, models and parameters.
 
+use crate::function::Function;
 use crate::limits::SUBCIRCUIT_DEPTH_MAX;
 use crate::lines::{Error, Line, Notes, Place};
 use crate::token::{Token, Words, expression};
@@ -26,6 +27,7 @@ pub(crate) struct Sub {
     pub parameters: Vec<(Place, String, Expr)>,
     pub elements: Vec<Line>,
     pub models: Vec<ModelCard>,
+    pub functions: Vec<Function>,
     /// The subcircuit it is written in, by its place in the list.
     pub within: Option<usize>,
 }
@@ -144,6 +146,19 @@ impl Sub {
                 note_twice(&words, &line.place, notes);
                 self.set(&line, words.pairs, notes);
             }
+            ".func" => match Function::read(&line) {
+                Ok(f) => {
+                    let mut others = self.functions.iter();
+                    if others.any(|o| o.name.eq_ignore_ascii_case(&f.name)) {
+                        let message =
+                            format!("function {} is there twice: the first counts", f.name);
+                        notes.add(&line.place, message);
+                    } else {
+                        self.functions.push(f);
+                    }
+                }
+                Err(e) => notes.add(&line.place, e),
+            },
             ".model" => match model(&line, notes) {
                 Ok(m) => self.models.push(m),
                 Err(e) => notes.add(&line.place, e),

@@ -35,6 +35,7 @@ A library holds circuits, and a circuit holds objects. Every object has an id, m
 | `switch`, `line` | A switch between two nodes, and a transmission line |
 | `voltage_source`, `current_source` | A constant value, and optionally a pulse, a sine, or corners joined by straight lines |
 | `controlled_source`, `expression_source` | A source that follows a voltage or a current, and one that an expression computes |
+| `laplace_source` | A source that filters its input; the transfer function is an expression over the complex frequency `s` |
 | `op_amp`, `comparator`, `gate`, `latch` | Building blocks with an ideal function |
 | `part` | A part or another circuit of the library, used as a whole |
 | `scripted` | A part that a Rhai script describes; the script is stored as text and nothing runs it |
@@ -193,20 +194,25 @@ The crate `circuit_spice` reads netlists in the syntax of ngspice. Each `.subckt
 | `D` | `diode`, or `zener` when its model has a breakdown voltage (`BV`) |
 | `Q`, `M`, `J` | `bjt`, `fet` |
 | `S` with a model of type `SW` | `switch` with a controlling voltage |
+| `W` with a model of type `CSW` | `switch` with `senses`, the device whose current controls it |
 | `T` | `line` |
 | `V`, `I` with `DC`, `AC`, `PULSE`, `SIN`, `PWL` | `voltage_source`, `current_source` |
 | `E`, `F`, `G`, `H` | `controlled_source`, or `expression_source` with `VOL=`, `CUR=`, or `VALUE=` |
+| `E`, `F`, `G`, `H` with `POLY` | `expression_source` with the polynomial written out |
+| `E`, `G` with `TABLE` | `expression_source` with the function `table(input, x1, y1, x2, y2)` |
+| `E`, `G` with `LAPLACE` | `laplace_source` with its input and its transfer function |
 | `B` | `expression_source` |
 | `X` | `part` that uses another circuit |
 | `.model` | The values on each device that uses the model |
 | `.param`, `PARAMS:` | `parameter` objects of each circuit that uses them |
+| `.func` | Put into every expression that calls it |
 | `.include`, `.lib` | The included file, or the named section of it |
 
 Comment lines directly above an element stay with it. Names keep the spelling of their first use, although SPICE does not distinguish upper and lower case.
 
-Everything else is named in a note with its file and line, such as an unknown element, `.func`, `.if`, `POLY` sources, and values that a device does not hold. SPICE's node 0 inside a `.subckt` is the ground of the whole netlist; the importer keeps it as a node `0` and adds a note.
+Everything else is named in a note with its file and line, such as an unknown element, `.if`, `FREQ` sources, and values that a device does not hold. SPICE's node 0 inside a `.subckt` is the ground of the whole netlist; the importer keeps it as a node `0` and adds a note.
 
-A netlist is foreign input. Files are read only within the folder of the main file, or the one that `--folder` names, also when a link points elsewhere. One file may have 16 MiB and all files together 64 MiB. At most 256 files are included, 16 levels deep, and subcircuits nest at most 16 levels deep.
+A netlist is foreign input. Files are read only within the folder of the main file, or the one that `--folder` names, also when a link points elsewhere. One file may have 16 MiB and all files together 64 MiB. At most 256 files are included, 16 levels deep, and subcircuits nest at most 16 levels deep. All functions of a netlist together expand to at most 1 000 000 parts of expressions, and one that calls itself stays a call, with a note.
 
 ## What the KiCad importer reads
 

@@ -19,6 +19,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - `berc textconv` shows circuit files as text for `git diff` (NET-32).
 - Circuits keep the whole KiCad drawing: wires, junctions, symbols, units, texts and figures; `--no-drawing` hides it (NET-32).
 - Circuit files of two builds with one version and different record types keep every field (NET-32).
+- SPICE import reads `W` switches, `.func`, and `POLY`, `TABLE` and `LAPLACE` sources (IMP-22).
 - SPICE netlists are read: subcircuits, models, parameters, includes and behavioural sources (IMP-22).
 
 ## [0.27.0] - 2026-12-25

@@ -18,10 +18,10 @@ pub(crate) struct Element {
     pub notes: Vec<String>,
 }
 
-type Res<T> = Result<T, String>;
+pub(crate) type Res<T> = Result<T, String>;
 
-struct Reader<'a> {
-    words: Words,
+pub(crate) struct Reader<'a> {
+    pub words: Words,
     scope: &'a dyn Scope,
     notes: Vec<String>,
 }
@@ -43,6 +43,7 @@ pub(crate) fn element(kind: char, text: &str, scope: &dyn Scope) -> Res<Element>
         'm' => r.mosfet()?,
         'j' => r.junction_fet()?,
         's' => r.switch()?,
+        'w' => r.current_switch()?,
         't' => r.line()?,
         'v' => {
             let (plus, minus) = (r.node()?, r.node()?);
@@ -54,10 +55,10 @@ pub(crate) fn element(kind: char, text: &str, scope: &dyn Scope) -> Res<Element>
             let wave = r.wave()?;
             Body::CurrentSource(CurrentSource { plus, minus, wave })
         }
-        'e' => r.controlled(Electric::Voltage, Electric::Voltage, text)?,
-        'g' => r.controlled(Electric::Current, Electric::Voltage, text)?,
-        'f' => r.controlled(Electric::Current, Electric::Current, text)?,
-        'h' => r.controlled(Electric::Voltage, Electric::Current, text)?,
+        'e' => r.controlled(Electric::Voltage, Electric::Voltage)?,
+        'g' => r.controlled(Electric::Current, Electric::Voltage)?,
+        'f' => r.controlled(Electric::Current, Electric::Current)?,
+        'h' => r.controlled(Electric::Voltage, Electric::Current)?,
         'b' => {
             r.words = Words::default();
             behavioural(text)?
@@ -139,7 +140,7 @@ fn behavioural(text: &str) -> Res<Body> {
 }
 
 impl Reader<'_> {
-    fn node(&mut self) -> Res<Ref> {
+    pub(crate) fn node(&mut self) -> Res<Ref> {
         self.words
             .name()
             .map(Ref::Name)
@@ -410,15 +411,32 @@ impl Reader<'_> {
         }))
     }
 
+    /// The model of a switch: its resistances, and at what it switches under two names.
+    fn switch_model(
+        &mut self,
+        kind: &str,
+        [threshold, hysteresis]: [&str; 2],
+    ) -> Res<[Option<Expr>; 4]> {
+        let (card, mut model) = self.known_model()?;
+        if card.kind != kind {
+            return Err(format!("model {} is no {kind}", card.name));
+        }
+        let names = ["ron", "roff", threshold, hysteresis];
+        let values = names.map(|n| taken(&mut model.values, n));
+        if !model.values.is_empty() {
+            let names: Vec<&str> = model.values.iter().map(|(n, _)| n.as_str()).collect();
+            self.notes.push(format!(
+                "values of model {} not kept: {}",
+                card.name,
+                names.join(" ")
+            ));
+        }
+        Ok(values)
+    }
+
     fn switch(&mut self) -> Res<Body> {
         let (a, b, plus, minus) = (self.node()?, self.node()?, self.node()?, self.node()?);
-        let (card, mut model) = self.known_model()?;
-        if card.kind != "sw" {
-            return Err(format!("model {} is no switch", card.name));
-        }
-        let v = &mut model.values;
-        let (ohms, off_ohms) = (taken(v, "ron"), taken(v, "roff"));
-        let (threshold, hysteresis) = (taken(v, "vt"), taken(v, "vh"));
+        let [ohms, off_ohms, threshold, hysteresis] = self.switch_model("sw", ["vt", "vh"])?;
         Ok(Body::Switch(Switch {
             a,
             b,
@@ -432,16 +450,21 @@ impl Reader<'_> {
             }),
             ..Switch::blank()
         }))
-        .inspect(|_| {
-            if !model.values.is_empty() {
-                let names: Vec<&str> = model.values.iter().map(|(n, _)| n.as_str()).collect();
-                self.notes.push(format!(
-                    "values of model {} not kept: {}",
-                    card.name,
-                    names.join(" ")
-                ));
-            }
-        })
+    }
+
+    fn current_switch(&mut self) -> Res<Body> {
+        let (a, b, senses) = (self.node()?, self.node()?, self.node()?);
+        let [ohms, off_ohms, threshold, hysteresis] = self.switch_model("csw", ["it", "ih"])?;
+        Ok(Body::Switch(Switch {
+            a,
+            b,
+            ohms: stated(ohms),
+            off_ohms: stated(off_ohms),
+            senses: Some(senses),
+            threshold: stated(threshold),
+            hysteresis: stated(hysteresis),
+            ..Switch::blank()
+        }))
     }
 
     fn line(&mut self) -> Res<Body> {
@@ -523,7 +546,7 @@ impl Reader<'_> {
         }
     }
 
-    fn controlled(&mut self, gives: Electric, senses: Electric, text: &str) -> Res<Body> {
+    fn controlled(&mut self, gives: Electric, senses: Electric) -> Res<Body> {
         let (plus, minus) = (self.node()?, self.node()?);
         for name in ["value", "vol", "cur"] {
             if let Some(value) = self.pair(name)? {
@@ -535,12 +558,16 @@ impl Reader<'_> {
                 }));
             }
         }
-        let lower = text.to_ascii_lowercase();
-        if let Some(w) = ["poly", "table", "laplace", "freq"]
-            .into_iter()
-            .find(|w| lower.contains(w))
+        if let Some(body) = self.beyond_gain(gives, senses, (&plus, &minus))? {
+            return Ok(body);
+        }
+        if let Some(w) = self
+            .words
+            .plain
+            .iter()
+            .find(|t| t.is("freq") || t.is("chebyshev"))
         {
-            return Err(format!("a source by {w} is not known"));
+            return Err(format!("a source by {} is not known", w.text()));
         }
         let mut source = ControlledSource {
             gives,

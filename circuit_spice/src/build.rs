@@ -1,6 +1,9 @@
 //! From the structure of a netlist to circuits.
 
+use crate::controlled::name_frequency;
 use crate::element::{Scope, element};
+use crate::function::{Expander, Function};
+use crate::limits::FUNCTION_PARTS_MAX;
 use crate::lines::{Error, Line, Note, Notes, Place, ReadFile, Reader};
 use crate::netlist::{ModelCard, Sub, shortened, structure};
 use circuit_model::limits::OBJECTS_MAX;
@@ -45,6 +48,7 @@ pub fn import(main: &str, read: ReadFile<'_>) -> Result<Imported, Error> {
     }
     let mut library = Library::default();
     let mut objects = 0;
+    let mut parts_left = FUNCTION_PARTS_MAX;
     for (i, sub) in subs.iter().enumerate() {
         if i == 0 && sub.elements.is_empty() {
             continue;
@@ -64,7 +68,7 @@ pub fn import(main: &str, read: ReadFile<'_>) -> Result<Imported, Error> {
             );
             continue;
         }
-        let mut circuit = Assembly::new(&subs, i, &mut notes).circuit(&place);
+        let mut circuit = Assembly::new(&subs, i, &mut notes, &mut parts_left).circuit(&place);
         if i == 0 {
             circuit.title = std::mem::take(&mut title);
         }
@@ -108,6 +112,7 @@ struct Assembly<'a> {
     /// The subcircuit in hand and those around it, the nearest first; the last is what stands outside of all.
     around: Vec<usize>,
     notes: &'a mut Notes,
+    functions: Expander<'a>,
     builder: Builder,
     nodes: Spelling,
     devices: Spelling,
@@ -135,12 +140,23 @@ impl Scope for Assembly<'_> {
 }
 
 impl<'a> Assembly<'a> {
-    fn new(subs: &'a [Sub], at: usize, notes: &'a mut Notes) -> Assembly<'a> {
+    fn new(
+        subs: &'a [Sub],
+        at: usize,
+        notes: &'a mut Notes,
+        parts_left: &'a mut usize,
+    ) -> Assembly<'a> {
         let around: Vec<usize> =
             std::iter::successors(Some(at), |i| subs.get(*i).and_then(|s| s.within)).collect();
         let name = subs.get(at).map_or("", |s| &s.name);
+        let functions = around.iter().filter_map(|i| subs.get(*i));
+        let functions = Expander {
+            functions: functions.flat_map(|s| &s.functions).collect(),
+            left: parts_left,
+        };
         Assembly {
             subs,
+            functions,
             around,
             notes,
             builder: Builder::new(name),
@@ -227,8 +243,14 @@ impl<'a> Assembly<'a> {
             m.values.iter().for_each(|(_, v)| names_in(v, &mut needed));
         }
         let mut wanted: BTreeSet<String> = BTreeSet::new();
+        let mut called: BTreeSet<String> = BTreeSet::new();
         while let Some(name) = needed.pop() {
             let key = name.to_ascii_lowercase();
+            if let Some(f) = self.functions.of(&key)
+                && called.insert(key.clone())
+            {
+                needed_by(f, &mut needed);
+            }
             if let Some((_, _, value)) = all.get(&key)
                 && wanted.insert(key)
             {
@@ -236,9 +258,13 @@ impl<'a> Assembly<'a> {
             }
         }
         for key in order.iter().filter(|k| wanted.contains(*k)) {
-            if let Some((_, name, value)) = all.get(key) {
+            if let Some((at, name, value)) = all.get(key) {
+                let mut value = (*value).clone();
+                if let Err(e) = self.functions.expand(&mut value) {
+                    self.notes.add(at, format!("parameter {name}: {e}"));
+                }
                 let name = self.parameters.of(name);
-                let value = Some(Limits::of((*value).clone()).into());
+                let value = Some(Limits::of(value).into());
                 self.builder
                     .add(Object::new(Parameter { value }).named(name));
             }
@@ -269,6 +295,11 @@ impl<'a> Assembly<'a> {
                 .add(&line.place, format!("a second element is named {name}"));
         }
         let mut body = made.body;
+        let mut failed: BTreeSet<String> = BTreeSet::new();
+        body.expressions(&mut |e| failed.extend(self.functions.expand(e).err()));
+        for e in failed {
+            self.notes.add(&line.place, format!("{name}: {e}"));
+        }
         body.refs(&mut |target, r| {
             if let (Target::Terminal(_), Ref::Name(n)) = (target, &*r) {
                 let name = self.nodes.of(n);
@@ -315,6 +346,9 @@ impl<'a> Assembly<'a> {
                     *p = k.clone();
                 }
             });
+            if let Body::LaplaceSource(l) = &mut o.body {
+                name_frequency(&mut l.transfer);
+            }
         }
         for name in fresh {
             self.builder.node(&name);
@@ -322,9 +356,17 @@ impl<'a> Assembly<'a> {
     }
 }
 
+/// The names that the body of a function uses, without its arguments.
+fn needed_by(f: &Function, out: &mut Vec<String>) {
+    let mut names = Vec::new();
+    names_in(&f.body, &mut names);
+    names.retain(|n| !f.arguments.iter().any(|a| a.eq_ignore_ascii_case(n)));
+    out.append(&mut names);
+}
+
 fn names_in(value: &Expr, out: &mut Vec<String>) {
     value.clone().each(&mut |e| {
-        if let Expr::Parameter(p) = e {
+        if let Expr::Parameter(p) | Expr::Call(p, _) = e {
             out.push(p.clone());
         }
     });
