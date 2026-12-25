@@ -90,7 +90,7 @@ fn sensors_folded(h: &App) -> Shown {
 }
 
 /// The controller's block, or one of a sensor
-fn block<'a>(diagrams: &'a [BlockDiagram], is_controller: bool) -> &'a Block {
+fn block(diagrams: &[BlockDiagram], is_controller: bool) -> &Block {
     let mut blocks = diagrams.iter().flat_map(|d| &d.blocks);
     let found = blocks.find(|b| match is_controller {
         true => b.title.contains("MCU_IO12"),
