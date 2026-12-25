@@ -8,8 +8,8 @@ use better_erc_app::pages::Page;
 use better_erc_app::session::Request;
 use better_erc_app::views::{BlocksFilter, BlocksView};
 use egui::{Event, Key, Pos2, Theme, vec2};
-use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
+use egui_kittest::{Harness, SnapshotResults};
 use erc_diagram::{BlockPicture, Mark, Meaning, Shown, UNFOLDED_BLOCKS_MAX, sheets};
 use std::collections::BTreeSet;
 use ve_app::Layout;
@@ -126,6 +126,7 @@ fn a_sheet_is_a_frame_and_folds_to_a_box_with_its_count() {
 
 #[test]
 fn the_pictures_of_a_folded_sheet_and_of_a_selected_block() {
+    let mut results = SnapshotResults::new();
     for (theme, name) in [(Theme::Dark, "dark"), (Theme::Light, "light")] {
         let mut h = functions();
         h.ctx.set_theme(theme);
@@ -140,6 +141,7 @@ fn the_pictures_of_a_folded_sheet_and_of_a_selected_block() {
         h.remove_cursor();
         settle(&mut h);
         h.snapshot(format!("view_blocks_selected_{name}"));
+        results.extend(h.take_snapshot_results());
     }
 }
 
@@ -176,6 +178,13 @@ fn lines_of_a_kind_to_a_folded_sheet_are_one_with_all_their_nets() {
             _ => None,
         }
     });
+    // One bus to three blocks keeps its name
+    let mut nodes = picture.diagram.nodes().iter();
+    let sheet = nodes
+        .find(|n| &*n.title == SENSORS)
+        .expect("the folded sheet");
+    let rows: Vec<&str> = sheet.rows.iter().map(|r| &*r.label).collect();
+    assert!(rows.contains(&"A_I2C"), "{rows:?}");
     let (ids, items) = lines
         .max_by_key(|(ids, _)| ids.len())
         .expect("a line to the sheet");

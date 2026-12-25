@@ -9,6 +9,9 @@ use std::collections::{BTreeMap, BTreeSet};
 /// The least signals with which harnesses of little weight, joined to one line, are drawn with the others
 const JOINED_SIGNALS_MIN: usize = 4;
 
+/// The most interfaces a joined line names one by one; more are counted
+const NAMES_MAX: usize = 2;
+
 /// One or more harnesses of a kind between the same two boxes
 #[derive(Debug)]
 pub(crate) struct Line<'a> {
@@ -105,7 +108,14 @@ impl Line<'_> {
                 1 => "1 supply".to_owned(),
                 count => format!("{count} supplies"),
             },
-            (several, kind) => format!("{} x {}", several.len(), kind.name()),
+            (several, kind) => {
+                // One bus to three blocks of the sheet is one bus
+                let names: BTreeSet<&str> = several.iter().map(|h| h.name.as_str()).collect();
+                if names.len() > NAMES_MAX {
+                    return format!("{} x {}", names.len(), kind.name());
+                }
+                names.into_iter().collect::<Vec<_>>().join(", ")
+            }
         }
     }
 
