@@ -384,13 +384,38 @@ footprint = "Package_SO:HTSSOP-16"
 
 | Key | What it holds |
 |---|---|
-| `kind` | `mcu`, `supply`, `connector`, `interface`, `sensor`, `memory`, `protection`, or `other` |
+| `kind` | `mcu`, `supply`, `connector`, `interface`, `sensor`, `memory`, `protection`, or `other`; without it, the kind of the block's largest IC |
 | `text` | what the block does, in a line |
-| `sheets` | the sheets whose parts it holds, by their paths |
-| `parts` | the parts it holds, by designator, each with the value and footprint it has |
+| `sheets` | the sheets whose parts it holds, by their paths; the sheets below them belong to it too |
+| `parts` | the parts it holds, by designator, each with the value and footprint it has; what serves a part comes along |
 | `hide` | `true` leaves the block out of the diagram; its parts are listed as not in a block |
 
-A part or a sheet can be in one block only. Designators change when a schematic is annotated again, so the diagram shows a note where a part has another value or footprint than the file says.
+A part or a sheet can be named in one block only. Where one block names a sheet and another a sheet below it, each part goes to the block that names the nearest sheet. A part named by its designator goes before any sheet.
+
+Designators change when a schematic is annotated again, so the diagram shows a note where a part has another value or footprint than the file says. A part, sheet, or board that the design does not have is noted too.
+
+The panel of the Blocks page writes these entries. Select a block or parts, then **Name the selection…**. Each named block has buttons to add the selection, take it out, hide or show the block, and edit it. The dialog of a block renames or deletes it, sets its kind and text, and takes single parts out. A design without a project file gets one with the first entry.
+
+### Blocks of a linked board
+
+A [linked board](part-internals.md) brings the blocks of its own project file along. In the diagram, the board's name comes before theirs: `Power` of the board `sensor` is `sensor/Power`.
+
+The project file of the product can name what is on a linked board the same way:
+
+```toml
+[blocks."Sensor board"]
+sheets = ["sensor/"]
+
+[blocks."Bus drivers"]
+sheets = ["/Bus/", "sensor/Bus/"]
+
+[blocks."Bus drivers".parts."sensor/U3"]
+value = "PCA9306"
+```
+
+`sensor/` alone is the root sheet of that board, so it stands for the whole board.
+
+The product's file goes first. An entry `[blocks."sensor/Power"]` replaces the block `Power` of the linked board, and a part that the product's file puts into a block leaves the linked board's block. The diagram notes both. A change made on the Blocks page to a linked board's block is written this way, so the linked board's own file stays as it is.
 
 ## Report units and the parts snapshot
 
