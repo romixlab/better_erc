@@ -1,15 +1,29 @@
 //! Pictures without a GPU.
 
+use crate::pictures::Pictures;
 use crate::sink::vello_sink;
 use crate::{Backend, DrawError};
-use paint_list::{Color, Layer, View};
+use paint_list::{Color, Layer, PictureLevel, View};
+use std::sync::Arc;
 use vello_cpu::peniko::ImageAlphaType;
 use vello_cpu::{
-    Level, Pixmap, RasterizerSettings, RenderContext, RenderMode, RenderSettings, Resources,
-    TargetInit,
+    ImageSource, Level, PixelMetadata, Pixmap, RasterizerSettings, RenderContext, RenderMode,
+    RenderSettings, Resources, TargetInit,
 };
 
-vello_sink!(vello_cpu, RenderContext);
+vello_sink!(vello_cpu, RenderContext, &'a mut Pictures<Arc<Pixmap>>);
+
+impl Pictures<Arc<Pixmap>> {
+    fn source(&mut self, picture: &PictureLevel) -> Option<ImageSource> {
+        let pixmap = self.get(picture, || {
+            let about = PixelMetadata::new(ImageAlphaType::AlphaPremultiplied, true);
+            let rgba = picture.rgba().data().to_vec();
+            let size = (picture.width(), picture.height());
+            Arc::new(Pixmap::from_parts(rgba, size.0, size.1, about))
+        });
+        Some(ImageSource::Pixmap(Arc::clone(pixmap)))
+    }
+}
 
 /// A picture in memory: rows from the top, four bytes a pixel (red, green, blue, alpha), not premultiplied
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -25,6 +39,7 @@ pub struct Pixels {
 #[derive(Debug, Default)]
 pub struct Cpu {
     resources: Resources,
+    pictures: Pictures<Arc<Pixmap>>,
 }
 
 impl Cpu {
@@ -55,6 +70,7 @@ impl Backend for Cpu {
         layers: &[&Layer],
         target: &mut Pixels,
     ) -> Result<(), DrawError> {
+        self.pictures.tidy();
         let settings = RenderSettings {
             level: Level::baseline(),
             num_threads: 0,
@@ -63,6 +79,7 @@ impl Backend for Cpu {
         let mut drawing = Drawing {
             scene: &mut scene,
             resources: &mut self.resources,
+            pictures: &mut self.pictures,
         };
         for layer in layers {
             layer.encode(view, &mut drawing);

@@ -1,11 +1,12 @@
 //! The list's drawing calls as Vello's: both renderers have the same ones, on types of their own.
 
 macro_rules! vello_sink {
-    ($vello:ident, $scene:ty) => {
-        /// A scene with the caches its glyphs need
+    ($vello:ident, $scene:ty, $pictures:ty) => {
+        /// A scene with the caches its glyphs and pictures need
         struct Drawing<'a> {
             scene: &'a mut $scene,
             resources: &'a mut $vello::Resources,
+            pictures: $pictures,
         }
 
         impl paint_list::Sink for Drawing<'_> {
@@ -64,6 +65,25 @@ macro_rules! vello_sink {
                 // An error names glyphs the font has no outline for: the others are drawn, and there is nothing
                 // better to show for these
                 let _skipped = builder.fill_glyphs(glyphs);
+            }
+
+            fn image(
+                &mut self,
+                transform: paint_list::kurbo::Affine,
+                picture: &paint_list::PictureLevel,
+                opacity: f32,
+            ) {
+                // A renderer that cannot take it leaves it out
+                let Some(image) = self.pictures.source(picture) else {
+                    return;
+                };
+                let sampler = $vello::peniko::ImageSampler::new().with_alpha(opacity);
+                self.scene.set_transform(transform);
+                self.scene.set_paint($vello::Image { image, sampler });
+                let (width, height) = (picture.width(), picture.height());
+                let size = (f64::from(width), f64::from(height));
+                self.scene
+                    .fill_rect(&paint_list::kurbo::Rect::from_origin_size((0.0, 0.0), size));
             }
 
             fn push_clip(

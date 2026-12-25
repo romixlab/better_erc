@@ -9,6 +9,8 @@ mod cpu;
 #[cfg(feature = "gpu")]
 mod gpu;
 #[cfg(any(feature = "cpu", feature = "gpu"))]
+mod pictures;
+#[cfg(any(feature = "cpu", feature = "gpu"))]
 mod sink;
 
 #[cfg(feature = "cpu")]
