@@ -20,8 +20,8 @@ related:
   - VIEW-60
 ---
 Missing: the flipped way of a USB-C link, as only the way that is drawn is followed; a new power state without drawing the sheet again; a
-test of a net's pin common to all units of a part on two sheets; the look of library graphics and pin texts in the picture, which the
-geometry has: width, style, fill and Bezier curves, texts of a symbol, the size and alignment of pin texts, the bar over `~{RESET}`.
+test of a net's pin common to all units of a part on two sheets; the graphic style of a pin (inverted, clock), which the importer does not
+read; the cross over a sheet symbol that is not fitted; KiCad's rule that a part in a rule area marked DNP is not fitted.
 
 - The view shows an instance of a sheet. A file placed twice is two rows in the tree, each with its own references and nets.
 - The shown sheet is the page's filter, so the panel and the view share it and it is kept with the project's tab.
@@ -44,6 +44,10 @@ geometry has: width, style, fill and Bezier curves, texts of a symbol, the size 
 - A finding is marked on the items it is about. Its text shows under the pointer, and a click selects the items. One that is only about the
   board has no place on a sheet: the Findings page has it.
 - What lies over the sheet (the selection, the hover, the findings) has a layer each, so the sheet is not drawn again for them.
+- A symbol is drawn from its library graphics, each with its own width, style, colour and fill, as KiCad draws them. Symbols that look alike
+  share what is drawn.
+- `~{RESET}` has a bar over it, `_{sub}` and `^{super}` are smaller and off the line: in pins, labels, fields, sheet pins and free texts.
+- A part that is not fitted is pale and has a cross over it, of the size KiCad gives it. Rule areas show as closed outlines.
 - Text is in the app's font, fitted to the box measured for KiCad's font. Text too small to read is not drawn.
 - A sheet without geometry (a netlist, a PDF) stays in the tree, and the view says why there is no drawing.
 - Frame times, and what the geometry does not say yet: [schematic view notes](../../docs/schematic-view-notes.md).

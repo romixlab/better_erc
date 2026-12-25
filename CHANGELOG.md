@@ -24,6 +24,9 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The Sheets page draws the project's drawing sheet template in place of a frame of its own (VIEW-58).
 - The Sheets page has the colours of KiCad's theme; the setting `Sheet colours` picks the app's own (VIEW-59).
 - The tooltip of a pin on the Sheets page says which net it is on (VIEW-60).
+- Symbols on the Sheets page have the line widths, styles, fills, curves and texts of their library graphics (VIEW-13).
+- Names on the Sheets page show KiCad's markup: the bar over `~{RESET}`, subscript and superscript (VIEW-13).
+- The Sheets page crosses out parts that are not fitted and draws rule areas (VIEW-13).
 - The Sheets page follows a theme changed in KiCad without a restart; bus junctions have their own colour (VIEW-59).
 - A drawing sheet template can be in KiCad's folder of user templates or behind another of its path variables (VIEW-58).
 - A drawing sheet shows the current date, and draws a text with a largest width narrower instead of smaller (VIEW-58).
@@ -37,6 +40,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - Sheets page: a click selects the part, pin or net the pointer is on, not a pin or wire nearby (VIEW-13).
 - Sheets page: a sheet in a narrow window no longer goes on under the inspector (VIEW-13).
+- The box of a text with subscript or superscript is as wide as KiCad 10 draws it: 0.8 of the size, not 0.7 (NET-26).
 
 ## [0.26.0] - 2026-12-25
 

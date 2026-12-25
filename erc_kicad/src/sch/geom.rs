@@ -960,6 +960,11 @@ pub(crate) fn read(fonts: &Fonts, root: &Sexp, lines: &Lines) -> RawSheet {
             "polyline" | "rectangle" | "circle" | "arc" | "bezier" => {
                 r.sheet.graphics.extend(graphic(item, head, lines))
             }
+            "rule_area" => {
+                let outline = item.child("polyline");
+                let area = outline.and_then(|o| graphic(o, "polyline", lines));
+                r.sheet.rule_areas.extend(area);
+            }
             "sheet" => r.sheet.sheets.extend(sheet_symbol(fonts, item)),
             "group" => r.sheet.groups.push(DrawnGroup {
                 name: item.arg(0).unwrap_or("").to_string(),

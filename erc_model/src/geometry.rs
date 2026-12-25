@@ -424,6 +424,9 @@ pub struct SheetGeometry {
     pub text_boxes: Vec<DrawnTextBox>,
     pub tables: Vec<DrawnTable>,
     pub graphics: Vec<DrawnGraphic>,
+    /// The closed outlines of the rule areas
+    #[serde(default)]
+    pub rule_areas: Vec<DrawnGraphic>,
     pub sheets: Vec<DrawnSheet>,
     pub groups: Vec<DrawnGroup>,
     /// The bus aliases its bus labels may name, sorted by name, with their members
