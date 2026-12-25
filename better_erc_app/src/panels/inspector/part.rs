@@ -17,7 +17,7 @@ use ve_theme::{Tone, UiExt};
 const NO_RAIL: &str = "berc knows of no rail that supplies it";
 const NO_POWER: &str = "On ground, or on a net no power reaches";
 
-pub(super) fn show(
+pub(crate) fn show(
     ui: &mut Ui,
     focus: &Focus,
     part: &PartDetail,
@@ -73,7 +73,7 @@ pub(super) fn show(
 }
 
 /// Every field of the part as it is written
-pub(super) fn fields(ui: &mut Ui, more: &PartMore) {
+pub(crate) fn fields(ui: &mut Ui, more: &PartMore) {
     let help = "Every field of the symbol, as the checked variant has it";
     list("Fields", more.fields.len(), help)
         .default_open(false)
@@ -180,7 +180,7 @@ fn why_no_net(pin: &PartPin) -> &'static str {
     }
 }
 
-pub(super) fn show_pin(
+pub(crate) fn show_pin(
     ui: &mut Ui,
     focus: &Focus,
     pin: &PartPin,

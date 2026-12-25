@@ -63,6 +63,12 @@ pub fn extent(
 pub struct Text {
     /// As shown, lines joined by `\n`
     pub text: String,
+    /// The text with the source's markup (KiCad's `~{RESET}`), where it has any; else empty
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "String::is_empty")
+    )]
+    pub markup: String,
     /// The anchor
     pub at: Pt,
     /// Reads upwards, not left to right

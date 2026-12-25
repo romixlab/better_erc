@@ -33,16 +33,19 @@ pub(super) struct SheetScene {
     pub(super) inks: Inks,
     /// The sheet itself, the lowest layer
     pub(super) picture: Arc<Layer>,
+    /// What of its drawing sheet is not as the template has it, for a notice
+    pub(super) problem: Option<String>,
     /// The boxes of the drawing's items, by their place among them
     pub(super) index: Index,
 }
 
 impl SheetScene {
     pub(super) fn new(drawing: SheetDrawing, inks: Inks) -> SheetScene {
-        let picture = picture::of(&drawing, &inks).expect("the app has its fonts in the binary");
+        let drawn = picture::of(&drawing, &inks).expect("the app has its fonts in the binary");
         SheetScene {
             index: Index::new(drawing.items().iter().map(|i| boxed(i.rect))),
-            picture: Arc::new(picture),
+            picture: Arc::new(drawn.layer),
+            problem: drawn.problem,
             drawing,
             inks,
         }

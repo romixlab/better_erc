@@ -14,6 +14,8 @@ pub struct Project {
     pub variants: Vec<Variant>,
     /// Bus aliases by name, with their members
     pub bus_aliases: Vec<(String, Vec<String>)>,
+    /// Where the drawing sheet of the schematic is (`schematic.page_layout_descr_file`); empty for KiCad's own
+    pub drawing_sheet: String,
 }
 
 /// A JSON scalar as the text KiCad would show (`0.15`, `true`, `error`)
@@ -217,6 +219,8 @@ pub fn read(text: &str, file: &str) -> Result<(Project, Vec<ImportNote>), Import
     if let Some(ns) = root.get("net_settings") {
         p.net_classes = r.net_classes(ns);
     }
+    let named = path(&root, &["schematic", "page_layout_descr_file"]);
+    p.drawing_sheet = named.and_then(Json::as_str).unwrap_or_default().to_owned();
     p.settings.text_vars = r.params("text_variables", root.get("text_variables"));
     p.settings.erc_severities = r.params(
         "erc.rule_severities",

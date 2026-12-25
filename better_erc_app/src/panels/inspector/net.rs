@@ -15,7 +15,7 @@ use egui::Ui;
 use ve_theme::props::TextField;
 use ve_theme::{Tone, UiExt};
 
-pub(super) fn show(
+pub(crate) fn show(
     ui: &mut Ui,
     focus: &Focus,
     net: &NetDetail,

@@ -4,7 +4,7 @@
 //! as a passed one.
 
 use paint_list::kurbo::{Affine, Circle, Line, Rect};
-use paint_list::{Color, Fragment, Item, Layer, Level, Op, Stroke, View};
+use paint_list::{Color, Fragment, Item, Layer, Level, Op, Picture, Stroke, View};
 use paint_vello::{Backend, Cpu, Gpu, Pixels, TARGET_FORMAT, Target};
 use std::sync::Arc;
 
@@ -13,7 +13,8 @@ const BLUE: Color = Color::from_rgb8(0, 0, 200);
 const PAPER: Color = Color::from_rgb8(250, 250, 240);
 const SIZE: u16 = 64;
 
-/// A red square in a clip, a dashed blue line under it, and a disc placed twice, once half as strong
+/// A red square in a clip, a dashed blue line under it, a disc placed twice, once half as strong, and a picture of a
+/// red and a clear half below
 fn layer() -> Layer {
     let disc = Arc::new(Fragment::new(vec![Level {
         px_from: 0.0,
@@ -34,7 +35,14 @@ fn layer() -> Layer {
         Item::stroke(Line::new((4.0, 40.0), (60.0, 40.0)), dashes, BLUE),
         Item::place(disc, Affine::translate((50.0, 10.0))),
         Item::new(faint),
+        Item::image(picture(), Rect::new(8.0, 44.0, 40.0, 60.0)),
     ])
+}
+
+/// Eight by four pixels, the left half red
+fn picture() -> Picture {
+    let row = [[200, 0, 0, 255], [0, 0, 0, 0]].map(|half| half.repeat(4));
+    Picture::new((8, 4), row.concat().repeat(4)).unwrap()
 }
 
 fn view() -> View {
@@ -122,6 +130,9 @@ fn a_layer_is_drawn_with_its_clip_dashes_and_opacity() {
     assert_eq!(at(&shown, 5, 40), [0, 0, 200, 255], "on a dash");
     assert_eq!(at(&shown, 9, 40), paper, "in a gap");
     assert_eq!(at(&shown, 50, 10), [0, 0, 200, 255], "the disc");
+    assert_eq!(at(&shown, 10, 50), [200, 0, 0, 255], "the picture");
+    assert_eq!(at(&shown, 36, 50), paper, "its clear half");
+    assert_eq!(at(&shown, 10, 62), paper, "below it");
     let faint = at(&shown, 50, 25);
     assert!(is_near(&faint, &[125, 125, 220, 255], 2), "{faint:?}");
 }

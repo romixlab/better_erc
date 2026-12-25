@@ -1,6 +1,7 @@
 //! The app on this repo's test schematics, the same on every machine and run.
 
 use better_erc::OpenOptions;
+use better_erc::kicad::settings::ChosenTheme;
 use better_erc::workspace::WorkspaceOptions;
 use better_erc_app::agent::AgentOptions;
 use better_erc_app::session::{AnswerOptions, SessionOptions};
@@ -121,6 +122,7 @@ pub fn options(paths: Vec<PathBuf>, layout: fn() -> Layout) -> AppOptions {
                 ..WorkspaceOptions::default()
             },
             open: OpenOptions::default(),
+            sheet_theme: ChosenTheme::default(),
             answers: AnswerOptions::default(),
             // Neither the login shell nor the folders of this PC
             agent: AgentOptions {

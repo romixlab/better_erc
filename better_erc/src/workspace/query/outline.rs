@@ -1,7 +1,7 @@
-//! The lines of a sheet's graphics, and where its title block is.
+//! The lines of a sheet's graphics.
 
 use erc_model::Pt;
-use erc_model::geometry::{DrawnGraphic, Rect, Segment, SheetGeometry};
+use erc_model::geometry::{DrawnGraphic, Segment};
 use std::f64::consts::TAU;
 
 /// How many straight lines stand for a full circle and for a curve
@@ -70,25 +70,6 @@ fn arc(a: Pt, b: Pt, c: Pt) -> Vec<Pt> {
     let sweep = if middle <= end { end } else { end - TAU };
     let centre = (a.x as f64 + x, a.y as f64 + y);
     along(centre, x.hypot(y), (start, sweep))
-}
-
-/// The margin between the paper and its frame, the width of the title block and the height of its lines, nanometres,
-/// as the app draws them
-const MARGIN: i64 = 10_000_000;
-const BLOCK: i64 = 108_000_000;
-const BLOCK_LINE: i64 = 5_000_000;
-
-/// The box of the title block: as high as the lines that say something, the last of which names the sheet
-pub(super) fn title_block(g: &SheetGeometry) -> Rect {
-    let block = &g.title_block;
-    let comments = block.comments.iter().filter(|(_, text)| !text.is_empty());
-    let has_date = !block.date.is_empty() || !block.rev.is_empty();
-    let own = [!block.company.is_empty(), !block.title.is_empty(), has_date];
-    let lines = comments.count() + own.iter().filter(|has| **has).count() + 1;
-    let (width, height) = g.paper_size;
-    let corner = Pt::new(width - MARGIN, height - MARGIN);
-    let top = corner.y - BLOCK_LINE * lines as i64;
-    Rect::of(Pt::new(corner.x - BLOCK, top), corner)
 }
 
 #[cfg(test)]

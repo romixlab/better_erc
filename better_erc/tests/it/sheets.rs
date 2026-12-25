@@ -7,6 +7,7 @@ use better_erc::workspace::{
 };
 use erc_analysis::scene::ItemKind;
 use erc_model::Pt;
+use erc_model::drawing_sheet::LaidItem;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -296,4 +297,22 @@ fn a_drawn_thing_says_its_text_and_what_it_belongs_to() {
         on.sheets_showing(std::slice::from_ref(&gone)),
         std::slice::from_ref(&sheet.sheet.item)
     );
+}
+
+/// The numbers that KiCad prints for this design: its root says no page of its own
+#[test]
+fn the_title_block_has_the_page_number() {
+    let on = design(REPEATED);
+    for (name, id) in [
+        ("draw-57_repeated_circuit", "Id: 1/7"),
+        ("Clamp A", "Id: 6/7"),
+    ] {
+        let laid = drawing(&on, name).drawing_sheet();
+        let texts = laid.items.iter().filter_map(|i| match i {
+            LaidItem::Text { text, .. } => Some(text.text.as_str()),
+            _ => None,
+        });
+        let texts: Vec<&str> = texts.collect();
+        assert!(texts.contains(&id), "{texts:?}");
+    }
 }

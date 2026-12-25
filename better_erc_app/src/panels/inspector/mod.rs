@@ -1,12 +1,13 @@
-//! The right panel: what is selected, with its pins, nets and findings, and what each value comes from.
+//! The right panel: what is selected, with its pins, nets and findings, and what each value comes from. Its query
+//! (`query.rs`) and the pieces of its sections (`parts.rs`) are shared with the card of the Sheets page (VIEW-60).
 
 mod board;
 mod drawn;
 mod net;
 mod part;
-mod parts;
-mod query;
-mod source;
+pub(crate) mod parts;
+pub(crate) mod query;
+pub(crate) mod source;
 
 use crate::draw;
 use crate::item_findings;

@@ -7,6 +7,7 @@ use super::connect::Transform;
 use super::font;
 use super::outline::{Fonts, TextFont};
 use crate::sexpr::{Lines, Sexp};
+use crate::wks::EmbeddedSheet;
 use draw_check::Style;
 use erc_model::geometry::*;
 use erc_model::layout::{mm_to_nm, pt_mm};
@@ -43,6 +44,8 @@ pub(crate) struct RawSheet {
     pub sheet: SheetGeometry,
     libs: HashMap<String, LibDrawing>,
     symbols: Vec<RawSymbol>,
+    /// The drawing sheets embedded in the file
+    pub embedded: Vec<EmbeddedSheet>,
 }
 
 /// A library symbol's graphics and pins, in library coordinates (y up)
@@ -52,6 +55,7 @@ struct LibDrawing {
     power: bool,
     units: u32,
     graphics: Vec<LibGraphic>,
+    texts: Vec<LibText>,
     /// The first colour a graphic's stroke sets
     colour: Option<Colour>,
     pins: Vec<LibPinDrawing>,
@@ -67,8 +71,22 @@ struct LibGraphic {
     body: u32,
     /// The points that bound it
     points: Vec<(i64, i64)>,
-    /// What it draws, its stroke included
+    /// What it draws, for the checks
     shapes: Vec<Shape>,
+    /// What it draws, with its look
+    drawn: Option<DrawnShape>,
+}
+
+/// A text among a library symbol's graphics, in library coordinates
+#[derive(Debug, Clone)]
+struct LibText {
+    unit: u32,
+    body: u32,
+    markup: String,
+    at: (i64, i64),
+    angle: i32,
+    effects: Effects,
+    line: Option<u32>,
 }
 
 #[derive(Debug, Clone)]
@@ -194,6 +212,17 @@ fn fill(item: &Sexp) -> Option<Colour> {
     }
 }
 
+/// What fills a library graphic
+fn shape_fill(item: &Sexp) -> ShapeFill {
+    let kind = item.child("fill").and_then(|f| f.value("type"));
+    match kind {
+        Some("outline") => ShapeFill::Outline,
+        Some("background") => ShapeFill::Background,
+        Some("color") => fill(item).map_or(ShapeFill::None, ShapeFill::Colour),
+        _ => ShapeFill::None,
+    }
+}
+
 fn atom(item: &Sexp, word: &str) -> bool {
     item.args()
         .iter()
@@ -260,8 +289,14 @@ fn text_box(
 /// A text as drawn from its unescaped text with markup: its box measured with the markup, its text without
 fn make_text(fonts: &Fonts, markup: String, at: Pt, vertical: bool, e: &Effects) -> Text {
     let bbox = text_box(fonts, &markup, at, vertical, e, (e.halign, e.valign));
+    let text = font::plain(&markup);
     Text {
-        text: font::plain(&markup),
+        markup: if markup == text {
+            String::new()
+        } else {
+            markup
+        },
+        text,
         at,
         vertical,
         size: e.size,
@@ -360,6 +395,31 @@ fn lib_shapes(g: &Sexp, points: &[(i64, i64)]) -> Vec<Shape> {
     }
 }
 
+/// A library graphic with its look, from its `points` in library coordinates
+fn lib_drawn(g: &Sexp, points: &[(i64, i64)]) -> Option<DrawnShape> {
+    let pts: Vec<Pt> = points.iter().map(|(x, y)| Pt::new(*x, *y)).collect();
+    let outline = match (g.head()?, pts.as_slice()) {
+        ("rectangle", [a, b]) => Outline::Rect(Rect::of(*a, *b)),
+        ("arc", [start, mid, end]) => Outline::Arc {
+            start: *start,
+            mid: *mid,
+            end: *end,
+        },
+        ("circle", [centre]) => Outline::Circle {
+            centre: *centre,
+            radius: nm(g.child("radius"), 0)?,
+        },
+        ("bezier", [a, b, c, d]) => Outline::Bezier([*a, *b, *c, *d]),
+        ("polyline", [_, _, ..]) => Outline::Polyline(pts),
+        _ => return None,
+    };
+    Some(DrawnShape {
+        outline,
+        stroke: stroke(g),
+        fill: shape_fill(g),
+    })
+}
+
 /// Points along the arc through `start`, `mid` and `end`, close enough that the chords between them follow it;
 /// the three points themselves when they lie on a line
 fn arc_points(start: Pt, mid: Pt, end: Pt) -> Vec<Pt> {
@@ -441,7 +501,21 @@ fn lib_pin(p: &Sexp, unit: u32, body: u32) -> LibPinDrawing {
     }
 }
 
-fn lib_drawing(s: &Sexp) -> LibDrawing {
+/// A text of a library symbol; its file has the angle in tenths of a degree
+fn lib_text(g: &Sexp, unit: u32, body: u32, lines: &Lines) -> Option<LibText> {
+    let at = g.child("at")?;
+    Some(LibText {
+        unit,
+        body,
+        markup: super::unescape(g.arg(0)?),
+        at: lib_point(at)?,
+        angle: (at.num(2).unwrap_or(0.0) / 10.0).round() as i32,
+        effects: effects(g),
+        line: lines.line_of(g),
+    })
+}
+
+fn lib_drawing(s: &Sexp, lines: &Lines) -> LibDrawing {
     let mut l = LibDrawing {
         extends: s.value("extends").map(String::from),
         power: s.child("power").is_some(),
@@ -470,13 +544,16 @@ fn lib_drawing(s: &Sexp) -> LibDrawing {
                     let points: Vec<_> = graphic_points(g).iter().filter_map(lib_point).collect();
                     l.colour = l.colour.or(stroke(g).colour);
                     let shapes = lib_shapes(g, &points);
+                    let drawn = lib_drawn(g, &points);
                     l.graphics.push(LibGraphic {
                         unit,
                         body,
                         points,
                         shapes,
+                        drawn,
                     });
                 }
+                Some("text") => l.texts.extend(lib_text(g, unit, body, lines)),
                 Some("circle") => {
                     if let (Some((x, y)), Some(r)) = (
                         g.child("center").and_then(lib_point),
@@ -490,6 +567,7 @@ fn lib_drawing(s: &Sexp) -> LibDrawing {
                             body,
                             points: vec![(x - r, y - r), (x + r, y + r)],
                             shapes: vec![Shape::Disc { centre, radius }],
+                            drawn: lib_drawn(g, &[(x, y)]),
                         });
                     }
                 }
@@ -864,9 +942,10 @@ pub(crate) fn read(fonts: &Fonts, root: &Sexp, lines: &Lines) -> RawSheet {
             "lib_symbols" => {
                 for s in item.children("symbol") {
                     r.libs
-                        .insert(s.arg(0).unwrap_or("").to_string(), lib_drawing(s));
+                        .insert(s.arg(0).unwrap_or("").to_string(), lib_drawing(s, lines));
                 }
             }
+            "embedded_files" => r.embedded.extend(EmbeddedSheet::all(item)),
             "symbol" => r.symbols.push(raw_symbol(item, lines)),
             "wire" => r.sheet.wires.extend(segment(item, lines)),
             "bus" => r.sheet.buses.extend(segment(item, lines)),
@@ -939,6 +1018,8 @@ fn place_pin(
         hidden: p.hidden,
         name_box: None,
         number_box: None,
+        name_text: None,
+        number_text: None,
     };
     if p.hidden {
         return pin;
@@ -947,7 +1028,6 @@ fn place_pin(
     let root = pin.root();
     let middle = Pt::new((root.x + at.x) / 2, (root.y + at.y) / 2);
     let vertical = !outward.is_horizontal();
-    let above = VAlign::Bottom;
     let shift = |pos: Pt| {
         if vertical {
             Pt::new(pos.x - PIN_TEXT_GAP, pos.y)
@@ -955,61 +1035,47 @@ fn place_pin(
             Pt::new(pos.x, pos.y - PIN_TEXT_GAP)
         }
     };
+    let text = |markup: &str, at: Pt, effects: &Effects, halign, valign| {
+        let effects = Effects {
+            halign,
+            valign,
+            ..effects.clone()
+        };
+        make_text(fonts, markup.to_owned(), at, vertical, &effects)
+    };
     // KiCad writes `~` for a pin without a name and draws nothing for it
     let named = !p.name.is_empty() && p.name != "~";
     if let Some(offset) = lib.name_offset.filter(|_| named) {
-        pin.name_box = Some(if offset > 0 {
+        let (at, halign, valign) = if offset > 0 {
             // Inside the body, running away from the pin
             let start = Pt::new(root.x - ox * offset, root.y - oy * offset);
             let halign = match outward {
                 Dir::Left | Dir::Down => HAlign::Left,
                 Dir::Right | Dir::Up => HAlign::Right,
             };
-            text_box(
-                fonts,
-                &p.name_markup,
-                start,
-                vertical,
-                &p.name_effects,
-                (halign, VAlign::Center),
-            )
+            (start, halign, VAlign::Center)
         } else {
-            text_box(
-                fonts,
-                &p.name_markup,
-                shift(middle),
-                vertical,
-                &p.name_effects,
-                (HAlign::Center, above),
-            )
-        });
+            (shift(middle), HAlign::Center, VAlign::Bottom)
+        };
+        let name = text(&p.name_markup, at, &p.name_effects, halign, valign);
+        pin.name_box = Some(name.bbox);
+        pin.name_text = Some(name);
     }
     if lib.numbers_shown && !p.number.is_empty() {
         let name_above = lib.name_offset == Some(0) && named;
-        pin.number_box = Some(if name_above {
-            let pos = if vertical {
+        let (at, valign) = if name_above {
+            let below = if vertical {
                 Pt::new(middle.x + PIN_TEXT_GAP, middle.y)
             } else {
                 Pt::new(middle.x, middle.y + PIN_TEXT_GAP)
             };
-            text_box(
-                fonts,
-                &p.number,
-                pos,
-                vertical,
-                &p.number_effects,
-                (HAlign::Center, VAlign::Top),
-            )
+            (below, VAlign::Top)
         } else {
-            text_box(
-                fonts,
-                &p.number,
-                shift(middle),
-                vertical,
-                &p.number_effects,
-                (HAlign::Center, above),
-            )
-        });
+            (shift(middle), VAlign::Bottom)
+        };
+        let number = text(&p.number, at, &p.number_effects, HAlign::Center, valign);
+        pin.number_box = Some(number.bbox);
+        pin.number_text = Some(number);
     }
     pin
 }
@@ -1034,6 +1100,25 @@ fn place_field(
         text: make_text(fonts, text, f.at, vertical, &e),
         text_colour: e.colour,
         hidden: f.hidden,
+    }
+}
+
+/// A text of the library symbol as drawn: it turns with the symbol and stays readable
+fn place_text(fonts: &Fonts, text: &LibText, sym: &RawSymbol, t: Transform) -> DrawnText {
+    let e = &text.effects;
+    let (vertical, halign, valign) = drawn_align(text.angle, e.halign, e.valign, sym.rotation, t);
+    let effects = Effects {
+        halign,
+        valign,
+        ..e.clone()
+    };
+    let (x, y) = t.apply(text.at);
+    let at = Pt::new(sym.at.x + x, sym.at.y + y);
+    DrawnText {
+        text: make_text(fonts, text.markup.clone(), at, vertical, &effects),
+        text_colour: e.colour,
+        uuid: String::new(),
+        line: text.line,
     }
 }
 
@@ -1097,6 +1182,7 @@ pub(crate) fn place(
         mut sheet,
         libs,
         symbols,
+        ..
     } = raw;
     sheet.file = file.to_string();
     let none = LibDrawing::default();
@@ -1121,6 +1207,19 @@ pub(crate) fn place(
         let shapes = shown_graphics()
             .flat_map(|g| &g.shapes)
             .map(|sh| sh.map(|p| place((p.x, p.y))))
+            .collect();
+        let graphics = shown_graphics()
+            .filter_map(|g| g.drawn.as_ref())
+            .map(|g| DrawnShape {
+                outline: g.outline.map(|p| place((p.x, p.y))),
+                ..g.clone()
+            })
+            .collect();
+        let texts = base
+            .texts
+            .iter()
+            .filter(|text| shows(text.unit, text.body) && !text.effects.hidden)
+            .map(|text| place_text(fonts, text, s, t))
             .collect();
         let pins = base
             .pins
@@ -1165,6 +1264,8 @@ pub(crate) fn place(
             mirror: s.mirror,
             body,
             shapes,
+            graphics,
+            texts,
             colour: base.colour,
             pins,
             fields,

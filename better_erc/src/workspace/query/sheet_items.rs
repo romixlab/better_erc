@@ -246,7 +246,7 @@ fn around(a: Rect, b: Rect) -> Rect {
 pub(super) fn of(
     selected: &Selected,
     (board, sheet): (BoardId, SheetId),
-    geometry: &SheetGeometry,
+    (geometry, title): (&SheetGeometry, Option<Rect>),
 ) -> Vec<SheetItem> {
     let b = selected.snapshot.design.board(board);
     let scene = Scene::of(b, geometry);
@@ -276,7 +276,7 @@ pub(super) fn of(
         out.drawn = at_of(item, geometry, &mut drawn).and_then(|at| place.drawn(at));
         items.push(out);
     }
-    items.extend(place.beside_scene(&scene, &nets));
+    items.extend(place.beside_scene(&scene, &nets, title));
     items.sort_by_key(SheetItem::size);
     items
 }
@@ -373,7 +373,7 @@ impl Place<'_> {
     }
 
     /// What is drawn beside the scene's items: that is what lies in nobody's way, and the cells of a table
-    fn beside_scene(&self, scene: &Scene<'_>, nets: &[Net]) -> Vec<SheetItem> {
+    fn beside_scene(&self, scene: &Scene<'_>, nets: &[Net], title: Option<Rect>) -> Vec<SheetItem> {
         let g = self.geometry;
         let around = |at: Pt, reach| Rect::of(at, at).grown(reach);
         let plain = |kind, at, name: &str, rect| SheetItem {
@@ -450,8 +450,8 @@ impl Place<'_> {
                 )
             });
         }
-        let title = outline::title_block(g);
-        out.push(plain(ItemKind::Title, DrawnAt::Title, "title block", title));
+        let block = |rect| plain(ItemKind::Title, DrawnAt::Title, "title block", rect);
+        out.extend(title.map(block));
         out
     }
 

@@ -12,9 +12,42 @@ pub trait Files {
     /// The contents of a file, `None` when it does not exist
     fn read(&self, path: &str) -> Option<Vec<u8>>;
 
+    /// The contents of a regular file no larger than `bytes_max`: for a path that a file of the project names, which
+    /// is not to be trusted (`/dev/zero`)
+    fn read_at_most(&self, path: &str, bytes_max: usize) -> Result<Vec<u8>, ReadError> {
+        let bytes = self.read(path).ok_or(ReadError::Missing)?;
+        match bytes.len() > bytes_max {
+            true => Err(ReadError::TooLarge(bytes_max)),
+            false => Ok(bytes),
+        }
+    }
+
     /// All file paths, sorted
     fn list(&self) -> Vec<String>;
 }
+
+/// Why [`Files::read_at_most`] gives no contents
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ReadError {
+    /// There is none, or it cannot be opened
+    Missing,
+    /// A directory or a device
+    NotAFile,
+    /// Larger than the limit, in bytes
+    TooLarge(usize),
+}
+
+impl fmt::Display for ReadError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            ReadError::Missing => write!(f, "no such file"),
+            ReadError::NotAFile => write!(f, "it is not a regular file"),
+            ReadError::TooLarge(max) => write!(f, "it is larger than {} MB", max >> 20),
+        }
+    }
+}
+
+impl std::error::Error for ReadError {}
 
 /// Files held in memory (tests, a GUI that got them dropped in, wasm)
 #[derive(Clone, Debug, Default)]
@@ -46,6 +79,26 @@ pub struct DirFiles(pub std::path::PathBuf);
 impl Files for DirFiles {
     fn read(&self, path: &str) -> Option<Vec<u8>> {
         std::fs::read(self.0.join(path)).ok()
+    }
+
+    fn read_at_most(&self, path: &str, bytes_max: usize) -> Result<Vec<u8>, ReadError> {
+        use std::io::Read;
+        let path = self.0.join(path);
+        // Asked before it is opened: opening a pipe would wait for its other end
+        let about = std::fs::metadata(&path).ok().ok_or(ReadError::Missing)?;
+        if !about.is_file() {
+            return Err(ReadError::NotAFile);
+        }
+        let file = std::fs::File::open(&path).ok().ok_or(ReadError::Missing)?;
+        let mut bytes = Vec::new();
+        file.take(bytes_max as u64 + 1)
+            .read_to_end(&mut bytes)
+            .ok()
+            .ok_or(ReadError::Missing)?;
+        match bytes.len() > bytes_max {
+            true => Err(ReadError::TooLarge(bytes_max)),
+            false => Ok(bytes),
+        }
     }
 
     fn list(&self) -> Vec<String> {

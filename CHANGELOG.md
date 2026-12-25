@@ -17,6 +17,13 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - With the inspector closed, the bottom bar names the selection and opens the inspector with a click (VIEW-13).
 - Sheets page: everything drawn can be selected, also texts, tables and graphics; the inspector says what it is (VIEW-13).
 - A wire or label selected with a click selects its net and keeps which one it was (VIEW-13).
+- Every schematic colour of a KiCad colour theme is read, and the theme chosen in KiCad is found (VIEW-59).
+- The sheet geometry has width, style and fill of library graphics, and size and markup of pin texts (VIEW-13).
+- The project's drawing sheet template is read: from a file, embedded in the schematic, or KiCad's default (VIEW-58).
+- The display list draws pictures made of pixels, on the GPU and the CPU (VIEW-53).
+- The Sheets page draws the project's drawing sheet template in place of a frame of its own (VIEW-58).
+- The Sheets page has the colours of KiCad's theme; the setting `Sheet colours` picks the app's own (VIEW-59).
+- The tooltip of a pin on the Sheets page says which net it is on (VIEW-60).
 
 ### Changed
 

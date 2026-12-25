@@ -14,10 +14,10 @@ use std::collections::BTreeMap;
 
 /// The details of the selected items
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub(super) struct DetailQuery(pub Vec<ItemRef>);
+pub(crate) struct DetailQuery(pub Vec<ItemRef>);
 
 #[derive(Debug)]
-pub(super) enum Details {
+pub(crate) enum Details {
     One(Box<Detail>),
     /// More than one item: which they are, to pick one
     Several(Vec<Brief>),
@@ -25,7 +25,7 @@ pub(super) enum Details {
 
 /// A selected item in a line
 #[derive(Debug)]
-pub(super) struct Brief {
+pub(crate) struct Brief {
     pub named: Named,
     /// A net's members on every board, else empty
     pub members: Vec<ItemRef>,
@@ -35,7 +35,7 @@ pub(super) struct Brief {
 }
 
 #[derive(Debug)]
-pub(super) struct Detail {
+pub(crate) struct Detail {
     pub what: What,
     /// The findings about it; why they are not known when the checks could not run
     pub findings: Result<ItemFindings, String>,
@@ -44,7 +44,7 @@ pub(super) struct Detail {
 }
 
 #[derive(Debug)]
-pub(super) enum What {
+pub(crate) enum What {
     Net(NetDetail, NetMore),
     Part(Box<PartDetail>, PartMore),
     Pin(Box<PartPin>, Named, Option<Statement>),
@@ -59,7 +59,7 @@ pub(super) enum What {
 
 /// A voltage that something states for a net
 #[derive(Clone, Debug)]
-pub(super) struct Statement {
+pub(crate) struct Statement {
     pub span: Span,
     /// What states it (`the net's name`, `the output of`)
     pub by: &'static str,
@@ -72,7 +72,7 @@ pub(super) struct Statement {
 
 /// What the nets query does not tell of a net
 #[derive(Debug)]
-pub(super) struct NetMore {
+pub(crate) struct NetMore {
     /// Every voltage stated for it, the one berc goes by first
     pub stated: Vec<Statement>,
     /// What the project file says; why it cannot say anything about this net
@@ -81,7 +81,7 @@ pub(super) struct NetMore {
 
 /// A net in the project file
 #[derive(Debug)]
-pub(super) struct InFile {
+pub(crate) struct InFile {
     /// The name the file has it under
     pub net: String,
     /// `None`: the file states none
@@ -90,7 +90,7 @@ pub(super) struct InFile {
 
 /// What the parts query does not tell of a part
 #[derive(Debug, Default)]
-pub(super) struct PartMore {
+pub(crate) struct PartMore {
     pub class_from: Option<Source>,
     pub order_codes: Vec<OrderCode>,
     pub fields: Vec<FieldFact>,
@@ -99,21 +99,21 @@ pub(super) struct PartMore {
 }
 
 #[derive(Debug)]
-pub(super) struct OrderCode {
+pub(crate) struct OrderCode {
     pub code: String,
     pub maker: Option<String>,
     pub source: Option<Source>,
 }
 
 #[derive(Debug)]
-pub(super) struct FieldFact {
+pub(crate) struct FieldFact {
     pub name: String,
     pub value: String,
     pub source: Source,
 }
 
 #[derive(Debug)]
-pub(super) struct BoardFacts {
+pub(crate) struct BoardFacts {
     pub name: String,
     pub project: String,
     /// Not the project's own, but one linked to it

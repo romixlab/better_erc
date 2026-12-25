@@ -3,6 +3,7 @@
 use super::changes::{Change, Switch};
 use super::editing::Editing;
 use super::events::{self, Press};
+use super::facts::FactsQuery;
 use super::hit::SheetHits;
 use super::inks::paint;
 use super::layers::{Layers, Showing};
@@ -139,7 +140,13 @@ impl Canvas {
             let why = hit
                 .as_ref()
                 .and_then(|h| super::layers::reason(session, scope, &h.items));
-            tooltip::show(&response, hit.as_ref(), why.as_deref(), &changed);
+            let known = hit.as_ref().filter(|h| !h.items.is_empty());
+            let facts = known.and_then(|h| {
+                let about = FactsQuery(h.items.to_vec());
+                session.ask(scope, &about).value
+            });
+            let facts = facts.as_deref();
+            tooltip::show(&response, hit.as_ref(), why.as_deref(), &changed, facts);
             let selection = &session.focus().selection;
             let snaps = SheetSnaps { scene };
             let around = surroundings((&on, &snaps), selection);

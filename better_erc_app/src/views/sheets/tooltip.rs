@@ -1,7 +1,10 @@
 //! What the pointer is on, in words.
 
+use super::card;
 use super::changes::Change;
+use super::facts::Facts;
 use better_erc::edit::{Hit, Target};
+use better_erc::workspace::Item;
 use egui::{Label, Response};
 use ve_theme::UiExt;
 
@@ -10,11 +13,13 @@ use ve_theme::UiExt;
 ///
 /// `power` is why the part is off, or why berc cannot tell; `None` for one that has its supply.
 /// `changes` are those since the older revision that are marked there, also where only the older sheet had something.
+/// `facts` are those about the item, `None` until they are known.
 pub(super) fn show(
     response: &Response,
     hit: Option<&Hit>,
     power: Option<&str>,
     changes: &[&Change],
+    facts: Option<&Facts>,
 ) {
     if response.is_pointer_button_down_on() || (hit.is_none() && changes.is_empty()) {
         return;
@@ -29,6 +34,9 @@ pub(super) fn show(
             if let Some(why) = power.filter(|_| hit.target == Target::Part) {
                 ui.add(Label::new(why).wrap());
             }
+            if let Some(facts) = facts {
+                card::show(ui, facts);
+            }
         }
         for change in changes {
             ui.add(Label::new(change.title()).wrap());
@@ -41,7 +49,8 @@ pub(super) fn show(
 
 /// What kind of thing it is, or why it stands for nothing in the design; `None` for a finding, whose text says it all
 fn about(hit: &Hit) -> Option<String> {
-    let is_known = !hit.items.is_empty();
+    // A bus without a net has only itself: a drawn thing, which says nothing of the design
+    let is_known = (hit.items.iter()).any(|i| !matches!(i.item, Item::Drawn { .. }));
     let text = match hit.target {
         Target::Finding => return None,
         Target::Drawing => "Drawing only: it stands for no part, pin, net or sheet",
@@ -85,6 +94,8 @@ mod tests {
         assert_eq!(says(Target::Part, &["p:b/R1"]), "Part");
         let why = says(Target::Net, &[]);
         assert_eq!(why, "Not known: the design has no net here");
+        let label = says(Target::Net, &["p:b/drawn:/:label:1"]);
+        assert_eq!(label, why);
     }
 
     #[test]

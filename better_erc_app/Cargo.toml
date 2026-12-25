@@ -40,6 +40,8 @@ better_erc = { path = "../better_erc", features = ["mx3"] }
 # The drawing of the sheets: the display list, and the widget that shows it on the GPU
 paint_canvas = { path = "../paint_canvas" }
 paint_list = { path = "../paint_list" }
+# The pictures in a drawing sheet template, decoded within limits
+png = "0.18"
 
 # The shell: bars, side panels, tiles of registered widgets, the settings, about and debug windows
 ve_app = { git = "https://github.com/vhrdtech/vhrd_egui" }
@@ -71,6 +73,9 @@ rustix = { version = "1", features = ["process"] }
 paint_vello = { path = "../paint_vello", features = ["cpu"] }
 image = { version = "0.25", default-features = false }
 tempfile = "3"
+# A drawing sheet template embedded in a schematic, as KiCad writes it
+base64 = "0.22"
+ruzstd = { version = "0.9", default-features = false }
 egui_kittest = { version = "0.36", features = ["eframe", "snapshot", "wgpu"] }
 ve_basics = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["test-support"] }
 ve_os = { git = "https://github.com/vhrdtech/vhrd_egui", features = ["fakes"] }

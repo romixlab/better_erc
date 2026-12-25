@@ -1,9 +1,10 @@
 //! The tree, the sheet it opens, and a design without drawings.
 
-use super::{REPEATED, click, open, page, place, selected, sheet};
-use crate::support::{schematic, settle};
+use super::{REPEATED, canvas, click, open, page, place, selected, sheet};
+use crate::support::{app, options, schematic, settle};
 use better_erc::analysis::scene::ItemKind;
 use better_erc_app::session::Request;
+use egui::vec2;
 use egui_kittest::kittest::Queryable;
 use std::path::Path;
 
@@ -24,6 +25,54 @@ fn a_click_in_the_tree_shows_that_place_of_the_file() {
     open(&mut h, "Clamp B");
     h.get_by_label("Sheet Clamp B");
     h.snapshot("sheets_second_place");
+}
+
+/// The colour of the paper on the screen, at the bottom left of the canvas
+fn paper(h: &mut super::App, sheet: &str) -> [u8; 3] {
+    let at = canvas(h, sheet).left_bottom() + vec2(5.0, -5.0);
+    let at = at * h.ctx.pixels_per_point();
+    let image = h.render().expect("a GPU or its emulation");
+    let [r, g, b, _] = image.get_pixel(at.x as u32, at.y as u32).0;
+    [r, g, b]
+}
+
+#[test]
+fn the_setting_picks_the_colours_of_kicad_or_of_the_app() {
+    let mut h = page(schematic(REPEATED));
+    h.ctx.set_theme(egui::Theme::Dark);
+    let root = Path::new(REPEATED).file_name().unwrap().to_str().unwrap();
+    assert_eq!(
+        paper(&mut h, root),
+        [245, 244, 239],
+        "KiCad's default theme"
+    );
+
+    h.get_by_label("Settings…").click();
+    settle(&mut h);
+    let mut pages = h.get_all_by_label("Sheet colours");
+    pages.next().expect("the page of the settings").click();
+    drop(pages);
+    settle(&mut h);
+    h.get_by_label("App colours").click();
+    settle(&mut h);
+    h.get_by_label("Settings…").click();
+    settle(&mut h);
+    let dark = paper(&mut h, root);
+    assert!(dark.iter().all(|c| *c < 60), "{dark:?}");
+}
+
+/// A theme that KiCad names and that cannot be read is told over the sheet
+#[test]
+fn a_theme_that_is_not_there_says_so() {
+    let mut options = options(vec![schematic(REPEATED)], super::sheets_view);
+    let why = "KiCad's colour theme night is not used";
+    options.session.sheet_theme.problem = Some(why.into());
+    let h = app(options);
+    assert!(
+        super::texts(&h).iter().any(|t| t == why),
+        "{:?}",
+        super::texts(&h)
+    );
 }
 
 #[test]

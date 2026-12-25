@@ -4,7 +4,7 @@ use super::parts::{facts, title};
 use super::query::BoardFacts;
 use egui::Ui;
 
-pub(super) fn show(ui: &mut Ui, board: &BoardFacts) {
+pub(crate) fn show(ui: &mut Ui, board: &BoardFacts) {
     let role = match board.is_linked {
         true => "linked to the project",
         false => "the project's own",

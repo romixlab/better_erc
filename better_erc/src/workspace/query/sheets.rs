@@ -7,6 +7,8 @@ use super::sheet_items::{self, Pick, Room, SheetItem};
 use super::{Named, Selected, Selection};
 use crate::workspace::{ItemRef, Snapshot};
 use erc_analysis::scene::ItemKind;
+use erc_kicad::wks::{SheetPage, lay, title_block};
+use erc_model::drawing_sheet::LaidSheet;
 use erc_model::geometry::{DrawnField, DrawnSymbol, SheetGeometry};
 use erc_model::{
     Board, BoardId, Design, PartId, PinId, Pt, SheetId, Subject, UnitPlacement, natural_cmp,
@@ -49,6 +51,7 @@ pub struct SheetDrawing {
     pub sheet: Named,
     design: Arc<Design>,
     board: BoardId,
+    id: SheetId,
     /// The place of its file among the board's drawings
     drawing: usize,
     /// By symbol of the drawing
@@ -222,11 +225,35 @@ fn in_order(b: &Board, x: SheetId, y: SheetId) -> std::cmp::Ordering {
         .then_with(|| natural_cmp(&x.name, &y.name))
 }
 
+/// The page number that KiCad prints: a root without one of its own is page 1. Empty for another sheet without one.
+fn page_number(sheet: &erc_model::Sheet) -> &str {
+    let of_root = if sheet.parent.is_none() { "1" } else { "" };
+    sheet.page.as_deref().unwrap_or(of_root)
+}
+
 /// The place of a sheet's file among the board's drawings
 fn drawing_of(b: &Board, sheet: SheetId) -> Option<usize> {
     let drawings = &b.geometry.as_ref()?.sheets;
     let file = &b.sheet(sheet).file;
     drawings.iter().position(|d| d.file == *file)
+}
+
+/// The path KiCad shows for a sheet: `/` for the root, `/MCU/Clock/` further in
+fn path_of(b: &Board, sheet: SheetId) -> String {
+    let up = std::iter::successors(Some(sheet), |s| b.sheet(*s).parent);
+    let mut names: Vec<&str> = up.map(|s| b.sheet(s).name.as_str()).collect();
+    // The root is the first `/`
+    names.pop();
+    let names = names.iter().rev().map(|name| format!("{name}/"));
+    std::iter::once("/".to_owned()).chain(names).collect()
+}
+
+/// The program that wrote a board, as KiCad fills in `${KICAD_VERSION}`; empty for another program
+fn tool_of(b: &Board) -> String {
+    match &b.source.version {
+        Some(version) if b.source.tool == "kicad" => format!("KiCad E.D.A. {version}"),
+        _ => String::new(),
+    }
 }
 
 /// The parts with a unit on a sheet, by the UUID of the unit's symbol
@@ -265,16 +292,22 @@ impl SheetDrawing {
             }
         };
         let symbols = geometry.symbols.iter().map(symbol).collect();
-        let items = sheet_items::of(selected, (board, sheet), geometry);
-        Some(SheetDrawing {
-            rooms: sheet_items::rooms(&items),
-            items,
+        let mut on = SheetDrawing {
+            rooms: Vec::new(),
+            items: Vec::new(),
             sheet: selected.sheet_named((board, sheet)),
             board,
+            id: sheet,
             drawing,
             symbols,
-            design,
-        })
+            design: design.clone(),
+        };
+        // The box is the template's, which is laid out for the page the drawing is on
+        let template = geometry.template.as_ref();
+        let title = template.and_then(|t| title_block(&t.sheet, &on.page()));
+        on.items = sheet_items::of(selected, (board, sheet), (geometry, title));
+        on.rooms = sheet_items::rooms(&on.items);
+        Some(on)
     }
 
     /// Whether it was drawn from this snapshot, not from an earlier one
@@ -288,6 +321,42 @@ impl SheetDrawing {
         let geometry = self.design.board(self.board).geometry.as_ref();
         let geometry = geometry.expect("a drawing is only made of a board with geometry");
         &geometry.sheets[self.drawing]
+    }
+
+    /// The drawing sheet around it: the frame, the title block and its pictures, laid out for this page. Empty for a
+    /// source that has none.
+    pub fn drawing_sheet(&self) -> LaidSheet {
+        let geometry = self.geometry();
+        let template = geometry.template.as_ref();
+        template
+            .map(|template| lay(template, &self.page()))
+            .unwrap_or_default()
+    }
+
+    /// What its drawing sheet says of this place in the tree
+    fn page(&self) -> SheetPage {
+        let geometry = self.geometry();
+        let board = self.design.board(self.board);
+        let sheet = board.sheet(self.id);
+        let sheets = || (0..board.sheets.len()).map(SheetId::from_index);
+        let number = |id: SheetId| page_number(board.sheet(id));
+        let numbered = sheets().filter(|id| !number(*id).is_empty());
+        let first = numbered.min_by(|x, y| natural_cmp(number(*x), number(*y)));
+        let variables = board.settings.text_vars.iter();
+        let variables = variables.filter_map(|v| Some((v.key.clone(), v.value.get()?.clone())));
+        SheetPage {
+            paper_size: geometry.paper_size,
+            paper: geometry.paper.clone(),
+            number: number(self.id).to_owned(),
+            count: board.sheets.len(),
+            is_first: first == Some(self.id),
+            name: sheet.name.clone(),
+            path: path_of(board, self.id),
+            file: sheet.file.clone(),
+            title_block: geometry.title_block.clone(),
+            tool: tool_of(board),
+            variables: variables.collect(),
+        }
     }
 
     /// What can be pointed at, the smallest first

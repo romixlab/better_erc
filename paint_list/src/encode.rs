@@ -2,6 +2,7 @@
 
 use crate::item::{Fragment, Item, Op, Stroke};
 use crate::layer::Layer;
+use crate::picture::PictureLevel;
 use crate::text::{Glyph, TextBlock};
 use kurbo::{Affine, BezPath, Rect};
 use peniko::{Color, Fill, FontData};
@@ -62,6 +63,8 @@ pub trait Sink {
     fn fill(&mut self, transform: Affine, path: &BezPath, rule: Fill, colour: Color);
     fn stroke(&mut self, transform: Affine, path: &BezPath, stroke: &kurbo::Stroke, colour: Color);
     fn glyphs(&mut self, transform: Affine, run: &GlyphRun<'_>, colour: Color);
+    /// A picture whose pixels are 1 by 1 before the transform, thinned by `opacity`
+    fn image(&mut self, transform: Affine, picture: &PictureLevel, opacity: f32);
     /// What follows shows only inside of the path, until [`Sink::pop_clip`]
     fn push_clip(&mut self, transform: Affine, path: &BezPath);
     fn pop_clip(&mut self);
@@ -102,6 +105,17 @@ impl Encoder<'_> {
                 transform,
                 colour,
             } => self.text(block, to_px * *transform, ink(*colour)),
+            Op::Image { picture, transform } => {
+                let to_px = to_px * *transform;
+                let shown = picture.at_scale(scale(to_px));
+                let (width, height) = picture.size();
+                let grown = |full: u16, own: u16| f64::from(full) / f64::from(own);
+                let from_shown = Affine::scale_non_uniform(
+                    grown(width, shown.width()),
+                    grown(height, shown.height()),
+                );
+                self.sink.image(to_px * from_shown, shown, opacity);
+            }
             Op::Clip { path, items } => {
                 self.sink.push_clip(to_px, path);
                 self.items(items, to_px, opacity);
@@ -215,6 +229,16 @@ mod tests {
                 run.font_size, run.is_hinted
             ));
         }
+        fn image(&mut self, to_px: Affine, picture: &PictureLevel, opacity: f32) {
+            let own = Rect::new(0.0, 0.0, picture.width().into(), picture.height().into());
+            let r = to_px.transform_rect_bbox(own);
+            let (from, to) = (r.origin(), (r.x1, r.y1));
+            let width = picture.width();
+            self.lines.push(format!(
+                "image {width} {:.0} {:.0} {:.0} {:.0} {opacity}",
+                from.x, from.y, to.0, to.1
+            ));
+        }
         fn push_clip(&mut self, _: Affine, _: &BezPath) {
             self.lines.push("clip".into());
         }
@@ -309,6 +333,17 @@ mod tests {
         assert_eq!(drawn(text(0.0), &view(2.0)), ["glyphs 20.0 false 40.6"]);
         let upwards = -std::f64::consts::FRAC_PI_2;
         assert_eq!(drawn(text(upwards), &view(1.0)), ["glyphs 10.0 false 20.3"]);
+    }
+
+    #[test]
+    fn a_picture_is_drawn_at_the_size_nearest_to_its_own() {
+        let picture = crate::Picture::new((8, 8), vec![255; 8 * 8 * 4]).unwrap();
+        let item = Item::image(picture, Rect::new(10.0, 20.0, 26.0, 36.0));
+        assert_eq!(item.bounds(), Rect::new(10.0, 20.0, 26.0, 36.0));
+        let items = || vec![item.clone()];
+        assert_eq!(drawn(items(), &view(1.0)), ["image 8 10 20 26 36 1"]);
+        // A pixel of it is half a pixel of the screen
+        assert_eq!(drawn(items(), &view(0.25)), ["image 4 2 5 6 9 1"]);
     }
 
     #[test]
