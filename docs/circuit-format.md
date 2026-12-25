@@ -160,14 +160,14 @@ Measured with `cargo run --release -p circuit_tape --example numbers` on a lapto
 
 | What | Size | Time |
 |---|---|---|
-| One chip with 9 objects, new file | 20 KiB | |
-| Three chips with 70 objects, new file | 32 KiB | |
-| The first edit of a file | 20 KiB more | |
+| One chip with 9 objects, new file | 24 KiB | |
+| Three chips with 70 objects, new file | 36 KiB | |
+| The first edit of a file | 24 KiB more | |
 | Each later small edit | 4 KiB more | |
-| 1000 objects | 196 KiB | 7 ms to 12 ms to open |
-| 10 000 objects | 1.7 MiB | 80 ms to 140 ms to open, about as long to write |
+| 1000 objects | 200 KiB | 7 ms to 12 ms to open |
+| 10 000 objects | 1.75 MiB | 80 ms to 140 ms to open, about as long to write |
 
-A closed file ends on a boundary of 4096 bytes. In a small file, the type description takes most of the space, about 15 kB. The first edit repeats it, so that one damaged block does not lose it.
+A closed file ends on a boundary of 4096 bytes. In a small file, the type description takes most of the space. The first edit repeats it, so that one damaged block does not lose it.
 
 ### Limits
 
