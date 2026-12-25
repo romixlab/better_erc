@@ -1,0 +1,128 @@
+//! `berc circuit` and `berc textconv` on a circuit file
+
+use super::berc;
+use std::path::{Path, PathBuf};
+
+const NETLIST: &str = include_str!("../../../circuit_spice/tests/data/loadswitch.lib");
+const SHEET: &str = include_str!("../../../circuit_kicad/tests/data/loadswitch.kicad_sch");
+
+/// A folder of the test's own under target/, empty
+fn folder(name: &str) -> PathBuf {
+    let dir = Path::new(env!("CARGO_TARGET_TMPDIR"))
+        .join("circuit")
+        .join(name);
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+fn run(args: &[&str]) -> (Option<i32>, String, String) {
+    let out = berc(args);
+    (
+        out.status.code(),
+        String::from_utf8(out.stdout).unwrap(),
+        String::from_utf8(out.stderr).unwrap(),
+    )
+}
+
+#[test]
+fn a_netlist_becomes_a_circuit_file_that_keeps_its_edits() {
+    let dir = folder("netlist");
+    let path = |name: &str| dir.join(name).to_string_lossy().into_owned();
+    let (lib, file) = (path("loadswitch.lib"), path("loadswitch.circuit"));
+    std::fs::write(&lib, NETLIST).unwrap();
+    let (code, text, notes) = run(&["circuit", "show", &lib]);
+    assert_eq!((code, notes.as_str()), (Some(0), ""));
+    assert!(
+        text.contains("[[part.circuit.fet]]\nname = \"M1\""),
+        "{text}"
+    );
+
+    assert_eq!(run(&["circuit", "convert", &lib, &file]).0, Some(0));
+    assert_eq!(
+        run(&["circuit", "show", &file]),
+        (Some(0), text.clone(), String::new())
+    );
+    assert_eq!(
+        run(&["textconv", &file]),
+        (Some(0), text.clone(), String::new())
+    );
+
+    std::fs::write(&lib, NETLIST.replace("RPULL=100k", "RPULL=47k")).unwrap();
+    assert_eq!(run(&["circuit", "convert", &lib, &file]).0, Some(0));
+    assert_eq!(
+        run(&["circuit", "show", &file]).1,
+        text.replace("100e3", "47e3")
+    );
+    assert_eq!(run(&["circuit", "show", &file, "--edit", "0"]).1, text);
+    let (code, _, e) = run(&["circuit", "show", &file, "--edit", "7"]);
+    assert!(code == Some(2) && e.contains("7"), "{e}");
+}
+
+#[test]
+fn a_sheet_becomes_text_and_text_is_not_replaced_unasked() {
+    let dir = folder("sheet");
+    let path = |name: &str| dir.join(name).to_string_lossy().into_owned();
+    let (sheet, toml) = (path("loadswitch.kicad_sch"), path("out.toml"));
+    std::fs::write(&sheet, SHEET).unwrap();
+    let (code, _, notes) = run(&["circuit", "convert", &sheet, &toml]);
+    assert_eq!(code, Some(0));
+    assert!(
+        notes.contains("note: loadswitch.kicad_sch: drawing"),
+        "{notes}"
+    );
+    let (code, _, e) = run(&["circuit", "convert", &sheet, &toml]);
+    assert!(code == Some(2) && e.contains("--force"), "{e}");
+    assert_eq!(
+        run(&["circuit", "convert", &sheet, &toml, "--force"]).0,
+        Some(0)
+    );
+    let written = std::fs::read_to_string(&toml).unwrap();
+    assert_eq!(run(&["circuit", "show", &toml]).1, written);
+    let (code, _, e) = run(&["circuit", "convert", &sheet, &path("out.kicad_sch")]);
+    assert!(code == Some(2) && e.contains(".circuit or a .toml"), "{e}");
+}
+
+#[cfg(unix)]
+#[test]
+fn an_include_through_a_link_out_of_the_folder_is_not_read() {
+    let dir = folder("links");
+    let path = |name: &str| dir.join(name).to_string_lossy().into_owned();
+    std::fs::create_dir(dir.join("models")).unwrap();
+    std::fs::write(
+        dir.join("other.lib"),
+        ".subckt Other a b\nR1 a b 1\n.ends\n",
+    )
+    .unwrap();
+    std::os::unix::fs::symlink(dir.join("other.lib"), dir.join("models/link.lib")).unwrap();
+    std::fs::write(
+        dir.join("models/top.lib"),
+        ".include link.lib\n.subckt X a b\nR1 a b 1\n.ends\n",
+    )
+    .unwrap();
+    let top = path("models/top.lib");
+    let (code, text, notes) = run(&["circuit", "show", &top]);
+    assert_eq!(code, Some(0));
+    assert!(
+        !text.contains("Other") && notes.contains("top.lib:1: link.lib is not read"),
+        "{notes}{text}"
+    );
+    let (_, text, notes) = run(&["circuit", "show", &top, "--folder", &path("")]);
+    assert!(text.contains("Other") && notes.is_empty(), "{notes}{text}");
+}
+
+#[test]
+fn a_cut_circuit_file_says_what_is_lost() {
+    let dir = folder("cut");
+    let path = |name: &str| dir.join(name).to_string_lossy().into_owned();
+    std::fs::write(dir.join("a.lib"), NETLIST).unwrap();
+    let file = path("a.circuit");
+    assert_eq!(
+        run(&["circuit", "convert", &path("a.lib"), &file]).0,
+        Some(0)
+    );
+    let bytes = std::fs::read(&file).unwrap();
+    std::fs::write(&file, &bytes[..bytes.len() - 100]).unwrap();
+    let (code, _, e) = run(&["circuit", "show", &file]);
+    assert!(matches!(code, Some(1 | 2)) && !e.is_empty(), "{code:?} {e}");
+}

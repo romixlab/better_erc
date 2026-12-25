@@ -1,12 +1,12 @@
 ---
 name: berc-board-tools
-description: Use when asking where a net goes or what a part is connected to with `berc net` and `berc part`, working out circuit figures with `berc calc` (dividers, filters, converters, losses), reviewing KiCad changes in git with `berc textconv`, comparing two designs with `berc diff`, finding what a hand probe reaches with `berc probe-access`, or listing parts and pins as JSON with `berc parts list`.
+description: Use when asking where a net goes or what a part is connected to with `berc net` and `berc part`, working out circuit figures with `berc calc` (dividers, filters, converters, losses), reviewing KiCad changes in git with `berc textconv`, comparing two designs with `berc diff`, finding what a hand probe reaches with `berc probe-access`, listing parts and pins as JSON with `berc parts list`, or reading a SPICE netlist or a schematic as one circuit with `berc circuit`.
 ---
 # Ask berc about a board
 
 <!-- Blocks between `berc:from` lines are written by `just skills-text` from the code and the book; edit their source, not this file. -->
 
-These commands read a design and answer a question. None of them changes a file.
+These commands read a design and answer a question. None of them changes a design; `berc circuit convert` writes the file it is given.
 
 ## Rules
 
@@ -210,7 +210,7 @@ berc diff --pnp board.kicad_pcb pos.csv
 
 <!-- berc:from command textconv -->
 
-Print a .kicad_sch, .kicad_pcb or .kicad_pro as sorted, line-oriented text for git diff.
+Print a .kicad_sch, .kicad_pcb, .kicad_pro or .circuit as sorted, line-oriented text for git diff.
 
 One fact per line, no UUIDs, no coordinates, so re-saving or reordering never shows as a change.
 Set up once:
@@ -219,6 +219,7 @@ Set up once:
 .gitattributes:  *.kicad_sch diff=kicad
                  *.kicad_pcb diff=kicad
                  *.kicad_pro diff=kicad
+                 *.circuit   diff=kicad
 git config --global diff.kicad.textconv "berc textconv"
 ```
 
@@ -226,7 +227,7 @@ git config --global diff.kicad.textconv "berc textconv"
 berc textconv [OPTIONS] <FILE>
 ```
 
-- `<FILE>`: The KiCad file (git passes a temporary copy of each side)
+- `<FILE>`: The KiCad or circuit file (git passes a temporary copy of each side)
 - `--with-geometry`: Add positions, rotations, wires and tracks
 - `--all`: .kicad_pro only: also show settings that look like KiCad's default, folded out by default
 
@@ -240,12 +241,13 @@ berc textconv [OPTIONS] <FILE>
     git config --global diff.kicad.textconv "berc textconv"
     ```
 
-2. Tell git which files to convert, in each repository with KiCad files. Commit this as `.gitattributes`, or put it in `.git/info/attributes` for yourself only:
+2. Tell git which files to convert, in each repository with KiCad files or [circuit files](https://berc.vhrd.tech/circuit-format/). Commit this as `.gitattributes`, or put it in `.git/info/attributes` for yourself only:
 
     ```gitattributes
     *.kicad_sch diff=kicad
     *.kicad_pcb diff=kicad
     *.kicad_pro diff=kicad
+    *.circuit   diff=kicad
     ```
 
 The stored files do not change: only what git shows you does. [Getting started](https://berc.vhrd.tech/start/) covers installing `berc`.
@@ -305,3 +307,60 @@ berc usage
 - [references/probe-access.md](references/probe-access.md): what counts as access, the JSON
 
 <!-- berc:covers RPT-16 RPT-17 RPT-18 RPT-30 TOOL-1 TOOL-3 TOOL-15 TOOL-16 TOOL-26 TOOL-27 TOOL-29 -->
+
+## A circuit from a netlist or a schematic
+
+<!-- berc:covers IMP-22 -->
+
+The text form names every device, its terminals and its values. `docs/circuit-format.md` describes it.
+
+<!-- berc:from command circuit show -->
+
+Print a circuit in the text form.
+
+```sh
+berc circuit show [OPTIONS] <FILE>
+```
+
+- `<FILE>`: The circuit file, KiCad schematic, SPICE netlist or text form
+- `--folder <DIR>`: Read included files and sheets anywhere in this folder, not only beside FILE and below
+- `--edit <N>`: A circuit file as it was after this edit; 0 is the file as it was made
+
+The source is known by its contents: a circuit file, a KiCad schematic, a SPICE netlist (.lib, .cir, .sp, .mod) or the text form (.toml). What a source holds and the circuit does not is named on stderr, with file and line.
+
+Exit codes: 0 done, 1 done, but the circuit file is damaged and something is missing, 2 usage, read or write error.
+
+```sh
+berc circuit show models/loadswitch.lib
+berc circuit convert loadswitch.kicad_sch loadswitch.circuit
+berc circuit show loadswitch.circuit --edit 0
+```
+
+<!-- berc:from-end -->
+
+<!-- berc:from command circuit convert -->
+
+Write a circuit as a circuit file (.circuit) or in the text form (.toml).
+
+A circuit file that is there gets the changes as one more edit, and what it was stays readable. Any other file that is there is only replaced with --force.
+
+```sh
+berc circuit convert [OPTIONS] <FILE> <TO>
+```
+
+- `<FILE>`: The circuit file, KiCad schematic, SPICE netlist or text form
+- `--folder <DIR>`: Read included files and sheets anywhere in this folder, not only beside FILE and below
+- `<TO>`: The file to write: .circuit or .toml
+- `--force`: Replace a file that is there; a circuit file loses its earlier edits
+
+The source is known by its contents: a circuit file, a KiCad schematic, a SPICE netlist (.lib, .cir, .sp, .mod) or the text form (.toml). What a source holds and the circuit does not is named on stderr, with file and line.
+
+Exit codes: 0 done, 1 done, but the circuit file is damaged and something is missing, 2 usage, read or write error.
+
+```sh
+berc circuit show models/loadswitch.lib
+berc circuit convert loadswitch.kicad_sch loadswitch.circuit
+berc circuit show loadswitch.circuit --edit 0
+```
+
+<!-- berc:from-end -->

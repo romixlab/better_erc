@@ -34,6 +34,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [IMP-19 KiCad files written back](features/imp/IMP-19-kicad-files-written-back.md): KiCad files written back, formatting-preserving; symbol properties done.
 - ✅ [IMP-20 STEP models](features/imp/IMP-20-step-models.md): STEP models (AP203, AP214, AP242) into parts, faces and edges in mm, with measurements.
 - ✅ [IMP-21 Footprint 3D model entries](features/imp/IMP-21-footprint-3d-model-entries.md): Footprint 3D model entries (`(model ...)`) and their path resolution.
+- ✅ [IMP-22 SPICE netlists](features/imp/IMP-22-spice-netlists.md): SPICE `.subckt` with `.model`, `.param`, includes and behavioural sources as circuits, ngspice syntax first.
 
 ## Netlist model and analysis (`NET`)
 
@@ -67,6 +68,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [NET-28 Interface recogniser](features/net/NET-28-interface-recogniser.md): Interfaces such as SPI, UART, CAN and USB recognised from pin functions and the circuit, not only from the names of nets.
 - ✅ [NET-29 States of the product](features/net/NET-29-product-states.md): States as sets of switches: linked boards detached, sources absent, supplies off; the checks run in the listed ones.
 - ✅ [NET-31 Links from a linked board](features/net/NET-31-links-from-a-linked-board.md): [parts."adapter/J1"] in the host's project file links the board behind a linked board, to any depth.
+- ✅ [NET-32 Circuits as data](features/net/NET-32-circuits-as-data.md): Circuits as typed objects with a text form and a file that keeps every edit (`berc circuit`).
 
 ## Checks and diagnostics (`DIAG`)
 
