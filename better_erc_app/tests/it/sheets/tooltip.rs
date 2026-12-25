@@ -73,15 +73,20 @@ fn a_part_that_is_off_or_in_doubt_says_why_and_one_with_its_supply_nothing() {
     };
     // With everything on no source of the rails is known
     let doubt = "berc cannot tell whether it is on: no source is known to feed it";
-    assert_eq!(said(&mut h, "R501"), ["Part", "R501", doubt]);
+    let facts = ["10K", "Class", "Part", "R501", "Role", "Value"];
+    let doubted = said(&mut h, "R501");
+    assert_eq!(doubted[..6], facts);
+    assert_eq!(doubted[6..], [doubt, "pull resistor", "resistor"]);
 
     let project = drawing(&h, SHEET).sheet.item.project.clone();
     let workspace = h.state().session().workspace();
     workspace.choose_state(&project, "sleep").unwrap();
     settle(&mut h);
     let off = "Off: the project file has it off in the state `sleep`";
-    assert_eq!(said(&mut h, "Q504"), [off, "Part", "Q504"]);
-    assert_eq!(said(&mut h, "R501"), ["Part", "R501"]);
+    assert!(said(&mut h, "Q504").iter().any(|t| t == off));
+    let on = said(&mut h, "R501");
+    assert_eq!(on[..6], facts);
+    assert_eq!(on[6..], ["pull resistor", "resistor"]);
 }
 
 #[test]

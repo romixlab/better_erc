@@ -31,7 +31,7 @@ fn sheet() -> App {
 }
 
 /// A place on an item where nothing smaller lies
-fn on(item: &SheetItem) -> Pt {
+pub(super) fn on(item: &SheetItem) -> Pt {
     let r = item.rect;
     let line = item.line.or_else(|| item.outline.first().copied());
     match line {
@@ -41,7 +41,7 @@ fn on(item: &SheetItem) -> Pt {
     }
 }
 
-fn on_screen(h: &App, at: Pt) -> Pos2 {
+pub(super) fn on_screen(h: &App, at: Pt) -> Pos2 {
     let sight = paint_canvas::last_sight(&h.ctx).expect("a sheet was drawn");
     sight.to_screen(Point::new(at.x as f64, at.y as f64))
 }

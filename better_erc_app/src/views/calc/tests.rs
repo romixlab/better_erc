@@ -4,7 +4,7 @@ use super::detail;
 use super::inputs;
 use super::query::{Choice as Shown, Entry, Line, Open, lines};
 use crate::agent::AgentOptions;
-use crate::session::{AnswerOptions, Focus, Request, Session, SessionOptions};
+use crate::session::{AnswerOptions, Focus, LibraryCommand, Request, Session, SessionOptions};
 use better_erc::OpenOptions;
 use better_erc::calc::{
     Axis, Calculation, Cell, Choice, Curve, Figure, Given, Input, InputKind, InputSpec, Placed,
@@ -253,6 +253,7 @@ fn the_selected_net_fills_the_field_of_a_net() {
         sheet_theme: ChosenTheme::default(),
         answers: AnswerOptions::default(),
         agent: AgentOptions::default(),
+        library: LibraryCommand::default(),
     });
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../test_schematics/sources")

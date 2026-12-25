@@ -1,8 +1,9 @@
 //! The details of a part.
 
+use super::drawn::web_link;
 use super::parts::{
-    NO_NAME, NOT_WRITTEN, facts, gap, list, name_or_dash, row, said_by, source, supply, text_from,
-    title, volts_words,
+    NO_NAME, NOT_WRITTEN, facts, gap, list, long_list, name_or_dash, row, said_by, source, supply,
+    text_from, title, volts_words,
 };
 use super::query::{PartMore, Statement};
 use super::source::Source;
@@ -10,9 +11,10 @@ use crate::draw;
 use crate::session::{Focus, Request};
 use crate::views::sheet;
 use better_erc::lookup::NetPower;
-use better_erc::workspace::query::{Named, PartDetail, PartPin};
-use egui::Ui;
-use ve_theme::{Tone, UiExt};
+use better_erc::workspace::query::{Named, PartDetail, PartFacts, PartPin, Rating};
+use egui::{Label, Ui};
+use ve_theme::props::FactsUi;
+use ve_theme::{ActionButton, Tone, UiExt};
 
 const NO_RAIL: &str = "berc knows of no rail that supplies it";
 pub(super) const NO_POWER: &str = "On ground, or on a net no power reaches";
@@ -63,9 +65,26 @@ pub(crate) fn show(
                 }
             });
         });
+        f.row("Datasheet", |ui| datasheet(ui, more, out));
+        if let Some(known) = &more.facts {
+            f.row("Part data", |ui| {
+                let why = "It has no entry for the part: one would give its limits and levels";
+                draw::text_or_dash(ui, known.entry.as_deref(), why);
+            });
+            roles(f, focus, known, out);
+        }
     });
     gap(ui);
-    list("Pins", part.pins.len(), "The part's pins and their nets").show(ui, |ui| {
+    match &more.facts {
+        Some(known) => {
+            ratings(ui, known);
+            units(ui, focus, known, out);
+        }
+        None => {
+            ui.muted_label("Its board is taken off in the state now: All on shows its ratings.");
+        }
+    }
+    long_list("Pins", part.pins.len(), "The part's pins and their nets").show(ui, |ui| {
         for pin in &part.pins {
             part_pin(ui, focus, pin, more.volts.get(&pin.item), out);
         }
@@ -92,6 +111,159 @@ pub(crate) fn fields(ui: &mut Ui, more: &PartMore) {
                 }
             });
         });
+}
+
+/// Opens the datasheet, only on a click: from the library by the order codes, or at the address the part gives
+fn datasheet(ui: &mut Ui, more: &PartMore, out: &mut Vec<Request>) {
+    let codes: Vec<String> = more.order_codes.iter().map(|c| c.code.clone()).collect();
+    let why = "No field of the part names an order code, which the library finds the datasheet by";
+    let help = format!(
+        "Opens the document of {} in the mx3 library",
+        codes.join(", ")
+    );
+    ui.vertical(|ui| {
+        let open = ActionButton::new("Open document", help);
+        if ui.add(open.disabled_because(codes.is_empty().then_some(why))).clicked() {
+            out.push(Request::OpenDatasheet(codes));
+        }
+        let field = more.fields.iter().find(|f| f.name == "Datasheet");
+        let text = field.map(|f| f.value.trim()).filter(|text| !matches!(*text, "" | "~"));
+        match text {
+            Some(text) if is_web(text) => web_link(ui, text),
+            Some(text) => {
+                ui.add(Label::new(text).wrap()).on_hover_text(
+                    "The Datasheet field. It is no http or https address, so it does not open from here.",
+                );
+            }
+            None => {
+                ui.muted_label("The Datasheet field is empty");
+            }
+        }
+    });
+}
+
+/// Whether a text is one http or https address and nothing else
+fn is_web(text: &str) -> bool {
+    let has_scheme = ["http://", "https://"]
+        .iter()
+        .any(|s| text.strip_prefix(s).is_some_and(|rest| !rest.is_empty()));
+    has_scheme && !text.contains(char::is_whitespace)
+}
+
+/// What a passive is for
+fn roles(f: &mut FactsUi<'_>, focus: &Focus, known: &PartFacts, out: &mut Vec<Request>) {
+    if !known.has_roles && known.roles.is_empty() {
+        return;
+    }
+    f.row("Role", |ui| {
+        if known.roles.is_empty() {
+            draw::text_or_dash(ui, None, "berc finds no role for it in the circuit");
+        }
+        ui.vertical(|ui| {
+            for role in &known.roles {
+                text_from(
+                    ui,
+                    Some(&role.role.value),
+                    "",
+                    Some(&Source::of(&role.role)),
+                );
+                if !role.serves.is_empty() {
+                    ui.horizontal_wrapped(|ui| {
+                        ui.muted_label("for");
+                        for served in &role.serves {
+                            draw::name(ui, focus, served, &[], out);
+                        }
+                    });
+                }
+            }
+        });
+    });
+}
+
+/// The ratings of the part, each next to what the board puts on it
+fn ratings(ui: &mut Ui, known: &PartFacts) {
+    if known.ratings.is_empty() {
+        let why = match &known.entry {
+            Some(_) => {
+                "The part database has no rating of the whole part. Its pins have the limits it states."
+            }
+            None => {
+                "Its ratings are not known: the part database and the parts snapshot have no entry for it. An order code they know would give them."
+            }
+        };
+        ui.add(Label::new(why).wrap());
+        return;
+    }
+    let help = "What the part is made for, with what states it, next to what the board puts on it";
+    long_list("Ratings", known.ratings.len(), help).show(ui, |ui| {
+        facts(ui, |f| {
+            for rating in &known.ratings {
+                f.row(&rating.name, |ui| {
+                    ui.vertical(|ui| one_rating(ui, rating));
+                });
+            }
+        });
+    });
+}
+
+fn one_rating(ui: &mut Ui, rating: &Rating) {
+    match &rating.value {
+        Ok(fact) => {
+            let label = ui.add(Label::new(&fact.value).wrap());
+            if !rating.help.is_empty() {
+                label.on_hover_text(&rating.help);
+            }
+            source(ui, &Source::of(fact));
+        }
+        Err(why) => {
+            draw::text_or_dash(ui, None, why);
+        }
+    }
+    for other in &rating.conflicts {
+        ui.horizontal_wrapped(|ui| {
+            ui.badge("but", Tone::Warn, "Another source says otherwise");
+            ui.label(&other.value);
+            source(ui, &Source::of(other));
+        });
+    }
+    match &rating.on_board {
+        Some(Ok(on_board)) => {
+            ui.horizontal_wrapped(|ui| {
+                ui.muted_label("on the board");
+                ui.label(&on_board.text).on_hover_text(&on_board.how);
+                if on_board.is_outside {
+                    ui.badge(
+                        "outside",
+                        Tone::Crit,
+                        "The board puts more on it than its rating",
+                    );
+                }
+            });
+        }
+        Some(Err(why)) => {
+            ui.horizontal(|ui| {
+                ui.muted_label("on the board");
+                draw::text_or_dash(ui, None, why);
+            });
+        }
+        None => {}
+    }
+}
+
+/// The units of a part of several, each with its sheet
+fn units(ui: &mut Ui, focus: &Focus, known: &PartFacts, out: &mut Vec<Request>) {
+    if known.units.len() < 2 {
+        return;
+    }
+    let help = "The units of the part and the sheet each is on";
+    long_list("Units", known.units.len(), help).show(ui, |ui| {
+        for (unit, sheet) in &known.units {
+            ui.horizontal(|ui| {
+                ui.label(format!("Unit {unit} on"));
+                draw::name(ui, focus, sheet, &[], out);
+            });
+        }
+    });
 }
 
 fn order_codes(ui: &mut Ui, more: &PartMore) {
@@ -177,5 +349,25 @@ pub(super) fn why_no_net(pin: &PartPin) -> &'static str {
     match pin.no_connect {
         true => "Marked as not connected",
         false => "On no net",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_web_addresses_open() {
+        assert!(is_web("https://example.com/a.pdf"));
+        assert!(is_web("http://example.com"));
+        for text in [
+            "file:///etc/passwd",
+            "https://",
+            "javascript:x",
+            "see https://a.b",
+            "a.pdf",
+        ] {
+            assert!(!is_web(text), "{text}");
+        }
     }
 }

@@ -5,6 +5,7 @@ use super::source::Source;
 use crate::draw;
 use crate::session::{Focus, Request};
 use better_erc::analysis::power_tree::Span;
+use better_erc::model::Fact;
 use better_erc::workspace::query::{Named, Supply};
 use egui::{Align, Label, Layout, Rect, Response, RichText, Sense, Ui, UiBuilder, pos2, vec2};
 use ve_theme::UiExt;
@@ -31,6 +32,29 @@ pub(crate) fn list(title: &str, count: usize, help: &str) -> SubPane<'static> {
     SubPane::new(format!("{title} ({count})"))
         .id_salt(title.to_owned())
         .tooltip(help.to_owned())
+}
+
+/// A longer list starts folded: its header has the name and the count of what is inside
+const FOLD_OVER: usize = 24;
+
+/// A list that can be long: over [`FOLD_OVER`] lines it starts folded
+pub(crate) fn long_list(title: &str, count: usize, help: &str) -> SubPane<'static> {
+    list(title, count, help).default_open(count <= FOLD_OVER)
+}
+
+/// A value in words with what states it, or a dash with what would make it known
+pub(crate) fn known<T>(
+    f: &mut FactsUi<'_>,
+    name: &str,
+    fact: Option<&Fact<T>>,
+    words: impl Fn(&T) -> String,
+    why_none: &str,
+) {
+    f.row(name, |ui| {
+        let text = fact.map(|fact| words(&fact.value));
+        let from = fact.map(Source::of);
+        text_from(ui, text.as_deref(), why_none, from.as_ref());
+    });
 }
 
 /// The facts of the item, each beside its name
@@ -161,6 +185,15 @@ pub(crate) fn row(
 pub(crate) fn muted_cut(ui: &mut Ui, text: &str) -> Response {
     let muted = ui.tokens().colors.text_muted;
     ui.add(Label::new(RichText::new(text).color(muted)).truncate())
+}
+
+/// A word and the item it leads to, under a row
+pub(crate) fn leads(ui: &mut Ui, focus: &Focus, word: &str, to: &Named, out: &mut Vec<Request>) {
+    ui.horizontal(|ui| {
+        ui.muted_label(word);
+        // Last on the line: a name is cut to the room that is left
+        draw::name(ui, focus, to, &[], out);
+    });
 }
 
 /// The name of an item to click, or a dash with the reason

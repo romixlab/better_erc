@@ -3,17 +3,23 @@
 mod board;
 mod net;
 mod part;
+mod pin;
+mod several;
 
 pub(crate) use board::BoardFacts;
 use board::board_facts;
 use net::in_file;
 pub(crate) use net::{NetMore, Statement};
 pub(crate) use part::PartMore;
+pub(crate) use pin::PinMore;
+pub(crate) use several::Sums;
 
 use crate::item_findings::ItemFindings;
 use crate::session::Query;
 use better_erc::model::Subject;
-use better_erc::workspace::query::{DrawnDetail, Named, NetDetail, PartDetail, PartPin, Selected};
+use better_erc::workspace::query::{
+    DrawnDetail, DrawnFacts, Named, NetDetail, PartDetail, PartPin, Selected, SheetFacts,
+};
 use better_erc::workspace::{Circuit, Item, ItemRef, Selection};
 
 /// The details of the selected items
@@ -23,8 +29,8 @@ pub(crate) struct DetailQuery(pub Vec<ItemRef>);
 #[derive(Debug)]
 pub(crate) enum Details {
     One(Box<Detail>),
-    /// More than one item: which they are, to pick one
-    Several(Vec<Brief>),
+    /// More than one item: which they are, to pick one, and what they have in common
+    Several(Vec<Brief>, Box<Sums>),
 }
 
 /// A selected item in a line
@@ -36,6 +42,8 @@ pub(crate) struct Brief {
     pub kind: &'static str,
     /// Its class and value
     pub about: String,
+    /// The net of a pin
+    pub net: Option<Named>,
 }
 
 #[derive(Debug)]
@@ -44,17 +52,34 @@ pub(crate) struct Detail {
     /// The findings about it; why they are not known when the checks could not run
     pub findings: Result<ItemFindings, String>,
     /// What was clicked on a sheet to select it: this segment of the net, this field of the part
-    pub drawn: Vec<DrawnDetail>,
+    pub drawn: Vec<Clicked>,
+}
+
+/// A drawn thing with what it says
+#[derive(Debug)]
+pub(crate) struct Clicked {
+    pub detail: DrawnDetail,
+    pub facts: DrawnFacts,
+}
+
+impl Clicked {
+    fn of(on: &Selection, detail: DrawnDetail) -> Clicked {
+        Clicked {
+            facts: on.drawn_facts(&detail).unwrap_or_default(),
+            detail,
+        }
+    }
 }
 
 #[derive(Debug)]
 pub(crate) enum What {
-    Net(NetDetail, NetMore),
-    Part(Box<PartDetail>, PartMore),
-    Pin(Box<PartPin>, Named, Option<Statement>),
+    Net(Box<NetDetail>, Box<NetMore>),
+    Part(Box<PartDetail>, Box<PartMore>),
+    Pin(Box<PartPin>, Box<PinMore>),
+    Sheet(Box<SheetFacts>),
     Board(BoardFacts),
     /// A drawn thing that stands for nothing else, such as a text
-    Drawn(Box<DrawnDetail>),
+    Drawn(Box<Clicked>),
     /// An item without details of its own, by its name
     Other(String),
     /// The design has it no more
@@ -95,13 +120,17 @@ impl Query for DetailQuery {
             [one] => Details::One(Box::new(Detail {
                 what: what(on, &one.named.item),
                 findings: ItemFindings::of(on, &one.named.item, &one.members),
-                drawn: with,
+                drawn: with.into_iter().map(|d| Clicked::of(on, d)).collect(),
             })),
-            _ => Details::Several(briefs),
+            _ => {
+                let sums = Sums::of(&briefs);
+                Details::Several(briefs, Box::new(sums))
+            }
         }
     }
 }
 
+/// An item in a line. Of many selected items each has one, so it asks for no more than the line shows.
 fn brief(on: &Selection, item: &ItemRef) -> Brief {
     let words = |texts: [Option<&String>; 2]| {
         let texts: Vec<&str> = texts.into_iter().flatten().map(String::as_str).collect();
@@ -115,35 +144,50 @@ fn brief(on: &Selection, item: &ItemRef) -> Brief {
         members: Vec::new(),
         kind,
         about,
+        net: None,
     };
-    match what(on, item) {
-        What::Net(net, _) => Brief {
+    let gone = || plain("item", "no longer in the design".to_owned());
+    if matches!(item.item, Item::Drawn { .. }) {
+        return on.drawn(item).map_or_else(gone, |d| plain("drawn", d.text));
+    }
+    let Some((selected, subject)) = place_of(on, item) else {
+        return gone();
+    };
+    let known = match subject {
+        Subject::Net(..) => on.net(item).map(|net| Brief {
             named: net.row.net,
             members: net.row.members,
-            kind: "net",
             about: match net.row.pins {
                 1 => "1 pin".to_owned(),
                 pins => format!("{pins} pins"),
             },
-        },
-        What::Part(part, _) => Brief {
+            ..plain("net", String::new())
+        }),
+        Subject::Part(..) => on.part(item).map(|part| Brief {
             about: words([part.row.class.as_ref(), part.row.value.as_ref()]),
             named: part.row.part,
             ..plain("part", String::new())
-        },
-        What::Pin(pin, part, _) => Brief {
-            named: Named {
-                item: item.clone(),
-                name: format!("{}.{}", part.name, pin.number),
-            },
-            about: words([pin.name.as_ref(), None]),
-            ..plain("pin", String::new())
-        },
-        What::Board(board) => plain("board", format!("{} parts", board.parts)),
-        What::Drawn(drawn) => plain("drawn", drawn.text),
-        What::Other(_) => plain("item", String::new()),
-        What::Gone(_) => plain("item", "no longer in the design".to_owned()),
-    }
+        }),
+        Subject::Pin(..) => on.part(item).and_then(|part| {
+            let pin = part.pins.into_iter().find(|p| p.item == *item)?;
+            Some(Brief {
+                named: Named {
+                    item: item.clone(),
+                    name: format!("{}.{}", part.row.part.name, pin.number),
+                },
+                about: words([pin.name.as_ref(), None]),
+                net: pin.net,
+                ..plain("pin", String::new())
+            })
+        }),
+        Subject::Board(_) => {
+            let board = board_facts(selected, subject);
+            Some(plain("board", format!("{} parts", board.parts)))
+        }
+        Subject::Sheet(..) => Some(plain("sheet", String::new())),
+        _ => Some(plain("item", String::new())),
+    };
+    known.unwrap_or_else(gone)
 }
 
 /// The name of an item without the design it is in
@@ -160,18 +204,19 @@ fn item_name(item: &Item, board: &str) -> String {
     }
 }
 
+/// The selected project of an item, with the item's ids there
+fn place_of<'s>(on: &'s Selection, item: &ItemRef) -> Option<(&'s Selected, Subject)> {
+    let mut projects = on.projects.iter();
+    projects.find_map(|s| Some((s, s.snapshot.resolve(item)?)))
+}
+
 fn what(on: &Selection, item: &ItemRef) -> What {
     let gone = || What::Gone(item_name(&item.item, &item.board.name));
     if matches!(item.item, Item::Drawn { .. }) {
-        return on
-            .drawn(item)
-            .map_or_else(gone, |d| What::Drawn(Box::new(d)));
+        let drawn = on.drawn(item).map(|d| Clicked::of(on, d));
+        return drawn.map_or_else(gone, |d| What::Drawn(Box::new(d)));
     }
-    let found = on
-        .projects
-        .iter()
-        .find_map(|s| Some((s, s.snapshot.resolve(item)?)));
-    let Some((selected, subject)) = found else {
+    let Some((selected, subject)) = place_of(on, item) else {
         return gone();
     };
     let circuit = selected.snapshot.circuit(subject.board());
@@ -182,12 +227,14 @@ fn what(on: &Selection, item: &ItemRef) -> What {
             let more = NetMore {
                 stated: known.unwrap_or_default(),
                 in_file: in_file(&selected.snapshot, &detail),
+                facts: on.net_facts(item),
             };
-            What::Net(detail, more)
+            What::Net(Box::new(detail), Box::new(more))
         }),
         Subject::Part(..) => on.part(item).map(|detail| {
-            let more = place.and_then(|p| p.part_more(subject));
-            What::Part(Box::new(detail), more.unwrap_or_default())
+            let mut more = place.and_then(|p| p.part_more(subject)).unwrap_or_default();
+            more.facts = on.part_facts(item);
+            What::Part(Box::new(detail), Box::new(more))
         }),
         Subject::Pin(board, pin) => on.part(item).and_then(|detail| {
             let own = detail.pins.into_iter().find(|p| p.item == *item)?;
@@ -195,9 +242,15 @@ fn what(on: &Selection, item: &ItemRef) -> What {
             let volts = net
                 .zip(place)
                 .and_then(|(n, p)| p.used(p.circuit.net(board, n)?));
-            Some(What::Pin(Box::new(own), detail.row.part, volts))
+            let more = PinMore {
+                part: detail.row.part,
+                volts,
+                facts: on.pin_facts(item),
+            };
+            Some(What::Pin(Box::new(own), Box::new(more)))
         }),
         Subject::Board(_) => Some(What::Board(board_facts(selected, subject))),
+        Subject::Sheet(..) => on.sheet_facts(item).map(|s| What::Sheet(Box::new(s))),
         _ => Some(What::Other(item_name(&item.item, &item.board.name))),
     };
     details.unwrap_or_else(gone)

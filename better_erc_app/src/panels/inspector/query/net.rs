@@ -6,7 +6,7 @@ use better_erc::analysis::power::{name_voltage, named_voltages};
 use better_erc::analysis::power_tree::{Span, VoltageBy};
 use better_erc::checks::project_file::nets::NetVoltage;
 use better_erc::model::{NetId, Subject};
-use better_erc::workspace::query::{Named, NetDetail};
+use better_erc::workspace::query::{Named, NetDetail, NetFacts};
 use better_erc::workspace::{Item, Snapshot};
 
 /// A voltage that something states for a net
@@ -29,6 +29,8 @@ pub(crate) struct NetMore {
     pub stated: Vec<Statement>,
     /// What the project file says; why it cannot say anything about this net
     pub in_file: Result<InFile, String>,
+    /// `None` for a net whose board is taken off in the state shown
+    pub facts: Option<NetFacts>,
 }
 
 /// A net in the project file

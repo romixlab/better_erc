@@ -11,6 +11,8 @@
 
 mod answers;
 mod bridge;
+mod calc;
+mod datasheet;
 mod edit;
 mod focus;
 mod page_filters;
@@ -22,6 +24,8 @@ mod trace;
 pub use answers::{AnswerOptions, Query, Reply};
 use bridge::Bridge;
 pub(crate) use bridge::{Bar, reload_asked};
+pub use calc::CalcEntry;
+pub use datasheet::LibraryCommand;
 pub use focus::{Focus, ViewScope};
 pub use page_filters::{FilteredPage, GroupFilter, PageFilter, PageFilters};
 pub use request::Request;
@@ -58,6 +62,8 @@ pub struct SessionOptions {
     pub answers: AnswerOptions,
     /// How the Agent page finds and starts programs
     pub agent: AgentOptions,
+    /// What opens a datasheet
+    pub library: LibraryCommand,
 }
 
 impl Default for SessionOptions {
@@ -72,6 +78,7 @@ impl Default for SessionOptions {
             sheet_theme: better_erc::kicad::settings::theme(),
             answers: AnswerOptions::default(),
             agent: AgentOptions::default(),
+            library: LibraryCommand::default(),
         }
     }
 }
@@ -92,6 +99,9 @@ struct Inner {
     sheet_files: SheetFiles,
     agents: Agents,
     trace: Mutex<trace::State>,
+    /// The calculation a view asked for
+    calc: Mutex<Option<CalcEntry>>,
+    library: LibraryCommand,
     /// A view asked for the dialog that opens files
     open_files: Mutex<bool>,
     /// The page an agent asked for
@@ -137,6 +147,8 @@ impl Session {
             sheet_files: SheetFiles::default(),
             agents: Agents::new(options.agent),
             trace: Mutex::default(),
+            calc: Mutex::default(),
+            library: options.library,
             open_files: Mutex::default(),
             page: Mutex::default(),
             page_panel: Mutex::new(true),

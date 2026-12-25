@@ -5,6 +5,7 @@ use crate::panels::inspector::source::Source;
 use better_erc::model::Subject;
 use better_erc::parts::mpn::mpn_entries;
 use better_erc::workspace::ItemRef;
+use better_erc::workspace::query::PartFacts;
 use std::collections::BTreeMap;
 
 /// What the parts query does not tell of a part
@@ -15,6 +16,8 @@ pub(crate) struct PartMore {
     pub fields: Vec<FieldFact>,
     /// The statement berc goes by for the net of each pin that has one
     pub volts: BTreeMap<ItemRef, Statement>,
+    /// `None` for a part whose board is taken off in the state shown
+    pub facts: Option<PartFacts>,
 }
 
 #[derive(Debug)]
@@ -62,6 +65,7 @@ impl Place<'_> {
             order_codes: codes.collect(),
             fields: fields.collect(),
             volts: volts.collect(),
+            facts: None,
         })
     }
 }

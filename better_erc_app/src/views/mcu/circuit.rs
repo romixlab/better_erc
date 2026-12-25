@@ -566,7 +566,7 @@ fn fits_name(signal: &PeripheralSignal, name: &str) -> bool {
 }
 
 /// `NRST` for the reset input: what a role is called in the table
-fn role_name(role: ResetRole) -> &'static str {
+pub(crate) fn role_name(role: ResetRole) -> &'static str {
     match role {
         ResetRole::Reset => "NRST",
         ResetRole::Boot0 => "BOOT0",

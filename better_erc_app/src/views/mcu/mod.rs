@@ -7,6 +7,7 @@ mod report;
 mod rom;
 mod table;
 
+pub(crate) use circuit::role_name;
 pub use panel::McuFilter;
 pub use query::McuQuery;
 

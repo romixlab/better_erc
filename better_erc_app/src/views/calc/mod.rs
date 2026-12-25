@@ -12,6 +12,7 @@ mod query;
 mod tests;
 
 pub use query::CalcQuery;
+pub(crate) use query::{Sections, members};
 
 use crate::draw;
 use crate::session::{Focus, Request, Session, ViewScope};
@@ -19,7 +20,7 @@ use better_erc::calc::{self, Given};
 use better_erc::workspace::Scope;
 use inputs::Typed;
 use list::{Click, Shared};
-use query::{Choice, Line, Open, Sections, members};
+use query::{Choice, Line, Open};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 use ve_app::prelude::*;
@@ -93,6 +94,9 @@ impl Widget for CalcView {
         let query = CalcQuery {
             given: self.kept.given.clone(),
         };
+        if let Some(entry) = session.take_calc() {
+            self.kept.open = Some(Open::of(entry));
+        }
         let sections = session.ask(&scope, &query).or_last(&mut self.kept.last);
 
         let mut out = Vec::new();
