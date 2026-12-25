@@ -3,10 +3,12 @@
 //!
 //! Every number names the document it was read from. A figure the datasheet does not state is absent, never a guess.
 
+use crate::part_circuit::PartCircuit;
 use crate::passive::{DielectricClass, ParamKind, PassiveParam, PassiveValue, Technology};
 use crate::{PartClass, PartId, PinId};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 /// A datasheet figure in SI base units, with the place it was read at
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -1102,6 +1104,10 @@ pub struct SupplyOrder {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PartData {
+    /// What is inside the part, as a circuit. The facts above and below that follow from it are filled in from it
+    /// (`erc_parts::db::circuit`). It has a text form of its own and is no key of this one.
+    #[serde(skip)]
+    pub circuit: Option<Arc<PartCircuit>>,
     /// What kind of part the datasheet describes, for a symbol that does not tell
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub class: Option<PartClass>,

@@ -2,10 +2,13 @@
 //! own `parts/` directory. An entry is matched by part number, never by a check. The format is described in
 //! `docs/part-database.md`.
 
+mod circuit;
 mod embedded;
 mod file;
 mod pattern;
 mod pin_merge;
+
+pub use circuit::is_circuit_file;
 
 use crate::mpn::{mpn_entries, mpns};
 use erc_model::PartId;
@@ -768,7 +771,8 @@ pub struct BoardParts {
     pub errors: Vec<PartFileError>,
 }
 
-/// The files an entry may come from beside the embedded ones: name and text
+/// The files an entry may come from beside the embedded ones: name and text. A circuit file that an entry names
+/// ([`is_circuit_file`]) is there in its text form.
 pub type ProjectParts = BTreeMap<String, String>;
 
 /// The embedded entries, read once; [`PartFileError`]s of the embedded files, none in a tested build
@@ -778,7 +782,16 @@ fn builtin() -> &'static (Vec<Entry>, Vec<PartFileError>) {
         let mut errors = Vec::new();
         let entries = embedded::FILES
             .iter()
-            .flat_map(|(name, text)| file::read(&format!("builtin:{name}"), text, &mut errors))
+            .filter(|(name, _)| !is_circuit_file(name))
+            .flat_map(|(name, text)| {
+                let folder = name.rsplit_once('/').map_or("", |(folder, _)| folder);
+                let named = |circuit: &str| {
+                    let path = format!("{folder}/{circuit}");
+                    let found = embedded::FILES.iter().find(|(name, _)| *name == path);
+                    found.map(|(_, text)| *text)
+                };
+                file::read(&format!("builtin:{name}"), text, &named, &mut errors)
+            })
             .collect();
         (entries, errors)
     })
@@ -868,8 +881,10 @@ pub fn part_numbers<'a>(view: View<'a>, part: PartId) -> Vec<&'a str> {
 /// The entries of the project's files, each name once
 fn project_entries(project: &ProjectParts, errors: &mut Vec<PartFileError>) -> Vec<Entry> {
     let mut out: Vec<Entry> = Vec::new();
-    for (name, text) in project {
-        for entry in file::read(name, text, errors) {
+    let named = |circuit: &str| project.get(circuit).map(String::as_str);
+    let files = project.iter().filter(|(name, _)| !is_circuit_file(name));
+    for (name, text) in files {
+        for entry in file::read(name, text, &named, errors) {
             match out.iter().find(|e| e.name == entry.name) {
                 Some(first) => errors.push(PartFileError {
                     file: entry.file,
@@ -1052,7 +1067,7 @@ mod tests {
     fn entry(name: &str, pattern: &str) -> Entry {
         let text = format!("[[part]]\nname = \"{name}\"\nmatch = [\"{pattern}\"]\n");
         let mut errors = Vec::new();
-        let mut entries = file::read("test.toml", &text, &mut errors);
+        let mut entries = file::read("test.toml", &text, &|_| None, &mut errors);
         assert_eq!(errors, []);
         entries.remove(0)
     }

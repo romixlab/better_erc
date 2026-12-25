@@ -80,6 +80,58 @@ pub fn read(text: &str) -> Res<Read> {
     Ok(Read { library, notes })
 }
 
+/// Reads the circuits of a part file, each on its own, so that a mistake in one costs only that part.
+///
+/// The parts are in the order of the file. A part without a circuit, or one that names a file for it, has none here.
+/// Every other table of the file is passed over.
+///
+/// # Errors
+///
+/// A text that is no TOML, or one with too many tables. What is wrong with a circuit is in its place in the list.
+pub fn read_each(text: &str) -> Res<Vec<Res<Option<Circuit>>>> {
+    let (sections, _) = toml::read(text)?;
+    if sections.len() > OBJECTS_MAX {
+        return Err(TextError::new(
+            0,
+            format!("more than {OBJECTS_MAX} objects"),
+        ));
+    }
+    let mut parts: Vec<Res<Part>> = Vec::new();
+    for mut s in sections {
+        let path: Vec<&str> = s.path.iter().map(String::as_str).collect();
+        match path.as_slice() {
+            ["part"] if s.repeated => {
+                s.entries
+                    .retain(|(key, value)| key != "circuit" || !matches!(value, Tree::Text(_)));
+                parts.push(Part::new(s, &mut Vec::new()));
+            }
+            ["part", "circuit", ..] => {
+                if let Some(last) = parts.last_mut()
+                    && let Ok(part) = last
+                    && let Err(e) = part.take(s)
+                {
+                    *last = Err(e);
+                }
+            }
+            _ => {}
+        }
+    }
+    Ok(parts
+        .into_iter()
+        .map(|part| {
+            let part = part?;
+            if !part.has_circuit {
+                return Ok(None);
+            }
+            let mut alone = Library {
+                circuits: vec![part.finish()?],
+            };
+            alone.check()?;
+            Ok(alone.circuits.pop())
+        })
+        .collect())
+}
+
 /// Comment lines at headings that no object keeps.
 fn unkept(s: &Section) -> usize {
     let above = s.remark.lines().filter(|l| l.starts_with('#')).count();

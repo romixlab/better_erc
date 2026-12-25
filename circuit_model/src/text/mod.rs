@@ -10,7 +10,7 @@ mod write;
 
 pub(crate) use write::line;
 
-pub use read::read;
+pub use read::{read, read_each};
 pub use write::write;
 
 use crate::circuit::{Library, ModelError};
