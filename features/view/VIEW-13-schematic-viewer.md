@@ -19,7 +19,7 @@ related:
   - VIEW-59
   - VIEW-60
 ---
-Missing: a click on a title block that the template draws from single lines, not as a rectangle; the flipped way of a USB-C link, as only the way that is drawn is followed; a new power state without drawing the sheet again; a
+Missing: the flipped way of a USB-C link, as only the way that is drawn is followed; a new power state without drawing the sheet again; a
 test of a net's pin common to all units of a part on two sheets; the look of library graphics and pin texts in the picture, which the
 geometry has: width, style, fill and Bezier curves, texts of a symbol, the size and alignment of pin texts, the bar over `~{RESET}`.
 

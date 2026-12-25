@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The Sheets page follows a theme changed in KiCad without a restart; bus junctions have their own colour (VIEW-59).
 - A drawing sheet template can be in KiCad's folder of user templates or behind another of its path variables (VIEW-58).
 - A drawing sheet shows the current date, and draws a text with a largest width narrower instead of smaller (VIEW-58).
+- A click selects a title block that its template draws from single lines too (VIEW-13).
 
 ### Changed
 
