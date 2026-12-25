@@ -46,6 +46,8 @@ pub enum Edit {
         name: String,
         block: Option<BlockDef>,
     },
+    /// Give a block of the block diagram another name; its place in the file, its comments and all it says stay
+    RenameBlock { from: String, to: String },
     /// Link another design to connectors of this one, or change where a link goes
     Link(Link),
 }
@@ -93,6 +95,8 @@ pub enum EditError {
     Changed { file: String },
     /// What the edit removes is not in the file
     NotThere { file: String, what: String },
+    /// What the edit would name so is in the file already
+    Taken { file: String, what: String },
     /// The file writes this key in a form the edit cannot change
     Form { file: String, key: String },
     /// The file would be wrong with the edit
@@ -117,6 +121,7 @@ impl fmt::Display for EditError {
                 write!(f, "{file} changed since it was read; it was left as it is")
             }
             EditError::NotThere { file, what } => write!(f, "{file} has no {what}"),
+            EditError::Taken { file, what } => write!(f, "{file} has a {what} already"),
             EditError::Form { file, key } => {
                 write!(
                     f,
@@ -138,7 +143,10 @@ impl std::error::Error for EditError {
             EditError::Unusable(e) | EditError::Invalid(e) => Some(e),
             EditError::Syntax { error, .. } => Some(error.as_ref()),
             EditError::Write { error, .. } => Some(error),
-            EditError::Changed { .. } | EditError::NotThere { .. } | EditError::Form { .. } => None,
+            EditError::Changed { .. }
+            | EditError::NotThere { .. }
+            | EditError::Taken { .. }
+            | EditError::Form { .. } => None,
         }
     }
 }
@@ -161,6 +169,7 @@ pub fn apply(file: &str, text: &str, edits: &[Edit]) -> Result<String, EditError
             Edit::NetVoltage { net, voltage } => editor.net_voltage(net, *voltage)?,
             Edit::State { name, state } => editor.state(name, state.as_ref())?,
             Edit::Block { name, block } => editor.block(name, block.as_ref())?,
+            Edit::RenameBlock { from, to } => editor.rename_block(from, to)?,
             Edit::Link(link) => editor.link(link)?,
         }
     }
@@ -369,6 +378,30 @@ impl Editor<'_> {
         Ok(())
     }
 
+    fn rename_block(&mut self, from: &str, to: &str) -> Result<(), EditError> {
+        let form = self.form(&key_path(&[blocks::TABLE, from]));
+        let taken = EditError::Taken {
+            file: self.file.to_owned(),
+            what: format!("block {to}"),
+        };
+        let not_there = self.not_there(format!("block {from}"));
+        let Some(named) = self.existing(&[blocks::TABLE]) else {
+            return Err(not_there);
+        };
+        if named.contains_key(to) {
+            return Err(taken);
+        }
+        let Some(block) = named.remove(from) else {
+            return Err(not_there);
+        };
+        if !block.is_table_like() {
+            return Err(form);
+        }
+        // Each table keeps its place in the file by itself
+        named.insert(to, block);
+        Ok(())
+    }
+
     fn link(&mut self, link: &Link) -> Result<(), EditError> {
         let entry = self.table(&["internals", &link.name])?;
         for kind in [LinkedKind::Project, LinkedKind::Schematic] {
@@ -391,7 +424,7 @@ impl Editor<'_> {
     fn table(&mut self, path: &[&str]) -> Result<&mut dyn TableLike, EditError> {
         let form = self.form(&key_path(path));
         let mut fresh = Table::new();
-        if self.existing(path).is_none() {
+        if self.existing(path).is_none() && !self.is_in_inline(path) {
             self.at_the_end(&mut fresh);
         }
         let mut at = self.doc.as_item_mut();
@@ -415,6 +448,21 @@ impl Editor<'_> {
             });
         }
         at.as_table_like_mut().ok_or(form)
+    }
+
+    /// Whether what is at `path` stands, or would stand, in an inline table: it has no place of its own in the file
+    fn is_in_inline(&self, path: &[&str]) -> bool {
+        let mut at = self.doc.as_item();
+        for key in path {
+            if at.is_inline_table() {
+                return true;
+            }
+            match at.as_table_like().and_then(|t| t.get(key)) {
+                Some(next) => at = next,
+                None => return false,
+            }
+        }
+        false
     }
 
     fn existing(&mut self, path: &[&str]) -> Option<&mut dyn TableLike> {
