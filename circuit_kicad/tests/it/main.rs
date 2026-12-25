@@ -1,3 +1,5 @@
+mod drawn;
+
 use circuit_kicad::{Error, Imported, import};
 use circuit_model::meaning::differences;
 use circuit_model::text::{read, write};
@@ -67,11 +69,7 @@ fn hierarchical_labels_are_the_pins_and_the_drawing_stays() {
             .iter()
             .any(|o| matches!(&o.body, Body::Label(l) if l.text == "GATE"))
     );
-    let notes: Vec<String> = i.notes.iter().map(ToString::to_string).collect();
-    assert_eq!(
-        notes,
-        ["loadswitch.kicad_sch: drawing: ignored: 3 drawn wires are not kept, only what they join"]
-    );
+    assert_eq!(i.notes, []);
     assert_eq!(read(&write(&i.library)).unwrap().library, i.library);
 }
 

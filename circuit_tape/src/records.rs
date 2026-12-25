@@ -40,6 +40,14 @@ pub struct Sheet<'i> {
     pub name: &'i str,
     /// Its place among the sheets of the circuit.
     pub order: i64,
+    /// Width and height of the paper, in nanometres.
+    #[default = None]
+    #[since = "w1.2"]
+    pub paper: Option<Point>,
+    /// What its title block says.
+    #[default = None]
+    #[since = "w1.2"]
+    pub title_block: Option<TitleBlock<'i>>,
 }
 
 /// One object of a circuit. Its id and the sheet or circuit it lies in are in the key.
@@ -60,6 +68,10 @@ pub struct Object<'i> {
     pub aside: &'i str,
     pub place: Option<Place>,
     pub body: Body<'i>,
+    /// The symbol it is drawn with.
+    #[default = None]
+    #[since = "w1.2"]
+    pub symbol: Option<u64>,
 }
 
 /// Where a symbol is drawn, in nanometres, y down.
@@ -103,6 +115,22 @@ pub enum Body<'i> {
     Latch(Latch),
     Part(Part<'i>),
     Scripted(Scripted<'i>),
+    #[since = "w1.2"]
+    Symbol(Symbol<'i>),
+    #[since = "w1.2"]
+    PartUnit(PartUnit<'i>),
+    #[since = "w1.2"]
+    Junction(Junction),
+    #[since = "w1.2"]
+    NoConnect(NoConnect),
+    #[since = "w1.2"]
+    Graphic(Graphic<'i>),
+    #[since = "w1.2"]
+    SheetBox(SheetBox<'i>),
+    #[since = "w1.2"]
+    Caption(Caption<'i>),
+    #[since = "w1.2"]
+    LaplaceSource(LaplaceSource<'i>),
 }
 
 /// A connection of the circuit to the outside.
@@ -131,6 +159,13 @@ pub struct Parameter<'i> {
 pub struct Wire<'i> {
     pub node: Option<u64>,
     pub points: RefVec<'i, Point>,
+    /// It is a bus: many nodes, so it names none.
+    #[default = false]
+    #[since = "w1.2"]
+    pub bus: bool,
+    #[default = None]
+    #[since = "w1.2"]
+    pub pen: Option<Pen>,
 }
 
 /// A drawn name of a node.
@@ -139,6 +174,14 @@ pub struct Label<'i> {
     pub text: &'i str,
     pub node: Option<u64>,
     pub style: LabelStyle,
+    /// What its outline says about the node.
+    #[default = None]
+    #[since = "w1.2"]
+    pub direction: Option<Direction>,
+    /// Its text as drawn; an empty one is the label's own.
+    #[default = None]
+    #[since = "w1.2"]
+    pub writing: Option<Writing<'i>>,
 }
 
 /// What a checker may rely on without reducing the circuit: when two nodes are joined.
@@ -255,6 +298,16 @@ pub struct Switch<'i> {
     pub passes_up_to: Option<u64>,
     pub control: Option<Control<'i>>,
     pub opens_above: Option<OpensAbove<'i>>,
+    /// The device whose current controls it, with `threshold` and `hysteresis`.
+    #[default = None]
+    #[since = "w1.2"]
+    pub senses: Option<u64>,
+    #[default = None]
+    #[since = "w1.2"]
+    pub threshold: Option<Amperes<'i>>,
+    #[default = None]
+    #[since = "w1.2"]
+    pub hysteresis: Option<Amperes<'i>>,
 }
 
 /// A transmission line without loss.
@@ -394,6 +447,9 @@ pub enum LabelStyle {
     Local,
     Global,
     Sheet,
+    /// It gives its wire a property.
+    #[since = "w1.2"]
+    Directive,
 }
 
 /// The polarity of a bipolar transistor.
@@ -713,4 +769,200 @@ pub struct Sine<'i> {
     pub delay: Option<Expression<'i>>,
     pub damping: Option<Expression<'i>>,
     pub phase: Option<Expression<'i>>,
+}
+
+/// What a sheet's title block says.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct TitleBlock<'i> {
+    pub entries: RefVec<'i, Property<'i>>,
+}
+
+/// One entry of a title block.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct Property<'i> {
+    pub name: &'i str,
+    pub value: &'i str,
+}
+
+/// A symbol of the drawing, which many objects share.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct Symbol<'i> {
+    pub contacts: RefVec<'i, Contact<'i>>,
+    pub marks: RefVec<'i, Mark<'i>>,
+}
+
+/// A further symbol of a device that has several, or one that stands for no device.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct PartUnit<'i> {
+    /// The device.
+    pub of: Option<u64>,
+    pub unit: &'i str,
+    /// What the symbol joins where there is no device.
+    pub pins: RefVec<'i, Join<'i>>,
+}
+
+/// The dot where wires join.
+#[derive_shrink_wrap(borrowed, owned, derive(Debug, Clone, PartialEq))]
+pub struct Junction {
+    pub node: Option<u64>,
+}
+
+/// The mark of a terminal that joins nothing on purpose.
+#[derive_shrink_wrap(borrowed, owned, derive(Debug, Clone, PartialEq))]
+pub struct NoConnect {
+    pub node: Option<u64>,
+}
+
+/// Texts and figures of a sheet that say nothing about the circuit.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct Graphic<'i> {
+    pub marks: RefVec<'i, Mark<'i>>,
+}
+
+/// The box that stands for another sheet.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct SheetBox<'i> {
+    /// The id of the sheet.
+    pub opens: Option<u32>,
+    pub marks: RefVec<'i, Mark<'i>>,
+}
+
+/// A field of a device as drawn. An empty text is the device's name.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct Caption<'i> {
+    /// The device.
+    pub of: Option<u64>,
+    pub field: &'i str,
+    pub writing: Option<Writing<'i>>,
+}
+
+/// Where a wire meets a terminal of a symbol.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct Contact<'i> {
+    /// The field of the device, or the pin in its `pins`.
+    pub terminal: &'i str,
+    /// The point where a wire ends.
+    pub at: Point,
+    /// The other end of the pin's line.
+    pub root: Point,
+    pub hidden: bool,
+    pub name: Option<Writing<'i>>,
+    pub number: Option<Writing<'i>>,
+}
+
+/// A figure with its look.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct Mark<'i> {
+    pub figure: Figure<'i>,
+    /// `None` for a figure without a line.
+    pub pen: Option<Pen>,
+    pub fill: Fill,
+}
+
+/// The outline of a figure, on the middle of its line.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq), ww_repr = unib32)]
+pub enum Figure<'i> {
+    /// Two opposite corners.
+    Rect {
+        from: Point,
+        to: Point,
+    },
+    Circle {
+        centre: Point,
+        radius: i64,
+    },
+    Arc {
+        start: Point,
+        middle: Point,
+        end: Point,
+    },
+    Path(RefVec<'i, Point>),
+    /// A cubic curve with its two control points.
+    Curve {
+        start: Point,
+        first: Point,
+        second: Point,
+        end: Point,
+    },
+    Text(Writing<'i>),
+}
+
+/// A text as drawn.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct Writing<'i> {
+    pub text: &'i str,
+    pub at: Point,
+    pub upwards: bool,
+    /// Width and height of a letter.
+    pub size: Point,
+    pub bold: bool,
+    pub italic: bool,
+    pub along: Along,
+    pub across: Across,
+    pub colour: Option<Colour>,
+}
+
+/// How a line is drawn. A width of 0 and no colour leave them to the viewer.
+#[derive_shrink_wrap(borrowed, owned, derive(Debug, Clone, PartialEq))]
+pub struct Pen {
+    pub width: i64,
+    pub dash: Dash,
+    pub colour: Option<Colour>,
+}
+
+/// Red, green, blue, and how opaque it is.
+#[derive_shrink_wrap(borrowed, owned, derive(Debug, Clone, PartialEq))]
+pub struct Colour {
+    pub red: u8,
+    pub green: u8,
+    pub blue: u8,
+    pub alpha: u8,
+}
+
+/// What fills a figure.
+#[derive_shrink_wrap(borrowed, owned, derive(Debug, Clone, PartialEq), ww_repr = unib32)]
+pub enum Fill {
+    Empty,
+    /// The colour of its line.
+    Line,
+    /// The viewer's colour for the ground of a symbol.
+    Ground,
+    Colour(Colour),
+}
+
+/// How a line is broken.
+#[derive_shrink_wrap(borrowed, owned, derive(Debug, Clone, Copy, PartialEq), ww_repr = unib32)]
+pub enum Dash {
+    Plain,
+    Solid,
+    Dash,
+    Dot,
+    DashDot,
+    DashDotDot,
+}
+
+/// The part of a text that is at its point, along the reading direction.
+#[derive_shrink_wrap(borrowed, owned, derive(Debug, Clone, Copy, PartialEq), ww_repr = unib32)]
+pub enum Along {
+    Middle,
+    Left,
+    Right,
+}
+
+/// The part of a text that is at its point, across the reading direction.
+#[derive_shrink_wrap(borrowed, owned, derive(Debug, Clone, Copy, PartialEq), ww_repr = unib32)]
+pub enum Across {
+    Middle,
+    Top,
+    Bottom,
+}
+
+/// A source that filters its input: `transfer` is a function of the complex frequency `s`.
+#[derive_shrink_wrap(owned, derive(Debug, Clone, PartialEq))]
+pub struct LaplaceSource<'i> {
+    pub gives: Electric,
+    pub plus: u64,
+    pub minus: u64,
+    pub input: Expression<'i>,
+    pub transfer: Expression<'i>,
 }

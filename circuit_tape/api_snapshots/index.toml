@@ -6,3 +6,4 @@ index_format = 1
 [files]
 "circuit_tape_0_1_0.ron" = "d63bf089532c5ba2f2c8281a841cd4b4eb5886a1b5a467e0f202e9c6e94927c0"
 "circuit_tape_0_2_0.ron" = "b5c3353a9fd2640e31087c41cafc6b3aef78c3a310cbb36658f4a08f858993e9"
+"circuit_tape_0_3_0.ron" = "00af500ec140a08055d858a1fd835988fc792b4578a34e2586a8fed3a97785f0"

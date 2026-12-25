@@ -605,7 +605,7 @@ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
 name = "berc"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "anstream",
  "anstyle",
@@ -617,13 +617,14 @@ dependencies = [
  "clap",
  "clap_complete",
  "erc_fake_mx3",
+ "exact_units",
  "indicatif",
  "serde_json",
 ]
 
 [[package]]
 name = "better_erc"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "anstyle",
  "erc_analysis",
@@ -646,7 +647,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc_app"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "base64 0.22.1",
  "better_erc",
@@ -690,7 +691,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc_cxx"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "cxx",
  "erc_checks",
@@ -698,7 +699,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc_review"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "better_erc",
  "bytemuck",
@@ -1032,10 +1033,11 @@ dependencies = [
 
 [[package]]
 name = "circuit_kicad"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "circuit_model",
  "circuit_spice",
+ "circuit_tape",
  "erc_analysis",
  "erc_kicad",
  "erc_model",
@@ -1043,7 +1045,7 @@ dependencies = [
 
 [[package]]
 name = "circuit_model"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "exact_units",
  "toml_edit 0.25.17+spec-1.1.0",
@@ -1051,14 +1053,15 @@ dependencies = [
 
 [[package]]
 name = "circuit_spice"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "circuit_model",
+ "exact_units",
 ]
 
 [[package]]
 name = "circuit_tape"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "circuit_model",
  "exact_units",
@@ -1666,7 +1669,7 @@ checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 
 [[package]]
 name = "draw_check"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "serde",
 ]
@@ -2053,7 +2056,7 @@ dependencies = [
 
 [[package]]
 name = "erc_analysis"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "erc_kicad",
  "erc_model",
@@ -2064,7 +2067,7 @@ dependencies = [
 
 [[package]]
 name = "erc_book"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "berc",
  "clap",
@@ -2074,7 +2077,7 @@ dependencies = [
 
 [[package]]
 name = "erc_calc"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "erc_analysis",
  "erc_calc",
@@ -2086,7 +2089,7 @@ dependencies = [
 
 [[package]]
 name = "erc_cases"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "erc_checks",
  "erc_kicad",
@@ -2098,7 +2101,7 @@ dependencies = [
 
 [[package]]
 name = "erc_checks"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "anstyle",
  "draw_check",
@@ -2130,7 +2133,7 @@ dependencies = [
 
 [[package]]
 name = "erc_fake_mx3"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "chrono",
  "mx3_api_lab",
@@ -2140,7 +2143,7 @@ dependencies = [
 
 [[package]]
 name = "erc_import"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "chardetng",
  "csv",
@@ -2155,7 +2158,7 @@ dependencies = [
 
 [[package]]
 name = "erc_kicad"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "base64 0.22.1",
  "draw_check",
@@ -2171,7 +2174,7 @@ dependencies = [
 
 [[package]]
 name = "erc_levels"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "exact_units",
  "serde",
@@ -2180,7 +2183,7 @@ dependencies = [
 
 [[package]]
 name = "erc_model"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "draw_check",
  "serde",
@@ -2189,7 +2192,7 @@ dependencies = [
 
 [[package]]
 name = "erc_parts"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "anyhow",
  "erc_fake_mx3",
@@ -2205,7 +2208,7 @@ dependencies = [
 
 [[package]]
 name = "erc_step"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "ruststep",
  "truck-geotrait",
@@ -2563,7 +2566,7 @@ dependencies = [
 
 [[package]]
 name = "generate_netlists"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "hex",
  "sha2 0.10.9",
@@ -4720,7 +4723,7 @@ dependencies = [
 
 [[package]]
 name = "paint_canvas"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "egui",
  "egui-wgpu",
@@ -4732,7 +4735,7 @@ dependencies = [
 
 [[package]]
 name = "paint_list"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "kurbo 0.13.1",
  "parley",
@@ -4742,7 +4745,7 @@ dependencies = [
 
 [[package]]
 name = "paint_vello"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "glifo 0.6.0",
  "paint_list",

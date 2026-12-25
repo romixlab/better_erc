@@ -8,8 +8,6 @@ mod read;
 mod toml;
 mod write;
 
-pub(crate) use toml::number;
-
 pub(crate) use write::line;
 
 pub use read::read;

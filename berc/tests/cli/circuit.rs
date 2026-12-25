@@ -64,13 +64,20 @@ fn a_sheet_becomes_text_and_text_is_not_replaced_unasked() {
     let dir = folder("sheet");
     let path = |name: &str| dir.join(name).to_string_lossy().into_owned();
     let (sheet, toml) = (path("loadswitch.kicad_sch"), path("out.toml"));
-    std::fs::write(&sheet, SHEET).unwrap();
+    std::fs::write(&sheet, SHEET.replacen("(dnp no)", "(dnp yes)", 1)).unwrap();
     let (code, _, notes) = run(&["circuit", "convert", &sheet, &toml]);
     assert_eq!(code, Some(0));
     assert!(
-        notes.contains("note: loadswitch.kicad_sch: drawing"),
+        notes.contains("note: loadswitch.kicad_sch: symbol Q1"),
         "{notes}"
     );
+    let (_, drawn, _) = run(&["circuit", "show", &sheet]);
+    let (code, plain, _) = run(&["circuit", "show", &sheet, "--no-drawing"]);
+    assert_eq!(code, Some(0));
+    for word in ["circuit.wire]", "circuit.symbol]", "place = ", "sheet"] {
+        assert!(drawn.contains(word), "{word} is not in {drawn}");
+        assert!(!plain.contains(word), "{word} is in {plain}");
+    }
     let (code, _, e) = run(&["circuit", "convert", &sheet, &toml]);
     assert!(code == Some(2) && e.contains("--force"), "{e}");
     assert_eq!(

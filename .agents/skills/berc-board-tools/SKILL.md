@@ -325,6 +325,7 @@ berc circuit show [OPTIONS] <FILE>
 - `<FILE>`: The circuit file, KiCad schematic, SPICE netlist or text form
 - `--folder <DIR>`: Read included files and sheets anywhere in this folder, not only beside FILE and below
 - `--edit <N>`: A circuit file as it was after this edit; 0 is the file as it was made
+- `--no-drawing`: Leave out how it is drawn: symbols, places, wires, labels, texts and sheets
 
 The source is known by its contents: a circuit file, a KiCad schematic, a SPICE netlist (.lib, .cir, .sp, .mod) or the text form (.toml). What a source holds and the circuit does not is named on stderr, with file and line.
 
@@ -334,6 +335,7 @@ Exit codes: 0 done, 1 done, but the circuit file is damaged and something is mis
 berc circuit show models/loadswitch.lib
 berc circuit convert loadswitch.kicad_sch loadswitch.circuit
 berc circuit show loadswitch.circuit --edit 0
+berc circuit show loadswitch.kicad_sch --no-drawing
 ```
 
 <!-- berc:from-end -->
@@ -361,6 +363,7 @@ Exit codes: 0 done, 1 done, but the circuit file is damaged and something is mis
 berc circuit show models/loadswitch.lib
 berc circuit convert loadswitch.kicad_sch loadswitch.circuit
 berc circuit show loadswitch.circuit --edit 0
+berc circuit show loadswitch.kicad_sch --no-drawing
 ```
 
 <!-- berc:from-end -->

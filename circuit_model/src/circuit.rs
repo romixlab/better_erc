@@ -1,9 +1,10 @@
 //! Libraries, circuits and their objects.
 
+use crate::drawing::*;
 use crate::expr::Expr;
 use crate::id::{ObjectId, Ref, ScopeId};
-use crate::kinds::{Body, Fields, Node, Pin, Target};
-use crate::limits::{EXPR_DEPTH_MAX, LIST_MAX, NAME_BYTES_MAX, OBJECTS_MAX, TEXT_FIELD_BYTES_MAX};
+use crate::kinds::{Body, Class, Fields, Node, Pin, Target};
+use crate::limits::{EXPR_DEPTH_MAX, LIST_MAX, NAME_MAX, OBJECTS_MAX, TEXT_FIELD_MAX};
 use crate::value::*;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fmt;
@@ -41,17 +42,21 @@ pub struct Sheet {
     pub id: ScopeId,
     /// Unique in the circuit.
     pub name: String,
+    /// Width and height of the paper.
+    pub paper: Option<Point>,
+    /// What its title block says, by name: `title`, `date`, `rev`.
+    pub title_block: Vec<(String, String)>,
 }
 
-/// Where a symbol is drawn, in nanometres, y down.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Place {
-    pub x: i64,
-    pub y: i64,
-    /// Quarter turns counterclockwise, 0 to 3.
-    pub quarter_turns: u8,
-    /// Mirrored left to right, before the turn.
-    pub mirrored: bool,
+impl Sheet {
+    /// A sheet without a paper size and a title block.
+    pub fn new(id: ScopeId, name: impl Into<String>) -> Sheet {
+        Sheet {
+            id,
+            name: name.into(),
+            ..Sheet::default()
+        }
+    }
 }
 
 /// What a newer program wrote that this version cannot read.
@@ -81,6 +86,8 @@ pub struct Object {
     pub remark: String,
     pub aside: String,
     pub place: Option<Place>,
+    /// The symbol it is drawn with, at its place. Without one it has the usual symbol of its kind.
+    pub symbol: Option<ObjectId>,
     pub body: Body,
     pub unread: Option<Unread>,
 }
@@ -98,6 +105,7 @@ impl Object {
             remark: String::new(),
             aside: String::new(),
             place: None,
+            symbol: None,
             body: body.into(),
             unread: None,
         }
@@ -162,8 +170,31 @@ fn identity(object: &Object) -> Vec<String> {
                 });
             }
         });
+        if object.body.is_later_drawing() {
+            parts.extend(object.sheet.map(|s| s.to_string()));
+            let place = object.place.map(|p| format!("{} {}", p.x, p.y));
+            parts.extend(place);
+            object.body.clone().walk(&mut Traits(&mut parts));
+        }
     }
     parts
+}
+
+/// Collects what tells one drawn thing from another.
+struct Traits<'a>(&'a mut Vec<String>);
+
+impl Fields for Traits<'_> {
+    fn text(&mut self, _: &'static str, v: &mut String) {
+        self.0.push(v.clone());
+    }
+    fn marks(&mut self, _: &'static str, v: &mut Vec<Mark>) {
+        v.iter().for_each(|m| m.figure.traits(self.0));
+    }
+    fn writing(&mut self, _: &'static str, v: &mut Option<Writing>) {
+        if let Some(w) = v {
+            Figure::Text(w.clone()).traits(self.0);
+        }
+    }
 }
 
 /// Gives objects the ids that follow from what they are.
@@ -397,7 +428,7 @@ impl Circuit {
                     // What an unknown kind is good for, only a newer program knows
                     (Some(Body::Unknown { .. }), _) => true,
                     (Some(Body::Node(_)), Target::Terminal(_) | Target::Mention(_)) => true,
-                    (Some(b), Target::Device) => b.class() == crate::Class::Device as u16,
+                    (Some(b), Target::Device) => b.class() == Class::Device as u16,
                     _ => false,
                 };
                 if !found && lost.is_none() {
@@ -405,6 +436,20 @@ impl Circuit {
                         Ref::Id(id) => format!("object {id}"),
                         Ref::Name(n) => format!("{n:?}"),
                     });
+                }
+            });
+            if let Some(to) = lost {
+                return Err(dangling(to));
+            }
+            let is_symbol =
+                |s: &ObjectId| matches!(kinds.get(s), Some(Body::Symbol(_) | Body::Unknown { .. }));
+            if let Some(s) = o.symbol.filter(|s| !is_symbol(s)) {
+                return Err(dangling(format!("symbol {s}")));
+            }
+            let mut lost = None;
+            body.sheets(&mut |s| {
+                if !matches!(s, SheetRef::Id(id) if sheets.contains(id)) {
+                    lost = Some(format!("sheet {s}"));
                 }
             });
             if let Some(to) = lost {
@@ -426,14 +471,14 @@ fn too_many() -> ModelError {
 }
 
 fn over_limit(o: &Object, body: &mut Body) -> Option<String> {
-    if o.name.len() > NAME_BYTES_MAX {
-        return Some(format!("a name longer than {NAME_BYTES_MAX} bytes"));
+    if o.name.len() > NAME_MAX.get() as usize {
+        return Some(format!("a name longer than {NAME_MAX}"));
     }
     if [&o.doc, &o.remark, &o.aside]
         .iter()
-        .any(|t| t.len() > TEXT_FIELD_BYTES_MAX)
+        .any(|t| t.len() > TEXT_FIELD_MAX.get() as usize)
     {
-        return Some(format!("a text longer than {TEXT_FIELD_BYTES_MAX} bytes"));
+        return Some(format!("a text longer than {TEXT_FIELD_MAX}"));
     }
     if o.place.is_some_and(|p| p.quarter_turns > 3) {
         return Some("more than three quarter turns".into());
@@ -458,8 +503,8 @@ impl Check {
         });
     }
     fn long(&mut self, name: &str, text: &str) {
-        self.need(text.len() <= TEXT_FIELD_BYTES_MAX, || {
-            format!("{name} is longer than {TEXT_FIELD_BYTES_MAX} bytes")
+        self.need(text.len() <= TEXT_FIELD_MAX.get() as usize, || {
+            format!("{name} is longer than {TEXT_FIELD_MAX}")
         });
     }
     fn stated(&mut self, name: &str, v: &mut Limits) {
@@ -551,12 +596,46 @@ impl Fields for Check {
     fn expr(&mut self, name: &'static str, v: &mut Expr) {
         self.tree(name, v);
     }
-    fn points(&mut self, name: &'static str, v: &mut Vec<[i64; 2]>) {
+    fn points(&mut self, name: &'static str, v: &mut Vec<Point>) {
         self.list(name, v.len());
+    }
+    fn contacts(&mut self, name: &'static str, v: &mut Vec<Contact>) {
+        self.list(name, v.len());
+        for c in v {
+            self.long(name, &c.terminal);
+            self.writing(name, &mut c.name);
+            self.writing(name, &mut c.number);
+        }
+    }
+    fn marks(&mut self, name: &'static str, v: &mut Vec<Mark>) {
+        self.list(name, v.len());
+        for m in v {
+            match &m.figure {
+                Figure::Path(p) => self.list(name, p.len()),
+                Figure::Text(w) => self.long(name, &w.text),
+                _ => {}
+            }
+        }
+    }
+    fn writing(&mut self, name: &'static str, v: &mut Option<Writing>) {
+        if let Some(w) = v {
+            self.long(name, &w.text);
+        }
     }
 }
 
 impl Library {
+    /// Takes away everything that says only how the circuits are drawn.
+    pub fn undraw(&mut self) {
+        for c in &mut self.circuits {
+            c.objects.retain(|o| !o.body.is_drawing());
+            for o in &mut c.objects {
+                (o.place, o.symbol, o.sheet) = (None, None, None);
+            }
+            c.sheets.clear();
+        }
+    }
+
     /// Checks what a file relies on: ids that are unique, references that find something, and the limits.
     ///
     /// # Errors
@@ -581,11 +660,16 @@ impl Library {
                     name: c.name.clone(),
                 });
             }
+            let blocks = c.sheets.iter().flat_map(|s| &s.title_block);
             let long = [&c.title, &c.doc, &c.remark, &c.aside]
-                .iter()
-                .any(|t| t.len() > TEXT_FIELD_BYTES_MAX);
-            if c.name.len() > NAME_BYTES_MAX
-                || c.sheets.iter().any(|s| s.name.len() > NAME_BYTES_MAX)
+                .into_iter()
+                .chain(blocks.flat_map(|(n, v)| [n, v]))
+                .any(|t| t.len() > TEXT_FIELD_MAX.get() as usize)
+                || c.sheets.iter().any(|s| s.title_block.len() > LIST_MAX);
+            if c.name.len() > NAME_MAX.get() as usize
+                || c.sheets
+                    .iter()
+                    .any(|s| s.name.len() > NAME_MAX.get() as usize)
                 || long
             {
                 return Err(ModelError::Limit {
@@ -681,7 +765,7 @@ impl Builder {
             .circuit
             .objects
             .iter()
-            .filter(|o| o.body.class() == crate::Class::Device as u16 && !o.name.is_empty())
+            .filter(|o| o.body.class() == Class::Device as u16 && !o.name.is_empty())
             .map(|o| (o.name.clone(), o.id))
             .collect();
         let mut lost = Vec::new();

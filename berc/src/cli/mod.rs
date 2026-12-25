@@ -1791,3 +1791,9 @@ fn error(msg: &str) {
     let red = anstyle::AnsiColor::Red.on_default().bold();
     anstream::eprintln!("berc: {red}error:{red:#} {msg}");
 }
+
+/// Something a command could not do in full, under a word for what it is
+fn remark(word: &str, msg: &str) {
+    let yellow = anstyle::AnsiColor::Yellow.on_default().bold();
+    anstream::eprintln!("berc: {yellow}{word}:{yellow:#} {msg}");
+}

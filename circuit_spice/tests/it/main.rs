@@ -2,10 +2,13 @@ use circuit_model::meaning::differences;
 use circuit_model::text::{read, write};
 use circuit_model::*;
 use circuit_spice::{Error, Imported, import};
+use exact_units::Bytes;
 
 const LOAD_SWITCH: &str = include_str!("../data/loadswitch.lib");
 
-fn files<'a>(of: &'a [(&'a str, &'a str)]) -> impl Fn(&str, usize) -> Result<Vec<u8>, String> + 'a {
+fn files<'a>(
+    of: &'a [(&'a str, &'a str)],
+) -> impl Fn(&str, Bytes<u32>) -> Result<Vec<u8>, String> + 'a {
     move |path, _| {
         let found = of.iter().find(|(p, _)| *p == path);
         found
@@ -141,6 +144,145 @@ fn every_kind_of_element_is_read() {
     }
 }
 
+/// The text that `line` gives for what it is about.
+fn value(line: &str) -> String {
+    let (notes, text) = inside(line);
+    assert_eq!(notes, [""; 0], "{line}");
+    let found = text.lines().find_map(|l| l.strip_prefix("value = "));
+    found
+        .unwrap_or_else(|| panic!("{text}"))
+        .trim_matches('"')
+        .to_owned()
+}
+
+#[test]
+fn a_polynomial_is_an_expression_in_the_order_of_spice() {
+    for (line, is) in [
+        ("E1 a b POLY(1) c b 5", "5.0 * V(c, b)"),
+        (
+            "E1 a b POLY(1) (c,b) 1 0 3 1",
+            "1.0 + 3.0 * V(c, b)**2.0 + V(c, b)**3.0",
+        ),
+        (
+            "G1 a b POLY(2) a b c b 1 2 3 4 5 6 7 8",
+            "1.0 + 2.0 * V(a, b) + 3.0 * V(c, b) + 4.0 * V(a, b)**2.0 + 5.0 * V(a, b) * V(c, b) \
+             + 6.0 * V(c, b)**2.0 + 7.0 * V(a, b)**3.0 + 8.0 * V(a, b)**2.0 * V(c, b)",
+        ),
+        ("E1 a b POLY(1) c b 0", "0.0"),
+    ] {
+        assert_eq!(value(line), is, "{line}");
+    }
+    let (notes, text) = inside("V1 a b 1\nV2 b c 1\nF1 a c POLY(2) V1 v2 0 0 0 0 {2*3}");
+    assert_eq!(notes, [""; 0]);
+    assert!(
+        text.contains("value = \"2.0 * 3.0 * I(V1) * I(V2)\""),
+        "{text}"
+    );
+
+    // More terms than an expression has levels
+    let many: Vec<String> = (0..200).map(|n| n.to_string()).collect();
+    let long = value(&format!("E1 a b POLY(1) c b {}", many.join(" ")));
+    assert!(long.contains("199.0 * V(c, b)**199.0"), "{long}");
+}
+
+#[test]
+fn a_table_is_a_function_and_a_laplace_source_has_its_transfer() {
+    for (line, is) in [
+        (
+            "E1 a b TABLE {V(c)*2} = (-1,0) (1m,5)",
+            "table(V(c) * 2.0, -1.0, 0.0, 0.001, 5.0)",
+        ),
+        (
+            "G1 a b TABLE {V(c)} (0 0) (1 1)",
+            "table(V(c), 0.0, 0.0, 1.0, 1.0)",
+        ),
+        (
+            "E1 a b c b table=(0,0,1,2)",
+            "table(V(c, b), 0.0, 0.0, 1.0, 2.0)",
+        ),
+        ("E1 a b VALUE {V(c)}", "V(c)"),
+    ] {
+        assert_eq!(value(line), is, "{line}");
+    }
+    for line in [
+        ".param S=3\nE1 a b LAPLACE {V(c, b)} {1/(1+S*1m)}",
+        ".param S=3\nE1 a b LAPLACE {V(c, b)} = {1/(1+S*1m)}",
+        ".param S=3\nE1 a b c b laplace={1/(1+s*1m)}",
+    ] {
+        let (notes, text) = inside(line);
+        assert_eq!(notes, [""; 0], "{line}");
+        let source = "[[part.circuit.laplace_source]]\nname = \"E1\"\ngives = \"voltage\"\nplus = \"a\"\nminus = \"b\"\n\
+                      input = \"V(c, b)\"\ntransfer = \"1.0 / (1.0 + s * 0.001)\"";
+        assert!(text.contains(source), "{line}: {text}");
+    }
+}
+
+#[test]
+fn a_current_controls_a_switch() {
+    let (notes, text) =
+        inside("V1 a b 0\n.model c CSW(IT=1m IH=0.1m RON=2 ROFF=1meg)\nW1 b c v1 c");
+    assert_eq!(notes, [""; 0]);
+    let switch = "between = [\"b\", \"c\"]\nohms = 2.0\noff_ohms = 1e6\nsenses = \"V1\"\nthreshold = 0.001\nhysteresis = 100e-6";
+    assert!(text.contains(switch), "{text}");
+}
+
+#[test]
+fn functions_are_put_into_what_calls_them() {
+    for (lines, is) in [
+        (".func f(x) {x*2}\nB1 a b V=F(V(c)+1)", "(V(c) + 1.0) * 2.0"),
+        // All arguments at once: the y put in for x is not the argument y
+        (
+            ".param y=1\n.func f(x, y) {x-y}\nB1 a b V=f(y, 3)",
+            "y - 3.0",
+        ),
+        (
+            ".func g(x) {x+1}\n.func f(x) = 'g(x)*g(0)'\nB1 a b V=f(time)",
+            "(time + 1.0) * (0.0 + 1.0)",
+        ),
+        (".func one() {1}\nB1 a b V=one()+exp(1)", "1.0 + exp(1.0)"),
+        (".func f(n) {V(n)}\nB1 a b V=f(c)", "V(c)"),
+    ] {
+        let (notes, text) = inside(lines);
+        assert_eq!(notes, [""; 0], "{lines}");
+        assert!(
+            text.contains(&format!("minus = \"b\"\nvalue = \"{is}\"")),
+            "{lines}: {text}"
+        );
+    }
+    // From around the subcircuit, with the parameter that only the function uses
+    let i = one(".param k=3 unused=4\n.func f(x) {x*k}\n.subckt X a b\nR1 a b {f(2)}\n.ends\n");
+    let text = write(&i.library);
+    assert!(text.contains("ohms = { expr = \"2.0 * k\" }"), "{text}");
+    assert!(text.contains("name = \"k\"\nvalue = 3.0"), "{text}");
+    assert!(!text.contains("unused"), "{text}");
+}
+
+#[test]
+fn functions_that_grow_without_end_are_refused() {
+    let mut double = String::from(".func f0(x) {x+x}\n");
+    let mut drop = String::from(".func g(x) {1}\n.func f0(x) {1}\n");
+    for i in 1..60 {
+        double += &format!(".func f{i}(x) {{f{0}(x)+f{0}(x)}}\n", i - 1);
+        // Small however deep it is, and still 2**60 calls
+        drop += &format!(".func f{i}(x) {{g(f{0}(x)+f{0}(x))}}\n", i - 1);
+    }
+    for (functions, note) in [(double, "more than 10000 parts"), (drop, "too many parts")] {
+        let notes = inside(&format!("{functions}B1 a b V=f59(1)")).0;
+        assert!(notes.iter().any(|n| n.contains(note)), "{notes:?}");
+    }
+    let mut chain = String::from(".func f0(x) {x}\n");
+    for i in 1..5000 {
+        chain += &format!(".func f{i}(x) {{f{}(x)}}\n", i - 1);
+    }
+    let notes = inside(&format!("{chain}B1 a b V=f4999(1)")).0;
+    assert!(
+        notes
+            .iter()
+            .any(|n| n.contains("in each other deeper than 64")),
+        "{notes:?}"
+    );
+}
+
 #[test]
 fn what_is_not_understood_is_named_with_its_line() {
     for (line, note) in [
@@ -156,10 +298,37 @@ fn what_is_not_understood_is_named_with_its_line() {
         ),
         ("R1 a b {1 +}", "R1 is left out: \"1 +\" is no value"),
         ("Q1 a b c nix", "Q1 is left out: model \"nix\" is not there"),
-        ("E1 a b POLY(1) c 0 1 2", "a source by poly is not known"),
+        ("E1 a b POLY(0) c 0 1 2", "poly needs 1 to 64 inputs"),
+        (
+            "E1 a b FREQ {V(c)} = (0,0,0)",
+            "a source by FREQ is not known",
+        ),
+        (
+            "E1 a b TABLE {V(c)} = (0,0) (1)",
+            "a table needs pairs of values",
+        ),
+        ("G1 a b LAPLACE {V(c)}", "has no transfer function"),
+        ("W1 a b V9 nix", "model \"nix\" is not there"),
         ("V1 a b SFFM(0 1 2)", "the course sffm is not known"),
         (".options reltol=1", ".options is not read"),
-        (".func f(x) {x*2}", ".func is not read"),
+        (".if (1)", ".if is not read"),
+        (
+            ".func f(x) {x*2}\n.func F(y) {y}",
+            "function F is there twice",
+        ),
+        (".func f(x, X) {x*2}", "function f has two arguments X"),
+        (
+            ".func f(x) {x*2}\nB1 a b V=f(1, 2)",
+            "function f has 1 arguments, not 2",
+        ),
+        (
+            ".func f(x) {g(x)}\n.func g(x) {f(x)}\nB1 a b V=f(1)",
+            "function f calls itself",
+        ),
+        (
+            ".func f(x) {V(x)}\nB1 a b V=f(1+time)",
+            "function f measures at 1.0 + time",
+        ),
         (
             "B1 a b V = I(Vx)",
             "B1 is left out: it needs Vx, which is not there",
@@ -276,7 +445,7 @@ fn random(state: &mut u64) -> usize {
 #[test]
 fn broken_netlists_never_panic_and_what_is_read_is_a_circuit() {
     let source = format!(
-        "{LOAD_SWITCH}.subckt Y a b c\nB1 a b V=V(a)>1 ? {{x}} : I(V1)\nV1 a c PULSE(0 1 2)\nE1 a b c 0 2\nS1 a b c 0 sm\nX1 a b c 0 LOADSW\n.model sm sw(ron=1)\n.param x=1\n.ends\n"
+        "{LOAD_SWITCH}.subckt Y a b c\n.func f(x,y) {{x*y+V(a)}}\nE2 a b POLY(2) a b b c 1 2 {{f(1,2)}}\nG2 a b TABLE {{V(a)}} = (0,0) (1,2)\nE3 a b LAPLACE {{f(1,x)}} {{1/(1+s)}}\nW1 a b V1 cs\n.model cs csw(it=1)\nB1 a b V=V(a)>1 ? {{x}} : I(V1)\nV1 a c PULSE(0 1 2)\nE1 a b c 0 2\nS1 a b c 0 sm\nX1 a b c 0 LOADSW\n.model sm sw(ron=1)\n.param x=1\n.ends\n"
     );
     let mut s = 0x2545_f491_4f6c_dd1d;
     let mut good = 0;
@@ -299,7 +468,7 @@ fn broken_netlists_never_panic_and_what_is_read_is_a_circuit() {
                 }
             }
         }
-        if let Ok(i) = import("a.lib", &|_: &str, _: usize| Ok(text.clone())) {
+        if let Ok(i) = import("a.lib", &|_: &str, _: Bytes<u32>| Ok(text.clone())) {
             good += 1;
             let written = write(&i.library);
             match read(&written) {

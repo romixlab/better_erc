@@ -3,6 +3,7 @@
 //! KiCad's simulation fields decide where a symbol has them, else the class of the part. A symbol whose terminals or
 //! kind stay unclear is a part with its pins, never a guess.
 
+use crate::drawing::Terminals;
 use circuit_model::expr::Syntax;
 use circuit_model::*;
 use erc_analysis::class::classify;
@@ -13,6 +14,8 @@ use std::collections::HashMap;
 /// A device, and what of the symbol it does not hold.
 pub(crate) struct Device {
     pub body: Body,
+    /// The terminal that each pin is, by the pin's number.
+    pub terminals: Terminals,
     pub notes: Vec<String>,
 }
 
@@ -34,10 +37,14 @@ enum Kind {
 /// Gives the node of a net; for a pin that joins nothing, a node of the name given.
 type NodeOf<'a> = &'a mut dyn FnMut(Option<NetId>, &str) -> Ref;
 
+/// The two ends of a device whose ends are alike.
+const ENDS: [(&str, &str); 2] = [("+", "a"), ("-", "b")];
+
 struct Symbol<'a> {
     board: &'a Board,
     id: PartId,
     notes: Vec<String>,
+    terminals: Terminals,
     /// The values of `Sim.Params`, names in lower case.
     values: Vec<(String, Expr)>,
 }
@@ -47,6 +54,7 @@ pub(crate) fn device(board: &Board, id: PartId, node: NodeOf<'_>) -> Device {
         board,
         id,
         notes: Vec::new(),
+        terminals: Terminals::new(),
         values: Vec::new(),
     };
     s.read_values();
@@ -57,6 +65,7 @@ pub(crate) fn device(board: &Board, id: PartId, node: NodeOf<'_>) -> Device {
     let body = body.unwrap_or_else(|| s.part(node));
     Device {
         body,
+        terminals: s.terminals,
         notes: s.notes,
     }
 }
@@ -182,11 +191,16 @@ impl Symbol<'_> {
         })
     }
 
-    /// The node of each terminal in `names`; `None` and a note when the pins do not give each of them.
+    /// The node of each terminal in `names`, which pair KiCad's names for it with the device's field; `None` and a note when the pins do not give each of them.
     ///
     /// `Sim.Pins` says which pin is which terminal, else the pin's own name does. A device with two like ends takes its
     /// pins in the order of their numbers.
-    fn terminals(&mut self, names: &[&str], alike: bool, node: NodeOf<'_>) -> Option<Vec<Ref>> {
+    fn terminals(
+        &mut self,
+        names: &[(&str, &str)],
+        alike: bool,
+        node: NodeOf<'_>,
+    ) -> Option<Vec<Ref>> {
         let board = self.board;
         let part = board.part(self.id);
         let sim: HashMap<String, String> = match self.field("Sim.Pins") {
@@ -197,6 +211,7 @@ impl Symbol<'_> {
                 .collect(),
             None => HashMap::new(),
         };
+        let mut joined: Vec<(String, usize)> = Vec::new();
         let mut found: Vec<Option<(Option<NetId>, String)>> = vec![None; names.len()];
         let mut pins: Vec<_> = part.pins.iter().map(|p| board.pin(*p)).collect();
         pins.sort_by_key(|p| {
@@ -223,7 +238,9 @@ impl Symbol<'_> {
             let at = if by_order {
                 Some(i)
             } else {
-                names.iter().position(|n| n.split('|').any(|n| n == name))
+                names
+                    .iter()
+                    .position(|(n, _)| n.split('|').any(|n| n == name))
             };
             let Some(slot) = at.and_then(|at| found.get_mut(at)) else {
                 self.notes.push(format!(
@@ -232,6 +249,7 @@ impl Symbol<'_> {
                 ));
                 return None;
             };
+            joined.push((pin.number.clone(), at.unwrap_or_default()));
             let here = (pin.net, format!("{}.{}", part.designator, pin.number));
             match slot {
                 Some((net, _)) if *net != pin.net || net.is_none() => {
@@ -247,12 +265,17 @@ impl Symbol<'_> {
         let missing = names
             .iter()
             .zip(&found)
-            .find(|(n, f)| f.is_none() && !n.ends_with('?'));
-        if let Some((name, _)) = missing {
+            .find(|((n, _), f)| f.is_none() && !n.ends_with('?'));
+        if let Some(((name, _), _)) = missing {
             let name = name.split('|').next().unwrap_or(name);
             self.notes
                 .push(format!("no pin is its {name}: it is kept as a part"));
             return None;
+        }
+        for (pin, at) in joined {
+            if let Some((_, field)) = names.get(at) {
+                self.terminals.insert(pin, (*field).to_owned());
+            }
         }
         Some(
             found
@@ -328,7 +351,7 @@ impl Symbol<'_> {
     fn device(&mut self, kind: Kind, node: NodeOf<'_>) -> Option<Body> {
         Some(match kind {
             Kind::Resistor => {
-                let [a, b] = self.terminals(&["+", "-"], true, node)?.try_into().ok()?;
+                let [a, b] = self.terminals(&ENDS, true, node)?.try_into().ok()?;
                 let ohms = self.value("r", Unit::Ohm).map(Into::into);
                 let model = self.model(false);
                 Body::Resistor(Resistor {
@@ -340,7 +363,7 @@ impl Symbol<'_> {
                 })
             }
             Kind::Capacitor => {
-                let [a, b] = self.terminals(&["+", "-"], true, node)?.try_into().ok()?;
+                let [a, b] = self.terminals(&ENDS, true, node)?.try_into().ok()?;
                 let farads = self.value("c", Unit::Farad).map(Into::into);
                 let initial = stated(self.take("ic"));
                 let model = self.model(false);
@@ -354,7 +377,7 @@ impl Symbol<'_> {
                 })
             }
             Kind::Inductor => {
-                let [a, b] = self.terminals(&["+", "-"], true, node)?.try_into().ok()?;
+                let [a, b] = self.terminals(&ENDS, true, node)?.try_into().ok()?;
                 let henries = self.value("l", Unit::Henry).map(Into::into);
                 let initial = stated(self.take("ic"));
                 let model = self.model(false);
@@ -368,7 +391,8 @@ impl Symbol<'_> {
                 })
             }
             Kind::Diode | Kind::Zener => {
-                let [anode, cathode] = self.terminals(&["A", "K"], false, node)?.try_into().ok()?;
+                let names = [("A", "anode"), ("K", "cathode")];
+                let [anode, cathode] = self.terminals(&names, false, node)?.try_into().ok()?;
                 let breakdown = self
                     .values
                     .iter()
@@ -394,10 +418,9 @@ impl Symbol<'_> {
                 }
             }
             Kind::Bjt(polarity) => {
-                let [collector, base, emitter] = self
-                    .terminals(&["C", "B", "E"], false, node)?
-                    .try_into()
-                    .ok()?;
+                let names = [("C", "collector"), ("B", "base"), ("E", "emitter")];
+                let [collector, base, emitter] =
+                    self.terminals(&names, false, node)?.try_into().ok()?;
                 let model = self.model(true);
                 Body::Bjt(Bjt {
                     polarity,
@@ -410,7 +433,12 @@ impl Symbol<'_> {
             }
             Kind::Fet(channel, build) => self.fet(channel, build, node)?,
             Kind::Switch => {
-                let names = ["NO+", "NO-", "CTRL+", "CTRL-"];
+                let names = [
+                    ("NO+", "a"),
+                    ("NO-", "b"),
+                    ("CTRL+", "control_plus"),
+                    ("CTRL-", "control_minus"),
+                ];
                 let [a, b, plus, minus] = self.terminals(&names, false, node)?.try_into().ok()?;
                 let (threshold, hysteresis) = (self.take("vt"), self.take("vh"));
                 let (ohms, off_ohms) = (stated(self.take("ron")), stated(self.take("roff")));
@@ -427,14 +455,17 @@ impl Symbol<'_> {
                     ohms,
                     off_ohms,
                     control,
-                    on: None,
-                    off: None,
-                    passes_up_to: None,
-                    opens_above: None,
+                    ..Switch::blank()
                 })
             }
             Kind::Line => {
-                let nodes = self.terminals(&["1+", "1-", "2+", "2-"], false, node)?;
+                let names = [
+                    ("1+", "near"),
+                    ("1-", "near_return"),
+                    ("2+", "far"),
+                    ("2-", "far_return"),
+                ];
+                let nodes = self.terminals(&names, false, node)?;
                 let [near, near_return, far, far_return] = nodes.try_into().ok()?;
                 let (ohms, delay) = (stated(self.take("z0")), stated(self.take("td")));
                 self.left_over();
@@ -448,7 +479,8 @@ impl Symbol<'_> {
                 })
             }
             Kind::Source(gives) => {
-                let [plus, minus] = self.terminals(&["+", "-"], true, node)?.try_into().ok()?;
+                let names = [("+", "plus"), ("-", "minus")];
+                let [plus, minus] = self.terminals(&names, true, node)?.try_into().ok()?;
                 let wave = self.wave(gives);
                 self.left_over();
                 match gives {
@@ -469,11 +501,13 @@ impl Symbol<'_> {
             || self
                 .field("Sim.Pins")
                 .is_some_and(|t| pairs(t).iter().any(|(_, t)| t.eq_ignore_ascii_case("B")));
-        let names: &[&str] = if has_bulk {
-            &["D", "G", "S", "B"]
-        } else {
-            &["D", "G", "S"]
-        };
+        let all = [
+            ("D", "drain"),
+            ("G", "gate"),
+            ("S", "source"),
+            ("B", "bulk"),
+        ];
+        let names = if has_bulk { &all[..] } else { &all[..3] };
         let mut nodes = self.terminals(names, false, node)?.into_iter();
         let (drain, gate, source, bulk) =
             (nodes.next()?, nodes.next()?, nodes.next()?, nodes.next());
@@ -615,6 +649,7 @@ impl Symbol<'_> {
             let own = own && (pin.name == pin.number || !numbers.contains(&pin.name.as_str()));
             let name = if own { &pin.name } else { &pin.number };
             let to = node(pin.net, &format!("{}.{}", p.designator, pin.number));
+            self.terminals.insert(pin.number.clone(), name.clone());
             if pins.iter().any(|(n, _)| n == name) {
                 self.notes.push(format!("a second pin {name} is left out"));
             } else {
