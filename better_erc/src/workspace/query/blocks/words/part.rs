@@ -1,0 +1,806 @@
+//! What one part does, in a few words: what the analyses and the part data know of it first, then its description. A
+//! part of which nothing is known has no words.
+
+use super::connector;
+use crate::workspace::Circuit;
+use crate::workspace::query::blocks::{At, BlockKind, Boards, HarnessKind};
+use crate::workspace::query::stated;
+use erc_analysis::buses::{InterfaceKind, MemberRole};
+use erc_analysis::i2c::Node;
+use erc_analysis::names::base;
+use erc_analysis::pins::PinUse;
+use erc_analysis::power::is_auto_name;
+use erc_analysis::power_tree::{Converter, ConverterKind};
+use erc_analysis::value::format_si;
+use erc_model::class::{DiodeKind, MemoryKind, RegulatorKind, TransceiverKind, TranslatorClass};
+use erc_model::{NetId, Part, PartClass, PartId, Unit, natural_cmp};
+use std::collections::{BTreeMap, BTreeSet};
+
+/// The interfaces of a part in the order a line names them: those that leave the board first
+const PORTS: [HarnessKind; 17] = [
+    HarnessKind::Interface(InterfaceKind::Can),
+    HarnessKind::Interface(InterfaceKind::Rs485),
+    HarnessKind::Interface(InterfaceKind::Lin),
+    HarnessKind::Interface(InterfaceKind::Usb),
+    HarnessKind::Interface(InterfaceKind::Rmii),
+    HarnessKind::Interface(InterfaceKind::Mdio),
+    HarnessKind::Interface(InterfaceKind::HighSpeed),
+    HarnessKind::Interface(InterfaceKind::Mipi),
+    HarnessKind::Interface(InterfaceKind::Ddr),
+    HarnessKind::Interface(InterfaceKind::Sd),
+    HarnessKind::Interface(InterfaceKind::Qspi),
+    HarnessKind::Interface(InterfaceKind::Spi),
+    HarnessKind::I2c,
+    HarnessKind::Interface(InterfaceKind::Uart),
+    HarnessKind::Interface(InterfaceKind::I2s),
+    HarnessKind::Interface(InterfaceKind::OneWire),
+    HarnessKind::Interface(InterfaceKind::Debug),
+];
+
+const DEBUG: HarnessKind = HarnessKind::Interface(InterfaceKind::Debug);
+
+/// How the part numbers of a controller family begin, in upper case, and what the family is called
+const FAMILIES: &[(&str, &str)] = &[
+    ("STM32", "STM32"),
+    ("GD32", "GD32"),
+    ("CH32", "CH32"),
+    ("ESP32", "ESP32"),
+    ("ESP8266", "ESP8266"),
+    ("NRF51", "nRF51"),
+    ("NRF52", "nRF52"),
+    ("NRF53", "nRF53"),
+    ("NRF54", "nRF54"),
+    ("NRF91", "nRF91"),
+    ("RP2040", "RP2040"),
+    ("RP2350", "RP2350"),
+    ("ATMEGA", "ATmega"),
+    ("ATTINY", "ATtiny"),
+    ("ATSAM", "SAM"),
+    ("MIMXRT", "i.MX RT"),
+    ("MSP430", "MSP430"),
+    ("MSPM0", "MSPM0"),
+    ("LPC", "LPC"),
+    ("DSPIC", "dsPIC"),
+    ("PIC1", "PIC"),
+    ("PIC2", "PIC"),
+    ("PIC3", "PIC"),
+    ("EFM32", "EFM32"),
+    ("EFR32", "EFR32"),
+    ("ICE40", "iCE40"),
+    ("LFE5", "ECP5"),
+];
+
+/// The words by which a description calls a part a sensor
+const SENSORS: &[&str] = &[
+    "sensor",
+    "sensors",
+    "accelerometer",
+    "gyroscope",
+    "magnetometer",
+    "thermometer",
+    "barometer",
+    "imu",
+];
+
+/// What follows `sensor` in the description of a part that only works with one
+const NO_SENSORS: &[&str] = &[
+    "signal",
+    "interface",
+    "conditioner",
+    "hub",
+    "amplifier",
+    "controller",
+];
+
+/// What the words of a sensor's description say it measures
+const MEASURED: &[(&str, &str)] = &[
+    ("temperature", "temperature"),
+    ("thermometer", "temperature"),
+    ("humidity", "humidity"),
+    ("pressure", "pressure"),
+    ("barometer", "pressure"),
+    ("barometric", "pressure"),
+    ("accelerometer", "acceleration"),
+    ("acceleration", "acceleration"),
+    ("imu", "acceleration"),
+    ("gyroscope", "rotation"),
+    ("imu", "rotation"),
+    ("magnetometer", "magnetic field"),
+    ("magnetic", "magnetic field"),
+    ("hall", "magnetic field"),
+    ("light", "light"),
+    ("colour", "colour"),
+    ("color", "colour"),
+    ("proximity", "proximity"),
+    ("distance", "distance"),
+    ("flight", "distance"),
+    ("motion", "motion"),
+    ("gas", "gas"),
+    ("current", "current"),
+];
+
+/// Parts that measure a supply and are not called a sensor
+const MONITORS: &[&str] = &[
+    "power monitor",
+    "current monitor",
+    "current shunt monitor",
+    "current sense amplifier",
+    "current-sense amplifier",
+];
+
+/// `a`, `a and b`, `a, b and c`
+pub(super) fn and_list(items: &[String]) -> String {
+    match items {
+        [] => String::new(),
+        [one] => one.clone(),
+        [rest @ .., last] => format!("{} and {last}", rest.join(", ")),
+    }
+}
+
+/// The text with a capital at its start, unless its first word is written with one further in (`nRF52`)
+pub(super) fn capital(text: &str) -> String {
+    let mut chars = text.chars();
+    let Some(first) = chars.next() else {
+        return String::new();
+    };
+    if chars.clone().next().is_some_and(char::is_uppercase) {
+        return text.to_owned();
+    }
+    first.to_uppercase().chain(chars).collect()
+}
+
+/// What a part is and what is known of it, so that the same parts can be counted
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(super) struct Phrase {
+    /// `buck`
+    pub one: String,
+    /// `buck converters`
+    pub many: String,
+    /// What follows either (` 12 V to 5 V`)
+    pub tail: String,
+    /// Whether it says more than what the class of the part does
+    pub is_told: bool,
+}
+
+impl Phrase {
+    pub fn new(one: impl Into<String>, many: impl Into<String>) -> Phrase {
+        Phrase {
+            one: one.into(),
+            many: many.into(),
+            tail: String::new(),
+            is_told: false,
+        }
+    }
+
+    /// Adds what is known; an empty text is nothing
+    pub fn with(mut self, tail: &str) -> Phrase {
+        self.tail.push_str(tail);
+        self.is_told |= !tail.is_empty();
+        self
+    }
+
+    /// `buck 12 V to 5 V`, `2 buck converters 12 V to 5 V`
+    pub fn counted(&self, count: usize) -> String {
+        match count {
+            1 => format!("{}{}", self.one, self.tail),
+            _ => format!("{count} {}{}", self.many, self.tail),
+        }
+    }
+}
+
+/// A part with all that is known of it
+#[derive(Clone, Copy)]
+pub(super) struct Known<'b, 's> {
+    pub boards: &'b Boards<'s>,
+    pub at: At,
+    pub circuit: &'s Circuit,
+    /// The part in the circuit
+    pub id: PartId,
+    pub class: PartClass,
+}
+
+impl<'b, 's> Known<'b, 's> {
+    /// `None` for a part that the circuit does not have
+    pub fn of(boards: &'b Boards<'s>, at: At) -> Option<Known<'b, 's>> {
+        let circuit = boards.on.get(&at.0)?.circuit;
+        Some(Known {
+            boards,
+            at,
+            circuit,
+            id: circuit.part(at.0, at.1)?,
+            class: boards.class(at),
+        })
+    }
+
+    pub fn part(&self) -> &'s Part {
+        self.boards.board(self.at.0).part(self.at.1)
+    }
+
+    fn description(&self) -> Option<String> {
+        self.part().field("Description").and_then(stated)
+    }
+
+    /// The description up to what it adds to the name of the part (`8-bit DAC` of `8-bit DAC, SPI`), as written
+    fn clause(&self) -> Option<String> {
+        let text = self.description()?;
+        let ends = [",", ";", " with "].iter().filter_map(|end| text.find(end));
+        let clause = text[..ends.min().unwrap_or(text.len())].trim();
+        (!clause.is_empty()).then(|| clause.to_owned())
+    }
+
+    /// The words of the description up to what the part has besides, in lower case
+    fn words(&self) -> Vec<String> {
+        let text = self.description().unwrap_or_default().to_lowercase();
+        let head = text.split(" with ").next().unwrap_or_default();
+        let words = head.split(|c: char| !c.is_alphanumeric());
+        words.filter(|w| !w.is_empty()).map(str::to_owned).collect()
+    }
+
+    /// What kind of block is made around it
+    pub fn kind(&self) -> BlockKind {
+        let analyses = &self.circuit.analyses;
+        match self.class {
+            PartClass::Mcu | PartClass::Soc | PartClass::Fpga => BlockKind::Mcu,
+            PartClass::Regulator { .. } | PartClass::LoadSwitch | PartClass::Battery => {
+                BlockKind::Supply
+            }
+            PartClass::Connector { .. } | PartClass::Mated => BlockKind::Connector,
+            PartClass::Transceiver { .. } | PartClass::Translator { .. } | PartClass::Isolator => {
+                BlockKind::Interface
+            }
+            PartClass::Memory { .. } => BlockKind::Memory,
+            PartClass::Thermistor { .. } => BlockKind::Sensor,
+            PartClass::Fuse { .. }
+            | PartClass::Diode {
+                kind: Some(DiodeKind::Tvs { .. }),
+            } => BlockKind::Protection,
+            _ if analyses.power_tree.of_part(self.id).next().is_some() => BlockKind::Supply,
+            class if class.is_ic() && self.sensor().is_some() => BlockKind::Sensor,
+            class if class.is_ic() && self.protects() => BlockKind::Protection,
+            PartClass::Ic if self.turns_an_interface() => BlockKind::Interface,
+            _ => BlockKind::Other,
+        }
+    }
+
+    /// Whether the description calls the part a protection
+    fn protects(&self) -> bool {
+        let words = self.words();
+        let has = |word: &str| words.iter().any(|w| w == word);
+        has("tvs") || (has("protection") && (has("esd") || has("surge")))
+    }
+
+    /// Whether a part turns one interface into another: a role of the analyses, else its description
+    fn turns_an_interface(&self) -> bool {
+        let interfaces = &self.circuit.analyses.interfaces.interfaces;
+        let mut members = interfaces.iter().flat_map(|i| &i.members);
+        if members.any(|m| m.part == self.id && m.role == MemberRole::Transceiver) {
+            return true;
+        }
+        let clause = self.clause().unwrap_or_default().to_lowercase();
+        let words: BTreeSet<&str> = clause.split(|c: char| !c.is_alphanumeric()).collect();
+        let named = ["usb", "uart", "serial", "spi", "i2c", "ethernet", "pcie"];
+        let named = named.iter().filter(|w| words.contains(*w)).count();
+        words.contains("expander")
+            || (words.contains("hub") && words.contains("usb"))
+            || (named > 1 && (words.contains("bridge") || words.contains("interface")))
+    }
+
+    /// The line of the part's own block
+    pub fn text(&self) -> Option<String> {
+        if self.class.is_connector() || self.class == PartClass::Mated {
+            return connector::Plug::of(self).text(|| self.description());
+        }
+        let phrase = self.phrase();
+        let told = phrase.as_ref().filter(|p| p.is_told);
+        let told = told.map(|p| match self.current() {
+            Some(current) => format!("{}, {current}", capital(&p.counted(1))),
+            None => capital(&p.counted(1)),
+        });
+        let plain = || phrase.as_ref().map(|p| capital(&p.counted(1)));
+        told.or_else(|| self.description()).or_else(plain)
+    }
+
+    /// What the part is, to be counted with the same parts of a sheet; `None` for a passive and for a part of which
+    /// nothing is known
+    pub fn phrase(&self) -> Option<Phrase> {
+        if let Some(converter) = self.converter() {
+            return Some(converter);
+        }
+        let plain = |one: &str, many: &str| Some(Phrase::new(one, many));
+        match self.class {
+            PartClass::Mcu | PartClass::Soc | PartClass::Fpga => Some(self.controller()),
+            PartClass::Connector { .. } | PartClass::Mated => {
+                Some(connector::Plug::of(self).phrase())
+            }
+            PartClass::Memory { kind } => Some(self.memory(kind)),
+            PartClass::Transceiver { kind } => Some(transceiver(kind)),
+            PartClass::Translator { class } => Some(self.translator(class)),
+            PartClass::Isolator => Some(self.isolator()),
+            PartClass::Regulator { .. } => plain("regulator", "regulators"),
+            PartClass::LoadSwitch => plain("load switch", "load switches"),
+            PartClass::Battery => Some(self.battery()),
+            PartClass::Switch { .. } => Some(self.switch()),
+            PartClass::Opamp => plain("op-amp", "op-amps"),
+            PartClass::Comparator => plain("comparator", "comparators"),
+            PartClass::Oscillator => plain("oscillator", "oscillators"),
+            PartClass::Thermistor { .. } => {
+                let name = self.class.describe();
+                Some(Phrase::new(name.clone(), format!("{name}s")))
+            }
+            PartClass::Fuse { .. } => plain("fuse", "fuses"),
+            PartClass::Relay => plain("relay", "relays"),
+            PartClass::SolidStateRelay => plain("solid-state relay", "solid-state relays"),
+            PartClass::Motor => plain("motor", "motors"),
+            PartClass::Solenoid => plain("solenoid", "solenoids"),
+            PartClass::Transformer => plain("transformer", "transformers"),
+            PartClass::Diode {
+                kind: Some(DiodeKind::Tvs { .. }),
+            } => plain("TVS diode", "TVS diodes"),
+            PartClass::Diode {
+                kind: Some(DiodeKind::Led),
+            } => plain("LED", "LEDs"),
+            PartClass::Ic
+            | PartClass::AnalogSwitch
+            | PartClass::Logic { .. }
+            | PartClass::Unknown => self.other(),
+            _ => None,
+        }
+    }
+
+    /// A sensor, else what the description calls the part
+    fn other(&self) -> Option<Phrase> {
+        if self.class.is_ic()
+            && let Some(sensor) = self.sensor()
+        {
+            return Some(sensor);
+        }
+        let clause = self.clause();
+        let clause = clause.map(|c| Phrase::new(c.clone(), format!("x {c}")));
+        clause.or_else(|| {
+            let is_switch = self.class == PartClass::AnalogSwitch;
+            is_switch.then(|| Phrase::new("analog switch", "analog switches"))
+        })
+    }
+
+    /// The interfaces the part is on by their place in [`PORTS`], each with how many there are
+    pub fn ports(&self) -> BTreeMap<usize, usize> {
+        let analyses = &self.circuit.analyses;
+        let is_here = |node: &Node| match node {
+            Node::Device(part)
+            | Node::Connector(part)
+            | Node::TestPoint(part)
+            | Node::Unknown(part)
+            | Node::Translator { part, .. } => *part == self.id,
+            Node::DiscreteTranslator { .. } | Node::Tie { .. } => false,
+        };
+        let buses = analyses.i2c.buses.iter();
+        let buses = buses.filter(|b| b.nodes.iter().any(is_here));
+        let interfaces = analyses.interfaces.interfaces.iter();
+        let interfaces = interfaces.filter(|i| i.members.iter().any(|m| m.part == self.id));
+        let kinds = buses.map(|_| HarnessKind::I2c);
+        let kinds = kinds.chain(interfaces.map(|i| HarnessKind::Interface(i.kind)));
+        let mut out = BTreeMap::new();
+        for place in kinds.filter_map(place) {
+            *out.entry(place).or_default() += 1;
+        }
+        out
+    }
+
+    /// ` on SPI and I2C`, or nothing
+    fn on_buses(&self) -> String {
+        let mut ports = self.ports();
+        ports.retain(|at, _| PORTS[*at] != DEBUG);
+        let names: Vec<String> = ports.keys().map(|at| port_name(*at)).collect();
+        if names.is_empty() {
+            return String::new();
+        }
+        format!(" on {}", and_list(&names))
+    }
+
+    /// `STM32 controller with 2 CAN and USB`
+    fn controller(&self) -> Phrase {
+        let mut ports = self.ports();
+        let has = |ports: &BTreeMap<usize, usize>, kind| {
+            place(HarnessKind::Interface(kind)).is_some_and(|at| ports.contains_key(&at))
+        };
+        // Every controller has a debug port, and a MAC manages its PHY
+        if ports.len() > 1 {
+            ports.retain(|at, _| PORTS[*at] != DEBUG);
+        }
+        if has(&ports, InterfaceKind::Rmii) {
+            ports.retain(|at, _| PORTS[*at] != HarnessKind::Interface(InterfaceKind::Mdio));
+        }
+        let names = ports.iter().map(|(at, count)| match count {
+            1 => port_name(*at),
+            _ => format!("{count} {}", port_name(*at)),
+        });
+        let names: Vec<String> = names.collect();
+        let word = match self.class {
+            PartClass::Soc => "SoC",
+            PartClass::Fpga => "FPGA",
+            _ => "controller",
+        };
+        let name = match self.family() {
+            Some(family) => format!("{family} {word}"),
+            None => word.to_owned(),
+        };
+        let phrase = Phrase::new(name.clone(), format!("{name}s"));
+        if names.is_empty() {
+            return phrase;
+        }
+        phrase.with(&format!(" with {}", and_list(&names)))
+    }
+
+    /// The family a controller's value or symbol names
+    fn family(&self) -> Option<&'static str> {
+        let part = self.part();
+        let symbol = part.lib_id.rsplit(':').next();
+        let names = [part.field("Value"), symbol];
+        names.into_iter().flatten().find_map(|name| {
+            let name = name.to_uppercase();
+            let mut families = FAMILIES.iter();
+            let found = families.find(|(start, _)| name.starts_with(start));
+            found.map(|(_, family)| *family)
+        })
+    }
+
+    /// `128 Mbit flash on QSPI`
+    fn memory(&self, kind: Option<MemoryKind>) -> Phrase {
+        let (one, many) = match kind {
+            Some(MemoryKind::Flash) => ("flash", "flash memories"),
+            Some(MemoryKind::Eeprom) => ("EEPROM", "EEPROMs"),
+            Some(MemoryKind::Sram) => ("SRAM", "SRAMs"),
+            Some(MemoryKind::Dram) => ("DRAM", "DRAMs"),
+            Some(MemoryKind::Fram) => ("FRAM", "FRAMs"),
+            None => ("memory", "memories"),
+        };
+        let size = self.description().as_deref().and_then(memory_size);
+        let mut phrase = match &size {
+            Some(size) => Phrase::new(format!("{size} {one}"), format!("x {size} {one}")),
+            None => Phrase::new(one, many),
+        };
+        phrase.is_told = size.is_some();
+        phrase.with(&self.on_buses())
+    }
+
+    /// `temperature and humidity sensor on I2C`, by what the description says it measures
+    fn sensor(&self) -> Option<Phrase> {
+        let text = self.description()?.to_lowercase();
+        let head = text.split(" with ").next().unwrap_or_default();
+        if let Some(monitor) = MONITORS.iter().find(|m| head.contains(**m)) {
+            return Some(Phrase::new(*monitor, format!("{monitor}s")).with(&self.on_buses()));
+        }
+        let words = self.words();
+        let is_one = |(at, word): (usize, &String)| {
+            let next = words.get(at + 1).map(String::as_str);
+            SENSORS.contains(&word.as_str()) && !next.is_some_and(|n| NO_SENSORS.contains(&n))
+        };
+        if !words.iter().enumerate().any(is_one) {
+            return None;
+        }
+        let mut measured: Vec<String> = Vec::new();
+        for (word, quantity) in MEASURED {
+            let is_new = !measured.iter().any(|m| m == quantity);
+            if is_new && words.iter().any(|w| w == word) {
+                measured.push((*quantity).to_owned());
+            }
+        }
+        let name = match &measured[..] {
+            [] => "sensor".to_owned(),
+            _ => format!("{} sensor", and_list(&measured)),
+        };
+        let mut phrase = Phrase::new(name.clone(), format!("{name}s"));
+        phrase.is_told = !measured.is_empty();
+        Some(phrase.with(&self.on_buses()))
+    }
+
+    /// `I2C level translator between 1.8 V and 3.3 V`
+    fn translator(&self, class: Option<TranslatorClass>) -> Phrase {
+        let (one, many) = match class {
+            Some(TranslatorClass::Buffer) => ("bus buffer", "bus buffers"),
+            _ => ("level translator", "level translators"),
+        };
+        self.on_i2c(one, many).with(&self.between())
+    }
+
+    /// `I2C isolator between +3V3 and +5V_ISO`
+    fn isolator(&self) -> Phrase {
+        self.on_i2c("isolator", "isolators").with(&self.between())
+    }
+
+    fn on_i2c(&self, one: &str, many: &str) -> Phrase {
+        let i2c = place(HarnessKind::I2c);
+        if !i2c.is_some_and(|at| self.ports().contains_key(&at)) {
+            return Phrase::new(one, many);
+        }
+        let mut phrase = Phrase::new(format!("I2C {one}"), format!("I2C {many}"));
+        phrase.is_told = true;
+        phrase
+    }
+
+    /// The supplies of the two sides: their voltages where they differ, else their names
+    fn between(&self) -> String {
+        let analyses = &self.circuit.analyses;
+        let board = self.circuit.on();
+        let view = self.circuit.view();
+        let supplies = analyses
+            .pins
+            .of_part(view, self.id, |u| u == PinUse::Supply);
+        let nets: BTreeSet<NetId> = supplies
+            .filter_map(|p| board.pin(p).net)
+            .filter(|n| !analyses.power.is_ground(*n))
+            .collect();
+        let [one, other] = nets.into_iter().collect::<Vec<_>>()[..] else {
+            return String::new();
+        };
+        let mut sides = [one, other].map(|n| analyses.power_tree.volts(n));
+        sides.sort_by(|x, y| x.unwrap_or_default().total_cmp(&y.unwrap_or_default()));
+        if let [Some(low), Some(high)] = sides
+            && low < high
+        {
+            return format!(" between {} and {}", volts(low), volts(high));
+        }
+        let (Some(one), Some(other)) = (self.name(one), self.name(other)) else {
+            return String::new();
+        };
+        let mut names = [one, other];
+        names.sort_by(|x, y| natural_cmp(x, y));
+        format!(" between {} and {}", names[0], names[1])
+    }
+
+    /// `battery, 3.7 V`
+    fn battery(&self) -> Phrase {
+        let analyses = &self.circuit.analyses;
+        let sources = analyses.power_states.sources.iter();
+        let sources = sources.filter(|s| s.part == self.id);
+        let mut nets = sources.flat_map(|s| &s.nets);
+        let found = nets.find_map(|n| analyses.power_tree.volts(*n));
+        let tail = found.map(|v| format!(", {}", volts(v)));
+        Phrase::new("battery", "batteries").with(&tail.unwrap_or_default())
+    }
+
+    /// `momentary switch on RESET`, where it is on one signal with a name
+    fn switch(&self) -> Phrase {
+        let name = self.class.describe();
+        let power = &self.circuit.analyses.power;
+        let signals = self.nets().into_iter();
+        let signals = signals.filter(|n| !power.is_power_net(*n) && !power.is_ground(*n));
+        let mut names = signals.filter_map(|n| self.name(n));
+        let tail = match (names.next(), names.next()) {
+            (Some(signal), None) => format!(" on {signal}"),
+            _ => String::new(),
+        };
+        Phrase::new(name.clone(), format!("{name}es")).with(&tail)
+    }
+
+    /// The nets of its pins in the circuit
+    pub fn nets(&self) -> BTreeSet<NetId> {
+        let board = self.circuit.on();
+        let pins = board.part(self.id).pins.iter();
+        pins.filter_map(|p| board.pin(*p).net).collect()
+    }
+
+    /// The name a person gave a net, without its sheet
+    fn name(&self, net: NetId) -> Option<String> {
+        let name = &self.circuit.on().net(net).name;
+        (!is_auto_name(name)).then(|| base(name).to_owned())
+    }
+
+    /// The voltage of a rail, else its name
+    pub fn rail(&self, net: NetId) -> Option<String> {
+        let known = self.circuit.analyses.power_tree.volts(net);
+        known.map(volts).or_else(|| self.name(net))
+    }
+
+    pub fn converters(&self) -> impl Iterator<Item = &'s Converter> {
+        self.circuit.analyses.power_tree.of_part(self.id)
+    }
+
+    /// `buck 12 V to 5 V`, `load switch 5 V to +5V_USB`, `buck 12 V to 5 V and 3.3 V`
+    fn converter(&self) -> Option<Phrase> {
+        let mut ways: Vec<(ConverterKind, Option<String>, Vec<String>)> = Vec::new();
+        for converter in self.converters() {
+            let from = self.input(converter);
+            let to = converter.output.and_then(|net| match converter.kind {
+                // Its voltage is that of the input or of the battery: only the name says more
+                ConverterKind::LoadSwitch | ConverterKind::Charger => {
+                    self.name(net).or_else(|| self.rail(net))
+                }
+                _ => self.rail(net),
+            });
+            let same = ways
+                .iter()
+                .position(|w| w.0 == converter.kind && w.1 == from);
+            match same {
+                Some(at) => {
+                    let outputs = &mut ways[at].2;
+                    outputs.extend(to.filter(|t| !outputs.contains(t)));
+                }
+                None => ways.push((converter.kind, from, to.into_iter().collect())),
+            }
+        }
+        let first = ways.first()?.0;
+        let (one, many) = self.converter_name(first);
+        let mut tail = String::new();
+        for (kind, from, outputs) in &ways {
+            if !tail.is_empty() {
+                tail.push_str(", ");
+                tail.push_str(self.converter_name(*kind).0);
+            }
+            let to = and_list(outputs);
+            tail.push_str(&match (from, outputs.is_empty()) {
+                (Some(from), false) => format!(" {from} to {to}"),
+                (Some(from), true) => format!(" from {from}"),
+                (None, false) => format!(" to {to}"),
+                (None, true) => String::new(),
+            });
+        }
+        Some(Phrase::new(one, many).with(&tail))
+    }
+
+    fn converter_name(&self, kind: ConverterKind) -> (&'static str, &'static str) {
+        let is_ldo = matches!(
+            self.class,
+            PartClass::Regulator {
+                kind: Some(RegulatorKind::Ldo)
+            }
+        );
+        match kind {
+            ConverterKind::Linear if is_ldo => ("LDO", "LDOs"),
+            ConverterKind::Linear => ("linear regulator", "linear regulators"),
+            ConverterKind::Buck => ("buck", "buck converters"),
+            ConverterKind::Boost => ("boost", "boost converters"),
+            ConverterKind::BuckBoost => ("buck-boost", "buck-boost converters"),
+            ConverterKind::Switching => ("converter", "converters"),
+            ConverterKind::Charger => ("charger", "chargers"),
+            ConverterKind::LoadSwitch => ("load switch", "load switches"),
+        }
+    }
+
+    /// The input the output current comes from; all of them for a part that takes one of several
+    fn input(&self, converter: &Converter) -> Option<String> {
+        if let Some(net) = converter.power_input {
+            return self.rail(net);
+        }
+        let mut inputs: Vec<String> = Vec::new();
+        for rail in converter.inputs.iter().filter_map(|n| self.rail(*n)) {
+            if !inputs.contains(&rail) {
+                inputs.push(rail);
+            }
+        }
+        (!inputs.is_empty()).then(|| and_list(&inputs))
+    }
+
+    /// The output current the part data rates a converter for. A part with several outputs has one for each, and the
+    /// figure does not say whose it is.
+    fn current(&self) -> Option<String> {
+        let mut converters = self.converters();
+        converters.next()?;
+        if converters.next().is_some() {
+            return None;
+        }
+        let entry = self.circuit.analyses.part_data.entries.get(&self.id)?;
+        let amps = entry.data.figures.get("iout_max")?.max?;
+        Some(format_si(amps, Unit::Ampere))
+    }
+}
+
+fn volts(value: f64) -> String {
+    format_si(value, Unit::Volt)
+}
+
+fn place(kind: HarnessKind) -> Option<usize> {
+    PORTS.iter().position(|p| *p == kind)
+}
+
+/// The name of an interface by its place in [`PORTS`], as it stands in a sentence
+pub(super) fn port_name(place: usize) -> String {
+    match PORTS[place] {
+        HarnessKind::Interface(InterfaceKind::HighSpeed) => "high-speed pairs".to_owned(),
+        kind => kind.name().to_owned(),
+    }
+}
+
+/// Whether the interface at a place of [`PORTS`] is of this kind
+pub(super) fn is_port(place: usize, kind: InterfaceKind) -> bool {
+    PORTS[place] == HarnessKind::Interface(kind)
+}
+
+fn transceiver(kind: Option<TransceiverKind>) -> Phrase {
+    let mut phrase = match kind {
+        Some(TransceiverKind::EthPhy) => Phrase::new("Ethernet PHY", "Ethernet PHYs"),
+        _ => {
+            let name = PartClass::Transceiver { kind }.describe();
+            Phrase::new(name.clone(), format!("{name}s"))
+        }
+    };
+    phrase.is_told = kind.is_some();
+    phrase
+}
+
+/// The first size a text states: `128 Mbit` of `128Mb serial flash` and of `128M-bit`, `16 KB` of `16KB FRAM`. A rate
+/// (`50 Mbit/s`) is none.
+fn memory_size(text: &str) -> Option<String> {
+    let chars: Vec<char> = text.chars().collect();
+    let mut at = 0;
+    while at < chars.len() {
+        let is_start = chars[at].is_ascii_digit() && (at == 0 || !chars[at - 1].is_alphanumeric());
+        if !is_start {
+            at += 1;
+            continue;
+        }
+        let digits = |c: &&char| c.is_ascii_digit() || **c == '.';
+        let end = at + chars[at..].iter().take_while(digits).count();
+        if let Some(unit) = size_unit(&chars[end..]) {
+            let number: String = chars[at..end].iter().collect();
+            return Some(format!("{number} {unit}"));
+        }
+        at = end;
+    }
+    None
+}
+
+/// `Mbit` or `KB` at the start of what follows a number
+fn size_unit(rest: &[char]) -> Option<String> {
+    let skip = |rest: &[char]| usize::from(rest.first().is_some_and(|c| matches!(c, ' ' | '-')));
+    let rest = &rest[skip(rest)..];
+    let (prefix, rest) = rest.split_first()?;
+    if !matches!(prefix, 'k' | 'K' | 'M' | 'G') {
+        return None;
+    }
+    let rest = &rest[skip(rest)..];
+    let word: String = rest.iter().take_while(|c| c.is_alphanumeric()).collect();
+    let is_rate = rest.get(word.chars().count()) == Some(&'/');
+    let is_bits = match word.as_str() {
+        "b" | "bit" | "bits" | "Bit" | "Bits" => true,
+        "B" | "byte" | "bytes" | "Byte" | "Bytes" => false,
+        _ => return None,
+    };
+    if is_rate {
+        return None;
+    }
+    let prefix = prefix.to_ascii_uppercase();
+    Some(match (is_bits, prefix) {
+        (true, 'K') => "kbit".to_owned(),
+        (true, prefix) => format!("{prefix}bit"),
+        (false, prefix) => format!("{prefix}B"),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_size_is_read_as_it_is_stated() {
+        for (text, size) in [
+            ("128Mb serial flash memory, SPI", Some("128 Mbit")),
+            ("Serial NOR flash, 128M-bit, SOIC-8", Some("128 Mbit")),
+            ("2-Mbit EEPROM", Some("2 Mbit")),
+            ("I2C EEPROM, 256 Kbit", Some("256 kbit")),
+            ("FRAM, 16KB", Some("16 KB")),
+            ("SPI flash, 104 MHz, 8 MB", Some("8 MB")),
+            ("SRAM at 50 Mbit/s", None),
+            ("I2C serial EEPROM 24LC256", None),
+            ("Flash, 3.3 V", None),
+        ] {
+            assert_eq!(memory_size(text).as_deref(), size, "{text}");
+        }
+    }
+
+    #[test]
+    fn a_line_starts_with_a_capital() {
+        assert_eq!(capital("buck 12 V to 5 V"), "Buck 12 V to 5 V");
+        assert_eq!(capital("nRF52 controller"), "nRF52 controller");
+        assert_eq!(capital("2 LDOs"), "2 LDOs");
+        assert_eq!(capital(""), "");
+    }
+
+    #[test]
+    fn parts_are_counted_with_what_is_known_of_them() {
+        let buck = Phrase::new("buck", "buck converters").with(" 12 V to 5 V");
+        assert_eq!(buck.counted(1), "buck 12 V to 5 V");
+        assert_eq!(buck.counted(2), "2 buck converters 12 V to 5 V");
+        assert!(buck.is_told && !Phrase::new("LED", "LEDs").with("").is_told);
+    }
+}
