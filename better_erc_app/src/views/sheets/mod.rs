@@ -5,6 +5,7 @@
 //! | The tree of the sheets, and which one shows | `panel.rs`, `query.rs`, `tree_marks.rs` |
 //! | A sheet as a display list | `scene.rs`, `picture/` with `shapes.rs`, `words.rs`, `inks.rs` |
 //! | KiCad's colours or the app's (VIEW-59) | `colours.rs` |
+//! | What is under the pointer, in short (VIEW-60) | `facts.rs`, `card.rs` |
 //! | Pan, zoom, fit, and what is drawn in a frame | `canvas.rs` |
 //! | What changed since an older revision (VIEW-56) | `changes/` |
 //! | What lies over the sheet | `layers/`, a file each; `marks.rs` places the findings |
@@ -12,10 +13,12 @@
 //! | Selections made elsewhere, links, tooltips, operations | `reveal.rs`, `follow.rs`, `tooltip.rs`, `editing.rs` |
 
 mod canvas;
+mod card;
 mod changes;
 mod colours;
 mod editing;
 mod events;
+mod facts;
 mod follow;
 mod hit;
 mod inks;
