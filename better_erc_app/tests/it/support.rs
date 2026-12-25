@@ -4,7 +4,7 @@ use better_erc::OpenOptions;
 use better_erc::kicad::settings::ChosenTheme;
 use better_erc::workspace::WorkspaceOptions;
 use better_erc_app::agent::AgentOptions;
-use better_erc_app::session::{AnswerOptions, LibraryCommand, SessionOptions};
+use better_erc_app::session::{AnswerOptions, LibraryCommand, SessionOptions, SheetTheme};
 use better_erc_app::views::NetsView;
 use better_erc_app::{AppOptions, BetterErcApp, shell_options};
 use egui::{Context, FontFamily, FontId, Galley, Shape};
@@ -122,7 +122,7 @@ pub fn options(paths: Vec<PathBuf>, layout: fn() -> Layout) -> AppOptions {
                 ..WorkspaceOptions::default()
             },
             open: OpenOptions::default(),
-            sheet_theme: ChosenTheme::default(),
+            sheet_theme: SheetTheme::Fixed(ChosenTheme::default()),
             answers: AnswerOptions::default(),
             // Neither the login shell nor the folders of this PC
             agent: AgentOptions {

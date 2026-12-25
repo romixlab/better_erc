@@ -55,6 +55,8 @@ pub(super) struct Inks {
     pub(super) wire: Color32,
     pub(super) bus: Color32,
     pub(super) junction: Color32,
+    /// A junction on a bus
+    pub(super) bus_junction: Color32,
     pub(super) no_connect: Color32,
 
     /// The outline of a sheet symbol, and its ground
@@ -137,6 +139,7 @@ impl Inks {
             wire,
             bus: blue,
             junction: wire,
+            bus_junction: blue,
             no_connect: c.text_muted,
             sheet: blue,
             sheet_fill: c.surface_raised,
@@ -194,6 +197,7 @@ impl Inks {
             wire: of(ThemeKey::Wire),
             bus: of(ThemeKey::Bus),
             junction: of(ThemeKey::Junction),
+            bus_junction: of(ThemeKey::BusJunction),
             no_connect: of(ThemeKey::NoConnect),
             sheet: of(ThemeKey::Sheet),
             sheet_fill: of(ThemeKey::SheetBackground),
@@ -270,7 +274,8 @@ impl Inks {
         }
     }
 
-    /// The colour of a ground that a file fills with its own
+    /// The colour of a ground that a file fills with its own. It stays when the theme overrides the colours of items,
+    /// as in what `kicad-cli` 10 draws.
     pub(super) fn fill(&self, own: Colour) -> Color32 {
         match self.file_colours {
             FileColours::Legible { is_dark: true } => of_file(own).gamma_multiply(FILL_ON_DARK),

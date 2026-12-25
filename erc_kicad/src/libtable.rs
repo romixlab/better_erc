@@ -15,12 +15,12 @@
 
 use crate::sexpr;
 use erc_model::{ImportNote, LocalFootprint, SymbolDef};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fmt;
 use std::path::{Path, PathBuf};
 
 /// The KiCad versions whose configuration and stock libraries are looked for, newest first
-const VERSIONS: [u32; 5] = [10, 9, 8, 7, 6];
+pub(crate) const VERSIONS: [u32; 5] = [10, 9, 8, 7, 6];
 
 /// Symbol or footprint libraries: which table file they are listed in
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -223,6 +223,16 @@ impl KicadVars {
             .ok()
             .or_else(|| self.set.get(name).cloned())
             .or_else(|| self.stock.get(name).cloned())
+    }
+
+    /// Every variable there is a value for: those of KiCad's settings, the stock libraries', and the environment's
+    /// whose name starts with `KICAD`. The rest of the environment is not KiCad's and stays out.
+    pub fn known(&self) -> BTreeMap<String, String> {
+        let of_env = std::env::vars_os().filter_map(|(k, _)| k.into_string().ok());
+        let names = of_env.filter(|k| k.starts_with("KICAD"));
+        let names = names.chain(self.stock.keys().chain(self.set.keys()).cloned());
+        let known = names.filter_map(|name| Some((name.clone(), self.exact(&name)?)));
+        known.collect()
     }
 
     /// `uri` with its variables replaced, `None` when one is not set

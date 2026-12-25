@@ -38,9 +38,9 @@ impl SheetColours {
     }
 
     /// Why the colours are not the ones that were asked for, a whole line
-    pub(super) fn problem(self, session: &Session) -> Option<&str> {
+    pub(super) fn problem(self, session: &Session) -> Option<String> {
         match self {
-            SheetColours::Kicad => session.sheet_theme().problem.as_deref(),
+            SheetColours::Kicad => session.sheet_theme().problem.clone(),
             SheetColours::App => None,
         }
     }
@@ -52,9 +52,11 @@ pub(super) fn settings(s: &mut SettingsUi<'_>, ctx: &Context) {
     s.category("sheet-colours", "Sheet colours", about, |s| {
         let setting = Setting::new(SETTING, "Sheet colours")
             .description(
-                "KiCad's are those of the theme chosen in its schematic editor, read when better_erc starts.",
+                "KiCad's are those of the theme chosen in its schematic editor, and follow it.",
             )
-            .keywords(&["theme", "colour", "color", "kicad", "dark", "light", "paper"])
+            .keywords(&[
+                "theme", "colour", "color", "kicad", "dark", "light", "paper",
+            ])
             .default_text("KiCad's theme");
         let was = SheetColours::of(ctx);
         let mut chosen = was;

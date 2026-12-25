@@ -59,7 +59,8 @@ impl PageFacts {
     /// Those of a sheet; `None` for one without a drawing
     pub(super) fn of(b: &Board, id: SheetId) -> Option<PageFacts> {
         let geometry = &b.geometry.as_ref()?.sheets[drawing_of(b, id)?];
-        let page = page_of(b, id, geometry);
+        // The date is the title block's own: today's only shows in a template
+        let page = page_of(b, id, geometry, "");
         Some(PageFacts {
             number: page.number,
             count: page.count,
