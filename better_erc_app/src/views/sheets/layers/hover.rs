@@ -1,6 +1,6 @@
 //! What the pointer is on, in any view.
 
-use super::{Look, Overlay, Showing, lit_box, lit_line};
+use super::{Look, Overlay, Showing, lit_box, lit_lines};
 use crate::views::sheets::scene::SheetScene;
 use better_erc::analysis::scene::ItemKind;
 use better_erc::model::geometry::Rect;
@@ -15,6 +15,9 @@ pub(super) struct Hover;
 
 /// The width of the outline, pixels: thinner than that of the selection
 const PX: f64 = 1.5;
+
+/// How much thicker the line around the one clicked is than around the rest of its net, pixels
+const ITSELF: f64 = 2.0;
 
 /// A thin line and no wash: weaker than the selection
 fn look(scene: &SheetScene) -> Look {
@@ -43,19 +46,22 @@ impl Overlay for Hover {
 /// - A part is lit at its body: a box around each of its texts would hide them. Without a body it is lit at the room of
 ///   its pins, and at its texts.
 /// - A pin is lit with its name and its number in one box.
+/// - A field that is itself one of `refs` is lit too, and in a wash the segment or the label of a net that is one has a
+///   thicker line than the rest of the net.
 pub(super) fn outlines(refs: &BTreeSet<ItemRef>, scene: &SheetScene, look: Look) -> Vec<Item> {
     if refs.is_empty() {
         return Vec::new();
     }
     let drawing = &scene.drawing;
     let items = drawing.items().iter();
-    let meant: Vec<&SheetItem> = items
-        .filter(|i| i.items.iter().any(|r| refs.contains(r)))
-        .collect();
+    let meant: Vec<&SheetItem> = items.filter(|i| i.is_one_of(refs)).collect();
     let shapes = meant.iter().filter(|i| !is_text_of_symbol(i.kind));
     let with_shape: BTreeSet<&ItemRef> = shapes.flat_map(|i| i.items.iter()).collect();
+    let is_itself = |i: &SheetItem| i.drawn.as_ref().is_some_and(|d| refs.contains(&d.item));
     let is_lit = |i: &&SheetItem| {
-        !is_text_of_symbol(i.kind) || !i.items.iter().any(|r| with_shape.contains(r))
+        is_itself(i)
+            || !is_text_of_symbol(i.kind)
+            || !i.items.iter().any(|r| with_shape.contains(r))
     };
     let of_room = |r: &&Room| {
         let items = &drawing.items()[r.field].items;
@@ -64,9 +70,17 @@ pub(super) fn outlines(refs: &BTreeSet<ItemRef>, scene: &SheetScene, look: Look)
     let rooms = drawing.rooms().iter().filter(of_room);
     let mut out: Vec<Item> = rooms.flat_map(|r| lit_box(r.rect, look)).collect();
     for item in meant.iter().copied().filter(is_lit) {
+        let look = match is_itself(item) && !item.items.is_empty() && look.wash > 0.0 {
+            true => Look {
+                px: look.px + ITSELF,
+                ..look
+            },
+            false => look,
+        };
         out.extend(match (item.kind, item.line) {
             (ItemKind::Pin, _) => lit_box(with_texts(item, &meant), look),
-            (_, Some(line)) => lit_line(line, look),
+            (_, Some(line)) => lit_lines(&[line], look),
+            (_, None) if !item.outline.is_empty() => lit_lines(&item.outline, look),
             (_, None) => lit_box(item.rect, look),
         });
     }

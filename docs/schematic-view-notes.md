@@ -37,7 +37,8 @@ Vello draws the texts as glyphs of the app's font, fitted to the box measured fo
 - A symbol without shapes has no body. The box around its pins and their texts stands for it, when it has two pins or more.
 - A wire or a pin takes a click before the part it lies on only within 0.3 mm of its line. Within 4 points it takes one where nothing
   else is. Where a wire lies on a pin, the pin comes first.
-- A bus and its labels have no net, so a click there selects nothing.
+- A bus and its labels have no net, so a click there selects only the segment or the label.
+- An unfilled graphic takes a click on its lines, a filled one in its whole box.
+- A junction and a no-connect flag are known by their place. After a move they are other items.
 - A double click is one click for what lies under: only a slower second click goes on to the next item.
-- A click on a net's label selects the net. The label has no selection of its own.
 - The tree of the sheets does not fold, which makes it long for a design with many sheets.

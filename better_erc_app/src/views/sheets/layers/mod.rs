@@ -21,7 +21,7 @@ use better_erc::workspace::query::SheetItem;
 use better_erc::workspace::{ItemRef, Scope};
 use egui::{Color32, Painter};
 use paint_canvas::Sight;
-use paint_list::kurbo::{Rect, Shape};
+use paint_list::kurbo::{BezPath, Rect, Shape};
 use paint_list::{Color, Item, Layer, Stroke};
 use std::sync::Arc;
 
@@ -142,14 +142,18 @@ fn lit_box(rect: better_erc::model::geometry::Rect, look: Look) -> Vec<Item> {
     out
 }
 
-/// A line lit in a look, with the wash on both sides of it
-fn lit_line(line: better_erc::model::geometry::Segment, look: Look) -> Vec<Item> {
+/// Lines lit in a look, with the wash on both sides of them
+fn lit_lines(lines: &[better_erc::model::geometry::Segment], look: Look) -> Vec<Item> {
     let (width, px) = WASH;
     let wide = Stroke {
         px_min: 2.0 * px,
         ..Stroke::new(2.0 * width)
     };
-    let path = super::shapes::polyline(&[line.a, line.b]);
+    let mut path = BezPath::new();
+    for line in lines {
+        path.move_to(super::shapes::point(line.a));
+        path.line_to(super::shapes::point(line.b));
+    }
     let mut out = washed(look, |ink| Item::stroke(path.clone(), wide, ink));
     let thin = Stroke {
         px_min: look.px,

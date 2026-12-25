@@ -1,10 +1,11 @@
 //! What a sheet's drawing stands for: each drawn thing with its box and the part, pin, net or sheet behind it.
 
 use super::Selected;
+use super::outline;
 use super::sheets::parts_on;
-use crate::workspace::ItemRef;
+use crate::workspace::{DrawnAt, DrawnKind, Item as Named, ItemRef};
 use erc_analysis::scene::{Item, ItemKind, PinRef, Scene, Tie};
-use erc_model::geometry::{DrawnSheet, Rect, Segment, SheetGeometry};
+use erc_model::geometry::{DrawnField, DrawnSheet, Rect, Segment, SheetGeometry};
 use erc_model::{Board, BoardId, NetId, PartId, PinId, Pt, SheetId, Subject};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
@@ -18,34 +19,77 @@ pub struct SheetItem {
     pub rect: Rect,
     /// The line of a wire, a bus or a pin's stub, which is touched along it and not in its whole box
     pub line: Option<Segment>,
-    /// What it stands for, and what a click selects: a net with all its members, every pin of a stacked one; empty
-    /// for a text and for a wire with no net
+    /// The lines of a graphic that is not filled, which is touched along them
+    pub outline: Vec<Segment>,
+    /// What it stands for: a net with all its members, every pin of a stacked one; empty for a text and for a wire with
+    /// no net
     pub items: Arc<[ItemRef]>,
+    /// The thing itself, for all but a body, a pin with its texts, and a sheet symbol, which `items` says in full
+    pub drawn: Option<DrawnItem>,
     /// The net it is on, with all its members; the same as `items` for a wire and a label
     pub net: Arc<[ItemRef]>,
     /// The symbol it belongs to, a place in the geometry's symbols
     pub symbol: Option<usize>,
     /// Which pin of its symbol it is, for a pin and its texts
     pub pin: Option<usize>,
+    /// The sheet symbol it is, or is a field of, a place in the geometry's sheets
+    pub child: Option<usize>,
     /// The name of the symbol's field (`Reference`, `Value`), for a field of a part
     pub field: Option<String>,
     /// The UUID of the file's item: of the symbol for its body, fields and pins, of the sheet symbol for its pins
     pub uuid: String,
 }
 
+/// A drawn thing with a name of its own
+#[derive(Clone, Debug, PartialEq)]
+pub struct DrawnItem {
+    /// An [`Item::Drawn`](crate::workspace::Item::Drawn)
+    pub item: ItemRef,
+    /// Where it is in the sheet's geometry
+    pub at: DrawnAt,
+}
+
 impl SheetItem {
+    /// What a click selects: what it stands for, and the thing itself
+    pub fn selects(&self) -> Arc<[ItemRef]> {
+        match &self.drawn {
+            None => Arc::clone(&self.items),
+            Some(own) => self.items.iter().chain([&own.item]).cloned().collect(),
+        }
+    }
+
+    /// Whether a click on it selects something
+    pub fn is_selectable(&self) -> bool {
+        !self.items.is_empty() || self.drawn.is_some()
+    }
+
+    /// Whether one of `items` is what it stands for or the thing itself
+    pub fn is_one_of(&self, items: &BTreeSet<ItemRef>) -> bool {
+        let own = self.drawn.iter().map(|d| &d.item);
+        self.items.iter().chain(own).any(|i| items.contains(i))
+    }
+
+    fn lines(&self) -> impl Iterator<Item = &Segment> {
+        self.line.iter().chain(&self.outline)
+    }
+
+    fn has_lines(&self) -> bool {
+        self.line.is_some() || !self.outline.is_empty()
+    }
+
     /// Whether it is no further than `reach` nanometres from a point
     pub fn touches(&self, at: Pt, reach: i64) -> bool {
-        match self.line {
-            Some(line) => line.distance_to(at) <= reach as f64,
-            None => self.rect.grown(reach).contains(at),
+        match self.has_lines() {
+            true => self.lines().any(|l| l.distance_to(at) <= reach as f64),
+            false => self.rect.grown(reach).contains(at),
         }
     }
 
     /// How far it is from a point, nanometres: 0 in its box, for a line the distance to it
     fn distance_to(&self, at: Pt) -> f64 {
-        if let Some(line) = self.line {
-            return line.distance_to(at);
+        if self.has_lines() {
+            let distances = self.lines().map(|l| l.distance_to(at));
+            return distances.fold(f64::INFINITY, f64::min);
         }
         let r = self.rect;
         let x = (r.min.x - at.x).max(at.x - r.max.x).max(0);
@@ -55,17 +99,20 @@ impl SheetItem {
 
     /// Whether a point is on it, and not only near it. A line counts as [`ON_LINE`] wide, at most `reach`.
     fn is_at(&self, at: Pt, reach: i64) -> bool {
-        match self.line {
-            Some(_) => self.touches(at, reach.min(ON_LINE)),
-            None => self.rect.contains(at),
+        match self.has_lines() {
+            true => self.touches(at, reach.min(ON_LINE)),
+            false => self.rect.contains(at),
         }
     }
 
-    /// The area it takes a click in, in square nanometres: none for a line, also for a slanting one
+    /// The area it takes a click in, in square nanometres: none for a line, also for a slanting one,
+    /// and less for a junction
     fn target_area(&self) -> i128 {
-        match self.line {
-            Some(_) => 0,
-            None => self.size(),
+        match (self.kind, self.line) {
+            // On the wires it joins, which its net is too
+            (ItemKind::Junction, _) => -1,
+            (_, Some(_)) => 0,
+            _ => self.size(),
         }
     }
 
@@ -79,6 +126,15 @@ impl SheetItem {
 /// it must not grow with the distance the sheet is seen from.
 const ON_LINE: i64 = 300_000;
 
+/// What one click takes
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Pick {
+    /// An item, a place in [`SheetDrawing::items`](super::SheetDrawing::items)
+    Item(usize),
+    /// The part that this item, a field, belongs to, without the field: in the room of a symbol without a body
+    PartOf(usize),
+}
+
 /// Which of `candidates` a click at a point takes, the first click first.
 ///
 /// 1. What the point is on, the smallest first and the rooms of symbols without a body last. Several drawn things that stand for the same are one.
@@ -88,7 +144,7 @@ pub(super) fn pile(
     (items, rooms): (&[SheetItem], &[Room]),
     candidates: impl IntoIterator<Item = usize>,
     (at, reach): (Pt, i64),
-) -> Vec<usize> {
+) -> Vec<Pick> {
     let touched = candidates.into_iter();
     let mut touched: Vec<usize> = touched.filter(|i| items[*i].touches(at, reach)).collect();
     // Where a wire lies on a pin, the pin is first
@@ -102,24 +158,32 @@ pub(super) fn pile(
         by_size.then(by_distance).then(by_kind).then(a.cmp(b))
     });
     let there = touched.iter().copied();
-    let there = there.filter(|i| !items[*i].items.is_empty() && items[*i].is_at(at, reach));
-    let in_rooms = rooms.iter().filter(|r| r.rect.contains(at));
+    let there = there.filter(|i| items[*i].is_selectable() && items[*i].is_at(at, reach));
+    // The wires that meet at a point are one net, and the texts of a pin stand for the same as its line
+    let is_same = |a: &SheetItem, b: &SheetItem| {
+        let kind = |i: &SheetItem| i.drawn.as_ref().map(|d| d.at.kind());
+        let is_once = matches!(kind(a), None | Some(DrawnKind::Wire));
+        is_once && kind(a) == kind(b) && !a.items.is_empty() && a.items == b.items
+    };
     let mut on: Vec<usize> = Vec::new();
-    for i in there.chain(in_rooms.map(|r| r.field)) {
-        if on.iter().all(|o| items[*o].items != items[i].items) {
+    for i in there {
+        if !on.iter().any(|o| is_same(&items[*o], &items[i])) {
             on.push(i);
         }
     }
+    let in_rooms = rooms.iter().filter(|r| r.rect.contains(at));
+    let in_rooms = in_rooms.map(|r| Pick::PartOf(r.field));
+    let on: Vec<Pick> = on.into_iter().map(Pick::Item).chain(in_rooms).collect();
     if !on.is_empty() {
         return on;
     }
-    let stands_for_nothing = |i: usize| items[i].items.is_empty();
+    let stands_for_nothing = |i: usize| !items[i].is_selectable();
     // The first of those equally far is the smallest
     let nearest = touched.into_iter().min_by(|a, b| {
         let by_use = stands_for_nothing(*a).cmp(&stands_for_nothing(*b));
         by_use.then(far(*a).total_cmp(&far(*b)))
     });
-    nearest.into_iter().collect()
+    nearest.map(Pick::Item).into_iter().collect()
 }
 
 /// The room a symbol without a body takes: around its pins with their texts, which are all that shows of it
@@ -198,6 +262,7 @@ pub(super) fn of(
     let nets: Vec<Net> = scene.ties.iter().map(|t| place.net_of(t)).collect();
     let mut wires = geometry.wires.iter();
     let mut buses = geometry.buses.iter();
+    let mut drawn = in_scene_order(geometry);
     let mut items: Vec<SheetItem> = Vec::with_capacity(scene.items.len());
     for item in &scene.items {
         let line = match item.kind {
@@ -207,10 +272,61 @@ pub(super) fn of(
             _ => None,
         };
         let net = item.tie.map(|t| &nets[t]);
-        items.push(place.item(item, line, net));
+        let mut out = place.item(item, line, net);
+        out.drawn = at_of(item, geometry, &mut drawn).and_then(|at| place.drawn(at));
+        items.push(out);
     }
+    items.extend(place.beside_scene(&scene, &nets));
     items.sort_by_key(SheetItem::size);
     items
+}
+
+/// The places of the things that come in the scene in the order of the geometry, by kind
+struct InOrder {
+    wires: std::ops::Range<usize>,
+    buses: std::ops::Range<usize>,
+    labels: std::ops::Range<usize>,
+    texts: std::ops::Range<usize>,
+    boxes: std::ops::Range<usize>,
+}
+
+fn in_scene_order(g: &SheetGeometry) -> InOrder {
+    InOrder {
+        wires: 0..g.wires.len(),
+        buses: 0..g.buses.len(),
+        labels: 0..g.labels.len(),
+        texts: 0..g.texts.len(),
+        boxes: 0..g.text_boxes.len(),
+    }
+}
+
+/// Where an item of the scene is in the geometry, when it has a name of its own
+fn at_of(item: &Item, g: &SheetGeometry, next: &mut InOrder) -> Option<DrawnAt> {
+    let shown = |f: &DrawnField| Some(&f.name) == item.field.as_ref() && !f.hidden;
+    match item.kind {
+        ItemKind::Wire => next.wires.next().map(DrawnAt::Wire),
+        ItemKind::Bus => next.buses.next().map(DrawnAt::Bus),
+        ItemKind::Label => next.labels.next().map(DrawnAt::Label),
+        ItemKind::Text => next.texts.next().map(DrawnAt::Text),
+        ItemKind::TextBox => next.boxes.next().map(DrawnAt::TextBox),
+        ItemKind::Power => item.owner.map(DrawnAt::Power),
+        ItemKind::Field => {
+            let symbol = item.owner?;
+            let field = g.symbols[symbol].fields.iter().position(shown)?;
+            Some(DrawnAt::Field { symbol, field })
+        }
+        ItemKind::SheetPin => {
+            let (sheet, pin) = item.owner.zip(item.pin)?;
+            Some(DrawnAt::SheetPin { sheet, pin })
+        }
+        ItemKind::SheetField => {
+            let sheet = item.owner?;
+            let is_it = |f: &DrawnField| !f.hidden && f.text.bbox == item.rect;
+            let field = g.sheets[sheet].fields.iter().position(is_it)?;
+            Some(DrawnAt::SheetField { sheet, field })
+        }
+        _ => None,
+    }
 }
 
 /// The net at each label, power symbol and sheet pin of a sheet
@@ -236,7 +352,109 @@ struct Place<'a> {
     none: Arc<[ItemRef]>,
 }
 
+/// How far the dot of a junction and the cross of a no-connect flag reach from their middle, nanometres
+const JUNCTION: i64 = 457_200;
+const NO_CONNECT: i64 = 609_600;
+
 impl Place<'_> {
+    /// A drawn thing of this sheet by its name
+    fn drawn(&self, at: DrawnAt) -> Option<DrawnItem> {
+        let sheet = Subject::Sheet(self.board, self.sheet);
+        let of = self.selected.snapshot.item(sheet)?;
+        let Named::Sheet(sheet) = of.item else {
+            return None;
+        };
+        let drawn = at.name(self.geometry);
+        let item = Named::Drawn { sheet, drawn };
+        Some(DrawnItem {
+            item: ItemRef { item, ..of },
+            at,
+        })
+    }
+
+    /// What is drawn beside the scene's items: that is what lies in nobody's way, and the cells of a table
+    fn beside_scene(&self, scene: &Scene<'_>, nets: &[Net]) -> Vec<SheetItem> {
+        let g = self.geometry;
+        let around = |at: Pt, reach| Rect::of(at, at).grown(reach);
+        let plain = |kind, at, name: &str, rect| SheetItem {
+            kind,
+            name: name.to_owned(),
+            rect,
+            line: None,
+            outline: Vec::new(),
+            items: self.none.clone(),
+            drawn: self.drawn(at),
+            net: self.none.clone(),
+            symbol: None,
+            pin: None,
+            child: None,
+            field: None,
+            uuid: String::new(),
+        };
+        let mut out = Vec::new();
+        for (i, entry) in g.bus_entries.iter().enumerate() {
+            out.push(SheetItem {
+                line: Some(entry.segment()),
+                uuid: entry.uuid.clone(),
+                ..plain(
+                    ItemKind::Bus,
+                    DrawnAt::BusEntry(i),
+                    "bus entry",
+                    entry.bbox(),
+                )
+            });
+        }
+        for (i, at) in g.junctions.iter().enumerate() {
+            let is_on = |t: &Tie| t.wires.iter().any(|w| g.wires[*w].segment().contains(*at));
+            let net = scene.ties.iter().position(is_on).map(|t| &nets[t]);
+            let members = net.map_or(&self.none, |n| &n.members);
+            let name = net.and_then(|n| n.name.as_deref()).unwrap_or("junction");
+            let rect = around(*at, JUNCTION);
+            out.push(SheetItem {
+                items: members.clone(),
+                net: members.clone(),
+                ..plain(ItemKind::Junction, DrawnAt::Junction(i), name, rect)
+            });
+        }
+        for (i, at) in g.no_connects.iter().enumerate() {
+            let (kind, at) = (ItemKind::NoConnect, (DrawnAt::NoConnect(i), *at));
+            out.push(plain(
+                kind,
+                at.0,
+                "no-connect flag",
+                around(at.1, NO_CONNECT),
+            ));
+        }
+        for (table, t) in g.tables.iter().enumerate() {
+            for (cell, c) in t.cells.iter().enumerate() {
+                let at = DrawnAt::Cell { table, cell };
+                out.push(SheetItem {
+                    uuid: c.uuid.clone(),
+                    ..plain(ItemKind::Table, at, "table cell", c.rect)
+                });
+            }
+        }
+        for (i, graphic) in g.graphics.iter().enumerate() {
+            let outline = match graphic.fill {
+                Some(_) => Vec::new(),
+                None => outline::of(graphic),
+            };
+            out.push(SheetItem {
+                outline,
+                uuid: graphic.uuid.clone(),
+                ..plain(
+                    ItemKind::Graphic,
+                    DrawnAt::Graphic(i),
+                    &graphic.kind,
+                    graphic.bbox,
+                )
+            });
+        }
+        let title = outline::title_block(g);
+        out.push(plain(ItemKind::Title, DrawnAt::Title, "title block", title));
+        out
+    }
+
     fn design_board(&self) -> &Board {
         self.selected.snapshot.design.board(self.board)
     }
@@ -314,10 +532,13 @@ impl Place<'_> {
             name: item.name.clone(),
             rect: item.rect,
             line,
+            outline: Vec::new(),
             items: self.none.clone(),
+            drawn: None,
             net: of_net.clone(),
             symbol: None,
             pin: None,
+            child: None,
             field: item.field.clone(),
             uuid: item.uuid.clone(),
         };
@@ -348,13 +569,14 @@ impl Place<'_> {
                 }
             }
             ItemKind::Sheet | ItemKind::SheetField => {
+                out.child = item.owner;
                 let symbol = item.owner.map(|s| &self.geometry.sheets[s]);
                 if let Some(child) = symbol.and_then(|s| self.child(s)) {
                     out.items = self.refs([Subject::Sheet(self.board, child)]);
                     out.name = b.sheet(child).name.clone();
                 }
             }
-            ItemKind::Text | ItemKind::TextBox | ItemKind::Table | ItemKind::Bus => {}
+            _ => {}
         }
         out
     }

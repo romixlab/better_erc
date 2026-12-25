@@ -169,6 +169,22 @@ fn an_agent_reads_the_design_and_steers_the_app() {
     let selection = server.call("selection", json!({})).unwrap();
     assert_eq!(selection["items"], json!([part]));
 
+    // A drawn thing is no item of the design, and is selected as one; one that is not there is refused
+    let (board, _) = part.split_once('/').unwrap();
+    let title = format!("{board}/drawn:/:title:");
+    let answer = server.call("select", json!({ "items": [title] })).unwrap();
+    assert_eq!(answer["selected"], json!([title]));
+    let selection = server.call("selection", json!({})).unwrap();
+    assert_eq!(selection["items"], json!([title]));
+    let gone = format!("{board}/drawn:/:wire:gone");
+    let refused = server.call("select", json!({ "items": [gone] }));
+    assert!(
+        refused
+            .unwrap_err()
+            .contains("no open project has the item")
+    );
+    server.call("select", json!({ "items": [part] })).unwrap();
+
     server
         .call("set_scope", json!({ "boards": "all" }))
         .unwrap();

@@ -15,6 +15,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - Sheets page: a drag with Shift selects in a frame, another click at a place selects what lies under (VIEW-13).
 - With the inspector closed, the bottom bar names the selection and opens the inspector with a click (VIEW-13).
+- Sheets page: everything drawn can be selected, also texts, tables and graphics; the inspector says what it is (VIEW-13).
+- A wire or label selected with a click selects its net and keeps which one it was (VIEW-13).
 
 ### Changed
 

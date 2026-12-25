@@ -86,19 +86,26 @@ fn actions() -> [Action; 4] {
 /// What is selected, as a button that opens the hidden inspector. The bar has its height with or without it, so what is
 /// under the pointer stays there. `None` while nothing is selected.
 fn selection_item(focus: &Focus) -> Option<Item> {
-    let first = focus.selection.first()?;
-    let is_net = |i: &ItemRef| matches!(i.item, workspace::Item::Net(_));
-    let what = match (&first.item, focus.selection.len()) {
+    // The segment or the field that was clicked is in the selection too, beside its net or its part
+    let is_drawn = |i: &&ItemRef| matches!(i.item, workspace::Item::Drawn { .. });
+    let own = focus.selection.iter().filter(|i| !is_drawn(i));
+    let mut items: Vec<&ItemRef> = own.collect();
+    if items.is_empty() {
+        items = focus.selection.iter().collect();
+    }
+    let is_net = |i: &&ItemRef| matches!(i.item, workspace::Item::Net(_));
+    let what = match (&items.first()?.item, items.len()) {
         (workspace::Item::Part(part), 1) => part.name.clone(),
         (workspace::Item::Pin { part, pin }, 1) => format!("{}.{}", part.name, pin.name),
         // A net over several boards is one item for each
-        (workspace::Item::Net(net), _) if focus.selection.iter().all(is_net) => {
-            let names = focus.selection.iter().map(|i| &i.item);
+        (workspace::Item::Net(net), _) if items.iter().all(is_net) => {
+            let names = items.iter().map(|i| &i.item);
             match names.collect::<BTreeSet<_>>().len() {
                 1 => format!("Net {}", net.name),
                 n => format!("{n} nets"),
             }
         }
+        (workspace::Item::Drawn { drawn, .. }, 1) => format!("1 {}", drawn.kind.title()),
         (_, 1) => "1 item".into(),
         (_, n) => format!("{n} items"),
     };

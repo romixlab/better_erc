@@ -7,7 +7,7 @@ use better_erc::analysis::scene::ItemKind;
 use better_erc::edit::{Hit, HitTest, Taking, Target};
 use better_erc::model::geometry::{Rect, Segment};
 use better_erc::model::layout::Pt;
-use better_erc::workspace::query::SheetItem;
+use better_erc::workspace::query::{Pick, SheetItem};
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
@@ -45,9 +45,13 @@ impl SheetHits<'_> {
 
     /// Whether a frame takes an item, by its line or its box
     fn takes((frame, taking): (Rect, Taking), item: &SheetItem) -> bool {
+        let is_crossed = |line: &Segment| crosses(*line, frame);
         match (taking, item.line) {
             (Taking::Whole, _) => frame.contains(item.rect.min) && frame.contains(item.rect.max),
-            (Taking::Touched, Some(line)) => crosses(line, frame),
+            (Taking::Touched, Some(line)) => is_crossed(&line),
+            (Taking::Touched, None) if !item.outline.is_empty() => {
+                item.outline.iter().any(is_crossed)
+            }
             // The index gave only what touches the frame
             (Taking::Touched, None) => true,
         }
@@ -87,7 +91,16 @@ impl HitTest for SheetHits<'_> {
     fn pile(&self, at: Pt, reach: i64) -> Vec<Hit> {
         let near = self.scene.index.near(point(at), reach as f64);
         let pile = self.scene.drawing.pile(near, at, reach).into_iter();
-        let items = pile.map(|i| Hit::from(&self.scene.drawing.items()[i]));
+        let items = self.scene.drawing.items();
+        let items = pile.map(|pick| match pick {
+            Pick::Item(i) => Hit::from(&items[i]),
+            Pick::PartOf(field) => Hit {
+                target: Target::Part,
+                items: Arc::clone(&items[field].items),
+                field: None,
+                ..Hit::from(&items[field])
+            },
+        });
         self.finding(at).into_iter().chain(items).collect()
     }
 
@@ -96,7 +109,7 @@ impl HitTest for SheetHits<'_> {
         let near = self.scene.index.touching(boxed(frame)).into_iter();
         let near = near.map(|i| &drawing.items()[i]);
         let mut taken: Vec<&SheetItem> = near
-            .filter(|i| !i.items.is_empty() && Self::takes((frame, taking), i))
+            .filter(|i| i.is_selectable() && Self::takes((frame, taking), i))
             .collect();
         // A text beside a symbol that is not whole in the frame does not stand for it, unless texts are all it has
         let items = drawing.items().iter();
@@ -104,10 +117,15 @@ impl HitTest for SheetHits<'_> {
             .filter(|i| matches!(i.kind, ItemKind::Body | ItemKind::Sheet))
             .map(|i| i.uuid.as_str())
             .collect();
+        // Nor does it add to one that is taken
+        let shapes = taken
+            .iter()
+            .filter(|i| matches!(i.kind, ItemKind::Body | ItemKind::Sheet));
+        let shapes: BTreeSet<&str> = shapes.map(|i| i.uuid.as_str()).collect();
         let is_beside = |i: &SheetItem| {
             matches!(i.kind, ItemKind::Field | ItemKind::SheetField)
-                && taking == Taking::Whole
                 && with_shape.contains(i.uuid.as_str())
+                && (taking == Taking::Whole || shapes.contains(i.uuid.as_str()))
         };
         taken.retain(|i| !is_beside(i));
         let is_symbol = |i: &&SheetItem| {

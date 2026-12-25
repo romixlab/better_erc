@@ -16,13 +16,22 @@ pub(super) fn show(response: &Response, again: Option<&Again>) {
 
 fn text(again: &Again) -> String {
     let what = match again.hit.target {
-        Target::Part | Target::Field => "part",
+        Target::Part | Target::Field if again.hit.field.is_none() => "part",
+        Target::Part | Target::Field => {
+            let field = again.hit.field.as_deref().unwrap_or_default();
+            return format!(
+                "{} selects the field {field} of {}",
+                click(again),
+                again.hit.name
+            );
+        }
         Target::Pin => "pin",
         Target::Net => "net",
         Target::Sheet => "sheet",
         // The text of a finding is too long to be its name
         Target::Finding => return format!("{} selects what the finding is about", click(again)),
-        Target::Drawing => "item",
+        // Its name says what it is
+        Target::Drawing => return format!("{} selects the {}", click(again), again.hit.name),
     };
     format!("{} selects the {what} {}", click(again), again.hit.name)
 }

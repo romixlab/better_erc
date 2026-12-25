@@ -18,10 +18,12 @@
 //! What berc cannot tell is `None` or [`Supply::Unknown`], never a zero, an empty text or off.
 
 mod calc;
+mod drawn;
 mod findings;
 mod i2c;
 mod links;
 mod nets;
+mod outline;
 mod parts;
 mod power;
 mod sheet_items;
@@ -30,6 +32,7 @@ mod states;
 mod supply;
 
 pub use calc::CalcItem;
+pub use drawn::DrawnDetail;
 pub use findings::{
     BlockMember, FindingBlock, FindingFilter, FindingGroup, FindingRow, GroupBy, Waived, arrange,
 };
@@ -38,7 +41,7 @@ pub use links::{LinkEnd, LinkOrientation, LinkPin, LinkRow, LinkTable};
 pub use nets::{NetDetail, NetPin, NetRow};
 pub use parts::{FindingCounts, PartDetail, PartPin, PartRow};
 pub use power::{ConverterRow, FeedControl, FeedRow, PowerGraph, PowerSourceRow, RailRow};
-pub use sheet_items::{Room, SheetItem};
+pub use sheet_items::{DrawnItem, Pick, Room, SheetItem};
 pub use sheets::{SheetDrawing, SheetRow, SheetTree};
 pub use supply::{Supply, SwitchOff};
 

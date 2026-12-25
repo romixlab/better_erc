@@ -3,9 +3,10 @@
 //! A sheet file placed twice is one drawing and two sheets, each with its own references. A [`SheetDrawing`] is one
 //! of them: the drawing of the file, shared and not copied, and beside it what differs from place to place.
 
-use super::sheet_items::{self, Room, SheetItem};
+use super::sheet_items::{self, Pick, Room, SheetItem};
 use super::{Named, Selected, Selection};
 use crate::workspace::{ItemRef, Snapshot};
+use erc_analysis::scene::ItemKind;
 use erc_model::geometry::{DrawnField, DrawnSymbol, SheetGeometry};
 use erc_model::{
     Board, BoardId, Design, PartId, PinId, Pt, SheetId, Subject, UnitPlacement, natural_cmp,
@@ -82,11 +83,12 @@ impl Selection {
         SheetDrawing::of(selected, (board, sheet))
     }
 
-    /// The sheets that show one of `items`, each once: those of a part's units, of a net's pins and labels, and a
-    /// sheet itself
+    /// The sheets that show one of `items`, each once: those of a part's units, of a net's pins and labels, a
+    /// sheet itself, and the one a drawn thing is on
     pub fn sheets_showing(&self, items: &[ItemRef]) -> Vec<ItemRef> {
         let mut out: Vec<ItemRef> = Vec::new();
-        for (selected, subject) in items.iter().filter_map(|i| self.find(i)) {
+        let found = |i| self.find(i).or_else(|| self.sheet_of_drawn(i));
+        for (selected, subject) in items.iter().filter_map(found) {
             let board = subject.board();
             let sheets = sheets_of(selected.snapshot.design.board(board), subject);
             let sheets = sheets.into_iter().map(|s| Subject::Sheet(board, s));
@@ -236,6 +238,14 @@ pub(super) fn parts_on(b: &Board, sheet: SheetId) -> BTreeMap<&str, PartId> {
     placed.collect()
 }
 
+/// Whether a kind is none that the checks place their findings at
+fn is_beside_scene(kind: ItemKind) -> bool {
+    matches!(
+        kind,
+        ItemKind::Junction | ItemKind::NoConnect | ItemKind::Graphic | ItemKind::Title
+    )
+}
+
 impl SheetDrawing {
     fn of(selected: &Selected, (board, sheet): (BoardId, SheetId)) -> Option<SheetDrawing> {
         let design = selected.snapshot.design.clone();
@@ -285,7 +295,7 @@ impl SheetDrawing {
         &self.items
     }
 
-    /// The item at a point: the smallest of `candidates`, places in [`SheetDrawing::items`], no further away than
+    /// The item of the circuit or the text at a point: the smallest of `candidates`, places in [`SheetDrawing::items`], no further away than
     /// `reach` nanometres
     pub fn hit(
         &self,
@@ -295,11 +305,12 @@ impl SheetDrawing {
     ) -> Option<usize> {
         let touched = candidates
             .into_iter()
+            .filter(|i| !is_beside_scene(self.items[*i].kind))
             .filter(|i| self.items[*i].touches(at, reach));
         touched.min()
     }
 
-    /// What a click at a point takes, places in [`SheetDrawing::items`]: the first click the first of them, each further
+    /// What a click at a point takes: the first click the first of them, each further
     /// click the next. What the point is on comes before what is only near, which is the nearest of `candidates` no
     /// further away than `reach` nanometres. [`SheetDrawing::hit`] is the smallest there, without regard to that.
     pub fn pile(
@@ -307,7 +318,7 @@ impl SheetDrawing {
         candidates: impl IntoIterator<Item = usize>,
         at: Pt,
         reach: i64,
-    ) -> Vec<usize> {
+    ) -> Vec<Pick> {
         sheet_items::pile((&self.items, &self.rooms), candidates, (at, reach))
     }
 

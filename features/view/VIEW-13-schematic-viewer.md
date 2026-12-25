@@ -7,6 +7,8 @@ code:
   - better_erc_app/src/views/sheets/mod.rs
   - better_erc/src/workspace/query/sheets.rs
   - better_erc/src/workspace/query/sheet_items.rs
+  - better_erc/src/workspace/drawn.rs
+  - better_erc/src/workspace/query/drawn.rs
 related:
   - VIEW-14
   - VIEW-53
@@ -22,6 +24,9 @@ test of a net's pin common to all units of a part on two sheets.
 - A click selects the smallest item the pointer is on: a part, a pin, a net or a sheet. Where it is on none, it takes the nearest within 4
   points. The name and the number of a pin select the pin, the texts of a part select the part. With Ctrl or Shift a click adds to the
   selection.
+- Everything drawn can be selected: also a bus, a junction, a no-connect flag, a text, a table cell, a graphic and the title block. A click on
+  a wire or a label selects the net and keeps which segment or label it was; one on a field selects the part and keeps the field. The
+  inspector says what it is, its text, its net and its sheet.
 - Another click at the same place selects the next item that lies there, and the tooltip says which. The mark of a finding comes first.
 - A drag with Shift draws a frame. To the right it selects the items that are whole in it, to the left also those it touches. With Ctrl
   it adds to the selection. A drag without Shift moves the sheet. Escape clears the selection.

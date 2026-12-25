@@ -375,7 +375,7 @@ mod tests {
         assert_eq!(used.tool.preview().taking, Taking::Touched);
         // The first Escape is for the frame
         let escape = Event::Key(Key::Escape, Modifiers::default());
-        assert_eq!(used.after(escape.clone()), [PART, PIN]);
+        assert_eq!(used.after(escape), [PART, PIN]);
         assert_eq!(used.tool.preview().frame, None);
         assert_eq!(used.after(escape), Vec::<String>::new());
     }

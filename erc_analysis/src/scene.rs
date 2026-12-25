@@ -30,6 +30,13 @@ pub enum ItemKind {
     SheetField,
     Wire,
     Bus,
+    /// The dot of a junction. This and the kinds below are none of [`Scene::items`]: what a sheet is clicked on has them.
+    Junction,
+    NoConnect,
+    /// A line or a shape that means nothing electrical
+    Graphic,
+    /// The title block
+    Title,
 }
 
 impl ItemKind {

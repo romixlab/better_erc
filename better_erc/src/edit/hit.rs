@@ -34,7 +34,14 @@ impl From<ItemKind> for Target {
             ItemKind::Pin | ItemKind::PinName | ItemKind::PinNumber => Target::Pin,
             ItemKind::Wire | ItemKind::Label | ItemKind::Power | ItemKind::SheetPin => Target::Net,
             ItemKind::Sheet | ItemKind::SheetField => Target::Sheet,
-            ItemKind::Text | ItemKind::TextBox | ItemKind::Table | ItemKind::Bus => Target::Drawing,
+            ItemKind::Junction => Target::Net,
+            ItemKind::Text
+            | ItemKind::TextBox
+            | ItemKind::Table
+            | ItemKind::Bus
+            | ItemKind::NoConnect
+            | ItemKind::Graphic
+            | ItemKind::Title => Target::Drawing,
         }
     }
 }
@@ -59,7 +66,7 @@ impl From<&SheetItem> for Hit {
         Hit {
             target: item.kind.into(),
             name: item.name.clone(),
-            items: Arc::clone(&item.items),
+            items: item.selects(),
             id: (!item.uuid.is_empty()).then(|| ItemId(item.uuid.clone())),
             field: item.field.clone(),
             rect: item.rect,

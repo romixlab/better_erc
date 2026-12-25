@@ -328,12 +328,24 @@ impl Snapshot {
         })
     }
 
-    /// The item of [`Snapshot::design`] that `item` names; `None` when it is of another project or gone
+    /// The item of [`Snapshot::design`] that `item` names; `None` when it is of another project or gone, and for a
+    /// drawn thing, which [`Snapshot::sheet_of_drawn`] and [`Selection::drawn`](super::Selection::drawn) find
     pub fn resolve(&self, item: &ItemRef) -> Option<Subject> {
         if item.project != self.project {
             return None;
         }
         self.names.subject(&self.design, &item.board, &item.item)
+    }
+
+    /// The sheet that a drawn thing is on, also when it is not on it any more; `None` for another item
+    pub fn sheet_of_drawn(&self, item: &ItemRef) -> Option<Subject> {
+        let Item::Drawn { sheet, .. } = &item.item else {
+            return None;
+        };
+        self.resolve(&ItemRef {
+            item: Item::Sheet(sheet.clone()),
+            ..item.clone()
+        })
     }
 
     /// The board that `item` is on

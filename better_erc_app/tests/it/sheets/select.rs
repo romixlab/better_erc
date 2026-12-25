@@ -95,10 +95,10 @@ fn a_click_seen_from_far_selects_what_the_pointer_is_on() {
     assert!(sight.world_per_point() > 640_000.0, "not seen from far");
     let mut missed: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let items = drawing.items().iter();
-    for item in items.filter(|i| kinds.contains(&i.kind) && !i.items.is_empty()) {
+    for item in items.filter(|i| kinds.contains(&i.kind) && i.is_selectable()) {
         let (a, b) = (item.rect.min, item.rect.max);
         let middle = Point::new((a.x + b.x) as f64 / 2.0, (a.y + b.y) as f64 / 2.0);
-        let want: Vec<String> = item.items.iter().map(ToString::to_string).collect();
+        let want: Vec<String> = item.selects().iter().map(ToString::to_string).collect();
         // The mark of a finding can lie there: then it is the second click
         let mut clicks = 0;
         while clicks == 0 || (clicks < 2 && selected(&h) != want) {

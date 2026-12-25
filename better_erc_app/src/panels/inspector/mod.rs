@@ -1,6 +1,7 @@
 //! The right panel: what is selected, with its pins, nets and findings, and what each value comes from.
 
 mod board;
+mod drawn;
 mod net;
 mod part;
 mod parts;
@@ -70,6 +71,10 @@ fn one(ui: &mut Ui, focus: &Focus, detail: &Detail, out: &mut Vec<Request>) {
             part::show_pin(ui, focus, pin, part, volts.as_ref(), out);
         }
         What::Board(board) => board::show(ui, board),
+        What::Drawn(own) => {
+            drawn::show(ui, focus, own, out);
+            return;
+        }
         What::Other(name) => parts::title(ui, name, "item", ""),
         What::Gone(name) => {
             parts::title(ui, name, "item", "");
@@ -77,6 +82,7 @@ fn one(ui: &mut Ui, focus: &Focus, detail: &Detail, out: &mut Vec<Request>) {
             return;
         }
     }
+    drawn::clicked(ui, focus, &detail.drawn, out);
     parts::gap(ui);
     item_findings::show(ui, focus, &detail.findings, out);
     if let What::Part(_, more) = &detail.what {

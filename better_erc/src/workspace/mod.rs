@@ -31,6 +31,7 @@
 //! ```
 
 mod cache;
+mod drawn;
 mod event;
 mod inputs;
 mod item;
@@ -45,6 +46,7 @@ mod switches;
 #[cfg(not(target_arch = "wasm32"))]
 mod watch;
 
+pub use drawn::{Drawn, DrawnAt, DrawnKey, DrawnKind};
 pub use event::{Event, Events, Stage};
 pub use inputs::{Hash as FileHash, hash as file_hash};
 pub use item::{Item, ItemRef, ItemRefError, Nth};

@@ -139,7 +139,7 @@ impl Names {
             .map(BoardId::from_index)
     }
 
-    /// The item of these names; `None` when `design` has none
+    /// The item of these names; `None` when `design` has none, and for a drawn thing
     pub(super) fn subject(&self, design: &Design, board: &Nth, item: &Item) -> Option<Subject> {
         let id = self.board(board)?;
         let b = design.boards.get(id.index())?;
@@ -164,6 +164,7 @@ impl Names {
                 let key = (footprint.clone(), pad.name.clone());
                 Subject::Pad(id, names.pads.find(&key, pad).map(PadId::from_index)?)
             }
+            Item::Drawn { .. } => return None,
         })
     }
 }
