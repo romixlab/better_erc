@@ -14,6 +14,7 @@ pub mod id;
 pub mod kinds;
 pub mod limits;
 pub mod meaning;
+mod number;
 pub mod text;
 pub mod value;
 

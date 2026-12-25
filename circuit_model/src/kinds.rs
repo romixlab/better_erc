@@ -73,28 +73,26 @@ macro_rules! for_each_kind {
 }
 
 /// The type of a field by its tag in [`for_each_kind`].
-#[macro_export]
-#[doc(hidden)]
 macro_rules! field_type {
-    (node) => { $crate::Ref };
-    (opt_node) => { Option<$crate::Ref> };
-    (opt_device) => { Option<$crate::Ref> };
-    (nodes) => { Vec<$crate::Ref> };
-    (devices) => { Vec<$crate::Ref> };
-    (quantity($u:ident)) => { Option<$crate::Quantity<$u>> };
-    (condition) => { Option<$crate::Condition> };
-    (word($t:ident)) => { $crate::$t };
-    (opt_word($t:ident)) => { Option<$crate::$t> };
+    (node) => { Ref };
+    (opt_node) => { Option<Ref> };
+    (opt_device) => { Option<Ref> };
+    (nodes) => { Vec<Ref> };
+    (devices) => { Vec<Ref> };
+    (quantity($u:ident)) => { Option<Quantity<$u>> };
+    (condition) => { Option<Condition> };
+    (word($t:ident)) => { $t };
+    (opt_word($t:ident)) => { Option<$t> };
     (flag) => { bool };
     (text) => { String };
-    (joins) => { Vec<(String, $crate::Ref)> };
-    (values) => { Vec<(String, $crate::Expr)> };
-    (model) => { Option<$crate::Model> };
-    (wave) => { $crate::Wave };
-    (off) => { Option<$crate::Off> };
-    (control) => { Option<$crate::Control> };
-    (opens_above) => { Option<$crate::OpensAbove> };
-    (expr) => { $crate::Expr };
+    (joins) => { Vec<(String, Ref)> };
+    (values) => { Vec<(String, Expr)> };
+    (model) => { Option<Model> };
+    (wave) => { Wave };
+    (off) => { Option<Off> };
+    (control) => { Option<Control> };
+    (opens_above) => { Option<OpensAbove> };
+    (expr) => { Expr };
     (points) => { Vec<[i64; 2]> };
 }
 

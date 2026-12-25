@@ -10,6 +10,14 @@ include.workspace = true
 publish = false
 
 [dependencies]
-exact_units = { version = "0.2.0", git = "https://github.com/romixlab/exact_units", default-features = false, features = ["electrical", "time", "dimensionless"] }
+exact_units = { version = "0.2.0", git = "https://github.com/romixlab/exact_units", default-features = false, features = [
+  "electrical",
+  "time",
+  "dimensionless",
+  "information",
+] }
 # The text form: keeps the order of the tables and their comments
-toml_edit = { version = "0.25", default-features = false, features = ["parse", "display"] }
+toml_edit = { version = "0.25", default-features = false, features = [
+  "parse",
+  "display",
+] }

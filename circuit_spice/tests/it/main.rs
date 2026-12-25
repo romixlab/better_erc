@@ -2,10 +2,13 @@ use circuit_model::meaning::differences;
 use circuit_model::text::{read, write};
 use circuit_model::*;
 use circuit_spice::{Error, Imported, import};
+use exact_units::Bytes;
 
 const LOAD_SWITCH: &str = include_str!("../data/loadswitch.lib");
 
-fn files<'a>(of: &'a [(&'a str, &'a str)]) -> impl Fn(&str, usize) -> Result<Vec<u8>, String> + 'a {
+fn files<'a>(
+    of: &'a [(&'a str, &'a str)],
+) -> impl Fn(&str, Bytes<u32>) -> Result<Vec<u8>, String> + 'a {
     move |path, _| {
         let found = of.iter().find(|(p, _)| *p == path);
         found
@@ -299,7 +302,7 @@ fn broken_netlists_never_panic_and_what_is_read_is_a_circuit() {
                 }
             }
         }
-        if let Ok(i) = import("a.lib", &|_: &str, _: usize| Ok(text.clone())) {
+        if let Ok(i) = import("a.lib", &|_: &str, _: Bytes<u32>| Ok(text.clone())) {
             good += 1;
             let written = write(&i.library);
             match read(&written) {

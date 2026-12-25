@@ -1,9 +1,10 @@
 //! `berc circuit`: schematics of any source as one representation, shown as text and written to a file.
 
-use super::error;
+use super::{error, remark};
 use better_erc::model::{Files, ReadError};
 use circuit_model::{Library, text};
 use clap::{Subcommand, ValueHint};
+use exact_units::Bytes;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -15,8 +16,8 @@ file and line.\n\nExit codes: 0 done, 1 done, but the circuit file is damaged an
 or write error.\n\nExamples:\n  berc circuit show models/loadswitch.lib\n  \
 berc circuit convert loadswitch.kicad_sch loadswitch.circuit\n  berc circuit show loadswitch.circuit --edit 0";
 
-/// The largest file read, in bytes
-const FILE_BYTES_MAX: usize = 1 << 30;
+/// The largest file read
+const FILE_MAX: Bytes<u32> = Bytes::new(1 << 30);
 
 #[derive(Subcommand)]
 pub(super) enum CircuitCommand {
@@ -144,75 +145,84 @@ fn write(to: &Path, bytes: &[u8]) -> std::io::Result<()> {
 }
 
 fn tell(read: &Read) {
-    let yellow = anstyle::AnsiColor::Yellow.on_default().bold();
-    for l in &read.losses {
-        anstream::eprintln!("berc: {yellow}lost:{yellow:#} {l}");
-    }
-    for n in &read.notes {
-        anstream::eprintln!("berc: {yellow}note:{yellow:#} {n}");
-    }
+    read.losses.iter().for_each(|l| remark("lost", l));
+    read.notes.iter().for_each(|n| remark("note", n));
 }
 
 fn bytes_of(path: &Path) -> Result<Vec<u8>, String> {
     let folder = Folder::new(path, None)?;
     folder
-        .read_at_most(&folder.main, FILE_BYTES_MAX)
+        .read_at_most(&folder.main, FILE_MAX.get() as usize)
         .map_err(|e| format!("can't read {}: {e}", path.display()))
 }
 
 fn read(source: &SourceArgs, edit: Option<i64>) -> Result<Read, String> {
-    let shown = source.file.display();
+    let shown = source.file.display().to_string();
     let folder = Folder::new(&source.file, source.folder.as_deref())?;
     let main = folder.main.as_str();
     let bytes = folder
-        .read_at_most(main, FILE_BYTES_MAX)
+        .read_at_most(main, FILE_MAX.get() as usize)
         .map_err(|e| format!("can't read {shown}: {e}"))?;
-    let fail = |e: &dyn std::fmt::Display| format!("{shown}: {e}");
     let is_kicad =
         bytes.trim_ascii_start().starts_with(b"(kicad_sch") || main.ends_with(".kicad_pro");
-    let is_tape = circuit_tape::is_tape(&bytes);
-    if edit.is_some() && !is_tape {
-        return Err(format!("{shown}: --edit is for a circuit file"));
-    }
-    if is_tape {
-        let opened = match edit {
-            Some(n) => circuit_tape::open_at(&bytes, n),
-            None => circuit_tape::open(&bytes),
-        };
-        let o = opened.map_err(|e| fail(&e))?;
-        Ok(Read {
-            library: o.library,
-            notes: o.notes,
-            losses: o.losses,
-        })
+    let read = if circuit_tape::is_tape(&bytes) {
+        return read_tape(&bytes, edit).map_err(|e| format!("{shown}: {e}"));
+    } else if edit.is_some() {
+        Err("--edit is for a circuit file".to_owned())
     } else if is_kicad {
-        let i = circuit_kicad::import(&folder, main).map_err(|e| fail(&e))?;
-        Ok(Read {
-            library: i.library,
-            notes: i.notes.iter().map(ToString::to_string).collect(),
-            losses: Vec::new(),
-        })
+        read_kicad(&folder)
     } else if main.ends_with(".toml") {
-        let text = String::from_utf8(bytes).map_err(|e| fail(&e))?;
-        let r = text::read(&text).map_err(|e| fail(&e))?;
-        Ok(Read {
-            library: r.library,
-            notes: r.notes.iter().map(|n| format!("{shown}: {n}")).collect(),
-            losses: Vec::new(),
-        })
+        read_text(bytes, &shown)
     } else {
-        let files = |path: &str, bytes_max: usize| {
-            folder
-                .read_at_most(path, bytes_max)
-                .map_err(|e| e.to_string())
-        };
-        let i = circuit_spice::import(main, &files).map_err(|e| e.to_string())?;
-        Ok(Read {
-            library: i.library,
-            notes: i.notes.iter().map(ToString::to_string).collect(),
-            losses: Vec::new(),
-        })
-    }
+        // Its errors name the file and the line
+        return read_spice(&folder);
+    };
+    read.map_err(|e| format!("{shown}: {e}"))
+}
+
+fn read_tape(bytes: &[u8], edit: Option<i64>) -> Result<Read, circuit_tape::Error> {
+    let o = match edit {
+        Some(n) => circuit_tape::open_at(bytes, n),
+        None => circuit_tape::open(bytes),
+    }?;
+    Ok(Read {
+        library: o.library,
+        notes: o.notes,
+        losses: o.losses,
+    })
+}
+
+fn read_kicad(folder: &Folder) -> Result<Read, String> {
+    let i = circuit_kicad::import(folder, &folder.main).map_err(|e| e.to_string())?;
+    Ok(Read {
+        library: i.library,
+        notes: i.notes.iter().map(ToString::to_string).collect(),
+        losses: Vec::new(),
+    })
+}
+
+fn read_text(bytes: Vec<u8>, shown: &str) -> Result<Read, String> {
+    let text = String::from_utf8(bytes).map_err(|e| e.to_string())?;
+    let r = text::read(&text).map_err(|e| e.to_string())?;
+    Ok(Read {
+        library: r.library,
+        notes: r.notes.iter().map(|n| format!("{shown}: {n}")).collect(),
+        losses: Vec::new(),
+    })
+}
+
+fn read_spice(folder: &Folder) -> Result<Read, String> {
+    let files = |path: &str, size_max: Bytes<u32>| {
+        folder
+            .read_at_most(path, size_max.get() as usize)
+            .map_err(|e| e.to_string())
+    };
+    let i = circuit_spice::import(&folder.main, &files).map_err(|e| e.to_string())?;
+    Ok(Read {
+        library: i.library,
+        notes: i.notes.iter().map(ToString::to_string).collect(),
+        losses: Vec::new(),
+    })
 }
 
 /// The files of a folder and below it: a path that leaves it, also through a link, is not there
@@ -243,7 +253,7 @@ impl Folder {
 
 impl Files for Folder {
     fn read(&self, path: &str) -> Option<Vec<u8>> {
-        self.read_at_most(path, FILE_BYTES_MAX).ok()
+        self.read_at_most(path, FILE_MAX.get() as usize).ok()
     }
 
     fn read_at_most(&self, path: &str, bytes_max: usize) -> Result<Vec<u8>, ReadError> {

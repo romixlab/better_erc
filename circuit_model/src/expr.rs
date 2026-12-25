@@ -5,6 +5,7 @@
 
 use crate::id::Ref;
 use crate::limits::{EXPR_DEPTH_MAX, EXPR_NODES_MAX};
+use crate::number::number;
 use std::fmt::{self, Write as _};
 
 /// A value computed from parameters, voltages, currents and the time.
@@ -232,7 +233,7 @@ impl Expr {
             out.push('(');
         }
         match self {
-            Expr::Number(n) => out.push_str(&crate::text::number(*n)),
+            Expr::Number(n) => out.push_str(&number(*n)),
             Expr::Parameter(p) => write_name(out, p),
             Expr::Time => out.push_str("time"),
             Expr::Volts { plus, minus } => {

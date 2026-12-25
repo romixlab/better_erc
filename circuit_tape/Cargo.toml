@@ -15,15 +15,31 @@ wire = "w1.1"
 
 [dependencies]
 circuit_model = { path = "../circuit_model" }
-exact_units = { version = "0.2.0", git = "https://github.com/romixlab/exact_units", default-features = false, features = ["std", "electrical", "time", "shrink_wrap"] }
-shrink_wrap = { version = "0.2.0", git = "https://github.com/romixlab/shrink_wrap", default-features = false, features = ["std"] }
+exact_units = { version = "0.2.0", git = "https://github.com/romixlab/exact_units", default-features = false, features = [
+  "std",
+  "electrical",
+  "time",
+  "information",
+  "shrink_wrap",
+] }
+shrink_wrap = { version = "0.2.0", git = "https://github.com/romixlab/shrink_wrap", default-features = false, features = [
+  "std",
+] }
 serde_json = "1"
-ww_api = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false, features = ["std"] }
+ww_api = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false, features = [
+  "std",
+] }
 # Shows the fields and kinds of a newer program, which the types here do not have
 ww_json = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false }
-ww_self = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false, features = ["std"] }
-ww_tape = { git = "https://github.com/vhrdtech/ww_tape", default-features = false, features = ["std"] }
+ww_self = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false, features = [
+  "std",
+] }
+ww_tape = { git = "https://github.com/vhrdtech/ww_tape", default-features = false, features = [
+  "std",
+] }
 ww_version = { version = "0.2.0", git = "https://github.com/vhrdtech/ww_base", default-features = false }
 
 [dev-dependencies]
-wire_weaver_evolution = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false, features = ["source"] }
+wire_weaver_evolution = { git = "https://github.com/vhrdtech/wire_weaver", default-features = false, features = [
+  "source",
+] }

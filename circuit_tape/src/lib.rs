@@ -15,6 +15,6 @@ mod shown;
 mod types;
 
 pub use convert::Mismatch;
-pub use file::{Error, FILE_BYTES_MAX, Opened, create, is_tape, open, open_at, update};
+pub use file::{Error, FILE_MAX, Opened, create, is_tape, open, open_at, update};
 pub use key::Key;
 pub use types::Conflict;

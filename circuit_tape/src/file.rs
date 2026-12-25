@@ -18,8 +18,8 @@ use ww_tape::sink::TapeSink;
 use ww_tape::*;
 use ww_version::{FullVersion, Version};
 
-/// The most bytes of a file that is opened.
-pub const FILE_BYTES_MAX: usize = 1 << 30;
+/// The largest file that is opened.
+pub const FILE_MAX: Bytes<u32> = Bytes::new(1 << 30);
 
 /// The root of the track's key: which application's tracks these are.
 const ROOT: u64 = 0x6369_7263_7569_7401;
@@ -33,7 +33,7 @@ pub enum Error {
     Tape(Box<dyn std::error::Error + Send + Sync>),
     /// The file is a tape without circuits.
     NoCircuits,
-    /// More bytes than [`FILE_BYTES_MAX`].
+    /// More bytes than [`FILE_MAX`].
     TooLong,
     /// The file has no edit of this number.
     NoEdit(i64),
@@ -56,7 +56,7 @@ impl fmt::Display for Error {
         match self {
             Error::Tape(e) => write!(f, "{e}"),
             Error::NoCircuits => write!(f, "the file holds no circuits"),
-            Error::TooLong => write!(f, "the file is longer than {FILE_BYTES_MAX} bytes"),
+            Error::TooLong => write!(f, "the file is longer than {FILE_MAX}"),
             Error::NoEdit(n) => write!(f, "the file has no edit {n}"),
             Error::Model(e) => write!(f, "{e}"),
             Error::Object { name, cause } => write!(f, "{name}: {cause}"),
@@ -513,12 +513,12 @@ fn facts(track: Option<TrackNum>, items: Vec<Vec<u8>>) -> Result<Facts, Error> {
 }
 
 fn read(bytes: &[u8], edit: Option<i64>) -> Result<Contents, Error> {
-    if bytes.len() > FILE_BYTES_MAX {
+    if bytes.len() > FILE_MAX.get() as usize {
         return Err(Error::TooLong);
     }
     let checked = OpenOptions {
         check_payloads: PayloadCheck::Always,
-        state_read_max: Bytes::new(4 * FILE_BYTES_MAX as u64),
+        state_read_max: Bytes::new(4 * FILE_MAX.get() as u64),
         ..OpenOptions::default()
     };
     let reader = TapeReader::open_with(bytes, checked).map_err(tape)?;

@@ -2,8 +2,8 @@
 
 use crate::expr::Expr;
 use crate::id::{ObjectId, Ref, ScopeId};
-use crate::kinds::{Body, Fields, Node, Pin, Target};
-use crate::limits::{EXPR_DEPTH_MAX, LIST_MAX, NAME_BYTES_MAX, OBJECTS_MAX, TEXT_FIELD_BYTES_MAX};
+use crate::kinds::{Body, Class, Fields, Node, Pin, Target};
+use crate::limits::{EXPR_DEPTH_MAX, LIST_MAX, NAME_MAX, OBJECTS_MAX, TEXT_FIELD_MAX};
 use crate::value::*;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fmt;
@@ -397,7 +397,7 @@ impl Circuit {
                     // What an unknown kind is good for, only a newer program knows
                     (Some(Body::Unknown { .. }), _) => true,
                     (Some(Body::Node(_)), Target::Terminal(_) | Target::Mention(_)) => true,
-                    (Some(b), Target::Device) => b.class() == crate::Class::Device as u16,
+                    (Some(b), Target::Device) => b.class() == Class::Device as u16,
                     _ => false,
                 };
                 if !found && lost.is_none() {
@@ -426,14 +426,14 @@ fn too_many() -> ModelError {
 }
 
 fn over_limit(o: &Object, body: &mut Body) -> Option<String> {
-    if o.name.len() > NAME_BYTES_MAX {
-        return Some(format!("a name longer than {NAME_BYTES_MAX} bytes"));
+    if o.name.len() > NAME_MAX.get() as usize {
+        return Some(format!("a name longer than {NAME_MAX}"));
     }
     if [&o.doc, &o.remark, &o.aside]
         .iter()
-        .any(|t| t.len() > TEXT_FIELD_BYTES_MAX)
+        .any(|t| t.len() > TEXT_FIELD_MAX.get() as usize)
     {
-        return Some(format!("a text longer than {TEXT_FIELD_BYTES_MAX} bytes"));
+        return Some(format!("a text longer than {TEXT_FIELD_MAX}"));
     }
     if o.place.is_some_and(|p| p.quarter_turns > 3) {
         return Some("more than three quarter turns".into());
@@ -458,8 +458,8 @@ impl Check {
         });
     }
     fn long(&mut self, name: &str, text: &str) {
-        self.need(text.len() <= TEXT_FIELD_BYTES_MAX, || {
-            format!("{name} is longer than {TEXT_FIELD_BYTES_MAX} bytes")
+        self.need(text.len() <= TEXT_FIELD_MAX.get() as usize, || {
+            format!("{name} is longer than {TEXT_FIELD_MAX}")
         });
     }
     fn stated(&mut self, name: &str, v: &mut Limits) {
@@ -583,9 +583,11 @@ impl Library {
             }
             let long = [&c.title, &c.doc, &c.remark, &c.aside]
                 .iter()
-                .any(|t| t.len() > TEXT_FIELD_BYTES_MAX);
-            if c.name.len() > NAME_BYTES_MAX
-                || c.sheets.iter().any(|s| s.name.len() > NAME_BYTES_MAX)
+                .any(|t| t.len() > TEXT_FIELD_MAX.get() as usize);
+            if c.name.len() > NAME_MAX.get() as usize
+                || c.sheets
+                    .iter()
+                    .any(|s| s.name.len() > NAME_MAX.get() as usize)
                 || long
             {
                 return Err(ModelError::Limit {
@@ -681,7 +683,7 @@ impl Builder {
             .circuit
             .objects
             .iter()
-            .filter(|o| o.body.class() == crate::Class::Device as u16 && !o.name.is_empty())
+            .filter(|o| o.body.class() == Class::Device as u16 && !o.name.is_empty())
             .map(|o| (o.name.clone(), o.id))
             .collect();
         let mut lost = Vec::new();
