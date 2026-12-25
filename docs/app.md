@@ -21,6 +21,7 @@ A part or net that you select on one page is selected on all of them. The inspec
 | Findings | what the checks report | severity, check, and sheet |
 | Parts | every part with its value and order code | kinds of parts, and the parts that are not fitted |
 | Nets | every net with its pins and its class | rails and grounds, nets with one pin, unnamed nets, and net classes |
+| Blocks | the whole design as blocks with the nets between them | the level, the kinds of harness, and the blocks by kind |
 | Power | sources, converters, rails, and loads as a diagram | the rails with their voltage and state |
 | Boards | the boards and how their connectors join | the boards with the number of their links |
 | Buses | I2C buses and other interfaces | the I2C buses by name, the other interfaces by kind |

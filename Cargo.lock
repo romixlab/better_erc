@@ -659,6 +659,7 @@ dependencies = [
  "egui_kittest",
  "egui_plot",
  "env_logger",
+ "erc_diagram",
  "getrandom 0.3.4",
  "image",
  "jiff",
@@ -2117,6 +2118,17 @@ dependencies = [
  "sha2 0.10.9",
  "toml",
  "toml_edit 0.25.17+spec-1.1.0",
+]
+
+[[package]]
+name = "erc_diagram"
+version = "0.28.0"
+dependencies = [
+ "better_erc",
+ "egui",
+ "serde",
+ "ve_diagram",
+ "ve_theme",
 ]
 
 [[package]]

@@ -3,6 +3,7 @@
 //! of a design, and the references of the board named earlier on the command line.
 
 use better_erc::checks::{Need, Project, catalogue::catalogue, registered};
+use better_erc::workspace::query::BlockOptions;
 use clap_complete::engine::CompletionCandidate;
 
 /// Every catalogue id, implemented or planned (`berc explain`)
@@ -124,6 +125,20 @@ pub fn calculation_inputs() -> Vec<CompletionCandidate> {
         .map(|(c, i)| {
             CompletionCandidate::new(format!("{}=", i.key))
                 .help(Some(format!("{}: {}", c.name, i.help).into()))
+        })
+        .collect()
+}
+
+/// The sheets of the design as blocks (`berc blocks --open`)
+pub fn sheet_blocks() -> Vec<CompletionCandidate> {
+    let blocks = design().and_then(|d| better_erc::blocks::Blocks::of(d, None).ok());
+    let report = blocks.map(|b| b.report(&BlockOptions::default()));
+    let blocks = report.into_iter().flat_map(|r| r.diagram.blocks);
+    let openable = blocks.filter(|b| b.can_open);
+    openable
+        .map(|b| {
+            let help = format!("{} parts", b.parts.len());
+            CompletionCandidate::new(b.title).help(Some(help.into()))
         })
         .collect()
 }

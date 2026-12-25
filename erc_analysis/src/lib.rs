@@ -39,6 +39,7 @@
 
 pub mod access;
 pub mod analog;
+pub mod bundle;
 pub mod buses;
 pub mod calc;
 pub mod class;

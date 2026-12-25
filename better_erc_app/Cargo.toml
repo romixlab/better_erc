@@ -37,6 +37,8 @@ serde = { version = "1.0.219", features = ["derive"] }
 serde_json = "1"
 
 better_erc = { path = "../better_erc", features = ["mx3"] }
+# The boxes and lines of the Blocks page
+erc_diagram = { path = "../erc_diagram" }
 # The drawing of the sheets: the display list, and the widget that shows it on the GPU
 paint_canvas = { path = "../paint_canvas" }
 paint_list = { path = "../paint_list" }

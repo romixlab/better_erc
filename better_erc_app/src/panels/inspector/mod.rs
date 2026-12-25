@@ -4,6 +4,7 @@
 mod board;
 mod calcs;
 mod drawn;
+mod harness;
 mod net;
 mod part;
 pub(crate) mod parts;
@@ -72,7 +73,12 @@ fn show_details(
     }
     match details.value.as_deref() {
         Some(Details::One(detail)) => one(ui, (session, focus), detail, calcs, out),
-        Some(Details::Several(briefs, sums)) => several(ui, focus, (briefs, sums), out),
+        Some(Details::Several(briefs, sums)) => {
+            if briefs.iter().all(|b| b.kind == "net") {
+                harness::show(ui, (session, focus), out);
+            }
+            several(ui, focus, (briefs, sums), out);
+        }
         None if details.pending => {
             ui.add(SkeletonRows::new(SKELETON_ROWS).waiting_for("Reading the selected items"));
         }

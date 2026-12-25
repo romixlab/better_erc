@@ -51,6 +51,7 @@ pub use erc_model as model;
 pub use erc_step as step;
 
 pub mod arrange;
+pub mod blocks;
 pub mod calc;
 pub mod diff;
 pub mod edit;

@@ -8,6 +8,7 @@ use crate::libraries::{FootprintModels, Libraries};
 use crate::link::settings::BoardSettings;
 use crate::lvl::level_links::{self, Link};
 use crate::meta::{COLOUR, CheckMeta, Need, PATHS, Severity, TEXT};
+use crate::project_file::blocks::BlockDef;
 use crate::project_file::derating::Derating;
 use crate::project_file::intent::{ConnectorFacts, Intent};
 use crate::project_file::nets::{NetFacts, ProjectNets};
@@ -56,6 +57,9 @@ pub struct Config {
     /// The states of the product the project names (NET-29)
     #[serde(default)]
     pub states: BTreeMap<String, StateDef>,
+    /// The blocks of the block diagram the project names (VIEW-62)
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub blocks: BTreeMap<String, BlockDef>,
     /// Derating factors per part class and technology
     #[serde(default)]
     pub derating: Derating,
@@ -221,6 +225,8 @@ impl Config {
             .extend(other.linked.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.states
             .extend(other.states.iter().map(|(k, v)| (k.clone(), v.clone())));
+        self.blocks
+            .extend(other.blocks.iter().map(|(k, v)| (k.clone(), v.clone())));
         self.positions
             .extend(other.positions.iter().map(|(k, v)| (k.clone(), v.clone())));
     }

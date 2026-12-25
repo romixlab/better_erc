@@ -28,6 +28,7 @@ members = [
     "erc_book",
     "erc_calc",
     "erc_checks",
+    "erc_diagram",
     "erc_import",
     "erc_kicad",
     "erc_levels",

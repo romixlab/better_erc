@@ -11,6 +11,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+mod blocks;
 mod calc;
 mod circuit;
 mod compare;
@@ -228,6 +229,13 @@ enum Command {
     /// `set` and `remove` write the states to the project file (berc.toml).
     #[command(after_help = states::AFTER_HELP)]
     States(states::StatesArgs),
+    /// The whole design as blocks with the harnesses between them, linked boards included
+    ///
+    /// Sheets, functions (an IC or connector with the parts that serve it) or parts are the blocks. The nets between
+    /// two blocks are one harness: an interface, a bus, or so many signals. Parts that no block takes are listed with
+    /// the reason. The Blocks page of the app shows the same diagram. No check runs on it.
+    #[command(after_help = blocks::AFTER_HELP)]
+    Blocks(blocks::BlocksArgs),
     /// Compare two revisions of a design, or two designs: findings, nets, parts and BOM lines
     ///
     /// `berc diff DESIGN REVISION` tells what changed since a git revision, `berc diff DESIGN OLD NEW` what changed
@@ -853,6 +861,7 @@ pub fn run() -> ExitCode {
         Command::Calc(args) => calc::calc(args),
         Command::Circuit { command } => circuit::circuit(&command),
         Command::States(args) => states::states(args),
+        Command::Blocks(args) => blocks::blocks(&args),
         Command::Checks {
             command:
                 ChecksCommand::List {

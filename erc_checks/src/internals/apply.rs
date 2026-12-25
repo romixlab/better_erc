@@ -97,11 +97,20 @@ pub fn apply<'d>(design: &'d Design, config: &Config) -> (Cow<'d, Design>, Vec<S
 
 /// The part a `[parts.REF]` key means: the host's `J5`, or `adapter/J1` of the linked board `adapter`
 fn part_named<'d>(design: &'d Design, key: &str) -> Option<&'d Part> {
-    let (host, linked) = design.boards.split_first()?;
-    let on = |b: &'d Board, designator: &str| b.part_by_designator(designator).map(|p| b.part(p));
-    on(host, key).or_else(|| {
+    let (board, part) = part_by_key(design, key)?;
+    Some(design.board(board).part(part))
+}
+
+/// The place of the part that a reference in the project file means: the host's `J5`, or `adapter/J1` of a linked board
+pub fn part_by_key(design: &Design, key: &str) -> Option<(BoardId, PartId)> {
+    let on = |board: usize, designator: &str| {
+        let part = design.boards.get(board)?.part_by_designator(designator)?;
+        Some((BoardId::from_index(board), part))
+    };
+    on(0, key).or_else(|| {
         let (name, designator) = key.rsplit_once('/')?;
-        on(linked.iter().find(|b| b.name == name)?, designator)
+        let mut linked = design.boards.iter().skip(1);
+        on(1 + linked.position(|b| b.name == name)?, designator)
     })
 }
 

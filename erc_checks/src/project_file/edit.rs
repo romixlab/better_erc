@@ -8,6 +8,7 @@
 //!
 //! A new kind of edit is a variant of [`Edit`] and one function here.
 
+use super::blocks::{self, BlockDef};
 use super::nets::{NetVoltage, toml_key};
 use super::states::{self, StateDef};
 use super::waiver::{Waiver, day};
@@ -15,7 +16,7 @@ use super::{ProjectFile, ProjectFileError};
 use crate::link::LinkedKind;
 use crate::states::SwitchKind;
 use sha2::{Digest, Sha256};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::PathBuf;
 use toml_edit::{Array, ArrayOfTables, DocumentMut, InlineTable, Item, Table, TableLike, Value};
@@ -39,6 +40,11 @@ pub enum Edit {
     State {
         name: String,
         state: Option<StateDef>,
+    },
+    /// Add or change a block of the block diagram; `None` removes it
+    Block {
+        name: String,
+        block: Option<BlockDef>,
     },
     /// Link another design to connectors of this one, or change where a link goes
     Link(Link),
@@ -154,6 +160,7 @@ pub fn apply(file: &str, text: &str, edits: &[Edit]) -> Result<String, EditError
             }
             Edit::NetVoltage { net, voltage } => editor.net_voltage(net, *voltage)?,
             Edit::State { name, state } => editor.state(name, state.as_ref())?,
+            Edit::Block { name, block } => editor.block(name, block.as_ref())?,
             Edit::Link(link) => editor.link(link)?,
         }
     }
@@ -290,12 +297,7 @@ impl Editor<'_> {
                 .or_insert_with(|| Item::Value(Array::new().into()))
                 .as_array_mut()
                 .ok_or(not_a_list)?;
-            list.retain(|v| v.as_str().is_some_and(|name| names.contains(name)));
-            for name in names {
-                if !list.iter().any(|v| v.as_str() == Some(name)) {
-                    list.push(name.as_str());
-                }
-            }
+            keep_names(list, names);
         }
         if state.voltages.is_empty() {
             table.remove("voltages");
@@ -318,6 +320,51 @@ impl Editor<'_> {
         }
         for (net, v) in &state.voltages {
             set_voltage(volts, net, *v);
+        }
+        Ok(())
+    }
+
+    fn block(&mut self, name: &str, block: Option<&BlockDef>) -> Result<(), EditError> {
+        let Some(block) = block else {
+            return match self.remove(&[blocks::TABLE], name) {
+                true => Ok(()),
+                false => Err(self.not_there(format!("block {name}"))),
+            };
+        };
+        let path = [blocks::TABLE, name];
+        let not_a_list = self.form(&format!("{}.sheets", key_path(&path)));
+        let table = self.table(&path)?;
+        set_or_remove(table, "kind", block.kind.map(|k| k.name().into()));
+        set_or_remove(table, "text", block.text.as_deref().map(Value::from));
+        set_or_remove(table, "hide", block.hide.then(|| true.into()));
+        if block.sheets.is_empty() {
+            table.remove("sheets");
+        } else {
+            let list = table
+                .entry("sheets")
+                .or_insert_with(|| Item::Value(Array::new().into()))
+                .as_array_mut()
+                .ok_or(not_a_list)?;
+            keep_names(list, &block.sheets);
+        }
+        let held = [blocks::TABLE, name, "parts"];
+        let there = self.existing(&held).map(|t| {
+            let names = t.iter().map(|(reference, _)| reference.to_owned());
+            names.collect::<Vec<_>>()
+        });
+        for gone in there.into_iter().flatten() {
+            if !block.parts.contains_key(&gone) {
+                self.remove(&held, &gone);
+            }
+        }
+        if block.parts.is_empty() {
+            self.remove(&path, "parts");
+        }
+        for (reference, seen) in &block.parts {
+            let part = self.table(&[blocks::TABLE, name, "parts", reference])?;
+            set_or_remove(part, "value", seen.value.as_deref().map(Value::from));
+            let footprint = seen.footprint.as_deref().map(Value::from);
+            set_or_remove(part, "footprint", footprint);
         }
         Ok(())
     }
@@ -496,6 +543,26 @@ fn set(table: &mut dyn TableLike, key: &str, mut value: Value) {
         }
         None => {
             table.insert(key, Item::Value(value));
+        }
+    }
+}
+
+/// Sets a value, or takes the key out for `None`
+fn set_or_remove(table: &mut dyn TableLike, key: &str, value: Option<Value>) {
+    match value {
+        Some(value) => set(table, key, value),
+        None => {
+            table.remove(key);
+        }
+    }
+}
+
+/// Makes a list hold these names; those in it stay where they are
+fn keep_names(list: &mut Array, names: &BTreeSet<String>) {
+    list.retain(|v| v.as_str().is_some_and(|name| names.contains(name)));
+    for name in names {
+        if !list.iter().any(|v| v.as_str() == Some(name)) {
+            list.push(name.as_str());
         }
     }
 }

@@ -3,7 +3,7 @@
 
 mod backfeed;
 pub(in crate::views) mod diagram;
-mod export;
+pub(in crate::views) mod export;
 mod list;
 pub(crate) mod panel;
 pub(in crate::views) mod query;
@@ -268,7 +268,12 @@ impl Canvas {
         {
             let name = self.drawn.as_ref().and_then(|d| d.of.first());
             let name = name.map_or("power", |m| m.name.as_str());
-            export::save(session, format!("{name} power.svg"), svg);
+            export::save(
+                session,
+                "Save the power diagram",
+                format!("{name} power.svg"),
+                svg,
+            );
         }
     }
 }

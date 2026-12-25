@@ -15,6 +15,7 @@
 use crate::meta::Param;
 use crate::{CheckMeta, Ctx};
 use draw_check::Weights;
+pub use erc_analysis::bundle::Flow;
 use erc_model::geometry::{Dir, Rect};
 use erc_model::{PartId, Pt, SheetId};
 use serde::Serialize;
@@ -149,18 +150,6 @@ impl Block {
     pub fn fixed(&self) -> bool {
         self.kind != BlockKind::Sheet
     }
-}
-
-/// Which way a signal runs through a pin, as its electrical type says
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Flow {
-    /// The block drives the net
-    Out,
-    /// The block reads the net
-    In,
-    /// Either, or the type does not say
-    Both,
 }
 
 /// A pin of a block on a net

@@ -11,6 +11,13 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Blocks page: the design as sheets, functions or parts with the harnesses between them, across linked boards (VIEW-9).
+- The nets between two blocks are one harness, and the inspector lists them with both ends (VIEW-61).
+- The project file names blocks of the diagram in `[blocks]`, with parts, sheets, kind and text (VIEW-62).
+- `berc blocks` gives the block diagram of a design as text or JSON (TOOL-31).
+
 ## [0.28.0] - 2026-12-26
 
 ### Added
