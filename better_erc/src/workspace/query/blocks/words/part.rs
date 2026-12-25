@@ -282,7 +282,7 @@ impl<'b, 's> Known<'b, 's> {
                 .split(|c: char| !c.is_alphanumeric())
                 .any(|w| w == word)
         };
-        has("tvs") || (has("protection") && (has("esd") || has("surge")))
+        has("tvs") || has("protector") || (has("protection") && (has("esd") || has("surge")))
     }
 
     /// Whether a part turns one interface into another: a role of the analyses, else its description
@@ -298,14 +298,30 @@ impl<'b, 's> Known<'b, 's> {
         let named = named.iter().filter(|w| words.contains(*w)).count();
         words.contains("expander")
             || (words.contains("hub") && words.contains("usb"))
+            || (words.contains("usb") && (words.contains("transceiver") || words.contains("uart")))
             || (named > 1 && (words.contains("bridge") || words.contains("interface")))
     }
 
-    /// What a transistor does that a block is made around: `Switch 5 V to +5V_SW`
-    pub fn as_switch(&self) -> Option<String> {
-        let feed = serve::switched(self.circuit).find(|feed| feed.part == self.id)?;
+    /// What a transistor does that a block is made around: `Switch 5 V to +5V_SW`. Of two back to back, another of the
+    /// block's `parts` gives the rail.
+    pub fn as_switch(&self, parts: &BTreeSet<At>) -> Option<String> {
+        if !self.class.is_transistor() {
+            return None;
+        }
+        let in_block = |part: PartId| {
+            let mut ids = parts.iter().filter(|(board, _)| *board == self.at.0);
+            ids.any(|(board, id)| self.circuit.part(*board, *id) == Some(part))
+        };
+        let of = |wanted: &dyn Fn(PartId) -> bool| {
+            serve::switched(self.circuit).find(|feed| wanted(feed.part))
+        };
+        let feed = of(&|part| part == self.id).or_else(|| of(&in_block))?;
         let to = self.name(feed.to).or_else(|| self.rail(feed.to))?;
-        Some(match self.rail(feed.from) {
+        // The net between the two is an inner one
+        let mut before = self.circuit.analyses.power_states.feeds.iter();
+        let before = before.find(|f| f.to == feed.from && in_block(f.part));
+        let from = before.map_or(feed.from, |f| f.from);
+        Some(match self.rail(from) {
             Some(from) => format!("Switch {from} to {to}"),
             None => format!("Switch to {to}"),
         })

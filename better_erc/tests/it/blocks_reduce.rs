@@ -4,7 +4,7 @@
 
 use crate::workspace::sources;
 use better_erc::blocks::Blocks;
-use better_erc::workspace::query::{Block, BlockDiagram, BlockOptions, Level};
+use better_erc::workspace::query::{Block, BlockDiagram, BlockKind, BlockOptions, Level};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::path::Path;
@@ -447,6 +447,96 @@ fn a_transistor_that_switches_a_rail_is_a_supply_with_its_driver() {
     let diagram = drawn("switch", &parts);
     assert_eq!(alike(&diagram, "Q1"), ["Q1"]);
     assert_serve(&diagram, "Q1", &["Q2", "R1", "R2", "R3", "C1"]);
+    assert_eq!(block(&diagram, "Q1").kind, BlockKind::Supply);
+}
+
+#[test]
+fn two_transistors_back_to_back_are_one_supply() {
+    const PMOS: [&str; 3] = ["Transistor_FET:PMOS", "PMOS", "P-Channel MOSFET"];
+    const NMOS: [&str; 3] = ["Transistor_FET:NMOS", "NMOS", "N-Channel MOSFET"];
+    let fet = |reference: &str, x: f64, drain: &'static str| {
+        let pins = [
+            ("G", "input", "GATE"),
+            ("S", "passive", "MIDDLE"),
+            ("D", "passive", drain),
+        ];
+        part(reference, PMOS, (x, 50.8), &pins)
+    };
+    let mut parts = supply();
+    parts.extend([
+        mcu((50.8, 50.8), &["LOAD_EN".to_owned()]),
+        fet("Q1", 152.4, "+5V"),
+        fet("Q2", 203.2, "+5V_SW"),
+        part(
+            "Q3",
+            NMOS,
+            (254.0, 50.8),
+            &[
+                ("G", "input", "LOAD_EN"),
+                ("D", "passive", "GATE"),
+                ("S", "passive", "GND"),
+            ],
+        ),
+        two("R1", R, (152.4, 101.6), ["MIDDLE", "GATE"]),
+        part(
+            "U2",
+            LDO,
+            (304.8, 50.8),
+            &[
+                ("VI", "power_in", "+5V_SW"),
+                ("GND", "power_in", "GND"),
+                ("VO", "power_out", "+1V8"),
+            ],
+        ),
+    ]);
+    let diagram = drawn("back_to_back", &parts);
+    let switch = block(&diagram, "Q2");
+    let names: Vec<&str> = switch.parts.iter().map(|p| p.name.as_str()).collect();
+    assert_eq!(names, ["Q1", "Q2", "Q3", "R1"]);
+    assert_eq!(switch.kind, BlockKind::Supply);
+    assert_eq!(switch.text.as_deref(), Some("Switch 5 V to +5V_SW"));
+    let made = switch.supplies.iter().filter(|t| t.is_source);
+    let made: Vec<&str> = made.map(|t| t.net.name.as_str()).collect();
+    assert_eq!(made, ["+5V_SW"]);
+}
+
+#[test]
+fn a_part_without_pins_is_no_block() {
+    let mut parts = supply();
+    // `M` is the reference of a motor too
+    let enclosure = ["Mechanical:Box", "Box", "Aluminium enclosure"];
+    parts.push(part("M1", enclosure, (50.8, 50.8), &[]));
+    assert_eq!(reason(&drawn("enclosure", &parts), "M1"), "mechanical");
+}
+
+#[test]
+fn a_usb_transceiver_is_an_interface_and_a_port_protector_a_protection() {
+    let ic = |value: &'static str, x: f64, description: &'static str, nets: [&'static str; 2]| {
+        let kind = ["Interface:Part", value, description];
+        let pins = nets.map(|net| (net, "passive", net));
+        let supply = [("VCC", "power_in", "+3V3"), ("GND", "power_in", "GND")];
+        part(value, kind, (x, 50.8), &[supply, pins].concat())
+    };
+    let mut parts = supply();
+    parts.extend([
+        ic(
+            "U11",
+            50.8,
+            "Transceiver USB 2.0, 24-QFN",
+            ["PHY_A", "PHY_B"],
+        ),
+        ic(
+            "U12",
+            101.6,
+            "Dual USB UART/FIFO, QFN-64",
+            ["COM_A", "COM_B"],
+        ),
+        ic("U13", 152.4, "USB Type-C port protector", ["CC_A", "CC_B"]),
+    ]);
+    let diagram = drawn("usb_kinds", &parts);
+    let kinds = ["U11", "U12", "U13"].map(|name| block(&diagram, name).kind);
+    let interface = BlockKind::Interface;
+    assert_eq!(kinds, [interface, interface, BlockKind::Protection]);
 }
 
 #[test]

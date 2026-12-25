@@ -85,6 +85,10 @@ pub(super) fn left_out(boards: &Boards<'_>, at: At) -> Option<LeftoverReason> {
     if !boards.board(board).is_component(id) {
         return Some(LeftoverReason::NotOnBoard);
     }
+    // An enclosure or a light pipe: nothing can connect to it, whatever its reference says
+    if boards.board(board).part(id).pins.is_empty() {
+        return Some(LeftoverReason::Mechanical);
+    }
     let circuit = boards.on[&board].circuit;
     let part = circuit.part(board, id)?;
     (!circuit.on().fitted(part, circuit.variant)).then_some(LeftoverReason::NotFitted)
