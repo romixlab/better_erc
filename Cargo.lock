@@ -627,6 +627,7 @@ dependencies = [
  "erc_checks",
  "erc_import",
  "erc_kicad",
+ "erc_levels",
  "erc_model",
  "erc_parts",
  "erc_step",

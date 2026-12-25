@@ -1,0 +1,192 @@
+//! What the app's inspector asks about one item: a part, a pin, a net, a sheet and the drawn things.
+
+use better_erc::workspace::query::{DrawnFacts, NetFacts, PullSide, SheetFacts};
+use better_erc::workspace::{
+    DrawnKind, Item, ItemRef, Nth, OpenSpec, Scope, Selection, Workspace, WorkspaceOptions,
+};
+use std::path::Path;
+use std::time::Duration;
+
+/// Only a hang takes this long
+const HANG: Duration = Duration::from_secs(120);
+
+const SENSORS: &str = "i2c-11_sensors_on_second_sheet/i2c-11_sensors_on_second_sheet";
+const REPEATED: &str = "draw-57_repeated_circuit/draw-57_repeated_circuit";
+const BUS_MEMBERS: &str = "wire-16_bus_members/wire-16_bus_members";
+
+/// A test schematic by its name under `test_schematics/sources`
+fn design(name: &str) -> Selection {
+    let (workspace, _events) = Workspace::new(WorkspaceOptions {
+        watch: false,
+        ..WorkspaceOptions::default()
+    });
+    let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
+    workspace.open(OpenSpec::new(
+        sources.join(name).with_extension("kicad_sch"),
+    ));
+    assert!(workspace.wait_idle(HANG), "a load hangs");
+    workspace.select(&Scope::default())
+}
+
+/// An item of the design's one board
+fn item(on: &Selection, item: Item) -> ItemRef {
+    let root = on.sheets()[0].sheets[0].sheet.item.clone();
+    ItemRef { item, ..root }
+}
+
+fn net(on: &Selection, name: &str) -> NetFacts {
+    let item = item(on, Item::Net(Nth::first(name)));
+    on.net_facts(&item).expect("the design has the net")
+}
+
+fn sheet(on: &Selection, name: &str) -> SheetFacts {
+    let trees = on.sheets();
+    let mut rows = trees.iter().flat_map(|t| &t.sheets);
+    let row = rows.find(|r| r.sheet.name == name).expect("a sheet");
+    on.sheet_facts(&row.sheet.item).expect("it is a sheet")
+}
+
+/// Every drawn thing of a kind on a sheet with its text
+fn drawn(on: &Selection, name: &str, kind: DrawnKind) -> Vec<(String, DrawnFacts)> {
+    let sheet = on.sheet(&sheet(on, name).sheet.item).expect("it is drawn");
+    let own = sheet.items().iter().filter_map(|i| i.drawn.as_ref());
+    let own = own.filter_map(|d| on.drawn(&d.item));
+    own.filter(|d| d.kind == kind)
+        .map(|d| (d.text.clone(), on.drawn_facts(&d).expect("it has facts")))
+        .collect()
+}
+
+fn names(items: &[better_erc::workspace::query::Named]) -> Vec<&str> {
+    items.iter().map(|i| i.name.as_str()).collect()
+}
+
+#[test]
+fn a_line_has_its_pulls_drivers_bus_and_levels() {
+    let on = design(SENSORS);
+    let sda = net(&on, "A_SDA");
+    let [pull] = &sda.pulls[..] else {
+        panic!("one pull-up: {:?}", sda.pulls);
+    };
+    assert_eq!(
+        (pull.part.name.as_str(), pull.to.name.as_str()),
+        ("R2", "+3V3")
+    );
+    assert_eq!((pull.side, pull.ohms), (PullSide::Up, Some(4700.0)));
+    let drivers: Vec<&str> = sda.drivers.iter().map(|d| d.pin.name.as_str()).collect();
+    assert_eq!(drivers, ["U2.5", "U4.4", "U5.5", "U7.4"]);
+    assert_eq!(sda.buses, [("I2C A_I2C".to_owned(), "SDA".to_owned())]);
+    assert_eq!(sda.sheets.len(), 2);
+    let level = sda
+        .levels
+        .iter()
+        .find(|l| l.receiver.name == "U4.4")
+        .unwrap();
+    assert_eq!(
+        (level.volts, level.volts_max.as_ref().map(|v| v.value)),
+        (3.3, Some(6.0))
+    );
+}
+
+#[test]
+fn a_rail_has_its_voltage_in_every_state() {
+    let on = design(SENSORS);
+    let states = net(&on, "+3V3_SENS").states;
+    let volts: Vec<Option<f64>> = states.iter().map(|s| s.volts).collect();
+    // Off, All on, and the state of the project file that has it off
+    assert_eq!(volts, [None, Some(3.3), None]);
+    assert_eq!(states[2].state.name.as_deref(), Some("3v3_sens_off"));
+
+    // A pin on the rail has the same, and one on a signal none
+    let pin = |part: &str, pin: &str| {
+        let (part, pin) = (Nth::first(part), Nth::first(pin));
+        on.pin_facts(&item(&on, Item::Pin { part, pin })).unwrap()
+    };
+    assert_eq!(pin("U4", "1").states, states);
+    assert!(pin("U4", "4").states.is_empty());
+}
+
+#[test]
+fn a_part_says_its_role_and_why_a_rating_is_not_known() {
+    let on = design(SENSORS);
+    let part = |name: &str| {
+        on.part_facts(&item(&on, Item::Part(Nth::first(name))))
+            .unwrap()
+    };
+    let pull = part("R2");
+    assert_eq!(pull.roles[0].role.value, "pull resistor");
+    assert!(names(&pull.roles[0].serves).contains(&"U4.4"));
+    let unknown = pull.ratings.iter().filter_map(|r| r.value.as_ref().err());
+    let unknown: Vec<&String> = unknown.collect();
+    assert!(!unknown.is_empty());
+    assert!(
+        unknown.iter().all(|why| why.contains("would")),
+        "{unknown:?}"
+    );
+    assert_eq!(part("U4").entry.as_deref(), Some("INA226"));
+}
+
+#[test]
+fn a_sheet_pin_has_the_net_on_both_sides_and_one_of_a_bus_says_so() {
+    let sheet = sheet(&design(REPEATED), "Switch A");
+    assert_eq!(sheet.path, "/Switch A/");
+    assert_eq!(sheet.page.unwrap().count, 7);
+    let input = &sheet.pins[0];
+    assert_eq!((input.name.as_str(), input.is_bus), ("IN", false));
+    let inside = input.inside.as_ref().unwrap().as_ref();
+    assert_eq!(input.outside.as_ref().unwrap().name, "/SW_A_IN");
+    assert_eq!(inside, input.outside.as_ref());
+
+    let memory = self::sheet(&design(BUS_MEMBERS), "Memory");
+    assert!(memory.pins.iter().all(|p| p.is_bus), "{:?}", memory.pins);
+}
+
+#[test]
+fn a_bus_has_the_nets_that_only_the_sheets_behind_it_name() {
+    let on = design(BUS_MEMBERS);
+    let buses = drawn(&on, "wire-16_bus_members", DrawnKind::Bus);
+    let net = |label: &str, line: &str| {
+        let mut buses = buses.iter().filter_map(|(_, d)| d.bus.as_ref());
+        let bus = buses.find(|b| b.names.iter().any(|n| n == label)).unwrap();
+        let line = bus.members.iter().find(|m| m.name == line).unwrap();
+        line.net.as_ref().map(|n| n.name.clone())
+    };
+    assert_eq!(net("A[0..3]", "A0").as_deref(), Some("/MCU/A0"));
+    assert_eq!(net("{SCL SDA INT}", "SCL").as_deref(), Some("/MCU/SCL"));
+    // KiCad joins vectors by place: line 0 is Q4 of the latch
+    assert_eq!(net("Q[0..7]", "Q0").as_deref(), Some("/Latch/Q4"));
+    assert_eq!(net("D[0..7]", "D2"), None);
+}
+
+#[test]
+fn an_alias_stands_for_its_lines() {
+    let on = design("wire-1_unlabelled_bus_apart/wire-1_unlabelled_bus_apart");
+    let buses = drawn(&on, "Controller", DrawnKind::Bus);
+    let bus = buses[0].1.bus.as_ref().unwrap();
+    assert_eq!(bus.names, ["{LINK}"]);
+    let lines = vec!["SIG_A".to_owned(), "SIG_CS".to_owned()];
+    assert_eq!(bus.aliases, [("LINK".to_owned(), lines)]);
+    let nets: Vec<&str> = bus
+        .members
+        .iter()
+        .flat_map(|m| &m.net)
+        .map(|n| n.name.as_str())
+        .collect();
+    assert_eq!(nets, ["/Controller/SIG_A", "/Controller/SIG_CS"]);
+}
+
+#[test]
+fn a_label_has_its_other_places_and_a_text_the_parts_it_names() {
+    let on = design(REPEATED);
+    let labels = drawn(&on, "Switch A", DrawnKind::Label);
+    let (_, base) = labels.iter().find(|(text, _)| text == "BASE").unwrap();
+    let places = &base.label.as_ref().unwrap().places;
+    assert!(places.iter().all(|p| p.drawn.is_some()), "{places:?}");
+    // The same local name on the sheet beside is another net
+    let apart = places.iter().filter(|p| p.sheet.name == "Switch B");
+    let apart: Vec<bool> = apart.map(|p| p.other_net.is_some()).collect();
+    assert!(!apart.is_empty() && apart.iter().all(|a| *a), "{places:?}");
+
+    let texts = drawn(&on, "draw-57_repeated_circuit", DrawnKind::Text);
+    let named: Vec<Vec<&str>> = texts.iter().map(|(_, d)| names(&d.mentions)).collect();
+    assert!(named.contains(&vec!["R204", "C202"]), "{named:?}");
+}

@@ -14,7 +14,7 @@ use erc_model::{
     Board, BoardId, Design, PartId, PinId, Pt, SheetId, Subject, UnitPlacement, natural_cmp,
 };
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 /// The field whose text differs between the places of one sheet file
 const REFERENCE: &str = "Reference";
@@ -83,7 +83,8 @@ impl Selection {
         let (selected, Subject::Sheet(board, sheet)) = self.find(item)? else {
             return None;
         };
-        SheetDrawing::of(selected, (board, sheet))
+        let drawing = selected.sheet_drawn((board, sheet))?;
+        Some(SheetDrawing::clone(&drawing))
     }
 
     /// The sheets that show one of `items`, each once: those of a part's units, of a net's pins and labels, a
@@ -149,7 +150,30 @@ fn sheets_of_pin(b: &Board, id: PinId) -> BTreeSet<SheetId> {
     [unit.map_or(part.sheet, |u| u.sheet)].into()
 }
 
+/// The sheets of a snapshot that were asked for, each worked out once: the page of a sheet and the details of what is
+/// clicked on it have the same one
+#[derive(Clone, Debug, Default)]
+pub(in crate::workspace) struct Drawings(Arc<Mutex<DrawnSheets>>);
+
+type DrawnSheets = BTreeMap<(BoardId, SheetId), Arc<SheetDrawing>>;
+
 impl Selected {
+    /// A sheet as drawn, `None` without a drawing
+    pub(super) fn sheet_drawn(&self, id: (BoardId, SheetId)) -> Option<Arc<SheetDrawing>> {
+        let kept = || {
+            let drawings = &self.snapshot.drawings.0;
+            drawings
+                .lock()
+                .expect("no reader panics with the lock held")
+        };
+        if let Some(drawing) = kept().get(&id) {
+            return Some(Arc::clone(drawing));
+        }
+        // Without the lock, so that other sheets do not wait
+        let drawing = Arc::new(SheetDrawing::of(self, id)?);
+        Some(Arc::clone(kept().entry(id).or_insert(drawing)))
+    }
+
     fn sheet_tree(&self, board: BoardId) -> SheetTree {
         let b = self.snapshot.design.board(board);
         let mut inside: BTreeMap<Option<SheetId>, Vec<SheetId>> = BTreeMap::new();
@@ -193,7 +217,7 @@ impl Selected {
         }
     }
 
-    fn sheet_named(&self, (board, id): (BoardId, SheetId)) -> Named {
+    pub(super) fn sheet_named(&self, (board, id): (BoardId, SheetId)) -> Named {
         let b = self.snapshot.design.board(board);
         let sheet = b.sheet(id);
         let name = match sheet.name.as_str() {
@@ -203,7 +227,7 @@ impl Selected {
         self.item_named(Subject::Sheet(board, id), name)
     }
 
-    fn item_named(&self, subject: Subject, name: &str) -> Named {
+    pub(super) fn item_named(&self, subject: Subject, name: &str) -> Named {
         Named {
             item: self
                 .snapshot
@@ -232,10 +256,34 @@ fn page_number(sheet: &erc_model::Sheet) -> &str {
 }
 
 /// The place of a sheet's file among the board's drawings
-fn drawing_of(b: &Board, sheet: SheetId) -> Option<usize> {
+pub(super) fn drawing_of(b: &Board, sheet: SheetId) -> Option<usize> {
     let drawings = &b.geometry.as_ref()?.sheets;
     let file = &b.sheet(sheet).file;
     drawings.iter().position(|d| d.file == *file)
+}
+
+/// What the drawing sheet of a page says of its place in the tree
+pub(super) fn page_of(b: &Board, id: SheetId, geometry: &SheetGeometry) -> SheetPage {
+    let sheet = b.sheet(id);
+    let sheets = || (0..b.sheets.len()).map(SheetId::from_index);
+    let number = |id: SheetId| page_number(b.sheet(id));
+    let numbered = sheets().filter(|id| !number(*id).is_empty());
+    let first = numbered.min_by(|x, y| natural_cmp(number(*x), number(*y)));
+    let variables = b.settings.text_vars.iter();
+    let variables = variables.filter_map(|v| Some((v.key.clone(), v.value.get()?.clone())));
+    SheetPage {
+        paper_size: geometry.paper_size,
+        paper: geometry.paper.clone(),
+        number: number(id).to_owned(),
+        count: b.sheets.len(),
+        is_first: first == Some(id),
+        name: sheet.name.clone(),
+        path: path_of(b, id),
+        file: sheet.file.clone(),
+        title_block: geometry.title_block.clone(),
+        tool: tool_of(b),
+        variables: variables.collect(),
+    }
 }
 
 /// The path KiCad shows for a sheet: `/` for the root, `/MCU/Clock/` further in
@@ -335,28 +383,7 @@ impl SheetDrawing {
 
     /// What its drawing sheet says of this place in the tree
     fn page(&self) -> SheetPage {
-        let geometry = self.geometry();
-        let board = self.design.board(self.board);
-        let sheet = board.sheet(self.id);
-        let sheets = || (0..board.sheets.len()).map(SheetId::from_index);
-        let number = |id: SheetId| page_number(board.sheet(id));
-        let numbered = sheets().filter(|id| !number(*id).is_empty());
-        let first = numbered.min_by(|x, y| natural_cmp(number(*x), number(*y)));
-        let variables = board.settings.text_vars.iter();
-        let variables = variables.filter_map(|v| Some((v.key.clone(), v.value.get()?.clone())));
-        SheetPage {
-            paper_size: geometry.paper_size,
-            paper: geometry.paper.clone(),
-            number: number(self.id).to_owned(),
-            count: board.sheets.len(),
-            is_first: first == Some(self.id),
-            name: sheet.name.clone(),
-            path: path_of(board, self.id),
-            file: sheet.file.clone(),
-            title_block: geometry.title_block.clone(),
-            tool: tool_of(board),
-            variables: variables.collect(),
-        }
+        page_of(self.design.board(self.board), self.id, self.geometry())
     }
 
     /// What can be pointed at, the smallest first

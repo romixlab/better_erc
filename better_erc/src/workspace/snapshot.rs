@@ -4,7 +4,7 @@ use super::inputs::{Hash, Inputs};
 use super::item::{Item, ItemRef};
 use super::names::Names;
 use super::product::Product;
-use super::query::Named;
+use super::query::{Drawings, Named};
 use super::states::{NamedState, ProjectState, StateError, Switch, SwitchKey, SwitchSet};
 use super::{OpenSpec, ProjectName, switches};
 use crate::review::{self, Review, ReviewEdit, ReviewError, Reviews, Standing};
@@ -76,6 +76,7 @@ pub struct Snapshot {
     pub reviews: Result<Arc<Reviews>, Arc<ReviewError>>,
     /// The files it was read from
     pub(super) inputs: Inputs,
+    pub(super) drawings: Drawings,
 }
 
 /// What the boards of a circuit are together
@@ -162,6 +163,7 @@ impl Snapshot {
             project_file: project.file.map(Arc::new),
             reviews: reviews.map(Arc::new).map_err(Arc::new),
             inputs: Inputs::default(),
+            drawings: Drawings::default(),
         };
         // The analyses without the boards a named state takes off are ready before somebody chooses it
         for state in snapshot.named_states.iter() {

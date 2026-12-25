@@ -56,13 +56,7 @@ impl Selection {
         let mut tables = Vec::new();
         for selected in &self.projects {
             let snapshot = &selected.snapshot;
-            let named = snapshot.named_states().iter().map(|s| s.name.as_str());
-            let mut states = vec![ProjectState::default()];
-            for name in std::iter::once(OFF).chain(named) {
-                states.extend(snapshot.choose(name));
-            }
-            // Off is worked out second and shown first
-            states.swap(0, 1);
+            let states = selected.every_state();
             let each = states.iter().map(|state| selected.in_state(state.clone()));
             let each: Vec<_> = each.collect();
             let all_on = selected.in_state(ProjectState::default());
@@ -110,7 +104,44 @@ fn column<'a>(
     (None, None)
 }
 
+/// A net in one state of the product
+#[derive(Clone, Debug, PartialEq)]
+pub struct NetInState {
+    pub state: ProjectState,
+    /// `None` for a net that no power reaches, and where its boards are taken off
+    pub supply: Option<Supply>,
+    pub volts: Option<f64>,
+}
+
 impl super::Selected {
+    /// Off, All on and every state the project names
+    fn every_state(&self) -> Vec<ProjectState> {
+        let named = self.snapshot.named_states().iter().map(|s| s.name.as_str());
+        let mut states = vec![ProjectState::default()];
+        for name in std::iter::once(OFF).chain(named) {
+            states.extend(self.snapshot.choose(name));
+        }
+        // Off is worked out second and shown first
+        if states.len() > 1 {
+            states.swap(0, 1);
+        }
+        states
+    }
+
+    /// The net at one of `places` in each state
+    pub(super) fn net_in_states(&self, places: &[NetPlace]) -> Vec<NetInState> {
+        let states = self.every_state().into_iter();
+        let each = states.map(|state| {
+            let (supply, volts) = column(self.in_state(state.clone()).circuits(), places);
+            NetInState {
+                state,
+                supply,
+                volts,
+            }
+        });
+        each.collect()
+    }
+
     /// The changed switches that leave `switch` without effect in the state
     fn taken_by(&self, switch: &Switch) -> Vec<SwitchKey> {
         let key = &switch.key;

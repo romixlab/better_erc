@@ -11,6 +11,7 @@
 //! | I2C | [`Selection::i2c`] |
 //! | Calculations | [`Selection::calculate`] |
 //! | Sheets | [`Selection::sheets`], one as drawn: [`Selection::sheet`] |
+//! | One item in full | [`Selection::part_facts`], [`Selection::pin_facts`], [`Selection::net_facts`], [`Selection::sheet_facts`], [`Selection::drawn_facts`] |
 //!
 //! Linked boards are asked as one circuit: a net that runs over a connector is one row with its members, and a level
 //! is that of the state of the product chosen for the project (NET-29): a detached board's items are in no circuit then. Every item comes as a [`Named`] or an [`ItemRef`] of its own board.
@@ -19,6 +20,7 @@
 
 mod calc;
 mod drawn;
+mod facts;
 mod findings;
 mod i2c;
 mod links;
@@ -33,6 +35,11 @@ mod supply;
 
 pub use calc::CalcItem;
 pub use drawn::DrawnDetail;
+pub use facts::{
+    BusFacts, BusMember, DrawnFacts, DriverFact, LabelFacts, LabelPlace, LineFacts, LineLevel,
+    LogicLevels, NetFacts, OnBoard, OutputLevel, PageFacts, PartFacts, PinFacts, PinSupply,
+    PullFact, PullSide, Rating, RoleFact, SeriesFact, SheetFacts, SheetPinFacts,
+};
 pub use findings::{
     BlockMember, FindingBlock, FindingFilter, FindingGroup, FindingRow, GroupBy, Waived, arrange,
 };
@@ -42,7 +49,9 @@ pub use nets::{NetDetail, NetPin, NetRow};
 pub use parts::{FindingCounts, PartDetail, PartPin, PartRow};
 pub use power::{ConverterRow, FeedControl, FeedRow, PowerGraph, PowerSourceRow, RailRow};
 pub use sheet_items::{DrawnItem, Pick, Room, SheetItem};
+pub(in crate::workspace) use sheets::Drawings;
 pub use sheets::{SheetDrawing, SheetRow, SheetTree};
+pub use states::NetInState;
 pub use supply::{Supply, SwitchOff};
 
 use super::product::{Levels, View};

@@ -3,6 +3,7 @@
 mod clearance;
 mod docs;
 mod edit_kicad;
+mod facts;
 mod fields_sync;
 mod fonts;
 mod model;
