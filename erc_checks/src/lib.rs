@@ -19,6 +19,7 @@ mod boot;
 pub mod catalogue;
 pub mod cause;
 pub mod ctx;
+pub mod electrical;
 pub mod engine;
 pub mod fields_sync;
 pub mod finding;

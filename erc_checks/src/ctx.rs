@@ -6,6 +6,7 @@ use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
 use crate::libraries::{FootprintModels, Libraries};
 use crate::link::settings::BoardSettings;
+use crate::lvl::level_links::{self, Link};
 use crate::meta::{COLOUR, CheckMeta, Need, PATHS, Severity, TEXT};
 use crate::project_file::derating::Derating;
 use crate::project_file::intent::{ConnectorFacts, Intent};
@@ -683,6 +684,7 @@ pub struct Ctx<'a> {
     passive_tech: OnceLock<PassiveTech>,
     i2c: OnceLock<I2cBuses>,
     interfaces: OnceLock<Interfaces>,
+    level_links: OnceLock<Vec<Link>>,
     drawing: OnceLock<Drawing>,
     scenes: OnceLock<Vec<Scene<'a>>>,
     arranged: OnceLock<Vec<crate::draw::arrange::SheetPlan>>,
@@ -721,6 +723,7 @@ impl<'a> Ctx<'a> {
             passive_tech: OnceLock::new(),
             i2c: OnceLock::new(),
             interfaces: OnceLock::new(),
+            level_links: OnceLock::new(),
             drawing: OnceLock::new(),
             scenes: OnceLock::new(),
             arranged: OnceLock::new(),
@@ -991,6 +994,11 @@ impl<'a> Ctx<'a> {
     pub fn i2c(&self) -> &I2cBuses {
         self.i2c
             .get_or_init(|| I2cBuses::with_mcu(self.view(), self.classes(), self.mcu_pins()))
+    }
+
+    /// Every input with the high level each of its drivers gives it, where the driver's rail is known
+    pub(crate) fn level_links(&self) -> &[Link] {
+        self.level_links.get_or_init(|| level_links::links(self))
     }
 
     /// The interfaces besides I2C of the parts fitted in the variant checked (Need::Graph, Need::PartClasses)

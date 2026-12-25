@@ -1,6 +1,6 @@
 //! What a drawing function asks for: it changes nothing itself, its view hands the requests to [`Session::apply`].
 
-use super::{FilteredPage, PageFilter, Session, StateChange, lock};
+use super::{CalcEntry, FilteredPage, PageFilter, Session, StateChange, lock};
 use crate::pages::Page;
 use better_erc::checks::project_file::edit::Edit;
 use better_erc::diff::revision::Revision;
@@ -21,6 +21,10 @@ pub enum Request {
         start: ItemRef,
         select: Vec<ItemRef>,
     },
+    /// Show an entry of the Calculations page
+    OpenCalc(CalcEntry),
+    /// Open the datasheet of these order codes from the library
+    OpenDatasheet(Vec<String>),
     /// The pointer is on these items in this frame
     Hover(Vec<ItemRef>),
     /// The scope of every view that has none of its own
@@ -73,6 +77,11 @@ impl Session {
                     lock(&self.0.focus).select(select);
                     self.ask_trace(start);
                 }
+                Request::OpenCalc(entry) => {
+                    self.ask_calc(entry);
+                    *lock(&self.0.page) = Some(Page::Calc);
+                }
+                Request::OpenDatasheet(codes) => self.open_datasheet(&codes),
                 Request::Hover(items) => lock(&self.0.focus).hover(items),
                 Request::Scope(scope) => lock(&self.0.focus).set_scope(scope),
                 Request::State(project, change) => self.change_state(&project, change),

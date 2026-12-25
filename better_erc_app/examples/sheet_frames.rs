@@ -8,7 +8,7 @@ use better_erc::OpenOptions;
 use better_erc::kicad::settings::ChosenTheme;
 use better_erc::workspace::WorkspaceOptions;
 use better_erc_app::agent::AgentOptions;
-use better_erc_app::session::{AnswerOptions, SessionOptions, SheetTheme};
+use better_erc_app::session::{AnswerOptions, LibraryCommand, SessionOptions, SheetTheme};
 use better_erc_app::views::SheetsView;
 use better_erc_app::{AppOptions, BetterErcApp, shell_options};
 use egui::{Event, Pos2, vec2};
@@ -64,6 +64,7 @@ fn app(file: PathBuf) -> App {
             open: OpenOptions::default(),
             sheet_theme: SheetTheme::Fixed(ChosenTheme::default()),
             answers: AnswerOptions::default(),
+            library: LibraryCommand::default(),
             agent: AgentOptions::default(),
         },
         paths: vec![file],

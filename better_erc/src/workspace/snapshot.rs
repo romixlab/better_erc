@@ -4,7 +4,7 @@ use super::inputs::{Hash, Inputs};
 use super::item::{Item, ItemRef};
 use super::names::Names;
 use super::product::Product;
-use super::query::Named;
+use super::query::{Drawings, Named};
 use super::states::{NamedState, ProjectState, StateError, Switch, SwitchKey, SwitchSet};
 use super::{OpenSpec, ProjectName, switches};
 use crate::review::{self, Review, ReviewEdit, ReviewError, Reviews, Standing};
@@ -22,6 +22,7 @@ use erc_analysis::power_states::{PowerState, PowerStates};
 use erc_analysis::power_tree::PowerTree;
 use erc_analysis::value::Values;
 use erc_calc::ProjectFacts;
+use erc_checks::electrical::Electrical;
 use erc_checks::engine::{self, Analysed};
 use erc_checks::mated::Carried;
 use erc_checks::project_file::edit::{Edit, EditError, Seen};
@@ -75,6 +76,7 @@ pub struct Snapshot {
     pub reviews: Result<Arc<Reviews>, Arc<ReviewError>>,
     /// The files it was read from
     pub(super) inputs: Inputs,
+    pub(super) drawings: Drawings,
 }
 
 /// What the boards of a circuit are together
@@ -122,6 +124,8 @@ pub struct Analyses {
     pub interfaces: Interfaces,
     /// The parts whose I2C addresses the part data gives
     pub i2c_devices: Vec<I2cDevice>,
+    /// The levels at the inputs and the voltages across the parts, as the checks work them out
+    pub electrical: Electrical,
 }
 
 impl Snapshot {
@@ -159,6 +163,7 @@ impl Snapshot {
             project_file: project.file.map(Arc::new),
             reviews: reviews.map(Arc::new).map_err(Arc::new),
             inputs: Inputs::default(),
+            drawings: Drawings::default(),
         };
         // The analyses without the boards a named state takes off are ready before somebody chooses it
         for state in snapshot.named_states.iter() {
@@ -555,6 +560,7 @@ impl Analyses {
             i2c: cx.i2c().clone(),
             interfaces: cx.interfaces().clone(),
             i2c_devices,
+            electrical: Electrical::of(cx),
         }
     }
 }

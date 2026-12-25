@@ -4,7 +4,7 @@ use better_erc::OpenOptions;
 use better_erc::kicad::settings::ChosenTheme;
 use better_erc::workspace::WorkspaceOptions;
 use better_erc_app::agent::AgentOptions;
-use better_erc_app::session::{AnswerOptions, SessionOptions, SheetTheme};
+use better_erc_app::session::{AnswerOptions, LibraryCommand, SessionOptions, SheetTheme};
 use better_erc_app::views::NetsView;
 use better_erc_app::{AppOptions, BetterErcApp, shell_options};
 use egui::{Context, FontFamily, FontId, Galley, Shape};
@@ -129,6 +129,11 @@ pub fn options(paths: Vec<PathBuf>, layout: fn() -> Layout) -> AppOptions {
                 env: Some(HashMap::new()),
                 installers: Vec::new(),
                 ..AgentOptions::default()
+            },
+            // No test opens a document of this PC's library
+            library: LibraryCommand {
+                program: "no-library-in-tests".to_owned(),
+                args: Vec::new(),
             },
         },
         paths,

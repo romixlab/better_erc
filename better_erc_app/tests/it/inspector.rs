@@ -83,6 +83,24 @@ fn a_pin_shows_its_net() {
 }
 
 #[test]
+fn a_pin_of_an_mcu_shows_what_it_can_be_and_a_resistor_its_role() {
+    let mut h = open(LINKED);
+    let pin = Item::Pin {
+        part: Nth::first("U1"),
+        pin: Nth::first("18"),
+    };
+    let items = [pin, part("R1")].map(|i| item(&h, None, i));
+    let [pin, resistor] = items;
+    select(&mut h, vec![pin]);
+    let can_be = h.query_all_by_label_contains("PA10 can be (").count();
+    assert_eq!(can_be, 1);
+    h.snapshot("inspector_mcu_pin");
+    select(&mut h, vec![resistor]);
+    h.get_by_label("Role");
+    h.snapshot("inspector_resistor");
+}
+
+#[test]
 fn a_board_shows_what_it_was_read_from() {
     let mut h = open(DESIGN);
     let board = item(&h, None, Item::Board);

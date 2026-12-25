@@ -922,7 +922,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [VIEW-57 States page](features/view/VIEW-57-states-page.md): States page: the switches of the product, what each takes down, every rail in the state now, and the states side by side.
 - 🧪 [VIEW-58 Drawing sheet template](features/view/VIEW-58-drawing-sheet-template.md): A sheet has the frame, title block and pictures of its project's drawing sheet template.
 - 🚧 [VIEW-59 KiCad's colour theme on the sheet](features/view/VIEW-59-kicad-colour-theme.md): A sheet is drawn in the colours of the theme chosen in KiCad's schematic editor.
-- 🚧 [VIEW-60 Facts about what is under the pointer](features/view/VIEW-60-hover-card.md): The tooltip of a sheet's item has a card with the facts that matter about it.
+- ✅ [VIEW-60 Facts about what is under the pointer](features/view/VIEW-60-hover-card.md): The tooltip of a sheet's item has a card with the facts that matter about it.
 
 ## App (`APP`)
 

@@ -31,6 +31,14 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - A drawing sheet template can be in KiCad's folder of user templates or behind another of its path variables (VIEW-58).
 - A drawing sheet shows the current date, and draws a text with a largest width narrower instead of smaller (VIEW-58).
 - A click selects a title block that its template draws from single lines too (VIEW-13).
+- The tooltip on the Sheets page has up to four facts of every item under the pointer (VIEW-60).
+- Inspector: a part has its ratings beside what the board puts on it, role, units, datasheet and calculations (APP-8).
+- Inspector: a pin has its levels, limits, drive, pull and reset state, and what an STM32 pin can be (APP-8).
+- Inspector: a net has its voltage per state, drivers, pulls, series parts, connectors, interface and levels (APP-8).
+- Inspector: a bus lists its nets, a label its other places, a text the items it names (APP-8).
+- Inspector: a sheet, a sheet pin, a title block and a no-connect have details of their own (APP-8).
+- Inspector: several items show the parts by value and the net that their pins share (APP-8).
+- Queries for the facts of a part, a pin, a net, a sheet and a drawn thing in the library (APP-8).
 
 ### Changed
 

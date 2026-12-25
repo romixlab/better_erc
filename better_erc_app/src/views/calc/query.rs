@@ -1,6 +1,6 @@
 //! What the view asks, and which lines the list has: a head for each calculation, and its entries.
 
-use crate::session::Query;
+use crate::session::{CalcEntry, Query};
 use better_erc::calc::{Given, Placed, Section};
 use better_erc::workspace::query::CalcItem;
 use better_erc::workspace::{ItemRef, Selection};
@@ -13,8 +13,8 @@ pub struct CalcQuery {
     pub given: std::collections::BTreeMap<String, Given>,
 }
 
-pub(super) type Sections = Vec<Section<CalcItem>>;
-pub(super) type Entry = Placed<CalcItem>;
+pub(crate) type Sections = Vec<Section<CalcItem>>;
+pub(crate) type Entry = Placed<CalcItem>;
 
 impl Query for CalcQuery {
     type Answer = Sections;
@@ -38,6 +38,15 @@ pub(super) enum Open {
 }
 
 impl Open {
+    /// The entry that another view asked for
+    pub(super) fn of(entry: CalcEntry) -> Open {
+        Open::Entry {
+            calculation: entry.calculation,
+            title: entry.title,
+            about: entry.about,
+        }
+    }
+
     pub(super) fn entry(section: &Section<CalcItem>, entry: &Entry) -> Open {
         Open::Entry {
             calculation: section.name.clone(),
@@ -61,7 +70,7 @@ impl Open {
 }
 
 /// Every item an entry is about: what a click on it selects
-pub(super) fn members(entry: &Entry) -> Vec<ItemRef> {
+pub(crate) fn members(entry: &Entry) -> Vec<ItemRef> {
     let subjects = entry.entry.subjects.iter();
     subjects.flat_map(|s| s.members.iter().cloned()).collect()
 }

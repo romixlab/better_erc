@@ -2,6 +2,7 @@
 
 mod canvas;
 mod changes;
+mod details;
 mod drawn;
 mod editing;
 mod findings;

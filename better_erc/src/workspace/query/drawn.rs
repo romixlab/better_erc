@@ -26,8 +26,10 @@ pub struct DrawnDetail {
 impl Selection {
     /// What a drawn thing of a selected board is; `None` for another item, and for a thing that its sheet has no more
     pub fn drawn(&self, item: &ItemRef) -> Option<DrawnDetail> {
-        let (selected, sheet) = self.sheet_of_drawn(item)?;
-        let sheet = self.sheet(&selected.snapshot.item(sheet)?)?;
+        let (selected, Subject::Sheet(board, id)) = self.sheet_of_drawn(item)? else {
+            return None;
+        };
+        let sheet = selected.sheet_drawn((board, id))?;
         let is_it = |i: &&super::SheetItem| i.drawn.as_ref().is_some_and(|d| d.item == *item);
         let found = sheet.items().iter().find(is_it)?;
         let at = found.drawn.as_ref()?.at;
@@ -77,7 +79,7 @@ impl Selection {
                 item: item.clone(),
                 name: name.clone(),
             }),
-            sheet: sheet.sheet,
+            sheet: sheet.sheet.clone(),
         })
     }
 
