@@ -1,8 +1,9 @@
 //! The trace from a rail as the Power page draws supplies, with what each rail feeds in boxes by kind.
 
-use super::diagram::{Asked, counted, is_double};
+use super::diagram::{Asked, counted};
 use super::query::Traced;
 use super::rail::{Group, Kind, RailTrace, Stop, Way};
+use crate::draw;
 use crate::session::{Focus, Request, Session};
 use crate::views::power::diagram::{Draw, Picture};
 use crate::views::power::switch::Menu;
@@ -96,7 +97,7 @@ impl RailCanvas {
         let clicked = shown.clicked?;
         let mut asked = None;
         if let Item::Node(id) = &clicked {
-            let is_double = is_double(ui, &mut self.clicked, id);
+            let is_double = draw::is_double(ui, &mut self.clicked, Some(id.clone()));
             asked = match asks.get(id) {
                 Some(go_on @ Asked::GoOn(_)) => return Some(go_on.clone()),
                 Some(start) if is_double => Some(start.clone()),

@@ -4,12 +4,13 @@
 use super::doors::Doors;
 use super::keys::{self, Step};
 use super::{BlocksFilter, minor};
+use crate::draw;
 use crate::pages::Page;
 use crate::session::{Focus, Request};
 use crate::views::SheetsFilter;
 use better_erc::workspace::query::BlockDiagram;
 use better_erc::workspace::{ItemRef, Scope};
-use egui::{PointerButton, Rect, Ui, Vec2};
+use egui::{Rect, Ui, Vec2};
 use erc_diagram::{BlockPicture, Mark, Meaning, Reach, Shown, Standout};
 use std::collections::BTreeSet;
 use std::sync::Arc;
@@ -281,7 +282,7 @@ impl Canvas {
         let sheet = meaning.as_ref().and_then(|m| sheet_of(m, &drawn.of));
         let is_line = matches!(mark, Mark::Minor(_));
         let clicked = response.clicked.clone().filter(|_| !is_line);
-        if is_double(ui, &mut self.clicked, clicked)
+        if draw::is_double(ui, &mut self.clicked, clicked)
             && !matches!(meaning, None | Some(Meaning::Harnesses(..)))
         {
             out.extend(sheet);
@@ -303,13 +304,6 @@ fn line_under(response: &DiagramResponse, strands: &[minor::Strand]) -> Option<u
         return None;
     }
     minor::hit(strands, response.response.hover_pos()?)
-}
-
-/// Whether this click is the second of a double click on the same item; `last` keeps the item
-fn is_double(ui: &Ui, last: &mut Option<Item>, item: Option<Item>) -> bool {
-    let is_second = item.is_some() && *last == item;
-    *last = item;
-    is_second && ui.input(|i| i.pointer.button_double_clicked(PointerButton::Primary))
 }
 
 /// Opens the Sheets page on the sheet of a block; `None` for one without a sheet of its own, whose parts say it
