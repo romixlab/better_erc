@@ -5,7 +5,7 @@ use super::{location, sheet_subject};
 use crate::meta::*;
 use crate::{Ctx, Finding, Location};
 use erc_analysis::scene::{Item, ItemKind as K, Scene, Tie};
-use erc_model::geometry::{Colour, Theme};
+use erc_model::geometry::{Colour, Theme, ThemeKey};
 use erc_model::{Board, NetId, Pt};
 use std::collections::BTreeMap;
 
@@ -98,15 +98,18 @@ fn touches<'s>(board: &Board, scene: &'s Scene, tie: &Tie, theme: &Theme) -> Vec
     let class = tie_net(board, scene, tie).and_then(|n| class_colour(board, n));
     let mut out = Vec::new();
     for w in tie.wires.iter().map(|i| &g.wires[*i]) {
-        let Some(wire) = w.stroke.colour.or(class).or(theme.wire) else {
+        let Some(wire) = w.stroke.colour.or(class).or(theme.colour(ThemeKey::Wire)) else {
             continue;
         };
         for p in &tie.pins {
             let (s, at) = (&g.symbols[p.symbol], g.symbols[p.symbol].pins[p.pin].at);
             let (what, other) = if s.power {
-                ("power symbol", s.colour.or(theme.component_outline))
+                (
+                    "power symbol",
+                    s.colour.or(theme.colour(ThemeKey::ComponentOutline)),
+                )
             } else {
-                ("pin", theme.pin)
+                ("pin", theme.colour(ThemeKey::Pin))
             };
             if let (true, Some(other)) = (w.segment().contains(at), other) {
                 let item = scene.pin_item(*p);

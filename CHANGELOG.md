@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Every schematic colour of a KiCad colour theme is read, and the theme chosen in KiCad is found (VIEW-59).
+
 ## [0.26.0] - 2026-12-25
 
 ### Added

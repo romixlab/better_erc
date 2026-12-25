@@ -33,6 +33,7 @@ pub mod paste;
 pub mod pin_function;
 pub mod placecmp;
 pub mod system;
+pub mod theme;
 pub mod value;
 pub mod view;
 
