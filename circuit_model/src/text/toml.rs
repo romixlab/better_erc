@@ -40,11 +40,16 @@ fn key(name: &str) -> String {
         && name
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-'));
-    if bare { name.to_owned() } else { quoted(name) }
+    if bare {
+        name.to_owned()
+    } else {
+        quoted(name, false)
+    }
 }
 
-fn quoted(text: &str) -> String {
-    let lines = text.contains('\n');
+/// A text in quotes; one with several lines over several lines where it may.
+fn quoted(text: &str, may_wrap: bool) -> String {
+    let lines = may_wrap && text.contains('\n');
     let mut out = String::from(if lines { "\"\"\"\n" } else { "\"" });
     let mut chars = text.chars().peekable();
     while let Some(c) = chars.next() {
@@ -53,7 +58,8 @@ fn quoted(text: &str) -> String {
             '"' if lines && chars.peek().is_some_and(|n| *n != '"') => out.push('"'),
             '"' => out.push_str("\\\""),
             '\\' => out.push_str("\\\\"),
-            '\n' => out.push('\n'),
+            '\n' if lines => out.push('\n'),
+            '\n' => out.push_str("\\n"),
             '\t' => out.push_str("\\t"),
             c if c.is_control() => {
                 let _ = write!(out, "\\u{:04X}", c as u32);
@@ -66,9 +72,17 @@ fn quoted(text: &str) -> String {
 }
 
 impl Tree {
+    /// The value of an entry with a line of its own.
+    fn own_line(&self) -> String {
+        match self {
+            Tree::Text(t) => quoted(t, true),
+            v => v.inline(),
+        }
+    }
+
     pub(super) fn inline(&self) -> String {
         match self {
-            Tree::Text(t) => quoted(t),
+            Tree::Text(t) => quoted(t, false),
             Tree::Number(n) => number(*n),
             Tree::Integer(n) => n.to_string(),
             Tree::Flag(b) => b.to_string(),
@@ -143,7 +157,7 @@ pub(super) fn write(sections: &[Section]) -> String {
         }
         let mut below = Vec::new();
         for (name, v) in &s.entries {
-            let line = format!("{} = {}", key(name), v.inline());
+            let line = format!("{} = {}", key(name), v.own_line());
             match v {
                 Tree::Table(t) if line.len() > LINE_MAX => below.push((name, t)),
                 Tree::List(l) if line.len() > LINE_MAX => wrapped(name, l, &mut out),
@@ -161,7 +175,7 @@ pub(super) fn write(sections: &[Section]) -> String {
                         wrapped(k, l, &mut out)
                     }
                     _ => {
-                        let _ = writeln!(out, "{} = {}", key(k), v.inline());
+                        let _ = writeln!(out, "{} = {}", key(k), v.own_line());
                     }
                 }
             }

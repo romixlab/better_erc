@@ -308,15 +308,13 @@ fn wanted(library: &Library, held: &BTreeMap<Key, Held>) -> Result<Vec<Change>, 
                 .collect::<Vec<_>>(),
         );
         for (s, order) in c.sheets.iter().zip(orders) {
-            let entry = EntryOwned::Sheet(r::SheetOwned {
-                circuit: c.id.0,
-                name: s.name.clone(),
-                order,
-            });
-            out.push((
-                sheet_key(s),
-                Some(encode(&entry, || format!("sheet {}", s.name))?),
-            ));
+            let name = || format!("sheet {}", s.name);
+            let record = convert::pack_sheet(s, c.id, order).map_err(|cause| Error::Object {
+                name: name(),
+                cause,
+            })?;
+            let entry = EntryOwned::Sheet(record);
+            out.push((sheet_key(s), Some(encode(&entry, name)?)));
         }
 
         let key = |o: &Object| Key::new(o.sheet.unwrap_or(c.id), o.body.class(), o.id);
@@ -653,9 +651,12 @@ impl Assembly {
             }
             (Ok(EntryOwned::Sheet(s)), Ok(id)) if key.class == Class::Sheet as u16 => {
                 guarded = self.unread(value, &EntryOwned::Sheet(s.clone())).is_some();
-                self.sheets
-                    .push((s.order, ScopeId(s.circuit), Sheet { id, name: s.name }));
-                Some(s.order)
+                let (order, circuit) = (s.order, ScopeId(s.circuit));
+                match convert::unpack_sheet(id, s) {
+                    Ok(sheet) => self.sheets.push((order, circuit, sheet)),
+                    Err(cause) => self.losses.push(format!("sheet {id} holds {cause}")),
+                }
+                Some(order)
             }
             (Ok(EntryOwned::Object(o)), _) => self.object(&key, value, o),
             (Ok(EntryOwned::Unknown(_)), _) if self.fit.can_hide() => {

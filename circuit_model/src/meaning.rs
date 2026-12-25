@@ -295,11 +295,8 @@ fn items(c: &Circuit) -> Result<Side, ModelError> {
                 p.direction = None;
                 name = &o.name;
             }
-            Body::Node(_)
-            | Body::Parameter(_)
-            | Body::Wire(_)
-            | Body::Label(_)
-            | Body::Repeat(_) => continue,
+            Body::Node(_) | Body::Parameter(_) | Body::Repeat(_) => continue,
+            b if b.is_drawing() => continue,
             Body::Resistor(_) | Body::Switch(_) | Body::Rest(_) => same_ends = true,
             Body::Capacitor(c) => same_ends = c.initial.is_none(),
             Body::Inductor(l) => same_ends = l.initial.is_none() && !coupled,

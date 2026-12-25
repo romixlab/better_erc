@@ -14,7 +14,7 @@ const AFTER_HELP: &str = "The source is known by its contents: a circuit file, a
 (.lib, .cir, .sp, .mod) or the text form (.toml). What a source holds and the circuit does not is named on stderr, with \
 file and line.\n\nExit codes: 0 done, 1 done, but the circuit file is damaged and something is missing, 2 usage, read \
 or write error.\n\nExamples:\n  berc circuit show models/loadswitch.lib\n  \
-berc circuit convert loadswitch.kicad_sch loadswitch.circuit\n  berc circuit show loadswitch.circuit --edit 0";
+berc circuit convert loadswitch.kicad_sch loadswitch.circuit\n  berc circuit show loadswitch.circuit --edit 0\n  berc circuit show loadswitch.kicad_sch --no-drawing";
 
 /// The largest file read
 const FILE_MAX: Bytes<u32> = Bytes::new(1 << 30);
@@ -29,6 +29,9 @@ pub(super) enum CircuitCommand {
         /// A circuit file as it was after this edit; 0 is the file as it was made
         #[arg(long, value_name = "N")]
         edit: Option<i64>,
+        /// Leave out how it is drawn: symbols, places, wires, labels, texts and sheets
+        #[arg(long)]
+        no_drawing: bool,
     },
     /// Write a circuit as a circuit file (.circuit) or in the text form (.toml)
     ///
@@ -67,7 +70,11 @@ struct Read {
 
 pub(super) fn circuit(command: &CircuitCommand) -> ExitCode {
     let done = match command {
-        CircuitCommand::Show { source, edit } => show(source, *edit),
+        CircuitCommand::Show {
+            source,
+            edit,
+            no_drawing,
+        } => show(source, *edit, !no_drawing),
         CircuitCommand::Convert { source, to, force } => convert(source, to, *force),
     };
     match done {
@@ -91,9 +98,12 @@ pub(super) fn textconv(bytes: &[u8]) -> Option<String> {
     })
 }
 
-fn show(source: &SourceArgs, edit: Option<i64>) -> Result<bool, String> {
-    let read = read(source, edit)?;
+fn show(source: &SourceArgs, edit: Option<i64>, drawing: bool) -> Result<bool, String> {
+    let mut read = read(source, edit)?;
     tell(&read);
+    if !drawing {
+        read.library.undraw();
+    }
     // A closed pipe is not an error worth a message
     let _ = std::io::stdout()
         .lock()

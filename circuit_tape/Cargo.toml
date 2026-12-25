@@ -4,14 +4,14 @@ description = "Circuits in a ww_tape file: every object under a key of its own, 
 authors.workspace = true
 edition.workspace = true
 # The version of the record types: ww_tape writes it into every file, and it changes only with them
-version = "0.2.0"
+version = "0.3.0"
 rust-version.workspace = true
 license.workspace = true
 include.workspace = true
 publish = false
 
 [package.metadata.wire_weaver]
-wire = "w1.1"
+wire = "w1.2"
 
 [dependencies]
 circuit_model = { path = "../circuit_model" }

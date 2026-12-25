@@ -5,6 +5,7 @@
 //! KiCad is read, never written.
 
 mod device;
+mod drawing;
 
 use circuit_model::*;
 use erc_model::{
@@ -82,6 +83,7 @@ struct Assembly<'a> {
     /// The name of each net's node.
     nets: Vec<String>,
     sheets: Vec<ScopeId>,
+    drawing: drawing::Drawing<'a>,
 }
 
 impl<'a> Assembly<'a> {
@@ -93,11 +95,12 @@ impl<'a> Assembly<'a> {
         for (i, s) in board.sheets.iter().enumerate() {
             let path = board.sheet_path(erc_model::SheetId::from_index(i));
             let id = ScopeId::derived(&["sheet", name, &s.uuid_path]);
-            builder.circuit().sheets.push(Sheet { id, name: path });
+            builder.circuit().sheets.push(Sheet::new(id, path));
             sheets.push(id);
         }
         Assembly {
             nets: node_names(board),
+            drawing: drawing::Drawing::new(board),
             board,
             builder,
             sheets,
@@ -119,19 +122,12 @@ impl<'a> Assembly<'a> {
             .first()
             .map_or("", |s| s.file.as_str())
             .to_owned();
-        let wires: usize = self
-            .board
-            .geometry
-            .iter()
-            .flat_map(|g| &g.sheets)
-            .map(|s| s.wires.len())
-            .sum();
-        if wires > 0 {
+        for (sheet, groups) in self.drawing.groups() {
             notes.push(ImportNote {
-                file: file.clone(),
+                file: sheet.to_owned(),
                 at: "drawing".into(),
                 kind: NoteKind::Ignored,
-                message: format!("{wires} drawn wires are not kept, only what they join"),
+                message: format!("what is in a group is kept, its {groups} groups are not"),
             });
         }
         let (circuit, lost) = self.builder.finish();
@@ -158,14 +154,7 @@ impl<'a> Assembly<'a> {
             let pin = Pin {
                 node,
                 number: String::new(),
-                direction: l.shape.as_deref().and_then(|s| match s {
-                    "input" => Some(Direction::Input),
-                    "output" => Some(Direction::Output),
-                    "bidirectional" => Some(Direction::Bidirectional),
-                    "tri_state" => Some(Direction::Tristate),
-                    // What KiCad gives a label nobody chose a shape for says nothing
-                    _ => None,
-                }),
+                direction: l.shape.as_deref().and_then(direction),
                 undervoltage: None,
             };
             self.builder.add(Object::new(pin).named(&l.text));
@@ -199,54 +188,26 @@ impl<'a> Assembly<'a> {
         for message in made.notes {
             note(NoteKind::Ignored, message);
         }
-        let mut object = Object::new(made.body).named(&p.designator);
-        let unit = p.units.first();
-        object.sheet = self.sheets.get(p.sheet.index()).copied();
-        object.place = unit.and_then(|u| u.at.as_ref()).and_then(|at| {
-            let place = place(at);
-            if place.is_none() {
-                note(
-                    NoteKind::Ignored,
-                    format!("it is turned by {} degrees and gets no place", at.rotation),
-                );
-            }
-            place
-        });
-        if p.units.len() > 1 {
+        let first = p.units.first().and_then(|u| u.at.as_ref());
+        if let Some(at) = first.filter(|at| place(at).is_none()) {
             note(
                 NoteKind::Ignored,
-                "only the place of its first unit is kept".into(),
+                format!("it is turned by {} degrees and gets no place", at.rotation),
             );
         }
-        self.builder.add(object);
+        let object = Object::new(made.body).named(&p.designator);
+        self.drawn(id, object, &made.terminals);
     }
+}
 
-    /// The labels that are drawn.
-    fn drawing(&mut self) {
-        for l in &self.board.labels {
-            let (Some(at), Some(net)) = (l.at, l.net) else {
-                continue;
-            };
-            let style = match l.kind {
-                LabelKind::Local | LabelKind::LocalPower => LabelStyle::Local,
-                LabelKind::Global | LabelKind::Power => LabelStyle::Global,
-                LabelKind::Hierarchical | LabelKind::SheetPin => LabelStyle::Sheet,
-                LabelKind::Directive => continue,
-            };
-            let node = Some(self.node(Some(net), &l.text));
-            let mut object = Object::new(Label {
-                text: l.text.clone(),
-                node,
-                style,
-            });
-            object.sheet = self.sheets.get(l.sheet.index()).copied();
-            object.place = Some(Place {
-                x: at.x,
-                y: at.y,
-                ..Place::default()
-            });
-            self.builder.add(object);
-        }
+/// What KiCad's outline of a label says. The outline nobody chose says nothing.
+fn direction(shape: &str) -> Option<Direction> {
+    match shape {
+        "input" => Some(Direction::Input),
+        "output" => Some(Direction::Output),
+        "bidirectional" => Some(Direction::Bidirectional),
+        "tri_state" => Some(Direction::Tristate),
+        _ => None,
     }
 }
 

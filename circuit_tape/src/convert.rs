@@ -119,6 +119,10 @@ same_fields! {
     Wave = WaveOwned { dc, ac, shape }
     Pulse = PulseOwned { low, high, delay, rise, fall, width, period }
     Sine = SineOwned { offset, amplitude, frequency, delay, damping, phase }
+    Contact = ContactOwned { terminal, at, root, hidden, name, number }
+    Mark = MarkOwned { figure, pen, fill }
+    Writing = WritingOwned { text, at, upwards, size, bold, italic, along, across, colour }
+    Pen = Pen { width, dash, colour }
 }
 
 /// Pairs, which have named fields in the file.
@@ -140,6 +144,119 @@ pairs! {
     String, Ref = JoinOwned { pin, node }
     String, Expr = ValueOwned { name, value }
     Expr, Expr = CornerOwned { time, level }
+}
+
+impl Packed for i64 {
+    type Record = i64;
+    fn pack(&self) -> Res<i64> {
+        Ok(*self)
+    }
+    fn unpack(record: i64) -> Res<i64> {
+        Ok(record)
+    }
+}
+
+impl Packed for m::SheetRef {
+    type Record = u32;
+    fn pack(&self) -> Res<u32> {
+        match self {
+            m::SheetRef::Id(id) => Ok(id.0),
+            m::SheetRef::Name(_) => Err(Mismatch::Named),
+        }
+    }
+    fn unpack(record: u32) -> Res<Self> {
+        Ok(m::SheetRef::Id(m::ScopeId(record)))
+    }
+}
+
+impl Packed for m::Colour {
+    type Record = r::Colour;
+    fn pack(&self) -> Res<r::Colour> {
+        let [red, green, blue, alpha] = self.0;
+        Ok(r::Colour {
+            red,
+            green,
+            blue,
+            alpha,
+        })
+    }
+    fn unpack(c: r::Colour) -> Res<Self> {
+        Ok(m::Colour([c.red, c.green, c.blue, c.alpha]))
+    }
+}
+
+impl Packed for m::Fill {
+    type Record = r::Fill;
+    fn pack(&self) -> Res<r::Fill> {
+        Ok(match self {
+            m::Fill::Empty => r::Fill::Empty,
+            m::Fill::Line => r::Fill::Line,
+            m::Fill::Ground => r::Fill::Ground,
+            m::Fill::Colour(c) => r::Fill::Colour(c.pack()?),
+        })
+    }
+    fn unpack(record: r::Fill) -> Res<Self> {
+        Ok(match record {
+            // As a word of a newer version: the object packs to another record, so it is kept as unread
+            r::Fill::Empty | r::Fill::Unknown(_) => m::Fill::Empty,
+            r::Fill::Line => m::Fill::Line,
+            r::Fill::Ground => m::Fill::Ground,
+            r::Fill::Colour(c) => m::Fill::Colour(Packed::unpack(c)?),
+        })
+    }
+}
+
+impl Packed for m::Figure {
+    type Record = r::FigureOwned;
+    fn pack(&self) -> Res<r::FigureOwned> {
+        use r::FigureOwned as F;
+        Ok(match self {
+            m::Figure::Rect([from, to]) => F::Rect {
+                from: from.pack()?,
+                to: to.pack()?,
+            },
+            m::Figure::Circle { centre, radius } => F::Circle {
+                centre: centre.pack()?,
+                radius: *radius,
+            },
+            m::Figure::Arc([start, middle, end]) => F::Arc {
+                start: start.pack()?,
+                middle: middle.pack()?,
+                end: end.pack()?,
+            },
+            m::Figure::Path(p) => F::Path(p.pack()?),
+            m::Figure::Curve([start, first, second, end]) => F::Curve {
+                start: start.pack()?,
+                first: first.pack()?,
+                second: second.pack()?,
+                end: end.pack()?,
+            },
+            m::Figure::Text(w) => F::Text(w.pack()?),
+        })
+    }
+    fn unpack(record: r::FigureOwned) -> Res<Self> {
+        use r::FigureOwned as F;
+        let point = <m::Point as Packed>::unpack;
+        Ok(match record {
+            F::Rect { from, to } => m::Figure::Rect([point(from)?, point(to)?]),
+            F::Circle { centre, radius } => m::Figure::Circle {
+                centre: point(centre)?,
+                radius,
+            },
+            F::Arc { start, middle, end } => {
+                m::Figure::Arc([point(start)?, point(middle)?, point(end)?])
+            }
+            F::Path(p) => m::Figure::Path(Packed::unpack(p)?),
+            F::Curve {
+                start,
+                first,
+                second,
+                end,
+            } => m::Figure::Curve([point(start)?, point(first)?, point(second)?, point(end)?]),
+            F::Text(w) => m::Figure::Text(Packed::unpack(w)?),
+            F::Unknown(_) => return Err(Mismatch::Kind),
+        })
+    }
 }
 
 impl Packed for [i64; 2] {
@@ -179,7 +296,10 @@ same_words! {
     Direction {
         Passive, Input, Output, Bidirectional, Tristate, PowerIn, PowerOut, OpenCollector, OpenEmitter, Free, NoConnect
     }
-    LabelStyle { Local, Global, Sheet }
+    LabelStyle { Local, Global, Sheet, Directive }
+    Dash { Plain, Solid, Dash, Dot, DashDot, DashDotDot }
+    Along { Middle, Left, Right }
+    Across { Middle, Top, Bottom }
     BjtPolarity { Npn, Pnp }
     Channel { N, P }
     FetType { Enhancement, Depletion, Junction }
@@ -486,14 +606,16 @@ impl Packed for Expr {
 /// The records of the kinds under the names of the kinds.
 mod made {
     pub(super) use crate::records::{
-        BjtOwned as Bjt, CapacitorOwned as Capacitor, ComparatorOwned as Comparator,
-        ControlledSourceOwned as ControlledSource, CouplingOwned as Coupling,
-        CurrentSourceOwned as CurrentSource, DiodeOwned as Diode,
+        BjtOwned as Bjt, CapacitorOwned as Capacitor, CaptionOwned as Caption,
+        ComparatorOwned as Comparator, ControlledSourceOwned as ControlledSource,
+        CouplingOwned as Coupling, CurrentSourceOwned as CurrentSource, DiodeOwned as Diode,
         ExpressionSourceOwned as ExpressionSource, FetOwned as Fet, GateOwned as Gate,
-        InductorOwned as Inductor, LabelOwned as Label, Latch, LineOwned as Line,
+        GraphicOwned as Graphic, InductorOwned as Inductor, Junction, LabelOwned as Label,
+        LaplaceSourceOwned as LaplaceSource, Latch, LineOwned as Line, NoConnect,
         NodeOwned as Node, OpAmpOwned as OpAmp, ParameterOwned as Parameter, PartOwned as Part,
-        PinOwned as Pin, ResistorOwned as Resistor, RestOwned as Rest, ScriptedOwned as Scripted,
-        SwitchOwned as Switch, VoltageSourceOwned as VoltageSource, WireOwned as Wire,
+        PartUnitOwned as PartUnit, PinOwned as Pin, ResistorOwned as Resistor, RestOwned as Rest,
+        ScriptedOwned as Scripted, SheetBoxOwned as SheetBox, SwitchOwned as Switch,
+        SymbolOwned as Symbol, VoltageSourceOwned as VoltageSource, WireOwned as Wire,
         ZenerOwned as Zener,
     };
 }
@@ -554,6 +676,7 @@ pub(crate) fn pack(o: &m::Object, order: i64) -> Res<r::ObjectOwned> {
         aside: o.aside.clone(),
         place: o.place.pack()?,
         body: pack_body(&o.body)?,
+        symbol: o.symbol.map(|s| s.0),
     })
 }
 
@@ -581,7 +704,37 @@ pub(crate) fn unpack(
         remark: record.remark,
         aside: record.aside,
         place: Packed::unpack(record.place)?,
+        symbol: record.symbol.map(ObjectId),
         body,
         unread: None,
+    })
+}
+
+/// The record of a sheet at the place `order` of its circuit.
+pub(crate) fn pack_sheet(s: &m::Sheet, circuit: m::ScopeId, order: i64) -> Res<r::SheetOwned> {
+    let entries = s.title_block.iter().map(|(name, value)| r::PropertyOwned {
+        name: name.clone(),
+        value: value.clone(),
+    });
+    let block = r::TitleBlockOwned {
+        entries: entries.collect(),
+    };
+    Ok(r::SheetOwned {
+        circuit: circuit.0,
+        name: s.name.clone(),
+        order,
+        paper: s.paper.pack()?,
+        title_block: (!s.title_block.is_empty()).then_some(block),
+    })
+}
+
+/// The sheet of a record.
+pub(crate) fn unpack_sheet(id: m::ScopeId, s: r::SheetOwned) -> Res<m::Sheet> {
+    let block = s.title_block.map(|b| b.entries).unwrap_or_default();
+    Ok(m::Sheet {
+        id,
+        name: s.name,
+        paper: Packed::unpack(s.paper)?,
+        title_block: block.into_iter().map(|p| (p.name, p.value)).collect(),
     })
 }

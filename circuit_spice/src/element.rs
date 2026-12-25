@@ -430,10 +430,7 @@ impl Reader<'_> {
                 threshold,
                 hysteresis,
             }),
-            on: None,
-            off: None,
-            passes_up_to: None,
-            opens_above: None,
+            ..Switch::blank()
         }))
         .inspect(|_| {
             if !model.values.is_empty() {

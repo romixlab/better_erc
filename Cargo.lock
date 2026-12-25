@@ -1036,6 +1036,7 @@ version = "0.27.0"
 dependencies = [
  "circuit_model",
  "circuit_spice",
+ "circuit_tape",
  "erc_analysis",
  "erc_kicad",
  "erc_model",
@@ -1059,7 +1060,7 @@ dependencies = [
 
 [[package]]
 name = "circuit_tape"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "circuit_model",
  "exact_units",

@@ -17,3 +17,4 @@ erc_model = { path = "../erc_model" }
 
 [dev-dependencies]
 circuit_spice = { path = "../circuit_spice" }
+circuit_tape = { path = "../circuit_tape" }

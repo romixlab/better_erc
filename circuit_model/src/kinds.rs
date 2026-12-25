@@ -3,6 +3,7 @@
 //! [`for_each_kind`] lists them once. The struct, the walk over its fields (which the text form uses) and the
 //! conversion to the records of a file all come from that list.
 
+use crate::drawing::*;
 use crate::expr::Expr;
 use crate::id::Ref;
 use crate::value::*;
@@ -22,9 +23,9 @@ macro_rules! for_each_kind {
         /// A named value that expressions use.
         Parameter Parameter "parameter" { value: quantity(Ratio) }
         /// A drawn line. Its corners are in nanometres.
-        Wire Wire "wire" { node: opt_node, points: points }
-        /// A drawn name of a node.
-        Label Label "label" { text: text, node: opt_node, style: word(LabelStyle) }
+        Wire Wire "wire" { node: opt_node, points: points, bus: flag, pen: pen }
+        /// A drawn name of a node. The text of an empty `writing` is the label's own.
+        Label Label "label" { text: text, node: opt_node, style: word(LabelStyle), direction: opt_word(Direction), writing: writing }
         /// Objects drawn once that exist once for each channel.
         Repeat Repeat "repeat" { }
         /// What a checker may rely on without reducing the circuit: when two nodes are joined.
@@ -45,8 +46,8 @@ macro_rules! for_each_kind {
         Device Bjt "bjt" { polarity: word(BjtPolarity), collector: node, base: node, emitter: node, substrate: opt_node, model: model }
         /// A field-effect transistor. Without a bulk terminal the bulk is on the source.
         Device Fet "fet" { channel: word(Channel), build: word(FetType), drain: node, gate: node, source: node, bulk: opt_node, threshold: quantity(Volt), ohms: quantity(Ohm), model: model }
-        /// A switch between two nodes.
-        Device Switch "switch" { a: node, b: node, ohms: quantity(Ohm), off_ohms: quantity(Ohm), on: condition, off: off, passes_up_to: opt_node, control: control, opens_above: opens_above }
+        /// A switch between two nodes. With `senses`, the current through that device controls it.
+        Device Switch "switch" { a: node, b: node, ohms: quantity(Ohm), off_ohms: quantity(Ohm), on: condition, off: off, passes_up_to: opt_node, control: control, opens_above: opens_above, senses: opt_device, threshold: quantity(Ampere), hysteresis: quantity(Ampere) }
         /// A transmission line without loss.
         Device Line "line" { near: node, near_return: node, far: node, far_return: node, ohms: quantity(Ohm), delay: quantity(Second) }
         /// A voltage source.
@@ -69,6 +70,22 @@ macro_rules! for_each_kind {
         Device Part "part" { part: text, circuit: text, pins: joins, values: values }
         /// A part that a script describes. The text is Rhai; nothing here runs it.
         Device Scripted "scripted" { pins: joins, script: text, values: values }
+        /// A symbol of the drawing, which many objects share.
+        Symbol Symbol "symbol" { contacts: contacts, marks: marks }
+        /// A further symbol of a device that has several, or one that stands for no device; then `pins` says what it joins.
+        Unit PartUnit "unit" { of: opt_device, unit: text, pins: joins }
+        /// The dot where wires join.
+        Junction Junction "junction" { node: opt_node }
+        /// The mark of a terminal that joins nothing on purpose.
+        NoConnect NoConnect "no_connect" { node: opt_node }
+        /// Texts and figures of a sheet that say nothing about the circuit.
+        Graphic Graphic "graphic" { marks: marks }
+        /// The box that stands for another sheet.
+        SheetBox SheetBox "sheet_box" { opens: opt_sheet, marks: marks }
+        /// A field of a device as drawn. An empty text is the device's name.
+        Caption Caption "caption" { of: opt_device, field: text, writing: writing }
+        /// A source that filters its input. `transfer` is a function of the complex frequency, the parameter `s`.
+        Device LaplaceSource "laplace_source" { gives: word(Electric), plus: node, minus: node, input: expr, transfer: expr }
     } };
 }
 
@@ -93,7 +110,12 @@ macro_rules! field_type {
     (control) => { Option<Control> };
     (opens_above) => { Option<OpensAbove> };
     (expr) => { Expr };
-    (points) => { Vec<[i64; 2]> };
+    (points) => { Vec<Point> };
+    (contacts) => { Vec<Contact> };
+    (marks) => { Vec<Mark> };
+    (writing) => { Option<Writing> };
+    (pen) => { Option<Pen> };
+    (opt_sheet) => { Option<SheetRef> };
 }
 
 /// What a file groups objects by: the class in an object's key. The numbers never change.
@@ -110,6 +132,13 @@ pub enum Class {
     Label = 8,
     Repeat = 9,
     Rest = 10,
+    Symbol = 11,
+    Unit = 12,
+    Junction = 13,
+    NoConnect = 14,
+    Graphic = 15,
+    SheetBox = 16,
+    Caption = 17,
 }
 
 /// Walks the fields of an object, to read them, write them or change the references in them.
@@ -135,7 +164,12 @@ pub trait Fields {
     fn control(&mut self, _name: &'static str, _v: &mut Option<Control>) {}
     fn opens_above(&mut self, _name: &'static str, _v: &mut Option<OpensAbove>) {}
     fn expr(&mut self, _name: &'static str, _v: &mut Expr) {}
-    fn points(&mut self, _name: &'static str, _v: &mut Vec<[i64; 2]>) {}
+    fn points(&mut self, _name: &'static str, _v: &mut Vec<Point>) {}
+    fn contacts(&mut self, _name: &'static str, _v: &mut Vec<Contact>) {}
+    fn marks(&mut self, _name: &'static str, _v: &mut Vec<Mark>) {}
+    fn writing(&mut self, _name: &'static str, _v: &mut Option<Writing>) {}
+    fn pen(&mut self, _name: &'static str, _v: &mut Option<Pen>) {}
+    fn opt_sheet(&mut self, _name: &'static str, _v: &mut Option<SheetRef>) {}
 }
 
 fn quantity<U: exact_units::Unit>(
@@ -437,6 +471,32 @@ impl Body {
     /// Calls `f` with every reference to a node or a device.
     pub fn refs(&mut self, f: &mut dyn FnMut(Target, &mut Ref)) {
         self.walk(&mut RefWalk(f));
+    }
+}
+
+struct SheetWalk<'a>(&'a mut dyn FnMut(&mut SheetRef));
+
+impl Fields for SheetWalk<'_> {
+    fn opt_sheet(&mut self, _: &'static str, v: &mut Option<SheetRef>) {
+        v.iter_mut().for_each(&mut *self.0);
+    }
+}
+
+impl Body {
+    /// Calls `f` with every reference to a sheet.
+    pub fn sheets(&mut self, f: &mut dyn FnMut(&mut SheetRef)) {
+        self.walk(&mut SheetWalk(f));
+    }
+
+    /// Whether it says only how the circuit is drawn.
+    pub fn is_drawing(&self) -> bool {
+        matches!(self, Body::Wire(_) | Body::Label(_)) || self.is_later_drawing()
+    }
+
+    /// Whether it is one of the drawn kinds whose id follows from where it is drawn. Wires and labels are older than
+    /// that rule: their ids count those that join the same node.
+    pub(crate) fn is_later_drawing(&self) -> bool {
+        (Class::Symbol as u16..=Class::Caption as u16).contains(&self.class())
     }
 }
 

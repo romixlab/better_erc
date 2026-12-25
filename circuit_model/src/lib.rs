@@ -9,6 +9,7 @@
 //! regard to names of inner nodes, order and drawing.
 
 pub mod circuit;
+pub mod drawing;
 pub mod expr;
 pub mod id;
 pub mod kinds;
@@ -18,7 +19,8 @@ mod number;
 pub mod text;
 pub mod value;
 
-pub use circuit::{Builder, Circuit, Library, ModelError, Object, Place, Sheet, Unread};
+pub use circuit::{Builder, Circuit, Library, ModelError, Object, Sheet, Unread};
+pub use drawing::*;
 pub use exact_units::Unit;
 pub use expr::{Binary, Expr, Unary};
 pub use id::{ObjectId, Ref, ScopeId};

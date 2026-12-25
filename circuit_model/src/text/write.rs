@@ -2,6 +2,7 @@
 
 use super::toml::{self, Section, Tree};
 use crate::circuit::{Circuit, Deriver, Library, Object};
+use crate::drawing::*;
 use crate::expr::Expr;
 use crate::id::{ObjectId, Ref, ScopeId};
 use crate::kinds::*;
@@ -31,11 +32,13 @@ fn text(t: impl Into<String>) -> Tree {
 /// How references are written: by name where the name finds the object, else by id.
 struct Names<'a> {
     nodes: HashMap<ObjectId, (&'a str, Option<ObjectId>)>,
+    /// Devices and symbols.
     devices: HashMap<ObjectId, &'a str>,
+    sheets: HashMap<ScopeId, &'a str>,
     /// Names of each repeat's own nodes: they hide the circuit's.
     hidden: HashSet<(ObjectId, &'a str)>,
-    /// Device names that more than one device has.
-    twice: HashSet<&'a str>,
+    /// Names that more than one object of the class has.
+    twice: HashSet<(Class, &'a str)>,
 }
 
 impl<'a> Names<'a> {
@@ -43,6 +46,7 @@ impl<'a> Names<'a> {
         let mut n = Names {
             nodes: HashMap::new(),
             devices: HashMap::new(),
+            sheets: c.sheets.iter().map(|s| (s.id, s.name.as_str())).collect(),
             hidden: HashSet::new(),
             twice: HashSet::new(),
         };
@@ -51,10 +55,10 @@ impl<'a> Names<'a> {
             if matches!(o.body, Body::Node(_)) {
                 n.nodes.insert(o.id, (&o.name, o.within));
                 n.hidden.extend(o.within.map(|w| (w, o.name.as_str())));
-            } else if o.body.class() == Class::Device as u16 && !o.name.is_empty() {
+            } else if let Some(class) = named_class(o) {
                 n.devices.insert(o.id, &o.name);
-                if !seen.insert(o.name.as_str()) {
-                    n.twice.insert(&o.name);
+                if !seen.insert((class, o.name.as_str())) {
+                    n.twice.insert((class, &o.name));
                 }
             }
         }
@@ -73,22 +77,43 @@ impl<'a> Names<'a> {
             if plain(name) && !shadowed && (of.is_none() || *of == within) {
                 return (*name).to_owned();
             }
-        } else if let Some(name) = self
-            .devices
-            .get(&id)
-            .filter(|n| plain(n) && !self.twice.contains(*n))
-        {
-            return (*name).to_owned();
         }
-        format!("#{id}")
+        self.of_class(id, Class::Device)
+    }
+
+    /// The name of a device or a symbol.
+    fn of_class(&self, id: ObjectId, class: Class) -> String {
+        let name = self.devices.get(&id);
+        let clear =
+            |n: &&&str| !n.is_empty() && !n.starts_with('#') && !self.twice.contains(&(class, **n));
+        name.filter(clear)
+            .map_or_else(|| format!("#{id}"), |n| (*n).to_owned())
+    }
+
+    fn sheet(&self, id: ScopeId) -> String {
+        let name = self.sheets.get(&id);
+        name.map_or_else(|| format!("#{id}"), |n| (*n).to_owned())
     }
 
     /// The body with names in place of ids.
     fn named(&self, o: &Object) -> Body {
         let mut body = o.body.clone();
         body.refs(&mut |_, r| *r = Ref::Name(self.name(r, o.within)));
+        body.sheets(&mut |s| {
+            if let SheetRef::Id(id) = s {
+                *s = SheetRef::Name(self.sheet(*id));
+            }
+        });
         body
     }
+}
+
+/// The class of an object that others refer to by its name, nodes left out.
+pub(super) fn named_class(o: &Object) -> Option<Class> {
+    let classes = [Class::Device, Class::Symbol].into_iter();
+    classes
+        .filter(|_| !o.name.is_empty())
+        .find(|c| o.body.class() == *c as u16)
 }
 
 /// The names of nodes in the order a reader of the text meets them.
@@ -122,7 +147,7 @@ fn bare(o: &Object, pin: &Pin, names: &Names, derived: bool) -> bool {
         && names.name(&pin.node, None) == o.name
         && pin.number.is_empty()
         && pin.direction.is_none()
-        && common_entries(o, None, &HashMap::new()).is_empty()
+        && common_entries(o, None, names).is_empty()
 }
 
 fn circuit(c: &Circuit, out: &mut Vec<Section>) {
@@ -134,7 +159,6 @@ fn circuit(c: &Circuit, out: &mut Vec<Section>) {
         .map(|o| (o.id, deriver.id(&c.name, o) == o.id))
         .collect();
     let is_derived = |o: &Object| derived.get(&o.id).copied().unwrap_or(false);
-    let sheets: HashMap<ScopeId, &str> = c.sheets.iter().map(|s| (s.id, s.name.as_str())).collect();
 
     out.push(Section {
         path: vec!["part".into()],
@@ -169,10 +193,18 @@ fn circuit(c: &Circuit, out: &mut Vec<Section>) {
         if s.id != ScopeId::derived(&["sheet", &c.name, &s.name]) {
             e.push(("id".into(), text(s.id.to_string())));
         }
+        if let Some(p) = s.paper {
+            e.push(("paper".into(), point(&p)));
+        }
+        if !s.title_block.is_empty() {
+            let block = s.title_block.iter();
+            let block = block.map(|(n, v)| (n.clone(), text(v))).collect();
+            e.push(("title_block".into(), Tree::Table(block)));
+        }
         push("sheet", e, None);
     }
 
-    pins_and_nodes(c, &names, &is_derived, &sheets, &mut head, &mut push);
+    pins_and_nodes(c, &names, &is_derived, &mut head, &mut push);
     let head_section = Section {
         path: vec!["part".into(), "circuit".into()],
         aside: c.aside.clone(),
@@ -212,7 +244,7 @@ fn circuit(c: &Circuit, out: &mut Vec<Section>) {
         entries.append(&mut common_entries(
             o,
             (!is_derived(o)).then_some(o.id),
-            &sheets,
+            &names,
         ));
         let mut path = path(&word);
         if o.within.is_some() {
@@ -235,7 +267,6 @@ fn pins_and_nodes(
     c: &Circuit,
     names: &Names,
     is_derived: &dyn Fn(&Object) -> bool,
-    sheets: &HashMap<ScopeId, &str>,
     head: &mut Entries,
     push: &mut dyn FnMut(&str, Entries, Option<&Object>),
 ) {
@@ -247,7 +278,7 @@ fn pins_and_nodes(
             matches!(o.body, Body::Node(_)) && o.within.is_none() && !joined.contains(&o.id)
         })
         .collect();
-    let node_says_more = |o: &Object| !is_derived(o) || !common_entries(o, None, sheets).is_empty();
+    let node_says_more = |o: &Object| !is_derived(o) || !common_entries(o, None, names).is_empty();
     let limits: Vec<(&Object, &Limits)> = c
         .pins()
         .filter_map(|(o, p)| p.undervoltage.as_ref().map(|q| (o, &q.limits)))
@@ -306,7 +337,7 @@ fn pins_and_nodes(
         e.append(&mut common_entries(
             o,
             (!is_derived(o)).then_some(o.id),
-            sheets,
+            names,
         ));
         push("pin", e, Some(o));
     }
@@ -319,7 +350,7 @@ fn pins_and_nodes(
         e.append(&mut common_entries(
             o,
             (!is_derived(o)).then_some(o.id),
-            sheets,
+            names,
         ));
         push("node", e, Some(o));
     }
@@ -346,7 +377,7 @@ fn undervoltage(of: &[(&Object, &Limits)]) -> Tree {
 }
 
 /// What any object can say, behind the fields of its kind.
-fn common_entries(o: &Object, id: Option<ObjectId>, sheets: &HashMap<ScopeId, &str>) -> Entries {
+fn common_entries(o: &Object, id: Option<ObjectId>, names: &Names) -> Entries {
     let mut e = Entries::new();
     if o.from_figure {
         e.push(("from_figure".into(), Tree::Flag(true)));
@@ -355,14 +386,7 @@ fn common_entries(o: &Object, id: Option<ObjectId>, sheets: &HashMap<ScopeId, &s
         e.push(("doc".into(), text(&o.doc)));
     }
     if let Some(s) = o.sheet {
-        e.push((
-            "sheet".into(),
-            text(
-                sheets
-                    .get(&s)
-                    .map_or_else(|| format!("#{s}"), |n| (*n).to_owned()),
-            ),
-        ));
+        e.push(("sheet".into(), text(names.sheet(s))));
     }
     if let Some(p) = o.place {
         let mut at = vec![(
@@ -379,6 +403,9 @@ fn common_entries(o: &Object, id: Option<ObjectId>, sheets: &HashMap<ScopeId, &s
             at.push(("mirrored".into(), Tree::Flag(true)));
         }
         e.push(("place".into(), Tree::Table(at)));
+    }
+    if let Some(s) = o.symbol {
+        e.push(("symbol".into(), text(names.of_class(s, Class::Symbol))));
     }
     if let Some(id) = id {
         e.push(("id".into(), text(id.to_string())));
@@ -635,12 +662,126 @@ impl Fields for Writer {
     fn expr(&mut self, n: &'static str, v: &mut Expr) {
         self.put(n, expr(v));
     }
-    fn points(&mut self, n: &'static str, v: &mut Vec<[i64; 2]>) {
+    fn points(&mut self, n: &'static str, v: &mut Vec<Point>) {
         if !v.is_empty() {
-            let points = v
-                .iter()
-                .map(|p| Tree::List(p.iter().map(|n| Tree::Integer(*n)).collect()));
-            self.put(n, Tree::List(points.collect()));
+            self.put(n, points(v));
         }
     }
+    fn contacts(&mut self, n: &'static str, v: &mut Vec<Contact>) {
+        if !v.is_empty() {
+            self.put(n, Tree::List(v.iter().map(contact).collect()));
+        }
+    }
+    fn marks(&mut self, n: &'static str, v: &mut Vec<Mark>) {
+        if !v.is_empty() {
+            self.put(n, Tree::List(v.iter().map(mark).collect()));
+        }
+    }
+    fn writing(&mut self, n: &'static str, v: &mut Option<Writing>) {
+        if let Some(v) = v {
+            self.put(n, Tree::Table(writing(v)));
+        }
+    }
+    fn pen(&mut self, n: &'static str, v: &mut Option<Pen>) {
+        if let Some(v) = v {
+            self.put(n, Tree::Table(pen(v)));
+        }
+    }
+    fn opt_sheet(&mut self, n: &'static str, v: &mut Option<SheetRef>) {
+        if let Some(v) = v {
+            self.put(
+                n,
+                match v {
+                    SheetRef::Id(id) => text(format!("#{id}")),
+                    SheetRef::Name(name) => text(name.clone()),
+                },
+            );
+        }
+    }
+}
+
+fn point(p: &Point) -> Tree {
+    Tree::List(p.iter().map(|n| Tree::Integer(*n)).collect())
+}
+
+fn points(of: &[Point]) -> Tree {
+    Tree::List(of.iter().map(point).collect())
+}
+
+/// A choice, where it is not the one that needs no saying.
+fn chosen<T: Word + Default>(name: &str, v: T) -> Option<(String, Tree)> {
+    let word = T::ALL.iter().find(|(_, x)| *x == v)?.0;
+    (v != T::default()).then(|| (name.to_owned(), text(word)))
+}
+
+fn flagged(name: &str, v: bool) -> Option<(String, Tree)> {
+    v.then(|| (name.to_owned(), Tree::Flag(true)))
+}
+
+fn colour(v: Option<Colour>) -> Option<(String, Tree)> {
+    v.map(|c| ("colour".to_owned(), text(c.to_string())))
+}
+
+fn writing(w: &Writing) -> Entries {
+    let mut t = Entries::new();
+    t.push(("text".into(), text(&w.text)));
+    t.push(("at".into(), point(&w.at)));
+    t.push(("size".into(), point(&w.size)));
+    t.extend(flagged("upwards", w.upwards));
+    t.extend(flagged("bold", w.bold));
+    t.extend(flagged("italic", w.italic));
+    t.extend(chosen("along", w.along));
+    t.extend(chosen("across", w.across));
+    t.extend(colour(w.colour));
+    t
+}
+
+fn pen(p: &Pen) -> Entries {
+    let mut t = Entries::new();
+    if p.width != 0 {
+        t.push(("width".into(), Tree::Integer(p.width)));
+    }
+    t.extend(chosen("dash", p.dash));
+    t.extend(colour(p.colour));
+    t
+}
+
+fn contact(c: &Contact) -> Tree {
+    let mut t = vec![
+        ("terminal".to_owned(), text(&c.terminal)),
+        ("at".to_owned(), point(&c.at)),
+        ("root".to_owned(), point(&c.root)),
+    ];
+    t.extend(flagged("hidden", c.hidden));
+    for (n, w) in [("name", &c.name), ("number", &c.number)] {
+        t.extend(w.as_ref().map(|w| (n.to_owned(), Tree::Table(writing(w)))));
+    }
+    Tree::Table(t)
+}
+
+fn mark(m: &Mark) -> Tree {
+    let mut t = match &m.figure {
+        Figure::Rect(p) => vec![("rect".to_owned(), points(p))],
+        Figure::Circle { centre, radius } => vec![
+            ("circle".to_owned(), point(centre)),
+            ("radius".to_owned(), Tree::Integer(*radius)),
+        ],
+        Figure::Arc(p) => vec![("arc".to_owned(), points(p))],
+        Figure::Path(p) => vec![("path".to_owned(), points(p))],
+        Figure::Curve(p) => vec![("curve".to_owned(), points(p))],
+        Figure::Text(w) => vec![("writing".to_owned(), Tree::Table(writing(w)))],
+    };
+    match &m.pen {
+        Some(p) if *p != Pen::default() => t.push(("pen".into(), Tree::Table(pen(p)))),
+        Some(_) => {}
+        None => t.push(("pen".into(), text("none"))),
+    }
+    let fill = match m.fill {
+        Fill::Empty => None,
+        Fill::Line => Some("line".to_owned()),
+        Fill::Ground => Some("ground".to_owned()),
+        Fill::Colour(c) => Some(c.to_string()),
+    };
+    t.extend(fill.map(|f| ("fill".to_owned(), text(f))));
+    Tree::Table(t)
 }
