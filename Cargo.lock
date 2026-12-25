@@ -1026,6 +1026,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "circuit_kicad"
+version = "0.27.0"
+dependencies = [
+ "circuit_model",
+ "circuit_spice",
+ "erc_analysis",
+ "erc_kicad",
+ "erc_model",
+]
+
+[[package]]
 name = "circuit_model"
 version = "0.27.0"
 dependencies = [
