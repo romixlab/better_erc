@@ -1,7 +1,7 @@
 ---
 id: VIEW-58
 title: Drawing sheet template
-status: wip
+status: testing
 summary: A sheet has the frame, title block and pictures of its project's drawing sheet template.
 code:
   - erc_model/src/drawing_sheet.rs
@@ -12,9 +12,10 @@ related:
   - VIEW-13
   - VIEW-59
 ---
-Missing: `${CURRENT_DATE}` is not filled in; a text with a largest width gets smaller as a whole, not only narrower; a path through
-KiCad's folder of user templates or a path variable other than `${KIPRJMOD}`.
-
+- A path of the project file can have KiCad's path variables: those of *Configure Paths*, those of the environment that start with
+  `KICAD`, and `${KICAD_USER_TEMPLATE_DIR}`, the user's template folder. Another variable of the environment is not read, and the page says so.
+- `${CURRENT_DATE}` is the day the sheet is drawn.
+- A text with a largest width is drawn narrower and stays as high, as in KiCad.
 - The template is the one the project file names: a path (relative, from `${KIPRJMOD}` or absolute), or a file embedded in the root
   schematic. Without a name it is KiCad's default sheet.
 - A template that cannot be read gives a reason, and KiCad's default sheet stands in for it.

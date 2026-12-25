@@ -1,8 +1,10 @@
 //! KiCad's own preferences: the font eeschema draws a text in that names none, and its colour theme.
 
-use crate::libtable::config_dirs;
+use crate::libtable::{KicadVars, VERSIONS, config_dirs, kicad_config_dir};
 use crate::theme::{built_in, kicad_default};
 use erc_model::geometry::Theme;
+use std::collections::BTreeMap;
+use std::ffi::OsString;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
@@ -24,8 +26,53 @@ pub fn default_font_in(dir: &Path) -> Option<String> {
 /// The colour theme chosen in the schematic editor of the newest KiCad whose configuration there is, with KiCad's
 /// default colours for the keys it leaves out; KiCad's default without a configuration
 pub fn theme() -> ChosenTheme {
-    let chosen = dirs().iter().find_map(|d| theme_in(d));
-    chosen.unwrap_or_default()
+    theme_among(&dirs())
+}
+
+/// The theme chosen in the first of `dirs` that has one; KiCad's default without any
+pub fn theme_among(dirs: &[PathBuf]) -> ChosenTheme {
+    dirs.iter().find_map(|d| theme_in(d)).unwrap_or_default()
+}
+
+/// The folder where KiCad keeps the templates of the user, in a path of a project
+const USER_TEMPLATES: &str = "KICAD_USER_TEMPLATE_DIR";
+
+/// The values of KiCad's path variables: those of its settings (*Configure Paths*), of the environment, and the
+/// folders KiCad takes by itself. Without `KIPRJMOD`, which each project has its own of.
+pub fn path_vars() -> BTreeMap<String, String> {
+    let config = kicad_config_dir();
+    let mut vars = KicadVars::new(Path::new("."), config.as_deref()).known();
+    vars.remove("KIPRJMOD");
+    let templates = user_template_dirs(&|k| std::env::var_os(k));
+    if let Some(dir) = templates.into_iter().find(|d| d.is_dir()) {
+        let dir = || dir.to_string_lossy().into_owned();
+        vars.entry(USER_TEMPLATES.to_owned()).or_insert_with(dir);
+    }
+    vars
+}
+
+/// Where KiCad keeps the user's templates when nothing says otherwise, the newest version first, with `env` the
+/// process environment: `kicad/<version>/template` in `$KICAD_DOCUMENTS_HOME`, else in the user's data directory
+/// on Linux and in `Documents` elsewhere
+fn user_template_dirs(env: &dyn Fn(&str) -> Option<OsString>) -> Vec<PathBuf> {
+    let from = |key: &str| env(key).filter(|d| !d.is_empty()).map(PathBuf::from);
+    let bases: Vec<PathBuf> = match from("KICAD_DOCUMENTS_HOME") {
+        Some(dir) => vec![dir.join("kicad")],
+        None => {
+            let home = from("HOME");
+            let bases = [
+                from("XDG_DATA_HOME").map(|d| d.join("kicad")),
+                home.as_ref().map(|h| h.join(".local/share/kicad")),
+                home.as_ref().map(|h| h.join("Documents/KiCad")),
+                from("USERPROFILE").map(|h| h.join("Documents/KiCad")),
+            ];
+            bases.into_iter().flatten().collect()
+        }
+    };
+    let versions = VERSIONS.iter().map(|v| format!("{v}.0/template"));
+    versions
+        .flat_map(|sub| bases.iter().map(move |b| b.join(&sub)))
+        .collect()
 }
 
 /// A colour theme with what went wrong on the way to it
@@ -81,7 +128,8 @@ fn theme_file(dir: &Path, name: &str) -> Result<Theme, String> {
     crate::theme::read(&text)
 }
 
-fn dirs() -> Vec<PathBuf> {
+/// The directories KiCad keeps its configuration in, whether they are there or not, the newest version first
+pub fn dirs() -> Vec<PathBuf> {
     config_dirs(&|k| std::env::var_os(k))
 }
 
@@ -120,6 +168,24 @@ mod tests {
         std::fs::write(dir.join("eeschema.json"), r#"{"appearance": {}}"#).unwrap();
         assert_eq!(default_font_in(&dir), None);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Where `kicad-cli` 10 took `${KICAD_USER_TEMPLATE_DIR}` from with `KICAD_DOCUMENTS_HOME` set
+    #[test]
+    fn the_users_templates_are_beside_the_other_documents_of_kicad() {
+        let set = |k: &str| match k {
+            "KICAD_DOCUMENTS_HOME" => Some("/docs".into()),
+            "HOME" => Some("/home/u".into()),
+            _ => None,
+        };
+        let dirs = user_template_dirs(&set);
+        assert_eq!(dirs[0], Path::new("/docs/kicad/10.0/template"));
+        assert_eq!(dirs.len(), VERSIONS.len());
+        let plain = user_template_dirs(&|k| (k == "HOME").then(|| "/home/u".into()));
+        assert_eq!(
+            plain[0],
+            Path::new("/home/u/.local/share/kicad/10.0/template")
+        );
     }
 
     #[test]

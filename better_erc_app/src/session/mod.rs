@@ -17,6 +17,7 @@ mod page_filters;
 mod request;
 mod saved;
 mod state;
+mod theme;
 mod trace;
 
 pub use answers::{AnswerOptions, Query, Reply};
@@ -28,13 +29,14 @@ pub use request::Request;
 pub use saved::SavedProject;
 pub(crate) use saved::{load, load_page_panel, save, save_page_panel};
 pub use state::StateChange;
+pub use theme::SheetTheme;
 
 use crate::agent::{AgentOptions, Agents};
 use crate::pages::Page;
 use crate::views::sheets::SheetFiles;
 use better_erc::OpenOptions;
 use better_erc::diff::revision::Revision;
-use better_erc::kicad::settings::ChosenTheme;
+use better_erc::kicad::settings;
 use better_erc::workspace::states::ProjectState;
 use better_erc::workspace::{Events, OpenSpec, ProjectName, Scope, Workspace, WorkspaceOptions};
 use std::collections::BTreeMap;
@@ -53,7 +55,7 @@ pub struct SessionOptions {
     /// The settings every design is opened with
     pub open: OpenOptions,
     /// KiCad's colour theme, for the sheets
-    pub sheet_theme: ChosenTheme,
+    pub sheet_theme: SheetTheme,
     /// How the views' queries are answered
     pub answers: AnswerOptions,
     /// How the Agent page finds and starts programs
@@ -66,10 +68,11 @@ impl Default for SessionOptions {
             workspace: WorkspaceOptions::default(),
             open: OpenOptions {
                 // Texts measured in the font KiCad draws them in
-                kicad_font: better_erc::kicad::settings::default_font(),
+                kicad_font: settings::default_font(),
+                path_vars: settings::path_vars(),
                 ..OpenOptions::default()
             },
-            sheet_theme: better_erc::kicad::settings::theme(),
+            sheet_theme: SheetTheme::Settings(settings::dirs()),
             answers: AnswerOptions::default(),
             agent: AgentOptions::default(),
         }
@@ -84,7 +87,7 @@ pub struct Session(Arc<Inner>);
 struct Inner {
     workspace: Workspace,
     open: OpenOptions,
-    sheet_theme: ChosenTheme,
+    sheet_theme: theme::State,
     opened: Mutex<BTreeMap<ProjectName, Opened>>,
     focus: Mutex<focus::State>,
     answers: answers::Answers,
@@ -130,7 +133,7 @@ impl Session {
         let session = Session(Arc::new(Inner {
             workspace,
             open: options.open,
-            sheet_theme: options.sheet_theme,
+            sheet_theme: theme::State::new(options.sheet_theme),
             opened: Mutex::default(),
             focus: Mutex::default(),
             answers: answers::Answers::new(options.answers),
@@ -167,11 +170,6 @@ impl Session {
     /// The open projects, their snapshots and queries
     pub fn workspace(&self) -> &Workspace {
         &self.0.workspace
-    }
-
-    /// KiCad's colour theme as it was when the app started
-    pub(crate) fn sheet_theme(&self) -> &ChosenTheme {
-        &self.0.sheet_theme
     }
 
     /// The programs of the Agent page
@@ -242,6 +240,7 @@ impl Session {
     /// Closes a project, after the change of a sheet that is being written; its program on the Agent page ends
     pub fn close(&self, project: &ProjectName) {
         self.0.sheet_files.wait();
+        self.0.sheet_theme.end();
         let projects = self.0.workspace.projects();
         let at = projects.iter().position(|p| p.name == *project);
         // The tab after it, else the one before

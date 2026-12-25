@@ -476,7 +476,13 @@ pub fn read(
     let embedded = std::mem::take(&mut geom[root_file].embedded);
     let template = SheetTemplate {
         default_font: opts.default_font.clone(),
-        ..wks::find(files, root, project.drawing_sheet, &embedded)
+        ..wks::find(
+            files,
+            root,
+            project.drawing_sheet,
+            &embedded,
+            &opts.path_vars,
+        )
     };
     if let Some(problem) = &template.problem {
         notes.invalid("drawing sheet", problem);

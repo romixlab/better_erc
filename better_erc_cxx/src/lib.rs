@@ -162,6 +162,7 @@ fn check(
             config: config.clone(),
             kicad_font: None,
             font_dirs: Vec::new(),
+            path_vars: BTreeMap::new(),
             boards: None,
         };
         let project = Project::open_edited(Path::new(project), &edited, &open)?;

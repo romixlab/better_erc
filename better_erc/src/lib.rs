@@ -21,6 +21,7 @@
 //! - [`place`]: symbol fields moved clear of what they overlap (`DRAW-9`, `DRAW-34`), the library side of
 //!   `berc place-fields`.
 //! - [`states`]: the states of a product and the switches they are made of, the library side of `berc states`.
+//! - [`theme_watch`]: KiCad's colour theme, told again when it changes in KiCad's settings.
 //! - [`review`]: the verdicts on the nets and parts of a design, in a file beside its project file.
 //! - [`workspace`]: a session with several open projects, loaded on threads and again when their files change, with
 //!   the queries the GUI's views ask.
@@ -62,6 +63,8 @@ pub mod place;
 pub mod probe;
 pub mod review;
 pub mod states;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod theme_watch;
 pub mod usage;
 pub mod workspace;
 

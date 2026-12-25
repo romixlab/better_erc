@@ -12,6 +12,19 @@ use paint_list::kurbo::Line;
 /// How far the cross of a no-connect flag reaches from its centre, nanometres
 const NO_CONNECT: i64 = 609_600;
 
+/// Whether a point is on a wire or bus, its ends included
+pub(super) fn is_on(wire: &DrawnWire, at: Pt) -> bool {
+    let (a, b) = (wire.a, wire.b);
+    let from_a = |p: Pt| {
+        (
+            i128::from(p.x) - i128::from(a.x),
+            i128::from(p.y) - i128::from(a.y),
+        )
+    };
+    let ((bx, by), (x, y)) = (from_a(b), from_a(at));
+    wire.bbox().contains(at) && bx * y == by * x
+}
+
 impl Picture<'_> {
     pub(super) fn line(&mut self, wire: &DrawnWire, width: i64, theme: Color32) {
         let ink = self.inks.own(wire.stroke.colour, theme);
