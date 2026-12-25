@@ -1,0 +1,16 @@
+* Models of a small load switch
+.model PSW PMOS (VTO=-1.2 KP=12)
+.model NSM NMOS (VTO=1.0 KP=0.4)
+
+* A P-channel transistor in the supply, turned on through an N-channel one
+.subckt LOADSW VIN VOUT EN GND params: RPULL=100k
+M1 VOUT gate VIN VIN PSW
+M2 gate en gnd gnd NSM ; the enable pin is active high
+* holds the switch off
+R1 VIN gate {RPULL}
+R2 EN GND
++ 1meg
+C1 VOUT GND 1uF
+D1 VOUT VIN DBODY
+.model DBODY D (IS=1e-12 N=1.1)
+.ends LOADSW
