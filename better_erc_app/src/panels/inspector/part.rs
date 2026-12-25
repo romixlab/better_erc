@@ -1,8 +1,8 @@
-//! The details of a part and of a pin.
+//! The details of a part.
 
 use super::parts::{
-    NO_NAME, NOT_WRITTEN, facts, gap, list, name_or_dash, row, said_by, source, stated_by, supply,
-    text_from, title, volts_words,
+    NO_NAME, NOT_WRITTEN, facts, gap, list, name_or_dash, row, said_by, source, supply, text_from,
+    title, volts_words,
 };
 use super::query::{PartMore, Statement};
 use super::source::Source;
@@ -15,7 +15,7 @@ use egui::Ui;
 use ve_theme::{Tone, UiExt};
 
 const NO_RAIL: &str = "berc knows of no rail that supplies it";
-const NO_POWER: &str = "On ground, or on a net no power reaches";
+pub(super) const NO_POWER: &str = "On ground, or on a net no power reaches";
 
 pub(crate) fn show(
     ui: &mut Ui,
@@ -155,7 +155,7 @@ fn part_pin(
     );
 }
 
-fn pin_volts(ui: &mut Ui, pin: &PartPin, volts: Option<&Statement>) {
+pub(super) fn pin_volts(ui: &mut Ui, pin: &PartPin, volts: Option<&Statement>) {
     match (volts, pin.power) {
         (_, Some(NetPower::Ground)) => {
             ui.label("0 V").on_hover_text("Ground");
@@ -173,57 +173,9 @@ fn pin_volts(ui: &mut Ui, pin: &PartPin, volts: Option<&Statement>) {
     }
 }
 
-fn why_no_net(pin: &PartPin) -> &'static str {
+pub(super) fn why_no_net(pin: &PartPin) -> &'static str {
     match pin.no_connect {
         true => "Marked as not connected",
         false => "On no net",
     }
-}
-
-pub(crate) fn show_pin(
-    ui: &mut Ui,
-    focus: &Focus,
-    pin: &PartPin,
-    part: &Named,
-    volts: Option<&Statement>,
-    out: &mut Vec<Request>,
-) {
-    title(ui, &format!("{}.{}", part.name, pin.number), "pin", "");
-    facts(ui, |f| {
-        f.row("Part", |ui| {
-            draw::name(ui, focus, part, &[], out);
-        });
-        f.row("Name", |ui| {
-            draw::text_or_dash(ui, pin.name.as_deref(), NO_NAME);
-        });
-        f.row("Function", |ui| {
-            let why = "The schematic picks no alternate function";
-            match &pin.stated {
-                Some(stated) => {
-                    let from = Source::of(stated);
-                    text_from(ui, Some(&stated.value.words()), why, Some(&from));
-                }
-                None => {
-                    draw::text_or_dash(ui, pin.alt.as_deref(), why);
-                }
-            }
-        });
-        f.row("Type", |ui| {
-            draw::text_or_dash(ui, pin.etype.map(|t| t.name()), NOT_WRITTEN);
-        });
-        f.row("Net", |ui| {
-            name_or_dash(ui, focus, pin.net.as_ref(), why_no_net(pin), out);
-        });
-        f.row("Voltage", |ui| {
-            ui.vertical(|ui| {
-                pin_volts(ui, pin, volts);
-                if let Some(volts) = volts {
-                    stated_by(ui, focus, volts, out);
-                }
-            })
-        });
-        f.row("Supply", |ui| {
-            supply(ui, focus, pin.supply.as_ref(), NO_POWER, out)
-        });
-    });
 }

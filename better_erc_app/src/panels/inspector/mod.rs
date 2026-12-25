@@ -6,6 +6,7 @@ mod drawn;
 mod net;
 mod part;
 pub(crate) mod parts;
+mod pin;
 pub(crate) mod query;
 pub(crate) mod source;
 
@@ -69,7 +70,7 @@ fn one(ui: &mut Ui, focus: &Focus, detail: &Detail, out: &mut Vec<Request>) {
         What::Net(net, more) => net::show(ui, focus, net, more, out),
         What::Part(part, more) => part::show(ui, focus, part, more, out),
         What::Pin(pin, part, volts) => {
-            part::show_pin(ui, focus, pin, part, volts.as_ref(), out);
+            pin::show(ui, focus, pin, part, volts.as_ref(), out);
         }
         What::Board(board) => board::show(ui, board),
         What::Drawn(own) => {
