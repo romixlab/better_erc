@@ -13,6 +13,8 @@ related:
   - VIEW-53
   - VIEW-54
   - VIEW-55
+  - VIEW-58
+  - VIEW-59
 ---
 Missing: the flipped way of a USB-C link, as only the way that is drawn is followed; a new power state without drawing the sheet again; a
 test of a net's pin common to all units of a part on two sheets; the look of library graphics and pin texts in the picture, which the

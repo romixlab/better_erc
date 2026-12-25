@@ -10,6 +10,7 @@ use better_erc::calc::{
     Axis, Calculation, Cell, Choice, Curve, Figure, Given, Input, InputKind, InputSpec, Placed,
     Section, Spread, Table, Unit, Value,
 };
+use better_erc::kicad::settings::ChosenTheme;
 use better_erc::model::Provenance;
 use better_erc::workspace::query::{CalcItem, Named};
 use better_erc::workspace::{Scope, WorkspaceOptions};
@@ -249,6 +250,7 @@ fn the_selected_net_fills_the_field_of_a_net() {
             ..WorkspaceOptions::default()
         },
         open: OpenOptions::default(),
+        sheet_theme: ChosenTheme::default(),
         answers: AnswerOptions::default(),
         agent: AgentOptions::default(),
     });

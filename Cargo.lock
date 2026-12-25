@@ -643,6 +643,7 @@ dependencies = [
 name = "better_erc_app"
 version = "0.26.0"
 dependencies = [
+ "base64 0.22.1",
  "better_erc",
  "clap",
  "clap_complete",
@@ -658,9 +659,11 @@ dependencies = [
  "paint_canvas",
  "paint_list",
  "paint_vello",
+ "png 0.18.1",
  "pollster 1.0.1",
  "rfd",
  "rustix 1.1.5",
+ "ruzstd",
  "schemars",
  "serde",
  "serde_json",

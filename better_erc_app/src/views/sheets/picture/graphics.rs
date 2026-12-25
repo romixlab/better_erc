@@ -14,7 +14,7 @@ impl Picture<'_> {
             let fill = paint(self.inks.fill(fill));
             self.items.push(Item::fill(path.clone(), fill));
         }
-        let ink = self.inks.own(item.stroke.colour, self.inks.quiet);
+        let ink = self.inks.own(item.stroke.colour, self.inks.note);
         self.items
             .push(Item::stroke(path, styled(&item.stroke), paint(ink)));
     }
@@ -25,10 +25,10 @@ impl Picture<'_> {
             self.items
                 .push(Item::fill(bbox, paint(self.inks.fill(fill))));
         }
-        let ink = self.inks.own(item.stroke.colour, self.inks.quiet);
+        let ink = self.inks.own(item.stroke.colour, self.inks.note);
         self.items
             .push(Item::stroke(bbox, styled(&item.stroke), paint(ink)));
-        let ink = self.inks.own(item.text_colour, self.inks.quiet);
+        let ink = self.inks.own(item.text_colour, self.inks.note);
         self.words(Words::from(&item.text), ink);
     }
 }

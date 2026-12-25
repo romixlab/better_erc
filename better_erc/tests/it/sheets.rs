@@ -5,6 +5,7 @@ use better_erc::workspace::query::{SheetDrawing, SheetItem, SheetRow, SheetTree}
 use better_erc::workspace::{ItemRef, OpenSpec, Scope, Selection, Workspace, WorkspaceOptions};
 use erc_analysis::scene::ItemKind;
 use erc_model::Pt;
+use erc_model::drawing_sheet::LaidItem;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -203,4 +204,22 @@ fn a_net_with_hidden_pins_alone_is_shown_by_no_sheet() {
     assert_eq!(shown("net:VCC"), 1);
     // The pin itself has its part's sheet: a finding on it is marked there
     assert_eq!(shown("U2.5"), 1);
+}
+
+/// The numbers that KiCad prints for this design: its root says no page of its own
+#[test]
+fn the_title_block_has_the_page_number() {
+    let on = design(REPEATED);
+    for (name, id) in [
+        ("draw-57_repeated_circuit", "Id: 1/7"),
+        ("Clamp A", "Id: 6/7"),
+    ] {
+        let laid = drawing(&on, name).drawing_sheet();
+        let texts = laid.items.iter().filter_map(|i| match i {
+            LaidItem::Text { text, .. } => Some(text.text.as_str()),
+            _ => None,
+        });
+        let texts: Vec<&str> = texts.collect();
+        assert!(texts.contains(&id), "{texts:?}");
+    }
 }

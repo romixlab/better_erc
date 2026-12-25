@@ -4,7 +4,7 @@ use super::Picture;
 use crate::views::sheets::inks::paint;
 use crate::views::sheets::shapes::{LINE, boxed, point, polyline, solid};
 use crate::views::sheets::words::Words;
-use better_erc::model::geometry::{Colour, Dir, DrawnPin, DrawnSymbol, HAlign, Rect, Shape};
+use better_erc::model::geometry::{Colour, Dir, DrawnPin, DrawnSymbol, HAlign, Rect, Shape, Text};
 use better_erc::model::layout::Pt;
 use egui::Color32;
 use paint_list::kurbo::{Affine, Circle, Line};
@@ -51,7 +51,9 @@ impl<'a> Picture<'a> {
                 text: &text,
                 ..Words::from(&field.text)
             };
-            let ink = self.inks.own(field.text_colour, self.inks.text);
+            let ink = self
+                .inks
+                .own(field.text_colour, self.inks.symbol_field(&field.name));
             self.words(words, ink.gamma_multiply(opacity));
         }
     }
@@ -68,7 +70,7 @@ impl<'a> Picture<'a> {
         let mut lines = body(&look.shapes, (ink, self.inks.body_fill));
         for pin in &look.pins {
             let line = Line::new(point(pin.at), point(pin.root()));
-            lines.push(Item::stroke(line, solid(LINE), paint(self.inks.body)));
+            lines.push(Item::stroke(line, solid(LINE), paint(self.inks.pin)));
         }
         let mut with_texts = lines.clone();
         for pin in &look.pins {
@@ -94,11 +96,14 @@ impl<'a> Picture<'a> {
 
     fn pin_texts(&mut self, pin: &DrawnPin) -> Vec<Item> {
         let vertical = matches!(pin.outward, Dir::Up | Dir::Down);
-        let texts = [(&pin.name, pin.name_box), (&pin.number, pin.number_box)];
+        let texts = [
+            (&pin.name, pin.name_box, self.inks.pin_name),
+            (&pin.number, pin.number_box, self.inks.pin_number),
+        ];
         // KiCad writes `~` for no name
-        let named = texts.into_iter().filter(|(text, _)| *text != "~");
-        let shown = named.filter_map(|(t, b)| Some((t, b?)));
-        let set = shown.filter_map(|(text, bbox)| {
+        let named = texts.into_iter().filter(|(text, ..)| *text != "~");
+        let shown = named.filter_map(|(t, b, ink)| Some((t, b?, ink)));
+        let set = shown.filter_map(|(text, bbox, ink)| {
             let words = Words {
                 text,
                 height: if vertical {
@@ -112,7 +117,7 @@ impl<'a> Picture<'a> {
                 is_bold: false,
                 is_italic: false,
             };
-            words.set(&mut self.typesetter, self.inks.quiet)
+            words.set(&mut self.typesetter, ink)
         });
         set.collect()
     }
@@ -123,10 +128,17 @@ impl Look {
         let by = symbol.at;
         let from = |p: Pt| Pt::new(p.x - by.x, p.y - by.y);
         let pins = symbol.pins.iter().filter(|p| !p.hidden);
+        let text = |t: &Text| Text {
+            at: from(t.at),
+            bbox: moved(t.bbox, by),
+            ..t.clone()
+        };
         let pin = |p: &DrawnPin| DrawnPin {
             at: from(p.at),
             name_box: p.name_box.map(|b| moved(b, by)),
             number_box: p.number_box.map(|b| moved(b, by)),
+            name_text: p.name_text.as_ref().map(text),
+            number_text: p.number_text.as_ref().map(text),
             ..p.clone()
         };
         Look {

@@ -10,14 +10,16 @@ use paint_list::Item;
 
 impl Picture<'_> {
     pub(super) fn sheet_symbol(&mut self, symbol: &DrawnSheet) {
-        let fill = paint(self.inks.body_fill);
+        let fill = paint(self.inks.sheet_fill);
         self.items.push(Item::fill(boxed(symbol.rect), fill));
         self.outline(symbol.rect, self.inks.sheet);
         for pin in &symbol.pins {
             self.sheet_pin(pin);
         }
         for field in symbol.fields.iter().filter(|f| !f.hidden) {
-            let ink = self.inks.own(field.text_colour, self.inks.sheet);
+            let ink = self
+                .inks
+                .own(field.text_colour, self.inks.sheet_symbol_field(&field.name));
             self.words(Words::from(&field.text), ink);
         }
     }

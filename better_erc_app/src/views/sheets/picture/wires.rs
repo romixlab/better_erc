@@ -28,7 +28,7 @@ impl Picture<'_> {
         let corner = |x: i64, y: i64| Pt::new(at.x + x * NO_CONNECT, at.y + y * NO_CONNECT);
         let mut cross = polyline(&[corner(-1, -1), corner(1, 1)]);
         cross.extend(polyline(&[corner(-1, 1), corner(1, -1)]));
-        let ink = paint(self.inks.quiet);
+        let ink = paint(self.inks.no_connect);
         self.items.push(Item::stroke(cross, solid(LINE), ink));
     }
 }

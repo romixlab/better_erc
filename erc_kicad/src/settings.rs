@@ -25,10 +25,7 @@ pub fn default_font_in(dir: &Path) -> Option<String> {
 /// default colours for the keys it leaves out; KiCad's default without a configuration
 pub fn theme() -> ChosenTheme {
     let chosen = dirs().iter().find_map(|d| theme_in(d));
-    chosen.unwrap_or_else(|| ChosenTheme {
-        theme: kicad_default(),
-        problem: None,
-    })
+    chosen.unwrap_or_default()
 }
 
 /// A colour theme with what went wrong on the way to it
@@ -37,6 +34,16 @@ pub struct ChosenTheme {
     pub theme: Theme,
     /// Why the chosen one was not read; `theme` is then KiCad's default
     pub problem: Option<String>,
+}
+
+impl Default for ChosenTheme {
+    /// KiCad's default theme
+    fn default() -> ChosenTheme {
+        ChosenTheme {
+            theme: kicad_default(),
+            problem: None,
+        }
+    }
 }
 
 /// The theme that the `eeschema.json` in `dir` names (`appearance.color_theme`): a built-in one, or

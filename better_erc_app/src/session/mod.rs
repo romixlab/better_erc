@@ -34,6 +34,7 @@ use crate::pages::Page;
 use crate::views::sheets::SheetFiles;
 use better_erc::OpenOptions;
 use better_erc::diff::revision::Revision;
+use better_erc::kicad::settings::ChosenTheme;
 use better_erc::workspace::states::ProjectState;
 use better_erc::workspace::{Events, OpenSpec, ProjectName, Scope, Workspace, WorkspaceOptions};
 use std::collections::BTreeMap;
@@ -51,6 +52,8 @@ pub struct SessionOptions {
     pub workspace: WorkspaceOptions,
     /// The settings every design is opened with
     pub open: OpenOptions,
+    /// KiCad's colour theme, for the sheets
+    pub sheet_theme: ChosenTheme,
     /// How the views' queries are answered
     pub answers: AnswerOptions,
     /// How the Agent page finds and starts programs
@@ -66,6 +69,7 @@ impl Default for SessionOptions {
                 kicad_font: better_erc::kicad::settings::default_font(),
                 ..OpenOptions::default()
             },
+            sheet_theme: better_erc::kicad::settings::theme(),
             answers: AnswerOptions::default(),
             agent: AgentOptions::default(),
         }
@@ -80,6 +84,7 @@ pub struct Session(Arc<Inner>);
 struct Inner {
     workspace: Workspace,
     open: OpenOptions,
+    sheet_theme: ChosenTheme,
     opened: Mutex<BTreeMap<ProjectName, Opened>>,
     focus: Mutex<focus::State>,
     answers: answers::Answers,
@@ -125,6 +130,7 @@ impl Session {
         let session = Session(Arc::new(Inner {
             workspace,
             open: options.open,
+            sheet_theme: options.sheet_theme,
             opened: Mutex::default(),
             focus: Mutex::default(),
             answers: answers::Answers::new(options.answers),
@@ -161,6 +167,11 @@ impl Session {
     /// The open projects, their snapshots and queries
     pub fn workspace(&self) -> &Workspace {
         &self.0.workspace
+    }
+
+    /// KiCad's colour theme as it was when the app started
+    pub(crate) fn sheet_theme(&self) -> &ChosenTheme {
+        &self.0.sheet_theme
     }
 
     /// The programs of the Agent page

@@ -1,6 +1,9 @@
 //! A sheet as a display list, in nanometres: the paper, what is drawn on it from the back to the front, and the title
 //! block. Symbols drawn alike share one fragment, with less in it the smaller it is on the screen.
 
+mod bitmaps;
+#[cfg(test)]
+mod end_to_end;
 mod graphics;
 mod labels;
 mod paper;
@@ -23,14 +26,24 @@ const BUS: i64 = 304_800;
 /// The radius of a junction's dot, nanometres
 const JUNCTION: f64 = 457_200.0;
 
+/// A sheet ready to be shown
+pub(super) struct Drawn {
+    pub(super) layer: Layer,
+    /// What of its drawing sheet is not as the template has it, a whole line
+    pub(super) problem: Option<String>,
+}
+
 /// The sheet as a layer
-pub(super) fn of(drawing: &SheetDrawing, inks: &Inks) -> Result<Layer, NoFont> {
+pub(super) fn of(drawing: &SheetDrawing, inks: &Inks) -> Result<Drawn, NoFont> {
     let geometry = drawing.geometry();
     let mut picture = Picture::new(geometry, inks)?;
     picture.drawing = Some(drawing);
-    picture.paper(geometry, &drawing.sheet.name);
+    let problem = picture.paper(geometry.paper_size, &drawing.drawing_sheet());
     picture.draw();
-    Ok(Layer::new(picture.items))
+    Ok(Drawn {
+        layer: Layer::new(picture.items),
+        problem,
+    })
 }
 
 /// What is drawn on a sheet, without the paper, its texts as the file has them
@@ -90,7 +103,7 @@ impl<'a> Picture<'a> {
         }
         for at in &sheet.junctions {
             let dot = Circle::new(point(*at), JUNCTION);
-            self.items.push(Item::fill(dot, paint(wire)));
+            self.items.push(Item::fill(dot, paint(self.inks.junction)));
         }
         for at in &sheet.no_connects {
             self.no_connect(*at);
@@ -99,7 +112,7 @@ impl<'a> Picture<'a> {
             self.label(label);
         }
         for text in &sheet.texts {
-            let ink = self.inks.own(text.text_colour, self.inks.quiet);
+            let ink = self.inks.own(text.text_colour, self.inks.note);
             self.words(Words::from(&text.text), ink);
         }
     }

@@ -5,6 +5,7 @@
 //! copy of the picture back, which a window does not do: compare it with the `still` line.
 
 use better_erc::OpenOptions;
+use better_erc::kicad::settings::ChosenTheme;
 use better_erc::workspace::WorkspaceOptions;
 use better_erc_app::agent::AgentOptions;
 use better_erc_app::session::{AnswerOptions, SessionOptions};
@@ -61,6 +62,7 @@ fn app(file: PathBuf) -> App {
                 ..WorkspaceOptions::default()
             },
             open: OpenOptions::default(),
+            sheet_theme: ChosenTheme::default(),
             answers: AnswerOptions::default(),
             agent: AgentOptions::default(),
         },

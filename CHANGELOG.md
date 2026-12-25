@@ -17,6 +17,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The sheet geometry has width, style and fill of library graphics, and size and markup of pin texts (VIEW-13).
 - The project's drawing sheet template is read: from a file, embedded in the schematic, or KiCad's default (VIEW-58).
 - The display list draws pictures made of pixels, on the GPU and the CPU (VIEW-53).
+- The Sheets page draws the project's drawing sheet template in place of a frame of its own (VIEW-58).
+- The Sheets page has the colours of KiCad's theme; the setting `Sheet colours` picks the app's own (VIEW-59).
 
 ## [0.26.0] - 2026-12-25
 

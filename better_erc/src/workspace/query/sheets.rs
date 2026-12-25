@@ -222,6 +222,12 @@ fn in_order(b: &Board, x: SheetId, y: SheetId) -> std::cmp::Ordering {
         .then_with(|| natural_cmp(&x.name, &y.name))
 }
 
+/// The page number that KiCad prints: a root without one of its own is page 1. Empty for another sheet without one.
+fn page_number(sheet: &erc_model::Sheet) -> &str {
+    let of_root = if sheet.parent.is_none() { "1" } else { "" };
+    sheet.page.as_deref().unwrap_or(of_root)
+}
+
 /// The place of a sheet's file among the board's drawings
 fn drawing_of(b: &Board, sheet: SheetId) -> Option<usize> {
     let drawings = &b.geometry.as_ref()?.sheets;
@@ -315,21 +321,17 @@ impl SheetDrawing {
         let board = self.design.board(self.board);
         let sheet = board.sheet(self.id);
         let sheets = || (0..board.sheets.len()).map(SheetId::from_index);
-        let first = sheets().min_by(|x, y| in_order(board, *x, *y));
-        let is_first = first == Some(self.id);
-        let number = match (&sheet.page, is_first) {
-            (Some(page), _) => page.clone(),
-            (None, true) => "1".to_owned(),
-            (None, false) => String::new(),
-        };
+        let number = |id: SheetId| page_number(board.sheet(id));
+        let numbered = sheets().filter(|id| !number(*id).is_empty());
+        let first = numbered.min_by(|x, y| natural_cmp(number(*x), number(*y)));
         let variables = board.settings.text_vars.iter();
         let variables = variables.filter_map(|v| Some((v.key.clone(), v.value.get()?.clone())));
         SheetPage {
             paper_size: geometry.paper_size,
             paper: geometry.paper.clone(),
-            number,
+            number: number(self.id).to_owned(),
             count: board.sheets.len(),
-            is_first,
+            is_first: first == Some(self.id),
             name: sheet.name.clone(),
             path: path_of(board, self.id),
             file: sheet.file.clone(),

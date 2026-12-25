@@ -53,7 +53,7 @@ fn is_on(ctx: &Context) -> bool {
 }
 
 /// The page of the Settings window that turns editing on
-pub(crate) fn settings(s: &mut SettingsUi<'_>, ctx: &Context) {
+pub(super) fn settings(s: &mut SettingsUi<'_>, ctx: &Context) {
     let about = "Whether the Sheets page changes schematics";
     s.category("sheets", "Sheet editing", about, |s| {
         let setting = Setting::new(SETTING, "Tools that change sheets")
