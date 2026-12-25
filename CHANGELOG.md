@@ -21,6 +21,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - The Sheets page has the colours of KiCad's theme; the setting `Sheet colours` picks the app's own (VIEW-59).
 - The tooltip of a pin on the Sheets page says which net it is on (VIEW-60).
 
+### Fixed
+
+- The box of a text with subscript or superscript is as wide as KiCad 10 draws it: 0.8 of the size, not 0.7 (NET-26).
+
 ## [0.26.0] - 2026-12-25
 
 ### Added
