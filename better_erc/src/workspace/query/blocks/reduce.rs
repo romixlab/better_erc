@@ -181,6 +181,10 @@ impl<'s> Reducer<'_, 's> {
                 .filter(|p| below(sheet_of(p)))
                 .copied()
                 .collect();
+            // A sheet without parts of its own, or whose parts a block of the project file took
+            if inside.is_empty() {
+                continue;
+            }
             let id = self.id("sheet", Subject::Sheet(board, child), None);
             let block = self.add(id, parent, board, What::Sheet(child), inside.clone());
             if self.out.drafts[block].is_open {
@@ -194,10 +198,15 @@ impl<'s> Reducer<'_, 's> {
     /// The functions that have a part among `parts`, with those parts only
     fn functions(&mut self, parent: Option<usize>, parts: &BTreeSet<At>) {
         let mut by_main: BTreeMap<At, BTreeSet<At>> = BTreeMap::new();
+        let mut alone = BTreeSet::new();
         for part in parts {
             match &self.served[part] {
                 Ok(main) => {
                     by_main.entry(*main).or_default().insert(*part);
+                }
+                // It was in the block that is open now: it stays in there as a box of its own
+                Err(LeftoverReason::ServesNothing) if parent.is_some() => {
+                    alone.insert(*part);
                 }
                 Err(reason) => self.out.leftovers.push((*part, reason.clone())),
             }
@@ -217,6 +226,7 @@ impl<'s> Reducer<'_, 's> {
                 self.parts(Some(at), &parts);
             }
         }
+        self.parts(parent, &alone);
     }
 
     /// A block for each part

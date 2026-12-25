@@ -616,11 +616,9 @@ dependencies = [
  "circuit_tape",
  "clap",
  "clap_complete",
- "erc_diagram",
  "erc_fake_mx3",
  "indicatif",
  "serde_json",
- "ve_theme",
 ]
 
 [[package]]

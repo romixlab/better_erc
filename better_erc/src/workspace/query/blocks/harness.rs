@@ -119,6 +119,8 @@ struct End {
     listens: bool,
     /// A pin that does both
     talks: bool,
+    /// A pin of a controller
+    controls: bool,
 }
 
 impl End {
@@ -187,9 +189,9 @@ fn ends(
     for id in &b.net(net).pins {
         let pin = b.pin(*id);
         if let Some(at) = reduced.shown.get(&(board, pin.part)) {
-            out.entry(*at)
-                .or_default()
-                .add(*id, pin.etype.get().copied());
+            let end = out.entry(*at).or_default();
+            end.add(*id, pin.etype.get().copied());
+            end.controls |= boards.class((board, pin.part)).is_programmable();
         }
     }
     out
@@ -277,10 +279,15 @@ fn pins(boards: &Boards<'_>, board: BoardId, ids: &[PinId]) -> Vec<Named> {
     named.collect()
 }
 
-/// The block a signal runs from: the only one that drives it, else the one with the most pins on it
+/// The block a signal runs from: the only one that drives it, else the only controller, else the one with the most pins
+/// on it
 fn driver(ends: &BTreeMap<usize, End>) -> usize {
     let mut drivers = ends.iter().filter(|(_, e)| e.only_drives());
     if let (Some((at, _)), None) = (drivers.next(), drivers.next()) {
+        return *at;
+    }
+    let mut controllers = ends.iter().filter(|(_, e)| e.controls);
+    if let (Some((at, _)), None) = (controllers.next(), controllers.next()) {
         return *at;
     }
     most_pins(ends)

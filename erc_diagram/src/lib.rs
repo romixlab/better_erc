@@ -234,15 +234,11 @@ impl<'a> Draw<'a> {
             HarnessFlow::Both => (a, b, Arrow::Both),
             HarnessFlow::Unknown => (a, b, Arrow::None),
         };
-        let ends = |(node, port): (String, String)| (node.as_str().into(), port);
-        let edge = Edge::new::<(ve_diagram::NodeId, String), (ve_diagram::NodeId, String)>(
-            ends(from),
-            ends(to),
-        )
-        .arrow(arrow)
-        .width(width(harness.count()))
-        .color(harness_color(harness.kind, self.tokens))
-        .tooltip(harness_tooltip(harness));
+        let edge = Edge::new(from, to)
+            .arrow(arrow)
+            .width(width(harness.count()))
+            .color(harness_color(harness.kind, self.tokens))
+            .tooltip(harness_tooltip(harness));
         let id: EdgeId = edge.id.clone();
         self.picture.diagram.edge(edge);
         let project = self.diagram.project.clone();

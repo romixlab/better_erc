@@ -2,7 +2,7 @@
 
 use crate::workspace::{HOST, fixture, loaded, unwatched};
 use better_erc::blocks::Blocks;
-use better_erc::workspace::query::{BlockDiagram, BlockOptions, HarnessKind, Level};
+use better_erc::workspace::query::{BlockDiagram, BlockId, BlockOptions, HarnessKind, Level};
 use better_erc::workspace::{OpenSpec, Scope};
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -75,9 +75,24 @@ fn an_opened_block_holds_its_parts_and_its_harnesses_move_inside() {
         .iter()
         .any(|b| b.parent.as_ref() == Some(&mcu.id));
     assert!(inside);
-    let ends = |id| opened.harnesses.iter().any(|h| h.a == *id || h.b == *id);
+    let ends = |id: &BlockId| opened.harnesses.iter().any(|h| h.a == *id || h.b == *id);
     assert!(!ends(&mcu.id));
     assert_eq!(parts(&opened), parts(&closed));
+}
+
+#[test]
+fn a_bus_runs_from_its_controller() {
+    let diagram = diagram("i2c-11_sensors_on_second_sheet", &at(Level::Parts));
+    let buses = diagram
+        .harnesses
+        .iter()
+        .filter(|h| h.kind == HarnessKind::I2c);
+    let title = |id| diagram.block(id).unwrap().title.as_str();
+    let ends: Vec<[&str; 2]> = buses.map(|h| [title(&h.a), title(&h.b)]).collect();
+    assert!(ends.len() > 3, "{ends:?}");
+    for pair in ends {
+        assert!(pair.contains(&"U2 MCU_IO12"), "{pair:?}");
+    }
 }
 
 #[test]

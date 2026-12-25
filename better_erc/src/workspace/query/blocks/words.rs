@@ -5,7 +5,8 @@ use super::reduce::{Draft, Reduced, What};
 use super::{At, Block, BlockKind, Boards, SupplyTag};
 use crate::workspace::query::stated;
 use erc_analysis::names::base;
-use erc_model::{DiodeKind, NetId, PartClass, Subject};
+use erc_model::class::DiodeKind;
+use erc_model::{NetId, PartClass, Subject};
 
 /// Puts words to a block
 pub(super) fn block(
@@ -109,7 +110,7 @@ fn part_kind(boards: &Boards<'_>, at: At) -> BlockKind {
         PartClass::Thermistor { .. } => BlockKind::Sensor,
         PartClass::Fuse { .. }
         | PartClass::Diode {
-            kind: Some(DiodeKind::Tvs),
+            kind: Some(DiodeKind::Tvs { .. }),
         } => BlockKind::Protection,
         class if class.is_ic() && says_sensor(boards, at) => BlockKind::Sensor,
         _ => BlockKind::Other,
