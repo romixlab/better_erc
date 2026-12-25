@@ -305,3 +305,115 @@ fn a_block_is_written_and_taken_back() {
     assert!(there(&last).is_empty());
     assert!(!last.contains("Motor driver"), "{last}");
 }
+
+/// The comments of an entry and its place stay with it under the new name
+#[test]
+fn a_block_gets_another_name() {
+    let before = "\
+# what drives the pumps
+[blocks.Motor]
+text = \"two pumps\" # and a valve
+
+# the bridge
+[blocks.Motor.parts.U7]
+value = \"DRV8833\"
+
+[nets.VBAT]
+voltage = 3.7
+
+[blocks.Power]
+sheets = [\"/Power/\"]
+";
+    let rename = |from: &str, to: &str| Edit::RenameBlock {
+        from: from.to_owned(),
+        to: to.to_owned(),
+    };
+    let after = edited(before, rename("Motor", "Pump driver"));
+    let expected = before
+        .replace("[blocks.Motor]", "[blocks.\"Pump driver\"]")
+        .replace("[blocks.Motor.parts.U7]", "[blocks.\"Pump driver\".parts.U7]");
+    assert_eq!(after, expected);
+    let e = apply(FILE, before, &[rename("Motor", "Power")]).unwrap_err();
+    assert!(matches!(e, EditError::Taken { .. }), "{e}");
+    let e = apply(FILE, before, &[rename("Fan", "Fans")]).unwrap_err();
+    assert!(matches!(e, EditError::NotThere { .. }), "{e}");
+    let e = apply(FILE, before, &[rename("Motor", " ")]).unwrap_err();
+    assert!(matches!(e, EditError::Invalid(_)), "{e}");
+}
+
+/// A changed block keeps the comments on what does not change, in every form a person may write it in
+#[test]
+fn a_changed_block_keeps_its_comments() {
+    let before = "\
+[blocks]
+# short
+Clock = { kind = \"other\", parts = { Y1 = { value = \"8 MHz\" } } }
+
+[blocks.Motor]
+kind = \"other\" # no kind fits
+sheets = [\"/A/\", \"/B/\"]
+
+# the bridge
+[blocks.Motor.parts.U7]
+value = \"DRV8833\"
+";
+    let blocks = |text: &str| ProjectFile::parse(FILE, text).unwrap().config.blocks;
+    let change = |name: &str, by: fn(&mut BlockDef)| {
+        let mut block = blocks(before)[name].clone();
+        by(&mut block);
+        let edit = Edit::Block {
+            name: name.to_owned(),
+            block: Some(block.clone()),
+        };
+        let after = edited(before, edit);
+        assert_eq!(blocks(&after)[name], block, "{after}");
+        after
+    };
+    let after = change("Motor", |b| {
+        b.text = Some("two pumps".to_owned());
+        b.sheets.remove("/A/");
+        b.parts.insert("sensor/U1".to_owned(), SeenPart::default());
+    });
+    for kept in ["# no kind fits", "# the bridge", "# short"] {
+        assert!(after.contains(kept), "{after}");
+    }
+    let after = change("Clock", |b| {
+        b.hide = true;
+        b.parts.insert("C1".to_owned(), SeenPart::default());
+    });
+    assert!(after.contains("# short\nClock = {"), "{after}");
+}
+
+/// A sheet of a linked board is one too
+#[test]
+fn a_block_holds_sheets_of_a_linked_board() {
+    let edit = Edit::Block {
+        name: "sensor/Power".to_owned(),
+        block: Some(BlockDef {
+            sheets: ["/Power/".to_owned(), "sensor/Power/".to_owned()].into(),
+            ..BlockDef::default()
+        }),
+    };
+    let out = edited(TEXT, edit);
+    let config = ProjectFile::parse(FILE, &out).unwrap().config;
+    assert_eq!(config.blocks["sensor/Power"].sheets.len(), 2);
+}
+
+/// What is added to an inline table takes no comment from the end of the file along
+#[test]
+fn the_comment_at_the_end_stays_when_an_inline_entry_grows() {
+    let before = "blocks = { Clock = { kind = \"other\" } }\n# the end\n";
+    let block = BlockDef {
+        kind: Some(BlockKind::Other),
+        parts: BTreeMap::from([("Y1".to_owned(), SeenPart::default())]),
+        ..BlockDef::default()
+    };
+    let edit = Edit::Block {
+        name: "Clock".to_owned(),
+        block: Some(block.clone()),
+    };
+    let after = edited(before, edit);
+    assert!(after.ends_with("\n# the end\n"), "{after}");
+    let config = ProjectFile::parse(FILE, &after).unwrap().config;
+    assert_eq!(config.blocks["Clock"], block);
+}
