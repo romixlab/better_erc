@@ -776,7 +776,18 @@ pub struct BoardParts {
 /// ([`is_circuit_file`]) is there in its text form.
 pub type ProjectParts = BTreeMap<String, String>;
 
-/// The embedded entries, read once; [`PartFileError`]s of the embedded files, none in a tested build
+/// What the names of the embedded files begin with
+const FILE_PREFIX: &str = "builtin:";
+
+/// The text of the circuit file `circuit` beside the embedded part file `file`
+fn embedded_circuit(file: &str, circuit: &str) -> Option<&'static str> {
+    let (folder, _) = file.strip_prefix(FILE_PREFIX)?.rsplit_once('/')?;
+    let path = format!("{folder}/{circuit}");
+    let found = embedded::FILES.iter().find(|(name, _)| *name == path);
+    found.map(|(_, text)| *text)
+}
+
+/// The embedded entries, read once, their circuits later; [`PartFileError`]s of the embedded files, none in a tested build
 fn builtin() -> &'static (Vec<Entry>, Vec<PartFileError>) {
     static BUILTIN: OnceLock<(Vec<Entry>, Vec<PartFileError>)> = OnceLock::new();
     BUILTIN.get_or_init(|| {
@@ -785,13 +796,8 @@ fn builtin() -> &'static (Vec<Entry>, Vec<PartFileError>) {
             .iter()
             .filter(|(name, _)| !is_circuit_file(name))
             .flat_map(|(name, text)| {
-                let folder = name.rsplit_once('/').map_or("", |(folder, _)| folder);
-                let named = |circuit: &str| {
-                    let path = format!("{folder}/{circuit}");
-                    let found = embedded::FILES.iter().find(|(name, _)| *name == path);
-                    found.map(|(_, text)| *text)
-                };
-                file::read(&format!("builtin:{name}"), text, &named, &mut errors)
+                let file = format!("{FILE_PREFIX}{name}");
+                file::read_builtin(&file, text, embedded_circuit, &mut errors)
             })
             .collect();
         (entries, errors)
@@ -902,7 +908,7 @@ fn project_entries(project: &ProjectParts, errors: &mut Vec<PartFileError>) -> V
 /// The names of the built-in entries that hold a circuit, sorted
 pub fn builtin_circuits() -> Vec<&'static str> {
     let entries = builtin().0.iter();
-    let own = entries.filter(|e| e.data.circuit.is_some());
+    let own = entries.filter(|e| e.has_circuit());
     let mut names: Vec<&str> = own.map(|e| e.name.as_str()).collect();
     names.sort_unstable();
     names
@@ -928,7 +934,7 @@ pub fn circuits_of(project: &ProjectParts) -> (Vec<CircuitEntry>, Vec<PartFileEr
             Some(CircuitEntry {
                 name: entry.name.clone(),
                 file: entry.file.clone(),
-                circuit: Arc::clone(entry.data.circuit.as_ref()?),
+                circuit: Arc::clone(entry.data().circuit.as_ref()?),
             })
         })
         .collect();
@@ -1127,6 +1133,23 @@ mod tests {
         let (entries, errors) = builtin();
         let errors: Vec<String> = errors.iter().map(ToString::to_string).collect();
         assert_eq!(errors, Vec::<String>::new());
+        // Their circuits are read later, where no mistake is told: here all are
+        for (name, text) in embedded::FILES {
+            let file = format!("{FILE_PREFIX}{name}");
+            let mut errors = Vec::new();
+            let named = |circuit: &str| embedded_circuit(&file, circuit);
+            if is_circuit_file(name) {
+                continue;
+            }
+            let whole = file::read(&file, text, &named, &mut errors);
+            let errors: Vec<String> = errors.iter().map(ToString::to_string).collect();
+            assert_eq!(errors, Vec::<String>::new());
+            for entry in whole {
+                let early = entries.iter().find(|e| e.name == entry.name).unwrap();
+                assert_eq!(early.data(), entry.data(), "{name}");
+                assert_eq!(early.has_circuit(), entry.has_circuit(), "{name}");
+            }
+        }
         assert_eq!(file::ties(entries), BTreeSet::new());
         let names: BTreeSet<&str> = entries.iter().map(|e| e.name.as_str()).collect();
         assert_eq!(names.len(), entries.len(), "an entry name used twice");

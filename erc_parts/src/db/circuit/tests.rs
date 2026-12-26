@@ -22,7 +22,7 @@ fn read_with(text: &str, files: &[(&str, &'static str)]) -> (Vec<Entry>, Vec<Str
 fn data(text: &str) -> PartData {
     let (mut entries, errors) = read_with(text, &[]);
     assert_eq!(errors, Vec::<String>::new());
-    entries.remove(0).data
+    entries.remove(0).data().clone()
 }
 
 fn errors(text: &str) -> Vec<String> {
@@ -183,7 +183,7 @@ fn a_circuit_in_a_file_of_its_own() {
     let text = format!("circuit = \"ex1.circuit\"\n{PINS}");
     let (entries, found) = read_with(&text, &[("ex1.circuit", FILE)]);
     assert_eq!(found, Vec::<String>::new());
-    let circuit = entries[0].data.circuit.as_ref().expect("it is read");
+    let circuit = entries[0].data().circuit.as_ref().expect("it is read");
     assert_eq!(circuit.nested().keys().collect::<Vec<_>>(), ["sense"]);
 
     let (_, found) = read_with(&text, &[]);
@@ -258,7 +258,7 @@ fn the_examples_of_the_docs_load() {
         let mut errors = Vec::new();
         let entries = read("own.toml", text, &|_| Some(NAMED), &mut errors);
         assert!(errors.is_empty(), "{errors:?}\n{text}");
-        assert!(entries.iter().all(|e| e.data.circuit.is_some()), "{text}");
+        assert!(entries.iter().all(|e| e.data().circuit.is_some()), "{text}");
         assert_eq!(entries.len(), 1);
     };
     load(whole);
@@ -278,7 +278,7 @@ fn the_examples_of_the_docs_load() {
     let mut errors = Vec::new();
     let entries = read("own.toml", &text, &|_| Some(nested), &mut errors);
     assert!(errors.is_empty(), "{errors:?}\n{nested}");
-    let circuit = entries[0].data.circuit.as_ref();
+    let circuit = entries[0].data().circuit.as_ref();
     assert!(
         circuit.is_some_and(|c| c.nested().contains_key("half")),
         "{nested}"

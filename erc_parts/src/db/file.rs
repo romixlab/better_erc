@@ -15,10 +15,11 @@ use erc_model::part_data::{
 };
 use erc_model::passive::PassiveParam;
 use serde::Deserialize;
+use std::cell::RefCell;
 use std::collections::BTreeMap;
 #[cfg(test)]
 use std::collections::BTreeSet;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 use toml::Value;
 
 /// One `[[part]]` table
@@ -136,8 +137,26 @@ pub struct Entry {
     pub docs: Vec<String>,
     /// Its own patterns, without those of its variants
     pub patterns: Vec<Pattern>,
-    pub data: PartData,
+    /// Without the circuit and what follows from it while `later` holds the way to them
+    data: PartData,
+    later: Option<Later>,
     pub variants: Vec<Variant>,
+}
+
+/// The data of an entry whose circuit is read when a part of a design first has it: most designs use few of the
+/// built-in circuits
+#[derive(Clone, Debug)]
+struct Later {
+    text: &'static str,
+    named: fn(&str, &str) -> Option<&'static str>,
+    data: OnceLock<PartData>,
+}
+
+/// It follows from the text, whether it is read yet or not
+impl PartialEq for Later {
+    fn eq(&self, other: &Later) -> bool {
+        self.text == other.text
+    }
 }
 
 /// The longest literal prefix among the patterns that fit
@@ -157,6 +176,30 @@ impl Entry {
             .chain(self.variants.iter().flat_map(|v| &v.patterns))
     }
 
+    /// What the entry says of the part, with its circuit
+    pub fn data(&self) -> &PartData {
+        let Some(later) = &self.later else {
+            return &self.data;
+        };
+        later.data.get_or_init(|| {
+            let named = |circuit: &str| (later.named)(&self.file, circuit);
+            // A test reads every built-in file whole, so that none has a mistake here
+            let entries = read(&self.file, later.text, &named, &mut Vec::new());
+            let whole = entries.into_iter().find(|e| e.name == self.name);
+            whole.map_or_else(|| self.data.clone(), |e| e.data)
+        })
+    }
+
+    /// The data to fill in, of an entry that is being read
+    pub(super) fn data_mut(&mut self) -> &mut PartData {
+        &mut self.data
+    }
+
+    /// Whether the entry holds a circuit
+    pub fn has_circuit(&self) -> bool {
+        self.later.is_some() || self.data.circuit.is_some()
+    }
+
     /// The longest literal prefix the entry matches a part number with
     pub fn matches(&self, number: &str) -> Option<usize> {
         longest(self.all_patterns(), number)
@@ -165,7 +208,7 @@ impl Entry {
     /// The data of a part number: the entry's, with the figures and pads of the variant that matches it best laid over;
     /// two variants that match equally well give none of theirs
     pub fn data_of(&self, number: &str) -> PartData {
-        let mut data = self.data.clone();
+        let mut data = self.data().clone();
         let fits: Vec<(usize, &Variant)> = self
             .variants
             .iter()
@@ -197,6 +240,47 @@ pub fn read<'t>(
     text: &'t str,
     named: &dyn Fn(&str) -> Option<&'t str>,
     errors: &mut Vec<PartFileError>,
+) -> Vec<Entry> {
+    read_with(file, text, errors, &|parts| {
+        let has_circuit = parts.iter().any(|part| part.get("circuit").is_some());
+        has_circuit.then(|| Source::new(text, named))
+    })
+}
+
+/// [`read`] for a built-in file: the circuit of an entry is read when [`Entry::data`] is first asked for. `named` gives
+/// the text of a circuit file by the part file and the name.
+pub fn read_builtin(
+    file: &str,
+    text: &'static str,
+    named: fn(&str, &str) -> Option<&'static str>,
+    errors: &mut Vec<PartFileError>,
+) -> Vec<Entry> {
+    let mut with_circuit: Vec<String> = Vec::new();
+    let found = RefCell::new(&mut with_circuit);
+    let mut entries = read_with(file, text, errors, &|parts| {
+        let own = parts.iter().filter(|part| part.get("circuit").is_some());
+        let names = own.filter_map(|part| part.get("name").and_then(Value::as_str));
+        found.borrow_mut().extend(names.map(str::to_owned));
+        None
+    });
+    for entry in &mut entries {
+        if with_circuit.contains(&entry.name) {
+            entry.later = Some(Later {
+                text,
+                named,
+                data: OnceLock::new(),
+            });
+        }
+    }
+    entries
+}
+
+/// Reads one file with the circuits that `circuits` finds for its `[[part]]` tables; without any they are left out
+fn read_with<'a, 't: 'a>(
+    file: &str,
+    text: &str,
+    errors: &mut Vec<PartFileError>,
+    circuits: &dyn Fn(&[Value]) -> Option<Source<'a, 't>>,
 ) -> Vec<Entry> {
     let mut error = |key: &str, message: String| {
         errors.push(PartFileError {
@@ -238,8 +322,7 @@ pub fn read<'t>(
             "unknown key: a part file has `docs` and `part`".to_owned(),
         );
     }
-    let has_circuit = parts.iter().any(|part| part.get("circuit").is_some());
-    let circuits = has_circuit.then(|| Source::new(text, named));
+    let circuits = circuits(&parts);
     let mut out: Vec<Entry> = Vec::new();
     for (i, value) in parts.into_iter().enumerate() {
         let name = value.get("name").and_then(Value::as_str);
@@ -434,6 +517,7 @@ impl Problems<'_> {
             name: part.name,
             docs: self.docs.values().cloned().collect(),
             patterns,
+            later: None,
             data: PartData {
                 circuit: None,
                 pads: part.pads,
@@ -1727,6 +1811,7 @@ doc = "DS1 p. 5"
             docs: Vec::new(),
             patterns: vec![Pattern::parse(pattern).unwrap()],
             data: PartData::default(),
+            later: None,
             variants: Vec::new(),
         };
         let apart = [entry("A", "EX100*"), entry("B", "EX1003*")];
