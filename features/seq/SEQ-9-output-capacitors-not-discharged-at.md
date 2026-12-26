@@ -7,4 +7,6 @@ code:
   - erc_checks/src/seq/seq_9.rs
 ---
 
-Missing: parts without `power_off_volts`, load switches without `output_discharge`, the current of the loads.
+Missing: parts without `power_off_volts`, load switches without a circuit or `output_discharge`, the current of the loads.
+
+A resistor to ground in a circuit (NET-33) counts while its switch is off in the state.

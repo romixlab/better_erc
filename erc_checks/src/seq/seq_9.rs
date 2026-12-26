@@ -9,7 +9,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::inner::Kind;
 use erc_analysis::conduction::{Edge, Element, Limits, Mode};
 use erc_analysis::pins::PinUse;
-use erc_analysis::power_states::{Cause, Conducts, Control, Feed, PowerState};
+use erc_analysis::power_states::{Cause, Conducts, Feed, PowerState};
 use erc_analysis::value::format_si;
 use erc_model::{NetId, PartId, PinId, Provenance, Unit};
 use std::collections::{BTreeMap, BTreeSet};
@@ -163,15 +163,20 @@ fn loads(cx: &Ctx) -> Vec<Load> {
 /// stays off for longer.
 fn switch<'c>(cx: &'c Ctx, net: NetId) -> Option<&'c Feed> {
     let nets = shared_supply(cx, net);
-    let programmed = |pin: PinId| {
-        let part = cx.board().pin(pin).part;
-        cx.classes().get(part).is_programmable()
-    };
     cx.power_states().switches(net).into_iter().find(|feed| {
         nets.contains(&feed.to)
             && !nets.contains(&feed.from)
-            && matches!(&feed.control.value, Control::Driven { driver, .. } if programmed(*driver))
+            && !programmed_drivers(cx, feed).is_empty()
     })
+}
+
+/// The pins of programmable parts that control a switch
+fn programmed_drivers(cx: &Ctx, feed: &Feed) -> BTreeSet<PinId> {
+    let is_programmed = |pin: &PinId| {
+        let part = cx.board().pin(*pin).part;
+        cx.classes().get(part).is_programmable()
+    };
+    feed.drivers().into_iter().filter(is_programmed).collect()
 }
 
 /// `None` without capacitors, when something else may discharge the rail, or when a value is not known
@@ -248,10 +253,7 @@ fn inside(cx: &Ctx, feed: &Feed, nets: &BTreeSet<NetId>) -> Option<Inside> {
             continue;
         }
         let is_own = edge.part == feed.part;
-        let state = match &off {
-            Some(state) => state,
-            None => off.insert(switched_off(cx, feed)?),
-        };
+        let state = off.get_or_insert_with(|| switched_off(cx, feed));
         let conducts = cx.power_states().conducts(graph(cx), *i, state);
         let ohms = inner.ohms.as_ref().and_then(|o| o.max.or(o.typ));
         match (conducts, ohms.filter(|ohms| *ohms > 0.0)) {
@@ -280,15 +282,13 @@ fn inside(cx: &Ctx, feed: &Feed, nets: &BTreeSet<NetId>) -> Option<Inside> {
     (!is_open).then_some(out)
 }
 
-/// The state in which the pin that drives `feed` has switched it off
-fn switched_off(cx: &Ctx, feed: &Feed) -> Option<PowerState> {
-    let Control::Driven { driver, .. } = &feed.control.value else {
-        return None;
-    };
-    let causes = BTreeSet::from([Cause::SwitchedOff(*driver)]);
+/// The state in which the programmable parts that control `feed` have switched it off
+fn switched_off(cx: &Ctx, feed: &Feed) -> PowerState {
+    let drivers = programmed_drivers(cx, feed).into_iter();
+    let causes = drivers.map(Cause::SwitchedOff).collect();
     let name = "switched off".to_owned();
     let states = cx.power_states();
-    Some(states.state(name, causes, &BTreeMap::new(), cx.power_tree()))
+    states.state(name, causes, &BTreeMap::new(), cx.power_tree())
 }
 
 /// What the part data says a switch or regulator does to its output while it is off
@@ -457,21 +457,40 @@ mod tests {
             "[[part.circuit.switch]]\nbetween = [\"IN\", \"OUT\"]\non = {{ high = [\"EN\"] }}\noff = \"blocks\"\n\
              doc = \"D p. 2\"\n[[part.circuit.resistor]]\nbetween = [\"OUT\", \"GND\"]\n{keys}\ndoc = \"D p. 3\"\n"
         );
-        let file = own(&["IN", "OUT", "EN", "GND"], "class = \"load switch\"", &circuit);
+        let file = own(
+            &["IN", "OUT", "EN", "GND"],
+            "class = \"load switch\"",
+            &circuit,
+        );
         found(&super::Seq9, &rows, "", &file)
     }
 
     #[test]
     fn the_discharge_resistor_of_the_circuit_counts_while_it_is_there() {
         // 10 µF from 3.3 V to 0.7 V take 1.55 time constants: 2 ms with 120 Ω, 1.55 s with 100 kΩ
-        assert_eq!(behind_a_switch("ohms = { typ = 120.0 }\non = { low = [\"EN\"] }"), []);
-        let slow = one(behind_a_switch("ohms = { typ = 100e3 }\non = { low = [\"EN\"] }"));
+        assert_eq!(
+            behind_a_switch("ohms = { typ = 120.0 }\non = { low = [\"EN\"] }"),
+            []
+        );
+        let slow = one(behind_a_switch(
+            "ohms = { typ = 100e3 }\non = { low = [\"EN\"] }",
+        ));
         assert_eq!(slow.fingerprint_names(), "SEQ-9:net +3V3_SW|part U1");
-        assert!(slow.message.contains("1551 ms to discharge through U1"), "{}", slow.message);
+        assert!(
+            slow.message.contains("1551 ms to discharge through U1"),
+            "{}",
+            slow.message
+        );
         assert!(format!("{:?}", slow.facts).contains("D p. 3"), "{slow:#?}");
         // There only while the switch is on
-        let gone = one(behind_a_switch("ohms = { typ = 120.0 }\non = { high = [\"EN\"] }"));
-        assert!(gone.message.contains("nothing but its loads"), "{}", gone.message);
+        let gone = one(behind_a_switch(
+            "ohms = { typ = 120.0 }\non = { high = [\"EN\"] }",
+        ));
+        assert!(
+            gone.message.contains("nothing but its loads"),
+            "{}",
+            gone.message
+        );
     }
 
     #[test]
