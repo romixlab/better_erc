@@ -158,6 +158,16 @@ Write down what the datasheet says, and leave out the rest. A missing element me
 
 better_erc follows a condition from a pin. It cannot follow every element yet: a buffer or a gate that drives a switch, another part inside the circuit, and a `scripted` part whose script did not run. Such an element makes the answer "not known", and the inspector names it. No check concludes that a way is open because of it.
 
+## From elements to ways
+
+A check asks whether a current can pass from one pin to another. better_erc therefore joins the elements of a circuit into ways, each from one pin to another. The ways are what the inspector lists and what the checks use.
+
+- **In series**, the conditions of all elements have to hold. The resistances add up, but only if every element has one. A switch of 20 mΩ in front of a switch without a value gives a way without a value.
+- **Side by side**, two ways of the same kind become one way that conducts when either of them does. It keeps only the values and limits that both have.
+- **A pin that the symbol does not have** makes a way "not known" if the other end of that way is a pin of the symbol.
+
+A way has at most eight elements. If a circuit is larger than better_erc can follow, the inspector says where it stopped.
+
 ## Look at a circuit
 
 - `berc circuit part AOZ1375DI` prints the circuit of a part, and `berc circuit part --list` names the parts that have one.
