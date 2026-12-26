@@ -387,7 +387,7 @@ impl Rows<'_> {
             match self.of.nets[end.net].role {
                 Role::Signal if levels[end.net] == column => left.push(i),
                 Role::Signal => right.push(i),
-                Role::Supply | Role::Ground => rails.push(i),
+                Role::Supply | Role::Negative | Role::Ground => rails.push(i),
             }
         }
         let row = self.plan.rows.len();

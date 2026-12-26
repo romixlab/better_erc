@@ -115,8 +115,9 @@ pub struct Wire {
 pub struct Rail {
     pub node: ObjectId,
     pub at: Point,
+    /// Whether it is a ground; a negative supply is below as well, but has the bar of a supply
     pub is_ground: bool,
-    /// Whether it stands above the line's end, as a supply does
+    /// Whether it stands above the line's end, as a supply above ground does
     pub is_up: bool,
 }
 
@@ -125,6 +126,7 @@ pub struct Rail {
 pub struct Fold {
     /// The repeat's id in [`PartCircuit::drawn`]
     pub repeat: ObjectId,
+    /// Those that the part has
     pub channels: usize,
     pub rect: Rect,
     pub is_open: bool,
@@ -187,12 +189,20 @@ fn width_of(text: &str) -> f64 {
 /// Places a circuit, each repeat drawn once where that is possible. The same circuit and sides always give the same
 /// places.
 pub fn layout(circuit: &PartCircuit, sides: &Sides) -> Layout {
-    layout_open(circuit, sides, &BTreeSet::new())
+    layout_open(circuit, sides, None, &BTreeSet::new())
 }
 
-/// Places a circuit with every channel of the repeats in `open` drawn, which are ids of [`PartCircuit::drawn`]
-pub fn layout_open(circuit: &PartCircuit, sides: &Sides, open: &BTreeSet<ObjectId>) -> Layout {
-    let gathered = gather::gather(circuit, sides, open);
+/// Places a circuit with every channel of the repeats in `open` drawn, which are ids of [`PartCircuit::drawn`].
+///
+/// `pins` has the names of the circuit's pins that the part has; `None` draws all. An entry for several packages lists
+/// the pins of each, so other pins are not drawn, and neither is a channel of a repeat whose own pins are all others.
+pub fn layout_open(
+    circuit: &PartCircuit,
+    sides: &Sides,
+    pins: Option<&BTreeSet<String>>,
+    open: &BTreeSet<ObjectId>,
+) -> Layout {
+    let gathered = gather::gather(circuit, sides, pins, open);
     let plan = order::order(&gathered);
     place::place(&gathered, &plan)
 }

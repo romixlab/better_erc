@@ -32,7 +32,7 @@ const DASHES: [f64; 2] = [4.0, 3.0];
 /// The radius of a dot where lines meet
 const DOT: f64 = 0.45;
 
-/// What an element shows: its state, or that the channels it stands for differ
+/// What an element shows: the state of all channels it stands for, or that some conduct and others are open
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Shown {
     All(ElementState),
@@ -41,14 +41,20 @@ enum Shown {
 
 fn shown(element: &Placed, state: &dyn Fn(ObjectId) -> ElementState) -> Shown {
     let first = state(element.object);
-    match element.objects.iter().all(|o| state(*o) == first) {
-        true => Shown::All(first),
-        false => Shown::Differs,
+    let mut states = element.objects.iter().map(|o| state(*o));
+    // One that is not known may be the same as the others
+    if states.clone().any(|s| s == ElementState::NotKnown) {
+        Shown::All(ElementState::NotKnown)
+    } else if states.all(|s| s == first) {
+        Shown::All(first)
+    } else {
+        Shown::Differs
     }
 }
 
 /// The picture of a circuit in one state, without its texts: [`crate::words`] has those. `state` is asked for every
-/// channel that a folded element stands for; where they differ, the element is dashed with an unequal sign.
+/// channel that a folded element stands for. Where one is not known, the element is not known; where some conduct and
+/// others are open, it is dashed with an unequal sign.
 pub fn picture(
     layout: &Layout,
     state: &dyn Fn(ObjectId) -> ElementState,
@@ -196,6 +202,20 @@ mod tests {
         };
         let marked = [(true, COLOURS.quiet), (false, COLOURS.quiet)];
         assert_eq!(drawn(&layout, &first_only), marked);
+        let mark = |state: &dyn Fn(ObjectId) -> ElementState| {
+            let layer = picture(&layout, state, &COLOURS);
+            layer.items().last().map(|i| format!("{:?}", i.op()))
+        };
+        let not_known = mark(&|_| ElementState::NotKnown);
+        assert_ne!(mark(&first_only), not_known);
+        // Nobody knows whether these differ
+        for other in [ElementState::Conducts, ElementState::Open] {
+            let one_known = |o| match o {
+                ObjectId(7) => other,
+                _ => ElementState::NotKnown,
+            };
+            assert_eq!(mark(&one_known), not_known);
+        }
         let both = drawn(&layout, &|_| ElementState::Conducts);
         assert_eq!(both, [(false, COLOURS.conducts)]);
     }
