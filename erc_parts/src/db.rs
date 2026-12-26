@@ -1162,6 +1162,40 @@ mod tests {
     }
 
     #[test]
+    fn every_builtin_script_has_a_table() {
+        let mut names = Vec::new();
+        for entry in builtin().0.iter().filter(|e| e.has_circuit()) {
+            let circuit = entry.data().circuit.as_ref().unwrap();
+            for object in &circuit.flat().objects {
+                if matches!(object.body, circuit_model::kinds::Body::Scripted(_)) {
+                    let table = circuit.script(object.id);
+                    assert!(table.is_ok_and(|t| !t.pairs.is_empty()), "{}", entry.name);
+                    names.push(entry.name.as_str());
+                }
+            }
+        }
+        assert!(names.contains(&"TMUX1108"), "{names:?}");
+    }
+
+    #[test]
+    fn a_script_of_the_project_is_refused_also_under_a_builtin_name() {
+        // The very text that runs as a built-in file
+        let found = |(name, _): &&(&str, &str)| *name == "ti/tmux1108.toml";
+        let (name, text) = embedded::FILES.iter().find(found).unwrap();
+        let files = [("own.toml".to_owned()), format!("{FILE_PREFIX}{name}")];
+        for file in files {
+            let project = ProjectParts::from([(file, (*text).to_owned())]);
+            let (entries, errors) = circuits_of(&project);
+            assert_eq!(errors, []);
+            let own = entries.iter().find(|e| e.name == "TMUX1108").unwrap();
+            let mut objects = own.circuit.flat().objects.iter();
+            let scripted = objects.find(|o| o.name == "MUX").unwrap();
+            let why = own.circuit.script(scripted.id).unwrap_err();
+            assert!(why.contains("a file of the project"), "{why}");
+        }
+    }
+
+    #[test]
     fn embedded_variants_do_not_tie() {
         for e in &builtin().0 {
             for (i, a) in e.variants.iter().enumerate() {

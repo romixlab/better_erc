@@ -32,6 +32,11 @@ const STOPS: &[(&str, &str, &str)] = &[
         "switch",
         "the datasheet does not say what a gate passes without a supply",
     ),
+    (
+        "TMUX1108",
+        "scripted MUX",
+        "the datasheet does not say what a switch passes without a supply",
+    ),
     ("RT5760", "part Power stage", "a converter, no contact"),
     (
         "RT5760",

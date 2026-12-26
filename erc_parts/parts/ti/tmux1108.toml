@@ -1,0 +1,62 @@
+[docs]
+SCDS388B = "Texas Instruments TMUX1108, SCDS388B, February 2024"
+
+[[part]]
+name = "TMUX1108"
+match = ["TMUX1108*"]
+
+# Of VDD against VSS: with VSS on ground, or both supplies of up to 2.75 V
+[part.figures]
+vin = { min = 1.08, max = 5.5, doc = "SCDS388B section 6.3 p. 4" }
+vin_abs_max = { max = 6.0, doc = "SCDS388B section 6.1 p. 4" }
+
+[[part.pin]]
+names = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "D"]
+supply = "VDD"
+abs_max = { above_supply = 0.5 }
+operating_max = { of_supply = 1.0 }
+doc = "SCDS388B sections 6.1 and 6.3 p. 4"
+
+# The levels follow the supply in steps, which `vih` and `vil` cannot say: at 3.3 V high from 1.35 V and low to 0.8 V (p. 7)
+[[part.pin]]
+names = ["A0", "A1", "A2", "EN"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+fail_safe = true
+doc = "SCDS388B sections 6.1 and 6.3 p. 4, up to 5.5 V without a supply section 7.3.4 p. 21"
+
+[[part.pin]]
+names = ["VDD", "VSS", "GND"]
+doc = "SCDS388B table 5-1 p. 3"
+
+# Inside: a decoder closes one of eight switches to D. The datasheet does not say what they do without a supply. A script
+# gives no resistance: a closed switch has 2.5 ohm at 5 V (p. 5), and up to 105 ohm at the lowest supply (p. 11).
+[[part.circuit.scripted]]
+name = "MUX"
+pins = { S1 = "S1", S2 = "S2", S3 = "S3", S4 = "S4", S5 = "S5", S6 = "S6", S7 = "S7", S8 = "S8", D = "D", EN = "EN", A0 = "A0", A1 = "A1", A2 = "A2", VDD = "VDD" }
+script = '''
+fn reads() {
+    #{ EN: "level", A0: "level", A1: "level", A2: "level", VDD: "supply" }
+}
+
+fn bit(level) {
+    if level == "high" { 1 } else { 0 }
+}
+
+fn rest(pin) {
+    let channel = 1 + bit(pin.A0) + 2 * bit(pin.A1) + 4 * bit(pin.A2);
+    let said = #{};
+    for i in 1..=8 {
+        let answer = if pin.VDD == "unpowered" {
+            "unknown"
+        } else if pin.EN == "high" && i == channel {
+            "closed"
+        } else {
+            "open"
+        };
+        said["S" + i] = #{ D: answer };
+    }
+    said
+}
+'''
+doc = "SCDS388B table 7-1 p. 23"

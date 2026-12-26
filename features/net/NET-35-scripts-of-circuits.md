@@ -14,7 +14,7 @@ related:
 
 `reads()` of a script names the pins that decide, and `rest(pin)` says for one state of them which pins are joined. It is asked once for every state when the circuit of the part is read, so no analysis runs a script. The engine is `sw_script_engine` of Scopewright: Rhai with limits, and no files, network or clock. Steps, states, pairs in one answer and the size of the table have named limits in `circuit_script`. A script that reaches one gives an error with the reason, and what it would say is not known.
 
-Only scripts of part files built into berc run. One from a file of the project is refused with the reason: the engine does not bound the memory of all its values together.
+Only scripts of part files built into berc run. One from a file of the project is refused with the reason: the engine does not bound the memory of all its values together. TMUX1108 is the built-in part with a script.
 
 The reduction turns the table into conditions of edges. It names a pin only in the states where the pin decides.
 

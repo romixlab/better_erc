@@ -14,6 +14,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 ### Added
 
 - Scripts of built-in chip circuits run once when the part is read; a project's scripts stay refused (NET-35).
+- The part library has the TMUX1108 8:1 multiplexer, whose script says which channel is closed (NET-35, VIEW-15).
 
 ## [0.30.0] - 2026-12-26
 
