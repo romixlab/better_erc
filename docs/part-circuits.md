@@ -2,7 +2,7 @@
 
 A load switch, a level translator, and a port protector all join two pins of a chip, but only under a condition. The pin names do not say which one. If a part file holds the circuit inside the chip, better_erc knows which pins are joined, when, and through what. It uses this to find a current that flows back into a rail, a pull-up that is missing while the board is off, and the next step of a signal trace.
 
-This page is for anyone who adds a circuit to a part file. [The part database](part-database.md) describes the rest of the file.
+This page is for anyone who adds a circuit to a part file. The circuit is `[part.circuit]` in the entry of the part, either in a built-in file under `erc_parts/parts/` or in a file in the `parts/` directory of your project. [The part database](part-database.md) describes the rest of the file.
 
 ## A first circuit
 
@@ -130,6 +130,86 @@ doc = "DS1 p. 16"
 
 If all nodes are pins, you do not have to list them. If the circuit has a node that is not a pin, list both: `pins = ["IN", "OUT"]` and `nodes = ["MID"]`. An inner node is never a net of the board.
 
+### Gates that drive a switch
+
+In many chips, a pin does not drive a switch directly: an inverter or a gate is between them. Describe it with a `gate`, and name its output in `on`. This load switch is closed while `EN` is high and `FAULT` is low.
+
+```toml
+[docs]
+DS1 = "Example EX300, Rev. A"
+
+[[part]]
+name = "EX300"
+match = ["EX300*"]
+
+[[part.pin]]
+names = ["IN", "OUT", "EN", "FAULT", "GND"]
+doc = "DS1 p. 3"
+
+[part.circuit]
+pins = ["IN", "OUT", "EN", "FAULT", "GND"]
+nodes = ["OK", "GATE"]
+
+[[part.circuit.gate]]
+name = "inverter"
+logic = "not"
+inputs = ["FAULT"]
+output = "OK"
+doc = "DS1 p. 7"
+
+[[part.circuit.gate]]
+name = "both"
+logic = "and"
+inputs = ["EN", "OK"]
+output = "GATE"
+doc = "DS1 p. 7"
+
+[[part.circuit.switch]]
+between = ["IN", "OUT"]
+on = { high = ["GATE"] }
+off = "blocks"
+doc = "DS1 p. 8"
+```
+
+better_erc follows the condition back through the gates to the pins. The inspector then says that the switch is closed while `EN` is high and `FAULT` is low.
+
+If a gate has a `supply`, the switch also depends on that supply. Without it, the output of the gate is not high, and nobody knows whether it is low.
+
+A buffer or an inverter from one pin to another passes a signal but no current. A level translator with a direction pin is described in this way, with one buffer for each direction.
+
+### A circuit inside a circuit
+
+A chip with two equal halves can use one circuit twice. Write the half as a circuit of its own in a [circuit file](#circuits-of-one-project), and use it with `part`. `pins` joins each pin of the inner circuit to a node of the outer one, and `values` sets its parameters.
+
+```toml
+[[part]]
+name = "EX200"
+
+[part.circuit]
+pins = ["IN", "OUT", "EN"]
+
+[[part.circuit.part]]
+name = "X1"
+circuit = "half"
+pins = { A = "IN", B = "OUT", ON = "EN" }
+doc = "DS1 p. 5"
+
+[[part]]
+name = "half"
+
+[part.circuit]
+pins = ["A", "B", "ON"]
+
+[[part.circuit.switch]]
+name = "S"
+between = ["A", "B"]
+on = { high = ["ON"] }
+off = "blocks"
+doc = "DS1 p. 5"
+```
+
+The switch inside `X1` is called `X1.S` in findings and in the inspector. Join every pin of the inner circuit: a pin that is left out makes the part "not known", because nobody says whether it is open or forgotten.
+
 ## A fact is written once
 
 A circuit replaces the keys that say the same. The loader refuses an entry that states a fact in both places.
@@ -156,7 +236,15 @@ doc = "DS1 p. 8"
 
 Write down what the datasheet says, and leave out the rest. A missing element means that nobody knows it, never that it is not there.
 
-better_erc follows a condition from a pin. It cannot follow every element yet: a buffer or a gate that drives a switch, another part inside the circuit, and a `scripted` part whose script did not run. Such an element makes the answer "not known", and the inspector names it. No check concludes that a way is open because of it.
+better_erc cannot follow every element. These make the answer "not known", and the inspector names them:
+
+- A comparator, an operational amplifier, or a latch that decides whether a switch is closed. It decides by a voltage, or by what happened before.
+- The output stage of a gate that drives a pin. The signal is followed, but not the current from the supply of the gate.
+- A `part` that has no circuit, or whose pins are not all joined.
+- A `scripted` part whose script did not run.
+- Two clamps against each other, or a clamp against a diode.
+
+No check concludes that a way is open because of such an element.
 
 ## From elements to ways
 
@@ -168,11 +256,35 @@ A check asks whether a current can pass from one pin to another. better_erc ther
 
 A way has at most eight elements. If a circuit is larger than better_erc can follow, the inspector says where it stopped.
 
+## What the checks do with a circuit
+
+A check asks about a [power state](app.md#choose-a-state): which rails are on, and which pins are high. A way is then conducting, open, or not known. A finding that rests on a way that is not known, or on a block diagram, is an estimate or a warning.
+
+| Check | What it takes from the circuit |
+|---|---|
+| [`BKF-3`](checks/bkf/bkf-3.md) | A pass gate that stays closed while the rail of one side is off |
+| [`BKF-4`](checks/bkf/bkf-4.md) | The diode from the output of a load switch to its input |
+| [`BKF-5`](checks/bkf/bkf-5.md) | The diode of a linear regulator, or a switch that blocks |
+| [`BKF-6`](checks/bkf/bkf-6.md) | A diode, a switch, or a resistor between two supplies of a chip |
+| [`BKF-10`](checks/bkf/bkf-10.md) | When the internal pull-ups of a translator are there |
+| [`SEQ-9`](checks/seq/seq-9.md) | The resistor that discharges an output while the switch is open |
+| [`USB-2`](checks/usb/usb-2.md) | The voltage at which a port protector opens, and a diode past it |
+| [`USB-7`](checks/usb/usb-7.md), [`USB-20`](checks/usb/usb-20.md) | Rd that a port protector shows while the board has no supply |
+| [`USB-18`](checks/usb/usb-18.md) | The voltage of a clamp, and a protector that opens below VCONN |
+| [`CONN-1`](checks/conn/conn-1.md) | A clamp to ground, or a switch that opens above a voltage, and the side it watches |
+| [`ANA-26`](checks/ana/ana-26.md) | The channels of an analog switch, and the diodes to its supplies |
+| [`DRV-9`](checks/drv/drv-9.md) | The flyback diodes and clamps inside a driver |
+| [`DBG-7`](checks/dbg/dbg-7.md) | A pull inside the chip that holds an open enable pin |
+
+The other checks that read an internal pull do not ask for its condition. For them, a pull-up that is there only while `OE` is high counts as always there.
+
+A circuit also decides the voltages of the power states. A pass gate passes no more than the supply in `passes_up_to`. A protector passes nothing above the highest voltage at which it opens. Between its lowest and its highest voltage, the answer is "not known". If `set_by` names a pin, the resistor from that pin to ground on the board chooses the row of the table.
+
 ## Look at a circuit
 
-- `berc circuit part AOZ1375DI` prints the circuit of a part, and `berc circuit part --list` names the parts that have one.
-- The inspector of the app lists the ways inside the selected chip, and whether each one conducts in the state shown.
-- The signal trace names the element that each step through a chip takes.
+- `berc circuit part AOZ1375DI` prints the circuit of a part, and `berc circuit part --list` names the parts that have one. Add `--project PATH` to read the part files of a design too. An entry there replaces the built-in entry of the same name.
+- [The inspector of the app](app.md#look-inside-a-chip) shows a picture of the circuit and lists the ways in it. For each way it says whether it conducts in the state shown, and why not.
+- The [signal trace](app.md#follow-a-signal) names the element that each step through a chip takes.
 
 ## Circuits of one project
 

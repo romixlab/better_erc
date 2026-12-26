@@ -746,7 +746,7 @@ doc = "DS1234 section 5.5 p. 26"
 
 ## The circuit inside
 
-A part file can also hold the switches, resistors, and diodes between the pins of a chip, in `[part.circuit]`. The checks then know which pins the chip joins, and when. [The inside of a chip](part-circuits.md) describes it.
+A part file can also hold the switches, resistors, and diodes between the pins of a chip, in `[part.circuit]`. The checks then know which pins the chip joins, and when. A circuit replaces the keys that say the same, such as `pull`, `fail_safe`, and `reverse_blocked`, so an entry never holds both. [The inside of a chip](part-circuits.md) describes it.
 
 ## Variants
 
