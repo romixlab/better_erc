@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, NET-12 |
 
-**Data it needs:** graph, part classes, values, rails, signal following, power states, part data.
+**Data it needs:** graph, part classes, values, rails, signal following.
 
 <!-- berc:facts-end -->
 

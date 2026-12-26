@@ -6,9 +6,9 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-5 |
 
-**Missing:** an outside supply on a connector of a rail the board makes; regulators inside ICs.
+**Missing:** an outside supply on a connector of a rail the board makes; regulators inside ICs. The circuit of a regulator (NET-33) says whether its pass transistor has a diode back to the input. One without a circuit or part data is taken to have it.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, power states, part data.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states, part data.
 
 <!-- berc:facts-end -->
 

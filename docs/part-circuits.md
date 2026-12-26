@@ -293,7 +293,7 @@ A check asks about a [power state](app.md#choose-a-state): which rails are on, a
 | Check | What it takes from the circuit |
 |---|---|
 | [`BKF-3`](checks/bkf/bkf-3.md) | A pass gate that stays closed while the rail of one side is off |
-| [`BKF-4`](checks/bkf/bkf-4.md) | The diode from the output of a load switch to its input |
+| [`BKF-4`](checks/bkf/bkf-4.md) | The diode from the output of a load switch to its input, and a switch that stays closed while its input loses its source |
 | [`BKF-5`](checks/bkf/bkf-5.md) | The diode of a linear regulator, or a switch that blocks |
 | [`BKF-6`](checks/bkf/bkf-6.md) | A diode, a switch, or a resistor between two supplies of a chip |
 | [`BKF-10`](checks/bkf/bkf-10.md) | When the internal pull-ups of a translator are there |

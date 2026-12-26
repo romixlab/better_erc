@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-7, IMP-6 |
 
-**Missing:** totals below 200 pF, snapback, the controller's own capacitance.
+**Missing:** a chip's clamp whose circuit states no lowest voltage, totals below 200 pF, snapback, the controller's own capacitance.
 
 **Data it needs:** graph, part classes, values, rails, signal following. **Folds in:** [`USB-2`](usb-2.md).
 

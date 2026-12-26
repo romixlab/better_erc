@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-5 |
 
-**Missing:** an outside supply on a connector of a rail the board makes; an input that falls while the converter still switches.
+**Missing:** an outside supply on a connector of a rail the board makes; an input that falls while the converter still switches. A load switch that stays closed while its input loses its source is reported as an estimate, unless a pin drives its enable: no key of a circuit says that a chip opens its switch at a reverse voltage. A load switch or MOSFET array with a circuit (NET-33) is judged by the diode of its circuit, in each state by itself.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states, part data.
 

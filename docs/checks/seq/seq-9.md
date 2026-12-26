@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress | judgement, depends on NET-8 |
 
-**Missing:** parts without `power_off_volts`, load switches without `output_discharge`, the current of the loads.
+**Missing:** parts without `power_off_volts`, load switches without a circuit or `output_discharge`, the current of the loads. A resistor to ground in a circuit (NET-33) counts while its switch is off in the state.
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, part data, signal following, power states.
 

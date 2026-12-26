@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-4, NET-10 |
 
-**Missing:** integrated pass-gate translators.
+**Missing:** pull-ups and clamp diodes inside a chip as the way from the line behind a pass gate into the rail.
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, power states, signal following.
 

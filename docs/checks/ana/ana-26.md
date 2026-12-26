@@ -8,7 +8,7 @@
 
 **Missing:** the part's absolute maximum from part data (no fact key yet), NET-10 beyond one resistor.
 
-**Data it needs:** graph, part classes, values, rails, rail voltages.
+**Data it needs:** graph, part classes, values, rails, rail voltages, signal following.
 
 <!-- berc:facts-end -->
 

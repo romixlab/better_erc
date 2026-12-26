@@ -48,15 +48,15 @@ The catalogue lists the checks better_erc plans, not only the ones it has, so th
 
 <!-- berc:status (written by `just book` from the check registry, the test schematics and features/) -->
 
-Of the 652 checks in the catalogue, better_erc runs 632. By status: 412 done, 220 in progress and 20 planned.
+Of the 652 checks in the catalogue, better_erc runs 633. By status: 412 done, 221 in progress and 19 planned.
 
 | Tier | Goal | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|---|
 | `easy` | v0.5 | 144 | 11 | 1 | 156 | 92 % |
 | `mid` | v0.6 | 253 | 139 | 3 | 395 | 64 % |
-| `hard` | v0.7 | 14 | 57 | 7 | 78 | 17 % |
-| `judgement` | v0.7 | 1 | 13 | 9 | 23 | 4 % |
-| all | | 412 | 220 | 20 | 652 | 63 % |
+| `hard` | v0.7 | 14 | 58 | 7 | 79 | 17 % |
+| `judgement` | v0.7 | 1 | 13 | 8 | 22 | 4 % |
+| all | | 412 | 221 | 19 | 652 | 63 % |
 
 | Category | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|
