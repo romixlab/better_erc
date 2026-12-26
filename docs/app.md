@@ -145,7 +145,7 @@ Where the trace passes through a chip whose circuit is known, the step names the
 
 The way through a load switch or a level translator depends on what the chip does at that moment. Select a chip, and the "Circuit" section of the inspector shows a picture of its inside and lists every way between two of its pins. Select a single pin to see only the ways at that pin and at other pins on its net, without the picture.
 
-Drag the picture to move it, and use Ctrl with the wheel, or a pinch, to zoom. A double click or "Fit" shows the whole circuit again. Equal channels are drawn once: click their header to draw each of them. Hover over an element to see its name and what it does in the state shown. If several contacts are in a row and the way is open, the picture shows them as not known, because the circuit does not say which one is open.
+Drag the picture to move it, and use Ctrl with the wheel, or a pinch, to zoom. A double click or "Fit" shows the whole circuit again. Equal channels are drawn once: click their header to draw each of them. Hover over an element to see its name and what it does in the state shown. Each element has its own state, so an open way shows which of its contacts is open.
 
 Each way shows its two pins, its elements, and its condition. For a diode, the first pin is the one that the current enters. A badge says what the way does in [the state shown](#choose-a-state):
 
@@ -157,7 +157,7 @@ Each way names the page of the datasheet that states it. If a field of the part 
 
 A line that starts with "Not known:" names an element that better_erc cannot follow. Nothing is concluded from it. The last line names the part file that holds the circuit.
 
-If nobody has described the circuit of a chip, the inspector says that the circuit inside is not known. [The inside of a chip](part-circuits.md) explains how to add it.
+If nobody has described the circuit of a chip, the inspector says that the circuit inside is not known. Hover over that line to see which file would hold it. [The inside of a chip](part-circuits.md) explains how to add it.
 
 ## Look at a schematic sheet
 

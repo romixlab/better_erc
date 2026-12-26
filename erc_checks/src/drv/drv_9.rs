@@ -200,9 +200,7 @@ fn bare_coil(cx: &Ctx, relay: PartId, on: Switched) -> Finding {
                 " (the diode inside {chip} to {far} does not conduct while the coil pulls the output below ground)"
             )
         } else {
-            format!(
-                " (the diode inside {chip} goes to {far}, which is not the supply of the coil)"
-            )
+            format!(" (the diode inside {chip} goes to {far}, which is not the supply of the coil)")
         };
         f = f.related_nets([edge.b]).fact(
             format!("way from {} to {far}", b.pin_name(edge.pins.0)),
@@ -434,7 +432,7 @@ doc = "D p. 1"
     fn the_diodes_of_a_driver_array_take_the_kick() {
         assert!(driven_by_an_array("+12V", DIODE).is_empty());
         // At 5 V they do not take the kick of a coil at 12 V, and without them nothing does
-        for (more, says) in [(DIODE,"the diode inside U1 goes to +5V"), ("", "or RC: ")] {
+        for (more, says) in [(DIODE, "the diode inside U1 goes to +5V"), ("", "or RC: ")] {
             let found = driven_by_an_array("+5V", more);
             let [(severity, message)] = &found[..] else {
                 panic!("one finding: {found:?}");

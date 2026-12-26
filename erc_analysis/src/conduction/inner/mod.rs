@@ -512,9 +512,11 @@ impl<'r> Seen<'r> {
     /// Whether a diode between two pins protects a signal pin against a supply or a ground: no signal and no supply is
     /// meant to pass it
     fn protects_input(&self, a: PinId, b: PinId) -> bool {
-        use crate::pins::PinUse::{ExposedPad, Ground, InternalSupply, PowerOutput, Supply};
+        use crate::pins::PinUse::{
+            ExposedPad, Ground, InternalSupply, PowerOutput, Supply, SwitchNode,
+        };
         let is_supply = |pin: PinId| match self.reader.pins.what(pin) {
-            Some(Ground | Supply | InternalSupply | PowerOutput | ExposedPad) => true,
+            Some(Ground | Supply | InternalSupply | PowerOutput | SwitchNode | ExposedPad) => true,
             Some(_) => false,
             None => {
                 let net = self.reader.view.board.pin(pin).net;

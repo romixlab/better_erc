@@ -238,6 +238,10 @@ impl On<'_> {
         while let Some(net) = open.pop_front() {
             for feed in self.feeds().iter().filter(|f| f.to == net) {
                 let part = self.designator(feed.part);
+                if state.opened(feed) == Some(Level::Off) && !is_off(feed.from) {
+                    let why = format!("{part} opens at the voltage of this state");
+                    return Some((why, vec![self.part(feed.part)]));
+                }
                 let bias = feed.bias.as_ref().filter(|b| b.is_required);
                 let lost = bias.and_then(|b| b.rails.iter().find(|r| is_off(**r)));
                 if let Some(rail) = lost.filter(|_| !is_off(feed.from)) {
@@ -296,6 +300,10 @@ impl On<'_> {
         let feeds = self.feeds().iter().filter(|f| f.to == net);
         for feed in feeds.filter(|f| state.level(f.from).is_some_and(|l| l != Level::Off)) {
             let part = self.designator(feed.part);
+            if state.opened(feed) == Some(Level::Unknown) {
+                let why = format!("whether {part} is open at this voltage is not known");
+                return (why, vec![self.part(feed.part)]);
+            }
             if unknown(feed.from) {
                 let from = self.net(feed.from);
                 let why = format!("{part} feeds it from {}, itself unknown", from.name);

@@ -243,7 +243,7 @@ An element with `from_figure = true` is no certain statement. It fills in no key
 | `fail_safe` of a pin | A diode without `on` from the pin to a supply: the pin is not fail-safe |
 | `dead_battery_rd` of a pin | A resistor to ground with `unpowered` and without `joined` |
 | `reverse_blocked` | `off = "blocks"` at every switch between two pins |
-| `load_disconnect` | What remains when the switch of a boost converter is open |
+| `load_disconnect` | The switch from the switching node of a boost converter to its output. If the circuit does not settle it, the key may stay in the entry |
 | `figures.output_discharge` | The resistor from the output to ground while the switch is open |
 
 `rest` is the only exception. It states when two nodes are joined, for a chip whose elements do not say it. It may repeat what an element says:
@@ -279,7 +279,7 @@ No check concludes that a way is open because of such an element.
 A check asks whether a current can pass from one pin to another. better_erc therefore joins the elements of a circuit into ways, each from one pin to another. The ways are what the inspector lists and what the checks use.
 
 - **In series**, the conditions of all elements have to hold. The resistances add up, but only if every element has one. A switch of 20 mΩ in front of a switch without a value gives a way without a value.
-- **Side by side**, two ways of the same kind become one way that conducts when either of them does. It keeps only the values and limits that both have.
+- **Side by side**, two ways of the same kind become one way that conducts when either of them does. It keeps only the voltages and limits that both have, and no resistance, unless one of them is 0 Ω at all times.
 - **A pin that the symbol does not have** makes a way "not known" if the other end of that way is a pin of the symbol.
 
 A diode between a signal pin and a supply or a ground is a protection diode. A check that follows a signal or a supply through the chip does not go through it. The diode stays in the list of ways, and a check that looks for such diodes finds it. A diode beside a contact, or between two supplies, can carry the current of the circuit, so it is a way like any other.

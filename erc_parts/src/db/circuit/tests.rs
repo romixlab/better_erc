@@ -327,8 +327,8 @@ fn the_examples_of_the_docs_load() {
         .skip(1)
         .filter_map(|b| b.split("```").next())
         .collect();
-    let [whole, walk, repeat, gates, nested, rest, named] = blocks[..] else {
-        panic!("seven examples: {}", blocks.len());
+    let [whole, walk, repeat, alias, gates, nested, rest, named] = blocks[..] else {
+        panic!("eight examples: {}", blocks.len());
     };
     let load = |text: &str| {
         let mut errors = Vec::new();
@@ -340,6 +340,17 @@ fn the_examples_of_the_docs_load() {
     load(whole);
     load(walk);
     load(gates);
+    load(&format!(
+        r#"[docs]
+DS1 = "Example EX400, Rev. A"
+[[part]]
+name = "EX400"
+match = ["EX400*"]
+[[part.pin]]
+names = ["D+", "1D+", "D1+", "OE", "VCC"]
+doc = "DS1 p. 3"
+{alias}"#
+    ));
     load(&format!("{whole}{rest}"));
     let pins = r#"names = ["IN", "OUT", "EN", "GND"#;
     let more = whole.replace(

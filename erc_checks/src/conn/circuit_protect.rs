@@ -268,7 +268,7 @@ fn rd_inside(cx: &Ctx, part: PartId, net: NetId) -> Option<DeadBatteryRd> {
             Some(off) => cx.power_states().conducts(graph(cx), *i, off),
             // With a linked board taken off there is no such state
             None if is_apart(cx, &inner.when) => Conducts::No,
-            None =>Conducts::NotKnown(Unsure::Rule(
+            None => Conducts::NotKnown(Unsure::Rule(
                 "no state of the board has every supply off".to_owned(),
             )),
         };

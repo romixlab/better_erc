@@ -27,7 +27,17 @@ const STOPS: &[(&str, &str, &str)] = &[
         "switch",
         "the datasheet does not say what a gate passes without a supply",
     ),
+    (
+        "CD74HCT4067",
+        "switch",
+        "the datasheet does not say what a gate passes without a supply",
+    ),
     ("RT5760", "part Power stage", "a converter, no contact"),
+    (
+        "RT5760",
+        "switch power good",
+        "with EN high it follows the output voltage, which no pin shows",
+    ),
     ("TLV702", "part Pass element", "a regulator, no contact"),
     ("TLV702P", "part Pass element", "a regulator, no contact"),
     (

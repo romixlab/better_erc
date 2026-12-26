@@ -279,6 +279,10 @@ impl Conduction {
             }
         }
         self.inner.stopped.extend(reduced.stopped);
+        self.inner
+            .conditions
+            .insert(reader.part, reduced.conditions);
+        self.inner.found.insert(reader.part, reduced.found);
         self.inner.parts.insert(reader.part);
         true
     }
