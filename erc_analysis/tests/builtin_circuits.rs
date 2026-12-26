@@ -281,11 +281,14 @@ fn a_translator_with_a_direction_pin_drives_either_way() {
     assert_eq!(ways("SN74LXC8T245"), eight);
 }
 
+/// A translator, the level that enables it, and its channels, each from its input to its output
+type Fixed<'a> = (&'a str, &'a str, &'a [(&'a str, &'a str)]);
+
 #[test]
 fn a_translator_with_fixed_directions_drives_only_its_outputs() {
     // The function tables: SCES940A p. 22, SCES937B p. 24 (OE of the TXUN0104 is active low),
     // SCES936A p. 23, SCES935A p. 23
-    let parts: [(&str, &str, &[(&str, &str)]); 5] = [
+    let parts: [Fixed; 5] = [
         ("TXU0101", "high", &[("A", "BY")]),
         (
             "TXU0104",

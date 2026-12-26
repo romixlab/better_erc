@@ -106,7 +106,7 @@ impl Term {
     }
 
     /// The term of a feed that takes power from `from`: that net has its supply whenever the feed passes any
-    fn from_end(self, from: NetId) -> Term {
+    fn fed_from(self, from: NetId) -> Term {
         self.with(&|term| match term {
             Term::Supply { net, on: true } if net == from => {
                 Term::constant(Control::Always, "the end that power comes from")
@@ -512,7 +512,7 @@ impl Terms {
     pub(super) fn decided(&self, from: Option<NetId>) -> Decided {
         let terms = self.whole.iter().cloned();
         let terms = terms.map(|term| match from {
-            Some(from) => term.from_end(from),
+            Some(from) => term.fed_from(from),
             None => term,
         });
         let whole = join_rails(Term::all(terms));
