@@ -1,5 +1,6 @@
 //! `BOM-1` Resistor or capacitor values a step apart
 
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::component::{case_code, default_var, stated, written};
 use crate::meta::*;
 use crate::text::and_list;
@@ -20,6 +21,14 @@ static META: CheckMeta = CheckMeta {
     needs: &[Need::Graph, Need::PartClasses, Need::Values],
     overlaps: &[],
     params: &[],
+};
+
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("close values are each right where they are"),
+    follows: &[Follows::toned(
+        Fact::Study,
+        "a few boards are made, so the count of different parts costs little",
+    )],
 };
 
 /// What one part must be to stand in for another besides its value: polarized or not, and the case size (or
@@ -108,6 +117,10 @@ fn chains(used: &[Used]) -> Vec<Vec<&Used>> {
 impl Check for Bom1 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// The distinct values of the fitted resistors and of the fitted capacitors of one [`Kind`] (polarized or not,

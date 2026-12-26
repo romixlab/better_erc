@@ -2,7 +2,7 @@
 
 The `LEAK` checks of the [check catalogue](../../checks.md). Each check has a page of its own: what it catches, why it matters, an example, how better_erc finds it, the usual fix and where to read more, with the test schematics that show it firing.
 
-These checks matter most on battery and energy-harvesting boards, where a sleep budget of a few microamps is easily eaten by one resistor. On mains or USB-powered boards most findings are reminders, not faults.
+These checks matter most on battery and energy-harvesting boards, where a sleep budget of a few microamps is easily eaten by one resistor. On mains or USB-powered boards most findings are reminders, not faults. State what supplies the board with `power` and `leakage` under `[intent]` of the [project file](../../project-file.md), and the checks take their budgets from it.
 
 References used throughout:
 

@@ -2,6 +2,7 @@
 
 use super::{Port, Way, designators, loads_on, pin_list, ports, power_path};
 use crate::bat::lithium::{names_any, texts, words};
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::feed::LinkKind;
@@ -30,9 +31,22 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::UnlessHost("the host board limits the current it hands out"),
+    follows: &[Follows::toned_where(
+        Fact::HostBoard,
+        "at a power input on a connector to the host",
+        "the fuse or current limit is on the host board",
+    )],
+};
+
 impl Check for Pin4 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// A connector or battery pin that brings power in and reaches the power pins of a part (a regulator's input,
@@ -80,6 +94,7 @@ impl Check for Pin4 {
                         b.net(port.net).name,
                         designators(cx, loads.iter().map(|p| b.pin(*p).part)),
                     ))
+                    .follows(Fact::HostBoard, cx.host_connectors().contains(&port.part))
                     .fix("a fuse or polyfuse sized per PIN-7, PIN-10, PIN-15 right after the connector, or an eFuse that also covers inrush and overvoltage")
                     .build(),
             );

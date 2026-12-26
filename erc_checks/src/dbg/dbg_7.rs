@@ -1,6 +1,7 @@
 //! `DBG-7` No unfitted pull-up or pull-down on an EN pin
 
 use super::named_pins;
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::conn::circuit_protect::graph;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
@@ -31,9 +32,27 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("the enable is driven as it is, with or without a place for a pull"),
+    follows: &[
+        Follows::toned(
+            Fact::Study,
+            "the few boards of a study are reworked by hand, without a place for the part",
+        ),
+        Follows::toned(
+            Fact::LowLeakageBattery,
+            "a pull that is fitted there takes current at rest",
+        ),
+    ],
+};
+
 impl Check for Dbg7 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// An enable pin of a fitted IC (`EN`, `ON`, `SHDN` by name) without resistor footprints, fitted or not,

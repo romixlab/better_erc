@@ -34,6 +34,16 @@ Set them in the project file under `[checks."BOM-14"]`, or for one run with `--s
 |---|---|---|
 | `BOM-14.most` | 0.5 ratio | when more than this share of the passives to buy has no MPN, those are one finding for the board |
 
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `stage = "study"` | one severity lower | the parts of a few boards are picked by hand |
+
+Why this hides no damage: a missing part number stops an order, and no board.
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-14` reports on it.

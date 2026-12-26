@@ -20,6 +20,8 @@
 
 **How to check.** Group footprints by package size and mount type from the footprint name or library data; report minorities. better_erc (`erc_checks/src/bom/bom_3.rs`, `erc_analysis::package`) reads each fitted part's footprint: the chip case size (`R_0402_1005Metric` is 0402), SMD or through-hole and the side (board file). With the board file, the pads give the mount type: through-hole only when a soldered pin is a plated through-hole pad, so thermal vias and shell pegs do not count (`LIB-31` lists them). Without it, or for a footprint left out of the BOM, the footprint's attribute or name gives it. Among the fitted parts it reports the minority mount type, each minority case size, each minority connector family (the footprint name up to its part number, with the pitch: `JST_PH P2.00mm`, `PinHeader P2.54mm`; only connectors whose family is a choice, not USB, HDMI, RJ45, card or coax), and the minority side; a minority is a group of at most `minority` (0.2) of its kind. Test points, net ties, the pads of a Tag-Connect cable and parts out of the BOM are left out: nobody places them. Each of the four aspects (mount, case size, connector family, side) gives one finding that lists its minorities. A part in two minorities (a THT header that is also the odd family) is one finding.
 
+When the project file states how the board is mounted (`mounting` in `[intent]`), a part mounted another way is a finding of its own. The mix that `mounting` accepts, for example through-hole connectors with `smd_tht_connectors`, is toned down and still listed.
+
 **Fix.** Pick an SMT or same-size alternative where it exists; if a mix stays, plan the assembly step for it.
 
 **References.** Catalogue `LAY-11`.
@@ -33,6 +35,17 @@ Set them in the project file under `[checks."BOM-3"]`, or for one run with `--se
 | Setting | Default | Meaning |
 |---|---|---|
 | `BOM-3.minority` | 0.2 ratio | a group of parts at most this share of its kind (mount type, case size, connector family, side) is a minority |
+
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `stage = "study"` | one severity lower for a mix, not for a part mounted another way than `mounting` states | a few boards are made, and soldered by hand |
+| `mounting` | one severity lower for the mix of through-hole and surface mount parts; a part mounted another way than stated is a finding of its own that keeps the severity | the way of mounting is decided |
+
+Why this hides no damage: every part works mounted the way it is.
 
 ## Test schematics
 

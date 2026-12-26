@@ -1,6 +1,7 @@
 //! `SHORT-8` Direct connection to a battery or other high-energy net
 
 use crate::bat::lithium::{Pack, Protection, packs, states_protected_packs};
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::meta::*;
 use crate::project_file::nets::{NetUse, toml_key};
 use crate::text::designators;
@@ -37,6 +38,15 @@ static META: CheckMeta = CheckMeta {
     }],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::UnlessHost("the host board limits the current it hands out"),
+    follows: &[Follows::toned_where(
+        Fact::HostBoard,
+        "where the connector to the host is the source",
+        "the fuse is on the host board, ahead of the connector",
+    )],
+};
+
 /// A battery or an input that can deliver far more current than the board takes
 struct Source {
     parts: BTreeSet<PartId>,
@@ -58,6 +68,10 @@ const GROUND: usize = 0;
 impl Check for Short8 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// The capacitors, TVS diodes and zeners between two poles of a high-energy source: the parts that fail short
@@ -225,6 +239,7 @@ fn finding(cx: &Ctx, source: Source, exposed: &BTreeSet<PartId>) -> Finding {
     } else {
         ("are", "one that fails short")
     };
+    let is_from_host = !source.parts.is_empty() && source.parts.is_subset(cx.host_connectors());
     let (name, value, stated) = source.fact;
     cx.finding(&META)
         .parts(source.parts)
@@ -237,6 +252,7 @@ fn finding(cx: &Ctx, source: Source, exposed: &BTreeSet<PartId>) -> Finding {
         .input(&name, &value)
         .fact(name, value, stated)
         .input("exposed", &what)
+        .follows(Fact::HostBoard, is_from_host)
         .fix("a fuse or a protector right at the source with these parts after it; a capacitor that has to stay ahead of it as two in series")
         .build()
 }

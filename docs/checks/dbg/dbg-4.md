@@ -26,6 +26,17 @@
 
 <!-- berc:generated (written by `just book`) -->
 
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `stage = "study"` | one severity lower | a study is brought up on the bench, where a meter shows what an LED would |
+| `leakage = "very_low"` with a `battery` in `power` | one severity lower | an LED takes more than the board may draw at rest |
+
+Why this hides no damage: a missing LED leaves the rail as it is.
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only DBG-4` reports on it.

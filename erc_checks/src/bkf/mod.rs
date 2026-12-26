@@ -13,7 +13,7 @@ mod bkf_5;
 mod bkf_6;
 mod bkf_7;
 mod bkf_8;
-mod bkf_9;
+pub(crate) mod bkf_9;
 pub(crate) mod bkf_clamps;
 pub(crate) mod bkf_lines;
 pub(crate) mod circuit_paths;

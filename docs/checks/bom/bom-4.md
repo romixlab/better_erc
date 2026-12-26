@@ -58,6 +58,16 @@ Set them in the project file under `[checks."BOM-4"]`, or for one run with `--se
 | `BOM-4.min_group` | 4 parts | the smallest group of identical resistors worth an array (common arrays hold 2 or 4 elements) |
 | `BOM-4.spread_max` | 10 mm | how far apart on the board the resistors of a group may sit, centre to centre, to share an array |
 
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `stage = "study"` | one severity lower | a few boards are made, so the count of different parts costs little |
+
+Why this hides no damage: each of the parts is right where it is.
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-4` reports on it.

@@ -3,6 +3,7 @@ use super::intent::{
 };
 use super::nets::SleepLevel;
 use super::rgmii::{DelaySide, RgmiiDelay};
+use super::stated_facts::{Leakage, Mounting, PowerSource, Stage};
 use super::*;
 use crate::finding::input_hash;
 use crate::{Availability, Ctx, Need};
@@ -592,6 +593,11 @@ environment = ["sulfur", "industrial"]
 audio = true
 debounce = "hardware"
 life_years = 7.5
+stage = "study"
+host_board = true
+power = ["usb", "battery"]
+leakage = "very_low"
+mounting = "smd_tht_connectors"
 [connectors.J1]
 cable_length = "30 cm"
 hot_plug = true
@@ -619,6 +625,11 @@ cable_length = 0
             audio: Some(true),
             debounce: Some(Debounce::Hardware),
             life_years: Some(7.5),
+            stage: Some(Stage::Study),
+            host_board: Some(true),
+            power: Some([PowerSource::Battery, PowerSource::Usb].into()),
+            leakage: Some(Leakage::VeryLow),
+            mounting: Some(Mounting::SmdThtConnectors),
         }
     );
     assert_eq!(
@@ -698,6 +709,30 @@ fn intent_and_connector_mistakes() {
         (
             "[intent]\ndebounce = \"none\"\n",
             "intent.debounce: hardware or software, not \"none\"",
+        ),
+        (
+            "[intent]\nstage = \"demo\"\n",
+            "intent.stage: study, prototype or product, not \"demo\"",
+        ),
+        (
+            "[intent]\nhost_board = \"yes\"\n",
+            "intent.host_board: true or false, not a string",
+        ),
+        (
+            "[intent]\npower = \"usb\"\n",
+            "intent.power: an array of words, not a string",
+        ),
+        (
+            "[intent]\npower = []\n",
+            "intent.power: at least one source, or no such key",
+        ),
+        (
+            "[intent]\nleakage = \"low\"\n",
+            "intent.leakage: very_low or normal, not \"low\"",
+        ),
+        (
+            "[intent]\nmounting = \"mixed\"\n",
+            "intent.mounting: smd, smd_tht_connectors or tht, not \"mixed\"",
         ),
         (
             "[intent]\nlife_years = 0\n",

@@ -1,6 +1,7 @@
 //! `CONN-2` GPIO straight to a connector without series protection
 
 use super::{connectors, contacts};
+use crate::board_facts::{Damage, Fact, FactRules, Follows, are_to_host};
 use crate::meta::*;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
@@ -22,6 +23,15 @@ static META: CheckMeta = CheckMeta {
     needs: &[Need::Graph, Need::PartClasses, Need::Rails],
     overlaps: &[],
     params: &[],
+};
+
+const FACTS: FactRules = FactRules {
+    damage: Damage::UnlessHost("no cable from outside brings a fault to the connector"),
+    follows: &[Follows::toned_where(
+        Fact::HostBoard,
+        "at a connector to the host",
+        "the connector joins two boards of one product, and the host board has the protection of what leaves it",
+    )],
 };
 
 /// A logic pin of an MCU, SoC, FPGA or logic IC: not a supply pin
@@ -65,6 +75,10 @@ impl Check for Conn2 {
         &META
     }
 
+    fn fact_rules(&self) -> FactRules {
+        FACTS
+    }
+
     /// A connector pin on the same net as a logic pin of an MCU, SoC, FPGA or logic IC: nothing in series between
     /// them. Rails, grounds, interfaces that cannot take a series part and memory card sockets are left out: no
     /// cable brings a fault to a card, and its clocked lines stand no 100 Ω (`CONN-1` asks for their ESD diodes).
@@ -102,6 +116,10 @@ impl Check for Conn2 {
                         pin_list(cx, &conn_pins),
                         pin_list(cx, &ics)
                     ))
+                    .follows(
+                        Fact::HostBoard,
+                        are_to_host(cx, conn_pins.iter().map(|p| b.pin(*p).part)),
+                    )
                     .fix("100 Ω-1 kΩ in series near the connector, behind the TVS, sized from the worst fault voltage and the pin's injection limit; a buffer with Ioff for lines that need drive")
                     .build(),
             );

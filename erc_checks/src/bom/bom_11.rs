@@ -1,5 +1,6 @@
 //! `BOM-11` Same value in two packages
 
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::package::Package;
@@ -20,9 +21,21 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("each of the values is right where it is"),
+    follows: &[Follows::toned(
+        Fact::Study,
+        "a few boards are made, so the count of different parts costs little",
+    )],
+};
+
 impl Check for Bom11 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// Fitted parts whose value reads as a quantity (resistors, capacitors, inductors, ferrites, crystals, fuses),

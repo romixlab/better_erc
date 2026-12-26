@@ -4,6 +4,7 @@ use erc_checks::link::LinkedKind;
 use erc_checks::project_file::blocks::{BlockDef, BlockKind, SeenPart};
 use erc_checks::project_file::edit::{Edit, EditError, Link, Seen, apply};
 use erc_checks::project_file::nets::NetVoltage;
+use erc_checks::project_file::stated_facts::{Leakage, Mounting, PowerSource, Stage, StatedFacts};
 use erc_checks::project_file::states::StateDef;
 use erc_checks::project_file::waiver::Waiver;
 use erc_checks::project_file::{ProjectFile, load, write};
@@ -498,4 +499,48 @@ fn what_does_not_change_stays_as_it_is_written() {
     };
     let expected = before.replace("\n[blocks.X.parts", "\nhide = true\n[blocks.X.parts");
     assert_eq!(edited(before, edit), expected);
+}
+
+#[test]
+fn facts_about_the_board_are_stated_changed_and_taken_back() {
+    let text = "[intent]\n# indoors\naudio = true\nstage = \"study\" # the first ten\n";
+    let mut facts = StatedFacts {
+        stage: Some(Stage::Prototype),
+        host_board: Some(false),
+        power: Some([PowerSource::Usb, PowerSource::Battery].into()),
+        leakage: Some(Leakage::VeryLow),
+        mounting: Some(Mounting::Smd),
+    };
+    let out = edited_once(text, Edit::Facts(facts.clone()));
+    let stated = "host_board = false\npower = [\"battery\", \"usb\"]\nleakage = \"very_low\"\nmounting = \"smd\"\n";
+    assert_eq!(
+        out,
+        format!("{}{stated}", text.replace("study", "prototype"))
+    );
+    assert_eq!(
+        ProjectFile::parse(FILE, &out)
+            .unwrap()
+            .config
+            .intent
+            .facts(),
+        facts
+    );
+    facts.power = Some([PowerSource::Usb].into());
+    let out = edited_once(&out, Edit::Facts(facts));
+    assert!(
+        out.contains("power = [\"usb\"]\n") || out.contains("power = [ \"usb\"]\n"),
+        "{out}"
+    );
+    let none = edited_once(&out, Edit::Facts(StatedFacts::default()));
+    assert_eq!(none, "[intent]\n# indoors\naudio = true\n");
+    // A table that held nothing else goes, and a file without one stays as it is
+    let only = edited(
+        TEXT,
+        Edit::Facts(StatedFacts {
+            host_board: Some(true),
+            ..StatedFacts::default()
+        }),
+    );
+    assert_eq!(only, format!("{TEXT}\n[intent]\nhost_board = true\n"));
+    assert_eq!(edited(TEXT, Edit::Facts(StatedFacts::default())), TEXT);
 }

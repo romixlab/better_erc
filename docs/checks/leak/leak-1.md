@@ -18,7 +18,7 @@
 
 **Example.** An INA181's REF comes from a divider R1/R2, 1 kΩ / 1 kΩ off 3.3 V: 1.65 mA forever. On a bus-powered dongle that is harmless; on a battery board the same circuit would be the largest consumer in sleep. The REF input current of the INA181 decides how high the divider can go.
 
-**How to check.** Chains of resistors from a rail to ground (`NET-5`, `NET-2`) with no switch in the chain; compute the current from the values (`IMP-6`) and report it, sorted, against a project budget.
+**How to check.** Chains of resistors from a rail to ground (`NET-5`, `NET-2`) with no switch in the chain; compute the current from the values (`IMP-6`) and report it, sorted, against a project budget. The budget is `max_current` when the project file sets it. Otherwise it follows the supply that `[intent]` states: 10 µA with `leakage = "very_low"`, and 1 mA for a board that no battery or solar cell supplies. A divider between the default and that 1 mA is toned down and still listed.
 
 **Fix.** Raise the values to what the load allows (with a capacitor at the tap if the load is dynamic), use a reference or buffer, or switch the divider (`LEAK-7`).
 
@@ -34,6 +34,16 @@ Set them in the project file under `[checks."LEAK-1"]`, or for one run with `--s
 |---|---|---|
 | `LEAK-1.max_current` | 0.0001 A | the current an always-on divider may draw from its rail (the project's budget) |
 | `LEAK-1.max_chain` | 3 | the most resistors in series followed from a rail to a ground |
+
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `leakage`, else `power` | `max_current` with `very_low`: 0.00001 A; power from `mains`, `usb` or `external` only: 0.001 A, and what lies between that and the default is one severity lower | how much a board may lose at rest depends on what supplies it |
+
+Why this hides no damage: nothing on the board is stressed: the energy is what is lost.
 
 ## Test schematics
 

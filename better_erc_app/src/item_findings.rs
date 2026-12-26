@@ -211,6 +211,7 @@ mod tests {
             title: String::new(),
             severity,
             own_severity: None,
+            toned_down: None,
             cause: None,
             confidence: Confidence::Certain,
             message: format!("{net} is wrong"),

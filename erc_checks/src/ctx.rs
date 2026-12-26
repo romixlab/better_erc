@@ -104,6 +104,9 @@ pub struct Config {
     /// linked boards. A key stands for those below it too.
     #[serde(skip)]
     pub origins: BTreeMap<String, Stated>,
+    /// The intent of each linked board, by its name, in the settings of the boards joined into one (CFG-15)
+    #[serde(skip)]
+    pub linked_intents: BTreeMap<String, crate::board_facts::LinkedIntent>,
 }
 
 /// Where a project file states something
@@ -656,7 +659,7 @@ fn shared(name: &str) -> bool {
 }
 
 /// The key of a threshold in [`Config::params`]
-fn param_key(meta: &CheckMeta, name: &str) -> String {
+pub(crate) fn param_key(meta: &CheckMeta, name: &str) -> String {
     if shared(name) {
         name.to_string()
     } else {
@@ -694,6 +697,7 @@ pub struct Ctx<'a> {
     drawing: OnceLock<Drawing>,
     scenes: OnceLock<Vec<Scene<'a>>>,
     arranged: OnceLock<Vec<crate::draw::arrange::SheetPlan>>,
+    host_connectors: OnceLock<BTreeSet<PartId>>,
     /// What checks noted about the run, apart from findings; checks run in parallel, so behind a lock
     check_notes: Mutex<Vec<String>>,
 }
@@ -733,6 +737,7 @@ impl<'a> Ctx<'a> {
             drawing: OnceLock::new(),
             scenes: OnceLock::new(),
             arranged: OnceLock::new(),
+            host_connectors: OnceLock::new(),
             check_notes: Mutex::new(Vec::new()),
         }
     }
@@ -1172,6 +1177,13 @@ impl<'a> Ctx<'a> {
     /// Starts a finding of the check `meta` on this board
     pub fn finding(&self, meta: &'static CheckMeta) -> FindingBuilder<'_, 'a> {
         FindingBuilder::new(self, meta)
+    }
+
+    /// The connectors to the host board that the project states and that no linked board stands for (CFG-15); none
+    /// without `host_board = true`
+    pub(crate) fn host_connectors(&self) -> &BTreeSet<PartId> {
+        self.host_connectors
+            .get_or_init(|| crate::board_facts::host_connectors(self))
     }
 
     /// Notes of the analyses built during the run (what they could not place), then what checks noted

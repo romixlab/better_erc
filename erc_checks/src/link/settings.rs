@@ -7,6 +7,7 @@
 //! these have there. [`Config::origins`] keeps which file a fact came from.
 
 use super::LinkedDef;
+use crate::board_facts::LinkedIntent;
 use crate::ctx::{Config, Stated};
 use crate::engine::RunOptions;
 use crate::internals::PartSettings;
@@ -231,8 +232,14 @@ impl<'d> Settings<'d> {
             if def_of(host, self.design, id).is_none() {
                 continue;
             }
-            let prefix = format!("{}/", self.design.board(id).name);
+            let name = &self.design.board(id).name;
+            let prefix = format!("{name}/");
             let of = &own.config;
+            let intent = LinkedIntent {
+                intent: of.intent.clone(),
+                file: of.file.clone(),
+            };
+            config.linked_intents.insert(name.clone(), intent);
             let of_parts = of.parts.iter().filter(|(k, _)| k.starts_with(&prefix));
             config
                 .parts

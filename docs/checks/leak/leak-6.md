@@ -29,6 +29,8 @@ sleep = "low"
 
 The check takes each resistor that pulls such a net to the opposite level and computes the current that it carries. A current above `max_current`, 50 µA by default, is reported. A net without `sleep` is not judged, and the check does not run on a project that states none. A pull-up inside a part, such as the one that the firmware turns on in an MCU, is not known to the check.
 
+The budget is `max_current` when the project file sets it. Otherwise it follows the supply that `[intent]` states: 5 µA with `leakage = "very_low"`, and 500 µA for a board that no battery or solar cell supplies.
+
 **Fix.** Raise the value, pull the other way, or change the firmware so the line rests at the pull's level.
 
 **References.** AN4899 §5.1.3 "GPIO current consumption", §7.4 "Configure GPIO when entering low-power modes".
@@ -42,6 +44,16 @@ Set them in the project file under `[checks."LEAK-6"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `LEAK-6.max_current` | 0.00005 A | the current one pull resistor may carry while the product sleeps |
+
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `leakage`, else `power` | `max_current` with `very_low`: 0.000005 A; power from `mains`, `usb` or `external` only: 0.0005 A, and what lies between that and the default is one severity lower | how much a board may lose at rest depends on what supplies it |
+
+Why this hides no damage: nothing on the board is stressed: the energy is what is lost.
 
 ## Test schematics
 

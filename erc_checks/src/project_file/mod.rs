@@ -88,6 +88,7 @@ mod measure;
 pub mod nets;
 pub mod part_files;
 pub mod rgmii;
+pub mod stated_facts;
 pub mod states;
 pub mod waiver;
 

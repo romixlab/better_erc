@@ -3,7 +3,7 @@
 use super::{Named, Selected, Selection};
 use crate::workspace::{ItemRef, ProjectName};
 use erc_checks::report::alike::{self, Statement};
-use erc_checks::{BaselineState, Confidence, Finding, FindingRef, Severity, SubjectRef};
+use erc_checks::{BaselineState, Confidence, Finding, FindingRef, Severity, SubjectRef, TonedDown};
 use erc_model::{Subject, natural_cmp};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -74,6 +74,8 @@ pub struct FindingRow {
     pub severity: Severity,
     /// What its own check gave it, where something folded under it raised [`FindingRow::severity`]
     pub own_severity: Option<Severity>,
+    /// The facts about the board that made it less severe (CFG-15)
+    pub toned_down: Option<TonedDown>,
     /// The finding that names its cause ([`erc_checks::cause`]): a list that has both shows it under that one, and
     /// counts leave it out
     pub cause: Option<FindingRef>,
@@ -300,6 +302,7 @@ impl Selected {
             title: title.to_owned(),
             severity: f.severity,
             own_severity: f.own_severity,
+            toned_down: f.toned_down.clone(),
             cause: f.folded_into.clone(),
             confidence: f.confidence,
             message: f.message.clone(),

@@ -15,6 +15,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 - `own_supply` in a connector's project file table states a passive part or a device with its own supply; BKF-9 reads it (BKF-9).
 - "Open large" shows the circuit of a chip in a tile of its own that follows the selection and the state (VIEW-64).
+- `[intent]` states the board's stage, host board, power, leakage and mounting; checks tone findings down by them (CFG-15).
+- Reports and the app count the findings each fact lowers, and note facts that the design contradicts (CFG-15).
+- The leakage checks take their budget from `leakage` and `power`; `BOM-3` reports parts mounted another way than stated (CFG-15).
+- The page of each check says which facts about the board it follows, and why (CFG-15).
+- The tab menu of a project opens a dialog for the facts about the board (CFG-15).
 
 ### Changed
 

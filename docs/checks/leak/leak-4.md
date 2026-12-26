@@ -18,7 +18,7 @@
 
 **Example.** A lid interlock (NC reed switch, closed while the lid is shut) to GND with a 10 kΩ pull-up to 3.3 V: 330 µA for as long as the lid is closed, about 8 mAh a day, in a product meant to sleep for a year on a 2000 mAh cell (it lasts eight months instead).
 
-**How to check.** For each contact that is closed at rest, find the rail or ground at each side, directly or through a pull, and divide the voltage between them by the resistors in series. The check reports more than `max_current`: 100 µA, a chosen value for a battery product; set the current the project can spare. A changeover switch is judged on its `NC` throw. A part with one contact is normally closed when its value, description or keywords say `normally closed`, `push-to-open` (KiCad's `SW_Push_Open`), `opener`, `break contact` or `NC` as a word. A switch that says nothing is taken as normally open and is not reported, and so is a pull that a transistor switches.
+**How to check.** For each contact that is closed at rest, find the rail or ground at each side, directly or through a pull, and divide the voltage between them by the resistors in series. The check reports more than `max_current`: 100 µA, a chosen value for a battery product; set the current the project can spare. Without it, the budget follows the supply that `[intent]` states: 10 µA with `leakage = "very_low"`, and 1 mA for a board that no battery or solar cell supplies. A changeover switch is judged on its `NC` throw. A part with one contact is normally closed when its value, description or keywords say `normally closed`, `push-to-open` (KiCad's `SW_Push_Open`), `opener`, `break contact` or `NC` as a word. A switch that says nothing is taken as normally open and is not reported, and so is a pull that a transistor switches.
 
 **Fix.** Use the normally open contact and invert the logic, raise the pull-up to the 1 MΩ class, or switch the pull-up on only to read the contact.
 
@@ -33,6 +33,16 @@ Set them in the project file under `[checks."LEAK-4"]`, or for one run with `--s
 | Setting | Default | Meaning |
 |---|---|---|
 | `LEAK-4.max_current` | 0.0001 A | the current a closed contact may draw at rest (the project's budget) |
+
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `leakage`, else `power` | `max_current` with `very_low`: 0.00001 A; power from `mains`, `usb` or `external` only: 0.001 A, and what lies between that and the default is one severity lower | how much a board may lose at rest depends on what supplies it |
+
+Why this hides no damage: nothing on the board is stressed: the energy is what is lost.
 
 ## Test schematics
 

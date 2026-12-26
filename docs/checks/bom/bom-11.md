@@ -26,6 +26,16 @@
 
 <!-- berc:generated (written by `just book`) -->
 
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `stage = "study"` | one severity lower | a few boards are made, so the count of different parts costs little |
+
+Why this hides no damage: each of the values is right where it is.
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-11` reports on it.

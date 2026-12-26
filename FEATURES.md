@@ -836,9 +836,10 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [CFG-9 Parts snapshot](features/cfg/CFG-9-parts-snapshot.md): Parts snapshot `parts.lock.toml`: the part facts and footprint reviews the checks use, written by `berc parts refresh` from a part source.
 - ✅ [CFG-10 Position units](features/cfg/CFG-10-position-units.md): Units of positions in messages: mm, mil or in.
 - ✅ [CFG-11 Part internals](features/cfg/CFG-11-part-internals.md): Part internals: pin roles of connectors and modules from the `Internals` field, built-ins, `[parts.REF]` and pinouts of your own ([docs/part-internals.md](docs/part-internals.md)).
-- ✅ [CFG-12 Project file writer](features/cfg/CFG-12-project-file-writer.md): One writer of the project file that keeps comments, order and formatting: waivers, net voltages, power states, links.
+- ✅ [CFG-12 Project file writer](features/cfg/CFG-12-project-file-writer.md): One writer of the project file that keeps comments, order and formatting: waivers, net voltages, power states, links, facts about the board.
 - ✅ [CFG-13 Pin functions](features/cfg/CFG-13-pin-functions.md): Pin functions: `[parts.REF.functions]` and `[functions."PART NUMBER"]` state what a pin does, over its name and the part data ([docs/project-file.md](docs/project-file.md#say-what-a-pin-does)).
 - ✅ [CFG-14 Settings and findings of linked boards](features/cfg/CFG-14-linked-board-findings.md): A linked board brings its own project file, waivers and parts snapshot; what it has by itself is counted, not listed ([docs/part-internals.md](docs/part-internals.md#findings-a-linked-board-has-by-itself)).
+- ✅ [CFG-15 Facts about the board](features/cfg/CFG-15-board-facts.md): Stage, host board, power, leakage and mounting in [intent]: checks tone down or tighten by them, counted in every report.
 
 ## Reports and calculators (`RPT`)
 

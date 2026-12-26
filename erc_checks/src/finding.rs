@@ -1,5 +1,6 @@
 //! [`Finding`]: one type for what every check reports, and [`NotRun`] for a check that could not run.
 
+use crate::board_facts::{self, Fact, TonedDown};
 use crate::ctx::Ctx;
 use crate::meta::{CheckMeta, Severity};
 use crate::project_file::waiver::FindingWaiver;
@@ -129,6 +130,9 @@ pub struct Finding {
     /// [`Finding::severity`] ([`crate::cause`])
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub own_severity: Option<Severity>,
+    /// The facts about the board that make it less severe than its check rates it (CFG-15)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub toned_down: Option<TonedDown>,
     /// The finding that names the cause of this one, and that a report shows in its place ([`crate::cause`])
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub folded_into: Option<FindingRef>,
@@ -282,6 +286,7 @@ pub struct FindingBuilder<'c, 'a> {
     /// What [`Finding::covers`] names
     covers: Vec<Vec<Subject>>,
     states: Vec<String>,
+    follows: Vec<Fact>,
 }
 
 impl<'c, 'a> FindingBuilder<'c, 'a> {
@@ -303,6 +308,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             keys: Vec::new(),
             covers: Vec::new(),
             states: Vec::new(),
+            follows: Vec::new(),
         }
     }
 
@@ -492,6 +498,15 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
         self
     }
 
+    /// Whether it is one of the findings that the check's rule for `fact` means (CFG-15), where the rule means only
+    /// some of them: with `is_meant` and the fact stated for the board, it is toned down
+    pub(crate) fn follows(mut self, fact: Fact, is_meant: bool) -> Self {
+        if is_meant {
+            self.follows.push(fact);
+        }
+        self
+    }
+
     /// A candidate for a human or an LLM to judge, not a rule's verdict
     pub fn candidate(mut self) -> Self {
         self.candidate = true;
@@ -569,9 +584,12 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
                 fact.source = config.source(key);
             }
         }
+        let severity = self.cx.severity_or(self.meta, self.severity);
+        let (severity, toned_down) =
+            board_facts::rate(self.cx, self.meta, severity, &subjects, &self.follows);
         Finding {
             check: self.meta.id.to_string(),
-            severity: self.cx.severity_or(self.meta, self.severity),
+            severity,
             confidence: if self.candidate {
                 Confidence::Candidate
             } else if self.estimate
@@ -611,6 +629,7 @@ impl<'c, 'a> FindingBuilder<'c, 'a> {
             waiver: None,
             short_id: String::new(),
             own_severity: None,
+            toned_down,
             folded_into: None,
             linked_own: false,
             identity: crate::link::Identity::default(),

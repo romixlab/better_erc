@@ -1,5 +1,6 @@
 //! `LEAK-4` Divider or pull through a normally closed switch
 
+use crate::board_facts::{Budget, Damage, Fact, FactRules, Follows};
 use crate::io::net_pulls;
 use crate::meta::*;
 use crate::text::designators;
@@ -32,6 +33,18 @@ static META: CheckMeta = CheckMeta {
         doc: "the current a closed contact may draw at rest (the project's budget)",
         choices: &[],
     }],
+};
+
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("nothing on the board is stressed: the energy is what is lost"),
+    follows: &[Follows::budget(
+        Budget {
+            param: "max_current",
+            very_low: 10e-6,
+            unlimited: Some(1e-3),
+        },
+        "how much a board may lose at rest depends on what supplies it",
+    )],
 };
 
 /// How symbols and descriptions write a normally closed contact, lower case (`SW_Push_Open`, `SW_Reed_Opener`)
@@ -185,11 +198,14 @@ impl Check for Leak4 {
         &META
     }
 
+    fn fact_rules(&self) -> FactRules {
+        FACTS
+    }
+
     /// The contacts of fitted switches that are closed at rest, by their pin names or their symbol, with a rail or
     /// ground on or behind a pull at each side, drawing more than `max_current`
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        let max_current = cx.param(&META, "max_current");
         let mut out = Vec::new();
         for contact in &cx.conduction().edges {
             if contact.element != Element::Switch || !cx.classes().get(contact.part).is_switch() {
@@ -202,7 +218,8 @@ impl Check for Leak4 {
                 continue;
             };
             let amps = path.volts / path.ohms;
-            if amps <= max_current {
+            let allowed = cx.budget(&META, "max_current", contact.part);
+            if amps <= allowed.reported {
                 continue;
             }
             let switch = &b.part(contact.part).designator;
@@ -229,9 +246,10 @@ impl Check for Leak4 {
                 )
                 .fact(
                     "max_current",
-                    format_si(max_current, Unit::Ampere),
-                    cx.param_source(&META, "max_current"),
+                    format_si(allowed.value, Unit::Ampere),
+                    allowed.source,
                 )
+                .follows(Fact::Supply, amps <= allowed.value)
                 .input("volts", path.volts)
                 .input("ohms", path.ohms)
                 .fix("the normally open contact with the logic inverted, a larger resistor, or a pull-up that is switched on only to read the contact");
