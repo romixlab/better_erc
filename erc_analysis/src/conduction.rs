@@ -292,9 +292,9 @@ impl Conduction {
         if !self.inner.parts.contains(&edge.part) {
             return None;
         }
-        let mut own = self.inner.edges.iter();
-        let (i, inner) = own.find(|(i, _)| self.edges[**i] == *edge)?;
-        Some((*i, inner))
+        let at_net = self.at.get(&edge.a)?.iter();
+        let mut own = at_net.filter_map(|i| Some((*i, self.inner.edges.get(i)?)));
+        own.find(|(i, _)| self.edges[*i] == *edge)
     }
 
     /// The edge that joins two pins of a part by its circuit, or an element that may
