@@ -117,6 +117,15 @@ struct Far {
     nets: Vec<NetId>,
 }
 
+/// Whether a part that clamps a line has its place beside the connector: not a zener diode, and not a chip that has
+/// clamps in its circuit beside what it does
+fn is_judged(cx: &Ctx, part: PartId) -> bool {
+    match cx.classes().get(part) {
+        PartClass::Diode { kind } => kind != Some(DiodeKind::Zener),
+        _ => !cx.conduction().inner.parts.contains(&part),
+    }
+}
+
 /// For each line of the connector, the nearest TVS diode on it on this sheet, when that one stands farther than `max`;
 /// a diode with another connector of its line nearer to it is that connector's
 fn far_protection(
@@ -139,12 +148,7 @@ fn far_protection(
         let clamps: BTreeSet<PartId> = clamps_on(cx, net)
             .into_iter()
             .map(|c| c.part)
-            .filter(|p| {
-                cx.classes().get(*p)
-                    != PartClass::Diode {
-                        kind: Some(DiodeKind::Zener),
-                    }
-            })
+            .filter(|p| is_judged(cx, *p))
             .collect();
         let near = parts
             .iter()
@@ -277,6 +281,33 @@ mod tests {
             fingerprints(&super::Draw14, "draw-14_two_connectors"),
             ["DRAW-14:item J3 body|part J3|sheet /"]
         );
+    }
+
+    #[test]
+    fn a_chip_with_clamps_in_its_circuit_is_no_tvs() {
+        // Every diode of the schematic as a port protector with a clamp from GND to D1
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../test_schematics/sources/draw-14_connector_inside.kicad_sch"
+        );
+        let mut text = std::fs::read_to_string(path).unwrap();
+        for (diode, chip) in [
+            ("\"Reference\" \"D", "\"Reference\" \"U"),
+            ("(reference \"D", "(reference \"U"),
+            ("Diode:SMAJ5.0A", "Power:TPD6S300A"),
+            ("SMAJ5.0A", "TPD6S300A"),
+            (
+                "unidirectional Transient Voltage Suppressor",
+                "port protector",
+            ),
+            ("(name \"K\"", "(name \"D1\""),
+            ("(name \"A\"", "(name \"GND\""),
+        ] {
+            assert!(text.contains(diode), "{diode}");
+            text = text.replace(diode, chip);
+        }
+        let found = crate::testing::fingerprints_of(&super::Draw14, &text);
+        assert_eq!(found, ["DRAW-14:item J1 body|part J1|sheet /"]);
     }
 
     #[test]
