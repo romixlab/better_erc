@@ -1,7 +1,7 @@
 //! `USB-20` STM32 UCPD dead-battery pins wired against the port role
 
-use super::{PortRole, cc_contact, cc_path, connected, port_role, vbus_nets};
-use crate::conn::circuit_protect::dead_battery_rd;
+use super::{PortRole, cc_contact, cc_path, cc_path_unpowered, connected, port_role, vbus_nets};
+use crate::conn::circuit_protect::{DeadBatteryRd, dead_battery_rd};
 use crate::meta::*;
 use crate::mux::pin_names;
 use crate::text::pin_list;
@@ -27,8 +27,6 @@ static META: CheckMeta = CheckMeta {
         Need::Values,
         Need::Rails,
         Need::Conduction,
-        Need::PowerStates,
-        Need::PartDb,
     ],
     overlaps: &[],
     params: &[],
@@ -151,24 +149,24 @@ fn strap(cx: &Ctx, dbcc: PinId, own: &BTreeSet<NetId>, other: &BTreeSet<NetId>) 
     }
 }
 
-/// Whether a port protector on the CC line `path` shows Rd to the port while the board is unpowered
-fn shows_rd(cx: &Ctx, path: &BTreeSet<NetId>) -> bool {
+/// The Rd that a port protector on the CC line `path` shows to the port while the board is unpowered, or may show;
+/// `None` for a line without one. Only what is joined to the contact then counts, not the far side of an open switch.
+fn shown_rd(cx: &Ctx, path: &BTreeSet<NetId>) -> Option<(PinId, DeadBatteryRd)> {
     let b = cx.board();
-    path.iter()
-        .flat_map(|net| net_pins(b, *net))
-        .map(|pin| b.pin(pin))
-        .filter(|pin| cx.fitted(pin.part))
-        .any(|pin| {
-            // A part whose circuit is known shows Rd where that joins the line to ground without a supply
-            if let Some(rd) = pin.net.and_then(|net| dead_battery_rd(cx, pin.part, net)) {
-                return rd == Conducts::Yes;
-            }
-            cx.part_data().get(pin.part).is_some_and(|entry| {
-                entry.data.pins.iter().any(|data| {
-                    data.dead_battery_rd == Some(true) && data.names.contains(&pin.name)
-                })
-            })
-        })
+    let (_, contact) = cc_contact(cx, path)?;
+    let line = cc_path_unpowered(cx, b.pin(contact).net?);
+    let mut unsure = None;
+    for pin in line.iter().flat_map(|net| net_pins(b, *net)) {
+        if !cx.fitted(b.pin(pin).part) {
+            continue;
+        }
+        match dead_battery_rd(cx, pin) {
+            Some(rd) if rd.conducts == Conducts::Yes => return Some((pin, rd)),
+            Some(rd) if rd.conducts != Conducts::No => unsure = unsure.or(Some((pin, rd))),
+            _ => {}
+        }
+    }
+    unsure
 }
 
 /// What a line of a UCPD wants of its DBCC pin, when the port's role says
@@ -187,6 +185,8 @@ struct Line {
     cc: PinId,
     dbcc: PinId,
     strap: Strap,
+    /// A pin of a port protector that may show Rd in place of the microcontroller, where that is not known
+    may_show: Option<(PinId, DeadBatteryRd)>,
 }
 
 /// The fix for a role
@@ -227,13 +227,18 @@ impl Check for Usb20 {
                 .filter_map(|i| {
                     let cc = ucpd.cc[i].filter(|_| cc_contact(cx, &paths[i]).is_some())?;
                     let dbcc = ucpd.dbcc[i]?;
-                    if shows_rd(cx, &paths[i]) {
+                    let shown = shown_rd(cx, &paths[i]);
+                    if shown
+                        .as_ref()
+                        .is_some_and(|(_, rd)| rd.conducts == Conducts::Yes)
+                    {
                         return None;
                     }
                     Some(Line {
                         cc,
                         dbcc,
                         strap: strap(cx, dbcc, &paths[i], &paths[1 - i]),
+                        may_show: shown,
                     })
                 })
                 .collect();
@@ -250,6 +255,17 @@ impl Check for Usb20 {
                     .related_nets(vbus_nets(cx, connector));
                 if let Some(net) = connected(cx, line.dbcc).filter(|n| !cx.power().is_ground(*n)) {
                     f = f.net(net);
+                }
+                // The line may have its Rd all the same, so the finding is no certain fault
+                if line.strap != Strap::Tied
+                    && let Some((pin, rd)) = &line.may_show
+                    && let Conducts::NotKnown(why) = &rd.conducts
+                {
+                    f = f.severity(Severity::Warning).related_pins([*pin]).fact(
+                        format!("{} Rd without a supply", b.pin_name(*pin)),
+                        format!("not known: {}", why.text(b)),
+                        rd.source.clone(),
+                    );
                 }
                 f
             };
@@ -352,8 +368,9 @@ mod tests {
         );
     }
 
-    /// A sink behind a TPD6S300A, whose RPD_G1 is on `rpd`, with DBCC1 of the microcontroller strapped low
-    fn behind_a_protector(rpd: &str) -> Vec<String> {
+    /// A sink behind a TPD6S300A, whose RPD_G1 is on `rpd`, with DBCC1 of the microcontroller strapped low; R1 joins
+    /// /RPD to the contact over 1 kΩ
+    fn behind_a_protector(rpd: &str) -> Vec<(String, Severity)> {
         const P: &str = "passive";
         let design = crate::testing::netlist(&[
             (
@@ -400,19 +417,30 @@ mod tests {
                     ("PA9-DBC/UCPD1_DBCC1", "bidirectional", "GND"),
                 ],
             ),
+            (
+                "R1",
+                "Device:R",
+                "1k",
+                &[("1", P, "/RPD"), ("2", P, "/C_CC1")],
+            ),
         ]);
         let report = crate::run_with(&[&super::Usb20], &design, &crate::RunOptions::default());
         let found = report.unwrap().findings;
         found
             .iter()
-            .map(|f| f.fingerprint_names().to_owned())
+            .map(|f| (f.fingerprint_names().to_owned(), f.severity))
             .collect()
     }
 
     #[test]
     fn a_protector_shows_rd_only_as_its_circuit_joins_it() {
         // Its Rd is there without a supply while RPD_G1 is joined to the line
-        assert_eq!(behind_a_protector("/C_CC1"), Vec::<String>::new());
-        assert_eq!(behind_a_protector("GND"), ["USB-20:part U3|pin U3.4"]);
+        assert!(behind_a_protector("/C_CC1").is_empty());
+        let names = "USB-20:part U3|pin U3.4".to_owned();
+        let found = behind_a_protector("GND");
+        assert_eq!(found, [(names.clone(), Severity::Error)]);
+        // Over 1 kΩ it is not known whether the two pins count as joined
+        let found = behind_a_protector("/RPD");
+        assert_eq!(found, [(names, Severity::Warning)]);
     }
 }

@@ -1,5 +1,6 @@
 //! `CONN-1` No protection on a line to a connector
 
+use super::circuit_protect::protectors;
 use super::protect::{bus_of, guarded, joined, net_names};
 use super::{connectors, contacts};
 use crate::meta::*;
@@ -197,6 +198,15 @@ fn finding(cx: &Ctx, connector: PartId, lines: &[Bare]) -> Finding {
         ));
     for line in lines {
         f = f.input(b.pin_name(line.contact), &b.net(line.net).name);
+        // One the wrong way round is on the line and does nothing for it
+        let turned = protectors(cx, line.net).into_iter();
+        for protector in turned.filter(|p| p.faces_away()) {
+            f = f.related_parts([protector.part]).fact(
+                format!("side that {} protects", b.part(protector.part).designator),
+                format!("{}, not {}", b.net(protector.far).name, b.net(line.net).name),
+                protector.inner.source(),
+            );
+        }
     }
     f.fix(format!(
         "a TVS or ESD array on each line at the connector, with a low enough capacitance for the signal. If \
@@ -249,6 +259,64 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    /// A line of J1 through a TPD6S300A to a microcontroller, and one straight to it, with these nets on the protector
+    fn behind_a_protector(pins: [(&str, &str); 3]) -> Vec<String> {
+        const P: &str = "passive";
+        const IO: &str = "bidirectional";
+        let [a, b, c] = pins.map(|(name, net)| (name, IO, net));
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector:USB_C_Receptacle_USB2.0_16P",
+                "USB_C_Receptacle",
+                &[
+                    ("GND", P, "GND"),
+                    ("VBUS", P, "+5V"),
+                    ("CC1", IO, "/C_CC1"),
+                    ("D+", IO, "/USB_P"),
+                ],
+            ),
+            (
+                "U2",
+                "Power_Protection:TPD6S300A",
+                "TPD6S300A",
+                &[
+                    a,
+                    b,
+                    c,
+                    ("VPWR", "power_in", "+3V3"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+            (
+                "U3",
+                "MCU:MCU",
+                "STM32G0B1",
+                &[
+                    ("VDD", "power_in", "+3V3"),
+                    ("VSS", "power_in", "GND"),
+                    ("PA8", IO, "/CC1"),
+                    ("PA12", IO, "/USB_P"),
+                ],
+            ),
+        ]);
+        let report = crate::run_with(&[&super::Conn1], &design, &crate::RunOptions::default());
+        let found = report.unwrap().findings;
+        let lines = found.iter().filter_map(|f| f.message.split_once(" go"));
+        lines.map(|(nets, _)| nets.to_owned()).collect()
+    }
+
+    #[test]
+    fn a_chip_protects_the_side_and_the_lines_of_its_circuit() {
+        // The switch watches C_CC1, and D1 has a clamp
+        let right = [("C_CC1", "/C_CC1"), ("CC1", "/CC1"), ("D1", "/USB_P")];
+        assert_eq!(behind_a_protector(right), Vec::<String>::new());
+        let turned = [("C_CC1", "/CC1"), ("CC1", "/C_CC1"), ("D1", "/USB_P")];
+        assert_eq!(behind_a_protector(turned), ["/C_CC1"]);
+        let no_clamp = [("C_CC1", "/C_CC1"), ("CC1", "/CC1"), ("D1", "/OTHER")];
+        assert_eq!(behind_a_protector(no_clamp), ["/USB_P"]);
     }
 
     #[test]

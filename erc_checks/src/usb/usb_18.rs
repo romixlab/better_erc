@@ -3,7 +3,8 @@
 use super::usb_vbus_ports::{PD_VBUS_MAX, PortVbus, VBUS_MAX, cc_controllers, port_vbus};
 use super::{cc_path, connected, type_c, vbus_nets};
 use crate::component::SAME_REL;
-use crate::conn::protect::{NO_OHMS, Stated, clamps_on, joined, named, net_names, stays_off};
+use crate::conn::circuit_protect::{Threshold, protectors, volts_shown};
+use crate::conn::protect::{NO_OHMS, Stated, clamps_on, joined, named, net_names, stays_off_at};
 use crate::meta::*;
 use crate::rate::rate_11_supply::part_number;
 use crate::text::{designators, pin_list};
@@ -11,7 +12,7 @@ use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
 use erc_analysis::connector::{TypeCPin, is_plug, type_c_pins};
 use erc_analysis::value::format_si;
-use erc_model::{NetId, PartId, PinId, Unit};
+use erc_model::{NetId, PartId, PinId, Provenance, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Usb18;
@@ -103,7 +104,7 @@ fn low_clamps<'a>(cx: &Ctx<'a>, connector: PartId, vbus: &PortVbus) -> BTreeMap<
                 .into_keys()
                 .flat_map(|n| clamps_on(cx, n))
             {
-                let Some(floor) = stays_off(cx, clamp.part).filter(|_| !clamp.reversed) else {
+                let Some(floor) = stays_off_at(cx, &clamp).filter(|_| !clamp.reversed) else {
                     continue;
                 };
                 let seen: BTreeSet<Seen> = [(Seen::Vconn, vconn), (Seen::VbusShort, short)]
@@ -184,6 +185,88 @@ fn low_finding(cx: &Ctx, connector: PartId, vbus: &PortVbus, low: &Low) -> Findi
     ))
     .fix("protection with a standoff voltage above the highest VBUS on CC and SBU, or a Type-C port protector")
     .build()
+}
+
+/// A port protector that may cut VCONN off, with the contacts it stands behind
+struct Cuts {
+    /// It is surely closed only below this
+    lowest: f64,
+    threshold: Threshold,
+    source: Provenance,
+    contacts: BTreeSet<PinId>,
+}
+
+/// The protectors on the CC lines that carry VCONN whose circuit may open below the highest VCONN, by part
+fn cuts_vconn(cx: &Ctx, connector: PartId) -> BTreeMap<PartId, Cuts> {
+    let vconn = cx.param(&META, "vconn_max");
+    let mut out: BTreeMap<PartId, Cuts> = BTreeMap::new();
+    for role in [TypeCPin::Cc1, TypeCPin::Cc2] {
+        for contact in type_c_pins(cx.board(), connector, role) {
+            let Some(net) = connected(cx, contact).filter(|n| !cx.power().is_power_net(*n)) else {
+                continue;
+            };
+            if !carries_vconn(cx, connector, role, net) {
+                continue;
+            }
+            let line = cc_path(cx, net);
+            for protector in line.iter().flat_map(|n| protectors(cx, *n)) {
+                let threshold = protector.threshold(cx);
+                let Some((lowest, threshold)) = threshold.and_then(|t| Some((t.lowest?, t))) else {
+                    continue;
+                };
+                if lowest >= vconn * (1.0 - SAME_REL) {
+                    continue;
+                }
+                let cuts = out.entry(protector.part).or_insert_with(|| Cuts {
+                    lowest,
+                    threshold: threshold.clone(),
+                    source: protector.inner.source(),
+                    contacts: BTreeSet::new(),
+                });
+                if lowest < cuts.lowest {
+                    cuts.lowest = lowest;
+                    cuts.threshold = threshold;
+                    cuts.source = protector.inner.source();
+                }
+                cuts.contacts.insert(contact);
+            }
+        }
+    }
+    out
+}
+
+fn cuts_finding(cx: &Ctx, connector: PartId, part: PartId, cuts: &Cuts) -> Finding {
+    let b = cx.board();
+    let volts = |v: f64| format_si(v, Unit::Volt);
+    let vconn = cx.param(&META, "vconn_max");
+    let contacts: Vec<PinId> = cuts.contacts.iter().copied().collect();
+    let name = &b.part(part).designator;
+    cx.finding(&META)
+        .part(connector)
+        .part(part)
+        .related_pins(contacts.iter().copied())
+        .message(format!(
+            "Type-C {}: {name} on {} may open from {} on, but VCONN goes up to {}: it cuts off the supply of an active \
+             cable",
+            b.part(connector).designator,
+            pin_list(cx, &contacts),
+            volts(cuts.lowest),
+            volts(vconn),
+        ))
+        .fact(
+            format!("lowest voltage at which {name} opens"),
+            volts_shown(cuts.lowest, &cuts.threshold.doc),
+            cuts.source.clone(),
+        )
+        .fact(
+            "highest VCONN",
+            volts(vconn),
+            cx.param_source(&META, "vconn_max"),
+        )
+        .input("opens", cuts.lowest)
+        .input("vconn", vconn)
+        .fix("a line of the port protector that is made for CC and stays closed up to the highest VCONN")
+        .build()
 }
 
 /// What loads one CC line
@@ -285,8 +368,9 @@ impl Check for Usb18 {
     }
 
     /// The protection on the CC and SBU contacts of each Type-C connector: a TVS or zener right on a contact that
-    /// conducts below VCONN or below the highest VBUS, one finding per connector and part number, and the capacitance
-    /// to ground of the CC lines, one finding per connector
+    /// conducts below VCONN or below the highest VBUS, one finding per connector and part number, a port protector whose
+    /// circuit opens below VCONN on a line that carries it, one per connector and part, and the capacitance to ground of
+    /// the CC lines, one finding per connector
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut out = Vec::new();
         for connector in type_c(cx, false).into_iter().chain(type_c(cx, true)) {
@@ -295,6 +379,11 @@ impl Check for Usb18 {
                 low_clamps(cx, connector, &vbus)
                     .values()
                     .map(|low| low_finding(cx, connector, &vbus, low)),
+            );
+            out.extend(
+                cuts_vconn(cx, connector)
+                    .iter()
+                    .map(|(part, cuts)| cuts_finding(cx, connector, *part, cuts)),
             );
             out.extend(capacitance(cx, connector));
         }
@@ -321,5 +410,85 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    /// A port whose CC1 goes through a TPD6S300A, with these pins on its two sides, to a controller that feeds VCONN;
+    /// D1 of the protector is on `clamped`
+    fn behind_a_protector(vbus: &str, sides: [&str; 2], clamped: &str) -> Vec<String> {
+        const P: &str = "passive";
+        const IO: &str = "bidirectional";
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector:USB_C_Receptacle_USB2.0_16P",
+                "USB_C_Receptacle",
+                &[
+                    ("GND", P, "GND"),
+                    ("VBUS", P, vbus),
+                    ("CC1", IO, "/C_CC1"),
+                ],
+            ),
+            (
+                "U1",
+                "Interface:PORT_CONTROLLER",
+                "PORT_CONTROLLER",
+                &[
+                    ("CC1", IO, "/CC1"),
+                    ("VCONN", "power_in", "+5V"),
+                    ("VDD", "power_in", "+3V3"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+            (
+                "U2",
+                "Power_Protection:TPD6S300A",
+                "TPD6S300A",
+                &[
+                    (sides[0], IO, "/C_CC1"),
+                    (sides[1], IO, "/CC1"),
+                    ("D1", IO, clamped),
+                    ("VPWR", "power_in", "+3V3"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+            (
+                "C1",
+                "Device:C",
+                "10u",
+                &[("1", P, "+5V"), ("2", P, "GND")],
+            ),
+        ]);
+        let report = crate::run_with(&[&super::Usb18], &design, &crate::RunOptions::default());
+        let found = report.unwrap().findings;
+        found
+            .iter()
+            .map(|f| format!("{}: {}", f.fingerprint_names(), f.message))
+            .collect()
+    }
+
+    #[test]
+    fn a_protector_that_opens_below_vconn_is_reported() {
+        // C_CC1 opens from 5.75 V on, C_SBU1 from 4.35 V on
+        let right = behind_a_protector("+5V", ["C_CC1", "CC1"], "/OTHER");
+        assert!(right.is_empty(), "{right:?}");
+        let found = behind_a_protector("+5V", ["C_SBU1", "SBU1"], "/OTHER");
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert!(found.starts_with("USB-18:part J1|part U2: "), "{found}");
+        assert!(found.contains("may open from 4.35 V on"), "{found}");
+    }
+
+    #[test]
+    fn the_clamp_of_a_chip_has_the_voltage_of_its_circuit() {
+        // D1 stays off up to 7 V: enough for VCONN, too little beside VBUS at 20 V
+        let low = behind_a_protector("+5V", ["C_CC1", "CC1"], "/C_CC1");
+        assert!(low.is_empty(), "{low:?}");
+        let found = behind_a_protector("+20V", ["C_CC1", "CC1"], "/C_CC1");
+        let [found] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert!(found.starts_with("USB-18:part J1|part U2: "), "{found}");
+        assert!(found.contains("off only up to 7 V"), "{found}");
     }
 }

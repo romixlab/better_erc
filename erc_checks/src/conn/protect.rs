@@ -2,9 +2,11 @@
 //! conducts, the voltage up to which it stays off, the nets it sits on over small series parts, and the lines whose
 //! signal goes below ground.
 
+use super::circuit_protect::{inner_at, protectors};
 use crate::Ctx;
 use crate::rate::rate_11_supply::{database, part_number};
 use crate::usb::behind_protector;
+use erc_analysis::conduction::inner::Kind;
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::graph::{net_pins, part_nets};
 use erc_analysis::interface::{can_line, rs485_sign};
@@ -53,7 +55,7 @@ pub(crate) fn joined(cx: &Ctx, net: NetId, ohms_max: f64) -> BTreeMap<NetId, f64
 pub(crate) struct Clamp {
     pub part: PartId,
     pub line: NetId,
-    /// Its anode is on the line: it conducts from a diode drop up
+    /// Its anode is on the line: it conducts from a diode drop up. A chip's clamp has a known direction too.
     pub reversed: bool,
 }
 
@@ -66,9 +68,15 @@ pub(crate) fn clamps_on(cx: &Ctx, net: NetId) -> Vec<Clamp> {
         .map(|e| Clamp {
             part: e.part,
             line: net,
-            reversed: e.element == Element::Zener && e.a == net,
+            reversed: e.a == net && (e.element == Element::Zener || is_inner_clamp(cx, e)),
         })
         .collect()
+}
+
+/// Whether the clamp is one of a chip's circuit, whose direction is known: its anode is at the edge's `a`
+fn is_inner_clamp(cx: &Ctx, edge: &Edge) -> bool {
+    let inner = cx.conduction().inner_of(edge);
+    inner.is_some_and(|(_, inner)| inner.kind == Kind::Clamp)
 }
 
 /// Every TVS and zener diode of the board from a net that is no ground to a ground, by its part
@@ -204,13 +212,25 @@ fn leads_away(cx: &Ctx, diode: PartId, net: NetId) -> bool {
         .any(|far| cx.power().is_power_net(far) || !clamps_on(cx, far).is_empty())
 }
 
-/// Whether the IC of `pin` protects the line on it: a port protector, or a part whose description says ESD or
-/// overvoltage protection
+/// Whether the IC of `pin` protects the line on it: a port protector, a part with a clamp from the line to ground in its
+/// circuit, or one whose description says ESD or overvoltage protection. A protector whose circuit shows that it watches
+/// its other side protects that one, and nothing from this side.
 fn is_protector(cx: &Ctx, pin: PinId) -> bool {
-    let part = cx.board().pin(pin).part;
+    let p = cx.board().pin(pin);
+    let part = p.part;
+    let is_programmable = cx.classes().get(part).is_programmable();
+    if let Some(net) = p.net.filter(|net| !cx.power().is_power_net(*net)) {
+        if !is_programmable && clamps_on(cx, net).iter().any(|clamp| clamp.part == part) {
+            return true;
+        }
+        let mut own = protectors(cx, net);
+        own.retain(|protector| protector.part == part);
+        if !own.is_empty() {
+            return !own.iter().all(|protector| protector.faces_away());
+        }
+    }
     let words = ["esd", "ovp", "overvoltage", "port protect", "surge"];
-    !behind_protector(cx, pin).is_empty()
-        || (!cx.classes().get(part).is_programmable() && says(cx, part, &words))
+    !behind_protector(cx, pin).is_empty() || (!is_programmable && says(cx, part, &words))
 }
 
 /// Whether a diode conducts from a ground to `net`, so that `net` stays within a diode drop below ground; `except`
@@ -259,6 +279,24 @@ pub(crate) fn stays_off(cx: &Ctx, part: PartId) -> Option<Stated> {
     }
     let zener = entry.data.figures.get("zener_voltage")?;
     stated(zener, zener.min)
+}
+
+/// [`stays_off`] of one clamp: a chip's circuit states the voltage of each of its clamps by itself
+pub(crate) fn stays_off_at(cx: &Ctx, clamp: &Clamp) -> Option<Stated> {
+    let own = inner_at(cx, clamp.line).into_iter().find(|(edge, inner)| {
+        edge.part == clamp.part
+            && inner.kind == Kind::Clamp
+            && cx.power().is_ground(edge.far(clamp.line))
+    });
+    let stated = own.and_then(|(_, inner)| {
+        let volts = inner.volts.as_ref()?;
+        Some(Stated {
+            volts: volts.min?,
+            doc: volts.doc.clone(),
+            source: inner.source(),
+        })
+    });
+    stated.or_else(|| stays_off(cx, clamp.part))
 }
 
 /// Clamps of one part number as a message names them: `D1 and D2 (SMF12A)`

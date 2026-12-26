@@ -5,6 +5,9 @@ status: wip
 summary: CC or SBU protection clamps in range or loads the line.
 code:
   - erc_checks/src/usb/usb_18.rs
+  - erc_checks/src/conn/circuit_protect.rs
 ---
+
+A chip's clamp has the voltage of its circuit. A port protector that may open below VCONN, on a CC line that carries it, is a finding.
 
 Missing: totals below 200 pF, snapback, the controller's own capacitance.
