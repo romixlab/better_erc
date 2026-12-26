@@ -18,7 +18,8 @@ names = [
     "-IN A", "+IN B", "-IN B", "+IN C", "-IN C", "+IN D", "-IN D",
 ]
 supply = "V+"
-doc = "SBOS923I section 4 p. 3 and p. 4"
+abs_max = { above_supply = 0.5 }
+doc = "SBOS923I section 4 p. 3 and p. 4, maximum section 5.1 p. 5"
 
 [[part.pin]]
 names = ["OUT", "OUT1", "OUT2", "OUT3", "OUT4", "OUT A", "OUT B", "OUT C", "OUT D", "V+", "V-"]

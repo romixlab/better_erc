@@ -13,17 +13,35 @@ value = { typ = 0.1e-6, doc = "DS40644 pin descriptions p. 2" }
 doc = "DS40644 pin descriptions p. 2"
 
 [[part.pin]]
-names = ["CC1C", "CC2C"]
-doc = "DS40644 pin descriptions p. 2"
+names = ["CC1C", "CC2C", "SBU1C", "SBU2C"]
+abs_max = { volts = 24.0 }
+doc = "DS40644 pin descriptions p. 2, maximum p. 4"
 
 [[part.pin]]
-names = ["CC1S", "CC2S", "SBU1C", "SBU2C", "SBU1S", "SBU2S", "VSYS", "GND"]
+names = ["CC1S", "CC2S", "SBU1S", "SBU2S", "VSYS"]
+abs_max = { volts = 6.0 }
+doc = "DS40644 pin descriptions p. 2, maximum p. 4"
+
+[[part.pin]]
+names = ["FAULTB"]
+abs_max = { volts = 6.0 }
+sink_current = 8e-3
+leakage = 1e-6
+fault_output = true
+output = "open_drain"
+doc = "DS40644 pin descriptions p. 2, maximum p. 4, 0.4 V at 8 mA and leakage p. 6"
+
+[[part.pin]]
+names = ["GND"]
 doc = "DS40644 pin descriptions p. 2"
 
 # Inside: a transistor for each line of CC and SBU, and Rd for a dead battery. The clamps of the connector pins are left
-# out: the datasheet draws them on p. 3 and gives no voltage for them.
+# out: the datasheet draws them on p. 3 and gives no voltage for them. So is the system protection at the other pins: 7 V
+# on p. 5 is the peak while VBUS is plugged onto a line, not the voltage at which it starts to conduct. The transistor in
+# series with Rd needs 1.2 to 1.6 V at the pin before it conducts without a supply, VTH_RPD p. 5.
 [part.circuit]
-undervoltage = { VSYS = { min = 2.15, typ = 2.4, max = 2.55 }, doc = "DS40644 VUVLO p. 6" }
+# The lowest value is that of a falling supply: 2.15 V less the hysteresis of 0.2 V, the others are those of a rising one
+undervoltage = { VSYS = { min = 1.95, typ = 2.4, max = 2.55 }, doc = "DS40644 VUVLO and VUVLO_HYS p. 6" }
 [[part.circuit.repeat]]
 names = { PORT = ["CC1C", "CC2C"], SYS = ["CC1S", "CC2S"] }
 [[part.circuit.repeat.switch]]
