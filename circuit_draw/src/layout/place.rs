@@ -162,8 +162,9 @@ impl Placer<'_> {
         &self.of.nets[net].label
     }
 
-    fn is_ground(&self, net: usize) -> bool {
-        self.of.nets[net].role == Role::Ground
+    /// Whether its sign is below what joins it
+    fn is_below(&self, net: usize) -> bool {
+        self.of.nets[net].role.is_below()
     }
 
     /// The rows and lines on which each net is, from the top
@@ -332,18 +333,20 @@ impl Placer<'_> {
             };
             width = width.max(own + 2.0 * MARGIN);
         }
-        for role in [Role::Supply, Role::Ground] {
-            let own: f64 = self.rails(role).map(|n| self.rail_width(n)).sum();
+        for is_below in [false, true] {
+            let own: f64 = self.rails(is_below).map(|n| self.rail_width(n)).sum();
             width = width.max(own + 2.0 * GAP);
         }
         self.size.width = width;
     }
 
-    /// The supplies or the grounds that have a pin
-    fn rails(&self, role: Role) -> impl Iterator<Item = usize> {
+    /// What has a sign and a pin, at the top or at the bottom
+    fn rails(&self, is_below: bool) -> impl Iterator<Item = usize> {
         let nets = self.of.nets.iter().enumerate();
-        nets.filter(move |(_, n)| n.role == role && !n.pins.is_empty())
-            .map(|(i, _)| i)
+        nets.filter(move |(_, n)| {
+            n.role != Role::Signal && n.role.is_below() == is_below && !n.pins.is_empty()
+        })
+        .map(|(i, _)| i)
     }
 
     fn rail_width(&self, net: usize) -> f64 {
@@ -364,9 +367,9 @@ impl Placer<'_> {
                     return (HALF + own.names.len() as f64 * LINE, HALF + notes);
                 }
                 let height = self.box_of(own, row).size.height;
-                let sign = |is_ground| {
+                let sign = |is_below| {
                     let mut nets = rails.iter().map(|e| own.ends[*e].net);
-                    let has_one = nets.any(|n| self.is_ground(n) == is_ground);
+                    let has_one = nets.any(|n| self.is_below(n) == is_below);
                     if has_one { LEAD + SIGN } else { 0.0 }
                 };
                 (BOX_TOP + sign(false), height - BOX_TOP + sign(true) + notes)
@@ -390,7 +393,7 @@ impl Placer<'_> {
                     Tap::Element(element) => {
                         let height = self.upright(*element, Some(taps.net)).height + SIGN;
                         let far = self.far(*element, Some(taps.net));
-                        if far.iter().any(|n| self.is_ground(*n)) {
+                        if far.iter().any(|n| self.is_below(*n)) {
                             own.1 = own.1.max(height + taps.line as f64 * PITCH);
                         } else {
                             own.0 = own.0.max(height);
@@ -440,7 +443,7 @@ impl Placer<'_> {
         self.out.rails.push(Rail {
             node: self.of.nets[net].node,
             at,
-            is_ground: self.is_ground(net),
+            is_ground: self.of.nets[net].role == Role::Ground,
             is_up,
         });
         let y = if is_up { at.y - 1.0 } else { at.y + 1.4 + FONT };
@@ -468,8 +471,8 @@ impl Placer<'_> {
                     element,
                     column,
                     left,
-                    right,
                     rails,
+                    ..
                 } => {
                     let channel = self.channels[*column];
                     let middle = channel.column + channel.column_width / 2.0;
@@ -485,7 +488,7 @@ impl Placer<'_> {
                     for element in elements {
                         let room = self.upright(*element, None);
                         let ends = self.far(*element, None);
-                        let is_turned = self.is_ground(ends[0]) && !self.is_ground(ends[1]);
+                        let is_turned = self.is_below(ends[0]) && !self.is_below(ends[1]);
                         let (top, bottom) = match is_turned {
                             true => (ends[1], ends[0]),
                             false => (ends[0], ends[1]),
@@ -606,20 +609,20 @@ impl Placer<'_> {
                 }
             }
         }
-        let mut has_ground = false;
+        let mut has_below = false;
         for (i, end) in rails.iter().enumerate() {
             let net = element.ends[*end].net;
-            let is_ground = self.is_ground(net);
-            has_ground |= is_ground;
+            let is_below = self.is_below(net);
+            has_below |= is_below;
             let x = left + own.rail_pitch * (i as f64 + 0.5);
-            let (edge, far) = match is_ground {
+            let (edge, far) = match is_below {
                 true => (rect.y1, rect.y1 + LEAD),
                 false => (rect.y0, rect.y0 - LEAD),
             };
             self.wire(net, (x, edge), (x, far));
-            self.sign(net, Point::new(x, far), !is_ground);
+            self.sign(net, Point::new(x, far), !is_below);
         }
-        let below = rect.y1 + if has_ground { LEAD + SIGN } else { 0.0 };
+        let below = rect.y1 + if has_below { LEAD + SIGN } else { 0.0 };
         for (i, note) in element.notes.iter().enumerate() {
             let y = below + 0.8 * FONT + i as f64 * LINE;
             self.text(note, (at.x, y), Align::Middle, TextRole::Note);
@@ -647,7 +650,7 @@ impl Placer<'_> {
                         let Some(far) = self.far(*element, Some(taps.net)).pop() else {
                             continue;
                         };
-                        let is_down = self.is_ground(far);
+                        let is_down = self.is_below(far);
                         let sign = if is_down { 1.0 } else { -1.0 };
                         let edge = |d: f64| Point::new(x + room.left, y + sign * d);
                         let half = room.height / 2.0;
@@ -744,7 +747,14 @@ impl Placer<'_> {
         let mut joints: BTreeMap<usize, Vec<f64>> = BTreeMap::new();
         for span in self.spans() {
             let y = self.y(span.row, span.line);
-            self.wire(span.net, (span.from, y), (span.to, y));
+            // In two parts where it goes across the line from row to row: a join there, not a crossing
+            let track = self.track(span.net);
+            if span.from < track && track < span.to {
+                self.wire(span.net, (span.from, y), (track, y));
+                self.wire(span.net, (track, y), (span.to, y));
+            } else {
+                self.wire(span.net, (span.from, y), (span.to, y));
+            }
             joints.entry(span.net).or_default().push(y);
         }
         for (net, ys) in joints {
@@ -804,16 +814,16 @@ impl Placer<'_> {
         }
     }
 
-    /// The supplies along the top of the frame, or the grounds along the bottom
+    /// The supplies along the top of the frame, or the grounds and the negative supplies along the bottom
     fn rail_pins(&mut self, side: Side) {
-        let (role, y, inside, text_y) = match side {
-            Side::Top => (Role::Supply, 0.0, STUB, -1.0),
+        let (is_below, y, inside, text_y) = match side {
+            Side::Top => (false, 0.0, STUB, -1.0),
             _ => {
                 let bottom = self.size.height;
-                (Role::Ground, bottom, -STUB, bottom + 0.4 + FONT)
+                (true, bottom, -STUB, bottom + 0.4 + FONT)
             }
         };
-        let nets: Vec<usize> = self.rails(role).collect();
+        let nets: Vec<usize> = self.rails(is_below).collect();
         let mut x = GAP;
         for net in nets {
             let width = self.rail_width(net);

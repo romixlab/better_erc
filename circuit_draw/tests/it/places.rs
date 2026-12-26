@@ -114,7 +114,7 @@ fn a_repeat_folds_under_a_header_and_opens() {
     assert!(header.iter().all(|t| shown.contains(t)), "{shown:?}");
     assert_eq!(pin(&folded, "A1").at, pin(&folded, "A2").at);
 
-    let open = layout_open(&own, &Sides::new(), &BTreeSet::from([fold.repeat]));
+    let open = layout_open(&own, &Sides::new(), None, &BTreeSet::from([fold.repeat]));
     assert!(open.folds[0].is_open);
     assert_eq!(open.elements.len(), 6);
     assert_eq!(pin(&open, "A1").at.y, pin(&open, "B1").at.y, "a row each");
@@ -152,6 +152,125 @@ fn a_protector_has_its_clamps_to_the_ground() {
         "≥ 7 V",
         "read from a figure",
     ] {
+        assert!(shown.contains(&text), "{text}: {shown:?}");
+    }
+}
+
+#[test]
+fn a_pin_that_leaves_between_rows_is_joined_with_a_dot() {
+    let own = circuit(
+        "[part.circuit]\npins = [\"A\", \"COM\", \"B\", \"C\"]\n\
+         [[part.circuit.switch]]\nbetween = [\"A\", \"COM\"]\noff = \"blocks\"\ndoc = \"D p. 1\"\n\
+         [[part.circuit.switch]]\nbetween = [\"COM\", \"B\"]\noff = \"blocks\"\ndoc = \"D p. 1\"\n\
+         [[part.circuit.switch]]\nbetween = [\"COM\", \"C\"]\noff = \"blocks\"\ndoc = \"D p. 1\"\n",
+    );
+    let sides = [
+        ("A", Side::Left),
+        ("COM", Side::Left),
+        ("B", Side::Right),
+        ("C", Side::Right),
+    ];
+    let sides = sides.map(|(name, side)| (name.to_owned(), side));
+    let found = layout(&own, &Sides::from(sides));
+    let y = |name| pin(&found, name).at.y;
+    // The line of COM goes on up to A and down to C
+    assert_eq!(y("COM"), y("B"));
+    assert!(y("A") < y("COM") && y("COM") < y("C"));
+    let [dot] = found.dots[..] else {
+        panic!("one dot: {:?}", found.dots);
+    };
+    assert_eq!(dot.y, y("COM"));
+    // The lines end there: two that only cross are not joined
+    let ends = found
+        .wires
+        .iter()
+        .filter(|w| w.line.p0 == dot || w.line.p1 == dot);
+    assert_eq!(ends.count(), 2);
+}
+
+#[test]
+fn the_side_of_a_pin_makes_no_ground_and_no_supply() {
+    let own = circuit(
+        "[[part.circuit.resistor]]\nbetween = [\"EN\", \"GND\"]\nohms = 1e6\ndoc = \"D p. 1\"\n\
+         [[part.circuit.diode]]\nfrom = \"IN\"\nto = \"V+\"\ndoc = \"D p. 1\"\n\
+         [[part.circuit.diode]]\nfrom = \"V-\"\nto = \"IN\"\ndoc = \"D p. 1\"\n",
+    );
+    let sides = [
+        ("EN", Side::Bottom),
+        ("GND", Side::Bottom),
+        ("V-", Side::Bottom),
+        ("IN", Side::Top),
+        ("V+", Side::Bottom),
+    ];
+    let sides = sides.map(|(name, side)| (name.to_owned(), side));
+    let found = layout(&own, &Sides::from(sides));
+    let sides = ["EN", "IN", "GND", "V-", "V+"].map(|n| pin(&found, n).side);
+    let expected = [
+        Side::Left,
+        Side::Left,
+        Side::Bottom,
+        Side::Bottom,
+        Side::Top,
+    ];
+    assert_eq!(sides, expected);
+    let sign = |name: &str| {
+        let node = pin(&found, name).node;
+        let sign = found.rails.iter().find(|r| r.node == node);
+        sign.map(|r| (r.is_ground, r.is_up))
+    };
+    assert_eq!(sign("GND"), Some((true, false)));
+    // A supply below ground: the bar of a supply, pointing down
+    assert_eq!(sign("V-"), Some((false, false)));
+    assert_eq!(sign("V+"), Some((false, true)));
+    assert_eq!((sign("EN"), sign("IN")), (None, None));
+}
+
+#[test]
+fn a_part_has_only_the_channels_of_its_own_pins() {
+    let own = circuit(
+        "[[part.circuit.repeat]]\nnames = { INPUT = [\"IN\", \"IN1\", \"IN2\", \"IN3\"] }\n\
+         [[part.circuit.repeat.diode]]\nfrom = \"INPUT\"\nto = \"VCC\"\ndoc = \"D p. 1\"\n",
+    );
+    let drawn = |pins: &[&str]| {
+        let pins = pins.iter().map(|p| (*p).to_owned()).collect();
+        layout_open(&own, &Sides::new(), Some(&pins), &BTreeSet::new())
+    };
+    let names = |l: &Layout| -> Vec<String> { l.pins.iter().map(|p| p.name.clone()).collect() };
+    let all = layout(&own, &Sides::new());
+    assert_eq!(
+        (all.folds[0].channels, all.elements[0].objects.len()),
+        (4, 4)
+    );
+
+    let two = drawn(&["IN1", "IN2", "VCC"]);
+    assert_eq!(names(&two), ["IN1", "IN2", "VCC"]);
+    let [fold] = &two.folds[..] else {
+        panic!("one repeat: {:?}", two.folds);
+    };
+    assert_eq!((fold.channels, fold.can_fold), (2, true));
+    let header = ["2 channels", "INPUT = IN1, IN2"];
+    let shown = texts(&two);
+    assert!(header.iter().all(|t| shown.contains(t)), "{shown:?}");
+    // The ids are those of the second and the third channel
+    assert_eq!(two.elements[0].objects, all.elements[0].objects[1..3]);
+
+    let one = drawn(&["IN", "VCC"]);
+    assert!(one.folds.is_empty(), "one channel needs no header");
+    assert_eq!(names(&one), ["IN", "VCC"]);
+    assert_eq!(one.elements[0].objects, all.elements[0].objects[..1]);
+}
+
+#[test]
+fn what_works_a_switch_and_an_open_drain_stand_beside_them() {
+    let own = circuit(
+        "[[part.circuit.switch]]\nbetween = [\"IN\", \"OUT\"]\noff = \"blocks\"\n\
+         control = { plus = \"SET\", minus = \"GND\", threshold = 1.2 }\ndoc = \"D p. 1\"\n\
+         [[part.circuit.gate]]\nlogic = \"buffer\"\ninputs = [\"IN\"]\noutput = \"FLAG\"\nopen_drain = true\n\
+         ground = \"GND\"\ndoc = \"D p. 1\"\n",
+    );
+    let found = layout(&own, &Sides::new());
+    let shown = texts(&found);
+    for text in ["closed above 1.2 V from GND to SET", "open drain"] {
         assert!(shown.contains(&text), "{text}: {shown:?}");
     }
 }

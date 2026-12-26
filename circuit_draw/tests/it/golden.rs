@@ -142,7 +142,7 @@ fn a_translator_that_is_off_with_its_channels_open() {
     let repeats = circuit.drawn().objects.iter();
     let repeats = repeats.filter(|o| matches!(o.body, Body::Repeat(_)));
     let open = repeats.map(|o| o.id).collect();
-    let layout = layout_open(&circuit, &Sides::new(), &open);
+    let layout = layout_open(&circuit, &Sides::new(), None, &open);
     check("txs0102", &layout, &|_| ElementState::Open);
 }
 

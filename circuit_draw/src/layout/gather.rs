@@ -6,7 +6,7 @@ use circuit_model::id::{ObjectId, Ref};
 use circuit_model::kinds::{Body, Class, Target};
 use circuit_model::value::Off;
 use erc_model::part_circuit::PartCircuit;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap};
 
 /// What a node is in the picture
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -15,7 +15,16 @@ pub(super) enum Role {
     Signal,
     /// It has a sign at every element that joins it
     Supply,
+    /// A supply below ground: a sign as well, but that of no ground
+    Negative,
     Ground,
+}
+
+impl Role {
+    /// Whether its pins and signs are at the bottom
+    pub(super) fn is_below(self) -> bool {
+        matches!(self, Role::Negative | Role::Ground)
+    }
 }
 
 pub(super) struct Pin {
@@ -125,14 +134,13 @@ fn terminals(object: &Object) -> Vec<Terminal> {
     own.collect()
 }
 
-/// The nodes that hold the supply of something: those that a condition, a limit or a gate names as one
+/// The nodes that hold the supply of something: those that a condition or a gate names as one
 fn supplies(object: &Object) -> Vec<ObjectId> {
     let mut out = Vec::new();
     object.body.clone().refs(&mut |target, r| {
         let is_supply = matches!(
             target,
-            Target::Mention("powered" | "powered_any" | "unpowered" | "passes_up_to")
-                | Target::Terminal("supply")
+            Target::Mention("powered" | "powered_any" | "unpowered") | Target::Terminal("supply")
         );
         if is_supply {
             out.extend(r.id());
@@ -141,14 +149,57 @@ fn supplies(object: &Object) -> Vec<ObjectId> {
     out
 }
 
-fn is_ground_name(name: &str) -> bool {
-    let name = name.to_uppercase();
-    name.contains("GND") || name.starts_with("VSS") || name.starts_with("VEE")
+/// Whether a name is `word` for one of several: with a letter before it (`AGND`), or a number, a voltage, a letter or a
+/// block after it (`VCC5V`, `VCCA`, `VDD_IO`). `VCC_EN` and `GND_DET` are signals.
+fn is_word(name: &str, word: &str) -> bool {
+    const BLOCKS: [&str; 5] = ["IO", "INT", "AUX", "CORE", "PWR"];
+    let Some((before, after)) = name.split_once(word) else {
+        return false;
+    };
+    let after = after.trim_start_matches(['_', ' ']);
+    let mut letters = after.chars();
+    let is_one_of = match letters.next() {
+        None => true,
+        Some(first) if first.is_ascii_digit() => {
+            letters.all(|c| c.is_ascii_digit() || matches!(c, '.' | 'V'))
+        }
+        Some(first) if first.is_ascii_alphabetic() => {
+            letters.all(|c| c.is_ascii_digit()) || BLOCKS.contains(&after)
+        }
+        Some(_) => false,
+    };
+    let is_plain = |c: char| c.is_ascii_alphabetic();
+    is_one_of && before.len() <= 1 && before.chars().all(is_plain)
 }
 
-fn is_supply_name(name: &str) -> bool {
+/// The sign that a name asks for. Of a name with several functions (`EP/GND`) one is enough.
+fn sign_of(name: &str) -> Option<Role> {
     let name = name.to_uppercase();
-    ["VCC", "VDD", "VPWR"].iter().any(|w| name.contains(w)) || name == "V+"
+    let is_any = |words: &[&str]| {
+        let mut functions = name.split('/').map(str::trim);
+        functions.any(|f| words.iter().any(|w| is_word(f, w)))
+    };
+    // `VCC-`: the same words with a sign at their end
+    let of_sign = |sign: char| {
+        let mut functions = name.split('/').filter_map(|f| f.trim().strip_suffix(sign));
+        functions.any(|f| f == "V" || is_word(f, "VCC") || is_word(f, "VDD"))
+    };
+    if is_any(&["GND", "VSS"]) {
+        Some(Role::Ground)
+    } else if is_any(&["VEE"]) || of_sign('-') {
+        Some(Role::Negative)
+    } else if is_any(&["VCC", "VDD", "VPWR"]) || of_sign('+') {
+        Some(Role::Supply)
+    } else {
+        None
+    }
+}
+
+/// The sign of a node with pins of these names: that of a ground before that of a supply
+fn sign_of_all<'n>(names: impl Iterator<Item = &'n str>) -> Option<Role> {
+    let signs: Vec<Role> = names.filter_map(sign_of).collect();
+    let order = [Role::Ground, Role::Negative, Role::Supply];
+    order.into_iter().find(|role| signs.contains(role))
 }
 
 fn symbol(object: &Object) -> Symbol {
@@ -175,6 +226,9 @@ fn symbol(object: &Object) -> Symbol {
 /// A repeat with what its nodes stand for
 struct Drawn<'a> {
     repeat: Repeat,
+    /// The channels that the part has, by their number in the circuit
+    channels: Vec<usize>,
+    /// The nodes that each name stands for, in those channels
     nodes: Vec<(&'a str, Vec<ObjectId>)>,
 }
 
@@ -192,6 +246,8 @@ fn in_channel(id: ObjectId, channel: usize) -> ObjectId {
 
 struct Gatherer<'a> {
     circuit: &'a PartCircuit,
+    /// The names of the pins that the part has; `None` for all
+    has: Option<&'a BTreeSet<String>>,
     flat: HashMap<ObjectId, &'a Object>,
     names: HashMap<ObjectId, Vec<&'a str>>,
 }
@@ -203,6 +259,25 @@ impl<'a> Gatherer<'a> {
             Some(pins) => pins.join(", "),
             None => self.circuit.name_of(&Ref::Id(node)).to_owned(),
         }
+    }
+
+    fn has_pin(&self, name: &str) -> bool {
+        self.has.is_none_or(|has| has.contains(name))
+    }
+
+    /// The channels of a repeat that the part has: one whose own nodes have pins, of which the part has none, is of
+    /// another package
+    fn channels(&self, count: usize, nodes: &[(&str, Vec<ObjectId>)]) -> Vec<usize> {
+        let is_there = |channel: &usize| {
+            let lists = nodes.iter().filter(|(_, list)| varies(list));
+            let own = lists.filter_map(|(_, list)| list.get(*channel));
+            let mut pins = own
+                .filter_map(|node| self.names.get(node))
+                .flatten()
+                .peekable();
+            pins.peek().is_none() || pins.any(|name| self.has_pin(name))
+        };
+        (0..count).filter(is_there).collect()
     }
 
     fn repeats(&self, open: &BTreeSet<ObjectId>) -> Vec<Drawn<'a>> {
@@ -222,9 +297,18 @@ impl<'a> Gatherer<'a> {
                     .push((object.name.as_str(), list));
             }
         }
+        let mut there: HashMap<ObjectId, Vec<usize>> = HashMap::new();
+        for (repeat, lists) in &mut nodes {
+            let count = channels_of.get(repeat).copied().unwrap_or_default();
+            let own = self.channels(count, lists);
+            for (_, list) in lists {
+                *list = own.iter().filter_map(|c| list.get(*c)).copied().collect();
+            }
+            there.insert(*repeat, own);
+        }
         for object in &circuit.drawn().objects {
-            let channels = object.within.and_then(|w| channels_of.get(&w));
-            for channel in 0..channels.copied().unwrap_or(1) {
+            let channels = object.within.and_then(|w| there.get(&w));
+            for channel in channels.map_or(&[0][..], Vec::as_slice).iter().copied() {
                 if let Some(own) = self.flat.get(&in_channel(object.id, channel)) {
                     for terminal in terminals(own) {
                         let by = users.entry(terminal.node).or_default();
@@ -239,7 +323,8 @@ impl<'a> Gatherer<'a> {
                 continue;
             }
             let nodes = nodes.remove(&object.id).unwrap_or_default();
-            let channels = channels_of.get(&object.id).copied().unwrap_or_default();
+            let own = there.remove(&object.id).unwrap_or_default();
+            let channels = own.len();
             let can_fold = channels > 1 && self.can_fold(object.id, &nodes, &users);
             let lists = nodes.iter().filter(|(_, list)| varies(list));
             let lines = lists.map(|(name, list)| {
@@ -257,6 +342,7 @@ impl<'a> Gatherer<'a> {
                     can_fold,
                     header: header.collect(),
                 },
+                channels: own,
                 nodes,
             });
         }
@@ -264,7 +350,7 @@ impl<'a> Gatherer<'a> {
     }
 
     /// Whether one channel can stand for all: nothing else joins the nodes in which they differ, no node is in two
-    /// lists, and those of a list are all grounds or none is
+    /// lists, and those of a list all have the same sign or none has one
     fn can_fold(
         &self,
         repeat: ObjectId,
@@ -279,13 +365,16 @@ impl<'a> Gatherer<'a> {
             }
         }
         nodes.iter().filter(|(_, l)| varies(l)).all(|(_, list)| {
-            let is_ground = |n: &ObjectId| is_ground_name(&self.name(*n));
-            let grounds = list.iter().filter(|n| is_ground(n)).count();
+            let sign = |n: &ObjectId| match self.names.get(n) {
+                Some(pins) => sign_of_all(pins.iter().copied()),
+                None => sign_of(self.circuit.name_of(&Ref::Id(*n))),
+            };
+            let has_one_sign = list.windows(2).all(|w| sign(&w[0]) == sign(&w[1]));
             let is_own = |n: &ObjectId| {
                 let by = users.get(n);
                 by.is_none_or(|by| by.iter().all(|w| *w == Some(repeat)))
             };
-            (grounds == 0 || grounds == list.len()) && list.iter().all(is_own)
+            has_one_sign && list.iter().all(is_own)
         })
     }
 }
@@ -319,9 +408,16 @@ impl Nets {
     }
 }
 
-pub(super) fn gather(circuit: &PartCircuit, sides: &Sides, open: &BTreeSet<ObjectId>) -> Gathered {
+/// What there is to draw of the circuit in a part with the pins `has`, `None` for all of them
+pub(super) fn gather(
+    circuit: &PartCircuit,
+    sides: &Sides,
+    has: Option<&BTreeSet<String>>,
+    open: &BTreeSet<ObjectId>,
+) -> Gathered {
     let gatherer = Gatherer {
         circuit,
+        has,
         flat: circuit.flat().objects.iter().map(|o| (o.id, o)).collect(),
         names: circuit.pins_by_node().into_iter().collect(),
     };
@@ -334,7 +430,8 @@ pub(super) fn gather(circuit: &PartCircuit, sides: &Sides, open: &BTreeSet<Objec
             }
         }
     }
-    for (object, pin) in circuit.flat().pins() {
+    let pins = circuit.flat().pins();
+    for (object, pin) in pins.filter(|(o, _)| gatherer.has_pin(&o.name)) {
         if let Some(node) = pin.node.id() {
             let net = nets.index(node);
             nets.all[net].pins.push(Pin {
@@ -346,15 +443,15 @@ pub(super) fn gather(circuit: &PartCircuit, sides: &Sides, open: &BTreeSet<Objec
     }
     let mut left_out = Vec::new();
     let mut elements = Vec::new();
-    let by_id: HashMap<ObjectId, &Repeat> =
-        repeats.iter().map(|d| (d.repeat.id, &d.repeat)).collect();
+    let by_id: HashMap<ObjectId, &Drawn<'_>> = repeats.iter().map(|d| (d.repeat.id, d)).collect();
     for (nth, object) in circuit.drawn().objects.iter().enumerate() {
         let repeat = object.within.and_then(|w| by_id.get(&w));
         let (at, channels, is_open) = match repeat {
-            Some(r) => (r.at, r.channels, r.is_open),
-            None => (nth, 1, true),
+            Some(d) => (d.repeat.at, d.channels.as_slice(), d.repeat.is_open),
+            None => (nth, &[0][..], true),
         };
-        let own = (0..channels).filter_map(|c| gatherer.flat.get(&in_channel(object.id, c)));
+        let own = channels.iter().copied();
+        let own = own.filter_map(|c| gatherer.flat.get(&in_channel(object.id, c)));
         let own: Vec<&Object> = own.copied().collect();
         if is_open {
             for (channel, flat) in own.iter().enumerate() {
@@ -365,6 +462,7 @@ pub(super) fn gather(circuit: &PartCircuit, sides: &Sides, open: &BTreeSet<Objec
             elements.extend(element(circuit, object, &own, (at, 0, nth), &mut nets));
         }
         let is_lost = object.body.class() == Class::Device as u16
+            && !own.is_empty()
             && own.iter().all(|o| terminals(o).is_empty());
         if is_lost {
             left_out.extend(own.iter().map(|o| o.id));
@@ -430,28 +528,29 @@ fn element(
     })
 }
 
-/// Finds the supplies and the grounds. A node that a contact joins with another one is a way through the chip and has
-/// lines, whatever its name: the input of a load switch.
+/// Finds the supplies and the grounds: by their names, and a supply also by what the circuit says of it. The side of a
+/// pin says nothing of it. A node that a contact joins with another one is a way through the chip and has lines,
+/// whatever its name: the input of a load switch.
 fn roles(circuit: &PartCircuit, elements: &[Element], nets: &mut Nets) {
     let mut supplied: BTreeSet<usize> = BTreeSet::new();
     for object in &circuit.flat().objects {
         let own = supplies(object);
         supplied.extend(own.into_iter().filter_map(|n| nets.find(n)));
     }
-    let is_named = |net: &Net, test: fn(&str) -> bool| match net.pins.is_empty() {
-        true => test(circuit.name_of(&Ref::Id(net.node))),
-        false => net.pins.iter().any(|p| test(&p.name)),
-    };
-    let grounds: Vec<bool> = nets
+    let signs: Vec<Option<Role>> = nets
         .all
         .iter()
-        .map(|n| is_named(n, is_ground_name))
+        .map(|net| match net.pins.is_empty() {
+            true => sign_of(circuit.name_of(&Ref::Id(net.node))),
+            false => sign_of_all(net.pins.iter().map(|p| p.name.as_str())),
+        })
         .collect();
+    let is_below = |net: usize| signs[net].is_some_and(Role::is_below);
     let mut through: BTreeSet<usize> = BTreeSet::new();
     for element in elements {
         if let (Symbol::Contact(_), Some((a, b))) = (element.symbol, element.pair())
-            && !grounds[a]
-            && !grounds[b]
+            && !is_below(a)
+            && !is_below(b)
         {
             through.extend([a, b]);
         }
@@ -459,16 +558,46 @@ fn roles(circuit: &PartCircuit, elements: &[Element], nets: &mut Nets) {
         through.extend(driven.map(|e| e.net));
     }
     for (i, net) in nets.all.iter_mut().enumerate() {
-        let stands = |side| !net.pins.is_empty() && net.pins.iter().all(|p| p.side == Some(side));
         let is_free = !through.contains(&i);
-        net.role = if grounds[i] || (is_free && stands(Side::Bottom)) {
-            Role::Ground
-        } else if is_free
-            && (supplied.contains(&i) || stands(Side::Top) || is_named(&*net, is_supply_name))
-        {
-            Role::Supply
-        } else {
-            Role::Signal
+        net.role = match signs[i] {
+            Some(below) if below.is_below() => below,
+            Some(supply) if is_free => supply,
+            None if is_free && supplied.contains(&i) => Role::Supply,
+            _ => Role::Signal,
         };
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_name_that_is_a_supply_or_a_ground_has_a_sign() {
+        let all: [(Option<Role>, &[&str]); 4] = [
+            (
+                Some(Role::Ground),
+                &["GND", "AGND", "PGND1", "GND_2", "GNDA", "VSS", "EP/GND"],
+            ),
+            (Some(Role::Negative), &["VEE", "V-", "Vcc-"]),
+            (
+                Some(Role::Supply),
+                &[
+                    "VCC", "VCCA", "VCC5V", "VDD3.3", "VDDIO", "AVDD", "VCC_5V", "VPWR", "V+",
+                ],
+            ),
+            (
+                None,
+                &[
+                    "VCC_EN", "GND_DET", "IdGndDrv", "NOGND", "EN", "IN-", "D0+", "-",
+                ],
+            ),
+        ];
+        for (sign, names) in all {
+            for name in names {
+                assert_eq!(sign_of(name), sign, "{name}");
+            }
+        }
+        assert_eq!(sign_of_all(["EP", "GND"].into_iter()), Some(Role::Ground));
     }
 }

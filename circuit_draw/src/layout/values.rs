@@ -3,7 +3,7 @@
 use circuit_model::circuit::Object;
 use circuit_model::id::Ref;
 use circuit_model::kinds::{Body, Fields};
-use circuit_model::value::{Condition, Limits, Logic, Off, OpensAbove};
+use circuit_model::value::{Condition, Control, Limits, Logic, Off, OpensAbove};
 use erc_model::part_circuit::PartCircuit;
 
 /// The lines above an element (its name and value) and below it (when it conducts, up to where)
@@ -131,6 +131,40 @@ impl Fields for Notes<'_> {
             let name = self.circuit.name_of(r);
             self.out.push(format!("senses the current of {name}"));
         }
+    }
+
+    fn flag(&mut self, name: &'static str, v: &mut bool) {
+        if *v && name == "open_drain" {
+            self.out.push("open drain".to_owned());
+        }
+    }
+
+    fn limits(&mut self, name: &'static str, v: &mut Option<Limits>) {
+        let (Some(limits), "threshold") = (v, name) else {
+            return;
+        };
+        let (word, unit) = match self.object.body {
+            Body::Switch(_) => ("closed above", "A"),
+            _ => ("threshold", "V"),
+        };
+        if let Some(value) = figure(self.circuit, self.object, limits, unit) {
+            self.out.push(format!("{word} {value}"));
+        }
+    }
+
+    fn control(&mut self, _: &'static str, v: &mut Option<Control>) {
+        let Some(control) = v else { return };
+        let limits = Limits {
+            expr: control.threshold.clone(),
+            ..Limits::default()
+        };
+        let volts = figure(self.circuit, self.object, &limits, "V");
+        let plus = self.circuit.name_of(&control.plus);
+        let minus = self.circuit.name_of(&control.minus);
+        self.out.push(match volts {
+            Some(volts) => format!("closed above {volts} from {minus} to {plus}"),
+            None => format!("worked by the voltage from {minus} to {plus}"),
+        });
     }
 
     fn off(&mut self, _: &'static str, v: &mut Option<Off>) {

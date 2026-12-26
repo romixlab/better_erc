@@ -212,7 +212,7 @@ fn assert_drawn_well(what: &str, circuit: &PartCircuit) {
         assert_eq!(folded, layout(circuit, sides), "{what}: another layout");
         let all = [
             ("folded", folded),
-            ("open", layout_open(circuit, sides, &open)),
+            ("open", layout_open(circuit, sides, None, &open)),
         ];
         for (how, layout) in all {
             let faults = faults(circuit, &layout);
