@@ -2,16 +2,38 @@
 //! listed here with its reason, or fails: an element that the reduction does not follow is a gap somebody has to know.
 
 use erc_analysis::class::PartClasses;
-use erc_analysis::conduction::Conduction;
+use erc_analysis::conduction::inner::{Kind, When};
+use erc_analysis::conduction::{Conduction, Element};
 use erc_analysis::pins::Pins;
 use erc_analysis::power::Power;
 use erc_analysis::value::Values;
 use erc_model::part_data::McuPins;
+use erc_model::{Board, PinId};
 use erc_parts::db::{BoardParts, ProjectParts, builtin_circuits, entries_of};
+use std::collections::BTreeSet;
 use std::fmt::Write;
 
-/// Part and element, with why its stop is right
-const STOPS: &[(&str, &str, &str)] = &[];
+/// While a buffer drives its output, the pin has a way to the supply or the ground of the buffer
+const DRIVEN: &str =
+    "whether an output is joined to its supply or to ground follows from the signal";
+
+/// Part and element, with why its stop is right. The name without a number stands for every copy of a repeat.
+const STOPS: &[(&str, &str, &str)] = &[
+    ("SN74LVC1T45", "gate to B", DRIVEN),
+    ("SN74LVC1T45", "gate to A", DRIVEN),
+    ("SN74LXC1T45", "gate to B", DRIVEN),
+    ("SN74LXC1T45", "gate to A", DRIVEN),
+    ("SN74LXC2T45", "gate to B", DRIVEN),
+    ("SN74LXC2T45", "gate to A", DRIVEN),
+    ("SN74LXC8T245", "gate to B", DRIVEN),
+    ("SN74LXC8T245", "gate to A", DRIVEN),
+    ("TXU0101", "gate to B", DRIVEN),
+    ("TXU0104", "gate to B", DRIVEN),
+    ("TXU0204", "gate to B", DRIVEN),
+    ("TXU0204", "gate to A", DRIVEN),
+    ("TXU0304", "gate to B", DRIVEN),
+    ("TXU0304", "gate to A", DRIVEN),
+];
 
 /// A netlist with one part, each pin on a net of its own
 fn netlist(name: &str, pins: &[String]) -> String {
@@ -38,32 +60,39 @@ fn netlist(name: &str, pins: &[String]) -> String {
     )
 }
 
+/// A board with one part of a built-in entry, and its reduced circuit
+fn reduced(name: &str) -> (Board, Conduction) {
+    let entry = entries_of(&ProjectParts::new(), &[name]).pop().flatten();
+    let entry = entry.unwrap_or_else(|| panic!("no entry matches its own name {name}"));
+    let circuit = entry.data.circuit.expect("listed for its circuit");
+    let mut pins: Vec<String> = circuit.flat().pins().map(|(o, _)| o.name.clone()).collect();
+    pins.sort();
+    let board = erc_kicad::netlist::read(&netlist(name, &pins), "t.net")
+        .unwrap()
+        .0;
+    let view = board.view(None);
+    let classes = PartClasses::of(&board);
+    let values = Values::of(view, &classes);
+    let power = Power::of(view, &classes, &values);
+    let data = BoardParts::of(view, &ProjectParts::new()).entries;
+    let own = Pins::of(view, &classes, &power, &data, &McuPins::default());
+    let graph = Conduction::with_circuits(view, &classes, &values, &power, &own, &data);
+    (board, graph)
+}
+
 #[test]
 fn every_builtin_circuit_becomes_edges() {
     let names = builtin_circuits();
     assert!(names.len() >= 3, "{names:?}");
     let mut wrong = Vec::new();
     for name in names {
-        let entry = entries_of(&ProjectParts::new(), &[name]).pop().flatten();
-        let entry = entry.unwrap_or_else(|| panic!("no entry matches its own name {name}"));
-        let circuit = entry.data.circuit.expect("listed for its circuit");
-        let mut pins: Vec<String> = circuit.flat().pins().map(|(o, _)| o.name.clone()).collect();
-        pins.sort();
-        let board = erc_kicad::netlist::read(&netlist(name, &pins), "t.net")
-            .unwrap()
-            .0;
-        let view = board.view(None);
-        let classes = PartClasses::of(&board);
-        let values = Values::of(view, &classes);
-        let power = Power::of(view, &classes, &values);
-        let data = BoardParts::of(view, &ProjectParts::new()).entries;
-        let own = Pins::of(view, &classes, &power, &data, &McuPins::default());
-        let graph = Conduction::with_circuits(view, &classes, &values, &power, &own, &data);
+        let (_, graph) = reduced(name);
         if graph.inner.edges.is_empty() {
             wrong.push(format!("{name}: no edge"));
         }
         for stop in &graph.inner.stopped {
             let element = stop.element.name.as_str();
+            let element = element.split_once('[').map_or(element, |(name, _)| name);
             if !STOPS
                 .iter()
                 .any(|(part, e, _)| (*part, *e) == (name, element))
@@ -78,4 +107,146 @@ fn every_builtin_circuit_becomes_edges() {
         }
     }
     assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+/// The ways inside a part as text: the contacts, resistors, diodes and buffers, each with every condition it names
+fn ways(name: &str) -> BTreeSet<String> {
+    let (board, graph) = reduced(name);
+    let pin = |p: PinId| board.pin(p).name.as_str();
+    let inner = graph.inner.edges.iter();
+    inner
+        .filter_map(|(i, inner)| {
+            let edge = &graph.edges[*i];
+            let (a, b) = (pin(edge.pins.0), pin(edge.pins.1));
+            let (first, second) = if a <= b { (a, b) } else { (b, a) };
+            let mut way = match inner.kind {
+                _ if edge.element == Element::Buffered => format!("{a} drives {b}"),
+                Kind::Contact => format!("{first} - {second}"),
+                Kind::Resistor => format!("{first} - {second} pull"),
+                Kind::Diode => format!("{a} > {b}"),
+                _ => return None,
+            };
+            if let Some(ohms) = inner.ohms.as_ref().and_then(|o| o.typ) {
+                write!(way, " {ohms} ohm").unwrap();
+            }
+            for limit in &inner.passes_up_to {
+                write!(way, " up to {}", pin(*limit)).unwrap();
+            }
+            let mut terms = BTreeSet::new();
+            inner.when.each(&mut |term| {
+                terms.insert(match term {
+                    When::Always => "always".to_owned(),
+                    When::High(p) => format!("{} high", pin(*p)),
+                    When::Low(p) => format!("{} low", pin(*p)),
+                    When::Powered(p) => format!("{} powered", pin(*p)),
+                    other => format!("{other:?}"),
+                });
+            });
+            let terms: Vec<String> = terms.into_iter().collect();
+            let figure = if inner.is_from_figure() {
+                ", from a figure"
+            } else {
+                ""
+            };
+            Some(format!("{way}: {}{figure}", terms.join(", ")))
+        })
+        .collect()
+}
+
+fn set<S: AsRef<str>>(ways: &[S]) -> BTreeSet<String> {
+    ways.iter().map(|w| w.as_ref().to_owned()).collect()
+}
+
+/// A diode from ground to each of these pins
+fn clamped(pins: &[&str]) -> BTreeSet<String> {
+    pins.iter().map(|p| format!("GND > {p}: always")).collect()
+}
+
+#[test]
+fn a_pass_gate_translator_joins_its_channels_and_its_references() {
+    // SDLS972B p. 13: one transistor for each channel and one between the reference pins, all with their gate at EN.
+    // Typical resistance p. 6.
+    let mut expected = set(&[
+        "A1 - B1 9 ohm up to Vref_A: EN high",
+        "A2 - B2 9 ohm up to Vref_A: EN high",
+        "Vref_A - Vref_B: EN high, from a figure",
+        "GND > Vref_A: always, from a figure",
+        "GND > Vref_B: always, from a figure",
+    ]);
+    expected.extend(clamped(&["A1", "A2", "B1", "B2", "EN"]));
+    assert_eq!(ways("LSF0102"), expected);
+}
+
+#[test]
+fn a_translator_with_a_direction_pin_drives_either_way() {
+    let supplies = "VCCA powered, VCCB powered";
+    let turned = format!("DIR high, DIR low, {supplies}");
+    // SCES515N has no pull-down at DIR; SCES934A p. 20, SCES938B p. 21 and SCES916A p. 20 have 5 MOhm
+    let mut lvc = set(&[format!("A drives B: {turned}")]);
+    lvc.extend(clamped(&["A", "B", "DIR"]));
+    assert_eq!(ways("SN74LVC1T45"), lvc);
+
+    let mut lxc = lvc;
+    lxc.insert("DIR - GND pull 5000000 ohm: always".to_owned());
+    assert_eq!(ways("SN74LXC1T45"), lxc);
+
+    let mut two = set(&[
+        format!("A1 drives B1: {turned}"),
+        format!("A2 drives B2: {turned}"),
+        "DIR - GND pull 5000000 ohm: always".to_owned(),
+    ]);
+    two.extend(clamped(&["A1", "A2", "B1", "B2", "DIR"]));
+    assert_eq!(ways("SN74LXC2T45"), two);
+
+    // The output enable is active low, SCES916A table 8-1 p. 22
+    let mut eight = set(&[
+        "DIR - GND pull 5000000 ohm: always",
+        "GND - OE pull 5000000 ohm: always",
+    ]);
+    eight.extend(clamped(&["DIR", "OE"]));
+    for i in 1..=8 {
+        let (a, b) = (format!("A{i}"), format!("B{i}"));
+        eight.insert(format!(
+            "{a} drives {b}: DIR high, DIR low, OE low, {supplies}"
+        ));
+        eight.extend(clamped(&[&a, &b]));
+    }
+    assert_eq!(ways("SN74LXC8T245"), eight);
+}
+
+#[test]
+fn a_translator_with_fixed_directions_drives_only_its_outputs() {
+    // The function tables: SCES940A p. 22, SCES937B p. 24, SCES936A p. 23, SCES935A p. 23
+    let parts: [(&str, &[(&str, &str)]); 4] = [
+        ("TXU0101", &[("A", "BY")]),
+        (
+            "TXU0104",
+            &[("A1", "B1Y"), ("A2", "B2Y"), ("A3", "B3Y"), ("A4", "B4Y")],
+        ),
+        (
+            "TXU0204",
+            &[("A1", "B1Y"), ("A2", "B2Y"), ("B3", "A3Y"), ("B4", "A4Y")],
+        ),
+        (
+            "TXU0304",
+            &[("A1", "B1Y"), ("A2", "B2Y"), ("A3", "B3Y"), ("B4", "A4Y")],
+        ),
+    ];
+    for (name, channels) in parts {
+        let mut expected = set(&["GND - OE pull 5000000 ohm: always"]);
+        expected.extend(clamped(&["OE"]));
+        for (input, output) in channels {
+            expected.insert(format!(
+                "{input} drives {output}: OE high, VCCA powered, VCCB powered"
+            ));
+            let (first, second) = if *input <= "GND" {
+                (*input, "GND")
+            } else {
+                ("GND", *input)
+            };
+            expected.insert(format!("{first} - {second} pull 5000000 ohm: always"));
+            expected.extend(clamped(&[input, output]));
+        }
+        assert_eq!(ways(name), expected, "{name}");
+    }
 }
