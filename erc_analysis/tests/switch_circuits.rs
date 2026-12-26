@@ -7,7 +7,7 @@ use erc_analysis::conduction::inner::{Kind, When};
 use erc_analysis::pins::Pins;
 use erc_analysis::power::Power;
 use erc_analysis::value::Values;
-use erc_model::part_data::{McuPins, PartData, PullSide};
+use erc_model::part_data::{Level, McuPins, PartData, PinData, PullSide, WhenOpen};
 use erc_model::{Board, PinId};
 use erc_parts::db::{BoardParts, ProjectParts, entries_of};
 use std::collections::BTreeSet;
@@ -44,6 +44,13 @@ fn data_of(name: &str) -> PartData {
     entry
         .unwrap_or_else(|| panic!("no entry matches {name}"))
         .data
+}
+
+/// What the entry of `name` says of a pin
+fn pin_of(name: &str, pin: &str) -> PinData {
+    let mut pins = data_of(name).pins.into_iter();
+    pins.find(|p| p.names.iter().any(|n| n == pin))
+        .unwrap_or_else(|| panic!("{name} has no pin {pin}"))
 }
 
 /// A board with one part `name` that has all pins of its circuit, and what conducts on it
@@ -156,6 +163,57 @@ fn an_analog_multiplexer_joins_the_channel_of_its_address() {
 }
 
 #[test]
+fn both_logic_families_of_a_multiplexer_have_one_circuit() {
+    for kind in [Kind::Contact, Kind::Diode] {
+        assert_eq!(ways("CD74HC4067M", kind), ways("CD74HCT4067M", kind));
+    }
+    // SCHS209D section 7 p. 6, levels section 8 p. 7 and section 9 p. 8
+    let supply = |name| {
+        let vin = data_of(name).figures["vin"].clone();
+        (vin.min, vin.max)
+    };
+    assert_eq!(supply("CD74HC4067M"), (Some(2.0), Some(6.0)));
+    assert_eq!(supply("CD74HCT4067M"), (Some(4.5), Some(5.5)));
+    // At 4.5 V: 3.15 V and 1.35 V, which are 0.7 and 0.3 of the supply
+    let hc = pin_of("CD74HC4067M", "S3");
+    assert_eq!(hc.vih, Some(Level::OfSupply(0.7)));
+    assert_eq!(hc.vil, Some(Level::OfSupply(0.3)));
+    let hct = pin_of("CD74HCT4067M", "S3");
+    assert_eq!(hct.vih, Some(Level::Volts(2.0)));
+    assert_eq!(hct.vil, Some(Level::Volts(0.8)));
+}
+
+#[test]
+fn an_audio_switch_has_its_control_levels() {
+    // SCDS339B table 6.5 p. 5, not to be left open p. 12
+    let select = pin_of("TS3A5223RSWR", "SEL2");
+    assert_eq!(select.vih, Some(Level::Volts(0.8)));
+    assert_eq!(select.vil, Some(Level::Volts(0.3)));
+    assert_eq!(select.when_open, Some(WhenOpen::Forbidden));
+}
+
+#[test]
+fn a_part_with_its_own_datasheet_has_no_entry() {
+    let has_entry = |name: &str| {
+        let entry = entries_of(&ProjectParts::new(), &[name]).pop().flatten();
+        entry.is_some()
+    };
+    // The orderable parts of DS41186 p. 13; AP22653Q has another datasheet, p. 1
+    for name in [
+        "AP22653",
+        "AP22653A",
+        "AP22653W6-7",
+        "AP22653AW6-7",
+        "AP22653FDZ-7B",
+        "AP22653AFDZ-7",
+    ] {
+        assert!(has_entry(name), "{name}");
+    }
+    assert!(!has_entry("AP22653Q"));
+    assert!(!has_entry("AP22653QW6-7"));
+}
+
+#[test]
 fn power_switches_follow_their_enable() {
     // DS41186 p. 2: AP22652 is on with EN low, AP22653 with EN high
     for (name, on, off) in [("AP22652", "low", "high"), ("AP22653", "high", "low")] {
@@ -178,6 +236,8 @@ fn power_switches_follow_their_enable() {
     );
     let load_switch = data_of("AOZ1376DI");
     assert!(load_switch.reverse_blocked.is_some_and(|b| b.is));
+    // AOZ1376DI p. 3: at 20 V with VIN at 0 V
+    assert_eq!(pin_of("AOZ1376DI", "VOUT").leakage, Some(35e-6));
     let enable = load_switch.pins.iter();
     let mut enable = enable.filter(|p| p.names.iter().any(|n| n == "ENB"));
     let pull = enable.find_map(|p| p.pull.as_ref());
@@ -199,10 +259,15 @@ fn regulators_have_their_diodes_and_discharge() {
     assert_eq!(discharge("TLV70233DBVR"), None);
     assert_eq!(discharge("TLV70233PDBVR"), Some(120.0));
     // DS5760-04 p. 11, through the SW pin p. 7
-    assert_eq!(discharge("RT5760AHGQUF"), Some(150.0));
+    assert_eq!(discharge("RT5760AHGH6F"), Some(150.0));
     assert_eq!(ways("RT5760", Kind::Resistor), set(&["GND-SW: EN low"]));
     assert_eq!(
         ways("RT5760", Kind::Diode),
         set(&["SW-VIN: Always", "GND-SW: Always"])
+    );
+    // DS5760-04 table 1 p. 6: low while EN is low; with EN high it depends on the output, which no pin shows
+    assert_eq!(
+        ways("RT5760", Kind::Contact),
+        set(&[r#"GND-PG: EN low, NotKnown("what drives GOOD"), VIN powered"#])
     );
 }

@@ -21,7 +21,10 @@ doc = "SCDS339B tables 6.1 and 6.3 p. 4, section 10 p. 13: VCC on before NO, NC 
 names = ["SEL1", "SEL2"]
 supply = "VCC"
 operating_max = { of_supply = 1.0 }
-doc = "SCDS339B table 6.3 p. 4"
+vih = { volts = 0.8 }
+vil = { volts = 0.3 }
+when_open = "forbidden"
+doc = "SCDS339B table 6.3 p. 4, levels table 6.5 p. 5, open pin p. 12"
 
 [[part.pin]]
 names = ["VCC"]

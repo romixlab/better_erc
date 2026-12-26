@@ -18,7 +18,8 @@ doc = "AOZ1376DI p. 2"
 [[part.pin]]
 names = ["VOUT"]
 abs_max = { volts = 28.0 }
-doc = "AOZ1376DI p. 3"
+leakage = 35e-6
+doc = "AOZ1376DI p. 3, leakage at 20 V with VIN at 0 V and ENB high, 25 °C"
 
 [[part.pin]]
 names = ["ENB"]
@@ -61,7 +62,7 @@ between = ["VIN", "VOUT"]
 ohms = { typ = 0.02, doc = "AOZ1376DI p. 3 at 20 V, both transistors p. 9" }
 on = { low = ["ENB"], powered = ["VIN"] }
 off = "blocks"
-doc = "AOZ1376DI p. 9"
+doc = "AOZ1376DI p. 9, leakage without VIN p. 3"
 [part.circuit.switch.opens_above]
 pins = ["VIN"]
 set_by = "POVP"
