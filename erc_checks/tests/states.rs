@@ -600,6 +600,7 @@ fn a_finding_on_several_lines_holds_in_the_states_of_any() {
         states: states.iter().map(|s| (*s).to_owned()).collect(),
         causes: Vec::new(),
         switches: Vec::new(),
+        opened: Vec::new(),
     };
     let design = switched_sensors();
     let config = Config::default();

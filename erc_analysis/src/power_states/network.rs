@@ -1,7 +1,7 @@
 //! The sources and feeds of a board: what may bring each net up, and which way power goes through the parts that
 //! could pass it either way.
 
-use super::circuits::{self, Decided, Lines, Terms};
+use super::circuits::{self, Decided, Diode, Lines, Terms};
 use super::{Bias, Control, Feed, PowerSource, PowerStates, Sources};
 use crate::conduction::Element;
 use crate::feed::{MAX_FEED_OHMS, SourceKind, negative_terminal};
@@ -27,27 +27,60 @@ pub(super) struct Passage {
 }
 
 /// Which way a passage goes when both its ends have power without it
-#[derive(Clone, Copy)]
 pub(super) enum Way {
     /// From `a` to `b` by the part's pins
     Pins,
     /// A MOSFET with its body diode from this net to the other
     Body(NetId),
-    /// Either way, whichever end has power: a switch that blocks both ways while it is off
-    Both,
+    /// A switch of a circuit: either way, whichever end has power, with the diodes that are left while it is off
+    Circuit(Vec<Diode>),
     /// Nothing says
     Open,
 }
 
 impl Passage {
+    /// The feeds that take power on from one end: through the contact, and along the diodes of a circuit. Where both ends
+    /// have power without this part, a diode counts only the way that the pins of the part name: the other way it leaks.
+    fn feeds(&self, from: NetId, are_both_live: bool) -> Vec<Feed> {
+        let Way::Circuit(diodes) = &self.way else {
+            return vec![self.feed(from)];
+        };
+        let along = diodes.iter();
+        let along: Vec<&Diode> = along
+            .filter(|d| d.from == from && (d.is_forward || !are_both_live))
+            .collect();
+        // Beside a diode that always conducts the contact brings nothing more
+        if let Some(diode) = along.iter().find(|d| d.is_always) {
+            return vec![self.along(diode)];
+        }
+        let mut out = vec![self.feed(from)];
+        out.extend(along.into_iter().map(|diode| self.along(diode)));
+        out
+    }
+
+    /// The feed along a diode of a circuit
+    fn along(&self, diode: &Diode) -> Feed {
+        let from = diode.from;
+        let decided = diode.terms.decided(Some(from));
+        Feed {
+            part: self.part,
+            from,
+            to: if from == self.a { self.b } else { self.a },
+            enable: decided.enable.or(self.enable),
+            bias: circuits::from_end(diode.bias.clone(), from),
+            control: decided.control,
+            terms: decided.terms,
+        }
+    }
+
     /// The feed that takes power on from one end
     fn feed(&self, from: NetId) -> Feed {
         let to = if from == self.a { self.b } else { self.a };
-        let mut bias = circuits::from_end(self.bias.clone(), from);
+        let bias = circuits::from_end(self.bias.clone(), from);
         let Decided {
             enable,
             mut control,
-            mut terms,
+            terms,
         } = match &self.terms {
             Some(terms) => terms.decided(Some(from)),
             None => Decided {
@@ -56,10 +89,9 @@ impl Passage {
                 terms: None,
             },
         };
-        match self.way {
-            // Along its body diode a transistor always conducts, whatever supply the part has
-            Way::Body(anode) if anode == from => {
-                (bias, terms) = (None, None);
+        match &self.way {
+            // Along its body diode a transistor always conducts
+            Way::Body(anode) if *anode == from => {
                 control = Fact::new(
                     Control::Always,
                     Provenance::Derived {
@@ -72,7 +104,7 @@ impl Passage {
                     rule: "power goes in at the pin named as the output".to_owned(),
                 };
             }
-            Way::Both | Way::Body(_) => control = circuits::control_from(control, from),
+            Way::Body(_) => control = circuits::control_from(control, from),
             _ => {}
         }
         Feed {
@@ -86,17 +118,17 @@ impl Passage {
         }
     }
 
-    /// The feed with power at both ends without this part: a switch works against its body diode, and only an ideal
-    /// diode or an ORing stage works along it
+    /// The feeds with power at both ends without this part: a transistor that a pin drives works against its body diode,
+    /// and only an ideal diode or an ORing stage works along it. A switch of a circuit joins its ends whichever has power.
     fn between_live_nets(&self) -> Vec<Feed> {
-        match self.way {
+        match &self.way {
             Way::Pins => vec![self.feed(self.a)],
             Way::Body(anode) => {
-                let cathode = if anode == self.a { self.b } else { self.a };
+                let cathode = if *anode == self.a { self.b } else { self.a };
                 let switched = matches!(self.control.value, Control::Driven { .. });
-                vec![self.feed(if switched { cathode } else { anode })]
+                vec![self.feed(if switched { cathode } else { *anode })]
             }
-            Way::Both => vec![self.feed(self.a), self.feed(self.b)],
+            Way::Circuit(_) => [self.a, self.b].map(|end| self.feeds(end, true)).concat(),
             Way::Open => Vec::new(),
         }
     }
@@ -131,8 +163,14 @@ pub(super) fn build(src: Sources) -> PowerStates {
     let live = reached(&feeds, roots);
     let rails = src.power.rails.keys().copied();
     unclear.extend(rails.filter(|net| !live.contains(net)));
+    let by_circuit = passages.iter();
+    let by_circuit: BTreeSet<PartId> = by_circuit
+        .filter(|p| matches!(p.way, Way::Circuit(_)))
+        .map(|p| p.part)
+        .collect();
     for feed in &mut feeds {
-        feed.follow(&live);
+        let is_circuit = by_circuit.contains(&feed.part);
+        feed.follow(&live, is_circuit);
     }
     let lines = src.lines();
     let supplies = src.driver_supplies(&feeds, &lines, &live);
@@ -198,7 +236,7 @@ fn direct(feeds: &[Feed], passages: &[Passage], start: &BTreeSet<NetId>) -> Vec<
         out.extend(
             ready
                 .into_iter()
-                .map(|p| p.feed(if live.contains(&p.a) { p.a } else { p.b })),
+                .flat_map(|p| p.feeds(if live.contains(&p.a) { p.a } else { p.b }, false)),
         );
         left = rest;
     }

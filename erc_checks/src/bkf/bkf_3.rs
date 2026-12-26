@@ -257,7 +257,11 @@ fn gate_limit(cx: &Ctx, inner: &InnerEdge, state: &PowerState) -> f64 {
             return Some(0.0);
         }
         let given = state.voltage(net).map(|span| span.nominal);
-        given.or_else(|| cx.power_tree().volts(net))
+        let usual = || {
+            let volts = cx.power_tree().volts(net);
+            volts.filter(|_| state.has_usual_voltage(net))
+        };
+        given.or_else(usual)
     };
     let limits = inner.passes_up_to.iter().filter_map(limit);
     limits.fold(f64::INFINITY, f64::min)

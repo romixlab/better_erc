@@ -17,10 +17,13 @@ pub(super) type Levels = BTreeMap<NetId, Level>;
 static NO_NETS: BTreeSet<NetId> = BTreeSet::new();
 
 /// No feed
-static NO_STEPS: BTreeSet<Step> = BTreeSet::new();
+static NO_STEPS: Opened = BTreeMap::new();
 
 /// The nets that power passes between, from the first to the second
 pub(super) type Step = (NetId, NetId);
+
+/// Where a protector has opened at the voltage of a state, with the most that still passes: nothing, or not known
+pub(super) type Opened = BTreeMap<Step, Level>;
 
 /// What a state is worked out for
 #[derive(Clone, Copy)]
@@ -29,8 +32,7 @@ pub(super) struct Setting<'a> {
     pub causes: &'a BTreeSet<Cause>,
     /// The nets that have power as the project says, though nothing shows where it comes from
     pub live: &'a BTreeSet<NetId>,
-    /// Where a protector may have opened at the voltage of the state
-    pub opened: &'a BTreeSet<Step>,
+    pub opened: &'a Opened,
     /// Takes everything unknown as on, but for the parts the causes name
     pub guess: bool,
 }
@@ -114,8 +116,8 @@ impl PowerStates {
         let Setting {
             causes,
             live,
-            opened,
             guess,
+            ..
         } = setting;
         let mut levels: Levels = self
             .feeds
@@ -174,10 +176,7 @@ impl PowerStates {
                 if from <= to || causes.contains(&Cause::Stated(feed.to)) {
                     continue;
                 }
-                let mut level = from.min(self.condition(feed, &levels, before, setting));
-                if opened.contains(&(feed.from, feed.to)) {
-                    level = level.min(unclear);
-                }
+                let level = from.min(self.condition(feed, &levels, before, setting));
                 if level > to {
                     levels.insert(feed.to, level);
                     open.push(feed.to);
@@ -187,7 +186,8 @@ impl PowerStates {
         levels
     }
 
-    /// Whether a feed passes what is in front of it: its control lets it, and it has its bias supply
+    /// Whether a feed passes what is in front of it: its control lets it, it has its bias supply, and no protector on the
+    /// way has opened
     pub(super) fn condition(
         &self,
         feed: &Feed,
@@ -203,7 +203,11 @@ impl PowerStates {
             }
         };
         let bias = feed.bias.as_ref().map_or(Level::On, |b| b.level(levels));
-        control.min(if setting.guess { known(bias) } else { bias })
+        let opened = setting.opened.get(&(feed.from, feed.to));
+        let supposed = |level| if setting.guess { known(level) } else { level };
+        control
+            .min(supposed(bias))
+            .min(supposed(opened.copied().unwrap_or(Level::On)))
     }
 
     /// Whether a control lets its part conduct; `part` is that of a feed, whose cause may be [`Cause::Unclear`]
@@ -280,6 +284,8 @@ impl PowerStates {
                 source: None,
                 levels,
                 volts: BTreeMap::new(),
+                opened: Opened::new(),
+                lost: BTreeSet::new(),
             }
         };
         let (rest, supposed) = (state(&[], false), state(&[], true));
@@ -324,6 +330,8 @@ impl PowerStates {
                 causes,
                 source: None,
                 volts: BTreeMap::new(),
+                opened: Opened::new(),
+                lost: BTreeSet::new(),
             });
             self.rest = Some(rest);
         }
@@ -341,6 +349,8 @@ impl PowerStates {
             source: None,
             levels: nets.map(|net| (*net, Level::Off)).collect(),
             volts: BTreeMap::new(),
+            opened: Opened::new(),
+            lost: BTreeSet::new(),
         }
     }
 

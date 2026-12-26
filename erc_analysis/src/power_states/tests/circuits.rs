@@ -542,16 +542,25 @@ fn a_given_voltage_passes_a_switch_and_stops_at_an_open_one() {
     assert_eq!(volts("low", "+5V_B"), Some(4.5));
     // Whether it is open is not known, so all of it may arrive
     assert_eq!(volts("between", "+5V_B"), Some(6.0));
-    // A rail behind a protector that opens, or may, is not surely on
-    let level = |state: &str, net: &str| {
-        let state = b.state(state);
-        (state.is_on(b.net(net)), state.is_off(b.net(net)))
-    };
-    for state in ["high", "between"] {
-        assert_eq!(level(state, "+5V_B"), (false, false), "{state}");
-        assert_eq!(level(state, "+5V_A"), (true, false), "{state}");
+    let least = |state: &str| b.state(state).voltage(b.net("+5V_B")).map(|s| s.min);
+    assert_eq!(least("low"), Some(4.5));
+    assert_eq!(least("between"), Some(0.0));
+    // Nothing else feeds the rail behind the open protector
+    for (state, behind) in [
+        ("high", Level::Off),
+        ("between", Level::Unknown),
+        ("low", Level::On),
+    ] {
+        assert_eq!(b.level(state, "+5V_B"), Some(behind), "{state}");
+        assert_eq!(b.level(state, "+5V_A"), Some(Level::On), "{state}");
     }
-    assert_eq!(level("low", "+5V_B"), (true, false));
+    // The 5 V of its name are not there
+    assert!(!b.state("high").has_usual_voltage(b.net("+5V_B")));
+    assert!(b.state("low").has_usual_voltage(b.net("+5V_B")));
+    assert_eq!(
+        b.why("+5V_B", "+5V_A").as_deref(),
+        Some("U2 opens at the voltage")
+    );
 }
 
 #[test]
@@ -608,4 +617,142 @@ fn a_pull_to_a_supply_joins_no_pins() {
         "/G",
         &[two!("R1", "Device:R", "10k", "/CC", "/G")]
     )));
+}
+
+#[test]
+fn a_switch_without_its_own_supply_is_not_surely_on() {
+    let keys = "on = { powered = [\"VAUX\"] }";
+    let level = |vaux: &str| {
+        let pins = wide_pins(["+5V", "+5V_SW", "/NC1", "/NC2", vaux]);
+        own_board(&pins, &[usb!("J1", "+5V")], &wide(keys)).level(ALL_ON, "+5V_SW")
+    };
+    assert_eq!(level("+5V"), Some(Level::On));
+    // Nothing shows where these take their power from
+    assert_eq!(level("+1V2"), Some(Level::Unknown));
+    assert_eq!(level("unconnected-(U1-VAUX-Pad5)"), Some(Level::Unknown));
+    assert_eq!(level("GND"), Some(Level::Off));
+}
+
+/// A switch from IN to OUT that is on while EN is high, with a source of its own at each end: J1 at IN, BT1 at OUT
+fn between_sources(off: &str, enable: &str) -> Bench {
+    let file = own(off, "high = [\"EN\"]");
+    let file = file.replace("VINT", "IN").replace("VBUS", "OUT");
+    let pins = [
+        ("IN", "power_in", "+5V"),
+        ("OUT", "power_out", "+VBAT"),
+        ("EN", "input", enable),
+        ("GND", "power_in", "GND"),
+    ];
+    own_board(&pins, &[usb!("J1", "+5V"), battery!("BT1", "+VBAT")], &file)
+}
+
+#[test]
+fn a_switch_between_two_sources_feeds_by_its_condition() {
+    // EN is on IN. With BT1 absent the contact brings OUT up. With J1 absent nothing turns the switch on, and what the
+    // diode leaks back into IN is no supply
+    let b = between_sources("{ diode_from = \"OUT\" }", "+5V");
+    assert_eq!(b.with(&[b.absent("BT1")], "+VBAT"), Some(Level::On));
+    assert_eq!(b.with(&[b.absent("J1")], "+5V"), Some(Level::Off));
+    assert_eq!(b.with(&[b.absent("J1")], "+VBAT"), Some(Level::On));
+
+    // The same for a switch that blocks
+    let b = between_sources("\"blocks\"", "+5V");
+    assert_eq!(b.with(&[b.absent("BT1")], "+VBAT"), Some(Level::On));
+    assert_eq!(b.with(&[b.absent("J1")], "+5V"), Some(Level::Off));
+
+    // EN on OUT, the diode from IN to OUT: it starts the switch
+    let b = between_sources("{ diode_from = \"IN\" }", "+VBAT");
+    assert_eq!(b.with(&[b.absent("BT1")], "+VBAT"), Some(Level::On));
+}
+
+#[test]
+fn a_switch_that_may_leave_a_diode_is_not_surely_off() {
+    let pins = aoz("+5V", "+5V_SW", "/EN");
+    let level = |file: &str| {
+        let b = own_board(&pins, &[usb!("J1", "+5V"), mcu!("U3", "+5V", "/EN")], file);
+        b.with(&[b.off("+5V_SW")], "+5V_SW")
+    };
+    let blocks = own("\"blocks\"", "high = [\"EN\"]");
+    assert_eq!(level(&blocks), Some(Level::Off));
+    // Without `off` nobody says what is left
+    let unsaid = blocks.replace("off = \"blocks\"\n", "");
+    assert_eq!(level(&unsaid), Some(Level::Unknown));
+}
+
+#[test]
+fn a_diode_of_a_block_diagram_makes_its_feed_an_estimate() {
+    let pins = aoz("+5V", "+5V_SW", "+5V_SW");
+    let is_estimate = |more: &str| {
+        let off = format!("{{ diode_from = \"VINT\"{more} }}");
+        let b = own_board(&pins, &[usb!("J1", "+5V")], &own(&off, "high = [\"EN\"]"));
+        assert_eq!(b.level(ALL_ON, "+5V_SW"), Some(Level::On));
+        let mut into = b.states.feeds.iter().filter(|f| f.to == b.net("+5V_SW"));
+        into.any(|f| f.control.source.is_estimate())
+    };
+    assert!(!is_estimate(""));
+    assert!(is_estimate(", from_figure = true"));
+}
+
+#[test]
+fn a_protector_that_watches_its_own_output_settles_on_nothing() {
+    // SNS is behind OUT: closed it sees 9 V and opens, open it sees nothing and closes
+    let limit =
+        "opens_above = { pins = [\"SNS\"], volts = { min = 5.5, max = 6.5 }, doc = \"D p. 3\" }";
+    let file =
+        plain_switch("GUARD1", limit).replace("\"OUT\", \"GND\"]", "\"OUT\", \"SNS\", \"GND\"]");
+    let pins = [
+        ("IN", "power_in", "+5V"),
+        ("OUT", "power_out", "+5V_SW"),
+        ("SNS", P, "+5V_F"),
+        ("GND", "power_in", "GND"),
+    ];
+    let mut b = Bench::with_parts(
+        &[
+            ("U1", "Power:GUARD1", "GUARD1", "Load switch", &pins),
+            usb!("J1", "+5V"),
+            two!("FB1", "Device:FerriteBead", "600R", "+5V_SW", "+5V_F"),
+        ],
+        &[("guard.toml", &file)],
+    );
+    b.give("high", &[], &[("+5V", 9.0)]);
+    b.give("low", &[], &[("+5V", 4.5)]);
+    assert_eq!(b.level("low", "+5V_SW"), Some(Level::On));
+    assert_eq!(b.level("high", "+5V_SW"), Some(Level::Unknown));
+    let volts = b.state("high").voltage(b.net("+5V_SW"));
+    assert!(volts.is_none_or(|span| span.min == 0.0), "{volts:?}");
+}
+
+#[test]
+fn a_protector_is_sure_only_beyond_its_lowest_and_highest_figure() {
+    let pins = wide_pins(["+5V", "+5V_SW", "/NC1", "/NC2", "/NC3"]);
+    let passes = |figures: &str, volts: f64| {
+        let keys = format!(
+            "on = {{ powered = [\"VINT\"] }}\n\
+             opens_above = {{ pins = [\"VINT\"], volts = {{ {figures} }}, doc = \"D p. 3\" }}"
+        );
+        own_board(&pins, &[usb!("J1", "+5V")], &wide(&keys)).passes("+5V", volts)
+    };
+    let is_not_known = |carried: Carried| matches!(carried, Carried::NotKnown(_));
+    assert!(is_not_known(passes("typ = 6.0", 5.0)));
+    assert!(is_not_known(passes("typ = 6.0", 7.0)));
+    assert_eq!(passes("min = 5.5, typ = 6.0", 5.0), Carried::Volts(5.0));
+    assert!(is_not_known(passes("min = 5.5, typ = 6.0", 7.0)));
+    assert!(is_not_known(passes("typ = 6.0, max = 6.5", 5.0)));
+    assert_eq!(passes("typ = 6.0, max = 6.5", 7.0), Carried::Nothing);
+}
+
+#[test]
+fn a_switch_to_ground_may_join_two_pins() {
+    let pins = [
+        ("X1", P, "/CC"),
+        ("X2", P, "GND"),
+        ("GND", "power_in", "GND"),
+    ];
+    let b = Bench::of(&[
+        ("U1", "Test:CHIP", "CHIP", "IC", &pins),
+        two!("SW1", "Switch:SW_Push", "SW_Push", "/CC", "GND"),
+    ]);
+    let part = b.board.part_by_designator("U1").unwrap();
+    let joined = conducts::joined(b.graph(), &b.board.part(part).pins[..2]);
+    assert!(matches!(joined, Conducts::NotKnown(_)), "{joined:?}");
 }

@@ -240,11 +240,13 @@ impl On<'_> {
         }
     }
 
-    /// The voltage of a net and what states it: the state's own where the project gives one, else the usual one
+    /// The voltage of a net and what states it: the state's own where the project gives one, else the usual one. None
+    /// behind a protector that opened at the voltage of the state.
     pub(super) fn voltage(&self, net: NetId) -> Option<(Span, &Provenance)> {
         let state = &self.levels.power;
         let of_state = state.voltage(net).zip(state.source.as_ref());
         let tree = &self.circuit.analyses.power_tree;
-        of_state.or_else(|| tree.voltage(net).map(|v| (v.value.0, &v.source)))
+        let usual = || tree.voltage(net).map(|v| (v.value.0, &v.source));
+        of_state.or_else(|| usual().filter(|_| state.has_usual_voltage(net)))
     }
 }
