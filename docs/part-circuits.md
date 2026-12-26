@@ -91,7 +91,9 @@ Then check the entry. `cargo test -p erc_parts db` reports a pin that does not e
 | `switch` | `between`, `ohms`, `on`, `off`, `opens_above`, `passes_up_to` | A contact between two nodes |
 | `resistor` | `between`, `ohms`, `on` | An internal pull-up, pull-down, or discharge resistor |
 | `diode` | `from`, `to`, `volts` | Conducts from the first node to the second |
-| `clamp` | `from`, `to`, `volts` | Conducts only above its voltage |
+| `clamp` | `from`, `to`, `volts` | Conducts from `to` to `from` above its voltage, and from `from` to `to` as a diode |
+
+A clamp that protects a line against a high voltage therefore has `from = "GND"` and `to` at the line. Written the other way round, it is a diode from the line to ground, and the checks do not take it for a protection.
 
 These are the short forms of [the circuit format](circuit-format.md). A part file can use every other device of that format too.
 
@@ -129,6 +131,25 @@ doc = "DS1 p. 16"
 ### Nodes inside the chip
 
 If all nodes are pins, you do not have to list them. If the circuit has a node that is not a pin, list both: `pins = ["IN", "OUT"]` and `nodes = ["MID"]`. An inner node is never a net of the board.
+
+### A pin with a further name
+
+Symbols of the same chip can name a pin differently. Give the pin its further name with `pin`, and name in `node` the pin that it is the same as. Here, some symbols call the pin `1D+` of a USB switch `D1+`.
+
+```toml
+[part.circuit]
+pins = ["D+", "1D+", "D1+", "OE", "VCC"]
+[[part.circuit.pin]]
+name = "D1+"
+node = "1D+"
+[[part.circuit.switch]]
+between = ["D+", "1D+"]
+on = { low = ["OE"], powered = ["VCC"] }
+off = "blocks"
+doc = "DS1 p. 6"
+```
+
+With such a table, `pins` has to name every pin of the circuit. Without the list, the file does not load, because only the pins with a table of their own are known. The further name also belongs in the `names` of a `[[part.pin]]`.
 
 ### Gates that drive a switch
 
@@ -212,14 +233,17 @@ The switch inside `X1` is called `X1.S` in findings and in the inspector. Join e
 
 ## A fact is written once
 
-A circuit replaces the keys that say the same. The loader refuses an entry that states a fact in both places.
+A circuit replaces the keys that say the same. If an element states a fact with certainty, better_erc fills in the key, and the loader refuses an entry that also writes it.
+
+An element with `from_figure = true` is no certain statement. It fills in no key, and you can still write the key beside it. The key `pull` is the exception: it is refused in every entry with a circuit.
 
 | Key of the entry | Follows from |
 |---|---|
-| `pull` of a pin | A resistor from the pin to a supply or a ground; the key is refused for every pin of the entry |
-| `fail_safe` of a pin | A diode from the pin to a supply: the pin is not fail-safe |
-| `dead_battery_rd` of a pin | A resistor to ground that is there without a supply |
-| `reverse_blocked`, `load_disconnect` | What remains when the switch is open |
+| `pull` of a pin | A resistor from the pin to a supply or a ground, if it is always there, or there while pins have a level or supplies are present |
+| `fail_safe` of a pin | A diode without `on` from the pin to a supply: the pin is not fail-safe |
+| `dead_battery_rd` of a pin | A resistor to ground with `unpowered` and without `joined` |
+| `reverse_blocked` | `off = "blocks"` at every switch between two pins |
+| `load_disconnect` | What remains when the switch of a boost converter is open |
 | `figures.output_discharge` | The resistor from the output to ground while the switch is open |
 
 `rest` is the only exception. It states when two nodes are joined, for a chip whose elements do not say it. It may repeat what an element says:
@@ -236,13 +260,17 @@ doc = "DS1 p. 8"
 
 Write down what the datasheet says, and leave out the rest. A missing element means that nobody knows it, never that it is not there.
 
-better_erc cannot follow every element. These make the answer "not known", and the inspector names them:
+better_erc cannot follow every element. These make the answer "not known", and the inspector shows them:
 
 - A comparator, an operational amplifier, or a latch that decides whether a switch is closed. It decides by a voltage, or by what happened before.
 - The output stage of a gate that drives a pin. The signal is followed, but not the current from the supply of the gate.
 - A `part` that has no circuit, or whose pins are not all joined.
 - A `scripted` part. No script runs yet: the text is kept, and the part joins nothing that better_erc knows of. Describe such a chip with a `rest` if its states are simple.
 - Two clamps against each other, or a clamp against a diode.
+- A switch without `off`. While it is open, a diode in either direction may remain.
+- A switch that a voltage or a current works, instead of the level of a pin.
+- A depletion or junction field-effect transistor, which conducts without a gate voltage.
+- A capacitor, or a voltage or current source.
 
 No check concludes that a way is open because of such an element.
 
@@ -253,6 +281,8 @@ A check asks whether a current can pass from one pin to another. better_erc ther
 - **In series**, the conditions of all elements have to hold. The resistances add up, but only if every element has one. A switch of 20 mΩ in front of a switch without a value gives a way without a value.
 - **Side by side**, two ways of the same kind become one way that conducts when either of them does. It keeps only the values and limits that both have.
 - **A pin that the symbol does not have** makes a way "not known" if the other end of that way is a pin of the symbol.
+
+A diode between a signal pin and a supply or a ground is a protection diode. A check that follows a signal or a supply through the chip does not go through it. The diode stays in the list of ways, and a check that looks for such diodes finds it. A diode beside a contact, or between two supplies, can carry the current of the circuit, so it is a way like any other.
 
 A way has at most eight elements. If a circuit is larger than better_erc can follow, the inspector says where it stopped.
 
@@ -276,7 +306,7 @@ A check asks about a [power state](app.md#choose-a-state): which rails are on, a
 | [`DRV-9`](checks/drv/drv-9.md) | The flyback diodes and clamps inside a driver |
 | [`DBG-7`](checks/dbg/dbg-7.md) | A pull inside the chip that holds an open enable pin |
 
-The other checks that read an internal pull do not ask for its condition. For them, a pull-up that is there only while `OE` is high counts as always there.
+The other checks that read an internal pull do not ask for its condition. For them, a pull-up that is there only while `OE` is high counts as always there. They do not see a pull at all if its condition names an inner node, such as a register bit, or uses `joined` or `unpowered`.
 
 A circuit also decides the voltages of the power states. A pass gate passes no more than the supply in `passes_up_to`. A protector passes nothing above the highest voltage at which it opens. Between its lowest and its highest voltage, the answer is "not known". If `set_by` names a pin, the resistor from that pin to ground on the board chooses the row of the table.
 
@@ -298,6 +328,8 @@ The picture shows the chip as a box with its pins on the edge, on the same sides
 | Dashed with an unequal sign | The channels that it stands for are in different states |
 | A contact with a diode beside it | A switch that leaves this diode while it is open |
 | A contact with two opposed diodes beside it | A switch with `off = "blocks"` |
+
+An element that is on no way between two pins also has a question mark. A gate that only drives a switch is such an element: the picture marks it, although better_erc follows the condition through it. The list of ways below the picture says when the switch is closed.
 
 The name and the value of an element are above it, and its condition and its limits are below it. The channels of a `repeat` are drawn once, under a header that names them all. A repeat is drawn channel by channel if something outside it joins only one of its channels.
 
