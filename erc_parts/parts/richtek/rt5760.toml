@@ -3,7 +3,7 @@ DS5760-04 = "Richtek RT5760A/B/C/D, DS5760A/B/C/D-04, November 2020"
 
 [[part]]
 name = "RT5760"
-match = ["RT5760[ABCD]*"]
+match = ["RT5760", "RT5760[ABCD]*"]
 
 [part.figures]
 vin = { min = 2.5, max = 6.0, doc = "DS5760-04 p. 9" }

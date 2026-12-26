@@ -27,10 +27,9 @@ doc = "SLVSAG6D table 6.1 p. 4, table 6.5 p. 5"
 names = ["IN", "OUT", "GND"]
 doc = "SLVSAG6D p. 3"
 
-# Inside: the pass transistor, which regulates and so is no contact, its body diode and the divider that senses the output
+# Inside: the pass transistor, which regulates and so is no contact, and its body diode. The divider that senses the
+# output (p. 10) has no stated value and is left out.
 [part.circuit]
-pins = ["IN", "OUT", "GND"]
-nodes = ["FB"]
 undervoltage = { IN = { typ = 1.9 }, doc = "SLVSAG6D table 6.5 p. 5" }
 [[part.circuit.part]]
 name = "Pass element"
@@ -41,14 +40,6 @@ doc = "SLVSAG6D section 7.2 p. 10, PMOS pass element p. 11"
 from = "OUT"
 to = "IN"
 doc = "SLVSAG6D section 7.3.1 p. 11, body diode of the pass transistor"
-[[part.circuit.resistor]]
-between = ["OUT", "FB"]
-from_figure = true
-doc = "SLVSAG6D section 7.2 p. 10"
-[[part.circuit.resistor]]
-between = ["FB", "GND"]
-from_figure = true
-doc = "SLVSAG6D section 7.2 p. 10"
 
 [[part.variant]]
 match = ["TLV70212*"]
@@ -145,10 +136,9 @@ doc = "SLVSAG6D table 6.1 p. 4, table 6.5 p. 5"
 names = ["IN", "OUT", "GND"]
 doc = "SLVSAG6D p. 3"
 
-# Inside: the pass transistor, which regulates and so is no contact, its body diode and the divider that senses the output
+# Inside: the pass transistor, which regulates and so is no contact, and its body diode. The divider that senses the
+# output (p. 11) has no stated value and is left out.
 [part.circuit]
-pins = ["IN", "OUT", "GND", "EN"]
-nodes = ["FB"]
 undervoltage = { IN = { typ = 1.9 }, doc = "SLVSAG6D table 6.5 p. 5" }
 [[part.circuit.part]]
 name = "Pass element"
@@ -159,14 +149,6 @@ doc = "SLVSAG6D section 7.2 p. 11, PMOS pass element p. 11"
 from = "OUT"
 to = "IN"
 doc = "SLVSAG6D section 7.3.1 p. 11, body diode of the pass transistor"
-[[part.circuit.resistor]]
-between = ["OUT", "FB"]
-from_figure = true
-doc = "SLVSAG6D section 7.2 p. 11"
-[[part.circuit.resistor]]
-between = ["FB", "GND"]
-from_figure = true
-doc = "SLVSAG6D section 7.2 p. 11"
 [[part.circuit.resistor]]
 between = ["OUT", "GND"]
 ohms = { typ = 120.0, doc = "SLVSAG6D table 6.5 p. 5" }
