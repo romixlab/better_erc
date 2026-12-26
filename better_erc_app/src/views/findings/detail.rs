@@ -134,7 +134,7 @@ fn head(ui: &mut Ui, row: &Row) {
         let title = page::inline(ui, &found.title, Some(t.colors.text_muted));
         ui.add(Label::new(title));
         for (word, help) in row.marks() {
-            ui.badge(word, Tone::Neutral, help);
+            ui.badge(word, Tone::Neutral, help.as_ref());
         }
     });
 }

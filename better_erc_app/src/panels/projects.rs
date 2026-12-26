@@ -11,6 +11,9 @@ const OPEN: &str = "Open a design";
 /// The tab menu's entry that reads a project again
 const RELOAD: &str = "reload";
 
+/// The tab menu's entry that opens the dialog of the facts about the board
+const FACTS: &str = "facts";
+
 /// What the tabs of one frame say
 pub(crate) struct ProjectTabs {
     tabs: Vec<Shown>,
@@ -23,6 +26,8 @@ struct Shown {
     path: String,
     /// The state of a project that does not show as it is on disk, and why
     tag: Option<(&'static str, String)>,
+    /// Nothing of it was read yet
+    is_unread: bool,
 }
 
 impl ProjectTabs {
@@ -37,6 +42,7 @@ impl ProjectTabs {
                     id: project.name.to_string(),
                     path: project.path.display().to_string(),
                     tag: tag(project),
+                    is_unread: project.generation.is_none(),
                 })
                 .collect(),
         }
@@ -47,11 +53,20 @@ impl ProjectTabs {
         let mut strip = DocTabs::new()
             .kind("projects")
             .new_button(OPEN)
-            .menu(DocMenuEntry::new(RELOAD, "Reload").tooltip("Read the project's files again"));
+            .menu(DocMenuEntry::new(RELOAD, "Reload").tooltip("Read the project's files again"))
+            .menu(DocMenuEntry::new(FACTS, "Board facts…").tooltip(
+                "What kind of board it is: its stage, host, power, leakage and mounting. The checks follow it.",
+            ));
         for shown in &self.tabs {
             let mut tab = DocTab::new(&shown.id, &shown.id).path(&shown.path);
             if let Some((text, why)) = &shown.tag {
                 tab = tab.tag(text, why);
+            }
+            if shown.is_unread {
+                tab = tab.menu_off(
+                    FACTS,
+                    "The design is not read: wait for it, or correct what failed",
+                );
             }
             strip = strip.tab(tab);
         }
@@ -59,6 +74,13 @@ impl ProjectTabs {
             Some(id) => strip.focused(id),
             None => strip,
         }
+    }
+
+    /// The project whose facts the person wants to see
+    pub(crate) fn facts_asked(&self, did: &DocTabsOutput) -> Option<ProjectName> {
+        let picked = did.menu.as_ref().filter(|m| m.entry == FACTS)?;
+        let shown = self.tabs.iter().find(|t| t.id == picked.document)?;
+        Some(shown.name.clone())
     }
 
     /// What the person did with the tabs
