@@ -5,7 +5,7 @@
 use crate::reading::{Known, Missing, Reading, Spread};
 use crate::unit::Unit;
 use erc_analysis::class::PartClasses;
-use erc_analysis::conduction::Conduction;
+use erc_analysis::conduction::{Conduction, Edge, Element};
 use erc_analysis::feed::Feeds;
 use erc_analysis::passive_role::PassiveRoles;
 use erc_analysis::passive_tech::{PassiveKind, PassiveTech};
@@ -84,6 +84,21 @@ impl<'a> Circuit<'a> {
     /// `U1.3`
     pub fn pin_name(&self, pin: PinId) -> String {
         self.board().pin_name(pin)
+    }
+
+    /// Whether an edge is a resistor inside a chip, such as the feedback resistor of a current-sense amplifier. The
+    /// chip still drives its output, and the part's value is no resistance.
+    pub fn is_inside_chip(&self, edge: &Edge) -> bool {
+        matches!(edge.element, Element::Resistor(_))
+            && self.conduction.inner.parts.contains(&edge.part)
+            && !self.classes.get(edge.part).is_resistor()
+    }
+
+    /// The channels at a net without the resistors inside chips
+    pub fn links_at(&self, net: NetId) -> impl Iterator<Item = &'a Edge> {
+        let cx = *self;
+        let edges = self.conduction.edges_at(net);
+        edges.filter(move |edge| !cx.is_inside_chip(edge))
     }
 
     /// The value of a resistor, capacitor, inductor or bead with its tolerance: 5 % is assumed for a resistor and

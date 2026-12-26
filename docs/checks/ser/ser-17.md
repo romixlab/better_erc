@@ -58,7 +58,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: net +3V3, net +5V, pin U1.4, pin U2.1
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
                             +5V voltage = 5 V (derived voltage from the net name)
-                            U2.4 supply = +5V (derived the part's only supply)
+                            U2.4 supply = +5V (partdb builtin:ti/tcan1044v.toml TCAN1044V)
                             U1.4 supply = +3V3 (derived the part's only supply)
                             U1.4 highest level = 3.3 V (assumed an input without part data takes no more than its supply)
                             fix: the transceiver's logic supply (VIO) from the MCU's I/O rail; a transceiver with a VIO pin where it has none
@@ -78,7 +78,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             related: net +1V8, net +3V3, pin U9.4
                             +1V8 voltage = 1.8 V (derived voltage from the net name)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
-                            U10.4 supply = +1V8 (derived I/O supply by its pin name)
+                            U10.4 supply = +1V8 (partdb builtin:ti/tcan1044v.toml TCAN1044V)
                             U9.4 supply = +3V3 (derived the part's only supply)
                             U9.4 high threshold = 2 V (assumed CMOS input: low below 0.3, high above 0.7 of the supply)
                             fix: the transceiver's logic supply (VIO) from the MCU's I/O rail; a transceiver with a VIO pin where it has none

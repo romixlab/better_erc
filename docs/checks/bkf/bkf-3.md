@@ -6,21 +6,21 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-4, NET-10 |
 
-**Missing:** integrated pass-gate translators.
+**Missing:** pull-ups and clamp diodes inside a chip as the way from the line behind a pass gate into the rail.
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, power states, signal following.
 
 <!-- berc:facts-end -->
 
-**Looks at.** Which rails can be off while others are on, the MOSFETs between two signal lines with their body diodes, and what makes the lines on both sides high.
+**Looks at.** Which rails can be off while others are on, the MOSFETs between two signal lines with their body diodes, the pass gates in [the circuits of chips](../../part-circuits.md), and what makes the lines on both sides high.
 
-**What it catches.** A discrete pass-transistor translator (a BSS138 per line) whose body diode conducts from the powered side into the off side's rail through that side's pull-ups.
+**What it catches.** A discrete pass-transistor translator (a BSS138 per line) whose body diode conducts from the powered side into the off side's rail through that side's pull-ups. An integrated translator does the same if its pass gate stays closed while the rail of one side is off.
 
 **Why it matters.** The BSS138 shifter isolates a powered-down *low* side well: gate at 0 V, FET off, body diode reverse-biased. It does not isolate a powered-down *high* side: the low side's pull-up drives the source high, the body diode (source to drain in an N-channel FET) conducts into the high-side bus, and the high-side pull-up carries that current into the dead rail.
 
 **Example.** A 3.3 V MCU with a BSS138 shifter to a 5 V sensor bus whose `+5V_SENS` rail is switched off: SDA idles high on the 3.3 V side, so the 5 V bus and, through its 4.7 kΩ pull-ups, the sensor rail are lifted towards 3 V.
 
-**How to check.** Take each MOSFET between two signal lines whose gate is on a rail, directly or through a resistor. The body diode of an N-channel transistor points from its source to its drain. A backfeed exists when an output or a pull-up to a rail that is on holds the source side high while the pull-up on the drain side goes to a rail that is off then. The current is the high level less 0.7 V over the resistance on both sides, reported above `off_current_max` (100 µA). The transistors between one pair of rails are one finding. An integrated pass-gate translator such as the PCA9306 is not judged.
+**How to check.** Take each MOSFET between two signal lines whose gate is on a rail, directly or through a resistor. The body diode of an N-channel transistor points from its source to its drain. A backfeed exists when an output or a pull-up to a rail that is on holds the source side high while the pull-up on the drain side goes to a rail that is off then. The current is the high level less 0.7 V over the resistance on both sides, reported above `off_current_max` (100 µA). The transistors between one pair of rails are one finding. An integrated pass-gate translator is judged if its circuit is known. Its switch counts in each state in which it is not surely open, and it passes no more than the supply that limits it. If it is not known whether the switch is closed, the finding is an estimate. A pull-up or a clamp diode inside the chip is not counted as the way into the rail that is off, so look at those by hand.
 
 **Fix.** Switch the pull-ups with the rail they belong to, use a translator with Ioff on both ports, or keep the high-side rail on whenever the low side is.
 

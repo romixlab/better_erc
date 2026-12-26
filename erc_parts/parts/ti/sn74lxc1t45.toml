@@ -15,7 +15,6 @@ doc = "SCES934A table 6.1 p. 4, table 6.3 p. 5"
 names = ["A", "B"]
 abs_max = { volts = 6.5 }
 operating_max = { volts = 5.5 }
-when_open = "allowed"
 fail_safe = true
 doc = "SCES934A table 6.1 p. 4, table 6.3 p. 5, power-down current p. 7"
 
@@ -25,5 +24,58 @@ supply = "VCCA"
 abs_max = { volts = 6.5 }
 operating_max = { volts = 5.5 }
 when_open = "allowed"
-pull = { side = "down", doc = "SCES934A p. 1" }
 doc = "SCES934A table 6.1 p. 4, table 6.3 p. 5"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SCES934A p. 3"
+
+# Inside: a buffer each way for each channel, one of them on by DIR. Its output is off without both supplies.
+# Not here: the 100 kOhm pull-downs of the data pins, there only for a short time after an output goes off (SCES934A section 8.3.1.1 p. 20).
+[part.circuit]
+pins = ["VCCA", "VCCB", "GND", "DIR", "A", "B"]
+nodes = ["TO_B", "TO_A"]
+[[part.circuit.gate]]
+name = "to B"
+logic = "buffer"
+inputs = ["A"]
+output = "TO_B"
+supply = "VCCB"
+ground = "GND"
+doc = "SCES934A table 8-1 p. 22, block diagram p. 19"
+[[part.circuit.switch]]
+name = "to B, output"
+between = ["TO_B", "B"]
+on = { high = ["DIR"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+doc = "SCES934A table 8-1 p. 22, off without a supply p. 20, Ioff p. 7"
+[[part.circuit.gate]]
+name = "to A"
+logic = "buffer"
+inputs = ["B"]
+output = "TO_A"
+supply = "VCCA"
+ground = "GND"
+doc = "SCES934A table 8-1 p. 22, block diagram p. 19"
+[[part.circuit.switch]]
+name = "to A, output"
+between = ["TO_A", "A"]
+on = { low = ["DIR"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+doc = "SCES934A table 8-1 p. 22, off without a supply p. 20, Ioff p. 7"
+[[part.circuit.diode]]
+from = "GND"
+to = "A"
+doc = "SCES934A figure 8-2 p. 22, IIK and IOK p. 4"
+[[part.circuit.diode]]
+from = "GND"
+to = "B"
+doc = "SCES934A figure 8-2 p. 22, IIK and IOK p. 4"
+[[part.circuit.resistor]]
+between = ["DIR", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES934A section 8.3.1.2 p. 20, always there"
+[[part.circuit.diode]]
+from = "GND"
+to = "DIR"
+doc = "SCES934A figure 8-2 p. 22, IIK and IOK p. 4"

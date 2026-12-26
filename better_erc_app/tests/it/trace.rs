@@ -1,6 +1,6 @@
 //! The signal trace on test schematics.
 
-use crate::support::{app, copy, options, schematic, settle};
+use crate::support::{app, copy, options, painted, schematic, settle};
 use better_erc::workspace::states::SwitchKey;
 use better_erc::workspace::{Item, ItemRef};
 use better_erc_app::BetterErcApp;
@@ -474,5 +474,13 @@ fn a_divider_is_one_side_of_its_tap() {
 fn a_step_through_a_chip_says_when_the_way_inside_is_closed() {
     let mut h = trace("bkf-10_translator_pull_ups", "net:/IO_1", trace_view);
     h.get_by_label_contains("2 nets,");
+    // The condition is there to its end, whether it holds now, and the page
+    let texts: Vec<String> = painted(&h).iter().map(|g| g.text().to_owned()).collect();
+    let all = texts.join(" ");
+    for part in [
+        "inside", "VCCB", "supply", "now", "conducts", "page", "SCES640L",
+    ] {
+        assert!(all.contains(part), "{part} is not in {all}");
+    }
     h.snapshot("trace_inside_a_chip");
 }

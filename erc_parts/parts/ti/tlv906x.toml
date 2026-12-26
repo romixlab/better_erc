@@ -3,7 +3,7 @@ SBOS839N = "Texas Instruments TLV9061, TLV9062, TLV9064, SBOS839N, July 2026"
 
 [[part]]
 name = "TLV906x"
-match = ["TLV906[124]", "TLV906[124][ISX]*"]
+match = ["TLV906x", "TLV906[124]", "TLV906[124][ISX]*"]
 
 [part.figures]
 cap_load_max = { max = 100e-12, doc = "SBOS839N section 3 p. 1, capacitive load drive" }
@@ -11,3 +11,45 @@ in_footroom = { max = -0.1, doc = "SBOS839N section 6.10 p. 13" }
 in_headroom = { max = -0.1, doc = "SBOS839N section 6.10 p. 13" }
 out_footroom = { max = 0.02, doc = "SBOS839N section 6.10 p. 13, 10 kΩ to half the supply" }
 out_headroom = { max = 0.02, doc = "SBOS839N section 6.10 p. 13, 10 kΩ to half the supply" }
+
+[[part.pin]]
+names = ["+", "-", "IN+", "IN-", "IN1+", "IN1-", "IN2+", "IN2-", "IN3+", "IN3-", "IN4+", "IN4-"]
+supply = "V+"
+abs_max = { above_supply = 0.5 }
+doc = "SBOS839N section 5 p. 5 to p. 9, maximum section 6.1 p. 10"
+
+[[part.pin]]
+names = ["SHDN", "SHDN1", "SHDN2", "SHDN12", "SHDN34"]
+supply = "V+"
+vih = { volts = 1.2 }
+vil = { volts = 0.2 }
+when_open = "forbidden"
+doc = "SBOS839N section 5 p. 5 to p. 9, section 7.3.5 p. 23, levels against V-, no internal pull-up"
+
+[[part.pin]]
+names = ["OUT", "OUT1", "OUT2", "OUT3", "OUT4", "V+", "V-"]
+doc = "SBOS839N section 5 p. 5 to p. 9"
+
+# Inside: the diodes of the inputs and outputs. What the amplifier itself drives is not in it. The names are those of
+# the single, dual and quad parts, and of symbols that call each input + or -.
+[part.circuit]
+[[part.circuit.repeat]]
+names = { INPUT = ["+", "-", "IN+", "IN-", "IN1+", "IN1-", "IN2+", "IN2-", "IN3+", "IN3-", "IN4+", "IN4-"] }
+[[part.circuit.repeat.diode]]
+from = "INPUT"
+to = "V+"
+doc = "SBOS839N section 6.1 note 2 p. 10, section 8.3.1 p. 26"
+[[part.circuit.repeat.diode]]
+from = "V-"
+to = "INPUT"
+doc = "SBOS839N section 6.1 note 2 p. 10, section 8.3.1 p. 26"
+[[part.circuit.repeat]]
+names = { OUTPUT = ["OUT", "OUT1", "OUT2", "OUT3", "OUT4"] }
+[[part.circuit.repeat.diode]]
+from = "OUTPUT"
+to = "V+"
+doc = "SBOS839N section 8.3.1 p. 26"
+[[part.circuit.repeat.diode]]
+from = "V-"
+to = "OUTPUT"
+doc = "SBOS839N section 8.3.1 p. 26"

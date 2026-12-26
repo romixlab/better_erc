@@ -3,7 +3,7 @@
 //! cannot be reduced is in [`Inner::stopped`] with the pins it may join, and never left out silently.
 //!
 //! The steps, a file each: [`parts`] puts nested parts in place, [`elements`] makes links of the elements, [`logic`]
-//! follows a gate signal back to pins, [`ways`] joins links to ways, [`rest`] adds what the circuit states outright.
+//! follows a gate signal back to pins, [`rest`] adds what the circuit states outright, [`ways`] joins links to ways.
 
 mod elements;
 mod logic;
@@ -21,7 +21,7 @@ use circuit_model::circuit::Object;
 use circuit_model::id::{ObjectId, Ref};
 use erc_model::part_circuit::PartCircuit;
 use erc_model::part_data::Figure;
-use erc_model::{PartId, PinId, Provenance};
+use erc_model::{NetKind, PartId, PinId, Provenance};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -33,6 +33,12 @@ pub struct Inner {
     pub stopped: Vec<Stopped>,
     /// The parts whose edges come from a circuit and from no guess by names
     pub parts: BTreeSet<PartId>,
+    /// When each element of a part's circuit conducts by itself, by its id in [`PartCircuit::flat`]: a switch by its
+    /// contact and not by its body diode, a `rest` by its `closed`. A nested part has the condition that all of its elements share, else
+    /// [`When::NotKnown`]. A gate with several inputs is no way for a signal, and has none.
+    pub conditions: BTreeMap<PartId, BTreeMap<u64, When>>,
+    /// The names of the circuit's pins that the symbol of the part has
+    pub found: BTreeMap<PartId, BTreeSet<String>>,
 }
 
 /// What one way through a part is made of
@@ -45,6 +51,11 @@ pub enum Kind {
     Diode,
     /// Conducts from `b` to `a` above its voltage, from `a` to `b` as a diode
     Clamp,
+    /// A gate drives the edge's `b` as its `a` says. No current flows from one to the other.
+    Buffer {
+        /// A direction pin chooses which end drives, and the condition says only that one of them does
+        both_ways: bool,
+    },
 }
 
 /// What a circuit says of one edge
@@ -52,7 +63,7 @@ pub enum Kind {
 pub struct InnerEdge {
     pub kind: Kind,
     pub when: When,
-    /// The resistance of the whole way, where every element on it has one
+    /// The resistance of the whole way, where every element on it has one and no other way lies beside it
     pub ohms: Option<Figure>,
     /// The forward voltage of a diode, the voltage of a clamp
     pub volts: Option<Figure>,
@@ -62,8 +73,8 @@ pub struct InnerEdge {
     /// The whole way opens above each of these. Empty: nothing is known to open it, so it may stay closed at any
     /// voltage.
     pub opens_above: Vec<OpensAbove>,
-    /// A limit of voltage is known that is not in the two lists: only some of the ways side by side have it, or the
-    /// symbol does not have its pin. Less than the full voltage may pass.
+    /// A limit of voltage is known that is not in the two lists: only some of the ways side by side have it, the
+    /// symbol does not have its pin, or it is the gate voltage of a transistor. Less than the full voltage may pass.
     pub has_other_limit: bool,
     /// The elements on the way, from `a` to `b`
     pub elements: Vec<ElementRef>,
@@ -229,6 +240,10 @@ pub struct Stopped {
 pub(super) struct Reduced {
     pub channels: Vec<(Channel, InnerEdge)>,
     pub stopped: Vec<Stopped>,
+    /// [`Inner::conditions`] of the part
+    pub conditions: BTreeMap<u64, When>,
+    /// [`Inner::found`] of the part
+    pub found: BTreeSet<String>,
 }
 
 /// A circuit with its pins found on the part
@@ -241,16 +256,23 @@ struct Seen<'r> {
     outer: BTreeSet<ObjectId>,
     /// The same in the order of the circuit's pins
     order: Vec<ObjectId>,
+    /// The names of the circuit's pins that the symbol has
+    found: BTreeSet<String>,
+    /// A connected pin of the symbol has no name of the circuit: it may be one that the circuit has under another name
+    has_unclaimed: bool,
 }
 
 /// The edges of a part by its circuit; `None` when no pin of the symbol has a name of the circuit
 pub(super) fn reduce(reader: &Reader, circuit: &PartCircuit) -> Option<Reduced> {
     let (whole, mut stops) = parts::in_place(circuit);
     let seen = Seen::new(reader, &whole)?;
-    let links = elements::links(&seen, &mut stops);
+    let mut links = elements::links(&seen, &mut stops);
+    let conditions = elements::conditions(&seen, &links);
+    rest::add_links(&seen, &mut links, &mut stops);
     let mut found = ways::ways(&seen, &links, &mut stops);
-    rest::add(&seen, &mut found, &mut stops);
+    rest::add_ways(&seen, &mut found);
     stops.extend(seen.missing(&found));
+    stops.extend(seen.split());
     let joins = ways::Reach::new(&links);
     let stopped = stops.into_iter().map(|stop| Stopped {
         part: reader.part,
@@ -258,20 +280,39 @@ pub(super) fn reduce(reader: &Reader, circuit: &PartCircuit) -> Option<Reduced> 
         element: stop.element,
         why: stop.why,
     });
+    let contacts = found.iter().filter(|way| way.edge.kind == Kind::Contact);
+    let contacts: BTreeSet<_> = contacts
+        .flat_map(|way| [(way.a, way.b), (way.b, way.a)])
+        .collect();
     Some(Reduced {
         stopped: stopped.collect(),
         channels: found
             .into_iter()
-            .flat_map(|way| seen.channels(way))
+            .flat_map(|way| seen.channels(way, &contacts))
             .collect(),
+        conditions,
+        found: seen.found,
     })
 }
 
-/// A way that is still between nodes
+/// A way that is still between nodes: one element, one half of it, or several in series
 struct Way {
     a: ObjectId,
     b: ObjectId,
     edge: InnerEdge,
+    role: Role,
+}
+
+/// What a way between two nodes is to its element
+enum Role {
+    /// What the element is there for, or several elements together
+    Main,
+    /// A diode that a transistor or a switch has beside its contact
+    Side,
+    /// The resistance that is left of a switch while it is open
+    Leak,
+    /// The signal through a gate that has these nodes as supply and ground
+    Gate(Vec<ObjectId>),
 }
 
 /// An element that a step could not reduce, by the nodes it touches
@@ -308,6 +349,11 @@ impl<'r> Seen<'r> {
         if claimed.is_empty() {
             return None;
         }
+        let mut of_part = of_part.iter();
+        let has_unclaimed = of_part.any(|id| pin(id).net.is_some() && !claimed.contains(id));
+        let names = circuit.flat().pins();
+        let found = names.filter(|(object, _)| by_object.contains_key(&object.id));
+        let found = found.map(|(object, _)| object.name.clone()).collect();
         let mut pins: BTreeMap<ObjectId, Vec<PinId>> = BTreeMap::new();
         let mut outer = BTreeSet::new();
         let mut order = Vec::new();
@@ -337,6 +383,8 @@ impl<'r> Seen<'r> {
             pins,
             outer,
             order,
+            found,
+            has_unclaimed,
         })
     }
 
@@ -373,8 +421,46 @@ impl<'r> Seen<'r> {
         out
     }
 
+    /// Whether the board has a node on a ground
+    fn is_ground(&self, node: &Ref) -> bool {
+        let pins = node.id().and_then(|id| self.pins.get(&id));
+        let mut nets = pins
+            .into_iter()
+            .flatten()
+            .filter_map(|pin| self.reader.view.board.pin(*pin).net);
+        nets.any(|net| self.reader.power.is_ground(net))
+    }
+
+    /// The nodes with pins that the board has on different nets
+    fn split(&self) -> Vec<Stop> {
+        let board = self.reader.view.board;
+        let is_connected = |pin: &&PinId| {
+            let net = board.pin(**pin).net;
+            net.is_some_and(|net| board.net(net).kind != NetKind::Unconnected)
+        };
+        let mut told = BTreeSet::new();
+        let mut out = Vec::new();
+        for (object, own) in self.circuit.flat().pins() {
+            let Some(node) = own.node.id() else { continue };
+            // The pins of a node are one for each net
+            let pins = self.pins.get(&node).into_iter().flatten();
+            if pins.filter(is_connected).count() > 1 && told.insert(node) {
+                out.push(Stop {
+                    element: parts::element_of(object),
+                    why: "the chip joins them".to_owned(),
+                    nodes: vec![node],
+                });
+            }
+        }
+        out
+    }
+
     /// The ends of ways whose pin the symbol does not have, so that the way is no edge
     fn missing(&self, ways: &[Way]) -> Vec<Stop> {
+        // Every connected pin has its place in the circuit: the entry is of a family, and this one has fewer channels
+        if !self.has_unclaimed {
+            return Vec::new();
+        }
         let mut out: BTreeMap<ObjectId, Stop> = BTreeMap::new();
         for way in ways {
             for (node, other) in [(way.a, way.b), (way.b, way.a)] {
@@ -399,17 +485,45 @@ impl<'r> Seen<'r> {
         out
     }
 
-    /// A way as channels between the part's pins, one for each pair of nets
-    fn channels(&self, way: Way) -> Vec<(Channel, InnerEdge)> {
+    /// A way as channels between the part's pins, one for each pair of nets; `contacts` are the nodes that a contact is
+    /// between
+    fn channels(
+        &self,
+        way: Way,
+        contacts: &BTreeSet<(ObjectId, ObjectId)>,
+    ) -> Vec<(Channel, InnerEdge)> {
+        let has_contact = contacts.contains(&(way.a, way.b));
         let at = |node| self.pins.get(&node).map_or(&[][..], Vec::as_slice);
         let mut out = Vec::new();
         for a in at(way.a) {
             for b in at(way.b) {
-                let element = self.element(&way.edge, *a, *b);
+                let element = match self.element(&way.edge, *a, *b) {
+                    Element::BodyDiode if !has_contact && self.protects_input(*a, *b) => {
+                        Element::Inner
+                    }
+                    element => element,
+                };
                 out.push(((element, *a, *b), way.edge.clone()));
             }
         }
         out
+    }
+
+    /// Whether a diode between two pins protects a signal pin against a supply or a ground: no signal and no supply is
+    /// meant to pass it
+    fn protects_input(&self, a: PinId, b: PinId) -> bool {
+        use crate::pins::PinUse::{
+            ExposedPad, Ground, InternalSupply, PowerOutput, Supply, SwitchNode,
+        };
+        let is_supply = |pin: PinId| match self.reader.pins.what(pin) {
+            Some(Ground | Supply | InternalSupply | PowerOutput | SwitchNode | ExposedPad) => true,
+            Some(_) => false,
+            None => {
+                let net = self.reader.view.board.pin(pin).net;
+                net.is_some_and(|net| self.reader.power.is_power_net(net))
+            }
+        };
+        is_supply(a) != is_supply(b)
     }
 
     /// How the callers that know no circuits see a way
@@ -417,9 +531,21 @@ impl<'r> Seen<'r> {
         let net = |pin| self.reader.view.board.pin(pin).net;
         let is =
             |test: &dyn Fn(erc_model::NetId) -> bool| [a, b].into_iter().filter_map(net).any(test);
-        let to_ground = is(&|n| self.reader.power.is_ground(n));
+        // A channel of a switch that the board ties to ground is no switch to ground
+        let is_channel = |pin| {
+            use crate::pins::PinUse::{AnalogInput, AnalogOutput, Channel, Data, Gpio, Sense};
+            let what = self.reader.pins.what(pin);
+            matches!(
+                what,
+                Some(AnalogInput | AnalogOutput | Channel | Data | Gpio | Sense)
+            )
+        };
+        let is_ground =
+            |pin| net(pin).is_some_and(|n| self.reader.power.is_ground(n)) && !is_channel(pin);
+        let to_ground = is_ground(a) || is_ground(b);
         let to_power = is(&|n| self.reader.power.is_power_net(n));
         match edge.kind {
+            Kind::Buffer { .. } => Element::Buffered,
             Kind::Contact if !to_ground => Element::PassGate,
             Kind::Resistor if edge.when == When::Always && !to_power => {
                 Element::Resistor(edge.ohms.as_ref().and_then(|o| o.typ))

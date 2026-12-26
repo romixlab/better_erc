@@ -1,14 +1,17 @@
 //! `DBG-7` No unfitted pull-up or pull-down on an EN pin
 
 use super::named_pins;
+use crate::conn::circuit_protect::graph;
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::wire::inverted_output;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
-use erc_analysis::internal_pull::internal_pull;
 use erc_analysis::pin_name::PinFunction;
-use erc_model::{NetId, PartId};
+use erc_analysis::pins::{PinUse, pulled_to};
+use erc_analysis::power_states::{ALL_ON, Conducts};
+use erc_model::part_data::PullSide;
+use erc_model::{NetId, PartId, PinId};
 
 pub struct Dbg7;
 
@@ -18,7 +21,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Suggestion,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Conduction,
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -30,9 +38,9 @@ impl Check for Dbg7 {
 
     /// An enable pin of a fitted IC (`EN`, `ON`, `SHDN` by name) without resistor footprints, fitted or not,
     /// to both a rail and a ground: tied to a rail, driven from one place, or pulled one way only. The `PDR_ON` of an
-    /// STM32 turns its power-down reset on, not the part. A pin left open with a known internal pull
-    /// ([`erc_analysis::internal_pull`], USB2514B PRTPWR/BC_EN) is not reported. For an inverting buck the ground is
-    /// its negative output.
+    /// STM32 turns its power-down reset on, not the part. A pin left open is not reported where a pull inside the part
+    /// holds it (USB2514B PRTPWR/BC_EN), by its circuit only while the pull is on with every supply there. An open
+    /// enable of a converter that its pull holds off still is. For an inverting buck the ground is its negative output.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -81,7 +89,7 @@ impl Check for Dbg7 {
                             )
                         }
                         // A pin left open on purpose: the part's own internal pull holds it
-                        _ if drivers.is_empty() && internal_pull(b, pin).is_some() => continue,
+                        _ if drivers.is_empty() && is_held_inside(cx, pin) => continue,
                         _ if drivers.is_empty() => "left with no pull either way".into(),
                         _ => {
                             named_pins.clone_from(&drivers);
@@ -102,6 +110,33 @@ impl Check for Dbg7 {
             }
         }
         out
+    }
+}
+
+/// Whether a pull inside the part holds an open enable where it should be: at either level, but on for a converter,
+/// which never starts with its enable pulled off
+fn is_held_inside(cx: &Ctx, pin: PinId) -> bool {
+    let part = cx.board().pin(pin).part;
+    let is_converter = cx.power_tree().of_part(part).next().is_some();
+    match cx.pins().what(pin).and_then(PinUse::runs_high) {
+        Some(true) if is_converter => is_pulled(cx, pin, PullSide::Up),
+        Some(false) if is_converter => is_pulled(cx, pin, PullSide::Down),
+        _ => is_pulled(cx, pin, PullSide::Up) || is_pulled(cx, pin, PullSide::Down),
+    }
+}
+
+/// Whether a pull inside the part may hold a pin at `side` with every supply there: by the circuit of the part, else by
+/// its data. Only a pull that is surely off does not count.
+fn is_pulled(cx: &Ctx, pin: PinId, side: PullSide) -> bool {
+    let states = cx.power_states();
+    let all_on = states.states.iter().find(|s| s.name == ALL_ON);
+    let by_circuit = all_on.and_then(|state| pulled_to(graph(cx), states, state, pin, side));
+    match by_circuit {
+        Some(conducts) => conducts != Conducts::No,
+        None => {
+            let pull = cx.pins().get(pin).and_then(|p| p.pull.as_ref());
+            pull.is_some_and(|pull| pull.value.side == side)
+        }
     }
 }
 
@@ -176,5 +211,67 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+    /// What DBG-7 finds on U1, an own part whose EN is open; `pins` and `rest` are more of its part file
+    fn with_open_enable(class: &str, pins: &str, rest: &str) -> Vec<String> {
+        const P: &str = "passive";
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector:Conn",
+                "Conn_01x02",
+                &[("1", P, "+5V"), ("2", P, "GND")],
+            ),
+            (
+                "U1",
+                "Test:OWN1",
+                "OWN1",
+                &[
+                    ("VIN", "power_in", "+5V"),
+                    ("OUT", "power_out", "+3V3"),
+                    ("EN", "input", "unconnected-(U1-EN-Pad3)"),
+                    ("MODE", "input", "GND"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+        ]);
+        let file = format!(
+            "[docs]\nD = \"Test part, Rev. A\"\n[[part]]\nname = \"OWN1\"\nmatch = [\"OWN1*\"]\nclass = \"{class}\"\n\
+             [[part.pin]]\nnames = [\"VIN\", \"OUT\", \"MODE\", \"GND\"]\ndoc = \"D p. 1\"\n\
+             [[part.pin]]\nnames = [\"EN\"]\nsupply = \"VIN\"\ndoc = \"D p. 1\"\n{pins}{rest}"
+        );
+        let mut opts = crate::RunOptions::default();
+        opts.config.part_files = [("own.toml".to_owned(), file)].into_iter().collect();
+        let report = crate::run_with(&[&super::Dbg7], &design, &opts).unwrap();
+        let found = report.findings.iter().chain(&report.candidates);
+        found.map(|f| f.fingerprint_names().to_owned()).collect()
+    }
+
+    const OPEN: &str = "DBG-7:net unconnected-(U1-EN-Pad3)|pin U1.3";
+
+    /// Part data holds an open enable as the hub's does, but a converter that its own pull keeps off never starts
+    #[test]
+    fn a_pull_of_the_part_data_holds_an_open_enable() {
+        let pull = |side: &str| format!("pull = {{ side = \"{side}\", doc = \"D p. 2\" }}\n");
+        assert_eq!(with_open_enable("load switch", "", ""), [OPEN]);
+        let up = with_open_enable("load switch", &pull("up"), "");
+        assert_eq!(up, Vec::<String>::new());
+        assert_eq!(with_open_enable("load switch", &pull("down"), ""), [OPEN]);
+        let other = with_open_enable("analog switch", &pull("down"), "");
+        assert_eq!(other, Vec::<String>::new());
+    }
+
+    /// The pull-up of a circuit counts while it is on: MODE is at ground, so one that needs it high is off
+    #[test]
+    fn a_pull_of_a_circuit_holds_an_open_enable_while_it_is_on() {
+        let circuit = |on: &str| {
+            format!(
+                "[part.circuit]\n[[part.circuit.resistor]]\nbetween = [\"EN\", \"VIN\"]\n\
+                 ohms = {{ typ = 100e3, doc = \"D p. 3\" }}\non = {{ {on} }}\ndoc = \"D p. 3\"\n"
+            )
+        };
+        let found = |on: &str| with_open_enable("load switch", "", &circuit(on));
+        assert_eq!(found("low = [\"MODE\"]"), Vec::<String>::new());
+        assert_eq!(found("high = [\"MODE\"]"), [OPEN]);
     }
 }

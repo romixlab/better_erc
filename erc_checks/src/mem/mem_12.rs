@@ -10,7 +10,7 @@ use erc_analysis::conduction::{Limits, Mode};
 use erc_analysis::graph::net_pins;
 use erc_analysis::interface::SdPin;
 use erc_analysis::pins::PinUse;
-use erc_analysis::power_states::Control;
+use erc_analysis::power_states::{Control, Feed};
 use erc_model::{NetId, PartId, PinId};
 use std::collections::BTreeSet;
 
@@ -107,12 +107,18 @@ fn always(cx: &Ctx, net: NetId, host: &Host) -> Option<Always> {
     let nets = shared_supply(cx, net);
     let states = cx.power_states();
     let programmed = |pin: PinId| cx.classes().get(b.pin(pin).part).is_programmable();
-    let switched = states.feeds.iter().any(|feed| {
-        nets.contains(&feed.to)
-            && !nets.contains(&feed.from)
-            && matches!(&feed.control.value, Control::Driven { driver, others, .. }
-                if programmed(*driver) || others.iter().any(|pin| programmed(*pin)))
-    });
+    let is_switched = |feed: &Feed| {
+        let mut found = false;
+        feed.each_control(&mut |_, control| {
+            found |= matches!(&control.value, Control::Driven { driver, others, .. }
+                if programmed(*driver) || others.iter().any(|pin| programmed(*pin)));
+        });
+        found
+    };
+    let switched = states
+        .feeds
+        .iter()
+        .any(|feed| nets.contains(&feed.to) && !nets.contains(&feed.from) && is_switched(feed));
     if switched {
         return None;
     }

@@ -6,7 +6,7 @@ RM0433 = "STMicroelectronics STM32H742, STM32H743/753 and STM32H750 reference ma
 
 [[part]]
 name = "STM32H743"
-match = ["STM32H743*"]
+match = ["STM32H742*", "STM32H743*"]
 
 [part.figures]
 adc_sample_cap = { typ = 4e-12, doc = "DS12110 table 174 p. 273" }
@@ -149,7 +149,7 @@ doc = "DS12110 figure 15 p. 102, 1 µF beside 100 nF"
 
 [[part.erratum]]
 id = "2.2.30"
-match = ["STM32H743??T*"]
+match = ["STM32H742??T*", "STM32H743??T*"]
 when = { beside_crystal = { crystal = ["PC14", "PC15"], signal = ["PC13"] } }
 effect = "each edge on it disturbs the 32 kHz oscillator, and the clock runs wrong"
 fix = "a signal on it that keeps its level while the crystal runs, or another pin for the signal"

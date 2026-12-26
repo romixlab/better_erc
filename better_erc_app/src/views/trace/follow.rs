@@ -341,7 +341,7 @@ impl<'a> Walk<'a> {
             class: self.names.class(edge.part),
             value: self.value_at(edge),
             effect: self.effect(edge, (near, board)),
-            inside: circuit::words(b, &self.circuit.analyses.conduction, edge),
+            inside: circuit::way(self.on, &self.names, edge),
             rails: rails.into_iter().map(|r| self.rail(r, board)).collect(),
         }
     }

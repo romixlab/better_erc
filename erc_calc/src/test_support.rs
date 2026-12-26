@@ -28,7 +28,7 @@ use erc_analysis::passive_role::{self, PassiveRoles};
 use erc_analysis::passive_tech::{PassiveTech, Sources};
 use erc_analysis::pins::Pins;
 use erc_analysis::power::{DeclaredRole, NetDecl, NetSource, Power, PowerOptions, RailKind};
-use erc_analysis::power_states::{Cause, PowerState, PowerStates};
+use erc_analysis::power_states::{Cause, Graph, PowerState, PowerStates};
 use erc_analysis::power_tree::PowerTree;
 use erc_analysis::value::Values;
 use erc_model::part_data::McuPins;
@@ -444,8 +444,13 @@ impl Built {
         let part = |name: &&str| self.circuit().find_part(name).expect("a part of the bench");
         let causes = sources.iter().map(|name| Cause::Absent(part(name)));
         let name = format!("{} absent", sources.join(" and "));
+        let graph = Graph {
+            board: &self.board,
+            power: &self.power,
+            conduction: &self.conduction,
+        };
         self.states
-            .state(name, causes.collect(), &BTreeMap::new(), &self.tree)
+            .state(name, causes.collect(), &BTreeMap::new(), &self.tree, graph)
     }
 
     /// The same in a state of [`Built::without`]

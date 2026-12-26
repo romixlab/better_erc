@@ -1,5 +1,6 @@
 //! Consumption (RPT-2)
 
+use crate::sense_amplifier;
 use erc_calc::test_support::{Bench, Pin, close, figure, numbers, reason, run};
 use erc_calc::{Cell, Entry, Item, Value};
 
@@ -592,4 +593,17 @@ fn a_lowest_current_alone_leaves_the_current_unknown() {
     let entry = entry(bench, "+3V3 current", &[]);
     let why = why_unknown(&entry, "Supply current");
     assert!(why.contains("`supply_current`"), "{why}");
+}
+
+#[test]
+fn an_led_on_the_output_of_an_amplifier_ends_there() {
+    let bench = supplied("+3V3", 3.3)
+        .resistor("R1", "1k3", ["/K", "/OUT"])
+        .field("R1", "Tolerance", "0%");
+    let bench = led(bench, "D1", ["+3V3", "/K"]);
+    let bench = sense_amplifier(bench, "U2", ["/N", "/OUT"]);
+    let entry = entry(bench, "+3V3 current", &[]);
+    // As at any other output: (3.3 - 2.0) V over 1.3k is 1 mA; 2.2 V leave 1.1 V and 1.8 V leave 1.5 V
+    let amps = [1.1 / 1.3e3, 1e-3, 1.5 / 1.3e3];
+    close(found(&entry, "Switched loads"), amps);
 }

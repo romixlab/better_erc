@@ -42,10 +42,10 @@ impl Problems<'_> {
                 );
             }
         }
-        for (key, message) in derive::fill(&circuit, &mut entry.data) {
+        for (key, message) in derive::fill(&circuit, entry.data_mut()) {
             self.add(key, message);
         }
-        entry.data.circuit = Some(Arc::new(circuit));
+        entry.data_mut().circuit = Some(Arc::new(circuit));
     }
 
     /// Every pin of the circuit is one the entry names
@@ -113,7 +113,7 @@ impl Problems<'_> {
 
 /// The names of pins that an entry uses anywhere
 fn pin_names(entry: &Entry) -> BTreeSet<&str> {
-    let data = &entry.data;
+    let data = entry.data();
     let named = data.pins.iter().flat_map(|p| &p.names);
     let required = data.required.iter().flat_map(|r| {
         let to = match &r.to {

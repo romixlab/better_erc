@@ -1,0 +1,50 @@
+# What better_erc finds on bkf-6_translator_references.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-6"
+subjects = ["net +1V8", "net +3V3", "part U1"]
+confidence = "estimate"
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board bkf-6_translator_references"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U1.8"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /BIAS", "pin U2.8"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

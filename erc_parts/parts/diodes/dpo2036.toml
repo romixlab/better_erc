@@ -13,6 +13,55 @@ value = { typ = 0.1e-6, doc = "DS40644 pin descriptions p. 2" }
 doc = "DS40644 pin descriptions p. 2"
 
 [[part.pin]]
-names = ["CC1C", "CC2C"]
-dead_battery_rd = true
-doc = "DS40644 features p. 1, RPD_CCxC p. 5"
+names = ["CC1C", "CC2C", "SBU1C", "SBU2C"]
+abs_max = { volts = 24.0 }
+doc = "DS40644 pin descriptions p. 2, maximum p. 4"
+
+[[part.pin]]
+names = ["CC1S", "CC2S", "SBU1S", "SBU2S", "VSYS"]
+abs_max = { volts = 6.0 }
+doc = "DS40644 pin descriptions p. 2, maximum p. 4"
+
+[[part.pin]]
+names = ["FAULTB"]
+abs_max = { volts = 6.0 }
+sink_current = 8e-3
+leakage = 1e-6
+fault_output = true
+output = "open_drain"
+doc = "DS40644 pin descriptions p. 2, maximum p. 4, 0.4 V at 8 mA and leakage p. 6"
+
+[[part.pin]]
+names = ["GND"]
+doc = "DS40644 pin descriptions p. 2"
+
+# Inside: a transistor for each line of CC and SBU, and Rd for a dead battery. The clamps of the connector pins are left
+# out: the datasheet draws them on p. 3 and gives no voltage for them. So is the system protection at the other pins: 7 V
+# on p. 5 is the peak while VBUS is plugged onto a line, not the voltage at which it starts to conduct. The transistor in
+# series with Rd needs 1.2 to 1.6 V at the pin before it conducts without a supply, VTH_RPD p. 5.
+[part.circuit]
+# The lowest value is that of a falling supply: 2.15 V less the hysteresis of 0.2 V, the others are those of a rising one
+undervoltage = { VSYS = { min = 1.95, typ = 2.4, max = 2.55 }, doc = "DS40644 VUVLO and VUVLO_HYS p. 6" }
+[[part.circuit.repeat]]
+names = { PORT = ["CC1C", "CC2C"], SYS = ["CC1S", "CC2S"] }
+[[part.circuit.repeat.switch]]
+between = ["PORT", "SYS"]
+ohms = { typ = 0.35, max = 0.5, doc = "DS40644 RDS(ON)_CC p. 5, TA up to 85 °C" }
+on = { powered = ["VSYS"] }
+off = { diode_from = "SYS", from_figure = true }
+opens_above = { pins = ["PORT"], volts = { min = 5.6, typ = 6.0, max = 6.25 }, doc = "DS40644 VTH_OVP_CCxC p. 5" }
+doc = "DS40644 table 1 p. 11, diode figure 2 p. 3"
+[[part.circuit.repeat.resistor]]
+between = ["PORT", "GND"]
+ohms = { min = 4100.0, typ = 5100.0, max = 6100.0, doc = "DS40644 RPD_CCxC p. 5" }
+on = { unpowered = ["VSYS"] }
+doc = "DS40644 table 1 p. 11, features p. 1"
+[[part.circuit.repeat]]
+names = { PORT = ["SBU1C", "SBU2C"], SYS = ["SBU1S", "SBU2S"] }
+[[part.circuit.repeat.switch]]
+between = ["PORT", "SYS"]
+ohms = { typ = 5.0, doc = "DS40644 RDS(ON)_SBU p. 5" }
+on = { powered = ["VSYS"] }
+off = { diode_from = "SYS", from_figure = true }
+opens_above = { pins = ["PORT"], volts = { min = 4.15, typ = 4.5, max = 4.75 }, doc = "DS40644 VTH_OVP_SBUxC p. 5" }
+doc = "DS40644 table 2 p. 11, diode figure 2 p. 3"

@@ -69,10 +69,6 @@ check = "DBG-7"
 subjects = ["net +12V", "pin U5.4"]
 
 [[finding]]
-check = "DBG-7"
-subjects = ["net unconnected-(U4-EN-Pad3)", "pin U4.3"]
-
-[[finding]]
 check = "DEC-1"
 subjects = ["net +12V"]
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-17.62 -3.44 127.3 102.82" font-family="sans-serif" font-size="1.8">
+<path d="M0 0L96.51 0L96.51 95.73L0 95.73Z" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M11.12 22.36L11.12 23.63" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M11.12 31.25L11.12 32.52" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M11.12 72.67L11.12 73.94" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M11.12 81.56L11.12 82.83" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M0 22.36L6.35 22.36" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M6.35 22.36L69.86 22.36" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M77.48 22.36L90.16 22.36" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M90.16 22.36L96.51 22.36" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M0 52.86L6.35 52.86" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M6.35 52.86L69.86 52.86" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M77.48 52.86L90.16 52.86" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M90.16 52.86L96.51 52.86" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M0 72.67L6.35 72.67" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M6.35 72.67L11.12 72.67" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M0 89.37L2.54 89.37" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M4.14 0L4.14 2.54" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M3.58 95.73L3.58 93.18" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M11.57 22.36C11.57 22.6 11.37 22.81 11.12 22.81C10.87 22.81 10.67 22.6 10.67 22.36C10.67 22.11 10.87 21.91 11.12 21.91C11.37 21.91 11.57 22.11 11.57 22.36Z" fill="#282828"/>
+<path d="M9.92 32.52L12.32 32.52M10.37 33.02L11.87 33.02M10.82 33.52L11.42 33.52" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M9.92 82.83L12.32 82.83M10.37 83.33L11.87 83.33M10.82 83.83L11.42 83.83" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M5.28 6.71L6.38 7.41L5.28 8.11Z" fill="#282828"/>
+<path d="M5.28 39.42L6.38 40.12L5.28 40.82Z" fill="#282828"/>
+<path d="M5.28 65.86L6.38 66.56L5.28 67.26Z" fill="#282828"/>
+<path d="M69.86 22.36L72.07 22.36M75.27 22.36L77.48 22.36M72.07 22.36L74.77 20.86M72.07 22.01L72.07 22.71M75.27 22.01L75.27 22.71" fill="none" stroke="#828282" stroke-width="0.25"/>
+<path d="M71.07 22.36L71.07 24.66L76.27 24.66L76.27 22.36M74.37 23.96L74.37 25.36L72.97 24.66ZM72.97 23.96L72.97 25.36" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M69.86 52.86L72.07 52.86M75.27 52.86L77.48 52.86M72.07 52.86L74.77 51.36M72.07 52.51L72.07 53.21M75.27 52.51L75.27 53.21" fill="none" stroke="#828282" stroke-width="0.25"/>
+<path d="M71.07 52.86L71.07 55.16L76.27 55.16L76.27 52.86M74.37 54.46L74.37 55.86L72.97 55.16ZM72.97 54.46L72.97 55.86" fill="none" stroke="#282828" stroke-width="0.25"/>
+<path d="M11.12 23.63L11.12 25.54M11.12 29.34L11.12 31.25M10.42 25.54L10.42 29.34L11.82 29.34L11.82 25.54Z" fill="none" stroke="#828282" stroke-width="0.25" stroke-dasharray="1.02 0.76"/>
+<path d="M8.07 27.14C8.07 26.49 9.02 26.49 9.02 27.14C9.02 27.49 8.52 27.49 8.52 27.84M8.52 28.06L8.52 28.22" fill="none" stroke="#828282" stroke-width="0.25"/>
+<path d="M11.12 81.56L11.12 78.85M11.12 76.65L11.12 73.94M10.02 78.85L12.22 78.85L11.12 76.65ZM10.02 76.65L12.22 76.65M10.02 76.65L10.02 77.15M12.22 76.65L12.22 76.15" fill="none" stroke="#828282" stroke-width="0.25" stroke-dasharray="1.02 0.76"/>
+<path d="M8.07 77.45C8.07 76.8 9.02 76.8 9.02 77.45C9.02 77.8 8.52 77.8 8.52 78.15M8.52 78.37L8.52 78.53" fill="none" stroke="#828282" stroke-width="0.25"/>
+<text x="7.58" y="8.15" text-anchor="start" fill="#282828">2 channels</text>
+<text x="7.58" y="10.35" text-anchor="start" fill="#828282">PORT = C_CC1, C_CC2</text>
+<text x="7.58" y="12.55" text-anchor="start" fill="#828282">SYS = CC1, CC2</text>
+<text x="7.58" y="14.75" text-anchor="start" fill="#828282">RPD = RPD_G1, RPD_G2</text>
+<text x="73.67" y="18.41" text-anchor="middle" fill="#282828">278 mΩ</text>
+<text x="73.67" y="27.3" text-anchor="middle" fill="#828282">while VPWR is powered</text>
+<text x="73.67" y="29.5" text-anchor="middle" fill="#828282">opens above 6 V at PORT</text>
+<text x="73.67" y="31.7" text-anchor="middle" fill="#828282">read from a figure</text>
+<text x="7.58" y="40.85" text-anchor="start" fill="#282828">2 channels</text>
+<text x="7.58" y="43.06" text-anchor="start" fill="#828282">PORT = C_SBU1, C_SBU2</text>
+<text x="7.58" y="45.26" text-anchor="start" fill="#828282">SYS = SBU1, SBU2</text>
+<text x="73.67" y="48.91" text-anchor="middle" fill="#282828">4 Ω</text>
+<text x="73.67" y="57.8" text-anchor="middle" fill="#828282">while VPWR is powered</text>
+<text x="73.67" y="60" text-anchor="middle" fill="#828282">opens above 4.5 V at PORT</text>
+<text x="73.67" y="62.2" text-anchor="middle" fill="#828282">read from a figure</text>
+<text x="7.58" y="67.3" text-anchor="start" fill="#282828">2 channels</text>
+<text x="7.58" y="69.5" text-anchor="start" fill="#828282">D = D1, D2</text>
+<text x="14.62" y="25.58" text-anchor="start" fill="#282828">5.1 kΩ</text>
+<text x="14.62" y="27.78" text-anchor="start" fill="#828282">while VPWR is unpowered</text>
+<text x="14.62" y="29.98" text-anchor="start" fill="#828282">while RPD and PORT are joined outside</text>
+<text x="11.12" y="35.71" text-anchor="middle" fill="#282828">GND</text>
+<text x="14.62" y="78.09" text-anchor="start" fill="#282828">≥ 7 V</text>
+<text x="11.12" y="86.03" text-anchor="middle" fill="#282828">GND</text>
+<text x="-1" y="22.9" text-anchor="end" fill="#282828">C_CC1, C_CC2</text>
+<text x="97.51" y="22.9" text-anchor="start" fill="#282828">CC1, CC2</text>
+<text x="-1" y="89.92" text-anchor="end" fill="#282828">RPD_G1, RPD_G2</text>
+<text x="-1" y="53.4" text-anchor="end" fill="#282828">C_SBU1, C_SBU2</text>
+<text x="97.51" y="53.4" text-anchor="start" fill="#282828">SBU1, SBU2</text>
+<text x="-1" y="73.21" text-anchor="end" fill="#282828">D1, D2</text>
+<text x="4.14" y="-1" text-anchor="middle" fill="#282828">VPWR</text>
+<text x="3.58" y="97.93" text-anchor="middle" fill="#282828">GND</text>
+</svg>

@@ -42,10 +42,10 @@ pub use blocks::{
 pub use calc::CalcItem;
 pub use drawn::DrawnDetail;
 pub use facts::{
-    BusFacts, BusMember, CircuitFacts, DrawnFacts, DriverFact, LabelFacts, LabelPlace, LineFacts,
-    LineLevel, LogicLevels, NetFacts, NoCircuit, OnBoard, OutputLevel, PageFacts, PartFacts,
-    PinFacts, PinSupply, PullFact, PullSide, Rating, RoleFact, SeriesFact, SheetFacts,
-    SheetPinFacts, WayFact, WayState,
+    BusFacts, BusMember, CircuitFacts, CircuitPicture, DrawnFacts, DriverFact, LabelFacts,
+    LabelPlace, LineFacts, LineLevel, LogicLevels, NetFacts, NoCircuit, OnBoard, OutputLevel,
+    PageFacts, PartFacts, PinFacts, PinSupply, PullFact, PullSide, Rating, RoleFact, SeriesFact,
+    SheetFacts, SheetPinFacts, WayFact, WayState,
 };
 pub use findings::{
     BlockMember, FindingBlock, FindingFilter, FindingGroup, FindingRow, GroupBy, Waived, arrange,

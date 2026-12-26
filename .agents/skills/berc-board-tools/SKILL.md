@@ -378,7 +378,7 @@ berc circuit show loadswitch.kicad_sch --no-drawing
 
 <!-- berc:from command circuit part -->
 
-Print the circuit inside a part, as its built-in part file holds it.
+Print the circuit inside a part, as its part file holds it.
 
 ```sh
 berc circuit part [OPTIONS] [NAME]
@@ -386,6 +386,7 @@ berc circuit part [OPTIONS] [NAME]
 
 - `[NAME]`: The part number or the name of the entry
 - `--list`: List the parts with a circuit
+- `--project <PATH>`: Read the part files of this design too: its directory, or a file in it. An entry there replaces the built-in one of its name
 
 Exit codes: 0 done, 2 no such part, or a part without a circuit.
 
@@ -393,6 +394,7 @@ Exit codes: 0 done, 2 no such part, or a part without a circuit.
 berc circuit part AOZ1375DI
 berc circuit part TXS0102DCUR
 berc circuit part --list
+berc circuit part --project hw/board --list
 ```
 
 <!-- berc:from-end -->

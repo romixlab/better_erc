@@ -143,6 +143,9 @@ fn an_erratum_of_some_packages() {
     let errata = |number: &str| data(number).errata.len();
     assert_eq!(errata("STM32H753VIT6"), 1);
     assert_eq!(errata("STM32H753VIH6"), 0, "a ball grid array");
+    assert_eq!(errata("STM32H742VIT6"), 1);
+    assert_eq!(errata("STM32H742VIH6"), 0, "a ball grid array");
+    assert_eq!(errata("STM32H743VIT6"), 1);
     assert_eq!(errata("STM32G071CBT6"), 1);
 }
 

@@ -114,7 +114,8 @@ fn without_supply(cx: &Ctx, drivers: &[PinId]) -> BTreeSet<PartId> {
         .filter(|driver| drivers.contains(driver))
         .map(|driver| {
             let causes = BTreeSet::from([StateCause::SwitchedOff(driver)]);
-            states.state(String::new(), causes, &BTreeMap::new(), cx.power_tree())
+            let (volts, graph) = (BTreeMap::new(), crate::conn::circuit_protect::graph(cx));
+            states.state(String::new(), causes, &volts, cx.power_tree(), graph)
         })
         .flat_map(|state| states.unpowered(&state, cx.power_tree(), cx.board()))
         .filter(|part| cx.fitted(*part) && cx.classes().get(*part).is_programmable())

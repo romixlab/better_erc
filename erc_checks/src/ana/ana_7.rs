@@ -3,7 +3,8 @@
 use super::adc_levels::may_be_analog;
 use super::ana_6::outside;
 use super::ana_amp_levels::{
-    datasheet, dc_level, figure_max, is_used, rail_end, rail_range, supplies, with_rails,
+    datasheet, dc_level, figure_max, is_protection, is_used, rail_end, rail_range, supplies,
+    with_rails,
 };
 use super::{connected, units};
 use crate::lvl::level_links::rail;
@@ -224,6 +225,7 @@ fn stage_level(
         let far = edge.far(inverting);
         match edge.element {
             Element::Capacitor(_) => {}
+            Element::Inner if is_protection(cx, edge) => {}
             Element::Resistor(Some(ohms)) if ohms > 0.0 && far == out => feedback += 1.0 / ohms,
             Element::Resistor(Some(ohms)) if ohms > 0.0 => {
                 let (low, top) = rail_range(cx, far)?;

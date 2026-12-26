@@ -16,7 +16,6 @@ names = ["A1", "A2", "A3", "B4"]
 abs_max = { volts = 6.5 }
 operating_max = { volts = 5.5 }
 when_open = "allowed"
-pull = { side = "down", doc = "SCES935A p. 1" }
 fail_safe = true
 doc = "SCES935A table 7.1 p. 5, table 7.3 p. 6, power-down current p. 8"
 
@@ -30,3 +29,82 @@ doc = "SCES935A table 7.1 p. 5, open pin p. 20"
 names = ["PAD"]
 when_open = "allowed"
 doc = "SCES935A table 6-1 p. 4"
+
+[[part.pin]]
+names = ["B1Y", "B2Y", "B3Y", "A4Y"]
+abs_max = { volts = 6.5 }
+fail_safe = true
+doc = "SCES935A table 7.1 p. 5, high-impedance or power-off state, power-down current p. 8, text p. 21"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SCES935A p. 4"
+
+# Inside: a buffer for each channel, all on by OE. An output is off without both supplies.
+[part.circuit]
+pins = ["VCCA", "VCCB", "GND", "OE", "A1", "A2", "A3", "B4", "B1Y", "B2Y", "B3Y", "A4Y"]
+nodes = ["TO_B1Y", "TO_B2Y", "TO_B3Y", "TO_A4Y"]
+[[part.circuit.repeat]]
+names = { IN = ["A1", "A2", "A3"], OUT = ["B1Y", "B2Y", "B3Y"], DRIVEN = ["TO_B1Y", "TO_B2Y", "TO_B3Y"] }
+[[part.circuit.repeat.gate]]
+name = "to B"
+logic = "buffer"
+inputs = ["IN"]
+output = "DRIVEN"
+supply = "VCCB"
+ground = "GND"
+doc = "SCES935A table 9-1 p. 23, block diagram p. 20"
+[[part.circuit.repeat.switch]]
+name = "to B, output"
+between = ["DRIVEN", "OUT"]
+on = { high = ["OE"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+doc = "SCES935A table 9-1 p. 23, off without a supply p. 21, Ioff p. 8"
+[[part.circuit.repeat.resistor]]
+between = ["IN", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES935A section 9.3.1.1 p. 21"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "IN"
+doc = "SCES935A section 9.3.8 p. 23, IIK and IOK p. 5"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "OUT"
+doc = "SCES935A section 9.3.8 p. 23, IIK and IOK p. 5"
+[[part.circuit.repeat]]
+names = { IN = ["B4"], OUT = ["A4Y"], DRIVEN = ["TO_A4Y"] }
+[[part.circuit.repeat.gate]]
+name = "to A"
+logic = "buffer"
+inputs = ["IN"]
+output = "DRIVEN"
+supply = "VCCA"
+ground = "GND"
+doc = "SCES935A table 9-1 p. 23, block diagram p. 20"
+[[part.circuit.repeat.switch]]
+name = "to A, output"
+between = ["DRIVEN", "OUT"]
+on = { high = ["OE"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+doc = "SCES935A table 9-1 p. 23, off without a supply p. 21, Ioff p. 8"
+[[part.circuit.repeat.resistor]]
+between = ["IN", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES935A section 9.3.1.1 p. 21"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "IN"
+doc = "SCES935A section 9.3.8 p. 23, IIK and IOK p. 5"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "OUT"
+doc = "SCES935A section 9.3.8 p. 23, IIK and IOK p. 5"
+[[part.circuit.resistor]]
+between = ["OE", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES935A section 9.3.1.1 p. 21, control inputs note 3 p. 6"
+[[part.circuit.diode]]
+from = "GND"
+to = "OE"
+doc = "SCES935A section 9.3.8 p. 23, IIK and IOK p. 5"

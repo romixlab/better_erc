@@ -21,4 +21,26 @@ doc = "SCDS339B tables 6.1 and 6.3 p. 4, section 10 p. 13: VCC on before NO, NC 
 names = ["SEL1", "SEL2"]
 supply = "VCC"
 operating_max = { of_supply = 1.0 }
-doc = "SCDS339B table 6.3 p. 4"
+vih = { volts = 0.8 }
+vil = { volts = 0.3 }
+when_open = "forbidden"
+doc = "SCDS339B table 6.3 p. 4, levels table 6.5 p. 5, open pin p. 12"
+
+[[part.pin]]
+names = ["VCC"]
+doc = "SCDS339B p. 3"
+
+# Inside: two change-over switches. Off is given with a supply only (leakage p. 5), and VCC has to come before the
+# signals (p. 13), so what passes without a supply stays unsaid: no `off`.
+[[part.circuit.repeat]]
+names = { COM = ["COM1", "COM2"], NO = ["NO1", "NO2"], NC = ["NC1", "NC2"], SEL = ["SEL1", "SEL2"] }
+[[part.circuit.repeat.switch]]
+between = ["COM", "NC"]
+ohms = { typ = 0.45, max = 1.2, doc = "SCDS339B table 6.5 p. 5, typical at 3.6 V, maximum at 1.8 V" }
+on = { low = ["SEL"], powered = ["VCC"] }
+doc = "SCDS339B table 1 p. 11"
+[[part.circuit.repeat.switch]]
+between = ["COM", "NO"]
+ohms = { typ = 0.45, max = 1.2, doc = "SCDS339B table 6.5 p. 5, typical at 3.6 V, maximum at 1.8 V" }
+on = { high = ["SEL"], powered = ["VCC"] }
+doc = "SCDS339B table 1 p. 11"

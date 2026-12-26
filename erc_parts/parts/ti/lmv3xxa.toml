@@ -3,7 +3,7 @@ SBOS923I = "Texas Instruments LMV321A, LMV358A, LMV324A, SBOS923I, July 2024"
 
 [[part]]
 name = "LMV3xxA"
-match = ["LMV321A", "LMV321AI*", "LMV321AU*", "LMV358A", "LMV358AI*", "LMV324A", "LMV324AI*"]
+match = ["LMV3xxA", "LMV321A", "LMV321AI*", "LMV321AU*", "LMV358A", "LMV358AI*", "LMV324A", "LMV324AI*"]
 
 [part.figures]
 cap_load_max = { max = 500e-12, doc = "SBOS923I section 3 p. 1, capacitive-load drive" }
@@ -11,3 +11,41 @@ in_footroom = { max = -0.1, doc = "SBOS923I section 5.7 p. 7" }
 in_headroom = { max = 1.0, doc = "SBOS923I section 5.7 p. 7" }
 out_footroom = { typ = 0.02, max = 0.05, doc = "SBOS923I section 5.7 p. 7, 10 kΩ to half the supply" }
 out_headroom = { typ = 0.02, max = 0.05, doc = "SBOS923I section 5.7 p. 7, 10 kΩ to half the supply" }
+
+[[part.pin]]
+names = [
+    "+", "-", "IN+", "IN-", "IN1+", "IN1-", "IN2+", "IN2-", "IN3+", "IN3-", "IN4+", "IN4-", "+IN", "-IN", "+IN A",
+    "-IN A", "+IN B", "-IN B", "+IN C", "-IN C", "+IN D", "-IN D",
+]
+supply = "V+"
+abs_max = { above_supply = 0.5 }
+doc = "SBOS923I section 4 p. 3 and p. 4, maximum section 5.1 p. 5"
+
+[[part.pin]]
+names = ["OUT", "OUT1", "OUT2", "OUT3", "OUT4", "OUT A", "OUT B", "OUT C", "OUT D", "V+", "V-"]
+doc = "SBOS923I section 4 p. 3 and p. 4"
+
+# Inside: the diodes of the inputs and outputs. What the amplifier itself drives is not in it. The names are those of
+# the single, dual and quad parts, and of symbols that call each input + or -.
+[part.circuit]
+[[part.circuit.repeat]]
+names = { INPUT = ["+", "-", "IN+", "IN-", "IN1+", "IN1-", "IN2+", "IN2-", "IN3+", "IN3-", "IN4+", "IN4-", "+IN",
+  "-IN", "+IN A", "-IN A", "+IN B", "-IN B", "+IN C", "-IN C", "+IN D", "-IN D"] }
+[[part.circuit.repeat.diode]]
+from = "INPUT"
+to = "V+"
+doc = "SBOS923I section 5.1 note 2 p. 5, section 7.3.1 p. 20"
+[[part.circuit.repeat.diode]]
+from = "V-"
+to = "INPUT"
+doc = "SBOS923I section 5.1 note 2 p. 5, section 7.3.1 p. 20"
+[[part.circuit.repeat]]
+names = { OUTPUT = ["OUT", "OUT1", "OUT2", "OUT3", "OUT4", "OUT A", "OUT B", "OUT C", "OUT D"] }
+[[part.circuit.repeat.diode]]
+from = "OUTPUT"
+to = "V+"
+doc = "SBOS923I section 7.3.1 p. 20"
+[[part.circuit.repeat.diode]]
+from = "V-"
+to = "OUTPUT"
+doc = "SBOS923I section 7.3.1 p. 20"

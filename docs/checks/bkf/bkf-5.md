@@ -6,9 +6,9 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-5 |
 
-**Missing:** an outside supply on a connector of a rail the board makes; regulators inside ICs.
+**Missing:** an outside supply on a connector of a rail the board makes; regulators inside ICs. The circuit of a regulator (NET-33) says whether its pass transistor has a diode back to the input. One without a circuit or part data is taken to have it.
 
-**Data it needs:** graph, part classes, values, rails, pin roles, power states, part data.
+**Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states, part data.
 
 <!-- berc:facts-end -->
 
@@ -22,7 +22,7 @@
 
 **How to check.** For each linear regulator, look for a power state that has its output on and its input off, because a connector is absent or a switch is off. The output is on then through another source: a diode, a second regulator, a battery.
 
-A regulator whose part data says that it blocks reverse current is not reported. One without that statement is taken to have a body diode, and the finding is an estimate. Nothing is reported when only the regulator itself and capacitors are on the input net, as behind a diode in series with the input: nothing runs from the current that comes back.
+If [the circuit of the regulator](../../part-circuits.md) has a diode from the output to the input, the finding rests on that diode and its page. A regulator is not reported if its part data says that it blocks reverse current, or if its circuit has a switch between output and input that blocks while it is off. If neither says anything, the regulator is taken to have a body diode, and the finding is an estimate. Nothing is reported when only the regulator itself and capacitors are on the input net, as behind a diode in series with the input: nothing runs from the current that comes back.
 
 Not seen: a connector on a rail that the board makes, which counts as an outlet; a large output capacitor while the input falls; the internal regulator of another IC.
 

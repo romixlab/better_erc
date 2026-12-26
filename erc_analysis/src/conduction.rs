@@ -63,7 +63,7 @@ pub enum Element {
     /// A winding pair of a transformer, coupled for AC. A common-mode choke has none: a signal stays on its line.
     Coupled,
     /// Another way inside a chip, which [`Conduction::inner`] describes: a resistor to a supply or one that is switched,
-    /// a transistor to ground, a diode behind a switch. No mode passes it.
+    /// a transistor to ground, a diode behind a switch, one that protects an input. No mode passes it.
     Inner,
 }
 
@@ -279,6 +279,10 @@ impl Conduction {
             }
         }
         self.inner.stopped.extend(reduced.stopped);
+        self.inner
+            .conditions
+            .insert(reader.part, reduced.conditions);
+        self.inner.found.insert(reader.part, reduced.found);
         self.inner.parts.insert(reader.part);
         true
     }
@@ -288,9 +292,9 @@ impl Conduction {
         if !self.inner.parts.contains(&edge.part) {
             return None;
         }
-        let mut own = self.inner.edges.iter();
-        let (i, inner) = own.find(|(i, _)| self.edges[**i] == *edge)?;
-        Some((*i, inner))
+        let at_net = self.at.get(&edge.a)?.iter();
+        let mut own = at_net.filter_map(|i| Some((*i, self.inner.edges.get(i)?)));
+        own.find(|(i, _)| self.edges[*i] == *edge)
     }
 
     /// The edge that joins two pins of a part by its circuit, or an element that may

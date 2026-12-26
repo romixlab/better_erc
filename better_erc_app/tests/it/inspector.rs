@@ -57,7 +57,42 @@ fn a_part_shows_its_facts_pins_and_findings() {
     h.get_by_label("U5").click();
     settle(&mut h);
     h.get_by_label("Pins (6)");
+    // Its part file has no circuit: one line says so, without what only a writer of part files needs
+    h.get_by_label("The circuit inside is not known.");
+    assert!(h.query_by_label_contains("part.circuit").is_none());
     h.snapshot("inspector_part");
+    // The hover text says where one would be
+    h.get_by_label("The circuit inside is not known.").hover();
+    settle(&mut h);
+    h.get_by_label_contains("[part.circuit]");
+}
+
+#[test]
+fn a_chip_shows_the_picture_of_its_circuit_and_why_a_way_is_open() {
+    let mut h = open("bkf-10_translator_pull_ups");
+    let chip = item(&h, None, part("U2"));
+    let project = chip.project.clone();
+    select(&mut h, vec![chip]);
+    // Two channels, each of a transistor and two pull-ups
+    h.get_by_label("Circuit (6)");
+    h.get_by_label("Circuit inside TXS0102");
+    assert_eq!(h.query_all_by_label("conducts").count(), 6);
+    assert!(h.query_all_by_label_contains("SCES640L p. 16").count() >= 2);
+    h.snapshot("inspector_circuit");
+
+    // The repeat opens and closes
+    h.get_by_label("2 channels, drawn once").click_accesskit();
+    settle(&mut h);
+    h.get_by_label("2 channels, each drawn").click_accesskit();
+    settle(&mut h);
+    h.get_by_label("2 channels, drawn once");
+
+    let off = StateChange::Named("Off".to_owned());
+    h.state().session().apply([Request::State(project, off)]);
+    settle(&mut h);
+    assert!(h.query_by_label("conducts").is_none());
+    let why = h.query_all_by_label_contains("VCCA has no supply");
+    assert!(why.count() >= 2, "a channel needs both supplies");
 }
 
 #[test]

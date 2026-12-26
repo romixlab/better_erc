@@ -6,7 +6,7 @@
 |---|---|---|
 | error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-8, NET-5 |
 
-**Missing:** an outside supply on a connector of a rail the board makes; an input that falls while the converter still switches.
+**Missing:** an outside supply on a connector of a rail the board makes; an input that falls while the converter still switches. A load switch that stays closed while its input loses its source is reported as an estimate, unless a pin drives its enable: no key of a circuit says that a chip opens its switch at a reverse voltage. A load switch or MOSFET array with a circuit (NET-33) is judged by the diode of its circuit, in each state by itself.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following, power states, part data.
 
@@ -20,11 +20,14 @@
 
 **Example.** A 12 V → 5 V synchronous buck whose 5 V output is joined straight to a USB 5 V input, with no diode or switch between them. Unplug the 12 V supply with USB connected, and the 12 V rail, with every load on it, rises to about 4.3 V through the buck's high-side body diode.
 
-**How to check.** Look for a power state in which the rail behind a part is on from another source while the rail in front is off, because a connector is absent or a switch is off. Three kinds of part pass current back then:
+**How to check.** Look for a power state in which the rail behind a part is on from another source while the rail in front is off, because a connector is absent or a switch is off. Four kinds of path pass current back then:
 
 - a buck converter, through its inductor and the body diode of its high-side switch. The finding is an estimate unless the part data says so.
-- a load switch whose part data says that it does not block reverse current.
+- a load switch whose [circuit](../../part-circuits.md) has a diode from the output to the input, or whose part data says that it does not block reverse current. The circuit is asked in each power state by itself, so a diode that is there only while the switch is off counts only then. If it is not known whether the diode conducts, the finding is an estimate.
 - a MOSFET between two rails with its body diode towards the rail that is off.
+- a load switch that stays closed when its input loses its source. It then holds its own input up from the output, even if it blocks reverse current while it is off. Its enable is tied to a rail or a ground, so nothing opens it. The finding is an estimate, because a circuit does not say whether the chip opens the switch at a reverse voltage. Read that in the datasheet.
+
+If a pin of another part drives the enable, a closed switch is not reported: the pin can open it, and the design decides when. Check that it does so when the input goes away.
 
 A power-path MOSFET is judged on its own. It is a P-channel MOSFET between a battery or another power input ([`PIN-12`](../pin/pin-12.md)) and the load, and an external supply on its gate (straight or through one resistor) turns it off. Its body diode must lead from the battery to the load. When it leads from the rail of the external supply to the battery or the other input, it carries current with the MOSFET off, and that is the only finding on this MOSFET. A MOSFET that logic switches is in [`DRV-11`](../drv/drv-11.md), and one between two rails of known voltage with more than a diode drop across it in [`SHORT-9`](../short/short-9.md).
 

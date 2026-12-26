@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "tool": "better_erc 0.25.0",
+  "tool": "better_erc 0.29.0",
   "summary": {
     "boards": [
       {
@@ -23,8 +23,8 @@
     "repeats": 4,
     "candidates": 1,
     "ran": 516,
-    "not_run": 116,
-    "planned": 20
+    "not_run": 117,
+    "planned": 19
   },
   "checks": [
     {
@@ -34,7 +34,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3380
+      "micros": 529
     },
     {
       "id": "PIN-2",
@@ -43,7 +43,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 30
     },
     {
       "id": "PIN-3",
@@ -52,7 +52,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 3
     },
     {
       "id": "PIN-4",
@@ -61,7 +61,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 2
     },
     {
       "id": "PIN-5",
@@ -70,7 +70,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 5
     },
     {
       "id": "PIN-6",
@@ -79,7 +79,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 4
     },
     {
       "id": "PIN-7",
@@ -98,7 +98,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 36
     },
     {
       "id": "PIN-9",
@@ -107,7 +107,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 44
     },
     {
       "id": "PIN-10",
@@ -136,7 +136,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 50
+      "micros": 465
     },
     {
       "id": "PIN-13",
@@ -155,7 +155,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 10
     },
     {
       "id": "PIN-15",
@@ -164,7 +164,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 54
     },
     {
       "id": "PIN-16",
@@ -183,7 +183,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 10
     },
     {
       "id": "RAIL-1",
@@ -192,7 +192,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 247
+      "micros": 676
     },
     {
       "id": "RAIL-2",
@@ -201,7 +201,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 16
     },
     {
       "id": "RAIL-3",
@@ -210,7 +210,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 46
+      "micros": 222
     },
     {
       "id": "RAIL-4",
@@ -219,7 +219,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 1
     },
     {
       "id": "RAIL-5",
@@ -228,7 +228,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 195
+      "micros": 691
     },
     {
       "id": "RAIL-6",
@@ -237,7 +237,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 14
     },
     {
       "id": "RAIL-7",
@@ -246,7 +246,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 1
     },
     {
       "id": "RAIL-8",
@@ -255,7 +255,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 1
     },
     {
       "id": "RAIL-9",
@@ -264,7 +264,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 1
     },
     {
       "id": "RAIL-10",
@@ -273,7 +273,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 4
     },
     {
       "id": "RAIL-11",
@@ -282,7 +282,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 1
     },
     {
       "id": "RAIL-12",
@@ -291,7 +291,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 14
     },
     {
       "id": "RAIL-13",
@@ -310,7 +310,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 22
+      "micros": 100
     },
     {
       "id": "RAIL-15",
@@ -319,7 +319,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 9
     },
     {
       "id": "RAIL-16",
@@ -328,7 +328,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 5
     },
     {
       "id": "RAIL-17",
@@ -337,7 +337,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 2
     },
     {
       "id": "RAIL-18",
@@ -346,7 +346,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 17
     },
     {
       "id": "RAIL-19",
@@ -355,7 +355,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 106
+      "micros": 384
     },
     {
       "id": "RAIL-20",
@@ -364,7 +364,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 42
     },
     {
       "id": "RAIL-21",
@@ -383,7 +383,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 1
     },
     {
       "id": "RAIL-23",
@@ -392,7 +392,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 15
     },
     {
       "id": "RAIL-24",
@@ -401,7 +401,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 52
     },
     {
       "id": "RAIL-25",
@@ -410,7 +410,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 13
     },
     {
       "id": "RAIL-26",
@@ -428,7 +428,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 156
+      "micros": 449
     },
     {
       "id": "DEC-2",
@@ -437,7 +437,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 12
     },
     {
       "id": "DEC-3",
@@ -446,7 +446,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 3
     },
     {
       "id": "DEC-4",
@@ -455,7 +455,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 11
     },
     {
       "id": "DEC-5",
@@ -464,7 +464,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 1
     },
     {
       "id": "DEC-6",
@@ -473,7 +473,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 56
     },
     {
       "id": "DEC-7",
@@ -482,7 +482,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 12
     },
     {
       "id": "DEC-8",
@@ -491,7 +491,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 20
     },
     {
       "id": "DEC-9",
@@ -510,7 +510,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 74
+      "micros": 349
     },
     {
       "id": "DEC-11",
@@ -519,7 +519,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 47
     },
     {
       "id": "DEC-12",
@@ -528,7 +528,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 10
     },
     {
       "id": "DEC-13",
@@ -537,7 +537,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 3
     },
     {
       "id": "SEQ-1",
@@ -562,7 +562,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 18
     },
     {
       "id": "SEQ-4",
@@ -571,7 +571,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 17
     },
     {
       "id": "SEQ-5",
@@ -580,7 +580,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 4
     },
     {
       "id": "SEQ-6",
@@ -589,7 +589,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 7
     },
     {
       "id": "SEQ-7",
@@ -608,7 +608,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 4
     },
     {
       "id": "SEQ-9",
@@ -637,7 +637,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4769
+      "micros": 1557
     },
     {
       "id": "GND-2",
@@ -646,7 +646,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3990
+      "micros": 1547
     },
     {
       "id": "GND-3",
@@ -655,7 +655,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1785
+      "micros": 1572
     },
     {
       "id": "GND-4",
@@ -664,7 +664,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 436
+      "micros": 1594
     },
     {
       "id": "GND-5",
@@ -673,7 +673,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 405
+      "micros": 1610
     },
     {
       "id": "GND-6",
@@ -692,7 +692,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 21
     },
     {
       "id": "DRV-1",
@@ -701,7 +701,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3158
+      "micros": 74
     },
     {
       "id": "DRV-2",
@@ -710,7 +710,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 19
     },
     {
       "id": "DRV-3",
@@ -719,7 +719,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 47
     },
     {
       "id": "DRV-4",
@@ -728,7 +728,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 22
     },
     {
       "id": "DRV-5",
@@ -737,7 +737,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 24
+      "micros": 68
     },
     {
       "id": "DRV-6",
@@ -746,7 +746,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 94
+      "micros": 67
     },
     {
       "id": "DRV-7",
@@ -755,7 +755,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 31
     },
     {
       "id": "DRV-8",
@@ -764,7 +764,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 3
     },
     {
       "id": "DRV-9",
@@ -773,7 +773,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 14
     },
     {
       "id": "DRV-10",
@@ -782,7 +782,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6531
+      "micros": 778
     },
     {
       "id": "DRV-11",
@@ -791,7 +791,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 4
     },
     {
       "id": "DRV-12",
@@ -800,7 +800,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 15
     },
     {
       "id": "DRV-13",
@@ -809,7 +809,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 5
     },
     {
       "id": "DRV-14",
@@ -818,7 +818,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 13
     },
     {
       "id": "DRV-15",
@@ -827,7 +827,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 13
     },
     {
       "id": "DRV-16",
@@ -836,7 +836,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 76
     },
     {
       "id": "DRV-17",
@@ -845,7 +845,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 17
     },
     {
       "id": "DRV-18",
@@ -854,7 +854,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 4
     },
     {
       "id": "DRV-19",
@@ -863,7 +863,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 53
     },
     {
       "id": "DRV-20",
@@ -872,7 +872,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 70
     },
     {
       "id": "DRV-21",
@@ -881,7 +881,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2089
+      "micros": 975
     },
     {
       "id": "BAT-1",
@@ -890,7 +890,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 35
     },
     {
       "id": "BAT-2",
@@ -899,7 +899,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 8
     },
     {
       "id": "BAT-3",
@@ -908,7 +908,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 3
     },
     {
       "id": "BAT-4",
@@ -917,7 +917,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 8
     },
     {
       "id": "BAT-5",
@@ -936,7 +936,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 9
     },
     {
       "id": "BAT-7",
@@ -954,7 +954,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 28
+      "micros": 114
     },
     {
       "id": "SHORT-2",
@@ -963,7 +963,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 76
+      "micros": 1331
     },
     {
       "id": "SHORT-3",
@@ -972,7 +972,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 44
+      "micros": 203
     },
     {
       "id": "SHORT-4",
@@ -981,7 +981,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 37
+      "micros": 147
     },
     {
       "id": "SHORT-5",
@@ -990,7 +990,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 191
+      "micros": 792
     },
     {
       "id": "SHORT-6",
@@ -999,7 +999,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 36
     },
     {
       "id": "SHORT-7",
@@ -1008,7 +1008,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 146
     },
     {
       "id": "SHORT-8",
@@ -1017,7 +1017,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2039
+      "micros": 63
     },
     {
       "id": "SHORT-9",
@@ -1026,7 +1026,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 16
     },
     {
       "id": "SHORT-10",
@@ -1035,7 +1035,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 66
+      "micros": 253
     },
     {
       "id": "SHORT-11",
@@ -1044,7 +1044,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 43
+      "micros": 110
     },
     {
       "id": "SHORT-12",
@@ -1053,7 +1053,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 331
+      "micros": 1511
     },
     {
       "id": "WIRE-1",
@@ -1062,7 +1062,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 3,
-      "micros": 194
+      "micros": 397
     },
     {
       "id": "WIRE-2",
@@ -1071,7 +1071,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 57
+      "micros": 124
     },
     {
       "id": "WIRE-3",
@@ -1080,7 +1080,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1618
+      "micros": 968
     },
     {
       "id": "WIRE-4",
@@ -1089,7 +1089,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 35
+      "micros": 63
     },
     {
       "id": "WIRE-5",
@@ -1098,7 +1098,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 151
+      "micros": 172
     },
     {
       "id": "WIRE-6",
@@ -1107,7 +1107,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 19
     },
     {
       "id": "WIRE-7",
@@ -1116,7 +1116,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 2
     },
     {
       "id": "WIRE-8",
@@ -1125,7 +1125,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 19,
-      "micros": 3602
+      "micros": 894
     },
     {
       "id": "WIRE-9",
@@ -1134,7 +1134,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 16
     },
     {
       "id": "WIRE-10",
@@ -1143,7 +1143,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 41
+      "micros": 38
     },
     {
       "id": "WIRE-11",
@@ -1152,7 +1152,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 5
     },
     {
       "id": "WIRE-12",
@@ -1161,7 +1161,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 20
+      "micros": 39
     },
     {
       "id": "WIRE-13",
@@ -1170,7 +1170,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 91
     },
     {
       "id": "WIRE-14",
@@ -1179,7 +1179,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 127
+      "micros": 666
     },
     {
       "id": "WIRE-15",
@@ -1188,7 +1188,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 719
+      "micros": 3801
     },
     {
       "id": "WIRE-16",
@@ -1206,7 +1206,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 31
     },
     {
       "id": "WIRE-18",
@@ -1215,7 +1215,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 67
+      "micros": 170
     },
     {
       "id": "BKF-1",
@@ -1245,7 +1245,7 @@
       "status": "not_run",
       "check": "BKF-3",
       "need": "power states",
-      "hint": "no connector or battery brings a rail in, so no rail is followed back to a source (NET-8) (the check looks at: which rails can be off while others are on, the MOSFETs between two signal lines with their body diodes, and what makes the lines on both sides high)"
+      "hint": "no connector or battery brings a rail in, so no rail is followed back to a source (NET-8) (the check looks at: which rails can be off while others are on, the MOSFETs between two signal lines with their body diodes, the pass gates in [the circuits of chips](../../part-circuits.md), and what makes the lines on both sides high)"
     },
     {
       "id": "BKF-4",
@@ -1271,8 +1271,11 @@
       "id": "BKF-6",
       "title": "Backfeed through a structure inside an IC",
       "severity": "warning",
-      "tier": "judgement",
-      "status": "planned"
+      "tier": "hard",
+      "status": "not_run",
+      "check": "BKF-6",
+      "need": "power states",
+      "hint": "no connector or battery brings a rail in, so no rail is followed back to a source (NET-8) (the check looks at: the power states of the board, and the diodes, switches, and resistors between two supply pins in [the circuit of a chip](../../part-circuits.md))"
     },
     {
       "id": "BKF-7",
@@ -1301,7 +1304,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 417
+      "micros": 2440
     },
     {
       "id": "BKF-10",
@@ -1310,7 +1313,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 65
     },
     {
       "id": "BKF-11",
@@ -1319,7 +1322,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 16
     },
     {
       "id": "BKF-12",
@@ -1338,7 +1341,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 47
+      "micros": 94
     },
     {
       "id": "LEAK-2",
@@ -1357,7 +1360,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 5
     },
     {
       "id": "LEAK-4",
@@ -1366,7 +1369,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 1
     },
     {
       "id": "LEAK-5",
@@ -1375,7 +1378,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 13
     },
     {
       "id": "LEAK-6",
@@ -1394,7 +1397,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 2
     },
     {
       "id": "LVL-1",
@@ -1403,7 +1406,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4134
+      "micros": 6675
     },
     {
       "id": "LVL-2",
@@ -1412,7 +1415,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1732
+      "micros": 41
     },
     {
       "id": "LVL-3",
@@ -1421,7 +1424,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 71
     },
     {
       "id": "LVL-4",
@@ -1430,7 +1433,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 48
+      "micros": 1345
     },
     {
       "id": "LVL-5",
@@ -1439,7 +1442,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1234
+      "micros": 3173
     },
     {
       "id": "LVL-6",
@@ -1455,7 +1458,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 4119
+      "micros": 1633
     },
     {
       "id": "LVL-8",
@@ -1464,7 +1467,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 36
+      "micros": 75
     },
     {
       "id": "LVL-9",
@@ -1473,7 +1476,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 60
     },
     {
       "id": "LVL-10",
@@ -1482,7 +1485,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 643
+      "micros": 702
     },
     {
       "id": "LVL-11",
@@ -1491,7 +1494,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 23
     },
     {
       "id": "LVL-12",
@@ -1500,7 +1503,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 41
     },
     {
       "id": "LVL-13",
@@ -1509,7 +1512,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 10
     },
     {
       "id": "LVL-14",
@@ -1518,7 +1521,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 21
     },
     {
       "id": "LVL-15",
@@ -1527,7 +1530,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 138
+      "micros": 602
     },
     {
       "id": "IO-1",
@@ -1536,7 +1539,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 11,
-      "micros": 190
+      "micros": 381
     },
     {
       "id": "IO-2",
@@ -1545,7 +1548,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 24
+      "micros": 85
     },
     {
       "id": "IO-3",
@@ -1554,7 +1557,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5616
+      "micros": 100
     },
     {
       "id": "IO-4",
@@ -1577,7 +1580,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 182
+      "micros": 278
     },
     {
       "id": "IO-7",
@@ -1586,7 +1589,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 8
     },
     {
       "id": "IO-8",
@@ -1595,7 +1598,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 194
+      "micros": 403
     },
     {
       "id": "IO-9",
@@ -1604,7 +1607,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 20
     },
     {
       "id": "IO-10",
@@ -1613,7 +1616,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 140
+      "micros": 294
     },
     {
       "id": "IO-11",
@@ -1622,7 +1625,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 15
     },
     {
       "id": "IO-12",
@@ -1631,7 +1634,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 105
+      "micros": 63
     },
     {
       "id": "IO-13",
@@ -1640,7 +1643,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 95
+      "micros": 293
     },
     {
       "id": "IO-14",
@@ -1649,7 +1652,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 24
+      "micros": 64
     },
     {
       "id": "IO-15",
@@ -1658,7 +1661,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 103
+      "micros": 399
     },
     {
       "id": "IO-16",
@@ -1667,7 +1670,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2104
+      "micros": 323
     },
     {
       "id": "IO-17",
@@ -1676,7 +1679,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 53
+      "micros": 144
     },
     {
       "id": "IO-18",
@@ -1702,7 +1705,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 450
+      "micros": 2359
     },
     {
       "id": "LOGIC-3",
@@ -1711,7 +1714,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 80
+      "micros": 702
     },
     {
       "id": "LOGIC-4",
@@ -1720,7 +1723,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 29
     },
     {
       "id": "LOGIC-5",
@@ -1739,7 +1742,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 598
+      "micros": 521
     },
     {
       "id": "LOGIC-7",
@@ -1748,7 +1751,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 177
     },
     {
       "id": "LOGIC-8",
@@ -1757,7 +1760,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 105
+      "micros": 262
     },
     {
       "id": "MUX-1",
@@ -1766,7 +1769,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 956
+      "micros": 4797
     },
     {
       "id": "MUX-2",
@@ -1775,7 +1778,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 519
+      "micros": 4081
     },
     {
       "id": "MUX-3",
@@ -1791,7 +1794,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 14
     },
     {
       "id": "MUX-5",
@@ -1800,7 +1803,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5197
+      "micros": 1540
     },
     {
       "id": "MUX-6",
@@ -1809,7 +1812,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 68
+      "micros": 959
     },
     {
       "id": "MUX-7",
@@ -1818,7 +1821,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 71
+      "micros": 682
     },
     {
       "id": "MUX-8",
@@ -1827,7 +1830,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8182
+      "micros": 276
     },
     {
       "id": "BOOT-1",
@@ -1836,7 +1839,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 5,
-      "micros": 2218
+      "micros": 143
     },
     {
       "id": "BOOT-2",
@@ -1845,7 +1848,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 26
     },
     {
       "id": "BOOT-3",
@@ -1854,7 +1857,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 54
     },
     {
       "id": "BOOT-4",
@@ -1863,7 +1866,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 3
     },
     {
       "id": "BOOT-5",
@@ -1882,7 +1885,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 27
     },
     {
       "id": "BOOT-7",
@@ -1891,7 +1894,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 8
     },
     {
       "id": "BOOT-8",
@@ -1900,7 +1903,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 8
     },
     {
       "id": "BOOT-9",
@@ -1909,7 +1912,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 19
     },
     {
       "id": "BOOT-10",
@@ -1918,7 +1921,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 6
     },
     {
       "id": "BOOT-11",
@@ -1927,7 +1930,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 11
     },
     {
       "id": "CLK-1",
@@ -1936,7 +1939,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 9
     },
     {
       "id": "CLK-2",
@@ -1955,7 +1958,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 12
     },
     {
       "id": "CLK-4",
@@ -1964,7 +1967,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 40
+      "micros": 126
     },
     {
       "id": "CLK-5",
@@ -1973,7 +1976,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 154
+      "micros": 739
     },
     {
       "id": "CLK-6",
@@ -1982,7 +1985,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 81
+      "micros": 2330
     },
     {
       "id": "CLK-7",
@@ -1991,7 +1994,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 111
+      "micros": 445
     },
     {
       "id": "CLK-8",
@@ -2000,7 +2003,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 15
     },
     {
       "id": "CLK-9",
@@ -2009,7 +2012,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 32
     },
     {
       "id": "CLK-10",
@@ -2018,7 +2021,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 24
     },
     {
       "id": "CLK-11",
@@ -2027,7 +2030,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 12
     },
     {
       "id": "CLK-12",
@@ -2036,7 +2039,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 26
+      "micros": 107
     },
     {
       "id": "CLK-13",
@@ -2045,7 +2048,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 21
+      "micros": 54
     },
     {
       "id": "CLK-14",
@@ -2054,7 +2057,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 80
+      "micros": 537
     },
     {
       "id": "CLK-15",
@@ -2063,7 +2066,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 77
+      "micros": 514
     },
     {
       "id": "CLK-16",
@@ -2072,7 +2075,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 28
+      "micros": 155
     },
     {
       "id": "CLK-17",
@@ -2081,7 +2084,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 104
     },
     {
       "id": "CLK-18",
@@ -2090,7 +2093,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 101
+      "micros": 482
     },
     {
       "id": "CLK-19",
@@ -2099,7 +2102,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 30
     },
     {
       "id": "I2C-1",
@@ -2108,7 +2111,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 47
+      "micros": 2123
     },
     {
       "id": "I2C-2",
@@ -2117,7 +2120,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 3,
-      "micros": 67
+      "micros": 154
     },
     {
       "id": "I2C-3",
@@ -2126,7 +2129,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 42
+      "micros": 102
     },
     {
       "id": "I2C-4",
@@ -2135,7 +2138,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 87
+      "micros": 344
     },
     {
       "id": "I2C-5",
@@ -2144,7 +2147,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 128
     },
     {
       "id": "I2C-6",
@@ -2153,7 +2156,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 12
     },
     {
       "id": "I2C-7",
@@ -2162,7 +2165,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 86
+      "micros": 175
     },
     {
       "id": "I2C-8",
@@ -2171,7 +2174,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2175
+      "micros": 1210
     },
     {
       "id": "I2C-9",
@@ -2180,7 +2183,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 129
+      "micros": 321
     },
     {
       "id": "I2C-10",
@@ -2189,7 +2192,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 165
+      "micros": 271
     },
     {
       "id": "I2C-11",
@@ -2208,7 +2211,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 55
+      "micros": 195
     },
     {
       "id": "I2C-13",
@@ -2217,7 +2220,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 36
+      "micros": 299
     },
     {
       "id": "I2C-14",
@@ -2226,7 +2229,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 6
     },
     {
       "id": "I2C-15",
@@ -2235,7 +2238,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 120
+      "micros": 82
     },
     {
       "id": "I2C-16",
@@ -2244,7 +2247,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 33
     },
     {
       "id": "I2C-17",
@@ -2253,7 +2256,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 104
     },
     {
       "id": "I2C-18",
@@ -2262,7 +2265,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 30
     },
     {
       "id": "I2C-19",
@@ -2281,7 +2284,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 37
     },
     {
       "id": "I2C-21",
@@ -2290,7 +2293,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1488
+      "micros": 215
     },
     {
       "id": "I2C-22",
@@ -2299,7 +2302,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 16
     },
     {
       "id": "SER-1",
@@ -2308,7 +2311,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 242
+      "micros": 1196
     },
     {
       "id": "SER-2",
@@ -2317,7 +2320,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 80
+      "micros": 417
     },
     {
       "id": "SER-3",
@@ -2326,7 +2329,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 185
+      "micros": 1522
     },
     {
       "id": "SER-4",
@@ -2335,7 +2338,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 6
     },
     {
       "id": "SER-5",
@@ -2344,7 +2347,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 295
+      "micros": 1812
     },
     {
       "id": "SER-6",
@@ -2353,7 +2356,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 135
+      "micros": 839
     },
     {
       "id": "SER-7",
@@ -2362,7 +2365,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 63
+      "micros": 599
     },
     {
       "id": "SER-8",
@@ -2371,7 +2374,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 238
+      "micros": 1832
     },
     {
       "id": "SER-9",
@@ -2380,7 +2383,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 70
+      "micros": 458
     },
     {
       "id": "SER-10",
@@ -2389,7 +2392,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 66
+      "micros": 445
     },
     {
       "id": "SER-11",
@@ -2398,7 +2401,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 69
+      "micros": 375
     },
     {
       "id": "SER-12",
@@ -2407,7 +2410,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 182
+      "micros": 1406
     },
     {
       "id": "SER-13",
@@ -2416,7 +2419,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 124
+      "micros": 1016
     },
     {
       "id": "SER-14",
@@ -2425,7 +2428,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 23
     },
     {
       "id": "SER-15",
@@ -2434,7 +2437,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 133
+      "micros": 1104
     },
     {
       "id": "SER-16",
@@ -2453,7 +2456,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 564
+      "micros": 16
     },
     {
       "id": "SER-18",
@@ -2462,7 +2465,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 74
+      "micros": 384
     },
     {
       "id": "SER-19",
@@ -2471,7 +2474,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 65
+      "micros": 405
     },
     {
       "id": "SER-20",
@@ -2480,7 +2483,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 72
     },
     {
       "id": "SER-21",
@@ -2489,7 +2492,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 89
+      "micros": 579
     },
     {
       "id": "SER-22",
@@ -2498,7 +2501,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 5
     },
     {
       "id": "SER-23",
@@ -2507,7 +2510,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 201
+      "micros": 1473
     },
     {
       "id": "SER-24",
@@ -2526,7 +2529,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 180
+      "micros": 4174
     },
     {
       "id": "ETH-1",
@@ -2535,7 +2538,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 10
     },
     {
       "id": "ETH-2",
@@ -2554,7 +2557,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 89
+      "micros": 484
     },
     {
       "id": "ETH-4",
@@ -2563,7 +2566,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 18
     },
     {
       "id": "ETH-5",
@@ -2572,7 +2575,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 20
     },
     {
       "id": "ETH-6",
@@ -2581,7 +2584,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 16
     },
     {
       "id": "ETH-7",
@@ -2590,7 +2593,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 85
+      "micros": 4
     },
     {
       "id": "ETH-8",
@@ -2608,7 +2611,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 29
     },
     {
       "id": "ETH-10",
@@ -2617,7 +2620,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 0
     },
     {
       "id": "ETH-11",
@@ -2626,7 +2629,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 4
     },
     {
       "id": "ETH-12",
@@ -2635,7 +2638,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 40
+      "micros": 210
     },
     {
       "id": "ETH-13",
@@ -2644,7 +2647,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 117
     },
     {
       "id": "ETH-14",
@@ -2653,7 +2656,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 4
     },
     {
       "id": "MEM-1",
@@ -2662,7 +2665,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 30
     },
     {
       "id": "MEM-2",
@@ -2671,7 +2674,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 8
     },
     {
       "id": "MEM-3",
@@ -2680,7 +2683,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 12
     },
     {
       "id": "MEM-4",
@@ -2689,7 +2692,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 9
     },
     {
       "id": "MEM-5",
@@ -2698,7 +2701,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 7
     },
     {
       "id": "MEM-6",
@@ -2707,7 +2710,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 12
     },
     {
       "id": "MEM-7",
@@ -2726,7 +2729,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 85
+      "micros": 320
     },
     {
       "id": "MEM-9",
@@ -2735,7 +2738,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 35
+      "micros": 88
     },
     {
       "id": "MEM-10",
@@ -2744,7 +2747,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 15
     },
     {
       "id": "MEM-11",
@@ -2753,7 +2756,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 12
     },
     {
       "id": "MEM-12",
@@ -2772,7 +2775,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 181
+      "micros": 520
     },
     {
       "id": "HS-2",
@@ -2781,7 +2784,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 476
+      "micros": 2668
     },
     {
       "id": "HS-3",
@@ -2790,7 +2793,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 3270
+      "micros": 394
     },
     {
       "id": "HS-4",
@@ -2799,7 +2802,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 98
+      "micros": 359
     },
     {
       "id": "HS-5",
@@ -2808,7 +2811,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 244
+      "micros": 1391
     },
     {
       "id": "HS-6",
@@ -2817,7 +2820,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1372
+      "micros": 1364
     },
     {
       "id": "HS-7",
@@ -2826,7 +2829,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 23
+      "micros": 13
     },
     {
       "id": "HS-8",
@@ -2835,7 +2838,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 176
+      "micros": 1407
     },
     {
       "id": "HS-9",
@@ -2844,7 +2847,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 11
     },
     {
       "id": "HS-10",
@@ -2853,7 +2856,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 220
+      "micros": 1682
     },
     {
       "id": "HS-11",
@@ -2862,7 +2865,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 73
+      "micros": 153
     },
     {
       "id": "HS-12",
@@ -2871,7 +2874,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3033
+      "micros": 250
     },
     {
       "id": "HS-13",
@@ -2880,7 +2883,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 7
     },
     {
       "id": "HS-14",
@@ -2889,7 +2892,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 66
+      "micros": 32
     },
     {
       "id": "HS-15",
@@ -2898,7 +2901,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2291
+      "micros": 913
     },
     {
       "id": "HS-16",
@@ -2907,7 +2910,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 2
     },
     {
       "id": "RF-1",
@@ -2916,7 +2919,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 935
+      "micros": 341
     },
     {
       "id": "RF-2",
@@ -2925,7 +2928,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 380
+      "micros": 569
     },
     {
       "id": "RF-3",
@@ -2934,7 +2937,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 584
+      "micros": 745
     },
     {
       "id": "RF-4",
@@ -2943,7 +2946,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 626
+      "micros": 822
     },
     {
       "id": "RF-5",
@@ -2952,7 +2955,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 74
+      "micros": 153
     },
     {
       "id": "RF-6",
@@ -2961,7 +2964,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 39
     },
     {
       "id": "RF-7",
@@ -2970,7 +2973,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 272
+      "micros": 383
     },
     {
       "id": "RF-8",
@@ -2979,7 +2982,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 323
+      "micros": 549
     },
     {
       "id": "RF-9",
@@ -2988,7 +2991,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 228
+      "micros": 351
     },
     {
       "id": "USB-1",
@@ -2997,7 +3000,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 20
     },
     {
       "id": "USB-2",
@@ -3006,7 +3009,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 2970
     },
     {
       "id": "USB-3",
@@ -3015,7 +3018,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 21
     },
     {
       "id": "USB-4",
@@ -3024,7 +3027,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 26
+      "micros": 28
     },
     {
       "id": "USB-5",
@@ -3033,7 +3036,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 30
     },
     {
       "id": "USB-6",
@@ -3042,7 +3045,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 15
     },
     {
       "id": "USB-7",
@@ -3051,7 +3054,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 31
     },
     {
       "id": "USB-8",
@@ -3060,7 +3063,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 16
     },
     {
       "id": "USB-9",
@@ -3069,7 +3072,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 73
     },
     {
       "id": "USB-10",
@@ -3078,7 +3081,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 8
     },
     {
       "id": "USB-11",
@@ -3087,7 +3090,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 31
     },
     {
       "id": "USB-12",
@@ -3106,7 +3109,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 12
     },
     {
       "id": "USB-14",
@@ -3115,7 +3118,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 34
     },
     {
       "id": "USB-15",
@@ -3124,7 +3127,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 8
     },
     {
       "id": "USB-16",
@@ -3133,7 +3136,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 8
     },
     {
       "id": "USB-17",
@@ -3142,7 +3145,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 8
     },
     {
       "id": "USB-18",
@@ -3151,7 +3154,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 16
     },
     {
       "id": "USB-19",
@@ -3170,7 +3173,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 82
+      "micros": 204
     },
     {
       "id": "CONN-1",
@@ -3179,7 +3182,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 14
     },
     {
       "id": "CONN-2",
@@ -3188,7 +3191,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 61
+      "micros": 240
     },
     {
       "id": "CONN-3",
@@ -3197,7 +3200,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 12
+      "micros": 39
     },
     {
       "id": "CONN-4",
@@ -3206,7 +3209,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 22
     },
     {
       "id": "CONN-5",
@@ -3215,7 +3218,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 345
     },
     {
       "id": "CONN-6",
@@ -3234,7 +3237,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 16
     },
     {
       "id": "CONN-8",
@@ -3243,7 +3246,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 6
     },
     {
       "id": "CONN-9",
@@ -3252,7 +3255,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 12
     },
     {
       "id": "CONN-10",
@@ -3261,7 +3264,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 29
     },
     {
       "id": "CONN-11",
@@ -3280,7 +3283,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 23
     },
     {
       "id": "CONN-13",
@@ -3309,7 +3312,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 8
     },
     {
       "id": "CONN-16",
@@ -3318,7 +3321,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 10
     },
     {
       "id": "CONN-17",
@@ -3327,7 +3330,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 270
     },
     {
       "id": "CONN-18",
@@ -3336,7 +3339,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 11
     },
     {
       "id": "CONN-19",
@@ -3345,7 +3348,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 38
     },
     {
       "id": "CONN-20",
@@ -3354,7 +3357,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 23
+      "micros": 54
     },
     {
       "id": "CONN-21",
@@ -3373,7 +3376,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 48
+      "micros": 151
     },
     {
       "id": "ANA-2",
@@ -3382,7 +3385,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 130
+      "micros": 378
     },
     {
       "id": "ANA-3",
@@ -3391,7 +3394,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 71
     },
     {
       "id": "ANA-4",
@@ -3400,7 +3403,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 76
+      "micros": 356
     },
     {
       "id": "ANA-5",
@@ -3409,7 +3412,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 10
     },
     {
       "id": "ANA-6",
@@ -3418,7 +3421,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 32
     },
     {
       "id": "ANA-7",
@@ -3427,7 +3430,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 16
     },
     {
       "id": "ANA-8",
@@ -3436,7 +3439,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 15
     },
     {
       "id": "ANA-9",
@@ -3445,7 +3448,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 1
     },
     {
       "id": "ANA-10",
@@ -3454,7 +3457,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 8
     },
     {
       "id": "ANA-11",
@@ -3463,7 +3466,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 18
     },
     {
       "id": "ANA-12",
@@ -3472,7 +3475,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 9
     },
     {
       "id": "ANA-13",
@@ -3481,7 +3484,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 28
+      "micros": 1419
     },
     {
       "id": "ANA-14",
@@ -3490,7 +3493,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 87
+      "micros": 206
     },
     {
       "id": "ANA-15",
@@ -3509,7 +3512,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 13
     },
     {
       "id": "ANA-17",
@@ -3518,7 +3521,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 67
+      "micros": 45
     },
     {
       "id": "ANA-18",
@@ -3537,7 +3540,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 3
     },
     {
       "id": "ANA-20",
@@ -3546,7 +3549,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 18
+      "micros": 42
     },
     {
       "id": "ANA-21",
@@ -3555,7 +3558,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 6
     },
     {
       "id": "ANA-22",
@@ -3564,7 +3567,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 93
+      "micros": 179
     },
     {
       "id": "ANA-23",
@@ -3573,7 +3576,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 18
     },
     {
       "id": "ANA-24",
@@ -3596,7 +3599,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 8
     },
     {
       "id": "RATE-1",
@@ -3635,7 +3638,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 14
+      "micros": 23
     },
     {
       "id": "RATE-5",
@@ -3664,7 +3667,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 29
     },
     {
       "id": "RATE-8",
@@ -3693,7 +3696,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 2
     },
     {
       "id": "RATE-11",
@@ -3702,7 +3705,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9088
+      "micros": 201
     },
     {
       "id": "RATE-12",
@@ -3711,7 +3714,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 17
     },
     {
       "id": "RATE-13",
@@ -3720,7 +3723,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 7
     },
     {
       "id": "RATE-14",
@@ -3729,7 +3732,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 23
     },
     {
       "id": "RATE-15",
@@ -3758,7 +3761,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 48
     },
     {
       "id": "RATE-18",
@@ -3767,7 +3770,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 57
+      "micros": 183
     },
     {
       "id": "RATE-19",
@@ -3776,7 +3779,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 7
     },
     {
       "id": "RATE-20",
@@ -3785,7 +3788,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 179
+      "micros": 1363
     },
     {
       "id": "RATE-21",
@@ -3804,7 +3807,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 4
     },
     {
       "id": "RATE-23",
@@ -3813,7 +3816,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 16
     },
     {
       "id": "RATE-24",
@@ -3822,7 +3825,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 4
     },
     {
       "id": "RATE-25",
@@ -3891,7 +3894,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 11
+      "micros": 310
     },
     {
       "id": "PAS-1",
@@ -3940,7 +3943,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 127
+      "micros": 411
     },
     {
       "id": "PAS-6",
@@ -4136,7 +4139,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 7
     },
     {
       "id": "PAS-26",
@@ -4155,7 +4158,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 63
     },
     {
       "id": "PAS-28",
@@ -4164,7 +4167,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 14
     },
     {
       "id": "PAS-29",
@@ -4173,7 +4176,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 4
     },
     {
       "id": "PAS-30",
@@ -4192,7 +4195,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 2
     },
     {
       "id": "PAS-32",
@@ -4218,7 +4221,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 21
     },
     {
       "id": "PAS-35",
@@ -4237,7 +4240,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 15
     },
     {
       "id": "PAS-37",
@@ -4253,7 +4256,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 3
     },
     {
       "id": "PAS-39",
@@ -4292,7 +4295,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 22
     },
     {
       "id": "DBG-1",
@@ -4301,7 +4304,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 224
+      "micros": 4133
     },
     {
       "id": "DBG-2",
@@ -4310,7 +4313,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 38
+      "micros": 257
     },
     {
       "id": "DBG-3",
@@ -4319,7 +4322,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 22
+      "micros": 82
     },
     {
       "id": "DBG-4",
@@ -4328,7 +4331,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 5,
-      "micros": 53
+      "micros": 117
     },
     {
       "id": "DBG-5",
@@ -4337,7 +4340,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 57
+      "micros": 217
     },
     {
       "id": "DBG-6",
@@ -4346,7 +4349,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 47
     },
     {
       "id": "DBG-7",
@@ -4355,7 +4358,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 120
+      "micros": 343
     },
     {
       "id": "DBG-8",
@@ -4364,7 +4367,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 104
+      "micros": 389
     },
     {
       "id": "DBG-9",
@@ -4373,7 +4376,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 6
     },
     {
       "id": "DBG-10",
@@ -4382,7 +4385,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 2,
-      "micros": 52
+      "micros": 146
     },
     {
       "id": "DBG-11",
@@ -4391,7 +4394,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1580
+      "micros": 535
     },
     {
       "id": "DBG-12",
@@ -4407,7 +4410,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 40
     },
     {
       "id": "DBG-14",
@@ -4416,7 +4419,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 42
+      "micros": 258
     },
     {
       "id": "DBG-15",
@@ -4425,7 +4428,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 3
     },
     {
       "id": "DBG-16",
@@ -4434,7 +4437,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 26
     },
     {
       "id": "DBG-17",
@@ -4443,7 +4446,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 75
+      "micros": 492
     },
     {
       "id": "DBG-18",
@@ -4452,7 +4455,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 14,
-      "micros": 3907
+      "micros": 1073
     },
     {
       "id": "DBG-19",
@@ -4461,7 +4464,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 6663
+      "micros": 4740
     },
     {
       "id": "DBG-20",
@@ -4480,7 +4483,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6060
+      "micros": 4397
     },
     {
       "id": "DBG-22",
@@ -4489,7 +4492,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 339
+      "micros": 2086
     },
     {
       "id": "DBG-23",
@@ -4498,7 +4501,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 25
+      "micros": 234
     },
     {
       "id": "DBG-24",
@@ -4514,7 +4517,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 7175
+      "micros": 1854
     },
     {
       "id": "TEST-2",
@@ -4523,7 +4526,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 21
+      "micros": 52
     },
     {
       "id": "TEST-3",
@@ -4542,7 +4545,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 38
+      "micros": 81
     },
     {
       "id": "TEST-5",
@@ -4551,7 +4554,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 28,
-      "micros": 419
+      "micros": 4932
     },
     {
       "id": "TEST-6",
@@ -4560,7 +4563,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 142
     },
     {
       "id": "TEST-7",
@@ -4569,7 +4572,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 38
     },
     {
       "id": "TEST-8",
@@ -4618,7 +4621,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 138
+      "micros": 555
     },
     {
       "id": "BOM-2",
@@ -4637,7 +4640,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 78
+      "micros": 457
     },
     {
       "id": "BOM-4",
@@ -4646,7 +4649,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 5608
+      "micros": 3751
     },
     {
       "id": "BOM-5",
@@ -4655,7 +4658,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 1736
+      "micros": 668
     },
     {
       "id": "BOM-6",
@@ -4664,7 +4667,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 207
+      "micros": 650
     },
     {
       "id": "BOM-7",
@@ -4680,7 +4683,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 56
+      "micros": 16
     },
     {
       "id": "BOM-9",
@@ -4689,7 +4692,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 294
+      "micros": 1418
     },
     {
       "id": "BOM-10",
@@ -4698,7 +4701,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 84
     },
     {
       "id": "BOM-11",
@@ -4707,7 +4710,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 24
     },
     {
       "id": "BOM-12",
@@ -4726,7 +4729,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 17
     },
     {
       "id": "BOM-14",
@@ -4735,7 +4738,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 6,
-      "micros": 317
+      "micros": 1294
     },
     {
       "id": "BOM-15",
@@ -4754,7 +4757,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 102
+      "micros": 400
     },
     {
       "id": "BOM-17",
@@ -4763,7 +4766,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 129
     },
     {
       "id": "BOM-18",
@@ -4779,7 +4782,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3673
+      "micros": 626
     },
     {
       "id": "BOM-20",
@@ -4808,7 +4811,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 53
+      "micros": 237
     },
     {
       "id": "BOM-23",
@@ -4817,7 +4820,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 46
+      "micros": 157
     },
     {
       "id": "NAME-1",
@@ -4826,7 +4829,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 35
+      "micros": 132
     },
     {
       "id": "NAME-2",
@@ -4835,7 +4838,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 95
     },
     {
       "id": "NAME-3",
@@ -4844,7 +4847,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 85
+      "micros": 335
     },
     {
       "id": "NAME-4",
@@ -4853,7 +4856,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 99
     },
     {
       "id": "NAME-5",
@@ -4862,7 +4865,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 58
+      "micros": 350
     },
     {
       "id": "NAME-6",
@@ -4871,7 +4874,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 80
     },
     {
       "id": "NAME-7",
@@ -4880,7 +4883,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 1,
-      "micros": 651
+      "micros": 2039
     },
     {
       "id": "NAME-8",
@@ -4889,7 +4892,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 22
+      "micros": 83
     },
     {
       "id": "NAME-9",
@@ -4898,7 +4901,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4232
+      "micros": 349
     },
     {
       "id": "NAME-10",
@@ -4907,7 +4910,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 33
+      "micros": 111
     },
     {
       "id": "NAME-11",
@@ -4916,7 +4919,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 57
+      "micros": 255
     },
     {
       "id": "NAME-12",
@@ -4925,7 +4928,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 89
     },
     {
       "id": "NAME-13",
@@ -4934,7 +4937,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 6588
+      "micros": 67
     },
     {
       "id": "DRAW-1",
@@ -4943,7 +4946,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 120
+      "micros": 2045
     },
     {
       "id": "DRAW-2",
@@ -4952,7 +4955,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 19
+      "micros": 66
     },
     {
       "id": "DRAW-3",
@@ -4961,7 +4964,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 86
+      "micros": 254
     },
     {
       "id": "DRAW-4",
@@ -4970,7 +4973,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 704
+      "micros": 2445
     },
     {
       "id": "DRAW-5",
@@ -4979,7 +4982,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 13
+      "micros": 22
     },
     {
       "id": "DRAW-6",
@@ -4988,7 +4991,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4294
+      "micros": 1417
     },
     {
       "id": "DRAW-7",
@@ -4997,7 +5000,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 4531
+      "micros": 6050
     },
     {
       "id": "DRAW-8",
@@ -5006,7 +5009,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 27
+      "micros": 43
     },
     {
       "id": "DRAW-9",
@@ -5015,7 +5018,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 1161
+      "micros": 6086
     },
     {
       "id": "DRAW-10",
@@ -5024,7 +5027,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2717
+      "micros": 709
     },
     {
       "id": "DRAW-11",
@@ -5033,7 +5036,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 15
+      "micros": 28
     },
     {
       "id": "DRAW-12",
@@ -5042,7 +5045,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 106
+      "micros": 397
     },
     {
       "id": "DRAW-13",
@@ -5051,7 +5054,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 29
     },
     {
       "id": "DRAW-14",
@@ -5060,7 +5063,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 329
+      "micros": 787
     },
     {
       "id": "DRAW-15",
@@ -5069,7 +5072,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 179
+      "micros": 158
     },
     {
       "id": "DRAW-16",
@@ -5078,7 +5081,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 64
+      "micros": 359
     },
     {
       "id": "DRAW-17",
@@ -5087,7 +5090,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 44
+      "micros": 136
     },
     {
       "id": "DRAW-18",
@@ -5096,7 +5099,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 21
+      "micros": 36
     },
     {
       "id": "DRAW-19",
@@ -5105,7 +5108,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 6,
-      "micros": 41
+      "micros": 101
     },
     {
       "id": "DRAW-20",
@@ -5114,7 +5117,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 8
     },
     {
       "id": "DRAW-21",
@@ -5123,7 +5126,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 4,
-      "micros": 46
+      "micros": 131
     },
     {
       "id": "DRAW-22",
@@ -5132,7 +5135,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 10
+      "micros": 35
     },
     {
       "id": "DRAW-23",
@@ -5141,7 +5144,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 84
+      "micros": 365
     },
     {
       "id": "DRAW-24",
@@ -5150,7 +5153,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 184
+      "micros": 444
     },
     {
       "id": "DRAW-25",
@@ -5159,7 +5162,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 17
+      "micros": 71
     },
     {
       "id": "DRAW-26",
@@ -5168,7 +5171,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 40
+      "micros": 49
     },
     {
       "id": "DRAW-27",
@@ -5187,7 +5190,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 1,
-      "micros": 89
+      "micros": 346
     },
     {
       "id": "DRAW-29",
@@ -5196,7 +5199,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5931
+      "micros": 3006
     },
     {
       "id": "DRAW-30",
@@ -5205,7 +5208,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 127
+      "micros": 2657
     },
     {
       "id": "DRAW-31",
@@ -5214,7 +5217,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 1,
-      "micros": 13326
+      "micros": 8519
     },
     {
       "id": "DRAW-32",
@@ -5223,7 +5226,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 30
+      "micros": 366
     },
     {
       "id": "DRAW-33",
@@ -5232,7 +5235,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 26
     },
     {
       "id": "DRAW-34",
@@ -5241,7 +5244,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 4,
-      "micros": 2209
+      "micros": 8482
     },
     {
       "id": "DRAW-35",
@@ -5250,7 +5253,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 29
+      "micros": 41
     },
     {
       "id": "DRAW-36",
@@ -5259,7 +5262,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 2,
-      "micros": 2901
+      "micros": 6664
     },
     {
       "id": "DRAW-37",
@@ -5268,7 +5271,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 33
+      "micros": 92
     },
     {
       "id": "DRAW-38",
@@ -5277,7 +5280,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 31
     },
     {
       "id": "DRAW-40",
@@ -5286,7 +5289,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 2,
-      "micros": 154330
+      "micros": 529410
     },
     {
       "id": "DRAW-39",
@@ -5295,7 +5298,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 5162
+      "micros": 11955
     },
     {
       "id": "DRAW-41",
@@ -5304,7 +5307,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 604
+      "micros": 3482
     },
     {
       "id": "DRAW-42",
@@ -5323,7 +5326,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 83
+      "micros": 257
     },
     {
       "id": "DRAW-44",
@@ -5332,7 +5335,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 91
+      "micros": 264
     },
     {
       "id": "DRAW-45",
@@ -5341,7 +5344,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 75
+      "micros": 235
     },
     {
       "id": "DRAW-46",
@@ -5350,7 +5353,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 8
     },
     {
       "id": "DRAW-47",
@@ -5359,7 +5362,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 16
+      "micros": 33
     },
     {
       "id": "DRAW-48",
@@ -5368,7 +5371,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 38
+      "micros": 106
     },
     {
       "id": "DRAW-49",
@@ -5377,7 +5380,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 177
+      "micros": 684
     },
     {
       "id": "DRAW-50",
@@ -5396,7 +5399,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 11
     },
     {
       "id": "DRAW-52",
@@ -5405,7 +5408,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3146
+      "micros": 547
     },
     {
       "id": "DRAW-53",
@@ -5414,7 +5417,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 131
+      "micros": 327
     },
     {
       "id": "DRAW-54",
@@ -5423,7 +5426,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 478
+      "micros": 1583
     },
     {
       "id": "DRAW-56",
@@ -5432,7 +5435,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 2,
-      "micros": 5471
+      "micros": 9633
     },
     {
       "id": "DRAW-57",
@@ -5441,7 +5444,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 624
+      "micros": 1574
     },
     {
       "id": "DRAW-58",
@@ -5450,7 +5453,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6142
+      "micros": 7746
     },
     {
       "id": "DRAW-59",
@@ -5459,7 +5462,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 7
     },
     {
       "id": "LIB-1",
@@ -5468,7 +5471,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 63
+      "micros": 176
     },
     {
       "id": "LIB-2",
@@ -5477,7 +5480,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 18
+      "micros": 63
     },
     {
       "id": "LIB-3",
@@ -5486,7 +5489,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 41
     },
     {
       "id": "LIB-4",
@@ -5495,7 +5498,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 624
+      "micros": 2850
     },
     {
       "id": "LIB-5",
@@ -5504,7 +5507,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 336
+      "micros": 854
     },
     {
       "id": "LIB-6",
@@ -5513,7 +5516,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 47
+      "micros": 359
     },
     {
       "id": "LIB-7",
@@ -5522,7 +5525,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 8
+      "micros": 58
     },
     {
       "id": "LIB-8",
@@ -5531,7 +5534,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 9
+      "micros": 1369
     },
     {
       "id": "LIB-9",
@@ -5540,7 +5543,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 27
     },
     {
       "id": "LIB-10",
@@ -5549,7 +5552,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 495
+      "micros": 8246
     },
     {
       "id": "LIB-11",
@@ -5558,7 +5561,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 24
     },
     {
       "id": "LIB-12",
@@ -5567,7 +5570,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 31
     },
     {
       "id": "LIB-13",
@@ -5576,7 +5579,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 277
+      "micros": 648
     },
     {
       "id": "LIB-14",
@@ -5585,7 +5588,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 14
     },
     {
       "id": "LIB-15",
@@ -5594,7 +5597,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 103
+      "micros": 922
     },
     {
       "id": "LIB-16",
@@ -5603,7 +5606,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 112
+      "micros": 3318
     },
     {
       "id": "LIB-17",
@@ -5622,7 +5625,7 @@
       "tier": "judgement",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 12
     },
     {
       "id": "LIB-19",
@@ -5631,7 +5634,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 18
     },
     {
       "id": "LIB-20",
@@ -5640,7 +5643,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 27
     },
     {
       "id": "LIB-21",
@@ -5689,7 +5692,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 21
     },
     {
       "id": "LIB-26",
@@ -5708,7 +5711,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 11
     },
     {
       "id": "LIB-28",
@@ -5717,7 +5720,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 27
     },
     {
       "id": "LIB-29",
@@ -5726,7 +5729,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 23
     },
     {
       "id": "LIB-30",
@@ -5742,7 +5745,7 @@
       "tier": "easy",
       "status": "ran",
       "findings": 0,
-      "micros": 4
+      "micros": 19
     },
     {
       "id": "LAY-1",
@@ -5751,7 +5754,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 12
     },
     {
       "id": "LAY-2",
@@ -5774,7 +5777,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 7
+      "micros": 41
     },
     {
       "id": "LAY-5",
@@ -5793,7 +5796,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 3
     },
     {
       "id": "LAY-7",
@@ -5802,7 +5805,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 14
     },
     {
       "id": "LAY-8",
@@ -5831,7 +5834,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 2
+      "micros": 3
     },
     {
       "id": "LAY-11",
@@ -5850,7 +5853,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 4
     },
     {
       "id": "LAY-13",
@@ -5859,7 +5862,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 3
+      "micros": 25
     },
     {
       "id": "LAY-14",
@@ -5878,7 +5881,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 1
     },
     {
       "id": "LAY-16",
@@ -5897,7 +5900,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 6
+      "micros": 19
     },
     {
       "id": "LAY-18",
@@ -5906,7 +5909,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 55
+      "micros": 54
     },
     {
       "id": "LAY-19",
@@ -5922,7 +5925,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 1
+      "micros": 2
     },
     {
       "id": "LAY-21",
@@ -5931,7 +5934,7 @@
       "tier": "mid",
       "status": "ran",
       "findings": 0,
-      "micros": 0
+      "micros": 2
     },
     {
       "id": "LAY-22",
@@ -5949,7 +5952,7 @@
       "tier": "hard",
       "status": "ran",
       "findings": 0,
-      "micros": 5
+      "micros": 25
     },
     {
       "id": "LAY-24",
@@ -19628,7 +19631,7 @@
     }
   ],
   "timing": {
-    "checks_micros": 392593,
-    "total_micros": 407227
+    "checks_micros": 820932,
+    "total_micros": 830377
   }
 }

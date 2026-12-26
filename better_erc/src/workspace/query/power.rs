@@ -109,6 +109,22 @@ pub struct RailRow {
     pub loads: Vec<Named>,
 }
 
+/// What says when a feed passes power: every control of it, the one that the row shows first
+fn because(feed: &Feed) -> String {
+    let mut out = feed.control.source.to_string();
+    let mut others: Vec<String> = Vec::new();
+    feed.each_control(&mut |_, control| {
+        let args = control.source.args().join(" ");
+        if control != &feed.control && !out.ends_with(&args) && !others.contains(&args) {
+            others.push(args);
+        }
+    });
+    for other in others {
+        out = format!("{out}; {other}");
+    }
+    out
+}
+
 impl Selection {
     /// The supplies of each circuit with a selected board, whole: power does not end at a board's edge
     pub fn power(&self) -> Vec<PowerGraph> {
@@ -204,7 +220,7 @@ impl On<'_> {
             to: self.net(f.to),
             enable: f.enable.map(|p| self.pin(p)),
             control,
-            because: f.control.source.to_string(),
+            because: because(f),
         }
     }
 
@@ -240,11 +256,49 @@ impl On<'_> {
         }
     }
 
-    /// The voltage of a net and what states it: the state's own where the project gives one, else the usual one
+    /// The voltage of a net and what states it: the state's own where the project gives one, else the usual one. None
+    /// behind a protector that opened at the voltage of the state.
     pub(super) fn voltage(&self, net: NetId) -> Option<(Span, &Provenance)> {
         let state = &self.levels.power;
         let of_state = state.voltage(net).zip(state.source.as_ref());
         let tree = &self.circuit.analyses.power_tree;
-        of_state.or_else(|| tree.voltage(net).map(|v| (v.value.0, &v.source)))
+        let usual = || tree.voltage(net).map(|v| (v.value.0, &v.source));
+        of_state.or_else(|| usual().filter(|_| state.has_usual_voltage(net)))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Control, Feed, because};
+    use erc_analysis::power_states::Term;
+    use erc_model::{Fact, NetId, PartId, PinId, Provenance};
+
+    #[test]
+    fn a_feed_of_two_enables_gives_the_reason_of_both() {
+        let control = |rule: &str, control| {
+            let rule = rule.to_owned();
+            Fact::new(control, Provenance::Derived { rule })
+        };
+        let level = |pin, control| Term::Level {
+            pin: Some(PinId(pin)),
+            control,
+        };
+        let first = control("U2.1 drives U1.3 (EN1)", Control::Never);
+        let second = control("U1.4 (EN2) follows +5V", Control::Always);
+        let mut feed = Feed {
+            part: PartId(0),
+            from: NetId(0),
+            to: NetId(1),
+            enable: Some(PinId(3)),
+            bias: None,
+            control: first.clone(),
+            terms: None,
+        };
+        assert_eq!(because(&feed), "derived U2.1 drives U1.3 (EN1)");
+        feed.terms = Some(Term::All(vec![level(3, first), level(4, second)]));
+        assert_eq!(
+            because(&feed),
+            "derived U2.1 drives U1.3 (EN1); U1.4 (EN2) follows +5V"
+        );
     }
 }

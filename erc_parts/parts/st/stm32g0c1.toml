@@ -17,6 +17,11 @@ dac_out_ohms = { min = 9.6e3, typ = 11.7e3, max = 13.8e3, doc = "DS13564 table 6
 low_speed_gm_crit = { min = 0.5e-6, max = 2.7e-6, doc = "DS13564 table 43 p. 86, low to high drive" }
 osc_gm_crit = { max = 1.5e-3, doc = "DS13564 table 42 p. 84, at startup" }
 
+[[part.pin]]
+names = ["PF2", "NRST"]
+pull = { side = "up", ohms = { min = 25e3, typ = 40e3, max = 55e3, doc = "DS13564 table 60 p. 100" }, doc = "DS13564 table 60 p. 100, permanent pull-up p. 99" }
+doc = "DS13564 table 60 p. 99"
+
 [[part.erratum]]
 id = "2.2.6"
 when = { beside_crystal = { crystal = ["PC14", "PC15"], signal = ["PC13"] } }

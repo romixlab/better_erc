@@ -950,7 +950,8 @@ impl<'a> Ctx<'a> {
                     let switches = self.switches_of(&states);
                     states::given(self.config, &switches, &self.linked.detached)
                 };
-                states.give(given, self.power_tree());
+                let graph = crate::conn::circuit_protect::graph(self);
+                states.give(given, self.power_tree(), graph);
             }
             states
         })
@@ -962,7 +963,8 @@ impl<'a> Ctx<'a> {
     }
 
     fn switches_of<'s>(&'s self, states: &'s PowerStates) -> Switchboard<'s> {
-        Switchboard::new(states, self.power_tree(), self.board(), &self.linked)
+        let graph = crate::conn::circuit_protect::graph(self);
+        Switchboard::new(states, self.power_tree(), graph, &self.linked)
     }
 
     /// What each resistor, capacitor, inductor and ferrite bead is for (Need::PassiveRoles)

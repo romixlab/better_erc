@@ -55,17 +55,17 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    RAIL-14 #mmq   U1.6 (PG) on /PG1 is open-drain with no pull-up, and U11.3 (PA0) reads it: nothing on the board drives it high
                             net /PG1, pin U1.6
                             related: pin U11.3
-                            U1.6 = open-drain (sch rail-14_power_good_pull_ups.kicad_sch)
+                            U1.6 = open-drain (partdb builtin:richtek/rt5760.toml RT5760)
                             fix: a pull-up (10 to 100 kΩ) to a rail that is up before the line is read
   warning    RAIL-14 #2ez   U2.6 (PG) on /PG2 enables U3 and is pulled up only to +1V8, which needs U3: the line never goes high and U3 never starts
                             net /PG2, pin U2.6, pin U3.5
                             related: net +1V8
-                            U2.6 = open-drain (sch rail-14_power_good_pull_ups.kicad_sch)
+                            U2.6 = open-drain (partdb builtin:richtek/rt5760.toml RT5760)
                             fix: pull the line up to a rail that is up before U3, such as its input
   warning    RAIL-14 #rac   U4.6 (PG) on /PG4 is open-drain with no pull-up, and U5.5 (EN) reads it: nothing on the board drives it high
                             net /PG4, pin U4.6
                             related: pin U5.5
-                            U4.6 = open-drain (sch rail-14_power_good_pull_ups.kicad_sch)
+                            U4.6 = open-drain (partdb builtin:richtek/rt5760.toml RT5760)
                             fix: a pull-up (10 to 100 kΩ) to a rail that is up before the line is read
 ```
 

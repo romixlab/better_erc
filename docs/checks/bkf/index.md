@@ -29,7 +29,7 @@ References used throughout:
 | [`BKF-3` Backfeed through a MOSFET body diode in a translator](bkf-3.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BKF-4` Backfeed through the MOSFETs of a DC-DC converter](bkf-4.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BKF-5` Backfeed through an LDO](bkf-5.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`BKF-6` Backfeed through a structure inside an IC](bkf-6.md) | warning | <span class="berc-dot berc-planned">○</span> planned |
+| [`BKF-6` Backfeed through a structure inside an IC](bkf-6.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BKF-7` Part powered through its IO or I2C lines](bkf-7.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BKF-8` I2C device on a rail that can be off](bkf-8.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BKF-9` Connector pin can feed an unpowered board](bkf-9.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |

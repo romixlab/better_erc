@@ -1,1 +1,3 @@
 # Edges of known.txt that are right to lose, for test_schematics/cases/tests/edges.rs: DESIGN | EDGE | REASON
+i2c-18_internal_pull_ups | edge U1 /SCL_P ~ /SCL_Q PassGate | The TPD12S016 translates its DDC lines with a buffer (SLLSE96F): the same channel is an edge Buffered
+i2c-18_internal_pull_ups | edge U1 /SDA_P ~ /SDA_Q PassGate | The TPD12S016 translates its DDC lines with a buffer (SLLSE96F): the same channel is an edge Buffered

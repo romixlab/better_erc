@@ -22,7 +22,7 @@ fn read_with(text: &str, files: &[(&str, &'static str)]) -> (Vec<Entry>, Vec<Str
 fn data(text: &str) -> PartData {
     let (mut entries, errors) = read_with(text, &[]);
     assert_eq!(errors, Vec::<String>::new());
-    entries.remove(0).data
+    entries.remove(0).data().clone()
 }
 
 fn errors(text: &str) -> Vec<String> {
@@ -104,6 +104,82 @@ fn a_fact_is_written_once() {
     );
 }
 
+/// A boost converter with its low side and `rectifier`, the rest of the switch from SW to OUT; `more` is beside them
+fn boost(rectifier: &str, more: &str) -> String {
+    format!(
+        r#"
+[[part.pin]]
+names = ["IN", "SW", "OUT", "EN", "GND"]
+doc = "DS1 p. 3"
+[[part.circuit.switch]]
+between = ["SW", "GND"]
+on = {{ high = ["EN"], powered = ["IN"] }}
+doc = "DS1 p. 4"
+[[part.circuit.switch]]
+between = ["SW", "OUT"]
+{rectifier}
+doc = "DS1 p. 5"
+{more}"#
+    )
+}
+
+const ENABLED: &str = "on = { high = [\"EN\"] }\noff = \"blocks\"";
+const DISCONNECT: &str = "load_disconnect = { is = true, doc = \"DS1 p. 9\" }\n";
+
+#[test]
+fn the_rectifier_of_a_boost_says_whether_it_disconnects_its_load() {
+    let found = |text: &str| data(text).load_disconnect.map(|b| (b.is, b.doc));
+    let page = |is: bool| Some((is, "DS1 p. 5".to_owned()));
+    assert_eq!(found(&boost(ENABLED, "")), page(true));
+    let diode = "on = { high = [\"EN\"] }\noff = { diode_from = \"SW\" }";
+    assert_eq!(found(&boost(diode, "")), page(false));
+    // The load switch has no switching node
+    assert_eq!(found(&format!("{PINS}{SWITCH}")), None);
+    let twice = errors(&format!("{DISCONNECT}{}", boost(ENABLED, "")));
+    assert_eq!(
+        twice,
+        [
+            "own.toml: part.EX1.load_disconnect: the switch of the circuit says it already: a fact is written once"
+        ]
+    );
+}
+
+/// Where the circuit does not say it, the entry may
+#[test]
+fn an_unclear_rectifier_leaves_the_statement_to_the_entry() {
+    let bypass = r#"
+[[part.circuit.switch]]
+between = ["IN", "OUT"]
+on = { low = ["EN"] }
+off = "blocks"
+doc = "DS1 p. 6"
+"#;
+    let unclear = [
+        // Closed while the converter is disabled
+        boost("on = { low = [\"EN\"] }\noff = \"blocks\"", ""),
+        // Nobody says what is left while it is open
+        boost("on = { high = [\"EN\"] }", ""),
+        boost(
+            "on = { high = [\"EN\"] }\noff = { diode_from = \"SW\", from_figure = true }",
+            "",
+        ),
+        // Another way to the output
+        boost(ENABLED, bypass),
+        // OUT is a supply of the part, as the input of a buck converter is
+        boost(
+            "on = { high = [\"EN\"], powered = [\"OUT\"] }\noff = \"blocks\"",
+            "",
+        ),
+        format!("{PINS}{SWITCH}"),
+    ];
+    for text in unclear {
+        assert_eq!(data(&text).load_disconnect, None, "{text}");
+        let stated = data(&format!("{DISCONNECT}{text}")).load_disconnect;
+        let stated = stated.map(|b| (b.is, b.doc));
+        assert_eq!(stated, Some((true, "DS1 p. 9".to_owned())), "{text}");
+    }
+}
+
 #[test]
 fn rest_may_say_what_the_elements_say() {
     let rest = r#"
@@ -183,7 +259,7 @@ fn a_circuit_in_a_file_of_its_own() {
     let text = format!("circuit = \"ex1.circuit\"\n{PINS}");
     let (entries, found) = read_with(&text, &[("ex1.circuit", FILE)]);
     assert_eq!(found, Vec::<String>::new());
-    let circuit = entries[0].data.circuit.as_ref().expect("it is read");
+    let circuit = entries[0].data().circuit.as_ref().expect("it is read");
     assert_eq!(circuit.nested().keys().collect::<Vec<_>>(), ["sense"]);
 
     let (_, found) = read_with(&text, &[]);
@@ -251,17 +327,30 @@ fn the_examples_of_the_docs_load() {
         .skip(1)
         .filter_map(|b| b.split("```").next())
         .collect();
-    let [whole, repeat, rest, named] = blocks[..] else {
-        panic!("four examples: {}", blocks.len());
+    let [whole, walk, repeat, alias, gates, nested, rest, named] = blocks[..] else {
+        panic!("eight examples: {}", blocks.len());
     };
     let load = |text: &str| {
         let mut errors = Vec::new();
         let entries = read("own.toml", text, &|_| Some(NAMED), &mut errors);
         assert!(errors.is_empty(), "{errors:?}\n{text}");
-        assert!(entries.iter().all(|e| e.data.circuit.is_some()), "{text}");
+        assert!(entries.iter().all(|e| e.data().circuit.is_some()), "{text}");
         assert_eq!(entries.len(), 1);
     };
     load(whole);
+    load(walk);
+    load(gates);
+    load(&format!(
+        r#"[docs]
+DS1 = "Example EX400, Rev. A"
+[[part]]
+name = "EX400"
+match = ["EX400*"]
+[[part.pin]]
+names = ["D+", "1D+", "D1+", "OE", "VCC"]
+doc = "DS1 p. 3"
+{alias}"#
+    ));
     load(&format!("{whole}{rest}"));
     let pins = r#"names = ["IN", "OUT", "EN", "GND"#;
     let more = whole.replace(
@@ -271,7 +360,16 @@ fn the_examples_of_the_docs_load() {
     load(&format!("{more}{repeat}"));
     let docs = "[docs]\nDS1 = \"Example EX200, Rev. A\"\n";
     let pin = "[[part.pin]]\nnames = [\"IN\", \"OUT\", \"EN\"]\ndoc = \"DS1 p. 3\"\n";
-    load(&format!("{docs}{named}{pin}"));
+    let text = format!("{docs}{named}{pin}");
+    load(&text);
+    let mut errors = Vec::new();
+    let entries = read("own.toml", &text, &|_| Some(nested), &mut errors);
+    assert!(errors.is_empty(), "{errors:?}\n{nested}");
+    let circuit = entries[0].data().circuit.as_ref();
+    assert!(
+        circuit.is_some_and(|c| c.nested().contains_key("half")),
+        "{nested}"
+    );
 }
 
 /// A circuit file in its text form

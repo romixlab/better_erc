@@ -33,30 +33,6 @@ check = "DEC-1"
 subjects = ["net +3V3"]
 
 [[finding]]
-check = "IO-1"
-subjects = ["net /S2N", "pin U2.4"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /S2P", "pin U2.3"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /SH1_N", "pin U1.4"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /SH1_P", "pin U1.3"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /SH3_N", "pin U3.4"]
-
-[[finding]]
-check = "IO-1"
-subjects = ["net /SH3_P", "pin U3.3"]
-
-[[finding]]
 check = "NAME-2"
 subjects = ["net /S2N", "net /S2P"]
 

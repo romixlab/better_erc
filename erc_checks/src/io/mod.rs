@@ -43,8 +43,8 @@ pub(crate) fn net_pulls(cx: &Ctx, net: NetId) -> Pulls {
     )
 }
 
-/// Whether a pin of a fitted part on `net` has a pull inside the part to `side`: by the part data, the part's
-/// internals (CFG-11) or the table of known parts ([`erc_analysis::internal_pull`])
+/// Whether a pin of a fitted part on `net` has a pull inside the part to `side`: by the part data, or the part's
+/// internals (CFG-11)
 pub(crate) fn pulled_inside(cx: &Ctx, net: NetId, side: PullSide) -> bool {
     net_pins(cx.board(), net).any(|p| {
         let pull = cx.pins().get(p).and_then(|pin| pin.pull.as_ref());

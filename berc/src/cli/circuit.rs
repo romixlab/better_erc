@@ -35,7 +35,7 @@ pub(super) enum CircuitCommand {
         #[arg(long)]
         no_drawing: bool,
     },
-    /// Print the circuit inside a part, as its built-in part file holds it
+    /// Print the circuit inside a part, as its part file holds it
     #[command(after_help = part::AFTER_HELP)]
     Part(part::PartArgs),
     /// Write a circuit as a circuit file (.circuit) or in the text form (.toml)

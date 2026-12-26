@@ -197,16 +197,19 @@ impl On<'_> {
     ) -> Why {
         let mut switches = Vec::new();
         for feed in self.feeds().iter().filter(|f| behind.contains(&f.to)) {
-            if let Control::Driven { driver, .. } = &feed.control.value {
+            feed.each_control(&mut |enable, control| {
+                let Control::Driven { driver, .. } = &control.value else {
+                    return;
+                };
                 let switched = Switched {
                     part: feed.part,
-                    enable: feed.enable,
+                    enable,
                     driver: *driver,
                 };
                 if !switches.contains(&switched) {
                     switches.push(switched);
                 }
-            }
+            });
         }
         let items = causes.iter().map(|cause| match cause {
             Cause::SwitchedOff(pin) => self.pin(*pin),
@@ -221,6 +224,7 @@ impl On<'_> {
             states: Vec::new(),
             causes,
             switches,
+            opened: Vec::new(),
         };
         (off.reason(self.circuit.on()), items)
     }
@@ -234,6 +238,10 @@ impl On<'_> {
         while let Some(net) = open.pop_front() {
             for feed in self.feeds().iter().filter(|f| f.to == net) {
                 let part = self.designator(feed.part);
+                if state.opened(feed) == Some(Level::Off) && !is_off(feed.from) {
+                    let why = format!("{part} opens at the voltage of this state");
+                    return Some((why, vec![self.part(feed.part)]));
+                }
                 let bias = feed.bias.as_ref().filter(|b| b.is_required);
                 let lost = bias.and_then(|b| b.rails.iter().find(|r| is_off(**r)));
                 if let Some(rail) = lost.filter(|_| !is_off(feed.from)) {
@@ -241,7 +249,7 @@ impl On<'_> {
                     let why = format!("{part} has no bias supply: {} is off", rail.name);
                     return Some((why, vec![rail]));
                 }
-                match &feed.control.value {
+                match self.circuit.analyses.power_states.held_by(feed, state) {
                     Control::Never => {
                         let item = feed
                             .enable
@@ -292,6 +300,10 @@ impl On<'_> {
         let feeds = self.feeds().iter().filter(|f| f.to == net);
         for feed in feeds.filter(|f| state.level(f.from).is_some_and(|l| l != Level::Off)) {
             let part = self.designator(feed.part);
+            if state.opened(feed) == Some(Level::Unknown) {
+                let why = format!("whether {part} is open at this voltage is not known");
+                return (why, vec![self.part(feed.part)]);
+            }
             if unknown(feed.from) {
                 let from = self.net(feed.from);
                 let why = format!("{part} feeds it from {}, itself unknown", from.name);

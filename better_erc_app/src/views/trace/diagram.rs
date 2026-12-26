@@ -1,6 +1,7 @@
 //! The trace as a layered diagram: nets with what hangs at them, the parts between them, and the pins it ends at. It
 //! reads the trace and the focus, and returns what the person asked for as requests.
 
+use super::circuit;
 use super::query::{Contact, Direction, Effect, End, EndSupply, Rail, Side, Through, Trace, Way};
 use crate::draw;
 use crate::session::{Focus, Request};
@@ -410,9 +411,7 @@ fn through(id: &str, part: &Through) -> Node {
     );
     node = node.row(value).row(effect_row(&part.effect));
     if let Some(inside) = &part.inside {
-        // The row cuts a long text
-        let help = format!("{inside}, as the part file describes the chip");
-        node = node.row(Row::new("inside", inside.as_str()).tooltip(help));
+        node = circuit::rows(inside).into_iter().fold(node, Node::row);
     }
     if part.has_more_pins {
         node = node.row(Row::new(

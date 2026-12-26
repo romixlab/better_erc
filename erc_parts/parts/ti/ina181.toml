@@ -18,6 +18,50 @@ abs_max = { volts = 26.0 }
 operating_max = { volts = 26.0 }
 doc = "SBOS793H tables 6.1 and 6.3 p. 7"
 
+[[part.pin]]
+names = ["OUT", "OUT1", "OUT2", "OUT3", "OUT4", "REF", "REF1", "REF2", "REF3", "REF4"]
+supply = "VS"
+abs_max = { above_supply = 0.3 }
+doc = "SBOS793H p. 4 to p. 6, maximum table 6.1 p. 7"
+
+[[part.pin]]
+names = ["VS"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SBOS793H p. 4 to p. 6, tables 6.1 and 6.3 p. 7"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SBOS793H p. 4 to p. 6"
+
+# Inside: the feedback and gain resistors of each channel, and the way from the output to ground while the part has no
+# supply. What the amplifier drives with a supply is not in it. A symbol may call the inputs of the single part + and -.
+[part.circuit]
+pins = ["IN+", "IN+1", "IN+2", "IN+3", "IN+4", "IN-", "IN-1", "IN-2", "IN-3", "IN-4", "+", "-",
+    "OUT", "OUT1", "OUT2", "OUT3", "OUT4", "REF", "REF1", "REF2", "REF3", "REF4", "VS", "GND"]
+[[part.circuit.pin]]
+name = "+"
+node = "IN+"
+[[part.circuit.pin]]
+name = "-"
+node = "IN-"
+[[part.circuit.repeat]]
+names = { INP = ["IN+", "IN+1", "IN+2", "IN+3", "IN+4"], INN = ["IN-", "IN-1", "IN-2", "IN-3", "IN-4"], OUTPUT = [
+  "OUT", "OUT1", "OUT2", "OUT3", "OUT4"], REFERENCE = ["REF", "REF1", "REF2", "REF3", "REF4"] }
+[[part.circuit.repeat.resistor]]
+between = ["INN", "OUTPUT"]
+ohms = { min = 500e3, doc = "SBOS793H section 7.4.5 p. 22" }
+doc = "SBOS793H section 7.4.5 p. 22, block diagram p. 16"
+[[part.circuit.repeat.resistor]]
+between = ["INP", "REFERENCE"]
+ohms = { min = 500e3, doc = "SBOS793H section 7.4.5 p. 22" }
+doc = "SBOS793H section 7.4.5 p. 22, block diagram p. 16"
+[[part.circuit.repeat.switch]]
+name = "OUTPUT_OFF"
+between = ["OUTPUT", "GND"]
+on = { unpowered = ["VS"] }
+doc = "SBOS793H section 7.4.5 p. 22, the output stage of a disabled part is a good path to ground"
+
 [[part.variant]]
 match = ["INA181A1", "INA181A1I*", "INA2181A1", "INA2181A1I*", "INA4181A1", "INA4181A1I*"]
 figures.gain = { typ = 20.0, doc = "SBOS793H table 6.5 p. 8" }

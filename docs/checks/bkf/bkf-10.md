@@ -10,7 +10,7 @@
 
 <!-- berc:facts-end -->
 
-**Looks at.** Translators whose part data gives their lines internal pull-ups, the default level of their output enable, and the connectors their lines go to.
+**Looks at.** Translators whose circuit or part data gives their lines internal pull-ups, the default level of their output enable, and the connectors their lines go to.
 
 **What it catches.** A translator or buffer with internal pull-ups (TXS010x class: 10 kΩ per line, on while OE is high) whose target side faces a device that may be off while the translator is powered and enabled.
 
@@ -18,7 +18,7 @@
 
 **Example.** A TXS0102 connects an MCU to the SWD lines of a device under test. With OE high, its internal pull-ups hold the target's lines high and feed an unpowered target (and they load any ADC input on the same lines). Push-pull translators with a DIR per line have no such pull-ups.
 
-**How to check.** Take the translators with internal pull-ups (`NET-7`, part database) whose outputs are on from power-up: no output enable, or one tied or pulled to its active level. Follow their lines through at most two series parts to a connector. A connector with no contact on a rail, also not through a ferrite, a fuse, a switch or a resistor up to `supply_ohms_max` (10 Ω), brings the device behind it no supply. That device has one of its own and may be off, so the finding is an estimate. A target on the same board whose rail is switched off is not judged. `supply_ohms_max` (10 Ω) is a chosen value.
+**How to check.** Take the translators with internal pull-ups (`NET-7`, part database) that are there from power-up. If [the circuit of the translator](../../part-circuits.md) says when a pull-up is there, that condition decides. Otherwise the outputs have to be on: there is no output enable, or it is tied or pulled to its active level. Follow their lines through at most two series parts to a connector. A connector with no contact on a rail, also not through a ferrite, a fuse, a switch or a resistor up to `supply_ohms_max` (10 Ω), brings the device behind it no supply. That device has one of its own and may be off, so the finding is an estimate. A target on the same board whose rail is switched off is not judged. `supply_ohms_max` (10 Ω) is a chosen value.
 
 **Fix.** Keep OE low while the target is off (the TXS0102 disables its pull-ups with OE low), or use a translator without internal pull-ups and with Ioff.
 

@@ -7,8 +7,9 @@ match = ["TPD12S016*"]
 
 [[part.pin]]
 names = ["VCCA"]
+abs_max = { volts = 4.0 }
 operating_max = { volts = 3.6 }
-doc = "SLLSE96F table 6.3 p. 6"
+doc = "SLLSE96F table 6.1 p. 5, table 6.3 p. 6"
 
 [[part.pin]]
 names = ["SCL_A", "SDA_A", "CEC_A"]
@@ -19,3 +20,144 @@ vih = { of_supply = 0.7 }
 vil = { of_supply = 0.082 }
 offset_low = { of_supply = 0.17 }
 doc = "SLLSE96F table 6.1 p. 5, table 6.3 p. 6, offset table 6.3 p. 6 and table 6.5 p. 7"
+
+[[part.pin]]
+names = ["SCL_B", "SDA_B"]
+supply = "5V_OUT"
+abs_max = { volts = 6.0 }
+doc = "SLLSE96F p. 4, table 6.1 p. 5, levels table 6.5 p. 7"
+
+[[part.pin]]
+names = ["VCC5V", "CEC_B"]
+abs_max = { volts = 6.0 }
+doc = "SLLSE96F p. 4, table 6.1 p. 5"
+
+[[part.pin]]
+names = ["LS_OE", "CT_HPD"]
+supply = "VCCA"
+abs_max = { volts = 4.0 }
+vih = { volts = 1.0 }
+vil = { volts = 0.4 }
+doc = "SLLSE96F p. 4, table 6.1 p. 5, table 6.3 p. 6"
+
+[[part.pin]]
+names = ["5V_OUT", "GND", "HPD_A", "HPD_B"]
+doc = "SLLSE96F p. 4"
+
+[[part.pin]]
+names = ["D0+", "D0-", "D1+", "D1-", "D2+", "D2-", "CLK+", "CLK-"]
+abs_max = { volts = 6.0 }
+doc = "SLLSE96F p. 4, table 6.1 p. 5"
+
+# Inside: the load switch, the pulls of the control lines, their level translators and the clamps of the fast lines. The
+# clamps that only the block diagram on p. 14 shows, at the B side and at 5V_OUT, have no voltage and are left out. The load
+# switch limits a short circuit to 100 to 200 mA, table 6.5 p. 7, which a switch has no key for.
+[part.circuit]
+pins = [
+    "VCCA", "VCC5V", "5V_OUT", "GND", "LS_OE", "CT_HPD", "SCL_A", "SCL_B", "SDA_A", "SDA_B", "CEC_A", "CEC_B", "HPD_A",
+    "HPD_B", "D0+", "D0-", "D1+", "D1-", "D2+", "D2-", "CLK+", "CLK-",
+]
+nodes = ["V3P3", "TO_SCL_A", "TO_SDA_A", "TO_CEC_A", "TO_SCL_B", "TO_SDA_B", "TO_CEC_B", "TO_HPD_A"]
+[[part.circuit.switch]]
+name = "LOAD_SWITCH"
+between = ["VCC5V", "5V_OUT"]
+ohms = { typ = 0.64, max = 0.91, doc = "SLLSE96F VDROP table 6.5 p. 7, 35 mV and at most 50 mV at 55 mA" }
+on = { high = ["CT_HPD"], powered = ["VCCA", "VCC5V"] }
+off = "blocks"
+doc = "SLLSE96F table 1 p. 17, reverse current section 7.3.8 p. 15"
+[[part.circuit.repeat]]
+names = { A = ["SCL_A", "SDA_A", "CEC_A"] }
+[[part.circuit.repeat.resistor]]
+name = "RPU_A"
+between = ["A", "VCCA"]
+ohms = { typ = 10e3, doc = "SLLSE96F table 6.5 p. 7, CEC_A p. 8" }
+on = { high = ["CT_HPD"], powered = ["VCCA", "VCC5V"] }
+doc = "SLLSE96F table 1 p. 17"
+[[part.circuit.repeat]]
+names = { B = ["SCL_B", "SDA_B"] }
+[[part.circuit.repeat.resistor]]
+name = "RPU_B"
+between = ["B", "5V_OUT"]
+ohms = { typ = 1.75e3, doc = "SLLSE96F table 6.5 p. 7" }
+on = { high = ["CT_HPD"], powered = ["VCCA", "VCC5V"] }
+doc = "SLLSE96F table 1 p. 17, 5V_OUT section 7.1 p. 14"
+[[part.circuit.resistor]]
+name = "RPU_CEC_B"
+between = ["CEC_B", "V3P3"]
+ohms = { min = 22e3, typ = 26e3, max = 30e3, doc = "SLLSE96F table 6.5 p. 8" }
+on = { high = ["LS_OE", "CT_HPD"], powered = ["VCCA", "VCC5V"] }
+doc = "SLLSE96F table 1 p. 17"
+[[part.circuit.part]]
+name = "LDO"
+part = "the regulator for CEC_B"
+pins = { IN = "5V_OUT", OUT = "V3P3" }
+doc = "SLLSE96F section 7.2 p. 14, note 2, on with LS_OE and CT_HPD high"
+[[part.circuit.resistor]]
+name = "RPD_HPD_B"
+between = ["HPD_B", "GND"]
+ohms = { typ = 11e3, doc = "SLLSE96F table 6.5 p. 8" }
+doc = "SLLSE96F table 6.5 p. 8, RPD"
+[[part.circuit.resistor]]
+name = "RPD_LS_OE"
+between = ["LS_OE", "GND"]
+ohms = { typ = 470e3, doc = "SLLSE96F section 7.2 p. 14" }
+from_figure = true
+doc = "SLLSE96F section 7.2 p. 14"
+[[part.circuit.resistor]]
+name = "RPD_CT_HPD"
+between = ["CT_HPD", "GND"]
+ohms = { typ = 470e3, doc = "SLLSE96F section 7.2 p. 14" }
+from_figure = true
+doc = "SLLSE96F section 7.2 p. 14"
+[[part.circuit.repeat]]
+names = { A = ["SCL_A", "SDA_A", "CEC_A"], B = ["SCL_B", "SDA_B", "CEC_B"], TO_A = [
+  "TO_SCL_A", "TO_SDA_A", "TO_CEC_A"], TO_B = ["TO_SCL_B", "TO_SDA_B", "TO_CEC_B"] }
+[[part.circuit.repeat.gate]]
+name = "to B"
+logic = "buffer"
+inputs = ["A"]
+output = "TO_B"
+open_drain = true
+ground = "GND"
+doc = "SLLSE96F section 7.3.7 p. 15"
+[[part.circuit.repeat.switch]]
+name = "to B, output"
+between = ["TO_B", "B"]
+on = { high = ["LS_OE", "CT_HPD"], powered = ["VCCA", "VCC5V"] }
+off = "blocks"
+doc = "SLLSE96F table 1 p. 17, Ioff table 6.5 p. 7 and p. 8"
+[[part.circuit.repeat.gate]]
+name = "to A"
+logic = "buffer"
+inputs = ["B"]
+output = "TO_A"
+open_drain = true
+ground = "GND"
+doc = "SLLSE96F section 7.3.7 p. 15"
+[[part.circuit.repeat.switch]]
+name = "to A, output"
+between = ["TO_A", "A"]
+on = { high = ["LS_OE", "CT_HPD"], powered = ["VCCA", "VCC5V"] }
+off = "blocks"
+doc = "SLLSE96F table 1 p. 17, Ioff table 6.5 p. 7 and p. 8"
+[[part.circuit.gate]]
+name = "HPD"
+logic = "buffer"
+inputs = ["HPD_B"]
+output = "TO_HPD_A"
+supply = "VCCA"
+ground = "GND"
+doc = "SLLSE96F section 7.2 p. 14, supply VOHA table 6.5 p. 8"
+[[part.circuit.switch]]
+name = "HPD, output"
+between = ["TO_HPD_A", "HPD_A"]
+on = { high = ["CT_HPD"], powered = ["VCCA", "VCC5V"] }
+off = "blocks"
+doc = "SLLSE96F table 1 p. 17, Ioff table 6.5 p. 8"
+[[part.circuit.repeat]]
+names = { LINE = ["D0+", "D0-", "D1+", "D1-", "D2+", "D2-", "CLK+", "CLK-"] }
+[[part.circuit.repeat.clamp]]
+from = "GND"
+to = "LINE"
+volts = { min = 6.5, max = 9.0, doc = "SLLSE96F VBR table 6.5 p. 7, at 1 mA" }
+doc = "SLLSE96F section 7.2 p. 14, table 6.5 p. 7"

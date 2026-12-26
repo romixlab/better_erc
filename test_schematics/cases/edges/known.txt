@@ -1,3 +1,77 @@
+# ana-10_opamp_feedback
+edge U1 /REF_A ~ GND Inner
+edge U1 /SIG_A ~ GND Inner
+edge U1 /SIG_B ~ GND Inner
+edge U1 /THRESH_B ~ GND Inner
+# ana-11_unused_channels
+edge U1 /F1 ~ GND Inner
+edge U1 /SIG1 ~ GND Inner
+edge U1 GND ~ unconnected-(U1B-+-Pad5) Inner
+edge U1 GND ~ unconnected-(U1B---Pad6) Inner
+edge U2 /BUF_B ~ GND Inner
+edge U2 /F2 ~ GND Inner
+edge U2 /SIG2 ~ GND Inner
+edge U3 /F3 ~ GND Inner
+edge U3 /SIG3 ~ GND Inner
+edge U4 /BUF_D ~ GND Inner
+edge U4 /F4 ~ GND Inner
+edge U4 /MID ~ GND Inner
+edge U4 /SIG4 ~ GND Inner
+# ana-14_common_mode
+edge U1 +48V ~ GND Inner
+edge U1 /LOAD1 ~ /OUT1 Resistor
+edge U1 /OUT1 ~ GND Inner
+edge U2 /OUT2 ~ /S2N Resistor
+edge U2 /OUT2 ~ GND Inner
+edge U2 /S2P ~ GND Inner
+edge U5 +12V ~ GND Inner
+edge U5 /LOAD5 ~ /OUT5 Resistor
+edge U5 /OUT5 ~ GND Inner
+edge U6 /LOW6 ~ GND Inner
+edge U6 /OUT6 ~ GND Inner
+# ana-15_shunt_range
+edge U1 +12V ~ GND Inner
+edge U1 /ADC1 ~ /LOAD1 Resistor
+edge U1 /ADC1 ~ GND Inner
+edge U2 +12V ~ GND Inner
+edge U2 /ADC2 ~ /LOAD2 Resistor
+edge U2 /ADC2 ~ GND Inner
+edge U3 +12V ~ GND Inner
+edge U3 /ADC3 ~ /LOAD3 Resistor
+edge U3 /ADC3 ~ GND Inner
+edge U4 +12V ~ GND Inner
+edge U4 /ADC4 ~ /LOAD4 Resistor
+edge U4 /ADC4 ~ GND Inner
+edge U5 +12V ~ GND Inner
+edge U5 /ADC5 ~ /LOAD4 Resistor
+edge U5 /ADC5 ~ GND Inner
+edge U6 +12V ~ GND Inner
+edge U6 /LOAD6 ~ /OUT6 Resistor
+edge U6 /OUT6 ~ GND Inner
+edge U7 +12V ~ GND Inner
+edge U7 /LOAD7 ~ /OUT7 Resistor
+edge U7 /OUT7 ~ GND Inner
+# ana-19_dac_load
+edge U7 +3V3 ~ /LEVEL_C Inner
+edge U7 +3V3 ~ /OUT7 Inner
+edge U7 /LEVEL_C ~ GND Inner
+edge U7 /OUT7 ~ GND Inner
+# ana-23_kelvin_lines
+edge U1 /GND ~ /IN_1 Inner
+edge U1 /GND ~ /READING_1 Inner
+edge U1 /OUT_1 ~ /READING_1 Resistor
+edge U2 /GND ~ /IN_2 Inner
+edge U2 /GND ~ /READING_2 Inner
+edge U2 /OUT_2 ~ /READING_2 Resistor
+edge U3 /AFTER_3 ~ /READING_3 Resistor
+edge U3 /GND ~ /IN_3 Inner
+edge U3 /GND ~ /READING_3 Inner
+edge U4 /GND ~ /IN_4 Inner
+edge U4 /GND ~ /READING_4 Inner
+edge U4 /OUT_4 ~ /READING_4 Resistor
+edge U5 /GND ~ /IN_5 Inner
+edge U5 /GND ~ /READING_5 Inner
+edge U5 /OUT_5 ~ /READING_5 Resistor
 # ana-26_divided_signals
 edge U1 /HALF ~ /OUT PassGate
 edge U1 /OUT ~ /TENTH PassGate
@@ -16,6 +90,114 @@ edge U4 /DP_4 ~ unconnected-(U4-2D+-Pad9) PassGate
 edge U4 unconnected-(U4-2D--Pad10) ~ unconnected-(U4-D--Pad6) PassGate
 edge U5 +12V ~ /COM_5 PassGate
 edge U5 /COM_5 ~ unconnected-(U5-NC-Pad6) PassGate
+# ana-2_clock_beside_analog
+edge U3 +3V3 ~ /AMP_OUT Inner
+edge U3 +3V3 ~ /SIGNAL Inner
+edge U3 /AMP_OUT ~ GND Inner
+edge U3 /SIGNAL ~ GND Inner
+# ana-3_shunt_filters
+edge U1 /ISENSE1 ~ /SH1_N Resistor
+edge U1 /ISENSE1 ~ GND Inner
+edge U1 /SH1_P ~ GND Inner
+edge U2 /ISENSE2 ~ /S2N Resistor
+edge U2 /ISENSE2 ~ GND Inner
+edge U2 /S2P ~ GND Inner
+edge U3 /ISENSE3 ~ /SH3_N Resistor
+edge U3 /ISENSE3 ~ GND Inner
+edge U3 /SH3_P ~ GND Inner
+# ana-4_shunt_kelvin
+edge U1 /ISENSE1 ~ GND Inner
+edge U1 /MOTOR_LOW ~ GND Inner
+edge U2 /ISENSE2 ~ /ISENSE_N Resistor
+edge U2 /ISENSE2 ~ GND Inner
+edge U2 /MOTOR2_LOW ~ GND Inner
+# ana-6_common_mode_range
+edge U2 +3V3 ~ /HALF Inner
+edge U2 +3V3 ~ /OUT2 Inner
+edge U2 /HALF ~ GND Inner
+edge U2 /OUT2 ~ GND Inner
+edge U3 +3V3 ~ /OUT3 Inner
+edge U3 +3V3 ~ GND Inner
+edge U3 /OUT3 ~ GND Inner
+edge U4 +3V3 ~ +5V Inner
+edge U4 +3V3 ~ GND Inner
+edge U4 +5V ~ /OUT4 Inner
+edge U4 /OUT4 ~ GND Inner
+edge U5 +3V3 ~ /OUT5 Inner
+edge U5 +3V3 ~ GND Inner
+edge U5 /OUT5 ~ GND Inner
+edge U6 +12V ~ +3V3 Inner
+edge U6 +12V ~ GND Inner
+edge U6 +3V3 ~ /OUT6 Inner
+edge U6 /OUT6 ~ GND Inner
+edge U7 +3V3 ~ /BIP_IN Inner
+edge U7 +3V3 ~ /OUT7 Inner
+edge U7 /BIP_IN ~ GND Inner
+edge U7 /OUT7 ~ GND Inner
+# ana-7_output_swing
+edge U2 +3V3 ~ /LINE Inner
+edge U2 +3V3 ~ /OUT2 Inner
+edge U2 /LINE ~ GND Inner
+edge U2 /OUT2 ~ GND Inner
+edge U3 +3V3 ~ /LINE Inner
+edge U3 +3V3 ~ /OUT3 Inner
+edge U3 /LINE ~ GND Inner
+edge U3 /OUT3 ~ GND Inner
+edge U6 +3V3 ~ /FB6 Inner
+edge U6 +3V3 ~ GND Inner
+edge U6 /FB6 ~ GND Inner
+edge U7 +3V3 ~ /LOGIC_B Inner
+edge U7 +3V3 ~ /SIGNAL Inner
+edge U7 /LOGIC_B ~ GND Inner
+edge U7 /SIGNAL ~ GND Inner
+# ana-8_input_beyond_supply
+edge U1 +12V ~ GND Inner
+edge U1 /IN1B ~ GND Inner
+edge U1 /OUT1A ~ GND Inner
+edge U1 /OUT1B ~ GND Inner
+edge U2 /IN2A ~ GND Inner
+edge U2 /IN2B ~ GND Inner
+edge U2 /OUT2A ~ GND Inner
+edge U2 /OUT2B ~ GND Inner
+edge U3 +12V ~ GND Inner
+edge U3 /OUT3A ~ GND Inner
+edge U3 /OUT3B ~ GND Inner
+edge U4 /IN4A ~ GND Inner
+edge U4 /OUT4A ~ GND Inner
+edge U4 /OUT4B ~ GND Inner
+edge U4 /PROBE ~ GND Inner
+# ana-9_capacitive_loads
+edge U1 +3V3 ~ /IN1 Inner
+edge U1 +3V3 ~ /OUT1 Inner
+edge U1 /IN1 ~ GND Inner
+edge U1 /OUT1 ~ GND Inner
+edge U2 +3V3 ~ /IN2 Inner
+edge U2 +3V3 ~ /OUT2 Inner
+edge U2 /IN2 ~ GND Inner
+edge U2 /OUT2 ~ GND Inner
+edge U3 +3V3 ~ /IN3 Inner
+edge U3 +3V3 ~ /OUT3 Inner
+edge U3 /IN3 ~ GND Inner
+edge U3 /OUT3 ~ GND Inner
+edge U4 +3V3 ~ /IN4 Inner
+edge U4 +3V3 ~ /OUT4 Inner
+edge U4 /IN4 ~ GND Inner
+edge U4 /OUT4 ~ GND Inner
+edge U5 +3V3 ~ /IN5 Inner
+edge U5 +3V3 ~ /OUT5 Inner
+edge U5 /IN5 ~ GND Inner
+edge U5 /OUT5 ~ GND Inner
+edge U6 +3V3 ~ /IN6 Inner
+edge U6 +3V3 ~ /OUT6 Inner
+edge U6 /IN6 ~ GND Inner
+edge U6 /OUT6 ~ GND Inner
+edge U7 +3V3 ~ /IN7 Inner
+edge U7 +3V3 ~ /OUT7 Inner
+edge U7 /IN7 ~ GND Inner
+edge U7 /OUT7 ~ GND Inner
+edge U8 +3V3 ~ /FB8 Inner
+edge U8 +3V3 ~ GND Inner
+edge U8 /FB8 ~ GND Inner
 # bkf-10_translator_pull_ups
 edge U2 +1V8 ~ /IO_1 Inner
 edge U2 +1V8 ~ /IO_2 Inner
@@ -49,6 +231,67 @@ edge U6 /IO_10 ~ /U6_B2 PassGate
 edge U6 /IO_9 ~ /U6_B1 PassGate
 edge U7 /IO_11 ~ /U7_B1 Buffered
 edge U7 /IO_12 ~ /U7_B2 Buffered
+# bkf-5_ldo_live_output
+edge U1 +3V3_A ~ +5V_A BodyDiode
+edge U3 +1V8 ~ +5V_A BodyDiode
+edge U4 +3V3_D ~ +5V_D BodyDiode
+edge U5 +3V3_E ~ +5V_A BodyDiode
+# bkf-6_translator_references
+edge U1 +1V8 ~ +3V3 PassGate
+edge U1 +1V8 ~ GND Inner
+edge U1 +3V3 ~ GND Inner
+edge U1 /SCL_HV_A ~ /SCL_LV_A PassGate
+edge U1 /SCL_HV_A ~ GND Inner
+edge U1 /SCL_LV_A ~ GND Inner
+edge U1 /SDA_HV_A ~ /SDA_LV_A PassGate
+edge U1 /SDA_HV_A ~ GND Inner
+edge U1 /SDA_LV_A ~ GND Inner
+edge U2 +1V8 ~ /BIAS PassGate
+edge U2 +1V8 ~ GND Inner
+edge U2 /BIAS ~ GND Inner
+edge U2 /SCL_HV_B ~ /SCL_LV_B PassGate
+edge U2 /SCL_HV_B ~ GND Inner
+edge U2 /SCL_LV_B ~ GND Inner
+edge U2 /SDA_HV_B ~ /SDA_LV_B PassGate
+edge U2 /SDA_HV_B ~ GND Inner
+edge U2 /SDA_LV_B ~ GND Inner
+# bkf-9_driven_while_off
+edge U10 +5V_USB ~ /FOL_T2 Inner
+edge U10 +5V_USB ~ /TA_2 Inner
+edge U10 /FOL_T2 ~ GND Inner
+edge U10 /TA_2 ~ GND Inner
+edge U5 +5V_USB ~ /AMP_1 Inner
+edge U5 +5V_USB ~ /FOL_1 Inner
+edge U5 /AMP_1 ~ GND Inner
+edge U5 /FOL_1 ~ GND Inner
+edge U6 +5V_USB ~ /AMP_3 Inner
+edge U6 +5V_USB ~ /FOL_3 Inner
+edge U6 /AMP_3 ~ GND Inner
+edge U6 /FOL_3 ~ GND Inner
+edge U7 +5V_USB ~ /FOL_S Inner
+edge U7 +5V_USB ~ /S_1 Inner
+edge U7 /FOL_S ~ GND Inner
+edge U7 /S_1 ~ GND Inner
+edge U9 +5V_USB ~ /FOL_T1 Inner
+edge U9 +5V_USB ~ /TA_1 Inner
+edge U9 /FOL_T1 ~ GND Inner
+edge U9 /TA_1 ~ GND Inner
+# bom-16_precision_tolerance
+edge U3 /CURRENT ~ /LOAD_OUT Resistor
+edge U3 /CURRENT ~ GND Inner
+edge U3 /LOAD_IN ~ GND Inner
+edge U5 +5V ~ /SW5 BodyDiode
+edge U5 /SW5 ~ GND BodyDiode
+edge U5 /SW5 ~ GND Inner
+# bom-23_order_codes_differ
+edge U1 unconnected-(U1-IN-Pad1) ~ unconnected-(U1-OUT-Pad5) BodyDiode
+edge U2 unconnected-(U2-GND-Pad2) ~ unconnected-(U2-OUT-Pad1) Inner
+edge U2 unconnected-(U2-GND-Pad2) ~ unconnected-(U2-OUT-Pad1) PassGate
+edge U2 unconnected-(U2-IN+-Pad3) ~ unconnected-(U2-REF-Pad5) Resistor
+edge U2 unconnected-(U2-IN--Pad4) ~ unconnected-(U2-OUT-Pad1) Resistor
+edge U3 unconnected-(U3-IN-Pad1) ~ unconnected-(U3-OUT-Pad5) BodyDiode
+edge U4 unconnected-(U4-IN-Pad1) ~ unconnected-(U4-OUT-Pad5) BodyDiode
+edge U6 unconnected-(U6-IN-Pad1) ~ unconnected-(U6-OUT-Pad5) BodyDiode
 # boot-6_blocked_bootloader
 edge U7 /MUX_N ~ /UP2_N PassGate
 edge U7 /MUX_N ~ unconnected-(U7-2D--Pad4) PassGate
@@ -66,8 +309,34 @@ edge U11 unconnected-(U11-SDA1-Pad4) ~ unconnected-(U11-SDA2-Pad8) Isolated
 # dec-5_filter_capacitors
 edge U13 unconnected-(U13-SCL1-Pad3) ~ unconnected-(U13-SCL2-Pad7) Isolated
 edge U13 unconnected-(U13-SDA1-Pad4) ~ unconnected-(U13-SDA2-Pad8) Isolated
+# dec-6_bulk_capacitance
+edge U1 +5V ~ /SW1 BodyDiode
+edge U1 /SW1 ~ GND BodyDiode
+edge U1 /SW1 ~ GND Inner
+edge U2 +5V ~ /SW2 BodyDiode
+edge U2 /SW2 ~ GND BodyDiode
+edge U2 /SW2 ~ GND Inner
+edge U5 +5V ~ /SW5 BodyDiode
+edge U5 /SW5 ~ GND BodyDiode
+edge U5 /SW5 ~ GND Inner
+edge U6 +5V ~ /SW6 BodyDiode
+edge U6 /SW6 ~ GND BodyDiode
+edge U6 /SW6 ~ GND Inner
 # dec-7_caps_per_sheet
 edge U3 /Sensors/HALL ~ /Sensors/HALL_5V PassGate
+# draw-26_calculation_noted
+edge U1 +5V ~ Net-(U1-SW) BodyDiode
+edge U1 GND ~ Net-(U1-SW) BodyDiode
+edge U1 GND ~ Net-(U1-SW) Inner
+# draw-26_no_calculation
+edge U1 +5V ~ Net-(U1-SW) BodyDiode
+edge U1 GND ~ Net-(U1-SW) BodyDiode
+edge U1 GND ~ Net-(U1-SW) Inner
+# drv-5_held_drain
+edge U2 /BIAS_A ~ GND Inner
+edge U3 /BIAS_B ~ GND Inner
+# drv-8_minimum_load
+edge U7 +3V3_F ~ +5V_F BodyDiode
 # gnd-1_split_grounds
 edge U1 /SCL ~ /SCL_ISO Isolated
 edge U1 /SDA ~ /SDA_ISO Isolated
@@ -140,8 +409,10 @@ edge U6 /SDA_2V5 ~ /SDA_3V3 PassGate
 edge U8 /MOSI_1V8 ~ /SPI_MOSI Buffered
 edge U8 /SCK_1V8 ~ /SPI_SCK Buffered
 # i2c-18_internal_pull_ups
-edge U1 /SCL_P ~ /SCL_Q PassGate
-edge U1 /SDA_P ~ /SDA_Q PassGate
+edge U1 +3V3 ~ /SCL_P Inner
+edge U1 +3V3 ~ /SDA_P Inner
+edge U1 /SCL_P ~ /SCL_Q Buffered
+edge U1 /SDA_P ~ /SDA_Q Buffered
 edge U4 /SCL_S ~ /SCL_T PassGate
 edge U4 /SDA_S ~ /SDA_T PassGate
 # i2c-18_isolated_segment
@@ -176,15 +447,28 @@ edge U11 /SDA_C ~ /SDA_C1 PassGate
 # i2c-7_segments
 edge U404 /SCL1_1V2 ~ /SCL1_3V3 PassGate
 edge U404 /SDA1_1V2 ~ /SDA1_3V3 PassGate
+# io-10_internal_pulls
+edge U1 /HPD_A ~ GND Inner
 # io-14_floating_straps
 edge U1 /A1 ~ /B1 Buffered
+edge U1 /A1 ~ GND Inner
+edge U1 /B1 ~ GND Inner
+edge U1 /DIR_OPEN ~ GND Inner
 edge U2 /A2 ~ /B2 Buffered
+edge U2 /A2 ~ GND Inner
+edge U2 /B2 ~ GND Inner
 edge U3 /A3 ~ /B3 Buffered
+edge U3 /A3 ~ GND Inner
+edge U3 /B3 ~ GND Inner
+edge U3 /DIR_PULLED_INSIDE ~ GND Inner
 edge U4 /COM4 ~ /NC4 PassGate
 edge U4 /COM4 ~ /NO4 PassGate
 edge U5 /COM5 ~ /NC5 PassGate
 edge U5 /COM5 ~ /NO5 PassGate
 edge U7 /A7 ~ /B7 Buffered
+edge U7 /A7 ~ GND Inner
+edge U7 /B7 ~ GND Inner
+edge U7 /DIR_DRIVEN ~ GND Inner
 edge U8 /A8 ~ /B8 Buffered
 # io-2_switch_selects
 edge U3 +3V3 ~ /VIO_A PassGate
@@ -203,6 +487,8 @@ edge U7 /DPA_7 ~ /DP_7 PassGate
 edge U7 /DPB_7 ~ /DP_7 PassGate
 edge U8 +3V3 ~ /VIO_C PassGate
 edge U8 /EXT_C ~ /VIO_C PassGate
+# io-6_internal_pull_up
+edge U1 /ID_A ~ GND Inner
 # io-9_bootloader_outputs
 edge U2 /A_N ~ /D_N PassGate
 edge U2 /A_P ~ /D_P PassGate
@@ -210,6 +496,8 @@ edge U2 /B_N ~ /D_N PassGate
 edge U2 /B_P ~ /D_P PassGate
 # lay-14_barrier_distance
 edge U1 /LINK ~ /SIG_A Isolated
+# leak-1_rail_dividers
+edge U1 /ISENSE ~ GND Inner
 # lib-10_exposed_pads
 edge U10 unconnected-(U10-SCL1-Pad3) ~ unconnected-(U10-SCL2-Pad7) Isolated
 edge U10 unconnected-(U10-SDA1-Pad4) ~ unconnected-(U10-SDA2-Pad8) Isolated
@@ -256,7 +544,10 @@ edge U6 +3V3 ~ /SCL_3V3 Inner
 edge U6 +3V3 ~ /SDA_3V3 Inner
 edge U6 /SCL_1V8 ~ /SCL_3V3 PassGate
 edge U6 /SDA_1V8 ~ /SDA_3V3 PassGate
+edge U7 +3V3 ~ GND Inner
 edge U7 /OUT_1 ~ /OUT_5V Buffered
+edge U7 /OUT_1 ~ GND Inner
+edge U7 /OUT_5V ~ GND Inner
 # lvl-12_direction_pins
 edge U13 /AX_TX ~ /AX_TX_1V8 Buffered
 edge U13 unconnected-(U13-A1-Pad3) ~ unconnected-(U13-B1-Pad21) Buffered
@@ -287,13 +578,35 @@ edge U17 unconnected-(U17-A6-Pad8) ~ unconnected-(U17-B6-Pad16) Buffered
 edge U17 unconnected-(U17-A7-Pad9) ~ unconnected-(U17-B7-Pad15) Buffered
 edge U17 unconnected-(U17-A8-Pad10) ~ unconnected-(U17-B8-Pad14) Buffered
 edge U2 /EXT_2 ~ /IO_2 Buffered
+edge U2 /EXT_2 ~ GND Inner
+edge U2 /IO_2 ~ GND Inner
+edge U2 GND ~ unconnected-(U2-DIR-Pad5) Inner
+edge U3 /DIR_3 ~ GND Inner
 edge U3 /EXT_3 ~ /IO_3 Buffered
+edge U3 /EXT_3 ~ GND Inner
+edge U3 /IO_3 ~ GND Inner
 edge U4 /EXT_4 ~ /USART1_TX Buffered
+edge U4 /EXT_4 ~ GND Inner
+edge U4 /USART1_TX ~ GND Inner
+edge U5 /DIR_5 ~ GND Inner
 edge U5 /GNSS_TXD ~ /USART1_RX Buffered
+edge U5 /GNSS_TXD ~ GND Inner
+edge U5 /USART1_RX ~ GND Inner
+edge U6 +3V3 ~ GND Inner
 edge U6 /GNSS_RXD ~ /USART2_TX Buffered
+edge U6 /GNSS_RXD ~ GND Inner
+edge U6 /USART2_TX ~ GND Inner
+edge U7 /DIR_7 ~ GND Inner
 edge U7 /EXT_7 ~ /IO_7 Buffered
+edge U7 /EXT_7 ~ GND Inner
+edge U7 /IO_7 ~ GND Inner
 edge U8 /EXT_8 ~ /USART3_TX Buffered
+edge U8 /EXT_8 ~ GND Inner
+edge U8 /USART3_TX ~ GND Inner
 edge U9 /GNSS2_TXD ~ /USART2_RX Buffered
+edge U9 /GNSS2_TXD ~ GND Inner
+edge U9 /USART2_RX ~ GND Inner
+edge U9 GND ~ unconnected-(U9-DIR-Pad5) Inner
 # lvl-13_output_enables
 edge U11 unconnected-(U11-1A1-Pad4) ~ unconnected-(U11-1B1-Pad13) Buffered
 edge U11 unconnected-(U11-1A2-Pad5) ~ unconnected-(U11-1B2-Pad12) Buffered
@@ -336,7 +649,12 @@ edge U7 +3V3 ~ /B2_U7 Inner
 edge U7 /A1_U7 ~ /B1_U7 PassGate
 edge U7 /A2_U7 ~ /B2_U7 PassGate
 edge U8 /A1_U8 ~ /B1_U8 Buffered
+edge U8 /A1_U8 ~ GND Inner
 edge U8 /A2_U8 ~ /B2_U8 Buffered
+edge U8 /A2_U8 ~ GND Inner
+edge U8 /B1_U8 ~ GND Inner
+edge U8 /B2_U8 ~ GND Inner
+edge U8 GND ~ unconnected-(U8-OE-Pad6) Inner
 # lvl-14_channel_directions
 edge U2 /U2_1 ~ /USART1_RX Isolated
 edge U2 /U2_2 ~ /USART1_TX Isolated
@@ -385,8 +703,12 @@ edge U4 /DEBUG_DATA ~ /SWDIO_1V8 PassGate
 edge U4 /STATE_1 ~ /STATE_1V8 PassGate
 edge U5 /STATE_2 ~ /STATE_2_1V8 Buffered
 edge U5 /STATE_3 ~ /STATE_3_1V8 Buffered
+edge U6 +3V3 ~ GND Inner
 edge U6 /OUT_1 ~ /OUT_1_1V8 Buffered
+edge U6 /OUT_1 ~ GND Inner
+edge U6 /OUT_1_1V8 ~ GND Inner
 edge U6 GND ~ unconnected-(U6-B2Y-Pad8) Buffered
+edge U6 GND ~ unconnected-(U6-B2Y-Pad8) Inner
 edge U7 +1V8 ~ /SCL_1V8 Inner
 edge U7 +1V8 ~ /SDA_1V8 Inner
 edge U7 +3V3 ~ /SCL_3V3 Inner
@@ -397,6 +719,9 @@ edge U7 /SDA_1V8 ~ /SDA_3V3 PassGate
 edge U2 +1V8 ~ /SDA_A Inner
 edge U2 +3V3 ~ /SDA_B Inner
 edge U2 /SDA_A ~ /SDA_B PassGate
+# mem-12_card_power
+edge U22 +3V3 ~ /VDD_SD4 PassGate
+edge U22 /VDD_SD4 ~ GND Inner
 # mux-1_transceivers_and_hubs
 edge U7 /USB_A_DM ~ /USB_J1_DM PassGate
 edge U7 /USB_A_DP ~ /USB_J1_DP PassGate
@@ -405,8 +730,115 @@ edge U8 /USB_B_DP ~ /USB_J2_DM PassGate
 # mux-5_debug_pins_reused
 edge U6 /SWDIO3 ~ /SWDIO3_A PassGate
 edge U6 /SWDIO3 ~ /SWDIO3_B PassGate
+# name-3_unnamed_voltage
+edge U3 +5V ~ /SW3 BodyDiode
+edge U3 /SW3 ~ GND BodyDiode
+edge U3 /SW3 ~ GND Inner
+# pas-29_inrush_bypass
+edge U5 +48V ~ GND Inner
+edge U5 +48V_E ~ /OUT5 Inner
+edge U5 /OUT5 ~ GND Inner
+# pas-35_undamped_beads
+edge U1 +5V ~ /SW1 BodyDiode
+edge U1 /SW1 ~ GND BodyDiode
+edge U1 /SW1 ~ GND Inner
+# pas-36_choke_for_a_slow_bus
+edge U1 /A_N ~ GND Inner
+edge U1 /A_P ~ GND Inner
+edge U3 /C_N ~ GND Inner
+edge U3 /C_P ~ GND Inner
+edge U5 /E_N ~ GND Inner
+edge U5 /E_P ~ GND Inner
 # pin-4_small_cells
 edge U6 /A1 ~ /B1 PassGate
+# rail-11_feedback_sense_point
+edge U1 +5V ~ /SW1 BodyDiode
+edge U1 /SW1 ~ GND BodyDiode
+edge U1 /SW1 ~ GND Inner
+edge U2 +5V ~ /SW2 BodyDiode
+edge U2 /SW2 ~ GND BodyDiode
+edge U2 /SW2 ~ GND Inner
+edge U21 +5V ~ /SW21 BodyDiode
+edge U21 /SW21 ~ GND BodyDiode
+edge U21 /SW21 ~ GND Inner
+edge U22 +5V ~ /SW22 BodyDiode
+edge U22 /SW22 ~ GND BodyDiode
+edge U22 /SW22 ~ GND Inner
+edge U3 +5V ~ /SW3 BodyDiode
+edge U3 /SW3 ~ GND BodyDiode
+edge U3 /SW3 ~ GND Inner
+edge U4 +5V ~ /SW4 BodyDiode
+edge U4 /SW4 ~ GND BodyDiode
+edge U4 /SW4 ~ GND Inner
+edge U5 +5V ~ /SW5 BodyDiode
+edge U5 /SW5 ~ GND BodyDiode
+edge U5 /SW5 ~ GND Inner
+edge U6 +5V ~ /SW6 BodyDiode
+edge U6 /SW6 ~ GND BodyDiode
+edge U6 /SW6 ~ GND Inner
+edge U7 +5V ~ /SW7 BodyDiode
+edge U7 /SW7 ~ GND BodyDiode
+edge U7 /SW7 ~ GND Inner
+edge U8 +5V ~ /SW8 BodyDiode
+edge U8 /SW8 ~ GND BodyDiode
+edge U8 /SW8 ~ GND Inner
+# rail-12_on_time_and_duty
+edge U6 /SW6 ~ GND BodyDiode
+edge U6 /SW6 ~ GND Inner
+edge U6 /SW6 ~ VIN_F BodyDiode
+# rail-14_power_good_pull_ups
+edge U1 +5V ~ /SW1 BodyDiode
+edge U1 /PG1 ~ GND Inner
+edge U1 /SW1 ~ GND BodyDiode
+edge U1 /SW1 ~ GND Inner
+edge U10 +5V ~ /SW10 BodyDiode
+edge U10 /SW10 ~ GND BodyDiode
+edge U10 /SW10 ~ GND Inner
+edge U10 GND ~ unconnected-(U10-PG-Pad6) Inner
+edge U2 +5V ~ /SW2 BodyDiode
+edge U2 /PG2 ~ GND Inner
+edge U2 /SW2 ~ GND BodyDiode
+edge U2 /SW2 ~ GND Inner
+edge U3 +5V ~ /SW3 BodyDiode
+edge U3 /SW3 ~ GND BodyDiode
+edge U3 /SW3 ~ GND Inner
+edge U3 GND ~ unconnected-(U3-PG-Pad6) Inner
+edge U4 +5V ~ /SW4 BodyDiode
+edge U4 /PG4 ~ GND Inner
+edge U4 /SW4 ~ GND BodyDiode
+edge U4 /SW4 ~ GND Inner
+edge U5 +5V ~ /SW5 BodyDiode
+edge U5 /SW5 ~ GND BodyDiode
+edge U5 /SW5 ~ GND Inner
+edge U5 GND ~ unconnected-(U5-PG-Pad6) Inner
+edge U6 +5V ~ /SW6 BodyDiode
+edge U6 /PG6 ~ GND Inner
+edge U6 /SW6 ~ GND BodyDiode
+edge U6 /SW6 ~ GND Inner
+edge U7 +5V ~ /SW7 BodyDiode
+edge U7 /PG7 ~ GND Inner
+edge U7 /SW7 ~ GND BodyDiode
+edge U7 /SW7 ~ GND Inner
+edge U8 +5V ~ /SW8 BodyDiode
+edge U8 /SW8 ~ GND BodyDiode
+edge U8 /SW8 ~ GND Inner
+edge U8 GND ~ unconnected-(U8-PG-Pad6) Inner
+edge U9 +5V ~ /SW9 BodyDiode
+edge U9 /PG9 ~ GND Inner
+edge U9 /SW9 ~ GND BodyDiode
+edge U9 /SW9 ~ GND Inner
+# rail-15_enable_levels
+edge U1 +3V3 ~ /OUT1 BodyDiode
+edge U11 +3V3 ~ /OUT11 BodyDiode
+edge U3 +5V ~ /SW3 BodyDiode
+edge U3 /SW3 ~ GND BodyDiode
+edge U3 /SW3 ~ GND Inner
+edge U4 +5V ~ /SW4 BodyDiode
+edge U4 /SW4 ~ GND BodyDiode
+edge U4 /SW4 ~ GND Inner
+edge U5 +3V3 ~ /OUT5 BodyDiode
+edge U6 +3V3 ~ /OUT6 BodyDiode
+edge U9 +3V3 ~ /OUT9 BodyDiode
 # rail-16_soft_start_and_timing
 edge U1 +5V ~ VBUS PassGate
 edge U2 +5V ~ VBUS PassGate
@@ -416,16 +848,110 @@ edge U4 +5V ~ VBUS PassGate
 edge U1 +5V ~ /OUT1 PassGate
 edge U2 +5V ~ /OUT2 PassGate
 edge U3 +5V ~ /OUT3 PassGate
+# rail-22_inductor_values
+edge U6 +5V ~ /SW6 BodyDiode
+edge U6 /SW6 ~ GND BodyDiode
+edge U6 /SW6 ~ GND Inner
+# rail-24_open_enables
+edge U1 +5V ~ /SW1 BodyDiode
+edge U1 /SW1 ~ GND BodyDiode
+edge U1 /SW1 ~ GND Inner
+edge U10 +5V ~ /SW10 BodyDiode
+edge U10 /SW10 ~ GND BodyDiode
+edge U10 /SW10 ~ GND Inner
+edge U2 +5V ~ /SW2 BodyDiode
+edge U2 /SW2 ~ GND BodyDiode
+edge U2 /SW2 ~ GND Inner
+edge U3 +5V ~ /SW3 BodyDiode
+edge U3 /SW3 ~ GND BodyDiode
+edge U3 /SW3 ~ GND Inner
+edge U4 +5V ~ /SW4 BodyDiode
+edge U4 /SW4 ~ GND BodyDiode
+edge U4 /SW4 ~ GND Inner
+edge U6 +5V ~ /SW6 BodyDiode
+edge U6 /SW6 ~ GND BodyDiode
+edge U6 /SW6 ~ GND Inner
+edge U7 +5V ~ /SW7 BodyDiode
+edge U7 /SW7 ~ GND BodyDiode
+edge U7 /SW7 ~ GND Inner
+edge U9 +5V ~ /SW9 BodyDiode
+edge U9 /SW9 ~ GND BodyDiode
+edge U9 /SW9 ~ GND Inner
+# rail-25_low_input
+edge U4 /SW4 ~ GND BodyDiode
+edge U4 /SW4 ~ GND Inner
+edge U4 /SW4 ~ VBAT BodyDiode
+# rail-26_slow_rectifiers
+edge U12 +3V3_F ~ /SW12 BodyDiode
+edge U12 -1V8_M ~ /SW12 BodyDiode
+edge U12 -1V8_M ~ /SW12 Inner
+edge U6 +5V_B ~ /SW6 BodyDiode
+edge U6 /SW6 ~ GND BodyDiode
+edge U6 /SW6 ~ GND Inner
+# rail-2_divider_output
+edge U1 +5V ~ /SW1 BodyDiode
+edge U1 /SW1 ~ GND BodyDiode
+edge U1 /SW1 ~ GND Inner
+edge U2 +5V ~ /SW2 BodyDiode
+edge U2 /SW2 ~ GND BodyDiode
+edge U2 /SW2 ~ GND Inner
+edge U3 +5V ~ /SW3 BodyDiode
+edge U3 /SW3 ~ GND BodyDiode
+edge U3 /SW3 ~ GND Inner
+edge U4 +5V ~ /SW4 BodyDiode
+edge U4 /SW4 ~ GND BodyDiode
+edge U4 /SW4 ~ GND Inner
+edge U5 +5V ~ /SW5 BodyDiode
+edge U5 /SW5 ~ GND BodyDiode
+edge U5 /SW5 ~ GND Inner
+# rail-4_fixed_output
+edge U2 +5V ~ VCORE BodyDiode
+edge U3 +2V5_LDO ~ +5V BodyDiode
+edge U5 +5V ~ VIO BodyDiode
 # rail-5_power_through_parts
 edge U2 +3V3 ~ /+VREF_A PassGate
 edge U4 /+VOFF ~ /+VREF_B PassGate
 edge U4 /+VREF_B ~ unconnected-(U4-NC-Pad3) PassGate
 edge U6 +3V3 ~ /+VREF_C PassGate
 edge U6 /+VREF_C ~ /+VTHROW PassGate
+# rail-5_unsourced_rail
+edge U1 +5V0_FLT ~ /AIN0 Inner
+edge U1 /AIN0 ~ GND Inner
+edge U2 +5V0_FLT ~ /AIN1 Inner
+edge U2 /AIN1 ~ GND Inner
+edge U3 +5V0_ANA ~ /AIN2 Inner
+edge U3 /AIN2 ~ GND Inner
+edge U5 +3V3 ~ /AIN3 Inner
+edge U5 /AIN3 ~ GND Inner
+edge U6 +3V3_SW ~ /AIN4 Inner
+edge U6 /AIN4 ~ GND Inner
+edge U7 +3V3_SW ~ /AIN5 Inner
+edge U7 /AIN5 ~ GND Inner
+edge U8 +3V3_WEAK ~ /AIN6 Inner
+edge U8 /AIN6 ~ GND Inner
+edge U9 +3V3_WEAK ~ /AIN7 Inner
+edge U9 /AIN7 ~ GND Inner
 # rail-6_current_limit
+edge U1 +5V ~ /VOUT_1 PassGate
+edge U1 /VOUT_1 ~ GND Inner
+edge U2 +5V ~ /VOUT_2 PassGate
+edge U2 /VOUT_2 ~ GND Inner
+edge U3 +5V ~ /VOUT_3 PassGate
+edge U3 /VOUT_3 ~ GND Inner
+edge U4 +5V ~ /VOUT_4 PassGate
+edge U4 /VOUT_4 ~ GND Inner
 edge U5 /VOUT_5 ~ /VSNS_5 PassGate
 edge U6 /VOUT_6 ~ /VSNS_6 PassGate
 edge U7 /VOUT_7 ~ /VSNS_7 PassGate
+edge U8 +5V ~ /VOUT_8 PassGate
+edge U8 /VOUT_8 ~ GND Inner
+# rail-7_feedback_dividers
+edge U1 +5V ~ /SW1 BodyDiode
+edge U1 /SW1 ~ GND BodyDiode
+edge U1 /SW1 ~ GND Inner
+edge U4 +5V ~ /SW4 BodyDiode
+edge U4 /SW4 ~ GND BodyDiode
+edge U4 /SW4 ~ GND Inner
 # rate-14_signal_clamps
 edge U1 +3V3 ~ /IN1 Inner
 edge U1 +3V3 ~ /IN2 Inner
@@ -445,6 +971,270 @@ edge U4 +5V ~ /B4_1 Inner
 edge U4 +5V ~ /B4_2 Inner
 edge U4 /A4_2 ~ /B4_2 PassGate
 edge U4 /B4_1 ~ /IN5_R PassGate
+# rate-18_load_current
+edge U2 +12V ~ /K2_LOW Inner
+edge U2 +12V ~ /K4_LOW Inner
+edge U2 +12V ~ /M3_LOW Inner
+edge U2 /IN1 ~ GND Inner
+edge U2 /IN2 ~ GND Inner
+edge U2 /IN3 ~ GND Inner
+edge U2 /K2_LOW ~ GND BodyDiode
+edge U2 /K2_LOW ~ GND Inner
+edge U2 /K4_LOW ~ GND BodyDiode
+edge U2 /K4_LOW ~ GND Inner
+edge U2 /M3_LOW ~ GND BodyDiode
+edge U2 /M3_LOW ~ GND Inner
+# seq-2_enable_loops
+edge U1 +3V3 ~ +5V_IN BodyDiode
+edge U2 +3V3_A ~ +5V_IN BodyDiode
+edge U4 +1V8 ~ +5V BodyDiode
+edge U5 +2V5 ~ +5V_IN BodyDiode
+edge U6 +3V0 ~ +5V_IN BodyDiode
+# seq-7_supply_order
+edge U10 +1V8_A ~ +3V3 BodyDiode
+edge U11 +3V3_B ~ +5V BodyDiode
+edge U12 +1V2_B ~ +5V BodyDiode
+edge U13 +1V8_C ~ +5V BodyDiode
+edge U14 +1V2_E ~ +3V3 BodyDiode
+edge U15 +1V2_F ~ +5V BodyDiode
+edge U16 +1V2_G ~ +5V BodyDiode
+edge U17 +1V2_H ~ +5V BodyDiode
+# seq-9_switched_supplies
+edge U5 +3V3 ~ /VDD_CARD5 PassGate
+edge U5 /VDD_CARD5 ~ GND Inner
+# ser-12_swapped_bus_lines
+edge U1 +3V3 ~ /CAN1_TX Inner
+edge U1 +3V3 ~ GND Inner
+edge U1 +5V ~ /CAN1_H Inner
+edge U1 /CAN1_H ~ /CAN1_L Inner
+edge U1 /CAN1_L ~ GND Inner
+edge U2 +3V3 ~ /CAN2_TX Inner
+edge U2 +3V3 ~ GND Inner
+edge U2 +5V ~ /CAN2_H Inner
+edge U2 /CAN2_H ~ /CAN2_L Inner
+edge U2 /CAN2_L ~ GND Inner
+edge U3 +3V3 ~ /CAN3_TX Inner
+edge U3 +3V3 ~ GND Inner
+edge U3 +5V ~ /CAN3_H Inner
+edge U3 /CAN3_H ~ /CAN3_L Inner
+edge U3 /CAN3_L ~ GND Inner
+edge U4 +3V3 ~ /CAN4_TX Inner
+edge U4 +3V3 ~ GND Inner
+edge U4 +5V ~ /CAN4_H Inner
+edge U4 /CAN4_H ~ /CAN4_L Inner
+edge U4 /CAN4_L ~ GND Inner
+edge U7 +3V3 ~ /CAN7_TX Inner
+edge U7 +3V3 ~ GND Inner
+edge U7 +5V ~ /CAN7_H Inner
+edge U7 /CAN7_H ~ /CAN7_L Inner
+edge U7 /CAN7_L ~ GND Inner
+edge U8 +3V3 ~ /CAN8_TX Inner
+edge U8 +3V3 ~ GND Inner
+edge U8 +5V ~ /CAN8_H Inner
+edge U8 /CAN8_H ~ /CAN8_L Inner
+edge U8 /CAN8_L ~ GND Inner
+# ser-13_can_termination_place
+edge U1 +3V3 ~ /CAN1_TX Inner
+edge U1 +3V3 ~ GND Inner
+edge U1 +5V ~ /CAN1_H Inner
+edge U1 /CAN1_H ~ /CAN1_L Inner
+edge U1 /CAN1_L ~ GND Inner
+edge U10 +3V3 ~ /TXD10 Inner
+edge U10 +3V3 ~ GND Inner
+edge U10 +5V ~ /CAN10_H Inner
+edge U10 /CAN10_H ~ /CAN10_L Inner
+edge U10 /CAN10_L ~ GND Inner
+edge U11 +3V3 ~ /TXD11 Inner
+edge U11 +3V3 ~ GND Inner
+edge U11 +5V ~ /CAN11_H Inner
+edge U11 /CAN11_H ~ /CAN11_L Inner
+edge U11 /CAN11_L ~ GND Inner
+edge U12 +3V3 ~ /TXD12 Inner
+edge U12 +3V3 ~ GND Inner
+edge U12 +5V ~ /CAN12_H Inner
+edge U12 /CAN12_H ~ /CAN12_L Inner
+edge U12 /CAN12_L ~ GND Inner
+edge U13 +3V3 ~ /TXD13 Inner
+edge U13 +3V3 ~ GND Inner
+edge U13 +5V ~ /CAN13_H Inner
+edge U13 /CAN13_H ~ /CAN13_L Inner
+edge U13 /CAN13_L ~ GND Inner
+edge U14 +3V3 ~ /TXD14 Inner
+edge U14 +3V3 ~ GND Inner
+edge U14 +5V ~ /CAN14_H Inner
+edge U14 /CAN14_H ~ /CAN14_L Inner
+edge U14 /CAN14_L ~ GND Inner
+edge U15 +3V3 ~ /TXD15 Inner
+edge U15 +3V3 ~ GND Inner
+edge U15 +5V ~ /CAN15_H Inner
+edge U15 /CAN15_H ~ /CAN15_L Inner
+edge U15 /CAN15_L ~ GND Inner
+edge U16 +3V3 ~ /TXD16 Inner
+edge U16 +3V3 ~ GND Inner
+edge U16 +5V ~ /CAN16_H Inner
+edge U16 /CAN16_H ~ /CAN16_L Inner
+edge U16 /CAN16_L ~ GND Inner
+edge U2 +3V3 ~ /CAN2_TX Inner
+edge U2 +3V3 ~ GND Inner
+edge U2 +5V ~ /CAN2_H Inner
+edge U2 /CAN2_H ~ /CAN2_L Inner
+edge U2 /CAN2_L ~ GND Inner
+edge U3 +3V3 ~ /CAN3_TX Inner
+edge U3 +3V3 ~ GND Inner
+edge U3 +5V ~ /CAN3_H Inner
+edge U3 /CAN3_H ~ /CAN3_L Inner
+edge U3 /CAN3_L ~ GND Inner
+edge U4 +3V3 ~ /CAN4_TX Inner
+edge U4 +3V3 ~ GND Inner
+edge U4 +5V ~ /CAN4_H Inner
+edge U4 /CAN4_H ~ /CAN4_L Inner
+edge U4 /CAN4_L ~ GND Inner
+edge U5 +3V3 ~ /CAN5_TX Inner
+edge U5 +3V3 ~ GND Inner
+edge U5 +5V ~ /CAN5_H Inner
+edge U5 /CAN5_H ~ /CAN5_L Inner
+edge U5 /CAN5_L ~ GND Inner
+edge U6 +3V3 ~ /CAN6_TX Inner
+edge U6 +3V3 ~ GND Inner
+edge U6 +5V ~ /CAN6_H Inner
+edge U6 /CAN6_H ~ /CAN6_L Inner
+edge U6 /CAN6_L ~ GND Inner
+edge U7 +3V3 ~ /CAN7_TX Inner
+edge U7 +3V3 ~ GND Inner
+edge U7 +5V ~ /CAN7_H Inner
+edge U7 /CAN7_H ~ /CAN7_L Inner
+edge U7 /CAN7_L ~ GND Inner
+edge U8 +3V3 ~ /TXD8 Inner
+edge U8 +3V3 ~ GND Inner
+edge U8 +5V ~ /CAN8_H Inner
+edge U8 /CAN8_H ~ /CAN8_L Inner
+edge U8 /CAN8_L ~ GND Inner
+edge U9 +3V3 ~ /TXD9 Inner
+edge U9 +3V3 ~ GND Inner
+edge U9 +5V ~ /CAN9_H Inner
+edge U9 /CAN9_H ~ /CAN9_L Inner
+edge U9 /CAN9_L ~ GND Inner
+# ser-15_can_mode_pins
+edge U1 +3V3 ~ /CAN1_TX Inner
+edge U1 +3V3 ~ unconnected-(U1-STB-Pad8) Inner
+edge U1 +5V ~ /CAN1_H Inner
+edge U1 /CAN1_H ~ /CAN1_L Inner
+edge U1 /CAN1_L ~ GND Inner
+edge U2 +3V3 ~ /CAN2_TX Inner
+edge U2 +3V3 ~ GND Inner
+edge U2 +5V ~ /CAN2_H Inner
+edge U2 /CAN2_H ~ /CAN2_L Inner
+edge U2 /CAN2_L ~ GND Inner
+edge U3 +3V3 ~ /CAN3_TX Inner
+edge U3 +3V3 ~ /STB3 Inner
+edge U3 +5V ~ /CAN3_H Inner
+edge U3 /CAN3_H ~ /CAN3_L Inner
+edge U3 /CAN3_L ~ GND Inner
+edge U4 +3V3 ~ /CAN4_TX Inner
+edge U4 +3V3 ~ /STB4 Inner
+edge U4 +5V ~ /CAN4_H Inner
+edge U4 /CAN4_H ~ /CAN4_L Inner
+edge U4 /CAN4_L ~ GND Inner
+# ser-16_can_fd_data_rate
+edge U4 +3V3 ~ /CAN4_TX Inner
+edge U4 +3V3 ~ GND Inner
+edge U4 +5V ~ /CAN4_H Inner
+edge U4 /CAN4_H ~ /CAN4_L Inner
+edge U4 /CAN4_L ~ GND Inner
+# ser-17_logic_supply
+edge U10 +1V8 ~ /CAN5_TX Inner
+edge U10 +1V8 ~ GND Inner
+edge U10 +5V ~ /CAN5_H Inner
+edge U10 /CAN5_H ~ /CAN5_L Inner
+edge U10 /CAN5_L ~ GND Inner
+edge U2 +5V ~ /CAN1_H Inner
+edge U2 +5V ~ /CAN1_TX Inner
+edge U2 +5V ~ GND Inner
+edge U2 /CAN1_H ~ /CAN1_L Inner
+edge U2 /CAN1_L ~ GND Inner
+edge U4 +3V3 ~ /CAN2_TX Inner
+edge U4 +3V3 ~ GND Inner
+edge U4 +5V ~ /CAN2_H Inner
+edge U4 /CAN2_H ~ /CAN2_L Inner
+edge U4 /CAN2_L ~ GND Inner
+# ser-1_uart_not_crossed
+edge U8 +3V3 ~ /LINK6_A Inner
+edge U8 +3V3 ~ GND Inner
+edge U8 +5V ~ /CAN_H Inner
+edge U8 /CAN_H ~ /CAN_L Inner
+edge U8 /CAN_L ~ GND Inner
+# ser-25_termination_without_power
+edge U1 +3V3 ~ /TXD1 Inner
+edge U1 +3V3 ~ GND Inner
+edge U1 +5V ~ /CAN1_H Inner
+edge U1 /CAN1_H ~ /CAN1_L Inner
+edge U1 /CAN1_L ~ GND Inner
+edge U10 +3V3 ~ /TXD10 Inner
+edge U10 +3V3 ~ GND Inner
+edge U10 +5V ~ /CAN10_H Inner
+edge U10 /CAN10_H ~ /CAN10_L Inner
+edge U10 /CAN10_L ~ GND Inner
+edge U2 +3V3 ~ /TXD2 Inner
+edge U2 +3V3 ~ GND Inner
+edge U2 +5V ~ /CAN2_H Inner
+edge U2 /CAN2_H ~ /CAN2_L Inner
+edge U2 /CAN2_L ~ GND Inner
+edge U3 +3V3 ~ /TXD3 Inner
+edge U3 +3V3 ~ GND Inner
+edge U3 +5V ~ /CAN3_H Inner
+edge U3 /CAN3_H ~ /CAN3_L Inner
+edge U3 /CAN3_L ~ GND Inner
+edge U4 +3V3 ~ /TXD4 Inner
+edge U4 +3V3 ~ GND Inner
+edge U4 +5V ~ /CAN4_H Inner
+edge U4 /CAN4_H ~ /CAN4_L Inner
+edge U4 /CAN4_L ~ GND Inner
+edge U5 +3V3 ~ /TXD5 Inner
+edge U5 +3V3 ~ GND Inner
+edge U5 +5V ~ /CAN5_H Inner
+edge U5 /CAN5_H ~ /CAN5_L Inner
+edge U5 /CAN5_L ~ GND Inner
+edge U7 +3V3 ~ /TXD7 Inner
+edge U7 +3V3 ~ GND Inner
+edge U7 +5V ~ /CAN7_H Inner
+edge U7 /CAN7_H ~ /CAN7_L Inner
+edge U7 /CAN7_L ~ GND Inner
+edge U8 +3V3 ~ /TXD8 Inner
+edge U8 +3V3 ~ GND Inner
+edge U8 +5V ~ /CAN8_H Inner
+edge U8 /CAN8_H ~ /CAN8_L Inner
+edge U8 /CAN8_L ~ GND Inner
+# ser-3_can_termination_switch
+edge U1 +3V3 ~ /CAN1_TX Inner
+edge U1 +3V3 ~ GND Inner
+edge U1 +5V ~ /CAN1_H Inner
+edge U1 /CAN1_H ~ /CAN1_L Inner
+edge U1 /CAN1_L ~ GND Inner
+edge U2 +3V3 ~ /CAN2_TX Inner
+edge U2 +3V3 ~ GND Inner
+edge U2 +5V ~ /CAN2_H Inner
+edge U2 /CAN2_H ~ /CAN2_L Inner
+edge U2 /CAN2_L ~ GND Inner
+edge U3 +3V3 ~ /CAN3_TX Inner
+edge U3 +3V3 ~ GND Inner
+edge U3 +5V ~ /CAN3_H Inner
+edge U3 /CAN3_H ~ /CAN3_L Inner
+edge U3 /CAN3_L ~ GND Inner
+edge U4 +3V3 ~ /CAN4_TX Inner
+edge U4 +3V3 ~ GND Inner
+edge U4 +5V ~ /CAN4_H Inner
+edge U4 /CAN4_H ~ /CAN4_L Inner
+edge U4 /CAN4_L ~ GND Inner
+edge U5 +3V3 ~ /CAN5_TX Inner
+edge U5 +3V3 ~ GND Inner
+edge U5 +5V ~ /CAN5_H Inner
+edge U5 /CAN5_H ~ /CAN5_L Inner
+edge U5 /CAN5_L ~ GND Inner
+edge U6 +3V3 ~ /CAN6_TX Inner
+edge U6 +3V3 ~ GND Inner
+edge U6 +5V ~ /CAN6_H Inner
+edge U6 /CAN6_H ~ /CAN6_L Inner
+edge U6 /CAN6_L ~ GND Inner
 # short-2_name_collision
 edge U1 /SCL_A ~ /SCL_B PassGate
 # usb-11_one_orientation
@@ -452,6 +1242,17 @@ edge U3 /DM_A ~ /USB3_DM PassGate
 edge U3 /DM_B ~ /USB3_DM PassGate
 edge U3 /DP_A ~ /USB3_DP PassGate
 edge U3 /DP_B ~ /USB3_DP PassGate
+# usb-13_vbus_sense
+edge U1 +3V3 ~ /VBUS_1 Inner
+edge U1 /VBUS_1 ~ GND Inner
+edge U2 +3V3 ~ /SENSE_2 Inner
+edge U2 /SENSE_2 ~ GND Inner
+edge U4 +3V3 ~ /SENSE_4 Inner
+edge U4 /SENSE_4 ~ GND Inner
+edge U5 +3V3 ~ /VBUS_5 Inner
+edge U5 /VBUS_5 ~ GND Inner
+edge U6 +3V3 ~ /SENSE_6 Inner
+edge U6 /SENSE_6 ~ GND Inner
 # usb-2_side_contacts
 edge U1 /SBU1_1 ~ unconnected-(U1-D+-Pad8) PassGate
 edge U1 /SBU2_1 ~ unconnected-(U1-D--Pad7) PassGate
@@ -498,6 +1299,16 @@ edge U6 /SBU2_6Q ~ unconnected-(U6-D--Pad7) PassGate
 edge U6 unconnected-(U6-2D+-Pad3) ~ unconnected-(U6-D+-Pad8) PassGate
 edge U6 unconnected-(U6-2D--Pad4) ~ unconnected-(U6-D--Pad7) PassGate
 # usb-3_sbu_pull_downs
+edge U2 /CC1_2 ~ /CC1_S2 BodyDiode
+edge U2 /CC1_2 ~ /CC1_S2 PassGate
+edge U2 /CC1_2 ~ GND Inner
+edge U2 /CC2_2 ~ /CC2_S2 BodyDiode
+edge U2 /CC2_2 ~ /CC2_S2 PassGate
+edge U2 /CC2_2 ~ GND Inner
+edge U2 /SBU1_2 ~ /SBU1_S2 BodyDiode
+edge U2 /SBU1_2 ~ /SBU1_S2 PassGate
+edge U2 unconnected-(U2-SBU2C-Pad2) ~ unconnected-(U2-SBU2S-Pad9) BodyDiode
+edge U2 unconnected-(U2-SBU2C-Pad2) ~ unconnected-(U2-SBU2S-Pad9) PassGate
 edge U6 /SBU1_6 ~ /SW1_6 PassGate
 edge U6 /SBU1_6 ~ unconnected-(U6-2D+-Pad3) PassGate
 edge U6 /SBU2_6 ~ /SW2_6 PassGate

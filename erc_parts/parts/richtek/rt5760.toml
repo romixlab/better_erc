@@ -3,7 +3,7 @@ DS5760-04 = "Richtek RT5760A/B/C/D, DS5760A/B/C/D-04, November 2020"
 
 [[part]]
 name = "RT5760"
-match = ["RT5760[ABCD]*"]
+match = ["RT5760", "RT5760[ABCD]*"]
 
 [part.figures]
 vin = { min = 2.5, max = 6.0, doc = "DS5760-04 p. 9" }
@@ -25,6 +25,58 @@ when_open = "forbidden"
 doc = "DS5760-04 p. 9 and 10, open pin p. 3"
 
 [[part.pin]]
-names = ["FB", "PG"]
+names = ["FB"]
 abs_max = { volts = 6.5 }
 doc = "DS5760-04 p. 9"
+
+[[part.pin]]
+names = ["PG"]
+abs_max = { volts = 6.5 }
+output = "open_drain"
+doc = "DS5760-04 p. 9, open drain p. 3, RT5760A and RT5760B only"
+
+[[part.pin]]
+names = ["VIN", "SW", "GND"]
+doc = "DS5760-04 p. 3"
+
+# Inside: a half bridge that switches all the time, so no level of a pin says when VIN and SW are joined, and the
+# resistor that discharges the output through the inductor. The discharge also works below the lockout voltage and while
+# the chip is too hot (p. 7), which is not in the circuit.
+# PG is low while EN is low. While EN is high it is low too until the output is good, which no pin shows: GOOD stands for
+# that and has no driver. RT5760C and RT5760D have no PG.
+[part.circuit]
+pins = ["VIN", "SW", "GND", "EN", "FB", "PG"]
+nodes = ["GOOD", "READY"]
+undervoltage = { VIN = { min = 2.15, typ = 2.3, max = 2.47 }, doc = "DS5760-04 p. 10" }
+[[part.circuit.part]]
+name = "Power stage"
+part = "the half bridge"
+pins = { VIN = "VIN", SW = "SW", GND = "GND" }
+doc = "DS5760-04 p. 4, 120 mΩ to VIN and 80 mΩ to GND p. 10"
+[[part.circuit.diode]]
+from = "SW"
+to = "VIN"
+from_figure = true
+doc = "DS5760-04 p. 4, the high-side MOSFET, drawn without its diode; reverse current from the output to the input p. 7"
+[[part.circuit.diode]]
+from = "GND"
+to = "SW"
+from_figure = true
+doc = "DS5760-04 p. 4, the low-side MOSFET, drawn without its diode"
+[[part.circuit.resistor]]
+between = ["SW", "GND"]
+ohms = { typ = 150.0, doc = "DS5760-04 p. 11" }
+on = { low = ["EN"] }
+doc = "DS5760-04 p. 7, output active discharge"
+[[part.circuit.gate]]
+name = "status"
+logic = "and"
+inputs = ["EN", "GOOD"]
+output = "READY"
+doc = "DS5760-04 table 1 p. 6"
+[[part.circuit.switch]]
+name = "power good"
+between = ["PG", "GND"]
+ohms = { typ = 10.0, doc = "DS5760-04 p. 6" }
+on = { low = ["READY"], powered = ["VIN"] }
+doc = "DS5760-04 table 1 p. 6, low while EN is low p. 3"

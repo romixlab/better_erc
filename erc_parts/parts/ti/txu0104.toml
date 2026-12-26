@@ -1,5 +1,5 @@
 [docs]
-SCES937B = "Texas Instruments TXU0104, SCES937B, February 2025"
+SCES937B = "Texas Instruments TXU0104, TXUN0104, SCES937B, February 2025"
 
 [[part]]
 name = "TXU0104"
@@ -16,7 +16,6 @@ names = ["A1", "A2", "A3", "A4"]
 abs_max = { volts = 6.5 }
 operating_max = { volts = 5.5 }
 when_open = "allowed"
-pull = { side = "down", doc = "SCES937B p. 1" }
 fail_safe = true
 doc = "SCES937B table 5.1 p. 6, table 5.3 p. 7, power-down current p. 9"
 
@@ -30,3 +29,129 @@ doc = "SCES937B table 5.1 p. 6, open pin p. 21"
 names = ["PAD"]
 when_open = "allowed"
 doc = "SCES937B table 4-1 p. 4"
+
+[[part.pin]]
+names = ["B1Y", "B2Y", "B3Y", "B4Y"]
+abs_max = { volts = 6.5 }
+fail_safe = true
+doc = "SCES937B table 5.1 p. 6, high-impedance or power-off state, power-down current p. 9, text p. 22"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SCES937B p. 4"
+
+# Inside: a buffer for each channel, all on by OE. An output is off without both supplies.
+[part.circuit]
+pins = ["VCCA", "VCCB", "GND", "OE", "A1", "A2", "A3", "A4", "B1Y", "B2Y", "B3Y", "B4Y"]
+nodes = ["TO_B1Y", "TO_B2Y", "TO_B3Y", "TO_B4Y"]
+[[part.circuit.repeat]]
+names = { IN = ["A1", "A2", "A3", "A4"], OUT = ["B1Y", "B2Y", "B3Y", "B4Y"], DRIVEN = ["TO_B1Y", "TO_B2Y", "TO_B3Y", "TO_B4Y"] }
+[[part.circuit.repeat.gate]]
+name = "to B"
+logic = "buffer"
+inputs = ["IN"]
+output = "DRIVEN"
+supply = "VCCB"
+ground = "GND"
+doc = "SCES937B table 7-1 p. 24, block diagram p. 21"
+[[part.circuit.repeat.switch]]
+name = "to B, output"
+between = ["DRIVEN", "OUT"]
+on = { high = ["OE"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+doc = "SCES937B table 7-1 p. 24, off without a supply p. 22, Ioff p. 9"
+[[part.circuit.repeat.resistor]]
+between = ["IN", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES937B section 7.3.1.1 p. 22"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "IN"
+doc = "SCES937B section 7.3.8 p. 24, IIK and IOK p. 6"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "OUT"
+doc = "SCES937B section 7.3.8 p. 24, IIK and IOK p. 6"
+[[part.circuit.resistor]]
+between = ["OE", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES937B section 7.3.1.1 p. 22, control inputs note 3 p. 7"
+[[part.circuit.diode]]
+from = "GND"
+to = "OE"
+doc = "SCES937B section 7.3.8 p. 24, IIK and IOK p. 6"
+
+[[part]]
+name = "TXUN0104"
+match = ["TXUN0104*"]
+
+[[part.pin]]
+names = ["VCCA", "VCCB"]
+abs_max = { volts = 6.5 }
+operating_max = { volts = 5.5 }
+doc = "SCES937B table 5.1 p. 6, table 5.3 p. 7"
+
+[[part.pin]]
+names = ["A1", "A2", "A3", "A4"]
+abs_max = { volts = 6.5 }
+operating_max = { volts = 5.5 }
+when_open = "allowed"
+fail_safe = true
+doc = "SCES937B table 5.1 p. 6, table 5.3 p. 7, power-down current p. 9"
+
+[[part.pin]]
+names = ["OE"]
+abs_max = { volts = 6.5 }
+when_open = "allowed"
+doc = "SCES937B table 5.1 p. 6, open inputs section 7.3.1.1 p. 22: an open OE turns the outputs on"
+
+[[part.pin]]
+names = ["B1Y", "B2Y", "B3Y", "B4Y"]
+abs_max = { volts = 6.5 }
+fail_safe = true
+doc = "SCES937B table 5.1 p. 6, high-impedance or power-off state, power-down current p. 9, text p. 22"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SCES937B table 4-2 p. 5"
+
+# Inside: as the TXU0104, with OE active low. Its pull-down turns the outputs on.
+[part.circuit]
+pins = ["VCCA", "VCCB", "GND", "OE", "A1", "A2", "A3", "A4", "B1Y", "B2Y", "B3Y", "B4Y"]
+nodes = ["TO_B1Y", "TO_B2Y", "TO_B3Y", "TO_B4Y"]
+[[part.circuit.repeat]]
+names = { IN = ["A1", "A2", "A3", "A4"], OUT = ["B1Y", "B2Y", "B3Y", "B4Y"], DRIVEN = ["TO_B1Y", "TO_B2Y", "TO_B3Y", "TO_B4Y"] }
+[[part.circuit.repeat.gate]]
+name = "to B"
+logic = "buffer"
+inputs = ["IN"]
+output = "DRIVEN"
+supply = "VCCB"
+ground = "GND"
+doc = "SCES937B table 7-1 p. 24, block diagram p. 2"
+[[part.circuit.repeat.switch]]
+name = "to B, output"
+between = ["DRIVEN", "OUT"]
+on = { low = ["OE"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+doc = "SCES937B table 7-1 p. 24, off without a supply p. 22, Ioff p. 9"
+[[part.circuit.repeat.resistor]]
+between = ["IN", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES937B section 7.3.1.1 p. 22"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "IN"
+doc = "SCES937B section 7.3.8 p. 24, IIK and IOK p. 6"
+[[part.circuit.repeat.diode]]
+from = "GND"
+to = "OUT"
+doc = "SCES937B section 7.3.8 p. 24, IIK and IOK p. 6"
+[[part.circuit.resistor]]
+between = ["OE", "GND"]
+ohms = { typ = 5e6 }
+doc = "SCES937B section 7.3.1.1 p. 22, control inputs note 3 p. 7"
+[[part.circuit.diode]]
+from = "GND"
+to = "OE"
+doc = "SCES937B section 7.3.8 p. 24, IIK and IOK p. 6"

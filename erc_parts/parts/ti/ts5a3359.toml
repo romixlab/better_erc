@@ -17,8 +17,34 @@ operating_max = { of_supply = 1.0 }
 fail_safe = true
 doc = "SCDS214F tables 6.1 and 6.3 p. 4, power-off leakage at 0 V to 5.5 V table 6.5 p. 5, isolation with VCC = 0 section 8.3 p. 22"
 
+# The levels follow the supply in steps, which `vih` and `vil` cannot say: high from 2.4 V and low to 0.8 V at 5 V (p. 5),
+# 2.0 V and 0.8 V at 3.3 V (p. 7), 1.8 V and 0.6 V at 2.5 V (p. 9), 1.5 V and 0.6 V at 1.8 V (p. 11)
 [[part.pin]]
 names = ["IN1", "IN2"]
 abs_max = { volts = 6.5 }
 when_open = "forbidden"
 doc = "SCDS214F table 6.1 p. 4, unused inputs p. 6"
+
+[[part.pin]]
+names = ["VCC"]
+doc = "SCDS214F table 5-1 p. 3"
+
+# Inside: one switch of three is closed, none with IN1 and IN2 low
+[[part.circuit.switch]]
+between = ["COM", "NO0"]
+ohms = { typ = 0.8, max = 30.0, doc = "SCDS214F peak, typical at 4.5 V table 6.5 p. 5, maximum at 1.65 V table 6.8 p. 11" }
+on = { high = ["IN1"], low = ["IN2"], powered = ["VCC"] }
+off = "blocks"
+doc = "SCDS214F table 8-1 p. 22, without supply section 8.3 p. 22"
+[[part.circuit.switch]]
+between = ["COM", "NO1"]
+ohms = { typ = 0.8, max = 30.0, doc = "SCDS214F peak, typical at 4.5 V table 6.5 p. 5, maximum at 1.65 V table 6.8 p. 11" }
+on = { high = ["IN2"], low = ["IN1"], powered = ["VCC"] }
+off = "blocks"
+doc = "SCDS214F table 8-1 p. 22, without supply section 8.3 p. 22"
+[[part.circuit.switch]]
+between = ["COM", "NO2"]
+ohms = { typ = 0.8, max = 30.0, doc = "SCDS214F peak, typical at 4.5 V table 6.5 p. 5, maximum at 1.65 V table 6.8 p. 11" }
+on = { high = ["IN1", "IN2"], powered = ["VCC"] }
+off = "blocks"
+doc = "SCDS214F table 8-1 p. 22, without supply section 8.3 p. 22"

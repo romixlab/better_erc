@@ -501,7 +501,12 @@ impl Circuit {
     /// The switches of the circuit; `linked` has the boards it was analysed without
     pub(super) fn switchboard<'a>(&'a self, linked: &'a LinkedBoards<'a>) -> Switchboard<'a> {
         let of = &*self.analyses;
-        Switchboard::new(&of.power_states, &of.power_tree, self.on(), linked)
+        let graph = erc_analysis::power_states::Graph {
+            board: self.on(),
+            power: &of.power,
+            conduction: &of.conduction,
+        };
+        Switchboard::new(&of.power_states, &of.power_tree, graph, linked)
     }
 
     /// What a calculation reads, in a state of the circuit; `None`: every switch in its usual position

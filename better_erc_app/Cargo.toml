@@ -42,6 +42,9 @@ erc_diagram = { path = "../erc_diagram" }
 # The drawing of the sheets: the display list, and the widget that shows it on the GPU
 paint_canvas = { path = "../paint_canvas" }
 paint_list = { path = "../paint_list" }
+# The picture of the circuit inside a chip
+circuit_draw = { path = "../circuit_draw" }
+circuit_model = { path = "../circuit_model" }
 # The pictures in a drawing sheet template, decoded within limits
 png = "0.18"
 # Today, for the drawing sheet of a schematic

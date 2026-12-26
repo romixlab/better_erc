@@ -63,7 +63,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:91c05943177edac8
   warning    DEC-13 #ysh    R7 at U8.5 (ILIM): 1 MΩ; the datasheet asks for a resistor of 10 kΩ to 210 kΩ to ground
                             part R7, pin U8.5
-                            required at ILIM = a resistor of 10 kΩ to 210 kΩ to ground (DS41186 p. 4) (partdb builtin:diodes/ap22652.toml AP22652/AP22653)
+                            required at ILIM = a resistor of 10 kΩ to 210 kΩ to ground (DS41186 p. 4) (partdb builtin:diodes/ap22652.toml AP22652)
                             R7 = 1 MΩ (sch dec-13_set_resistors.kicad_sch)
                             fix: the resistor the datasheet gives for this pin, next to it
                             input in1:66994949a94cc2e1

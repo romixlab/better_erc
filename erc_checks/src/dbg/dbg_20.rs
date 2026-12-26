@@ -9,7 +9,6 @@ use erc_analysis::conduction::Mode;
 use erc_analysis::graph::net_pins;
 use erc_analysis::i2c::{BusIdx, Node};
 use erc_analysis::pins::PinUse;
-use erc_analysis::power_states::Control;
 use erc_model::{NetId, PartClass, PartId, PinId, Provenance};
 use std::collections::BTreeSet;
 
@@ -178,14 +177,11 @@ fn never_switched(cx: &Ctx, net: NetId) -> bool {
     let states = cx.power_states();
     let by_hand = |driver: PinId| cx.classes().get(cx.board().pin(driver).part).is_switch();
     states.has_origin(net)
-        && states
-            .feeds
-            .iter()
-            .all(|f| f.to != net || f.control.value != Control::Unknown)
-        && states
-            .switches(net)
-            .iter()
-            .all(|f| matches!(&f.control.value, Control::Driven { driver, .. } if by_hand(*driver)))
+        && states.feeds.iter().all(|f| f.to != net || !f.is_unclear())
+        && states.switches(net).iter().all(|f| {
+            let drivers = f.drivers();
+            !drivers.is_empty() && drivers.into_iter().all(by_hand)
+        })
 }
 
 inventory::submit!(Registered(&Dbg20));

@@ -426,7 +426,8 @@ impl<'a> Consumers<'a> {
             let is_switching = [e.a, e.b]
                 .iter()
                 .any(|n| cx.power.switching_nodes.contains(n));
-            (is_resistor || is_wire(e.element)) && !is_switching && e.a != e.b
+            let is_fit = is_resistor || is_wire(e.element);
+            is_fit && !is_switching && e.a != e.b && !cx.is_inside_chip(e)
         };
         let mut out = Vec::new();
         let mut seen: BTreeSet<NetId> = BTreeSet::new();
@@ -703,8 +704,7 @@ impl<'a> Consumers<'a> {
                 break;
             }
             let ways: Vec<Edge> = cx
-                .conduction
-                .edges_at(net)
+                .links_at(net)
                 .filter(|e| **e != from && carries(e.element))
                 .copied()
                 .collect();

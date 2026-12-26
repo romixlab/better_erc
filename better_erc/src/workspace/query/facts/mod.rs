@@ -12,7 +12,7 @@ mod pin;
 mod sheet;
 
 pub use bus::{BusFacts, BusMember};
-pub use circuit::{CircuitFacts, NoCircuit, WayFact, WayState};
+pub use circuit::{CircuitFacts, CircuitPicture, NoCircuit, WayFact, WayState};
 pub use drawn::{DrawnFacts, LabelFacts, LabelPlace, LineFacts};
 pub use logic::{LogicLevels, OutputLevel};
 pub use net::{DriverFact, LineLevel, NetFacts, PullFact, PullSide, SeriesFact};

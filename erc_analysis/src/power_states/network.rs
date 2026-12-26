@@ -1,7 +1,7 @@
 //! The sources and feeds of a board: what may bring each net up, and which way power goes through the parts that
 //! could pass it either way.
 
-use super::circuits::{self, Lines};
+use super::circuits::{self, Decided, Diode, Lines, Terms};
 use super::{Bias, Control, Feed, PowerSource, PowerStates, Sources};
 use crate::conduction::Element;
 use crate::feed::{MAX_FEED_OHMS, SourceKind, negative_terminal};
@@ -22,29 +22,88 @@ pub(super) struct Passage {
     pub bias: Option<Bias>,
     pub control: Fact<Control>,
     pub way: Way,
+    /// The whole condition, where `control` and `bias` do not say it
+    pub terms: Option<Terms>,
 }
 
 /// Which way a passage goes when both its ends have power without it
-#[derive(Clone, Copy)]
 pub(super) enum Way {
     /// From `a` to `b` by the part's pins
     Pins,
     /// A MOSFET with its body diode from this net to the other
     Body(NetId),
-    /// Either way, whichever end has power: a switch that blocks both ways while it is off
-    Both,
+    /// A switch of a circuit: either way, whichever end has power, with the diodes that are left while it is off
+    Circuit(Vec<Diode>),
     /// Nothing says
     Open,
 }
 
 impl Passage {
+    /// The feeds that take power on from one end: through the contact, and along the diodes of a circuit. Where both ends
+    /// have power without this part, a diode counts only the way that the pins of the part name: the other way it leaks.
+    fn feeds(&self, from: NetId, are_both_live: bool) -> Vec<Feed> {
+        let Way::Circuit(diodes) = &self.way else {
+            return vec![self.feed(from)];
+        };
+        let along = diodes.iter();
+        let along: Vec<&Diode> = along
+            .filter(|d| d.from == from && (d.is_forward || !are_both_live))
+            .collect();
+        // A switch that a pin drives works against its diode, as a transistor does: it is opened when the source in
+        // front of it is gone, and what then goes back is the leak of the diode. Beside a diode that always leaks the
+        // contact brings nothing more.
+        let mut leaks = diodes.iter().filter(|d| d.from == from && !d.is_forward);
+        let is_driven = || {
+            let own = self.terms.as_ref().map(|t| t.decided(Some(from)).control);
+            let control = own.as_ref().unwrap_or(&self.control);
+            matches!(control.value, Control::Driven { .. })
+        };
+        if are_both_live && leaks.any(|d| d.is_always || is_driven()) {
+            return Vec::new();
+        }
+        // Beside a diode that always conducts the contact brings nothing more
+        if let Some(diode) = along.iter().find(|d| d.is_always) {
+            return vec![self.along(diode)];
+        }
+        let mut out = vec![self.feed(from)];
+        out.extend(along.into_iter().map(|diode| self.along(diode)));
+        out
+    }
+
+    /// The feed along a diode of a circuit
+    fn along(&self, diode: &Diode) -> Feed {
+        let from = diode.from;
+        let decided = diode.terms.decided(Some(from));
+        Feed {
+            part: self.part,
+            from,
+            to: if from == self.a { self.b } else { self.a },
+            enable: decided.enable.or(self.enable),
+            bias: circuits::from_end(diode.bias.clone(), from),
+            control: decided.control,
+            terms: decided.terms,
+        }
+    }
+
     /// The feed that takes power on from one end
     fn feed(&self, from: NetId) -> Feed {
         let to = if from == self.a { self.b } else { self.a };
-        let mut control = self.control.clone();
-        match self.way {
+        let bias = circuits::from_end(self.bias.clone(), from);
+        let Decided {
+            enable,
+            mut control,
+            terms,
+        } = match &self.terms {
+            Some(terms) => terms.decided(Some(from)),
+            None => Decided {
+                enable: self.enable,
+                control: self.control.clone(),
+                terms: None,
+            },
+        };
+        match &self.way {
             // Along its body diode a transistor always conducts
-            Way::Body(anode) if anode == from => {
+            Way::Body(anode) if *anode == from => {
                 control = Fact::new(
                     Control::Always,
                     Provenance::Derived {
@@ -57,30 +116,31 @@ impl Passage {
                     rule: "power goes in at the pin named as the output".to_owned(),
                 };
             }
-            Way::Both | Way::Body(_) => control = circuits::control_from(control, from),
+            Way::Body(_) => control = circuits::control_from(control, from),
             _ => {}
         }
         Feed {
             part: self.part,
             from,
             to,
-            enable: self.enable,
-            bias: circuits::from_end(self.bias.clone(), from),
+            enable,
+            bias,
             control,
+            terms,
         }
     }
 
-    /// The feed with power at both ends without this part: a switch works against its body diode, and only an ideal
-    /// diode or an ORing stage works along it
+    /// The feeds with power at both ends without this part: a transistor that a pin drives works against its body diode,
+    /// and only an ideal diode or an ORing stage works along it. A switch of a circuit joins its ends whichever has power.
     fn between_live_nets(&self) -> Vec<Feed> {
-        match self.way {
+        match &self.way {
             Way::Pins => vec![self.feed(self.a)],
             Way::Body(anode) => {
-                let cathode = if anode == self.a { self.b } else { self.a };
+                let cathode = if *anode == self.a { self.b } else { self.a };
                 let switched = matches!(self.control.value, Control::Driven { .. });
-                vec![self.feed(if switched { cathode } else { anode })]
+                vec![self.feed(if switched { cathode } else { *anode })]
             }
-            Way::Both => vec![self.feed(self.a), self.feed(self.b)],
+            Way::Circuit(_) => [self.a, self.b].map(|end| self.feeds(end, true)).concat(),
             Way::Open => Vec::new(),
         }
     }
@@ -115,11 +175,20 @@ pub(super) fn build(src: Sources) -> PowerStates {
     let live = reached(&feeds, roots);
     let rails = src.power.rails.keys().copied();
     unclear.extend(rails.filter(|net| !live.contains(net)));
+    let by_circuit = passages.iter();
+    let by_circuit: BTreeSet<PartId> = by_circuit
+        .filter(|p| matches!(p.way, Way::Circuit(_)))
+        .map(|p| p.part)
+        .collect();
     for feed in &mut feeds {
-        feed.bias = feed.bias.take().and_then(|b| b.followed(&live));
+        let is_circuit = by_circuit.contains(&feed.part);
+        feed.follow(&live, is_circuit);
     }
     let lines = src.lines();
     let supplies = src.driver_supplies(&feeds, &lines, &live);
+    let voltages = src.tree.voltages.keys();
+    let rails = voltages.filter_map(|net| Some((*net, src.tree.voltage(*net)?.value.0)));
+    let rails = rails.collect();
 
     PowerStates {
         sources,
@@ -128,13 +197,14 @@ pub(super) fn build(src: Sources) -> PowerStates {
         supplies,
         open,
         lines,
+        rails,
         ..PowerStates::default()
     }
 }
 
 impl Bias {
     /// The bias rails power is known to reach: no state can tell that another one is off
-    fn followed(mut self, live: &BTreeSet<NetId>) -> Option<Bias> {
+    pub(super) fn followed(mut self, live: &BTreeSet<NetId>) -> Option<Bias> {
         self.rails.retain(|net| live.contains(net));
         (!self.rails.is_empty()).then_some(self)
     }
@@ -178,7 +248,7 @@ fn direct(feeds: &[Feed], passages: &[Passage], start: &BTreeSet<NetId>) -> Vec<
         out.extend(
             ready
                 .into_iter()
-                .map(|p| p.feed(if live.contains(&p.a) { p.a } else { p.b })),
+                .flat_map(|p| p.feeds(if live.contains(&p.a) { p.a } else { p.b }, false)),
         );
         left = rest;
     }
@@ -313,6 +383,7 @@ impl Sources<'_> {
                 enable: c.enable,
                 bias: self.bias(c),
                 control: follows_itself(control.clone(), from),
+                terms: None,
             }));
         }
         for (part, nets) in charged {
@@ -329,6 +400,7 @@ impl Sources<'_> {
                             rule: "a charger joins its battery and system rail".to_owned(),
                         },
                     ),
+                    terms: None,
                 }));
             }
         }
@@ -374,6 +446,7 @@ impl Sources<'_> {
                     enable: None,
                     bias: None,
                     control: control.clone(),
+                    terms: None,
                 }));
             }
         }
@@ -407,6 +480,7 @@ impl Sources<'_> {
                 bias: None,
                 control,
                 way,
+                terms: None,
             };
             let link = |from, to| Feed {
                 part: edge.part,
@@ -415,6 +489,7 @@ impl Sources<'_> {
                 enable: None,
                 bias: None,
                 control: Self::always("no switch on the way"),
+                terms: None,
             };
             match edge.element {
                 Element::Resistor(Some(ohms)) if ohms > MAX_FEED_OHMS => {}
@@ -491,6 +566,7 @@ impl Sources<'_> {
                 bias: self.bias(c),
                 control: follows_itself(control.clone(), from),
                 way: Way::Pins,
+                terms: None,
             }));
         }
         out
@@ -542,6 +618,7 @@ impl Sources<'_> {
                     enable: c.enable,
                     bias: self.bias(c),
                     control: follows_itself(control.clone(), from),
+                    terms: None,
                 }));
             }
         }

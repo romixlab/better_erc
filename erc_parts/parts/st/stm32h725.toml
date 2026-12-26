@@ -100,6 +100,11 @@ current_max = 20e-3
 current_source = false
 doc = "DS13311 table 11 p. 115, table 55 p. 159, table 57 p. 163, table 10 p. 114, pinout table 8 p. 63 to 94, RM0468 section 6.4.4 p. 246"
 
+[[part.pin]]
+names = ["NRST"]
+pull = { side = "up", ohms = { min = 30e3, typ = 40e3, max = 50e3, doc = "DS13311 table 61 p. 167" }, doc = "DS13311 table 61 p. 167, permanent pull-up" }
+doc = "DS13311 table 61 p. 167"
+
 [[part.required]]
 pins = ["VCAP"]
 kind = "capacitor"
@@ -181,3 +186,12 @@ name = "FDCAN1"
 pins = ["PD0", "PD1"]
 drives_high = ["PD1"]
 doc = "AN2606 table 143 p. 339, TX push-pull"
+
+[[part]]
+name = "STM32H723/730/733/735"
+match = ["STM32H723*", "STM32H730*", "STM32H733*", "STM32H735*"]
+
+[[part.pin]]
+names = ["NRST"]
+pull = { side = "up", doc = "RM0468 figure 43 p. 311, RPU on NRST" }
+doc = "RM0468 section 8.4.2 p. 311"

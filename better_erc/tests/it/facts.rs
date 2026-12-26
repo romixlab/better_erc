@@ -1,8 +1,11 @@
 //! What the app's inspector asks about one item: a part, a pin, a net, a sheet and the drawn things.
 
+use better_erc::model::Subject;
+use better_erc::model::geometry::Dir;
 use better_erc::workspace::query::{
-    DrawnFacts, NetFacts, NoCircuit, PullSide, SheetFacts, WayState,
+    CircuitFacts, DrawnFacts, NetFacts, NoCircuit, PullSide, SheetFacts, WayFact, WayState,
 };
+use better_erc::workspace::states::{OFF, ProjectState, SwitchSet};
 use better_erc::workspace::{
     DrawnKind, Item, ItemRef, Nth, OpenSpec, Scope, Selection, Workspace, WorkspaceOptions,
 };
@@ -18,16 +21,42 @@ const BUS_MEMBERS: &str = "wire-16_bus_members/wire-16_bus_members";
 
 /// A test schematic by its name under `test_schematics/sources`
 fn design(name: &str) -> Selection {
+    let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
+    open(&sources.join(name).with_extension("kicad_sch"))
+}
+
+fn open(path: &Path) -> Selection {
     let (workspace, _events) = Workspace::new(WorkspaceOptions {
         watch: false,
         ..WorkspaceOptions::default()
     });
-    let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
-    workspace.open(OpenSpec::new(
-        sources.join(name).with_extension("kicad_sch"),
-    ));
+    workspace.open(OpenSpec::new(path));
     assert!(workspace.wait_idle(HANG), "a load hangs");
     workspace.select(&Scope::default())
+}
+
+/// The design with the TXS0102 as U2, which has 1.8 V at VCCA and OE, 3.3 V at VCCB and lines at A1, A2, B1 and B2,
+/// with `value` in the place of U2 and these other names for its pins
+fn with_chip(name: &str, value: &str, pins: &[(&str, &str)]) -> Selection {
+    let sources = Path::new(env!("CARGO_MANIFEST_DIR")).join("../test_schematics/sources");
+    let sheet = sources.join("bkf-10_translator_pull_ups.kicad_sch");
+    let mut text = std::fs::read_to_string(sheet).unwrap();
+    for (from, to) in pins {
+        let (from, to) = (format!("(name \"{from}\""), format!("(name \"{to}\""));
+        assert!(text.contains(&from), "{from}");
+        text = text.replace(&from, &to);
+    }
+    // The first one is U2
+    let chip = "\"Value\" \"TXS0102\"";
+    assert!(text.contains(chip));
+    let text = text.replacen(chip, &format!("\"Value\" \"{value}\""), 1);
+    let dir = std::env::temp_dir().join(format!("berc-facts-{name}-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("chip.kicad_sch");
+    std::fs::write(&path, text).unwrap();
+    let on = open(&path);
+    std::fs::remove_dir_all(&dir).unwrap();
+    on
 }
 
 /// An item of the design's one board
@@ -219,4 +248,171 @@ fn a_chip_and_its_pins_have_the_ways_inside() {
         panic!("an entry without a circuit: {without:?}");
     };
     assert_eq!(entry, "TCA6408A");
+}
+
+/// The circuit of `U2` on `on`
+fn shifter(on: &Selection) -> CircuitFacts {
+    let facts = on.circuit_facts(&item(on, Item::Part(Nth::first("U2"))));
+    facts.expect("on the board").expect("it has a circuit")
+}
+
+/// The same design with every source absent
+fn off(on: &Selection) -> Selection {
+    let project = on.sheets()[0].sheets[0].sheet.item.project.clone();
+    let mut state = ProjectState::of(SwitchSet::default());
+    state.name = Some(OFF.to_owned());
+    on.in_state(&project, &state).expect("every project has it")
+}
+
+#[test]
+fn a_way_that_is_open_says_what_keeps_it_open() {
+    let on = design("bkf-10_translator_pull_ups");
+    let ways = shifter(&off(&on)).ways;
+    let why = |word: &str| {
+        let way = ways.iter().find(|w| w.text.starts_with(word)).unwrap();
+        match &way.conducts {
+            WayState::Open(why) => why.clone(),
+            other => panic!("open without a supply: {other:?}"),
+        }
+    };
+    // SCES640L p. 17: the channel needs both supplies
+    let channel = why("switch");
+    assert!(channel.contains("VCCA has no supply"), "{channel}");
+    assert!(channel.contains("VCCB has no supply"), "{channel}");
+    assert!(why("resistor").contains(" has no supply"));
+}
+
+#[test]
+fn a_part_has_the_picture_of_its_circuit_and_a_pin_has_none() {
+    let on = design("bkf-10_translator_pull_ups");
+    let closed = shifter(&on).picture.expect("a part has one");
+    // The symbol has the supply of side A, A1, A2 and OE on its left
+    assert_eq!(closed.sides.get("A1"), Some(&Dir::Left));
+    assert_eq!(closed.sides.get("OE"), Some(&Dir::Left));
+    assert_eq!(closed.sides.get("B1"), Some(&Dir::Right));
+    // Two channels, each of a transistor and a pull-up on both sides
+    assert_eq!(closed.elements.len(), 6);
+    assert!(closed.elements.values().all(|s| *s == WayState::Closed));
+    let open = shifter(&off(&on)).picture.expect("a part has one");
+    let is_open = |s: &WayState| matches!(s, WayState::Open(_));
+    assert!(open.elements.values().all(is_open), "{:?}", open.elements);
+
+    let circuit = shifter(&on);
+    let known: Vec<u64> = closed.elements.keys().copied().collect();
+    let on_ways = circuit.ways.iter().flat_map(|w| &w.objects);
+    assert!(on_ways.clone().count() >= 6);
+    assert!(on_ways.clone().all(|id| known.contains(id)));
+
+    let pin = Item::Pin {
+        part: Nth::first("U2"),
+        pin: Nth::first("1"),
+    };
+    let own = on.circuit_facts(&item(&on, pin)).unwrap().unwrap();
+    assert_eq!(own.picture, None);
+}
+
+/// What the one element of a way does in the picture
+fn state_of(circuit: &CircuitFacts, is_it: impl Fn(&WayFact) -> bool) -> WayState {
+    let mut ways = circuit.ways.iter();
+    let way = ways.find(|w| is_it(w)).expect("it has the way");
+    let [object] = way.objects[..] else {
+        panic!("one element: {way:?}");
+    };
+    let picture = circuit.picture.as_ref().expect("a part has one");
+    picture.elements[&object].clone()
+}
+
+#[test]
+fn an_open_switch_is_open_beside_its_body_diode() {
+    let pins = [
+        ("VCCB", "VPWR"),
+        ("A1", "CC1"),
+        ("B1", "C_CC1"),
+        ("OE", "FLT"),
+    ];
+    let on = with_chip("protector", "TPD6S300A", &pins);
+    let is_contact = |w: &WayFact| w.text.starts_with("switch") && w.text.contains("mΩ");
+    assert_eq!(state_of(&shifter(&on), is_contact), WayState::Closed);
+    // SLVSEL8 p. 18: off without a supply, with the diode from the side of the system left
+    let circuit = shifter(&off(&on));
+    let found = state_of(&circuit, is_contact);
+    assert_eq!(found, WayState::Open("VPWR has no supply".to_owned()));
+    let diode = |w: &&WayFact| w.objects.len() == 1 && w.conducts == WayState::Closed;
+    assert!(circuit.ways.iter().any(|w| diode(&w)), "{circuit:?}");
+    // The part has only one of the two channels
+    let pins = circuit.picture.expect("a part has one").pins;
+    assert!(
+        pins.contains("C_CC1") && !pins.contains("C_CC2"),
+        "{pins:?}"
+    );
+}
+
+/// Two change-over contacts of COM1 with SEL1 high
+fn changeover(name: &str) -> Selection {
+    let pins = [
+        ("VCCA", "VCC"),
+        ("OE", "SEL1"),
+        ("A1", "COM1"),
+        ("B1", "NO1"),
+        ("B2", "NC1"),
+        ("VCCB", "X1"),
+        ("A2", "X2"),
+    ];
+    with_chip(name, "TS3A5223", &pins)
+}
+
+#[test]
+fn an_open_channel_is_open_where_its_off_state_is_not_stated() {
+    let circuit = shifter(&changeover("changeover"));
+    // SCDS339B table 1 p. 11: SEL high joins COM and NO, and opens COM and NC
+    let is_contact = |w: &WayFact| w.text.contains("450 mΩ");
+    let closed = |w: &WayFact| is_contact(w) && w.conducts == WayState::Closed;
+    let open = |w: &WayFact| is_contact(w) && matches!(w.conducts, WayState::Open(_));
+    assert_eq!(state_of(&circuit, closed), WayState::Closed);
+    let expected = WayState::Open("SEL1 is not low".to_owned());
+    assert_eq!(state_of(&circuit, open), expected);
+}
+
+#[test]
+fn only_the_driver_of_the_chosen_direction_is_closed() {
+    let pins = [
+        ("OE", "DIR"),
+        ("A1", "A"),
+        ("B1", "B"),
+        ("A2", "X1"),
+        ("B2", "X2"),
+    ];
+    let on = with_chip("direction", "SN74LVC1T45", &pins);
+    let picture = shifter(&on).picture.expect("a part has one");
+    let state = |name: &str| {
+        let mut objects = picture.circuit.flat().objects.iter();
+        let own = objects.find(|o| o.name == name).expect("it has the switch");
+        picture.elements[&own.id.0].clone()
+    };
+    // SCES515N table 7-1 p. 14: DIR high drives B from A
+    assert_eq!(state("to B, output"), WayState::Closed);
+    let expected = WayState::Open("DIR is not low".to_owned());
+    assert_eq!(state("to A, output"), expected);
+}
+
+#[test]
+fn a_contact_and_a_diode_between_the_same_pins_are_two_ways() {
+    let on = changeover("two_ways");
+    let snapshot = &on.projects[0].snapshot;
+    let circuit = snapshot.circuit(on.projects[0].boards[0]).unwrap();
+    let conduction = &circuit.analyses.conduction;
+    let pin = |id| circuit.on().pin(id);
+    let mut kinds = 0;
+    for (i, inner) in &conduction.inner.edges {
+        let edge = &conduction.edges[*i];
+        let own = |id| snapshot.item(circuit.origin(Subject::Pin(circuit.board, id)));
+        let (a, b) = (own(edge.pins.0).unwrap(), own(edge.pins.1).unwrap());
+        if circuit.on().part(edge.part).designator == "U2" {
+            let way = on.way_inside((&a, &b), inner).expect("the state has it");
+            assert_eq!(way.text, inner.words(&|id| pin(id).name.clone()));
+            kinds += 1;
+        }
+    }
+    // Two contacts, each with a diode either way that is not known
+    assert!(kinds >= 6, "{kinds}");
 }

@@ -1,5 +1,7 @@
-//! The "Circuit" section of a chip and of a pin (VIEW-64): the ways inside it, each with its condition and whether it
-//! conducts now.
+//! The "Circuit" section of a chip and of a pin (VIEW-64): the picture of the chip, and the ways inside it, each with its
+//! condition, its page and whether it conducts now.
+
+mod picture;
 
 use super::parts::long_list;
 use crate::draw;
@@ -21,15 +23,18 @@ pub(super) fn section(
     let circuit = match known {
         Ok(circuit) => circuit,
         Err(why) => {
-            ui.section_header("Circuit", HELP);
-            ui.add(Label::new(without(why)).wrap());
+            let (says, would_hold) = without(why);
+            ui.muted_label(says).on_hover_text(would_hold);
             return;
         }
     };
     let count = circuit.ways.len() + circuit.stopped.len();
     long_list("Circuit", count, HELP).show(ui, |ui| {
+        if let Some(of) = &circuit.picture {
+            picture::show(ui, &circuit.entry, of);
+        }
         for way in &circuit.ways {
-            show_way(ui, focus, way, out);
+            show_way(ui, focus, way, &circuit.order_codes, out);
         }
         for stop in &circuit.stopped {
             ui.add(Label::new(format!("Not known: {stop}")).wrap())
@@ -41,35 +46,72 @@ pub(super) fn section(
     });
 }
 
-/// Why there is no circuit, and what would hold it
-fn without(why: &NoCircuit) -> String {
+/// That there is no circuit, for who reads a board, and for the hover text which file would hold it
+fn without(why: &NoCircuit) -> (&'static str, String) {
+    const NOT_KNOWN: &str = "The circuit inside is not known.";
     match why {
-        NoCircuit::Entry { file, entry } => {
-            format!("Not described: [part.circuit] of {entry} in {file} would hold it.")
-        }
-        NoCircuit::NoEntry => {
-            "Not described: no part file has an entry for the part, and an entry's [part.circuit] would hold it."
-                .to_owned()
-        }
-        NoCircuit::OtherPins { file, entry } => {
-            format!("The circuit of {entry} in {file} names no pin of this symbol.")
-        }
+        NoCircuit::Entry { file, entry } => (
+            NOT_KNOWN,
+            format!("[part.circuit] of {entry} in {file} would hold it."),
+        ),
+        NoCircuit::NoEntry => (
+            NOT_KNOWN,
+            "No part file has an entry for this part. An entry with a [part.circuit] would hold it."
+                .to_owned(),
+        ),
+        NoCircuit::OtherPins { file, entry } => (
+            "The circuit inside is not known: the described one has other pins.",
+            format!("[part.circuit] of {entry} in {file} names no pin of the symbol."),
+        ),
     }
 }
 
-fn show_way(ui: &mut Ui, focus: &Focus, way: &WayFact, out: &mut Vec<Request>) {
+fn show_way(
+    ui: &mut Ui,
+    focus: &Focus,
+    way: &WayFact,
+    order_codes: &[String],
+    out: &mut Vec<Request>,
+) {
+    const NOW: &str = "In the state shown";
     ui.horizontal_wrapped(|ui| {
         draw::name(ui, focus, &way.pins.0, &[], out);
         draw::name(ui, focus, &way.pins.1, &[], out);
         match &way.conducts {
-            WayState::Closed => ui.badge("conducts", Tone::Neutral, "In the state shown"),
-            WayState::Open => ui.badge("open", Tone::Neutral, "In the state shown"),
-            WayState::NotKnown(why) => ui.badge("not known", Tone::Neutral, why.as_str()),
+            WayState::Closed => ui.badge("conducts", Tone::Neutral, NOW),
+            WayState::Open(_) => ui.badge("open", Tone::Neutral, NOW),
+            WayState::NotKnown(_) => ui.badge("not known", Tone::Neutral, NOW),
         };
     });
-    let from = match way.is_from_figure {
-        true => format!("{}, a block diagram: an estimate", way.doc),
-        false => way.doc.clone(),
-    };
-    ui.add(Label::new(&way.text).wrap()).on_hover_text(from);
+    ui.add(Label::new(&way.text).wrap());
+    match &way.conducts {
+        WayState::Closed => {}
+        WayState::Open(why) => {
+            ui.muted_label(format!("Open now: {why}"));
+        }
+        WayState::NotKnown(why) => {
+            ui.muted_label(format!("Not known: {why}"));
+        }
+    }
+    page(ui, way, order_codes, out);
+}
+
+/// The page that states a way. A click opens the datasheet from the library, which finds it by the order codes.
+fn page(ui: &mut Ui, way: &WayFact, order_codes: &[String], out: &mut Vec<Request>) {
+    if !way.doc.is_empty() {
+        if order_codes.is_empty() {
+            ui.muted_label(way.doc.as_str()).on_hover_text(
+                "No field of the part names an order code, which the library finds the datasheet by.",
+            );
+        } else {
+            let codes = order_codes.join(", ");
+            let help = format!("Opens the document of {codes} in the mx3 library");
+            if ui.link(way.doc.as_str()).on_hover_text(help).clicked() {
+                out.push(Request::OpenDatasheet(order_codes.to_vec()));
+            }
+        }
+    }
+    if way.is_from_figure {
+        ui.muted_label("Only a block diagram shows it: an estimate");
+    }
 }

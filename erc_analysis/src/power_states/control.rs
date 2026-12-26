@@ -2,6 +2,7 @@
 //! transistors that pull it.
 
 use super::{Control, Sources, pin_label};
+use crate::conduction::inner::When;
 use crate::conduction::{Edge, Element};
 use crate::pins::{Drive, PinUse};
 use erc_model::class::{BjtPolarity, Channel};
@@ -266,6 +267,8 @@ impl Sources<'_> {
                 line.drivers.insert(edge.pin_at(net));
             }
             Element::Transistor { .. } if power => line.transistors.push(*edge),
+            // A switch that needs this line high to close does not pull it up
+            Element::PassGate if self.waits_for(edge, net) => {}
             Element::Transistor { .. }
             | Element::PassGate
             | Element::Buffered
@@ -278,6 +281,16 @@ impl Sources<'_> {
             | Element::Coupled
             | Element::Inner => {}
         }
+    }
+
+    /// Whether the switch of a circuit is closed only while the line of `net` is high
+    fn waits_for(self, edge: &Edge, net: NetId) -> bool {
+        let is_here = |when: &When| matches!(when, When::High(pin) if self.view.board.pin(*pin).net == Some(net));
+        let inner = self.conduction.inner_of(edge);
+        inner.is_some_and(|(_, inner)| match &inner.when {
+            When::All(terms) => terms.iter().any(is_here),
+            when => is_here(when),
+        })
     }
 
     fn at(self, pin: PinId) -> At {
