@@ -88,6 +88,7 @@ fn ways(name: &str, kind: Kind) -> BTreeSet<String> {
                 When::High(p) => format!("{} high", pin(*p)),
                 When::Low(p) => format!("{} low", pin(*p)),
                 When::Powered(p) => format!("{} powered", pin(*p)),
+                When::Unpowered(p) => format!("Unpowered({})", pin(*p)),
                 other => format!("{other:?}"),
             });
         });
@@ -160,6 +161,29 @@ fn an_analog_multiplexer_joins_the_channel_of_its_address() {
     for line in ["I0-VCC: Always", "COM-VCC: Always", "S3-VCC: Always"] {
         assert!(diodes.contains(line), "{line} is not in {diodes:#?}");
     }
+}
+
+#[test]
+fn the_script_of_a_multiplexer_joins_the_channel_of_its_address() {
+    // SCDS388B table 7-1 p. 23: A0 is the lowest bit, and address 0 is S1. Without a supply nothing is known
+    let unsaid = "NotKnown(\"what the script leaves open\"), ";
+    let line = |channel: u8| {
+        let level = |bit: u8| {
+            if (channel - 1) >> bit & 1 == 1 {
+                "high"
+            } else {
+                "low"
+            }
+        };
+        let (a0, a1, a2) = (level(0), level(1), level(2));
+        format!(
+            "D-S{channel}: A0 {a0}, A1 {a1}, A2 {a2}, EN high, {unsaid}Unpowered(VDD), VDD powered"
+        )
+    };
+    let found = ways("TMUX1108", Kind::Contact);
+    assert_eq!(found, (1..=8).map(line).collect());
+    let (_, graph) = reduced("TMUX1108");
+    assert!(graph.inner.stopped.is_empty(), "its script ran");
 }
 
 #[test]

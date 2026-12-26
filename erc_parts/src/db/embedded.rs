@@ -881,6 +881,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/ti/tlv906x.toml"),
     ),
     (
+        "ti/tmux1108.toml",
+        include_str!("../../parts/ti/tmux1108.toml"),
+    ),
+    (
         "ti/tmux1511.toml",
         include_str!("../../parts/ti/tmux1511.toml"),
     ),
