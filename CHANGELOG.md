@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-26
+
 ### Added
 
 - Blocks page: the design as sheets, functions or parts with the harnesses between them, across linked boards (VIEW-9).
