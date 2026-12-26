@@ -582,7 +582,7 @@ fn a_pull_to_a_supply_joins_no_pins() {
         Conducts::No
     );
     // Each pulled down by itself
-    let both = [
+    let both: [Row; 2] = [
         two!("R1", "Device:R", "5.1k", "/CC", "GND"),
         two!("R2", "Device:R", "10k", "/G", "GND"),
     ];

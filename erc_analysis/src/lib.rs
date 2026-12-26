@@ -13,7 +13,6 @@
 //! - [`i2c`]: the I2C bus recogniser: buses, pull-ups, ties, translators, segments.
 //! - [`interface`]: interface pins and nets by name: USB data, MDIO, CAN lines, SD and eMMC pins, DDR ZQ, reset
 //!   and CKE, MIPI and multi-gigabit lanes.
-//! - [`internal_pull`]: permanent internal pulls of known parts (STM32 NRST, USB2514B PRTPWR and OCS_N).
 //! - [`pin_name`]: the debug, bus and control functions a pin name states (`PA13/JTMS-SWDIO`, `USART1_TX`).
 //! - [`pins`]: what each pin of a fitted part is for, how it drives, its supply and its levels.
 //! - [`power_tree`]: converters with their enables, rail voltages with what set them, the parts each rail feeds.
@@ -55,7 +54,6 @@ pub mod i2c;
 pub mod i2c_address;
 pub mod i2c_capacitance;
 pub mod interface;
-pub mod internal_pull;
 pub mod names;
 pub mod outline;
 pub mod package;

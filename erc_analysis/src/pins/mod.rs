@@ -18,7 +18,7 @@ mod tests;
 mod words;
 
 pub use channels::TransistorPins;
-pub use circuit_pulls::{CircuitPull, circuit_pulls};
+pub use circuit_pulls::{CircuitPull, circuit_pulls, pulled_to};
 
 use crate::class::PartClasses;
 use crate::power::Power;

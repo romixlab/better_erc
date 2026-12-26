@@ -364,6 +364,10 @@ pub const FILES: &[(&str, &str)] = &[
         include_str!("../../parts/psemi/pe4259.toml"),
     ),
     (
+        "raspberrypi/cm4.toml",
+        include_str!("../../parts/raspberrypi/cm4.toml"),
+    ),
+    (
         "raspberrypi/rp2040.toml",
         include_str!("../../parts/raspberrypi/rp2040.toml"),
     ),

@@ -89,7 +89,10 @@ fn switched<'c>(cx: &'c Ctx, relay: PartId) -> Vec<Switched<'c>> {
         let is_open = |net: NetId| net_pins(cx.board(), net).count() < 2;
         let mut diodes = ways.into_iter();
         let astray = diodes.find(|(edge, inner)| {
-            inner.kind == Kind::Diode && edge.a == net && by.contains(&edge.part) && !is_open(edge.b)
+            inner.kind == Kind::Diode
+                && edge.a == net
+                && by.contains(&edge.part)
+                && !is_open(edge.b)
         });
         let unsure = by.iter().find_map(|part| stopped_at(cx, *part, net).next());
         out.push(Switched {
@@ -115,7 +118,9 @@ fn bare_coil(cx: &Ctx, relay: PartId, on: Switched) -> Finding {
         // Said although the part may have more that is not followed: the diode is there, and does not help
         let far = &b.net(edge.b).name;
         let chip = &b.part(edge.part).designator;
-        more = format!(" (the diode inside {chip} goes to {far}, which is not the supply of the coil)");
+        more = format!(
+            " (the diode inside {chip} goes to {far}, which is not the supply of the coil)"
+        );
         f = f.related_nets([edge.b]).fact(
             format!("way from {} to {far}", b.pin_name(edge.pins.0)),
             inner.words(&|pin| b.pin_name(pin)),
@@ -355,6 +360,9 @@ doc = "D p. 2"
             panic!("one finding: {found:?}");
         };
         assert_eq!(*severity, Severity::Warning, "{message}");
-        assert!(message.contains("whether U1 takes the kick inside is not known"), "{message}");
+        assert!(
+            message.contains("whether U1 takes the kick inside is not known"),
+            "{message}"
+        );
     }
 }

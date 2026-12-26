@@ -140,7 +140,7 @@ impl Placing<'_> {
                 }
             });
             if let (Body::Scripted(before), Body::Scripted(after)) = (&own.body, &copy.body) {
-                let answers = self.answers(own.id, before, after);
+                let answers = self.answers((&part.circuit, own.id), before, after);
                 self.scripts.insert(copy.id, answers);
             }
             out.push(copy);
@@ -232,14 +232,17 @@ impl Placing<'_> {
     /// What the script of a nested part answers. It ran with the values in the circuit, not with those from around it.
     fn answers(
         &self,
-        own: ObjectId,
+        (circuit, own): (&str, ObjectId),
         before: &Scripted,
         after: &Scripted,
     ) -> Result<ScriptTable, String> {
         if before.values != after.values {
             return Err("its script is not run with the values that it gets here".to_owned());
         }
-        self.circuit.script(own).cloned().map_err(str::to_owned)
+        self.circuit
+            .nested_script(circuit, own)
+            .cloned()
+            .map_err(str::to_owned)
     }
 
     fn stop(&mut self, object: &Object, why: String) {

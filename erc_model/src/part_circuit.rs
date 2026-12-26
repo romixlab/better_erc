@@ -16,6 +16,8 @@ pub struct PartCircuit {
     flat: Circuit,
     nested: BTreeMap<String, Circuit>,
     scripts: BTreeMap<ObjectId, Result<ScriptTable, String>>,
+    /// Those of the nested circuits, by the name of the circuit and the id in it
+    nested_scripts: BTreeMap<(String, ObjectId), Result<ScriptTable, String>>,
 }
 
 /// The state of a pin that a script is asked about
@@ -72,6 +74,7 @@ impl PartCircuit {
             drawn,
             nested,
             scripts: BTreeMap::new(),
+            nested_scripts: BTreeMap::new(),
         })
     }
 
@@ -101,6 +104,20 @@ impl PartCircuit {
             _ => None,
         });
         self.scripts = scripted.collect();
+        self.nested_scripts = BTreeMap::new();
+        for (name, circuit) in &self.nested {
+            // One whose repeats cannot be written out is not followed, so nobody asks for its scripts
+            let Ok(circuit) = circuit.unrolled() else {
+                continue;
+            };
+            for object in &circuit.objects {
+                if let Body::Scripted(scripted) = &object.body {
+                    let answers = run(scripted);
+                    self.nested_scripts
+                        .insert((name.clone(), object.id), answers);
+                }
+            }
+        }
         self
     }
 
@@ -111,6 +128,19 @@ impl PartCircuit {
     /// Why there is no table.
     pub fn script(&self, object: ObjectId) -> Result<&ScriptTable, &str> {
         match self.scripts.get(&object) {
+            Some(Ok(table)) => Ok(table),
+            Some(Err(why)) => Err(why),
+            None => Err("its script is not run"),
+        }
+    }
+
+    /// The same for a `scripted` part in the nested circuit `name`. Two nested circuits can give one id to two objects.
+    ///
+    /// # Errors
+    ///
+    /// Why there is no table.
+    pub fn nested_script(&self, name: &str, object: ObjectId) -> Result<&ScriptTable, &str> {
+        match self.nested_scripts.get(&(name.to_owned(), object)) {
             Some(Ok(table)) => Ok(table),
             Some(Err(why)) => Err(why),
             None => Err("its script is not run"),

@@ -10,7 +10,6 @@ use crate::usb::usb_vbus_ports::device_port;
 use crate::usb::vbus_nets;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
-use erc_analysis::power_states::Control;
 use erc_model::{NetId, PartId};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -71,7 +70,7 @@ fn switched(cx: &Ctx, regulator: PartId) -> bool {
     cx.power_states()
         .feeds
         .iter()
-        .any(|feed| feed.part == regulator && matches!(feed.control.value, Control::Driven { .. }))
+        .any(|feed| feed.part == regulator && !feed.drivers().is_empty())
 }
 
 impl Check for Bkf11 {

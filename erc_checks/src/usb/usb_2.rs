@@ -267,7 +267,10 @@ fn finding(
         let each: Vec<String> = each
             .map(|w| format!("{} {}", b.part(w.part).designator, w.does))
             .collect();
-        format!("over a protector that does not stop it ({})", and_list(&each))
+        format!(
+            "over a protector that does not stop it ({})",
+            and_list(&each)
+        )
     };
     let mut f = cx
         .finding(&META)
@@ -407,11 +410,7 @@ doc = "D p. 4"
                 "J1",
                 "Connector:USB_C_Receptacle_USB2.0_16P",
                 "USB_C_Receptacle",
-                &[
-                    ("GND", P, "GND"),
-                    ("VBUS", P, "+20V"),
-                    ("CC1", IO, "/PORT"),
-                ],
+                &[("GND", P, "GND"), ("VBUS", P, "+20V"), ("CC1", IO, "/PORT")],
             ),
             (
                 "U1",
@@ -453,7 +452,10 @@ doc = "D p. 4"
             panic!("one finding: {high:?}");
         };
         assert_eq!(names, "USB-2:part J1|part U2|pin J1.3");
-        assert!(message.contains("U1 may stay closed up to 23 V"), "{message}");
+        assert!(
+            message.contains("U1 may stay closed up to 23 V"),
+            "{message}"
+        );
     }
 
     #[test]
@@ -467,6 +469,9 @@ doc = "D p. 4"
             panic!("one finding: {found:?}");
         };
         assert_eq!(names, "USB-2:part J1|part U2|pin J1.3");
-        assert!(message.contains("U1 passes it on through a diode"), "{message}");
+        assert!(
+            message.contains("U1 passes it on through a diode"),
+            "{message}"
+        );
     }
 }

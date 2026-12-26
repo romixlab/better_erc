@@ -53,9 +53,7 @@ pub(crate) fn stopped_at<'c>(
 ) -> impl Iterator<Item = &'c Stopped> {
     let b = cx.board();
     let stopped = cx.conduction().inner.stopped.iter();
-    stopped.filter(move |s| {
-        s.part == part && s.pins.iter().any(|pin| b.pin(*pin).net == Some(net))
-    })
+    stopped.filter(move |s| s.part == part && s.pins.iter().any(|pin| b.pin(*pin).net == Some(net)))
 }
 
 /// A switch between a line and another net that opens by itself above a voltage

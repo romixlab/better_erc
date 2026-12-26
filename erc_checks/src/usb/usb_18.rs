@@ -422,11 +422,7 @@ mod tests {
                 "J1",
                 "Connector:USB_C_Receptacle_USB2.0_16P",
                 "USB_C_Receptacle",
-                &[
-                    ("GND", P, "GND"),
-                    ("VBUS", P, vbus),
-                    ("CC1", IO, "/C_CC1"),
-                ],
+                &[("GND", P, "GND"), ("VBUS", P, vbus), ("CC1", IO, "/C_CC1")],
             ),
             (
                 "U1",
@@ -451,12 +447,7 @@ mod tests {
                     ("GND", "power_in", "GND"),
                 ],
             ),
-            (
-                "C1",
-                "Device:C",
-                "10u",
-                &[("1", P, "+5V"), ("2", P, "GND")],
-            ),
+            ("C1", "Device:C", "10u", &[("1", P, "+5V"), ("2", P, "GND")]),
         ]);
         let report = crate::run_with(&[&super::Usb18], &design, &crate::RunOptions::default());
         let found = report.unwrap().findings;

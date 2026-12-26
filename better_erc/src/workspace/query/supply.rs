@@ -197,16 +197,19 @@ impl On<'_> {
     ) -> Why {
         let mut switches = Vec::new();
         for feed in self.feeds().iter().filter(|f| behind.contains(&f.to)) {
-            if let Control::Driven { driver, .. } = &feed.control.value {
+            feed.each_control(&mut |enable, control| {
+                let Control::Driven { driver, .. } = &control.value else {
+                    return;
+                };
                 let switched = Switched {
                     part: feed.part,
-                    enable: feed.enable,
+                    enable,
                     driver: *driver,
                 };
                 if !switches.contains(&switched) {
                     switches.push(switched);
                 }
-            }
+            });
         }
         let items = causes.iter().map(|cause| match cause {
             Cause::SwitchedOff(pin) => self.pin(*pin),
@@ -241,7 +244,7 @@ impl On<'_> {
                     let why = format!("{part} has no bias supply: {} is off", rail.name);
                     return Some((why, vec![rail]));
                 }
-                match &feed.control.value {
+                match self.circuit.analyses.power_states.held_by(feed, state) {
                     Control::Never => {
                         let item = feed
                             .enable

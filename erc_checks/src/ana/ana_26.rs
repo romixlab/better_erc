@@ -364,7 +364,8 @@ impl Check for Ana26 {
                 if let Some(steer) = up.as_ref().filter(|steer| steer.volts < hi) {
                     nets = vec![steer.supply];
                 }
-                let supply_text = format!("{} ({})", span_text(lowest, highest), net_names(cx, &nets));
+                let supply_text =
+                    format!("{} ({})", span_text(lowest, highest), net_names(cx, &nets));
                 for s in seen(cx, net) {
                     let over = (!tolerant || up.is_some()) && s.hi > highest + margin;
                     let under = s.lo < lowest - margin;
@@ -406,7 +407,8 @@ impl Check for Ana26 {
                             span_text(s.lo, s.hi),
                         ));
                     let ways = [(&up, over), (&down, under)].into_iter();
-                    for steer in ways.filter_map(|(steer, is_on)| steer.as_ref().filter(|_| is_on)) {
+                    for steer in ways.filter_map(|(steer, is_on)| steer.as_ref().filter(|_| is_on))
+                    {
                         f = f.fact(
                             format!("way to {}", b.net(steer.supply).name),
                             steer.inner.words(&|pin| b.pin_name(pin)),
@@ -508,7 +510,9 @@ doc = "D p. 2"
 "#
         .to_owned();
         for to in diodes {
-            own += &format!("[[part.circuit.diode]]\nfrom = \"I0\"\nto = \"{to}\"\ndoc = \"D p. 3\"\n");
+            own += &format!(
+                "[[part.circuit.diode]]\nfrom = \"I0\"\nto = \"{to}\"\ndoc = \"D p. 3\"\n"
+            );
         }
         let design = crate::testing::netlist(&[
             (
@@ -553,13 +557,19 @@ doc = "D p. 2"
         let [found] = &found[..] else {
             panic!("one finding: {found:?}");
         };
-        assert!(found.starts_with("ANA-26:net +12V|part U1|pin U1.1: "), "{found}");
+        assert!(
+            found.starts_with("ANA-26:net +12V|part U1|pin U1.1: "),
+            "{found}"
+        );
         // The diode to VIO conducts at 3.3 V
         let found = own_switch("+3V3", &["VCC", "VIO"]);
         let [found] = &found[..] else {
             panic!("one finding: {found:?}");
         };
-        assert!(found.starts_with("ANA-26:net +3V3|part U1|pin U1.1: "), "{found}");
+        assert!(
+            found.starts_with("ANA-26:net +3V3|part U1|pin U1.1: "),
+            "{found}"
+        );
         assert!(found.contains("(+1V8)"), "{found}");
     }
 

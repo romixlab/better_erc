@@ -203,7 +203,11 @@ fn finding(cx: &Ctx, connector: PartId, lines: &[Bare]) -> Finding {
         for protector in turned.filter(|p| p.faces_away()) {
             f = f.related_parts([protector.part]).fact(
                 format!("side that {} protects", b.part(protector.part).designator),
-                format!("{}, not {}", b.net(protector.far).name, b.net(line.net).name),
+                format!(
+                    "{}, not {}",
+                    b.net(protector.far).name,
+                    b.net(line.net).name
+                ),
                 protector.inner.source(),
             );
         }

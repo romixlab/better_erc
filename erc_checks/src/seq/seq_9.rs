@@ -288,7 +288,13 @@ fn switched_off(cx: &Ctx, feed: &Feed) -> PowerState {
     let causes = drivers.map(Cause::SwitchedOff).collect();
     let name = "switched off".to_owned();
     let states = cx.power_states();
-    states.state(name, causes, &BTreeMap::new(), cx.power_tree())
+    states.state(
+        name,
+        causes,
+        &BTreeMap::new(),
+        cx.power_tree(),
+        crate::conn::circuit_protect::graph(cx),
+    )
 }
 
 /// What the part data says a switch or regulator does to its output while it is off

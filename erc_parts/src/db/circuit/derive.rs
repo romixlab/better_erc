@@ -211,6 +211,31 @@ impl<'c> Facts<'c> {
         }
     }
 
+    /// Whether a resistor from `node` to ground with this condition is there while the part is off: a pin of it has the
+    /// level that opens the switch at the same node. Without such a switch a low pin is taken for an enable.
+    fn discharges(&self, on: &Condition, node: &Ref) -> bool {
+        let id = node.id();
+        let objects = self.circuit.flat().objects.iter();
+        let closes: Vec<&Condition> = objects
+            .filter_map(|object| match &object.body {
+                Body::Switch(s) if id.is_some() && (s.a.id() == id || s.b.id() == id) => {
+                    s.on.as_ref()
+                }
+                _ => None,
+            })
+            .filter(|c| !c.low.is_empty() || !c.high.is_empty())
+            .collect();
+        if closes.is_empty() {
+            return !on.low.is_empty();
+        }
+        let shares = |one: &[Ref], other: &[Ref]| {
+            let mut one = one.iter().filter_map(Ref::id);
+            one.any(|pin| other.iter().any(|r| r.id() == Some(pin)))
+        };
+        let mut closes = closes.into_iter();
+        closes.any(|c| shares(&c.high, &on.low) || shares(&c.low, &on.high))
+    }
+
     /// A resistor from the pins at `pin` to a supply or to ground
     fn resistor(&mut self, object: &'c Object, resistor: &Resistor, pin: &Ref, other: &Ref) {
         let (up, down) = (self.is_supply(other), self.is_ground(other));
@@ -230,7 +255,7 @@ impl<'c> Facts<'c> {
                         .extend(pins.iter().map(|p| (*p, object.doc.as_str())));
                 }
             }
-        } else if down && !on.low.is_empty() {
+        } else if down && self.discharges(on, pin) {
             self.discharge.extend(ohms.filter(|_| !pins.is_empty()));
         } else if on.joined.is_empty() {
             let side = if up { PullSide::Up } else { PullSide::Down };
