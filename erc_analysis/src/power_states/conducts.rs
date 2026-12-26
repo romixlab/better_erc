@@ -2,7 +2,7 @@
 
 use super::{Control, Level, PowerState, PowerStates, evaluate::Setting, pin_label};
 use crate::conduction::inner::When;
-use crate::conduction::{Conduction, Element, Limits, Mode};
+use crate::conduction::{Conduction, Edge, Element};
 use crate::power::Power;
 use erc_model::{Board, NetId, PinId};
 use serde::{Deserialize, Serialize};
@@ -77,7 +77,7 @@ impl Conducts {
 }
 
 /// What a query about edges reads beside the states
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub struct Graph<'a> {
     pub board: &'a Board,
     pub power: &'a Power,
@@ -113,7 +113,7 @@ impl PowerStates {
     }
 
     /// A transistor or mechanical switch that a feed knows: its control in the state
-    fn switched(&self, edge: &crate::conduction::Edge, state: &PowerState) -> Conducts {
+    fn switched(&self, edge: &Edge, state: &PowerState) -> Conducts {
         let ends = [(edge.a, edge.b), (edge.b, edge.a)];
         let mut feeds = self.feeds.iter().filter(|f| f.part == edge.part);
         // One that takes its supply along the body diode has it whatever its gate does
@@ -188,35 +188,73 @@ fn not_known(rule: &str) -> Conducts {
     Conducts::NotKnown(Unsure::Rule(rule.to_owned()))
 }
 
-/// Whether pins are joined outside their part: on one net, or over links without a resistance
-fn joined(graph: Graph, pins: &[PinId]) -> Conducts {
-    let nets: BTreeSet<Option<NetId>> = pins.iter().map(|p| graph.board.pin(*p).net).collect();
-    let mut nets = nets.into_iter();
-    let Some(Some(first)) = nets.next() else {
+/// The least resistance to a rail or a ground that is a pull, and no way that joins the two
+const PULL_OHMS_MIN: f64 = 1e3;
+
+/// How an edge joins its ends
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Link {
+    Sure,
+    /// It has a resistance, or conducts at times only
+    Unsure,
+    No,
+}
+
+fn link(graph: Graph, edge: &Edge) -> Link {
+    // What holds a line at a supply or protects it does not make the two one net
+    let to_power = graph.power.is_power_net(edge.a) != graph.power.is_power_net(edge.b);
+    match edge.element {
+        Element::Short | Element::Resistor(Some(0.0)) => Link::Sure,
+        Element::Resistor(Some(ohms)) if to_power && ohms >= PULL_OHMS_MIN => Link::No,
+        Element::Resistor(_) | Element::Inductor | Element::Ferrite | Element::Fuse => Link::Unsure,
+        Element::Diode
+        | Element::Zener
+        | Element::BodyDiode
+        | Element::Transistor { .. }
+        | Element::Switch
+        | Element::PassGate
+            if !to_power =>
+        {
+            Link::Unsure
+        }
+        _ => Link::No,
+    }
+}
+
+/// Whether pins are joined outside their part: on one net, or over links without a resistance. A pull to a supply joins
+/// nothing. Over any other resistance, a diode or a switch it is not known.
+pub(super) fn joined(graph: Graph, pins: &[PinId]) -> Conducts {
+    let nets: Option<BTreeSet<NetId>> = pins.iter().map(|p| graph.board.pin(*p).net).collect();
+    // A pin on no net is joined to nothing
+    let Some(nets) = nets else {
         return Conducts::No;
     };
-    let limits = Limits {
-        stop_at_power: false,
-        ..Limits::default()
+    let (Some(first), Some(pin)) = (nets.first(), pins.first()) else {
+        return Conducts::No;
     };
-    let reached = graph.conduction.reach(graph.power, first, Mode::Dc, limits);
-    Conducts::all(nets.map(|net| {
-        let path = reached.iter().find(|path| Some(path.end) == net);
-        match path {
-            None => Conducts::No,
-            Some(path) => {
-                let is_link = path.edges.iter().all(|i| {
-                    matches!(
-                        graph.conduction.edges[*i].element,
-                        Element::Short | Element::Resistor(Some(0.0))
-                    )
-                });
-                if is_link {
-                    Conducts::Yes
-                } else {
-                    Conducts::NotKnown(Unsure::Joined(pins.to_vec()))
+    let own = graph.board.pin(*pin).part;
+    let has_all = |weakest: Link| {
+        let mut seen = BTreeSet::from([*first]);
+        let mut open = vec![*first];
+        while let Some(net) = open.pop() {
+            if nets.is_subset(&seen) {
+                break;
+            }
+            for edge in graph.conduction.edges_at(net) {
+                let found = link(graph, edge);
+                let is_way = found == Link::Sure || found == weakest;
+                if edge.part != own && is_way && seen.insert(edge.far(net)) {
+                    open.push(edge.far(net));
                 }
             }
         }
-    }))
+        nets.is_subset(&seen)
+    };
+    if has_all(Link::Sure) {
+        Conducts::Yes
+    } else if has_all(Link::Unsure) {
+        Conducts::NotKnown(Unsure::Joined(pins.to_vec()))
+    } else {
+        Conducts::No
+    }
 }

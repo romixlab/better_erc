@@ -2,14 +2,14 @@
 
 use super::{
     ALL_ON, Bias, Cause, Control, Feed, Level, OFF, PowerSource, PowerState, PowerStates,
-    SwitchedSupply,
+    SwitchedSupply, Term,
 };
 use crate::power::Power;
 use erc_model::{Board, NetId, PartId, PinId, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// How often the rails are worked out again when a feed is on while a rail is off
-const ROUNDS_MAX: usize = 8;
+pub(super) const ROUNDS_MAX: usize = 8;
 
 pub(super) type Levels = BTreeMap<NetId, Level>;
 
@@ -58,7 +58,7 @@ fn passes(control: &Control, levels: &Levels, before: &Levels) -> Level {
 }
 
 /// A level with the unknown taken as on
-fn known(level: Level) -> Level {
+pub(super) fn known(level: Level) -> Level {
     match level {
         Level::Unknown => Level::On,
         level => level,
@@ -133,21 +133,26 @@ impl PowerStates {
         let mut waiting: BTreeMap<NetId, Vec<&Feed>> = BTreeMap::new();
         for feed in &self.feeds {
             waiting.entry(feed.from).or_default().push(feed);
-            let control = match &feed.control.value {
-                Control::Driven { idle, .. } => idle.as_deref(),
-                control => Some(control),
-            };
-            if let Some(Control::Rails {
-                rails,
-                inverted: false,
-            }) = control
-            {
-                for rail in rails.iter().filter(|r| **r != feed.from) {
-                    waiting.entry(*rail).or_default().push(feed);
+            feed.each_control(&mut |_, control| {
+                let control = match &control.value {
+                    Control::Driven { idle, .. } => idle.as_deref(),
+                    control => Some(control),
+                };
+                if let Some(Control::Rails {
+                    rails,
+                    inverted: false,
+                }) = control
+                {
+                    for rail in rails.iter().filter(|r| **r != feed.from) {
+                        waiting.entry(*rail).or_default().push(feed);
+                    }
                 }
-            }
+            });
             for rail in feed.bias.iter().flat_map(|b| &b.rails) {
                 waiting.entry(*rail).or_default().push(feed);
+            }
+            for rail in feed.terms.iter().flat_map(Term::supplies) {
+                waiting.entry(rail).or_default().push(feed);
             }
         }
         let powered = levels.iter().filter(|(_, level)| **level > Level::Off);
@@ -177,8 +182,13 @@ impl PowerStates {
         before: &Levels,
         setting: Setting,
     ) -> Level {
-        let control = &feed.control.value;
-        let control = self.decides(control, Some(feed.part), levels, before, setting);
+        let control = match &feed.terms {
+            Some(terms) => self.term(terms, feed.part, (levels, before), setting),
+            None => {
+                let control = &feed.control.value;
+                self.decides(control, Some(feed.part), levels, before, setting)
+            }
+        };
         let bias = feed.bias.as_ref().map_or(Level::On, |b| b.level(levels));
         control.min(if setting.guess { known(bias) } else { bias })
     }
@@ -276,7 +286,7 @@ impl PowerStates {
         beyond.retain(|s| s.levels != rest.levels);
 
         let unclear = this.feeds.iter();
-        let unclear = unclear.filter(|f| f.control.value == Control::Unknown);
+        let unclear = unclear.filter(|f| f.is_unclear());
         let unclear: BTreeSet<PartId> = unclear.map(|f| f.part).collect();
         let mut possible = vec![supposed.clone()];
         possible.extend(
@@ -360,10 +370,7 @@ impl PowerStates {
     fn keep_apart(&self, switched: &mut [SwitchedSupply]) {
         let feeds = |group: &SwitchedSupply, rail: NetId| {
             let mut into = self.feeds.iter().filter(|f| f.to == rail);
-            into.any(|f| {
-                let is_driver = |c: &Control| matches!(c, Control::Driven { driver, .. } if *driver == group.driver);
-                group.rails.contains(&f.from) || is_driver(&f.control.value)
-            })
+            into.any(|f| group.rails.contains(&f.from) || f.is_switched_by(group.driver))
         };
         let groups = switched.to_vec();
         for group in switched.iter_mut() {
@@ -397,20 +404,20 @@ impl PowerStates {
         out
     }
 
-    /// The feeds a pin switches
+    /// The feeds that a pin switches by itself
     pub fn driven(&self, pin: PinId) -> impl Iterator<Item = &Feed> {
-        self.feeds.iter().filter(
-            move |f| matches!(f.control.value, Control::Driven { driver, .. } if driver == pin),
-        )
+        self.feeds.iter().filter(move |f| f.is_switched_by(pin))
     }
 
     /// The level each driver has with everything on: the one that switches on the first feed it drives
     fn usual_levels(&self) -> BTreeMap<PinId, bool> {
         let mut out = BTreeMap::new();
         for feed in &self.feeds {
-            if let Control::Driven { driver, high, .. } = &feed.control.value {
-                out.entry(*driver).or_insert(*high);
-            }
+            feed.each_control(&mut |_, control| {
+                if let Control::Driven { driver, high, .. } = &control.value {
+                    out.entry(*driver).or_insert(*high);
+                }
+            });
         }
         out
     }

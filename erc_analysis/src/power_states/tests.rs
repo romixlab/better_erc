@@ -154,7 +154,20 @@ impl Bench {
                 key: format!("states.{name}"),
             },
         };
-        self.states.give(vec![state], &self.tree);
+        let graph = Graph {
+            board: &self.board,
+            power: &self.power,
+            conduction: &self.conduction,
+        };
+        self.states.give(vec![state], &self.tree, graph);
+    }
+
+    fn graph(&self) -> Graph<'_> {
+        Graph {
+            board: &self.board,
+            power: &self.power,
+            conduction: &self.conduction,
+        }
     }
 
     fn volts(&self, volts: &[(&str, f64)]) -> BTreeMap<NetId, Span> {
@@ -187,9 +200,13 @@ impl Bench {
     /// The level of a net with these causes together
     fn with(&self, causes: &[Cause], net: &str) -> Option<Level> {
         let causes = causes.iter().copied().collect();
-        let state = self
-            .states
-            .state("t".to_owned(), causes, &BTreeMap::new(), &self.tree);
+        let state = self.states.state(
+            "t".to_owned(),
+            causes,
+            &BTreeMap::new(),
+            &self.tree,
+            self.graph(),
+        );
         state.level(self.net(net))
     }
 
@@ -198,7 +215,7 @@ impl Bench {
         let causes = BTreeSet::from([self.off(rail)]);
         let volts = BTreeMap::new();
         self.states
-            .state("t".to_owned(), causes, &volts, &self.tree)
+            .state("t".to_owned(), causes, &volts, &self.tree, self.graph())
     }
 
     /// The rails of each switch

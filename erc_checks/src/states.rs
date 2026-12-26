@@ -6,7 +6,7 @@
 
 pub use erc_analysis::power_states::{ALL_ON, OFF};
 
-use erc_analysis::power_states::{Cause, PowerState, PowerStates, SwitchedSupply};
+use erc_analysis::power_states::{Cause, Graph, PowerState, PowerStates, SwitchedSupply};
 use erc_analysis::power_tree::{PowerTree, Span};
 use erc_model::system::{self, JOIN, primary_name};
 use erc_model::{Board, Design, NetId, PartId};
@@ -209,6 +209,7 @@ pub struct Switchboard<'a> {
     states: &'a PowerStates,
     tree: &'a PowerTree,
     board: &'a Board,
+    graph: Graph<'a>,
     linked: &'a LinkedBoards<'a>,
     sources: BTreeMap<&'a str, PartId>,
     supplies: BTreeMap<String, &'a SwitchedSupply>,
@@ -217,13 +218,14 @@ pub struct Switchboard<'a> {
 }
 
 impl<'a> Switchboard<'a> {
-    /// The switches that the analysis of `board` knows; the board may be several linked ones joined into one
+    /// The switches that the analysis of the graph's board knows; it may be several linked boards joined into one
     pub fn new(
         states: &'a PowerStates,
         tree: &'a PowerTree,
-        board: &'a Board,
+        graph: Graph<'a>,
         linked: &'a LinkedBoards<'a>,
     ) -> Self {
+        let board = graph.board;
         let first_rail = |s: &SwitchedSupply| {
             let rail = s.rails.first();
             rail.map(|net| primary_name(&board.net(*net).name))
@@ -255,6 +257,7 @@ impl<'a> Switchboard<'a> {
             states,
             tree,
             board,
+            graph,
             linked,
             sources: sources
                 .map(|s| (board.part(s.part).designator.as_str(), s.part))
@@ -386,7 +389,9 @@ impl<'a> Switchboard<'a> {
         set: &SwitchSet,
         volts: &BTreeMap<NetId, Span>,
     ) -> PowerState {
-        self.states.state(name, self.causes(set), volts, self.tree)
+        let causes = self.causes(set);
+        self.states
+            .state(name, causes, volts, self.tree, self.graph)
     }
 
     /// What a named state says of a net that its own switches contradict

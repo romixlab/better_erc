@@ -1,7 +1,7 @@
 //! The sources and feeds of a board: what may bring each net up, and which way power goes through the parts that
 //! could pass it either way.
 
-use super::circuits::{self, Lines};
+use super::circuits::{self, Decided, Lines, Terms};
 use super::{Bias, Control, Feed, PowerSource, PowerStates, Sources};
 use crate::conduction::Element;
 use crate::feed::{MAX_FEED_OHMS, SourceKind, negative_terminal};
@@ -22,6 +22,8 @@ pub(super) struct Passage {
     pub bias: Option<Bias>,
     pub control: Fact<Control>,
     pub way: Way,
+    /// The whole condition, where `control` and `bias` do not say it
+    pub terms: Option<Terms>,
 }
 
 /// Which way a passage goes when both its ends have power without it
@@ -41,10 +43,23 @@ impl Passage {
     /// The feed that takes power on from one end
     fn feed(&self, from: NetId) -> Feed {
         let to = if from == self.a { self.b } else { self.a };
-        let mut control = self.control.clone();
+        let mut bias = circuits::from_end(self.bias.clone(), from);
+        let Decided {
+            enable,
+            mut control,
+            mut terms,
+        } = match &self.terms {
+            Some(terms) => terms.decided(Some(from)),
+            None => Decided {
+                enable: self.enable,
+                control: self.control.clone(),
+                terms: None,
+            },
+        };
         match self.way {
-            // Along its body diode a transistor always conducts
+            // Along its body diode a transistor always conducts, whatever supply the part has
             Way::Body(anode) if anode == from => {
+                (bias, terms) = (None, None);
                 control = Fact::new(
                     Control::Always,
                     Provenance::Derived {
@@ -64,9 +79,10 @@ impl Passage {
             part: self.part,
             from,
             to,
-            enable: self.enable,
-            bias: circuits::from_end(self.bias.clone(), from),
+            enable,
+            bias,
             control,
+            terms,
         }
     }
 
@@ -116,10 +132,13 @@ pub(super) fn build(src: Sources) -> PowerStates {
     let rails = src.power.rails.keys().copied();
     unclear.extend(rails.filter(|net| !live.contains(net)));
     for feed in &mut feeds {
-        feed.bias = feed.bias.take().and_then(|b| b.followed(&live));
+        feed.follow(&live);
     }
     let lines = src.lines();
     let supplies = src.driver_supplies(&feeds, &lines, &live);
+    let voltages = src.tree.voltages.keys();
+    let rails = voltages.filter_map(|net| Some((*net, src.tree.voltage(*net)?.value.0)));
+    let rails = rails.collect();
 
     PowerStates {
         sources,
@@ -128,13 +147,14 @@ pub(super) fn build(src: Sources) -> PowerStates {
         supplies,
         open,
         lines,
+        rails,
         ..PowerStates::default()
     }
 }
 
 impl Bias {
     /// The bias rails power is known to reach: no state can tell that another one is off
-    fn followed(mut self, live: &BTreeSet<NetId>) -> Option<Bias> {
+    pub(super) fn followed(mut self, live: &BTreeSet<NetId>) -> Option<Bias> {
         self.rails.retain(|net| live.contains(net));
         (!self.rails.is_empty()).then_some(self)
     }
@@ -313,6 +333,7 @@ impl Sources<'_> {
                 enable: c.enable,
                 bias: self.bias(c),
                 control: follows_itself(control.clone(), from),
+                terms: None,
             }));
         }
         for (part, nets) in charged {
@@ -329,6 +350,7 @@ impl Sources<'_> {
                             rule: "a charger joins its battery and system rail".to_owned(),
                         },
                     ),
+                    terms: None,
                 }));
             }
         }
@@ -374,6 +396,7 @@ impl Sources<'_> {
                     enable: None,
                     bias: None,
                     control: control.clone(),
+                    terms: None,
                 }));
             }
         }
@@ -407,6 +430,7 @@ impl Sources<'_> {
                 bias: None,
                 control,
                 way,
+                terms: None,
             };
             let link = |from, to| Feed {
                 part: edge.part,
@@ -415,6 +439,7 @@ impl Sources<'_> {
                 enable: None,
                 bias: None,
                 control: Self::always("no switch on the way"),
+                terms: None,
             };
             match edge.element {
                 Element::Resistor(Some(ohms)) if ohms > MAX_FEED_OHMS => {}
@@ -491,6 +516,7 @@ impl Sources<'_> {
                 bias: self.bias(c),
                 control: follows_itself(control.clone(), from),
                 way: Way::Pins,
+                terms: None,
             }));
         }
         out
@@ -542,6 +568,7 @@ impl Sources<'_> {
                     enable: c.enable,
                     bias: self.bias(c),
                     control: follows_itself(control.clone(), from),
+                    terms: None,
                 }));
             }
         }

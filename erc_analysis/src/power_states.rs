@@ -35,6 +35,7 @@ use crate::feed::{Feeds, SourceKind};
 use crate::pins::Pins;
 use crate::power::Power;
 use crate::power_tree::{PowerTree, Span};
+pub use circuits::Term;
 use erc_model::system::primary_name;
 use erc_model::{Board, Fact, NetId, PartId, PinId, Provenance, View};
 use evaluate::Setting;
@@ -113,6 +114,11 @@ pub struct Feed {
     pub enable: Option<PinId>,
     pub bias: Option<Bias>,
     pub control: Fact<Control>,
+    /// The whole condition where one control does not say it, such as two enable pins: it decides then, and not
+    /// [`Feed::control`]. That is the one of its controls that is least certain to let power pass, or
+    /// [`Control::Unknown`] where no single one stands for the rest.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub terms: Option<Term>,
 }
 
 /// What sets a state apart from [`ALL_ON`]
@@ -302,6 +308,8 @@ pub struct PowerStates {
     supplies: BTreeMap<PinId, BTreeSet<NetId>>,
     /// What sets the pins that the conditions of circuits name, by pin and level
     lines: circuits::Lines,
+    /// The voltages of the rails with everything on
+    rails: BTreeMap<NetId, Span>,
 }
 
 /// The analyses the states are read from
@@ -451,8 +459,7 @@ impl PowerStates {
             .iter()
             .enumerate()
             .filter(|(i, feed)| {
-                matches!(&feed.control.value, Control::Driven { driver, .. }
-                    if drivers.contains(driver) && behind.contains(i))
+                drivers.iter().any(|driver| feed.is_switched_by(*driver)) && behind.contains(i)
             })
             .map(|(_, feed)| feed)
             .collect()
@@ -482,17 +489,20 @@ impl PowerStates {
     pub fn rests_on(&self, feed: &Feed) -> BTreeSet<NetId> {
         let mut nets = BTreeSet::from([feed.from]);
         nets.extend(feed.bias.iter().flat_map(|b| &b.rails));
-        let mut control = Some(&feed.control.value);
-        while let Some(now) = control.take() {
-            match now {
-                Control::Rails { rails, .. } => nets.extend(rails),
-                Control::Driven { driver, idle, .. } => {
-                    nets.extend(self.supplies.get(driver).into_iter().flatten());
-                    control = idle.as_deref();
+        nets.extend(feed.terms.iter().flat_map(Term::supplies));
+        feed.each_control(&mut |_, control| {
+            let mut control = Some(&control.value);
+            while let Some(now) = control.take() {
+                match now {
+                    Control::Rails { rails, .. } => nets.extend(rails),
+                    Control::Driven { driver, idle, .. } => {
+                        nets.extend(self.supplies.get(driver).into_iter().flatten());
+                        control = idle.as_deref();
+                    }
+                    Control::Always | Control::Never | Control::Unknown => {}
                 }
-                Control::Always | Control::Never | Control::Unknown => {}
             }
-        }
+        });
         nets
     }
 
@@ -548,22 +558,30 @@ impl PowerStates {
                 continue;
             }
             estimate |= feed.control.source.is_estimate();
-            let Control::Driven { driver, .. } = &feed.control.value else {
-                continue;
-            };
-            let cause = Cause::SwitchedOff(*driver);
-            if !resting && !causes.contains(&cause) {
-                continue;
-            }
-            named.insert(cause);
-            let switched = Switched {
-                part: feed.part,
-                enable: feed.enable,
-                driver: *driver,
-            };
-            if !switches.contains(&switched) {
-                switches.push(switched);
-            }
+            feed.each_control(&mut |enable, control| {
+                let Control::Driven { driver, .. } = &control.value else {
+                    return;
+                };
+                // Of several pins only those that hold it off are a reason
+                let is_reason = || {
+                    let part = Some(feed.part);
+                    self.decides(&control.value, part, &levels, &levels, setting) == Level::Off
+                };
+                let cause = Cause::SwitchedOff(*driver);
+                if (!resting && !causes.contains(&cause)) || (feed.terms.is_some() && !is_reason())
+                {
+                    return;
+                }
+                named.insert(cause);
+                let switched = Switched {
+                    part: feed.part,
+                    enable,
+                    driver: *driver,
+                };
+                if !switches.contains(&switched) {
+                    switches.push(switched);
+                }
+            });
         }
         // What both rails rest on is no doubt about the one being on without the other
         estimate |= self
