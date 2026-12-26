@@ -55,7 +55,8 @@ pub fn circuit_pulls<'c>(
                 // Between two supplies it passes power, and pulls nothing
                 Kind::Contact => has_resistor(inner) && !power.is_power_net(net),
                 Kind::Diode => has_resistor(inner) && flows_to(edge, net, side),
-                Kind::Clamp => false,
+                // A clamp conducts only above its voltage, and through a gate no current flows
+                _ => false,
             };
             is_pull.then_some(CircuitPull {
                 edge: *i,
