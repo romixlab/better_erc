@@ -1,5 +1,6 @@
 //! Op-amp stages (RPT-10)
 
+use crate::sense_amplifier;
 use erc_calc::test_support::{Bench, Built, Pin, close, figure, numbers, reason};
 use erc_calc::{Cell, Entry, Item, Value};
 use std::f64::consts::TAU;
@@ -598,4 +599,13 @@ fn the_ends_of_a_gain_bandwidth_product_may_be_far_apart() {
     // One figure says nothing of the other
     let why = reason(&figure(&entry, "Output offset").value).to_owned();
     assert!(why.contains("`offset_voltage`"), "{why}");
+}
+
+#[test]
+fn the_output_of_another_amplifier_is_a_source_whatever_is_inside_it() {
+    let bench = sense_amplifier(inverting(), "U2", ["/N", "/IN"]);
+    let entry = bench.resistor("R3", "1k", ["/N", "/P"]).build();
+    let entry = entry.entry("opamp", &[]);
+    assert_eq!(word(&entry, "Mode"), "inverting amplifier");
+    close(found(&entry, "Gain"), [-10.0; 3]);
 }

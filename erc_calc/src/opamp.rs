@@ -619,6 +619,7 @@ fn is_joint(edge: &Edge) -> bool {
 fn link_kind(cx: &Circuit, edge: &Edge) -> Option<Kind> {
     match edge.element {
         Element::Resistor(_) if is_joint(edge) || cx.classes.get(edge.part).is_thermistor() => None,
+        Element::Resistor(_) if cx.is_inside_chip(edge) => None,
         Element::Resistor(_) => Some(Kind::Resistor),
         Element::Capacitor(_) => Some(Kind::Capacitor),
         _ => None,
@@ -1098,7 +1099,7 @@ impl Builder<'_> {
         let cx = self.cx;
         let mut driven: BTreeSet<NetId> = out.iter().copied().collect();
         for net in out {
-            let far = cx.conduction.edges_at(*net).map(|e| e.far(*net));
+            let far = cx.links_at(*net).map(|e| e.far(*net));
             driven
                 .extend(far.filter(|n| !cx.power.is_power_net(*n) && !self.nodes.contains_key(n)));
         }

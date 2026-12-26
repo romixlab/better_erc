@@ -892,7 +892,7 @@ impl<'a> Search<'a> {
         while let Some(here) = inner.get(next).copied() {
             next += 1;
             let joined = self.joined(here);
-            for edge in joined.iter().flat_map(|n| self.cx.conduction.edges_at(*n)) {
+            for edge in joined.iter().flat_map(|n| self.cx.links_at(*n)) {
                 let Some(element) = element(edge) else {
                     continue;
                 };
@@ -1098,7 +1098,7 @@ impl<'a> Search<'a> {
         if joined.iter().any(is_unfit) || !(is_rail || pins.iter().any(is_supply)) {
             return None;
         }
-        let edges = joined.iter().flat_map(|n| cx.conduction.edges_at(*n));
+        let edges = joined.iter().flat_map(|n| cx.links_at(*n));
         let edges: Vec<(&Edge, Element, NetId)> = edges
             .filter_map(|e| Some((e, element(e)?, self.far(e, output))))
             .collect();
@@ -1217,7 +1217,7 @@ impl<'a> Search<'a> {
         let mut ground = None;
         let mut capacitors = Vec::new();
         let joined = self.joined(net);
-        for edge in joined.iter().flat_map(|n| self.cx.conduction.edges_at(*n)) {
+        for edge in joined.iter().flat_map(|n| self.cx.links_at(*n)) {
             let far = self.far(edge, net);
             match element(edge) {
                 Some(Element::Capacitor) if self.cx.power.is_ground(far) => {
