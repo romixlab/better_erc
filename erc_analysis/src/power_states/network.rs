@@ -1,6 +1,7 @@
 //! The sources and feeds of a board: what may bring each net up, and which way power goes through the parts that
 //! could pass it either way.
 
+use super::circuits::{self, Lines};
 use super::{Bias, Control, Feed, PowerSource, PowerStates, Sources};
 use crate::conduction::Element;
 use crate::feed::{MAX_FEED_OHMS, SourceKind, negative_terminal};
@@ -13,23 +14,25 @@ use erc_model::{Fact, NetId, NetKind, PartClass, PartId, PinId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A part that passes power between two nets either way: a load switch, a transistor, a selected channel
-struct Passage {
-    part: PartId,
-    a: NetId,
-    b: NetId,
-    enable: Option<PinId>,
-    bias: Option<Bias>,
-    control: Fact<Control>,
-    way: Way,
+pub(super) struct Passage {
+    pub part: PartId,
+    pub a: NetId,
+    pub b: NetId,
+    pub enable: Option<PinId>,
+    pub bias: Option<Bias>,
+    pub control: Fact<Control>,
+    pub way: Way,
 }
 
 /// Which way a passage goes when both its ends have power without it
 #[derive(Clone, Copy)]
-enum Way {
+pub(super) enum Way {
     /// From `a` to `b` by the part's pins
     Pins,
     /// A MOSFET with its body diode from this net to the other
     Body(NetId),
+    /// Either way, whichever end has power: a switch that blocks both ways while it is off
+    Both,
     /// Nothing says
     Open,
 }
@@ -54,6 +57,7 @@ impl Passage {
                     rule: "power goes in at the pin named as the output".to_owned(),
                 };
             }
+            Way::Both | Way::Body(_) => control = circuits::control_from(control, from),
             _ => {}
         }
         Feed {
@@ -61,22 +65,23 @@ impl Passage {
             from,
             to,
             enable: self.enable,
-            bias: self.bias.clone(),
+            bias: circuits::from_end(self.bias.clone(), from),
             control,
         }
     }
 
     /// The feed with power at both ends without this part: a switch works against its body diode, and only an ideal
     /// diode or an ORing stage works along it
-    fn between_live_nets(&self) -> Option<Feed> {
+    fn between_live_nets(&self) -> Vec<Feed> {
         match self.way {
-            Way::Pins => Some(self.feed(self.a)),
+            Way::Pins => vec![self.feed(self.a)],
             Way::Body(anode) => {
                 let cathode = if anode == self.a { self.b } else { self.a };
                 let switched = matches!(self.control.value, Control::Driven { .. });
-                Some(self.feed(if switched { cathode } else { anode }))
+                vec![self.feed(if switched { cathode } else { anode })]
             }
-            Way::Open => None,
+            Way::Both => vec![self.feed(self.a), self.feed(self.b)],
+            Way::Open => Vec::new(),
         }
     }
 }
@@ -113,7 +118,8 @@ pub(super) fn build(src: Sources) -> PowerStates {
     for feed in &mut feeds {
         feed.bias = feed.bias.take().and_then(|b| b.followed(&live));
     }
-    let supplies = src.driver_supplies(&feeds, &live);
+    let lines = src.lines();
+    let supplies = src.driver_supplies(&feeds, &lines, &live);
 
     PowerStates {
         sources,
@@ -121,6 +127,7 @@ pub(super) fn build(src: Sources) -> PowerStates {
         unclear,
         supplies,
         open,
+        lines,
         ..PowerStates::default()
     }
 }
@@ -165,7 +172,7 @@ fn direct(feeds: &[Feed], passages: &[Passage], start: &BTreeSet<NetId>) -> Vec<
             .partition(|p| live.contains(&p.a) != live.contains(&p.b));
         if ready.is_empty() {
             let both = rest.iter().filter(|p| live.contains(&p.a));
-            out.extend(both.filter_map(|p| p.between_live_nets()));
+            out.extend(both.flat_map(|p| p.between_live_nets()));
             return out;
         }
         out.extend(
@@ -196,7 +203,7 @@ fn power_input(class: PartClass) -> bool {
 
 impl Sources<'_> {
     /// A net that can carry a supply: connected, no ground, no switching node
-    fn carries(self, net: NetId) -> bool {
+    pub(super) fn carries(self, net: NetId) -> bool {
         !self.power.is_ground(net)
             && self.view.board.net(net).kind != NetKind::Unconnected
             && !self.power.switching_nodes.contains(&net)
@@ -259,6 +266,7 @@ impl Sources<'_> {
     fn driver_supplies(
         self,
         feeds: &[Feed],
+        lines: &Lines,
         live: &BTreeSet<NetId>,
     ) -> BTreeMap<PinId, BTreeSet<NetId>> {
         let b = self.view.board;
@@ -268,7 +276,8 @@ impl Sources<'_> {
                 of_part.entry(b.pin(*pin).part).or_default().insert(*net);
             }
         }
-        let drivers = feeds.iter().filter_map(|f| match &f.control.value {
+        let controls = feeds.iter().map(|f| &f.control).chain(lines.values());
+        let drivers = controls.filter_map(|control| match &control.value {
             Control::Driven { driver, others, .. } => Some(others.iter().chain([driver])),
             _ => None,
         });
@@ -374,8 +383,16 @@ impl Sources<'_> {
     /// The links and diodes as feeds, and what can pass power either way
     fn channels(self) -> (Vec<Feed>, Vec<Passage>) {
         let mut links = Vec::new();
-        let mut passages: Vec<Passage> = self.load_switches();
-        for edge in &self.conduction.edges {
+        // A circuit says more of a switch than the pin names of the power tree
+        let mut passages: Vec<Passage> = self.circuits();
+        let by_circuit: BTreeSet<PartId> = passages.iter().map(|p| p.part).collect();
+        let by_name = self.load_switches().into_iter();
+        passages.extend(by_name.filter(|p| !by_circuit.contains(&p.part)));
+        for (i, edge) in self.conduction.edges.iter().enumerate() {
+            let is_switched = !matches!(edge.element, Element::Resistor(_));
+            if is_switched && self.conduction.inner.edges.contains_key(&i) {
+                continue;
+            }
             if !self.carries(edge.a) || !self.carries(edge.b) {
                 continue;
             }
@@ -683,7 +700,7 @@ impl Sources<'_> {
 }
 
 /// An enable tied to the rail its own part runs from switches nothing
-fn follows_itself(control: Fact<Control>, from: NetId) -> Fact<Control> {
+pub(super) fn follows_itself(control: Fact<Control>, from: NetId) -> Fact<Control> {
     let itself = matches!(&control.value, Control::Rails { rails, inverted: false }
         if rails.len() == 1 && rails.contains(&from));
     if itself {

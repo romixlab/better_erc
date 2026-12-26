@@ -160,7 +160,7 @@ fn edges_of(board: &Board, graph: &Conduction, designator: &str) -> Vec<String> 
             .filter(|e| e.part == part)
             .copied()
             .collect(),
-        at: BTreeMap::new(),
+        ..Conduction::default()
     };
     edges(board, &own)
 }

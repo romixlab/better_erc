@@ -1,12 +1,14 @@
 //! `USB-20` STM32 UCPD dead-battery pins wired against the port role
 
 use super::{PortRole, cc_contact, cc_path, connected, port_role, vbus_nets};
+use crate::conn::circuit_protect::dead_battery_rd;
 use crate::meta::*;
 use crate::mux::pin_names;
 use crate::text::pin_list;
 use crate::{Ctx, Finding};
 use erc_analysis::access::series_neighbours;
 use erc_analysis::graph::net_pins;
+use erc_analysis::power_states::Conducts;
 use erc_analysis::pull::pulls;
 use erc_model::{NetId, PartId, PinId};
 use std::collections::{BTreeMap, BTreeSet};
@@ -19,7 +21,15 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Values, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Values,
+        Need::Rails,
+        Need::Conduction,
+        Need::PowerStates,
+        Need::PartDb,
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -149,6 +159,10 @@ fn shows_rd(cx: &Ctx, path: &BTreeSet<NetId>) -> bool {
         .map(|pin| b.pin(pin))
         .filter(|pin| cx.fitted(pin.part))
         .any(|pin| {
+            // A part whose circuit is known shows Rd where that joins the line to ground without a supply
+            if let Some(rd) = pin.net.and_then(|net| dead_battery_rd(cx, pin.part, net)) {
+                return rd == Conducts::Yes;
+            }
             cx.part_data().get(pin.part).is_some_and(|entry| {
                 entry.data.pins.iter().any(|data| {
                     data.dead_battery_rd == Some(true) && data.names.contains(&pin.name)
@@ -336,5 +350,69 @@ mod tests {
                 "USB-20:part U5|pin U5.5"
             ]
         );
+    }
+
+    /// A sink behind a TPD6S300A, whose RPD_G1 is on `rpd`, with DBCC1 of the microcontroller strapped low
+    fn behind_a_protector(rpd: &str) -> Vec<String> {
+        const P: &str = "passive";
+        let design = crate::testing::netlist(&[
+            (
+                "J1",
+                "Connector:USB_C_Receptacle_USB2.0_16P",
+                "USB_C_Receptacle",
+                &[
+                    ("GND", P, "GND"),
+                    ("VBUS", P, "+5V"),
+                    ("CC1", "bidirectional", "/C_CC1"),
+                    ("CC2", "bidirectional", "/C_CC2"),
+                ],
+            ),
+            (
+                "U1",
+                "Regulator_Linear:LDO",
+                "LDO 3.3V",
+                &[
+                    ("VIN", "power_in", "+5V"),
+                    ("GND", "power_in", "GND"),
+                    ("VOUT", "power_out", "+3V3"),
+                ],
+            ),
+            (
+                "U2",
+                "Power_Protection:TPD6S300A",
+                "TPD6S300A",
+                &[
+                    ("C_CC1", "bidirectional", "/C_CC1"),
+                    ("CC1", "bidirectional", "/CC1"),
+                    ("RPD_G1", P, rpd),
+                    ("VPWR", "power_in", "+3V3"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+            (
+                "U3",
+                "MCU:MCU_UCPD",
+                "STM32G0B1",
+                &[
+                    ("VDD", "power_in", "+3V3"),
+                    ("VSS", "power_in", "GND"),
+                    ("PA8-DB/UCPD1_CC1", "bidirectional", "/CC1"),
+                    ("PA9-DBC/UCPD1_DBCC1", "bidirectional", "GND"),
+                ],
+            ),
+        ]);
+        let report = crate::run_with(&[&super::Usb20], &design, &crate::RunOptions::default());
+        let found = report.unwrap().findings;
+        found
+            .iter()
+            .map(|f| f.fingerprint_names().to_owned())
+            .collect()
+    }
+
+    #[test]
+    fn a_protector_shows_rd_only_as_its_circuit_joins_it() {
+        // Its Rd is there without a supply while RPD_G1 is joined to the line
+        assert_eq!(behind_a_protector("/C_CC1"), Vec::<String>::new());
+        assert_eq!(behind_a_protector("GND"), ["USB-20:part U3|pin U3.4"]);
     }
 }

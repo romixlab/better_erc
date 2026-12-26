@@ -72,7 +72,9 @@ impl Network {
                     | Element::Switch
                     | Element::Transistor { .. }
                     | Element::BodyDiode
-                    | Element::Clamp => continue,
+                    | Element::Clamp
+                    // What a chip does at the pin is asked below
+                    | Element::Inner => continue,
                     Element::Resistor(None)
                     | Element::Diode
                     | Element::Zener

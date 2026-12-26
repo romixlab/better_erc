@@ -76,7 +76,7 @@ impl Sources<'_> {
         }
     }
 
-    fn line_high(self, pin: PinId, high: bool) -> Fact<Control> {
+    pub(super) fn line_high(self, pin: PinId, high: bool) -> Fact<Control> {
         match self.view.board.pin(pin).net {
             Some(net) => self.level(net, high, pin, &mut BTreeSet::new()),
             None => self.unknown(format!("{} is not connected", self.label(pin))),
@@ -275,7 +275,8 @@ impl Sources<'_> {
             | Element::Clamp
             | Element::BodyDiode
             | Element::Capacitor(_)
-            | Element::Coupled => {}
+            | Element::Coupled
+            | Element::Inner => {}
         }
     }
 

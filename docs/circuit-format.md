@@ -38,7 +38,7 @@ A library holds circuits, and a circuit holds objects. Every object has an id, m
 | `laplace_source` | A source that filters its input; the transfer function is an expression over the complex frequency `s` |
 | `op_amp`, `comparator`, `gate`, `latch` | Building blocks with an ideal function |
 | `part` | A part or another circuit of the library, used as a whole |
-| `scripted` | A part that a Rhai script describes; the script is stored as text and nothing runs it |
+| `scripted` | A part that a Rhai script describes; the script is stored as text; [The inside of a chip](part-circuits.md#what-is-not-known) says what a checker makes of it |
 | `repeat` | Objects that exist once for each channel but are written once |
 | `rest` | A statement about when two nodes are joined, for a checker that does not reduce the circuit |
 | `wire`, `junction`, `no_connect`, `label` | The drawn connections, each with the node it belongs to |

@@ -1032,6 +1032,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "circuit_draw"
+version = "0.29.0"
+dependencies = [
+ "circuit_model",
+ "erc_model",
+ "paint_list",
+]
+
+[[package]]
 name = "circuit_kicad"
 version = "0.29.0"
 dependencies = [
@@ -1049,6 +1058,14 @@ version = "0.29.0"
 dependencies = [
  "exact_units",
  "toml_edit 0.25.17+spec-1.1.0",
+]
+
+[[package]]
+name = "circuit_script"
+version = "0.29.0"
+dependencies = [
+ "circuit_model",
+ "erc_model",
 ]
 
 [[package]]
@@ -2058,6 +2075,7 @@ dependencies = [
 name = "erc_analysis"
 version = "0.29.0"
 dependencies = [
+ "circuit_model",
  "erc_kicad",
  "erc_model",
  "erc_parts",
@@ -2104,6 +2122,8 @@ name = "erc_checks"
 version = "0.29.0"
 dependencies = [
  "anstyle",
+ "circuit_model",
+ "circuit_tape",
  "draw_check",
  "erc_analysis",
  "erc_import",
@@ -2185,6 +2205,7 @@ dependencies = [
 name = "erc_model"
 version = "0.29.0"
 dependencies = [
+ "circuit_model",
  "draw_check",
  "serde",
  "sha2 0.10.9",
@@ -2195,6 +2216,8 @@ name = "erc_parts"
 version = "0.29.0"
 dependencies = [
  "anyhow",
+ "circuit_model",
+ "circuit_script",
  "erc_fake_mx3",
  "erc_kicad",
  "erc_model",

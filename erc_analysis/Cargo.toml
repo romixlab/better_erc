@@ -9,6 +9,7 @@ license.workspace = true
 include.workspace = true
 
 [dependencies]
+circuit_model = { path = "../circuit_model" }
 erc_model = { path = "../erc_model" }
 erc_parts = { path = "../erc_parts" }
 serde = { version = "1.0", features = ["derive"] }

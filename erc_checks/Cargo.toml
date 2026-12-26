@@ -15,6 +15,8 @@ default = ["import"]
 import = ["dep:erc_import", "dep:erc_kicad", "dep:erc_step", "erc_model/fs"]
 
 [dependencies]
+circuit_model = { path = "../circuit_model" }
+circuit_tape = { path = "../circuit_tape" }
 erc_import = { path = "../erc_import", optional = true }
 erc_kicad = { path = "../erc_kicad", optional = true }
 erc_step = { path = "../erc_step", optional = true }

@@ -1,0 +1,14 @@
+[package]
+name = "circuit_script"
+description = "The scripts of circuits: what a Rhai script says of a part's pins, as a table worked out once under limits"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+include.workspace = true
+publish = false
+
+[dependencies]
+circuit_model = { path = "../circuit_model" }
+erc_model = { path = "../erc_model" }

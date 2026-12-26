@@ -382,9 +382,12 @@ pub(super) fn passes(circuit: &Circuit, edge: &Edge) -> Option<bool> {
         // A level shifter has its gate on a rail; a transistor that a signal turns on is a switch
         Element::Transistor { control } => control.is_some_and(|gate| analyses.power.is_rail(gate)),
         Element::Capacitor(_) | Element::Coupled => return Some(true),
-        Element::Diode | Element::Zener | Element::Clamp | Element::BodyDiode | Element::Switch => {
-            false
-        }
+        Element::Diode
+        | Element::Zener
+        | Element::Clamp
+        | Element::BodyDiode
+        | Element::Switch
+        | Element::Inner => false,
     };
     same.then_some(false)
 }

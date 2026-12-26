@@ -1,0 +1,15 @@
+[package]
+name = "circuit_draw"
+description = "The circuit inside a chip as a picture: its elements placed between the pins, for a display list"
+authors.workspace = true
+edition.workspace = true
+version.workspace = true
+rust-version = "1.96" # paint_list
+license.workspace = true
+include.workspace = true
+publish = false
+
+[dependencies]
+circuit_model = { path = "../circuit_model" }
+erc_model = { path = "../erc_model" }
+paint_list = { path = "../paint_list" }

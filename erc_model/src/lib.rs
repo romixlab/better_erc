@@ -29,6 +29,7 @@ pub mod internals;
 pub mod layout;
 pub mod markup;
 pub mod netcmp;
+pub mod part_circuit;
 pub mod part_data;
 pub mod passive;
 pub mod paste;

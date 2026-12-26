@@ -328,5 +328,6 @@ fn element(element: Element) -> &'static str {
         Element::Buffered => "buffer",
         Element::Isolated => "isolator",
         Element::Coupled => "transformer",
+        Element::Inner => "circuit of the part",
     }
 }

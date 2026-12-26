@@ -5,7 +5,7 @@ use crate::panels::inspector::source::Source;
 use better_erc::model::Subject;
 use better_erc::parts::mpn::mpn_entries;
 use better_erc::workspace::ItemRef;
-use better_erc::workspace::query::PartFacts;
+use better_erc::workspace::query::{CircuitFacts, NoCircuit, PartFacts};
 use std::collections::BTreeMap;
 
 /// What the parts query does not tell of a part
@@ -18,6 +18,8 @@ pub(crate) struct PartMore {
     pub volts: BTreeMap<ItemRef, Statement>,
     /// `None` for a part whose board is taken off in the state shown
     pub facts: Option<PartFacts>,
+    /// The inside of a chip, or why it is not known; `None` for any other part
+    pub circuit: Option<Result<CircuitFacts, NoCircuit>>,
 }
 
 #[derive(Debug)]
@@ -66,6 +68,7 @@ impl Place<'_> {
             fields: fields.collect(),
             volts: volts.collect(),
             facts: None,
+            circuit: None,
         })
     }
 }

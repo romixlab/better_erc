@@ -234,6 +234,18 @@ fn what(on: &Selection, item: &ItemRef) -> What {
         Subject::Part(..) => on.part(item).map(|detail| {
             let mut more = place.and_then(|p| p.part_more(subject)).unwrap_or_default();
             more.facts = on.part_facts(item);
+            more.circuit = on.circuit_facts(item).filter(|known| {
+                // Of a passive nobody asks for one
+                let is_chip = || {
+                    let place = place?;
+                    let Subject::Part(board, own) = subject else {
+                        return None;
+                    };
+                    let id = place.circuit.part(board, own)?;
+                    Some(place.circuit.analyses.classes.get(id).is_ic())
+                };
+                known.is_ok() || is_chip() == Some(true)
+            });
             What::Part(Box::new(detail), Box::new(more))
         }),
         Subject::Pin(board, pin) => on.part(item).and_then(|detail| {
@@ -246,6 +258,7 @@ fn what(on: &Selection, item: &ItemRef) -> What {
                 part: detail.row.part,
                 volts,
                 facts: on.pin_facts(item),
+                circuit: on.circuit_facts(item),
             };
             Some(What::Pin(Box::new(own), Box::new(more)))
         }),

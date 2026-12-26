@@ -21,15 +21,13 @@ doc = "SCES640L table 5.1 p. 4, table 5.3 p. 5"
 names = ["A1", "A2"]
 supply = "VCCA"
 abs_max = { volts = 4.6 }
-pull = { side = "up", ohms = { typ = 10e3, doc = "SCES640L section 7.3.5 p. 17" }, doc = "SCES640L section 7.3.5 p. 17, off with OE low" }
-doc = "SCES640L table 5.1 p. 4, pull-up p. 17"
+doc = "SCES640L table 5.1 p. 4"
 
 [[part.pin]]
 names = ["B1", "B2"]
 supply = "VCCB"
 abs_max = { volts = 6.5 }
-pull = { side = "up", ohms = { typ = 10e3, doc = "SCES640L section 7.3.5 p. 17" }, doc = "SCES640L section 7.3.5 p. 17, off with OE low" }
-doc = "SCES640L table 5.1 p. 4, pull-up p. 17"
+doc = "SCES640L table 5.1 p. 4"
 
 [[part.pin]]
 names = ["OE"]
@@ -39,3 +37,23 @@ vih = { of_supply = 0.65 }
 vil = { of_supply = 0.35 }
 when_open = "forbidden"
 doc = "SCES640L table 5.3 p. 5"
+
+# Inside: a pass transistor for each channel, with a pull-up on both sides while OE is high
+[[part.circuit.repeat]]
+names = { A = ["A1", "A2"], B = ["B1", "B2"] }
+[[part.circuit.repeat.switch]]
+between = ["A", "B"]
+on = { high = ["OE"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+passes_up_to = "VCCA"
+doc = "SCES640L p. 16, off p. 17, Ioff p. 6"
+[[part.circuit.repeat.resistor]]
+between = ["A", "VCCA"]
+ohms = { typ = 10e3, doc = "SCES640L p. 17" }
+on = { high = ["OE"], powered = ["VCCA"] }
+doc = "SCES640L section 7.3.5 p. 17, off with OE low"
+[[part.circuit.repeat.resistor]]
+between = ["B", "VCCB"]
+ohms = { typ = 10e3, doc = "SCES640L p. 17" }
+on = { high = ["OE"], powered = ["VCCB"] }
+doc = "SCES640L section 7.3.5 p. 17, off with OE low"

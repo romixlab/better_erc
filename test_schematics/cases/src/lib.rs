@@ -4,6 +4,8 @@
 //! test (`tests/schematics.rs`) runs each case against its `.expect.toml`; the book shows each case on its check's
 //! page.
 
+pub mod compare;
+
 use erc_checks::{Report, RunError, RunOptions, run_imported};
 use erc_model::{DirFiles, ImportError, ImportOptions, Imported};
 use std::fmt;

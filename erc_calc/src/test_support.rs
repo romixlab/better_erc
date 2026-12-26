@@ -317,7 +317,8 @@ impl Bench {
             &pins,
             &data.entries,
         );
-        let conduction = Conduction::of(view, &classes, &values, &power, &pins);
+        let conduction =
+            Conduction::with_circuits(view, &classes, &values, &power, &pins, &data.entries);
         let states = PowerStates::of(view, &classes, &power, &feeds, &pins, &tree, &conduction);
         let roles = PassiveRoles::of(passive_role::Circuit {
             view,

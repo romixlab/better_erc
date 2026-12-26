@@ -91,6 +91,42 @@ pub fn linked(host: &str, linked: &str) -> erc_model::Design {
     }
 }
 
+/// A part of a [`netlist`]: designator, library id, value and pins (name, type, net)
+pub type Row<'a> = (&'a str, &'a str, &'a str, &'a [(&'a str, &'a str, &'a str)]);
+
+/// A design of one board with these parts, each with a library symbol of its own
+pub fn netlist(rows: &[Row]) -> erc_model::Design {
+    let (mut comps, mut libs) = (String::new(), String::new());
+    let mut nets: std::collections::BTreeMap<&str, String> = std::collections::BTreeMap::new();
+    for (designator, lib_id, value, pins) in rows {
+        let (lib, name) = lib_id.split_once(':').unwrap();
+        comps += &format!(
+            r#"(comp (ref "{designator}") (value "{value}")
+            (libsource (lib "{lib}") (part "{name}") (description ""))
+            (sheetpath (names "/") (tstamps "/")) (tstamps "{designator}"))"#
+        );
+        let mut own = String::new();
+        for (i, (pin, kind, net)) in pins.iter().enumerate() {
+            let n = i + 1;
+            own += &format!(r#"(pin (num "{n}") (name "{pin}") (type "{kind}"))"#);
+            *nets.entry(*net).or_default() +=
+                &format!(r#"(node (ref "{designator}") (pin "{n}") (pintype "{kind}"))"#);
+        }
+        libs +=
+            &format!(r#"(libpart (lib "{lib}") (part "{name}") (description "") (pins {own}))"#);
+    }
+    let nets: String = nets
+        .iter()
+        .enumerate()
+        .map(|(i, (name, nodes))| format!(r#"(net (code "{}") (name "{name}") {nodes})"#, i + 1))
+        .collect();
+    let text = format!(
+        r#"(export (version "E") (design (source "t.kicad_sch") (tool "Eeschema 8.0.9"))
+        (components {comps}) (libparts {libs}) (nets {nets}))"#
+    );
+    erc_model::Design::single(erc_kicad::netlist::read(&text, "t.net").unwrap().0)
+}
+
 /// The report of `check` alone on the test schematic `<schematic>.kicad_sch` with these options
 pub fn report_with(check: &'static dyn Check, schematic: &str, opts: &RunOptions) -> crate::Report {
     run_with(&[check], &design(schematic), opts).unwrap()

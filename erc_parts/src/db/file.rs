@@ -1,6 +1,7 @@
 //! The part files: their text read into entries. Each entry is read and checked on its own, so that one mistake
 //! costs one entry and is reported with its key.
 
+use super::circuit::Source;
 use super::pattern::Pattern;
 use super::pin_merge;
 use super::{Bound, FIGURES, PartFileError};
@@ -17,6 +18,7 @@ use serde::Deserialize;
 use std::collections::BTreeMap;
 #[cfg(test)]
 use std::collections::BTreeSet;
+use std::sync::Arc;
 use toml::Value;
 
 /// One `[[part]]` table
@@ -94,6 +96,9 @@ struct PartTable {
     variants: Vec<VariantTable>,
     #[serde(default)]
     pads: Option<PadNames>,
+    /// The inside of the part: the name of a file with it, or its text form, which [`Source`] reads
+    #[serde(default, rename = "circuit")]
+    _circuit: Option<serde::de::IgnoredAny>,
 }
 
 /// One `[[part.variant]]` table
@@ -106,6 +111,9 @@ struct VariantTable {
     figures: BTreeMap<String, Figure>,
     #[serde(default)]
     pads: Option<PadNames>,
+    /// Values of the circuit's parameters
+    #[serde(default)]
+    values: BTreeMap<String, Figure>,
 }
 
 /// Part numbers of an entry with figures or pads of their own
@@ -115,6 +123,8 @@ pub struct Variant {
     pub figures: BTreeMap<String, Figure>,
     /// The pads of its package, in place of the entry's
     pub pads: Option<PadNames>,
+    /// Values of the circuit's parameters, in place of the entry's
+    pub values: BTreeMap<String, Figure>,
 }
 
 /// An entry as its file gives it
@@ -168,6 +178,9 @@ impl Entry {
             if variant.pads.is_some() {
                 data.pads.clone_from(&variant.pads);
             }
+            if let Some(circuit) = data.circuit.as_ref().filter(|_| !variant.values.is_empty()) {
+                data.circuit = Some(Arc::new(circuit.with_values(&variant.values)));
+            }
         }
         data.errata.retain(|e| {
             let fits = |text: &String| Pattern::parse(text).is_ok_and(|p| p.matches(number));
@@ -177,8 +190,14 @@ impl Entry {
     }
 }
 
-/// Reads one file: its good entries, and an error for each entry or key that is not
-pub fn read(file: &str, text: &str, errors: &mut Vec<PartFileError>) -> Vec<Entry> {
+/// Reads one file: its good entries, and an error for each entry or key that is not. `named` gives the text of a circuit
+/// file by the name that an entry has for it.
+pub fn read<'t>(
+    file: &str,
+    text: &'t str,
+    named: &dyn Fn(&str) -> Option<&'t str>,
+    errors: &mut Vec<PartFileError>,
+) -> Vec<Entry> {
     let mut error = |key: &str, message: String| {
         errors.push(PartFileError {
             file: file.to_owned(),
@@ -219,11 +238,17 @@ pub fn read(file: &str, text: &str, errors: &mut Vec<PartFileError>) -> Vec<Entr
             "unknown key: a part file has `docs` and `part`".to_owned(),
         );
     }
+    let has_circuit = parts.iter().any(|part| part.get("circuit").is_some());
+    let circuits = has_circuit.then(|| Source::new(text, named));
     let mut out: Vec<Entry> = Vec::new();
     for (i, value) in parts.into_iter().enumerate() {
         let name = value.get("name").and_then(Value::as_str);
         let key = name.map_or_else(|| format!("part[{i}]"), |n| format!("part.{n}"));
         let pin_tables = pin_merge::tables(&value);
+        let circuit = value
+            .get("circuit")
+            .zip(circuits.as_ref())
+            .map(|(value, circuits)| circuits.of(i, value));
         let part: PartTable = match value.try_into() {
             Ok(part) => part,
             Err(e) => {
@@ -239,7 +264,10 @@ pub fn read(file: &str, text: &str, errors: &mut Vec<PartFileError>) -> Vec<Entr
             docs: &docs,
             found: Vec::new(),
         };
-        let entry = problems.entry(file, part, &pin_tables);
+        let mut entry = problems.entry(file, part, &pin_tables);
+        if let Some(circuit) = circuit {
+            problems.circuit(circuit, &mut entry);
+        }
         if problems.found.is_empty() {
             out.push(entry);
         }
@@ -256,13 +284,13 @@ fn one_line(e: &toml::de::Error) -> String {
 }
 
 /// What is wrong with an entry, by key
-struct Problems<'a> {
+pub(super) struct Problems<'a> {
     docs: &'a BTreeMap<String, String>,
     found: Vec<(String, String)>,
 }
 
 impl Problems<'_> {
-    fn add(&mut self, key: impl Into<String>, message: impl Into<String>) {
+    pub(super) fn add(&mut self, key: impl Into<String>, message: impl Into<String>) {
         self.found.push((key.into(), message.into()));
     }
 
@@ -387,13 +415,17 @@ impl Problems<'_> {
                 if let Some(pads) = &v.pads {
                     self.pad_names(&format!("{key}.pads"), pads);
                 }
-                if v.figures.is_empty() && v.pads.is_none() {
-                    self.add(key.as_str(), "neither `figures` nor `pads`");
+                for (name, value) in &v.values {
+                    self.figure(&format!("{key}.values.{name}"), value);
+                }
+                if v.figures.is_empty() && v.pads.is_none() && v.values.is_empty() {
+                    self.add(key.as_str(), "neither `figures` nor `pads` nor `values`");
                 }
                 Variant {
                     patterns: self.patterns(&format!("{key}.match"), &v.patterns),
                     figures: v.figures,
                     pads: v.pads,
+                    values: v.values,
                 }
             })
             .collect();
@@ -403,6 +435,7 @@ impl Problems<'_> {
             docs: self.docs.values().cloned().collect(),
             patterns,
             data: PartData {
+                circuit: None,
                 pads: part.pads,
                 class,
                 figures: part.figures,
@@ -499,7 +532,7 @@ impl Problems<'_> {
     }
 
     /// A value given, finite, in order, with its document
-    fn figure(&mut self, key: &str, figure: &Figure) {
+    pub(super) fn figure(&mut self, key: &str, figure: &Figure) {
         let given: Vec<f64> = [figure.min, figure.typ, figure.max]
             .into_iter()
             .flatten()
@@ -1013,7 +1046,7 @@ impl Problems<'_> {
     }
 
     /// `SLVSAG6D table 6.5 p. 6`: a document of the file's `[docs]`, then the place in it
-    fn doc(&mut self, key: &str, doc: &str) {
+    pub(super) fn doc(&mut self, key: &str, doc: &str) {
         let mut words = doc.split_whitespace();
         let key = format!("{key}.doc");
         match words.next() {
@@ -1050,6 +1083,11 @@ pub fn ties(entries: &[Entry]) -> BTreeSet<(&str, &str)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn read(file: &str, text: &str, errors: &mut Vec<PartFileError>) -> Vec<Entry> {
+        super::read(file, text, &|_| None, errors)
+    }
+
     use erc_model::part_data::{DetectSwitch, SenseLeg};
 
     const FILE: &str = r#"

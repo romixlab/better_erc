@@ -15,8 +15,10 @@ resolver = "3"
 
 members = [
     "berc",
+    "circuit_draw",
     "circuit_kicad",
     "circuit_model",
+    "circuit_script",
     "circuit_spice",
     "circuit_tape",
     "draw_check",

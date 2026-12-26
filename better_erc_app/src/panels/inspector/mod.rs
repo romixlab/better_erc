@@ -3,6 +3,7 @@
 
 mod board;
 mod calcs;
+mod circuit;
 mod drawn;
 mod harness;
 mod net;

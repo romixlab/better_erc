@@ -2,6 +2,7 @@
 //! HDMI wired as type A, floating shells, look-alike connectors with incompatible pinouts; shell pins by name
 //! ([`erc_analysis::connector`])
 
+pub(crate) mod circuit_protect;
 pub(crate) mod conn_1;
 mod conn_10;
 mod conn_11;

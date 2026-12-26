@@ -922,12 +922,13 @@ impl<'a> Ctx<'a> {
     /// Which nets conduct to which through which parts (NET-10)
     pub fn conduction(&self) -> &Conduction {
         self.conduction.get_or_init(|| {
-            Conduction::of(
+            Conduction::with_circuits(
                 self.view(),
                 self.classes(),
                 self.values(),
                 self.power(),
                 self.pins(),
+                &self.part_data().entries,
             )
         })
     }

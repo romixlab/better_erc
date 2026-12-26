@@ -11,6 +11,20 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Part files hold the circuit inside a chip: switches, resistors, diodes and clamps, each with its page (VIEW-15).
+- Checks and power states follow the ways inside a chip, each with its condition (NET-33, NET-34).
+- The inspector lists the ways inside a chip and whether each conducts in the state shown (VIEW-64).
+- The signal trace says which way inside a chip it takes and when it is closed (VIEW-65).
+- `berc circuit part` prints the circuit inside a part and lists the parts with one (TOOL-32).
+
+### Changed
+
+- BKF-4 finds the body diode of a load switch whose part file holds its circuit (BKF-4).
+- SEQ-10 takes far less time on boards with many switches (SEQ-10).
+- USB-20 asks the circuit of a port protector whether it shows Rd without a supply (USB-20).
+
 ## [0.29.0] - 2026-12-26
 
 ### Added

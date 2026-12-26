@@ -50,7 +50,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part D1, part D2, part U1
                             related: net /IN1, net /IN2, pin U1.4, pin U1.6
                             highest voltage the clamp surely stays off at = 5.2 V (MM5Z2V4T1D electrical characteristics p. 3) (partdb builtin:onsemi/mm5z.toml MM5ZxxxT1G)
-                            U1.4 absolute maximum = 4.6 V (SCES640L table 5.1 p. 4, pull-up p. 17) (partdb builtin:ti/txs0102.toml TXS0102)
+                            U1.4 absolute maximum = 4.6 V (SCES640L table 5.1 p. 4) (partdb builtin:ti/txs0102.toml TXS0102)
                             fix: a clamp with a lower voltage that is still above the signal, a resistor between the clamp and the pin, or an IC whose pins stand more
                             input in1:d74a17565f6cea8f
   warning    RATE-14 #fbj   D3 (SMF5.0A) on /IN3 clamps to 9.2 V, above the absolute maximum of 6.5 V at U2.2 (A): the pin is overloaded before the clamp takes the surge

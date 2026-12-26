@@ -346,7 +346,7 @@ berc usage
 
 ## A circuit from a netlist or a schematic
 
-<!-- berc:covers IMP-22 -->
+<!-- berc:covers IMP-22 TOOL-32 -->
 
 The text form names every device, its terminals and its values. `docs/circuit-format.md` describes it.
 
@@ -372,6 +372,27 @@ berc circuit show models/loadswitch.lib
 berc circuit convert loadswitch.kicad_sch loadswitch.circuit
 berc circuit show loadswitch.circuit --edit 0
 berc circuit show loadswitch.kicad_sch --no-drawing
+```
+
+<!-- berc:from-end -->
+
+<!-- berc:from command circuit part -->
+
+Print the circuit inside a part, as its built-in part file holds it.
+
+```sh
+berc circuit part [OPTIONS] [NAME]
+```
+
+- `[NAME]`: The part number or the name of the entry
+- `--list`: List the parts with a circuit
+
+Exit codes: 0 done, 2 no such part, or a part without a circuit.
+
+```sh
+berc circuit part AOZ1375DI
+berc circuit part TXS0102DCUR
+berc circuit part --list
 ```
 
 <!-- berc:from-end -->

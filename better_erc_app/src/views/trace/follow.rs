@@ -1,6 +1,7 @@
 //! The walk over the conduction graph (NET-10) of a circuit: breadth first from the start, one wire for each board's
 //! part of a net, so that a pair of mated connectors is a step like any other.
 
+use super::circuit;
 use super::names::{Mates, Names, mates, pin_named, stated};
 use super::query::{
     Contact, Direction, Effect, End, EndSupply, Rail, Side, Step, Through, Trace, TraceQuery,
@@ -208,14 +209,14 @@ impl<'a> Walk<'a> {
         }
     }
 
-    /// The channels at a wire. A MOSFET's body diode beside its channel is no way of its own.
+    /// The channels at a wire. The body diode of a MOSFET, or of a switch in a chip, is no way of its own beside it.
     fn edges(&self, at: usize) -> Vec<&'a Edge> {
         let (net, board) = self.places[at];
         let edges: Vec<&Edge> = self.circuit.analyses.conduction.edges_at(net).collect();
         let has_channel = |e: &Edge| {
             edges.iter().any(|o| {
                 o.part == e.part
-                    && matches!(o.element, Element::Transistor { .. })
+                    && matches!(o.element, Element::Transistor { .. } | Element::PassGate)
                     && o.far(net) == e.far(net)
             })
         };
@@ -258,7 +259,7 @@ impl<'a> Walk<'a> {
     fn is_way(&self, at: usize, edge: &Edge) -> bool {
         let net = self.places[at].0;
         !self.circuit.analyses.power.is_power_net(edge.far(net))
-            && edge.element != Element::Clamp
+            && !matches!(edge.element, Element::Clamp | Element::Inner)
             && !self.is_other_throw(at, edge)
             && !self.is_switched_pull(net, edge)
             && !self
@@ -340,6 +341,7 @@ impl<'a> Walk<'a> {
             class: self.names.class(edge.part),
             value: self.value_at(edge),
             effect: self.effect(edge, (near, board)),
+            inside: circuit::words(b, &self.circuit.analyses.conduction, edge),
             rails: rails.into_iter().map(|r| self.rail(r, board)).collect(),
         }
     }
@@ -369,7 +371,7 @@ impl<'a> Walk<'a> {
             Element::PassGate | Element::Buffered if is_translator => {
                 Effect::Level(levels.0, levels.1)
             }
-            Element::Switch | Element::PassGate => Effect::Switch,
+            Element::Switch | Element::PassGate | Element::Inner => Effect::Switch,
             Element::Buffered => Effect::Level(levels.0, levels.1),
             Element::Isolated => Effect::Isolates,
         }
@@ -708,6 +710,7 @@ fn hangs(element: Element, class: PartClass, is_ground: bool) -> &'static str {
         | Element::PassGate
         | Element::Buffered
         | Element::Isolated => "switch to",
+        Element::Inner => "joined inside the chip to",
     }
 }
 
