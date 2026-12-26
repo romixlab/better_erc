@@ -13,7 +13,7 @@ use better_erc::workspace::query::{
     BlockDiagram, BlockId, BlockKind, BlockOptions, HarnessKind, LeftoverReason, Level, Named,
 };
 use egui::Ui;
-use erc_diagram::{Shown, sheets};
+use erc_diagram::{Shown, count_minor, sheets};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use ve_theme::icons::ph;
@@ -55,6 +55,14 @@ impl GroupFilter for BlocksFilter {
             true => level_words(self.level).0.to_owned(),
             false => words.join(", "),
         }
+    }
+
+    /// The level, the open blocks and the folded sheets stay: they leave nothing out
+    fn cleared(&self) -> Option<Self> {
+        let mut all = self.clone();
+        all.shown.only = None;
+        all.shown.hidden.clear();
+        Some(all)
     }
 }
 
@@ -242,9 +250,7 @@ fn harness_kinds(ui: &mut Ui, diagrams: &[BlockDiagram], shown: &mut Shown) {
 
 /// The harnesses of little weight: drawn all the time, or with the selection
 fn minor_lines(ui: &mut Ui, diagrams: &[BlockDiagram], shown: &mut Shown) {
-    let harnesses = diagrams.iter().flat_map(|d| &d.harnesses);
-    let minor = harnesses.filter(|h| h.is_minor && shown.draws(h.kind));
-    let count = minor.count();
+    let count = count_minor(diagrams, shown);
     if count == 0 {
         return;
     }

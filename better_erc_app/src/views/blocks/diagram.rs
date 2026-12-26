@@ -67,6 +67,13 @@ impl Canvas {
         drawn.picture.meaning_of(mark)
     }
 
+    /// Drops the picture and what is marked of it, when there is nothing to draw
+    pub(super) fn forget(&mut self) {
+        self.drawn = None;
+        self.chosen = None;
+        self.clicked = None;
+    }
+
     /// Whether there is a picture to save
     pub(super) fn is_drawn(&self) -> bool {
         self.drawn.is_some()
@@ -254,22 +261,17 @@ impl Canvas {
             return;
         };
         let picture = &drawn.picture;
-        let line = on_line.map(Mark::Minor);
-        let mark = |item: &Option<Item>| {
-            let item = item.clone().map(Mark::Item);
-            line.clone().or(item)
-        };
         if let Some(at) = on_line {
             let canvas = response.response.clone();
             canvas.on_hover_text_at_pointer(&*picture.minor()[at].tooltip);
         }
-        if let Some(mark) = mark(&response.hovered) {
+        if let Some(mark) = mark_at(response.hovered.as_ref(), on_line) {
             out.push(Request::Hover(picture.items_of(&mark).to_vec()));
         }
         if response.clicked.is_none() && !response.response.clicked() {
             return;
         }
-        let Some(mark) = mark(&response.clicked) else {
+        let Some(mark) = mark_at(response.clicked.as_ref(), on_line) else {
             // Beside everything
             self.clicked = None;
             if !self.selection.1.is_empty() {
@@ -295,6 +297,16 @@ impl Canvas {
         } else {
             self.select(meaning, items, Own::Click, out);
         }
+    }
+}
+
+/// What the pointer or a key is at: a box or a line of the diagram, also one that a key pressed away from the pointer,
+/// else the line of little weight under the pointer, else the frame
+fn mark_at(item: Option<&Item>, on_line: Option<usize>) -> Option<Mark> {
+    let item = item.cloned().map(Mark::Item);
+    match item {
+        Some(Mark::Item(Item::Node(_) | Item::Edge(_))) => item,
+        _ => on_line.map(Mark::Minor).or(item),
     }
 }
 
@@ -352,4 +364,21 @@ fn bring(view: &mut DiagramView, area: Rect, target: Rect, least: f32) {
         center: target.center(),
         zoom: camera.zoom.max(least).min(fitting),
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_box_that_a_key_pressed_goes_before_the_line_under_the_pointer() {
+        let node = Item::Node(NodeId::from("a box"));
+        let frame = Item::Frame("a frame".into());
+        let of = |item: &Item, line| mark_at(Some(item), line);
+        assert_eq!(of(&node, Some(3)), Some(Mark::Item(node.clone())));
+        assert_eq!(of(&frame, Some(3)), Some(Mark::Minor(3)));
+        assert_eq!(of(&frame, None), Some(Mark::Item(frame.clone())));
+        assert_eq!(mark_at(None, Some(3)), Some(Mark::Minor(3)));
+        assert_eq!(mark_at(None, None), None);
+    }
 }

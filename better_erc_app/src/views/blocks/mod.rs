@@ -100,6 +100,7 @@ impl BlocksView {
         out: &mut Vec<Request>,
     ) {
         if diagrams.iter().all(|d| d.blocks.is_empty()) {
+            self.canvas.forget();
             let _nothing_to_click = EmptyState::new("No blocks")
                 .text("The boards in scope have no sheet, IC or connector. The panel lists the parts and why.")
                 .show(ui);

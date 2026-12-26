@@ -26,6 +26,7 @@ use better_erc::workspace::query::{BlockDiagram, BlockId, BlockKind, HarnessId, 
 use better_erc::workspace::{ItemRef, ProjectName};
 use egui::Color32;
 use serde::{Deserialize, Serialize};
+use sheets::Folds;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use ve_diagram::{Arrow, Diagram, Item, NodeId};
 use ve_theme::Tokens;
@@ -52,6 +53,23 @@ impl Shown {
     pub fn draws(&self, kind: HarnessKind) -> bool {
         !self.hidden.contains(&kind) && (kind != HarnessKind::Supply || self.supply_lines)
     }
+}
+
+/// How many lines of little weight there are, whether they are drawn or wait for a selection
+pub fn count_minor(diagrams: &[BlockDiagram], shown: &Shown) -> usize {
+    let mut sheets = sheets(diagrams, shown);
+    let mut count = 0;
+    for diagram in diagrams {
+        let (own, others) = sheets
+            .into_iter()
+            .partition(|s| s.project == &diagram.project);
+        sheets = others;
+        let folds = Folds::new(diagram, own);
+        let drawn = diagram.harnesses.iter().filter(|h| shown.draws(h.kind));
+        let lines = lines::lines(drawn, &folds);
+        count += lines.iter().filter(|l| l.is_minor()).count();
+    }
+    count
 }
 
 /// What an item of the picture stands for

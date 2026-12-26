@@ -23,7 +23,7 @@ impl Doors {
             closes: Err("Click an open block or one inside it first"),
         };
         match picked {
-            Some(Meaning::Sheet(_, sheet)) => of_sheet(sheet, diagrams, filter),
+            Some(Meaning::Sheet(_, sheet)) => of_sheet(sheet, diagrams, filter).unwrap_or(nothing),
             Some(Meaning::Block(project, id)) => {
                 let diagram = diagrams.iter().find(|d| d.project == *project);
                 let found = diagram.and_then(|d| Some((d, d.block(id)?)));
@@ -41,11 +41,11 @@ pub(super) fn folded(filter: &BlocksFilter, sheet: &ItemRef, is_folded: bool) ->
     wanted
 }
 
-fn of_sheet(sheet: &ItemRef, diagrams: &[BlockDiagram], filter: &BlocksFilter) -> Doors {
+/// `None` for a sheet that these diagrams do not draw
+fn of_sheet(sheet: &ItemRef, diagrams: &[BlockDiagram], filter: &BlocksFilter) -> Option<Doors> {
     let sheets = sheets(diagrams, &filter.shown);
-    let found = sheets.iter().find(|s| s.sheet.item == *sheet);
-    let is_folded = found.is_some_and(|s| s.is_folded);
-    let (opens, closes) = match is_folded {
+    let found = sheets.iter().find(|s| s.sheet.item == *sheet)?;
+    let (opens, closes) = match found.is_folded {
         true => (
             Ok(folded(filter, sheet, false)),
             Err("The sheet is one box"),
@@ -55,7 +55,7 @@ fn of_sheet(sheet: &ItemRef, diagrams: &[BlockDiagram], filter: &BlocksFilter) -
             Ok(folded(filter, sheet, true)),
         ),
     };
-    Doors { opens, closes }
+    Some(Doors { opens, closes })
 }
 
 fn of_block(

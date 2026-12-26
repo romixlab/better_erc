@@ -20,6 +20,12 @@ use serde::{Deserialize, Serialize};
 pub trait GroupFilter: Clone + PartialEq + Into<PageFilter> {
     /// The group's name, as the panel's row and the view's toolbar show it
     fn label(&self) -> String;
+
+    /// The filter without what leaves rows out, for one that says more of the page than that; `None`: nothing of it is
+    /// kept
+    fn cleared(&self) -> Option<Self> {
+        None
+    }
 }
 
 macro_rules! page_filters {

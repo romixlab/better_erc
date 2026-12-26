@@ -1,16 +1,16 @@
 //! The Blocks page at the functions level: sheets as frames and boxes, what stands out around a selection, the keys.
 
 use crate::support::{app, options, painted, schematic, settle};
-use better_erc::workspace::ItemRef;
 use better_erc::workspace::query::{Block, BlockDiagram, BlockOptions, HarnessKind, Level};
+use better_erc::workspace::{ItemRef, Scope};
 use better_erc_app::BetterErcApp;
 use better_erc_app::pages::Page;
 use better_erc_app::session::Request;
 use better_erc_app::views::{BlocksFilter, BlocksView};
 use egui::{Event, Key, Pos2, Theme, vec2};
-use egui_kittest::kittest::Queryable;
+use egui_kittest::kittest::{NodeT, Queryable};
 use egui_kittest::{Harness, SnapshotResults};
-use erc_diagram::{BlockPicture, Mark, Meaning, Shown, UNFOLDED_BLOCKS_MAX, sheets};
+use erc_diagram::{BlockPicture, Mark, Meaning, Shown, UNFOLDED_BLOCKS_MAX, count_minor, sheets};
 use std::collections::BTreeSet;
 use ve_app::Layout;
 use ve_diagram::Item;
@@ -440,4 +440,136 @@ fn the_panel_folds_every_sheet_and_shows_them_again() {
     h.get_by_label("Show all").click();
     settle(&mut h);
     assert_eq!(folded(&h), (0, 2));
+}
+
+#[test]
+fn an_open_block_with_many_parts_folds_no_sheet() {
+    let h = functions();
+    let mut all = diagrams(&h);
+    let controller = block(&all, true).id.clone();
+    let diagram = &mut all[0];
+    let at = diagram.blocks.iter().position(|b| b.id == controller);
+    let open = &mut diagram.blocks[at.unwrap()];
+    open.is_open = true;
+    let part = Block {
+        parent: Some(controller),
+        is_open: false,
+        ..open.clone()
+    };
+    let parts = std::iter::repeat_n(part, UNFOLDED_BLOCKS_MAX + 1);
+    diagram.blocks.extend(parts);
+    let sheets = sheets(&all, &Shown::default());
+    assert_eq!(sheets.len(), 2);
+    assert!(sheets.iter().all(|s| !s.is_folded));
+}
+
+#[test]
+fn a_frame_shows_only_the_lines_that_leave_it() {
+    let h = functions();
+    let all = with_minor_signals(&h);
+    let quiet = picture(&h, &all, &Shown::default());
+    // The controller enables a supply on its own sheet
+    let at_node = quiet.minor_at(&Item::Node(quiet.minor()[0].from.clone()));
+    assert!(!at_node.is_empty());
+    let frames: Vec<Item> = quiet
+        .diagram
+        .frames()
+        .iter()
+        .map(|f| Item::Frame(f.id.clone()))
+        .collect();
+    assert_eq!(frames.len(), 2);
+    for frame in frames {
+        assert_eq!(quiet.minor_at(&frame), []);
+        let selection = quiet.items(&frame).iter().cloned().collect();
+        assert_eq!(quiet.around(&Mark::Item(frame), &selection).minor, []);
+    }
+}
+
+#[test]
+fn lines_to_a_folded_sheet_count_a_pair_once_and_name_one_net() {
+    let h = functions();
+    let mut all = diagrams(&h);
+    let buses = all[0].harnesses.iter_mut();
+    for line in buses
+        .filter(|h| h.kind == HarnessKind::I2c)
+        .flat_map(|h| &mut h.lines)
+    {
+        line.pair = Some("D".to_owned());
+    }
+    let shown = Shown {
+        supply_lines: true,
+        ..sensors_folded(&h)
+    };
+    let picture = picture(&h, &all, &shown);
+    let nodes = picture.diagram.nodes().iter();
+    let rows: Vec<(&str, &str)> = nodes
+        .flat_map(|n| &n.rows)
+        .map(|r| (&*r.label, &*r.value))
+        .collect();
+    assert!(rows.contains(&("A_I2C", "1")), "{rows:?}");
+    // From its regulator to the three parts of the sheet
+    assert!(rows.contains(&("+3V3_SENS", "")), "{rows:?}");
+}
+
+#[test]
+fn the_minor_lines_are_counted_as_they_are_drawn() {
+    let h = functions();
+    let all = with_minor_signals(&h);
+    let shown = Shown::default();
+    let quiet = picture(&h, &all, &shown);
+    assert_eq!(count_minor(&all, &shown), quiet.minor().len());
+    assert_ne!(count_minor(&all, &shown), 0);
+    let folds = sheets(&all, &shown);
+    let folded = Shown {
+        folds: folds.iter().map(|s| (s.sheet.item.clone(), true)).collect(),
+        ..Shown::default()
+    };
+    assert_eq!(count_minor(&all, &folded), 0, "both ends are in one box");
+}
+
+#[test]
+fn a_cleared_filter_keeps_the_level_and_the_folds() {
+    let mut h = functions();
+    let folded = sensors_folded(&h);
+    let shown = Shown {
+        hidden: [HarnessKind::I2c].into(),
+        ..folded.clone()
+    };
+    show(&mut h, shown);
+    h.get_by_label("Clear the page's filter: no I2C").click();
+    settle(&mut h);
+    let filter = filter(&h);
+    assert_eq!(filter.level, Level::Functions);
+    assert_eq!(filter.shown, folded);
+}
+
+#[test]
+fn a_design_without_blocks_has_nothing_to_save_or_close() {
+    const NO_ICS: &str = "wire-16_bus_members/wire-16_bus_members";
+    let designs = vec![schematic(DESIGN), schematic(NO_ICS)];
+    let mut h = app(options(designs, view));
+    let session = h.state().session().clone();
+    let projects = session.workspace().projects();
+    let named = |part: &str| {
+        let mut names = projects.iter().map(|p| p.name.clone());
+        names
+            .find(|n| n.as_str().contains(part))
+            .expect("it is open")
+    };
+    let (full, empty) = (named("i2c-11"), named("wire-16"));
+    session.apply([Request::Scope(Scope::System(full))]);
+    settle(&mut h);
+    show(&mut h, Shown::default());
+    let controller = diagrams(&h);
+    let controller = block(&controller, true).title.clone();
+    h.get_by_label(&controller).click();
+    settle(&mut h);
+    let is_on = |h: &App, label: &str| !h.get_by_label(label).accesskit_node().is_disabled();
+    assert!(is_on(&h, "Save SVG…"));
+    assert!(is_on(&h, "Close block"));
+    session.apply([Request::Scope(Scope::System(empty))]);
+    settle(&mut h);
+    show(&mut h, Shown::default());
+    assert!(!is_on(&h, "Save SVG…"));
+    assert!(!is_on(&h, "Close block"));
 }

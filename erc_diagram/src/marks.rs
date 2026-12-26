@@ -93,6 +93,7 @@ impl BlockPicture {
             Mark::Item(Item::Frame(frame)) => self.inside(frame),
             Mark::Item(Item::Edge(_)) | Mark::Minor(_) => BTreeSet::new(),
         };
+        let is_frame = matches!(mark, Mark::Item(Item::Frame(_)));
         let mut lit = own.clone();
         let mut diagram = Diagram::new();
         let is_net = matches!(mark, Mark::Item(Item::Edge(_)) | Mark::Minor(_));
@@ -108,7 +109,10 @@ impl BlockPicture {
             }
             edge.dimmed |= !is_lit;
         }
-        let mut minor = self.reaches(&own);
+        let mut minor = match is_frame {
+            true => self.leaving(&own),
+            false => self.reaches(&own),
+        };
         if is_net {
             let on_it = self.minor.iter().enumerate();
             let on_it = on_it.filter(|(_, m)| is_selected(&m.items));
@@ -135,13 +139,23 @@ impl BlockPicture {
         Standout { diagram, minor }
     }
 
-    /// The lines of little weight at a box or a frame; none at another line
+    /// The lines of little weight at a box, or that leave a frame; none at another line
     pub fn minor_at(&self, item: &Item) -> Vec<Reach> {
         match item {
             Item::Node(node) => self.reaches(&[node.clone()].into()),
-            Item::Frame(frame) => self.reaches(&self.inside(frame)),
+            Item::Frame(frame) => self.leaving(&self.inside(frame)),
             Item::Edge(_) => Vec::new(),
         }
+    }
+
+    /// The lines from a node in `own` to one that is not: those between two of them would be a web
+    fn leaving(&self, own: &BTreeSet<NodeId>) -> Vec<Reach> {
+        let mut reaches = self.reaches(own);
+        reaches.retain(|reach| {
+            let line = &self.minor[reach.minor];
+            own.contains(&line.from) != own.contains(&line.to)
+        });
+        reaches
     }
 
     fn reaches(&self, own: &BTreeSet<NodeId>) -> Vec<Reach> {

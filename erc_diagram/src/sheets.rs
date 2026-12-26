@@ -5,8 +5,8 @@ use better_erc::workspace::query::{Block, BlockDiagram, BlockId, Level, Named};
 use better_erc::workspace::{ItemRef, ProjectName};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-/// The most closed blocks with which the sheets show what is on them until a person folds one: more than these do not
-/// fit a window at a size that can be read
+/// The most blocks with which the sheets show what is on them until a person folds one: more than these do not fit a
+/// window at a size that can be read. What is in an open block does not count: opening one folds nothing.
 pub const UNFOLDED_BLOCKS_MAX: usize = 40;
 
 /// A sheet with the blocks whose main part is on it
@@ -31,8 +31,8 @@ impl SheetBlocks<'_> {
 /// The sheets that are drawn as a frame or a box: at the functions level, those of each board that has blocks on
 /// several. A block that names no sheet, such as one of the project file, is in none.
 pub fn sheets<'a>(diagrams: &'a [BlockDiagram], shown: &Shown) -> Vec<SheetBlocks<'a>> {
-    let closed = diagrams.iter().flat_map(|d| &d.blocks);
-    let closed = closed.filter(|b| !b.is_open).count();
+    let all = diagrams.iter().flat_map(|d| &d.blocks);
+    let count = all.filter(|b| b.parent.is_none()).count();
     let mut out = Vec::new();
     for diagram in diagrams.iter().filter(|d| d.level == Level::Functions) {
         let mut found: Vec<SheetBlocks<'a>> = Vec::new();
@@ -49,7 +49,7 @@ pub fn sheets<'a>(diagrams: &'a [BlockDiagram], shown: &Shown) -> Vec<SheetBlock
                     board: &block.board,
                     sheet,
                     blocks: Vec::new(),
-                    is_folded: chosen.unwrap_or(closed > UNFOLDED_BLOCKS_MAX),
+                    is_folded: chosen.unwrap_or(count > UNFOLDED_BLOCKS_MAX),
                 });
                 found.len() - 1
             });

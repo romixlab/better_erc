@@ -88,11 +88,29 @@ impl Line<'_> {
             return one.count();
         }
         let lines = || self.harnesses.iter().flat_map(|h| &h.lines);
-        let all: BTreeSet<&[ItemRef]> = lines().map(|l| &l.members[..]).collect();
-        let signals = lines().filter(|l| !l.carries.is_power());
-        let signals: BTreeSet<&[ItemRef]> = signals.map(|l| &l.members[..]).collect();
+        let mut signals: BTreeSet<&[ItemRef]> = BTreeSet::new();
+        for harness in &self.harnesses {
+            // A pair is one signal, by the first net of its two halves
+            let mut pairs: BTreeMap<&str, &[ItemRef]> = BTreeMap::new();
+            for line in harness.lines.iter().filter(|l| !l.carries.is_power()) {
+                let net = &line.members[..];
+                match &line.pair {
+                    Some(pair) => {
+                        let first = pairs.entry(pair).or_insert(net);
+                        *first = net.min(first);
+                    }
+                    None => {
+                        signals.insert(net);
+                    }
+                }
+            }
+            signals.extend(pairs.into_values());
+        }
         match signals.len() {
-            0 => all.len(),
+            0 => {
+                let all: BTreeSet<&[ItemRef]> = lines().map(|l| &l.members[..]).collect();
+                all.len()
+            }
             count => count,
         }
     }
@@ -100,14 +118,12 @@ impl Line<'_> {
     pub fn name(&self) -> String {
         match (&self.harnesses[..], self.kind) {
             ([one], _) => one.name.clone(),
-            (_, HarnessKind::Signals) => match self.count() {
-                1 => "1 signal".to_owned(),
-                count => format!("{count} signals"),
-            },
-            (_, HarnessKind::Supply) => match self.count() {
-                1 => "1 supply".to_owned(),
-                count => format!("{count} supplies"),
-            },
+            // One net to several blocks of the sheet
+            ([first, ..], HarnessKind::Signals | HarnessKind::Supply) if self.count() == 1 => {
+                first.name.clone()
+            }
+            (_, HarnessKind::Signals) => format!("{} signals", self.count()),
+            (_, HarnessKind::Supply) => format!("{} supplies", self.count()),
             (several, kind) => {
                 // One bus to three blocks of the sheet is one bus
                 let names: BTreeSet<&str> = several.iter().map(|h| h.name.as_str()).collect();
