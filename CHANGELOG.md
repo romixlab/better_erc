@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- `own_supply` in a connector's project file table states a passive part or a device with its own supply; BKF-9 reads it (BKF-9).
+
 ## [0.30.0] - 2026-12-26
 
 ### Added

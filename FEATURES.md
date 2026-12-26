@@ -305,7 +305,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [BKF-6 Backfeed through a structure inside an IC](features/bkf/BKF-6-backfeed-inside-an-ic.md): A diode, switch or resistor inside a chip that feeds one of its supplies from another while that one is off.
 - ✅ [BKF-7 Part powered through its IO or I2C lines](features/bkf/BKF-7-power-through-io-or-i2c.md): Part fed through a signal pin while its supply is off.
 - ✅ [BKF-8 I2C device on a rail that can be off](features/bkf/BKF-8-i2c-device-on-a-rail.md): I2C device on a rail that can be off.
-- 🚧 [BKF-9 Connector pin can feed an unpowered board](features/bkf/BKF-9-connector-pins-an-external-device.md): Connector pins through which a device with its own supply feeds this board while it is off.
+- ✅ [BKF-9 Connector pin can feed an unpowered board](features/bkf/BKF-9-connector-pins-an-external-device.md): Connector pins through which a device with its own supply feeds this board while it is off.
 - ✅ [BKF-10 Level shifter pull-ups feed an unpowered target](features/bkf/BKF-10-level-shifter-whose-pull-ups.md): Translator whose own pull-ups feed a target that is off.
 - ✅ [BKF-11 USB VBUS joined to a system rail without a switch](features/bkf/BKF-11-usb-vbus-joined-to-a.md): USB VBUS joined to a system rail with a supply of its own.
 - 🚧 [BKF-12 Pull-up from a switched rail onto a bus that stays on](features/bkf/BKF-12-pull-up-from-a-rail.md): Pull-up to a rail that can be off on a line that stays in use.
@@ -934,7 +934,7 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - 🚧 [VIEW-61 Harnesses between blocks](features/view/VIEW-61-harnesses.md): The nets between two blocks as one line with its name and count: interfaces, buses, supplies, links, other signals.
 - 🚧 [VIEW-62 Blocks of the project file](features/view/VIEW-62-blocks-of-the-project-file.md): `[blocks]` in the project file names a block with its parts or sheets, kind and text, or hides one ([docs/project-file.md](docs/project-file.md)).
 - 🚧 [VIEW-63 Picture of the inside of a chip](features/view/VIEW-63-picture-of-a-circuit.md): The circuit of a chip as a schematic between its pins, solid, open or not known in the state shown.
-- ✅ [VIEW-64 Circuit in the inspector](features/view/VIEW-64-circuit-in-the-inspector.md): The picture and the ways inside a chip in the inspector, with condition, page and whether each conducts.
+- 🚧 [VIEW-64 Circuit in the inspector](features/view/VIEW-64-circuit-in-the-inspector.md): The picture and the ways inside a chip in the inspector, with condition, page and whether each conducts.
 - ✅ [VIEW-65 Circuit in the signal trace](features/view/VIEW-65-circuit-in-the-trace.md): A trace step through a chip says which element it takes, when that is closed, whether it conducts now, and the page.
 
 ## App (`APP`)

@@ -603,6 +603,7 @@ usb_uses = ["usb3", "usb2"]
 bus_nodes = 32
 self_test = true
 positive_pin = "2"
+own_supply = false
 [connectors.J2]
 cable_length = 0
 "#,
@@ -633,6 +634,7 @@ cable_length = 0
             bus_nodes: Some(32),
             self_test: Some(true),
             positive_pin: Some("2".to_owned()),
+            own_supply: Some(false),
         }
     );
     assert_eq!(c.connectors["J2"].cable_length, Some(0.0));
@@ -708,6 +710,10 @@ fn intent_and_connector_mistakes() {
         (
             "[connectors.J1]\npositive_pin = 1\n",
             "connectors.J1.positive_pin: a pin number as text, like \"1\", not 1",
+        ),
+        (
+            "[connectors.J1]\nown_supply = \"no\"\n",
+            "connectors.J1.own_supply: true or false, not a string",
         ),
         (
             "[connectors]\nJ1 = 1\n",

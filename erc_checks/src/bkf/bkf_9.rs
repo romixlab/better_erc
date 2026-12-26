@@ -4,6 +4,7 @@ use super::bkf_1::OFF_CURRENT_MAX;
 use super::bkf_10::carries_supply;
 use super::bkf_clamps::{Unpowered, diode_current, supply, unpowered};
 use super::bkf_lines::pins_text;
+use crate::conn::conn_12_rating::connector_fact;
 use crate::dbg::debug_pins::{DebugLine, DebugPort};
 use crate::dbg::{pin_reach, programmable};
 use crate::lvl::level_links::Network;
@@ -89,7 +90,8 @@ impl Check for Bkf9 {
 
     /// The connectors without a contact on a rail, so that the device behind them has a supply of its own: the ways
     /// from their signal contacts through resistors into a rail, by the clamp diode of an input, a diode or a body
-    /// diode. One finding for each connector, a warning: no source states that the device has a supply of its own.
+    /// diode. One finding for each connector, a warning where no source states that the device has a supply of its own.
+    /// The project file does with `own_supply`: `false` is a passive part, which feeds nothing.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let limit = cx.param(&META, OFF_CURRENT_MAX.name);
@@ -104,6 +106,15 @@ impl Check for Bkf9 {
             if kind == Some(ConnectorKind::Card) {
                 continue;
             }
+            let own_supply = cx
+                .config()
+                .connectors
+                .get(&b.part(connector).designator)
+                .and_then(|c| c.own_supply);
+            if own_supply == Some(false) {
+                continue;
+            }
+            let stated = own_supply == Some(true);
             let mut contacts: BTreeMap<NetId, PinId> = BTreeMap::new();
             for pin in &b.part(connector).pins {
                 if let Some(net) = b.pin(*pin).net
@@ -113,10 +124,10 @@ impl Check for Bkf9 {
                     contacts.entry(net).or_insert(*pin);
                 }
             }
-            if (contacts.len() as f64) < signals_min
-                || carries_supply(cx, connector, &BTreeSet::new())
-                || contacts.keys().any(|net| is_reference(cx, connector, *net))
-            {
+            let assumed = (contacts.len() as f64) >= signals_min
+                && !carries_supply(cx, connector, &BTreeSet::new())
+                && !contacts.keys().any(|net| is_reference(cx, connector, *net));
+            if !(stated || assumed) {
                 continue;
             }
             let debug = debug.contains(&connector);
@@ -129,7 +140,7 @@ impl Check for Bkf9 {
                 .filter(|way| way.amps() > limit)
                 .collect();
             if !ways.is_empty() {
-                out.push(finding(cx, connector, debug, &ways));
+                out.push(finding(cx, connector, Behind { stated, debug }, &ways));
             }
         }
         out
@@ -261,7 +272,16 @@ fn ways(cx: &Ctx, network: &Network, net: NetId, contact: PinId) -> Vec<Way> {
     out
 }
 
-fn finding(cx: &Ctx, connector: PartId, debug: bool, ways: &[Way]) -> Finding {
+/// What is known of the device behind a connector
+struct Behind {
+    /// The project file says that it has a supply of its own
+    stated: bool,
+    /// It is a debug probe
+    debug: bool,
+}
+
+fn finding(cx: &Ctx, connector: PartId, behind: Behind, ways: &[Way]) -> Finding {
+    let Behind { stated, debug } = behind;
     let b = cx.board();
     let mut pins: BTreeSet<PinId> = BTreeSet::new();
     let mut diodes: BTreeSet<PartId> = BTreeSet::new();
@@ -303,8 +323,21 @@ fn finding(cx: &Ctx, connector: PartId, debug: bool, ways: &[Way]) -> Finding {
         format!(
             "{who} carries a debug port without a reference voltage, so a probe cannot tell that this board is off"
         )
+    } else if stated {
+        format!("the device on {who} has a supply of its own")
     } else {
         format!("{who} carries no supply, so the device on it has one of its own")
+    };
+    let (severity, source) = if stated {
+        (META.severity, connector_fact(cx, connector, "own_supply"))
+    } else {
+        let rule = "a device on a connector without a supply contact has a supply of its own";
+        (
+            Severity::Warning,
+            Provenance::Assumed {
+                rule: rule.to_owned(),
+            },
+        )
     };
     let fix = if debug {
         "a contact on the supply of the debug pins (VTref), so that the probe's outputs follow it"
@@ -313,7 +346,7 @@ fn finding(cx: &Ctx, connector: PartId, debug: bool, ways: &[Way]) -> Finding {
     };
     let mut f = cx
         .finding(&META)
-        .severity(Severity::Warning)
+        .severity(severity)
         .part(connector)
         .related_pins(contacts.iter().copied())
         .related_pins(pins.iter().copied())
@@ -326,14 +359,7 @@ fn finding(cx: &Ctx, connector: PartId, debug: bool, ways: &[Way]) -> Finding {
             and_list(&rail_names),
             and_list(&through),
         ))
-        .fact(
-            format!("supply behind {who}"),
-            "its own",
-            Provenance::Assumed {
-                rule: "a device on a connector without a supply contact has a supply of its own"
-                    .to_owned(),
-            },
-        );
+        .fact(format!("supply behind {who}"), "its own", source);
     for way in ways {
         let name = match way.through {
             Through::Clamp(pin) => b.pin_name(pin),
@@ -374,6 +400,26 @@ mod tests {
         // 49.9 Ω)
         let found = fingerprints(&super::Bkf9, SCHEMATIC);
         assert_eq!(found, ["BKF-9:part J2", "BKF-9:part J8"], "{found:?}");
+    }
+
+    #[test]
+    fn stated_supply_behind_a_connector() {
+        // J1, J2 and J3 have the same diodes into +3V3. The project file states a passive part on J1 and a device with
+        // a supply of its own on J3, which has one signal only; it says nothing of J2
+        let case = "bkf-9_passive_element";
+        let report = report_with(&super::Bkf9, case, &with_project(case));
+        let found: Vec<_> = report
+            .findings
+            .iter()
+            .map(|f| (f.fingerprint_names(), f.severity))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("BKF-9:part J3", Severity::Error),
+                ("BKF-9:part J2", Severity::Warning)
+            ]
+        );
     }
 
     #[test]

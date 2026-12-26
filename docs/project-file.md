@@ -140,6 +140,7 @@ bus_nodes = 32
 | `bus_nodes` | how many nodes the bus the connector carries has at most, this board among them: a whole number from 1 |
 | `self_test` | `true` when a production test or the firmware tests every pin with a loopback plug, as on a harness connector |
 | `positive_pin` | the pin of a battery connector that the positive terminal of your packs meets, as text: `"1"` |
+| `own_supply` | `true` when the device on the connector has a supply of its own and may be on while this board is off; `false` when it is a passive part, such as a sensor element, or gets its supply from this board another way |
 
 ## Say who delays the RGMII clocks
 

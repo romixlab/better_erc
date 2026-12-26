@@ -4,9 +4,7 @@
 
 | Severity | Status | Implementation |
 |---|---|---|
-| error | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on NET-10, NET-7, CFG-2 |
-
-**Missing:** a project key for connectors that face other devices: every finding is an estimate.
+| error | <span class="berc-dot berc-done">●</span> done | hard, depends on NET-10, NET-7, CFG-2 |
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, signal following, part data.
 
@@ -28,7 +26,7 @@ A debug connector is one that carries the data and clock lines of a debug port. 
 
 From each contact, follow the series resistors (`NET-10`) to the pins with a clamp diode, by the rule of `BKF-1`, and to diodes and body diodes into a rail. The high level is assumed to be that of the pin's own rail. The current is that level less 0.7 V over the resistance, reported above `off_current_max` (100 µA). The contacts of one connector are one finding. Op-amps, analog switches, and transceivers without part data are not judged.
 
-The schematic does not say that the device on the connector has its own supply, so each finding is a warning, not the catalogue's error. For a board whose connectors do lead to such devices, the project file makes it an error: `severity = { "BKF-9" = "error" }` under `[checks]`.
+The schematic does not say that the device on the connector has its own supply, so each finding is a warning, not the catalogue's error. The [project file](../../project-file.md) can state it for each connector with `own_supply` in `[connectors.J1]`. With `false` the part on the connector is passive, such as a piezo element, and the check skips the connector. With `true` the finding is an error, also on a connector with one signal or with a contact on a rail.
 
 **Fix.** Op-amps and buffers with powered-off-safe inputs (Ioff, over-voltage tolerant), large series resistance, pull-up switches built from back-to-back FETs so no body diode reaches the rail. On a debug connector, a contact on the supply of the debug pins (VTref).
 
@@ -76,6 +74,33 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             off_current_max = 100 µA (derived BKF-9 default)
                             fix: a contact on the supply of the debug pins (VTref), so that the probe's outputs follow it
                             input in1:e56d3c3c260cd4d9
+```
+
+### `bkf-9_passive_element`
+
+<div class="berc-sheet" markdown>
+![The test schematic bkf-9_passive_element](../../assets/schematics/bkf-9_passive_element.svg#only-light){ width="2896" }
+![The test schematic bkf-9_passive_element](../../assets/schematics/bkf-9_passive_element-dark.svg#only-dark){ width="2896" }
+</div>
+
+```text
+  error      BKF-9 #1eg     the device on J3 has a supply of its own: while this board is off, a high level on J3.1 (Pin_1) feeds +3V3 through the diodes of D5, with no resistor in the way
+                            part J3
+                            related: net +3V3, part D5, pin J3.1
+                            supply behind J3 = its own (project bkf-9_passive_element.berc.toml connectors.J3.own_supply)
+                            D5 diode = to +3V3 (derived the diode's direction in the schematic)
+                            off_current_max = 100 µA (derived BKF-9 default)
+                            fix: inputs that stand a voltage without supply (Ioff), larger series resistors, or pull-up switches of two transistors back to back
+                            input in1:b68fbdbcca3db0dd
+  warning    BKF-9 #fc2     J2 carries no supply, so the device on it has one of its own: while this board is off, a high level on J2.1 (Pin_1) and J2.2 (Pin_2) feeds +3V3 through the diodes of D3 and D4, with no resistor in the way (estimate)
+                            part J2
+                            related: net +3V3, part D3, part D4, pin J2.1, pin J2.2
+                            supply behind J2 = its own (assumed a device on a connector without a supply contact has a supply of its own)
+                            D3 diode = to +3V3 (derived the diode's direction in the schematic)
+                            D4 diode = to +3V3 (derived the diode's direction in the schematic)
+                            off_current_max = 100 µA (derived BKF-9 default)
+                            fix: inputs that stand a voltage without supply (Ioff), larger series resistors, or pull-up switches of two transistors back to back
+                            input in1:8d5cb3c27bddc769
 ```
 
 BKF-9 also fires on the test schematics of other checks: `conn-9_two_way_on_logic`, `drv-19_gate_resistor`, `hs-13_source_side`, `io-10_internal_pulls`, `lib-7_hidden_reset_function`, `ser-4_lvds_termination`.

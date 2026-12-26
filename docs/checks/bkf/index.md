@@ -32,7 +32,7 @@ References used throughout:
 | [`BKF-6` Backfeed through a structure inside an IC](bkf-6.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`BKF-7` Part powered through its IO or I2C lines](bkf-7.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BKF-8` I2C device on a rail that can be off](bkf-8.md) | warning | <span class="berc-dot berc-done">●</span> done |
-| [`BKF-9` Connector pin can feed an unpowered board](bkf-9.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`BKF-9` Connector pin can feed an unpowered board](bkf-9.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`BKF-10` Level shifter pull-ups feed an unpowered target](bkf-10.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BKF-11` USB VBUS joined to a system rail without a switch](bkf-11.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`BKF-12` Pull-up from a switched rail onto a bus that stays on](bkf-12.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |

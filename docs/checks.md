@@ -48,15 +48,15 @@ The catalogue lists the checks better_erc plans, not only the ones it has, so th
 
 <!-- berc:status (written by `just book` from the check registry, the test schematics and features/) -->
 
-Of the 652 checks in the catalogue, better_erc runs 633. By status: 412 done, 221 in progress and 19 planned.
+Of the 652 checks in the catalogue, better_erc runs 633. By status: 413 done, 220 in progress and 19 planned.
 
 | Tier | Goal | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|---|
 | `easy` | v0.5 | 144 | 11 | 1 | 156 | 92 % |
 | `mid` | v0.6 | 253 | 139 | 3 | 395 | 64 % |
-| `hard` | v0.7 | 14 | 58 | 7 | 79 | 17 % |
+| `hard` | v0.7 | 15 | 57 | 7 | 79 | 18 % |
 | `judgement` | v0.7 | 1 | 13 | 8 | 22 | 4 % |
-| all | | 412 | 221 | 19 | 652 | 63 % |
+| all | | 413 | 220 | 19 | 652 | 63 % |
 
 | Category | <span class="berc-dot berc-done">●</span> done | <span class="berc-dot berc-in-progress">◐</span> in progress | <span class="berc-dot berc-planned">○</span> planned | Total | Done |
 |---|---|---|---|---|---|
@@ -69,7 +69,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 412 done, 22
 | [BAT - Batteries and chargers](checks/bat/index.md) | 6 | 1 | 0 | 7 | 85 % |
 | [SHORT - Shorts and net collisions](checks/short/index.md) | 9 | 3 | 0 | 12 | 75 % |
 | [WIRE - Connectivity hygiene](checks/wire/index.md) | 18 | 0 | 0 | 18 | 100 % |
-| [BKF - Backfeed between power domains](checks/bkf/index.md) | 4 | 8 | 0 | 12 | 33 % |
+| [BKF - Backfeed between power domains](checks/bkf/index.md) | 5 | 7 | 0 | 12 | 41 % |
 | [LEAK - Leakage and low power](checks/leak/index.md) | 5 | 2 | 0 | 7 | 71 % |
 | [LVL - Logic levels and IO banks](checks/lvl/index.md) | 11 | 3 | 1 | 15 | 73 % |
 | [IO - Default states and pulls](checks/io/index.md) | 14 | 2 | 2 | 18 | 77 % |
@@ -271,7 +271,7 @@ Of the 652 checks in the catalogue, better_erc runs 633. By status: 412 done, 22
 - <a id="bkf-6" class="berc-in-progress"></a>⚠️ `BKF-6` Backfeed through a structure inside an IC · impl: hard (NET-33, NET-34) · [📖](checks/bkf/bkf-6.md) <!-- CHK-125 -->
 - <a id="bkf-7" class="berc-done"></a>⚠️ `BKF-7` Part powered through its IO or I2C lines · impl: hard (NET-8, NET-10) · [📖](checks/bkf/bkf-7.md) <!-- CHK-177 -->
 - <a id="bkf-8" class="berc-done"></a>⚠️ `BKF-8` I2C device on a rail that can be off · impl: hard (NET-8, NET-4) · [📖](checks/bkf/bkf-8.md) <!-- CHK-19 -->
-- <a id="bkf-9" class="berc-in-progress"></a>🛑 `BKF-9` Connector pin can feed an unpowered board · impl: hard (NET-10, NET-7, CFG-2) · [📖](checks/bkf/bkf-9.md) <!-- 21 Oct 2026 -->
+- <a id="bkf-9" class="berc-done"></a>🛑 `BKF-9` Connector pin can feed an unpowered board · impl: hard (NET-10, NET-7, CFG-2) · [📖](checks/bkf/bkf-9.md) <!-- 21 Oct 2026 -->
 - <a id="bkf-10" class="berc-done"></a>⚠️ `BKF-10` Level shifter pull-ups feed an unpowered target · impl: mid (NET-4, NET-7, CFG-2) · [📖](checks/bkf/bkf-10.md) <!-- 21 Oct 2026 -->
 - <a id="bkf-11" class="berc-done"></a>⚠️ `BKF-11` USB VBUS joined to a system rail without a switch · impl: mid (NET-5, CFG-2) · [📖](checks/bkf/bkf-11.md) <!-- 21 Oct 2026 -->
 - <a id="bkf-12" class="berc-in-progress"></a>⚠️ `BKF-12` Pull-up from a switched rail onto a bus that stays on ≈ BKF-7 · impl: hard (NET-8) · [📖](checks/bkf/bkf-12.md) <!-- 21 Oct 2026 -->
