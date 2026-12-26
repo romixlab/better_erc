@@ -31,6 +31,59 @@ doc = "DS1 p. 8"
 
 Every element needs a `doc`, the page that states it. A fact that you read only from a block diagram gets `from_figure = true`. Such an element counts as an estimate, and so does every finding that rests on it.
 
+## Describe a chip from its datasheet
+
+This section goes through one chip, the load switch AOZ1375DI, from its datasheet to the finished circuit. The same six questions work for every chip.
+
+1. **Which pins can a current join?** Read the pin table and the detailed description. The AOZ1375DI passes power between `VINT` and `VBUS`, in either direction. That is one `switch` between these two pins.
+2. **When are they joined?** Page 12 says that the chip is enabled while `EN` is high, and that it takes its own power from `VBUS` or from `VINT`. Both have to hold, so both are in `on`: `high = ["EN"]` and `powered_any = ["VINT", "VBUS"]`.
+3. **What remains while they are not joined?** The same page says that two transistors back to back isolate `VINT` from `VBUS` when the switch is off. That is `off = "blocks"`. A switch with a single transistor usually has a body diode there. Look for the words "disabled", "reverse", and "without supply", and for the figure of the leakage current.
+4. **Does the chip open the switch by itself?** Over-voltage protection does. Here the resistor at `POVP` selects the threshold, so `opens_above` names that pin in `set_by` and has one row for each resistance in the table.
+5. **Which values does the datasheet give?** Take the resistance of the switch from the electrical characteristics. The table has only a typical value of 17.8 mΩ, so the entry has only a `typ`. Do not add a `max` of your own.
+6. **What else is at the pins?** Look for internal pull-ups, pull-downs, discharge resistors, clamps, and diodes. The datasheet of this chip names none, so the entry has none.
+
+The result is this circuit. The `[[part.pin]]` table names every pin that the circuit uses.
+
+```toml
+[docs]
+AOZ1375DI = "Alpha & Omega Semiconductor AOZ1375DI, Rev. 2.1, February 2025"
+
+[[part]]
+name = "AOZ1375DI"
+match = ["AOZ1375DI*"]
+
+[[part.pin]]
+names = ["VINT", "VBUS", "EN", "POVP"]
+doc = "AOZ1375DI p. 2"
+
+[part.circuit]
+undervoltage = { VINT = { min = 3.0, max = 3.35 }, VBUS = { min = 3.0, max = 3.35 }, doc = "AOZ1375DI p. 3" }
+
+[[part.circuit.switch]]
+between = ["VINT", "VBUS"]
+ohms = { typ = 0.0178, doc = "AOZ1375DI p. 3, both transistors" }
+on = { high = ["EN"], powered_any = ["VINT", "VBUS"] }
+off = "blocks"
+doc = "AOZ1375DI p. 5 and p. 12"
+
+[part.circuit.switch.opens_above]
+pins = ["VINT", "VBUS"]
+set_by = "POVP"
+volts = [{ ohms = 20e3, min = 23.0, typ = 24.0, max = 25.0 }, { ohms = 301e3, min = 6.2, typ = 6.4, max = 6.6 }]
+doc = "AOZ1375DI p. 3, table 1 p. 12"
+```
+
+`undervoltage` holds the lockout thresholds of the supply pins. A pin with such a threshold is a supply of the chip, so a resistor from another pin to it counts as a pull-up. The table above is shortened to two of its four rows.
+
+Then check the entry. `cargo test -p erc_parts db` reports a pin that does not exist, a value without a page, and a fact that is there twice. `cargo test -p erc_analysis --test builtin_circuits` reports an element of a built-in part that better_erc cannot follow.
+
+### Take care with these
+
+- **A pin has several names.** Use the name that the symbol has, or one that the pin shares with it. If the symbol has no pin of that name, the way at this pin is not known.
+- **A block diagram is a simplification.** A diode that only the block diagram shows gets `from_figure = true`. If only the diode of a switch comes from the figure, put it into `off`: `off = { diode_from = "SYS", from_figure = true }`.
+- **"High impedance" is not "blocks".** An output in high impedance can still have a diode to its supply. Write `off = "blocks"` only if the datasheet says that nothing passes in either direction.
+- **A pull-up has a condition too.** The 10 kΩ pull-ups of the TXS0102 are there only while `OE` is high. A resistor without `on` is always there.
+
 ## The elements
 
 | Element | Keys | Meaning |
