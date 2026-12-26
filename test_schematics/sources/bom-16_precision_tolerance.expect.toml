@@ -102,16 +102,6 @@ subjects = ["net /SW5", "part U5"]
 
 [[finding]]
 check = "IO-10"
-subjects = ["net /LOAD_IN", "pin U3.3"]
-also = ["IO-6"]
-
-[[finding]]
-check = "IO-10"
-subjects = ["net /LOAD_OUT", "pin U3.4"]
-also = ["IO-6"]
-
-[[finding]]
-check = "IO-10"
 subjects = ["net /SENSOR", "pin U2.1"]
 also = ["IO-6"]
 

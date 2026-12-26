@@ -49,6 +49,18 @@ impl Passage {
         let along: Vec<&Diode> = along
             .filter(|d| d.from == from && (d.is_forward || !are_both_live))
             .collect();
+        // A switch that a pin drives works against its diode, as a transistor does: it is opened when the source in
+        // front of it is gone, and what then goes back is the leak of the diode. Beside a diode that always leaks the
+        // contact brings nothing more.
+        let mut leaks = diodes.iter().filter(|d| d.from == from && !d.is_forward);
+        let is_driven = || {
+            let own = self.terms.as_ref().map(|t| t.decided(Some(from)).control);
+            let control = own.as_ref().unwrap_or(&self.control);
+            matches!(control.value, Control::Driven { .. })
+        };
+        if are_both_live && leaks.any(|d| d.is_always || is_driven()) {
+            return Vec::new();
+        }
         // Beside a diode that always conducts the contact brings nothing more
         if let Some(diode) = along.iter().find(|d| d.is_always) {
             return vec![self.along(diode)];

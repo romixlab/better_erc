@@ -188,9 +188,15 @@ pub(crate) fn held_up<'c>(
         let mut own = states.feeds.iter().filter(own).peekable();
         own.peek().is_some() && own.all(|f| f.drivers().is_empty())
     };
+    // A pass gate that takes its gate from the rail it feeds stays a threshold below it, and so holds nothing up
+    let is_limited = |i: usize| {
+        let inner = conduction.inner.edges.get(&i);
+        let mut limits = inner.into_iter().flat_map(|inner| &inner.passes_up_to);
+        limits.any(|pin| cx.board().pin(*pin).net == Some(off))
+    };
     let switches = switches.iter().copied();
     let switches: Vec<usize> = switches
-        .filter(|i| part_of(*i).is_some_and(stays))
+        .filter(|i| part_of(*i).is_some_and(stays) && !is_limited(*i))
         .collect();
     let parts: BTreeSet<PartId> = switches.iter().filter_map(|i| part_of(*i)).collect();
     let is_own = |feed: &Feed| parts.contains(&feed.part) && is_between(feed);

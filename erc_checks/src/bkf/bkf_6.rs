@@ -76,7 +76,11 @@ struct Ways {
 fn is_of_supplies(cx: &Ctx, edge: &Edge, inner: &InnerEdge) -> bool {
     let mut pins = [edge.pins.0, edge.pins.1].into_iter();
     pins.all(|pin| match cx.pins().what(pin) {
-        None | Some(PinUse::Supply | PinUse::PowerOutput | PinUse::InternalSupply) => true,
+        // A translator has a side at its reference
+        None
+        | Some(
+            PinUse::Supply | PinUse::PowerOutput | PinUse::InternalSupply | PinUse::Reference,
+        ) => true,
         Some(PinUse::Channel) => inner.kind == Kind::Contact,
         Some(_) => false,
     })
@@ -214,6 +218,13 @@ mod tests {
     const FED: &str = "BKF-6:net +5V_A|net +5V_B|part U1";
 
     #[test]
+    fn the_references_of_a_translator_join_its_two_rails() {
+        // U1 has VREF_B and EN straight on +3V3. Right: U2, with 200 kΩ in front of them.
+        let found = crate::testing::fingerprints(&super::Bkf6, "bkf-6_translator_references");
+        assert_eq!(found, ["BKF-6:net +1V8|net +3V3|part U1"], "{found:?}");
+    }
+
+    #[test]
     fn a_diode_between_two_supplies_feeds_one_way() {
         let found = one(two_supplies(DIODE, 2));
         assert_eq!(found.fingerprint_names(), FED);
@@ -307,6 +318,17 @@ mod tests {
         // It passes both ways: with a state for each port it is still one cause
         let both = format!("{}{}", without(1), without(2));
         one(with_enable("GND", ("+5V_A", "+5V_B"), CLOSED, &both));
+    }
+
+    #[test]
+    fn a_pass_gate_does_not_hold_up_the_rail_of_its_own_gate() {
+        // OE and the gate are at VCCA: only VCCB can be held up
+        let gate = "[[part.circuit.switch]]\nname = \"S\"\nbetween = [\"VCCA\", \"VCCB\"]\n\
+                    on = { high = [\"OE\"] }\noff = \"blocks\"\npasses_up_to = \"OE\"\ndoc = \"D p. 2\"\n";
+        let nets = ("+5V_A", "+5V_B");
+        assert_eq!(with_enable("+5V_A", nets, gate, &without(1)), []);
+        let found = one(with_enable("+5V_A", nets, gate, &without(2)));
+        assert_eq!(found.fingerprint_names(), FED);
     }
 
     #[test]

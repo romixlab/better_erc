@@ -261,9 +261,17 @@ fn regulators_have_their_diodes_and_discharge() {
     // DS5760-04 p. 11, through the SW pin p. 7
     assert_eq!(discharge("RT5760AHGH6F"), Some(150.0));
     assert_eq!(ways("RT5760", Kind::Resistor), set(&["GND-SW: EN low"]));
+    // No page says what the transistor of PG leaves while it is off
+    let open =
+        |ends| format!("{ends}: NotKnown(\"what the switch power good does while it is off\")");
     assert_eq!(
         ways("RT5760", Kind::Diode),
-        set(&["SW-VIN: Always", "GND-SW: Always"])
+        set(&[
+            "SW-VIN: Always",
+            "GND-SW: Always",
+            &open("GND-PG"),
+            &open("PG-GND")
+        ])
     );
     // DS5760-04 table 1 p. 6: low while EN is low; with EN high it depends on the output, which no pin shows
     assert_eq!(

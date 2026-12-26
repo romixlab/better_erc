@@ -420,6 +420,7 @@ doc = "D p. 1"
                     ("GND", "power_in", "GND"),
                 ],
             ),
+            ("C1", "Device:C", "100n", &[("1", P, com), ("2", P, "GND")]),
         ]);
         let mut opts = RunOptions::default();
         opts.config.part_files = [("own.toml".to_owned(), own)].into();
