@@ -4,7 +4,6 @@ SLVSAG6D = "Texas Instruments TLV702, SLVSAG6D, July 2019"
 [[part]]
 name = "TLV702"
 match = ["TLV702*"]
-reverse_blocked = { is = false, doc = "SLVSAG6D section 7.3.1 p. 11, body diode of the pass transistor" }
 
 [part.figures]
 vin = { min = 2.0, max = 5.5, doc = "SLVSAG6D table 6.3 p. 4" }
@@ -23,6 +22,24 @@ operating_max = { of_supply = 1.0 }
 vih = { volts = 0.9 }
 vil = { volts = 0.4 }
 doc = "SLVSAG6D table 6.1 p. 4, table 6.5 p. 5"
+
+[[part.pin]]
+names = ["IN", "OUT", "GND"]
+doc = "SLVSAG6D p. 3"
+
+# Inside: the pass transistor, which regulates and so is no contact, and its body diode. The divider that senses the
+# output (p. 10) has no stated value and is left out.
+[part.circuit]
+undervoltage = { IN = { typ = 1.9 }, doc = "SLVSAG6D table 6.5 p. 5" }
+[[part.circuit.part]]
+name = "Pass element"
+part = "the regulator loop"
+pins = { IN = "IN", OUT = "OUT" }
+doc = "SLVSAG6D section 7.2 p. 10, PMOS pass element p. 11"
+[[part.circuit.diode]]
+from = "OUT"
+to = "IN"
+doc = "SLVSAG6D section 7.3.1 p. 11, body diode of the pass transistor"
 
 [[part.variant]]
 match = ["TLV70212*"]
@@ -91,3 +108,69 @@ figures.vout = { typ = 4.3, doc = "SLVSAG6D naming p. 17, orderable parts p. 23"
 [[part.variant]]
 match = ["TLV70245*"]
 figures.vout = { typ = 4.5, doc = "SLVSAG6D naming p. 17, orderable parts p. 23" }
+
+# The same with a discharge of the output
+[[part]]
+name = "TLV702P"
+match = ["TLV702P*", "TLV70215P*", "TLV70220P*", "TLV70228P*", "TLV70233P*", "TLV70242P*"]
+
+[part.figures]
+vin = { min = 2.0, max = 5.5, doc = "SLVSAG6D table 6.3 p. 4" }
+vin_abs_max = { max = 6.0, doc = "SLVSAG6D table 6.1 p. 4" }
+dropout = { typ = 0.26, max = 0.375, doc = "SLVSAG6D table 6.5 p. 5" }
+output_cap_effective = { min = 0.1e-6, doc = "SLVSAG6D p. 13" }
+output_cap = { min = 0.1e-6, doc = "SLVSAG6D p. 1, effective capacitance" }
+output_esr = { max = 0.2, doc = "SLVSAG6D p. 13" }
+iout_max = { max = 0.3, doc = "SLVSAG6D table 6.3 p. 4" }
+
+[[part.pin]]
+names = ["EN"]
+supply = "IN"
+abs_max = { above_supply = 0.3 }
+operating_max = { of_supply = 1.0 }
+vih = { volts = 0.9 }
+vil = { volts = 0.4 }
+doc = "SLVSAG6D table 6.1 p. 4, table 6.5 p. 5"
+
+[[part.pin]]
+names = ["IN", "OUT", "GND"]
+doc = "SLVSAG6D p. 3"
+
+# Inside: the pass transistor, which regulates and so is no contact, and its body diode. The divider that senses the
+# output (p. 11) has no stated value and is left out.
+[part.circuit]
+undervoltage = { IN = { typ = 1.9 }, doc = "SLVSAG6D table 6.5 p. 5" }
+[[part.circuit.part]]
+name = "Pass element"
+part = "the regulator loop"
+pins = { IN = "IN", OUT = "OUT" }
+doc = "SLVSAG6D section 7.2 p. 11, PMOS pass element p. 11"
+[[part.circuit.diode]]
+from = "OUT"
+to = "IN"
+doc = "SLVSAG6D section 7.3.1 p. 11, body diode of the pass transistor"
+[[part.circuit.resistor]]
+between = ["OUT", "GND"]
+ohms = { typ = 120.0, doc = "SLVSAG6D table 6.5 p. 5" }
+on = { low = ["EN"] }
+doc = "SLVSAG6D section 7.3.2 p. 11, TLV702P only"
+
+[[part.variant]]
+match = ["TLV70215P*"]
+figures.vout = { typ = 1.5, doc = "SLVSAG6D naming p. 17, orderable parts p. 19" }
+
+[[part.variant]]
+match = ["TLV70220P*"]
+figures.vout = { typ = 2.0, doc = "SLVSAG6D naming p. 17, orderable parts p. 20" }
+
+[[part.variant]]
+match = ["TLV70228P*"]
+figures.vout = { typ = 2.8, doc = "SLVSAG6D naming p. 17, orderable parts p. 21" }
+
+[[part.variant]]
+match = ["TLV70233P*"]
+figures.vout = { typ = 3.3, doc = "SLVSAG6D naming p. 17, orderable parts p. 22" }
+
+[[part.variant]]
+match = ["TLV70242P*"]
+figures.vout = { typ = 4.2, doc = "SLVSAG6D naming p. 17, orderable parts p. 23" }

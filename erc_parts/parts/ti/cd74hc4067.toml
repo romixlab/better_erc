@@ -13,3 +13,100 @@ names = [
 supply = "VCC"
 abs_max = { above_supply = 0.5 }
 doc = "SCHS209D section 5 p. 5: the input diodes conduct above VCC + 0.5 V"
+
+[[part.pin]]
+names = ["VCC"]
+doc = "SCHS209D section 4 p. 4"
+
+# Inside: a transmission gate for each channel, and a diode from each pin to VCC. Off is given with a supply only
+# (leakage p. 7), so what a gate passes without one stays unsaid: no `off`.
+[[part.circuit.repeat]]
+names = { PIN = [
+  "I0", "I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I9", "I10",
+  "I11", "I12", "I13", "I14", "I15", "COM", "S0", "S1", "S2", "S3", "E",
+] }
+[[part.circuit.repeat.diode]]
+from = "PIN"
+to = "VCC"
+volts = { min = 0.5, doc = "SCHS209D section 5 p. 5" }
+doc = "SCHS209D section 5 p. 5, input and output diode current above VCC + 0.5 V"
+[[part.circuit.switch]]
+between = ["COM", "I0"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { low = ["S0", "S1", "S2", "S3", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I1"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S0"], low = ["S1", "S2", "S3", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I2"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S1"], low = ["S0", "S2", "S3", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I3"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S0", "S1"], low = ["S2", "S3", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I4"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S2"], low = ["S0", "S1", "S3", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I5"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S0", "S2"], low = ["S1", "S3", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I6"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S1", "S2"], low = ["S0", "S3", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I7"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S0", "S1", "S2"], low = ["S3", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I8"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S3"], low = ["S0", "S1", "S2", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I9"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S0", "S3"], low = ["S1", "S2", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I10"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S1", "S3"], low = ["S0", "S2", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I11"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S0", "S1", "S3"], low = ["S2", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I12"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S2", "S3"], low = ["S0", "S1", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I13"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S0", "S2", "S3"], low = ["S1", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I14"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S1", "S2", "S3"], low = ["S0", "E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"
+[[part.circuit.switch]]
+between = ["COM", "I15"]
+ohms = { typ = 90.0, max = 270.0, doc = "SCHS209D section 8 p. 7 at 4.5 V" }
+on = { high = ["S0", "S1", "S2", "S3"], low = ["E"], powered = ["VCC"] }
+doc = "SCHS209D table 4-1 p. 5"

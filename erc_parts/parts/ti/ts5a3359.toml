@@ -22,3 +22,27 @@ names = ["IN1", "IN2"]
 abs_max = { volts = 6.5 }
 when_open = "forbidden"
 doc = "SCDS214F table 6.1 p. 4, unused inputs p. 6"
+
+[[part.pin]]
+names = ["VCC"]
+doc = "SCDS214F table 5-1 p. 3"
+
+# Inside: one switch of three is closed, none with IN1 and IN2 low
+[[part.circuit.switch]]
+between = ["COM", "NO0"]
+ohms = { typ = 0.8, max = 30.0, doc = "SCDS214F peak, typical at 4.5 V table 6.5 p. 5, maximum at 1.65 V table 6.8 p. 11" }
+on = { high = ["IN1"], low = ["IN2"], powered = ["VCC"] }
+off = "blocks"
+doc = "SCDS214F table 8-1 p. 22, without supply section 8.3 p. 22"
+[[part.circuit.switch]]
+between = ["COM", "NO1"]
+ohms = { typ = 0.8, max = 30.0, doc = "SCDS214F peak, typical at 4.5 V table 6.5 p. 5, maximum at 1.65 V table 6.8 p. 11" }
+on = { high = ["IN2"], low = ["IN1"], powered = ["VCC"] }
+off = "blocks"
+doc = "SCDS214F table 8-1 p. 22, without supply section 8.3 p. 22"
+[[part.circuit.switch]]
+between = ["COM", "NO2"]
+ohms = { typ = 0.8, max = 30.0, doc = "SCDS214F peak, typical at 4.5 V table 6.5 p. 5, maximum at 1.65 V table 6.8 p. 11" }
+on = { high = ["IN1", "IN2"], powered = ["VCC"] }
+off = "blocks"
+doc = "SCDS214F table 8-1 p. 22, without supply section 8.3 p. 22"

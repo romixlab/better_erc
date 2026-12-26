@@ -12,7 +12,21 @@ use std::fmt::Write;
 
 /// Part and element, with why its stop, or its condition that is not known, is right. A way of several elements is named
 /// by all of them: `switch S1 and resistor R2`.
-const STOPS: &[(&str, &str, &str)] = &[];
+const STOPS: &[(&str, &str, &str)] = &[
+    (
+        "CD74HC4067",
+        "switch",
+        "the datasheet does not say what a gate passes without a supply",
+    ),
+    ("RT5760", "part Power stage", "a converter, no contact"),
+    ("TLV702", "part Pass element", "a regulator, no contact"),
+    ("TLV702P", "part Pass element", "a regulator, no contact"),
+    (
+        "TS3A5223",
+        "switch",
+        "the datasheet does not say what a switch passes without a supply",
+    ),
+];
 
 /// A netlist with one part, each pin on a net of its own
 fn netlist(name: &str, pins: &[String]) -> String {
