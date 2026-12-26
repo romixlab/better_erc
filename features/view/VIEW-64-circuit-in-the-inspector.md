@@ -1,16 +1,22 @@
 ---
 id: VIEW-64
 title: Circuit in the inspector
-status: wip
-summary: "The ways inside a chip in the inspector, with condition, page and whether each conducts."
+status: done
+summary: "The picture and the ways inside a chip in the inspector, with condition, page and whether each conducts."
 code:
   - better_erc/src/workspace/query/facts/circuit.rs
   - better_erc_app/src/panels/inspector/circuit.rs
+  - better_erc_app/src/panels/inspector/circuit/picture.rs
 related:
   - VIEW-15
+  - VIEW-63
   - APP-9
 ---
 
-A pin shows only its own ways. A chip without a circuit names the file and entry that would hold it.
+A part shows the picture (VIEW-63) above the list. An element conducts when any way through it does. In an open way with
+several contacts in a row, the picture shows them as not known, since the way does not say which one is open. A pin shows
+only its own ways, without a picture.
 
-Missing: the picture (VIEW-63); a link to the page of the datasheet.
+An open way says what keeps it open, for example `EN is not high`. A click on the page opens the datasheet in the mx3
+library, at its first page: the library takes no page number. A chip without a circuit has one line, and the book says
+how to describe one.
