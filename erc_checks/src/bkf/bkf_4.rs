@@ -2,12 +2,13 @@
 
 use super::bkf_4_power_path::{Reversed, reversed};
 use super::bkf_4_reverse::{backfed, finding, stated};
-use super::circuit_paths::inner_ways;
+use super::circuit_paths::{InnerWay, Judge, judge, passing};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
-use erc_analysis::conduction::Element;
-use erc_analysis::conduction::inner::Kind;
+use erc_analysis::conduction::inner::{InnerEdge, Kind};
+use erc_analysis::conduction::{Edge, Element};
+use erc_analysis::power_states::OffWhile;
 use erc_analysis::power_tree::{Converter, ConverterKind};
 use erc_model::{NetId, PartId, Provenance};
 use std::collections::{BTreeMap, BTreeSet};
@@ -42,8 +43,8 @@ impl Check for Bkf4 {
     }
 
     /// Three kinds of path from a rail that is on into one that is off, with something on the latter: the inductor and
-    /// high-side switch of a buck converter, a load switch that passes current back by its part data, and the body
-    /// diode of a MOSFET between two rails. Then the power-path MOSFETs with source and drain swapped, which
+    /// high-side switch of a buck converter, a load switch that passes current back by its part data or its circuit, and
+    /// the body diode of a MOSFET between two rails. Then the power-path MOSFETs with source and drain swapped, which
     /// the third kind leaves out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let converters = cx.power_tree().converters.iter();
@@ -66,21 +67,19 @@ fn through(cx: &Ctx, c: &Converter) -> Option<Finding> {
         .part_data()
         .get(c.part)
         .and_then(|entry| entry.data.reverse_blocked.as_ref());
-    let (way, source) = match (c.kind, data) {
+    let way = match (c.kind, data) {
         (_, Some(blocked)) if blocked.is => return None,
-        (ConverterKind::Buck, data) => (
-            format!("the inductor and the high-side switch of {name}"),
-            data.map_or_else(
-                || Provenance::Assumed {
-                    rule: "the high-side switch of a buck converter has a body diode".to_owned(),
-                },
-                stated,
-            ),
-        ),
-        (ConverterKind::LoadSwitch, Some(passes)) => (name.clone(), stated(passes)),
+        (ConverterKind::Buck, _) => format!("the inductor and the high-side switch of {name}"),
+        (ConverterKind::LoadSwitch, Some(_)) => name.clone(),
         _ => return None,
     };
     let fed = backfed(cx, c.part, input, output)?;
+    let source = data
+        .map(stated)
+        .or_else(|| high_side(cx, c, input, &fed.why.value))
+        .unwrap_or_else(|| Provenance::Assumed {
+            rule: "the high-side switch of a buck converter has a body diode".to_owned(),
+        });
     let parts = BTreeSet::from([c.part]);
     Some(finding(
         cx,
@@ -92,51 +91,107 @@ fn through(cx: &Ctx, c: &Converter) -> Option<Finding> {
     ))
 }
 
-/// The MOSFETs between two rails, also those in a chip whose circuit is known, by the anode and the cathode net of
-/// their body diodes, without the `swapped` ones
+/// Where the circuit of a converter shows the diode from its switching node to its input
+fn high_side(cx: &Ctx, c: &Converter, input: NetId, why: &OffWhile) -> Option<Provenance> {
+    let own = |w: &InnerWay| w.part == c.part && w.inner.kind == Kind::Diode;
+    let passing = passing(cx, (c.switch_node?, input), why, &own)?;
+    Some(passing.ways.first()?.source(cx))
+}
+
+/// The MOSFETs between two rails and the load switches whose circuit is known, by the anode and the cathode net of their
+/// diodes, without the `swapped` ones
 fn switches(cx: &Ctx, swapped: &[Reversed]) -> BTreeMap<(NetId, NetId), BTreeSet<PartId>> {
     let mut out: BTreeMap<(NetId, NetId), BTreeSet<PartId>> = BTreeMap::new();
-    for edge in &cx.conduction().edges {
-        if edge.element == Element::BodyDiode
-            && cx.power().is_rail(edge.a)
-            && cx.power().is_rail(edge.b)
-            && !swapped
-                .iter()
-                .any(|r| r.part == edge.part && r.nets == (edge.a, edge.b))
-        {
+    let conduction = cx.conduction();
+    let is_supply = |net: NetId| cx.power().is_rail(net);
+    for (i, edge) in conduction.edges.iter().enumerate() {
+        let is_switch = match conduction.inner.edges.get(&i) {
+            None => edge.element == Element::BodyDiode && is_supply(edge.a) && is_supply(edge.b),
+            Some(inner) => inner.kind == Kind::Diode && is_load_switch(cx, edge, inner),
+        };
+        let is_swapped = || {
+            let mut swapped = swapped.iter();
+            swapped.any(|r| r.part == edge.part && r.nets == (edge.a, edge.b))
+        };
+        if is_switch && !is_swapped() {
             out.entry((edge.a, edge.b)).or_default().insert(edge.part);
         }
     }
     out
 }
 
-fn through_switch(cx: &Ctx, off: NetId, on: NetId, parts: &BTreeSet<PartId>) -> Option<Finding> {
-    let fed = backfed(cx, *parts.first()?, off, on)?;
-    let diode = if parts.len() == 1 {
-        "the body diode"
-    } else {
-        "the body diodes"
+/// Whether a diode of a circuit is that of a switch between two supplies, and the part data does not already say what
+/// it does. The ends of a load switch count whatever their nets are called.
+fn is_load_switch(cx: &Ctx, edge: &Edge, inner: &InnerEdge) -> bool {
+    let own = || {
+        let all = cx.power_tree().of_part(edge.part);
+        all.filter(|c| c.kind == ConverterKind::LoadSwitch)
     };
-    let way = format!("{diode} of {}", designators(cx, parts.iter().copied()));
-    // By the circuit of a chip, where one of the parts has it
-    let inner = cx.power_states().off().and_then(|state| {
-        let ways = inner_ways(cx, (on, off), state).into_iter();
-        let mut own = ways.filter(|w| w.inner.kind == Kind::Diode && parts.contains(&w.part));
-        own.next()
-    });
-    let source = inner.map_or_else(
+    let ends = (Some(edge.a), Some(edge.b));
+    let is_backwards = own().any(|c| (c.output, c.power_input) == ends);
+    let is_forwards = own().any(|c| (c.power_input, c.output) == ends);
+    // Where nobody says what is left while the switch is off, a diode towards the output is nothing to report: the
+    // output gets its power that way
+    if is_forwards && inner.when.not_known().is_some() {
+        return false;
+    }
+    let data = cx.part_data().get(edge.part);
+    let stated = data.and_then(|entry| entry.data.reverse_blocked.as_ref());
+    // A statement goes before a block diagram; one that current passes back is a finding of the converter
+    if is_backwards && stated.is_some_and(|s| !s.is || inner.is_from_figure()) {
+        return false;
+    }
+    let is_supply = is_backwards
+        || is_forwards
+        || (cx.power().is_rail(edge.a) && cx.power().is_rail(edge.b));
+    is_supply && judge(cx, edge) == Judge::Switch
+}
+
+fn through_switch(cx: &Ctx, off: NetId, on: NetId, parts: &BTreeSet<PartId>) -> Option<Finding> {
+    let mut fed = backfed(cx, *parts.first()?, off, on)?;
+    let is_own = |w: &InnerWay| w.inner.kind == Kind::Diode && parts.contains(&w.part);
+    let inner = passing(cx, (on, off), &fed.why.value, &is_own);
+    let ways = inner.as_ref().map_or(&[][..], |p| p.ways.as_slice());
+    // A transistor has its body diode in every state, a chip what its circuit says
+    let is_plain = |part: &PartId| !cx.conduction().inner.parts.contains(part);
+    let passes = |part: &PartId| is_plain(part) || ways.iter().any(|w| w.part == *part);
+    let parts: BTreeSet<PartId> = parts.iter().copied().filter(passes).collect();
+    let has_plain = parts.iter().any(is_plain);
+    let diode = match parts.len() {
+        0 => return None,
+        1 => "the body diode",
+        _ => "the body diodes",
+    };
+    let mut way = format!("{diode} of {}", designators(cx, parts.iter().copied()));
+    if let Some(inner) = inner.as_ref().filter(|_| !has_plain) {
+        way += &inner.in_state(&fed.why.value);
+        inner.narrow(&mut fed.why.value);
+    }
+    let first = ways.first().filter(|w| w.is_sure() || !has_plain);
+    let source = first.map_or_else(
         || Provenance::Derived {
             rule: "the direction of the MOSFET".to_owned(),
         },
-        |way| way.inner.source(),
+        |way| way.source(cx),
     );
-    Some(finding(cx, &META, parts, &fed, (way.as_str(), source), FIX))
+    Some(finding(
+        cx,
+        &META,
+        &parts,
+        &fed,
+        (way.as_str(), source),
+        FIX,
+    ))
 }
 
 inventory::submit!(Registered(&Bkf4));
 
 #[cfg(test)]
 mod tests {
+    use crate::Finding;
+    use crate::bkf::circuit_paths::bench::*;
+    use crate::testing::Row;
+
     #[test]
     fn converters_and_switches_with_a_live_output() {
         // D1 holds the output of the buck U1 up while J1 is absent, D4 the output of the MOSFET Q1 while J3 is. Right:
@@ -180,24 +235,11 @@ mod tests {
         );
     }
 
-    /// A load switch between the inputs +5V_A and +5V_B with a load on +5V_A; the messages with their sources
-    fn through_a_load_switch(lib_id: &str, value: &str, own: &[(&str, &str)]) -> Vec<String> {
-        const P: &str = "passive";
-        let jack = |net| [("VBUS", P, net), ("GND", P, "GND")];
-        let (a, b) = (jack("+5V_A"), jack("+5V_B"));
-        let design = crate::testing::netlist(&[
-            (
-                "J1",
-                "Connector:USB_C_Receptacle_PowerOnly_6P",
-                "USB_C_Receptacle",
-                &a,
-            ),
-            (
-                "J2",
-                "Connector:USB_C_Receptacle_PowerOnly_6P",
-                "USB_C_Receptacle",
-                &b,
-            ),
+    /// A load switch between the inputs +5V_A and +5V_B with a load on +5V_A, while +5V_A is off
+    fn through_a_load_switch(lib_id: &str, value: &str, own: &str) -> Vec<Finding> {
+        let rows: [Row; 4] = [
+            port!("J1", "+5V_A"),
+            port!("J2", "+5V_B"),
             (
                 "U1",
                 lib_id,
@@ -209,62 +251,45 @@ mod tests {
                     ("GND", "power_in", "GND"),
                 ],
             ),
-            (
-                "U2",
-                "MCU:MCU",
-                "STM32G0B1",
-                &[
-                    ("VDD", "power_in", "+5V_A"),
-                    ("VSS", "power_in", "GND"),
-                    ("PA0", "bidirectional", "/EN"),
-                ],
-            ),
-        ]);
-        let states = "[states.without_j1]\nabsent = [\"J1\"]\n";
-        let project = crate::project_file::ProjectFile::parse("t.berc.toml", states).unwrap();
-        let mut opts = crate::RunOptions::default();
-        opts.config.overlay(&project.config);
-        let own = own
-            .iter()
-            .map(|(name, text)| ((*name).to_owned(), (*text).to_owned()));
-        opts.config.part_files = own.collect();
-        let report = crate::run_with(&[&super::Bkf4], &design, &opts).unwrap();
-        let found = report.findings.iter().chain(&report.candidates);
-        found
-            .map(|f| format!("{} {f:?}", f.fingerprint_names()))
-            .collect()
+            mcu!("U2", "+5V_A", "/EN"),
+        ];
+        found(&super::Bkf4, &rows, &without(1), own)
     }
+
+    /// The same with an own switch and `off` as the line of what is left while it is off
+    fn through_own(off: &str) -> Vec<Finding> {
+        let circuit = format!(
+            "[[part.circuit.switch]]\nname = \"S\"\nbetween = [\"VINT\", \"VBUS\"]\non = {{ high = [\"EN\"] }}\n\
+             {off}\ndoc = \"D p. 2\"\n"
+        );
+        let pins = ["VINT", "VBUS", "EN", "GND"];
+        let file = own(&pins, "class = \"load switch\"", &circuit);
+        through_a_load_switch("Power:OWN1", "OWN1", &file)
+    }
+
+    const FED: &str = "BKF-4:net +5V_A|net +5V_B|part U1";
 
     #[test]
     fn a_load_switch_passes_back_only_through_the_diode_of_its_circuit() {
         // Two transistors back to back: nothing passes while EN is low
-        let found = through_a_load_switch("Power:AOZ1375DI", "AOZ1375DI", &[]);
-        assert_eq!(found, Vec::<String>::new());
-        let file = r#"
-[docs]
-D = "Test part, Rev. A"
-[[part]]
-name = "OWN1"
-match = ["OWN1*"]
-class = "load switch"
-[[part.pin]]
-names = ["VINT", "VBUS", "EN", "GND"]
-doc = "D p. 1"
-[part.circuit]
-[[part.circuit.switch]]
-between = ["VINT", "VBUS"]
-on = { high = ["EN"] }
-off = { diode_from = "VBUS" }
-doc = "D p. 2"
-"#;
-        let found = through_a_load_switch("Power:OWN1", "OWN1", &[("own.toml", file)]);
-        let [found] = &found[..] else {
-            panic!("one finding: {found:?}");
-        };
-        assert!(
-            found.starts_with("BKF-4:net +5V_A|net +5V_B|part U1"),
-            "{found}"
-        );
-        assert!(found.contains("D p. 2"), "the page of the circuit: {found}");
+        let blocks = through_a_load_switch("Power:AOZ1375DI", "AOZ1375DI", "");
+        assert_eq!(blocks, []);
+        let passes = one(through_own("off = { diode_from = \"VBUS\" }"));
+        assert_eq!(passes.fingerprint_names(), FED);
+        let page = |f: &Finding| format!("{:?}", f.facts);
+        assert!(page(&passes).contains("D p. 2"), "{passes:#?}");
+        assert!(!is_estimate(&passes), "{passes:#?}");
+        // The diode from VINT lets nothing back into it
+        assert_eq!(through_own("off = { diode_from = \"VINT\" }"), []);
+    }
+
+    #[test]
+    fn a_load_switch_that_nobody_knows_the_rest_of_is_an_estimate() {
+        // The circuit does not say what is left while it is off
+        let found = one(through_own(""));
+        assert_eq!(found.fingerprint_names(), FED);
+        assert!(is_estimate(&found), "{found:#?}");
+        let facts = format!("{:?}", found.facts);
+        assert!(facts.contains("what the switch S does while it is off"), "{facts}");
     }
 }

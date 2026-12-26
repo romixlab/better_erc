@@ -1,13 +1,15 @@
 //! `SEQ-9` Rail not discharged at power-off for a part that needs it
 
+use crate::conn::circuit_protect::graph;
 use crate::mem::card_parts;
 use crate::mem::mem_12_supply::{card_supply, shared_supply};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
+use erc_analysis::conduction::inner::Kind;
 use erc_analysis::conduction::{Edge, Element, Limits, Mode};
 use erc_analysis::pins::PinUse;
-use erc_analysis::power_states::{Control, Feed};
+use erc_analysis::power_states::{Cause, Conducts, Control, Feed, PowerState};
 use erc_analysis::value::format_si;
 use erc_model::{NetId, PartId, PinId, Provenance, Unit};
 use std::collections::{BTreeMap, BTreeSet};
@@ -88,7 +90,7 @@ impl Check for Seq9 {
 
     /// The rails that firmware switches, with an SD card or a part whose data gives the voltage its supply has to fall
     /// below, and capacitors that the switch and the resistors to ground do not discharge that far in time. A load
-    /// switch or regulator whose data says nothing of a discharge is left out; a transistor has none.
+    /// switch or regulator whose data and circuit say nothing of a discharge is left out; a transistor has none.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let mut rails: BTreeMap<(PartId, NetId), (&Feed, Vec<Load>)> = BTreeMap::new();
         for load in loads(cx) {
@@ -175,8 +177,9 @@ fn switch<'c>(cx: &'c Ctx, net: NetId) -> Option<&'c Feed> {
 /// `None` without capacitors, when something else may discharge the rail, or when a value is not known
 fn fall(cx: &Ctx, feed: &Feed, loads: &[Load]) -> Option<Fall> {
     let nets = shared_supply(cx, feed.to);
-    let mut leaks: Vec<Leak> = Vec::new();
-    if !cx.classes().get(feed.part).is_transistor() {
+    let inside = inside(cx, feed, &nets)?;
+    let mut leaks: Vec<Leak> = inside.leaks;
+    if !inside.is_told && !cx.classes().get(feed.part).is_transistor() {
         leaks.push(own_discharge(cx, feed.part)?);
     }
     let mut farads = 0.0;
@@ -219,6 +222,73 @@ fn fall(cx: &Ctx, feed: &Feed, loads: &[Load]) -> Option<Fall> {
         leaks,
         seconds,
     })
+}
+
+/// What circuits of parts put from a rail to ground while its switch is off
+#[derive(Default)]
+struct Inside {
+    leaks: Vec<Leak>,
+    /// The circuit of the switch says what it does to its output, also where that is nothing
+    is_told: bool,
+}
+
+/// The resistors and switches to ground inside the parts on `nets` while `feed` is switched off; `None` when it is not
+/// known whether one discharges the rail, or how fast. A resistor of a load that may be there is one more thing of the
+/// loads that is not counted.
+fn inside(cx: &Ctx, feed: &Feed, nets: &BTreeSet<NetId>) -> Option<Inside> {
+    let conduction = cx.conduction();
+    let mut out = Inside::default();
+    let mut off: Option<PowerState> = None;
+    for (i, inner) in &conduction.inner.edges {
+        let edge = &conduction.edges[*i];
+        let is_to_ground = [(edge.a, edge.b), (edge.b, edge.a)]
+            .into_iter()
+            .any(|(rail, far)| nets.contains(&rail) && cx.power().is_ground(far));
+        if !is_to_ground || !matches!(inner.kind, Kind::Contact | Kind::Resistor) {
+            continue;
+        }
+        let is_own = edge.part == feed.part;
+        let state = match &off {
+            Some(state) => state,
+            None => off.insert(switched_off(cx, feed)?),
+        };
+        let conducts = cx.power_states().conducts(graph(cx), *i, state);
+        let ohms = inner.ohms.as_ref().and_then(|o| o.max.or(o.typ));
+        match (conducts, ohms.filter(|ohms| *ohms > 0.0)) {
+            (Conducts::No, _) => {}
+            (Conducts::Yes, Some(ohms)) => out.leaks.push(Leak {
+                ohms,
+                parts: vec![edge.part],
+                source: inner.source(),
+            }),
+            _ if is_own || inner.kind == Kind::Contact => return None,
+            _ => continue,
+        }
+        out.is_told |= is_own;
+    }
+    // An element of the switch that is not followed may discharge the rail as well
+    let is_at = |pins: &[PinId], test: &dyn Fn(NetId) -> bool| {
+        let mut nets = pins.iter().filter_map(|pin| cx.board().pin(*pin).net);
+        nets.any(test)
+    };
+    let mut stopped = conduction.inner.stopped.iter();
+    let is_open = stopped.any(|s| {
+        s.part == feed.part
+            && is_at(&s.pins, &|net| nets.contains(&net))
+            && is_at(&s.pins, &|net| cx.power().is_ground(net))
+    });
+    (!is_open).then_some(out)
+}
+
+/// The state in which the pin that drives `feed` has switched it off
+fn switched_off(cx: &Ctx, feed: &Feed) -> Option<PowerState> {
+    let Control::Driven { driver, .. } = &feed.control.value else {
+        return None;
+    };
+    let causes = BTreeSet::from([Cause::SwitchedOff(*driver)]);
+    let name = "switched off".to_owned();
+    let states = cx.power_states();
+    Some(states.state(name, causes, &BTreeMap::new(), cx.power_tree()))
 }
 
 /// What the part data says a switch or regulator does to its output while it is off
@@ -354,6 +424,61 @@ inventory::submit!(Registered(&Seq9));
 
 #[cfg(test)]
 mod tests {
+    use crate::Finding;
+    use crate::bkf::circuit_paths::bench::*;
+    use crate::testing::Row;
+
+    /// A load that starts anew below 0.7 V, with 10 µF, behind a load switch that U2 drives and that has 3.3 V. `keys`
+    /// are those of the resistor from OUT to ground.
+    fn behind_a_switch(keys: &str) -> Vec<Finding> {
+        let rows: [Row; 5] = [
+            port!("J1", "+3V3"),
+            (
+                "U1",
+                "Power:OWN1",
+                "OWN1",
+                &[
+                    ("IN", "power_in", "+3V3"),
+                    ("OUT", "power_out", "+3V3_SW"),
+                    ("EN", "input", "/EN"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+            mcu!("U2", "+3V3", "/EN"),
+            two!("C1", "Device:C", "10u", "+3V3_SW", "GND"),
+            (
+                "U3",
+                "Interface:TCA9535",
+                "TCA9535",
+                &[("VCC", "power_in", "+3V3_SW"), ("GND", "power_in", "GND")],
+            ),
+        ];
+        let circuit = format!(
+            "[[part.circuit.switch]]\nbetween = [\"IN\", \"OUT\"]\non = {{ high = [\"EN\"] }}\noff = \"blocks\"\n\
+             doc = \"D p. 2\"\n[[part.circuit.resistor]]\nbetween = [\"OUT\", \"GND\"]\n{keys}\ndoc = \"D p. 3\"\n"
+        );
+        let file = own(&["IN", "OUT", "EN", "GND"], "class = \"load switch\"", &circuit);
+        found(&super::Seq9, &rows, "", &file)
+    }
+
+    #[test]
+    fn the_discharge_resistor_of_the_circuit_counts_while_it_is_there() {
+        // 10 µF from 3.3 V to 0.7 V take 1.55 time constants: 2 ms with 120 Ω, 1.55 s with 100 kΩ
+        assert_eq!(behind_a_switch("ohms = { typ = 120.0 }\non = { low = [\"EN\"] }"), []);
+        let slow = one(behind_a_switch("ohms = { typ = 100e3 }\non = { low = [\"EN\"] }"));
+        assert_eq!(slow.fingerprint_names(), "SEQ-9:net +3V3_SW|part U1");
+        assert!(slow.message.contains("1551 ms to discharge through U1"), "{}", slow.message);
+        assert!(format!("{:?}", slow.facts).contains("D p. 3"), "{slow:#?}");
+        // There only while the switch is on
+        let gone = one(behind_a_switch("ohms = { typ = 120.0 }\non = { high = [\"EN\"] }"));
+        assert!(gone.message.contains("nothing but its loads"), "{}", gone.message);
+    }
+
+    #[test]
+    fn a_discharge_of_unknown_size_is_not_judged() {
+        assert_eq!(behind_a_switch("on = { low = [\"EN\"] }"), []);
+    }
+
     #[test]
     fn rails_that_keep_their_charge() {
         // Q1 switches the card in J1 and Q2 the expander U2 with nothing to discharge the rail, Q3 the card in J3 with
