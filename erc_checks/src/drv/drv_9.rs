@@ -1,9 +1,13 @@
 //! `DRV-9` Relay without a flyback diode
 
-use super::{designators, relay_coil, unclamped};
+use super::{designators, relay_coil, suppressors, unclamped};
+use crate::conn::circuit_protect::{inner_at, stopped_at};
 use crate::meta::*;
 use crate::{Ctx, Finding};
-use erc_model::{NetId, PartClass, PartId};
+use erc_analysis::conduction::Edge;
+use erc_analysis::conduction::inner::{InnerEdge, Kind, Stopped, When};
+use erc_analysis::graph::net_pins;
+use erc_model::{NetId, PartClass, PartId, Provenance};
 use std::collections::BTreeSet;
 
 pub struct Drv9;
@@ -14,10 +18,129 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Conduction,
+    ],
     overlaps: &[],
     params: &[],
 };
+
+/// A switched net of a coil that nothing outside the switching chip protects
+struct Switched<'c> {
+    net: NetId,
+    by: BTreeSet<PartId>,
+    /// The diode of a driver array on it, where that leads to no net of the coil
+    astray: Option<(&'c Edge, &'c InnerEdge)>,
+    /// An element inside the chip that is not followed and may take the kick
+    unsure: Option<&'c Stopped>,
+}
+
+/// The nets of the relay's coil, of all its pins where the coil is not known
+fn coil_nets(cx: &Ctx, relay: PartId) -> BTreeSet<NetId> {
+    let b = cx.board();
+    let coil = relay_coil::coil_pins(cx, relay);
+    let pins = b.part(relay).pins.iter();
+    pins.filter(|pin| coil.as_ref().is_none_or(|coil| coil.contains(pin)))
+        .filter_map(|pin| b.pin(*pin).net)
+        .collect()
+}
+
+/// Whether a way inside a chip at the switched net takes the kick of the coil on the nets `coil`: a diode to the coil's
+/// other end or to a rail no lower than that, straight or over a clamp on the board, a diode from the other end of a
+/// coil that is switched on its high side, or a clamp to ground
+fn takes_kick(cx: &Ctx, net: NetId, coil: &BTreeSet<NetId>, way: (&Edge, &InnerEdge)) -> bool {
+    let (edge, inner) = way;
+    let power = cx.power();
+    if inner.when != When::Always {
+        return false;
+    }
+    let far = edge.far(net);
+    let is_end = coil.contains(&far);
+    let is_out = edge.a == net;
+    match inner.kind {
+        Kind::Clamp => !is_out && (is_end || power.is_ground(far)),
+        Kind::Diode if is_out => {
+            let others = move || coil.iter().filter(move |end| **end != net);
+            let supply = others().filter_map(|end| power.volts(*end));
+            let supply = supply.reduce(f64::max);
+            // A rail below the coil's supply would keep the coil on through the diode
+            let is_low = power.volts(far).zip(supply).is_some_and(|(a, b)| a < b);
+            is_end
+                || (power.is_rail(far) && !is_low)
+                || others().any(|end| !suppressors(cx, far, *end).is_empty())
+        }
+        Kind::Diode => is_end,
+        _ => false,
+    }
+}
+
+/// The nets of [`unclamped`] whose kick no diode or clamp inside a chip takes either
+fn switched<'c>(cx: &'c Ctx, relay: PartId) -> Vec<Switched<'c>> {
+    let coil = coil_nets(cx, relay);
+    let mut out = Vec::new();
+    for (net, by) in unclamped(cx, relay, true) {
+        let ways = inner_at(cx, net);
+        if ways.iter().any(|way| takes_kick(cx, net, &coil, *way)) {
+            continue;
+        }
+        let is_open = |net: NetId| net_pins(cx.board(), net).count() < 2;
+        let mut diodes = ways.into_iter();
+        let astray = diodes.find(|(edge, inner)| {
+            inner.kind == Kind::Diode && edge.a == net && by.contains(&edge.part) && !is_open(edge.b)
+        });
+        let unsure = by.iter().find_map(|part| stopped_at(cx, *part, net).next());
+        out.push(Switched {
+            net,
+            by,
+            astray,
+            unsure,
+        });
+    }
+    out
+}
+
+/// The finding on a switched net of a known coil
+fn bare_coil(cx: &Ctx, relay: PartId, on: Switched) -> Finding {
+    let b = cx.board();
+    let mut f = cx
+        .finding(&META)
+        .part(relay)
+        .net(on.net)
+        .related_parts(on.by.iter().copied());
+    let mut more = String::new();
+    if let Some((edge, inner)) = on.astray {
+        // Said although the part may have more that is not followed: the diode is there, and does not help
+        let far = &b.net(edge.b).name;
+        let chip = &b.part(edge.part).designator;
+        more = format!(" (the diode inside {chip} goes to {far}, which is not the supply of the coil)");
+        f = f.related_nets([edge.b]).fact(
+            format!("way from {} to {far}", b.pin_name(edge.pins.0)),
+            inner.words(&|pin| b.pin_name(pin)),
+            inner.source(),
+        );
+    } else if let Some(stopped) = on.unsure {
+        let chip = &b.part(stopped.part).designator;
+        more = format!(" on the board, and whether {chip} takes the kick inside is not known");
+        f = f.severity(Severity::Warning).fact(
+            format!("{} of {chip}", stopped.element.name),
+            format!("not followed: {}", stopped.why),
+            Provenance::Datasheet {
+                doc: stopped.element.doc.clone(),
+            },
+        );
+    }
+    f.message(format!(
+        "relay {} is switched on {} by {} with no flyback diode, TVS or RC{more}: the coil's kick takes the switch into avalanche",
+        b.part(relay).designator,
+        b.net(on.net).name,
+        designators(cx, on.by.iter().copied())
+    ))
+    .fix("a diode across the coil (cathode to the supply side), with a Zener in series for fast release; or a TVS where the driver has the headroom")
+    .build()
+}
 
 impl Check for Drv9 {
     fn meta(&self) -> &'static CheckMeta {
@@ -27,15 +150,14 @@ impl Check for Drv9 {
     /// A fitted electromechanical relay with a pin switched by a transistor or an IC output and no diode, TVS or
     /// RC across the coil or the switch. The coil's pins are read from the part data, the symbol's drawing or their
     /// names. Where none tells them from the contacts, one warning per relay says so. A relay no switch drives is
-    /// not judged.
+    /// not judged. The diodes and clamps in the circuit of the switching chip count where they lead the kick away.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let b = cx.board();
         let mut out = Vec::new();
         for k in cx.view().fitted_components() {
             if cx.classes().get(k) != PartClass::Relay {
                 continue;
             }
-            let switched = unclamped(cx, k, true);
+            let switched = switched(cx, k);
             if switched.is_empty() {
                 continue;
             }
@@ -43,40 +165,25 @@ impl Check for Drv9 {
                 out.push(unknown_coil(cx, k, &switched));
                 continue;
             }
-            for (net, switches) in switched {
-                out.push(
-                    cx.finding(&META)
-                        .part(k)
-                        .net(net)
-                        .related_parts(switches.iter().copied())
-                        .message(format!(
-                            "relay {} is switched on {} by {} with no flyback diode, TVS or RC: the coil's kick takes the switch into avalanche",
-                            b.part(k).designator,
-                            b.net(net).name,
-                            designators(cx, switches.iter().copied())
-                        ))
-                        .fix("a diode across the coil (cathode to the supply side), with a Zener in series for fast release; or a TVS where the driver has the headroom")
-                        .build(),
-                );
-            }
+            out.extend(switched.into_iter().map(|on| bare_coil(cx, k, on)));
         }
         out
     }
 }
 
 /// The one finding on a relay whose coil is not known, with the switched nets that may be the coil's
-fn unknown_coil(cx: &Ctx, relay: PartId, switched: &[(NetId, BTreeSet<PartId>)]) -> Finding {
+fn unknown_coil(cx: &Ctx, relay: PartId, switched: &[Switched]) -> Finding {
     let b = cx.board();
     let nets: Vec<&str> = switched
         .iter()
-        .map(|(net, _)| b.net(*net).name.as_str())
+        .map(|on| b.net(on.net).name.as_str())
         .collect();
-    let switches = switched.iter().flat_map(|(_, parts)| parts).copied();
+    let switches = switched.iter().flat_map(|on| &on.by).copied();
     let switches: BTreeSet<PartId> = switches.collect();
     cx.finding(&META)
         .severity(Severity::Warning)
         .part(relay)
-        .related_nets(switched.iter().map(|(net, _)| *net))
+        .related_nets(switched.iter().map(|on| on.net))
         .related_parts(switches.iter().copied())
         .message(format!(
             "which pins of relay {} are its coil is not known, and {} switched with no flyback diode, TVS or RC: {}",
@@ -158,5 +265,96 @@ mod tests {
             "{:#?}",
             report.findings
         );
+    }
+
+    /// A relay from +12V whose coil the driver OWNDRV switches to ground, with the common cathode of its diodes on `com`;
+    /// `more` goes on with the driver's circuit
+    fn driven_by_an_array(com: &str, more: &str) -> Vec<(Severity, String)> {
+        const P: &str = "passive";
+        let own = format!(
+            r#"
+[docs]
+D = "Test part, Rev. A"
+[[part]]
+name = "OWNDRV"
+match = ["OWNDRV*"]
+[[part.pin]]
+names = ["IN1", "OUT1", "K", "GND"]
+doc = "D p. 1"
+[part.circuit]
+[[part.circuit.switch]]
+between = ["OUT1", "GND"]
+on = {{ high = ["IN1"] }}
+off = "blocks"
+doc = "D p. 2"
+{more}
+"#
+        );
+        let design = crate::testing::netlist(&[
+            (
+                "K1",
+                "Relay:OWNRELAY",
+                "OWNRELAY",
+                &[("A1", P, "+12V"), ("A2", P, "/COIL")],
+            ),
+            (
+                "U1",
+                "Transistor_Array:OWNDRV",
+                "OWNDRV",
+                &[
+                    ("IN1", "input", "/ON"),
+                    ("OUT1", "open_collector", "/COIL"),
+                    ("K", P, com),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+            (
+                "U2",
+                "Interface:OTHER",
+                "OTHER",
+                &[
+                    ("VDD", "power_in", "+5V"),
+                    ("OUT", "output", "/ON"),
+                    ("GND", "power_in", "GND"),
+                ],
+            ),
+        ]);
+        let mut opts = RunOptions::default();
+        opts.config.part_files = [("own.toml".to_owned(), own)].into();
+        let report = run_with(&[&super::Drv9], &design, &opts).unwrap();
+        let found = report.findings.into_iter();
+        found.map(|f| (f.severity, f.message)).collect()
+    }
+
+    #[test]
+    fn the_diodes_of_a_driver_array_take_the_kick() {
+        let diode = "[[part.circuit.diode]]\nfrom = \"OUT1\"\nto = \"K\"\ndoc = \"D p. 3\"\n";
+        assert!(driven_by_an_array("+12V", diode).is_empty());
+        // At 5 V they do not take the kick of a coil at 12 V, and without them nothing does
+        for (more, says) in [(diode, "the diode inside U1 goes to +5V"), ("", "or RC: ")] {
+            let found = driven_by_an_array("+5V", more);
+            let [(severity, message)] = &found[..] else {
+                panic!("one finding: {found:?}");
+            };
+            assert_eq!(*severity, Severity::Error, "{message}");
+            assert!(message.contains(says), "{message}");
+        }
+    }
+
+    #[test]
+    fn a_clamp_to_ground_inside_the_driver_takes_the_kick() {
+        let clamp = "[[part.circuit.clamp]]\nfrom = \"GND\"\nto = \"OUT1\"\nvolts = { min = 40.0 }\ndoc = \"D p. 3\"\n";
+        assert!(driven_by_an_array("+5V", clamp).is_empty());
+    }
+
+    #[test]
+    fn what_is_not_followed_inside_the_driver_makes_a_warning() {
+        let source = "[[part.circuit.capacitor]]\nbetween = [\"OUT1\", \"GND\"]\nfarads = 1e-9\ndoc = \"D p. 3\"\n";
+        let found = driven_by_an_array("+5V", source);
+        let [(severity, message)] = &found[..] else {
+            panic!("one finding: {found:?}");
+        };
+        assert_eq!(*severity, Severity::Warning, "{message}");
+        assert!(message.contains("whether U1 takes the kick inside is not known"), "{message}");
     }
 }

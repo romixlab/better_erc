@@ -25,12 +25,13 @@ pub(crate) mod usb_vbus;
 pub(crate) mod usb_vbus_ports;
 
 use crate::Ctx;
-use crate::conn::circuit_protect::protectors;
+use crate::conn::circuit_protect::{graph, protectors};
 use crate::text::designators;
 use erc_analysis::access::series_neighbours;
 use erc_analysis::connector::{TypeCPin, is_plug, type_c_pins};
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::{net_degree, net_pins};
+use erc_analysis::power_states::Conducts;
 use erc_analysis::pull::pulls;
 use erc_model::class::ConnectorKind;
 use erc_model::{Board, NetId, PartClass, PartId, PinId};
@@ -275,6 +276,29 @@ pub(crate) fn behind_protector(cx: &Ctx, pin: PinId) -> Vec<NetId> {
 /// The nets a CC line runs over from `net`: through series resistors up to [`CC_SERIES_OHMS_MAX`], ferrites, jumpers
 /// and net ties, and through a port protector ([`behind_protector`])
 pub(crate) fn cc_path(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
+    cc_walk(cx, net, &|pin| behind_protector(cx, pin))
+}
+
+/// The nets of [`cc_path`] that are still joined to `net` while the board has no supply. A port protector is open then,
+/// unless its circuit says that it stays closed.
+pub(crate) fn cc_path_unpowered(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
+    cc_walk(cx, net, &|pin| {
+        let p = cx.board().pin(pin);
+        let (Some(net), Some(off)) = (p.net, cx.power_states().off()) else {
+            return Vec::new();
+        };
+        let mut own = protectors(cx, net);
+        own.retain(|protector| {
+            let when = &protector.inner.when;
+            protector.part == p.part
+                && cx.power_states().holds(graph(cx), when, off) == Conducts::Yes
+        });
+        own.iter().map(|protector| protector.far).collect()
+    })
+}
+
+/// The nets a CC line runs over from `net`, with `through` to say where it goes on behind a pin of a chip
+fn cc_walk(cx: &Ctx, net: NetId, through: &dyn Fn(PinId) -> Vec<NetId>) -> BTreeSet<NetId> {
     let b = cx.board();
     let classes = cx.classes();
     let mut seen = BTreeSet::from([net]);
@@ -292,7 +316,7 @@ pub(crate) fn cc_path(cx: &Ctx, net: NetId) -> BTreeSet<NetId> {
             })
             .map(|(_, far)| far)
             .collect();
-        next.extend(net_pins(b, n).flat_map(|pin| behind_protector(cx, pin)));
+        next.extend(net_pins(b, n).flat_map(through));
         for far in next {
             if seen.insert(far) {
                 queue.push(far);

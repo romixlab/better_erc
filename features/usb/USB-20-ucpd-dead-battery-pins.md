@@ -7,3 +7,5 @@ code:
   - erc_checks/src/usb/usb_20.rs
   - erc_checks/src/conn/circuit_protect.rs
 ---
+
+A port protector shows Rd as its circuit joins it, on its port side only. Where that is not known, the finding is a warning.
