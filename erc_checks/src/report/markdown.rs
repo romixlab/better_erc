@@ -27,10 +27,10 @@ impl Report {
                 plural(s.errors, "error"),
                 plural(s.warnings, "warning"),
                 plural(s.suggestions, "suggestion")
-            ) + &match s.repeats {
+            ) + &*match s.repeats {
                 0 => String::new(),
                 n => format!(", {n} repeated on a sheet"),
-            } + &match s.folded {
+            } + &*match s.folded {
                 0 => String::new(),
                 n => format!(", {n} under their cause"),
             }
@@ -192,7 +192,7 @@ fn member(shown: &Shown, values: &[String], of: &Lines, render: Render) -> Strin
     if let Some(fix) = f.fix.as_ref().filter(|_| of.fix().is_none()) {
         write!(out, "<br>Fix: {}", cell(fix)).unwrap();
     }
-    out + &consequences(shown)
+    out + &*consequences(shown)
 }
 
 /// The findings folded under one

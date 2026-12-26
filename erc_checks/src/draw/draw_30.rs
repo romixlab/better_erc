@@ -190,7 +190,7 @@ mod tests {
             format!("(property \"{name}\" \"{value}\" (at 0 0 0) {font})")
         };
         let fields = |reference: &str, value: &str| {
-            property("Reference", reference) + &property("Value", value)
+            property("Reference", reference) + &*property("Value", value)
         };
         let row = |i: usize| 2.54 * i as f64;
         let drawn: String = (0..pins.len())

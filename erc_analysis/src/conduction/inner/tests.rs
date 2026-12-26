@@ -161,7 +161,7 @@ fn diodes_against_each_other_are_no_way() {
              off = {{ diode_from = \"{from}\" }}\ndoc = \"D p. 2\"\n"
         )
     };
-    let circuit = one("S1", "\"A\", \"mid\"", "mid") + &one("S2", "\"mid\", \"B\"", "mid");
+    let circuit = one("S1", "\"A\", \"mid\"", "mid") + &*one("S2", "\"mid\", \"B\"", "mid");
     let found = own(&circuit);
     let contacts = found.iter().filter(|l| l.contains("Contact")).count();
     assert_eq!(contacts, 1, "{found:?}");
@@ -234,7 +234,7 @@ fn limits(circuit: &str) -> (Vec<f64>, Vec<String>, bool) {
 #[test]
 fn ways_side_by_side_have_only_the_limits_of_both() {
     let pair = |one: &str, other: &str| {
-        limits(&(switch("S1", ["A", "B"], "G", one) + &switch("S2", ["A", "B"], "C", other)))
+        limits(&(switch("S1", ["A", "B"], "G", one) + &*switch("S2", ["A", "B"], "C", other)))
     };
     let (six, five) = (opens_above(6.0), opens_above(5.0));
     let up_to_d = "passes_up_to = \"D\"";
@@ -264,8 +264,8 @@ fn clamps_of_different_volts_side_by_side_have_no_known_voltage() {
         assert_eq!(edges.len(), 1, "{edges:?}");
         edges[0].volts.as_ref().and_then(|v| v.typ)
     };
-    assert_eq!(volts(&(clamp(6.0) + &clamp(6.0))), Some(6.0));
-    assert_eq!(volts(&(clamp(6.0) + &clamp(9.0))), None);
+    assert_eq!(volts(&(clamp(6.0) + &*clamp(6.0))), Some(6.0));
+    assert_eq!(volts(&(clamp(6.0) + &*clamp(9.0))), None);
 }
 
 #[test]
@@ -273,7 +273,7 @@ fn elements_in_series_keep_the_limits_of_each() {
     let more = format!("{}\npasses_up_to = \"C\"", opens_above(6.0));
     let other = format!("{}\npasses_up_to = \"D\"", opens_above(5.0));
     let found = limits(
-        &(switch("S1", ["A", "mid"], "G", &more) + &switch("S2", ["mid", "B"], "G", &other)),
+        &(switch("S1", ["A", "mid"], "G", &more) + &*switch("S2", ["mid", "B"], "G", &other)),
     );
     assert_eq!(
         found,
@@ -288,7 +288,7 @@ fn pins_that_a_search_did_not_come_to_are_not_known() {
     let resistor = |a: &str, b: &str| {
         format!("[[part.circuit.resistor]]\nbetween = [\"{a}\", \"{b}\"]\ndoc = \"D p. 2\"\n")
     };
-    let mut circuit = resistor("A", "n0") + &resistor("n8", "B") + &resistor("C", "D");
+    let mut circuit = resistor("A", "n0") + &*resistor("n8", "B") + &*resistor("C", "D");
     for (i, a) in nodes.iter().enumerate() {
         circuit.extend(nodes[i + 1..].iter().map(|b| resistor(a, b)));
     }
@@ -354,7 +354,7 @@ fn a_nested_switch_is_in_place_with_the_name_of_its_part() {
         "values = { ron = 4.0 }",
     );
     assert_eq!(
-        nested(&(one + &two), &[("cell", CELL)]),
+        nested(&(one + &*two), &[("cell", CELL)]),
         [
             "A -> B Contact PassGate 5 ohm [switch X1.S and resistor X1.R] G high",
             "C -> D Contact PassGate 7 ohm [switch X2.S and resistor X2.R] G high",
@@ -365,7 +365,7 @@ fn a_nested_switch_is_in_place_with_the_name_of_its_part() {
 #[test]
 fn a_part_inside_a_nested_part_is_in_place_too() {
     let outer = "[part.circuit]\npins = [\"P\", \"Q\", \"E\"]\n".to_owned()
-        + &part("Y", "cell", "IN = \"P\", OUT = \"Q\", EN = \"E\"", "");
+        + &*part("Y", "cell", "IN = \"P\", OUT = \"Q\", EN = \"E\"", "");
     let found = nested(
         &part("X1", "pair", "P = \"A\", Q = \"B\", E = \"G\"", ""),
         &[("pair", &outer), ("cell", CELL)],
@@ -389,7 +389,8 @@ fn two_pins_on_one_node_of_a_nested_part_are_joined() {
         found,
         ["A -> B Resistor Resistor(Some(0.0)) 0 ohm [resistor X1.Q] always"]
     );
-    let gate = part("X1", "link", "P = \"en\", Q = \"G\"", "") + &switch("S", ["A", "B"], "en", "");
+    let gate =
+        part("X1", "link", "P = \"en\", Q = \"G\"", "") + &*switch("S", ["A", "B"], "en", "");
     assert_eq!(
         nested(&gate, &[("link", link)]),
         ["A -> B Contact PassGate [switch S] G high"]
@@ -448,7 +449,7 @@ fn an_inverter_turns_the_level_of_its_pin() {
         closes("low", &gate("I", "buffer", &["G"], "en", None)),
         "G low"
     );
-    let two = gate("I1", "not", &["G"], "mid", None) + &gate("I2", "not", &["mid"], "en", None);
+    let two = gate("I1", "not", &["G"], "mid", None) + &*gate("I2", "not", &["mid"], "en", None);
     assert_eq!(closes("high", &two), "G high");
 }
 
@@ -483,7 +484,7 @@ fn a_gate_without_its_supply_is_not_high_and_perhaps_low() {
     let with_supply = switch("S", ["A", "B"], "en", "")
         .replace("high = [\"en\"]", "low = [\"en\"], powered = [\"D\"]");
     assert_eq!(
-        own(&(with_supply + &inverter)),
+        own(&(with_supply + &*inverter)),
         ["A -> B Contact PassGate [switch S] (G high and D powered)"]
     );
 }
@@ -491,7 +492,7 @@ fn a_gate_without_its_supply_is_not_high_and_perhaps_low() {
 #[test]
 fn a_loop_of_gates_ends_and_is_named() {
     let two =
-        gate("I1", "or", &["mid", "G"], "en", None) + &gate("I2", "buffer", &["en"], "mid", None);
+        gate("I1", "or", &["mid", "G"], "en", None) + &*gate("I2", "buffer", &["en"], "mid", None);
     assert_eq!(
         closes("high", &two),
         "(not known: the level of en, which depends on itself or G high)"
@@ -505,7 +506,7 @@ fn what_decides_by_a_voltage_or_has_no_pull_up_is_not_known() {
     let both = gate("X", "and", &["mid", "C"], "en", None) + comparator;
     let switch = switch("S", ["A", "B"], "en", "");
     // C low still opens it for certain
-    assert!(own(&(switch + &both)).contains(
+    assert!(own(&(switch + &*both)).contains(
         &"A -> B Contact PassGate [switch S] (not known: the comparator K that drives mid and C high)"
             .to_owned()
     ));
@@ -563,7 +564,7 @@ fn a_channel_with_a_direction_pin_is_one_edge_from_its_first_side() {
         ["B", "en", "A"],
         "low = [\"G\"], powered = [\"D\"]",
     );
-    for circuit in [to_b.clone() + &to_a, to_a + &to_b] {
+    for circuit in [to_b.clone() + &*to_a, to_a + &*to_b] {
         let found = own(&circuit);
         assert_eq!(found.len(), 3, "one edge and two stops: {found:?}");
         assert!(
@@ -583,8 +584,8 @@ fn channels_with_a_direction_pin_repeat() {
     let circuit = "[[part.circuit.repeat]]\nnames = { P = [\"A\", \"C\"], Q = [\"B\", \"D\"], X = [\"x1\", \"x2\"], \
          Y = [\"y1\", \"y2\"] }\n"
         .to_owned()
-        + &driver("repeat.", "to B", ["P", "X", "Q"], "high = [\"G\"]").replace("supply = \"D\"\n", "")
-        + &driver("repeat.", "to A", ["Q", "Y", "P"], "low = [\"G\"]").replace("supply = \"D\"\n", "");
+        + &*driver("repeat.", "to B", ["P", "X", "Q"], "high = [\"G\"]").replace("supply = \"D\"\n", "")
+        + &*driver("repeat.", "to A", ["Q", "Y", "P"], "low = [\"G\"]").replace("supply = \"D\"\n", "");
     let text = file(&circuit).replace("\"mid\"", "\"x1\", \"x2\", \"y1\", \"y2\"");
     let pins = ["A", "B", "C", "D", "G"].map(|name| (name, P, name));
     let found = shown("OWN1", &pins, &[("own.toml", &text)]);
@@ -625,7 +626,7 @@ fn clamps_and_diodes_in_series() {
         edge.volts.as_ref().and_then(|v| v.typ)
     };
     // Two clamps the same way break down together
-    let same = clamp(there, 6.0) + &clamp(on, 5.0);
+    let same = clamp(there, 6.0) + &*clamp(on, 5.0);
     assert_eq!(
         own(&same),
         ["A -> B Clamp Clamp [zener Z and zener Z] always"]
@@ -633,24 +634,24 @@ fn clamps_and_diodes_in_series() {
     assert_eq!(volts(&same), Some(11.0));
     // Against each other they conduct either way above a voltage, which no edge says
     assert_eq!(
-        own(&(clamp(there, 6.0) + &clamp(off, 6.0))),
+        own(&(clamp(there, 6.0) + &*clamp(off, 6.0))),
         [
             "stop zener Z at A,B: clamps against each other conduct either way, but only above a voltage"
         ]
     );
     // A diode the same way blocks the breakdown: the two are a diode, without the voltage of the clamp
-    let with_diode = clamp(there, 6.0) + &diode(on);
+    let with_diode = clamp(there, 6.0) + &*diode(on);
     assert_eq!(
         own(&with_diode),
         ["A -> B Diode BodyDiode [zener Z and diode V] always"]
     );
     assert_eq!(volts(&with_diode), None);
     assert_eq!(
-        own(&(clamp(back, 6.0) + &diode(on))),
+        own(&(clamp(back, 6.0) + &*diode(on))),
         ["stop zener Z at A,B: a clamp against a diode conducts one way, but only above a voltage"]
     );
-    assert_eq!(volts(&(diode(there) + &diode(on))), Some(1.0));
-    assert_eq!(own(&(diode(there) + &diode(off))), Vec::<String>::new());
+    assert_eq!(volts(&(diode(there) + &*diode(on))), Some(1.0));
+    assert_eq!(own(&(diode(there) + &*diode(off))), Vec::<String>::new());
 }
 
 /// The lines of [`own`] in the order of the alphabet
@@ -695,12 +696,12 @@ const BLOCKS: &str = "otherwise = \"blocks\"";
 #[test]
 fn a_rest_at_an_inner_node_is_in_series_with_the_elements() {
     assert_eq!(
-        own(&(rest(["A", "mid"], "G", BLOCKS) + &resistor(["mid", "B"], 3.0))),
+        own(&(rest(["A", "mid"], "G", BLOCKS) + &*resistor(["mid", "B"], 3.0))),
         ["A -> B Contact PassGate [rest and resistor R] G high"]
     );
     let diode = rest(["A", "mid"], "G", "otherwise = { diode_from = \"mid\" }");
     assert_eq!(
-        sorted(&(diode + &resistor(["mid", "B"], 3.0))),
+        sorted(&(diode + &*resistor(["mid", "B"], 3.0))),
         [
             "A -> B Contact PassGate [rest and resistor R] G high",
             "B -> A Diode BodyDiode [resistor R and rest] always",
@@ -711,7 +712,7 @@ fn a_rest_at_an_inner_node_is_in_series_with_the_elements() {
 #[test]
 fn a_rest_gives_the_condition_that_is_not_known_and_adds_to_one_that_is() {
     let stated = rest(["A", "B"], "C", BLOCKS);
-    let with = |on: &str| own(&(switch("S", ["A", "B"], on, "") + &stated));
+    let with = |on: &str| own(&(switch("S", ["A", "B"], on, "") + &*stated));
     assert_eq!(
         with("C"),
         ["A -> B Contact PassGate [switch S] C high"],
@@ -726,13 +727,13 @@ fn a_rest_gives_the_condition_that_is_not_known_and_adds_to_one_that_is() {
         with("en"),
         ["A -> B Contact PassGate [switch S and rest] C high"]
     );
-    let two = switch("S1", ["A", "mid"], "en", "") + &switch("S2", ["mid", "B"], "G", "");
+    let two = switch("S1", ["A", "mid"], "en", "") + &*switch("S2", ["mid", "B"], "G", "");
     assert_eq!(
-        own(&(two + &stated)),
+        own(&(two + &*stated)),
         ["A -> B Contact PassGate [switch S1 and switch S2 and rest] C high"]
     );
     assert_eq!(
-        own(&(stated + &rest(["A", "B"], "D", BLOCKS))),
+        own(&(stated + &*rest(["A", "B"], "D", BLOCKS))),
         ["A -> B Contact PassGate [rest and rest] (C high or D high)"]
     );
 }
@@ -752,12 +753,12 @@ fn a_rest_without_otherwise_leaves_diodes_that_are_not_known() {
     let open = switch("S", ["A", "B"], "G", "").replace("off = \"blocks\"\n", "");
     assert_eq!(own(&open).len(), 3);
     assert_eq!(
-        own(&(open.clone() + &rest(["A", "B"], "G", BLOCKS))),
+        own(&(open.clone() + &*rest(["A", "B"], "G", BLOCKS))),
         ["A -> B Contact PassGate [switch S] G high"]
     );
     let diode = rest(["A", "B"], "G", "otherwise = { diode_from = \"B\" }");
     assert_eq!(
-        sorted(&(open + &diode)),
+        sorted(&(open + &*diode)),
         [
             "A -> B Contact PassGate [switch S] G high",
             "B -> A Diode BodyDiode [rest] always",
@@ -895,7 +896,7 @@ fn an_open_switch_leaves_its_resistance() {
         ]
     );
     // One open switch of two in series leaves a resistor, and no contact
-    let found = sorted(&(leaky("S1", ["A", "mid"], "G") + &leaky("S2", ["mid", "B"], "C")));
+    let found = sorted(&(leaky("S1", ["A", "mid"], "G") + &*leaky("S2", ["mid", "B"], "C")));
     let [contact, resistor] = found.as_slice() else {
         panic!("a contact and a resistor: {found:?}");
     };
@@ -952,7 +953,7 @@ fn an_n_channel_between_two_lines_passes_less_than_its_gate_voltage() {
 #[test]
 fn ways_side_by_side_have_no_resistance_unless_one_is_a_short() {
     let two = |one: f64, other: f64| {
-        let found = own(&(resistor(["A", "B"], one) + &resistor(["A", "B"], other)));
+        let found = own(&(resistor(["A", "B"], one) + &*resistor(["A", "B"], other)));
         assert_eq!(found.len(), 1, "{found:?}");
         found[0].clone()
     };
@@ -967,7 +968,7 @@ fn ways_side_by_side_have_no_resistance_unless_one_is_a_short() {
 fn a_gate_does_not_drive_its_own_supply() {
     let inverter = gate("I", "not", &["A"], "mid", Some("D"));
     assert_eq!(
-        own(&(inverter + &resistor(["mid", "D"], 1000.0))),
+        own(&(inverter + &*resistor(["mid", "D"], 1000.0))),
         Vec::<String>::new()
     );
 }
@@ -975,8 +976,8 @@ fn a_gate_does_not_drive_its_own_supply() {
 #[test]
 fn a_pull_up_to_another_supply_may_make_an_output_high() {
     let inverter = gate("I", "not", &["G"], "en", Some("D"));
-    let circuit = switch("S", ["A", "B"], "en", "") + &inverter;
-    let with = |supply: &str| own(&(circuit.clone() + &resistor(["en", supply], 1000.0)));
+    let circuit = switch("S", ["A", "B"], "en", "") + &*inverter;
+    let with = |supply: &str| own(&(circuit.clone() + &*resistor(["en", supply], 1000.0)));
     let own_supply = "A -> B Contact PassGate [switch S] (G low and D powered)".to_owned();
     assert_eq!(with("D"), [own_supply]);
     let other = "A -> B Contact PassGate [switch S] ((G low and D powered) or (D unpowered and not known: the output \
@@ -1009,8 +1010,8 @@ fn each_element_has_a_condition_of_its_own() {
     // The switch and its diode; a resistor that is on no way; a rest
     let circuit = switch("S", ["A", "B"], "G", "")
         .replace("off = \"blocks\"", "off = { diode_from = \"B\" }")
-        + &resistor(["C", "mid"], 3.0)
-        + &rest(["C", "D"], "A", BLOCKS);
+        + &*resistor(["C", "mid"], 3.0)
+        + &*rest(["C", "D"], "A", BLOCKS);
     let b = own_bench(&circuit);
     let part = b.board.part_by_designator("U1").unwrap();
     let name = |pin: PinId| b.board.pin(pin).name.clone();

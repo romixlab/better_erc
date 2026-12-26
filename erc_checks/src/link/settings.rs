@@ -406,7 +406,7 @@ fn contradiction(net: &str, sources: &[Source]) -> Vec<String> {
                 toml_key(&first.name),
                 other.file,
                 toml_key(&other.name),
-            ) + &match other.on == other.name {
+            ) + &*match other.on == other.name {
                 true => String::new(),
                 false => format!(", {} is {}", toml_key(&other.name), other.on),
             }

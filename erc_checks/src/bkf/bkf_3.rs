@@ -439,7 +439,7 @@ fn passing_parts(cx: &Ctx, ways: &[Way], worst: &Way) -> String {
         words.push(format!("the switches inside {}", designators(cx, chips)));
     }
     let state = worst.switch().map(|s| in_state(&s.state, &worst.why.value));
-    and_list(&words) + &state.unwrap_or_default()
+    and_list(&words) + &*state.unwrap_or_default()
 }
 
 inventory::submit!(Registered(&Bkf3));

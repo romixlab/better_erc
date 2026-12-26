@@ -875,13 +875,13 @@ mod tests {
 
     #[test]
     fn a_move_must_not_run_over_text() {
-        let wires = wire(1, 50.0, 50.0, 60.0) + &wire(2, 51.27, 65.0, 75.0);
+        let wires = wire(1, 50.0, 50.0, 60.0) + &*wire(2, 51.27, 65.0, 75.0);
         assert_eq!(
             fingerprints_of(&super::Draw36, &sheet(&wires)),
             ["DRAW-36:item wire of x 50 y 50|item wire of x 65 y 51.27|sheet /"]
         );
         // A note on each wire's way to the other's line
-        let notes = wires + &note(1, 50.0, 51.27) + &note(2, 64.0, 50.0);
+        let notes = wires + &*note(1, 50.0, 51.27) + &*note(2, 64.0, 50.0);
         assert_eq!(
             fingerprints_of(&super::Draw36, &sheet(&notes)),
             Vec::<String>::new()
@@ -892,9 +892,9 @@ mod tests {
     fn a_line_kept_is_not_traded_for_another() {
         // Each of the two rows has two wires on it: none is moved off its row onto the other
         let rows = wire(1, 50.0, 50.0, 58.0)
-            + &wire(2, 50.0, 62.0, 70.0)
-            + &wire(3, 51.27, 75.0, 83.0)
-            + &wire(4, 51.27, 87.0, 95.0);
+            + &*wire(2, 50.0, 62.0, 70.0)
+            + &*wire(3, 51.27, 75.0, 83.0)
+            + &*wire(4, 51.27, 87.0, 95.0);
         assert_eq!(
             fingerprints_of(&super::Draw36, &sheet(&rows)),
             Vec::<String>::new()
@@ -956,8 +956,8 @@ mod tests {
             Vec::<String>::new()
         );
         let wired = segment(1, (50.0, 55.08), (50.0, 60.0))
-            + &segment(2, (50.0, 60.0), (52.54, 60.0))
-            + &segment(3, (52.54, 60.0), (52.54, 64.92));
+            + &*segment(2, (50.0, 60.0), (52.54, 60.0))
+            + &*segment(3, (52.54, 60.0), (52.54, 64.92));
         assert_eq!(
             fingerprints_of(&super::Draw36, &parts((50.0, 50.0), (52.54, 70.0), &wired)),
             ["DRAW-36:item R1 body|item W1 body|sheet /"]

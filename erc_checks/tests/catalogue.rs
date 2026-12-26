@@ -98,7 +98,7 @@ fn a_long_title_is_named() {
             "- <a id=\"i2c-{number}\"></a>🛑 `I2C-{number}` {title} ≈ I2C-9 · impl: easy (NET-4) · [📖](checks/i2c/i2c-{number}.md)\n"
         )
     };
-    let text = line(1, &"Ω".repeat(TITLE_MAX)) + &line(2, &"Ω".repeat(TITLE_MAX + 1));
+    let text = line(1, &"Ω".repeat(TITLE_MAX)) + &*line(2, &"Ω".repeat(TITLE_MAX + 1));
     let long = long_titles(&Catalogue::parse(&text));
     assert_eq!(long.len(), 1, "{long:?}");
     assert!(long[0].starts_with("I2C-2: 61 characters"), "{long:?}");

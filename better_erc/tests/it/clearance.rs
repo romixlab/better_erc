@@ -103,13 +103,13 @@ fn sheet_box() -> String {
 
 #[test]
 fn a_wire_on_a_sheets_own_pin_is_not_near_its_box() {
-    let on_pin = sheet_box() + &wire(1, (40.0, 22.54), (60.0, 22.54));
+    let on_pin = sheet_box() + &*wire(1, (40.0, 22.54), (60.0, 22.54));
     assert_eq!(
         findings("sheet_pin", &on_pin, Config::default()),
         Vec::<String>::new()
     );
     // A wire running down 0.5 mm left of the box and its file name, tied to nothing of it
-    let passing = on_pin + &wire(2, (59.5, 25.0), (59.5, 40.0));
+    let passing = on_pin + &*wire(2, (59.5, 25.0), (59.5, 40.0));
     assert_eq!(
         findings("sheet_pass", &passing, Config::default()),
         [
@@ -122,19 +122,19 @@ fn a_wire_on_a_sheets_own_pin_is_not_near_its_box() {
 #[test]
 fn a_text_box_border_over_a_wire_is_not_a_finding() {
     // The border crosses a wire at x 60 and runs 0.3 mm beside one at y 79.7; the text sits at the top left
-    let wires = wire(1, (60.0, 40.0), (60.0, 90.0)) + &wire(2, (45.0, 79.7), (58.0, 79.7));
-    let around = wires.clone() + &text_box(1, "Note", (50.0, 50.0), (20.0, 30.0));
+    let wires = wire(1, (60.0, 40.0), (60.0, 90.0)) + &*wire(2, (45.0, 79.7), (58.0, 79.7));
+    let around = wires.clone() + &*text_box(1, "Note", (50.0, 50.0), (20.0, 30.0));
     assert_eq!(
         findings("box_border", &around, Config::default()),
         Vec::<String>::new()
     );
     // The text itself across the wire, and 0.3 mm beside it
-    let over = wires.clone() + &text_box(1, "A long note", (55.0, 50.0), (20.0, 10.0));
+    let over = wires.clone() + &*text_box(1, "A long note", (55.0, 50.0), (20.0, 10.0));
     assert_eq!(
         findings("box_text_over", &over, Config::default()),
         ["DRAW-9:item text box \"A long note\"|item wire of x 60 y 40|sheet /"]
     );
-    let beside = wires + &text_box(1, "Note", (60.3, 60.0), (10.0, 10.0));
+    let beside = wires + &*text_box(1, "Note", (60.3, 60.0), (10.0, 10.0));
     assert_eq!(
         findings("box_text_beside", &beside, Config::default()),
         ["DRAW-34:item text box \"Note\"|item wire of x 60 y 40|sheet /"]
@@ -144,8 +144,8 @@ fn a_text_box_border_over_a_wire_is_not_a_finding() {
 #[test]
 fn a_text_box_border_needs_no_room_from_a_part() {
     // A box drawn around R1's wire, its top 1.19 mm under the pin end; its text far to the left
-    let part = resistor(1, "R1", (60.0, 60.0, 0), None) + &wire(1, (60.0, 65.08), (60.0, 80.0));
-    let around = part + &text_box(1, "N", (50.0, 66.27), (25.0, 10.0));
+    let part = resistor(1, "R1", (60.0, 60.0, 0), None) + &*wire(1, (60.0, 65.08), (60.0, 80.0));
+    let around = part + &*text_box(1, "N", (50.0, 66.27), (25.0, 10.0));
     assert_eq!(
         findings("box_part", &around, Config::default()),
         Vec::<String>::new()
@@ -155,13 +155,13 @@ fn a_text_box_border_needs_no_room_from_a_part() {
 #[test]
 fn a_label_needs_no_room_from_its_own_net() {
     // A wire of the label's own net leaves its start downwards, just under the text
-    let own = label(1, "A", (50.0, 50.0)) + &wire(1, (50.0, 50.0), (50.0, 55.0));
+    let own = label(1, "A", (50.0, 50.0)) + &*wire(1, (50.0, 50.0), (50.0, 55.0));
     assert_eq!(
         findings("label_own", &own, Config::default()),
         Vec::<String>::new()
     );
     // The same wire on another net
-    let other = label(1, "A", (50.0, 50.0)) + &wire(1, (50.0, 50.3), (50.0, 55.0));
+    let other = label(1, "A", (50.0, 50.0)) + &*wire(1, (50.0, 50.3), (50.0, 55.0));
     assert_eq!(
         findings("label_other", &other, Config::default()),
         ["DRAW-34:item label A|item wire of x 50 y 50.3|sheet /"]
@@ -174,17 +174,17 @@ fn label(n: u32, name: &str, at: (f64, f64)) -> String {
     format!(
         "(label \"{name}\" (at {x} {y} 0) (effects (font (size 1.27 1.27)) (justify left bottom)) \
          (uuid \"c6000000-0000-4000-8000-0000000000{n:02}\"))\n"
-    ) + &wire(n + 50, (x, y), (x + 7.62, y))
+    ) + &*wire(n + 50, (x, y), (x + 7.62, y))
 }
 
 #[test]
 fn labels_on_neighbouring_rows_share_one_margin() {
-    let rows = label(1, "A", (50.0, 50.0)) + &label(2, "B", (50.0, 52.54));
+    let rows = label(1, "A", (50.0, 50.0)) + &*label(2, "B", (50.0, 52.54));
     assert_eq!(
         findings("label_rows", &rows, Config::default()),
         Vec::<String>::new()
     );
-    let closer = label(1, "A", (50.0, 50.0)) + &label(2, "B", (50.0, 52.0));
+    let closer = label(1, "A", (50.0, 50.0)) + &*label(2, "B", (50.0, 52.0));
     assert_eq!(
         findings("label_closer", &closer, Config::default()),
         [
@@ -205,7 +205,7 @@ fn spacing(word: &str) -> Config {
 fn tight_spacing_lets_parts_pack() {
     // Two horizontal resistors one grid step apart, bodies 0.508 mm apart; R2's Value just right of R1's pin end
     let packed = resistor(1, "R1", (50.0, 50.0, 90), None)
-        + &resistor(2, "R2", (50.0, 52.54, 90), Some((56.2, 50.0)));
+        + &*resistor(2, "R2", (50.0, 52.54, 90), Some((56.2, 50.0)));
     assert_eq!(
         findings("packed_tight", &packed, Config::default()),
         Vec::<String>::new()
@@ -231,7 +231,7 @@ fn tight_spacing_lets_parts_pack() {
 fn tight_spacing_still_finds_overlaps_and_fields_on_wires() {
     // Bodies sharing area: a real overlap in both spacings
     let onto =
-        resistor(1, "R1", (50.0, 50.0, 90), None) + &resistor(2, "R2", (50.0, 51.5, 90), None);
+        resistor(1, "R1", (50.0, 50.0, 90), None) + &*resistor(2, "R2", (50.0, 51.5, 90), None);
     for word in ["tight", "sparse"] {
         let found = findings(&format!("onto_{word}"), &onto, spacing(word));
         assert!(
@@ -241,7 +241,7 @@ fn tight_spacing_still_finds_overlaps_and_fields_on_wires() {
     }
     // A field just left of a wire it is not on: too close in both spacings
     let near_wire = resistor(1, "R1", (50.0, 50.0, 90), Some((60.0, 50.0)))
-        + &wire(1, (61.0, 45.0), (61.0, 52.0));
+        + &*wire(1, (61.0, 45.0), (61.0, 52.0));
     for word in ["tight", "sparse"] {
         let found = findings(&format!("near_wire_{word}"), &near_wire, spacing(word));
         assert!(

@@ -98,7 +98,7 @@ pub(super) fn textconv(bytes: &[u8]) -> Option<String> {
     circuit_tape::is_tape(bytes).then(|| match circuit_tape::open(bytes) {
         Ok(o) => {
             let losses: String = o.losses.iter().map(|l| format!("# berc: {l}\n")).collect();
-            losses + &text::write(&o.library)
+            losses + &*text::write(&o.library)
         }
         Err(e) => format!("# berc: the circuit file does not read: {e}\n"),
     })

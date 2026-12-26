@@ -504,8 +504,8 @@ mod tests {
         // Bodies exactly the two part margins (2 x 1.27 mm) apart, edge to edge of the library boxes: a resistor's
         // rectangle and a capacitor's thick plates, whose strokes do not count
         let at = |r2: f64| {
-            let r = symbol("R", "R1", 60.0, 60.0, 1) + &symbol("R", "R2", r2, 60.0, 2);
-            sheet(&(r + &symbol("C", "C1", 54.412, 60.0, 3)))
+            let r = symbol("R", "R1", 60.0, 60.0, 1) + &*symbol("R", "R2", r2, 60.0, 2);
+            sheet(&(r + &*symbol("C", "C1", 54.412, 60.0, 3)))
         };
         assert_eq!(sparse(&Draw34, &at(64.572)), Vec::<String>::new());
         assert_eq!(
@@ -520,11 +520,11 @@ mod tests {
     fn bodies_count_by_what_they_draw() {
         // Diagonal bars 2.54 mm apart: their boxes overlap, the bars do not
         let apart = sheet(
-            &(symbol("Probe", "TP1", 50.0, 50.0, 1) + &symbol("Probe", "TP2", 52.54, 50.0, 2)),
+            &(symbol("Probe", "TP1", 50.0, 50.0, 1) + &*symbol("Probe", "TP2", 52.54, 50.0, 2)),
         );
         assert_eq!(fingerprints_of(&Draw9, &apart), Vec::<String>::new());
         let onto = sheet(
-            &(symbol("Probe", "TP1", 50.0, 50.0, 1) + &symbol("Probe", "TP2", 50.3, 50.0, 2)),
+            &(symbol("Probe", "TP1", 50.0, 50.0, 1) + &*symbol("Probe", "TP2", 50.3, 50.0, 2)),
         );
         assert_eq!(
             fingerprints_of(&Draw9, &onto),
@@ -552,12 +552,12 @@ mod tests {
              (property \"Sheetfile\" \"child.kicad_sch\" (at 81.28 59 0) (effects (font (size 1.27 1.27)) (justify left top))) \
              (pin \"{SDA SCL}\" bidirectional (at 81.28 50.8 180) (uuid \"e9000000-0000-4000-8000-000000000501\") \
              (effects (font (size 1.27 1.27)) (justify left))))";
-        let line = bus(60.96, 50.8, 81.28, 50.8, 1) + &bus(60.96, 50.8, 60.96, 71.12, 2);
-        let drawn = sheet(&(line.clone() + &label(63.5, 50.8) + child));
+        let line = bus(60.96, 50.8, 81.28, 50.8, 1) + &*bus(60.96, 50.8, 60.96, 71.12, 2);
+        let drawn = sheet(&(line.clone() + &*label(63.5, 50.8) + child));
         assert_eq!(fingerprints_of(&Draw9, &drawn), Vec::<String>::new());
         assert_eq!(sparse(&Draw34, &drawn), Vec::<String>::new());
         // Another bus through the label's text
-        let crossed = sheet(&(line + &label(63.5, 50.8) + &bus(66.04, 43.18, 66.04, 49.8, 3)));
+        let crossed = sheet(&(line + &*label(63.5, 50.8) + &*bus(66.04, 43.18, 66.04, 49.8, 3)));
         assert_eq!(fingerprints_of(&Draw9, &crossed).len(), 1);
     }
 
@@ -569,10 +569,10 @@ mod tests {
                  (uuid \"e9000000-0000-4000-8000-0000000006{n:02}\"))"
             )
         };
-        let rows = sheet(&(label(50.8, 1) + &label(53.34, 2)));
+        let rows = sheet(&(label(50.8, 1) + &*label(53.34, 2)));
         assert_eq!(fingerprints_of(&Draw34, &rows), Vec::<String>::new());
         // Closer than a row, the flags all but touch
-        let closer = sheet(&(label(50.8, 1) + &label(53.2, 2)));
+        let closer = sheet(&(label(50.8, 1) + &*label(53.2, 2)));
         assert_eq!(
             fingerprints_of(&Draw34, &closer),
             ["DRAW-34:item label SDA1|item label SDA2|sheet /"]
@@ -587,22 +587,22 @@ mod tests {
                  (uuid \"e9000000-0000-4000-8000-000000000700\"))"
             )
         };
-        let inside = sheet(&(symbol("R", "R1", 60.0, 60.0, 1) + &caption(60.0, 60.0)));
+        let inside = sheet(&(symbol("R", "R1", 60.0, 60.0, 1) + &*caption(60.0, 60.0)));
         assert_eq!(fingerprints_of(&Draw9, &inside), Vec::<String>::new());
-        let on_edge = sheet(&(symbol("R", "R1", 60.0, 60.0, 1) + &caption(61.0, 60.0)));
+        let on_edge = sheet(&(symbol("R", "R1", 60.0, 60.0, 1) + &*caption(61.0, 60.0)));
         assert_eq!(fingerprints_of(&Draw9, &on_edge).len(), 1);
         // The plates of a capacitor are drawn inside its box
-        let on_plate = sheet(&(symbol("C", "C1", 60.0, 60.0, 1) + &caption(60.0, 60.762)));
+        let on_plate = sheet(&(symbol("C", "C1", 60.0, 60.0, 1) + &*caption(60.0, 60.762)));
         assert_eq!(fingerprints_of(&Draw9, &on_plate).len(), 1);
     }
 
     #[test]
     fn a_text_box_around_parts_counts_by_its_text() {
-        let parts = symbol("R", "R1", 60.0, 60.0, 1) + &symbol("R", "R2", 70.0, 60.0, 2);
-        let around = sheet(&(parts.clone() + &text_box(55.0, 50.0, 20.0, 20.0)));
+        let parts = symbol("R", "R1", 60.0, 60.0, 1) + &*symbol("R", "R2", 70.0, 60.0, 2);
+        let around = sheet(&(parts.clone() + &*text_box(55.0, 50.0, 20.0, 20.0)));
         assert_eq!(fingerprints_of(&Draw9, &around), Vec::<String>::new());
         // The border through the middle of both bodies
-        let across = sheet(&(parts + &text_box(55.0, 60.0, 20.0, 10.0)));
+        let across = sheet(&(parts + &*text_box(55.0, 60.0, 20.0, 10.0)));
         assert_eq!(
             fingerprints_of(&Draw9, &across),
             [
