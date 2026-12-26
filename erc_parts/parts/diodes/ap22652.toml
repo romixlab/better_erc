@@ -2,16 +2,14 @@
 DS41186 = "Diodes Incorporated AP22652, AP22653, AP22652A, AP22653A, DS41186 Rev. 5, March 2026"
 
 [[part]]
-name = "AP22652/AP22653"
-match = ["AP2265[23]*"]
-reverse_blocked = { is = true, doc = "DS41186 p. 1, blocked during shutdown" }
+name = "AP22652"
+match = ["AP22652*"]
 
 [part.figures]
 vin = { min = 3.0, max = 5.5, doc = "DS41186 p. 4" }
 vin_abs_max = { max = 6.0, doc = "DS41186 p. 4" }
 iout_max = { max = 2.1, doc = "DS41186 p. 4" }
 ambient_range = { min = -40.0, max = 85.0, doc = "DS41186 p. 4" }
-output_discharge = { typ = 600.0, doc = "DS41186 p. 5, while disabled" }
 
 [part.current_limit]
 pin = "ILIM"
@@ -21,6 +19,10 @@ typ = { amps_at_1k = 30.321, power = 1.055 }
 max = { amps_at_1k = 31.033, power = 1.031 }
 resistor = { min = 10e3, max = 210e3, doc = "DS41186 p. 10, recommended" }
 doc = "DS41186 p. 10, best-fit current-limit threshold equations"
+
+[[part.pin]]
+names = ["IN", "GND"]
+doc = "DS41186 p. 2"
 
 [[part.pin]]
 names = ["EN"]
@@ -48,3 +50,87 @@ kind = "resistor"
 to = "ground"
 value = { min = 10e3, max = 210e3, doc = "DS41186 p. 4" }
 doc = "DS41186 p. 2"
+
+# Inside: a transistor that blocks both ways while it is off, on with EN low, and the discharge of the output. The
+# discharge also works while IN is below its threshold, but for a limited time only (p. 5, note 9).
+# While on, the chip also opens the switch when OUT is 65 mV above IN (p. 6 and p. 10), which no key of a switch says.
+[part.circuit]
+undervoltage = { IN = { typ = 2.65, max = 2.95 }, doc = "DS41186 p. 5" }
+[[part.circuit.switch]]
+between = ["IN", "OUT"]
+ohms = { typ = 0.065, max = 0.135, doc = "DS41186 p. 5, maximum from -40 °C to 85 °C" }
+on = { low = ["EN"], powered = ["IN"] }
+off = "blocks"
+doc = "DS41186 p. 2 and p. 3, off p. 1, leakage without IN p. 5"
+[[part.circuit.resistor]]
+between = ["OUT", "GND"]
+ohms = { typ = 600.0, doc = "DS41186 p. 5" }
+on = { high = ["EN"] }
+doc = "DS41186 p. 11, while disabled"
+
+[[part]]
+name = "AP22653"
+match = ["AP22653*"]
+
+[part.figures]
+vin = { min = 3.0, max = 5.5, doc = "DS41186 p. 4" }
+vin_abs_max = { max = 6.0, doc = "DS41186 p. 4" }
+iout_max = { max = 2.1, doc = "DS41186 p. 4" }
+ambient_range = { min = -40.0, max = 85.0, doc = "DS41186 p. 4" }
+
+[part.current_limit]
+pin = "ILIM"
+output = "OUT"
+min = { amps_at_1k = 28.955, power = 1.075 }
+typ = { amps_at_1k = 30.321, power = 1.055 }
+max = { amps_at_1k = 31.033, power = 1.031 }
+resistor = { min = 10e3, max = 210e3, doc = "DS41186 p. 10, recommended" }
+doc = "DS41186 p. 10, best-fit current-limit threshold equations"
+
+[[part.pin]]
+names = ["IN", "GND"]
+doc = "DS41186 p. 2"
+
+[[part.pin]]
+names = ["EN"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+vih = { volts = 1.5 }
+vil = { volts = 0.4 }
+doc = "DS41186 p. 4"
+
+[[part.pin]]
+names = ["OUT", "FAULT"]
+abs_max = { volts = 6.0 }
+doc = "DS41186 p. 4"
+
+[[part.required]]
+pins = ["IN"]
+kind = "capacitor"
+to = "ground"
+value = { min = 0.1e-6, doc = "DS41186 p. 4" }
+doc = "DS41186 p. 2"
+
+[[part.required]]
+pins = ["ILIM"]
+kind = "resistor"
+to = "ground"
+value = { min = 10e3, max = 210e3, doc = "DS41186 p. 4" }
+doc = "DS41186 p. 2"
+
+# Inside: a transistor that blocks both ways while it is off, on with EN high, and the discharge of the output. The
+# discharge also works while IN is below its threshold, but for a limited time only (p. 5, note 9).
+# While on, the chip also opens the switch when OUT is 65 mV above IN (p. 6 and p. 10), which no key of a switch says.
+[part.circuit]
+undervoltage = { IN = { typ = 2.65, max = 2.95 }, doc = "DS41186 p. 5" }
+[[part.circuit.switch]]
+between = ["IN", "OUT"]
+ohms = { typ = 0.065, max = 0.135, doc = "DS41186 p. 5, maximum from -40 °C to 85 °C" }
+on = { high = ["EN"], powered = ["IN"] }
+off = "blocks"
+doc = "DS41186 p. 2 and p. 3, off p. 1, leakage without IN p. 5"
+[[part.circuit.resistor]]
+between = ["OUT", "GND"]
+ohms = { typ = 600.0, doc = "DS41186 p. 5" }
+on = { low = ["EN"] }
+doc = "DS41186 p. 11, while disabled"

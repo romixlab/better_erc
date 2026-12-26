@@ -28,3 +28,32 @@ doc = "DS5760-04 p. 9 and 10, open pin p. 3"
 names = ["FB", "PG"]
 abs_max = { volts = 6.5 }
 doc = "DS5760-04 p. 9"
+
+[[part.pin]]
+names = ["VIN", "SW", "GND"]
+doc = "DS5760-04 p. 3"
+
+# Inside: a half bridge that switches all the time, so no level of a pin says when VIN and SW are joined, and the
+# resistor that discharges the output through the inductor
+[part.circuit]
+undervoltage = { VIN = { min = 2.15, typ = 2.3, max = 2.47 }, doc = "DS5760-04 p. 10" }
+[[part.circuit.part]]
+name = "Power stage"
+part = "the half bridge"
+pins = { VIN = "VIN", SW = "SW", GND = "GND" }
+doc = "DS5760-04 p. 4, 120 mΩ to VIN and 80 mΩ to GND p. 10"
+[[part.circuit.diode]]
+from = "SW"
+to = "VIN"
+from_figure = true
+doc = "DS5760-04 p. 4, the high-side MOSFET, drawn without its diode"
+[[part.circuit.diode]]
+from = "GND"
+to = "SW"
+from_figure = true
+doc = "DS5760-04 p. 4, the low-side MOSFET, drawn without its diode"
+[[part.circuit.resistor]]
+between = ["SW", "GND"]
+ohms = { typ = 150.0, doc = "DS5760-04 p. 11" }
+on = { low = ["EN"] }
+doc = "DS5760-04 p. 7, output active discharge"
