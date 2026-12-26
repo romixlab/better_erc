@@ -241,7 +241,7 @@ better_erc cannot follow every element. These make the answer "not known", and t
 - A comparator, an operational amplifier, or a latch that decides whether a switch is closed. It decides by a voltage, or by what happened before.
 - The output stage of a gate that drives a pin. The signal is followed, but not the current from the supply of the gate.
 - A `part` that has no circuit, or whose pins are not all joined.
-- A `scripted` part whose script did not run.
+- A `scripted` part. No script runs yet: the text is kept, and the part joins nothing that better_erc knows of. Describe such a chip with a `rest` if its states are simple.
 - Two clamps against each other, or a clamp against a diode.
 
 No check concludes that a way is open because of such an element.
