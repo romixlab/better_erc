@@ -38,3 +38,52 @@ operating_max = { volts = 5.5 }
 when_open = "forbidden"
 leakage = 2e-6
 doc = "SCES515N table 5.1 p. 4, table 5.3 p. 5, II p. 6"
+
+[[part.pin]]
+names = ["GND"]
+doc = "SCES515N table 4-2 p. 3"
+
+# Inside: a buffer each way for each channel, one of them on by DIR. Its output is off without both supplies.
+[part.circuit]
+pins = ["VCCA", "VCCB", "GND", "DIR", "A", "B"]
+nodes = ["TO_B", "TO_A"]
+[[part.circuit.gate]]
+name = "to B"
+logic = "buffer"
+inputs = ["A"]
+output = "TO_B"
+supply = "VCCB"
+ground = "GND"
+doc = "SCES515N table 7-1 p. 14, block diagram p. 13"
+[[part.circuit.switch]]
+name = "to B, output"
+between = ["TO_B", "B"]
+on = { high = ["DIR"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+doc = "SCES515N table 7-1 p. 14, off without a supply p. 14, Ioff p. 6"
+[[part.circuit.gate]]
+name = "to A"
+logic = "buffer"
+inputs = ["B"]
+output = "TO_A"
+supply = "VCCA"
+ground = "GND"
+doc = "SCES515N table 7-1 p. 14, block diagram p. 13"
+[[part.circuit.switch]]
+name = "to A, output"
+between = ["TO_A", "A"]
+on = { low = ["DIR"], powered = ["VCCA", "VCCB"] }
+off = "blocks"
+doc = "SCES515N table 7-1 p. 14, off without a supply p. 14, Ioff p. 6"
+[[part.circuit.diode]]
+from = "GND"
+to = "A"
+doc = "SCES515N IIK and IOK with note 2 p. 4"
+[[part.circuit.diode]]
+from = "GND"
+to = "B"
+doc = "SCES515N IIK and IOK with note 2 p. 4"
+[[part.circuit.diode]]
+from = "GND"
+to = "DIR"
+doc = "SCES515N IIK and IOK with note 2 p. 4"
