@@ -11,7 +11,21 @@ use erc_parts::db::{BoardParts, ProjectParts, builtin_circuits, entries_of};
 use std::fmt::Write;
 
 /// Part and element, with why its stop is right
-const STOPS: &[(&str, &str, &str)] = &[];
+const STOPS: &[(&str, &str, &str)] = &[
+    (
+        "CD74HC4067",
+        "switch",
+        "the datasheet does not say what a gate passes without a supply",
+    ),
+    ("RT5760", "part Power stage", "a converter, no contact"),
+    ("TLV702", "part Pass element", "a regulator, no contact"),
+    ("TLV702P", "part Pass element", "a regulator, no contact"),
+    (
+        "TS3A5223",
+        "switch",
+        "the datasheet does not say what a switch passes without a supply",
+    ),
+];
 
 /// A netlist with one part, each pin on a net of its own
 fn netlist(name: &str, pins: &[String]) -> String {
