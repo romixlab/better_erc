@@ -2,11 +2,11 @@
 id: CFG-12
 title: Project file writer
 status: done
-summary: "One writer of the project file that keeps comments, order and formatting: waivers, net voltages, power states, links."
+summary: "One writer of the project file that keeps comments, order and formatting: waivers, net voltages, power states, links, facts about the board."
 code:
   - erc_checks/src/project_file/edit.rs
   - erc_checks/src/project_file/fs.rs
-related: [CFG-2, CFG-3, APP-10]
+related: [CFG-2, CFG-3, APP-10, CFG-15]
 ---
 
 Edits are done all together or not at all, and the file is replaced in one step. An edit is refused with the reason when

@@ -164,6 +164,21 @@ fn converters() {
 
 /// A converter whose symbol tells no class is one by its pins
 #[test]
+fn reference_and_common_mode_pins() {
+    check(
+        PartClass::Ic,
+        "ADC",
+        &[
+            ("REFP", T::Input, Some(U::Reference)),
+            ("REFN", T::Input, Some(U::Reference)),
+            ("VCM", T::Output, Some(U::AnalogOutput)),
+            ("VOCM", T::Input, Some(U::AnalogInput)),
+            ("VCM", T::PowerIn, Some(U::Supply)),
+        ],
+    );
+}
+
+#[test]
 fn converter_by_its_pins() {
     check(
         PartClass::Ic,

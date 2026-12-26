@@ -92,6 +92,7 @@ impl<'d> Alone<'d> {
             };
             f.linked_own = true;
             f.severity = known.severity;
+            f.toned_down.clone_from(&known.toned_down);
             f.input_hash.clone_from(&known.input_hash);
             !of_linked.disabled.contains(&f.check)
         });

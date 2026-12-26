@@ -36,6 +36,16 @@ Set them in the project file under `[checks."BOM-2"]`, or for one run with `--se
 |---|---|---|
 | `BOM-2.usual_min` | 3 | the fewest capacitors of one rating and dielectric, and more than half of those of the value and case, that make it the usual one |
 
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `stage = "study"` | one severity lower | a few boards are made, so the count of different parts costs little |
+
+Why this hides no damage: both parts fit where they are.
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-2` reports on it.

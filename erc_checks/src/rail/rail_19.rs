@@ -1,11 +1,15 @@
 //! `RAIL-19` Analog supply on the digital rail without a filter
 
 use super::{designators, ground_named, pin_list};
+use crate::lay::lay_25::is_voltage_reference;
 use crate::meta::*;
+use crate::short::described;
 use crate::{Ctx, Finding};
+use erc_analysis::analog::{AmpPin, amp_pin};
 use erc_analysis::feed::power_in_on;
 use erc_analysis::graph::net_pins;
-use erc_model::{EcadPinType, NetId, PartId, PinId};
+use erc_analysis::pins::PinUse;
+use erc_model::{EcadPinType, NetId, PartClass, PartId, PinId};
 use std::collections::BTreeSet;
 
 pub struct Rail19;
@@ -37,13 +41,87 @@ pub(crate) fn analog_supply_name(name: &str) -> bool {
         || (n.starts_with("VDD") && n.split('_').any(|w| w == "ANA" || w == "ANALOG"))
 }
 
+/// Whether a part has analog circuits only, so that its supply pin puts no switching noise on a rail: an op-amp or a
+/// voltage reference without a digital line, or an IC whose every signal pin is known to be analog. The output of an IC
+/// that its description calls an amplifier, such as a current-sense amplifier, is; a gate driver has the same pin names.
+/// A comparator switches its output, and a regulator passes on the current of its load: both count as digital, and so
+/// does an IC with a pin of no known use or with a supply pin named for logic.
+fn analog_only(cx: &Ctx, part: PartId) -> bool {
+    let b = cx.board();
+    let text = described(cx, part);
+    let amplifier = text.contains("amplifier") && !text.contains("driver");
+    let uses = || {
+        b.part(part).pins.iter().map(|pin| {
+            cx.pins().what(*pin).or_else(|| {
+                let pin = b.pin(*pin);
+                let role = amp_pin(&pin.name, pin.etype.get().copied());
+                (amplifier && role.is_some_and(|(role, _)| role == AmpPin::Out))
+                    .then_some(PinUse::AnalogOutput)
+            })
+        })
+    };
+    let digital = |what: PinUse| {
+        matches!(
+            what,
+            PinUse::Data
+                | PinUse::Gpio
+                | PinUse::ChipSelect { .. }
+                | PinUse::ClockIn
+                | PinUse::ClockOut
+                | PinUse::Interrupt
+        )
+    };
+    let signal = |what: PinUse| {
+        matches!(
+            what,
+            PinUse::AnalogInput | PinUse::AnalogOutput | PinUse::Sense
+        )
+    };
+    let quiet = |what: PinUse| {
+        matches!(
+            what,
+            PinUse::Supply
+                | PinUse::Ground
+                | PinUse::Reference
+                | PinUse::Setting
+                | PinUse::Compensation
+                | PinUse::Enable { .. }
+                | PinUse::Standby { .. }
+                | PinUse::ExposedPad
+                | PinUse::NoConnect
+        )
+    };
+    // `DVDD`, `IOVDD`: a converter whose symbol leaves out the lines of its bus
+    let logic_supply = b.part(part).pins.iter().any(|pin| {
+        let name = b.pin(*pin).name.to_ascii_uppercase();
+        [
+            "DVDD", "DVCC", "VDDD", "VCCD", "VDDIO", "VCCIO", "IOVDD", "IOVCC", "VIO", "VLOGIC",
+        ]
+        .iter()
+        .any(|logic| name.starts_with(logic))
+    });
+    if logic_supply {
+        return false;
+    }
+    match cx.classes().get(part) {
+        PartClass::Opamp => !uses().flatten().any(digital),
+        PartClass::Ic if is_voltage_reference(cx, part) => !uses().flatten().any(digital),
+        PartClass::Ic => {
+            uses().flatten().any(signal)
+                && uses().all(|what| what.is_some_and(|what| signal(what) || quiet(what)))
+        }
+        _ => false,
+    }
+}
+
 impl Check for Rail19 {
     fn meta(&self) -> &'static CheckMeta {
         &META
     }
 
     /// The nets of analog supply pins (by name) with, on the same net or behind 0 Ω resistors, jumpers or net
-    /// ties only, the power pins of digital supplies (power inputs not named analog or ground)
+    /// ties only, the power pins of digital supplies: power inputs not named analog or ground, of parts that are not
+    /// [`analog_only`]
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -72,6 +150,7 @@ impl Check for Rail19 {
                 let d: Vec<PinId> = power_in_on(cx.view(), *n)
                     .into_iter()
                     .filter(|p| !analog(*p) && !ground_named(cx, *p))
+                    .filter(|p| !analog_only(cx, b.pin(*p).part))
                     .collect();
                 if !d.is_empty() {
                     digital.extend(d);
@@ -141,6 +220,18 @@ mod tests {
                 "RAIL-19:net +3V3|net +3V3_VDDA|part R1|pin U2.2",
                 "RAIL-19:net +3V3|pin U1.2"
             ],
+            "{found:?}"
+        );
+    }
+
+    #[test]
+    fn analog_parts_on_an_analog_rail() {
+        // The converter U1 shares +3V3_A with an op-amp, a current-sense amplifier and a voltage reference. U5 shares
+        // +3V3_B with an op-amp and an EEPROM, U8 shares +3V3_C with a comparator
+        let found = crate::testing::fingerprints(&super::Rail19, "rail-19_analog_rail");
+        assert_eq!(
+            found,
+            ["RAIL-19:net +3V3_B|pin U5.1", "RAIL-19:net +3V3_C|pin U8.1"],
             "{found:?}"
         );
     }

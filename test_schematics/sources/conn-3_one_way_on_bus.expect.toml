@@ -136,10 +136,6 @@ subjects = ["net /RX_B", "pin U5.8"]
 also = ["IO-6"]
 
 [[finding]]
-check = "IO-16"
-subjects = ["net /SENSE_ADC", "part R2", "part R3"]
-
-[[finding]]
 check = "LVL-7"
 subjects = ["net +3V3", "net +5V", "part U1"]
 

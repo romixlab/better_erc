@@ -3,8 +3,9 @@
 use crate::agent;
 use crate::open_dialog::Picker;
 use crate::pages::{self, Page};
-use crate::panels::{Inspector, ProjectTabs};
+use crate::panels::{FactsDialog, Inspector, ProjectTabs};
 use crate::session::{self, Focus, Request, Session, SessionOptions};
+use crate::views::CircuitView;
 use crate::views::states::{self, SELECTOR, Selector};
 use better_erc::workspace::{self, ItemRef};
 use std::collections::BTreeSet;
@@ -23,6 +24,8 @@ const OPEN_NETLISTS: &str = "file.open_netlists";
 const RELOAD: &str = "file.reload";
 const CLOSE: &str = "file.close";
 
+/// How much of the page the circuit of a chip gets beside its open tiles
+const CIRCUIT_SHARE: f32 = 0.5;
 const NOTHING_OPEN: &str = "No project is open";
 
 /// Bumped when the saved layout of an older version no longer fits
@@ -123,6 +126,7 @@ pub struct BetterErcApp {
     /// Whether the left and the right panel are there
     panels: [bool; 2],
     inspector: Inspector,
+    facts: FactsDialog,
     selector: Selector,
     guard: Option<StartupGuard>,
 }
@@ -176,6 +180,7 @@ impl BetterErcApp {
             picker,
             panels,
             inspector: Inspector::default(),
+            facts: FactsDialog::default(),
             selector: Selector::default(),
             guard: options.guard,
         }
@@ -289,6 +294,7 @@ impl eframe::App for BetterErcApp {
         }
         let out = self.shell.show(ui, slots);
         session.apply(tabs.requests(&out.documents));
+        let facts_asked = tabs.facts_asked(&out.documents);
         session.apply(asked);
         session.apply(switched);
         if let Some(page) = closed {
@@ -317,9 +323,18 @@ impl eframe::App for BetterErcApp {
         if let Some(page) = self.session.take_page() {
             self.shell.chrome_mut().pick_place(page.key());
         }
+        if let Some(chip) = self.session.take_circuit() {
+            let view = Box::new(CircuitView::of(chip));
+            let side = ve_app::Side::Right;
+            self.shell.open_widget_beside(view, side, CIRCUIT_SHARE);
+        }
         if self.session.take_open_files() {
             self.picker.open_files();
         }
+        if let Some(project) = facts_asked {
+            self.facts.open(&self.session, project);
+        }
+        self.facts.show(ui.ctx(), &self.session);
         self.picker.show(ui.ctx());
         agent::show_question(ui.ctx(), &self.session);
         if self.session.end_frame() {

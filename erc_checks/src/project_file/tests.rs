@@ -3,6 +3,7 @@ use super::intent::{
 };
 use super::nets::SleepLevel;
 use super::rgmii::{DelaySide, RgmiiDelay};
+use super::stated_facts::{Leakage, Mounting, PowerSource, Stage};
 use super::*;
 use crate::finding::input_hash;
 use crate::{Availability, Ctx, Need};
@@ -592,6 +593,11 @@ environment = ["sulfur", "industrial"]
 audio = true
 debounce = "hardware"
 life_years = 7.5
+stage = "study"
+host_board = true
+power = ["usb", "battery"]
+leakage = "very_low"
+mounting = "smd_tht_connectors"
 [connectors.J1]
 cable_length = "30 cm"
 hot_plug = true
@@ -603,6 +609,7 @@ usb_uses = ["usb3", "usb2"]
 bus_nodes = 32
 self_test = true
 positive_pin = "2"
+own_supply = false
 [connectors.J2]
 cable_length = 0
 "#,
@@ -618,6 +625,11 @@ cable_length = 0
             audio: Some(true),
             debounce: Some(Debounce::Hardware),
             life_years: Some(7.5),
+            stage: Some(Stage::Study),
+            host_board: Some(true),
+            power: Some([PowerSource::Battery, PowerSource::Usb].into()),
+            leakage: Some(Leakage::VeryLow),
+            mounting: Some(Mounting::SmdThtConnectors),
         }
     );
     assert_eq!(
@@ -633,6 +645,7 @@ cable_length = 0
             bus_nodes: Some(32),
             self_test: Some(true),
             positive_pin: Some("2".to_owned()),
+            own_supply: Some(false),
         }
     );
     assert_eq!(c.connectors["J2"].cable_length, Some(0.0));
@@ -698,6 +711,30 @@ fn intent_and_connector_mistakes() {
             "intent.debounce: hardware or software, not \"none\"",
         ),
         (
+            "[intent]\nstage = \"demo\"\n",
+            "intent.stage: study, prototype or product, not \"demo\"",
+        ),
+        (
+            "[intent]\nhost_board = \"yes\"\n",
+            "intent.host_board: true or false, not a string",
+        ),
+        (
+            "[intent]\npower = \"usb\"\n",
+            "intent.power: an array of words, not a string",
+        ),
+        (
+            "[intent]\npower = []\n",
+            "intent.power: at least one source, or no such key",
+        ),
+        (
+            "[intent]\nleakage = \"low\"\n",
+            "intent.leakage: very_low or normal, not \"low\"",
+        ),
+        (
+            "[intent]\nmounting = \"mixed\"\n",
+            "intent.mounting: smd, smd_tht_connectors or tht, not \"mixed\"",
+        ),
+        (
             "[intent]\nlife_years = 0\n",
             "intent.life_years: a number of years above 0, not 0",
         ),
@@ -708,6 +745,10 @@ fn intent_and_connector_mistakes() {
         (
             "[connectors.J1]\npositive_pin = 1\n",
             "connectors.J1.positive_pin: a pin number as text, like \"1\", not 1",
+        ),
+        (
+            "[connectors.J1]\nown_supply = \"no\"\n",
+            "connectors.J1.own_supply: true or false, not a string",
         ),
         (
             "[connectors]\nJ1 = 1\n",

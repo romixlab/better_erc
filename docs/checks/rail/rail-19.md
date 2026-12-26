@@ -20,6 +20,8 @@
 
 **How to check.** Analog supply pins by name; walk back to the source rail; a path with only 0 Ω or nothing is the finding. The finding points at each analog supply pin it names, the rail and any 0 Ω part on the path, so an editor highlights the pins themselves.
 
+The supply pins of analog parts are not digital ones: op-amps, voltage references, and ICs whose every signal pin is known to be analog, such as a current-sense amplifier. An IC with a supply pin named for logic (`DVDD`, `IOVDD`) or a pin of no known use counts as digital. So do comparators, whose output switches, and regulators, which pass on the current of their load.
+
 **Fix.** A ferrite or a small RC (sized to the pin's current) with the decoupling on the pin side (`DEC-8`), or a separate LDO; keep a 0 Ω footprint for the option.
 
 **References.** RP2350 datasheet §6.1.5, §12.4.3.7; Hardware design with RP2350 §2.1; AN2834 §4.2.1.
@@ -29,6 +31,24 @@
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only RAIL-19` reports on it.
+
+### `rail-19_analog_rail`
+
+<div class="berc-sheet" markdown>
+![The test schematic rail-19_analog_rail](../../assets/schematics/rail-19_analog_rail.svg#only-light){ width="2919" }
+![The test schematic rail-19_analog_rail](../../assets/schematics/rail-19_analog_rail-dark.svg#only-dark){ width="2919" }
+</div>
+
+```text
+  suggestion RAIL-19 #kw7   analog supply U5.1 (AVDD) on +3V3_B shares +3V3_B with the digital supply pins of U7 on the same net: no ferrite, RC or regulator filters it
+                            net +3V3_B, pin U5.1
+                            related: part U7
+                            fix: a ferrite or a small RC with the decoupling on the pin side, or a separate LDO; keep a 0 Ω footprint as the option
+  suggestion RAIL-19 #2j0   analog supply U8.1 (AVDD) on +3V3_C shares +3V3_C with the digital supply pins of U9 on the same net: no ferrite, RC or regulator filters it
+                            net +3V3_C, pin U8.1
+                            related: part U9
+                            fix: a ferrite or a small RC with the decoupling on the pin side, or a separate LDO; keep a 0 Ω footprint as the option
+```
 
 ### `rail-19_unfiltered_analog_supply`
 

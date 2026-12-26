@@ -7,8 +7,8 @@ mod picture;
 mod words;
 
 pub use layout::{
-    Fold, Layout, PinPlace, Placed, Rail, Remains, Side, Sides, Symbol, Text, TextRole, Wire,
-    layout, layout_open,
+    FONT, Fold, Layout, Look, PinPlace, Placed, Rail, Remains, Side, Sides, Symbol, Text, TextRole,
+    Wire, layout,
 };
 pub use picture::{Colours, ElementState, picture};
 pub use words::words;

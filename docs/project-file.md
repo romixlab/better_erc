@@ -22,7 +22,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | `[nets]` | the voltage, current, kind, speed, sleep level, impedance, and trickle charge of a net |
 | `[states]` | the [states of the product](#states-of-the-product), such as sleep or without the display board, that the checks run in |
 | `[blocks]` | the [blocks of the block diagram](#name-the-blocks-of-the-diagram) |
-| `[intent]` | what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
+| `[intent]` | [what kind of board it is](#say-what-kind-of-board-it-is), and what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
 | `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
 | `[derating]` | how far below its rating a part must work |
 | `[checks]` | checks to skip, severities and thresholds |
@@ -114,6 +114,40 @@ life_years = 10
 
 No key has a default. A check that needs one you have not set is listed as not run, with the key it needs.
 
+## Say what kind of board it is
+
+A board for a study, a module on a host board and a product on a battery need different things from the same checks. Five more keys of `[intent]` say what the board is. They do not depend on each other, so set each one that is true:
+
+```toml
+[intent]
+stage = "study"
+host_board = true
+power = ["battery", "usb"]
+leakage = "very_low"
+mounting = "smd_tht_connectors"
+```
+
+| Key | Value | What it changes |
+|---|---|---|
+| `stage` | `study`, `prototype`, or `product` | `study`: findings about the count of different parts, part numbers, and conveniences are one severity lower. `prototype` and `product` change nothing today |
+| `host_board` | `true` when another board supplies, drives, and protects this one, else `false` | `true`: missing protection, reset parts, and drivers are one severity lower at the connectors to the host |
+| `power` | every source the board can have, as a list: `battery`, `solar`, `mains` (also through an adapter), `usb`, `external` (another supply that is always there), or `host` | the current the leakage checks accept |
+| `leakage` | `very_low` or `normal` | the current the leakage checks accept, whatever `power` says. With `very_low` on a board with a `battery`, a missing LED on a rail is one severity lower |
+| `mounting` | `smd`, `smd_tht_connectors` (surface mount parts, with through-hole connectors), or `tht` | the mix of mounting types is one severity lower in [BOM-3](checks/bom/bom-3.md). A part mounted another way than stated is a finding |
+
+No key has a default, and a key that is not set changes nothing. The page of each check that follows a fact says which one, what it does, and why.
+
+- **No finding goes away.** A finding that a fact lowers says so: `(warning without host_board = true)`. The summary counts these findings for each fact.
+- **Damage keeps its severity.** No fact lowers an error, or a finding that can mean damage. `mains` changes only the leakage checks, never one about isolation or safety.
+- **`[checks]` wins.** A severity or a limit that you set for a check holds, whatever the facts say.
+- **Each linked board has its own facts**, in its own project file. The connector that a linked board plugs into is judged with the real parts on both sides, so `host_board` does nothing there.
+
+The checks have to guess which connectors go to the host. They leave out USB, HDMI, Ethernet, barrel, D-sub, card and coaxial connectors, terminal blocks, connectors with a cable, `hot_plug`, or `own_supply = false` (a passive part) under `[connectors]`, battery connectors, and connectors for a debug probe. When one or more of the connectors that remain bring power in, only those count, so a connector for a sensor or for a board below this one is left out too.
+
+When the design contradicts a fact, the notes of the report say so. Examples are `mounting = "smd"` on a board with through-hole parts, and `host_board = true` on a board with no connector that can go to a host.
+
+In the app, right-click the tab of a project and pick "Board facts…" to set these keys.
+
 ## Say what a connector meets
 
 A connector symbol does not show the cable that plugs into it or what the contacts can carry. Each connector gets a table under `[connectors]`, keyed by its reference:
@@ -140,6 +174,7 @@ bus_nodes = 32
 | `bus_nodes` | how many nodes the bus the connector carries has at most, this board among them: a whole number from 1 |
 | `self_test` | `true` when a production test or the firmware tests every pin with a loopback plug, as on a harness connector |
 | `positive_pin` | the pin of a battery connector that the positive terminal of your packs meets, as text: `"1"` |
+| `own_supply` | `true` when the device on the connector has a supply of its own and may be on while this board is off; `false` when it is a passive part, such as a sensor element, or gets its supply from this board another way |
 
 ## Say who delays the RGMII clocks
 

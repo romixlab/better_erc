@@ -1,0 +1,5 @@
+[connectors.J1]
+own_supply = false
+
+[connectors.J3]
+own_supply = true

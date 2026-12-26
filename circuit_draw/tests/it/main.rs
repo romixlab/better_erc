@@ -4,10 +4,12 @@ mod golden;
 mod places;
 mod rules;
 
+use circuit_draw::{Layout, Look, Sides, layout};
+use circuit_model::id::ObjectId;
 use circuit_model::text;
 use erc_model::part_circuit::PartCircuit;
 use erc_parts::db::{ProjectParts, entries_of};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 /// The circuit of a built-in part
@@ -25,4 +27,24 @@ fn circuit(text: &str) -> PartCircuit {
         .library;
     let circuit = library.circuits.into_iter().next().expect("one circuit");
     PartCircuit::new(circuit, BTreeMap::new()).expect("repeats that can be written out")
+}
+
+/// Each repeat drawn once where that is possible, for all pins
+fn folded(circuit: &PartCircuit, sides: &Sides) -> Layout {
+    let sides = sides.clone();
+    let look = Look {
+        sides,
+        ..Look::default()
+    };
+    layout(circuit, &look)
+}
+
+/// Every channel of the repeats in `open`
+fn opened(circuit: &PartCircuit, sides: &Sides, open: &BTreeSet<ObjectId>) -> Layout {
+    let look = Look {
+        sides: sides.clone(),
+        open: open.clone(),
+        ..Look::default()
+    };
+    layout(circuit, &look)
 }

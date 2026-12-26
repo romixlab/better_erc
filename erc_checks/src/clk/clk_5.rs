@@ -1,6 +1,7 @@
 //! `CLK-5` No pull-up on a reset input
 
 use super::{active_low_reset_nets, push_pull_outputs};
+use crate::board_facts::{Damage, Fact, FactRules, Follows, leads_to_host};
 use crate::io::{net_pulls, pulled_inside};
 use crate::meta::*;
 use crate::text::pin_list;
@@ -21,9 +22,22 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::UnlessHost("the host board holds the line"),
+    follows: &[Follows::toned_where(
+        Fact::HostBoard,
+        "on a reset that a connector to the host carries",
+        "the pull-up is on the host board, which drives the line",
+    )],
+};
+
 impl Check for Clk5 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// An active-low reset net (reset inputs by name, [`super::is_active_low`]) with no fitted pull-up and no
@@ -55,6 +69,7 @@ impl Check for Clk5 {
                         pin_list(cx, &pins),
                         b.net(net).name
                     ))
+                    .follows(Fact::HostBoard, leads_to_host(cx, net))
                     .fix("10 kΩ to the part's IO rail, with a capacitor to ground (CLK-7)")
                     .build(),
             );

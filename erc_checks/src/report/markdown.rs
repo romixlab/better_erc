@@ -53,6 +53,9 @@ impl Report {
             )
             .unwrap();
         }
+        if let Some(toned) = s.toned_down_text() {
+            writeln!(out, "{}  ", cell(&toned)).unwrap();
+        }
         if let Some(d) = &self.baseline {
             writeln!(
                 out,
@@ -238,6 +241,9 @@ fn marks(f: &Finding) -> String {
     }
     if let Some(own) = f.own_severity {
         write!(out, " ({} by itself)", own.name()).unwrap();
+    }
+    if let Some(toned) = &f.toned_down {
+        write!(out, " ({})", cell(&toned.text())).unwrap();
     }
     if f.baseline == Some(BaselineState::New) {
         out += " **new**";

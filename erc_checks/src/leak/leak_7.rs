@@ -1,6 +1,7 @@
 //! `LEAK-7` Battery measurement divider always connected
 
 use super::battery::{battery_rails, nets_along};
+use crate::board_facts::{Budget, Damage, FactRules, Follows};
 use crate::meta::*;
 use crate::text::{designators, pin_list};
 use crate::{Ctx, Finding};
@@ -37,6 +38,18 @@ static META: CheckMeta = CheckMeta {
             choices: &[],
         },
     ],
+};
+
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("nothing on the board is stressed: the energy is what is lost"),
+    follows: &[Follows::budget(
+        Budget {
+            param: "min_resistance",
+            very_low: 10e6,
+            unlimited: None,
+        },
+        "how much a battery may lose at rest depends on how long it has to last",
+    )],
 };
 
 /// Whether a pin name states an ADC input: `ADC1`, `PA0/ADC1_IN0`, `AIN3`, `AN5`, `ANALOG_IN`
@@ -85,15 +98,20 @@ fn readers(cx: &Ctx, taps: &[NetId], rails: &BTreeMap<NetId, Vec<PartId>>) -> Ve
 
 /// The severity `LEAK-1` gives a divider drawing `amps`, when it reports one: `LEAK-7` takes the place of its
 /// finding on the same divider and keeps its weight
-fn rail_divider_severity(cx: &Ctx, amps: f64) -> Option<Severity> {
+fn rail_divider_severity(cx: &Ctx, amps: f64, part: PartId) -> Option<Severity> {
     let meta = check("LEAK-1")?.meta();
-    let reported = !cx.config().disabled.contains(meta.id) && amps > cx.param(meta, "max_current");
+    let budget = cx.budget(meta, "max_current", part).value;
+    let reported = !cx.config().disabled.contains(meta.id) && amps > budget;
     reported.then(|| cx.severity(meta))
 }
 
 impl Check for Leak7 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// Chains of two or more fitted resistors from a battery rail ([`battery_rails`]) to a ground, below
@@ -103,7 +121,6 @@ impl Check for Leak7 {
         let b = cx.board();
         let power = cx.power();
         let values = cx.values();
-        let min_resistance = cx.param(&META, "min_resistance");
         let max_chain = cx.param(&META, "max_chain") as usize;
         let rails = battery_rails(cx);
         let resistor = |p: PartId| {
@@ -119,7 +136,8 @@ impl Check for Leak7 {
                     continue;
                 }
                 let ohms: f64 = path.parts.iter().filter_map(|p| values.get(*p).value).sum();
-                if ohms <= 0.0 || ohms >= min_resistance {
+                let allowed = cx.budget(&META, "min_resistance", path.parts[0]);
+                if ohms <= 0.0 || ohms >= allowed.reported {
                     continue;
                 }
                 let nets = nets_along(cx, *rail, &path.parts);
@@ -143,8 +161,8 @@ impl Check for Leak7 {
                     )
                     .fact(
                         "min_resistance",
-                        format_si(min_resistance, Unit::Ohm),
-                        cx.param_source(&META, "min_resistance"),
+                        format_si(allowed.value, Unit::Ohm),
+                        allowed.source,
                     );
                 let mut draws = "drains the battery".to_owned();
                 if let Some(volts) = power.rails.get(rail).and_then(|r| r.voltage.resolve()) {
@@ -155,7 +173,7 @@ impl Check for Leak7 {
                         format_si(volts.value, Unit::Volt),
                         volts.source.clone(),
                     );
-                    if let Some(severity) = rail_divider_severity(cx, amps) {
+                    if let Some(severity) = rail_divider_severity(cx, amps, path.parts[0]) {
                         f = f.severity(severity);
                     }
                 }

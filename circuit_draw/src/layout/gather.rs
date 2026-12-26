@@ -1,6 +1,7 @@
 //! What there is to draw: the nodes with their part in the picture, the elements, and the repeats as folded or open.
 
-use super::{Remains, Side, Sides, Symbol, values};
+use super::{Look, Remains, Side, Symbol, values};
+use crate::picture::ElementState;
 use circuit_model::circuit::Object;
 use circuit_model::id::{ObjectId, Ref};
 use circuit_model::kinds::{Body, Class, Target};
@@ -39,6 +40,8 @@ pub(super) struct Net {
     pub pins: Vec<Pin>,
     /// The names of its pins, or its own for one inside
     pub label: String,
+    /// The name that a repeat has for them, where all of its channels are drawn as one
+    pub short: Option<String>,
     pub role: Role,
 }
 
@@ -78,6 +81,8 @@ pub(super) struct Repeat {
     /// Its place in the order: the first part of the [`Key`] of its elements
     pub at: usize,
     pub channels: usize,
+    /// How often it is drawn
+    pub times: usize,
     pub is_open: bool,
     pub can_fold: bool,
     /// The lines of its header
@@ -115,7 +120,11 @@ fn terminals(object: &Object) -> Vec<Terminal> {
             object.body.clone().refs(&mut |target, r| {
                 if let (Target::Terminal(name), Some(node)) = (target, r.id()) {
                     out.push(Terminal {
-                        name: name.replace('_', " "),
+                        name: match name {
+                            "inputs" => "in".to_owned(),
+                            "output" => "out".to_owned(),
+                            name => name.replace('_', " "),
+                        },
                         node,
                         is_output: matches!(name, "output" | "inverted"),
                     });
@@ -224,12 +233,12 @@ fn symbol(object: &Object) -> Symbol {
 }
 
 /// A repeat with what its nodes stand for
-struct Drawn<'a> {
+struct Drawn {
     repeat: Repeat,
-    /// The channels that the part has, by their number in the circuit
-    channels: Vec<usize>,
-    /// The nodes that each name stands for, in those channels
-    nodes: Vec<(&'a str, Vec<ObjectId>)>,
+    /// The channels that the part has, by their number in the circuit: those of a list are drawn as one
+    groups: Vec<Vec<usize>>,
+    /// The nodes that each list has for the channels of a group, with its name, group by group
+    merged: Vec<(String, Vec<ObjectId>)>,
 }
 
 fn varies(list: &[ObjectId]) -> bool {
@@ -280,7 +289,44 @@ impl<'a> Gatherer<'a> {
         (0..count).filter(is_there).collect()
     }
 
-    fn repeats(&self, open: &BTreeSet<ObjectId>) -> Vec<Drawn<'a>> {
+    /// The channels in groups: each alone in an open repeat, else those together whose elements all do the same
+    fn groups(
+        &self,
+        repeat: ObjectId,
+        (channels, is_open): (&[usize], bool),
+        state: Option<&dyn Fn(ObjectId) -> ElementState>,
+    ) -> Vec<Vec<usize>> {
+        if is_open {
+            return channels.iter().map(|c| vec![*c]).collect();
+        }
+        let Some(state) = state else {
+            return vec![channels.to_vec()];
+        };
+        let objects = self.circuit.drawn().objects.iter();
+        let own: Vec<ObjectId> = objects
+            .filter(|o| o.within == Some(repeat))
+            .filter(|o| {
+                self.flat
+                    .get(&o.id)
+                    .is_some_and(|o| !terminals(o).is_empty())
+            })
+            .map(|o| o.id)
+            .collect();
+        let mut groups: Vec<(Vec<ElementState>, Vec<usize>)> = Vec::new();
+        for channel in channels {
+            let does: Vec<_> = own
+                .iter()
+                .map(|id| state(in_channel(*id, *channel)))
+                .collect();
+            match groups.iter_mut().find(|(others, _)| *others == does) {
+                Some((_, group)) => group.push(*channel),
+                None => groups.push((does, vec![*channel])),
+            }
+        }
+        groups.into_iter().map(|(_, group)| group).collect()
+    }
+
+    fn repeats(&self, look: &Look<'_>) -> Vec<Drawn> {
         let circuit = self.circuit;
         let mut nodes: HashMap<ObjectId, Vec<(&str, Vec<ObjectId>)>> = HashMap::new();
         // The repeats whose elements join a node; `None` for an element that is in no repeat
@@ -332,18 +378,39 @@ impl<'a> Gatherer<'a> {
                 let own: Vec<&str> = own.iter().map(String::as_str).collect();
                 format!("{name} = {}", values::names(&own))
             });
-            let header = [format!("{channels} channels")].into_iter().chain(lines);
+            let is_open = !can_fold || look.open.contains(&object.id);
+            let groups = self.groups(object.id, (&own, is_open), look.state);
+            let count = match (is_open, groups.len()) {
+                (true, _) | (_, 1) => format!("{channels} channels"),
+                (false, states) => format!("{channels} channels in {states} states"),
+            };
+            let header = [count].into_iter().chain(lines).collect();
+            // The place of each channel in the lists, which have only those that the part has
+            let place = |channel: &usize| own.iter().position(|c| c == channel);
+            let merged = match is_open {
+                true => Vec::new(),
+                false => groups
+                    .iter()
+                    .flat_map(|group| {
+                        nodes.iter().map(move |(name, list)| {
+                            let own = group.iter().filter_map(|c| list.get(place(c)?));
+                            ((*name).to_owned(), own.copied().collect())
+                        })
+                    })
+                    .collect(),
+            };
             out.push(Drawn {
                 repeat: Repeat {
                     id: object.id,
                     at,
                     channels,
-                    is_open: !can_fold || open.contains(&object.id),
+                    times: groups.len(),
+                    is_open,
                     can_fold,
-                    header: header.collect(),
+                    header,
                 },
-                channels: own,
-                nodes,
+                groups,
+                merged,
             });
         }
         out
@@ -396,6 +463,7 @@ impl Nets {
                 node,
                 pins: Vec::new(),
                 label: String::new(),
+                short: None,
                 role: Role::Signal,
             });
             self.all.len() - 1
@@ -408,26 +476,19 @@ impl Nets {
     }
 }
 
-/// What there is to draw of the circuit in a part with the pins `has`, `None` for all of them
-pub(super) fn gather(
-    circuit: &PartCircuit,
-    sides: &Sides,
-    has: Option<&BTreeSet<String>>,
-    open: &BTreeSet<ObjectId>,
-) -> Gathered {
+/// What there is to draw of the circuit
+pub(super) fn gather(circuit: &PartCircuit, look: &Look<'_>) -> Gathered {
     let gatherer = Gatherer {
         circuit,
-        has,
+        has: look.pins.as_ref(),
         flat: circuit.flat().objects.iter().map(|o| (o.id, o)).collect(),
         names: circuit.pins_by_node().into_iter().collect(),
     };
-    let repeats = gatherer.repeats(open);
+    let repeats = gatherer.repeats(look);
     let mut nets = Nets::default();
-    for drawn in repeats.iter().filter(|d| !d.repeat.is_open) {
-        for (_, list) in &drawn.nodes {
-            if let Some(first) = list.first() {
-                nets.stands_in.extend(list.iter().map(|n| (*n, *first)));
-            }
+    for (_, list) in repeats.iter().flat_map(|d| &d.merged) {
+        if let Some(first) = list.first() {
+            nets.stands_in.extend(list.iter().map(|n| (*n, *first)));
         }
     }
     let pins = circuit.flat().pins();
@@ -436,30 +497,44 @@ pub(super) fn gather(
             let net = nets.index(node);
             nets.all[net].pins.push(Pin {
                 name: object.name.clone(),
-                side: sides.get(&object.name).copied(),
+                side: look.sides.get(&object.name).copied(),
                 node,
             });
         }
     }
     let mut left_out = Vec::new();
     let mut elements = Vec::new();
-    let by_id: HashMap<ObjectId, &Drawn<'_>> = repeats.iter().map(|d| (d.repeat.id, d)).collect();
+    let by_id: HashMap<ObjectId, &Drawn> = repeats.iter().map(|d| (d.repeat.id, d)).collect();
     for (nth, object) in circuit.drawn().objects.iter().enumerate() {
         let repeat = object.within.and_then(|w| by_id.get(&w));
-        let (at, channels, is_open) = match repeat {
-            Some(d) => (d.repeat.at, d.channels.as_slice(), d.repeat.is_open),
-            None => (nth, &[0][..], true),
+        let whole = [vec![0]];
+        let (at, groups) = match repeat {
+            Some(d) => (d.repeat.at, d.groups.as_slice()),
+            None => (nth, &whole[..]),
         };
-        let own = channels.iter().copied();
-        let own = own.filter_map(|c| gatherer.flat.get(&in_channel(object.id, c)));
-        let own: Vec<&Object> = own.copied().collect();
-        if is_open {
-            for (channel, flat) in own.iter().enumerate() {
-                let key = (at, channel, nth);
-                elements.extend(element(circuit, flat, &[*flat], key, &mut nets));
+        let mut own: Vec<&Object> = Vec::new();
+        for (nth_group, group) in groups.iter().enumerate() {
+            let channels = group.iter();
+            let channels =
+                channels.filter_map(|c| gatherer.flat.get(&in_channel(object.id, *c)).copied());
+            let channels: Vec<&Object> = channels.collect();
+            // One channel has the names of its own nodes, several have those of the repeat
+            let said = match channels.as_slice() {
+                [one] => *one,
+                _ => object,
+            };
+            let key = (at, nth_group, nth);
+            let mut drawn = element(circuit, said, &channels, key, &mut nets);
+            if let Some(drawn) = &mut drawn
+                && groups.len() > 1
+                && channels.len() > 1
+            {
+                drawn
+                    .names
+                    .insert(0, format!("{} channels", channels.len()));
             }
-        } else {
-            elements.extend(element(circuit, object, &own, (at, 0, nth), &mut nets));
+            elements.extend(drawn);
+            own.extend(channels);
         }
         let is_lost = object.body.class() == Class::Device as u16
             && !own.is_empty()
@@ -476,6 +551,17 @@ pub(super) fn gather(
             [] => circuit.name_of(&Ref::Id(net.node)).to_owned(),
             pins => values::names(pins),
         };
+    }
+    let whole = repeats.iter().filter(|d| d.repeat.times == 1);
+    for (name, list) in whole.flat_map(|d| &d.merged).filter(|(_, l)| varies(l)) {
+        if let Some(net) = list.first().and_then(|n| nets.find(*n)) {
+            let net = &mut nets.all[net];
+            // A node inside has no pins to name: the first channel's own name would say that it is alone
+            if net.pins.is_empty() && !net.label.is_empty() {
+                net.label.clone_from(name);
+            }
+            net.short = Some(name.clone());
+        }
     }
     Gathered {
         nets: nets.all,

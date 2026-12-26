@@ -1,6 +1,7 @@
 //! `DBG-4` No LED on a power rail
 
 use super::{led_ends, leds};
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
@@ -28,9 +29,27 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("a missing LED leaves the rail as it is"),
+    follows: &[
+        Follows::toned(
+            Fact::Study,
+            "a study is brought up on the bench, where a meter shows what an LED would",
+        ),
+        Follows::toned(
+            Fact::LowLeakageBattery,
+            "an LED takes more than the board may draw at rest",
+        ),
+    ],
+};
+
 impl Check for Dbg4 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// Every rail with no fitted LED between it and a ground, directly or through a resistor at either end; an IC's

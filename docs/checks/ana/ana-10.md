@@ -46,4 +46,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: connect the feedback network to the inverting input; if a comparator was meant, use a comparator
 ```
 
+ANA-10 also fires on the test schematics of other checks: `ana-22_bias_to_supply`.
+
 <!-- berc:generated-end -->

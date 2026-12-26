@@ -2,6 +2,7 @@
 
 use super::power_input::{PowerInput, carries, loads, power_inputs};
 use super::{designators, pin_list};
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::conduction::Element;
@@ -29,9 +30,24 @@ static META: CheckMeta = CheckMeta {
     params: &[],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::UnlessHost(
+        "a board on its host's connector cannot get a reversed supply that the host does not get",
+    ),
+    follows: &[Follows::toned_where(
+        Fact::HostBoard,
+        "at a power input on a connector to the host",
+        "the host board has the protection, and its connector fits one way",
+    )],
+};
+
 impl Check for Pin1 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// Each power input on a connector or battery that can be wired or put in the wrong way round, followed the way a
@@ -251,6 +267,7 @@ fn unprotected(cx: &Ctx, input: &PowerInput) -> Option<Finding> {
                 b.net(port.net).name,
                 designators(cx, parts),
             ))
+            .follows(Fact::HostBoard, cx.host_connectors().contains(&port.part))
             .fix("a series Schottky diode for small currents, a P-channel MOSFET or an ideal-diode controller for larger ones, or an eFuse with reverse blocking")
             .build(),
     )

@@ -14,4 +14,6 @@ Pins are on the sides of the sheet's symbol, supplies at the top, grounds and ne
 
 An element that conducts is solid, an open one is grey with a gap, and one that is not known is dashed with a question mark. Channels that are partly closed and partly open have an unequal sign, and one that is not known makes the folded element not known. Names, values, conditions and limits stand beside the elements.
 
+For a given width every element has a row of its own, a pull or a clamp too, with its sign at the far end. Texts break into lines, and the frame gets wider only where the elements between two pins do not fit. A repeat whose channels are in different states is drawn once for each state, with how many channels that is and their pins.
+
 Missing: a circuit that has positions is laid out again and not shown as drawn; transistors are boxes with named terminals.

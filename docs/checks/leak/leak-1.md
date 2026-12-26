@@ -18,7 +18,7 @@
 
 **Example.** An INA181's REF comes from a divider R1/R2, 1 kΩ / 1 kΩ off 3.3 V: 1.65 mA forever. On a bus-powered dongle that is harmless; on a battery board the same circuit would be the largest consumer in sleep. The REF input current of the INA181 decides how high the divider can go.
 
-**How to check.** Chains of resistors from a rail to ground (`NET-5`, `NET-2`) with no switch in the chain; compute the current from the values (`IMP-6`) and report it, sorted, against a project budget.
+**How to check.** Chains of resistors from a rail to ground (`NET-5`, `NET-2`) with no switch in the chain; compute the current from the values (`IMP-6`) and report it, sorted, against a project budget. The budget is `max_current` when the project file sets it. Otherwise it follows the supply that `[intent]` states: 10 µA with `leakage = "very_low"`, and 1 mA for a board that no battery or solar cell supplies. A divider between the default and that 1 mA is toned down and still listed.
 
 **Fix.** Raise the values to what the load allows (with a capacitor at the tap if the load is dynamic), use a reference or buffer, or switch the divider (`LEAK-7`).
 
@@ -34,6 +34,16 @@ Set them in the project file under `[checks."LEAK-1"]`, or for one run with `--s
 |---|---|---|
 | `LEAK-1.max_current` | 0.0001 A | the current an always-on divider may draw from its rail (the project's budget) |
 | `LEAK-1.max_chain` | 3 | the most resistors in series followed from a rail to a ground |
+
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `leakage`, else `power` | `max_current` with `very_low`: 0.00001 A; power from `mains`, `usb` or `external` only: 0.001 A, and what lies between that and the default is one severity lower | how much a board may lose at rest depends on what supplies it |
+
+Why this hides no damage: nothing on the board is stressed: the energy is what is lost.
 
 ## Test schematics
 
@@ -56,6 +66,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: raise the values to what the load allows (a capacitor at the tap for a dynamic load), use a reference or buffer, or switch the divider (LEAK-7)
 ```
 
-LEAK-1 also fires on the test schematics of other checks: `ana-10_opamp_feedback`, `ana-11_unused_channels`, `ana-13_adc_full_scale`, `ana-14_common_mode`, `ana-1_adc_source_resistance`, `ana-20_analog_input_rating`, `ana-26_divided_signals`, `ana-2_clock_beside_analog`, `ana-5_reference_divider`, `ana-6_common_mode_range`, `ana-7_output_swing`, `ana-8_input_beyond_supply`, `bkf-12_pull_ups_to_switched_rail`, `bom-16_precision_tolerance`, `bom-19_odd_one_out`, `boot-3_wrong_boot_level`, `conn-13_mirrored_mezzanine`, `draw-11_vertical_label`, `draw-19_title_blocks`, `draw-20_mixed_revisions`, `draw-21_paper_sizes`, `draw-25_sheet_names`, `draw-34_label_side_gap`, `draw-54_scattered_parts`, `eth-14_strap_dividers`, `eth-2_rgmii_delay`, `io-16_adc_alternate`, `io-16_high_rail_divider`, `io-16_pull_up_and_down`, `io-16_sense_divider`, `io-16_thermistor_divider`, `lvl-1_foreign_pull_ups`, `mux-6_analog_on_digital_pin`, `mux-8_tolerant_pins`, `pas-22_resistor_drift`, `pas-28_ntc_self_heating`, `pas-40_mixed_grades`, `pas-6_timing_capacitors`, `pas-7_signal_capacitors`, `pin-17_reverse_switch_gates`, `rail-15_enable_levels`, `rate-22_zener_power`, `rate-31_series_capacitors`, `rate-4_mosfet_vds`, `ser-10_rs485_idle_bias`, `short-4_low_resistance`, `short-5_fixture_short`, `wire-11_unnamed_nets`, `wire-12_two_scopes`, `wire-18_two_names`, `wire-6_global_on_one_sheet`.
+LEAK-1 also fires on the test schematics of other checks: `ana-10_opamp_feedback`, `ana-11_unused_channels`, `ana-13_adc_full_scale`, `ana-14_common_mode`, `ana-1_adc_source_resistance`, `ana-20_analog_input_rating`, `ana-26_divided_signals`, `ana-2_clock_beside_analog`, `ana-5_reference_divider`, `ana-6_common_mode_range`, `ana-7_output_swing`, `ana-8_input_beyond_supply`, `bkf-12_pull_ups_to_switched_rail`, `bom-16_precision_tolerance`, `bom-19_odd_one_out`, `boot-3_wrong_boot_level`, `conn-13_mirrored_mezzanine`, `draw-11_vertical_label`, `draw-19_title_blocks`, `draw-20_mixed_revisions`, `draw-21_paper_sizes`, `draw-25_sheet_names`, `draw-34_label_side_gap`, `draw-54_scattered_parts`, `eth-14_strap_dividers`, `eth-2_rgmii_delay`, `io-16_adc_alternate`, `io-16_bias_without_reader`, `io-16_high_rail_divider`, `io-16_pull_up_and_down`, `io-16_sense_divider`, `io-16_thermistor_divider`, `lvl-1_foreign_pull_ups`, `mux-6_analog_on_digital_pin`, `mux-8_tolerant_pins`, `pas-22_resistor_drift`, `pas-28_ntc_self_heating`, `pas-40_mixed_grades`, `pas-6_timing_capacitors`, `pas-7_signal_capacitors`, `pin-17_reverse_switch_gates`, `rail-15_enable_levels`, `rate-22_zener_power`, `rate-31_series_capacitors`, `rate-4_mosfet_vds`, `ser-10_rs485_idle_bias`, `short-4_low_resistance`, `short-5_fixture_short`, `wire-11_unnamed_nets`, `wire-12_two_scopes`, `wire-18_two_names`, `wire-6_global_on_one_sheet`.
 
 <!-- berc:generated-end -->

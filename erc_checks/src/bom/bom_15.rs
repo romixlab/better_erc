@@ -1,5 +1,6 @@
 //! `BOM-15` MPN obsolete, not for new designs, or single-source
 
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::component::{self, Candidate};
 use crate::meta::*;
 use crate::text::designators;
@@ -19,6 +20,14 @@ static META: CheckMeta = CheckMeta {
     needs: &[Need::Graph, Need::PartsLock],
     overlaps: &[],
     params: &[],
+};
+
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("a difference in part numbers is about the order"),
+    follows: &[Follows::toned(
+        Fact::Study,
+        "the parts of a few boards are picked by hand",
+    )],
 };
 
 /// The snapshot's key of a part's status
@@ -100,6 +109,10 @@ fn stated(candidate: &Candidate) -> String {
 impl Check for Bom15 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// Every MPN of the fitted parts with a status in the parts snapshot other than in production: one finding per

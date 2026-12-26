@@ -1,18 +1,21 @@
 //! `IO-16` Pull-up and pull-down both on one net
 
 use super::net_pulls;
+use crate::bkf::bkf_10::carries_supply;
 use crate::meta::*;
 use crate::text::designators;
 use crate::usb::cc_path;
 use crate::{Ctx, Finding};
 use erc_analysis::access::series_neighbours;
 use erc_analysis::analog::is_analog_input;
+use erc_analysis::conduction::{Limits, Mode};
 use erc_analysis::connector::{TypeCPin, type_c_pins};
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::{net_pins, net_pins_with_mated};
+use erc_analysis::pins::PinUse;
 use erc_analysis::pull::{Pull, Pulls};
 use erc_analysis::value::format_si;
-use erc_model::{NetId, PartClass, PartId, Unit};
+use erc_model::{NetId, PartClass, PartId, PinId, Unit};
 use std::collections::BTreeSet;
 
 pub struct Io16;
@@ -23,7 +26,13 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails, Need::Values],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Values,
+        Need::Conduction,
+    ],
     overlaps: &[],
     params: &[],
 };
@@ -38,8 +47,8 @@ impl Check for Io16 {
     /// `PA5/ADC1_IN5`, amplifier inputs), a pin of an op-amp, comparator, regulator or load switch (feedback, enable
     /// and UVLO thresholds are dividers on purpose), a [`sense_divider`], a divider whose pull-ups all come from
     /// rails above the supplies of its readers or from outside the board ([`above_readers`]), a CC line between two boards
-    /// ([`cc_of_two_boards`]), or a pull-up or pull-down that is a thermistor ([`thermistor_divider`]): a temperature
-    /// sensor divider, made on purpose; with the divided voltage where values and the rail's voltage are known
+    /// ([`cc_of_two_boards`]), a pull-up or pull-down that is a thermistor ([`thermistor_divider`]): a temperature
+    /// sensor divider, made on purpose, or a net that no logic input reads ([`read_as_logic`]): a bias voltage; with the divided voltage where values and the rail's voltage are known
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
@@ -76,6 +85,7 @@ impl Check for Io16 {
                 || above_readers(cx, &reach, &p)
                 || thermistor_divider(cx, &p)
                 || cc_of_two_boards(cx, net, &p)
+                || !read_as_logic(cx, net, &reach)
             {
                 continue;
             }
@@ -115,6 +125,84 @@ impl Check for Io16 {
             );
         }
         out
+    }
+}
+
+/// Whether something may read the net as a logic level: a pin on `reach` (the net and the nets one series part away), or
+/// an IC's pin that the signal gets to through more resistors, transistors and switches
+fn read_as_logic(cx: &Ctx, net: NetId, reach: &[NetId]) -> bool {
+    let b = cx.board();
+    let read = |net: NetId, accept: &dyn Fn(PinId) -> bool| net_pins(b, net).any(accept);
+    reach.iter().any(|n| read(*n, &|pin| may_read(cx, pin)))
+        || cx
+            .conduction()
+            .reach(cx.power(), net, Mode::Logic, Limits::default())
+            .iter()
+            .filter(|path| !cx.power().is_power_net(path.end))
+            .any(|path| {
+                read(path.end, &|pin| {
+                    cx.classes().get(b.pin(pin).part).is_ic() && may_read(cx, pin)
+                })
+            })
+}
+
+/// Whether a pin may be a logic input: an IC's pin that is not known to be analog or a supply, a transistor's gate or
+/// base, a pin of a part of no known kind, or a contact of a connector to a device that has a supply. A connector
+/// without one leads to a passive part such as a sensor element, unless the project file says that the device has its
+/// own (`own_supply`).
+fn may_read(cx: &Ctx, pin: PinId) -> bool {
+    let part = cx.board().pin(pin).part;
+    if !cx.fitted(part) {
+        return false;
+    }
+    let what = cx.pins().what(pin);
+    match cx.classes().get(part) {
+        PartClass::Connector { .. } => {
+            let who = cx.board().part(part).designator.as_str();
+            let stated = cx.config().connectors.get(who).and_then(|c| c.own_supply);
+            stated.unwrap_or(false) || carries_supply(cx, part, &BTreeSet::new())
+        }
+        PartClass::Resistor
+        | PartClass::Thermistor { .. }
+        | PartClass::Capacitor { .. }
+        | PartClass::Inductor
+        | PartClass::FerriteBead
+        | PartClass::Diode { .. }
+        | PartClass::TestPoint
+        | PartClass::Switch { .. }
+        | PartClass::Relay
+        | PartClass::Motor
+        | PartClass::Solenoid
+        | PartClass::Crystal
+        | PartClass::Fuse { .. }
+        | PartClass::Battery
+        | PartClass::Transformer
+        | PartClass::NetTie
+        | PartClass::Jumper
+        | PartClass::Fiducial
+        | PartClass::MountingHole
+        // An op-amp's or a comparator's inputs are analog
+        | PartClass::Opamp
+        | PartClass::Comparator => false,
+        _ => !matches!(
+            what,
+            Some(
+                PinUse::AnalogInput
+                    | PinUse::AnalogOutput
+                    | PinUse::Sense
+                    | PinUse::Reference
+                    | PinUse::Supply
+                    | PinUse::Ground
+                    | PinUse::PowerOutput
+                    | PinUse::InternalSupply
+                    | PinUse::ExposedPad
+                    | PinUse::NoConnect
+                    | PinUse::Drain
+                    | PinUse::Source
+                    | PinUse::Collector
+                    | PinUse::Emitter
+            )
+        ),
     }
 }
 
@@ -317,6 +405,21 @@ mod tests {
             [
                 "IO-16:net /SENSE_LOW|part R5|part R6",
                 "IO-16:net /STRAP|part R3|part R4"
+            ],
+            "{found:?}"
+        );
+    }
+
+    /// BIAS_1 goes to a piezo element on J1 and through R3 to the source of Q1, which shorts it out. MODE reaches the
+    /// input of U1 through the channel of Q2, and J2 with a supply leads to a device that may read SEL
+    #[test]
+    fn bias_without_a_reader() {
+        let found = crate::testing::fingerprints(&super::Io16, "io-16_bias_without_reader");
+        assert_eq!(
+            found,
+            [
+                "IO-16:net /MODE|part R5|part R6",
+                "IO-16:net /SEL|part R7|part R8"
             ],
             "{found:?}"
         );

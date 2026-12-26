@@ -1,5 +1,6 @@
 //! `BOM-4` Identical resistors that could be a resistor network
 
+use crate::board_facts::{Damage, Fact, FactRules, Follows};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::net_pins;
@@ -35,6 +36,14 @@ static META: CheckMeta = CheckMeta {
             choices: &[],
         },
     ],
+};
+
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("each of the parts is right where it is"),
+    follows: &[Follows::toned(
+        Fact::Study,
+        "a few boards are made, so the count of different parts costs little",
+    )],
 };
 
 /// A kind of isolated chip resistor array that several makers stock: the case size of each element, the element
@@ -195,6 +204,10 @@ struct Member {
 impl Check for Bom4 {
     fn meta(&self) -> &'static CheckMeta {
         &META
+    }
+
+    fn fact_rules(&self) -> FactRules {
+        FACTS
     }
 
     /// Fitted two-pin resistors of one value and package whose one end is on pins of the same IC or connector (each

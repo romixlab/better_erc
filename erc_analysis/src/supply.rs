@@ -30,6 +30,16 @@ pub fn power_in_by_part(view: View, net: NetId) -> BTreeMap<PartId, Vec<PinId>> 
 
 /// The fitted capacitors with one pin on `net` and another on a ground
 pub fn caps_to_ground(view: View, classes: &PartClasses, power: &Power, net: NetId) -> Vec<PartId> {
+    caps_to(view, classes, net, |far| power.is_ground(far))
+}
+
+/// The fitted capacitors with one pin on `net` and another on a net that `to` accepts
+pub fn caps_to(
+    view: View,
+    classes: &PartClasses,
+    net: NetId,
+    to: impl Fn(NetId) -> bool,
+) -> Vec<PartId> {
     let b = view.board;
     let mut out: Vec<PartId> = net_pins(b, net)
         .map(|p| b.pin(p).part)
@@ -39,7 +49,7 @@ pub fn caps_to_ground(view: View, classes: &PartClasses, power: &Power, net: Net
                 .pins
                 .iter()
                 .filter_map(|p| b.pin(*p).net)
-                .any(|n| n != net && power.is_ground(n))
+                .any(|n| n != net && to(n))
         })
         .collect();
     out.sort();

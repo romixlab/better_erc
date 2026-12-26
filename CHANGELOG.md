@@ -16,6 +16,32 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Scripts of built-in chip circuits run once when the part is read; a project's scripts stay refused (NET-35).
 - The part library has the TMUX1108 8:1 multiplexer, whose script says which channel is closed (NET-35, VIEW-15).
 
+## [0.31.0] - 2026-12-26
+
+### Added
+
+- `own_supply` in a connector's project file table states a passive part or a device with its own supply; BKF-9 reads it (BKF-9).
+- "Open large" shows the circuit of a chip in a tile of its own that follows the selection and the state (VIEW-64).
+- `[intent]` states the board's stage, host board, power, leakage and mounting; checks tone findings down by them (CFG-15).
+- Reports and the app count the findings each fact lowers, and note facts that the design contradicts (CFG-15).
+- The leakage checks take their budget from `leakage` and `power`; `BOM-3` reports parts mounted another way than stated (CFG-15).
+- The page of each check says which facts about the board it follows, and why (CFG-15).
+- The tab menu of a project opens a dialog for the facts about the board (CFG-15).
+
+### Changed
+
+- The circuit in the inspector is laid out for the panel's width, readable without zooming (VIEW-63, VIEW-64).
+- Equal channels of a chip are drawn once for each state, with their count and pins (VIEW-63).
+- A drawing higher than the window is drawn only where it shows, so its height has no limit (VIEW-54).
+
+### Fixed
+
+- RAIL-19 no longer counts supply pins of op-amps, voltage references and other purely analog ICs as digital (RAIL-19).
+- ANA-22 accepts a bias capacitor to the supply when the amplifier's other input follows that supply too (ANA-22).
+- BOM-10 accepts round values of high-ohm resistors, such as 250 MΩ and 5 GΩ (BOM-10).
+- LVL-7 asks for no supply on analog, reference and capacitor pins (LVL-7).
+- IO-16 no longer reports a divider that no logic input reads, such as a bias voltage (IO-16).
+
 ## [0.30.0] - 2026-12-26
 
 ### Added

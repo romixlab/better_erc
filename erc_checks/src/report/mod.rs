@@ -79,6 +79,10 @@ pub struct Summary {
     /// Findings folded under another of the same check on the same sheet, out of the counts above
     #[serde(default)]
     pub repeats: usize,
+    /// How many findings facts about the board made less severe, by the facts as the project file states them
+    /// (CFG-15); each is in the counts of its lower severity
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub toned_down: BTreeMap<String, usize>,
     pub candidates: usize,
     pub ran: usize,
     pub not_run: usize,
@@ -133,6 +137,16 @@ impl OwnCounts {
     }
 }
 
+impl Summary {
+    /// `3 toned down by host_board = true, 1 by stage = "study"`; `None` when no fact lowered a finding
+    pub fn toned_down_text(&self) -> Option<String> {
+        let mut counts = self.toned_down.iter().map(|(by, n)| format!("{n} by {by}"));
+        let first = counts.next()?.replacen(" by ", " toned down by ", 1);
+        let all: Vec<String> = std::iter::once(first).chain(counts).collect();
+        Some(all.join(", "))
+    }
+}
+
 impl BoardSummary {
     /// `sensor: 6 errors, 40 warnings of its own; check it by itself`, for a linked board that has some
     pub fn own_line(&self) -> Option<String> {
@@ -181,7 +195,7 @@ pub enum Status {
 /// Something the reader should know that is not a finding
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Note {
-    /// `import`, `analysis`, `coverage`
+    /// `import`, `analysis`, `coverage`, `facts`
     pub kind: String,
     /// Where (a file and element for import notes, a board for the others)
     pub at: String,
@@ -435,8 +449,11 @@ impl Report {
         } else {
             String::new()
         };
+        let toned_down = s
+            .toned_down_text()
+            .map_or(String::new(), |t| format!(" · {t}"));
         format!(
-            "{}, {}, {}, {} info, {}{waived}{repeats}{folded}{baseline} · checks: {} ran, {} not run, {} planned · {} ms",
+            "{}, {}, {}, {} info, {}{waived}{repeats}{folded}{toned_down}{baseline} · checks: {} ran, {} not run, {} planned · {} ms",
             plural(s.errors, "error"),
             plural(s.warnings, "warning"),
             plural(s.suggestions, "suggestion"),

@@ -196,7 +196,7 @@ pub(super) fn tail(ui: &mut Ui, all: Shared<'_>, finding: &Row) {
             .on_hover_text(format!("Board, of {}", finding.found.project));
     }
     for (word, help) in finding.marks() {
-        ui.badge(word, Tone::Neutral, help);
+        ui.badge(word, Tone::Neutral, help.as_ref());
     }
 }
 

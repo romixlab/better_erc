@@ -239,7 +239,21 @@ impl<'a> Order<'a> {
     }
 }
 
-pub(super) fn order(of: &Gathered) -> Plan {
+/// The channel and the side of each net, and which elements belong together
+pub(super) struct Arranged {
+    /// The channel of each net
+    pub levels: Vec<usize>,
+    pub levels_max: usize,
+    /// The side of the pin of each net
+    pub sides: Vec<Option<Side>>,
+    /// Nets that no element joins with another
+    pub is_single: Vec<bool>,
+    pub groups: Vec<Group>,
+    /// The elements that join no line
+    pub between: Vec<usize>,
+}
+
+pub(super) fn arrange(of: &Gathered) -> Arranged {
     let is_signal = |net: usize| of.nets[net].role == Role::Signal;
     let links: Vec<_> = of
         .elements
@@ -272,30 +286,91 @@ pub(super) fn order(of: &Gathered) -> Plan {
         (first.unwrap_or(last), g.nets.first().copied())
     };
     groups.sort_by_key(key);
+    Arranged {
+        levels,
+        levels_max,
+        is_single: order.next.iter().map(Vec::is_empty).collect(),
+        sides: order.sides,
+        groups,
+        between,
+    }
+}
+
+/// The repeats whose header goes above `elements`, in order: those of them that are not `headed` yet and have several
+/// channels
+pub(super) fn headers(of: &Gathered, elements: &[usize], headed: &mut [bool]) -> Vec<usize> {
+    let mut out = Vec::new();
+    for element in elements {
+        let at = of.elements[*element].key.0;
+        let found = of.repeats.iter().position(|r| r.at == at);
+        if let Some(repeat) = found.filter(|r| !headed[*r]) {
+            headed[repeat] = true;
+            if of.repeats[repeat].channels > 1 {
+                out.push(repeat);
+            }
+        }
+    }
+    out
+}
+
+/// The ends of an element that go left and right, each on a line of its own, and those at a supply or a ground
+#[derive(Debug)]
+pub(super) struct Ends {
+    /// The element is between the channels `column` and `column + 1`
+    pub column: usize,
+    pub left: Vec<usize>,
+    pub right: Vec<usize>,
+    pub rails: Vec<usize>,
+}
+
+impl Ends {
+    pub(super) fn of(of: &Gathered, levels: &[usize], element: &Element) -> Ends {
+        let own = element.ends.iter().map(|e| e.net);
+        let signals = own.filter(|n| of.nets[*n].role == Role::Signal);
+        let column = signals.map(|n| levels[n]).min().unwrap_or(0);
+        let mut ends = Ends {
+            column,
+            left: Vec::new(),
+            right: Vec::new(),
+            rails: Vec::new(),
+        };
+        for (i, end) in element.ends.iter().enumerate() {
+            let list = match of.nets[end.net].role {
+                Role::Signal if levels[end.net] == column => &mut ends.left,
+                Role::Signal => &mut ends.right,
+                Role::Supply | Role::Negative | Role::Ground => &mut ends.rails,
+            };
+            list.push(i);
+        }
+        ends
+    }
+}
+
+pub(super) fn order(of: &Gathered, arranged: Arranged) -> Plan {
     let mut rows = Rows {
         of,
-        sides: &order.sides,
+        sides: &arranged.sides,
         plan: Plan {
             rows: Vec::new(),
-            levels,
-            levels_max,
+            levels: arranged.levels,
+            levels_max: arranged.levels_max,
             taps: Vec::new(),
             exits: BTreeMap::new(),
         },
         headed: vec![false; of.repeats.len()],
     };
-    for group in &groups {
+    for group in &arranged.groups {
         rows.group(group);
     }
-    rows.between(&between);
+    rows.between(&arranged.between);
     rows.plan
 }
 
 /// Nets that lines join, with their elements; both in order
 #[derive(Default)]
-struct Group {
-    nets: Vec<usize>,
-    elements: Vec<usize>,
+pub(super) struct Group {
+    pub nets: Vec<usize>,
+    pub elements: Vec<usize>,
 }
 
 /// A line of a net in a row
@@ -318,16 +393,8 @@ struct Rows<'a> {
 
 impl Rows<'_> {
     fn headers(&mut self, elements: &[usize]) {
-        for element in elements {
-            let at = self.of.elements[*element].key.0;
-            let found = self.of.repeats.iter().position(|r| r.at == at);
-            if let Some(repeat) = found.filter(|r| !self.headed[*r]) {
-                self.headed[repeat] = true;
-                if self.of.repeats[repeat].channels > 1 {
-                    self.plan.rows.push(Row::Header(repeat));
-                }
-            }
-        }
+        let own = headers(self.of, elements, &mut self.headed);
+        self.plan.rows.extend(own.into_iter().map(Row::Header));
     }
 
     /// The elements that join no line
@@ -378,18 +445,12 @@ impl Rows<'_> {
     /// The row of an element between lines
     fn element(&mut self, index: usize, touches: &mut BTreeMap<usize, Vec<Touch>>) {
         let element = &self.of.elements[index];
-        let levels = &self.plan.levels;
-        let (mut left, mut right, mut rails) = (Vec::new(), Vec::new(), Vec::new());
-        let own = element.ends.iter().map(|e| e.net);
-        let signals = own.filter(|n| self.of.nets[*n].role == Role::Signal);
-        let column = signals.map(|n| levels[n]).min().unwrap_or(0);
-        for (i, end) in element.ends.iter().enumerate() {
-            match self.of.nets[end.net].role {
-                Role::Signal if levels[end.net] == column => left.push(i),
-                Role::Signal => right.push(i),
-                Role::Supply | Role::Negative | Role::Ground => rails.push(i),
-            }
-        }
+        let Ends {
+            column,
+            left,
+            right,
+            rails,
+        } = Ends::of(self.of, &self.plan.levels, element);
         let row = self.plan.rows.len();
         for (side, is_left) in [(&left, true), (&right, false)] {
             for (line, end) in side.iter().enumerate() {

@@ -7,6 +7,8 @@ code:
   - erc_checks/src/lvl/lvl_7.rs
 ---
 
+Analog pins, and passive pins of no known use beside directed ones, need no stated supply.
+
 Quiet on a part with an isolation barrier that has one supply per side.
 
 Missing: two supplies on one side of a barrier whose other side has none.

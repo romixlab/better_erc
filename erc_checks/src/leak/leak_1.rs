@@ -1,5 +1,6 @@
 //! `LEAK-1` Resistor divider straight on a power rail
 
+use crate::board_facts::{Budget, Damage, Fact, FactRules, Follows};
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::{net_pins, series_paths};
@@ -40,6 +41,18 @@ static META: CheckMeta = CheckMeta {
     ],
 };
 
+const FACTS: FactRules = FactRules {
+    damage: Damage::Never("nothing on the board is stressed: the energy is what is lost"),
+    follows: &[Follows::budget(
+        Budget {
+            param: "max_current",
+            very_low: 10e-6,
+            unlimited: Some(1e-3),
+        },
+        "how much a board may lose at rest depends on what supplies it",
+    )],
+};
+
 /// A pin that makes a divider's tap a regulator's feedback node: any pin of a regulator, or an IC pin named
 /// `FB`, `VFB`, `ADJ`, `FEEDBACK`
 fn feedback_tap(cx: &Ctx, net: NetId) -> bool {
@@ -61,13 +74,16 @@ impl Check for Leak1 {
         &META
     }
 
+    fn fact_rules(&self) -> FactRules {
+        FACTS
+    }
+
     /// Chains of two or more fitted resistors from a rail with a voltage to a ground through nodes that are no
     /// rails (nothing switches them), regulator feedback dividers left out, drawing more than `max_current`
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let power = cx.power();
         let values = cx.values();
-        let max_current = cx.param(&META, "max_current");
         let max_chain = cx.param(&META, "max_chain") as usize;
         let resistor = |p: PartId| {
             cx.fitted(p)
@@ -100,7 +116,8 @@ impl Check for Leak1 {
                     continue;
                 }
                 let amps = volts.abs() / ohms;
-                if amps <= max_current {
+                let allowed = cx.budget(&META, "max_current", path.parts[0]);
+                if amps <= allowed.reported {
                     continue;
                 }
                 let names: Vec<&str> = path
@@ -122,9 +139,10 @@ impl Check for Leak1 {
                     )
                     .fact(
                         "max_current",
-                        format_si(max_current, Unit::Ampere),
-                        cx.param_source(&META, "max_current"),
-                    );
+                        format_si(allowed.value, Unit::Ampere),
+                        allowed.source,
+                    )
+                    .follows(Fact::Supply, amps <= allowed.value);
                 if let Some(v) = r.voltage.resolve() {
                     f = f.fact(
                         "rail voltage",

@@ -26,6 +26,16 @@
 
 <!-- berc:generated (written by `just book`) -->
 
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `host_board = true` | one severity lower at a connector to the host | the connector joins two boards of one product, and the host board has the protection of what leaves it |
+
+Why this hides no damage: no cable from outside brings a fault to the connector.
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only CONN-2` reports on it.

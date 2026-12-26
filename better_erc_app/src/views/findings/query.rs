@@ -9,6 +9,7 @@ use better_erc::workspace::query::Selected;
 use better_erc::workspace::query::{FindingFilter, FindingRow, GroupBy, Named, Waived, arrange};
 use better_erc::workspace::{ItemRef, ProjectName, Selection, Snapshot};
 use better_erc::{BaselineState, Confidence, Finding, Severity, SubjectRef};
+use std::borrow::Cow;
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::Arc;
 
@@ -61,6 +62,8 @@ pub struct Checked {
     pub ran: usize,
     /// Checks that lack data on this design
     pub not_run: usize,
+    /// How many findings facts about the board made less severe, in words
+    pub toned_down: Option<String>,
 }
 
 /// A finding and what it rests on
@@ -170,7 +173,7 @@ impl Row {
     }
 
     /// Words that set it apart from a plain finding, each with what it means
-    pub fn marks(&self) -> Vec<(&'static str, &'static str)> {
+    pub fn marks(&self) -> Vec<(&'static str, Cow<'static, str>)> {
         let confidence = match self.found.confidence {
             Confidence::Certain => None,
             Confidence::Estimate => Some((
@@ -201,9 +204,18 @@ impl Row {
             };
             (word, "What it leads to is more severe, and raised it")
         });
-        [confidence, raised, waiver, baseline]
-            .into_iter()
-            .flatten()
+        let toned_down = self.found.toned_down.as_ref().map(|toned| {
+            let help = format!(
+                "A {} without what the project file says of the board: {}",
+                toned.from.name(),
+                toned.facts()
+            );
+            ("toned down", Cow::Owned(help))
+        });
+        let fixed = [confidence, raised, waiver, baseline].into_iter().flatten();
+        fixed
+            .map(|(word, help)| (word, Cow::Borrowed(help)))
+            .chain(toned_down)
             .collect()
     }
 }
@@ -228,6 +240,7 @@ impl Query for FindingsQuery {
                 project: project.clone(),
                 ran: run.report.summary.ran,
                 not_run: run.report.summary.not_run,
+                toned_down: run.report.summary.toned_down_text(),
             });
             let user = waiver::git_user(&selected.snapshot.dir).unwrap_or_default();
             let user: Arc<str> = user.into();

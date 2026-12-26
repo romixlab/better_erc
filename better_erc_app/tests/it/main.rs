@@ -6,6 +6,7 @@ mod blocks;
 mod blocks_inspector;
 mod blocks_own;
 mod blocks_page;
+mod board_facts;
 mod boards;
 mod buses;
 mod calc;

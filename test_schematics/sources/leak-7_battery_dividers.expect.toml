@@ -58,10 +58,6 @@ subjects = ["net /DIV4_EN", "part Q1"]
 
 [[finding]]
 check = "IO-16"
-subjects = ["net /DIV5", "part R10", "part R11"]
-
-[[finding]]
-check = "IO-16"
 subjects = ["net /DIV6", "part R12", "part R13"]
 
 [[finding]]

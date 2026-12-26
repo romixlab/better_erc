@@ -30,6 +30,16 @@ A part that only one maker offers is not detected, because the snapshot does not
 
 <!-- berc:generated (written by `just book`) -->
 
+## Facts about the board
+
+What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.
+
+| Fact | Effect | Reason |
+|---|---|---|
+| `stage = "study"` | one severity lower | the parts of a few boards are picked by hand |
+
+Why this hides no damage: a difference in part numbers is about the order.
+
 ## Test schematics
 
 Each schematic below is in `test_schematics/sources`. The block under it is what `berc check --only BOM-15` reports on it.

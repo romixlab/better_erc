@@ -191,6 +191,11 @@ impl Minds {
     }
 }
 
+/// Whether an IC is a voltage reference, by its description
+pub(crate) fn is_voltage_reference(cx: &Ctx, part: PartId) -> bool {
+    matches!(Minds::of(cx, part), Some(Minds::Reference))
+}
+
 /// What a description calls an IC, by its words before `with`, `integrated` and the like
 fn described(text: &str) -> Option<Minds> {
     let text = text.to_lowercase().replace(['-', '/'], " ");

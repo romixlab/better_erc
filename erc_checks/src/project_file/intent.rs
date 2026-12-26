@@ -2,6 +2,7 @@
 //! (CFG-2)
 
 use super::nets::toml_key;
+use super::stated_facts::{self, Leakage, Mounting, PowerSource, Stage};
 use super::{ProjectFileError, Reader, kind, measure, show};
 use crate::ctx::Config;
 use erc_model::{Design, Unit};
@@ -65,6 +66,16 @@ pub struct Intent {
     pub debounce: Option<Debounce>,
     /// How long the product must work, years of operation
     pub life_years: Option<f64>,
+    /// How far the design is from a product (CFG-15)
+    pub stage: Option<Stage>,
+    /// Another board supplies, drives and protects this one (CFG-15)
+    pub host_board: Option<bool>,
+    /// Where the power comes from; never empty (CFG-15)
+    pub power: Option<BTreeSet<PowerSource>>,
+    /// How much the board may draw at rest (CFG-15)
+    pub leakage: Option<Leakage>,
+    /// How the parts are mounted (CFG-15)
+    pub mounting: Option<Mounting>,
 }
 
 impl Intent {
@@ -79,6 +90,11 @@ impl Intent {
             "audio" => self.audio.is_some(),
             "debounce" => self.debounce.is_some(),
             "life_years" => self.life_years.is_some(),
+            "stage" => self.stage.is_some(),
+            "host_board" => self.host_board.is_some(),
+            "power" => self.power.is_some(),
+            "leakage" => self.leakage.is_some(),
+            "mounting" => self.mounting.is_some(),
             _ => false,
         }
     }
@@ -99,6 +115,13 @@ impl Intent {
         self.audio = other.audio.or(self.audio);
         self.debounce = other.debounce.or(self.debounce);
         self.life_years = other.life_years.or(self.life_years);
+        self.stage = other.stage.or(self.stage);
+        self.host_board = other.host_board.or(self.host_board);
+        self.leakage = other.leakage.or(self.leakage);
+        self.mounting = other.mounting.or(self.mounting);
+        if other.power.is_some() {
+            self.power.clone_from(&other.power);
+        }
         if other.environment.is_some() {
             self.environment.clone_from(&other.environment);
         }
@@ -204,6 +227,8 @@ pub struct ConnectorFacts {
     pub self_test: Option<bool>,
     /// The number of the pin the positive pole of the battery pack comes in on
     pub positive_pin: Option<String>,
+    /// What is plugged in here has a supply of its own (`true`) or is passive (`false`)
+    pub own_supply: Option<bool>,
 }
 
 impl ConnectorFacts {
@@ -219,6 +244,7 @@ impl ConnectorFacts {
         "bus_nodes",
         "self_test",
         "positive_pin",
+        "own_supply",
     ];
 
     /// Whether the project states the fact `key`, one of [`ConnectorFacts::KEYS`]
@@ -234,6 +260,7 @@ impl ConnectorFacts {
             "bus_nodes" => self.bus_nodes.is_some(),
             "self_test" => self.self_test.is_some(),
             "positive_pin" => self.positive_pin.is_some(),
+            "own_supply" => self.own_supply.is_some(),
             _ => false,
         }
     }
@@ -254,6 +281,7 @@ impl ConnectorFacts {
         if other.positive_pin.is_some() {
             self.positive_pin.clone_from(&other.positive_pin);
         }
+        self.own_supply = other.own_supply.or(self.own_supply);
     }
 }
 
@@ -272,6 +300,11 @@ pub(super) fn read(r: &mut Reader, v: &Value, intent: &mut Intent) -> Result<(),
             "audio" => intent.audio = Some(r.boolean(&p, v)?),
             "debounce" => intent.debounce = Some(debounce(r, &p, v)?),
             "life_years" => intent.life_years = Some(years(r, &p, v)?),
+            "stage" => intent.stage = Some(stated_facts::word(r, &p, v)?),
+            "host_board" => intent.host_board = Some(r.boolean(&p, v)?),
+            "power" => intent.power = Some(stated_facts::power(r, &p, v)?),
+            "leakage" => intent.leakage = Some(stated_facts::word(r, &p, v)?),
+            "mounting" => intent.mounting = Some(stated_facts::word(r, &p, v)?),
             _ => r.unknown(&p),
         }
     }
@@ -354,6 +387,7 @@ pub(super) fn read_connectors(
                 "bus_nodes" => facts.bus_nodes = Some(nodes(r, &p, v)?),
                 "self_test" => facts.self_test = Some(r.boolean(&p, v)?),
                 "positive_pin" => facts.positive_pin = Some(pin_number(r, &p, v)?),
+                "own_supply" => facts.own_supply = Some(r.boolean(&p, v)?),
                 _ => r.unknown(&p),
             }
         }

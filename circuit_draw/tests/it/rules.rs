@@ -1,7 +1,7 @@
 //! What holds of every layout: of the built-in circuits, folded and open, and of ones made to be hard.
 
 use super::{builtin, circuit};
-use circuit_draw::{Layout, Side, Sides, Symbol, layout, layout_open};
+use circuit_draw::{ElementState, Layout, Look, Side, Sides, Symbol, layout};
 use circuit_model::circuit::Object;
 use circuit_model::id::ObjectId;
 use circuit_model::kinds::{Body, Target};
@@ -203,24 +203,49 @@ fn all_sides(circuit: &PartCircuit) -> Vec<Sides> {
     ]
 }
 
+/// Without a limit, for the default width of a panel, and for next to nothing
+const WIDTHS: [Option<f64>; 3] = [None, Some(NARROW), Some(12.0)];
+/// About a side panel at the size of small text, millimetres
+const NARROW: f64 = 36.0;
+
 fn assert_drawn_well(what: &str, circuit: &PartCircuit) {
     let repeats = circuit.drawn().objects.iter();
     let repeats = repeats.filter(|o| matches!(o.body, Body::Repeat(_)));
-    let open: BTreeSet<ObjectId> = repeats.map(|o| o.id).collect();
-    for (i, sides) in all_sides(circuit).iter().enumerate() {
-        let folded = layout(circuit, sides);
-        assert_eq!(folded, layout(circuit, sides), "{what}: another layout");
-        let all = [
-            ("folded", folded),
-            ("open", layout_open(circuit, sides, None, &open)),
-        ];
-        for (how, layout) in all {
-            let faults = faults(circuit, &layout);
-            assert!(
-                faults.is_empty(),
-                "{what}, {how}, sides {i}:\n{}",
-                faults.join("\n")
-            );
+    let all: BTreeSet<ObjectId> = repeats.map(|o| o.id).collect();
+    // Every third object is open, so that the channels of a repeat differ
+    let numbers: BTreeMap<ObjectId, usize> = {
+        let objects = circuit.flat().objects.iter().enumerate();
+        objects.map(|(i, o)| (o.id, i)).collect()
+    };
+    let mixed = |id: ObjectId| match numbers[&id] % 3 {
+        0 => ElementState::Open,
+        _ => ElementState::Conducts,
+    };
+    for (i, sides) in all_sides(circuit).into_iter().enumerate() {
+        for width in WIDTHS {
+            let once = Look {
+                sides: sides.clone(),
+                width,
+                ..Look::default()
+            };
+            let by_state = Look {
+                state: Some(&mixed),
+                ..once.clone()
+            };
+            let open = Look {
+                open: all.clone(),
+                ..once.clone()
+            };
+            for (how, look) in [("once", once), ("by state", by_state), ("open", open)] {
+                let drawn = layout(circuit, &look);
+                assert_eq!(drawn, layout(circuit, &look), "{what}: another layout");
+                let faults = faults(circuit, &drawn);
+                assert!(
+                    faults.is_empty(),
+                    "{what}, {how}, sides {i}, width {width:?}:\n{}",
+                    faults.join("\n")
+                );
+            }
         }
     }
 }

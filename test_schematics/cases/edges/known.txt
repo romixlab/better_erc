@@ -276,6 +276,11 @@ edge U9 +5V_USB ~ /FOL_T1 Inner
 edge U9 +5V_USB ~ /TA_1 Inner
 edge U9 /FOL_T1 ~ GND Inner
 edge U9 /TA_1 ~ GND Inner
+# bkf-9_passive_element
+edge U1 +3V3 ~ /IN_1 Inner
+edge U1 +3V3 ~ /OUT_1 Inner
+edge U1 /IN_1 ~ GND Inner
+edge U1 /OUT_1 ~ GND Inner
 # bom-16_precision_tolerance
 edge U3 /CURRENT ~ /LOAD_OUT Resistor
 edge U3 /CURRENT ~ GND Inner

@@ -2,13 +2,21 @@
 //!
 //! A row for each way between two pins, in the order of the circuit; a pull or a clamp hangs on its row, up to the sign of
 //! its supply or down to that of its ground. Between two columns of elements is a channel for the lines that join rows,
-//! so no line runs through an element. The channels of a repeat are drawn once, under a header that names them all.
+//! so no line runs through an element. The channels of a repeat are drawn once, under a header that names them all, or
+//! once for each state that they are in.
+//!
+//! For a narrow place, `ladder` puts every element in a row of its own, also a pull or a clamp, and breaks the texts into
+//! lines.
 
+mod block;
 mod gather;
+mod ladder;
 mod order;
+mod pen;
 mod place;
 mod values;
 
+use crate::picture::ElementState;
 use circuit_model::id::ObjectId;
 use erc_model::part_circuit::PartCircuit;
 use paint_list::Align;
@@ -16,7 +24,7 @@ use paint_list::kurbo::{Line, Point, Rect};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The font size of the texts, millimetres
-pub(crate) const FONT: f64 = 1.8;
+pub const FONT: f64 = 1.8;
 /// From one line of text to the next
 const LINE: f64 = 2.2;
 
@@ -128,6 +136,8 @@ pub struct Fold {
     pub repeat: ObjectId,
     /// Those that the part has
     pub channels: usize,
+    /// How often it is drawn: once, once for each state that its channels are in, or once for each channel
+    pub times: usize,
     pub rect: Rect,
     pub is_open: bool,
     /// False where something outside of the repeat joins only one of its channels, so that all of them are drawn
@@ -186,23 +196,71 @@ fn width_of(text: &str) -> f64 {
     text.chars().count() as f64 * FONT * 0.62
 }
 
-/// Places a circuit, each repeat drawn once where that is possible. The same circuit and sides always give the same
-/// places.
-pub fn layout(circuit: &PartCircuit, sides: &Sides) -> Layout {
-    layout_open(circuit, sides, None, &BTreeSet::new())
+fn widest(texts: &[String]) -> f64 {
+    texts.iter().map(|t| width_of(t)).fold(0.0, f64::max)
 }
 
-/// Places a circuit with every channel of the repeats in `open` drawn, which are ids of [`PartCircuit::drawn`].
-///
-/// `pins` has the names of the circuit's pins that the part has; `None` draws all. An entry for several packages lists
-/// the pins of each, so other pins are not drawn, and neither is a channel of a repeat whose own pins are all others.
-pub fn layout_open(
-    circuit: &PartCircuit,
-    sides: &Sides,
-    pins: Option<&BTreeSet<String>>,
-    open: &BTreeSet<ObjectId>,
-) -> Layout {
-    let gathered = gather::gather(circuit, sides, pins, open);
-    let plan = order::order(&gathered);
-    place::place(&gathered, &plan)
+/// Breaks a text between its words into lines of at most `width`. A single word that is wider stays whole.
+fn lines_of(text: &str, width: f64) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    for word in text.split_whitespace() {
+        match lines.last_mut() {
+            Some(line) if width_of(line) + width_of(" ") + width_of(word) <= width => {
+                line.push(' ');
+                line.push_str(word);
+            }
+            _ => lines.push(word.to_owned()),
+        }
+    }
+    lines
+}
+
+/// How wide the widest word of a text is
+fn widest_word(text: &str) -> f64 {
+    text.split_whitespace().map(width_of).fold(0.0, f64::max)
+}
+
+/// How a circuit is to be placed. The default draws all of it, as wide as it needs.
+#[derive(Clone, Default)]
+pub struct Look<'a> {
+    pub sides: Sides,
+    /// The names of the circuit's pins that the part has; `None` draws all. An entry for several packages lists the
+    /// pins of each, so other pins are not drawn, and neither is a channel of a repeat whose own pins are all others.
+    pub pins: Option<BTreeSet<String>>,
+    /// The repeats that have every channel drawn, by their ids in [`PartCircuit::drawn`]
+    pub open: BTreeSet<ObjectId>,
+    /// What each element does, by its id in [`PartCircuit::flat`]: only channels that do the same are drawn as one.
+    /// Without it all channels of a repeat are.
+    pub state: Option<&'a dyn Fn(ObjectId) -> ElementState>,
+    /// The width of the frame, for a narrow place: every element has a row of its own. The frame gets wider only where
+    /// the elements between two pins have no room in it. `None` for the layout without a limit.
+    pub width: Option<f64>,
+}
+
+/// Places a circuit, each repeat drawn once where that is possible. The same circuit and look always give the same
+/// places.
+pub fn layout(circuit: &PartCircuit, look: &Look<'_>) -> Layout {
+    let gathered = gather::gather(circuit, look);
+    let arranged = order::arrange(&gathered);
+    match look.width {
+        Some(width) => ladder::place(&gathered, arranged, width),
+        None => place::place(&gathered, &order::order(&gathered, arranged)),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_text_breaks_between_words_and_a_long_word_stays() {
+        let text = "while EN is high";
+        assert_eq!(lines_of(text, width_of(text)), [text]);
+        assert_eq!(
+            lines_of(text, width_of("while EN")),
+            ["while EN", "is high"]
+        );
+        assert_eq!(lines_of("VCC_CORE_1V8 is", 2.0), ["VCC_CORE_1V8", "is"]);
+        assert_eq!(widest_word(text), width_of("while"));
+    }
 }

@@ -30,8 +30,8 @@ fn plain(name: &str) -> String {
         .collect()
 }
 
-/// Whether a pin with this use reads or drives a signal of a bank. The controls of a translator (direction, output
-/// enable) are left out: they say nothing about the banks of its lines.
+/// Whether a pin with this use reads or drives a signal of a bank. Analog pins are left out: their voltage is no logic
+/// level. So are the controls of a translator (direction, output enable): they say nothing about the banks of its lines.
 fn is_line(what: Option<PinUse>) -> bool {
     !matches!(
         what,
@@ -41,6 +41,14 @@ fn is_line(what: Option<PinUse>) -> bool {
                 | PinUse::PowerOutput
                 | PinUse::InternalSupply
                 | PinUse::Reference
+                | PinUse::AnalogInput
+                | PinUse::AnalogOutput
+                | PinUse::Sense
+                | PinUse::Feedback
+                | PinUse::Compensation
+                | PinUse::SoftStart
+                | PinUse::Setting
+                | PinUse::Thermistor
                 | PinUse::Channel
                 | PinUse::SwitchNode
                 | PinUse::Bootstrap
@@ -127,6 +135,9 @@ fn line_rails(cx: &Ctx, part: PartId, supplies: &[(PinId, NetId)]) -> BTreeSet<N
 /// Whether every line of a part has a supply it follows: the part data or the part's only supply states it, or the
 /// part has a `VCCA` and a `VCCB` and names its lines by their side (`A1`, `B1Y`, `1A2`). A part without such lines
 /// has none to judge.
+///
+/// A pin of no known use that the symbol types passive is no line (`CAPP`, a pin for a capacitor), as long as the symbol
+/// types other lines as inputs or outputs: it then tells its digital pins apart.
 fn banks_known(cx: &Ctx, part: PartId) -> bool {
     let b = cx.board();
     let pins = &b.part(part).pins;
@@ -141,9 +152,29 @@ fn banks_known(cx: &Ctx, part: PartId) -> bool {
         cx.pins().get(pin).is_some_and(|p| p.supply.is_some())
             || sides && side.starts_with(['A', 'B'])
     };
-    pins.iter()
-        .filter(|p| is_line(cx.pins().what(**p)))
-        .all(|p| known(*p))
+    let lines: Vec<PinId> = pins
+        .iter()
+        .copied()
+        .filter(|p| is_line(cx.pins().what(*p)))
+        .collect();
+    let directed = lines.iter().any(|p| {
+        matches!(
+            b.pin(*p).etype.get(),
+            Some(
+                EcadPinType::Input
+                    | EcadPinType::Output
+                    | EcadPinType::Bidirectional
+                    | EcadPinType::TriState
+            )
+        )
+    });
+    let passive = |pin: PinId| {
+        cx.pins().what(pin).is_none() && b.pin(pin).etype.get() == Some(&EcadPinType::Passive)
+    };
+    lines
+        .into_iter()
+        .filter(|p| !(directed && passive(*p)))
+        .all(known)
 }
 
 /// Whether a part's `rails` are the supplies of the sides of its isolation barrier, one each: an isolator, an isolated
@@ -239,6 +270,51 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    /// What the check finds on a converter with `extra` as its last pin. The part file states that the pins of its bus
+    /// follow `IOVDD`.
+    fn converter(extra: (&str, &str, &str)) -> Vec<String> {
+        let pins = [
+            ("AVDD1", "power_in", "+3V3_A"),
+            ("IOVDD", "power_in", "+1V8"),
+            ("AGND", "power_in", "GND"),
+            ("AIN1P", "input", "/IN_P"),
+            ("AINN", "input", "/IN_N"),
+            ("REFP", "input", "/VREF"),
+            ("REFN", "input", "GND"),
+            ("VCM", "output", "/VCM"),
+            ("CAPA", "passive", "/CAP"),
+            ("~{CS}", "input", "/CS"),
+            ("SCLK", "input", "/SCLK"),
+            ("DOUT", "tri_state", "/DOUT"),
+            extra,
+        ];
+        let mut opts = crate::RunOptions::default();
+        let own = "[docs]\nD = \"D\"\n[[part]]\nname = \"AFX100\"\nmatch = [\"AFX100*\"]\n\
+            [[part.pin]]\nnames = [\"CS\", \"SCLK\", \"DOUT\"]\nsupply = \"IOVDD\"\ndoc = \"D p. 1\"\n";
+        opts.config
+            .part_files
+            .insert("own.toml".to_owned(), own.to_owned());
+        let design = crate::testing::netlist(&[("U1", "Fixture:AFX100", "AFX100", &pins)]);
+        let report = crate::run_with(&[&Lvl7], &design, &opts).unwrap();
+        report
+            .findings
+            .iter()
+            .map(|f| f.fingerprint_names().to_owned())
+            .collect()
+    }
+
+    #[test]
+    fn analog_pins_are_no_lines() {
+        let found = converter(("CAPD", "passive", "/CAPD"));
+        assert!(found.is_empty(), "{found:?}");
+    }
+
+    #[test]
+    fn digital_pin_without_a_stated_supply() {
+        let found = converter(("GPIO0", "bidirectional", "/GPIO0"));
+        assert_eq!(found, ["LVL-7:net +1V8|net +3V3_A|part U1"]);
     }
 
     #[test]

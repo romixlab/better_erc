@@ -6,7 +6,8 @@ summary: "The picture and the ways inside a chip in the inspector, with conditio
 code:
   - better_erc/src/workspace/query/facts/circuit.rs
   - better_erc_app/src/panels/inspector/circuit.rs
-  - better_erc_app/src/panels/inspector/circuit/picture.rs
+  - better_erc_app/src/views/circuit/mod.rs
+  - better_erc_app/src/views/circuit/picture.rs
 related:
   - VIEW-15
   - VIEW-63
@@ -21,4 +22,10 @@ An open way says what keeps it open, for example `EN is not high`. A click on th
 library, at its first page: the library takes no page number. A chip without a circuit has one line; its hover
 text names the entry and the file that would hold it.
 
-Missing: the picture opens fitted to the panel, so at the panel's default width its names are too small to read until the person zooms in or widens the panel.
+In the inspector the picture is laid out for the width of the panel, with its text at the size of small text and as high
+as that needs. Equal channels are drawn once for each state they are in. The ways are in a list of their own below it,
+which folds when it is long.
+
+"Open large" shows the circuit in a tile of its own, "Chip circuit". It takes the layout that is the largest in the
+tile's shape, follows the selected chip and the state shown, and keeps the last chip while something else is selected.
+A circuit too high for the tile starts at its top at the size of small text; "Fit" shows all of it.

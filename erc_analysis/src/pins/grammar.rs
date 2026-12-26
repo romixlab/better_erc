@@ -410,6 +410,14 @@ fn analog_use(f: &Function, context: &Context) -> Option<PinUse> {
     if channel && f.etype != Some(EcadPinType::Output) {
         return Some(PinUse::AnalogInput);
     }
+    // The common-mode voltage of a converter's or an amplifier's inputs or outputs
+    if matches!(whole, "VCM" | "VOCM") {
+        match f.etype {
+            Some(EcadPinType::Input) => return Some(PinUse::AnalogInput),
+            Some(EcadPinType::Output) => return Some(PinUse::AnalogOutput),
+            _ => {}
+        }
+    }
     let converter = matches!(f.stem(), "DAC" | "AOUT")
         || whole
             .strip_prefix("VOUT")

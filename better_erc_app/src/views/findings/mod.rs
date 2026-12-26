@@ -122,6 +122,18 @@ impl FindingsView {
         for project in &findings.not_checked {
             notice(ui, Tone::Crit, not_checked(project));
         }
+        if !findings.rows.is_empty() {
+            for checked in &findings.checked {
+                let toned_down = checked.toned_down.as_ref();
+                if let Some(toned_down) = toned_down {
+                    notice(
+                        ui,
+                        Tone::Neutral,
+                        format!("{}: {toned_down}", checked.project),
+                    );
+                }
+            }
+        }
         // The choice may have changed in the toolbar
         self.kept.order.update(findings, &self.choice, page.current);
         let Kept {
@@ -221,9 +233,13 @@ fn none_left(ui: &mut Ui, findings: &Findings) -> bool {
 
 /// How far a project was checked, in words
 fn ran(checked: &Checked) -> String {
+    let toned_down = checked.toned_down.as_ref();
     format!(
-        "{}: {} checks ran, {} did not for want of data",
-        checked.project, checked.ran, checked.not_run
+        "{}: {} checks ran, {} did not for want of data{}",
+        checked.project,
+        checked.ran,
+        checked.not_run,
+        toned_down.map_or_else(String::new, |t| format!(", {t}"))
     )
 }
 

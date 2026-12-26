@@ -84,7 +84,7 @@ pub(crate) fn show(
     signal::levels(ui, focus, &known.levels, out);
     // A pin whose part has no circuit says nothing of it: the part does
     if let Some(Ok(_)) = &more.circuit {
-        circuit::section(ui, focus, more.circuit.as_ref(), out);
+        circuit::section(ui, (focus, &pin.item), more.circuit.as_ref(), out);
     }
 }
 

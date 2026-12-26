@@ -109,13 +109,8 @@ check = "IO-11"
 subjects = ["net /LO9", "part Q10"]
 
 [[finding]]
-check = "IO-16"
-subjects = ["net /DIV5", "part R3", "part R4"]
-
-[[finding]]
 check = "LEAK-1"
 subjects = ["net +24V", "part R3", "part R4"]
-cause = "IO-16"
 
 [[finding]]
 check = "NAME-7"

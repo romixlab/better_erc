@@ -3,6 +3,7 @@
 //! title, the settings and test schematics at the end, and on a category's `index.md` the list of its checks.
 
 use crate::status::{Sources, Status};
+use erc_checks::board_facts::{Damage, Effect, FactRules};
 use erc_checks::catalogue::{Category, Entry, catalogue};
 use erc_checks::ctx::shared_prefix;
 use erc_checks::meta::{COLOUR, PATHS, Param, TEXT};
@@ -91,9 +92,62 @@ pub fn generated(entry: &Entry, shown: &[Shown]) -> String {
     let mut out = String::new();
     if let Some(check) = meta::check(&entry.id) {
         settings(&mut out, &entry.id, check.meta().params);
+        board_facts(&mut out, &check.fact_rules(), check.meta().params);
     }
     schematics(&mut out, &entry.id, shown);
     out
+}
+
+/// Which facts about the board the check follows; nothing for a check that follows none
+fn board_facts(out: &mut String, rules: &FactRules, params: &[Param]) {
+    if rules.follows.is_empty() {
+        return;
+    }
+    out.push_str("## Facts about the board\n\n");
+    out.push_str(
+        "What `[intent]` in the [project file](../../project-file.md#say-what-kind-of-board-it-is) states changes this check. A severity or a value set for the check under `[checks]` wins.\n\n| Fact | Effect | Reason |\n|---|---|---|\n",
+    );
+    for follows in rules.follows {
+        writeln!(
+            out,
+            "| {} | {} | {} |",
+            follows.fact.title(),
+            effect(&follows.effect, params),
+            follows.reason
+        )
+        .unwrap();
+    }
+    let damage = match rules.damage {
+        Damage::Possible => {
+            "A finding of this check can mean damage: no fact lowers its severity.".to_owned()
+        }
+        Damage::UnlessHost(why) | Damage::Never(why) => format!("Why this hides no damage: {why}."),
+    };
+    write!(out, "\n{damage}\n\n").unwrap();
+}
+
+/// What a fact does to a check, for a table
+fn effect(effect: &Effect, params: &[Param]) -> String {
+    match effect {
+        Effect::ToneDown { only: None } => "one severity lower".to_owned(),
+        Effect::ToneDown { only: Some(only) } => format!("one severity lower {only}"),
+        Effect::Budget(budget) => {
+            let param = budget.param;
+            let unit = params
+                .iter()
+                .find(|p| p.name == param)
+                .map_or("", |p| p.unit);
+            let unlimited = budget.unlimited.map_or_else(String::new, |v| {
+                format!(
+                    "; power from `mains`, `usb` or `external` only: {v} {unit}, and what lies between that and the default is one severity lower"
+                )
+            });
+            format!(
+                "`{param}` with `very_low`: {} {unit}{unlimited}",
+                budget.very_low
+            )
+        }
+    }
 }
 
 /// The check's thresholds, as `--set` and the project file name them

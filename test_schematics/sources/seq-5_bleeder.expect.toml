@@ -25,10 +25,6 @@ check = "DBG-4"
 subjects = ["net +60V"]
 
 [[finding]]
-check = "IO-16"
-subjects = ["net /BLEED_MID", "part R1", "part R2"]
-
-[[finding]]
 check = "NAME-7"
 subjects = ["board seq-5_bleeder"]
 

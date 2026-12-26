@@ -2,6 +2,7 @@
 //! shared context per board), report the others as not run with what would enable them, fold overlapping
 //! findings and those with one [cause](crate::cause), order the result.
 
+use crate::board_facts;
 use crate::catalogue::{catalogue, needs_text, order_key};
 use crate::cause;
 use crate::ctx::{Availability, Config, Ctx};
@@ -45,6 +46,9 @@ pub struct RunOptions {
 
 /// The kind of the notes on named states
 const STATES_NOTE: &str = "states";
+
+/// The kind of the notes on facts about a board that its design contradicts
+pub(crate) const FACTS_NOTE: &str = "facts";
 
 /// Why a run could not start
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -432,6 +436,7 @@ fn run_keeping<T>(
         &mut outcomes,
         &mut notes,
     );
+    notes.extend(analysed.boards.iter().flat_map(fact_notes));
     let named = named_states(&analysed, opts);
     notes.extend(state_notes(&named));
     let gone = state.as_ref().map(|state| state.gone(&analysed, &named));
@@ -569,6 +574,7 @@ pub(crate) fn settle(report: &mut Report) {
     let folded = of_host().filter(|f| f.folded_into.is_some());
     let (repeats, consequences): (Vec<_>, Vec<_>) =
         folded.filter(|f| !f.waived()).partition(|f| f.repeats());
+    s.toned_down = board_facts::count(of_host().filter(|f| !f.waived()));
     s.repeats = repeats.len();
     s.folded = consequences.len();
 }
@@ -806,6 +812,17 @@ fn state_notes(named: &[Named]) -> Vec<Note> {
     notes.collect()
 }
 
+/// The facts of one board that its design contradicts (CFG-15), one note each
+fn fact_notes(cx: &Ctx) -> impl Iterator<Item = Note> + use<> {
+    let at = cx.board().name.clone();
+    let messages = board_facts::contradictions(cx).into_iter();
+    messages.map(move |message| Note {
+        kind: FACTS_NOTE.to_owned(),
+        at: at.clone(),
+        message,
+    })
+}
+
 /// What the report says about one board
 fn board_summary(b: &erc_model::Board) -> BoardSummary {
     BoardSummary {
@@ -1004,7 +1021,8 @@ fn not_run(id: &str, need: Need, why: &str) -> NotRun {
 }
 
 /// A finding of a check that overlaps another (`≈`) supersedes that one's finding on the same subjects: the other
-/// is dropped and named in `also`, and the finding kept has the higher severity of the two. So is one on subjects that the finding [covers](FindingBuilder::covers), unless it
+/// is dropped and named in `also`, and the finding kept has the higher severity of the two, without the facts about the
+/// board (CFG-15). So is one on subjects that the finding [covers](FindingBuilder::covers), unless it
 /// is more severe.
 fn fold_overlaps(checks: &[&'static dyn Check], mut all: Vec<Finding>) -> Vec<Finding> {
     let overlaps = |id: &str| -> &'static [&'static str] {
@@ -1023,7 +1041,19 @@ fn fold_overlaps(checks: &[&'static dyn Check], mut all: Vec<Finding>) -> Vec<Fi
             for (j, (c2, s2)) in keys.iter().enumerate() {
                 if !drop[j] && c2 == other && s2 == subjects && is_beside(&all[i], &all[j]) {
                     drop[j] = true;
-                    all[i].severity = all[i].severity.min(all[j].severity);
+                    // Both say the same of the same parts, so what a fact lowered in the one that stays stays low
+                    let toned_down = all[i].toned_down.as_ref();
+                    let rated = toned_down.map_or(all[i].severity, |toned| toned.from);
+                    if all[j].severity < rated {
+                        all[i].severity = all[j].severity;
+                        all[i].toned_down = all[j].toned_down.clone();
+                    } else if all[i].toned_down.is_none()
+                        && let Some(toned) = &all[j].toned_down
+                        && toned.from < all[i].severity
+                    {
+                        // The other would have raised this one, had no fact lowered it
+                        all[i].toned_down = Some(toned.clone());
+                    }
                     add_also(&mut all[i], other);
                 }
             }
