@@ -45,6 +45,11 @@ pub enum Kind {
     Diode,
     /// Conducts from `b` to `a` above its voltage, from `a` to `b` as a diode
     Clamp,
+    /// A gate drives the edge's `b` as its `a` says. No current flows from one to the other.
+    Buffer {
+        /// A direction pin chooses which end drives, and the condition says only that one of them does
+        both_ways: bool,
+    },
 }
 
 /// What a circuit says of one edge
@@ -420,6 +425,7 @@ impl<'r> Seen<'r> {
         let to_ground = is(&|n| self.reader.power.is_ground(n));
         let to_power = is(&|n| self.reader.power.is_power_net(n));
         match edge.kind {
+            Kind::Buffer { .. } => Element::Buffered,
             Kind::Contact if !to_ground => Element::PassGate,
             Kind::Resistor if edge.when == When::Always && !to_power => {
                 Element::Resistor(edge.ohms.as_ref().and_then(|o| o.typ))

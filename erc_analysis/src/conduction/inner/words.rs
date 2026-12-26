@@ -46,6 +46,8 @@ impl InnerEdge {
         if !while_.is_empty() {
             let does = match self.kind {
                 Kind::Contact => "closed",
+                Kind::Buffer { both_ways: false } => "drives",
+                Kind::Buffer { both_ways: true } => "drives one way or the other",
                 Kind::Resistor | Kind::Diode | Kind::Clamp => "there",
             };
             out.push(format!("{does} while {while_}"));
