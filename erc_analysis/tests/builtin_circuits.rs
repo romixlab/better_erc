@@ -10,7 +10,8 @@ use erc_model::part_data::McuPins;
 use erc_parts::db::{BoardParts, ProjectParts, builtin_circuits, entries_of};
 use std::fmt::Write;
 
-/// Part and element, with why its stop is right
+/// Part and element, with why its stop, or its condition that is not known, is right. A way of several elements is named
+/// by all of them: `switch S1 and resistor R2`.
 const STOPS: &[(&str, &str, &str)] = &[];
 
 /// A netlist with one part, each pin on a net of its own
@@ -62,17 +63,20 @@ fn every_builtin_circuit_becomes_edges() {
         if graph.inner.edges.is_empty() {
             wrong.push(format!("{name}: no edge"));
         }
+        let is_listed = |element: &str| {
+            let mut listed = STOPS.iter();
+            listed.any(|(part, e, _)| (*part, *e) == (name, element))
+        };
         for stop in &graph.inner.stopped {
             let element = stop.element.name.as_str();
-            if !STOPS
-                .iter()
-                .any(|(part, e, _)| (*part, *e) == (name, element))
-            {
+            if !is_listed(element) {
                 wrong.push(format!("{name}: {element}: {}", stop.why));
             }
         }
         for inner in graph.inner.edges.values() {
-            if let Some(why) = inner.when.not_known() {
+            if let Some(why) = inner.when.not_known()
+                && !is_listed(&inner.names())
+            {
                 wrong.push(format!("{name}: {}: {why}", inner.names()));
             }
         }

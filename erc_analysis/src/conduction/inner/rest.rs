@@ -1,6 +1,7 @@
 //! What a circuit states outright about two pins (`rest`), and what a script says.
 
 use super::elements::plain;
+use super::parts::element_of;
 use super::{ElementRef, Kind, Seen, Stop, Way, When, elements};
 use circuit_model::id::Ref;
 use circuit_model::kinds::Body;
@@ -17,7 +18,10 @@ fn answers(
     let node = |name: &str| pins.iter().find(|(n, _)| n == name).map(|(_, node)| node);
     for (i, (a, b)) in table.pairs.iter().enumerate() {
         let ends = node(a).and_then(Ref::id).zip(node(b).and_then(Ref::id));
-        let Some((a, b)) = ends else { continue };
+        // Two pins of a nested part may be on one node
+        let Some((a, b)) = ends.filter(|(a, b)| a != b) else {
+            continue;
+        };
         let when = pair(table, i, &|name, state| match node(name) {
             Some(node) => match state {
                 PinState::High => seen.level(node, true),
@@ -79,7 +83,7 @@ fn pair(table: &ScriptTable, i: usize, term: &dyn Fn(&str, PinState) -> When) ->
 /// not known its own. A script without a table of answers stops the reduction at its pins.
 pub(super) fn add(seen: &Seen, ways: &mut Vec<Way>, stops: &mut Vec<Stop>) {
     for object in &seen.circuit.flat().objects {
-        let element = ElementRef::of(object);
+        let element = element_of(object);
         let rest = match &object.body {
             Body::Rest(rest) => rest,
             Body::Scripted(scripted) => {
@@ -98,6 +102,9 @@ pub(super) fn add(seen: &Seen, ways: &mut Vec<Way>, stops: &mut Vec<Stop>) {
         let (Some(a), Some(b)) = (rest.a.id(), rest.b.id()) else {
             continue;
         };
+        if a == b {
+            continue;
+        }
         let when = rest.closed.as_ref().map(|c| seen.condition(Some(c)));
         let ends = |w: &&mut Way| (w.a, w.b) == (a, b) || (w.a, w.b) == (b, a);
         let contact = ways

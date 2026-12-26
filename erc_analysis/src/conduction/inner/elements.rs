@@ -1,11 +1,13 @@
 //! The elements of a circuit as links between its nodes. A switch is a contact, and beside it the body diode that is
-//! left while it is off.
+//! left while it is off. A buffer or an inverter is a link for the signal only.
 
-use super::{ElementRef, InnerEdge, Kind, OpensAbove, Seen, Stop, When};
+use super::parts::element_of;
+use super::ways::Reach;
+use super::{ElementRef, InnerEdge, Kind, OpensAbove, Seen, Stop, When, logic};
 use circuit_model::circuit::Object;
 use circuit_model::id::{ObjectId, Ref};
-use circuit_model::kinds::{Body, Fet, Switch, Target};
-use circuit_model::value::{Channel, Condition, FetType, Off};
+use circuit_model::kinds::{Body, Fet, Gate, Switch, Target};
+use circuit_model::value::{Channel, Condition, FetType, Logic, Off};
 
 /// One element, or one half of it, between two nodes
 pub(super) struct Link {
@@ -17,8 +19,9 @@ pub(super) struct Link {
 /// The links of every element; one that has none and may conduct is a stop
 pub(super) fn links(seen: &Seen, stops: &mut Vec<Stop>) -> Vec<Link> {
     let mut out = Vec::new();
+    let mut driving = Vec::new();
     for object in &seen.circuit.flat().objects {
-        let element = ElementRef::of(object);
+        let element = element_of(object);
         match &object.body {
             Body::Switch(switch) => seen.switch(object, switch, &mut out),
             Body::Fet(fet) => seen.fet(object, fet, &mut out),
@@ -60,6 +63,13 @@ pub(super) fn links(seen: &Seen, stops: &mut Vec<Stop>) -> Vec<Link> {
                 };
                 push(&mut out, &z.anode, &z.cathode, edge);
             }
+            Body::Gate(gate) => {
+                seen.signal(object, gate, &mut out);
+                driving.push((object, [gate.supply.as_ref(), gate.ground.as_ref()]));
+            }
+            Body::Latch(latch) => {
+                driving.push((object, [latch.supply.as_ref(), latch.ground.as_ref()]));
+            }
             body => {
                 if let Some(why) = stops_at(body) {
                     stops.push(Stop {
@@ -70,6 +80,25 @@ pub(super) fn links(seen: &Seen, stops: &mut Vec<Stop>) -> Vec<Link> {
                 }
             }
         }
+    }
+    // An output that comes to a pin joins it to a supply or a ground, and may let a current back in. One that only
+    // drives gates inside is followed where a condition names it.
+    let reach = Reach::new(&out);
+    for (object, others) in driving {
+        let mut nodes = logic::outputs(&object.body);
+        let supplies: Vec<ObjectId> = others.into_iter().flatten().filter_map(Ref::id).collect();
+        let reached = reach.from(&nodes, &seen.outer);
+        // A pull-up inside joins the output to the supply of the gate, which is no pin that it drives
+        let mut pins = reached.intersection(&seen.outer);
+        if pins.all(|pin| supplies.contains(pin)) {
+            continue;
+        }
+        nodes.extend(supplies);
+        stops.push(Stop {
+            element: element_of(object),
+            why: "what flows through the output of a gate is not followed".to_owned(),
+            nodes,
+        });
     }
     out
 }
@@ -85,7 +114,6 @@ fn stops_at(body: &Body) -> Option<&'static str> {
         | Body::ExpressionSource(_)
         | Body::LaplaceSource(_) => Some("what a source drives is not followed"),
         Body::OpAmp(_) | Body::Comparator(_) => Some("what an amplifier drives is not followed"),
-        Body::Gate(_) | Body::Latch(_) => Some("what a gate drives is not followed"),
         Body::Unknown { .. } => Some("this version does not know its kind"),
         _ => None,
     }
@@ -126,8 +154,30 @@ fn push(out: &mut Vec<Link>, a: &Ref, b: &Ref, edge: InnerEdge) {
 }
 
 impl Seen<'_> {
+    /// The signal through a buffer or an inverter. Another gate makes a new signal of several, which is no way.
+    fn signal(&self, object: &Object, gate: &Gate, out: &mut Vec<Link>) {
+        let (Logic::Buffer | Logic::Not, [input]) = (gate.logic, gate.inputs.as_slice()) else {
+            return;
+        };
+        let when = gate
+            .supply
+            .as_ref()
+            .map_or(When::Always, |r| self.supply(r, When::Powered));
+        let kind = Kind::Buffer { both_ways: false };
+        let edge = plain(kind, when, element_of(object));
+        push(out, input, &gate.output, edge);
+    }
+
+    /// A condition on the supply at a node
+    fn supply(&self, r: &Ref, make: fn(erc_model::PinId) -> When) -> When {
+        self.pin(r).map_or_else(
+            |why| When::NotKnown(format!("{why}, whose supply counts")),
+            make,
+        )
+    }
+
     fn switch(&self, object: &Object, switch: &Switch, out: &mut Vec<Link>) {
-        let element = ElementRef::of(object);
+        let element = element_of(object);
         let is_sensed = switch.control.is_some() || switch.senses.is_some();
         let when = if is_sensed {
             When::NotKnown(format!("a voltage or a current works the {}", element.name))
@@ -193,7 +243,7 @@ impl Seen<'_> {
     }
 
     fn fet(&self, object: &Object, fet: &Fet, out: &mut Vec<Link>) {
-        let element = ElementRef::of(object);
+        let element = element_of(object);
         let is_n = fet.channel == Channel::N;
         let when = match fet.build {
             FetType::Enhancement => self.level(&fet.gate, is_n),
@@ -221,26 +271,23 @@ impl Seen<'_> {
     /// When all lists of a condition hold
     pub(super) fn condition(&self, on: Option<&Condition>) -> When {
         let Some(on) = on else { return When::Always };
-        let pin = |r: &Ref, make: fn(erc_model::PinId) -> When| {
-            self.pin(r).map_or_else(
-                |why| When::NotKnown(format!("{why}, whose supply counts")),
-                make,
-            )
-        };
         let joined = (!on.joined.is_empty()).then(|| {
             let pins: Result<Vec<_>, _> = on.joined.iter().map(|r| self.pin(r)).collect();
             pins.map_or_else(When::NotKnown, When::Joined)
         });
+        // A gate that has one of these supplies has it wherever the condition can hold
+        let powered: Vec<_> = on.powered.iter().filter_map(|r| self.pin(r).ok()).collect();
+        let level = |r: &Ref, high| self.level_while(r, high, powered.clone());
         let any = (!on.powered_any.is_empty())
-            .then(|| When::any(on.powered_any.iter().map(|r| pin(r, When::Powered))));
+            .then(|| When::any(on.powered_any.iter().map(|r| self.supply(r, When::Powered))));
         When::all(
             on.high
                 .iter()
-                .map(|r| self.level(r, true))
-                .chain(on.low.iter().map(|r| self.level(r, false)))
-                .chain(on.powered.iter().map(|r| pin(r, When::Powered)))
+                .map(|r| level(r, true))
+                .chain(on.low.iter().map(|r| level(r, false)))
+                .chain(on.powered.iter().map(|r| self.supply(r, When::Powered)))
                 .chain(any)
-                .chain(on.unpowered.iter().map(|r| pin(r, When::Unpowered)))
+                .chain(on.unpowered.iter().map(|r| self.supply(r, When::Unpowered)))
                 .chain(joined),
         )
     }
