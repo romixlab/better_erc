@@ -1,8 +1,10 @@
 //! What the app's inspector asks about one item: a part, a pin, a net, a sheet and the drawn things.
 
+use better_erc::model::geometry::Dir;
 use better_erc::workspace::query::{
-    DrawnFacts, NetFacts, NoCircuit, PullSide, SheetFacts, WayState,
+    CircuitFacts, DrawnFacts, NetFacts, NoCircuit, PullSide, SheetFacts, WayState,
 };
+use better_erc::workspace::states::{OFF, ProjectState, SwitchSet};
 use better_erc::workspace::{
     DrawnKind, Item, ItemRef, Nth, OpenSpec, Scope, Selection, Workspace, WorkspaceOptions,
 };
@@ -219,4 +221,65 @@ fn a_chip_and_its_pins_have_the_ways_inside() {
         panic!("an entry without a circuit: {without:?}");
     };
     assert_eq!(entry, "TCA6408A");
+}
+
+/// The circuit of `U2`, a TXS0102, on `on`
+fn shifter(on: &Selection) -> CircuitFacts {
+    let facts = on.circuit_facts(&item(on, Item::Part(Nth::first("U2"))));
+    facts.expect("on the board").expect("it has a circuit")
+}
+
+/// The same design with every source absent
+fn off(on: &Selection) -> Selection {
+    let project = on.sheets()[0].sheets[0].sheet.item.project.clone();
+    let mut state = ProjectState::of(SwitchSet::default());
+    state.name = Some(OFF.to_owned());
+    on.in_state(&project, &state).expect("every project has it")
+}
+
+#[test]
+fn a_way_that_is_open_says_what_keeps_it_open() {
+    let on = design("bkf-10_translator_pull_ups");
+    let ways = shifter(&off(&on)).ways;
+    let why = |word: &str| {
+        let way = ways.iter().find(|w| w.text.starts_with(word)).unwrap();
+        match &way.conducts {
+            WayState::Open(why) => why.clone(),
+            other => panic!("open without a supply: {other:?}"),
+        }
+    };
+    // SCES640L p. 17: the channel needs both supplies
+    let channel = why("switch");
+    assert!(channel.contains("VCCA has no supply"), "{channel}");
+    assert!(channel.contains("VCCB has no supply"), "{channel}");
+    assert!(why("resistor").contains(" has no supply"));
+}
+
+#[test]
+fn a_part_has_the_picture_of_its_circuit_and_a_pin_has_none() {
+    let on = design("bkf-10_translator_pull_ups");
+    let closed = shifter(&on).picture.expect("a part has one");
+    // The symbol has the supply of side A, A1, A2 and OE on its left
+    assert_eq!(closed.sides.get("A1"), Some(&Dir::Left));
+    assert_eq!(closed.sides.get("OE"), Some(&Dir::Left));
+    assert_eq!(closed.sides.get("B1"), Some(&Dir::Right));
+    // Two channels, each of a transistor and a pull-up on both sides
+    assert_eq!(closed.elements.len(), 6);
+    assert!(closed.elements.values().all(|s| *s == WayState::Closed));
+    let open = shifter(&off(&on)).picture.expect("a part has one");
+    let is_open = |s: &WayState| matches!(s, WayState::Open(_));
+    assert!(open.elements.values().all(is_open), "{:?}", open.elements);
+
+    let circuit = shifter(&on);
+    let known: Vec<u64> = closed.elements.keys().copied().collect();
+    let on_ways = circuit.ways.iter().flat_map(|w| &w.objects);
+    assert!(on_ways.clone().count() >= 6);
+    assert!(on_ways.clone().all(|id| known.contains(id)));
+
+    let pin = Item::Pin {
+        part: Nth::first("U2"),
+        pin: Nth::first("1"),
+    };
+    let own = on.circuit_facts(&item(&on, pin)).unwrap().unwrap();
+    assert_eq!(own.picture, None);
 }
