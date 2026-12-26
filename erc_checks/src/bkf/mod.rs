@@ -10,6 +10,7 @@ mod bkf_4;
 mod bkf_4_power_path;
 pub(crate) mod bkf_4_reverse;
 mod bkf_5;
+mod bkf_6;
 mod bkf_7;
 mod bkf_8;
 mod bkf_9;

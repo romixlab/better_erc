@@ -10,3 +10,5 @@ code:
 ---
 
 Missing: an outside supply on a connector of a rail the board makes; an input that falls while the converter still switches.
+
+A load switch or MOSFET array with a circuit (NET-33) is judged by the diode of its circuit, in each state by itself.
