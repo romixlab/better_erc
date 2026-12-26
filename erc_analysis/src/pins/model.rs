@@ -7,9 +7,8 @@ use super::pin_text::{PinText, Same, same_pin};
 use super::words::input_use;
 use super::{Drive, Pin, PinUse};
 use crate::class::{PartClass, PartClasses};
-use crate::internal_pull::{PullDirection, internal_pull};
 use crate::power::Power;
-use erc_model::part_data::{Figure, InnerPull, McuPins, PartEntry, PullSide};
+use erc_model::part_data::{InnerPull, McuPins, PartEntry, PullSide};
 use erc_model::{
     EcadPinType, Fact, FunctionKind, NetId, Part, PartId, PinDef, PinId, PinInst, Provenance, Pull,
     RoleKind, StatedFunction, View,
@@ -88,9 +87,6 @@ impl<'a> Sources<'a> {
             if let Some(function) = &inst.function {
                 let is_fault = function.value.kind == FunctionKind::Fault;
                 pin.fault_output = Some(function.clone().map(|_| is_fault));
-            }
-            if pin.pull.is_none() {
-                pin.pull = self.known_pull(*p);
             }
             let has_levels = !pin
                 .what
@@ -297,29 +293,6 @@ impl<'a> Sources<'a> {
             }
         }
         best.map(|(_, net)| net)
-    }
-
-    fn known_pull(&self, pin: PinId) -> Option<Fact<InnerPull>> {
-        let known = internal_pull(self.view.board, pin)?;
-        let doc = known.source.to_owned();
-        let ohms = known.kohm_max.is_finite().then(|| Figure {
-            min: Some(known.kohm_min * 1e3),
-            max: Some(known.kohm_max * 1e3),
-            doc: doc.clone(),
-            ..Figure::default()
-        });
-        let side = match known.direction {
-            PullDirection::Up => PullSide::Up,
-            PullDirection::Down => PullSide::Down,
-        };
-        Some(Fact::new(
-            InnerPull {
-                side,
-                ohms,
-                doc: doc.clone(),
-            },
-            Provenance::Datasheet { doc },
-        ))
     }
 }
 
