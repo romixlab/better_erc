@@ -286,6 +286,23 @@ A circuit also decides the voltages of the power states. A pass gate passes no m
 - [The inspector of the app](app.md#look-inside-a-chip) shows a picture of the circuit and lists the ways in it. For each way it says whether it conducts in the state shown, and why not.
 - The [signal trace](app.md#follow-a-signal) names the element that each step through a chip takes.
 
+### Read the picture
+
+The picture shows the chip as a box with its pins on the edge, on the same sides as in the symbol of the sheet. Each way between two pins has a row. Supplies are at the top and grounds at the bottom, so a pull-up goes up from its row and a clamp to ground goes down.
+
+| In the picture | Meaning |
+|---|---|
+| Solid lines | The element conducts in the state shown |
+| Grey with a gap | It is open |
+| Dashed with a question mark | It is not known whether it conducts |
+| Dashed with an unequal sign | The channels that it stands for are in different states |
+| A contact with a diode beside it | A switch that leaves this diode while it is open |
+| A contact with two opposed diodes beside it | A switch with `off = "blocks"` |
+
+The name and the value of an element are above it, and its condition and its limits are below it. The channels of a `repeat` are drawn once, under a header that names them all. A repeat is drawn channel by channel if something outside it joins only one of its channels.
+
+An element without a symbol of its own, such as a transistor, is a box with the names of its terminals.
+
 ## Circuits of one project
 
 The `parts/` directory of a project can hold part files with a circuit. An entry can also name a circuit file that is beside the part file, either a `.circuit` file or its text form, whose name ends with `.circuit.toml`:
