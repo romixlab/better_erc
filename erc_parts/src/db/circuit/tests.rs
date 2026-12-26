@@ -1,6 +1,10 @@
 use super::super::file::{Entry, read};
+use circuit_script::Origin;
 use erc_model::part_data::{PartData, PullSide};
 use std::collections::BTreeMap;
+
+/// The file of a project
+const OWN: (&str, Origin) = ("own.toml", Origin::Project);
 
 const HEAD: &str = r#"
 [docs]
@@ -15,7 +19,7 @@ fn read_with(text: &str, files: &[(&str, &'static str)]) -> (Vec<Entry>, Vec<Str
     let files: BTreeMap<&str, &str> = files.iter().copied().collect();
     let mut errors = Vec::new();
     let named = |name: &str| files.get(name).copied();
-    let entries = read("own.toml", &format!("{HEAD}{text}"), &named, &mut errors);
+    let entries = read(OWN, &format!("{HEAD}{text}"), &named, &mut errors);
     (entries, errors.iter().map(ToString::to_string).collect())
 }
 
@@ -327,12 +331,23 @@ fn the_examples_of_the_docs_load() {
         .skip(1)
         .filter_map(|b| b.split("```").next())
         .collect();
-    let [whole, walk, repeat, alias, gates, nested, rest, named] = blocks[..] else {
-        panic!("eight examples: {}", blocks.len());
+    let [
+        whole,
+        walk,
+        repeat,
+        alias,
+        gates,
+        nested,
+        rest,
+        scripted,
+        named,
+    ] = blocks[..]
+    else {
+        panic!("nine examples: {}", blocks.len());
     };
     let load = |text: &str| {
         let mut errors = Vec::new();
-        let entries = read("own.toml", text, &|_| Some(NAMED), &mut errors);
+        let entries = read(OWN, text, &|_| Some(NAMED), &mut errors);
         assert!(errors.is_empty(), "{errors:?}\n{text}");
         assert!(entries.iter().all(|e| e.data().circuit.is_some()), "{text}");
         assert_eq!(entries.len(), 1);
@@ -352,6 +367,27 @@ doc = "DS1 p. 3"
 {alias}"#
     ));
     load(&format!("{whole}{rest}"));
+    // As a built-in file, where its script runs
+    let mux = format!(
+        r#"[docs]
+DS1 = "Example EX500, Rev. A"
+[[part]]
+name = "EX500"
+match = ["EX500*"]
+[[part.pin]]
+names = ["S1", "S2", "D", "A0", "VDD"]
+doc = "DS1 p. 3"
+{scripted}"#
+    );
+    let mut errors = Vec::new();
+    let file = ("ex500.toml", Origin::BuiltIn);
+    let entries = read(file, &mux, &|_| None, &mut errors);
+    assert!(errors.is_empty(), "{errors:?}");
+    let circuit = entries[0].data().circuit.as_ref().unwrap();
+    let mut objects = circuit.flat().objects.iter();
+    let object = objects.find(|o| o.name == "MUX").unwrap();
+    let table = circuit.script(object.id).expect("its script runs");
+    assert_eq!((table.pairs.len(), table.rows.len()), (2, 4));
     let pins = r#"names = ["IN", "OUT", "EN", "GND"#;
     let more = whole.replace(
         pins,
@@ -363,7 +399,7 @@ doc = "DS1 p. 3"
     let text = format!("{docs}{named}{pin}");
     load(&text);
     let mut errors = Vec::new();
-    let entries = read("own.toml", &text, &|_| Some(nested), &mut errors);
+    let entries = read(OWN, &text, &|_| Some(nested), &mut errors);
     assert!(errors.is_empty(), "{errors:?}\n{nested}");
     let circuit = entries[0].data().circuit.as_ref();
     assert!(

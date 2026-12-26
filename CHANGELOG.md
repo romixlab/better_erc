@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- Scripts of built-in chip circuits run once when the part is read; a project's scripts stay refused (NET-35).
+
 ## [0.30.0] - 2026-12-26
 
 ### Added

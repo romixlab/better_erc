@@ -7,7 +7,8 @@ use circuit_model::circuit::Object;
 use circuit_model::id::Ref;
 use circuit_model::kinds::{Body, Rest};
 use circuit_model::value::Off;
-use erc_model::part_circuit::{PinState, ScriptAnswer, ScriptRow, ScriptTable};
+use erc_model::part_circuit::{PinState, ScriptAnswer, ScriptTable};
+use std::collections::BTreeMap;
 
 /// Adds what a script answers for each pair of its pins
 fn answers(
@@ -27,6 +28,7 @@ fn answers(
             Some(node) => match state {
                 PinState::High => seen.level(node, true),
                 PinState::Low => seen.level(node, false),
+                PinState::Powered => seen.pin(node).map_or_else(When::NotKnown, When::Powered),
                 PinState::Unpowered => seen.pin(node).map_or_else(When::NotKnown, When::Unpowered),
                 PinState::Unknown => When::NotKnown(format!("the level of {name}")),
             },
@@ -43,42 +45,78 @@ fn answers(
     }
 }
 
-/// When a script closes its pair `i`: one of the states of the pins that decide it. A pin that never changes the answer
-/// is left out, so that its state need not be known.
+/// When a script closes its pair `i`: the states of the pins that decide it. A pin that never changes the answer is left
+/// out, so that its state need not be known.
 fn pair(table: &ScriptTable, i: usize, term: &dyn Fn(&str, PinState) -> When) -> When {
-    let answer = |row: &ScriptRow| row.answers.get(i).copied();
-    let without = |row: &ScriptRow, pin: usize| {
-        let mut states = row.states.clone();
-        states.remove(pin);
-        states
-    };
-    let decides = |pin: usize| {
-        let mut rows = table.rows.iter().enumerate();
-        rows.any(|(n, row)| {
-            let mut others = table.rows[n + 1..].iter();
-            others.any(|o| without(o, pin) == without(row, pin) && answer(o) != answer(row))
-        })
-    };
-    let deciding: Vec<usize> = (0..table.pins.len()).filter(|pin| decides(*pin)).collect();
-    let is_known = |row: &&ScriptRow| {
-        let mut states = deciding.iter().map(|pin| row.states[*pin]);
-        !states.any(|state| state == PinState::Unknown)
-    };
-    When::any(table.rows.iter().filter(is_known).filter_map(|row| {
-        let state = When::all(
-            deciding
-                .iter()
-                .map(|pin| term(&table.pins[*pin], row.states[*pin])),
-        );
-        match answer(row)? {
-            ScriptAnswer::Closed => Some(state),
-            ScriptAnswer::Open => None,
+    let rows = table.rows.iter();
+    let rows: Vec<Told> = rows
+        .filter_map(|row| Some((row.states.as_slice(), row.answers.get(i).copied()?)))
+        .collect();
+    let mut closes = Vec::new();
+    let mut found = Vec::new();
+    split(&rows, &mut States::new(), &mut found);
+    for (states, answer) in found {
+        let states = states.into_iter();
+        let state = When::all(states.map(|(pin, state)| term(&table.pins[pin], state)));
+        match answer {
+            ScriptAnswer::Closed => closes.push(state),
+            ScriptAnswer::Open => {}
             ScriptAnswer::Unknown => {
                 let why = "what the script leaves open".to_owned();
-                Some(When::all([state, When::NotKnown(why)]))
+                closes.push(When::all([state, When::NotKnown(why)]));
             }
         }
-    }))
+    }
+    When::any(closes)
+}
+
+/// One state of the pins, and the answer for one pair in it
+type Told<'a> = (&'a [PinState], ScriptAnswer);
+
+/// Pins by their place in the table, each in one state
+type States = Vec<(usize, PinState)>;
+
+/// Splits `rows` by the states of one pin after the other until each part has one answer: the states that make each part,
+/// with its answer. The pin that settles the most states goes first, which keeps the conditions short. A state that is not
+/// known is in no part: the condition says that by itself.
+fn split(rows: &[Told], at: &mut States, found: &mut Vec<(States, ScriptAnswer)>) {
+    let Some(((states, first), rest)) = rows.split_first() else {
+        return;
+    };
+    if rest.iter().all(|(_, answer)| answer == first) {
+        return found.push((at.clone(), *first));
+    }
+    let left = (0..states.len()).filter(|pin| at.iter().all(|(before, _)| before != pin));
+    let best = left
+        .map(|pin| (pin, parts(rows, pin)))
+        .filter(|(_, parts)| parts.len() > 1)
+        .max_by_key(|(pin, parts)| {
+            let is_settled = |rows: &&Vec<Told>| rows.iter().all(|(_, a)| *a == rows[0].1);
+            let settled = parts.values().filter(is_settled).count();
+            (settled, std::cmp::Reverse(*pin))
+        });
+    // Two answers for one state
+    let Some((pin, parts)) = best else {
+        return found.push((at.clone(), ScriptAnswer::Unknown));
+    };
+    for (state, rows) in parts {
+        if state != PinState::Unknown {
+            at.push((pin, state));
+            split(&rows, at, found);
+            at.pop();
+        }
+    }
+}
+
+/// `rows` by the state of `pin`
+fn parts<'a>(rows: &[Told<'a>], pin: usize) -> BTreeMap<PinState, Vec<Told<'a>>> {
+    let mut parts: BTreeMap<PinState, Vec<Told>> = BTreeMap::new();
+    for row in rows {
+        if let Some(state) = row.0.get(pin) {
+            parts.entry(*state).or_default().push(*row);
+        }
+    }
+    parts
 }
 
 /// Adds the links of the scripts, and of each `rest` with an inner node at one end. A script without a table of answers
@@ -213,6 +251,7 @@ fn close(all: &mut Vec<Way>, stated: Way, is_between: &dyn Fn(&Way) -> bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use erc_model::part_circuit::ScriptRow;
 
     #[test]
     fn a_script_becomes_the_condition_of_the_pins_that_decide() {
@@ -238,5 +277,45 @@ mod tests {
             When::NotKnown(format!("{name} {state:?}"))
         });
         assert_eq!(when, When::NotKnown("EN High".to_owned()));
+    }
+
+    #[test]
+    fn a_pin_counts_only_where_it_decides() {
+        // Without a supply nothing is known, whatever EN and A0 are; EN low opens the pair, whatever A0 is
+        let mut rows = Vec::new();
+        for vcc in [PinState::Powered, PinState::Unpowered] {
+            for en in [PinState::High, PinState::Low] {
+                for a0 in [PinState::High, PinState::Low] {
+                    let answer = match (vcc, en, a0) {
+                        (PinState::Unpowered, ..) => ScriptAnswer::Unknown,
+                        (_, PinState::High, PinState::Low) => ScriptAnswer::Closed,
+                        _ => ScriptAnswer::Open,
+                    };
+                    rows.push(ScriptRow {
+                        states: vec![en, a0, vcc],
+                        answers: vec![answer],
+                    });
+                }
+            }
+        }
+        let table = ScriptTable {
+            pins: ["EN", "A0", "VCC"].map(str::to_owned).into(),
+            pairs: vec![("A".to_owned(), "B".to_owned())],
+            rows,
+        };
+        let term = |name: &str, state: PinState| When::NotKnown(format!("{name} {state:?}"));
+        let open = When::NotKnown("what the script leaves open".to_owned());
+        let closed = [
+            term("VCC", PinState::Powered),
+            term("EN", PinState::High),
+            term("A0", PinState::Low),
+        ];
+        assert_eq!(
+            pair(&table, 0, &term),
+            When::any([
+                When::all(closed),
+                When::all([term("VCC", PinState::Unpowered), open]),
+            ])
+        );
     }
 }

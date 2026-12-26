@@ -24,7 +24,7 @@ impl Problems<'_> {
         }
         let circuit = match PartCircuit::new(found.circuit, found.nested) {
             Ok(circuit) => circuit.with_scripts(&|scripted| {
-                circuit_script::table(scripted, &circuit_script::Limits::default())
+                circuit_script::table(self.origin, scripted, &circuit_script::Limits::default())
                     .map_err(|e| e.to_string())
             }),
             Err(e) => return self.add("circuit", e.to_string()),
