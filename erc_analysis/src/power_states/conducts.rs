@@ -77,7 +77,7 @@ impl Conducts {
 }
 
 /// What a query about edges reads beside the states
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub struct Graph<'a> {
     pub board: &'a Board,
     pub power: &'a Power,
@@ -189,7 +189,7 @@ fn not_known(rule: &str) -> Conducts {
 }
 
 /// Whether pins are joined outside their part: on one net, or over links without a resistance
-fn joined(graph: Graph, pins: &[PinId]) -> Conducts {
+pub(super) fn joined(graph: Graph, pins: &[PinId]) -> Conducts {
     let nets: BTreeSet<Option<NetId>> = pins.iter().map(|p| graph.board.pin(*p).net).collect();
     let mut nets = nets.into_iter();
     let Some(Some(first)) = nets.next() else {

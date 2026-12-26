@@ -53,11 +53,7 @@ fn own_board(pins: &[(&str, &str, &str)], others: &[Row], file: &str) -> Bench {
 impl Bench {
     /// What each way of a kind through U1 does in a state
     fn ways(&self, state: &str, kind: Kind) -> Vec<Conducts> {
-        let graph = Graph {
-            board: &self.board,
-            power: &self.power,
-            conduction: &self.conduction,
-        };
+        let graph = self.graph();
         let state = self.states.states.iter().find(|s| s.name == state).unwrap();
         let own = self.conduction.inner.edges.iter();
         own.filter(|(_, inner)| inner.kind == kind)
@@ -254,4 +250,305 @@ fn a_limit_of_one_of_two_switches_leaves_the_voltage_open() {
         carried(&(plain.clone() + limited)),
         Some(Carried::AtMost(5.0))
     );
+}
+
+/// A switch between VINT and VBUS with two more pins, which blocks while it is off; `keys` are the lines of the switch
+fn wide(keys: &str) -> String {
+    format!(
+        r#"
+[docs]
+D = "Test part, Rev. A"
+[[part]]
+name = "OWN1"
+match = ["OWN1*"]
+class = "load switch"
+[[part.pin]]
+names = ["VINT", "VBUS", "EN", "EN2", "VAUX", "GND"]
+doc = "D p. 1"
+[part.circuit]
+[[part.circuit.switch]]
+name = "S"
+between = ["VINT", "VBUS"]
+off = "blocks"
+doc = "D p. 2"
+{keys}
+"#
+    )
+}
+
+/// The pins of [`wide`] on their nets: VINT, VBUS, EN, EN2, VAUX
+fn wide_pins(nets: [&str; 5]) -> [(&str, &str, &str); 6] {
+    let [vint, vbus, en, en2, vaux] = nets;
+    [
+        ("VINT", P, vint),
+        ("VBUS", P, vbus),
+        ("EN", "input", en),
+        ("EN2", "input", en2),
+        ("VAUX", P, vaux),
+        ("GND", "power_in", "GND"),
+    ]
+}
+
+impl Bench {
+    /// What the contact of U1 passes on of `volts` at `from` with everything on
+    fn passes(&self, from: &str, volts: f64) -> Carried {
+        let mut own = self.conduction.inner.edges.iter();
+        let (edge, _) = own
+            .find(|(_, inner)| inner.kind == Kind::Contact)
+            .expect("U1 has a contact");
+        let from = (self.net(from), volts);
+        let carried = self
+            .states
+            .carried(self.graph(), *edge, self.state(ALL_ON), from);
+        carried.expect("a circuit gave the edge")
+    }
+}
+
+const TWO_ENABLES: &str = "on = { high = [\"EN\", \"EN2\"] }";
+
+#[test]
+fn either_of_two_enables_switches_off() {
+    let pins = wide_pins(["+5V", "+5V_SW", "/EN", "/EN2", "/NC"]);
+    let rows: [Row; 5] = [
+        usb!("J1", "+5V"),
+        mcu!("U3", "+5V", "/EN"),
+        mcu!("U4", "+5V", "/EN2"),
+        two!("R1", "Device:R", "10k", "/EN", "GND"),
+        two!("R2", "Device:R", "10k", "/EN2", "GND"),
+    ];
+    let b = own_board(&pins, &rows, &wide(TWO_ENABLES)).each();
+    assert_eq!(b.level(ALL_ON, "+5V_SW"), Some(Level::On));
+    let pin = |designator: &str| {
+        let part = b.board.part_by_designator(designator).unwrap();
+        b.board.part(part).pins[2]
+    };
+    let drivers: BTreeSet<PinId> = b.states.switched.iter().map(|s| s.driver).collect();
+    assert_eq!(drivers, BTreeSet::from([pin("U3"), pin("U4")]));
+    for driver in drivers {
+        let cause = Cause::SwitchedOff(driver);
+        assert_eq!(b.with(&[cause], "+5V_SW"), Some(Level::Off), "{driver:?}");
+        assert_eq!(b.with(&[cause], "+5V"), Some(Level::On));
+        let volts = BTreeMap::new();
+        let causes = BTreeSet::from([cause]);
+        let state = b
+            .states
+            .state("t".to_owned(), causes, &volts, &b.tree, b.graph());
+        let feed = b.states.driven(driver).next().unwrap();
+        let held = b.states.held_by(feed, &state);
+        assert!(
+            matches!(held, Control::Driven { driver: by, .. } if *by == driver),
+            "{held:?}"
+        );
+    }
+    // The reason names the pin that holds it off, and not the other one
+    assert_eq!(
+        b.why("+5V_SW", "+5V").as_deref(),
+        Some("U3.3 (PA0) switches off U1.3 (EN)")
+    );
+}
+
+#[test]
+fn an_enable_that_is_tied_low_leaves_the_other_one_nothing_to_switch() {
+    let pins = wide_pins(["+5V", "+5V_SW", "/EN", "GND", "/NC"]);
+    let rows: [Row; 2] = [usb!("J1", "+5V"), mcu!("U3", "+5V", "/EN")];
+    let b = own_board(&pins, &rows, &wide(TWO_ENABLES));
+    assert_eq!(b.level(ALL_ON, "+5V_SW"), Some(Level::Off));
+    assert_eq!(b.states.switched, []);
+}
+
+#[test]
+fn two_enables_on_rails_are_one_control() {
+    let pins = wide_pins(["+5V", "+5V_SW", "+3V3", "+1V8", "/NC"]);
+    let rows: [Row; 3] = [
+        usb!("J1", "+5V"),
+        ldo!("U2", "+5V", "+5V", "+3V3"),
+        ldo!("U3", "+5V", "+5V", "+1V8"),
+    ];
+    let b = own_board(&pins, &rows, &wide(TWO_ENABLES));
+    let u1 = b.board.part_by_designator("U1").unwrap();
+    let mut feeds = b.states.feeds.iter().filter(|f| f.part == u1);
+    let feed = feeds.next().unwrap();
+    assert_eq!(
+        (&feed.control.value, &feed.terms),
+        (
+            &Control::Rails {
+                rails: BTreeSet::from([b.net("+3V3"), b.net("+1V8")]),
+                inverted: false,
+            },
+            &None
+        )
+    );
+    assert_eq!(b.with(&[b.stated("+1V8")], "+5V_SW"), Some(Level::Off));
+}
+
+#[test]
+fn one_of_two_enables_is_enough_where_the_circuit_says_so() {
+    // Two switches side by side, each with an enable of its own: one way that either pin closes
+    let second = "on = { high = [\"EN\"] }\n[[part.circuit.switch]]\nname = \"S2\"\n\
+                  between = [\"VINT\", \"VBUS\"]\non = { high = [\"EN2\"] }\noff = \"blocks\"\n\
+                  doc = \"D p. 2\"";
+    let pins = wide_pins(["+5V", "+5V_SW", "/EN", "/EN2", "/NC"]);
+    let rows: [Row; 3] = [
+        usb!("J1", "+5V"),
+        mcu!("U3", "+5V", "/EN"),
+        mcu!("U4", "+5V", "/EN2"),
+    ];
+    let b = own_board(&pins, &rows, &wide(second));
+    assert_eq!(b.level(ALL_ON, "+5V_SW"), Some(Level::On));
+    let drivers: Vec<Cause> = ["U3", "U4"]
+        .iter()
+        .map(|designator| {
+            let part = b.board.part_by_designator(designator).unwrap();
+            Cause::SwitchedOff(b.board.part(part).pins[2])
+        })
+        .collect();
+    for driver in &drivers {
+        assert_eq!(b.with(&[*driver], "+5V_SW"), Some(Level::On), "{driver:?}");
+    }
+    assert_eq!(b.with(&drivers, "+5V_SW"), Some(Level::Off));
+}
+
+#[test]
+fn a_switch_needs_its_own_supply_when_power_comes_in_at_neither_named_pin() {
+    let keys = "on = { powered_any = [\"VINT\", \"VAUX\"] }";
+    let board = |vint: &str, vbus: &str| {
+        let pins = wide_pins([vint, vbus, "/NC1", "/NC2", "+VBAT"]);
+        let rows: [Row; 2] = [usb!("J1", "+5V"), battery!("BT1", "+VBAT")];
+        own_board(&pins, &rows, &wide(keys))
+    };
+    // VINT is the output, and cannot start the switch that feeds it
+    let b = board("+5V_SW", "+5V");
+    assert_eq!(b.level(ALL_ON, "+5V_SW"), Some(Level::On));
+    assert_eq!(b.with(&[b.absent("BT1")], "+5V_SW"), Some(Level::Off));
+    // VINT is the input: power there is all it needs
+    let b = board("+5V", "+5V_SW");
+    assert_eq!(b.with(&[b.absent("BT1")], "+5V_SW"), Some(Level::On));
+}
+
+#[test]
+fn a_pass_gate_passes_up_to_the_supply_of_its_limit() {
+    let keys = "on = { powered = [\"VINT\"] }\npasses_up_to = \"VAUX\"";
+    let pins = wide_pins(["+5V", "+5V_SW", "/NC1", "/NC2", "+3V3"]);
+    let rows: [Row; 2] = [usb!("J1", "+5V"), ldo!("U2", "+5V", "+5V", "+3V3")];
+    let mut b = own_board(&pins, &rows, &wide(keys));
+    assert_eq!(b.passes("+5V", 5.0), Carried::AtMost(3.3));
+    assert_eq!(b.passes("+5V", 1.8), Carried::AtMost(1.8));
+
+    // The voltage that a state gives for the limit counts there
+    b.give("low", &[], &[("+3V3", 2.5)]);
+    let edge = *b.conduction.inner.edges.keys().next().unwrap();
+    let from = (b.net("+5V"), 5.0);
+    let carried = b
+        .states
+        .carried(b.graph(), edge, b.state("low"), from)
+        .unwrap();
+    assert_eq!(carried, Carried::AtMost(2.5));
+}
+
+#[test]
+fn a_protector_opens_above_its_voltage() {
+    let keys = "on = { powered = [\"VINT\"] }\n\
+                opens_above = { pins = [\"VINT\"], volts = { min = 5.5, typ = 6.0, max = 6.5 }, doc = \"D p. 3\" }";
+    let pins = wide_pins(["+5V", "+5V_SW", "/NC1", "/NC2", "/NC3"]);
+    let b = own_board(&pins, &[usb!("J1", "+5V")], &wide(keys));
+    assert_eq!(b.passes("+5V", 5.0), Carried::Volts(5.0));
+    let between = b.passes("+5V", 6.0);
+    assert!(matches!(between, Carried::NotKnown(_)), "{between:?}");
+    assert_eq!(b.passes("+5V", 7.0), Carried::Nothing);
+}
+
+#[test]
+fn a_resistor_chooses_above_which_voltage_a_switch_opens() {
+    let keys = "on = { powered = [\"VINT\"] }\n[part.circuit.switch.opens_above]\npins = [\"VINT\"]\n\
+                set_by = \"EN2\"\nvolts = [{ ohms = 20e3, min = 23.0, typ = 24.0, max = 25.0 }, \
+                { ohms = 301e3, min = 6.2, typ = 6.4, max = 6.6 }]\ndoc = \"D p. 3\"";
+    let board = |ohms: &str| {
+        let pins = wide_pins(["+5V", "+5V_SW", "/NC1", "/SET", "/NC2"]);
+        let rows: [Row; 2] = [
+            usb!("J1", "+5V"),
+            two!("R1", "Device:R", ohms, "/SET", "GND"),
+        ];
+        own_board(&pins, &rows, &wide(keys))
+    };
+    let b = board("20k");
+    assert_eq!(b.passes("+5V", 10.0), Carried::Volts(10.0));
+    assert_eq!(b.passes("+5V", 26.0), Carried::Nothing);
+    let b = board("301k");
+    assert_eq!(b.passes("+5V", 10.0), Carried::Nothing);
+
+    // No row has this resistor: nothing says that the switch opens
+    let b = board("47k");
+    assert_eq!(b.passes("+5V", 5.0), Carried::AtMost(5.0));
+    for volts in [10.0, 26.0] {
+        let carried = b.passes("+5V", volts);
+        assert!(matches!(carried, Carried::NotKnown(_)), "{carried:?}");
+    }
+}
+
+/// A load switch from IN to OUT of the part file `NAME.toml`; `more` are further lines of the switch
+fn plain_switch(name: &str, more: &str) -> String {
+    format!(
+        r#"
+[docs]
+D = "Test part, Rev. A"
+[[part]]
+name = "{name}"
+match = ["{name}*"]
+class = "load switch"
+[[part.pin]]
+names = ["IN", "OUT", "GND"]
+doc = "D p. 1"
+[part.circuit]
+[[part.circuit.switch]]
+name = "S"
+between = ["IN", "OUT"]
+on = {{ powered = ["IN"] }}
+off = "blocks"
+doc = "D p. 2"
+{more}
+"#
+    )
+}
+
+#[test]
+fn a_given_voltage_passes_a_switch_and_stops_at_an_open_one() {
+    let pins = |out| {
+        [
+            ("IN", "power_in", "+5V"),
+            ("OUT", "power_out", out),
+            ("GND", "power_in", "GND"),
+        ]
+    };
+    let (plain, guarded) = (pins("+5V_A"), pins("+5V_B"));
+    let limit =
+        "opens_above = { pins = [\"IN\"], volts = { min = 5.5, max = 6.5 }, doc = \"D p. 3\" }";
+    let files = [plain_switch("PLAIN1", ""), plain_switch("GUARD1", limit)];
+    let mut b = Bench::with_parts(
+        &[
+            ("U1", "Power:PLAIN1", "PLAIN1", "Load switch", &plain),
+            ("U2", "Power:GUARD1", "GUARD1", "Load switch", &guarded),
+            usb!("J1", "+5V"),
+        ],
+        &[("plain.toml", &files[0]), ("guard.toml", &files[1])],
+    );
+    b.give("high", &[], &[("+5V", 9.0)]);
+    b.give("low", &[], &[("+5V", 4.5)]);
+    b.give("between", &[], &[("+5V", 6.0)]);
+    let volts = |state: &str, net: &str| b.state(state).voltage(b.net(net)).map(|s| s.nominal);
+    assert_eq!(volts("high", "+5V_A"), Some(9.0));
+    assert_eq!(volts("high", "+5V_B"), None);
+    assert_eq!(volts("low", "+5V_A"), Some(4.5));
+    assert_eq!(volts("low", "+5V_B"), Some(4.5));
+    // Whether it is open is not known, so all of it may arrive
+    assert_eq!(volts("between", "+5V_B"), Some(6.0));
+}
+
+#[test]
+fn a_body_diode_conducts_without_the_supply_of_the_part() {
+    let keys = "on = { powered = [\"VAUX\"] }";
+    let file = wide(keys).replace("off = \"blocks\"", "off = { diode_from = \"VINT\" }");
+    let pins = wide_pins(["+5V", "+5V_SW", "/NC1", "/NC2", "+VBAT"]);
+    let rows: [Row; 2] = [usb!("J1", "+5V"), battery!("BT1", "+VBAT")];
+    let b = own_board(&pins, &rows, &file);
+    assert_eq!(b.with(&[b.absent("BT1")], "+5V_SW"), Some(Level::On));
 }
