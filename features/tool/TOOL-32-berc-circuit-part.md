@@ -10,4 +10,5 @@ related:
   - NET-32
 ---
 
-Built-in part files only; `berc circuit show` prints the `.circuit` files of a project.
+`--project` adds the part files in `parts/` of a design; an entry there replaces the built-in one of its name. A mistake
+in one of them goes to stderr. The shell completes the names, each with its part file.
