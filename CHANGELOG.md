@@ -11,6 +11,10 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+### Changed
+
+- A drawing higher than the window is drawn only where it shows, so its height has no limit (VIEW-54).
+
 ## [0.30.0] - 2026-12-26
 
 ### Added
