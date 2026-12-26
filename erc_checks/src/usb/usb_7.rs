@@ -341,6 +341,22 @@ inventory::submit!(Registered(&Usb7));
 #[cfg(test)]
 mod tests {
     use crate::Severity;
+    use crate::project_file::ProjectFile;
+    use crate::testing::Row;
+    use erc_model::{BoardId, BoardLink, Design, LinkMap, Provenance};
+
+    const P: &str = "passive";
+
+    /// The connector between two boards
+    const HEADER: Row = (
+        "J9",
+        "Connector_Generic:Conn_01x02",
+        "Conn_01x02",
+        &[("Pin_1", P, "GND"), ("Pin_2", P, "/AUX")],
+    );
+
+    /// The pins of a resistor on the other board
+    const LOAD: &[(&str, &str, &str)] = &[("1", P, "/AUX"), ("2", P, "GND")];
 
     #[test]
     fn doubled_terminations() {
@@ -362,10 +378,9 @@ mod tests {
     }
 
     /// A port with a 5.1 kΩ Rd on `rd`, behind a TPD6S300A whose RPD_G1 is on `rpd`; R2 joins /RPD to the contact over
-    /// 1 kΩ
-    fn beside_a_protector(rd: &str, rpd: &str) -> Vec<(String, Severity)> {
-        const P: &str = "passive";
-        let design = crate::testing::netlist(&[
+    /// 1 kΩ. The header J9 goes to another board.
+    fn port_with_a_protector(rd: &str, rpd: &str) -> Design {
+        crate::testing::netlist(&[
             (
                 "J1",
                 "Connector:USB_C_Receptacle_USB2.0_16P",
@@ -405,12 +420,46 @@ mod tests {
                 "1k",
                 &[("1", P, "/RPD"), ("2", P, "/C_CC1")],
             ),
-        ]);
+            HEADER,
+        ])
+    }
+
+    fn beside_a_protector(rd: &str, rpd: &str) -> Vec<(String, Severity)> {
+        let design = port_with_a_protector(rd, rpd);
         let report = crate::run_with(&[&super::Usb7], &design, &crate::RunOptions::default());
         let found = report.unwrap().findings.into_iter();
         found
             .map(|f| (f.fingerprint_names().to_owned(), f.severity))
             .collect()
+    }
+
+    #[test]
+    fn an_open_strap_shows_no_rd_with_a_linked_board_taken_off() {
+        // RPD_G1 is alone on its net, with the display as without it
+        let mut design = port_with_a_protector("/C_CC1", "/OPEN");
+        let load = ("R1", "Device:R", "10k", LOAD);
+        let mut display = crate::testing::netlist(&[HEADER, load]).boards.remove(0);
+        display.name = "display".to_owned();
+        design.boards.push(display);
+        let [a, b] = [0, 1].map(|id: usize| {
+            let j9 = design.boards[id].part_by_designator("J9").unwrap();
+            (BoardId::from_index(id), j9)
+        });
+        design.links.push(BoardLink {
+            a,
+            b,
+            map: LinkMap::ByNumber,
+            source: Provenance::Datasheet {
+                doc: "test".to_owned(),
+            },
+        });
+        let states = "[states.bare]\ndetached = [\"display\"]\n";
+        let opts = crate::RunOptions {
+            config: ProjectFile::parse("t.berc.toml", states).unwrap().config,
+            ..crate::RunOptions::default()
+        };
+        let report = crate::run_with(&[&super::Usb7], &design, &opts).unwrap();
+        assert!(report.findings.is_empty(), "{:?}", report.findings);
     }
 
     #[test]

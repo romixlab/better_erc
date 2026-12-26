@@ -3,7 +3,7 @@
 
 use crate::Ctx;
 use crate::component::SAME_REL;
-use erc_analysis::conduction::inner::{InnerEdge, Kind, OpensAbove, Stopped};
+use erc_analysis::conduction::inner::{InnerEdge, Kind, OpensAbove, Stopped, When};
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::power_states::{Conducts, Graph, Unsure};
 use erc_analysis::value::format_si;
@@ -120,18 +120,43 @@ impl Protector<'_> {
         })
     }
 
-    /// The highest voltage it may stay closed at, with its page, where `volts` are no more than that and get to the
-    /// other side; `None` when it opens, or when nothing says that it does not. A diode beside the switch is an edge of
-    /// its own.
-    pub fn lets_past(&self, cx: &Ctx, volts: f64) -> Option<(f64, String)> {
+    /// Whether `volts` on the line get to the other side over the switch. A diode beside the switch is an edge of its
+    /// own.
+    pub fn lets_past(&self, cx: &Ctx, volts: f64) -> LetsPast {
         // A pass gate gives the other side no more than a supply
-        if !self.inner.passes_up_to.is_empty() || self.inner.has_other_limit {
-            return None;
+        if !self.inner.passes_up_to.is_empty() {
+            return LetsPast::No;
         }
-        let threshold = self.threshold(cx)?;
-        let highest = threshold.highest?;
-        (highest >= volts * (1.0 - SAME_REL)).then_some((highest, threshold.doc))
+        let Some(threshold) = self.threshold(cx) else {
+            return LetsPast::NotKnown("not stated".to_owned());
+        };
+        let reaches = |limit: &f64| *limit >= volts * (1.0 - SAME_REL);
+        let highest = threshold.highest;
+        // Without an upper limit the lower one still says up to where it surely stays closed
+        let closed = highest.or(threshold.lowest.filter(reaches));
+        match closed {
+            Some(closed) if !reaches(&closed) => LetsPast::No,
+            Some(_) if self.inner.has_other_limit => {
+                LetsPast::NotKnown("not known: it has another limit".to_owned())
+            }
+            Some(closed) => LetsPast::UpTo(closed, threshold.doc),
+            None => LetsPast::NotKnown(match threshold.lowest {
+                Some(lowest) => format!("{} or more", volts_shown(lowest, &threshold.doc)),
+                None => "not stated".to_owned(),
+            }),
+        }
     }
+}
+
+/// Whether a voltage gets past the switch of a protector
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) enum LetsPast {
+    /// The switch opens below it, or passes no more than a supply
+    No,
+    /// The switch may stay closed up to this voltage, which is no less; with its page
+    UpTo(f64, String),
+    /// What is known of the voltage that the switch opens at
+    NotKnown(String),
 }
 
 /// The lowest of some voltages, `None` when one is missing
@@ -207,6 +232,20 @@ pub(crate) fn dead_battery_rd(cx: &Ctx, pin: PinId) -> Option<DeadBatteryRd> {
     })
 }
 
+/// Whether `when` fails in every state of the board, since pins that it wants joined are not
+fn is_apart(cx: &Ctx, when: &When) -> bool {
+    let states = cx.power_states();
+    match when {
+        // The joints of the board are the same in each state
+        When::Joined(_) => states
+            .resting()
+            .is_some_and(|state| states.holds(graph(cx), when, state) == Conducts::No),
+        When::All(terms) => terms.iter().any(|term| is_apart(cx, term)),
+        When::Any(terms) => terms.iter().all(|term| is_apart(cx, term)),
+        _ => false,
+    }
+}
+
 /// [`dead_battery_rd`] of a part with a circuit
 fn rd_inside(cx: &Ctx, part: PartId, net: NetId) -> Option<DeadBatteryRd> {
     let conduction = cx.conduction();
@@ -227,7 +266,9 @@ fn rd_inside(cx: &Ctx, part: PartId, net: NetId) -> Option<DeadBatteryRd> {
         }
         let conducts = match cx.power_states().off() {
             Some(off) => cx.power_states().conducts(graph(cx), *i, off),
-            None => Conducts::NotKnown(Unsure::Rule(
+            // With a linked board taken off there is no such state
+            None if is_apart(cx, &inner.when) => Conducts::No,
+            None =>Conducts::NotKnown(Unsure::Rule(
                 "no state of the board has every supply off".to_owned(),
             )),
         };

@@ -2,10 +2,11 @@
 
 use super::usb_vbus_ports::{PD_VBUS_MAX, PortVbus, VBUS_MAX, clamped, port_vbus};
 use super::{connected, type_c, vbus_nets};
-use crate::conn::circuit_protect::{Protector, protectors, volts_shown};
+use crate::conn::circuit_protect::{LetsPast, Protector, inner_at, protectors, volts_shown};
 use crate::meta::*;
 use crate::text::{and_list, designators, pin_list};
 use crate::{Ctx, Finding};
+use erc_analysis::conduction::inner::Kind;
 use erc_analysis::conduction::{Element, Limits, Mode, Path};
 use erc_analysis::connector::{TypeCPin, type_c_pins};
 use erc_analysis::graph::net_pins;
@@ -63,7 +64,14 @@ struct Exposed {
     past: Option<Weak>,
 }
 
-/// A protector that lets the highest VBUS past
+impl Exposed {
+    /// Whether the voltage surely gets to the pin
+    fn is_sure(&self) -> bool {
+        self.past.as_ref().is_none_or(Weak::is_sure)
+    }
+}
+
+/// A protector that lets the highest VBUS past, or may
 #[derive(Clone)]
 struct Weak {
     part: PartId,
@@ -83,6 +91,43 @@ impl Weak {
             shown: ("opens above", volts_shown(highest, doc)),
             source: protector.inner.source(),
         }
+    }
+
+    /// What `volts` get past `protector` by, from the line on `net` over the switch or over a diode that may be beside
+    /// it; `None` when it stops them. A diode that surely is there is part of a path ([`Weak::on`]).
+    fn past(cx: &Ctx, net: NetId, protector: &Protector, volts: f64) -> Option<Weak> {
+        let unsure = |does: &str, shown, rule: String| Weak {
+            part: protector.part,
+            does: does.to_owned(),
+            shown,
+            source: Provenance::Assumed { rule },
+        };
+        match protector.lets_past(cx, volts) {
+            LetsPast::UpTo(highest, doc) => Some(Weak::closed(protector, highest, &doc)),
+            LetsPast::NotKnown(known) => Some(unsure(
+                "may stay closed",
+                ("opens above", known),
+                "a switch may stay closed at a voltage that nothing says it opens at".to_owned(),
+            )),
+            LetsPast::No => inner_at(cx, net).into_iter().find_map(|(edge, inner)| {
+                let is_beside = inner.kind == Kind::Diode
+                    && edge.part == protector.part
+                    && edge.a == net
+                    && edge.b == protector.far;
+                let why = inner.when.not_known().filter(|_| is_beside)?;
+                Some(unsure(
+                    "may pass it on while it is open",
+                    ("way past the switch", format!("not known: {why}")),
+                    "a switch may have a diode either way where nothing says what is left of it while it is off"
+                        .to_owned(),
+                ))
+            }),
+        }
+    }
+
+    /// Whether it surely lets the voltage past
+    fn is_sure(&self) -> bool {
+        !self.source.is_estimate()
     }
 
     /// The first protector with a diode on `path` beside its switch
@@ -127,8 +172,8 @@ fn held_on_the_way(cx: &Ctx, (start, before): (NetId, f64), path: &Path, series:
 }
 
 /// The nets that `volts` at the net of a contact reaches over resistors, ferrites and other parts that pass a direct
-/// current, and past the protectors whose circuit does not stop that voltage. A series resistor in front of a clamp, or
-/// a large one alone, protects what is behind it.
+/// current, and past the protectors whose circuit does not stop that voltage, or may not. A series resistor in front of
+/// a clamp, or a large one alone, protects what is behind it.
 fn reached(cx: &Ctx, contact: NetId, volts: f64) -> Vec<Reached> {
     let power = cx.power();
     let (clamp_series, series) = (
@@ -143,10 +188,17 @@ fn reached(cx: &Ctx, contact: NetId, volts: f64) -> Vec<Reached> {
         ohms: 0.0,
         past: None,
     }]);
-    while let Some(start) = open.pop_front() {
+    // What the voltage may reach comes last, for the same reason
+    let mut unsure: VecDeque<Reached> = VecDeque::new();
+    while let Some(start) = open.pop_front().or_else(|| unsure.pop_front()) {
         if seen.contains(&start.net) {
             continue;
         }
+        // Behind a protector that may stop the voltage nothing is sure
+        let weakest = |weak: Weak| match &start.past {
+            Some(before) if !before.is_sure() => before.clone(),
+            _ => weak,
+        };
         let paths = cx
             .conduction()
             .reach(power, start.net, Mode::Dc, Limits::default());
@@ -172,18 +224,23 @@ fn reached(cx: &Ctx, contact: NetId, volts: f64) -> Vec<Reached> {
                 if is_held || power.is_power_net(far) {
                     continue;
                 }
-                if let Some((highest, doc)) = protector.lets_past(cx, volts) {
-                    open.push_back(Reached {
+                if let Some(weak) = Weak::past(cx, net, &protector, volts).map(weakest) {
+                    let next = if weak.is_sure() {
+                        &mut open
+                    } else {
+                        &mut unsure
+                    };
+                    next.push_back(Reached {
                         net: far,
                         ohms,
-                        past: Some(Weak::closed(&protector, highest, &doc)),
+                        past: Some(weak),
                     });
                 }
             }
             out.push(Reached {
                 net,
                 ohms,
-                past: on_the_way.or_else(|| start.past.clone()),
+                past: on_the_way.map(weakest).or_else(|| start.past.clone()),
             });
         }
     }
@@ -260,6 +317,8 @@ fn finding(
         .filter_map(|e| e.past.as_ref())
         .map(|weak| (weak.part, weak))
         .collect();
+    let is_sure = pins.iter().all(Exposed::is_sure);
+    let destroys = if is_sure { "destroys" } else { "may destroy" };
     let protection = if pins.iter().any(|e| e.past.is_none()) {
         "with no overvoltage protection".to_owned()
     } else {
@@ -268,7 +327,8 @@ fn finding(
             .map(|w| format!("{} {}", b.part(w.part).designator, w.does))
             .collect();
         format!(
-            "over a protector that does not stop it ({})",
+            "over a protector that {} not stop it ({})",
+            if is_sure { "does" } else { "may" },
             and_list(&each)
         )
     };
@@ -283,7 +343,7 @@ fn finding(
         .related_parts(vbus.controllers.iter().copied())
         .message(format!(
             "Type-C {}: {} {protection} to {}, rated for {} at most, while VBUS can reach {}{why}: \
-             a contact shorted to the VBUS contact beside it destroys the part",
+             a contact shorted to the VBUS contact beside it {destroys} the part",
             b.part(connector).designator,
             list(|e| e.contact),
             list(|e| e.pin),
@@ -322,7 +382,8 @@ impl Check for Usb2 {
     /// The CC and SBU contacts of each Type-C connector whose VBUS can go above what USB allows without Power
     /// Delivery: an IC pin they reach unprotected, with an absolute maximum below that VBUS, is a finding, one per
     /// connector and IC. A pin without a rating in the part database is left out. A port protector whose circuit is
-    /// known protects only where it opens below that VBUS and has no diode towards the pin.
+    /// known protects only where it opens below that VBUS and has no diode towards the pin. Where the circuit does not
+    /// say either, the finding is an estimate, apart from that on the pins the voltage surely reaches.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let mut out = Vec::new();
@@ -344,11 +405,15 @@ impl Check for Usb2 {
                     }
                 }
             }
-            out.extend(
-                by_part
-                    .iter()
-                    .map(|(part, pins)| finding(cx, connector, *part, &vbus, pins)),
-            );
+            for (part, pins) in by_part {
+                // Together the estimate would make the sure one an estimate too
+                let (sure, mut unsure): (Vec<_>, Vec<_>) =
+                    pins.into_iter().partition(Exposed::is_sure);
+                unsure.retain(|e| sure.iter().all(|s| s.contact != e.contact));
+                for pins in [sure, unsure].iter().filter(|pins| !pins.is_empty()) {
+                    out.push(finding(cx, connector, part, &vbus, pins));
+                }
+            }
         }
         out
     }
@@ -358,6 +423,11 @@ inventory::submit!(Registered(&Usb2));
 
 #[cfg(test)]
 mod tests {
+    use crate::{Confidence, Finding};
+
+    /// A switch that passes nothing while it is open
+    const BLOCKS: &str = r#"off = "blocks""#;
+
     #[test]
     fn unprotected_side_contacts() {
         // J1 (20 V by the project file) and J2 (U21 has a UCPD on CC) lead SBU straight to a switch rated for 7 V;
@@ -375,8 +445,8 @@ mod tests {
     }
 
     /// The contact CC1 of a port with 20 V on VBUS, over a protector to a pin rated for 6 V; the protector opens at these
-    /// voltages and has this left while it is open
-    fn behind_a_protector(opens_above: &str, off: &str) -> Vec<(String, String)> {
+    /// voltages, and `off` is the line on what is left while it is open
+    fn behind_a_protector(opens_above: &str, off: &str) -> Vec<Finding> {
         const P: &str = "passive";
         const IO: &str = "bidirectional";
         let own = format!(
@@ -393,7 +463,7 @@ doc = "D p. 1"
 [[part.circuit.switch]]
 between = ["PORT", "SYS"]
 on = {{ powered = ["VCC"] }}
-off = {off}
+{off}
 opens_above = {{ pins = ["PORT"], volts = {opens_above}, doc = "D p. 2" }}
 doc = "D p. 3"
 [[part]]
@@ -442,42 +512,50 @@ doc = "D p. 4"
         ]);
         let mut opts = crate::RunOptions::default();
         opts.config.part_files = [("own.toml".to_owned(), own)].into();
-        let report = crate::run_with(&[&super::Usb2], &design, &opts).unwrap();
-        let found = report.findings.into_iter();
-        found
-            .map(|f| (f.fingerprint_names().to_owned(), f.message))
-            .collect()
+        let report = crate::run_with(&[&super::Usb2], &design, &opts);
+        report.unwrap().findings
+    }
+
+    /// Checks that the one finding is on the contact and U2, says this and is as sure as that
+    fn assert_one(found: &[Finding], says: &str, confidence: Confidence) {
+        let [found] = found else {
+            panic!("one finding: {found:?}");
+        };
+        assert_eq!(found.fingerprint_names(), "USB-2:part J1|part U2|pin J1.3");
+        assert!(found.message.contains(says), "{}", found.message);
+        assert_eq!(found.confidence, confidence, "{}", found.message);
     }
 
     #[test]
     fn a_protector_protects_only_below_its_voltage() {
-        let low = behind_a_protector("{ typ = 6.0, max = 6.2 }", r#""blocks""#);
+        let low = behind_a_protector("{ typ = 6.0, max = 6.2 }", BLOCKS);
         assert!(low.is_empty(), "{low:?}");
-        let high = behind_a_protector("{ min = 21.0, max = 23.0 }", r#""blocks""#);
-        let [(names, message)] = &high[..] else {
-            panic!("one finding: {high:?}");
-        };
-        assert_eq!(names, "USB-2:part J1|part U2|pin J1.3");
-        assert!(
-            message.contains("U1 may stay closed up to 23 V"),
-            "{message}"
-        );
+        let high = behind_a_protector("{ min = 21.0, max = 23.0 }", BLOCKS);
+        assert_one(&high, "U1 may stay closed up to 23 V", Confidence::Certain);
+        // Closed up to 21 V at least, it surely is at 20 V
+        let high = behind_a_protector("{ min = 21.0 }", BLOCKS);
+        assert_one(&high, "U1 may stay closed up to 21 V", Confidence::Certain);
+    }
+
+    #[test]
+    fn what_a_protector_does_not_state_makes_an_estimate() {
+        // It opens somewhere above 6 V, which may be above 20 V
+        let found = behind_a_protector("{ min = 6.0 }", BLOCKS);
+        assert_one(&found, "(U1 may stay closed)", Confidence::Estimate);
+        // It opens at 6.2 V, but may have a diode to the pin
+        let found = behind_a_protector("{ typ = 6.0, max = 6.2 }", "");
+        let says = "(U1 may pass it on while it is open)";
+        assert_one(&found, says, Confidence::Estimate);
     }
 
     #[test]
     fn a_diode_towards_the_chip_gets_past_an_open_protector() {
         let volts = "{ typ = 6.0, max = 6.2 }";
         // The one of a protector the right way round goes to the port
-        let right = behind_a_protector(volts, r#"{ diode_from = "SYS" }"#);
+        let right = behind_a_protector(volts, r#"off = { diode_from = "SYS" }"#);
         assert!(right.is_empty(), "{right:?}");
-        let found = behind_a_protector(volts, r#"{ diode_from = "PORT" }"#);
-        let [(names, message)] = &found[..] else {
-            panic!("one finding: {found:?}");
-        };
-        assert_eq!(names, "USB-2:part J1|part U2|pin J1.3");
-        assert!(
-            message.contains("U1 passes it on through a diode"),
-            "{message}"
-        );
+        let found = behind_a_protector(volts, r#"off = { diode_from = "PORT" }"#);
+        let says = "U1 passes it on through a diode";
+        assert_one(&found, says, Confidence::Certain);
     }
 }
