@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-26
+
 ### Added
 
 - Part files hold the circuit inside a chip: switches, resistors, diodes and clamps, each with its page (VIEW-15).
